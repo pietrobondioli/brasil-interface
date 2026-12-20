@@ -16,6 +16,19 @@ describe("voterId", () => {
     });
   });
 
+  it("gives the UF of issue, and refuses an unknown UF code or wrong check digits", () => {
+    expect(voterId.getInfo("102345670388")).toEqual({ uf: "RJ" });
+    expect(voterId.getInfo("102345672887")).toEqual({ uf: "Exterior" });
+    expect(thrown(() => voterId.getInfo("100000290000"))).toMatchObject({
+      kind: "invalid_input",
+      function: "voterId.getInfo",
+    });
+    expect(thrown(() => voterId.getInfo("102345670389"))).toMatchObject({
+      kind: "invalid_check_digit",
+      function: "voterId.getInfo",
+    });
+  });
+
   it("generates numbers that pass strict mode", () => {
     for (let i = 0; i < 50; i++) {
       expect(voterId.isValid(voterId.generate(), { mode: "strict" })).toBe(true);

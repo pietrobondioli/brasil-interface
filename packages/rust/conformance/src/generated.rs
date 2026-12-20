@@ -74,10 +74,6 @@ fn dispatch_cpf(op: &str, args: &[Value], opts: &Map<String, Value>) -> Result<V
     }
 }
 
-fn cnpj_info_json(i: &cnpj::CnpjInfo) -> Value {
-    json!({ "root": i.root, "branch": i.branch, "checkDigits": i.check_digits })
-}
-
 fn dispatch_cnpj(op: &str, args: &[Value], opts: &Map<String, Value>) -> Result<Value, String> {
     match op {
         "isValid" => Ok(returns(cnpj::is_valid(text(args, 0)?))),

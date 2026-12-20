@@ -532,10 +532,6 @@ fn cpf_info_json(info: &cpf::CpfInfo) -> Value {
     json!({ "fiscalRegion": info.fiscal_region, "states": info.states })
 }
 
-fn cnpj_info_json(info: &cnpj::CnpjInfo) -> Value {
-    json!({ "root": info.root, "branch": info.branch, "checkDigits": info.check_digits })
-}
-
 fn voter_id_info_json(info: &voter_id::VoterIdInfo) -> Value {
     json!({ "uf": info.uf })
 }

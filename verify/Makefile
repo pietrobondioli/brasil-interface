@@ -28,7 +28,7 @@ test: ## Build the model, the proofs and the oracle
 conformance: ## Descriptor parity, runner and fuzz against the contract interpreter
 	lake build oracle
 	@for d in $(subst $(comma), ,$(DOMAINS)); do \
-	  diff <(jq -S '[.rules[] | select(.descriptor != null) | {key: .id, value: (.descriptor | del(.steps))}] | from_entries' ../spec-draft/domains/$$d/contract.json) \
+	  diff <(jq -S '[.rules[] | select(.descriptor != null) | {key: .id, value: (.descriptor | del(.steps))}] | from_entries' ../spec/domains/$$d/contract.json) \
 	       <($(ORACLE) describe $$d | jq -S .) || { echo "descriptor parity failed: $$d"; exit 1; }; \
 	  echo "descriptor parity ok: $$d"; \
 	done

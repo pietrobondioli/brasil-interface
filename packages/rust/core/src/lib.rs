@@ -20,6 +20,7 @@ pub mod voter_id;
 
 mod check;
 mod error;
+mod generated_data;
 mod norm;
 mod random;
 

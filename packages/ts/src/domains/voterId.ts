@@ -1,9 +1,15 @@
 import { DIGITS, randomChars, randomIndex, valueAt, weightedSum } from "../digits.js";
+import { BrasilInterfaceError } from "../errors.js";
+import { voterIdUfCodes } from "../generated/data.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
 import { type Mode, modeOf } from "../options.js";
 
 export interface IsValidOptions {
   mode?: Mode;
+}
+
+export interface VoterIdInfo {
+  uf: string;
 }
 
 const SHAPE: Shape = { separators: " ", upper: false, pattern: /^[0-9]{12}$/ };
@@ -68,4 +74,28 @@ export function parse(value: string): string {
 
 export function generate(): string {
   return build();
+}
+
+/**
+ * UF of issue (R10). The value must be valid in permissive mode (R11): a bad shape or an unknown
+ * UF code is invalid_input, wrong check digits are invalid_check_digit.
+ */
+export function getInfo(value: string): VoterIdInfo {
+  const s = canonicalOrThrow("voterId.getInfo", value, SHAPE);
+  const uf = voterIdUfCodes[s.slice(8, 10)];
+  if (uf === undefined) {
+    throw new BrasilInterfaceError(
+      "invalid_input",
+      "voterId.getInfo",
+      "voterId.getInfo: UF code is not 01-28",
+    );
+  }
+  if (!checkDigitsOk(s, "permissive")) {
+    throw new BrasilInterfaceError(
+      "invalid_check_digit",
+      "voterId.getInfo",
+      "voterId.getInfo: check digits do not match",
+    );
+  }
+  return { uf };
 }

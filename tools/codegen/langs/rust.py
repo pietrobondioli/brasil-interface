@@ -1,15 +1,19 @@
 """Rust backend: the conformance dispatch and signature pins.
 
-Writes packages/rust/conformance/src/generated.rs. The library in packages/rust/core
-is hand-written and not generated. The output must already be rustfmt-clean,
-because `make fmt` checks it and nothing reformats it here.
+Writes packages/rust/conformance/src/generated.rs and the contract data tables in
+packages/rust/core/src/generated_data.rs. The rest of packages/rust/core is hand-written.
+The output must already be rustfmt-clean, because `make fmt` checks it and nothing
+reformats it here.
 """
+
+import json
 
 import names
 from main import HEADER
 from model import Domain, Function
 
 OUT = "packages/rust/conformance/src/generated.rs"
+DATA_OUT = "packages/rust/core/src/generated_data.rs"
 WIDTH = 100
 
 
@@ -109,10 +113,35 @@ def dispatch_fn(d: Domain) -> list[str]:
 def record_fns(d: Domain) -> list[str]:
     m = module_of(d)
     out = []
+    returned = {record_of(f) for f in d.functions if f.returns.startswith("record<")}
     for name, fields in d.types.items():
+        if name not in returned:
+            continue
         pairs = ", ".join(f'"{k}": i.{names.snake(k)}' for k in fields)
         out += [f"fn {names.snake(name)}_json(i: &{m}::{name}) -> Value {{", f"    json!({{ {pairs} }})", "}", ""]
     return out
+
+
+def data_file(domains: list[Domain]) -> str:
+    """Every `data` table of every contract, as a static slice in the core crate (contract-format §5)."""
+    out = [f"// {HEADER}", ""]
+    for d in domains:
+        for key, table in d.contract.get("data", {}).items():
+            values = table["values"]
+            is_list = any(isinstance(v, list) for v in values.values())
+            ty = "&[(&str, &[&str])]" if is_list else "&[(&str, &str)]"
+            name = names.upper_snake(f"{names.camel(d.id)}{names.pascal(key)}")
+            out.append(f"/// {table['rule']}.")
+            out.append(f"pub(crate) const {name}: {ty} = &[")
+            out += [f"    ({json.dumps(k)}, {rs_value(v)})," for k, v in values.items()]
+            out += ["];", ""]
+    return "\n".join(out)
+
+
+def rs_value(v: object) -> str:
+    if isinstance(v, list):
+        return "&[" + ", ".join(json.dumps(x, ensure_ascii=False) for x in v) + "]"
+    return json.dumps(v, ensure_ascii=False)
 
 
 def render(domains: list[Domain]) -> dict[str, str]:
@@ -139,4 +168,4 @@ def render(domains: list[Domain]) -> dict[str, str]:
     for d in domains:
         lines += record_fns(d)
         lines += dispatch_fn(d)
-    return {OUT: "\n".join(lines).rstrip("\n") + "\n"}
+    return {OUT: "\n".join(lines).rstrip("\n") + "\n", DATA_OUT: data_file(domains)}

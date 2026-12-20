@@ -182,6 +182,10 @@ def call (fn : String) (args : Array Json) (opts : Json) : Option (Except Kind J
   | "voterId.generate" => some do
       checkKeys opts []
       pure (toJson VoterId.generate)
+  | "voterId.getInfo" => some do
+      checkKeys opts []
+      let uf ← VoterId.getInfo (← strOr args)
+      pure (Json.mkObj [("uf", toJson uf)])
   | _ => none
 
 def respond (fn : String) : Option (Except Kind Json) → Json

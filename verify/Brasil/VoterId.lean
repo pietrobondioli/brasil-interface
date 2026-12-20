@@ -1,3 +1,4 @@
+import Brasil.Generated.Data
 import Brasil.Normalise
 import Brasil.WeightedSum
 
@@ -54,6 +55,16 @@ def parse (s : String) : Except Kind String :=
   match canonical s.toList with
   | some l => .ok (String.ofList l)
   | none => .error .invalidInput
+
+/-- voterId.R10, R11: the UF of issue of a valid value (permissive mode). Shape is invalid_input,
+then the UF code (invalid_input), then the check digits (invalid_check_digit). -/
+def getInfo (s : String) : Except Kind String :=
+  match canonical s.toList with
+  | none => .error .invalidInput
+  | some l =>
+    match List.lookup (String.ofList [charAt l 9, charAt l 10]) Brasil.Generated.voterIdUfCodes with
+    | none => .error .invalidInput
+    | some uf => if validDigits .permissive l then .ok uf else .error .invalidCheckDigit
 
 /-- voterId.R14. Deterministic: sequence 10234567, UF 03 (RJ), then the check digits. -/
 def generateChars : List Char := fill checkDigits ("1023456703".toList ++ ['0', '0'])

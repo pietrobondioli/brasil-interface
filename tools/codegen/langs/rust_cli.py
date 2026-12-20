@@ -150,7 +150,10 @@ def domain_lines(d: Domain) -> list[str]:
 
 def record_lines(d: Domain) -> list[str]:
     out: list[str] = []
+    returned = {f.returns[len("record<") : -1] for f in d.functions if f.returns.startswith("record<")}
     for record, fields in d.types.items():
+        if record not in returned:
+            continue
         pairs = ", ".join(f"{rs(name)}: info.{names.snake(name)}" for name in fields)
         out += [
             f"fn {names.snake(record)}_json(info: &{names.snake(d.id)}::{record}) -> Value {{",

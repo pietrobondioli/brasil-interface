@@ -85,8 +85,23 @@ def pin_file(domains: list[model.Domain]) -> str:
     return "\n".join([f"// {main.HEADER}", *imports, "", *body, ""])
 
 
+def data_file(domains: list[model.Domain]) -> str:
+    """Every `data` table of every contract (contract-format §5), one exported constant each."""
+    out = [f"// {main.HEADER}", ""]
+    for d in domains:
+        for key, table in d.contract.get("data", {}).items():
+            values = table["values"]
+            kind = "readonly string[]" if any(isinstance(v, list) for v in values.values()) else "string"
+            out.append(f"// {table['rule']}")
+            out.append(f"export const {names.camel(d.id)}{names.pascal(key)}: Readonly<Record<string, {kind}>> = {{")
+            out += [f"  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}," for k, v in values.items()]
+            out += ["};", ""]
+    return "\n".join(out)
+
+
 def render(domains: list[model.Domain]) -> dict[str, str]:
     return {
         f"{OUT}/registry.ts": registry(domains),
         f"{OUT}/pins.ts": pin_file(domains),
+        f"{OUT}/data.ts": data_file(domains),
     }

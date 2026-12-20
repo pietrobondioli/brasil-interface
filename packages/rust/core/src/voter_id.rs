@@ -12,6 +12,8 @@
 //! ```
 
 use crate::check::{digits, text, weighted};
+use crate::error::{bad_check_digit, invalid_input};
+use crate::generated_data::VOTER_ID_UF_CODES;
 use crate::norm::canonical as normalise;
 use crate::{Error, random};
 
@@ -33,6 +35,13 @@ pub enum Mode {
 pub struct IsValidOptions {
     /// The check-digit mode.
     pub mode: Mode,
+}
+
+/// Result of [`get_info`] (`voterId.R10`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct VoterIdInfo {
+    /// The UF of issue: a two-letter code, or `Exterior` for code 28.
+    pub uf: &'static str,
 }
 
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
@@ -97,6 +106,27 @@ pub fn is_valid_with(value: &str, options: IsValidOptions) -> bool {
 /// [`Error::InvalidInput`] when the value is not 12 digits after normalisation.
 pub fn parse(value: &str) -> Result<String, Error> {
     canonical("voterId.parse", value)
+}
+
+/// The UF of issue of a valid voter ID (`voterId.R10`). The value must be valid in permissive
+/// mode (`voterId.R11`).
+///
+/// # Errors
+///
+/// [`Error::InvalidInput`] for a bad shape or a UF code outside 01-28;
+/// [`Error::InvalidCheckDigit`] for wrong check digits.
+pub fn get_info(value: &str) -> Result<VoterIdInfo, Error> {
+    let s = canonical("voterId.getInfo", value)?;
+    let Some(uf) = VOTER_ID_UF_CODES
+        .iter()
+        .find_map(|(code, uf)| (*code == &s[8..10]).then_some(*uf))
+    else {
+        return Err(invalid_input("voterId.getInfo"));
+    };
+    if !holds(&digits(&s), Mode::Permissive) {
+        return Err(bad_check_digit("voterId.getInfo"));
+    }
+    Ok(VoterIdInfo { uf })
 }
 
 /// A random valid voter ID (strict mode), UF 01-28. Test data only (`voterId.R14`).
@@ -164,5 +194,19 @@ mod tests {
     #[test]
     fn parse_is_canonical() {
         assert_eq!(parse("1023 4567 0388").unwrap(), "102345670388");
+    }
+
+    #[test]
+    fn get_info_gives_the_uf_of_issue() {
+        assert_eq!(get_info("102345670388").unwrap().uf, "RJ");
+        assert_eq!(get_info("102345672887").unwrap().uf, "Exterior");
+        assert_eq!(
+            get_info("102345670389"),
+            Err(bad_check_digit("voterId.getInfo"))
+        );
+        assert!(matches!(
+            get_info("100000290000"),
+            Err(Error::InvalidInput { .. })
+        ));
     }
 }
