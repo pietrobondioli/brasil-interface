@@ -41,6 +41,13 @@ def test_get_info_returns_region_states() -> None:
     assert info.states == ("DF", "GO", "MS", "MT", "TO")
 
 
+def test_non_bool_option_is_invalid_argument() -> None:
+    """A wrong-type option value raises invalid_argument (C-OPT-2), it is not read as true."""
+    with pytest.raises(BrasilInterfaceError) as ctx:
+        cpf.format("52998224725", obfuscate="yes")  # type: ignore[arg-type]
+    assert ctx.value.kind == ErrorKind.INVALID_ARGUMENT
+
+
 def test_get_info_rejects_bad_check_digit() -> None:
     """A wrong check digit is invalid_check_digit, not invalid_input."""
     with pytest.raises(BrasilInterfaceError) as ctx:

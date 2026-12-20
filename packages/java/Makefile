@@ -1,4 +1,4 @@
-# Unit java (io.github.pietrobondioli:brasil-interface, Java 21, Maven). From the repo root:
+# Unit java (br.com.brasil-interface:core, Java 21, Maven). From the repo root:
 #   nix develop .#java -c make ci UNIT=java
 .DEFAULT_GOAL := help
 SHELL := bash

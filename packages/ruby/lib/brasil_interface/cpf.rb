@@ -11,20 +11,6 @@ module BrasilInterface
     W1 = [10, 9, 8, 7, 6, 5, 4, 3, 2].freeze
     W2 = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2].freeze
 
-    # Fiscal region (position 9) to UFs, cpf.R6. Regions 5-8 are unconfirmed in the source (DEC-20).
-    REGIONS = {
-      "0" => %w[RS],
-      "1" => %w[DF GO MS MT TO],
-      "2" => %w[AC AM AP PA RO RR],
-      "3" => %w[CE MA PI],
-      "4" => %w[AL PB PE RN],
-      "5" => %w[BA SE],
-      "6" => %w[MG],
-      "7" => %w[ES RJ],
-      "8" => %w[SP],
-      "9" => %w[PR SC]
-    }.transform_values(&:freeze).freeze
-
     module_function
 
     # Return whether `value` is a valid CPF.
@@ -53,15 +39,14 @@ module BrasilInterface
       formatted ? Digits.mask(MASK, s) : s
     end
 
-    # Return the fiscal region of a valid CPF.
+    # Return the fiscal region of a valid CPF (cpf.R6).
     def get_info(value)
       s = Normalise.canonical!("cpf.getInfo", value, SHAPE)
-      unless valid_digits?(s)
-        raise Error.new(:invalid_check_digit, "cpf.getInfo", "cpf.getInfo: check digits do not match")
-      end
+      raise Error.new(:invalid_input, "cpf.getInfo", "cpf.getInfo: all digits the same") if Digits.all_same?(s)
+      raise Error.new(:invalid_check_digit, "cpf.getInfo", "cpf.getInfo: check digits do not match") unless check_digits_ok?(s)
 
       region = s[8]
-      CpfInfo.new(fiscal_region: region, states: REGIONS.fetch(region))
+      CpfInfo.new(fiscal_region: region, states: Tables::CPF_REGIONS.fetch(region))
     end
 
     # Both check digits match (R3, R4) and the digits are not all the same (R5).

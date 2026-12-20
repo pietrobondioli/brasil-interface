@@ -1,6 +1,6 @@
-"""Go backend: eval dispatch and signature pins for packages/go (conventions C-NAME-1, C-SIG).
+"""Go backend: eval dispatch and signature pins for packages/brasilinterface (conventions C-NAME-1, C-SIG).
 
-Writes packages/go/cmd/eval/generated.go: the function id -> native call registry with JSON adapters,
+Writes packages/brasilinterface/cmd/eval/generated.go: the function id -> native call registry with JSON adapters,
 and one compile-time pin per public function, so a signature that drifts from the spec does not build.
 Hand-written code (domain packages, internal/, cmd/eval/main.go and adapt.go) is not generated.
 """
@@ -11,7 +11,8 @@ import main
 import model
 import names
 
-OUT = "packages/go/cmd/eval/generated.go"
+UNIT = "packages/brasilinterface"
+OUT = f"{UNIT}/cmd/eval/generated.go"
 SCALARS = {"string": "string", "bool": "bool"}
 
 
@@ -28,6 +29,14 @@ def option_type(d: model.Domain, f: model.Function) -> str:
     return f"{pkg(d)}.{names.pascal(f.op)}Option"
 
 
+def fallible(f: model.Function) -> bool:
+    """Whether the Go call returns an error. A predicate returns plain bool unless it takes a free-form
+    argument or option, such as a UF (C-SIG-1, DEC-70); a closed enum cannot be misspelt in Go."""
+    if f.kind != "predicate":
+        return bool(f.errors)
+    return len(f.params) > 1 or any(o.type != "bool" and not o.enum_values for o in f.options)
+
+
 def result_type(d: model.Domain, f: model.Function) -> str:
     t = f.returns
     if t.startswith("record<"):
@@ -37,7 +46,7 @@ def result_type(d: model.Domain, f: model.Function) -> str:
         go = SCALARS[t]
     else:
         raise SystemExit(f"go backend: no Go type for {t} in {d.id}")
-    return f"({go}, error)" if f.errors else go
+    return f"({go}, error)" if fallible(f) else go
 
 
 def param_type(p: dict) -> str:
@@ -97,7 +106,7 @@ def adapter(d: model.Domain, f: model.Function) -> list[str]:
             out += option_lines(d, f, i, opt)
         args.append("opts...")
     call = f"{pkg(d)}.{names.pascal(f.op)}({', '.join(args)})"
-    out.append(f"return {call}" if f.errors else f"return {call}, nil")
+    out.append(f"return {call}" if fallible(f) else f"return {call}, nil")
     out.append("},")
     return out
 
@@ -123,21 +132,28 @@ def indent(lines: list[str]) -> list[str]:
     return out
 
 
+def go_value(v: object, elem: str) -> str:
+    if elem == "string":
+        return json.dumps(v)
+    return "{" + ", ".join(json.dumps(x) for x in v) + "}"
+
+
 def data_file(d: model.Domain) -> str:
-    """packages/go/<domain>/data_generated.go: the contract `data` tables as unexported maps."""
+    """<unit>/<domain>/data_generated.go: the contract `data` tables as unexported maps (string or []string values)."""
     lines = [f"// {main.HEADER}", "", f"package {pkg(d)}", ""]
     for key, block in d.contract["data"].items():
         vals = block["values"]
+        elem = "[]string" if any(isinstance(v, list) for v in vals.values()) else "string"
         width = max(len(json.dumps(k)) for k in vals) + 1
-        lines += [f"// {block['rule']}", f"var {names.camel(key)} = map[string]string{{"]
-        lines += [f"\t{(json.dumps(k) + ':').ljust(width)} {json.dumps(v)}," for k, v in vals.items()]
+        lines += [f"// {block['rule']}", f"var {names.camel(key)} = map[string]{elem}{{"]
+        lines += [f"\t{(json.dumps(k) + ':').ljust(width)} {go_value(v, elem)}," for k, v in vals.items()]
         lines += ["}", ""]
     return "\n".join(lines[:-1]) + "\n"
 
 
 def render(domains: list[model.Domain]) -> dict[str, str]:
     core = core_path()
-    files = {f"packages/go/{pkg(d)}/data_generated.go": data_file(d) for d in domains if "data" in d.contract}
+    files = {f"{UNIT}/{pkg(d)}/data_generated.go": data_file(d) for d in domains if "data" in d.contract}
     imports = sorted(f'"{core}/{pkg(d)}"' for d in domains)
     lines = [
         f"// {main.HEADER}",

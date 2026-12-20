@@ -6,6 +6,22 @@ namespace BrasilInterface;
 /// <summary>Data tables from the contracts `data` blocks (generated, see tools/codegen/langs/csharp.py).</summary>
 internal static class Data
 {
+    // cpf.R6
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> CpfRegions =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["1"] = ["DF", "GO", "MS", "MT", "TO"],
+            ["2"] = ["AC", "AM", "AP", "PA", "RO", "RR"],
+            ["3"] = ["CE", "MA", "PI"],
+            ["4"] = ["AL", "PB", "PE", "RN"],
+            ["5"] = [],
+            ["6"] = [],
+            ["7"] = [],
+            ["8"] = [],
+            ["9"] = ["PR", "SC"],
+            ["0"] = ["RS"],
+        };
+
     // voterId.R3
     internal static readonly IReadOnlyDictionary<string, string> VoterIdUfCodes =
         new Dictionary<string, string>

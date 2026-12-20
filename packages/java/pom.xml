@@ -4,8 +4,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>io.github.pietrobondioli</groupId>
-  <artifactId>brasil-interface</artifactId>
+  <groupId>br.com.brasil-interface</groupId>
+  <artifactId>core</artifactId>
   <version>0.1.0</version>
   <packaging>jar</packaging>
   <name>brasil-interface (Java)</name>
@@ -50,7 +50,7 @@
             <arg>-Werror</arg>
             <arg>-XDcompilePolicy=simple</arg>
             <arg>-XDshould-stop.ifError=FLOW</arg>
-            <arg>-Xplugin:ErrorProne -Xep:NullAway:ERROR -XepOpt:NullAway:AnnotatedPackages=io.github.pietrobondioli.brasilinterface</arg>
+            <arg>-Xplugin:ErrorProne -Xep:NullAway:ERROR -XepOpt:NullAway:AnnotatedPackages=br.com.brasilinterface</arg>
           </compilerArgs>
           <annotationProcessorPaths>
             <path>

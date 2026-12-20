@@ -7,7 +7,7 @@ defmodule BrasilInterface.Cpf do
   only, except `get_info/1`, which needs a valid value.
   """
 
-  alias BrasilInterface.{Digits, Error, Normalise, Options}
+  alias BrasilInterface.{Data, Digits, Error, Normalise, Options}
 
   defmodule Info do
     @moduledoc "Fiscal region of a valid CPF (cpf.R6)."
@@ -19,20 +19,6 @@ defmodule BrasilInterface.Cpf do
   @mask "ddd.ddd.ddd-dd"
   @w1 [10, 9, 8, 7, 6, 5, 4, 3, 2]
   @w2 [11, 10, 9, 8, 7, 6, 5, 4, 3, 2]
-
-  # Fiscal region (position 9) to UFs, cpf.R6. Regions 5-8 are unconfirmed in the source (DEC-20).
-  @regions %{
-    "0" => ["RS"],
-    "1" => ["DF", "GO", "MS", "MT", "TO"],
-    "2" => ["AC", "AM", "AP", "PA", "RO", "RR"],
-    "3" => ["CE", "MA", "PI"],
-    "4" => ["AL", "PB", "PE", "RN"],
-    "5" => ["BA", "SE"],
-    "6" => ["MG"],
-    "7" => ["ES", "RJ"],
-    "8" => ["SP"],
-    "9" => ["PR", "SC"]
-  }
 
   @doc "Whether `value` is a valid CPF (cpf.R1 to cpf.R5). A bad value gives `false`."
   def valid?(value) do
@@ -73,9 +59,10 @@ defmodule BrasilInterface.Cpf do
   @doc "Return the fiscal region and its UFs of a valid CPF (cpf.R6)."
   def get_info(value) do
     with {:ok, s} <- canonical("cpf.getInfo", value),
-         :ok <- check_valid("cpf.getInfo", s) do
+         :ok <- not_all_same("cpf.getInfo", s),
+         :ok <- check_digits("cpf.getInfo", s) do
       region = String.at(s, 8)
-      {:ok, %Info{fiscal_region: region, states: Map.get(@regions, region, [])}}
+      {:ok, %Info{fiscal_region: region, states: Map.get(Data.cpf_regions(), region, [])}}
     end
   end
 
@@ -85,8 +72,15 @@ defmodule BrasilInterface.Cpf do
   defp canonical(function, value),
     do: Normalise.canonical(function, value, @separators, ~r/\A[0-9]{11}\z/)
 
-  defp check_valid(function, s) do
-    if check_digits?(s) and not Digits.all_same?(s),
+  defp not_all_same(function, s) do
+    if Digits.all_same?(s),
+      do:
+        {:error, Error.new(:invalid_input, function, "#{function}: all 11 digits are the same")},
+      else: :ok
+  end
+
+  defp check_digits(function, s) do
+    if check_digits?(s),
       do: :ok,
       else:
         {:error,

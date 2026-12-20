@@ -23,22 +23,22 @@ final class Registry
     {
         return match ($fn) {
             'cpf.isValid' => Cpf::isValid($args[0]),
-            'cpf.format' => Cpf::format($args[0], obfuscate: self::flag($options, 'obfuscate', false)),
+            'cpf.format' => Cpf::format($args[0], obfuscate: self::flag('cpf.format', $options, 'obfuscate', false)),
             'cpf.parse' => Cpf::parse($args[0]),
-            'cpf.generate' => Cpf::generate(formatted: self::flag($options, 'formatted', false)),
+            'cpf.generate' => Cpf::generate(formatted: self::flag('cpf.generate', $options, 'formatted', false)),
             'cpf.getInfo' => Cpf::getInfo($args[0]),
             'cnpj.isValid' => Cnpj::isValid($args[0]),
             'cnpj.format' => Cnpj::format($args[0]),
             'cnpj.parse' => Cnpj::parse($args[0]),
-            'cnpj.generate' => Cnpj::generate(formatted: self::flag($options, 'formatted', false)),
+            'cnpj.generate' => Cnpj::generate(formatted: self::flag('cnpj.generate', $options, 'formatted', false)),
             'pis.isValid' => Pis::isValid($args[0]),
             'pis.format' => Pis::format($args[0]),
             'pis.parse' => Pis::parse($args[0]),
-            'pis.generate' => Pis::generate(formatted: self::flag($options, 'formatted', false)),
+            'pis.generate' => Pis::generate(formatted: self::flag('pis.generate', $options, 'formatted', false)),
             'cnh.isValid' => Cnh::isValid($args[0]),
             'cnh.parse' => Cnh::parse($args[0]),
             'cnh.generate' => Cnh::generate(),
-            'voterId.isValid' => VoterId::isValid($args[0], mode: self::text($options, 'mode', 'permissive')),
+            'voterId.isValid' => VoterId::isValid($args[0], mode: self::text('voterId.isValid', $options, 'mode', 'permissive')),
             'voterId.parse' => VoterId::parse($args[0]),
             'voterId.generate' => VoterId::generate(),
             'voterId.getInfo' => VoterId::getInfo($args[0]),
@@ -49,18 +49,26 @@ final class Registry
     }
 
     /** @param array<mixed> $options */
-    private static function flag(array $options, string $name, bool $default): bool
+    private static function flag(string $fn, array $options, string $name, bool $default): bool
     {
-        $value = $options[$name] ?? $default;
+        $value = array_key_exists($name, $options) ? $options[$name] : $default;
 
-        return is_bool($value) ? $value : throw new \LogicException("option {$name} is not a boolean");
+        if (is_bool($value)) {
+            return $value;
+        }
+
+        throw new \BrasilInterface\BrasilInterfaceException(\BrasilInterface\ErrorKind::InvalidArgument, $fn, "{$fn}: {$name} must be true or false");
     }
 
     /** @param array<mixed> $options */
-    private static function text(array $options, string $name, string $default): string
+    private static function text(string $fn, array $options, string $name, string $default): string
     {
-        $value = $options[$name] ?? $default;
+        $value = array_key_exists($name, $options) ? $options[$name] : $default;
 
-        return is_string($value) ? $value : throw new \LogicException("option {$name} is not a string");
+        if (is_string($value)) {
+            return $value;
+        }
+
+        throw new \BrasilInterface\BrasilInterfaceException(\BrasilInterface\ErrorKind::InvalidArgument, $fn, "{$fn}: {$name} must be a string");
     }
 }

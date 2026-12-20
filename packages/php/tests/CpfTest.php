@@ -53,7 +53,7 @@ final class CpfTest extends TestCase
     {
         $info = Cpf::getInfo('529.982.247-25');
         self::assertSame('7', $info->fiscalRegion);
-        self::assertSame(['ES', 'RJ'], $info->states);
+        self::assertSame([], $info->states);
     }
 
     public function testGetInfoRejectsBadCheckDigit(): void

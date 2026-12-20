@@ -116,14 +116,30 @@ def render_file(domains: list[model.Domain]) -> str:
     return "\n".join(lines)
 
 
+def is_list_table(block: dict) -> bool:
+    kinds = {isinstance(v, list) for v in block["values"].values()}
+    if len(kinds) > 1:
+        raise SystemExit("csharp backend: a data table mixes scalar and list values")
+    return kinds == {True}
+
+
+def cs_value(v) -> str:
+    if isinstance(v, list):
+        return f"[{', '.join(json.dumps(x) for x in v)}]"
+    return json.dumps(v)
+
+
 def data_table(d: model.Domain, key: str, block: dict) -> list[str]:
-    """`internal static readonly IReadOnlyDictionary<string, string> VoterIdUfCodes = ...`, with its rule."""
+    """`internal static readonly IReadOnlyDictionary<string, string> VoterIdUfCodes = ...`, with its rule.
+
+    A table of lists (cpfRegions) is `IReadOnlyDictionary<string, IReadOnlyList<string>>`."""
     name = names.pascal(d.id) + names.pascal(key)
-    rows = [f"            [{json.dumps(k)}] = {json.dumps(v)}," for k, v in block["values"].items()]
+    typ = "IReadOnlyList<string>" if is_list_table(block) else "string"
+    rows = [f"            [{json.dumps(k)}] = {cs_value(v)}," for k, v in block["values"].items()]
     return [
         f"    // {block['rule']}",
-        f"    internal static readonly IReadOnlyDictionary<string, string> {name} =",
-        "        new Dictionary<string, string>",
+        f"    internal static readonly IReadOnlyDictionary<string, {typ}> {name} =",
+        f"        new Dictionary<string, {typ}>",
         "        {",
         *rows,
         "        };",

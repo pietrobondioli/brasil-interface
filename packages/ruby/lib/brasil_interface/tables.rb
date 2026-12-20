@@ -5,6 +5,18 @@
 module BrasilInterface
   # Data blocks of the spec contracts (generated).
   module Tables
+    CPF_REGIONS = {
+      "1" => ["DF", "GO", "MS", "MT", "TO"].freeze,
+      "2" => ["AC", "AM", "AP", "PA", "RO", "RR"].freeze,
+      "3" => ["CE", "MA", "PI"].freeze,
+      "4" => ["AL", "PB", "PE", "RN"].freeze,
+      "5" => [].freeze,
+      "6" => [].freeze,
+      "7" => [].freeze,
+      "8" => [].freeze,
+      "9" => ["PR", "SC"].freeze,
+      "0" => ["RS"].freeze
+    }.freeze
     VOTER_ID_UF_CODES = {
       "01" => "SP",
       "02" => "MG",

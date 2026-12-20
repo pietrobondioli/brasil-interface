@@ -13,6 +13,7 @@ from brasil_interface._digits import (
     weighted_sum,
 )
 from brasil_interface._normalise import Shape, canonical, canonical_or_raise
+from brasil_interface._options import check_bool
 
 SHAPE: Final = Shape(
     separators=" ./-",
@@ -48,6 +49,7 @@ def parse(value: str) -> str:
 
 def generate(*, formatted: bool = False) -> str:
     """Return a random valid CNPJ. Test data only."""
+    formatted = check_bool("cnpj.generate", "formatted", formatted)
     base = random_chars(12, ALNUM_UPPER)
     dv1 = mod11(weighted_sum(base, W1))
     s = f"{base}{dv1}{mod11(weighted_sum(base + str(dv1), W2))}"

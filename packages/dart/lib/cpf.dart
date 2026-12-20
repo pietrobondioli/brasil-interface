@@ -5,6 +5,7 @@ library;
 
 import 'package:brasil_interface/src/digits.dart';
 import 'package:brasil_interface/src/errors.dart';
+import 'package:brasil_interface/src/generated/cpf_data.dart';
 import 'package:brasil_interface/src/normalise.dart';
 
 export 'package:brasil_interface/src/errors.dart'
@@ -18,20 +19,6 @@ final Shape _shape = Shape(
 const String _mask = 'ddd.ddd.ddd-dd';
 const List<int> _w1 = [10, 9, 8, 7, 6, 5, 4, 3, 2];
 const List<int> _w2 = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2];
-
-// Fiscal region (position 9) to UFs, cpf.R6. Regions 5-8 are unconfirmed in the source.
-const Map<String, List<String>> _regions = {
-  '0': ['RS'],
-  '1': ['DF', 'GO', 'MS', 'MT', 'TO'],
-  '2': ['AC', 'AM', 'AP', 'PA', 'RO', 'RR'],
-  '3': ['CE', 'MA', 'PI'],
-  '4': ['AL', 'PB', 'PE', 'RN'],
-  '5': ['BA', 'SE'],
-  '6': ['MG'],
-  '7': ['ES', 'RJ'],
-  '8': ['SP'],
-  '9': ['PR', 'SC'],
-};
 
 /// What [getInfo] returns for a valid CPF.
 final class CpfInfo {
@@ -85,11 +72,18 @@ String generate({bool formatted = false}) {
   return formatted ? mask(_mask, s) : s;
 }
 
-/// The fiscal region and its UFs of a valid CPF. Throws `invalid_input` for a bad shape and
-/// `invalid_check_digit` for wrong check digits or an all-same value.
+/// The fiscal region and its UFs of a valid CPF. Throws `invalid_input` for a bad shape or an
+/// all-same value, and `invalid_check_digit` for wrong check digits.
 CpfInfo getInfo(String value) {
   final s = canonicalOrThrow('cpf.getInfo', value, _shape);
-  if (!_valid(s)) {
+  if (allSame(s)) {
+    throw BrasilInterfaceException(
+      ErrorKind.invalidInput,
+      'cpf.getInfo',
+      'cpf.getInfo: all 11 digits are the same',
+    );
+  }
+  if (!_checkDigitsOk(s)) {
     throw BrasilInterfaceException(
       ErrorKind.invalidCheckDigit,
       'cpf.getInfo',
@@ -97,8 +91,5 @@ CpfInfo getInfo(String value) {
     );
   }
   final region = s[8];
-  return CpfInfo(
-    fiscalRegion: region,
-    states: List.unmodifiable(_regions[region] ?? const <String>[]),
-  );
+  return CpfInfo(fiscalRegion: region, states: cpfRegions[region] ?? const []);
 }

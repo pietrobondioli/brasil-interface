@@ -2,10 +2,10 @@
 """CPF: Receita Federal number of a natural person (cpf.R1 to cpf.R11)."""
 
 import re
-from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Final
 
+from brasil_interface._data import CPF_REGIONS
 from brasil_interface._digits import (
     DIGITS,
     all_same,
@@ -16,6 +16,7 @@ from brasil_interface._digits import (
     weighted_sum,
 )
 from brasil_interface._normalise import Shape, canonical, canonical_or_raise
+from brasil_interface._options import check_bool
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
 
@@ -31,20 +32,6 @@ SHAPE: Final = Shape(separators=" .-", pattern=re.compile(r"[0-9]{11}"))
 MASK: Final = "ddd.ddd.ddd-dd"
 W1: Final = (10, 9, 8, 7, 6, 5, 4, 3, 2)
 W2: Final = (11, 10, 9, 8, 7, 6, 5, 4, 3, 2)
-
-# Fiscal region (position 9) to UFs, cpf.R6. Regions 5-8 are unconfirmed in the source (DEC-20).
-REGIONS: Final[Mapping[str, tuple[str, ...]]] = {
-    "0": ("RS",),
-    "1": ("DF", "GO", "MS", "MT", "TO"),
-    "2": ("AC", "AM", "AP", "PA", "RO", "RR"),
-    "3": ("CE", "MA", "PI"),
-    "4": ("AL", "PB", "PE", "RN"),
-    "5": ("BA", "SE"),
-    "6": ("MG",),
-    "7": ("ES", "RJ"),
-    "8": ("SP",),
-    "9": ("PR", "SC"),
-}
 
 
 def _check_digits_ok(s: str) -> bool:
@@ -72,6 +59,7 @@ def is_valid(value: str) -> bool:
 
 def format(value: str, *, obfuscate: bool = False) -> str:  # noqa: A001
     """Return the mask `ddd.ddd.ddd-dd`, or `***.ddd.ddd-**` when `obfuscate` is true (cpf.R8)."""
+    obfuscate = check_bool("cpf.format", "obfuscate", obfuscate)
     s = canonical_or_raise("cpf.format", value, SHAPE)
     return mask(MASK, f"***{s[3:9]}**" if obfuscate else s)
 
@@ -83,6 +71,7 @@ def parse(value: str) -> str:
 
 def generate(*, formatted: bool = False) -> str:
     """Return a random valid CPF. Test data only."""
+    formatted = check_bool("cpf.generate", "formatted", formatted)
     s = _build()
     while not _valid(s):
         s = _build()
@@ -90,13 +79,19 @@ def generate(*, formatted: bool = False) -> str:
 
 
 def get_info(value: str) -> CpfInfo:
-    """Return the fiscal region of a valid CPF."""
+    """Return the fiscal region of a valid CPF (cpf.R6)."""
     s = canonical_or_raise("cpf.getInfo", value, SHAPE)
-    if not _valid(s):
+    if all_same(s):
+        raise BrasilInterfaceError(
+            ErrorKind.INVALID_INPUT,
+            "cpf.getInfo",
+            "cpf.getInfo: all digits the same",
+        )
+    if not _check_digits_ok(s):
         raise BrasilInterfaceError(
             ErrorKind.INVALID_CHECK_DIGIT,
             "cpf.getInfo",
             "cpf.getInfo: check digits do not match",
         )
     region = s[8]
-    return CpfInfo(fiscal_region=region, states=REGIONS.get(region, ()))
+    return CpfInfo(fiscal_region=region, states=tuple(CPF_REGIONS[region]))

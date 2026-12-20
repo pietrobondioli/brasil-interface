@@ -141,6 +141,24 @@ def pins(domains: list[model.Domain]) -> str:
     return "\n".join([f"// {main.HEADER}", *imports, "", *body, ""])
 
 
+def data_literal(v: object) -> str:
+    """A table value as a Dart const: a string, or a list of strings."""
+    if isinstance(v, str):
+        return f"'{v}'"
+    if isinstance(v, list) and all(isinstance(x, str) for x in v):
+        return "[" + ", ".join(data_literal(x) for x in v) + "]"
+    raise SystemExit(f"dart backend: no Dart literal for data value {v!r}")
+
+
+def data_type(values: dict) -> str:
+    """The map's value type, from the values of one table (all strings or all lists)."""
+    if all(isinstance(v, str) for v in values.values()):
+        return "String"
+    if all(isinstance(v, list) for v in values.values()):
+        return "List<String>"
+    raise SystemExit("dart backend: a data table mixes strings and lists")
+
+
 def data_tables(d: model.Domain) -> str | None:
     """Each `data` table is a const map from its key to its value (generated, never retyped)."""
     tables = d.contract.get("data")
@@ -148,9 +166,10 @@ def data_tables(d: model.Domain) -> str | None:
         return None
     out = [f"// {main.HEADER}", ""]
     for name, table in tables.items():
+        kind = data_type(table["values"])
         out.append(f"/// {d.id} data `{name}` (rule {table['rule']}), generated from the contract.")
-        out.append(f"const Map<String, String> {names.camel(d.id)}{names.pascal(name)} = {{")
-        out += [f"  '{k}': '{v}'," for k, v in table["values"].items()]
+        out.append(f"const Map<String, {kind}> {names.camel(d.id)}{names.pascal(name)} = {{")
+        out += [f"  {data_literal(k)}: {data_literal(v)}," for k, v in table["values"].items()]
         out += ["};", ""]
     return "\n".join(out)
 

@@ -18,9 +18,9 @@ import main
 import model
 import names
 
-PKG = "io.github.pietrobondioli.brasilinterface"
-OUT = "packages/java/src/test/java/io/github/pietrobondioli/brasilinterface/conformance"
-DATA_OUT = "packages/java/src/main/java/io/github/pietrobondioli/brasilinterface/Data.java"
+PKG = "br.com.brasilinterface"
+OUT = "packages/java/src/test/java/br/com/brasilinterface/conformance"
+DATA_OUT = "packages/java/src/main/java/br/com/brasilinterface/Data.java"
 WIDTH = 100
 IND = "  "
 
@@ -180,14 +180,30 @@ def pin_file(domains: list[model.Domain]) -> str:
     return "\n".join(lines)
 
 
+def is_list_table(block: dict) -> bool:
+    kinds = {isinstance(v, list) for v in block["values"].values()}
+    if len(kinds) > 1:
+        raise SystemExit("java backend: a data table mixes scalar and list values")
+    return kinds == {True}
+
+
+def java_value(v) -> str:
+    if isinstance(v, list):
+        return f"List.of({', '.join(json.dumps(x) for x in v)})"
+    return json.dumps(v)
+
+
 def data_field(d: model.Domain, key: str, block: dict) -> list[str]:
-    """`static final Map<String, String> VOTER_ID_UF_CODES = Map.ofEntries(...)`, with its rule."""
+    """`static final Map<String, String> VOTER_ID_UF_CODES = Map.ofEntries(...)`, with its rule.
+
+    A table of lists (cpfRegions) is `Map<String, List<String>>`."""
     name = f"{names.upper_snake(d.id)}_{names.upper_snake(key)}"
-    entries = [f"{IND * 5}Map.entry({json.dumps(k)}, {json.dumps(v)})," for k, v in block["values"].items()]
+    typ = "List<String>" if is_list_table(block) else "String"
+    entries = [f"{IND * 5}Map.entry({json.dumps(k)}, {java_value(v)})," for k, v in block["values"].items()]
     entries[-1] = entries[-1][:-1] + ");"
     return [
         f"{IND}// {block['rule']}",
-        f"{IND}static final Map<String, String> {name} =",
+        f"{IND}static final Map<String, {typ}> {name} =",
         f"{IND * 3}Map.ofEntries(",
         *entries,
         "",
@@ -196,11 +212,13 @@ def data_field(d: model.Domain, key: str, block: dict) -> list[str]:
 
 def data_file(domains: list[model.Domain]) -> str:
     """The contract `data` tables, in the library so the hand-written code can read them."""
+    tables = [block for d in domains for block in d.contract.get("data", {}).values()]
     body = [line for d in domains for key, block in d.contract.get("data", {}).items() for line in data_field(d, key, block)]
     lines = [
         f"// {main.HEADER}",
         f"package {PKG};",
         "",
+        *(["import java.util.List;"] if any(is_list_table(t) for t in tables) else []),
         "import java.util.Map;",
         "",
         "/** Data tables from the contracts `data` blocks (generated, see tools/codegen/langs/java.py). */",

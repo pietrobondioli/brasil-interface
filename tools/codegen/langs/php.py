@@ -23,11 +23,14 @@ def helper(o: model.Option) -> str:
 
 
 def lit(v: object) -> str:
+    """PHP literal for a bool, a string or a list of those (contract data tables)."""
     if isinstance(v, bool):
         return "true" if v else "false"
     if isinstance(v, str) and "'" not in v and "\\" not in v:
         return f"'{v}'"
-    raise SystemExit(f"php backend: unsupported default {v!r}")
+    if isinstance(v, list):
+        return "[" + ", ".join(lit(x) for x in v) + "]"
+    raise SystemExit(f"php backend: unsupported value {v!r}")
 
 
 def ret_type(t: str, full: bool) -> str:
@@ -40,8 +43,12 @@ def ret_type(t: str, full: bool) -> str:
 
 def call(d: model.Domain, f: model.Function) -> str:
     args = [f"$args[{i}]" for i in range(len(f.params))]
-    args += [f"{o.name}: self::{helper(o)}($options, '{o.name}', {lit(o.default)})" for o in f.options]
+    args += [f"{o.name}: self::{helper(o)}('{f.id}', $options, '{o.name}', {lit(o.default)})" for o in f.options]
     return f"{cls(d)}::{f.op}({', '.join(args)})"
+
+
+# An absent option takes its default; a present one (even null) must have the declared type.
+OPTION_READ = ["        $value = array_key_exists($name, $options) ? $options[$name] : $default;", ""]
 
 
 def helpers(domains: list[model.Domain]) -> list[str]:
@@ -50,22 +57,28 @@ def helpers(domains: list[model.Domain]) -> list[str]:
     if "flag" in used:
         out += [
             "    /** @param array<mixed> $options */",
-            "    private static function flag(array $options, string $name, bool $default): bool",
+            "    private static function flag(string $fn, array $options, string $name, bool $default): bool",
             "    {",
-            "        $value = $options[$name] ?? $default;",
+            *OPTION_READ,
+            "        if (is_bool($value)) {",
+            "            return $value;",
+            "        }",
             "",
-            "        return is_bool($value) ? $value : throw new \\LogicException(\"option {$name} is not a boolean\");",
+            "        throw new \\BrasilInterface\\BrasilInterfaceException(\\BrasilInterface\\ErrorKind::InvalidArgument, $fn, \"{$fn}: {$name} must be true or false\");",
             "    }",
             "",
         ]
     if "text" in used:
         out += [
             "    /** @param array<mixed> $options */",
-            "    private static function text(array $options, string $name, string $default): string",
+            "    private static function text(string $fn, array $options, string $name, string $default): string",
             "    {",
-            "        $value = $options[$name] ?? $default;",
+            *OPTION_READ,
+            "        if (is_string($value)) {",
+            "            return $value;",
+            "        }",
             "",
-            "        return is_string($value) ? $value : throw new \\LogicException(\"option {$name} is not a string\");",
+            "        throw new \\BrasilInterface\\BrasilInterfaceException(\\BrasilInterface\\ErrorKind::InvalidArgument, $fn, \"{$fn}: {$name} must be a string\");",
             "    }",
             "",
         ]

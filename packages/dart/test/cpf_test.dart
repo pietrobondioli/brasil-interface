@@ -27,7 +27,7 @@ void main() {
     () {
       final info = cpf.getInfo('529.982.247-25');
       expect(info.fiscalRegion, '7');
-      expect(info.states, ['ES', 'RJ']);
+      expect(info.states, isEmpty);
       expect(
         () => cpf.getInfo('52998224726'),
         throwsA(

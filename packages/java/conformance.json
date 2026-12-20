@@ -1,4 +1,4 @@
 {
-  "eval": ["java", "-cp", "target/classes:target/test-classes", "io.github.pietrobondioli.brasilinterface.conformance.Eval"],
-  "na_tags": ["bad-option-value", "dynamic-only"]
+  "eval": ["java", "-cp", "target/classes:target/test-classes", "br.com.brasilinterface.conformance.Eval"],
+  "na_tags": ["bad-option-value", "dynamic-only", "unknown-option"]
 }

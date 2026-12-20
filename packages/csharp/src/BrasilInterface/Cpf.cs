@@ -11,21 +11,6 @@ public static class Cpf
     private static readonly int[] W2 = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2];
     private const string MaskPattern = "ddd.ddd.ddd-dd";
 
-    // Fiscal region (position 9) to UFs, cpf.R6. Regions 5-8 are unconfirmed in the source.
-    private static readonly Dictionary<char, IReadOnlyList<string>> Regions = new()
-    {
-        ['0'] = ["RS"],
-        ['1'] = ["DF", "GO", "MS", "MT", "TO"],
-        ['2'] = ["AC", "AM", "AP", "PA", "RO", "RR"],
-        ['3'] = ["CE", "MA", "PI"],
-        ['4'] = ["AL", "PB", "PE", "RN"],
-        ['5'] = ["BA", "SE"],
-        ['6'] = ["MG"],
-        ['7'] = ["ES", "RJ"],
-        ['8'] = ["SP"],
-        ['9'] = ["PR", "SC"],
-    };
-
     /// <summary>Both check digits match (R3, R4). Does not check the all-same rule.</summary>
     private static bool CheckDigitsOk(string s) =>
         Digits.Mod11(Digits.WeightedSum(s, W1)) == Digits.Value(s[9])
@@ -83,7 +68,15 @@ public static class Cpf
     public static CpfInfo GetInfo(string? value)
     {
         string s = Normalise.Require("cpf.getInfo", Normalise.Canonical(value, ShapeOf));
-        if (!Valid(s))
+        if (Digits.AllSame(s))
+        {
+            throw new BrasilInterfaceException(
+                ErrorKind.InvalidInput,
+                "cpf.getInfo",
+                "cpf.getInfo: all digits are the same");
+        }
+
+        if (!CheckDigitsOk(s))
         {
             throw new BrasilInterfaceException(
                 ErrorKind.InvalidCheckDigit,
@@ -91,7 +84,7 @@ public static class Cpf
                 "cpf.getInfo: check digits do not match");
         }
 
-        char region = s[8];
-        return new CpfInfo(region.ToString(), Regions[region]);
+        string region = s[8].ToString();
+        return new CpfInfo(region, Data.CpfRegions[region]);
     }
 }

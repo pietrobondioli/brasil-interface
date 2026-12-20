@@ -27,6 +27,8 @@ packages/<unit>/
 tools/codegen/langs/<unit>.py   render(domains) -> {path: text}: eval dispatch, signature pins, contract data tables
 ```
 
+The directory is `packages/<unit>`, except where the package id is a path: Go lives in `packages/brasilinterface` (its module path) and is mapped to unit `go` in `scripts/ci_plan.py` and the root `Makefile`.
+
 `python3 -I tools/codegen/main.py` runs every backend, so it also rewrites other units' generated files. Commit only your own.
 
 `conformance` target, run from the repo root (`cd ../..`): build the eval program, then
@@ -52,7 +54,7 @@ tools/codegen/langs/<unit>.py   render(domains) -> {path: text}: eval dispatch, 
 | Upper-case folds non-ASCII (`ç` to `Ç`, `ß` to `SS`, Turkish `i`) | Python `upper`, Ruby `upcase`, Java `toUpperCase()`, C# `ToUpper`, Elixir `String.upcase`, Dart `toUpperCase` | Map `a`-`z` only |
 | Catching every exception in the adapter hides C-ERR-6 bugs | all | Catch only the library error type |
 | A typed enum cannot carry `mode: "loose"` | Java, C#, Go, Rust, Dart | Put `bad-option-value` in `na_tags`; dynamic languages run it. PHP can run it by taking `Mode\|string` |
-| Unknown option names | kwargs languages (Python, Ruby) raise their own `TypeError`/`ArgumentError` | Allowed (C-OPT-1); `unknown-option` in `na_tags`. The adapter still rejects JSON option keys a function does not have, also for functions with no options |
+| Unknown option names (`unknown-option` cases) | Typed languages, Dart, and named-argument languages (Python, Ruby, PHP) cannot pass them or raise a native error | Put `unknown-option` in `na_tags` (C-OPT-1). TS and Elixir run them: reject every undeclared key with `invalid_argument`, also on functions with no options |
 | Numbers as identifiers | static languages cannot pass them | `dynamic-only` in `na_tags`; dynamic languages return false / invalid_input |
 | Generator never draws one end of a range | all | voterId UF is 01-28 inclusive (28 = Exterior) |
 | Property cases (`generateIsValid`, `formatParseRoundTrip`) | all | Nothing to do: the shared runner composes them from your eval program |

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace BrasilInterface;
 
+use BrasilInterface\Generated\CpfData;
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
 
@@ -15,20 +16,6 @@ final class Cpf
     private const MASK = 'ddd.ddd.ddd-dd';
     private const W1 = [10, 9, 8, 7, 6, 5, 4, 3, 2];
     private const W2 = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2];
-
-    /** Fiscal region (position 9) to UFs, cpf.R6. */
-    private const REGIONS = [
-        0 => ['RS'],
-        1 => ['DF', 'GO', 'MS', 'MT', 'TO'],
-        2 => ['AC', 'AM', 'AP', 'PA', 'RO', 'RR'],
-        3 => ['CE', 'MA', 'PI'],
-        4 => ['AL', 'PB', 'PE', 'RN'],
-        5 => ['BA', 'SE'],
-        6 => ['MG'],
-        7 => ['ES', 'RJ'],
-        8 => ['SP'],
-        9 => ['PR', 'SC'],
-    ];
 
     public static function isValid(mixed $value): bool
     {
@@ -58,10 +45,14 @@ final class Cpf
         return $formatted ? Digits::mask(self::MASK, $s) : $s;
     }
 
+    /** Fiscal region of a valid CPF (cpf.R6). */
     public static function getInfo(mixed $value): CpfInfo
     {
         $s = Normalise::canonicalOrThrow('cpf.getInfo', $value, self::SEPARATORS, self::PATTERN);
-        if (!self::valid($s)) {
+        if (Digits::allSame($s)) {
+            throw new BrasilInterfaceException(ErrorKind::InvalidInput, 'cpf.getInfo', 'cpf.getInfo: all digits the same');
+        }
+        if (!self::checkDigitsOk($s)) {
             throw new BrasilInterfaceException(
                 ErrorKind::InvalidCheckDigit,
                 'cpf.getInfo',
@@ -69,7 +60,7 @@ final class Cpf
             );
         }
 
-        return new CpfInfo($s[8], self::REGIONS[(int) $s[8]]);
+        return new CpfInfo($s[8], CpfData::REGIONS[$s[8]]);
     }
 
     /** Both check digits match (R3, R4) and the value is not all one digit (R5). */

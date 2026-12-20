@@ -56,6 +56,12 @@ def registry(domains: list[model.Domain]) -> str:
     )
 
 
+def rb(v: object) -> str:
+    """Ruby literal for a data value. Lists are frozen too, so a caller cannot change the shared table."""
+    text = json.dumps(v, ensure_ascii=False)
+    return text + ".freeze" if isinstance(v, list) else text
+
+
 def tables(domains: list[model.Domain]) -> str:
     out = [
         MAGIC,
@@ -69,9 +75,7 @@ def tables(domains: list[model.Domain]) -> str:
     for d in domains:
         for key, block in d.contract.get("data", {}).items():
             const = f"{names.upper_snake(d.id)}_{names.upper_snake(key)}"
-            rows = ",\n".join(
-                f"      {json.dumps(k)} => {json.dumps(v, ensure_ascii=False)}" for k, v in block["values"].items()
-            )
+            rows = ",\n".join(f"      {json.dumps(k)} => {rb(v)}" for k, v in block["values"].items())
             out += [f"    {const} = {{", rows, "    }.freeze"]
     out += ["  end", "end", ""]
     return "\n".join(out)

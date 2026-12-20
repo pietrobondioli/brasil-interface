@@ -5,6 +5,22 @@ defmodule BrasilInterface.Data do
   # Tables from the contracts' `data` blocks (generated, never typed by hand).
 
   @doc false
+  def cpf_regions do
+    %{
+      "1" => ["DF", "GO", "MS", "MT", "TO"],
+      "2" => ["AC", "AM", "AP", "PA", "RO", "RR"],
+      "3" => ["CE", "MA", "PI"],
+      "4" => ["AL", "PB", "PE", "RN"],
+      "5" => [],
+      "6" => [],
+      "7" => [],
+      "8" => [],
+      "9" => ["PR", "SC"],
+      "0" => ["RS"]
+    }
+  end
+
+  @doc false
   def voter_id_uf_codes do
     %{
       "01" => "SP",

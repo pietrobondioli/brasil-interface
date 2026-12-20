@@ -1,4 +1,4 @@
 {
   "eval": ["uv", "run", "python", "-m", "brasil_interface._eval"],
-  "na_tags": []
+  "na_tags": ["unknown-option"]
 }
