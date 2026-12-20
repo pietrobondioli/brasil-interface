@@ -1,5 +1,5 @@
 {
-  "$comment": "Naming map read by codegen, docs, CLI and MCP (conventions C-NAME-*). Names are derived mechanically from the spec id domain.op: split lowerCamel into words (acronyms are words), then apply the case below. 'predicate' applies to ops matching ^is[A-Z]. errorKind: the member name of each C-ERR kind, shown for invalid_input; other kinds follow the same case.",
+  "$comment": "Naming map read by codegen, docs, CLI and MCP (conventions C-NAME-*). Names are derived mechanically from the spec id domain.op: split lowerCamel into words (acronyms are words), then apply the case below. 'predicate' applies to ops matching ^is[A-Z]. errorKind: the member name of each C-ERR kind, shown for invalid_input; other kinds follow the same case. Template fields ({...}) hold the template only; notes on a field go in the language's 'notes' object. valueParam: the identifier parameter is named `value` in every language and in contracts; `v` in conventions examples is shorthand.",
   "project": {
     "$comment": "DEC-80. Owned domain; Pietro can still flip this before merge.",
     "homepage": "https://brasil-interface.com.br",
@@ -152,7 +152,7 @@
         "apis": "brasil_interface_apis"
       },
       "module": "package:{package}/{domain:snake}.dart",
-      "importPrefix": "{domain:snake} (the library_prefixes lint rejects camelCase prefixes)",
+      "importPrefix": "{domain:snake}",
       "function": "{op:camel}",
       "predicate": "{op:camel}",
       "none": "null",
@@ -162,7 +162,10 @@
       "optionName": "{option:camel}",
       "optionsType": null,
       "errorKind": "enum invalidInput",
-      "publisher": "verified publisher brasil-interface.com.br on pub.dev (DEC-80)"
+      "publisher": "verified publisher brasil-interface.com.br on pub.dev (DEC-80)",
+      "notes": {
+        "importPrefix": "snake_case because the library_prefixes lint rejects camelCase prefixes"
+      }
     },
     "elixir": {
       "package": {
@@ -172,14 +175,17 @@
       "module": "BrasilInterface.{domain:pascal}",
       "function": "{op:snake}",
       "predicate": "{op:strip-is:snake}?",
-      "raising": "{op:snake}! (non-predicates only; predicates have no raising twin)",
+      "raising": "{op:snake}!",
       "none": "nil",
       "error": "{:error, %BrasilInterface.Error{}}",
       "options": "keyword-list",
       "enum": "atom",
       "optionName": "{option:snake}",
       "optionsType": null,
-      "errorKind": "atom :invalid_input"
+      "errorKind": "atom :invalid_input",
+      "notes": {
+        "raising": "non-predicates only; predicates have no raising twin"
+      }
     },
     "cli": {
       "command": "brasili {domain:kebab} {op:kebab}",
@@ -330,7 +336,7 @@
     "rust": "at first release",
     "elixir": "at first release"
   },
-  "valueParam": "value (the identifier parameter is named `value` in every language and in contracts; `v` in conventions examples is shorthand)",
+  "valueParam": "value",
   "clashes": {
     "$comment": "DEC-78. A domain whose module name clashes with a standard type in a language gets a Br prefix in that language only (java.util.Date, java.lang.Number, java.util.Currency; Ruby and Elixir Date). Every other language keeps the mechanical name.",
     "date": {

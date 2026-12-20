@@ -16,15 +16,15 @@ Provenance: consensus 35, official 5, unverified 182.
 |---|---|---|---|---|---|---|---|---|---|
 | `ibge.listStates` | network | apis | pending | unverified |  | ibge-localidades-api | ship | new | DEC-52. |
 | `ibge.listRegions` | network | apis | pending | unverified |  | ibge-localidades-api | ship | new | DEC-52. |
-| `ibge.listMunicipalities` | network | apis | pending | unverified |  | ibge-localidades-api | ship | new | DEC-52. Lead for the doc: IBGE answers HTTP 200 with [] for an unknown municipality or UF, never 404, so the doc maps [] to none; a malformed code or unknown UF raises invalid_argument before the request (C-ERR-2). |
-| `ibge.getMunicipality` | network | apis | pending | unverified |  | ibge-localidades-api | ship | new | DEC-52. Lead for the doc: IBGE answers HTTP 200 with [] for an unknown municipality or UF, never 404, so the doc maps [] to none; a malformed code or unknown UF raises invalid_argument before the request (C-ERR-2). |
-| `ibge.getCnae` | network | apis | pending | unverified |  | ibge-cnae-api | ship | new | DEC-52. |
-| `bcbSgs.getSeries` | network | apis | pending | unverified |  |  | ship | new | DEC-52, DEC-67. REST only; client splits ranges into 10-year windows. |
+| `ibge.listMunicipalities` | network | apis | pending | unverified |  | ibge-localidades-api | ship | new | DEC-52. Lead for the doc: IBGE answers HTTP 200 with [] for an unknown municipality or UF, never 404, so the doc maps [] to none; a malformed code or unknown UF raises invalid_argument before the request (C-ERR-2). Argument lead: uf. |
+| `ibge.getMunicipality` | network | apis | pending | unverified |  | ibge-localidades-api | ship | new | DEC-52. Lead for the doc: IBGE answers HTTP 200 with [] for an unknown municipality or UF, never 404, so the doc maps [] to none; a malformed code or unknown UF raises invalid_argument before the request (C-ERR-2). Argument lead: code. |
+| `ibge.getCnae` | network | apis | pending | unverified |  | ibge-cnae-api | ship | new | DEC-52. Argument lead: code. |
+| `bcbSgs.getSeries` | network | apis | pending | unverified |  |  | ship | new | DEC-52, DEC-67. REST only; client splits ranges into 10-year windows. Argument lead: code, start, end. |
 | `bcbSgs.selic` | network | apis | pending | unverified |  |  | ship | new | DEC-52, DEC-67. |
 | `bcbSgs.ipca` | network | apis | pending | unverified |  |  | ship | new | DEC-52, DEC-67. |
 | `bcbSgs.cdi` | network | apis | pending | unverified |  |  | ship | new | DEC-52, DEC-67. |
-| `bcbPtax.getRate` | network | apis | pending | unverified |  |  | ship | new | DEC-52. Olinda OData; parameter names differ by function; host not pinned. |
-| `bcbFocus.getExpectations` | network | apis | pending | unverified |  |  | ship | new | DEC-52. Always sets $orderby. |
+| `bcbPtax.getRate` | network | apis | pending | unverified |  |  | ship | new | DEC-52. Olinda OData; parameter names differ by function; host not pinned. Argument lead: date, currency. |
+| `bcbFocus.getExpectations` | network | apis | pending | unverified |  |  | ship | new | DEC-52. Always sets $orderby. Argument lead: indicator. |
 | `brasilApi.cnpj` | network | apis | pending | unverified |  | brasilapi | ship | new | DEC-53. |
 | `brasilApi.banks` | network | apis | pending | unverified |  | brasilapi | ship | new | DEC-53. |
 | `brasilApi.ddd` | network | apis | pending | unverified |  | brasilapi | ship | new | DEC-53. |

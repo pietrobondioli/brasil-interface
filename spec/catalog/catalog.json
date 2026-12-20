@@ -4048,7 +4048,7 @@
    "sources": [
     "ibge-localidades-api"
    ],
-   "note": "DEC-52. Lead for the doc: IBGE answers HTTP 200 with [] for an unknown municipality or UF, never 404, so the doc maps [] to none; a malformed code or unknown UF raises invalid_argument before the request (C-ERR-2)."
+   "note": "DEC-52. Lead for the doc: IBGE answers HTTP 200 with [] for an unknown municipality or UF, never 404, so the doc maps [] to none; a malformed code or unknown UF raises invalid_argument before the request (C-ERR-2). Argument lead: uf."
   },
   {
    "id": "ibge.getMunicipality",
@@ -4067,7 +4067,7 @@
    "sources": [
     "ibge-localidades-api"
    ],
-   "note": "DEC-52. Lead for the doc: IBGE answers HTTP 200 with [] for an unknown municipality or UF, never 404, so the doc maps [] to none; a malformed code or unknown UF raises invalid_argument before the request (C-ERR-2)."
+   "note": "DEC-52. Lead for the doc: IBGE answers HTTP 200 with [] for an unknown municipality or UF, never 404, so the doc maps [] to none; a malformed code or unknown UF raises invalid_argument before the request (C-ERR-2). Argument lead: code."
   },
   {
    "id": "ibge.getCnae",
@@ -4086,7 +4086,7 @@
    "sources": [
     "ibge-cnae-api"
    ],
-   "note": "DEC-52."
+   "note": "DEC-52. Argument lead: code."
   },
   {
    "id": "bcbSgs.getSeries",
@@ -4103,7 +4103,7 @@
    "provenance": "unverified",
    "sourceStatus": null,
    "sources": [],
-   "note": "DEC-52, DEC-67. REST only; client splits ranges into 10-year windows."
+   "note": "DEC-52, DEC-67. REST only; client splits ranges into 10-year windows. Argument lead: code, start, end."
   },
   {
    "id": "bcbSgs.selic",
@@ -4171,7 +4171,7 @@
    "provenance": "unverified",
    "sourceStatus": null,
    "sources": [],
-   "note": "DEC-52. Olinda OData; parameter names differ by function; host not pinned."
+   "note": "DEC-52. Olinda OData; parameter names differ by function; host not pinned. Argument lead: date, currency."
   },
   {
    "id": "bcbFocus.getExpectations",
@@ -4188,7 +4188,7 @@
    "provenance": "unverified",
    "sourceStatus": null,
    "sources": [],
-   "note": "DEC-52. Always sets $orderby."
+   "note": "DEC-52. Always sets $orderby. Argument lead: indicator."
   },
   {
    "id": "brasilApi.cnpj",

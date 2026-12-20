@@ -403,7 +403,7 @@
         "invalid_check_digit"
       ],
       "lookup": {
-        "table": "cpfRegions",
+        "table": "regions",
         "key": [
           9
         ],
@@ -1766,7 +1766,7 @@
     }
   ],
   "data": {
-    "cpfRegions": {
+    "regions": {
       "rule": "cpf.R6",
       "values": {
         "1": [

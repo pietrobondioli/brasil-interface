@@ -184,13 +184,13 @@ Selectors (one identifier, several rule sets: BA 8 vs 9 digits, boleto bancário
   "kind": "predicate",                     // must equal the catalog kind; fixes the shape (C-SIG)
   "summary": { "pt-BR": "…", "en": "…" },
   "params":  [ { "name": "value", "type": "string" } ],
-  "options": [ { "name": "mode", "type": "enum<permissive,strict>", "default": "permissive", "rule": "voterId.R8" } ],
+  "options": [ { "name": "mode", "type": "enum<permissive,strict>", "default": "permissive", "rule": "voterId.R7" } ],
   "returns": { "type": "bool" },
-  "rules":   ["cpf.R1", "cpf.R2", "cpf.R3", "cpf.R4", "cpf.R5"],
-  "errors":  [],                           // kinds this function may raise (C-ERR-1/2); predicates: [] (+ invalid_argument if it has options)
-  "proofs":  ["Brasil.Cpf.isValid_iff_rules", "Brasil.Cpf.format_parse_roundtrip"],
+  "rules":   ["voterId.R1", "voterId.R2", "voterId.R3", "voterId.R4", "voterId.R5", "voterId.R6", "voterId.R7", "voterId.R8", "voterId.R9"],
+  "errors":  ["invalid_argument"],       // kinds this function may raise (C-ERR-1/2), language-neutral; a predicate lists only option or argument errors (C-SIG-1), and Go and Rust derive their return type from it
+  "proofs":  ["Brasil.VoterId.isValid_iff_rules"],
   "oracle":  {
-    "lean": "Brasil.Cpf.isValid",
+    "lean": "Brasil.VoterId.isValid",
     "fuzz": { "lengths": [0, 20], "classes": ["digits", "separators", "letters", "lowercase", "whitespace", "unicode-digits", "near-valid"] }
   }
 }
@@ -208,9 +208,9 @@ Canonical types (codegen maps each to the language type through `naming.json`):
 | `record<Name>` | a type from `types` | object, lowerCamel fields |
 | `list<T>`, `optional<T>` | list (never null, C-NULL-2), value or none (C-NULL-1) | array, value or `null` |
 
-An `inspect` function that only reads a `data` table says how in `lookup`, so it needs no hand-written code: `"getInfo": { …, "lookup": { "table": "ufCodes", "key": [9, 10], "field": "uf" } }`. The key is the canonical chars at those 1-based positions, joined; the result is `{ <field>: table.values[key] }`. With `keyField`, the key itself is returned too: `"lookup": { "table": "cpfRegions", "key": [9], "keyField": "fiscalRegion", "field": "states" }` gives `{ fiscalRegion: "7", states: [] }`. A constraint on the same positions must list the same keys as the table (the lint checks it). The function first requires a valid value (C-SIG-6). A key with no row is a spec error the lint catches, not a runtime case.
+An `inspect` function that only reads a `data` table says how in `lookup`, so it needs no hand-written code: `"getInfo": { …, "lookup": { "table": "ufCodes", "key": [9, 10], "field": "uf" } }`. The key is the canonical chars at those 1-based positions, joined; the result is `{ <field>: table.values[key] }`. With `keyField`, the key itself is returned too: `"lookup": { "table": "regions", "key": [9], "keyField": "fiscalRegion", "field": "states" }` gives `{ fiscalRegion: "7", states: [] }`. A constraint on the same positions must list the same keys as the table (the lint checks it). The function first requires a valid value (C-SIG-6). A key with no row is a spec error the lint catches, not a runtime case.
 
-`types` and `data` are plain JSON. `types` maps a record name to its fields and their canonical types (`"CpfInfo": { "fiscalRegion": "string", "states": "list<string>" }`). `data` holds the small tables an `inspect` or `lookup` function reads, keyed by name, each with the rule that defines it: `"cpfRegions": { "rule": "cpf.R6", "values": { "1": ["DF", "GO", "MS", "MT", "TO"], …, "5": [], … } }` (an unconfirmed row holds an empty value, never a guess: DEC-76). Codegen, the oracle and docs read the table from here, so no language retypes it. Tables large enough to be a data package (C-VER-3) do not belong here. Tables whose rows change with the law (holidays, DDDs) carry `validFrom` and `validUntil` per row (C-SIG-11); the first one, the holiday table, has its columns fixed in the `date` doc and enters this format (and the schema) with that doc.
+`types` and `data` are plain JSON. `types` maps a record name to its fields and their canonical types (`"CpfInfo": { "fiscalRegion": "string", "states": "list<string>" }`). `data` holds the small tables an `inspect` or `lookup` function reads, keyed by name, each with the rule that defines it: `"regions": { "rule": "cpf.R6", "values": { "1": ["DF", "GO", "MS", "MT", "TO"], …, "5": [], … } }` (an unconfirmed row holds an empty value, never a guess: DEC-76). Codegen, the oracle and docs read the table from here, so no language retypes it. A table name does not repeat the domain (`regions`, not `cpfRegions`), because generated names already carry it (`CPF_REGIONS`). Tables large enough to be a data package (C-VER-3) do not belong here. Tables whose rows change with the law (holidays, DDDs) carry `validFrom` and `validUntil` per row (C-SIG-11); the first one, the holiday table, has its columns fixed in the `date` doc and enters this format (and the schema) with that doc.
 
 `fuzz.classes` must include `separators`, `letters`, `whitespace` and `unicode-digits` for every identifier domain. An oracle that generates none of them misses the normalisation bugs that matter most in practice.
 
