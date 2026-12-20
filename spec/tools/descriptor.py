@@ -5,8 +5,8 @@ It proves the descriptor format is complete and unambiguous. For every contract 
 spec/interface/examples/ and spec/domains/*/contract.json it lints each weighted-sum
 descriptor (every reachable value mapped, no default map, strict inside permissive,
 weights aligned with inputs), checks that a domain contract lists exactly the catalog's
-written functions, and runs the `isValid` cases of contracts whose check digits are all
-weighted-sum descriptors. It is not the oracle (that is
+written functions, and runs the `isValid`, masked `format` and `lookup` cases of contracts whose check
+digits are all weighted-sum descriptors. It is not the oracle (that is
 the Lean model) and no library may import it. Stdlib only.
 
 Usage: python3 -I spec/tools/descriptor.py
@@ -96,9 +96,10 @@ def accepted(d, s, mode):
     return strict if mode == "strict" else permissive
 
 
-def is_valid(contract, value, mode):
+def check(contract, value, mode, full=True):
+    """(canonical value, failure) where failure is None, "shape" or "digit". full=False checks shape only (C-SIG-2)."""
     if not isinstance(value, str) or len(value) > 256:  # C-NORM-1, C-NORM-8
-        return False
+        return None, "shape"
     norm = contract["normalisation"]
     s = value.strip(WHITE)
     for sep in norm["separators"]:
@@ -108,20 +109,59 @@ def is_valid(contract, value, mode):
     pad = norm.get("padding")
     if pad and len(s) in pad["from"]:
         s = s.rjust(pad["to"], "0")
-    if len(s) not in norm["length"]:
-        return False
-    if any(c not in position_alphabet(norm, i + 1) for i, c in enumerate(s)):
-        return False
-    if norm.get("rejectAllSame") and len(set(s)) == 1:
-        return False
+    if len(s) not in norm["length"] or any(c not in position_alphabet(norm, i + 1) for i, c in enumerate(s)):
+        return None, "shape"
+    if not full:
+        return s, None
     for c in contract.get("constraints", []):
         if "".join(s[p - 1] for p in c["positions"]) not in c["in"]:
-            return False
+            return s, "shape"
+    if norm.get("rejectAllSame") and len(set(s)) == 1:
+        return s, "digit"
     for r in contract["rules"]:
         d = r.get("descriptor")
         if d and d["type"] == "weighted-sum" and s[d["target"] - 1] not in accepted(d, s, mode):
-            return False
-    return True
+            return s, "digit"
+    return s, None
+
+
+def is_valid(contract, value, mode):
+    return check(contract, value, mode)[1] is None
+
+
+def apply_mask(mask, s):
+    """§3: d prints the next canonical char, * hides it, anything else is literal."""
+    out, it = [], iter(s)
+    for m in mask:
+        out.append(next(it) if m == "d" else "*" if m == "*" and next(it) else m)
+    return "".join(out)
+
+
+def run(c, case):
+    """Expected-result form for the cases this script can answer, or None."""
+    op = case["fn"].split(".")[1]
+    fn = c["functions"][op]
+    opts = {o["name"]: o for o in fn.get("options", [])}
+    for k, v in case.get("options", {}).items():  # C-OPT-1/2: unknown key or value outside the enum
+        t = opts.get(k, {}).get("type", "")
+        if not t or (t.startswith("enum<") and v not in t[5:-1].split(",")):
+            return {"error": {"kind": "invalid_argument"}}
+    if op == "isValid":
+        return {"returns": is_valid(c, case["args"][0], case.get("options", {}).get("mode", "permissive"))}
+    if fn["kind"] == "format" and c["normalisation"].get("mask"):
+        s, bad = check(c, case["args"][0], "permissive", full=False)
+        if bad:
+            return {"error": {"kind": "invalid_input"}}
+        masks = c["normalisation"]["mask"]
+        name = next((o["mask"] for k, o in opts.items() if o.get("mask") and case.get("options", {}).get(k)), "default")
+        return {"returns": apply_mask(masks if isinstance(masks, str) else masks[name], s)}
+    if "lookup" in fn:
+        s, bad = check(c, case["args"][0], "permissive")
+        if bad:
+            return {"error": {"kind": "invalid_input" if bad == "shape" else "invalid_check_digit"}}
+        lk = fn["lookup"]
+        return {"returns": {lk["field"]: c["data"][lk["table"]]["values"]["".join(s[p - 1] for p in lk["key"])]}}
+    return None
 
 
 def main():
@@ -148,18 +188,14 @@ def main():
                 errs += [f"{name}: {e}" for e in lint(r["id"], d, c["normalisation"])]
         for case in c["cases"]:
             errs += [f"{name}: {case['id']} cites unknown rule {x}" for x in case["rules"] if x not in ids]
-            if case["fn"].split(".")[1] != "isValid" or not runnable:
+            if not runnable or not isinstance(case["expect"], dict) or set(case["expect"]) - {"returns", "error"}:
+                continue
+            got = run(c, case)
+            if got is None:
                 continue
             ran += 1
-            got = {"returns": is_valid(c, case["args"][0], case.get("options", {}).get("mode", "permissive"))}
-            opts = {o["name"]: o["type"] for o in c["functions"]["isValid"].get("options", [])}
-            for k, v in case.get("options", {}).items():  # C-OPT-1/2: unknown key or value outside the enum
-                t = opts.get(k, "")
-                if not t or (t.startswith("enum<") and v not in t[5:-1].split(",")):
-                    got = {"error": {"kind": "invalid_argument"}}
-            want = case["expect"]
-            if got != want:
-                errs.append(f"{name}: {case['id']} {case['args'][0]!r} expected {case['expect']} got {got}")
+            if got != case["expect"]:
+                errs.append(f"{name}: {case['id']} {case['args'][:1]!r} expected {case['expect']} got {got}")
     for e in errs:
         print(f"error: {e}", file=sys.stderr)
     print(f"{len(files)} contracts, {ran} cases, {len(errs)} errors")

@@ -504,7 +504,15 @@
       "errors": [
         "invalid_input",
         "invalid_check_digit"
-      ]
+      ],
+      "lookup": {
+        "table": "ufCodes",
+        "key": [
+          9,
+          10
+        ],
+        "field": "uf"
+      }
     }
   },
   "cases": [

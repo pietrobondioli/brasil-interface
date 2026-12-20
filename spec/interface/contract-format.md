@@ -67,13 +67,13 @@ The machine form of C-NORM-1..9 for the domain. One block per domain; a function
   "case": "none",                          // none | upper (ASCII a-z upper-cased first) | lower (C-NORM-5)
   "length": [11],                          // allowed canonical lengths
   "padding": null,                         // or { "from": [9], "to": 11, "rule": "renavam.R3" } (C-NORM-7)
-  "mask": "ddd.ddd.ddd-dd",                // d = canonical char; anything else is literal; null = no mask
+  "mask": "ddd.ddd.ddd-dd",                // d = next canonical char; * = hide the next one; other chars literal; null = no mask
                                            // or named masks: { "default": "ddd.ddd.ddd-dd", "obfuscated": "***.ddd.ddd-**" }
   "rejectAllSame": { "rule": "cpf.R5" }    // optional; must cite a rule id
 }
 ```
 
-With named masks, `format` uses `default`, and an option that selects another mask says so in its entry: `{ "name": "obfuscate", "type": "bool", "default": false, "mask": "obfuscated", "rule": "cpf.R8" }`. In a mask, `d` is a canonical char and every other char is literal, so `*` is printed as is.
+With named masks, `format` uses `default`, and an option that selects another mask says so in its entry: `{ "name": "obfuscate", "type": "bool", "default": false, "mask": "obfuscated", "rule": "cpf.R8" }`. Mask chars: `d` prints the next canonical char; `*` consumes the next canonical char and prints `*`; any other char is printed as is and consumes nothing. So `***.ddd.ddd-**` on `52998224725` gives `***.982.247-**`. A mask has exactly as many `d` and `*` as the canonical length.
 
 `rejectAllSame` rejects every value whose canonical chars are all equal. PIS uses it for `pis.R6`, which names only `00000000000`: DEC-41 shows the other all-same values already fail the check digit, so the two are the same set.
 
@@ -208,6 +208,8 @@ Canonical types (codegen maps each to the language type through `naming.json`):
 | `record<Name>` | a type from `types` | object, lowerCamel fields |
 | `list<T>`, `optional<T>` | list (never null, C-NULL-2), value or none (C-NULL-1) | array, value or `null` |
 
+An `inspect` function that only reads a `data` table says how in `lookup`, so it needs no hand-written code: `"getInfo": { …, "lookup": { "table": "ufCodes", "key": [9, 10], "field": "uf" } }`. The key is the canonical chars at those 1-based positions, joined; the result is `{ <field>: table.values[key] }`. The function first requires a valid value (C-SIG-6). A key with no row is a spec error the lint catches, not a runtime case.
+
 `types` and `data` are plain JSON. `types` maps a record name to its fields and their canonical types (`"CpfInfo": { "fiscalRegion": "string", "states": "list<string>" }`). `data` holds the small tables an `inspect` or `lookup` function reads, keyed by name, each with the rule that defines it: `"cpfRegions": { "rule": "cpf.R6", "values": { "1": ["DF", "GO", "MS", "MT", "TO"], … } }`. Codegen, the oracle and docs read the table from here, so no language retypes it. Tables large enough to be a data package (C-VER-3) do not belong here.
 
 `fuzz.classes` must include `separators`, `letters`, `whitespace` and `unicode-digits` for every identifier domain. An oracle that generates none of them misses the normalisation bugs that matter most in practice.
@@ -236,7 +238,7 @@ Schema: [`../schema/cases.schema.json`](../schema/cases.schema.json).
 | `returns` | Deep-equal to this JSON value (records by lowerCamel field, `null` = none) |
 | `error` | `{ "kind": "invalid_input" }`; the harness checks the kind and the error type (C-ERR-6) |
 | `matches` | Result is a string matching this regex (ECMAScript subset: no lookbehind, no backreferences) |
-| `property` | `{ "name": "generateIsValid" }`: a named property from §7, run with oracle inputs. Round trips and "every generated value is valid" are properties, not separate case kinds |
+| `property` | `{ "name": "generateIsValid" }`: a named property from §7. Its inputs are the case `args`, if any, plus 100 values from the domain's `generate` (the runner fixes the count); the case `options` apply to the function in `fn`. Round trips and "every generated value is valid" are properties, not separate case kinds |
 
 A behaviour-doc example row with two expectations ("matches `^…$` and `isValid` true") becomes two cases: one `matches`, one `property: generateIsValid`.
 
@@ -246,6 +248,7 @@ Reserved `tags` (any other tag is free text):
 |---|---|
 | `dynamic-only` | The case passes a non-string or a missing argument (C-NORM-1). A statically typed language cannot express it and reports `n/a` |
 | `bad-option-value` | The case passes an option value outside its enum (C-OPT-2). A language whose options are typed enums reports `n/a` |
+| `unknown-option` | The case passes an option name the function does not have (C-OPT-1). Static languages and kwargs languages (Python, Ruby) report `n/a` |
 | `unconfirmed` | The expected value rests on a row marked unconfirmed in the doc. A source change must revisit it |
 
 `n/a` is not a skip: each language lists the reserved tags it cannot express, and the runner counts only those cases as `n/a`.

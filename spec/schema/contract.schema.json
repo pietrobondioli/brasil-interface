@@ -774,6 +774,31 @@
     },
     "deprecated": {
      "$ref": "catalog.schema.json#/$defs/deprecated"
+    },
+    "lookup": {
+     "type": "object",
+     "required": [
+      "table",
+      "key",
+      "field"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "table": {
+       "type": "string"
+      },
+      "key": {
+       "type": "array",
+       "items": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "minItems": 1
+      },
+      "field": {
+       "type": "string"
+      }
+     }
     }
    },
    "allOf": [

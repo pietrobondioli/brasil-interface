@@ -49,7 +49,7 @@ The machine-readable map is [`naming.json`](naming.json). Codegen, docs, CLI and
 | Python | `brasil_interface.license_plate` | `cpf.is_valid(v)` | `license_plate.convert_to_mercosul(v)` | keyword-only args |
 | Java | `io.github.pietrobondioli.brasilinterface.LicensePlate` (final class, static methods) | `Cpf.isValid(v)` | `LicensePlate.convertToMercosul(v)` | overload without options + a `{Op}Options` final class with a builder (one per function, `naming.json` `optionsType`; records have no builders) |
 | PHP | `BrasilInterface\LicensePlate` (final class, static methods) | `Cpf::isValid($v)` | `LicensePlate::convertToMercosul($v)` | named args |
-| C# | `BrasilInterface.LicensePlate` (static class) | `Cpf.IsValid(v)` | `LicensePlate.ConvertToMercosul(v)` | optional named params |
+| C# | `BrasilInterface.LicensePlate` (static class) | `Cpf.IsValid(v)` | `LicensePlate.ConvertToMercosul(v)` | overload without options + a `{Op}Options` record with `init` properties (no optional positional params, so `Cpf.Format(v, true)` does not compile) |
 | Go | package `licenseplate` | `cpf.IsValid(v)` | `licenseplate.ConvertToMercosul(v)` | variadic functional options `cpf.WithMode(...)` (DEC-8) |
 | Rust | `brasil_interface::license_plate` | `cpf::is_valid(v)` | `license_plate::convert_to_mercosul(v)` | `Options` struct + `Default`, `_with(v, opts)` variant |
 | Ruby | `BrasilInterface::LicensePlate` (module functions) | `Cpf.valid?(v)` | `LicensePlate.convert_to_mercosul(v)` | kwargs |
@@ -58,7 +58,7 @@ The machine-readable map is [`naming.json`](naming.json). Codegen, docs, CLI and
 
 - **C-NAME-4.** Option names follow the same case rules (`formatted`, `mode`; Python `mode=`, Go `WithMode`, C# `mode:`). Enum values: TS/Python/Ruby/Elixir use lowercase string/symbol/atom (`"strict"`, `:strict`); Java/C#/PHP/Dart/Rust/Go use a typed enum (`Mode.STRICT`, `Mode.Strict`, `Mode::Strict`, `Mode.strict`, `cpf.ModeStrict`).
 - **C-NAME-5.** Record fields in results follow the language's field case (`ibgeCode` / `ibge_code` / `IbgeCode`). JSON output (CLI `--json`, MCP) always uses the spec's lowerCamel names.
-- **C-NAME-6.** CLI: `brasili <domain-kebab> <op-kebab>` for every function, network ones included (`brasili license-plate convert-to-mercosul ABC1234`). MCP: one tool per kind group, derived from the function's kind: predicate → `validate`; `format`; `parse`; `generate`; `inspect`; lookup, list and calendar → `lookup`; `convert`; network → `api_call`. Each tool takes `{ "domain": <spec domain id>, "op": <spec op id>, "args": [...], "options": {...} }` (`domain` = `licensePlate`, `op` = `isValid`). Exit codes, flags and tool output schemas are specified with the CLI and MCP docs (pending).
+- **C-NAME-6.** CLI: `brasili <domain-kebab> <op-kebab>` for every function, network ones included (`brasili license-plate convert-to-mercosul ABC1234`). MCP: one tool per kind group, derived from the function's kind: predicate → `validate`; `format`; `parse`; `generate`; `inspect`; lookup, list and calendar → `lookup`; `convert`; network → `api_call`. Each tool takes `{ "domain": <spec domain id>, "op": <spec op id>, "args": [...], "options": {...} }` (`domain` = `licensePlate`, `op` = `isValid`). CLI options are long kebab flags (`--obfuscate`, `--formatted`, `--mode strict`); a bool flag takes no value. `--json` prints `{"returns": …}` or `{"error": {"kind", "function", "message"}}` with C-NAME-5 keys, and an MCP tool returns the same object. Exit code 0 for any result (a predicate's `false` included), 1 for an error result, 2 for a usage error. A value of `-` reads one value per line from stdin and prints one result per line, in order.
 
 ## 3. Errors
 
@@ -105,7 +105,7 @@ The machine-readable map is [`naming.json`](naming.json). Codegen, docs, CLI and
 | Python | `None` | keyword default |
 | Java | `Optional<T>` (never `null` returned) | builder default |
 | PHP | `null` (`?T` return type) | named-arg default |
-| C# | `T?` (nullable reference types on) | optional param default |
+| C# | `T?` (nullable reference types on) | `{Op}Options` property default |
 | Go | `(T, false)` | option not passed |
 | Rust | `Option<T>` | `Default` |
 | Ruby | `nil` | kwarg default |
@@ -113,7 +113,7 @@ The machine-readable map is [`naming.json`](naming.json). Codegen, docs, CLI and
 | Elixir | `nil` | keyword default |
 
 - **C-NULL-2.** Lists are never null: an empty list means none matched. List results are sorted ascending by the record's code or key (string order on the canonical code), unless the function's doc states another order. Cases compare lists in order.
-- **C-OPT-1.** Unknown option keys raise `invalid_argument` wherever the language lets a caller pass one: TS, Python, Ruby, PHP, Dart maps and Elixir keyword lists check keys at runtime. In TS this matters because `{ mod: "strict" }` type-checks only under strict settings and would otherwise silently give the permissive answer. Static languages cannot express the case, so its conformance case runs only in the dynamic ones.
+- **C-OPT-1.** Unknown option keys raise `invalid_argument` wherever the language lets a caller pass one: TS, Python, Ruby, PHP, Dart maps and Elixir keyword lists check keys at runtime. In TS this matters because `{ mod: "strict" }` type-checks only under strict settings and would otherwise silently give the permissive answer. Exception: in languages whose options are native keyword arguments (Python keyword-only args, Ruby kwargs), an unknown option name is a call error the language raises itself (`TypeError`, `ArgumentError`) before the function runs; that is allowed and is the only native exception C-ERR-6 permits. Static languages cannot express the case at all. Its conformance cases carry the tag `unknown-option`, and those languages report `n/a`. A bad option **value** still raises `invalid_argument` everywhere it can be written.
 - **C-OPT-2.** An option with a wrong value of the right type (`mode: "loose"`) raises `invalid_argument` in every language where the type system allows it to be passed.
 
 ## 5. Input normalisation

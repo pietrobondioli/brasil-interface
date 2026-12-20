@@ -1,5 +1,5 @@
 {
-  "$comment": "Naming map read by codegen, docs, CLI and MCP (conventions C-NAME-*). Names are derived mechanically from the spec id domain.op: split lowerCamel into words (acronyms are words), then apply the case below. 'predicate' applies to ops matching ^is[A-Z].",
+  "$comment": "Naming map read by codegen, docs, CLI and MCP (conventions C-NAME-*). Names are derived mechanically from the spec id domain.op: split lowerCamel into words (acronyms are words), then apply the case below. 'predicate' applies to ops matching ^is[A-Z]. errorKind: the member name of each C-ERR kind, shown for invalid_input; other kinds follow the same case.",
   "words": "split on lowerCamel boundaries only; a digit run stays with the word before it and never starts a word (cid10 -> [cid10], nfse2 -> [nfse2]); acronyms are ordinary words",
   "exceptions": {},
   "languages": {
@@ -17,7 +17,8 @@
       "options": "object",
       "enum": "string-literal",
       "optionName": "{option:camel}",
-      "optionsType": "{op:pascal}Options"
+      "optionsType": "{op:pascal}Options",
+      "errorKind": "string literal \"invalid_input\""
     },
     "python": {
       "package": {
@@ -32,7 +33,9 @@
       "options": "keyword-only",
       "enum": "string-literal",
       "optionName": "{option:snake}",
-      "optionsType": null
+      "optionsType": null,
+      "errorKind": "StrEnum member INVALID_INPUT = \"invalid_input\"",
+      "shadowing": "module functions named format, list, parse may shadow builtins inside their own module; accepted (lint exception A001 is sanctioned)"
     },
     "java": {
       "package": {
@@ -47,7 +50,8 @@
       "options": "record-builder",
       "enum": "enum:UPPER_SNAKE",
       "optionName": "{option:camel}",
-      "optionsType": "{op:pascal}Options"
+      "optionsType": "{op:pascal}Options",
+      "errorKind": "enum INVALID_INPUT"
     },
     "php": {
       "package": {
@@ -62,7 +66,8 @@
       "options": "named-args",
       "enum": "backed-enum:Pascal",
       "optionName": "{option:camel}",
-      "optionsType": null
+      "optionsType": null,
+      "errorKind": "backed enum case InvalidInput = 'invalid_input'"
     },
     "csharp": {
       "package": {
@@ -75,10 +80,11 @@
       "asyncSuffix": "Async",
       "none": "T?",
       "error": "BrasilInterfaceException",
-      "options": "optional-named-params",
+      "options": "options-record: overload without options + {op:pascal}Options record with init properties",
       "enum": "enum:Pascal",
       "optionName": "{option:pascal}",
-      "optionsType": "{op:pascal}Options"
+      "optionsType": "{op:pascal}Options",
+      "errorKind": "enum InvalidInput"
     },
     "go": {
       "package": {
@@ -93,7 +99,8 @@
       "options": "functional-options: type {op:pascal}Option; constructor With{option:pascal}, or {op:pascal}With{option:pascal} when two functions of the domain share the option name",
       "enum": "typed-const:{option:pascal}{value:pascal}",
       "optionName": "{option:pascal}",
-      "optionsType": "{op:pascal}Option"
+      "optionsType": "{op:pascal}Option",
+      "errorKind": "const KindInvalidInput plus sentinel ErrInvalidInput"
     },
     "rust": {
       "package": {
@@ -109,7 +116,8 @@
       "options": "struct-default",
       "enum": "enum:Pascal",
       "optionName": "{option:snake}",
-      "optionsType": "{op:pascal}Options"
+      "optionsType": "{op:pascal}Options",
+      "errorKind": "enum variant InvalidInput"
     },
     "ruby": {
       "package": {
@@ -124,7 +132,8 @@
       "options": "kwargs",
       "enum": "symbol",
       "optionName": "{option:snake}",
-      "optionsType": null
+      "optionsType": null,
+      "errorKind": "symbol :invalid_input"
     },
     "dart": {
       "package": {
@@ -140,7 +149,8 @@
       "options": "named-params",
       "enum": "enum:camel",
       "optionName": "{option:camel}",
-      "optionsType": null
+      "optionsType": null,
+      "errorKind": "enum invalidInput"
     },
     "elixir": {
       "package": {
@@ -156,7 +166,8 @@
       "options": "keyword-list",
       "enum": "atom",
       "optionName": "{option:snake}",
-      "optionsType": null
+      "optionsType": null,
+      "errorKind": "atom :invalid_input"
     },
     "cli": {
       "command": "brasili {domain:kebab} {op:kebab}",
