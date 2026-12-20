@@ -9,7 +9,7 @@ behaviour docs (rules.*.md, rule ids)          catalog.json (scope, status)     
 spec/domains/<d>/contract.json ───────────────► tools/codegen ──► stubs, signature pins, registry,
   rules[] + descriptors, functions[], cases[]        │              CLI commands, MCP schemas, docs data
             │                                         │
-            ├──► verify/ (Lean)  ── descriptor parity, proofs[] names, oracle check/gen/eval
+            ├──► proofs/ (Lean)  ── descriptor parity, proofs[] names, oracle check/gen/eval
             │
             └──► spec/cases/<d>.json (generated: contract cases + oracle model cases)
                          │
@@ -291,7 +291,7 @@ Named properties for `expect.property` (each is also a Lean theorem): `formatPar
 4. Scaffold, once: `make scaffold` writes a stub body ("not implemented", kind `unsupported`) for a function that has none and never overwrites an existing body. Bodies are hand-written; everything in step 3 is generated.
 5. Fail on: a written function with no contract entry; an option without a default; an error kind outside C-ERR; a `kind` mismatch with the catalog.
 
-**Lean model** (`verify/`):
+**Lean model** (`proofs/`):
 1. Hand-written per domain, using the generic `WeightedSum` structure that mirrors §4.1 (one generic mod-11 library).
 2. `oracle describe` must equal the contract descriptors (parity).
 3. Every name in `proofs[]` must exist (`lake build` + name check).
