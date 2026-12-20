@@ -13,7 +13,7 @@
    "network": false,
    "inBrazilianUtils": true,
    "core40": false,
-   "provenance": "official",
+   "provenance": "consensus",
    "sourceStatus": "report",
    "sources": [
     "lei-662-1949",
@@ -79,7 +79,7 @@
    "network": false,
    "inBrazilianUtils": true,
    "core40": false,
-   "provenance": "official",
+   "provenance": "consensus",
    "sourceStatus": "report",
    "sources": [
     "lei-662-1949",
@@ -115,7 +115,7 @@
    "network": false,
    "inBrazilianUtils": true,
    "core40": false,
-   "provenance": "official",
+   "provenance": "consensus",
    "sourceStatus": "report",
    "sources": [
     "lei-662-1949",
@@ -151,7 +151,7 @@
    "network": false,
    "inBrazilianUtils": true,
    "core40": false,
-   "provenance": "official",
+   "provenance": "consensus",
    "sourceStatus": "report",
    "sources": [
     "lei-662-1949",
@@ -187,7 +187,7 @@
    "network": false,
    "inBrazilianUtils": true,
    "core40": true,
-   "provenance": "official",
+   "provenance": "consensus",
    "sourceStatus": "report",
    "sources": [
     "lei-662-1949",
@@ -228,7 +228,7 @@
    "network": false,
    "inBrazilianUtils": true,
    "core40": false,
-   "provenance": "official",
+   "provenance": "consensus",
    "sourceStatus": "report",
    "sources": [
     "lei-662-1949",

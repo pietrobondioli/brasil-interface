@@ -106,6 +106,9 @@ D0 to D20 from `reports/phase1/summary.md` are applied as recommended. Section 3
 | DEC-45 | `municipality.getCodeByName` matches names ignoring case, accents and extra spaces, requires the UF, returns the 7-digit code as a string or none | Exact match | No source defines matching. Exact match fails on `Sao Paulo` vs `São Paulo` |
 | DEC-46 | `email.isValid` follows WHATWG "valid e-mail address", ASCII only, no length limits beyond the 256 cap | RFC 5322 | D9. WHATWG is what browsers enforce; RFC 5322 accepts forms nobody wants in a form field |
 | DEC-47 | `boleto` canonical form is the 44-digit barcode. `isValid` accepts barcode or linha digitável (47/48 digits, all field DVs checked); `parse` and `format` take the barcode only (later phase) | `parse` converts an LD to the barcode | Found by the boleto doc: an LD with a wrong field DV would parse to a valid barcode and break the C-SIG-3 round trip. Conversion can be its own op later |
+| DEC-48 | `date.isHoliday` state rows backed only by `dr-partc` ship as `consensus` and answer `true`. Rows where a text we read contradicts the report (PE 06/03, CE 25/03, AM 08/12) raise `unsupported` for that date | `unsupported` for every unconfirmed row | D6 already lists the UFs on hold. Holding every unconfirmed row would put BA, CE, MG, PA, PE and more on hold without a D-decision |
+| DEC-49 | `date` functions are `consensus` in the catalog, not `official` | Keep `official` for the national scope | C-PROV-1: the function takes the weakest normative rule, and with `uf` it answers from `consensus` rows (and Good Friday, D6) |
+| DEC-50 | A typed non-identifier argument that is not valid (a date that does not exist, an unknown UF) raises `invalid_argument`, not `invalid_input` | `invalid_input` | C-ERR keeps `invalid_input` for the identifier being checked; the date and UF are arguments |
 
 ## 3. D-decisions I had to interpret
 

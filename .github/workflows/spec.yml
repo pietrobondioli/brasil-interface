@@ -1,0 +1,22 @@
+name: Spec checks
+
+on:
+  pull_request:
+    paths:
+      - "spec/**"
+      - ".github/workflows/spec.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  spec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Catalog, generated table and behaviour docs
+        run: python3 -I spec/tools/catalog.py --check
+      - name: Check-digit descriptor format
+        run: python3 -I spec/tools/descriptor.py

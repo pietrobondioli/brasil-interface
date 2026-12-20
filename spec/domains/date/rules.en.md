@@ -2,7 +2,7 @@
 
 > Provenance: **consensus** · Source status: **report** · Family: `calendar` · Catalog: `date.isHoliday` (Phase 2); `date.isBusinessDay`, `date.addBusinessDays`, `date.subBusinessDays`, `date.differenceInBusinessDays`, `date.getHolidays` (later phase); `date.convertToWords` (see open point 7) · Status: ship (D6, D7)
 >
-> The catalog marks `date.isHoliday` as `official`. Here the provenance is `consensus`, because C-PROV-1 gives the weakest provenance of the normative rules. The state rows outside SP, RJ, PR, AP, RO and GO, and Good Friday, are `consensus` (D6). Open point 12.
+> The catalog marks the `date` functions as `consensus` (DEC-49). The provenance is `consensus`, because C-PROV-1 gives the weakest provenance of the normative rules. The state rows outside SP, RJ, PR, AP, RO and GO, and Good Friday, are `consensus` (D6). Open point 12.
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -37,7 +37,7 @@ Wrong citations, do not re-add:
 
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
-| `date.isHoliday` | predicate | `(date, uf?: string) -> bool` | none. The scope comes from the `uf` argument | `invalid_argument` (unknown UF or invalid date, open point 4), `unsupported` (UF on hold, R7), no-data error for a UF (R9) |
+| `date.isHoliday` | predicate | `(date, uf?: string) -> bool` | none. The scope comes from the `uf` argument | `invalid_argument` (unknown UF or invalid date, open point 4), `unsupported` (UF on hold, R7), `unsupported` (conflict date, R9) |
 | `date.isBusinessDay` | predicate | `(date, uf?: string) -> bool` | none | later phase. Signature proposed from the D6 holds |
 | `date.addBusinessDays` | calendar | `(date, n: int, uf?: string) -> date` | none | later phase. Signature proposed from the D6 holds |
 | `date.subBusinessDays` | calendar | `(date, n: int, uf?: string) -> date` | none | later phase. Signature proposed from the D6 holds |
@@ -45,7 +45,7 @@ Wrong citations, do not re-add:
 | `date.getHolidays` | list | `(year: int, uf?: string) -> list of holidays` | none | later phase. The catalog says `list`, the convention puts `getHolidays` under `lookup` (open point 6) |
 | `date.convertToWords` | convert | not defined here | - | The catalog entry looks wrong (open point 7) |
 
-"date" is the native date type of each language, not decided yet (open point 3). Return types follow the kind tables in C-SIG-1 and the naming rules in C-NAME.
+"date" is the native date type of each language, not decided yet (open point 3). Return types follow the kind table in section 1 of `conventions.md` (C-SIG).
 
 ## Normalisation
 
@@ -66,15 +66,15 @@ Wrong citations, do not re-add:
 | `date.R6` | With `uf`, the answer is `true` if the date is a national holiday (R3, R4) or falls on a confirmed row of the UF. Otherwise `false`. Proposal: the UF scope includes the national one (open point 5) | isHoliday | D6; C-SIG-9; `dr-partc` C3 | per row (see table) | report |
 | `date.R7` | A UF on hold (ES, MS, RN, RS, RR, SE, TO): with that UF the function raises `unsupported` for any date, including 25/12. Without `uf`, the national scope works | isHoliday (and other functions with `uf`) | D6; catalog holds; C-ERR-1 | convention (D6 decision) | - |
 | `date.R8` | Without `uf`, only the national scope applies. `uf` is an optional positional argument (open point 6) | isHoliday | C-SIG-9 | convention | - |
-| `date.R9` | A date that falls on an unconfirmed row of the UF raises an explicit error, not `false`. Proposal: `unsupported`. If the UF has no confirmed row at all (BA, CE, MG, MT, PA, PE), the same error applies to any date, unless the date is a national holiday (R6). `false` means "no confirmed row", not "complete list" | isHoliday | Contract impact 12 (summary §2 item 12) | convention | report |
-| `date.R10` | Municipal holidays are out. Example: 8/12 in Manaus. With `uf` = AM, 8/12 is not `false` because of the municipal holiday: it goes through the AM row, which is not confirmed (R9) | isHoliday | D7; `sources-1` #046 | convention | report |
+| `date.R9` | Rows backed only by the deep research (`dr-partc`, Tier 2) or by a text we could not fully read ship as `consensus` (D6) and answer `true`. Rows where a text we read **contradicts** the report (PE 06/03, CE 25/03, AM 08/12 as a state holiday) raise `unsupported` for that date until Pietro decides (DEC-48). A UF with no row from any source (MT) answers national holidays only. `false` means "not a holiday in the shipped rows" | isHoliday | Contract impact 12 (summary §2 item 12) | convention | report |
+| `date.R10` | Municipal holidays are out. Example: 8/12 in Manaus. With `uf` = AM, 8/12 is not `false` because of the municipal holiday: it goes through the AM conflict row, which raises `unsupported` (R9) | isHoliday | D7; `sources-1` #046 | convention | report |
 | `date.R11` | Easter by the anonymous Gregorian algorithm (Meeus/Jones/Butcher). Steps: a = year mod 19; b = year div 100; c = year mod 100; d = b div 4; e = b mod 4; f = (b + 8) div 25; g = (b - f + 1) div 3; h = (19a + b - d - g + 15) mod 30; i = c div 4; k = c mod 4; l = (32 + 2e + 2i - h - k) mod 7; m = (a + 11h + 22l) div 451; month = (h + l - 7m + 114) div 31; day = ((h + l - 7m + 114) mod 31) + 1 | Basis for R4, R12 | No source read. Matches 03/04/2026 and 04/06/2026 in `dr-partc` C2. Open point 8 | convention | unconfirmed |
 | `date.R12` | Movable from Easter: Carnival (Tuesday) = Easter - 47 days; Ash Wednesday = Easter - 46; Corpus Christi = Easter + 60. Used only for the RJ rows (Carnival, Corpus Christi) and the MA row (Corpus Christi) | isHoliday (RJ and MA rows) | `dr-partc` C2 (17/02/2026 and 04/06/2026) | convention | report |
 | `date.R13` | SC: 25/11 moves to the following Sunday when it falls on a business day. In 2026, 25/11 is a Wednesday; the following Sunday is 29/11. Open point 9 | isHoliday (SC) | `sources-1` #009 (Lei 13.408/2005: "transfers to Sunday") and #010 (Lei 18.531/2022, consolidated text read); `dr-partc` C3 ("transfere automaticamente para o domingo subsequente") | official | report |
 
 ### State table (state scope, R6 to R9)
 
-Each row has its law or act and its status. "read" means we read the text (where access allowed). "report" means only the report cites it. "unconfirmed" means no source confirms it; the row raises an explicit error (R9), not `false`. National holidays that also fall in the UF (20/11) appear for reference only: the national scope already covers them.
+Each row has its law or act and its status. "read" means we read the text (where access allowed). "report" means only the report cites it. "unconfirmed" means no text we read confirms it; under D6 the row still ships as `consensus` when the report lists it, except the three conflict rows in R9, which raise `unsupported`. National holidays that also fall in the UF (20/11) appear for reference only: the national scope already covers them.
 
 | UF | Date | Holiday | Law or act | Status | Source |
 |---|---|---|---|---|---|
@@ -154,10 +154,10 @@ All 27 UFs are in the table. For UFs on hold, the table records leads only, for 
 - `isHoliday(2026-12-19, "PR")`: `false`. Lei 18.384/2014 (read).
 - `isHoliday(2026-11-25, "SC")`: `false`. 25/11/2026 is a Wednesday and moves to the following Sunday (R13).
 - `isHoliday(2026-11-29, "SC")`: the answer depends on open point 9.
-- `isHoliday(2026-12-08, "AM")`: explicit error (R9, AM 8/12 row not confirmed). Not `false`. Municipal is out (R10).
-- `isHoliday(2026-07-02, "BA")`: explicit error (R9, BA has no confirmed row).
-- `isHoliday(2026-03-19, "CE")`: explicit error (R9, no confirmed row).
-- `isHoliday(2026-03-06, "PE")`: explicit error (R9, sources disagree).
+- `isHoliday(2026-12-08, "AM")`: `unsupported` (R9 conflict row: `dr-partc` says state, the text we read is municipal). Not `false`. Municipal is out (R10).
+- `isHoliday(2026-07-02, "BA")`: `true`, `consensus` row backed by `dr-partc` (R9, D6).
+- `isHoliday(2026-03-19, "CE")`: `true`, `consensus` row backed by `dr-partc` (R9, D6).
+- `isHoliday(2026-03-06, "PE")`: `unsupported` (R9 conflict row: the laws we read say data magna and optional point; `dr-partc` says holiday).
 - `isHoliday(2026-07-08, "SE")`: `unsupported` (R7, UF on hold).
 - `isHoliday(2026-12-25, "ES")`: `unsupported` (R7). The hold applies to any date with that UF.
 - `isHoliday(2026-12-25, "sp")`: counts as SP (C-NORM-9). `isHoliday(2026-12-25, "XX")`: `invalid_argument` (unknown UF).
@@ -196,9 +196,9 @@ All 27 UFs are in the table. For UFs on hold, the table records leads only, for 
 7. **`date.convertToWords` in the catalog.** It sits in the `date` domain, with the holiday sources and the note "D9: our own words spec". It looks like a wrong entry. Currency words are in `currency`, number words in `number`. Not changed. Pietro or Phase 2 fixes the catalog.
 8. **Easter algorithm (R11).** No source read defines Easter. The algorithm is our choice. It matches the 2026 dates in `dr-partc` and the known Easter Sundays we checked as a sanity test. Needs a citable source or test vectors from an official document.
 9. **SC 29/11.** The report says 25/11 "transfers to Sunday". It does not say whether the Sunday shows as a holiday in `isHoliday`, or whether the move only affects business days. Pietro decides.
-10. **UFs with no confirmed row (R9).** Today BA, CE, MG, MT, PA and PE have no confirmed row, and AC, AL, AM, AP and DF have unconfirmed dates. D6 says "consensus" for these UFs. Contract impact 12 says a missing state is an explicit error. Proposal: `unsupported`, as for the hold. That enlarges the D6 hold list. Pietro decides.
+10. **UFs with no confirmed row (R9).** BA, CE, MG, MT, PA and PE have no row confirmed by a text we read, and AC, AL, AM, AP and DF have unconfirmed dates. Following D6, report-backed rows ship as `consensus`; only the three conflict rows raise `unsupported` (DEC-48). The helper's first draft proposed `unsupported` for all of them, which would enlarge the D6 hold list. Pietro decides.
 11. **PE 06/03.** `dr-partc` says holiday (Lei 16.241/2017). The text we read of Lei 16.241/2017 (#029) is a calendar of commemorative dates, and Lei 13.386/2007 (#028) says data magna with an optional point. On what we read, it is not a holiday. It stays a conflict (R9). Pietro decides.
-12. **Provenance of `isHoliday`.** The catalog says `official`. C-PROV-1 gives the weakest provenance of the rules. With the state rows and Good Friday at `consensus`, the function is `consensus`. The catalog should be corrected.
+12. **Provenance of `isHoliday`.** Fixed in the catalog (DEC-49). C-PROV-1 gives the weakest provenance of the rules. With the state rows and Good Friday at `consensus`, the function is `consensus`.
 13. **Lei 662/1949: status.** `rules.md` §7 says "Confirmed (text read)", and `sources.json` cites a fetch by an agent. Summary §4a and `sources-1` say the Planalto site timed out. I kept `report`. Pietro or Phase 2 confirms which is right.
 14. **State laws without ids.** State laws only have a `sources-1` URL number. Each needs an id in `sources.json` before a row can move to `read` with an article locator. See the return message for the proposed list.
 15. **MA 08/03 and AC 20/01.** MA 08/03 (Lei 12.800/2026) comes from a partial PDF and is not in `dr-partc`. AC 20/01 has unclear wording and `dr-partc` disagrees. They stay out until the full text is read.
