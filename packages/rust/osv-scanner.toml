@@ -1,0 +1,6 @@
+# chrono is unmaintained (no fixed version). It reaches us only through rmcp, the MCP SDK the CLI
+# serves on; we call no chrono API. Re-check when rmcp moves to jiff or time.
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+ignoreUntil = 2027-03-31
+reason = "unmaintained, transitive via rmcp only, no fixed version"
