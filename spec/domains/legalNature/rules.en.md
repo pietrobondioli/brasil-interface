@@ -1,6 +1,6 @@
 # Legal nature codes (`legalNature`)
 
-> Provenance: **official** · Source status: **read** · Family: `legal-and-registries` · Catalog: `legalNature.isValid`, `legalNature.getDescription`, `legalNature.list` (with a behaviour doc); `legalNature.format`, `legalNature.generate`, `legalNature.get`, `legalNature.listByCategory`, `legalNature.parse` (no behaviour doc yet) · Status: ship (data not yet parsed)
+> Catalog (generated, do not edit): family `legal-and-registries` · `legalNature.format` (pending), `legalNature.generate` (pending), `legalNature.get` (pending), `legalNature.getDescription` (pending), `legalNature.isValid` (pending), `legalNature.list` (pending), `legalNature.listByCategory` (pending), `legalNature.parse` (pending)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -27,14 +27,14 @@ What the sources do **not** settle: the codes, their format, the descriptions, t
 
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
-| `legalNature.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) |
-| `legalNature.getDescription` | lookup | `(key: string) -> Record \| none` (the record carries the description) | none | `invalid_input` for a malformed key. `none` for a well-formed code not in the table (C-NULL-1) |
-| `legalNature.list` | list | `(filter?, options?) -> Record[]` | filter: none stated (open point 4) | empty list only when a filter matches nothing |
-| `legalNature.format` | format | `(value: string) -> string` | none stated | No behaviour doc yet |
-| `legalNature.generate` | generate | `(options?) -> string` | none stated | No behaviour doc yet |
-| `legalNature.get` | lookup | `(key: string) -> Record \| none` | none stated | No behaviour doc yet |
-| `legalNature.listByCategory` | list | `(filter, options?) -> Record[]` | none stated | No behaviour doc yet |
-| `legalNature.parse` | parse | `(value: string) -> string` | none stated | No behaviour doc yet |
+| `legalNature.isValid` | predicate · **pending** | `(value: string) -> bool` | none | none (returns `false`) |
+| `legalNature.getDescription` | lookup · **pending** | `(key: string) -> Record \| none` (the record carries the description) | none | `invalid_input` for a malformed key. `none` for a well-formed code not in the table (C-NULL-1) |
+| `legalNature.list` | list · **pending** | `(filter?, options?) -> Record[]` | filter: none stated (open point 4) | empty list only when a filter matches nothing |
+| `legalNature.format` | format · **pending** | `(value: string) -> string` | none stated | No behaviour doc yet |
+| `legalNature.generate` | generate · **pending** | `(options?) -> string` | none stated | No behaviour doc yet |
+| `legalNature.get` | lookup · **pending** | `(key: string) -> Record \| none` | none stated | No behaviour doc yet |
+| `legalNature.listByCategory` | list · **pending** | `(filter, options?) -> Record[]` | none stated | No behaviour doc yet |
+| `legalNature.parse` | parse · **pending** | `(value: string) -> string` | none stated | No behaviour doc yet |
 
 Signatures of the functions without a behaviour doc come from the catalog kinds only. Their rules are not written here yet.
 
@@ -49,7 +49,7 @@ Signatures of the functions without a behaviour doc come from the catalog kinds 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
 | `legalNature.R1` | The table is CONCLA's Tabela de Natureza Jurídica 2021. It is the only source for codes and descriptions, for every function | all | `concla-natureza-juridica` | official | read |
-| `legalNature.R2` | The data is built from the 2021 PDF, into `data.classifications` (legal nature rows). One record per code in the PDF. No code or description is typed by hand. The data version is the PDF's publication date (C-VER-3), not yet stated | all | `concla-natureza-juridica`; catalog `data.classifications` | official | read (table not parsed) |
+| `legalNature.R2` | The data is built from the 2021 PDF, into `data.classifications` (legal nature rows). One record per code in the PDF. No code or description is typed by hand. The data version is the PDF's publication date (C-VER-3), not yet stated | all | `concla-natureza-juridica`; catalog `data.classifications` | consensus | read (table not parsed) |
 | `legalNature.R3` | `isValid(value)` is `true` when the value, after R6, equals a code of the table. Otherwise `false`. It never raises because of the value | isValid | `concla-natureza-juridica`; C-SIG-1 | official | read |
 | `legalNature.R4` | `getDescription(key)` returns the record of a code in the table. A well-formed code that is not in the table gives `none`. An empty, non-string or malformed key gives `invalid_input` | getDescription | `concla-natureza-juridica`; C-NULL-1, C-ERR-1 | convention | read |
 | `legalNature.R5` | `list()` returns every record of the table, one per code, in PDF order. An empty list is never returned for the full table. A filter, if any, is open (open point 4) | list | `concla-natureza-juridica`; C-NULL-2 | convention | read |

@@ -1,6 +1,6 @@
 # Voter registration number, título de eleitor (`voterId`)
 
-> Provenance: **consensus** · Source status: **cited** · Family: `check-digit-documents` · Catalog: `voterId.isValid`, `voterId.format`, `voterId.parse`, `voterId.generate`, `voterId.getInfo` · Status: ship (DEC-60, DEC-65); 13-digit SP and MG numbers on hold (DEC-60); display format is an open point
+> Catalog (generated, do not edit): family `check-digit-documents` · `voterId.format` (hold, DEC-43), `voterId.generate` (consensus, cited), `voterId.getInfo` (pending), `voterId.isValid` (consensus, cited), `voterId.parse` (consensus, cited)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -27,10 +27,10 @@ Wrong citations, do not re-add: Lei 12.309/2010 (LDO 2011) and Lei 15.321/2025 a
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
 | `voterId.isValid` | predicate | `(value: string, options?) -> bool` | `mode`: `permissive` (default) or `strict` (DEC-65, C-MODE-1) | `invalid_argument` for a bad `mode`; otherwise none (returns `false`) |
-| `voterId.format` | format | `(value: string) -> string` | none; output is open point 3 | `invalid_input` |
+| `voterId.format` | format · **hold (DEC-43)** | `(value: string) -> string` | none; output is open point 3 | `invalid_input` |
 | `voterId.parse` | parse | `(value: string) -> string` | none | `invalid_input` |
 | `voterId.generate` | generate | `(options?) -> string` | none | none |
-| `voterId.getInfo` | inspect | `(value: string) -> { uf: string }` (proposed shape, open point 4) | none | `invalid_input`, `invalid_check_digit` |
+| `voterId.getInfo` | inspect · **pending** | `(value: string) -> { uf: string }` (proposed shape, open point 4) | none | `invalid_input`, `invalid_check_digit` |
 
 ## Normalisation
 

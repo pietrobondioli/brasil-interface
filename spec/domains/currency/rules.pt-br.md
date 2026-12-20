@@ -1,6 +1,6 @@
 # Moeda (`currency`)
 
-> Proveniência: **consensus** · Status da fonte: **cited** · Família: `words-and-text` · Catálogo: `currency.format`, `currency.convertToWords`, `currency.parse` (sem doc de comportamento ainda) · Status: ship (DEC-60)
+> Catálogo (gerado, não editar): família `words-and-text` · `currency.convertToWords` (pendente), `currency.format` (consensus, cited), `currency.parse` (pendente)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Os dois textos têm os mesmos ids de regra.
 
@@ -16,7 +16,7 @@ Valor em reais como texto. Há duas formas: a exibição (`R$ 1.234,56`) e o val
 | `lei-7357-1985` | Lei 7.357/1985 (Lei do Cheque) | 1 | art. 12 | cited | Citado em `dr-a18`. Texto: "Feita a indicação da quantia em algarismos e por extenso, prevalece esta no caso de divergência." Não define gramática |
 | `res-cmn-5071-2023` | Resolução CMN 5.071, de 26/04/2023 | 1 | modelo-padrão do cheque e CCF (via `dr-a18`) | cited | Exemplos: `R$ 100,00 (cem reais)` e `R$ 3,41 (três reais e quarenta e um centavos)`. Não lido por nós |
 | `dr-a18` | Compilação secundária de pesquisa (dez. 2026), seção A18 (valores por extenso) | 2 | Seção A18 | read | Fonte das regras de gramática (ABL, Tier 2) e das citações acima. Não cita livro nem página da gramática |
-| - | Decreto 12.002/2024 | 1 | via `dr-a18` | cited | Manda grafar o valor em algarismos com o extenso entre parênteses, em atos federais. Não muda o algoritmo desta função |
+| `decreto-12002-2024` | Decreto 12.002/2024 | 1 | via `dr-a18` | cited | Manda grafar o valor em algarismos com o extenso entre parênteses, em atos federais. Não muda o algoritmo desta função |
 
 O que as fontes **não** resolvem: nenhuma diz o algoritmo por extenso, nem a forma do singular, nem o tratamento de zero, negativo ou limite. Essas partes são convenção ou ponto em aberto.
 
@@ -27,8 +27,8 @@ Citações erradas: nenhuma para esta função. Não use Lei 9.069/1995 como fon
 | Id | Tipo | Assinatura (canônica) | Opções | Erros |
 |---|---|---|---|---|
 | `currency.format` | format | `(value: string, options?) -> string` | nenhuma | `invalid_input` |
-| `currency.convertToWords` | convert | `(value: string, options?) -> string` | `fourteen: "quatorze" \| "catorze" = "quatorze"` (nome proposto, ponto em aberto 7) | `invalid_input`, `out_of_range` (limite a definir, ponto em aberto 2), `invalid_argument` (opção com valor errado) |
-| `currency.parse` | parse | `(value: string) -> string` | nenhuma | não especificada (sem doc de comportamento ainda) |
+| `currency.convertToWords` | convert · **pendente** | `(value: string, options?) -> string` | `fourteen: "quatorze" \| "catorze" = "quatorze"` (nome proposto, ponto em aberto 7) | `invalid_input`, `out_of_range` (limite a definir, ponto em aberto 2), `invalid_argument` (opção com valor errado) |
+| `currency.parse` | parse · **pendente** | `(value: string) -> string` | nenhuma | não especificada (sem doc de comportamento ainda) |
 
 ## Normalização
 

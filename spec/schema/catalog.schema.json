@@ -1,7 +1,8 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "catalog.schema.json",
- "title": "brasil-interface v1.0 catalog (spec/catalog/catalog.json)",
+ "title": "brasil-interface catalog (spec/catalog/catalog.json)",
+ "description": "Scope index. A function with doc 'pending' claims no signature, output shape or provenance: its provenance is 'unverified' and its sourceStatus null. Signatures and options live in the domain contract, not here.",
  "type": "object",
  "required": [
   "catalogVersion",
@@ -12,14 +13,12 @@
   "cliCommands",
   "mcpTools"
  ],
+ "additionalProperties": false,
  "properties": {
   "catalogVersion": {
    "type": "string"
   },
   "specVersion": {
-   "type": "string"
-  },
-  "generatedFrom": {
    "type": "string"
   },
   "functions": {
@@ -34,49 +33,35 @@
      "family",
      "kind",
      "package",
-     "network",
      "inBrazilianUtils",
-     "core40",
+     "status",
+     "hold",
+     "partialHolds",
+     "doc",
      "provenance",
      "sourceStatus",
      "sources",
-     "status",
-     "holdDecision",
-     "holdReason",
-     "holds",
-     "mode",
-     "mcpTool",
-     "cli",
-     "docs",
-     "behaviourDoc",
      "note"
     ],
     "properties": {
      "id": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9]*\\.[a-z][A-Za-z0-9]*$"
      },
      "domain": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9]*$"
      },
      "op": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9]*$"
      },
      "family": {
-      "type": "string"
+      "type": "string",
+      "description": "Grouping for the catalog table and doc navigation. Not part of any API."
      },
      "kind": {
-      "enum": [
-       "predicate",
-       "format",
-       "parse",
-       "generate",
-       "inspect",
-       "lookup",
-       "list",
-       "convert",
-       "calendar",
-       "network"
-      ]
+      "$ref": "#/$defs/kind"
      },
      "package": {
       "enum": [
@@ -84,27 +69,39 @@
        "apis"
       ]
      },
-     "network": {
-      "type": "boolean"
-     },
      "inBrazilianUtils": {
       "type": "boolean"
      },
-     "core40": {
-      "type": "boolean"
-     },
-     "provenance": {
-      "enum": [
-       "official",
-       "consensus",
-       "none"
-      ]
+     "partialHolds": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "item",
+        "decision",
+        "behaviour"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "item": {
+         "type": "string"
+        },
+        "decision": {
+         "type": "string",
+         "pattern": "^DEC-[0-9]+$"
+        },
+        "behaviour": {
+         "type": "string"
+        }
+       }
+      }
      },
      "sourceStatus": {
       "enum": [
        "read",
        "cited",
-       "unconfirmed"
+       "unconfirmed",
+       null
       ]
      },
      "sources": {
@@ -114,58 +111,19 @@
       }
      },
      "status": {
-      "enum": [
-       "ship",
-       "hold"
-      ]
+      "$ref": "#/$defs/status"
      },
-     "holdDecision": {
-      "type": [
-       "string",
-       "null"
-      ]
+     "hold": {
+      "$ref": "#/$defs/hold"
      },
-     "holdReason": {
-      "type": [
-       "string",
-       "null"
-      ]
+     "doc": {
+      "$ref": "#/$defs/doc"
      },
-     "holds": {
-      "type": "array",
-      "items": {
-       "type": "object",
-       "required": [
-        "item",
-        "decision"
-       ],
-       "properties": {
-        "item": {
-         "type": "string"
-        },
-        "decision": {
-         "type": "string"
-        },
-        "behaviour": {
-         "type": "string"
-        }
-       }
-      }
+     "provenance": {
+      "$ref": "#/$defs/provenance"
      },
-     "mode": {
-      "type": "boolean"
-     },
-     "mcpTool": {
-      "type": "string"
-     },
-     "cli": {
-      "type": "string"
-     },
-     "docs": {
-      "type": "string"
-     },
-     "behaviourDoc": {
-      "type": "boolean"
+     "deprecated": {
+      "$ref": "#/$defs/deprecated"
      },
      "note": {
       "type": "string"
@@ -177,51 +135,309 @@
    "type": "array",
    "items": {
     "type": "object",
+    "additionalProperties": false,
     "required": [
      "id",
      "table",
-     "source",
-     "provenance",
+     "sources",
      "licence",
      "usedBy",
-     "status"
-    ]
+     "status",
+     "hold",
+     "doc",
+     "provenance"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "table": {
+      "type": "string"
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "licence": {
+      "type": "string"
+     },
+     "usedBy": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "partialHolds": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "item",
+        "decision",
+        "behaviour"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "item": {
+         "type": "string"
+        },
+        "decision": {
+         "type": "string",
+         "pattern": "^DEC-[0-9]+$"
+        },
+        "behaviour": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "status": {
+      "$ref": "#/$defs/status"
+     },
+     "hold": {
+      "$ref": "#/$defs/hold"
+     },
+     "doc": {
+      "$ref": "#/$defs/doc"
+     },
+     "provenance": {
+      "$ref": "#/$defs/provenance"
+     },
+     "deprecated": {
+      "$ref": "#/$defs/deprecated"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
    }
   },
   "apiOperations": {
    "type": "array",
    "items": {
     "type": "object",
+    "additionalProperties": false,
     "required": [
      "id",
      "api",
      "op",
-     "provenance",
-     "status"
-    ]
+     "status",
+     "hold",
+     "doc",
+     "provenance"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "api": {
+      "type": "string"
+     },
+     "op": {
+      "type": "string"
+     },
+     "args": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "decision": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "status": {
+      "$ref": "#/$defs/status"
+     },
+     "hold": {
+      "$ref": "#/$defs/hold"
+     },
+     "doc": {
+      "$ref": "#/$defs/doc"
+     },
+     "provenance": {
+      "$ref": "#/$defs/provenance"
+     },
+     "deprecated": {
+      "$ref": "#/$defs/deprecated"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
    }
   },
   "cliCommands": {
    "type": "array",
    "items": {
     "type": "object",
+    "additionalProperties": false,
     "required": [
      "id",
      "command",
      "covers",
-     "status"
-    ]
+     "status",
+     "hold",
+     "doc",
+     "provenance"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "command": {
+      "type": "string"
+     },
+     "covers": {
+      "type": "string"
+     },
+     "status": {
+      "$ref": "#/$defs/status"
+     },
+     "hold": {
+      "$ref": "#/$defs/hold"
+     },
+     "doc": {
+      "$ref": "#/$defs/doc"
+     },
+     "provenance": {
+      "$ref": "#/$defs/provenance"
+     },
+     "deprecated": {
+      "$ref": "#/$defs/deprecated"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
    }
   },
   "mcpTools": {
    "type": "array",
    "items": {
     "type": "object",
+    "additionalProperties": false,
     "required": [
      "id",
      "covers",
-     "status"
-    ]
+     "status",
+     "hold",
+     "doc",
+     "provenance"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "covers": {
+      "type": "string"
+     },
+     "status": {
+      "$ref": "#/$defs/status"
+     },
+     "hold": {
+      "$ref": "#/$defs/hold"
+     },
+     "doc": {
+      "$ref": "#/$defs/doc"
+     },
+     "provenance": {
+      "$ref": "#/$defs/provenance"
+     },
+     "deprecated": {
+      "$ref": "#/$defs/deprecated"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ },
+ "$defs": {
+  "kind": {
+   "enum": [
+    "calendar",
+    "convert",
+    "format",
+    "generate",
+    "inspect",
+    "list",
+    "lookup",
+    "network",
+    "parse",
+    "predicate"
+   ]
+  },
+  "provenance": {
+   "enum": [
+    "official",
+    "consensus",
+    "none",
+    "unverified"
+   ]
+  },
+  "doc": {
+   "enum": [
+    "written",
+    "pending"
+   ]
+  },
+  "status": {
+   "enum": [
+    "ship",
+    "hold"
+   ]
+  },
+  "hold": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "required": [
+      "decision",
+      "reason"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "decision": {
+       "type": "string",
+       "pattern": "^DEC-[0-9]+$"
+      },
+      "reason": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  },
+  "deprecated": {
+   "type": "object",
+   "required": [
+    "since",
+    "replacedBy",
+    "removeIn"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "since": {
+     "type": "string"
+    },
+    "replacedBy": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "removeIn": {
+     "type": "string"
+    }
    }
   }
  }

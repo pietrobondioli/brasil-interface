@@ -1,6 +1,6 @@
 # CNJ unified process number (`legalProcess`)
 
-> Provenance: **official** · Source status: **read** · Family: `legal-and-registries` · Catalog: `legalProcess.isValid`, `legalProcess.format`, `legalProcess.generate` (specified here); `legalProcess.parse`, `legalProcess.getInfo` (no behaviour doc yet) · Status: ship (DEC-64)
+> Catalog (generated, do not edit): family `legal-and-registries` · `legalProcess.format` (consensus, cited), `legalProcess.generate` (consensus, cited), `legalProcess.getInfo` (pending), `legalProcess.isValid` (consensus, cited), `legalProcess.parse` (pending)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -27,8 +27,8 @@ Wrong, do not use: the validation "== 117" in `dr-a19` (its paragraph on §2). A
 | `legalProcess.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) |
 | `legalProcess.format` | format | `(value: string) -> string` | none stated | `invalid_input` |
 | `legalProcess.generate` | generate | `(options?) -> string` | `formatted: bool = false` | none |
-| `legalProcess.parse` | parse | `(value: string) -> string` | none stated | `invalid_input`. No behaviour doc yet |
-| `legalProcess.getInfo` | inspect | `(value: string) -> Record` | none stated | `invalid_input`, `invalid_check_digit`. No behaviour doc yet. Fields not stated in any source (open point 1) |
+| `legalProcess.parse` | parse · **pending** | `(value: string) -> string` | none stated | `invalid_input`. No behaviour doc yet |
+| `legalProcess.getInfo` | inspect · **pending** | `(value: string) -> Record` | none stated | `invalid_input`, `invalid_check_digit`. No behaviour doc yet. Fields not stated in any source (open point 1) |
 
 ## Normalisation
 
@@ -43,14 +43,14 @@ Wrong, do not use: the validation "== 117" in `dr-a19` (its paragraph on §2). A
 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `legalProcess.R1` | After normalisation the value is exactly 20 ASCII digits, in the order NNNNNNN, DD, AAAA, J, TR, OOOO (7, 2, 4, 1, 2, 4 digits) | all | `res-cnj-65-2008` art. 1 (layout as quoted in `dr-a19`); C-NORM-1, C-NORM-4, C-NORM-7 | official | cited |
+| `legalProcess.R1` | After normalisation the value is exactly 20 ASCII digits, in the order NNNNNNN, DD, AAAA, J, TR, OOOO (7, 2, 4, 1, 2, 4 digits) | all | `res-cnj-65-2008` art. 1 (layout as quoted in `dr-a19`); C-NORM-1, C-NORM-4, C-NORM-7 | consensus | cited |
 | `legalProcess.R2` | Separators are `-`, `.` and ASCII space, at any position. Any other character makes the value invalid. `/` is not a separator | all | C-NORM-3 | convention | - |
-| `legalProcess.R3` | DD for generation. Steps: (1) write NNNNNNN, AAAA, J, TR, OOOO as digits in that order and append `00`. This 20-digit number is N. (2) r = N mod 97. (3) DD = 98 - r, written with two digits. The table below is the full map. | generate | `dr-a19` (formula, quoting art. 1 §2); module read in `res-cnj-65-2008` | official | cited |
-| `legalProcess.R4` | Check. Steps: (1) normalise (R1, R2). (2) Write NNNNNNN, AAAA, J, TR, OOOO and DD in that order (DD last, 20 digits). (3) Compute the integer mod 97. (4) The value passes if the remainder is **1** (ISO 7064 MOD 97-10). | isValid | `res-cnj-65-2008` art. 1 §2 (module, read); `dr-a19` (order). The "== 117" in `dr-a19` is wrong | official | cited |
-| `legalProcess.R5` | R4 is the same test as N x 100 + DD ≡ 1 (mod 97). Generation (R3) gives DD from 02 to 98 only. But for three remainders R4 also passes a second DD: r = 0 passes 01 (and 98), r = 1 passes 00 (and 97), r = 96 passes 99 (and 02). Whether `isValid` must reject these is open (open point 2). | isValid | derived from R3 and R4 (checked with python, see examples) | official | cited |
+| `legalProcess.R3` | DD for generation. Steps: (1) write NNNNNNN, AAAA, J, TR, OOOO as digits in that order and append `00`. This 20-digit number is N. (2) r = N mod 97. (3) DD = 98 - r, written with two digits. The table below is the full map. | generate | `dr-a19` (formula, quoting art. 1 §2); module read in `res-cnj-65-2008` | consensus | cited |
+| `legalProcess.R4` | Check. Steps: (1) normalise (R1, R2). (2) Write NNNNNNN, AAAA, J, TR, OOOO and DD in that order (DD last, 20 digits). (3) Compute the integer mod 97. (4) The value passes if the remainder is **1** (ISO 7064 MOD 97-10). | isValid | `res-cnj-65-2008` art. 1 §2 (module, read); `dr-a19` (order). The "== 117" in `dr-a19` is wrong | consensus | cited |
+| `legalProcess.R5` | R4 is the same test as N x 100 + DD ≡ 1 (mod 97). Generation (R3) gives DD from 02 to 98 only. But for three remainders R4 also passes a second DD: r = 0 passes 01 (and 98), r = 1 passes 00 (and 97), r = 96 passes 99 (and 02). Whether `isValid` must reject these is open (open point 2). | isValid | derived from R3 and R4 (checked with python, see examples) | consensus | cited |
 | `legalProcess.R6` | `isValid` checks the check digits only (R4). It does not check J, TR or OOOO against the segment table (R7). | isValid | `dr-a19` states only the mod 97 test; open point 1 | convention | - |
 | `legalProcess.R7` | Segment table (reference data, not used by R4 or R8). J is the branch of the judiciary, TR the court code, OOOO the originating unit. Table below. | none yet | `dr-a19` (Tier 2, quoting Res. annexes; J = 7 incomplete) | consensus | cited |
-| `legalProcess.R8` | `format` returns the mask `NNNNNNN-DD.AAAA.J.TR.OOOO` for a value that passes R1 and R2. It does not run R4 (C-SIG-2). | format | C-SIG-2; `dr-a19` (mask) | official | cited |
+| `legalProcess.R8` | `format` returns the mask `NNNNNNN-DD.AAAA.J.TR.OOOO` for a value that passes R1 and R2. It does not run R4 (C-SIG-2). | format | C-SIG-2; `dr-a19` (mask) | consensus | cited |
 | `legalProcess.R9` | `generate` returns a 20-digit value that passes R1, R3 and R4. It is canonical unless `formatted: true`, then it uses the mask (R8). The fields NNNNNNN, AAAA, J, TR, OOOO are chosen by a rule not yet decided (open point 3). Test data only: a generated number may match a real case. | generate | C-SIG-5 | convention | - |
 
 Remainder map for R3 (full map, 97 values, no default). Read r in the first column plus the column offset:

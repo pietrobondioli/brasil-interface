@@ -1,8 +1,6 @@
 # Dates and holidays (`date`)
 
-> Provenance: **consensus** · Source status: **cited** · Family: `calendar` · Catalog: `date.isHoliday`; `date.isBusinessDay`, `date.addBusinessDays`, `date.subBusinessDays`, `date.differenceInBusinessDays`, `date.getHolidays` (not shipped yet); `date.convertToWords` (see open point 7) · Status: ship (DEC-57, DEC-58)
->
-> The catalog marks the `date` functions as `consensus` (DEC-49). The provenance is `consensus`, because C-PROV-1 gives the weakest provenance of the normative rules. The state rows outside SP, RJ, PR, AP, RO and GO, and Good Friday, are `consensus` (DEC-57). Open point 12.
+> Catalog (generated, do not edit): family `calendar` · `date.addBusinessDays` (pending), `date.convertToWords` (pending), `date.differenceInBusinessDays` (pending), `date.getHolidays` (pending), `date.isBusinessDay` (pending), `date.isHoliday` (pending), `date.subBusinessDays` (pending)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -18,9 +16,9 @@ Says whether a calendar day is a holiday in Brazil. There are two scopes. The na
 | `lei-6802-1980` | Lei 6.802/1980 | 1 | no article: `dr-partc` C1 item 2 | cited | 12/10 (Nossa Senhora Aparecida). Text not read |
 | `lei-14759-2023` | Lei 14.759/2023 | 1 | `dr-partc` C1 item 3 | cited | 20/11 (Consciência Negra) as a national holiday. Text not read. No source we have gives its effective date. Open point 2 |
 | `lei-9093-1995` | Lei 9.093/1995, art. 1 (I to III) and art. 2 | 1 | art. 1 I-III; art. 2 | cited | Art. 1: civil holidays (federal law, state data magna, municipal centenary). Art. 2: up to four municipal religious holidays, Good Friday included. Cite the Planalto text, not the Senate copy. Open point 1 |
-| `mgi-portaria-11460-2025` | Portaria MGI 11.460/2025 (not yet in `sources.json`) | 1 | via `dr-partc` C2 | cited | Federal calendar for 2026: holidays and optional points for federal administration. Text not read: the official gazette link is dead |
+| `mgi-portaria-11460-2025` | Portaria MGI 11.460/2025 | 1 | via `dr-partc` C2 | cited | Federal calendar for 2026: holidays and optional points for federal administration. Text not read: the official gazette link is dead |
 | `dr-partc` | Secondary research compilation (Dec 2026), Part C holidays | 2 | Part C | read | Cites the state laws, the STF rulings and the 2026 table. Each state row below has its own law |
-| `stf-adi-7898`, `stf-adi-4820`, `stf-adi-3940` | ADI 7898 (RJ), ADI 4820 (AP), ADI 3940 (RO) (not yet in `sources.json`) | 1 | via `dr-partc` C3 | cited | The STF portal returned 403 to our client. No decision was read in full |
+| `stf-adi-7898`, `stf-adi-4820`, `stf-adi-3940` | ADI 7898 (RJ), ADI 4820 (AP), ADI 3940 (RO) | 1 | via `dr-partc` C3 | cited | The STF portal returned 403 to our client. No decision was read in full |
 
 State laws have no ids in `sources.json`. The table names each one by its law, act or legislative portal.
 
@@ -37,13 +35,13 @@ Wrong citations, do not re-add:
 
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
-| `date.isHoliday` | predicate | `(date, uf?: string) -> bool` | none. The scope comes from the `uf` argument | `invalid_argument` (unknown UF or invalid date, open point 4), `unsupported` (UF on hold, R7), `unsupported` (conflict date, R9) |
-| `date.isBusinessDay` | predicate | `(date, uf?: string) -> bool` | none | not shipped yet. Signature proposed from the DEC-57 holds |
-| `date.addBusinessDays` | calendar | `(date, n: int, uf?: string) -> date` | none | not shipped yet. Signature proposed from the DEC-57 holds |
-| `date.subBusinessDays` | calendar | `(date, n: int, uf?: string) -> date` | none | not shipped yet. Signature proposed from the DEC-57 holds |
-| `date.differenceInBusinessDays` | calendar | `(from: date, to: date, uf?: string) -> int` | none | not shipped yet. Signature proposed from the DEC-57 holds |
-| `date.getHolidays` | list | `(year: int, uf?: string) -> list of holidays` | none | not shipped yet. The catalog says `list`, the convention puts `getHolidays` under `lookup` (open point 6) |
-| `date.convertToWords` | convert | not defined here | - | The catalog entry looks wrong (open point 7) |
+| `date.isHoliday` | predicate · **pending** | `(date, uf?: string) -> bool` | none. The scope comes from the `uf` argument | `invalid_argument` (unknown UF or invalid date, open point 4), `unsupported` (UF on hold, R7), `unsupported` (conflict date, R9) |
+| `date.isBusinessDay` | predicate · **pending** | `(date, uf?: string) -> bool` | none | not shipped yet. Signature proposed from the DEC-57 holds |
+| `date.addBusinessDays` | calendar · **pending** | `(date, n: int, uf?: string) -> date` | none | not shipped yet. Signature proposed from the DEC-57 holds |
+| `date.subBusinessDays` | calendar · **pending** | `(date, n: int, uf?: string) -> date` | none | not shipped yet. Signature proposed from the DEC-57 holds |
+| `date.differenceInBusinessDays` | calendar · **pending** | `(from: date, to: date, uf?: string) -> int` | none | not shipped yet. Signature proposed from the DEC-57 holds |
+| `date.getHolidays` | list · **pending** | `(year: int, uf?: string) -> list of holidays` | none | not shipped yet. The catalog says `list`, the convention puts `getHolidays` under `lookup` (open point 6) |
+| `date.convertToWords` | convert · **pending** | not defined here | - | The catalog entry looks wrong (open point 7) |
 
 "date" is the native date type of each language, not decided yet (open point 3). Return types follow the kind table in section 1 of `conventions.md` (C-SIG).
 
@@ -60,9 +58,9 @@ Wrong citations, do not re-add:
 |---|---|---|---|---|---|
 | `date.R1` | The function checks one calendar day. Time and time zone do not count. The caller reduces the instant to the local day first | all | Convention (no source) | convention | - |
 | `date.R2` | A date that does not exist (for example 30/02) raises `invalid_argument`. This goes against the predicate rule in C-SIG (a bad value gives `false`). Open point 4 | isHoliday and other functions with a date | C-ERR-1 (`date` under `invalid_argument`) | convention | - |
-| `date.R3` | Fixed national holidays: 1/1, 21/4, 1/5, 7/9, 12/10, 2/11, 15/11, 20/11 and 25/12. National scope (no `uf`), and also with `uf` (R6) | isHoliday, isBusinessDay, getHolidays | `lei-662-1949` art. 1 (1/1, 21/4, 1/5, 7/9, 2/11, 15/11, 25/12); `lei-6802-1980` (12/10); `lei-14759-2023` (20/11). Effective date of 20/11: open point 2 | official | cited |
+| `date.R3` | Fixed national holidays: 1/1, 21/4, 1/5, 7/9, 12/10, 2/11, 15/11, 20/11 and 25/12. National scope (no `uf`), and also with `uf` (R6) | isHoliday, isBusinessDay, getHolidays | `lei-662-1949` art. 1 (1/1, 21/4, 1/5, 7/9, 2/11, 15/11, 25/12); `lei-6802-1980` (12/10); `lei-14759-2023` (20/11). Effective date of 20/11: open point 2 | consensus | cited |
 | `date.R4` | Good Friday is a national holiday: Easter minus 2 days. Basis: federal practice (MGI ordinances and day counting in the CPC), per `dr-partc` C1. No law read makes it a national holiday: `lei-9093-1995` art. 2 treats it as a municipal religious holiday. Open point 1 | isHoliday, isBusinessDay, getHolidays | `dr-partc` C1 and C2 (03/04/2026); `lei-9093-1995` art. 2 | consensus | cited |
-| `date.R5` | Outside the national scope these are not holidays: Carnival (Monday and Tuesday), Ash Wednesday, Corpus Christi, the eve of Tiradentes, 24/12 and 31/12 afternoons, Dia do Servidor and other federal optional points. `isHoliday` without `uf` returns `false` for them | isHoliday | `dr-partc` C1 and C2; `mgi-portaria-11460-2025` (via `dr-partc`) | official | cited |
+| `date.R5` | Outside the national scope these are not holidays: Carnival (Monday and Tuesday), Ash Wednesday, Corpus Christi, the eve of Tiradentes, 24/12 and 31/12 afternoons, Dia do Servidor and other federal optional points. `isHoliday` without `uf` returns `false` for them | isHoliday | `dr-partc` C1 and C2; `mgi-portaria-11460-2025` (via `dr-partc`) | consensus | cited |
 | `date.R6` | With `uf`, the answer is `true` if the date is a national holiday (R3, R4) or falls on a confirmed row of the UF. Otherwise `false`. Proposal: the UF scope includes the national one (open point 5) | isHoliday | DEC-57; C-SIG-9; `dr-partc` C3 | per row (see table) | cited |
 | `date.R7` | A UF on hold (ES, MS, RN, RS, RR, SE, TO): with that UF the function raises `unsupported` for any date, including 25/12. Without `uf`, the national scope works | isHoliday (and other functions with `uf`) | DEC-57; catalog holds; C-ERR-1 | convention (DEC-57 decision) | - |
 | `date.R8` | Without `uf`, only the national scope applies. `uf` is an optional positional argument (open point 6) | isHoliday | C-SIG-9 | convention | - |
@@ -70,7 +68,7 @@ Wrong citations, do not re-add:
 | `date.R10` | Municipal holidays are out. Example: 8/12 in Manaus. With `uf` = AM, 8/12 is not `false` because of the municipal holiday: it goes through the AM conflict row, which raises `unsupported` (R9) | isHoliday | DEC-58; Manaus municipal council database | convention | cited |
 | `date.R11` | Easter by the anonymous Gregorian algorithm (Meeus/Jones/Butcher). Steps: a = year mod 19; b = year div 100; c = year mod 100; d = b div 4; e = b mod 4; f = (b + 8) div 25; g = (b - f + 1) div 3; h = (19a + b - d - g + 15) mod 30; i = c div 4; k = c mod 4; l = (32 + 2e + 2i - h - k) mod 7; m = (a + 11h + 22l) div 451; month = (h + l - 7m + 114) div 31; day = ((h + l - 7m + 114) mod 31) + 1 | Basis for R4, R12 | No source read. Matches 03/04/2026 and 04/06/2026 in `dr-partc` C2. Open point 8 | convention | unconfirmed |
 | `date.R12` | Movable from Easter: Carnival (Tuesday) = Easter - 47 days; Ash Wednesday = Easter - 46; Corpus Christi = Easter + 60. Used only for the RJ rows (Carnival, Corpus Christi) and the MA row (Corpus Christi) | isHoliday (RJ and MA rows) | `dr-partc` C2 (17/02/2026 and 04/06/2026) | convention | cited |
-| `date.R13` | SC: 25/11 moves to the following Sunday when it falls on a business day. In 2026, 25/11 is a Wednesday; the following Sunday is 29/11. Open point 9 | isHoliday (SC) | Lei 13.408/2005 ("transfers to Sunday") and Lei 18.531/2022 (consolidated text read); `dr-partc` C3 ("transfere automaticamente para o domingo subsequente") | official | cited |
+| `date.R13` | SC: 25/11 moves to the following Sunday when it falls on a business day. In 2026, 25/11 is a Wednesday; the following Sunday is 29/11. Open point 9 | isHoliday (SC) | Lei 13.408/2005 ("transfers to Sunday") and Lei 18.531/2022 (consolidated text read); `dr-partc` C3 ("transfere automaticamente para o domingo subsequente") | consensus | cited |
 
 ### State table (state scope, R6 to R9)
 

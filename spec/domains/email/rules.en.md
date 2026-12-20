@@ -1,6 +1,6 @@
 # E-mail (`email`)
 
-> Provenance: **consensus** · Source status: **read** · Family: `contact` · Catalog: `email.isValid` · Status: ship (DEC-60)
+> Catalog (generated, do not edit): family `contact` · `email.isValid` (consensus, read)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -13,11 +13,9 @@ An e-mail address as a text string: a local part, one `@`, and a domain. No gove
 | Id | Source | Tier | Locator | Status | Notes |
 |---|---|---|---|---|---|
 | `whatwg-html-email` | WHATWG HTML Living Standard, "valid e-mail address" | 2 | `https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address`, fetched 2026-12-20 | read | The only source for the rules below. Not a government source. The definition is an ABNF grammar plus a regular expression. We read a summary of the page, so the regular expression must be checked against the page before the spec is final (Open point 1). The page sets no overall length limit. The 63-character label limit is cited to RFC 1034 section 3.5 in the grammar comment. |
-| `ietf-rfc5322` (proposed id) | IETF RFC 5322, sections 3.2.3 and 3.4.1 | 2 | `https://www.rfc-editor.org/rfc/rfc5322` | not used | Fetched on 2026-05-19. Not used by any rule: DEC-60 picks WHATWG. Its `addr-spec` grammar is wider (quoted strings, comments, folding). Not in `sources.json`. |
+| `ietf-rfc5322` | IETF RFC 5322, sections 3.2.3 and 3.4.1 | 2 | `https://www.rfc-editor.org/rfc/rfc5322` | not used | Fetched on 2026-05-19. Not used by any rule: DEC-60 picks WHATWG. Its `addr-spec` grammar is wider (quoted strings, comments, folding). |
 
 What the sources do **not** settle: a total length limit (RFC 5321 gives 64 characters for the local part and 254 for the address; we did not read RFC 5321), IDN and Unicode addresses (Open point 3), and whether a dot can start, end or repeat in the local part (WHATWG says yes; RFC 5322 says no).
-
-Status conflict: the catalog says `sourceStatus: read` for `email.isValid`. `sources.json` says `cited` for `whatwg-html-email`. The page was read on 2026-12-20. Open: update `sources.json` to `read`.
 
 ## Functions
 

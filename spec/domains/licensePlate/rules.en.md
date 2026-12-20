@@ -1,6 +1,6 @@
 # Vehicle plate (`licensePlate`)
 
-> Provenance: **consensus** (the domain takes the weakest: `convertToMercosul`; `isValid`, `format`, `generate` and `getFormat` are **official**) · Source status: **read** (format), **cited** (conversion) · Family: `vehicles` · Catalog: `licensePlate.isValid`, `licensePlate.format`, `licensePlate.generate`, `licensePlate.getFormat`, `licensePlate.convertToMercosul`, `licensePlate.parse` · Status: ship
+> Catalog (generated, do not edit): family `vehicles` · `licensePlate.convertToMercosul` (consensus, cited), `licensePlate.format` (official, read), `licensePlate.generate` (official, read), `licensePlate.getFormat` (official, read), `licensePlate.isValid` (official, read), `licensePlate.parse` (pending)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -29,7 +29,7 @@ Not cited: CONTRAN Res. 780/2019. Its DOU link is dead, and its revocation by 96
 | `licensePlate.generate` | generate | `(options?) -> string` | `formatted: bool = false`; `format: string = "mercosul"` (`"mercosul"` or `"legacy"`, names chosen by this library, no source names them) | none |
 | `licensePlate.getFormat` | inspect | `(value: string) -> { format: string }` | none | `invalid_input` |
 | `licensePlate.convertToMercosul` | convert | `(value: string) -> string` | none | `invalid_input` |
-| `licensePlate.parse` | parse | `(value: string) -> string` | none | `invalid_input` (no behaviour doc yet) |
+| `licensePlate.parse` | parse · **pending** | `(value: string) -> string` | none | `invalid_input` (no behaviour doc yet) |
 
 ## Normalisation
 

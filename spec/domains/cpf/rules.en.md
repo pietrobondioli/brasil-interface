@@ -1,6 +1,6 @@
 # CPF (`cpf`)
 
-> Provenance: **consensus** · Source status: **cited** · Family: `check-digit-documents` · Catalog: `cpf.isValid`, `cpf.format`, `cpf.parse`, `cpf.generate`, `cpf.getInfo` · Status: ship (DEC-61)
+> Catalog (generated, do not edit): family `check-digit-documents` · `cpf.format` (consensus, cited), `cpf.generate` (consensus, cited), `cpf.getInfo` (consensus, cited), `cpf.isValid` (consensus, cited), `cpf.parse` (consensus, cited)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 

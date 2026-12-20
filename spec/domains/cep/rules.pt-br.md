@@ -1,6 +1,6 @@
 # CEP (`cep`)
 
-> Proveniência: **consensus** · Status da fonte: **cited** · Família: `territory` · Catálogo: `cep.isValid`, `cep.format`, `cep.generate`, `cep.getAddressInfo`, `cep.getInfoByAddress`; `cep.parse`, `cep.getState` (sem doc de comportamento ainda) · Status: ship (DEC-53 nas operações de rede)
+> Catálogo (gerado, não editar): família `territory` · `cep.format` (consensus, unconfirmed), `cep.generate` (consensus, unconfirmed), `cep.getAddressInfo` (pendente), `cep.getInfoByAddress` (pendente), `cep.getState` (pendente), `cep.isValid` (consensus, unconfirmed), `cep.parse` (pendente)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -15,10 +15,10 @@ Não há checagem de existência offline. Nenhuma fonte lida traz dígito verifi
 | Id | Fonte | Tier | Localização | Status | Notas |
 |---|---|---|---|---|---|
 | `correios-guia-enderecamento` | Guia de Endereçamento, Correios | 1 | Página de título | cited | Só o título foi lido. Não diz faixas por UF nem a máscara. Não usar para afirmar tamanho ou máscara antes de ler o corpo. |
-| `correios-tudo-sobre-cep` | Tudo sobre CEP, Correios | 1 | Página de título | cited | Só o título. Ainda não está no catálogo de fontes. |
-| `correios-busca-cep` | Busca CEP, Correios | 1 | Página de consulta | cited | Consulta interativa de faixas por UF e localidade. Sem lista em massa. Não serve como dado. Ainda não está no catálogo de fontes. |
-| `correios-manual-api-busca-cep` | Manual API Busca CEP, Correios | 1 | Nota 245 de `dr-parte` | cited | Não lido. O `dr-parte` diz que a API oficial usa credenciais contratuais. Ainda não está no catálogo de fontes. |
-| `correios-edne-basica` | e-DNE Básica, Correios | 1 | Tabela e notas 246 e 247 de `dr-parte` | unconfirmed | O `dr-parte` diz que existe versão Básica gratuita. A afirmação vem de notas secundárias (blog e Reddit), não do site dos Correios. Ainda não está no catálogo de fontes. |
+| `correios-tudo-sobre-cep` | Tudo sobre CEP, Correios | 1 | Página de título | cited | Só o título. |
+| `correios-busca-cep` | Busca CEP, Correios | 1 | Página de consulta | cited | Consulta interativa de faixas por UF e localidade. Sem lista em massa. Não serve como dado. |
+| `correios-manual-api-busca-cep` | Manual API Busca CEP, Correios | 1 | Nota 245 de `dr-parte` | cited | Não lido. O `dr-parte` diz que a API oficial usa credenciais contratuais. |
+| `correios-edne-basica` | e-DNE Básica, Correios | 1 | Tabela e notas 246 e 247 de `dr-parte` | unconfirmed | O `dr-parte` diz que existe versão Básica gratuita. A afirmação vem de notas secundárias (blog e Reddit), não do site dos Correios. |
 | `dr-parte` | Compilação secundária de pesquisa (dez 2026), Parte E, APIs públicas | 2 | Parte E, notas 243-249 | read | Limites e termos de ViaCEP, BrasilAPI e CepAberto. Não fixa tamanho nem máscara. |
 | `viacep` | ViaCEP | 2 | Página inicial; sonda com `01310100` (HTTP 200) | read | Sem SLA. Caminho `/ws/{cep}/json/`. Busca com mínimo de 3 caracteres e até 50 resultados (texto da home). Nenhum caso de "não encontrado" foi lido. |
 | `brasilapi` | BrasilAPI | 2 | Página do serviço; sonda do CEP v2 com `01310100` (HTTP 200) | read | Comunitária, em beta. Sem número de limite. O handler v1 devolve 429 a um cliente Go. Sondamos o CEP v2. Não é fonte de regra (DEC-53). |
@@ -34,10 +34,10 @@ Não reusar: `correios-busca-cep` como base de dados (é consulta interativa), n
 | `cep.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (devolve `false`) |
 | `cep.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `cep.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (só opção inválida) |
-| `cep.getAddressInfo` | network (`apis`) | `(cep: string, options?) -> Record \| none` | `provider: "viacep" \| "brasilapi"` (padrão a decidir, ver Pontos em aberto) | `invalid_input`; `network`, `timeout`, `rate_limited`, `upstream` (C-ERR-2) |
-| `cep.getInfoByAddress` | network (`apis`) | `(uf: string, city: string, street: string, options?) -> Record[]` | nenhuma | `invalid_argument` (UF); `invalid_input` (cidade ou rua com menos de 3 caracteres); `network`, `timeout`, `rate_limited`, `upstream` |
-| `cep.parse` | parse | `(value: string) -> string` | nenhuma | sem doc de comportamento ainda |
-| `cep.getState` | inspect | `(value: string) -> Record` | nenhuma | sem doc de comportamento ainda (depende de `data.cepRanges`, não lido) |
+| `cep.getAddressInfo` | network (`apis`) · **pendente** | `(cep: string, options?) -> Record \| none` | `provider: "viacep" \| "brasilapi"` (padrão a decidir, ver Pontos em aberto) | `invalid_input`; `network`, `timeout`, `rate_limited`, `upstream` (C-ERR-2) |
+| `cep.getInfoByAddress` | network (`apis`) · **pendente** | `(uf: string, city: string, street: string, options?) -> Record[]` | nenhuma | `invalid_argument` (UF); `invalid_input` (cidade ou rua com menos de 3 caracteres); `network`, `timeout`, `rate_limited`, `upstream` |
+| `cep.parse` | parse · **pendente** | `(value: string) -> string` | nenhuma | sem doc de comportamento ainda |
+| `cep.getState` | inspect · **pendente** | `(value: string) -> Record` | nenhuma | sem doc de comportamento ainda (depende de `data.cepRanges`, não lido) |
 
 Operações de rede (C-NET-1): em TS e Dart são assíncronas (`Promise`, `Future`). Em Python, Java, PHP, Go, Ruby e Rust são síncronas. Em C# o nome leva o sufixo `Async` e retorna `Task`. Em Elixir é uma chamada simples. Cada cliente recebe `baseUrl`, `timeout` (10 s), `userAgent` e nenhuma chave (C-NET-2).
 
@@ -120,7 +120,6 @@ Pendentes, sem resultado verificado: `getAddressInfo("01310100")` (resposta do V
 7. **Resposta de "não encontrado" do ViaCEP não lida.** C-ERR-2 cita `{"erro": true}`, mas nenhuma fonte leu esse corpo nem o código HTTP. O cliente v1 do repo só checa o status HTTP e devolve o JSON, sem olhar `erro`. Em aberto: o que o ViaCEP responde para um CEP bem formado e sem uso? Até testar, R11 segue `unconfirmed`.
 8. **Resposta de bloqueio por uso em massa não lida.** Em aberto: o ViaCEP responde 429, 403 ou outro código ao bloquear? Isso decide se vira `rate_limited` ou `upstream`.
 9. **Mínimo de 3 caracteres: por campo ou só na rua?** O texto da home diz "minimum 3 characters" sem dizer qual campo. R13 aplica aos dois (cidade e logradouro). Em aberto: confirmar esta leitura.
-10. **e-DNE Básica.** O `dr-parte` diz que existe versão Básica gratuita. A fonte são notas secundárias (246 e 247). A nota 245 diz que a API oficial usa credenciais contratuais. Em aberto: `correios-edne-basica` entra no catálogo de fontes, e com qual status? Hoje fica `unconfirmed`.
-11. **Ids de fonte fora do catálogo.** `correios-tudo-sobre-cep`, `correios-busca-cep`, `correios-manual-api-busca-cep` e `correios-edne-basica` não estão em `sources.json`. Em aberto: incluí-los, ou tirar as linhas.
-12. **Sem doc de comportamento ainda.** `cep.parse` e `cep.getState` ficam sem regras nesta doc. `cep.getState` depende do item 3.
+10. **e-DNE Básica.** O `dr-parte` diz que existe versão Básica gratuita. A fonte são notas secundárias (246 e 247). A nota 245 diz que a API oficial usa credenciais contratuais. `correios-edne-basica` fica `unconfirmed` até o texto dos Correios ser lido.
+11. **Sem doc de comportamento ainda.** `cep.parse` e `cep.getState` ficam sem regras nesta doc. `cep.getState` depende do item 3.
 13. **`cepAberto`** (`apis`, hold para v1.1, token) não entra nesta doc. Ver catálogo.

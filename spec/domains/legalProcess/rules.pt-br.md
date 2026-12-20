@@ -1,6 +1,6 @@
 # Número Único de Processo CNJ (`legalProcess`)
 
-> Proveniência: **official** · Status da fonte: **read** · Família: `legal-and-registries` · Catálogo: `legalProcess.isValid`, `legalProcess.format`, `legalProcess.generate` (especificados aqui); `legalProcess.parse`, `legalProcess.getInfo` (ainda sem doc de comportamento) · Status: ship (DEC-64)
+> Catálogo (gerado, não editar): família `legal-and-registries` · `legalProcess.format` (consensus, cited), `legalProcess.generate` (consensus, cited), `legalProcess.getInfo` (pendente), `legalProcess.isValid` (consensus, cited), `legalProcess.parse` (pendente)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -27,8 +27,8 @@ Errado, não usar: a validação "== 117" de `dr-a19` (parágrafo do §2). Um re
 | `legalProcess.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
 | `legalProcess.format` | format | `(value: string) -> string` | nenhuma informada | `invalid_input` |
 | `legalProcess.generate` | generate | `(options?) -> string` | `formatted: bool = false` | nenhum |
-| `legalProcess.parse` | parse | `(value: string) -> string` | nenhuma informada | `invalid_input`. Sem doc de comportamento ainda |
-| `legalProcess.getInfo` | inspect | `(value: string) -> Record` | nenhuma informada | `invalid_input`, `invalid_check_digit`. Sem doc de comportamento ainda. Campos não informados em nenhuma fonte (ponto em aberto 1) |
+| `legalProcess.parse` | parse · **pendente** | `(value: string) -> string` | nenhuma informada | `invalid_input`. Sem doc de comportamento ainda |
+| `legalProcess.getInfo` | inspect · **pendente** | `(value: string) -> Record` | nenhuma informada | `invalid_input`, `invalid_check_digit`. Sem doc de comportamento ainda. Campos não informados em nenhuma fonte (ponto em aberto 1) |
 
 ## Normalização
 
@@ -43,14 +43,14 @@ Errado, não usar: a validação "== 117" de `dr-a19` (parágrafo do §2). Um re
 
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `legalProcess.R1` | Depois da normalização o valor tem exatamente 20 dígitos ASCII, na ordem NNNNNNN, DD, AAAA, J, TR, OOOO (7, 2, 4, 1, 2, 4 dígitos) | todas | `res-cnj-65-2008` art. 1º (formato como citado em `dr-a19`); C-NORM-1, C-NORM-4, C-NORM-7 | official | cited |
+| `legalProcess.R1` | Depois da normalização o valor tem exatamente 20 dígitos ASCII, na ordem NNNNNNN, DD, AAAA, J, TR, OOOO (7, 2, 4, 1, 2, 4 dígitos) | todas | `res-cnj-65-2008` art. 1º (formato como citado em `dr-a19`); C-NORM-1, C-NORM-4, C-NORM-7 | consensus | cited |
 | `legalProcess.R2` | Os separadores são `-`, `.` e espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido. `/` não é separador | todas | C-NORM-3 | convention | - |
-| `legalProcess.R3` | DD para geração. Passos: (1) escreva NNNNNNN, AAAA, J, TR, OOOO como dígitos nessa ordem e acrescente `00`. Esse número de 20 dígitos é N. (2) r = N mod 97. (3) DD = 98 - r, escrito com dois dígitos. A tabela abaixo é o mapa completo. | generate | `dr-a19` (fórmula, citando art. 1º §2º); módulo lido em `res-cnj-65-2008` | official | cited |
-| `legalProcess.R4` | Conferência. Passos: (1) normalize (R1, R2). (2) Escreva NNNNNNN, AAAA, J, TR, OOOO e DD nessa ordem (DD por último, 20 dígitos). (3) Calcule o inteiro mod 97. (4) O valor passa se o resto for **1** (ISO 7064 MOD 97-10). | isValid | `res-cnj-65-2008` art. 1º §2º (módulo, lido); `dr-a19` (ordem). O "== 117" de `dr-a19` está errado | official | cited |
-| `legalProcess.R5` | R4 é o mesmo teste que N x 100 + DD ≡ 1 (mod 97). A geração (R3) dá DD só de 02 a 98. Mas para três restos o R4 também passa outro DD: r = 0 passa 01 (e 98), r = 1 passa 00 (e 97), r = 96 passa 99 (e 02). Se `isValid` deve rejeitar esses casos está em aberto (ponto em aberto 2). | isValid | derivado de R3 e R4 (conferido com python, ver exemplos) | official | cited |
+| `legalProcess.R3` | DD para geração. Passos: (1) escreva NNNNNNN, AAAA, J, TR, OOOO como dígitos nessa ordem e acrescente `00`. Esse número de 20 dígitos é N. (2) r = N mod 97. (3) DD = 98 - r, escrito com dois dígitos. A tabela abaixo é o mapa completo. | generate | `dr-a19` (fórmula, citando art. 1º §2º); módulo lido em `res-cnj-65-2008` | consensus | cited |
+| `legalProcess.R4` | Conferência. Passos: (1) normalize (R1, R2). (2) Escreva NNNNNNN, AAAA, J, TR, OOOO e DD nessa ordem (DD por último, 20 dígitos). (3) Calcule o inteiro mod 97. (4) O valor passa se o resto for **1** (ISO 7064 MOD 97-10). | isValid | `res-cnj-65-2008` art. 1º §2º (módulo, lido); `dr-a19` (ordem). O "== 117" de `dr-a19` está errado | consensus | cited |
+| `legalProcess.R5` | R4 é o mesmo teste que N x 100 + DD ≡ 1 (mod 97). A geração (R3) dá DD só de 02 a 98. Mas para três restos o R4 também passa outro DD: r = 0 passa 01 (e 98), r = 1 passa 00 (e 97), r = 96 passa 99 (e 02). Se `isValid` deve rejeitar esses casos está em aberto (ponto em aberto 2). | isValid | derivado de R3 e R4 (conferido com python, ver exemplos) | consensus | cited |
 | `legalProcess.R6` | `isValid` confere só os dígitos verificadores (R4). Não confere J, TR nem OOOO com a tabela de segmentos (R7). | isValid | `dr-a19` traz só o teste mod 97; ponto em aberto 1 | convention | - |
 | `legalProcess.R7` | Tabela de segmentos (dado de referência, não usada por R4 nem por R8). J é o segmento do Judiciário, TR o código do tribunal, OOOO a unidade de origem. Tabela abaixo. | nenhuma ainda | `dr-a19` (Tier 2, citando anexos da Resolução; J = 7 incompleto) | consensus | cited |
-| `legalProcess.R8` | `format` devolve a máscara `NNNNNNN-DD.AAAA.J.TR.OOOO` para um valor que cumpre R1 e R2. Não roda R4 (C-SIG-2). | format | C-SIG-2; `dr-a19` (máscara) | official | cited |
+| `legalProcess.R8` | `format` devolve a máscara `NNNNNNN-DD.AAAA.J.TR.OOOO` para um valor que cumpre R1 e R2. Não roda R4 (C-SIG-2). | format | C-SIG-2; `dr-a19` (máscara) | consensus | cited |
 | `legalProcess.R9` | `generate` devolve um valor de 20 dígitos que cumpre R1, R3 e R4. Vem na forma canônica salvo `formatted: true`, quando usa a máscara (R8). Os campos NNNNNNN, AAAA, J, TR, OOOO são escolhidos por uma regra ainda não decidida (ponto em aberto 3). Só para teste: um número gerado pode coincidir com um processo real. | generate | C-SIG-5 | convention | - |
 
 Mapa de restos de R3 (mapa completo, 97 valores, sem padrão). Leia r na primeira coluna mais o deslocamento da coluna:

@@ -1,6 +1,6 @@
 # CNPJ (`cnpj`)
 
-> Provenance: **consensus** · Source status: **read** · Family: `check-digit-documents` · Catalog: `cnpj.isValid`, `cnpj.format`, `cnpj.parse`, `cnpj.generate`, `cnpj.getInfo` · Status: ship (DEC-13)
+> Catalog (generated, do not edit): family `check-digit-documents` · `cnpj.format` (consensus, read), `cnpj.generate` (consensus, read), `cnpj.getInfo` (pending), `cnpj.isValid` (consensus, cited), `cnpj.parse` (consensus, read)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -28,7 +28,7 @@ Wrong citations, do not re-add: `manual-dv-cnpj.pdf` (not found on the Receita p
 | `cnpj.format` | format | `(value: string, options?) -> string` | none | `invalid_input` |
 | `cnpj.parse` | parse | `(value: string) -> string` | none | `invalid_input` |
 | `cnpj.generate` | generate | `(options?) -> string` | `formatted: bool = false` | none |
-| `cnpj.getInfo` | inspect | `(value: string) -> { root: string, branch: string, checkDigits: string }` (proposal, see Open points 6) | none | `invalid_input`, `invalid_check_digit` |
+| `cnpj.getInfo` | inspect · **pending** | `(value: string) -> { root: string, branch: string, checkDigits: string }` (proposal, see Open points 6) | none | `invalid_input`, `invalid_check_digit` |
 
 ## Normalisation
 

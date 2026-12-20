@@ -1,8 +1,6 @@
 # Municipality (`municipality`)
 
-> Provenance: **consensus** · Source status: **cited** · Family: `territory` · Catalog: `municipality.getCodeByName` (with a behaviour doc); `municipality.getByCode`, `municipality.list`, `municipality.listByAreaCode` (no behaviour doc yet) · Status: ship
->
-> The catalog says `official` and `read`. The sources do not support that: the DTB has not been read. See Open points, item 1.
+> Catalog (generated, do not edit): family `territory` · `municipality.getByCode` (pending), `municipality.getCodeByName` (pending), `municipality.list` (pending), `municipality.listByAreaCode` (pending)
 >
 > The PT-BR text is normative (C-DOC-1). This file must carry the same rule ids.
 
@@ -25,10 +23,10 @@ What the sources do **not** settle: the code of each municipality (the DTB was n
 
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
-| `municipality.getCodeByName` | lookup | `(name: string, uf: string) -> string \| none` (proposal, see Open points, item 3) | none | `invalid_argument` (UF); `invalid_input` (empty name or over 256 characters); `none` (no match) |
-| `municipality.getByCode` | lookup | no behaviour doc yet | | |
-| `municipality.list` | list | no behaviour doc yet | | |
-| `municipality.listByAreaCode` | list | no behaviour doc yet | | |
+| `municipality.getCodeByName` | lookup · **pending** | `(name: string, uf: string) -> string \| none` (proposal, see Open points, item 3) | none | `invalid_argument` (UF); `invalid_input` (empty name or over 256 characters); `none` (no match) |
+| `municipality.getByCode` | lookup · **pending** | no behaviour doc yet | | |
+| `municipality.list` | list · **pending** | no behaviour doc yet | | |
+| `municipality.listByAreaCode` | list · **pending** | no behaviour doc yet | | |
 
 The UF is an explicit argument (C-SIG-9). Without it the name has no meaning: municipality names repeat across UFs.
 
@@ -77,7 +75,7 @@ No source we have gives a municipality code, so the examples that return a code 
 
 ## Open points
 
-1. **Catalog label versus the DTB.** Open: should `municipality.getCodeByName` and the package `data.municipalities` be labelled `official` and `read` in the catalog, as they are now, or `cited` until the DTB is read? The catalog says `official` and `read`, while `sources.json` says `cited` for `ibge-dtb-2025` with the note "Files not parsed". Without reading the DTB, no code has been checked, so the `official` label only fits after that reading.
+1. **No `official` label until the DTB is read.** `ibge-dtb-2025` is `cited` ("Files not parsed"), so no code has been checked. The catalog marks the municipality functions as pending.
 2. **Name rules (R3, R4).** Open: which characters may a name have? Case, accents, spaces, hyphens, apostrophes and digits are not defined by any source. The R3 proposal covers only case, accents and spaces.
 3. **Return type (R6).** Open: should the result be the code as text (the current proposal) or a `Record` carrying `ibgeCode` (C-NAME-5)? The kind table (section 1, `lookup`) says `Record \| none`, which conflicts with the proposal and with the convention.
 4. **Same name twice in one UF.** Open: what happens when two municipalities share a name in one UF? We do not know whether this occurs. C-ERR-1 has no error kind for ambiguity. Options: return the first, raise an error, or return a list. Decide after the DTB is read.

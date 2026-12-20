@@ -1,6 +1,6 @@
 # Telefone (`phone`)
 
-> Proveniência: **official** · Status da fonte: **cited** · Família: `contact` · Catálogo: `phone.isValid`, `phone.format`, `phone.generate`, `phone.removeInternationalDialingCode` · Não cobertas aqui (sem doc de comportamento ainda): `phone.isValidLandline`, `phone.isValidMobile`, `phone.isValidService`, `phone.parse` · Status: ship (DEC-60, DEC-65)
+> Catálogo (gerado, não editar): família `contact` · `phone.format` (consensus, cited), `phone.generate` (consensus, cited), `phone.isValid` (consensus, cited), `phone.isValidLandline` (pendente), `phone.isValidMobile` (pendente), `phone.isValidService` (pendente), `phone.parse` (pendente), `phone.removeInternationalDialingCode` (consensus, cited)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -36,10 +36,10 @@ Citações erradas ou sem apoio, não readicionar:
 | `phone.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `phone.generate` | generate | `(options?) -> string` | `formatted: bool = false` | nenhum |
 | `phone.removeInternationalDialingCode` | convert | `(value: string) -> string` | nenhuma | `invalid_input` |
-| `phone.isValidLandline` | predicate (sem doc de comportamento ainda) | `(value: string) -> bool` | nenhuma | nenhum |
-| `phone.isValidMobile` | predicate (sem doc de comportamento ainda) | `(value: string) -> bool` | nenhuma | nenhum |
-| `phone.isValidService` | predicate (sem doc de comportamento ainda) | `(value: string) -> bool` | nenhuma | nenhum |
-| `phone.parse` | parse (sem doc de comportamento ainda) | `(value: string) -> string` | nenhuma | `invalid_input` |
+| `phone.isValidLandline` | predicate (sem doc de comportamento ainda) · **pendente** | `(value: string) -> bool` | nenhuma | nenhum |
+| `phone.isValidMobile` | predicate (sem doc de comportamento ainda) · **pendente** | `(value: string) -> bool` | nenhuma | nenhum |
+| `phone.isValidService` | predicate (sem doc de comportamento ainda) · **pendente** | `(value: string) -> bool` | nenhuma | nenhum |
+| `phone.parse` | parse (sem doc de comportamento ainda) · **pendente** | `(value: string) -> string` | nenhuma | `invalid_input` |
 
 As linhas sem doc de comportamento ainda estão aqui para o conjunto ficar completo. R6 e R7 dizem as regras que elas precisam.
 
@@ -56,13 +56,13 @@ As linhas sem doc de comportamento ainda estão aqui para o conjunto ficar compl
 
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `phone.R1` | Depois da normalização, o valor tem 10 dígitos (fixo) ou 11 dígitos (móvel): um DDD de 2 dígitos e um número de assinante. Qualquer outro tamanho é inválido | todos | `dr-a11` (8 e 9 dígitos depois do DDD), C-NORM-7 | official | cited |
+| `phone.R1` | Depois da normalização, o valor tem 10 dígitos (fixo) ou 11 dígitos (móvel): um DDD de 2 dígitos e um número de assinante. Qualquer outro tamanho é inválido | todos | `dr-a11` (8 e 9 dígitos depois do DDD), C-NORM-7 | consensus | cited |
 | `phone.R2` | Separadores são `(`, `)`, `-` e espaço, em qualquer posição, quantas vezes for. O `+` não é separador: só é aceito como o `+55` inicial removido pela R9. Qualquer outro `+` torna o valor inválido para `isValid`, `format` e `parse` | todos | C-NORM-3 (ver Ponto em aberto 2) | convention | n/a |
-| `phone.R3` | O DDD (os 2 primeiros dígitos da forma canônica) tem de ser um dos 67 códigos da tabela abaixo | isValid | `dr-a11`, `anatel-res-749-2022` | official | cited |
-| `phone.R4` | Assinante móvel: 9 dígitos, primeiro dígito `9`. A forma móvel vale em todo o país desde 06/11/2016 | isValid, format, generate | `dr-a11` (data citada a um site secundário) | official | cited |
-| `phone.R5` | Assinante fixo: 8 dígitos, primeiro dígito `2`, `3`, `4` ou `5` | isValid, format | `dr-a11` | official | cited |
+| `phone.R3` | O DDD (os 2 primeiros dígitos da forma canônica) tem de ser um dos 67 códigos da tabela abaixo | isValid | `dr-a11`, `anatel-res-749-2022` | consensus | cited |
+| `phone.R4` | Assinante móvel: 9 dígitos, primeiro dígito `9`. A forma móvel vale em todo o país desde 06/11/2016 | isValid, format, generate | `dr-a11` (data citada a um site secundário) | consensus | cited |
+| `phone.R5` | Assinante fixo: 8 dígitos, primeiro dígito `2`, `3`, `4` ou `5` | isValid, format | `dr-a11` | consensus | cited |
 | `phone.R6` | `isValid` é verdadeiro quando valem R1, R2 e R3 e o número do assinante cumpre R4 (9 dígitos) ou R5 (8 dígitos). Um valor de 10 dígitos com assinante no formato móvel, ou de 11 dígitos com assinante no formato fixo, é inválido. `isValid` não aceita números de serviço | isValid | R1-R5; exclusão de serviço é convenção | convention | n/a |
-| `phone.R7` | Números de serviço (sem doc de comportamento ainda, `isValidService`): CNG tem 11 dígitos, começa com `0` e cobre os prefixos `0300`, `0303`, `0500`, `0800` e `0900`. Códigos de utilidade pública têm 3 dígitos, com possíveis dígitos de extensão. A lista de códigos de utilidade válidos não está na compilação | isValidService (sem doc de comportamento ainda) | `anatel-res-749-2022` arts. 27-28, via `dr-a11` | official | cited (lista de códigos de utilidade: não confirmado) |
+| `phone.R7` | Números de serviço (sem doc de comportamento ainda, `isValidService`): CNG tem 11 dígitos, começa com `0` e cobre os prefixos `0300`, `0303`, `0500`, `0800` e `0900`. Códigos de utilidade pública têm 3 dígitos, com possíveis dígitos de extensão. A lista de códigos de utilidade válidos não está na compilação | isValidService (sem doc de comportamento ainda) | `anatel-res-749-2022` arts. 27-28, via `dr-a11` | consensus | cited (lista de códigos de utilidade: não confirmado) |
 | `phone.R8` | A checagem de DDD é sempre ligada (DEC-18). `phone.isValid` não recebe `mode`. O modo estrito/permissivo da DEC-65 vale só para chaves Pix (`pixKey`) | isValid | DEC-18; DEC-65 | convention | n/a |
 | `phone.R9` | `removeInternationalDialingCode`: depois do trim, um `+55` inicial é removido e o resto do valor volta sem mudança (separadores mantidos). Um `55` sem `+` não é removido. Valor sem prefixo `+55` volta sem mudança. Se não sobrar nada depois da remoção, lança `invalid_input` | removeInternationalDialingCode | forma `+55`: `dr-a15` (forma E.164). `55` sem `+` não é removido: DDD 55 está na tabela (RS) | convention | cited (só a forma `+55`) |
 | `phone.R10` | `format` confere R1 e a regra do assinante (R4 ou R5). Não confere R3 (C-SIG-2: só forma). Devolve `DD NNNN-NNNN` (fixo) ou `DD NNNNN-NNNN` (móvel) | format | C-SIG-2; máscara dos exemplos de `dr-a11` | convention | cited (exemplos) |

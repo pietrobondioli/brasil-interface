@@ -1,6 +1,6 @@
 # CNH, national driver's licence number (`cnh`)
 
-> Provenance: **consensus** · Source status: **cited** · Family: `check-digit-documents` · Catalog: `cnh.isValid`, `cnh.format`, `cnh.parse`, `cnh.generate` · Status: ship (DEC-63); display format is an open point
+> Catalog (generated, do not edit): family `check-digit-documents` · `cnh.format` (hold, DEC-43), `cnh.generate` (consensus, cited), `cnh.isValid` (consensus, cited), `cnh.parse` (official, read)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -17,7 +17,7 @@ The check digit rule is not in any official text we read. It comes from the seco
 | `res-contran-1020-2025` | Resolução CONTRAN 1.020/2025 | 1 | Art. 10, I and II (PDF p. 3) | read | Structure only: 9 characters + 2 check digits (I); 9 characters + 1 check digit for the espelho (II). Says "caracteres", not "dígitos" (open point 1). No weights, no check-digit rule. Art. 140 XIII cites "1.008, de 24 de abril de 2004" (year looks wrong, not used here). Art. 142 not read. |
 | `res-contran-886-2021` | Resolução CONTRAN 886/2021 | 1 | Art. 4, III and §1 | read | Quote: "O dígito é calculado pelo sistema DSR, utilizando rotina denominada 'módulo 11' e sempre que o resto da divisão for 0 (zero) ou 1 (um), o dígito será 0 (zero)." No weights, no positions. Our reading says this rule is for the RENACH form number. Another reading: it covers the 2-digit registro nacional, the espelho and the RENACH. Conflict (open point 5). No rule below cites it. |
 | `dr-a3` | Secondary research compilation (Dec 2026), A3 CNH | 2 | Section A3 | read | Full algorithm (weights, dsc step), all-same rejection, rejected variant, 5 worked examples. Consensus, not official. |
-| `res-contran-192-2006` | Resolução CONTRAN 192/2006 | 1 | not read | unconfirmed | **Not yet in the source catalog.** The secondary compilation says it is revoked and held the old weights (`dr-a3`). Its text has not been read. Needed before R4 and R5 can be `official`. |
+| `res-contran-192-2006` | Resolução CONTRAN 192/2006 | 1 | not read | unconfirmed | The secondary compilation says it is revoked and held the old weights (`dr-a3`). Its text has not been read. Needed before R4 and R5 can be `official`. |
 
 What the sources do **not** settle: the check-digit weights in an official text, whether letters can appear in the number, and the display mask.
 
@@ -28,9 +28,9 @@ Wrong citations, do not re-add: Lei 12.309/2010 (LDO 2011) and Lei 15.321/2025 a
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
 | `cnh.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) |
-| `cnh.format` | format | `(value: string, options?) -> string` | open point (no mask in any source) | `invalid_input` |
+| `cnh.format` | format · **hold (DEC-43)** | `(value: string, options?) -> string` | open point (no mask in any source) | `invalid_input` |
 | `cnh.parse` | parse | `(value: string) -> string` | none | `invalid_input` |
-| `cnh.generate` | generate | `(options?) -> string` | `formatted` only if a mask is decided (open point 2) | none |
+| `cnh.generate` | generate | `() -> string` | none (no mask, DEC-43) | none |
 
 No `mode` option: no source gives a strict and a permissive reading (C-MODE-1).
 

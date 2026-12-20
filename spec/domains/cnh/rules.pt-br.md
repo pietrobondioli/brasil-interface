@@ -1,6 +1,6 @@
 # CNH, número da Carteira Nacional de Habilitação (`cnh`)
 
-> Proveniência: **consensus** · Status da fonte: **cited** · Família: `check-digit-documents` · Catálogo: `cnh.isValid`, `cnh.format`, `cnh.parse`, `cnh.generate` · Status: ship (DEC-63); formato de exibição é ponto em aberto
+> Catálogo (gerado, não editar): família `check-digit-documents` · `cnh.format` (em espera, DEC-43), `cnh.generate` (consensus, cited), `cnh.isValid` (consensus, cited), `cnh.parse` (official, read)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -17,7 +17,7 @@ A regra do dígito verificador não está em nenhum texto oficial que lemos. Ela
 | `res-contran-1020-2025` | Resolução CONTRAN 1.020/2025 | 1 | Art. 10, I e II (p. 3 do PDF) | read | Só estrutura: 9 caracteres + 2 dígitos verificadores (I); 9 caracteres + 1 dígito verificador no espelho (II). Diz "caracteres", não "dígitos" (ponto em aberto 1). Sem pesos, sem regra de dígito. O art. 140 XIII cita "1.008, de 24 de abril de 2004" (o ano parece errado, não usado aqui). Art. 142 não lido. |
 | `res-contran-886-2021` | Resolução CONTRAN 886/2021 | 1 | Art. 4, III e §1 | read | Texto: "O dígito é calculado pelo sistema DSR, utilizando rotina denominada 'módulo 11' e sempre que o resto da divisão for 0 (zero) ou 1 (um), o dígito será 0 (zero)." Sem pesos, sem posições. Nossa leitura diz que essa regra vale para o número do formulário RENACH. Outra leitura diz que vale para o registro nacional de 2 dígitos, o espelho e o RENACH. Conflito (ponto em aberto 5). Nenhuma regra abaixo cita essa fonte. |
 | `dr-a3` | Compilação secundária de pesquisa (dez 2026), A3 CNH | 2 | Seção A3 | read | Algoritmo completo (pesos, passo dsc), rejeição de dígitos repetidos, variante rejeitada, 5 exemplos calculados. Consenso, não oficial. |
-| `res-contran-192-2006` | Resolução CONTRAN 192/2006 | 1 | não lida | unconfirmed | **Ainda não está no catálogo de fontes.** A compilação secundária diz que ela foi revogada e trazia os pesos antigos (`dr-a3`). O texto não foi lido. Precisa existir antes de R4 e R5 virarem `official`. |
+| `res-contran-192-2006` | Resolução CONTRAN 192/2006 | 1 | não lida | unconfirmed | A compilação secundária diz que ela foi revogada e trazia os pesos antigos (`dr-a3`). O texto não foi lido. Precisa existir antes de R4 e R5 virarem `official`. |
 
 O que as fontes **não** resolvem: os pesos do dígito verificador num texto oficial, se a CNH pode ter letras e o formato de exibição.
 
@@ -28,9 +28,9 @@ Citações erradas, não readicionar: Lei 12.309/2010 (LDO 2011) e Lei 15.321/20
 | Id | Tipo | Assinatura (canônica) | Opções | Erros |
 |---|---|---|---|---|
 | `cnh.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
-| `cnh.format` | format | `(value: string, options?) -> string` | ponto em aberto (nenhuma fonte traz máscara) | `invalid_input` |
+| `cnh.format` | format · **em espera (DEC-43)** | `(value: string, options?) -> string` | ponto em aberto (nenhuma fonte traz máscara) | `invalid_input` |
 | `cnh.parse` | parse | `(value: string) -> string` | nenhuma | `invalid_input` |
-| `cnh.generate` | generate | `(options?) -> string` | `formatted` só se a máscara for decidida (ponto em aberto 2) | nenhum |
+| `cnh.generate` | generate | `() -> string` | nenhuma (sem máscara, DEC-43) | nenhum |
 
 Sem opção `mode`: nenhuma fonte dá uma leitura estrita e outra permissiva (C-MODE-1).
 

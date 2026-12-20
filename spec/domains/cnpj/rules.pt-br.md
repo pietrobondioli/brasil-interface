@@ -1,6 +1,6 @@
 # CNPJ (`cnpj`)
 
-> Proveniência: **consensus** · Status da fonte: **read** · Família: `check-digit-documents` · Catálogo: `cnpj.isValid`, `cnpj.format`, `cnpj.parse`, `cnpj.generate`, `cnpj.getInfo` · Status: ship (DEC-13)
+> Catálogo (gerado, não editar): família `check-digit-documents` · `cnpj.format` (consensus, read), `cnpj.generate` (consensus, read), `cnpj.getInfo` (pendente), `cnpj.isValid` (consensus, cited), `cnpj.parse` (consensus, read)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -28,7 +28,7 @@ Citações erradas, não readicionar: `manual-dv-cnpj.pdf` (não encontrado nas 
 | `cnpj.format` | format | `(value: string, options?) -> string` | nenhuma | `invalid_input` |
 | `cnpj.parse` | parse | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `cnpj.generate` | generate | `(options?) -> string` | `formatted: bool = false` | nenhum |
-| `cnpj.getInfo` | inspect | `(value: string) -> { root: string, branch: string, checkDigits: string }` (proposta, ver Pontos em aberto 6) | nenhuma | `invalid_input`, `invalid_check_digit` |
+| `cnpj.getInfo` | inspect · **pendente** | `(value: string) -> { root: string, branch: string, checkDigits: string }` (proposta, ver Pontos em aberto 6) | nenhuma | `invalid_input`, `invalid_check_digit` |
 
 ## Normalização
 

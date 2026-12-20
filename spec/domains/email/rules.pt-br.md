@@ -1,6 +1,6 @@
 # E-mail (`email`)
 
-> Proveniência: **consensus** · Status da fonte: **read** · Família: `contact` · Catálogo: `email.isValid` · Status: ship (DEC-60)
+> Catálogo (gerado, não editar): família `contact` · `email.isValid` (consensus, read)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -13,11 +13,9 @@ Um endereço de e-mail como texto: parte local, um `@` e um domínio. Nenhum ór
 | Id | Fonte | Tier | Localização | Status | Notas |
 |---|---|---|---|---|---|
 | `whatwg-html-email` | WHATWG HTML Living Standard, "valid e-mail address" | 2 | `https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address`, lido em 20/12/2026 | read | A única fonte das regras abaixo. Não é fonte do governo. A definição é uma gramática ABNF mais uma expressão regular. Lemos um resumo da página, então a expressão regular precisa ser conferida com a página antes de a especificação ser final (Ponto em aberto 1). A página não põe limite de tamanho total. O limite de 63 caracteres por rótulo é citado à RFC 1034 seção 3.5, no comentário da gramática. |
-| `ietf-rfc5322` (id proposto) | IETF RFC 5322, seções 3.2.3 e 3.4.1 | 2 | `https://www.rfc-editor.org/rfc/rfc5322` | não usada | Buscada em 19/05/2026. Nenhuma regra a usa: a DEC-60 escolhe o WHATWG. Sua gramática `addr-spec` é mais ampla (strings entre aspas, comentários, dobras). Não está em `sources.json`. |
+| `ietf-rfc5322` | IETF RFC 5322, seções 3.2.3 e 3.4.1 | 2 | `https://www.rfc-editor.org/rfc/rfc5322` | não usada | Buscada em 19/05/2026. Nenhuma regra a usa: a DEC-60 escolhe o WHATWG. Sua gramática `addr-spec` é mais ampla (strings entre aspas, comentários, dobras). Não está em `sources.json`. |
 
 O que as fontes **não** resolvem: um limite de tamanho total (a RFC 5321 dá 64 caracteres para a parte local e 254 para o endereço; não lemos a RFC 5321), endereços IDN e Unicode (Ponto em aberto 3), e se um ponto pode começar, terminar ou se repetir na parte local (o WHATWG diz que sim; a RFC 5322 diz que não).
-
-Conflito de status: o catálogo diz `sourceStatus: read` para `email.isValid`. O `sources.json` diz `cited` para `whatwg-html-email`. A página foi lida em 20/12/2026. Em aberto: atualizar o `sources.json` para `read`.
 
 ## Funções
 

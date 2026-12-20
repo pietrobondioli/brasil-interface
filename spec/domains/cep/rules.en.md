@@ -1,6 +1,6 @@
 # CEP (`cep`)
 
-> Provenance: **consensus** · Source status: **cited** · Family: `territory` · Catalog: `cep.isValid`, `cep.format`, `cep.generate`, `cep.getAddressInfo`, `cep.getInfoByAddress`; `cep.parse`, `cep.getState` (no behaviour doc yet) · Status: ship (DEC-53 on the network operations)
+> Catalog (generated, do not edit): family `territory` · `cep.format` (consensus, unconfirmed), `cep.generate` (consensus, unconfirmed), `cep.getAddressInfo` (pending), `cep.getInfoByAddress` (pending), `cep.getState` (pending), `cep.isValid` (consensus, unconfirmed), `cep.parse` (pending)
 >
 > The PT-BR text is normative (C-DOC-1). This file must carry the same rule ids.
 
@@ -15,10 +15,10 @@ There is no existence check offline. No source we read gives a check digit. So `
 | Id | Source | Tier | Locator | Status | Notes |
 |---|---|---|---|---|---|
 | `correios-guia-enderecamento` | Guia de Endereçamento (Correios addressing guide) | 1 | Title page | cited | Only the title was read. It does not say the ranges per UF or the mask. Do not use it to claim the length or the mask until the body is read. |
-| `correios-tudo-sobre-cep` | Tudo sobre CEP, Correios | 1 | Title page | cited | Title only. Not yet in the source catalog. |
-| `correios-busca-cep` | Busca CEP, Correios | 1 | Lookup page | cited | Interactive lookup of ranges by UF and locality. No bulk list. Not usable as data. Not yet in the source catalog. |
-| `correios-manual-api-busca-cep` | Manual API Busca CEP, Correios | 1 | Note 245 of `dr-parte` | cited | Not read. `dr-parte` says the official API uses contract credentials. Not yet in the source catalog. |
-| `correios-edne-basica` | e-DNE Básica, Correios | 1 | Table and notes 246 and 247 of `dr-parte` | unconfirmed | `dr-parte` says a free Basic version exists. The claim comes from secondary notes (a blog and a Reddit post), not from the Correios site. Not yet in the source catalog. |
+| `correios-tudo-sobre-cep` | Tudo sobre CEP, Correios | 1 | Title page | cited | Title only. |
+| `correios-busca-cep` | Busca CEP, Correios | 1 | Lookup page | cited | Interactive lookup of ranges by UF and locality. No bulk list. Not usable as data. |
+| `correios-manual-api-busca-cep` | Manual API Busca CEP, Correios | 1 | Note 245 of `dr-parte` | cited | Not read. `dr-parte` says the official API uses contract credentials. |
+| `correios-edne-basica` | e-DNE Básica, Correios | 1 | Table and notes 246 and 247 of `dr-parte` | unconfirmed | `dr-parte` says a free Basic version exists. The claim comes from secondary notes (a blog and a Reddit post), not from the Correios site. |
 | `dr-parte` | Secondary research compilation (Dec 2026), Part E public APIs | 2 | Part E, notes 243-249 | read | Limits and terms of ViaCEP, BrasilAPI and CepAberto. Does not fix the length or the mask. |
 | `viacep` | ViaCEP | 2 | Home page; probe with `01310100` (HTTP 200) | read | No SLA. Path `/ws/{cep}/json/`. Address search needs at least 3 characters and returns at most 50 results (home page text). No "not found" case was read. |
 | `brasilapi` | BrasilAPI | 2 | Service page; probe of CEP v2 with `01310100` (HTTP 200) | read | Community service, in beta. No rate limit number. The v1 handler returns 429 to a Go client. We probed CEP v2. Not a rule source (DEC-53). |
@@ -34,10 +34,10 @@ Do not reuse: `correios-busca-cep` as a dataset (it is an interactive lookup), o
 | `cep.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) |
 | `cep.format` | format | `(value: string) -> string` | none | `invalid_input` |
 | `cep.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (bad option only) |
-| `cep.getAddressInfo` | network (`apis`) | `(cep: string, options?) -> Record \| none` | `provider: "viacep" \| "brasilapi"` (default to be decided, see Open points) | `invalid_input`; `network`, `timeout`, `rate_limited`, `upstream` (C-ERR-2) |
-| `cep.getInfoByAddress` | network (`apis`) | `(uf: string, city: string, street: string, options?) -> Record[]` | none | `invalid_argument` (UF); `invalid_input` (city or street under 3 characters); `network`, `timeout`, `rate_limited`, `upstream` |
-| `cep.parse` | parse | `(value: string) -> string` | none | no behaviour doc yet |
-| `cep.getState` | inspect | `(value: string) -> Record` | none | no behaviour doc yet (needs `data.cepRanges`, not read) |
+| `cep.getAddressInfo` | network (`apis`) · **pending** | `(cep: string, options?) -> Record \| none` | `provider: "viacep" \| "brasilapi"` (default to be decided, see Open points) | `invalid_input`; `network`, `timeout`, `rate_limited`, `upstream` (C-ERR-2) |
+| `cep.getInfoByAddress` | network (`apis`) · **pending** | `(uf: string, city: string, street: string, options?) -> Record[]` | none | `invalid_argument` (UF); `invalid_input` (city or street under 3 characters); `network`, `timeout`, `rate_limited`, `upstream` |
+| `cep.parse` | parse · **pending** | `(value: string) -> string` | none | no behaviour doc yet |
+| `cep.getState` | inspect · **pending** | `(value: string) -> Record` | none | no behaviour doc yet (needs `data.cepRanges`, not read) |
 
 Network operations (C-NET-1): in TS and Dart they are async (`Promise`, `Future`). In Python, Java, PHP, Go, Ruby and Rust they are sync. In C# the name gets the `Async` suffix and returns `Task`. In Elixir it is a plain call. Each client takes `baseUrl`, `timeout` (10 s), `userAgent` and no key (C-NET-2).
 
@@ -120,7 +120,6 @@ Pending, no verified result: `getAddressInfo("01310100")` (the ViaCEP reply with
 7. **ViaCEP "not found" reply not read.** C-ERR-2 cites `{"erro": true}`, but no source read that body or its HTTP status. The v1 client in the repo checks only the HTTP status and returns the JSON, without looking at `erro`. Open: what does ViaCEP reply for a well-formed CEP that is not in use? Until it is tested, R11 stays `unconfirmed`.
 8. **Reply when ViaCEP blocks mass use not read.** Open: does ViaCEP answer 429, 403 or another code when it blocks a client? That decides whether it maps to `rate_limited` or `upstream`.
 9. **Minimum 3 characters: per field or street only?** The home page says "minimum 3 characters" without naming the field. R13 applies it to both city and street. Open: confirm this reading.
-10. **e-DNE Básica.** `dr-parte` says a free Basic version exists. The sources are secondary notes (246 and 247). Note 245 says the official API uses contract credentials. Open: should `correios-edne-basica` go into the source catalog, and with which status? It stays `unconfirmed` for now.
-11. **Source ids not in the catalog.** `correios-tudo-sobre-cep`, `correios-busca-cep`, `correios-manual-api-busca-cep` and `correios-edne-basica` are not in `sources.json`. Open: add them, or drop the rows.
-12. **No behaviour doc yet.** `cep.parse` and `cep.getState` have no rules in this doc. `cep.getState` depends on item 3.
+10. **e-DNE Básica.** `dr-parte` says a free Basic version exists. The sources are secondary notes (246 and 247). Note 245 says the official API uses contract credentials. `correios-edne-basica` stays `unconfirmed` until the Correios text is read.
+11. **No behaviour doc yet.** `cep.parse` and `cep.getState` have no rules in this doc. `cep.getState` depends on item 3.
 13. **`cepAberto`** (`apis`, hold for v1.1, token) is not in this doc. See the catalog.

@@ -1,6 +1,6 @@
 # Phone (`phone`)
 
-> Provenance: **official** · Source status: **cited** · Family: `contact` · Catalog: `phone.isValid`, `phone.format`, `phone.generate`, `phone.removeInternationalDialingCode` · Not covered here (no behaviour doc yet): `phone.isValidLandline`, `phone.isValidMobile`, `phone.isValidService`, `phone.parse` · Status: ship (DEC-60, DEC-65)
+> Catalog (generated, do not edit): family `contact` · `phone.format` (consensus, cited), `phone.generate` (consensus, cited), `phone.isValid` (consensus, cited), `phone.isValidLandline` (pending), `phone.isValidMobile` (pending), `phone.isValidService` (pending), `phone.parse` (pending), `phone.removeInternationalDialingCode` (consensus, cited)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -36,10 +36,10 @@ Wrong or unsupported citations, do not re-add:
 | `phone.format` | format | `(value: string) -> string` | none | `invalid_input` |
 | `phone.generate` | generate | `(options?) -> string` | `formatted: bool = false` | none |
 | `phone.removeInternationalDialingCode` | convert | `(value: string) -> string` | none | `invalid_input` |
-| `phone.isValidLandline` | predicate (no behaviour doc yet) | `(value: string) -> bool` | none | none |
-| `phone.isValidMobile` | predicate (no behaviour doc yet) | `(value: string) -> bool` | none | none |
-| `phone.isValidService` | predicate (no behaviour doc yet) | `(value: string) -> bool` | none | none |
-| `phone.parse` | parse (no behaviour doc yet) | `(value: string) -> string` | none | `invalid_input` |
+| `phone.isValidLandline` | predicate (no behaviour doc yet) · **pending** | `(value: string) -> bool` | none | none |
+| `phone.isValidMobile` | predicate (no behaviour doc yet) · **pending** | `(value: string) -> bool` | none | none |
+| `phone.isValidService` | predicate (no behaviour doc yet) · **pending** | `(value: string) -> bool` | none | none |
+| `phone.parse` | parse (no behaviour doc yet) · **pending** | `(value: string) -> string` | none | `invalid_input` |
 
 Rows with no behaviour doc yet are listed so the set is complete. R6 and R7 state the rules they need.
 
@@ -56,13 +56,13 @@ Rows with no behaviour doc yet are listed so the set is complete. R6 and R7 stat
 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `phone.R1` | After normalisation, the value is 10 digits (fixed) or 11 digits (mobile): a 2-digit DDD and a subscriber number. Any other length is invalid | all | `dr-a11` (8 and 9 digits after DDD), C-NORM-7 | official | cited |
+| `phone.R1` | After normalisation, the value is 10 digits (fixed) or 11 digits (mobile): a 2-digit DDD and a subscriber number. Any other length is invalid | all | `dr-a11` (8 and 9 digits after DDD), C-NORM-7 | consensus | cited |
 | `phone.R2` | Separators are `(`, `)`, `-` and space, any position, any number of times. A `+` is not a separator: it is accepted only as the leading `+55` removed by R9. Any other `+` makes the value invalid for `isValid`, `format` and `parse` | all | C-NORM-3 (see Open point 2) | convention | n/a |
-| `phone.R3` | The DDD (first 2 digits of the canonical form) must be one of the 67 codes in the table below | isValid | `dr-a11`, `anatel-res-749-2022` | official | cited |
-| `phone.R4` | Mobile subscriber: 9 digits, first digit `9`. Mobile form is used nationwide since 06/11/2016 | isValid, format, generate | `dr-a11` (date cited to a secondary site) | official | cited |
-| `phone.R5` | Fixed subscriber: 8 digits, first digit `2`, `3`, `4` or `5` | isValid, format | `dr-a11` | official | cited |
+| `phone.R3` | The DDD (first 2 digits of the canonical form) must be one of the 67 codes in the table below | isValid | `dr-a11`, `anatel-res-749-2022` | consensus | cited |
+| `phone.R4` | Mobile subscriber: 9 digits, first digit `9`. Mobile form is used nationwide since 06/11/2016 | isValid, format, generate | `dr-a11` (date cited to a secondary site) | consensus | cited |
+| `phone.R5` | Fixed subscriber: 8 digits, first digit `2`, `3`, `4` or `5` | isValid, format | `dr-a11` | consensus | cited |
 | `phone.R6` | `isValid` is true when R1, R2 and R3 hold and the subscriber number satisfies R4 (9 digits) or R5 (8 digits). A 10-digit value with a mobile-shaped subscriber, or an 11-digit value with a fixed-shaped subscriber, is invalid. `isValid` does not accept service numbers | isValid | R1-R5; service exclusion is convention | convention | n/a |
-| `phone.R7` | Service numbers (no behaviour doc yet, `isValidService`): CNG is 11 digits starting with `0` and covering the prefixes `0300`, `0303`, `0500`, `0800` and `0900`. Utility codes are 3 digits, with possible extension digits. The list of valid utility codes is not in the compilation | isValidService (no behaviour doc yet) | `anatel-res-749-2022` arts. 27-28, via `dr-a11` | official | cited (utility code list: unconfirmed) |
+| `phone.R7` | Service numbers (no behaviour doc yet, `isValidService`): CNG is 11 digits starting with `0` and covering the prefixes `0300`, `0303`, `0500`, `0800` and `0900`. Utility codes are 3 digits, with possible extension digits. The list of valid utility codes is not in the compilation | isValidService (no behaviour doc yet) | `anatel-res-749-2022` arts. 27-28, via `dr-a11` | consensus | cited (utility code list: unconfirmed) |
 | `phone.R8` | DDD check is always on (DEC-18). `phone.isValid` takes no `mode`. The strict/permissive mode of DEC-65 applies to Pix keys only (`pixKey`) | isValid | DEC-18; DEC-65 | convention | n/a |
 | `phone.R9` | `removeInternationalDialingCode`: after trimming, a leading `+55` is removed and the rest of the value is returned unchanged (separators kept). A bare `55` is not removed. A value with no `+55` prefix is returned unchanged. If nothing is left after the removal, raise `invalid_input` | removeInternationalDialingCode | `+55` form: `dr-a15` (E.164 form). Bare `55` not removed: DDD 55 is in the table (RS) | convention | cited (the `+55` form only) |
 | `phone.R10` | `format` checks R1 and the subscriber rule (R4 or R5). It does not check R3 (C-SIG-2: shape only). It returns `DD NNNN-NNNN` (fixed) or `DD NNNNN-NNNN` (mobile) | format | C-SIG-2; mask from `dr-a11` examples | convention | cited (examples) |

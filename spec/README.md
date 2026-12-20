@@ -2,17 +2,35 @@
 
 The product contract of brasil-interface: what every function does, in every language, and why. Implementations, the Lean model and the conformance tests are built from these files.
 
+## What to read
+
+- **To implement a function:** [`conventions/conventions.md`](conventions/conventions.md), the domain's behaviour doc (`domains/<d>/rules.pt-br.md`, PT-BR is normative), the function's row in [`catalog/catalog.json`](catalog/catalog.json), and the domain's cases. Only functions with `"doc": "written"` may be implemented. A `pending` function is in scope but not specified (C-PROV-6).
+- **To build codegen, the Lean model or the conformance harness:** [`interface/contract-format.md`](interface/contract-format.md) and [`schema/`](schema/).
+- **To see why a choice was made:** [`DECISIONS.md`](DECISIONS.md).
+
+## Files
+
 | Path | What |
 |---|---|
+| [`VERSION`](VERSION) | Spec version (C-VER-1). `catalog.json` must carry the same `specVersion` |
 | [`DECISIONS.md`](DECISIONS.md) | Every contract choice, with the rejected alternative and the reason |
-| [`catalog/catalog.json`](catalog/catalog.json) | v1.0 scope: functions, data packages, API ops, CLI, MCP (source of truth) |
-| [`catalog/catalog.md`](catalog/catalog.md) | Generated readable table (`python3 -I spec/tools/catalog.py`) |
+| [`catalog/catalog.json`](catalog/catalog.json) | v1.0 scope: functions, data packages, API operations, CLI, MCP. Each item has a status (`ship` or `hold`) and a doc status (`written` or `pending`). `family` only groups rows for reading |
+| [`catalog/catalog.md`](catalog/catalog.md) | Generated readable table |
 | [`catalog/sources.json`](catalog/sources.json) | Source registry: id, issuer, tier, URL, read status |
-| [`conventions/conventions.md`](conventions/conventions.md) | Cross-cutting conventions (names, errors, null/options, normalisation, modes, provenance, versioning, docs) |
-| [`conventions/naming.json`](conventions/naming.json) | Machine-readable naming map for 10 languages, CLI, MCP |
+| [`conventions/conventions.md`](conventions/conventions.md) | Cross-cutting rules: kinds and signatures, names, errors, null and options, normalisation, modes, provenance, network, versioning, docs |
+| [`conventions/naming.json`](conventions/naming.json) | Machine-readable naming and type map for 10 languages, CLI, MCP |
 | [`conventions/behaviour-doc-template.md`](conventions/behaviour-doc-template.md) | Template for `domains/<d>/rules.*.md` |
-| [`interface/contract-format.md`](interface/contract-format.md) | Shared interface contract: JSON spec format, rule descriptors, cases, oracle hooks, consumers |
+| [`interface/contract-format.md`](interface/contract-format.md) | Contract format: JSON layout, check-digit descriptors, cases, oracle hooks, consumers |
+| [`interface/examples/`](interface/examples/) | Descriptor examples in the contract format, validated against the schema |
 | [`schema/`](schema/) | JSON Schemas for catalog, contract and cases |
-| [`domains/<d>/rules.{pt-br,en}.md`](domains/) | Behaviour docs (PT-BR normative) |
+| [`domains/<d>/rules.{pt-br,en}.md`](domains/) | Behaviour docs. Line 3 of each is generated from the catalog |
 
-Check: `python3 -I spec/tools/catalog.py --check` (catalog consistency, generated table up to date, behaviour docs present with matching rule ids).
+## Checks (CI runs all three)
+
+```
+python3 -I spec/tools/catalog.py --check   # catalog vs docs: doc status, computed provenance, rule ids, source ids, generated text
+python3 -I spec/tools/descriptor.py        # evaluates and lints the check-digit descriptors in the examples
+python3 -I spec/tools/schemas.py           # validates JSON against the schemas (needs the jsonschema package)
+```
+
+Run `python3 -I spec/tools/catalog.py` without `--check` to regenerate `catalog.md` and the doc header lines.

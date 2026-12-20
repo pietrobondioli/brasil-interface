@@ -1,6 +1,6 @@
 # Boleto (`boleto`)
 
-> Proveniência: **consensus** · Status da fonte: **cited** · Família: `payments` · Catálogo: `boleto.isValid`, `boleto.format`, `boleto.parse`, `boleto.generate`, `boleto.getInfo` · Status: ship (DEC-60)
+> Catálogo (gerado, não editar): família `payments` · `boleto.format` (pendente), `boleto.generate` (pendente), `boleto.getInfo` (pendente), `boleto.isValid` (consensus, unconfirmed), `boleto.parse` (pendente)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -35,10 +35,10 @@ Não são fontes destas regras:
 | Id | Tipo | Assinatura (canônica) | Opções | Erros | Doc |
 |---|---|---|---|---|---|
 | `boleto.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) | este documento |
-| `boleto.format` | format | `(value: string) -> string` (código de barras de 44 dígitos para LD com máscara; proposta) | nenhuma | `invalid_input` | sem behaviour doc ainda |
-| `boleto.parse` | parse | `(value: string) -> string` (código de barras canônico de 44 dígitos; proposta, ver ponto em aberto 1 e 2) | nenhuma | `invalid_input` | sem behaviour doc ainda |
-| `boleto.generate` | generate | `(options?) -> string` | a definir (ponto em aberto 9) | `invalid_argument` | sem behaviour doc ainda (usa R13) |
-| `boleto.getInfo` | inspect | `(value: string) -> Record` (tipo, fator, valor; a definir) | nenhuma | `invalid_input`, `invalid_check_digit` | sem behaviour doc ainda (usa R13) |
+| `boleto.format` | format · **pendente** | `(value: string) -> string` (código de barras de 44 dígitos para LD com máscara; proposta) | nenhuma | `invalid_input` | sem behaviour doc ainda |
+| `boleto.parse` | parse · **pendente** | `(value: string) -> string` (código de barras canônico de 44 dígitos; proposta, ver ponto em aberto 1 e 2) | nenhuma | `invalid_input` | sem behaviour doc ainda |
+| `boleto.generate` | generate · **pendente** | `(options?) -> string` | a definir (ponto em aberto 9) | `invalid_argument` | sem behaviour doc ainda (usa R13) |
+| `boleto.getInfo` | inspect · **pendente** | `(value: string) -> Record` (tipo, fator, valor; a definir) | nenhuma | `invalid_input`, `invalid_check_digit` | sem behaviour doc ainda (usa R13) |
 
 `isValid` está na core 40 da brazilian-utils (catálogo). As demais funções não são deste documento; as assinaturas são propostas e não estão aprovadas.
 

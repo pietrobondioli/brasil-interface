@@ -1,6 +1,6 @@
 # PIS/PASEP (`pis`)
 
-> Provenance: **official** · Source status: **cited** · Family: `check-digit-documents` · Catalog: `pis.isValid`, `pis.format`, `pis.parse`, `pis.generate` · Status: ship (DEC-62)
+> Catalog (generated, do not edit): family `check-digit-documents` · `pis.format` (consensus, cited), `pis.generate` (consensus, cited), `pis.isValid` (consensus, cited), `pis.parse` (consensus, cited)
 >
 > PT-BR is normative (C-DOC-1). Both files carry the same rule ids.
 
@@ -42,13 +42,13 @@ Wrong citations, not to be used: Caixa GRRF layout 028 (an FGTS layout; service 
 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `pis.R1` | After normalisation the value is exactly 11 ASCII digits. Any other length or character makes it invalid | all | `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 | official | cited |
+| `pis.R1` | After normalisation the value is exactly 11 ASCII digits. Any other length or character makes it invalid | all | `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 | consensus | cited |
 | `pis.R2` | Separators are `.`, `-` and space, at any position and any number of times. Any other character makes the value invalid | all | C-NORM-3 (DEC-11) | convention | n/a |
-| `pis.R3` | s = Σ dᵢ × wᵢ over digits 1 to 10, with weights w = 3, 2, 9, 8, 7, 6, 5, 4, 3, 2. Digit 11 is not in the sum | isValid, generate | `siprev-rv03` (A6); `ans-sib-xml-2019` §7 | official | cited |
-| `pis.R4` | r = s mod 11. DV = 0 if r is 0 or 1. Otherwise DV = 11 − r. The full map is in the table below | isValid, generate | `siprev-rv03` (A6); `ans-sib-xml-2019` §7 | official | cited |
-| `pis.R5` | Digit 11 must equal DV from R4. Otherwise the value is invalid | isValid | `siprev-rv03` (A6) | official | cited |
+| `pis.R3` | s = Σ dᵢ × wᵢ over digits 1 to 10, with weights w = 3, 2, 9, 8, 7, 6, 5, 4, 3, 2. Digit 11 is not in the sum | isValid, generate | `siprev-rv03` (A6); `ans-sib-xml-2019` §7 | consensus | cited |
+| `pis.R4` | r = s mod 11. DV = 0 if r is 0 or 1. Otherwise DV = 11 − r. The full map is in the table below | isValid, generate | `siprev-rv03` (A6); `ans-sib-xml-2019` §7 | consensus | cited |
+| `pis.R5` | Digit 11 must equal DV from R4. Otherwise the value is invalid | isValid | `siprev-rv03` (A6) | consensus | cited |
 | `pis.R6` | `00000000000` is invalid. It passes R3 to R5 (s = 0, DV = 0), and only this rule rejects it | isValid, generate | DEC-62; C-PROV-1 (convention) | convention | n/a |
-| `pis.R7` | format returns `XXX.XXXXX.XX-X` for a value that passes R1 and R2. It does not check R3 to R6 (C-SIG-2) | format | C-SIG-2, C-NORM-6; mask from `dr-a6` | official | cited |
+| `pis.R7` | format returns `XXX.XXXXX.XX-X` for a value that passes R1 and R2. It does not check R3 to R6 (C-SIG-2) | format | C-SIG-2, C-NORM-6; mask from `dr-a6` | consensus | cited |
 | `pis.R8` | parse returns the canonical form (11 digits) for a value that passes R1 and R2. It does not check R3 to R6 | parse | C-SIG-2, C-NORM-6 | convention | n/a |
 | `pis.R9` | generate returns a value that passes R1 and R3 to R6, so never `00000000000`. The 10 base digits are uniform random. Canonical form unless `formatted: true`. Test data only (C-SIG-5) | generate | C-SIG-5, C-NORM-6 | convention | n/a |
 

@@ -163,6 +163,15 @@
    "note": ""
   },
   {
+   "id": "correios-busca-cep",
+   "title": "Busca CEP (Correios lookup page)",
+   "issuer": "Correios",
+   "tier": 1,
+   "status": "cited",
+   "url": null,
+   "note": "Interactive lookup of ranges by UF and locality; no bulk list."
+  },
+  {
    "id": "correios-edne-basica",
    "title": "Correios e-DNE Básica (CEP database)",
    "issuer": "Correios",
@@ -181,6 +190,24 @@
    "note": "Title read only."
   },
   {
+   "id": "correios-manual-api-busca-cep",
+   "title": "Manual API Busca CEP",
+   "issuer": "Correios",
+   "tier": 1,
+   "status": "cited",
+   "url": null,
+   "note": "Not read. The official API needs contract credentials (per `dr-parte`)."
+  },
+  {
+   "id": "correios-tudo-sobre-cep",
+   "title": "Tudo sobre CEP",
+   "issuer": "Correios",
+   "tier": 1,
+   "status": "cited",
+   "url": null,
+   "note": "Title only."
+  },
+  {
    "id": "datasus-cid10",
    "title": "DATASUS CID-10",
    "issuer": "DATASUS",
@@ -197,6 +224,15 @@
    "status": "cited",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/D10977.htm",
    "note": ""
+  },
+  {
+   "id": "decreto-12002-2024",
+   "title": "Decreto 12.002/2024 (amounts in figures and words in federal acts)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "cited",
+   "url": null,
+   "note": "Cited by `dr-a18`; does not change the currency algorithm."
   },
   {
    "id": "decreto-2784-1913",
@@ -478,6 +514,15 @@
    "note": "Per-UF comparison; where the two agree, that rule is used."
   },
   {
+   "id": "ietf-rfc5322",
+   "title": "IETF RFC 5322, sections 3.2.3 and 3.4.1",
+   "issuer": "IETF",
+   "tier": 2,
+   "status": "read",
+   "url": "https://www.rfc-editor.org/rfc/rfc5322",
+   "note": "Not used by any rule: email follows WHATWG (DEC-46)."
+  },
+  {
    "id": "in-rfb-1828-2018",
    "title": "IN RFB 1.828/2018 (CAEPF)",
    "issuer": "Receita Federal",
@@ -521,6 +566,15 @@
    "status": "unconfirmed",
    "url": null,
    "note": "Paid standard, unread."
+  },
+  {
+   "id": "kmee-fator-2025",
+   "title": "Kmee blog: due-date factor change from 22/02/2025",
+   "issuer": "Kmee",
+   "tier": 2,
+   "status": "cited",
+   "url": null,
+   "note": "Only for the date the boleto factor restarted; cited by `dr-a14`."
   },
   {
    "id": "lc-116-2003",
@@ -647,6 +701,15 @@
    "status": "cited",
    "url": null,
    "note": ""
+  },
+  {
+   "id": "mgi-portaria-11460-2025",
+   "title": "Portaria MGI 11.460/2025 (federal calendar 2026)",
+   "issuer": "MGI",
+   "tier": 1,
+   "status": "cited",
+   "url": null,
+   "note": "Text not read: the official gazette link is dead."
   },
   {
    "id": "mte-cbo",
@@ -881,6 +944,33 @@
    "status": "read",
    "url": null,
    "note": ""
+  },
+  {
+   "id": "stf-adi-3940",
+   "title": "STF ADI 3940 (RO, 18/06)",
+   "issuer": "STF",
+   "tier": 1,
+   "status": "cited",
+   "url": null,
+   "note": "STF portal returned 403; decision not read."
+  },
+  {
+   "id": "stf-adi-4820",
+   "title": "STF ADI 4820 (AP, 25/07)",
+   "issuer": "STF",
+   "tier": 1,
+   "status": "cited",
+   "url": null,
+   "note": "STF portal returned 403; decision not read."
+  },
+  {
+   "id": "stf-adi-7898",
+   "title": "STF ADI 7898 (RJ, Corpus Christi)",
+   "issuer": "STF",
+   "tier": 1,
+   "status": "cited",
+   "url": null,
+   "note": "STF portal returned 403; decision not read."
   },
   {
    "id": "svrs-cclasstrib",

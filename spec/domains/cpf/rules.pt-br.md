@@ -1,6 +1,6 @@
 # CPF (`cpf`)
 
-> Proveniência: **consensus** · Status da fonte: **cited** · Família: `check-digit-documents` · Catálogo: `cpf.isValid`, `cpf.format`, `cpf.parse`, `cpf.generate`, `cpf.getInfo` · Status: ship (DEC-61)
+> Catálogo (gerado, não editar): família `check-digit-documents` · `cpf.format` (consensus, cited), `cpf.generate` (consensus, cited), `cpf.getInfo` (consensus, cited), `cpf.isValid` (consensus, cited), `cpf.parse` (consensus, cited)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

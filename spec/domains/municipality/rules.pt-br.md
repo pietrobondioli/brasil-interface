@@ -1,8 +1,6 @@
 # Município (`municipality`)
 
-> Proveniência: **consensus** · Status da fonte: **cited** · Família: `territory` · Catálogo: `municipality.getCodeByName` (com doc de comportamento); `municipality.getByCode`, `municipality.list`, `municipality.listByAreaCode` (sem doc de comportamento ainda) · Status: ship
->
-> O catálogo diz `official` e `read`. As fontes não sustentam isso: a DTB não foi lida. Ver Pontos em aberto, item 1.
+> Catálogo (gerado, não editar): família `territory` · `municipality.getByCode` (pendente), `municipality.getCodeByName` (pendente), `municipality.list` (pendente), `municipality.listByAreaCode` (pendente)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -25,10 +23,10 @@ O que as fontes **não** resolvem: os códigos de cada município (a DTB não fo
 
 | Id | Tipo | Assinatura (canônica) | Opções | Erros |
 |---|---|---|---|---|
-| `municipality.getCodeByName` | lookup | `(name: string, uf: string) -> string \| none` (proposta, ver Pontos em aberto, item 3) | nenhuma | `invalid_argument` (UF); `invalid_input` (nome vazio ou com mais de 256 caracteres); `none` (sem casamento) |
-| `municipality.getByCode` | lookup | sem doc de comportamento ainda | | |
-| `municipality.list` | list | sem doc de comportamento ainda | | |
-| `municipality.listByAreaCode` | list | sem doc de comportamento ainda | | |
+| `municipality.getCodeByName` | lookup · **pendente** | `(name: string, uf: string) -> string \| none` (proposta, ver Pontos em aberto, item 3) | nenhuma | `invalid_argument` (UF); `invalid_input` (nome vazio ou com mais de 256 caracteres); `none` (sem casamento) |
+| `municipality.getByCode` | lookup · **pendente** | sem doc de comportamento ainda | | |
+| `municipality.list` | list · **pendente** | sem doc de comportamento ainda | | |
+| `municipality.listByAreaCode` | list · **pendente** | sem doc de comportamento ainda | | |
 
 A UF é argumento explícito (C-SIG-9). Sem ela, o nome não tem sentido: nomes de município se repetem entre UFs.
 
@@ -77,7 +75,7 @@ Nenhuma fonte que temos traz código de município, então os exemplos que devol
 
 ## Pontos em aberto
 
-1. **Rótulo do catálogo versus a DTB.** Em aberto: `municipality.getCodeByName` e o pacote `data.municipalities` devem ficar com `official` e `read` no catálogo, como estão, ou com `cited` até a DTB ser lida? O catálogo diz `official` e `read`, e o `sources.json` diz `cited` para `ibge-dtb-2025`, com a nota "Files not parsed". Sem ler a DTB, nenhum código foi conferido, então o selo `official` só cabe depois dessa leitura.
+1. **Sem selo `official` até ler a DTB.** `ibge-dtb-2025` está `cited` ("Files not parsed"), então nenhum código foi conferido. O catálogo marca as funções de município como pendentes.
 2. **Regras de nome (R3, R4).** Em aberto: quais caracteres um nome pode ter? Caixa, acentos, espaços, hífen, apóstrofo e dígitos não são definidos por nenhuma fonte. A proposta de R3 cobre só caixa, acentos e espaços.
 3. **Tipo do retorno (R6).** Em aberto: o resultado deve ser o código como texto (a proposta atual) ou um `Record` com `ibgeCode` (C-NAME-5)? A tabela de tipos (seção 1, `lookup`) diz `Record \| none`, o que conflita com a proposta e com a convenção.
 4. **Nome repetido na mesma UF.** Em aberto: o que acontece quando dois municípios têm o mesmo nome dentro de uma UF? Não sabemos se isso ocorre. C-ERR-1 não tem tipo de erro para ambiguidade. Opções: devolver o primeiro, lançar erro, ou devolver lista. Decidir depois de ler a DTB.

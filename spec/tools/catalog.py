@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Check spec/catalog/catalog.json and write spec/catalog/catalog.md from it.
+"""Check spec/catalog/catalog.json against the behaviour docs, and write the generated parts.
 
 Usage: python3 -I spec/tools/catalog.py [--check]
---check fails if catalog.md is out of date instead of writing it.
+
+Writes spec/catalog/catalog.md and line 3 (the catalog line) of every behaviour doc.
+--check writes nothing and fails if any generated text is out of date.
 Stdlib only.
 """
 import json
@@ -12,74 +14,187 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CATALOG = ROOT / "spec/catalog/catalog.json"
-SOURCES = ROOT / "spec/catalog/sources.json"
-OUT = ROOT / "spec/catalog/catalog.md"
+SPEC = ROOT / "spec"
+CATALOG = SPEC / "catalog/catalog.json"
+SOURCES = SPEC / "catalog/sources.json"
+OUT = SPEC / "catalog/catalog.md"
 
 KINDS = {"predicate", "format", "parse", "generate", "inspect", "lookup", "list", "convert", "calendar", "network"}
-PROVENANCE = {"official", "consensus", "none"}
+PROVENANCE = {"official", "consensus", "none", "unverified"}
 SOURCE_STATUS = {"read", "cited", "unconfirmed"}
 STATUS = {"ship", "hold"}
+DOC = {"written", "pending"}
+RANK = {"read": 0, "cited": 1, "unconfirmed": 2}
+DEC = re.compile(r"^DEC-\d+$")
 RULE_ID = re.compile(r"`([a-zA-Z0-9]+\.R\d+)`")
+RULE_ROW = re.compile(r"^\| `([a-zA-Z0-9]+)\.(R\d+)` \|(.*)\|\s*$")
+FN_ROW = re.compile(r"^\| `([a-zA-Z0-9]+)\.([a-zA-Z0-9]+)` \|")
+# Backticked ids that look like source ids (lower-case words joined by hyphens, with a digit or a known prefix).
+SOURCE_LIKE = re.compile(r"`((?:dr|res|lei|in|decreto|portaria|anatel|bcb|cnj|stf|mgi|ibge|ietf|kmee|correios|whatwg|febraban|nfe|nfse|conv|lc)-[a-z0-9-]+)`")
+PENDING_WORD = {"en": "**pending**", "pt-br": "**pendente**"}
+HOLD_WORD = {"en": "**hold", "pt-br": "**em espera"}
+LANGS = ("pt-br", "en")
 
 
-def errors(cat, sources):
+def doc_path(domain, lang):
+    return SPEC / f"domains/{domain}/rules.{lang}.md"
+
+
+def rule_rows(domain, ops):
+    """Rule rows of the EN doc: (rule, ops it applies to, provenance, status)."""
+    rows = []
+    for line in doc_path(domain, "en").read_text().splitlines():
+        m = RULE_ROW.match(line)
+        if not m:
+            continue
+        cells = [c.strip() for c in m.group(3).split("|")]
+        applies = cells[1]
+        hit = set(ops) if re.search(r"\ball\b", applies.lower()) else set()
+        hit |= {o for o in ops if re.search(rf"(?<![A-Za-z]){o}(?![A-Za-z])", applies)}
+        prov = cells[-2].split()[0] if cells[-2] else ""
+        status = cells[-1].split()[0] if cells[-1] else ""
+        rows.append((m.group(2), hit, prov, status))
+    return rows
+
+
+def computed(rows, op):
+    """C-PROV-1: function provenance and source status from its normative rules."""
+    norm = [r for r in rows if op in r[1] and r[2] in ("official", "consensus")]
+    if not norm:
+        return "none", None
+    prov = "official" if all(r[2] == "official" and r[3] == "read" for r in norm) else "consensus"
+    status = max((r[3] for r in norm), key=lambda s: RANK.get(s, 2))
+    return prov, status if status in RANK else "unconfirmed"
+
+
+def header(domain, fs, lang):
+    fam = fs[0]["family"]
+    def item(f):
+        if f["status"] == "hold":
+            return f"`{f['id']}` ({'hold' if lang == 'en' else 'em espera'}, {f['hold']['decision']})"
+        if f["doc"] == "pending":
+            return f"`{f['id']}` ({'pending' if lang == 'en' else 'pendente'})"
+        return f"`{f['id']}` ({f['provenance']}, {f['sourceStatus']})"
+    items = ", ".join(item(f) for f in fs)
+    if lang == "en":
+        return f"> Catalog (generated, do not edit): family `{fam}` · {items}"
+    return f"> Catálogo (gerado, não editar): família `{fam}` · {items}"
+
+
+def errors(cat, sources, write):
     errs = []
-    src_ids = {s["id"] for s in sources}
+    src = {s["id"] for s in sources}
+    fs = cat["functions"]
+    by_domain = {}
+    for f in fs:
+        by_domain.setdefault(f["domain"], []).append(f)
     seen = set()
-    for f in cat["functions"]:
+    for f in fs:
         fid = f["id"]
         if fid in seen:
             errs.append(f"{fid}: duplicate id")
         seen.add(fid)
         if fid != f"{f['domain']}.{f['op']}":
             errs.append(f"{fid}: id does not match domain.op")
-        if f["kind"] not in KINDS:
-            errs.append(f"{fid}: unknown kind {f['kind']}")
-        if f["provenance"] not in PROVENANCE:
-            errs.append(f"{fid}: unknown provenance")
-        if f["sourceStatus"] not in SOURCE_STATUS:
-            errs.append(f"{fid}: unknown sourceStatus")
-        if f["provenance"] == "official" and f["sourceStatus"] == "unconfirmed":
-            errs.append(f"{fid}: official with unconfirmed source (C-PROV-2)")
-        if f["status"] not in STATUS:
-            errs.append(f"{fid}: unknown status")
-        if f["status"] == "hold" and not f.get("holdDecision"):
-            errs.append(f"{fid}: hold without a decision")
-        for h in f.get("holds", []):
-            if not h.get("decision"):
-                errs.append(f"{fid}: partial hold without a decision")
+        for key, allowed in (("kind", KINDS), ("provenance", PROVENANCE), ("status", STATUS), ("doc", DOC)):
+            if f[key] not in allowed:
+                errs.append(f"{fid}: unknown {key} {f[key]}")
+        if (f["status"] == "hold") != bool(f["hold"]):
+            errs.append(f"{fid}: hold object must be present exactly when status is hold")
+        if f["hold"] and not DEC.match(f["hold"]["decision"] or ""):
+            errs.append(f"{fid}: hold decision must be a DEC id")
+        for h in f["partialHolds"]:
+            if not DEC.match(h.get("decision", "")):
+                errs.append(f"{fid}: partial hold decision must be a DEC id")
         for s in f["sources"]:
-            if s not in src_ids:
+            if s not in src:
                 errs.append(f"{fid}: unknown source {s}")
-        if f["provenance"] != "none" and not f["sources"]:
-            errs.append(f"{fid}: provenance {f['provenance']} with no source")
+        if f["doc"] == "pending" or f["status"] == "hold":
+            if f["provenance"] != "unverified" or f["sourceStatus"] is not None:
+                errs.append(f"{fid}: pending or held, so provenance must be unverified and sourceStatus null")
+        elif f["sourceStatus"] not in SOURCE_STATUS | {None}:
+            errs.append(f"{fid}: unknown sourceStatus")
+        if f["doc"] == "written" and f["status"] == "hold":
+            errs.append(f"{fid}: a held function cannot have doc written")
     for group in ("dataPackages", "apiOperations", "cliCommands", "mcpTools"):
         for x in cat[group]:
-            if x["status"] == "hold" and not x.get("holdDecision"):
-                errs.append(f"{x['id']}: hold without a decision")
-            for s in x.get("source", []):
-                if s not in src_ids:
+            if x["status"] not in STATUS or x.get("doc") not in DOC:
+                errs.append(f"{x['id']}: bad status or doc")
+            if (x["status"] == "hold") != bool(x["hold"]):
+                errs.append(f"{x['id']}: hold object must be present exactly when status is hold")
+            if x["hold"] and not DEC.match(x["hold"]["decision"] or ""):
+                errs.append(f"{x['id']}: hold decision must be a DEC id")
+            if x["doc"] == "pending" and x["provenance"] != "unverified":
+                errs.append(f"{x['id']}: pending, so provenance must be unverified")
+            for s in x.get("sources", []):
+                if s not in src:
                     errs.append(f"{x['id']}: unknown source {s}")
-    if sum(f["core40"] for f in cat["functions"]) != 40:
-        errs.append("core40 count is not 40")
-    return errs
 
-
-def doc_errors(cat):
-    """Every function marked behaviourDoc has both docs, and both carry the same rule ids."""
-    errs = []
-    for d in sorted({f["domain"] for f in cat["functions"] if f["behaviourDoc"]}):
-        pt = ROOT / f"spec/domains/{d}/rules.pt-br.md"
-        en = ROOT / f"spec/domains/{d}/rules.en.md"
-        if not pt.exists() or not en.exists():
-            errs.append(f"{d}: behaviour doc missing (pt-br and en required)")
+    for d, dfs in sorted(by_domain.items()):
+        has_doc = [doc_path(d, l).exists() for l in LANGS]
+        written = [f for f in dfs if f["doc"] == "written"]
+        if written and not all(has_doc):
+            errs.append(f"{d}: functions marked written but rules.pt-br.md and rules.en.md are not both present")
             continue
-        a, b = set(RULE_ID.findall(pt.read_text())), set(RULE_ID.findall(en.read_text()))
+        if not any(has_doc):
+            continue
+        if not all(has_doc):
+            errs.append(f"{d}: only one language of the behaviour doc exists")
+            continue
+        texts = {l: doc_path(d, l).read_text() for l in LANGS}
+        a, b = (set(RULE_ID.findall(texts[l])) for l in LANGS)
         if a != b:
             errs.append(f"{d}: rule ids differ between pt-br and en: {sorted(a ^ b)}")
         if not a:
             errs.append(f"{d}: no rule ids found")
+        rows = rule_rows(d, [f["op"] for f in dfs])
+        for f in written:
+            prov, status = computed(rows, f["op"])
+            if (f["provenance"], f["sourceStatus"]) != (prov, status):
+                errs.append(f"{f['id']}: catalog says {f['provenance']}/{f['sourceStatus']}, its rules give {prov}/{status} (C-PROV-1)")
+        for lang in LANGS:
+            lines = texts[lang].splitlines()
+            fn_rows = {}
+            for line in lines:
+                m = FN_ROW.match(line)
+                if m and m.group(1) == d and m.group(2) not in fn_rows:
+                    fn_rows[m.group(2)] = line
+            for f in dfs:
+                row = fn_rows.get(f["op"])
+                if row is None:
+                    if f["doc"] == "written":
+                        errs.append(f"{f['id']}: written, but no row in the Functions table of rules.{lang}.md")
+                    continue
+                if f["status"] == "hold" and HOLD_WORD[lang] not in row:
+                    errs.append(f"{f['id']}: held, so its row in rules.{lang}.md must say {HOLD_WORD[lang]}")
+                elif f["status"] == "ship" and f["doc"] == "pending" and PENDING_WORD[lang] not in row:
+                    errs.append(f"{f['id']}: pending, so its row in rules.{lang}.md must say {PENDING_WORD[lang]}")
+                elif f["doc"] == "written" and (PENDING_WORD[lang] in row or HOLD_WORD[lang] in row):
+                    errs.append(f"{f['id']}: written, but its row in rules.{lang}.md is marked pending or hold")
+            want = header(d, dfs, lang)
+            if len(lines) < 3 or lines[2] != want:
+                if write and len(lines) >= 3 and lines[2].startswith(">"):
+                    lines[2] = want
+                    doc_path(d, lang).write_text("\n".join(lines) + "\n")
+                else:
+                    errs.append(f"{d}: line 3 of rules.{lang}.md is out of date: run python3 -I spec/tools/catalog.py")
+            for sid in set(SOURCE_LIKE.findall(texts[lang])):
+                if sid not in src:
+                    errs.append(f"{d}: rules.{lang}.md cites `{sid}`, which is not in sources.json")
+    return errs
+
+
+def version_errors(cat):
+    errs = []
+    version = (SPEC / "VERSION").read_text().strip()
+    if cat["specVersion"] != version:
+        errs.append(f"catalog specVersion {cat['specVersion']} differs from spec/VERSION {version}")
+    schemas = {p.name: json.loads(p.read_text()) for p in (SPEC / "schema").glob("*.json")}
+    cs = schemas["catalog.schema.json"]["$defs"]
+    for name, want in (("kind", KINDS), ("provenance", PROVENANCE), ("doc", DOC)):
+        got = set(cs[name]["enum"])
+        if got != want:
+            errs.append(f"catalog.schema.json {name} enum {sorted(got)} differs from catalog.py {sorted(want)}")
     return errs
 
 
@@ -87,66 +202,73 @@ def cell(x):
     return str(x).replace("|", "\\|").replace("\n", " ") if x is not None else ""
 
 
+def status_cell(x):
+    if x["status"] == "hold":
+        return f"**hold ({x['hold']['decision']})**"
+    return "ship" + (" (doc pending)" if x.get("doc") == "pending" else "")
+
+
 def render(cat):
     fs = cat["functions"]
+    count = Counter((f["status"], f["doc"]) for f in fs)
     lines = [
-        "# Catalog v1.0 (generated)",
+        "# Catalog (generated)",
         "",
         "Generated by `spec/tools/catalog.py` from `catalog.json`. Do not edit by hand.",
         "",
-        f"Catalog {cat['catalogVersion']}, spec {cat['specVersion']}. "
-        f"{len(fs)} functions ({sum(f['status'] == 'ship' for f in fs)} ship, {sum(f['status'] == 'hold' for f in fs)} hold; "
-        f"{sum(f['inBrazilianUtils'] for f in fs)} shared with brazilian-utils, {sum(not f['inBrazilianUtils'] for f in fs)} new; "
-        f"{sum(f['core40'] for f in fs)} in their core 40), {len(cat['dataPackages'])} data packages, "
-        f"{len(cat['apiOperations'])} API operations, {len(cat['cliCommands'])} CLI commands, {len(cat['mcpTools'])} MCP tools.",
+        f"Catalog {cat['catalogVersion']}, spec {cat['specVersion']}. {len(fs)} functions: "
+        f"{count[('ship', 'written')]} ship with a written behaviour doc, {count[('ship', 'pending')]} ship with the doc pending, "
+        f"{sum(f['status'] == 'hold' for f in fs)} on hold. {sum(f['inBrazilianUtils'] for f in fs)} share an id with brazilian-utils. "
+        f"{len(cat['dataPackages'])} data packages, {len(cat['apiOperations'])} API operations, "
+        f"{len(cat['cliCommands'])} CLI commands, {len(cat['mcpTools'])} MCP tools.",
         "",
-        "Provenance: " + ", ".join(f"{k} {v}" for k, v in sorted(Counter(f["provenance"] for f in fs).items()))
-        + ". Source status: " + ", ".join(f"{k} {v}" for k, v in sorted(Counter(f["sourceStatus"] for f in fs).items())) + ".",
+        "A **pending** doc means the behaviour is not specified yet: no signature, output shape or provenance is claimed, "
+        "and the provenance reads `unverified`. Sources listed for pending items are leads, not evidence. "
+        "Only functions with a written doc may be implemented.",
         "",
-        "Legend: **core** = in brazilian-utils' core 40; **bu** = id exists in brazilian-utils; **doc** = has a behaviour doc. "
-        "Partial holds (a UF, a variant) are listed under the table.",
+        "Provenance: " + ", ".join(f"{k} {v}" for k, v in sorted(Counter(f["provenance"] for f in fs).items())) + ".",
         "",
         "## Functions",
         "",
     ]
     for fam in sorted({f["family"] for f in fs}):
-        lines += [f"### {fam}", "", "| Id | Kind | Pkg | Provenance | Source status | Sources | Status | core | bu | doc | Note |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+        lines += [f"### {fam}", "", "| Id | Kind | Pkg | Doc | Provenance | Source status | Sources | Status | brazilian-utils | Note |",
+                  "|---|---|---|---|---|---|---|---|---|---|"]
         for f in (f for f in fs if f["family"] == fam):
-            status = f["status"] if f["status"] == "ship" else f"**hold ({f['holdDecision']})**"
-            if f["holds"]:
-                status += f" + {len(f['holds'])} partial"
-            mode = " · `mode`" if f["mode"] else ""
+            st = status_cell(f).replace(" (doc pending)", "")
+            if f["partialHolds"]:
+                st += f" + {len(f['partialHolds'])} partial"
             lines.append(
-                f"| `{f['id']}` | {f['kind']}{mode} | {f['package']} | {f['provenance']} | {f['sourceStatus']} | "
-                f"{', '.join(f['sources'])} | {status} | {'✓' if f['core40'] else ''} | {'✓' if f['inBrazilianUtils'] else 'new'} | "
-                f"{'✓' if f['behaviourDoc'] else ''} | {cell(f['holdReason'] or f['note'])} |"
+                f"| `{f['id']}` | {f['kind']} | {f['package']} | {f['doc']} | {f['provenance']} | {f['sourceStatus'] or ''} | "
+                f"{', '.join(f['sources'])} | {st} | {'yes' if f['inBrazilianUtils'] else 'new'} | "
+                f"{cell(f['hold']['reason'] if f['hold'] else f['note'])} |"
             )
         lines.append("")
     lines += ["## Partial holds", "", "| Function | Item | Decision | Behaviour while on hold |", "|---|---|---|---|"]
     for f in fs:
-        for h in f["holds"]:
+        for h in f["partialHolds"]:
             lines.append(f"| `{f['id']}` | {cell(h['item'])} | {h['decision']} | {cell(h.get('behaviour'))} |")
-    lines += ["", "## Data packages", "", "| Id | Table | Provenance | Sources | Licence | Used by | Status |", "|---|---|---|---|---|---|---|"]
+    lines += ["", "## Data packages", "", "| Id | Table | Sources | Licence | Used by | Status |", "|---|---|---|---|---|---|"]
     for x in cat["dataPackages"]:
-        st = x["status"] + "".join(f"; hold {h['item']} ({h['decision']})" for h in x.get("holds", []))
-        lines.append(f"| `{x['id']}` | {cell(x['table'])} | {x['provenance']} | {', '.join(x['source'])} | {cell(x['licence'])} | {', '.join(x['usedBy'])} | {cell(st)} |")
-    lines += ["", "## API operations (`apis` package)", "", "| Id | Provenance | Status | Decision | Note |", "|---|---|---|---|---|"]
+        st = status_cell(x) + "".join(f"; hold {h['item']} ({h['decision']})" for h in x.get("partialHolds", []))
+        lines.append(f"| `{x['id']}` | {cell(x['table'])} | {', '.join(x['sources'])} | {cell(x['licence'])} | {', '.join(x['usedBy'])} | {cell(st)} |")
+    lines += ["", "## API operations (`apis` package)", "", "| Id | Status | Decision | Note |", "|---|---|---|---|"]
     for x in cat["apiOperations"]:
-        st = x["status"] if x["status"] == "ship" else f"**hold ({x['holdDecision']})**"
-        lines.append(f"| `{x['id']}` | {x['provenance']} | {st} | {x.get('decision', '')} | {cell(x.get('holdReason') or x.get('note'))} |")
-    lines += ["", "## CLI commands", "", "| Id | Command | Covers |", "|---|---|---|"]
-    lines += [f"| `{x['id']}` | `{cell(x['command'])}` | {cell(x['covers'])} |" for x in cat["cliCommands"]]
-    lines += ["", "## MCP tools", "", "| Id | Covers |", "|---|---|"]
-    lines += [f"| `{x['id']}` | {cell(x['covers'])} |" for x in cat["mcpTools"]]
+        lines.append(f"| `{x['id']}` | {status_cell(x)} | {x.get('decision') or ''} | {cell(x['hold']['reason'] if x['hold'] else x.get('note'))} |")
+    lines += ["", "## CLI commands", "", "| Id | Command | Covers | Status |", "|---|---|---|---|"]
+    lines += [f"| `{x['id']}` | `{cell(x['command'])}` | {cell(x['covers'])} | {status_cell(x)} |" for x in cat["cliCommands"]]
+    lines += ["", "## MCP tools", "", "| Id | Covers | Status |", "|---|---|---|"]
+    lines += [f"| `{x['id']}` | {cell(x['covers'])} | {status_cell(x)} |" for x in cat["mcpTools"]]
     return "\n".join(lines) + "\n"
 
 
 def main():
+    check = "--check" in sys.argv
     cat = json.loads(CATALOG.read_text())
     sources = json.loads(SOURCES.read_text())["sources"]
-    errs = errors(cat, sources) + doc_errors(cat)
+    errs = errors(cat, sources, write=not check) + version_errors(cat)
     md = render(cat)
-    if "--check" in sys.argv:
+    if check:
         if not OUT.exists() or OUT.read_text() != md:
             errs.append("catalog.md is out of date: run python3 -I spec/tools/catalog.py")
     else:

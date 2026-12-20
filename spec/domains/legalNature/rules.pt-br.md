@@ -1,6 +1,6 @@
 # Códigos de natureza jurídica (`legalNature`)
 
-> Proveniência: **official** · Status da fonte: **read** · Família: `legal-and-registries` · Catálogo: `legalNature.isValid`, `legalNature.getDescription`, `legalNature.list` (com doc de comportamento); `legalNature.format`, `legalNature.generate`, `legalNature.get`, `legalNature.listByCategory`, `legalNature.parse` (sem doc de comportamento ainda) · Status: ship (dados ainda não lidos)
+> Catálogo (gerado, não editar): família `legal-and-registries` · `legalNature.format` (pendente), `legalNature.generate` (pendente), `legalNature.get` (pendente), `legalNature.getDescription` (pendente), `legalNature.isValid` (pendente), `legalNature.list` (pendente), `legalNature.listByCategory` (pendente), `legalNature.parse` (pendente)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -27,14 +27,14 @@ O que as fontes **não** resolvem: os códigos, o formato deles, as descrições
 
 | Id | Tipo | Assinatura (canônica) | Opções | Erros |
 |---|---|---|---|---|
-| `legalNature.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
-| `legalNature.getDescription` | lookup | `(key: string) -> Record \| none` (o registro traz a descrição) | nenhuma | `invalid_input` para chave malformada. `none` para código bem formado que não está na tabela (C-NULL-1) |
-| `legalNature.list` | list | `(filter?, options?) -> Record[]` | filtro: nenhum informado (ponto em aberto 4) | lista vazia só quando um filtro não casa nada |
-| `legalNature.format` | format | `(value: string) -> string` | nenhuma informada | Sem doc de comportamento ainda |
-| `legalNature.generate` | generate | `(options?) -> string` | nenhuma informada | Sem doc de comportamento ainda |
-| `legalNature.get` | lookup | `(key: string) -> Record \| none` | nenhuma informada | Sem doc de comportamento ainda |
-| `legalNature.listByCategory` | list | `(filter, options?) -> Record[]` | nenhuma informada | Sem doc de comportamento ainda |
-| `legalNature.parse` | parse | `(value: string) -> string` | nenhuma informada | Sem doc de comportamento ainda |
+| `legalNature.isValid` | predicate · **pendente** | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
+| `legalNature.getDescription` | lookup · **pendente** | `(key: string) -> Record \| none` (o registro traz a descrição) | nenhuma | `invalid_input` para chave malformada. `none` para código bem formado que não está na tabela (C-NULL-1) |
+| `legalNature.list` | list · **pendente** | `(filter?, options?) -> Record[]` | filtro: nenhum informado (ponto em aberto 4) | lista vazia só quando um filtro não casa nada |
+| `legalNature.format` | format · **pendente** | `(value: string) -> string` | nenhuma informada | Sem doc de comportamento ainda |
+| `legalNature.generate` | generate · **pendente** | `(options?) -> string` | nenhuma informada | Sem doc de comportamento ainda |
+| `legalNature.get` | lookup · **pendente** | `(key: string) -> Record \| none` | nenhuma informada | Sem doc de comportamento ainda |
+| `legalNature.listByCategory` | list · **pendente** | `(filter, options?) -> Record[]` | nenhuma informada | Sem doc de comportamento ainda |
+| `legalNature.parse` | parse · **pendente** | `(value: string) -> string` | nenhuma informada | Sem doc de comportamento ainda |
 
 As assinaturas das funções sem doc de comportamento vêm só do tipo do catálogo. As regras delas ainda não estão escritas aqui.
 
@@ -49,7 +49,7 @@ As assinaturas das funções sem doc de comportamento vêm só do tipo do catál
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
 | `legalNature.R1` | A tabela é a Tabela de Natureza Jurídica 2021 do CONCLA. É a única fonte de códigos e descrições, para todas as funções | todas | `concla-natureza-juridica` | official | read |
-| `legalNature.R2` | Os dados saem do PDF de 2021, em `data.classifications` (linhas de natureza jurídica). Um registro por código do PDF. Nenhum código ou descrição é digitado à mão. A versão dos dados é a data de publicação do PDF (C-VER-3), ainda não informada | todas | `concla-natureza-juridica`; catálogo `data.classifications` | official | read (tabela não lida em dados) |
+| `legalNature.R2` | Os dados saem do PDF de 2021, em `data.classifications` (linhas de natureza jurídica). Um registro por código do PDF. Nenhum código ou descrição é digitado à mão. A versão dos dados é a data de publicação do PDF (C-VER-3), ainda não informada | todas | `concla-natureza-juridica`; catálogo `data.classifications` | consensus | read (tabela não lida em dados) |
 | `legalNature.R3` | `isValid(value)` dá `true` quando o valor, depois do R6, é igual a um código da tabela. Senão dá `false`. Nunca lança erro por causa do valor | isValid | `concla-natureza-juridica`; C-SIG-1 | official | read |
 | `legalNature.R4` | `getDescription(key)` devolve o registro de um código da tabela. Código bem formado que não está na tabela dá `none`. Chave vazia, não string ou malformada dá `invalid_input` | getDescription | `concla-natureza-juridica`; C-NULL-1, C-ERR-1 | convention | read |
 | `legalNature.R5` | `list()` devolve todos os registros da tabela, um por código, na ordem do PDF. Uma lista vazia nunca sai para a tabela completa. Um filtro, se houver, está em aberto (ponto em aberto 4) | list | `concla-natureza-juridica`; C-NULL-2 | convention | read |

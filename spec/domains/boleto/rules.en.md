@@ -1,6 +1,6 @@
 # Boleto (`boleto`)
 
-> Provenance: **consensus** · Source status: **cited** · Family: `payments` · Catalog: `boleto.isValid`, `boleto.format`, `boleto.parse`, `boleto.generate`, `boleto.getInfo` · Status: ship (DEC-60)
+> Catalog (generated, do not edit): family `payments` · `boleto.format` (pending), `boleto.generate` (pending), `boleto.getInfo` (pending), `boleto.isValid` (consensus, unconfirmed), `boleto.parse` (pending)
 >
 > The PT-BR text is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -19,10 +19,10 @@ A boleto is a payment slip with a barcode. There are two layouts, and each has i
 |---|---|---|---|---|---|
 | `dr-a14` | Secondary research compilation (Dec 2026), A14 boleto | 2 | Section A14 | read | The only source for the DV rules, the factor and the layout. The bancário and arrecadação examples are printed in the section. Notes cited in the text: 5, 6, 17, 24 and 90. Reference list: notes 92 and 93 are the FEBRABAN PDFs. Note 17 is `unknown_url`. Note 24 is a br-validators source list, not the layout. We checked the arithmetic, not the provenance |
 | `res-bcb-443-2024` | Resolução BCB 443/2024 (of 12/12/2024) | 1 | `dr-a14` (note 6 is the page of Circular 3.598, not of Res. 443) | cited | Revokes Circular BCB 3.598/2012 from 03/02/2025, per the compilation. Not read. We do not know whether it gives the algorithm |
-| `bcb-cc-2926-2000` (proposed) | Carta-Circular BCB 2.926/2000 | 1 | `dr-a14` (note 90) | cited | Origin of the due-date factor. Only the search summary was read; the PDF was hashed, not read. Date conflict: 24/07/2000 in the compilation text, 25/07/2000 in note 90 and in the PDF metadata |
+| `bcb-cc-2926-2000` | Carta-Circular BCB 2.926/2000 | 1 | `dr-a14` (note 90) | cited | Origin of the due-date factor. Only the search summary was read; the PDF was hashed, not read. Date conflict: 24/07/2000 in the compilation text, 25/07/2000 in note 90 and in the PDF metadata |
 | `febraban-fb-0061-2021` | Convenção da Cobrança FEBRABAN FB-0061/2021 | 2 | `dr-a14` (text cites note 24; reference list note 92 is the FEBRABAN file) | cited | Industry body, not government. Text not read (the file could not be parsed). Does not confirm the bancário DAC rule |
 | `febraban-arrecadacao-v8` | Layout Padrão de Arrecadação/Recebimento FEBRABAN v8 (11/05/2026) | 2 | `dr-a14` (text cites note 24; reference list note 93 is the FEBRABAN file) | cited | Industry body. Text not read. The compilation's URL file name is "Layout - Código de Barras - Versão 8". See open point 5 |
-| `kmee-fator-2025` (proposed) | Kmee blog, "Mudança no fator de vencimento dos boletos a partir de 22/02/2025" | 2 | `dr-a14` (note 5) | cited | Only for the date the factor restarted. Read by the compilation, not by us |
+| `kmee-fator-2025` | Kmee blog, "Mudança no fator de vencimento dos boletos a partir de 22/02/2025" | 2 | `dr-a14` (note 5) | cited | Only for the date the factor restarted. Read by the compilation, not by us |
 
 What the sources do **not** settle: no FEBRABAN layout text was read. The DV and factor rules come from the secondary compilation (`dr-a14`). FEBRABAN is an industry body, not government, and our source review found no official government source for boleto. So the provenance is `consensus`, not `official`.
 
@@ -35,10 +35,10 @@ Not sources for these rules:
 | Spec id | Kind | Signature (canonical) | Options | Errors | Doc |
 |---|---|---|---|---|---|
 | `boleto.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) | this document |
-| `boleto.format` | format | `(value: string) -> string` (44-digit barcode to masked LD; proposed) | none | `invalid_input` | no behaviour doc yet |
-| `boleto.parse` | parse | `(value: string) -> string` (canonical 44-digit barcode; proposed, see open points 1 and 2) | none | `invalid_input` | no behaviour doc yet |
-| `boleto.generate` | generate | `(options?) -> string` | to decide (open point 9) | `invalid_argument` | no behaviour doc yet (uses R13) |
-| `boleto.getInfo` | inspect | `(value: string) -> Record` (kind, factor, value; to decide) | none | `invalid_input`, `invalid_check_digit` | no behaviour doc yet (uses R13) |
+| `boleto.format` | format · **pending** | `(value: string) -> string` (44-digit barcode to masked LD; proposed) | none | `invalid_input` | no behaviour doc yet |
+| `boleto.parse` | parse · **pending** | `(value: string) -> string` (canonical 44-digit barcode; proposed, see open points 1 and 2) | none | `invalid_input` | no behaviour doc yet |
+| `boleto.generate` | generate · **pending** | `(options?) -> string` | to decide (open point 9) | `invalid_argument` | no behaviour doc yet (uses R13) |
+| `boleto.getInfo` | inspect · **pending** | `(value: string) -> Record` (kind, factor, value; to decide) | none | `invalid_input`, `invalid_check_digit` | no behaviour doc yet (uses R13) |
 
 `isValid` is in brazilian-utils' core 40 (catalog). The other functions are not in this document; their signatures are proposals and are not approved.
 
@@ -69,7 +69,7 @@ Not sources for these rules:
 | `boleto.R10` | Arrecadação LD: 48 digits in 4 blocks of 11 digits plus a DV. Block 1 = positions 1-11, block 2 = 12-22, block 3 = 23-33, block 4 = 34-44. Each block's DV uses the module of the identifier (R8) over the block's 11 digits. Block 1 includes position 4 | isValid | `dr-a14` ("4 blocos de 11 + DV"). Module per block: reproduced by both printed examples | consensus | cited |
 | `boleto.R11` | Weights of the arrecadação DVs: mod 10 with weights 2 and 1; mod 11 with weights 2 to 9 cyclic from the right. These are the same weights as the bancário rules. The compilation does not state the arrecadação weights; the printed examples match | isValid (R9, R10) | `dr-a14` (examples). No layout text read | consensus | unconfirmed |
 | `boleto.R12` | `isValid` does not check: the due-date factor, the currency digit (position 4 of the bancário barcode), the bank code, the segment, the company identifier, or the Situação (1 or 2). The DVs apply the same way | isValid | Convention: the sources give no common rule for these fields. Situação 2: `dr-a14` (Tier 2, not read) | convention | n/a |
-| `boleto.R13` | Due-date factor (only `getInfo` and `generate`): days counted from 07/10/1997 to the due date; factor = ((days - 1000) mod 9000) + 1000. Factor was 9999 on 21/02/2025 and went back to 1000 on 22/02/2025. Origin: Carta-Circular BCB 2.926/2000. Circular BCB 3.598/2012 revoked from 03/02/2025 by Resolução BCB 443/2024. See algorithm A5 | getInfo, generate | `dr-a14`; `bcb-cc-2926-2000` (proposed); `res-bcb-443-2024`; `kmee-fator-2025` (proposed, note 5) | consensus | cited |
+| `boleto.R13` | Due-date factor (only `getInfo` and `generate`): days counted from 07/10/1997 to the due date; factor = ((days - 1000) mod 9000) + 1000. Factor was 9999 on 21/02/2025 and went back to 1000 on 22/02/2025. Origin: Carta-Circular BCB 2.926/2000. Circular BCB 3.598/2012 revoked from 03/02/2025 by Resolução BCB 443/2024. See algorithm A5 | getInfo, generate | `dr-a14`; `bcb-cc-2926-2000`; `res-bcb-443-2024`; `kmee-fator-2025` (proposed, note 5) | consensus | cited |
 
 ### Algorithms and maps: boleto bancário (group A)
 
@@ -203,7 +203,7 @@ Round trip (C-SIG-3): holds for the forms where `parse` succeeds. See open point
 ## Open points
 
 1. **LD forms and C-SIG-3 (DEC-47).** `parse` accepts only the 44-digit barcode and gives `invalid_input` for an LD, so `isValid(x) == isValid(parse(x))` holds wherever `parse` succeeds. An LD-to-barcode conversion can be its own function later.
-2. **Canonical form.** Open: keep the 44-digit barcode as the canonical form (proposed), or use the bancário or arrecadação LD, which needs the field DVs to be computed.
+2. **Canonical form.** Open: keep the 44-digit barcode as the canonical form, or use the bancário or arrecadação LD, which needs the field DVs to be computed.
 3. **Identifiers 0 to 5 and first digit 8.** The compilation gives only 6, 7, 8 and 9. We reject 0 to 5 by convention. Open: confirm this in the arrecadação layout. Also, dispatching on a first digit of 8 assumes no bank code (COMPE, 3 digits) starts with 8. Open: confirm this in `ParticipantesSTR.csv` (`bcb-participantes-str`, read; the file is not in this repository).
 4. **Arrecadação weights (R11).** The compilation does not state the arrecadação weights. We use the bancário weights, and the two printed examples match. Open: the layout text (`febraban-arrecadacao-v8`, not read) should confirm them.
 5. **Which document is the arrecadação layout.** `febraban-arrecadacao-v8` has no URL in `sources.json`. The compilation's text cites note 24 for this layout, but its reference list gives the FEBRABAN file at note 93: "Layout - Código de Barras - Versão 8 - 11_05_2026". Open: confirm it is the arrecadação layout and not the bancário barcode layout. Note 24 is not a source for this layout.

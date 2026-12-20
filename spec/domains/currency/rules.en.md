@@ -1,6 +1,6 @@
 # Currency (`currency`)
 
-> Provenance: **consensus** · Source status: **cited** · Family: `words-and-text` · Catalog: `currency.format`, `currency.convertToWords`, `currency.parse` (no behaviour doc yet) · Status: ship (DEC-60)
+> Catalog (generated, do not edit): family `words-and-text` · `currency.convertToWords` (pending), `currency.format` (consensus, cited), `currency.parse` (pending)
 >
 > PT-BR is normative (C-DOC-1). Both files carry the same rule ids.
 
@@ -16,7 +16,7 @@ Brazilian real amounts as text. There are two forms: the display form (`R$ 1.234
 | `lei-7357-1985` | Lei 7.357/1985 (Cheque Law) | 1 | art. 12 | cited | Cited in `dr-a18`. Text: "Feita a indicação da quantia em algarismos e por extenso, prevalece esta no caso de divergência." (When the amount is written in figures and in words, the words prevail in case of conflict.) Does not define grammar |
 | `res-cmn-5071-2023` | Resolução CMN 5.071, of 26/04/2023 | 1 | cheque standard model and CCF (via `dr-a18`) | cited | Examples: `R$ 100,00 (cem reais)` and `R$ 3,41 (três reais e quarenta e um centavos)`. Not read by us |
 | `dr-a18` | Secondary research compilation (Dec 2026), section A18 (amounts in words) | 2 | Section A18 | read | Source of the grammar rules (ABL, Tier 2) and of the citations above. Names no grammar book or page |
-| - | Decreto 12.002/2024 | 1 | via `dr-a18` | cited | Requires the amount in figures with the words in brackets, in federal normative acts. Does not change this function's algorithm |
+| `decreto-12002-2024` | Decreto 12.002/2024 | 1 | via `dr-a18` | cited | Requires the amount in figures with the words in brackets, in federal normative acts. Does not change this function's algorithm |
 
 What the sources do **not** settle: none states the words algorithm, the singular form, or the treatment of zero, negative amounts or a maximum. Those parts are convention or open points.
 
@@ -27,8 +27,8 @@ Wrong citations: none for this function. Do not use Lei 9.069/1995 as a source f
 | Id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
 | `currency.format` | format | `(value: string, options?) -> string` | none | `invalid_input` |
-| `currency.convertToWords` | convert | `(value: string, options?) -> string` | `fourteen: "quatorze" \| "catorze" = "quatorze"` (proposed name, open point 7) | `invalid_input`, `out_of_range` (limit to be set, open point 2), `invalid_argument` (option with a wrong value) |
-| `currency.parse` | parse | `(value: string) -> string` | none | not specified yet (no behaviour doc) |
+| `currency.convertToWords` | convert · **pending** | `(value: string, options?) -> string` | `fourteen: "quatorze" \| "catorze" = "quatorze"` (proposed name, open point 7) | `invalid_input`, `out_of_range` (limit to be set, open point 2), `invalid_argument` (option with a wrong value) |
+| `currency.parse` | parse · **pending** | `(value: string) -> string` | none | not specified yet (no behaviour doc) |
 
 ## Normalisation
 

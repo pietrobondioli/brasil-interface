@@ -244,9 +244,9 @@ Named properties for `expect.property` (each is also a Lean theorem): `formatPar
 ## 8. How each consumer reads it
 
 **Codegen** (`tools/codegen`):
-1. Load `catalog.json`, keep `status: ship`. A function whose domain contract is `approved` gets a stub; others get nothing (catalog drift reports the gap).
+1. Load `catalog.json`, keep `status: ship` and `doc: written`. A function whose domain contract is `approved` gets a stub; pending functions get nothing.
 2. From `functions.<op>`: build the signature from `kind` (C-SIG table), `params`, `options`, `returns`; names from `naming.json`.
-3. Emit per language: stub body ("not implemented" error of kind `unsupported`), signature pin, registry entry mapping `domain.op` to the native callable and its JSON adapters, error enum from C-ERR-1/2, CLI subcommand, MCP tool schema entry (grouped by `catalog.mcpTool`), docs page data.
+3. Emit per language: stub body ("not implemented" error of kind `unsupported`), signature pin, registry entry mapping `domain.op` to the native callable and its JSON adapters, error enum from C-ERR-1/2, CLI subcommand, MCP tool schema entry (tool chosen from the function's kind, C-NAME-6), docs page data.
 4. Fail on: a ship function with no contract in an approved domain; an option without a default; an error kind outside C-ERR; a `kind` mismatch with the catalog.
 
 **Lean model** (`verify/`):

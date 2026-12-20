@@ -112,7 +112,7 @@
       "command": "brasili {domain:kebab} {op:kebab}"
     },
     "mcp": {
-      "tool": "grouped (catalog field mcpTool)",
+      "tool": "by kind: predicate -> validate; format; parse; generate; inspect; lookup, list, calendar -> lookup; convert; network -> api_call",
       "domainArg": "{domain:camel}"
     }
   },

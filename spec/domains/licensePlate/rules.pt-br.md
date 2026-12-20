@@ -1,6 +1,6 @@
 # Placa de veículo (`licensePlate`)
 
-> Proveniência: **consensus** (o domínio fica no mais fraco: `convertToMercosul`; `isValid`, `format`, `generate` e `getFormat` são **official**) · Status da fonte: **read** (formato), **cited** (conversão) · Família: `vehicles` · Catálogo: `licensePlate.isValid`, `licensePlate.format`, `licensePlate.generate`, `licensePlate.getFormat`, `licensePlate.convertToMercosul`, `licensePlate.parse` · Status: ship
+> Catálogo (gerado, não editar): família `vehicles` · `licensePlate.convertToMercosul` (consensus, cited), `licensePlate.format` (official, read), `licensePlate.generate` (official, read), `licensePlate.getFormat` (official, read), `licensePlate.isValid` (official, read), `licensePlate.parse` (pendente)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -29,7 +29,7 @@ Não citada: Res. CONTRAN 780/2019. O link do DOU está morto, e a revogação p
 | `licensePlate.generate` | generate | `(options?) -> string` | `formatted: bool = false`; `format: string = "mercosul"` (`"mercosul"` ou `"legacy"`, nomes escolhidos por esta biblioteca, nenhuma fonte os nomeia) | nenhum |
 | `licensePlate.getFormat` | inspect | `(value: string) -> { format: string }` | nenhuma | `invalid_input` |
 | `licensePlate.convertToMercosul` | convert | `(value: string) -> string` | nenhuma | `invalid_input` |
-| `licensePlate.parse` | parse | `(value: string) -> string` | nenhuma | `invalid_input` (sem doc de comportamento ainda) |
+| `licensePlate.parse` | parse · **pendente** | `(value: string) -> string` | nenhuma | `invalid_input` (sem doc de comportamento ainda) |
 
 ## Normalização
 

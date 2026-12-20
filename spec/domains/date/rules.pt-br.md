@@ -1,8 +1,6 @@
 # Datas e feriados (`date`)
 
-> Proveniência: **consensus** · Status da fonte: **cited** · Família: `calendar` · Catálogo: `date.isHoliday`; `date.isBusinessDay`, `date.addBusinessDays`, `date.subBusinessDays`, `date.differenceInBusinessDays`, `date.getHolidays` (ainda não entregues); `date.convertToWords` (ver ponto em aberto 7) · Status: ship (DEC-57, DEC-58)
->
-> O catálogo marca as funções `date` como `consensus` (DEC-49). A proveniência é `consensus`, porque C-PROV-1 dá a pior proveniência entre as regras normativas. As linhas estaduais fora de SP, RJ, PR, AP, RO e GO e a Sexta-feira Santa são `consensus` (DEC-57). Ponto em aberto 12.
+> Catálogo (gerado, não editar): família `calendar` · `date.addBusinessDays` (pendente), `date.convertToWords` (pendente), `date.differenceInBusinessDays` (pendente), `date.getHolidays` (pendente), `date.isBusinessDay` (pendente), `date.isHoliday` (pendente), `date.subBusinessDays` (pendente)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -37,13 +35,13 @@ Citações erradas, não readicionar:
 
 | Id | Tipo | Assinatura (canônica) | Opções | Erros |
 |---|---|---|---|---|
-| `date.isHoliday` | predicate | `(data, uf?: string) -> bool` | nenhuma. O escopo vem do argumento `uf` | `invalid_argument` (UF desconhecida ou data inválida, ponto em aberto 4), `unsupported` (UF em espera, R7), `unsupported` (data em conflito, R9) |
-| `date.isBusinessDay` | predicate | `(data, uf?: string) -> bool` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
-| `date.addBusinessDays` | calendar | `(data, n: int, uf?: string) -> data` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
-| `date.subBusinessDays` | calendar | `(data, n: int, uf?: string) -> data` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
-| `date.differenceInBusinessDays` | calendar | `(de: data, ate: data, uf?: string) -> int` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
-| `date.getHolidays` | list | `(ano: int, uf?: string) -> lista de feriados` | nenhuma | ainda não entregue. O catálogo diz `list`, a convenção põe `getHolidays` em `lookup` (ponto em aberto 6) |
-| `date.convertToWords` | convert | não definida aqui | - | Entrada do catálogo parece errada (ponto em aberto 7) |
+| `date.isHoliday` | predicate · **pendente** | `(data, uf?: string) -> bool` | nenhuma. O escopo vem do argumento `uf` | `invalid_argument` (UF desconhecida ou data inválida, ponto em aberto 4), `unsupported` (UF em espera, R7), `unsupported` (data em conflito, R9) |
+| `date.isBusinessDay` | predicate · **pendente** | `(data, uf?: string) -> bool` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
+| `date.addBusinessDays` | calendar · **pendente** | `(data, n: int, uf?: string) -> data` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
+| `date.subBusinessDays` | calendar · **pendente** | `(data, n: int, uf?: string) -> data` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
+| `date.differenceInBusinessDays` | calendar · **pendente** | `(de: data, ate: data, uf?: string) -> int` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
+| `date.getHolidays` | list · **pendente** | `(ano: int, uf?: string) -> lista de feriados` | nenhuma | ainda não entregue. O catálogo diz `list`, a convenção põe `getHolidays` em `lookup` (ponto em aberto 6) |
+| `date.convertToWords` | convert · **pendente** | não definida aqui | - | Entrada do catálogo parece errada (ponto em aberto 7) |
 
 "data" é o tipo de data por linguagem, ainda não decidido (ponto em aberto 3). Os tipos de retorno seguem a tabela de tipos de C-SIG (seção 1).
 
@@ -60,9 +58,9 @@ Citações erradas, não readicionar:
 |---|---|---|---|---|---|
 | `date.R1` | A função avalia um dia do calendário. Hora e fuso não entram. Quem chama reduz o instante ao dia local antes | todas | Convenção (sem fonte) | convention | - |
 | `date.R2` | Data que não existe (ex.: 30/02) levanta `invalid_argument`. Contraria a regra de predicado de C-SIG (valor ruim vira `false`). Ponto em aberto 4 | isHoliday e demais com data | C-ERR-1 (`date` em `invalid_argument`) | convention | - |
-| `date.R3` | Feriados nacionais fixos: 1/1, 21/4, 1/5, 7/9, 12/10, 2/11, 15/11, 20/11 e 25/12. Escopo nacional (sem `uf`), e também com `uf` (R6) | isHoliday, isBusinessDay, getHolidays | `lei-662-1949` art. 1 (1/1, 21/4, 1/5, 7/9, 2/11, 15/11, 25/12); `lei-6802-1980` (12/10); `lei-14759-2023` (20/11). Vigência de 20/11: ponto em aberto 2 | official | cited |
+| `date.R3` | Feriados nacionais fixos: 1/1, 21/4, 1/5, 7/9, 12/10, 2/11, 15/11, 20/11 e 25/12. Escopo nacional (sem `uf`), e também com `uf` (R6) | isHoliday, isBusinessDay, getHolidays | `lei-662-1949` art. 1 (1/1, 21/4, 1/5, 7/9, 2/11, 15/11, 25/12); `lei-6802-1980` (12/10); `lei-14759-2023` (20/11). Vigência de 20/11: ponto em aberto 2 | consensus | cited |
 | `date.R4` | Sexta-feira Santa é feriado nacional: Páscoa menos 2 dias. Base: prática federal (Portarias do MGI e contagem de dias úteis no CPC), segundo `dr-partc` C1. Não é feriado nacional por lei lida: `lei-9093-1995` art. 2 a trata como feriado religioso municipal. Ponto em aberto 1 | isHoliday, isBusinessDay, getHolidays | `dr-partc` C1 e C2 (03/04/2026); `lei-9093-1995` art. 2 | consensus | cited |
-| `date.R5` | Fora do escopo nacional, não são feriados: Carnaval (segunda e terça), Quarta-feira de Cinzas, Corpus Christi, Véspera de Tiradentes, 24/12 e 31/12 à tarde, Dia do Servidor e demais pontos facultativos federais. `isHoliday` sem `uf` devolve `false` para eles | isHoliday | `dr-partc` C1 e C2; `mgi-portaria-11460-2025` (via `dr-partc`) | official | cited |
+| `date.R5` | Fora do escopo nacional, não são feriados: Carnaval (segunda e terça), Quarta-feira de Cinzas, Corpus Christi, Véspera de Tiradentes, 24/12 e 31/12 à tarde, Dia do Servidor e demais pontos facultativos federais. `isHoliday` sem `uf` devolve `false` para eles | isHoliday | `dr-partc` C1 e C2; `mgi-portaria-11460-2025` (via `dr-partc`) | consensus | cited |
 | `date.R6` | Com `uf`, a resposta é `true` se a data for feriado nacional (R3, R4) ou cair em linha confirmada da UF. Caso contrário, `false`. Proposta: escopo UF inclui o nacional (ponto em aberto 5) | isHoliday | DEC-57; C-SIG-9; `dr-partc` C3 | por linha (ver tabela) | cited |
 | `date.R7` | UF em espera (ES, MS, RN, RS, RR, SE, TO): com essa UF, a função levanta `unsupported` para qualquer data, inclusive 25/12. Sem `uf`, o escopo nacional funciona | isHoliday (e os demais com `uf`) | DEC-57; holds do catálogo; C-ERR-1 | convention (decisão DEC-57) | - |
 | `date.R8` | Sem `uf`, só o escopo nacional. `uf` é argumento opcional de posição (ponto em aberto 6) | isHoliday | C-SIG-9 | convention | - |
@@ -70,7 +68,7 @@ Citações erradas, não readicionar:
 | `date.R10` | Feriado municipal fica fora. Ex.: 8/12 em Manaus. Com `uf` = AM, 8/12 não é `false` pelo municipal: vai pela linha AM em conflito, que levanta `unsupported` (R9) | isHoliday | DEC-58; base de atos da Câmara Municipal de Manaus | convention | cited |
 | `date.R11` | Páscoa pelo algoritmo anônimo gregoriano (Meeus/Jones/Butcher). Passos: a = ano mod 19; b = ano div 100; c = ano mod 100; d = b div 4; e = b mod 4; f = (b + 8) div 25; g = (b - f + 1) div 3; h = (19a + b - d - g + 15) mod 30; i = c div 4; k = c mod 4; l = (32 + 2e + 2i - h - k) mod 7; m = (a + 11h + 22l) div 451; mês = (h + l - 7m + 114) div 31; dia = ((h + l - 7m + 114) mod 31) + 1 | Base para R4, R12 | Nenhuma fonte lida. Confere com 03/04/2026 e 04/06/2026 de `dr-partc` C2. Ponto em aberto 8 | convention | unconfirmed |
 | `date.R12` | Móveis a partir da Páscoa: Carnaval (terça) = Páscoa - 47 dias; Quarta de Cinzas = Páscoa - 46; Corpus Christi = Páscoa + 60. Usados só nas linhas estaduais de RJ (Carnaval, Corpus Christi) e MA (Corpus Christi) | isHoliday (linhas RJ e MA) | `dr-partc` C2 (17/02/2026 e 04/06/2026) | convention | cited |
-| `date.R13` | SC: 25/11 passa para o domingo seguinte quando cai em dia útil. Em 2026, 25/11 é quarta-feira; o domingo seguinte é 29/11. Ponto em aberto 9 | isHoliday (SC) | Lei 13.408/2005 ("transfers to Sunday") e Lei 18.531/2022 (texto consolidado lido); `dr-partc` C3 ("transfere automaticamente para o domingo subsequente") | official | cited |
+| `date.R13` | SC: 25/11 passa para o domingo seguinte quando cai em dia útil. Em 2026, 25/11 é quarta-feira; o domingo seguinte é 29/11. Ponto em aberto 9 | isHoliday (SC) | Lei 13.408/2005 ("transfers to Sunday") e Lei 18.531/2022 (texto consolidado lido); `dr-partc` C3 ("transfere automaticamente para o domingo subsequente") | consensus | cited |
 
 ### Tabela das UFs (escopo estadual, R6 a R9)
 

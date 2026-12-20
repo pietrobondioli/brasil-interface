@@ -1,6 +1,6 @@
 # RENAVAM (`renavam`)
 
-> Proveniência: **consensus** · Status da fonte: **cited** · Família: `check-digit-documents` · Catálogo: `renavam.isValid`, `renavam.generate` · Status: ship (DEC-60)
+> Catálogo (gerado, não editar): família `check-digit-documents` · `renavam.generate` (consensus, cited), `renavam.isValid` (consensus, cited)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -41,9 +41,9 @@ O catálogo não tem `renavam.format` nem `renavam.parse`.
 
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `renavam.R1` | A forma canônica tem 11 dígitos ASCII: 10 dígitos de base e 1 dígito verificador (posição 11) | isValid, generate | `portaria-denatran-27-2013` (11 dígitos, via `dr-a9`); C-NORM-6 | official | cited |
+| `renavam.R1` | A forma canônica tem 11 dígitos ASCII: 10 dígitos de base e 1 dígito verificador (posição 11) | isValid, generate | `portaria-denatran-27-2013` (11 dígitos, via `dr-a9`); C-NORM-6 | consensus | cited |
 | `renavam.R2` | Separadores: só espaço ASCII. Qualquer outro caractere torna o valor inválido | todas | C-NORM-3 | convention | n/a |
-| `renavam.R3` | Um valor de 9 dígitos é código histórico. Completa-se com dois zeros à esquerda até 11 dígitos (`00` + os 9 dígitos). Aplicam-se R5 a R7 ao valor completado. Não existe outro preenchimento | isValid | `portaria-denatran-27-2013` via `dr-a9` ("preenchidos com dois zeros à esquerda"); C-NORM-7 | official | cited |
+| `renavam.R3` | Um valor de 9 dígitos é código histórico. Completa-se com dois zeros à esquerda até 11 dígitos (`00` + os 9 dígitos). Aplicam-se R5 a R7 ao valor completado. Não existe outro preenchimento | isValid | `portaria-denatran-27-2013` via `dr-a9` ("preenchidos com dois zeros à esquerda"); C-NORM-7 | consensus | cited |
 | `renavam.R4` | Qualquer outro tamanho (10 dígitos, ou mais de 11) torna o valor inválido | isValid | C-NORM-7 | convention | n/a |
 | `renavam.R5` | s = Σ dᵢ × wᵢ sobre os dígitos 1 a 10, com pesos w = 3, 2, 9, 8, 7, 6, 5, 4, 3, 2. O dígito 11 não entra na soma | isValid, generate | `dr-a9`; `portaria-denatran-27-2013` diz só "peso 9" | consensus | cited |
 | `renavam.R6` | r = (s × 10) mod 11. DV = 0 se r = 10. Senão DV = r. O mapa completo está na tabela abaixo | isValid, generate | `dr-a9` | consensus | cited |
