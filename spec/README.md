@@ -17,7 +17,7 @@ The product contract of brasil-interface: what every function does, in every lan
 | [`catalog/catalog.json`](catalog/catalog.json) | v1.0 scope: functions (API client functions included, package `apis`), data packages, CLI, MCP. Each item has a status (`ship` or `hold`) and a doc status (`written` or `pending`). `family` only groups rows for reading |
 | [`catalog/catalog.md`](catalog/catalog.md) | Generated readable table |
 | [`catalog/sources.json`](catalog/sources.json) | Source registry: id, issuer, tier, URL, read status |
-| [`evidence/`](evidence/) | A copy of every source: extracted text, or the original file where tables or data matter. [`evidence/index.json`](evidence/index.json) gives each source id its URL, fetch date, sha256 of the fetched bytes and files, or marks it `missing` with the reason it could not be fetched |
+| [`evidence/`](evidence/) | A copy of every source: extracted text, or the original file where tables or data matter. [`evidence/index.json`](evidence/index.json) gives each source id its URL, fetch date, sha256 of the fetched bytes and files, or marks it `missing` with the reason it could not be fetched, or `elsewhere` with a repository path. It holds no code: the Lean models live in the top-level `proofs/` project |
 | [`conventions/conventions.md`](conventions/conventions.md) | Cross-cutting rules: kinds and signatures, names, errors, null and options, normalisation, modes, provenance, network, versioning, docs |
 | [`conventions/naming.json`](conventions/naming.json) | Machine-readable naming and type map for 10 languages, CLI, MCP |
 | [`conventions/behaviour-doc-template.md`](conventions/behaviour-doc-template.md) | Template for `domains/<d>/rules.*.md` |

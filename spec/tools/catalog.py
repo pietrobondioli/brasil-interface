@@ -190,7 +190,7 @@ def errors(cat, sources, write):
 
 
 def evidence_errors(sources):
-    """Every source has one evidence entry: present (files on disk) or missing (with a reason)."""
+    """Every source has one evidence entry: present (files on disk), missing (with a reason) or elsewhere (a repository path, for code such as the Lean models)."""
     errs = []
     entries = json.loads((EVIDENCE / "index.json").read_text())["sources"]
     seen = Counter(e["id"] for e in entries)
@@ -199,6 +199,10 @@ def evidence_errors(sources):
     errs += [f"evidence: {i} is not in sources.json" for i in seen if i not in ids]
     errs += [f"evidence: source {i} has no entry in spec/evidence/index.json" for i in sorted(ids - set(seen))]
     for e in entries:
+        if e["status"] == "elsewhere":
+            if not e.get("path"):
+                errs.append(f"evidence: {e['id']} is elsewhere, so it needs a repository path")
+            continue
         if e["status"] == "missing":
             if not e.get("reason") or not e.get("checked"):
                 errs.append(f"evidence: {e['id']} is missing, so it needs a reason and a checked date")
