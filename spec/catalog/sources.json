@@ -59,9 +59,9 @@
    "title": "Carta-Circular BCB 2.926/2000 (due-date factor origin)",
    "issuer": "BCB",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.bcb.gov.br/pre/normativos/c_circ/2000/pdf/c_circ_2926_v1_O.pdf",
-   "note": "Date conflict: 24/07/2000 (secondary compilation) vs 25/07/2000 (note 90, PDF metadata)."
+   "note": "Read pages 1 to 4: factor 0000, LD fields, barcode positions, mod 11 DAC. Date conflict: 24/07/2000 (secondary compilation) vs 25/07/2000 (PDF metadata). Not cited by Res. BCB 443/2024; whether it is in force is unconfirmed."
   },
   {
    "id": "bcb-iban-guideline",
@@ -77,9 +77,9 @@
    "title": "Manual BR Code",
    "issuer": "BCB",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/spb_docs/ManualBRCode.pdf",
-   "note": "Body not parsed."
+   "note": "EMV TLV layout, CRC and the printed example payloads read from the evidence text."
   },
   {
    "id": "bcb-manual-dict",
@@ -95,9 +95,9 @@
    "title": "Manual de Padrões para Iniciação do Pix",
    "issuer": "BCB",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/II_ManualdePadroesparaIniciacaodoPix.pdf",
-   "note": "Version conflict: 2.11.0 (fetched) vs 2.10.0 (secondary compilation)."
+   "note": "Read version 2.11.0 (fetched); the secondary compilation cites 2.10.0."
   },
   {
    "id": "bcb-participantes-str",
@@ -107,6 +107,15 @@
    "status": "read",
    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/str1/ParticipantesSTR.csv",
    "note": "475 rows, ODbL."
+  },
+  {
+   "id": "bcb-sgs-rest",
+   "title": "BCB SGS REST API (series data)",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "read",
+   "url": "https://api.bcb.gov.br/dados/serie/",
+   "note": "Live service. The archived reply is series 433, 2024-01 to 2024-03; behaviour beyond it comes from replies recorded as fixtures in domains/bcbSgs/fixtures."
   },
   {
    "id": "brasilapi",
@@ -455,18 +464,18 @@
    "title": "Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026)",
    "issuer": "FEBRABAN",
    "tier": 2,
-   "status": "cited",
+   "status": "read",
    "url": "https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Layout%20-%20C%C3%B3digo%20de%20Barras%20-%20Vers%C3%A3o%208%20-%2011_05_2026.pdf",
-   "note": ""
+   "note": "Industry document. Read pages 1 to 17: segments, identifiers, DV weights."
   },
   {
    "id": "febraban-fb-0061-2021",
    "title": "Convenção da Cobrança FEBRABAN FB-0061/2021",
    "issuer": "FEBRABAN",
    "tier": 2,
-   "status": "cited",
+   "status": "read",
    "url": "https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Conven%C3%A7%C3%A3o%20da%20Cobran%C3%A7a%20-%2005_02_2021_f.pdf",
-   "note": "Industry document."
+   "note": "Industry document. Read Annex V item 2.3.4 (pages 35 to 37): LD fields, DVs, Situação 2."
   },
   {
    "id": "gs1-gtin",
@@ -491,9 +500,9 @@
    "title": "IBGE DTB 2025",
    "issuer": "IBGE",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/divisao_territorial/2025/DTB_2025.zip",
-   "note": "Files not parsed."
+   "note": "Parsed into data.municipalities (5,571 rows; data base 2025-12-31)."
   },
   {
    "id": "ibge-localidades-api",
@@ -572,9 +581,9 @@
    "title": "Kmee blog: due-date factor change from 22/02/2025",
    "issuer": "Kmee",
    "tier": 2,
-   "status": "cited",
+   "status": "read",
    "url": "https://kmee.com.br/blog/mudanca-fator-vencimento-boletos-2025/",
-   "note": "Only for the date the boleto factor restarted; cited by `dr-a14`."
+   "note": "Secondary. Read: factor 9999 on 21/02/2025 and restart at 1000 on 22/02/2025. Only source besides the compilation for the restart."
   },
   {
    "id": "lc-116-2003",
@@ -806,9 +815,9 @@
    "title": "Resolução BCB 443/2024 (revokes Circular 3.598/2012)",
    "issuer": "BCB",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20BCB&p2=443",
-   "note": ""
+   "note": "Read: revokes Circulares BCB 3.598/2012, 3.656/2013 and 3.956/2019 from 03/02/2025. Does not cover the factor or the DVs."
   },
   {
    "id": "res-cmn-5071-2023",

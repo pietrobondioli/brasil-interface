@@ -1,0 +1,616 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados/RR/municipios"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": [
+        {
+          "id": 1400027,
+          "nome": "Amajari",
+          "microrregiao": {
+            "id": 14001,
+            "nome": "Boa Vista",
+            "mesorregiao": {
+              "id": 1401,
+              "nome": "Norte de Roraima",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 140002,
+            "nome": "Pacaraima",
+            "regiao-intermediaria": {
+              "id": 1401,
+              "nome": "Boa Vista",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1400050,
+          "nome": "Alto Alegre",
+          "microrregiao": {
+            "id": 14001,
+            "nome": "Boa Vista",
+            "mesorregiao": {
+              "id": 1401,
+              "nome": "Norte de Roraima",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 140001,
+            "nome": "Boa Vista",
+            "regiao-intermediaria": {
+              "id": 1401,
+              "nome": "Boa Vista",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1400100,
+          "nome": "Boa Vista",
+          "microrregiao": {
+            "id": 14001,
+            "nome": "Boa Vista",
+            "mesorregiao": {
+              "id": 1401,
+              "nome": "Norte de Roraima",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 140001,
+            "nome": "Boa Vista",
+            "regiao-intermediaria": {
+              "id": 1401,
+              "nome": "Boa Vista",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1400159,
+          "nome": "Bonfim",
+          "microrregiao": {
+            "id": 14002,
+            "nome": "Nordeste de Roraima",
+            "mesorregiao": {
+              "id": 1401,
+              "nome": "Norte de Roraima",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 140001,
+            "nome": "Boa Vista",
+            "regiao-intermediaria": {
+              "id": 1401,
+              "nome": "Boa Vista",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1400175,
+          "nome": "Cantá",
+          "microrregiao": {
+            "id": 14002,
+            "nome": "Nordeste de Roraima",
+            "mesorregiao": {
+              "id": 1401,
+              "nome": "Norte de Roraima",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 140001,
+            "nome": "Boa Vista",
+            "regiao-intermediaria": {
+              "id": 1401,
+              "nome": "Boa Vista",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1400209,
+          "nome": "Caracaraí",
+          "microrregiao": {
+            "id": 14003,
+            "nome": "Caracaraí",
+            "mesorregiao": {
+              "id": 1402,
+              "nome": "Sul de Roraima",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 140004,
+            "nome": "Caracaraí",
+            "regiao-intermediaria": {
+              "id": 1402,
+              "nome": "Rorainópolis - Caracaraí",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1400233,
+          "nome": "Caroebe",
+          "microrregiao": {
+            "id": 14004,
+            "nome": "Sudeste de Roraima",
+            "mesorregiao": {
+              "id": 1402,
+              "nome": "Sul de Roraima",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 140003,
+            "nome": "Rorainópolis",
+            "regiao-intermediaria": {
+              "id": 1402,
+              "nome": "Rorainópolis - Caracaraí",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1400282,
+          "nome": "Iracema",
+          "microrregiao": {
+            "id": 14003,
+            "nome": "Caracaraí",
+            "mesorregiao": {
+              "id": 1402,
+              "nome": "Sul de Roraima",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 140004,
+            "nome": "Caracaraí",
+            "regiao-intermediaria": {
+              "id": 1402,
+              "nome": "Rorainópolis - Caracaraí",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1400308,
+          "nome": "Mucajaí",
+          "microrregiao": {
+            "id": 14003,
+            "nome": "Caracaraí",
+            "mesorregiao": {
+              "id": 1402,
+              "nome": "Sul de Roraima",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 140001,
+            "nome": "Boa Vista",
+            "regiao-intermediaria": {
+              "id": 1401,
+              "nome": "Boa Vista",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1400407,
+          "nome": "Normandia",
+          "microrregiao": {
+            "id": 14002,
+            "nome": "Nordeste de Roraima",
+            "mesorregiao": {
+              "id": 1401,
+              "nome": "Norte de Roraima",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 140002,
+            "nome": "Pacaraima",
+            "regiao-intermediaria": {
+              "id": 1401,
+              "nome": "Boa Vista",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1400456,
+          "nome": "Pacaraima",
+          "microrregiao": {
+            "id": 14001,
+            "nome": "Boa Vista",
+            "mesorregiao": {
+              "id": 1401,
+              "nome": "Norte de Roraima",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 140002,
+            "nome": "Pacaraima",
+            "regiao-intermediaria": {
+              "id": 1401,
+              "nome": "Boa Vista",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1400472,
+          "nome": "Rorainópolis",
+          "microrregiao": {
+            "id": 14004,
+            "nome": "Sudeste de Roraima",
+            "mesorregiao": {
+              "id": 1402,
+              "nome": "Sul de Roraima",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 140003,
+            "nome": "Rorainópolis",
+            "regiao-intermediaria": {
+              "id": 1402,
+              "nome": "Rorainópolis - Caracaraí",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1400506,
+          "nome": "São João da Baliza",
+          "microrregiao": {
+            "id": 14004,
+            "nome": "Sudeste de Roraima",
+            "mesorregiao": {
+              "id": 1402,
+              "nome": "Sul de Roraima",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 140003,
+            "nome": "Rorainópolis",
+            "regiao-intermediaria": {
+              "id": 1402,
+              "nome": "Rorainópolis - Caracaraí",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1400605,
+          "nome": "São Luiz do Anauá",
+          "microrregiao": {
+            "id": 14004,
+            "nome": "Sudeste de Roraima",
+            "mesorregiao": {
+              "id": 1402,
+              "nome": "Sul de Roraima",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 140003,
+            "nome": "Rorainópolis",
+            "regiao-intermediaria": {
+              "id": 1402,
+              "nome": "Rorainópolis - Caracaraí",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1400704,
+          "nome": "Uiramutã",
+          "microrregiao": {
+            "id": 14002,
+            "nome": "Nordeste de Roraima",
+            "mesorregiao": {
+              "id": 1401,
+              "nome": "Norte de Roraima",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 140002,
+            "nome": "Pacaraima",
+            "regiao-intermediaria": {
+              "id": 1401,
+              "nome": "Boa Vista",
+              "UF": {
+                "id": 14,
+                "sigla": "RR",
+                "nome": "Roraima",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+]

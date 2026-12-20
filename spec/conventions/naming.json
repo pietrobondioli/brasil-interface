@@ -97,8 +97,8 @@
     },
     "go": {
       "package": {
-        "core": "github.com/pietrobondioli/brasil-interface/packages/brasilinterface",
-        "apis": "github.com/pietrobondioli/brasil-interface/packages/brasilinterface-apis"
+        "core": "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface",
+        "apis": "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
       },
       "module": "{package}/{domain:lower}",
       "function": "{op:pascal}",
