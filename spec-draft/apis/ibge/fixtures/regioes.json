@@ -1,0 +1,37 @@
+{
+  "path": "/api/v1/localidades/regioes",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "id": 1,
+      "sigla": "N",
+      "nome": "Norte"
+    },
+    {
+      "id": 2,
+      "sigla": "NE",
+      "nome": "Nordeste"
+    },
+    {
+      "id": 3,
+      "sigla": "SE",
+      "nome": "Sudeste"
+    },
+    {
+      "id": 4,
+      "sigla": "S",
+      "nome": "Sul"
+    },
+    {
+      "id": 5,
+      "sigla": "CO",
+      "nome": "Centro-Oeste"
+    }
+  ],
+  "source": "recorded",
+  "recordedAt": "2026-12-20",
+  "from": "https://servicodados.ibge.gov.br"
+}

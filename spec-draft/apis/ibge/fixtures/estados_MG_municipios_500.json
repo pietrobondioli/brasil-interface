@@ -1,0 +1,10 @@
+{
+  "path": "/api/v1/localidades/estados/MG/municipios",
+  "status": 500,
+  "headers": {
+    "content-type": "text/plain"
+  },
+  "body": "Internal Server Error",
+  "source": "synthetic",
+  "note": "Synthetic 500."
+}

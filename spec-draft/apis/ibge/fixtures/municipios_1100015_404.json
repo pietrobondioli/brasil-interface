@@ -1,0 +1,8 @@
+{
+  "path": "/api/v1/localidades/municipios/1100015",
+  "status": 404,
+  "headers": {},
+  "body": "",
+  "source": "synthetic",
+  "note": "Synthetic 404. Same shape as the live 404 for an unknown path (estados/SP/foo)."
+}

@@ -1,0 +1,230 @@
+//! CPF: 11 digits, the last two are check digits (`cpf.R1`-`cpf.R11`).
+//!
+//! ```
+//! use brasil_interface::cpf;
+//! assert!(cpf::is_valid("529.982.247-25"));
+//! assert_eq!(cpf::format("52998224725").unwrap(), "529.982.247-25");
+//! ```
+
+use crate::check::{all_same, digits, mod11_complement, text, weighted};
+use crate::error::{bad_check_digit, invalid_input};
+use crate::norm::{canonical as normalise, mask};
+use crate::{Error, random};
+
+const SEPARATORS: [char; 3] = ['.', '-', ' '];
+const LENGTHS: [usize; 1] = [11];
+const MASK: &str = "ddd.ddd.ddd-dd";
+/// cpf.R6 fiscal region table, indexed by the 9th digit. Digits 5-8 are unconfirmed.
+const REGIONS: [(u32, &[&str]); 10] = [
+    (0, &["RS"]),
+    (1, &["DF", "GO", "MS", "MT", "TO"]),
+    (2, &["AC", "AM", "AP", "PA", "RO", "RR"]),
+    (3, &["CE", "MA", "PI"]),
+    (4, &["AL", "PB", "PE", "RN"]),
+    (5, &["BA", "SE"]),
+    (6, &["MG"]),
+    (7, &["ES", "RJ"]),
+    (8, &["SP"]),
+    (9, &["PR", "SC"]),
+];
+
+/// Options for [`format_with`]. The default is the plain mask.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct FormatOptions {
+    /// Hide the fiscal region and the check digits: `***.ddd.ddd-**` (`cpf.R8`).
+    pub obfuscate: bool,
+}
+
+/// Options for [`generate_with`]. The default is 11 digits.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct GenerateOptions {
+    /// Return the masked form `ddd.ddd.ddd-dd`.
+    pub formatted: bool,
+}
+
+/// Result of [`get_info`] (`cpf.R6`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CpfInfo {
+    /// The 9th digit, as text.
+    pub fiscal_region: String,
+    /// UFs that the fiscal region covers.
+    pub states: Vec<&'static str>,
+}
+
+fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
+    normalise(function, value, &SEPARATORS, false, &LENGTHS)
+}
+
+/// DV1 over the first nine digits (`cpf.R3`). Weights stop at the shorter input.
+fn dv1(d: &[u32]) -> u32 {
+    mod11_complement(weighted(d, &[10, 9, 8, 7, 6, 5, 4, 3, 2]))
+}
+
+/// DV2 over the first ten digits, DV1 included (`cpf.R4`).
+fn dv2(d: &[u32]) -> u32 {
+    mod11_complement(weighted(d, &[11, 10, 9, 8, 7, 6, 5, 4, 3, 2]))
+}
+
+fn holds(d: &[u32]) -> bool {
+    matches!(d, [.., a, b] if *a == dv1(d) && *b == dv2(d)) && !all_same(d)
+}
+
+/// Whether `value` is a CPF with valid check digits (`cpf.R1`-`cpf.R5`).
+///
+/// Never fails: any bad value gives `false`.
+#[must_use]
+pub fn is_valid(value: &str) -> bool {
+    canonical("cpf.isValid", value).is_ok_and(|s| holds(&digits(&s)))
+}
+
+/// Mask a CPF (`cpf.R7`). Checks the shape only.
+///
+/// # Errors
+///
+/// [`Error::InvalidInput`] when the value is not 11 digits after normalisation.
+pub fn format(value: &str) -> Result<String, Error> {
+    format_with(value, FormatOptions::default())
+}
+
+/// [`format`] with options.
+///
+/// # Errors
+///
+/// [`Error::InvalidInput`] when the value is not 11 digits after normalisation.
+pub fn format_with(value: &str, options: FormatOptions) -> Result<String, Error> {
+    let s = canonical("cpf.format", value)?;
+    Ok(if options.obfuscate {
+        mask(
+            "***.ddd.ddd-**",
+            &s.chars().skip(3).take(6).collect::<String>(),
+        )
+    } else {
+        mask(MASK, &s)
+    })
+}
+
+/// The canonical form, 11 digits. Checks the shape only.
+///
+/// # Errors
+///
+/// [`Error::InvalidInput`] when the value is not 11 digits after normalisation.
+pub fn parse(value: &str) -> Result<String, Error> {
+    canonical("cpf.parse", value)
+}
+
+/// A random valid CPF in canonical form. Test data only (`cpf.R10`).
+#[must_use]
+pub fn generate() -> String {
+    generate_with(GenerateOptions::default())
+}
+
+/// [`generate`] with options. Test data only (`cpf.R10`).
+#[must_use]
+pub fn generate_with(options: GenerateOptions) -> String {
+    let d = loop {
+        let mut d = random::digits(9);
+        d.push(dv1(&d));
+        d.push(dv2(&d));
+        if !all_same(&d) {
+            break d;
+        }
+    };
+    if options.formatted {
+        mask(MASK, &text(&d))
+    } else {
+        text(&d)
+    }
+}
+
+/// Region and states of a valid CPF (`cpf.R6`).
+///
+/// # Errors
+///
+/// [`Error::InvalidInput`] for a bad shape, [`Error::InvalidCheckDigit`] when the
+/// check digits or the all-same rule fail.
+pub fn get_info(value: &str) -> Result<CpfInfo, Error> {
+    let d = digits(&canonical("cpf.getInfo", value)?);
+    if !holds(&d) {
+        return Err(bad_check_digit("cpf.getInfo"));
+    }
+    let Some(&region) = d.get(8) else {
+        return Err(invalid_input("cpf.getInfo"));
+    };
+    let states = REGIONS
+        .iter()
+        .find(|(r, _)| *r == region)
+        .map_or(&[][..], |(_, s)| *s);
+    Ok(CpfInfo {
+        fiscal_region: region.to_string(),
+        states: states.to_vec(),
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn accepts_known_values_with_any_separators() {
+        for v in [
+            "529.982.247-25",
+            "52998224725",
+            " 529 982 247 25 ",
+            "123.456.789-09",
+        ] {
+            assert!(is_valid(v), "{v}");
+        }
+    }
+
+    #[test]
+    fn rejects_bad_check_digits_all_same_and_bad_shape() {
+        for v in [
+            "52998224726",
+            "11111111111",
+            "00000000000",
+            "5299822472",
+            "529/982/247-25",
+            "",
+        ] {
+            assert!(!is_valid(v), "{v}");
+        }
+    }
+
+    #[test]
+    fn formats_and_obfuscates() {
+        assert_eq!(format("52998224725").unwrap(), "529.982.247-25");
+        let hidden = FormatOptions { obfuscate: true };
+        assert_eq!(
+            format_with("52998224725", hidden).unwrap(),
+            "***.982.247-**"
+        );
+        assert!(format("5299822472").is_err());
+    }
+
+    #[test]
+    fn parse_is_canonical() {
+        assert_eq!(parse(" 529.982.247-25 ").unwrap(), "52998224725");
+    }
+
+    #[test]
+    fn generated_values_are_valid() {
+        for _ in 0..200 {
+            assert!(is_valid(&generate()));
+            let masked = generate_with(GenerateOptions { formatted: true });
+            assert!(is_valid(&masked));
+            assert_eq!(masked.len(), 14);
+        }
+    }
+
+    #[test]
+    fn info_reports_region_and_states() {
+        let info = get_info("529.982.247-25").unwrap();
+        assert_eq!(info.fiscal_region, "7");
+        assert_eq!(info.states, ["ES", "RJ"]);
+        assert_eq!(get_info("52998224726"), Err(bad_check_digit("cpf.getInfo")));
+        assert!(matches!(
+            get_info("5299822472"),
+            Err(Error::InvalidInput { .. })
+        ));
+    }
+}

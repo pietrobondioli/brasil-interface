@@ -1,0 +1,9 @@
+name = "verify"
+defaultTargets = ["Brasil", "oracle"]
+
+[[lean_lib]]
+name = "Brasil"
+
+[[lean_exe]]
+name = "oracle"
+root = "Oracle"

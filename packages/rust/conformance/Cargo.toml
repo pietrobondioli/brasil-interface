@@ -1,0 +1,20 @@
+[package]
+name = "brasil_interface_conformance"
+description = "Eval program that runs the shared conformance cases against brasil_interface"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[[bin]]
+name = "eval"
+path = "src/main.rs"
+
+[dependencies]
+brasil_interface = { path = "../core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[lints]
+workspace = true

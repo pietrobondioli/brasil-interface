@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "tools/contract"))
 import interp  # noqa: E402
 from evalproc import EvalProc  # noqa: E402
 
-FAMILY = ["cpf", "cnpj", "pis", "voterId", "renavam"]  # cnh: custom descriptor, oracle is Lean only
+FAMILY = ["cpf", "cnpj", "pis", "voterId", "renavam"]  # cnh needs --oracle with the Lean oracle
 SPACES = [" ", " ", "　", "\t", " ", "﻿", "\u001c", "​"]
 UNICODE_DIGITS = ["０", "٠", "०", "\U0001d7ce"]
 
@@ -36,6 +36,16 @@ def near_valid(rng: random.Random, c: dict) -> str:
 
 
 def draw(rng: random.Random, c: dict) -> str:
+    try:
+        return draw_class(rng, c)
+    except interp.NotInContract:
+        # Custom descriptors (cnh): the interpreter cannot build valid values, so draw
+        # canonical-shaped strings; about 1 in 100 is valid. Needs a Lean --oracle.
+        n = c["normalisation"]
+        return "".join(rng.choice(interp.alphabet(n["alphabet"])) for _ in range(rng.choice(n["length"])))
+
+
+def draw_class(rng: random.Random, c: dict) -> str:
     n = c["normalisation"]
     alpha = interp.alphabet(n["alphabet"])
     cls = rng.choice(["valid", "masked", "near", "digits", "separators", "letters", "lowercase", "whitespace", "unicode", "long"])

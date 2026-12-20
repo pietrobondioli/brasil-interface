@@ -35,6 +35,12 @@ ci: ## Run one unit's CI: make ci UNIT=ts
 	@test -n "$(UNIT)" || { echo "UNIT is required"; exit 2; }
 	$(MAKE) -C $(UNIT_DIR) ci
 
+differential: ## Fresh vectors: TS and Rust against the Lean oracle on all six domains (needs the default shell)
+	$(MAKE) -C verify test
+	$(MAKE) -C packages/ts build
+	cd packages/rust && cargo build -q -p brasil_interface_conformance
+	for p in packages/ts packages/rust; do python3 -I tools/conformance/fuzz.py $$p --oracle "verify/.lake/build/bin/oracle eval" --domains cpf,cnpj,pis,cnh,voterId,renavam --n 10000; done
+
 plan: ## Show which units a change touches (vs BASE)
 	@python3 -I scripts/ci_plan.py $(BASE)
 
@@ -48,4 +54,4 @@ setup-hooks: ## Use .githooks (gitleaks on staged files)
 doctor: ## Show tool versions in the default shell
 	@nix develop -c bash -c 'for t in node cargo lean python3 java php dotnet go ruby dart elixir; do printf "%-8s " $$t; $$t --version 2>&1 | head -1; done'
 
-.PHONY: help spec contracts scripts-test generate check-generated ci plan pr-ready setup-hooks doctor
+.PHONY: help spec contracts differential scripts-test generate check-generated ci plan pr-ready setup-hooks doctor

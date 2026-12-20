@@ -1,0 +1,51 @@
+{
+  "name": "@brasil-interface/core",
+  "version": "0.1.0",
+  "description": "Brazilian document validators: CPF, CNPJ, PIS, CNH, voter ID, RENAVAM. Test data only for generate().",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./cpf": {
+      "types": "./dist/domains/cpf.d.ts",
+      "default": "./dist/domains/cpf.js"
+    },
+    "./cnpj": {
+      "types": "./dist/domains/cnpj.d.ts",
+      "default": "./dist/domains/cnpj.js"
+    },
+    "./pis": {
+      "types": "./dist/domains/pis.d.ts",
+      "default": "./dist/domains/pis.js"
+    },
+    "./cnh": {
+      "types": "./dist/domains/cnh.d.ts",
+      "default": "./dist/domains/cnh.js"
+    },
+    "./voter-id": {
+      "types": "./dist/domains/voterId.d.ts",
+      "default": "./dist/domains/voterId.js"
+    },
+    "./renavam": {
+      "types": "./dist/domains/renavam.d.ts",
+      "default": "./dist/domains/renavam.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}
