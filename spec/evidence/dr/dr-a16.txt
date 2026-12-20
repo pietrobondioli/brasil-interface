@@ -1,0 +1,26 @@
+A16. Chaves de Acesso NF-e (44) e NFS-e Padrão Nacional (50)
+A chave de acesso da NF-e / NFC-e / CT-e / MDF-e (44 caracteres — Tier 1), definida no
+MOC e atualizada pela NT Conjunta 2025.001 e pela NT 2025.002 v1.61 (09/12/2026),
+estrutura-se em cUF(2) + AAMM(4) + CNPJ/CPF(14) + mod(2) + serie(3) + nNF(9) + tpEmis(1) +
+cNF(8) + cDV(1)1. Desde julho/2026 aceita CNPJ alfanumérico com conversão ord(c) - 48 antes
+do Módulo 11 (pesos 2..9 da direita para a esquerda; r < 2 → 0, senão 11 - r)4. Exemplo
+verificado: 35260711222333000181550010000000011000000013 (s=349, r=8 → dv=3)17.
+A chave de acesso da NFS-e Padrão Nacional (50 caracteres — Tier 1/2), enquadrada pela
+LC 214/2025, NT 008/2026 v1.02 (DANFSe, 14/07/2026) e NT 009/2026 v1.02 (em produção
+desde 07–08/12/2026), surge no atributo Id do XML precedida pelo prefixo NFS (totalizando
+53 caracteres)4. A composição dos 50 caracteres soma: cMun IBGE (7) + ambGer (1:
+1=Município, 2=Sefin Nacional) + tpInsc (1: 1=CPF, 2=CNPJ) + inscFed (14: CPF com 000 à
+esquerda ou CNPJ incl. alfanumérico) + nNFSe (13, pos. 24–36) + AAMM (4, pos. 37–40) +
+posições 41–49 (9) + cDV (1, pos. 50)4. Com a NT 009/2026 v1.02, as posições 41–49
+(anteriormente código numérico aleatório de 9 dígitos) passaram a albergar a série da DPS (5
+dígitos) + código alfanumérico de 4 caracteres, preservando o comprimento total de 50
+posições e o DV único em Módulo 11 (ASCII - 48, pesos 2..9 da direita para a esquerda, r < 2 →
+0, senão 11 - r)4.
+Devem ser evitados três erros frequentes em guias secundários: (1) o portal microuniverso
+afirma incorretamente que a chave da NFS-e teria "2 dígitos verificadores"109; (2) o guia
+notafiscalafiliados indica erroneamente 8 dígitos para nNFSe (somando apenas 45 posições)107;
+e (3) o exemplo amplamente replicado
+31062001251235800000112230000000173023019580208160 apresenta DV incorreto (calcula
+7, e não 0)17. Também não deve confundir-se a chave de 50 caracteres com o identificador da
+DPS (42 caracteres: 7+1+14+5+15)106. Exemplo verificado:
+35503082299999999000191000000000012326100000045674 (s=766, r=7 → dv=4)17.

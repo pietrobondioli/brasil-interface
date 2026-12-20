@@ -1,0 +1,19 @@
+A18. Valor por Extenso em Português (pt-BR)
+No plano legal (Tier 1), a Lei nº 9.069/1995 (art. 1.º) instituiu o REAL (símbolo R
+)𝑒𝑝𝑟𝑜𝑖𝑏𝑖𝑢𝑎𝑒𝑚𝑖𝑠𝑠ã𝑜𝑑𝑒𝑐ℎ𝑒𝑞𝑢𝑒𝑠𝑎𝑜𝑝𝑜𝑟𝑡𝑎𝑑𝑜𝑟𝑎𝑐𝑖𝑚𝑎𝑑𝑒𝑅 100,00 (art. 69)117; a Lei nº 7.357/1985 (Lei
+do Cheque), Art. 12, determina que "Feita a indicação da quantia em algarismos e por extenso,
+prevalece esta no caso de divergência. Indicada a quantia mais de uma vez, quer por extenso,
+quer por algarismos, prevalece, no caso de divergência, a indicação da menor quantia"118; a
+Resolução CMN nº 5.071, de 26/04/2023, disciplina o modelo-padrão do cheque e o CCF
+(adotando a grafia R100, 00(𝑐𝑒𝑚𝑟𝑒𝑎𝑖𝑠)𝑒𝑅3,41 (três reais e quarenta e um centavos))120; e o
+Decreto nº 12.002/2024 determina a grafia em algarismos acompanhada do extenso entre
+parênteses em atos normativos federais121. Não foi identificada norma ABNT ou circular do BCB
+que codifique um algoritmo linguístico único.
+O consenso gramatical (Tier 2 — ABL / Gramática normativa) impõe cinco regras
+determinantes para o gerador: usar "cem" isolado e "cento" quando seguido de
+dezenas/unidades; omitir "um" antes de "mil" (mil e quinhentos); inserir "e" no interior de cada
+classe e entre classes apenas antes da última quando esta for < 100 ou centena redonda (mil e
+duzentos, mil e vinte, mas mil duzentos e trinta); empregar "de" após escalas exatas (um milhão
+de reais, mas um milhão e quinhentos mil reais); adotar "quatorze" como padrão (oferecendo
+"catorze" como opção configurável) e suportar flexão feminina (duas mil, duzentas, mantendo
+milhão/bilhão no masculino)121.

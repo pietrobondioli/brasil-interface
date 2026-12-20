@@ -17,6 +17,7 @@ The product contract of brasil-interface: what every function does, in every lan
 | [`catalog/catalog.json`](catalog/catalog.json) | v1.0 scope: functions, data packages, API operations, CLI, MCP. Each item has a status (`ship` or `hold`) and a doc status (`written` or `pending`). `family` only groups rows for reading |
 | [`catalog/catalog.md`](catalog/catalog.md) | Generated readable table |
 | [`catalog/sources.json`](catalog/sources.json) | Source registry: id, issuer, tier, URL, read status |
+| [`evidence/`](evidence/) | A copy of every source: extracted text, or the original file where tables or data matter. [`evidence/index.json`](evidence/index.json) gives each source id its URL, fetch date, sha256 of the fetched bytes and files, or marks it `missing` with the reason it could not be fetched |
 | [`conventions/conventions.md`](conventions/conventions.md) | Cross-cutting rules: kinds and signatures, names, errors, null and options, normalisation, modes, provenance, network, versioning, docs |
 | [`conventions/naming.json`](conventions/naming.json) | Machine-readable naming and type map for 10 languages, CLI, MCP |
 | [`conventions/behaviour-doc-template.md`](conventions/behaviour-doc-template.md) | Template for `domains/<d>/rules.*.md` |
@@ -29,7 +30,7 @@ The product contract of brasil-interface: what every function does, in every lan
 ## Checks (CI runs all three)
 
 ```
-python3 -I spec/tools/catalog.py --check   # catalog vs docs: doc status, computed provenance, rule ids, source ids, generated text
+python3 -I spec/tools/catalog.py --check   # catalog vs docs: doc status, computed provenance, rule ids, source ids, generated text, an evidence entry per source
 python3 -I spec/tools/descriptor.py        # lints descriptors, checks contract functions against the catalog, runs isValid cases
 python3 -I spec/tools/schemas.py           # validates JSON against the schemas (needs the jsonschema package)
 ```

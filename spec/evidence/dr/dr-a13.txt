@@ -1,0 +1,9 @@
+A13. Passaporte Brasileiro
+Segundo documentação técnica secundária sobre o padrão da Polícia Federal (Tier 2), o
+número de passaporte brasileiro é composto por 2 letras maiúsculas seguidas de 6 dígitos
+(^[A-Z]{2}\d{6}$, ex.: FH123456), atribuídas sequencialmente conforme as séries de emissão89.
+O número do passaporte isolado não possui dígito verificador; a verificação matemática
+existe exclusivamente nos campos da MRZ (Machine Readable Zone) segundo o padrão
+ICAO (com conversão alfanumérica até Z=35 e dígitos pelo próprio valor, aplicada também às
+datas de nascimento e validade), devendo a validação de checksum restringir-se ao parser
+completo de MRZ89.

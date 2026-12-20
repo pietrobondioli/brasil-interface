@@ -1,0 +1,315 @@
+Ir para o conteúdo
+
+Cadastro Compartilhado da Receita Federal
+
+Cadastro Nacional de Obras
+
+Inicializando a pesquisa
+
+Cadastro Compartilhado da Receita Federal
+O Que É
+
+Como Contratar
+
+Como Funciona
+
+Como Testar
+
+Pré-Requisitos
+
+Implantação Implantação
+Preparação
+
+Execução
+
+Utilização Utilização
+Como consultar
+
+Como replicar
+
+Manutenção Manutenção
+Manutenção do Peer
+
+Campos Disponíveis Campos Disponíveis
+Cadastro de Pessoa Física
+
+Cadastro de Pessoa Jurídica
+
+Cadastro Nacional de Obras Cadastro Nacional de Obras Índice
+Domínio Tipo Responsabilidade
+
+Domínio Unidade Medida
+
+Domínio Situação Obra
+
+Domínio Tipo Área
+
+Domínio Tipo Área Complementar
+
+Domínio Categoria
+
+Domínio Destinação
+
+Domínio Tipo Obra
+
+Exemplo de documento
+
+Cadastro de Atividade Econômica Pessoa Física
+
+Simples Nacional
+
+Dívida Ativa da União
+
+Perguntas Frequentes
+
+Informes Técnicos
+
+Suporte
+
+Índice
+Domínio Tipo Responsabilidade
+
+Domínio Unidade Medida
+
+Domínio Situação Obra
+
+Domínio Tipo Área
+
+Domínio Tipo Área Complementar
+
+Domínio Categoria
+
+Domínio Destinação
+
+Domínio Tipo Obra
+
+Exemplo de documento
+
+Cadastro Nacional de Obras
+
+| Nome | Descrição | Tamanho
+
+| cno | Número de inscrição da obra | 12
+
+| cnoVinculado | Número do CNO vinculado, se o CNO for de adquirente | 12
+
+| cep | Número do CEP | 8
+
+| niResponsavel | NI do Responsável pela obra (PF/PJ) Domínio: 11 dígitos – CPF, 14 dígitos – CNPJ | 14
+
+| tipoResponsabilidade | Tipo do vínculo de responsabilidade | 33
+
+| unidadeMedida | Unidade de medida | 38
+
+| valorMedida | Quantidade de unidades de medida (somente para obras diferentes de metro quadrado) | 13,2
+
+| codigoMunicipio | Código TOM do Município | 4
+
+| municipio | Nome do município | 50
+
+| tipoLogradouro | Tipo do logradouro | 15
+
+| logradouro | Logradouro | 60
+
+| numeroLogradouro | Número do logradouro | 20
+
+| bairro | Bairro | 50
+
+| uf | Unidade federativa | 2
+
+| complemento | Complemento do endereço | 156
+
+| situacao | Situação da obra | 15
+
+| dataSituacao | Data da situação da obra | 10
+
+| dataInicioObra | Data de início da obra | 10
+
+| dataInicioResponsabilidade | Data de início do período de responsabilidade da obra | 10
+
+| art | Número da Anotação de Responsabilidade Técnica | 30
+
+| rrt | Número do Registro de Responsabilidade Técnica | 30
+
+| cib | Número do Cadastro Imobiliário Brasileiro | 30
+
+| cadastroImobiliario | Número do Cadastro Imobiliário | 30
+
+| Áreas (somente para obras em metro quadrado) | |
+
+| tipoArea | Tipo da área | 13
+
+| TipoAreaComplementar | Tipo da área complementar | 40
+
+| categoria | Descrição da categoria | 2
+
+| destinacao | Descrição da destinação | 2
+
+| tipoObra | Descrição do tipo da área | 10
+
+| metragem | Valor em metros quadrados | 19,2
+
+Domínio Tipo Responsabilidade
+
+| Descrição
+
+| Consorcio
+
+| Construcao em nome coletivo
+
+| Dono da obra
+
+| Construtora
+
+| Lider de consorcio
+
+| Incorporador de Construcao Civil
+
+| Proprietario do imovel
+
+| Outra
+
+Domínio Unidade Medida
+
+| Descrição
+
+| km
+
+| m2
+
+| m3
+
+| kW
+
+| kVA
+
+| Outra
+
+Domínio Situação Obra
+
+| Descrição
+
+| Ativa
+
+| Paralisada
+
+| Encerrada
+
+| Nula
+
+| Suspensa
+
+| Outra
+
+Domínio Tipo Área
+
+| Descrição
+
+| Principal
+
+| Complementar
+
+Domínio Tipo Área Complementar
+
+| Descrição
+
+| Quadra Esportiva e Poliesportiva
+
+| Estacionamento Terreo
+
+| Piscina
+
+| Area Complementar do Posto de Gasolina
+
+| Outros
+
+Domínio Categoria
+
+| Descrição
+
+| Existente
+
+| Obra Nova
+
+| Acrescimo
+
+| Reforma
+
+| Demolicao
+
+| Outras
+
+Domínio Destinação
+
+| Descrição
+
+| Residencial unifamiliar
+
+| Residencial multifamiliar
+
+| Comercial salas e lojas
+
+| Edificio de Garagens
+
+| Galpao industrial
+
+| Casa popular
+
+| Conjunto habitacional popular
+
+| Outros
+
+Domínio Tipo Obra
+
+| Descrição
+
+| Alvenaria
+
+| Madeira
+
+| Mista
+
+| Outros
+
+Exemplo de documento
+
+{
+"_id": "000000336854",
+"_rev": "218-ad1a32b844271ede434186c5f2fbaefd",
+"areas": [
+{
+"categoria": "Obra Nova",
+"destinacao": "Residencial unifamiliar",
+"metragem": 50,
+"tipoArea": "Principal",
+"tipoObra": "Alvenaria"
+}
+],
+"art": "",
+"bairro": "HORTO FLORESTAL",
+"cadastroImobiliario": "",
+"cep": "31035536",
+"cib": "",
+"cno": "000000336854",
+"cnoVinculado": "",
+"codigoMunicipio": "4123",
+"complemento": "",
+"dataInicioObra": "2017-01-01",
+"dataInicioResponsabilidade": "2017-01-01",
+"dataSituacao": "2018-08-01",
+"logradouro": "JOSE CANDIDO DA SILVEIRA",
+"municipio": "BELO HORIZONTE ",
+"niResponsavel": "00005959000110",
+"numeroLogradouro": "1200",
+"rrt": "",
+"situacao": "Nula",
+"tipoLogradouro": "AVENIDA",
+"tipoResponsabilidade": "Dono da obra",
+"uf": "MG",
+"unidadeMedida": "m2",
+"~version": "CgQCAxUA"
+}
+
+31 de janeiro de 2024
+
+Made with Material for MkDocs

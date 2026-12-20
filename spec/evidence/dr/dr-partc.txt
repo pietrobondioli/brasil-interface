@@ -1,0 +1,323 @@
+Parte C: Feriados Nacionais, Calendário Federal de
+2026 e Feriados Estaduais (27 UFs)
+C1. Textos Estatutários Nacionais (Tier 1)
+O regime jurídico dos feriados civis e religiosos no Brasil repousa sobre cinco diplomas federais
+complementares:
+  1.​ Lei nº 662, de 6 de abril de 1949 (DOU 13/04/1949), com a redação vigente dada pela
+      Lei nº 10.607, de 19 de dezembro de 2002 (DOU 20/12/2002): "Art. 1º São feriados
+      nacionais os dias 1º de janeiro, 21 de abril, 1º de maio, 7 de setembro, 2 de novembro, 15
+      de novembro e 25 de dezembro." (A redação original de 1949 listava 5 datas; a Lei nº
+      1.266/1950 acrescentara 21 de abril e o dia de eleições gerais, tendo a Lei 10.607/2002
+      consolidado 21 de abril e incluído 2 de novembro no art. 1.º da Lei 662)150.
+  2.​ Lei nº 6.802, de 30 de junho de 1980 (DOU 01/07/1980): declara feriado nacional o dia
+      12 de outubro (Nossa Senhora Aparecida, Padroeira do Brasil)152.
+  3.​ Lei nº 14.759, de 21 de dezembro de 2023: institui como feriado nacional o dia 20 de
+      novembro (Dia Nacional de Zumbi e da Consciência Negra)155.
+  4.​ Lei nº 9.093, de 12 de setembro de 1995 (DOU 13/09/1995, alterada pela Lei nº
+      9.335/1996): o Art. 1.º define como feriados civis (I) os declarados em lei federal, (II) a
+      data magna do Estado fixada em lei estadual e (III) os dias do início e término do ano do
+      centenário de fundação do Município; o Art. 2.º define os feriados religiosos municipais,
+      em número não superior a quatro, neste incluída a Sexta-Feira da Paixão157.
+Na aplicação administrativa federal (Portarias do MGI) e processual (contagem de dias úteis no
+CPC), a Sexta-Feira da Paixão soma-se às 9 datas fixas, perfazendo 10 feriados nacionais
+observados em todo o território155. Carnaval e Corpus Christi não são feriados nacionais, mas
+pontos facultativos federais, assumindo natureza de feriado apenas nos estados ou
+municípios que aprovaram lei própria155.
+C2. Calendário Federal Completo de 2026 (Portaria MGI 11.460/2025 e
+Emendas de 2026 — Tier 1)
+A Portaria MGI nº 11.460, de 29 de dezembro de 2025 (DOU 30/12/2025, Seção 1, p. 59)
+divulgou os feriados nacionais e estabeleceu os pontos facultativos de 2026 para os órgãos e
+entidades da Administração Pública Federal direta, autárquica e fundacional162. Ao longo de
+2026, o calendário incorporou duas atualizações operacionais: a divulgação do ponto
+facultativo de 5 de junho (sexta-feira pós-Corpus Christi) e a Portaria MGI nº 8.821, de 26 de
+outubro de 2026 (DOU 27/10/2026, Seção 1, p. 42), que transferiu a comemoração do Dia do
+Servidor Público Federal de 28 de outubro para 30 de outubro de 2026 (sexta-feira)156. A
+Portaria 11.460/2025 proíbe expressamente os órgãos federais de adotarem pontos
+facultativos estaduais ou municipais, limitando a observância local à data magna estadual e aos
+feriados municipais dentro do teto da Lei 9.093/1995163.
+
+
+ Data (2026)              Dia da Semana           Efeméride               Classificação
+                                                                          Federal (Portaria
+                                                                          MGI 11.460/2025 +
+                                                                          emendas)
+
+
+ 01/01/2026               Quinta-feira            Confraternização        Feriado Nacional
+                                                  Universal               (Lei 662/1949)150
+
+ 16/02/2026               Segunda-feira           Carnaval                Ponto Facultativo159
+
+ 17/02/2026               Terça-feira             Carnaval                Ponto Facultativo159
+18/02/2026   Quarta-feira    Quarta-Feira de       Ponto Facultativo
+                             Cinzas                até as 14h159
+
+03/04/2026   Sexta-feira     Paixão de Cristo      Feriado Nacional
+                             (Sexta-Feira Santa)   (Lei 9.093/1995)155
+
+20/04/2026   Segunda-feira   Véspera de            Ponto Facultativo159
+                             Tiradentes
+
+
+21/04/2026   Terça-feira     Tiradentes            Feriado Nacional
+                                                   (Lei 662/1949 /
+                                                   10.607/2002)150
+
+01/05/2026   Sexta-feira     Dia Mundial do        Feriado Nacional
+                             Trabalho              (Lei 662/1949)150
+
+04/06/2026   Quinta-feira    Corpus Christi        Ponto Facultativo159
+
+05/06/2026   Sexta-feira     Pós-Corpus Christi    Ponto Facultativo
+                                                   (MGI 2026)159
+
+07/09/2026   Segunda-feira   Independência do      Feriado Nacional
+                             Brasil                (Lei 662/1949)150
+
+12/10/2026   Segunda-feira   Nossa Senhora         Feriado Nacional
+                             Aparecida             (Lei 6.802/1980)154
+
+30/10/2026   Sexta-feira     Dia do Servidor       Ponto Facultativo
+                             Público Federal       transferido (Port.
+                             (28/10)               MGI 8.821/2026)156
+
+02/11/2026   Segunda-feira   Finados               Feriado Nacional
+                                                   (Lei 10.607/2002)150
+
+15/11/2026   Domingo         Proclamação da        Feriado Nacional
+                             República             (Lei 662/1949)150
+
+20/11/2026   Sexta-feira     Dia Nacional de       Feriado Nacional
+                             Zumbi e               (Lei 14.759/2023)155
+                            Consciência Negra
+
+
+24/12/2026   Quinta-feira   Véspera de Natal    Ponto Facultativo
+                                                após as 13h159
+
+25/12/2026   Sexta-feira    Natal               Feriado Nacional
+                                                (Lei 662/1949)150
+
+31/12/2026   Quinta-feira   Véspera de Ano      Ponto Facultativo
+                            Novo                após as 13h159
+C3. Feriados Estaduais nas 27 UFs e Jurisprudência do STF
+Quatro marcos jurisprudenciais e legislativos (Tier 1) redefinem o motor de feriados estaduais
+em dezembro de 2026 e expõem erros persistentes em APIs comerciais de calendário:
+  ●​ Rio de Janeiro — ADI 7898 (Plenário STF, sessão virtual de 12 a 19/06/2026, julgado
+      em 22/06/2026, Rel. Min. Cármen Lúcia, DJe 02/07/2026): Por unanimidade, o STF
+      julgou improcedente a ação da CNC e declarou constitucional a Lei Estadual RJ nº
+      11.002/2025, que instituiu Corpus Christi como feriado estadual9. A Corte assentou que
+      Estados e Municípios dispõem de competência legislativa concorrente (CF, art. 24, VII)
+      para instituir feriados de relevante significação histórico-cultural e religiosa local, sem
+      violar a competência privativa da União sobre Direito do Trabalho10. (Nota editorial: o
+      cabeçalho da ementa no DJe traz o lapso tipográfico "11.002/2015", corrigido para
+      "11.002/2025" no item 3 da própria ementa10.)
+  ●​ Amapá — ADI 4820 (STF, 20/09/2018) e Lei Estadual nº 2.430/2019: O STF declarou
+      inconstitucional a Lei Estadual AP nº 1.696/2012, que tornara 25/07 (Dia de São Tiago)
+      feriado estadual170. Em seguida, a Lei Estadual AP nº 2.430, de 23/07/2019, reintroduziu
+      o 25/07 estritamente como data comemorativa, não constituindo feriado civil173.
+  ●​ Rondônia — ADI 3940 (STF, março/2020): O Plenário declarou inconstitucional, por
+      unanimidade, o feriado estadual do Dia do Evangélico (18/06) em Rondônia174.
+  ●​ Paraná — Lei Estadual nº 18.384, de 17/12/2014: Revogou a Lei nº 4.658/1962 e
+      determinou no art. 1.º que o dia 19 de dezembro não constitui feriado civil,
+      autorizando apenas ponto facultativo nas repartições estaduais por decreto176.
+Agregadores secundários (ex.: blog.feriados.com.br e feriadosapi.com) ainda publicam
+incorretamente 19/12 no PR, 25/07 no AP e 18/06 em RO como feriados estaduais ativos180. A
+matriz abaixo depura todas as 27 UFs conforme as fontes oficiais e secundárias avaliadas em
+dezembro de 2026:
+
+
+ UF                       Feriados Estaduais      Base Normativa /        Proveniência &
+                          Vigentes em Lei         Situação STF            Notas Críticas
+
+
+ AC                       20/01* Dia do           Leis Est. 3.137/2016,   Tier 2. *Divergência
+                          Católico; 23/01 Dia     1.538/2004,             entre fontes
+                          do Evangélico;          1.411/2001, 14/1964,    secundárias: 20/01
+                          08/03 Dia da            1.526/2004 (ou          (Benway) vs. 22/01
+                          Mulher; 15/06           243/1968),              (Wikipedia) para a
+                          Aniversário do AC       57/1965154              Lei 3.137/2016154.
+                          (Data Magna);
+                          05/09 Dia da
+                          Amazônia; 17/11
+                          Tratado de
+                          Petrópolis
+AL   24/06 São João;       Leis Est. 5.508/1993,    Tier 2. 08/12 é
+     29/06 São Pedro;      5.509/1993,              ponto facultativo
+     16/09 Emancipação     9.358/2024 (e Dec.       estadual154; 20/11
+     Política (Data        68.782/2019),            absorvido pelo
+     Magna); 30/11 Dia     7.530/2013 (ou           feriado nacional.
+     do Evangélico         7.541/2013)154
+
+AP   19/03 Dia de São      25/07 (São Tiago):       Tier 1 (ADI 4820 /
+     José; 05/10 Criação   NÃO é feriado            Lei 2.430) / Tier 2
+     do Estado (Data       (ADI 4820 anulou         (demais datas)180.
+     Magna)                Lei 1.696/2012; Lei
+                           2.430/2019 = data
+                           comemorativa)170
+
+AM   05/09 Elevação do     Lei Est. 25/1977; Lei    Tier 2. 20/11
+     Amazonas à            Est. 4.787/2019154       absorvido pelo
+     Província (Data                                feriado nacional.
+     Magna); 08/12
+     Imaculada
+     Conceição
+
+
+BA   02/07                 Constituição             Tier 2 (lacuna
+     Independência da      Estadual, Art. 6.º, §    prioritária
+     Bahia (Data Magna)    3.º154                   resolvida).
+                                                    23–24/06 são
+                                                    pontos facultativos
+                                                    estaduais / feriados
+                                                    municipais154.
+
+CE   25/03 Abolição da     Constituição             Tier 2 (lacuna
+     Escravidão no CE      Estadual, Art. 18,       prioritária). 15/08 é
+     (Data Magna); 19/03   par. único; 19/03        ponto facultativo
+     Dia de São José       listado como             estadual154.
+     (padroeiro)           feriado estadual154
+
+DF   21/04 Fundação de     Lei Distrital 72/1989;   Tier 2. Benway inclui
+     Brasília (coincide    Lei Distrital            Corpus Christi no
+     com Tiradentes);      963/1995160              DF, enquanto
+     30/11 Dia do                                   outros agregadores
+     Evangélico; Corpus                             não o listam como
+     Christi (divergente                            feriado distrital160.
+     entre fontes)
+
+
+ES   Sem lei estadual      Lacuna de fonte        Tier 2 — requer
+     primária              primária nos           verificação direta
+     confirmada nos        registos               na legislação
+     excertos              recolhidos154          estadual do ES
+     (blog.feriados cita                          antes de fixar no
+     08/09 N. Sra. da                             motor de dias úteis.
+     Vitória e 28/10
+     Servidor Público)
+
+
+GO   Nenhum feriado        Lei Est.               Tier 2 (lacuna
+     civil estadual        20.756/2020 trata      prioritária resolvida:
+     obrigatório           19/03, 26/07 e 24/10   GO e PR não têm
+                           como pontos            feriado civil
+                           facultativos154        estadual em lei160).
+
+MA   28/07 Adesão do       Lei Est. 2.457/1964;   Tier 2. Divergência
+     Maranhão à            Lei Est. 11.539/2021   secundária:
+     Independência         (Corpus Christi,       blog.feriados lista
+     (Data Magna);         referida em fonte      08/12, ausente da
+     Corpus Christi (a     secundária como        lista legislativa da
+     conferir)             validada pelo          Benway160.
+                           STF)160
+
+MT   20/11 Consciência     Lei Est. 7.879/2002    Tier 2 (lacuna
+     Negra (coincide       (absorvida pela Lei    prioritária resolvida:
+     com o feriado         Fed. 14.759/2023)160   sem folga adicional
+     nacional desde                               além das 10
+     2024)                                        nacionais).
+
+
+MS   11/10 Criação do      Data magna             Tier 2.
+     Estado de MS          estadual (número
+                           da lei não consta
+                           nos excertos)160
+
+MG   21/04 Data Magna      Sem folga adicional    Tier 2.
+     de Minas Gerais       além do feriado
+     (coincide com         nacional160
+     Tiradentes)
+PA   15/08 Adesão do       Lei Est.               Tier 2 (lacuna
+     Grão-Pará à           5.999/1996160          prioritária
+     Independência                                resolvida). 08/12
+     (Data Magna)                                 consta apenas em
+                                                  lista secundária
+                                                  sem lei estadual
+                                                  citada180.
+
+PB   05/08 Fundação da     Lei Est.               Tier 2.
+     Paraíba (Data         10.601/2015160
+     Magna)
+
+
+PR   Nenhum feriado        Lei Est.               Tier 1 confirmado
+     civil estadual        18.384/2014            (rejeitar listas
+     obrigatório           revogou a Lei          desatualizadas que
+                           4.658/1962 (19/12      mantêm 19/12).
+                           não é feriado civil,
+                           apenas facultativo
+                           por decreto)177
+
+PE   06/03 Revolução       Lei Est.               Tier 2 (lacuna
+     Pernambucana de       16.241/2017160         prioritária
+     1817 (Data Magna)                            resolvida). 24/06
+                                                  (São João) é
+                                                  feriado municipal
+                                                  em várias cidades,
+                                                  não estadual160.
+
+PI   19/10 Dia do Piauí    Lei Est. 176/1937160   Tier 2. 13/03
+     (Data Magna)                                 (Batalha do
+                                                  Jenipapo) aparece
+                                                  apenas em blog
+                                                  secundário sem lei
+                                                  citada180.
+
+RJ   Terça-feira de        Leis Est.              Tier 1 (ADI 7898 /
+     Carnaval; 23/04 Dia   5.243/2008,            Lei 11.002/2025).
+     de São Jorge;         5.198/2008 e           20/11 agora
+     Corpus Christi        11.002/2025 (STF       nacional.
+                           ADI 7898,
+                           22/06/2026:
+                           constitucional)9
+RN   03/10 Mártires de     Lei estadual não       Tier 2.
+     Cunhaú e Uruaçu       numerada nos
+     (Data Magna)          excertos (29/11 Dia
+                           do Evangélico
+                           aparece em blog
+                           secundário sem lei
+                           confirmada)180
+
+RS   20/09 Revolução       Lei / Constituição     Tier 2.
+     Farroupilha (Dia do   Estadual (número
+     Gaúcho — Data         não citado nos
+     Magna)                excertos)155
+
+RO   04/01 Criação do      18/06 (Dia do          Tier 1 (ADI 3940) /
+     Estado de Rondônia    Evangélico): NÃO é     Tier 2 (04/01).
+                           feriado (STF ADI
+                           3940, mar/2020:
+                           inconstitucional)160
+
+RR   05/10 Criação do      Data confirmada;       Tier 2 (lacuna
+     Estado de Roraima     número da lei          prioritária).
+     (Data Magna)          estadual não
+                           consta nos
+                           excertos160
+
+SC   11/08 Criação da      Lei Est.               Tier 2 (regra
+     Capitania de SC;      18.531/2022:           obrigatória no
+     25/11 Dia de Santa    transfere              motor de dias úteis
+     Catarina de           automaticamente        de SC).
+     Alexandria            para o domingo
+                           subsequente
+                           quando caem em
+                           dia útil160
+
+SP   09/07 Revolução       Lei Est. 9.497, de     Tier 1 (citada
+     Constitucionalista    05/03/1997159          oficialmente no
+     de 1932 (Data                                calendário do
+     Magna)                                       MRE/ERESP159).
+
+SE   08/07 Emancipação     Data confirmada;       Tier 2 (lacuna
+     Política de Sergipe   artigo/lei exato não   prioritária).
+                           consta nos
+                        (Data Magna)              excertos160
+
+ TO                     05/10 Criação do          Benway indica 3          Tier 2.
+                        Estado do                 datas em lei no TO
+                        Tocantins (Data           (detalhando 05/10);
+                        Magna); 08/09 N.          blog.feriados lista
+                        Sra. da Natividade        05/10 e 08/09, sem
+                                                  números de leis nos
+                                                  excertos160

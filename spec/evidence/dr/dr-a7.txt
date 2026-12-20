@@ -1,0 +1,19 @@
+A7. CNS (Cartão Nacional de Saúde / Cartão SUS)
+No plano normativo (Tier 1), a Portaria GM/MS nº 940, de 28 de abril de 2011 (incorporada
+na Portaria de Consolidação SUS nº 1), regulamenta o Sistema Cartão Nacional de Saúde (15
+dígitos)49. Como nem o texto da portaria nem os excertos da especificação técnica PIX/PDQ
+do DATASUS reproduzem verbatim o algoritmo, as fórmulas abaixo classificam-se como Tier 2
+(Consenso CADSUS/DATASUS/RNDS)49.
+Ambos os tipos utilizam pesos decrescentes [15, 14, 13, ..., 2, 1] em Módulo 11:
+  ●​ CNS Definitivo (iniciado em 1 ou 2, derivado do PIS/PASEP): a partir dos 11 primeiros
+      dígitos (pis11), calcula-se s = Σ pis11[i] × (15 - i) (i = 0..10) e dv = 11 - (s % 11), ajustando dv =
+      0 se dv == 11. No caso especial dv == 10, acrescenta-se 2 à soma (s2 = s + 2),
+      recalcula-se dv2 = 11 - (s2 % 11) e compõe-se pis11 + "001" + dv2 (o dígito 1 na 14.ª
+      posição possui peso 2, garantindo que a soma ponderada dos 15 dígitos fique divisível
+      por 11); nos restantes casos, compõe-se pis11 + "000" + dv17.
+  ●​ CNS Provisório (iniciado em 7, 8 ou 9, emitido sem vínculo PIS): válido quando Σ d[i] ×
+      (15 - i) % 11 == 0 sobre os 15 dígitos17.
+Exemplos verificados (CNS): Definitivos 123456789010000 (s=440, r=0 → 0000),
+200055910360003 (s=272, r=8 → 0003), 100000000060018 (caso dv_init=10: s=45, r=1 →
+s2=47, r2=3 → dv2=8 → 0018, soma total % 11 == 0); Provisórios 700000000000005 (s=110),
+898001161218361 (s=495), 900012345678906 (s=396)17.

@@ -1,0 +1,30 @@
+A14. Boleto Bancário e Boleto de Arrecadação
+No plano regulatório (Tier 1), a Circular BCB nº 3.598/2012 (modelo CADOC 24044-4) foi
+integralmente revogada a partir de 3 de fevereiro de 2025 pela Resolução BCB nº 443, de
+12 de dezembro de 20246. O fator de vencimento teve origem na Carta-Circular BCB nº
+2.926, de 24/07/200090, a cobrança bancária segue a Convenção da Cobrança FEBRABAN
+FB-0061/202124 e a arrecadação rege-se pelo Layout Padrão de Arrecadação/Recebimento
+FEBRABAN — Versão 8 (11/05/2026) (que sucedeu à v7 de 01/03/2023)24.
+No Boleto Bancário (44 dígitos no código de barras / 47 dígitos na linha digitável), o fator de
+vencimento contado desde 07/10/1997 atingiu 9999 em 21/02/2025 e reiniciou em 1000 em
+22/02/2025 (fator = ((dias_desde_1997_10_07 - 1000) % 9000) + 1000; ex.: 20/12/2026 → 1666,
+20/01/2027 → 1697)5. Os três primeiros campos da linha digitável utilizam Módulo 10 (pesos
+alternados 2, 1 da direita para a esquerda, somando os algarismos de produtos > 9; dv = (10 - (s
+% 10)) % 10), enquanto o DV Geral (posição 5 do código de barras / campo 4 da LD) aplica
+Módulo 11 sobre as 43 posições restantes (pesos cíclicos 2..9 da direita para a esquerda; dv =
+11 - (s % 11)), com a regra crítica dv ∈ {0, 10, 11} → 1 (nunca 0)17. Além da Situação 1 (moeda 9,
+fator+valor no campo 5), a especificação FEBRABAN e o br-validators suportam a Situação 2
+(código 988, moeda 0 e ISPB de 8 dígitos no campo 5)24. Exemplos verificados: CB
+00196100000000123450000001234567890123456789 (DAC=6) ↔ LD 00190.00009
+01234.567897 01234.567897 6 10000000012345; CB
+34191999900000000001091234567851234567890000 (caso r=0 → DAC=1)17.
+No Boleto de Arrecadação (44 dígitos iniciados em 8 / 48 dígitos na linha digitável em 4 blocos
+de 11 + DV), três diferenças estruturais impedem a reutilização da rotina bancária: (1) o DV
+Geral ocupa a posição 4 (e não a 5); (2) a posição 3 (Identificador de Valor) seleciona o
+módulo — 6 (valor efetivo em reais) e 7 (referência/índice) usam Módulo 10, enquanto 8 (valor
+efetivo em reais) e 9 (referência/índice) usam Módulo 11; e (3) no Módulo 11 de arrecadação, r
+∈ {0, 1} → dv = 0 (oposto ao boleto bancário)17. Exemplos verificados: Mod 10 (id=6)
+84670000001435900240200240500024384221010811 ↔ LD 84670000001-7
+43590024020-9 02405000243-5 84221010811-9; Mod 11 (id=8)
+85880000002500000642026122000000000000123456 ↔ LD 85880000002-4
+50000064202-0 61220000000-6 00000123456-017.

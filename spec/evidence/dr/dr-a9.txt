@@ -1,0 +1,9 @@
+A9. RENAVAM
+No plano normativo (Tier 1), a Portaria DENATRAN nº 27/2013 consolidou o código RENAVAM
+em 11 dígitos (10 dígitos-base + 1 DV, devendo códigos históricos de 9 dígitos ser preenchidos
+com dois zeros à esquerda) sob Módulo 11 ("peso 9")24. No plano algorítmico (Tier 2 —
+Consenso), aplicam-se os pesos [3, 2, 9, 8, 7, 6, 5, 4, 3, 2] sobre os 10 primeiros dígitos e
+calcula-se r = (s × 10) % 11; se r == 10, dv = 0, senão dv = r (equivalente a dv = 11 - (s % 11) com
+10 e 11 mapeados para 0)16. Exemplos verificados: 63977791104 (vetor de ouro); 72176426415
+(vetor de ouro); 00639884962 (s=284, 2840 % 11 = 2); 12345678900 (s=231 → 0); 00012345679
+(s=112 → 9)17.

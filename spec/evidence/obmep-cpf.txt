@@ -1,0 +1,340 @@
+Alternar navegação
+
+Clubes de Matemática da OBMEP
+
+Início
+
+Sobre os Clubes
+
+Competições
+
+Fórum restrito
+
+Biblioteca dos Clubes
+
+Ludoteca dos Clubes
+
+Mural de Avisos
+
+Salas de Atividades
+
+Salas de Estudos
+
+Salas de Problemas
+
+Salas para Leitura
+
+Videoteca dos Clubes
+
+Dúvidas ?
+
+Equipe
+
+➜ INSCREVA-SE!
+
+A Matemática nos Documentos: A Matemática dos CPF´s
+
+A Matemática dos CPF’s
+
+Toda pessoa que se inscreve no Cadastro de Pessoas Físicas da Receita Federal do Brasil recebe um número de inscrição de onze dígitos decimais com a seguinte configuração: ABC.DEF.GHI-JK.
+
+Os primeiros oito dígitos, ABCDEFGH, formam o número-base definido pela Receita Federal no momento da inscrição.
+
+O nono dígito, I, define a Região Fiscal responsável pela inscrição.
+
+O penúltimo, J, é o dígito verificador dos nove primeiros.
+
+O último, K, é o dígito verificador dos noves anteriores a ele.
+
+A Região Fiscal onde é emitido o CPF (definida pelo nono dígito) tem as seguintes identificações:
+
+1 – DF, GO, MS, MT e TO
+
+2 – AC, AM, AP, PA, RO e RR
+
+3 – CE, MA e PI
+
+4 – AL, PB, PE, RN
+
+5 – BA e SE
+
+6 – MG
+
+7 – ES e RJ
+
+8 – SP
+
+9 – PR e SC
+
+0 – RS
+
+No caso da 10ª Região Fiscal (Rio Grande do Sul), o algarismo zero é utilizado como nono dígito.
+
+Podem existir casos específicos em que esse nono dígito não esteja de acordo com os determinados acima.
+
+Mas o que são os Dígitos Verificadores?
+
+É aqui que a Matemática entra.
+
+De maneira geral, Dígitos Verificadores (DV) são dígitos incorporados a números para possibilitar a detecção de erros de digitação. Recurso muito difundido, por exemplo, na numeração de contas bancárias.
+
+Particularmente, no caso do CPF, os dois Dígitos Verificadores são calculados, a partir da esquerda, da seguinte maneira:
+
+► Os nove primeiros algarismos são ordenadamente multiplicados pela sequência [tex]10[/tex], [tex]9[/tex], [tex]8[/tex], [tex]7[/tex], [tex]6[/tex], [tex]5[/tex], [tex]4[/tex], [tex]3[/tex], [tex]2[/tex] (o primeiro por [tex]10[/tex], o segundo por [tex]9[/tex], e assim sucessivamente). Em seguida, calcula-se o resto [tex]r[/tex] da divisão da soma dos resultados das multiplicações por [tex]11[/tex]:
+
+se esse resto for [tex]0[/tex] ou [tex]1[/tex], o primeiro dígito verificador é zero ([tex]d_{1}=0[/tex]); caso contrário, [tex]d_{1}=11-r[/tex].
+
+► O segundo Dígito Verificador ([tex]d_{2}[/tex]) é calculado pela mesma regra, na qual os números a serem multiplicados pela sequência [tex]10[/tex], [tex]9[/tex], [tex]8[/tex], [tex]7[/tex], [tex]6[/tex], [tex]5[/tex], [tex]4[/tex], [tex]3[/tex], [tex]2[/tex] são contados a partir do segundo algarismo, sendo [tex]d_{1}[/tex] o último algarismo. Se [tex]s[/tex] é o resto da divisão por [tex]11[/tex] das somas das multiplicações, então:
+
+[tex]d_{2}[/tex] é zero, se [tex]s[/tex] for [tex]0[/tex] ou [tex]1[/tex]; caso contrário, [tex]d_{2}=11-s[/tex].
+
+Para entender a regra, veja o cálculo dos Dígitos Verificadores para o CPF número [tex]280.012.389 – XY[/tex].
+
+► Cálculo para o primeiro Dígito Verificador
+
+[tex]\begin{array}{cccccccccccccccccc}
+
+&2&&8&&0&&0&&1&&2&&3&&8&&9\\
+
+&\times&&\times&&\times&&\times&&\times&&\times&&\times&&\times&&\times\\
+
+&10&&9&&8&&7&&6&&5&&4&&3&&2\\
+
+\hline
+
+&20&+&72&+&0&+&0&+&6&+&10&+&12&+&24&+&18&=\boxed{162}
+
+\end{array}[/tex]
+
+Como
+
+[tex]\qquad \qquad \begin{array}{c}
+
+162 \, \, \end{array} \begin{array}{|c}
+
+\, \, 11 \, \, \\ \hline
+
+\end{array}[/tex]
+
+[tex]\qquad \qquad \begin{array}{c}
+
+\, \, \, 8
+
+\end{array}\begin{array}{c}
+
+\, \, \, \, \,~~ 14
+
+\end{array}[/tex]
+
+então, o primeiro dígito verificador é [tex]X = 11 – 8 = \textcolor{red}{3}.[/tex]
+
+►Cálculo para o segundo Dígito Verificador
+
+[tex]\begin{array}{cccccccccccccccccc}
+
+&8&&0&&0&&1&&2&&3&&8&&9&&3\\
+
+&\times&&\times&&\times&&\times&&\times&&\times&&\times&&\times&&\times\\
+
+&10&&9&&8&&7&&6&&5&&4&&3&&2\\
+
+\hline
+
+&80&+&0&+&0&+&7&+&12&+&15&+&32&+&27&+&6&=\boxed{179}
+
+\end{array}[/tex]
+
+Como
+
+[tex]\qquad \qquad \begin{array}{c}
+
+179 \, \, \end{array} \begin{array}{|c}
+
+\, \, 11 \, \, \\ \hline
+
+\end{array}[/tex]
+
+[tex]\qquad \qquad \begin{array}{c}
+
+\, \, \, 3
+
+\end{array}\begin{array}{c}
+
+\, \, \, \, ~~16
+
+\end{array}[/tex]
+
+então, o segundo dígito verificador é [tex]Y = 11 – 3 = \textcolor{blue}{8}[/tex]
+
+Pronto! Já temos o CPF completo: [tex]280.012.389-\textcolor{red}{3}\textcolor{blue}{8}[/tex].
+
+Observação: Em um primeiro momento, os Dígitos Verificadores de um CPF servem para alertar que o número foi escrito de forma inadequada, sem que haja necessidade de se acessar o banco de dados da Receita Federal. Mas a validação de um CPF realizada com base apenas nos Dígitos Verificadores não significa que esse CPF exista no Cadastro Nacional de Pessoas Físicas e nem que ele seja um número ativo ou com situação cadastral regular perante a Receita Federal.
+
+Assim, um número de CPF autenticado apenas pelos seus Dígitos Verificadores não é, necessariamente, um documento já emitido ou legalmente válido. Para conferir se um número de CPF está ativo ou com situação cadastral regular, deve ser consultado o site oficial da Secretaria da Receita Federal do Brasil.
+
+Vamos fazer algumas atividades?
+
+ATIVIDADES
+
+O primeiro CPF foi o 000.000.000-01?
+
+Determine os DV’s do CPF que tem [tex]093.412.856[/tex] como seus nove primeiros dígitos.
+
+(ENEM – Adaptado) Suponha que João tenha perdido seus documentos, inclusive o cartão de CPF e, ao dar queixa da perda na delegacia, não conseguisse lembrar quais eram os Dígitos Verificadores, recordando-se apenas que os nove primeiros algarismos eram [tex]123.456.789[/tex]. Neste caso, os Dígitos Verificadores [tex]d_{1}[/tex] e [tex]d_{2}[/tex] esquecidos são, respectivamente:
+
+a) 0 e 9.
+
+b) 1 e 4.
+
+c) 1 e 7.
+
+d) 9 e 1.
+
+e) 0 e 1.
+
+Na figura, temos a imagem do cartão de um suposto CPF.
+
+Imagem montada
+
+Supondo o cartão verdadeiro:
+
+a) Qual o Estado Brasileiro responsável pela emissão do CPF?
+
+b) O primeiro Dígito Verificador está correto? E o segundo?
+
+Confirme os DV’s do seu CPF (ou de algum parente), de acordo com o algoritmo apresentado anteriormente.
+
+Utilizando as informações sobre as regiões fiscais nas quais um CPF foi emitido, peça aos seus professores, parentes e vizinhos que mostrem seus respectivos cartões de CPF e, olhando o nono dígito, surpreenda-os afirmando em qual unidade da federação eles fizeram suas inscrições.
+
+1 – DF, GO, MS, MT e TO
+
+2 – AC, AM, AP, PA, RO e RR
+
+3 – CE, MA e PI
+
+4 – AL, PB, PE, RN
+
+5 – BA e SE
+
+6 – MG
+
+7 – ES e RJ
+
+8 – SP
+
+9 – PR e SC
+
+0 – RS
+
+Uma investigação
+
+Que tal fazer uma atividade diferente?
+
+Então reúnam os seus grupos de estudo, cliquem no botão abaixo e
+
+Bons estudos!
+
+Ver a atividade
+
+Aparatos para ajudar
+
+Disponibilizamos três Maquinetas para ajudar nas atividades propostas nesta Sala.
+
+Mas lembre-se de que este é um ambiente de aprendizado de Matemática; assim, as sequências aleatórias cujos dígitos verificadores são autenticados pelo algoritmo aqui apresentado não são, necessariamente, CPF’s de documentos regulares junto à Receita Federal.
+
+De toda forma,
+
+Bom proveito, pessoal!
+
+Instruções: Para cada Maquineta:
+
+1) Clique no link da Maquineta desejada e faça o download do arquivo.
+
+2) Abra o arquivo no Excel.
+
+3) Observe se a planilha está no Modo de Exibição Protegido. Em caso positivo, habilite a Edição antes de usar a Maquineta.
+
+Maquineta para calcular Dígitos Verificadores de CPF’s
+
+|
+
+|
+
+Com esta maquineta é possível calcular os dois Dígitos Verificadores de um CPF, conhecidos os seus nove dígitos iniciais. (*)
+
+Maquineta 1
+
+OBMEP_ srdg
+
+A maquineta funciona adequadamente no Excel.
+
+Maquineta para verificação da digitação de CPF’s
+
+|
+
+|
+
+Com esta maquineta é possível detectar se os dígitos de um CPF foram corretamente digitados.
+
+Maquineta 2
+
+OBMEP_ srdg
+
+A maquineta funciona adequadamente no Excel.
+
+Maquineta que exibe os cálculos dos Dígitos Verificadores
+
+|
+
+|
+
+Se você está com dificuldades para calcular os Dígitos Verificadores de CPF, utilize a Maquineta 3. Com ela você poderá acompanhar, passo a passo, os cálculos necessários para a determinação dos dois Dígitos Verificadores de um CPF, conhecidos os seus nove dígitos iniciais.
+
+Maquineta 3
+
+OBMEP_ srdg
+
+A maquineta funciona adequadamente no Excel.
+
+Equipe COM – OBMEP
+
+Voltar para Sala Inicial
+
+Link permanente para este artigo: https://clubes.obmep.org.br/blog/a-matematica-nos-documentos-a-matematica-dos-cpfs/
+
+Feito com por Temas Graphene.
+
+Quem somos
+
+A Olimpíada Brasileira de Matemática das Escolas Públicas (OBMEP) é uma realização do Instituto de Matemática Pura e Aplicada - IMPA, e tem como objetivo estimular o estudo da Matemática e revelar talentos na área.
+
+Programas e Portais
+
+Portal da OBMEP
+
+Programa de Iniciação Científica Jr.
+
+Polos Olímpicos de Treinamento Intensivo
+
+Programa de Iniciação Científica e Mestrado
+
+Fale conosco
+
+clubes@obmep.org.br
+
+55 (21) 2529-5098 / (21) 2529-5186 / (21) 2529-5141
+
+(21) 2529-5210 / (21) 2529-5145
+
++55 (21) 2529-5050
+
+Horários de atendimento:
+
+segunda a sexta das 8h às 18h (horário de Brasília)
+
+IMPA - Instituto de Matemática Pura e Aplicada
+Estrada Dona Castorina, 110 - Sala 106/A - Rio de Janeiro - RJ
+
+CEP: 22460-320
+
+Aviso de Privacidade

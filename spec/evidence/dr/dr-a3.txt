@@ -1,0 +1,33 @@
+A3. CNH (Registro Nacional e Espelho)
+No plano normativo (Tier 1), a Resolução CONTRAN nº 1.020, de 1.º de dezembro de 2025
+(DOU 09/12/2025, Edição Extra-B), reformulou os procedimentos de habilitação31. O seu Art. 10
+define os três identificadores presentes no documento: (I) número do registro nacional,
+gerado pelo sistema informatizado da BINCO, vedada a reutilização; (II) número do espelho
+do documento, descrito textualmente como "formado por nove caracteres e um dígito
+verificador" (10 posições), autorizado e controlado pelo órgão máximo executivo de trânsito
+da União; e (III) identificador da UF emissora (formulário RENACH)32. Confirma-se ainda o erro
+material de citação no Art. 140, inciso XIII, da Resolução 1.020/2025, cujo texto publicado no
+DOU revoga literalmente a resolução "nº 1.008, de 24 de abril de 2004" (ano incompatível com
+a numeração 1.008)32. A Resolução CONTRAN nº 886/2021 (art. 4.º, alterada pelas Res.
+998/2023 e 1.006/2024) e a Resolução CONTRAN nº 511/2014 mantêm o registro nacional de
+9 dígitos-base + 2 DVs (11 dígitos), mas nenhuma resolução do CONTRAN divulga os vetores
+de pesos nem a regra do desconto (o texto da revogada Res. 192/2006 não constou nos
+registos recolhidos)24.
+No plano algorítmico (Tier 2 — Consenso BINCO/DETRANs), sobre os 9 dígitos-base (d0..d8),
+rejeitando-se sequências de 11 dígitos repetidos34:
+   1.​ 1.º DV: calcula-se s1 = Σ d[i] × (9 - i) com pesos [9, 8, 7, 6, 5, 4, 3, 2, 1] e r1 = s1 % 11. Se r1 ≥
+       10 (isto é, r1 == 10), define-se dv1 = 0 e dsc = 2; caso contrário, dv1 = r1 e dsc = 017.
+   2.​ 2.º DV e caso de resto negativo: calcula-se s2 = Σ d[i] × (i + 1) com pesos [1, 2, 3, 4, 5, 6,
+       7, 8, 9], r2 = s2 % 11 e x2 = r2 - dsc. Quando x2 < 0 (isto é, dsc = 2 com r2 ∈ {0, 1}),
+       aplica-se o ajuste consensual x2 = x2 + 11 (produzindo 9 quando r2 = 0 e 10 quando r2 =
+       1); por fim, se x2 ≥ 10, dv2 = 0, senão dv2 = x217. Omitir o fator dsc provoca a rejeição
+       indevida de aproximadamente 1/11 (~9%) das CNHs reais, conforme apontado por
+       documentação técnica comunitária36.
+Importa registar uma divergência errónea em ferramentas secundárias: o site
+toolsgratis.com.br inverte os pesos (1..9 no DV1 e 9..1 no DV2) e soma +dsc em vez de
+subtrair35. Essa variante falha perante registos reais publicados em editais de DETRAN e
+perante o vetor de ouro 62472927637, devendo ser descartada17. Exemplos verificados (CNH):
+62472927637 (s1=212, r1=3 → 3, dsc=0; s2=238, r2=7 → 7); 54321987682 (s1=195, r1=8; s2=255,
+r2=2); 98765432109 (caso crítico dsc=2 negativo: s1=285, r1=10 → dv1=0, dsc=2; s2=165, r2=0
+→ 0 - 2 = -2 → -2 + 11 = 9); 01234567807 (s1=120, r1=10 → dv1=0, dsc=2; s2=240, r2=9 → 9 - 2
+= 7); 32771318490 (s1=174, r1=9; s2=186, r2=10 → 0)17.

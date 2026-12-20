@@ -6,7 +6,7 @@
    "issuer": "Anatel",
    "tier": 1,
    "status": "read",
-   "url": null,
+   "url": "https://www.anatel.gov.br/dadosabertos/paineis_de_dados/areastarifarias/pgcn.zip",
    "note": "Header verified; direct URL unconfirmed."
   },
   {
@@ -15,7 +15,7 @@
    "issuer": "Anatel",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1641-resolucao-749",
    "note": "Anatel blocked (520/challenge)."
   },
   {
@@ -33,7 +33,7 @@
    "issuer": "Anatel",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2025/2022-resolucao-777",
    "note": ""
   },
   {
@@ -42,7 +42,7 @@
    "issuer": "Anatel",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2026/2191-resolucao-794",
    "note": ""
   },
   {
@@ -60,7 +60,7 @@
    "issuer": "BCB",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.bcb.gov.br/pre/normativos/c_circ/2000/pdf/c_circ_2926_v1_O.pdf",
    "note": "Date conflict: 24/07/2000 (secondary compilation) vs 25/07/2000 (note 90, PDF metadata)."
   },
   {
@@ -69,7 +69,7 @@
    "issuer": "BCB",
    "tier": 1,
    "status": "unconfirmed",
-   "url": null,
+   "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/Documents/sistema_pagamentos_brasileiro/IBAN-Guidelines_%20port.pdf",
    "note": "Official, text not read."
   },
   {
@@ -87,7 +87,7 @@
    "issuer": "BCB",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras/X_ManualOperacionaldoDICT-versao8-5.pdf",
    "note": ""
   },
   {
@@ -114,7 +114,7 @@
    "issuer": "community",
    "tier": 2,
    "status": "read",
-   "url": null,
+   "url": "https://brasilapi.com.br/",
    "note": "Bars crawling and exhaustive loops."
   },
   {
@@ -123,7 +123,7 @@
    "issuer": "CNJ",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://atos.cnj.jus.br/atos/detalhar/5243",
    "note": "Which act is in force (149/2023 vs 2/2009, 3/2009) unconfirmed."
   },
   {
@@ -132,7 +132,7 @@
    "issuer": "CNJ",
    "tier": 1,
    "status": "read",
-   "url": null,
+   "url": "https://atos.cnj.jus.br/atos/detalhar/4781",
    "note": "Confirm it is the only amendment in force."
   },
   {
@@ -141,7 +141,7 @@
    "issuer": "IBGE/CONCLA",
    "tier": 1,
    "status": "read",
-   "url": null,
+   "url": "https://concla.ibge.gov.br/images/concla/documentacao/CONCLA-TNJ2021-EstruturaDetalhada.pdf",
    "note": ""
   },
   {
@@ -159,7 +159,7 @@
    "issuer": "CONFAZ",
    "tier": 1,
    "status": "read",
-   "url": null,
+   "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2018/CV142_18",
    "note": ""
   },
   {
@@ -168,7 +168,7 @@
    "issuer": "Correios",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://buscacepinter.correios.com.br/app/faixa_cep_uf_localidade/index.php",
    "note": "Interactive lookup of ranges by UF and locality; no bulk list."
   },
   {
@@ -177,7 +177,7 @@
    "issuer": "Correios",
    "tier": 1,
    "status": "unconfirmed",
-   "url": null,
+   "url": "https://www.correios.com.br/comprar/loja-online/dne",
    "note": "Claim rests on secondary notes."
   },
   {
@@ -195,7 +195,7 @@
    "issuer": "Correios",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.correios.com.br/atendimento/developers/manuais/manual-api-busca-cep",
    "note": "Not read. The official API needs contract credentials (per `dr-parte`)."
   },
   {
@@ -204,7 +204,7 @@
    "issuer": "Correios",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.correios.com.br/enviar/precisa-de-ajuda/tudo-sobre-cep",
    "note": "Title only."
   },
   {
@@ -231,7 +231,7 @@
    "issuer": "Presidência",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/D12002.htm",
    "note": "Cited by `dr-a18`; does not change the currency algorithm."
   },
   {
@@ -240,7 +240,7 @@
    "issuer": "Presidência",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.planalto.gov.br/ccivil_03/decreto/historicos/dpl/dpl2784-1913.htm",
    "note": ""
   },
   {
@@ -456,7 +456,7 @@
    "issuer": "FEBRABAN",
    "tier": 2,
    "status": "cited",
-   "url": null,
+   "url": "https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Layout%20-%20C%C3%B3digo%20de%20Barras%20-%20Vers%C3%A3o%208%20-%2011_05_2026.pdf",
    "note": ""
   },
   {
@@ -465,7 +465,7 @@
    "issuer": "FEBRABAN",
    "tier": 2,
    "status": "cited",
-   "url": null,
+   "url": "https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Conven%C3%A7%C3%A3o%20da%20Cobran%C3%A7a%20-%2005_02_2021_f.pdf",
    "note": "Industry document."
   },
   {
@@ -474,7 +474,7 @@
    "issuer": "GS1",
    "tier": 2,
    "status": "read",
-   "url": null,
+   "url": "https://www.gs1.org/services/how-calculate-check-digit-manually",
    "note": ""
   },
   {
@@ -483,7 +483,7 @@
    "issuer": "IBGE",
    "tier": 1,
    "status": "read",
-   "url": null,
+   "url": "https://servicodados.ibge.gov.br/api/v2/cnae/subclasses",
    "note": ""
   },
   {
@@ -492,7 +492,7 @@
    "issuer": "IBGE",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/divisao_territorial/2025/DTB_2025.zip",
    "note": "Files not parsed."
   },
   {
@@ -546,7 +546,7 @@
    "issuer": "Receita Federal",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-alfanumerico",
    "note": ""
   },
   {
@@ -555,7 +555,7 @@
    "issuer": "ISBN International / CBL",
    "tier": 2,
    "status": "read",
-   "url": null,
+   "url": "https://www.isbn-international.org/content/isbn-users-manual/29",
    "note": ""
   },
   {
@@ -564,7 +564,7 @@
    "issuer": "ISO",
    "tier": 2,
    "status": "unconfirmed",
-   "url": null,
+   "url": "https://www.iso.org/standard/70484.html",
    "note": "Paid standard, unread."
   },
   {
@@ -573,7 +573,7 @@
    "issuer": "Kmee",
    "tier": 2,
    "status": "cited",
-   "url": null,
+   "url": "https://kmee.com.br/blog/mudanca-fator-vencimento-boletos-2025/",
    "note": "Only for the date the boleto factor restarted; cited by `dr-a14`."
   },
   {
@@ -582,7 +582,7 @@
    "issuer": "Presidência",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm",
    "note": ""
   },
   {
@@ -591,7 +591,7 @@
    "issuer": "Presidência",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
    "note": ""
   },
   {
@@ -609,7 +609,7 @@
    "issuer": "Presidência",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11662.htm",
    "note": ""
   },
   {
@@ -618,7 +618,7 @@
    "issuer": "Presidência",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12876.htm",
    "note": ""
   },
   {
@@ -636,7 +636,7 @@
    "issuer": "Presidência",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14759.htm",
    "note": ""
   },
   {
@@ -663,7 +663,7 @@
    "issuer": "Presidência",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l6802.htm",
    "note": ""
   },
   {
@@ -672,7 +672,7 @@
    "issuer": "Presidência",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/L7357.htm",
    "note": ""
   },
   {
@@ -681,7 +681,7 @@
    "issuer": "Presidência",
    "tier": 1,
    "status": "read",
-   "url": null,
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9069.htm",
    "note": ""
   },
   {
@@ -699,7 +699,7 @@
    "issuer": "MDIC",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos",
    "note": ""
   },
   {
@@ -708,7 +708,7 @@
    "issuer": "MGI",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://legis.sigepe.gov.br/legis/detalhar/24765",
    "note": "Text not read: the official gazette link is dead."
   },
   {
@@ -726,7 +726,7 @@
    "issuer": "ENCAT/Receita",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=AKD/muSmiIY=",
    "note": ""
   },
   {
@@ -753,7 +753,7 @@
    "issuer": "Receita / NFS-e Nacional",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-008-se-cgnfse-danfse-20260714-v1-02.pdf/@@download/file",
    "note": ""
   },
   {
@@ -762,7 +762,7 @@
    "issuer": "Receita / NFS-e Nacional",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc",
    "note": ""
   },
   {
@@ -780,7 +780,7 @@
    "issuer": "Polícia Federal",
    "tier": 1,
    "status": "read",
-   "url": null,
+   "url": "https://www.gov.br/pf/pt-br/assuntos/passaporte/ajuda/duvidas_/caderneta/caderneta-numero-onde-fica-e",
    "note": ""
   },
   {
@@ -789,7 +789,7 @@
    "issuer": "DENATRAN",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/arquivos-senatran/portarias/2013/portaria0272013.pdf/@@download/file",
    "note": "Says only 'peso 9'."
   },
   {
@@ -798,7 +798,7 @@
    "issuer": "Ministério da Saúde",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2011/prt0940_28_04_2011.html",
    "note": "Algorithm not verbatim in the text."
   },
   {
@@ -807,7 +807,7 @@
    "issuer": "BCB",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20BCB&p2=443",
    "note": ""
   },
   {
@@ -816,7 +816,7 @@
    "issuer": "CMN",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20CMN&p2=5071",
    "note": ""
   },
   {
@@ -825,7 +825,7 @@
    "issuer": "CNJ",
    "tier": 1,
    "status": "read",
-   "url": null,
+   "url": "https://atos.cnj.jus.br/files/resolucao_65_16122008_04032013165912.pdf",
    "note": "Annex examples fail mod 97."
   },
   {
@@ -843,7 +843,7 @@
    "issuer": "CONTRAN",
    "tier": 1,
    "status": "unconfirmed",
-   "url": null,
+   "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao_192_06.doc/@@download/file",
    "note": "Revoked per the secondary compilation; may hold the CNH weights. Not read."
   },
   {
@@ -852,7 +852,7 @@
    "issuer": "CONTRAN",
    "tier": 1,
    "status": "read",
-   "url": null,
+   "url": "https://www.gov.br/transportes/pt-br/centrais-de-conteudo/resolucao-231-pdf/@@download/file",
    "note": "Art. 1: LLLNNNN."
   },
   {
@@ -870,7 +870,7 @@
    "issuer": "CONTRAN",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9682022.pdf/@@download/file",
    "note": ""
   },
   {
@@ -879,7 +879,7 @@
    "issuer": "CONTRAN",
    "tier": 1,
    "status": "read",
-   "url": null,
+   "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022.pdf/@@download/file",
    "note": "Anexo I read; Anexo II (conversion) not extracted."
   },
   {
@@ -888,7 +888,7 @@
    "issuer": "TSE",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://sintse.tse.jus.br/documentos/1998/Abr/22/diario-da-justica-secao-1/resolucao-no-20-132-de-19-de-marco-de-1998-dispoe-sobre-o-alistamento-e-servicos-eleitorais-mediante",
    "note": ""
   },
   {
@@ -897,7 +897,7 @@
    "issuer": "TSE",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-659-de-26-de-outubro-de-2021",
    "note": "TSE returned 403. Weights and SP/MG rule not in the text, per the secondary compilation."
   },
   {
@@ -915,7 +915,7 @@
    "issuer": "Serpro",
    "tier": 1,
    "status": "read",
-   "url": null,
+   "url": "https://bcadastros.serpro.gov.br/documentacao/cadastro_cno/",
    "note": "12-digit format."
   },
   {
@@ -933,7 +933,7 @@
    "issuer": "Dataprev/INSS",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://www.gov.br/previdencia/pt-br/outros/imagens/2015/07/rgrva_RegrasValidacao.pdf",
    "note": ""
   },
   {
@@ -942,7 +942,7 @@
    "issuer": "Siscomex",
    "tier": 1,
    "status": "read",
-   "url": null,
+   "url": "https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json",
    "note": ""
   },
   {
@@ -951,7 +951,7 @@
    "issuer": "STF",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://noticias.stf.jus.br/postsnoticias/cnc-pede-inconstitucionalidade-de-lei-que-institui-feriado-religioso-em-rondonia/",
    "note": "STF portal returned 403; decision not read."
   },
   {
@@ -969,7 +969,7 @@
    "issuer": "STF",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7434201",
    "note": "STF portal returned 403; decision not read."
   },
   {
@@ -978,7 +978,7 @@
    "issuer": "SVRS (state consortium)",
    "tier": 1,
    "status": "cited",
-   "url": null,
+   "url": "https://dfe-portal.svrs.rs.gov.br/DFE/TabelaClassificacaoTributaria",
    "note": "Pin version v1.70/v1.71."
   },
   {

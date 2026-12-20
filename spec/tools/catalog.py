@@ -7,6 +7,7 @@ Writes spec/catalog/catalog.md and line 3 (the catalog line) of every behaviour 
 --check writes nothing and fails if any generated text is out of date.
 Stdlib only.
 """
+import hashlib
 import json
 import re
 import sys
@@ -18,6 +19,7 @@ SPEC = ROOT / "spec"
 CATALOG = SPEC / "catalog/catalog.json"
 SOURCES = SPEC / "catalog/sources.json"
 OUT = SPEC / "catalog/catalog.md"
+EVIDENCE = SPEC / "evidence"
 
 KINDS = {"predicate", "format", "parse", "generate", "inspect", "lookup", "list", "convert", "calendar", "network"}
 PROVENANCE = {"official", "consensus", "none", "unverified"}
@@ -185,6 +187,35 @@ def errors(cat, sources, write):
     return errs
 
 
+def evidence_errors(sources):
+    """Every source has one evidence entry: present (files on disk) or missing (with a reason)."""
+    errs = []
+    entries = json.loads((EVIDENCE / "index.json").read_text())["sources"]
+    seen = Counter(e["id"] for e in entries)
+    ids = {s["id"] for s in sources}
+    errs += [f"evidence: duplicate entry {i}" for i, n in seen.items() if n > 1]
+    errs += [f"evidence: {i} is not in sources.json" for i in seen if i not in ids]
+    errs += [f"evidence: source {i} has no entry in spec/evidence/index.json" for i in sorted(ids - set(seen))]
+    for e in entries:
+        if e["status"] == "missing":
+            if not e.get("reason") or not e.get("checked"):
+                errs.append(f"evidence: {e['id']} is missing, so it needs a reason and a checked date")
+            continue
+        if e["status"] != "present" or not e.get("fetched") or not e.get("parts"):
+            errs.append(f"evidence: {e['id']} must be present (fetched, parts) or missing (reason)")
+            continue
+        for part in e["parts"]:
+            if not re.fullmatch(r"[0-9a-f]{64}", part.get("sha256", "")):
+                errs.append(f"evidence: {e['id']} part has no sha256")
+            for f in part["files"]:
+                path = EVIDENCE / f
+                if not path.is_file():
+                    errs.append(f"evidence: {e['id']} file {f} does not exist")
+                elif path.suffix in (".pdf", ".json", ".csv", ".zip", ".doc") and hashlib.sha256(path.read_bytes()).hexdigest() != part["sha256"]:
+                    errs.append(f"evidence: {e['id']} file {f} does not match its sha256")
+    return errs
+
+
 def version_errors(cat):
     errs = []
     version = (SPEC / "VERSION").read_text().strip()
@@ -267,7 +298,7 @@ def main():
     check = "--check" in sys.argv
     cat = json.loads(CATALOG.read_text())
     sources = json.loads(SOURCES.read_text())["sources"]
-    errs = errors(cat, sources, write=not check) + version_errors(cat)
+    errs = errors(cat, sources, write=not check) + version_errors(cat) + evidence_errors(sources)
     md = render(cat)
     if check:
         if not OUT.exists() or OUT.read_text() != md:

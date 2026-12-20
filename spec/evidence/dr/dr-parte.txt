@@ -1,0 +1,265 @@
+Parte E: APIs Públicas Brasileiras — Endpoints, Limites,
+Licenciamento e Estabilidade (Dezembro de 2026)
+O desenho dos clientes HTTP da brasil-interface requer políticas distintas de rate limiting,
+paginação e licenciamento consoante o órgão emissor. Sobressaem três exigências críticas: (1)
+o CNJ DataJud e o Registro.br RDAP impõem cláusulas que proíbem uso comercial e
+redistribuição223; (2) o BCB SGS desativa a interface SOAP/WSDL em 15/01/2027 em favor da
+nova plataforma OData lançada em 15/12/2026, mantendo a janela máxima de 10 anos e o
+limite de 20 últimos valores na API REST13; e (3) a API de Consulta do PNCP requer
+tratamento explícito de respostas HTTP 204 vazias e paginação limitada a tamanhoPagina ≤
+50225. O painel comparativo seguinte sintetiza os tetos de requisições por minuto e o quadro de
+conformidade jurídica.
+Catálogo Técnico das APIs Públicas (Tier 1 e Sondagens Tier 2)
+
+ Serviço / API   Base URL &          Autenticação   Rate Limits &      Termos,
+                 Documentaçã                        Paginação          LGPD,
+                 o                                                     Caching,
+                                                                       CORS &
+                                                                       Estabilidade
+
+
+ IBGE            https://servico     Nenhuma        Não                Estabilidade
+ Localidades &   dados.ibge.go       (pública)      documentados       alta: APIs
+ SIDRA/Agrega    v.br/api/v1/local                  nos excertos       versionadas
+ dos             idades/ e                          recolhidos         (/v1/, /v2/, /v3/);
+                 .../api/v3/agreg                                      Registro de
+                 ados/ (SIDRA);                                        Referência
+                 Docs:                                                 oficial (Res.
+                 .../api/docs/195                                      CCGD/ME
+                                                                       6/2021)190.
+                                                                       CORS e
+                                                                       termos
+                                                                       explícitos de
+                                                                       caching/redistr
+                                                                       ibuição não
+                                                                       constam nos
+                                                                       excertos. Tier
+                                                                       1
+
+ BCB SGS,        REST SGS:           Nenhuma        Desde              Licença
+ PTAX & Focus    https://api.bcb.    (pública)      26/03/2025:        ODbL15.
+ (Olinda         gov.br/dados/s                     filtros de data    Desativação
+ OData)          erie/bcdata.sg                     obrigatórios       SOAP/WSDL
+                 s.{id}/dados;                      com janela         em 15/01/2027
+                 Novo SGS                           máxima de 10       (Comunicado
+                 OData                              anos;              BCB 46.468 de
+                 (15/12/2026):                      /dados/ultimos/    09/12/2026)13.
+                 Swagger                            {N} limitado a N   PTAX apenas
+                 https://www3.b                     ≤ 2015. Rate       em dias úteis
+                 cb.gov.br/sgsp                     limit numérico     com
+                 ub/rest/odata-                     não publicado      fechamento de
+                 docs; Focus                        nos excertos       câmbio;
+                 Olinda:                                               microdados
+                 https://olinda.b                                      por instituição
+                cb.gov.br/olind                                      desativados
+                a/servico/Expe                                       por
+                ctativas/versao                                      confidencialida
+                /v1/odata/14                                         de229. CORS
+                                                                     não
+                                                                     confirmado.
+                                                                     Tier 1
+
+Portal da       https://api.port   Cabeçalho        700 req/min      Expõe dados
+Transparência   aldatransparen     chave-api-dad    (00h–06h);       pessoais em
+(CGU)           cia.gov.br/api-d   os, obtida via   400 req/min      /pessoa-fisica
+                e-dados/;          conta gov.br     (demais          e benefícios
+                Cadastro:          Prata/Ouro ou    horários); 180   sociais (exige
+                portaldatransp     CPF+senha        req/min em 8     base legal
+                arencia.gov.br/    com 2FA230       endpoints        LGPD)230.
+                api-de-dados/                       restritos        Termos
+                cadastrar-ema                       (favorecidos,    completos de
+                il230                               Bolsa Família,   redistribuição
+                                                    Auxílio          e CORS não
+                                                    Emergencial,     constam nos
+                                                    Seguro           excertos. Tier
+                                                    Defeso)230       1
+
+Câmara dos      https://dadosa     Nenhuma          Paginação:       Uso comercial
+Deputados       bertos.camara.     (pública)        padrão 15,       expressament
+(Dados          leg.br/api/v2/;                     máx. 100         e permitido
+Abertos)        Docs OAS3:                          itens/req232.    pelo FAQ
+                .../swagger/api.                    Rate limit       oficial; dados
+                html (v0.4.363                      numérico não     pessoais/famili
+                em                                  especificado     ares
+                14/12/2026);                        nos excertos     restringidos
+                Dumps:                                               pelo Ato da
+                camara.leg.br/c                                      Mesa
+                otas/Ano-{ano}                                       45/2012233.
+                .{fmt}[.zip]232                                      CORS não
+                                                                     confirmado.
+                                                                     API marcada
+                                                                     como em
+                                                                     evolução
+                                                                     contínua232.
+                                                                     Tier 1
+Senado         https://legis.se    Nenhuma           > 10 req/s        Licença aberta
+Federal        nado.leg.br/da      (pública)         (600 req/min)     de livre
+(Dados         dosabertos/;                          sujeito a HTTP    utilização235.
+Abertos)       Docs OAS 3.1:                         429 (503 em       Versionament
+               .../api-docs/sw                       picos;            o maduro: usa
+               agger-ui/index.                       recomenda         cabeçalhos
+               html                                  evitar            padronizados
+               (v4.1.3.120);                         execuções em      Deprecation,
+               JSON, XML e                           horários          Sunset e Link:
+               .csv234                               redondos          rel="successor"
+                                                     como              234
+                                                                          . CORS não
+                                                     00:00:00)234      confirmado.
+                                                                       Tier 1
+
+PNCP           https://pncp.go     Nenhuma para      tamanhoPagin      Reutilização
+(Consultas —   v.br/api/consult    Consulta          a máx. 50 (100    permitida (LAI
+Lei            a (GET              (/api/pncp de     → 400); datas     12.527/2011 e
+14.133/2021)   /v1/contrataco      escrita exige     estritamente      Lei
+               es/publicacao,      login)225         yyyyMMdd          14.133/2021),
+               /proposta,                            (422 se com       com cautela
+               /contratos,                           hífen); HTTP      LGPD para
+               /atas); Docs                          204 vazio sem     fornecedores
+               OAS 3.1:                              resultados; em    pessoa
+               .../swagger-ui/i                      sondagem          física225. CORS
+               ndex.html e                           (03/11/2026),     não
+               Manual PDF                            HTTP 429          confirmado.
+               v1.0225                               surgiu à 7.ª      Tier 1 (spec) /
+                                                     página rápida     Tier 2
+                                                     (pausa ~1 s       (sondagem)
+                                                     funcionou)225
+
+Registro.br    https://rdap.re     Pública           Limite oficial    CORS aberto
+RDAP           gistro.br/          anónima           não publicado;    (expõe
+               (/domain/{fqdn      (CPF/CNPJ e       sondagem          cabeçalho
+               }, /ip/{ip},        contactos         (set/2026)        Nicbr-Resourc
+               /autnum/{asn},      pessoais          recomenda ≤ 1     e), ao contrário
+               /entity/{id});      ocultos sem       req / 2,5 s sem   do proxy de
+               Docs:               autenticação)24   paralelismo (45   disponibilidade
+               https://registro.   1                 req/4 min         do site (CORS
+               br/rdap/ (RFCs                        passaram)224      fechado)224.
+               7480–7485,                                              Armadilha
+               9082–9083,                                              (desde
+              9224 +                                                 16/09/2026):
+              Extensão .br)239                                       domínio
+                                                                     travado em
+                                                                     liberação
+                                                                     devolve HTTP
+                                                                     200 com
+                                                                     objeto domain
+                                                                     vazio +
+                                                                     Nicbr-Resourc
+                                                                     e:
+                                                                     release-proces
+                                                                     s-waiting224.
+                                                                     Termos: aviso
+                                                                     de uso proíbe
+                                                                     distribuição e
+                                                                     uso
+                                                                     comercial224.
+                                                                     Tier 1 / Tier 2
+
+CepAberto &   https://www.ce     CepAberto:         CepAberto:       BrasilAPI
+Ecossistema   paberto.com/       registo gratuito   limites exatos   proíbe
+CEP           (~1,14 milhão      + token            não constam      crawling/loops
+              de CEPs            pessoal249.        da página        exaustivos243;
+              geolocalizados     Correios           recolhida.       ViaCEP não
+              com                oficial:           Referências      oferece SLA e
+              lat/long/altitud   credenciais        comunitárias:    desencoraja
+              e/DDD +            contratuais245.    ConsultaDeCE     uso comercial
+              dumps);            ViaCEP /           P 100 req/min    intensivo246;
+              alternativas:      BrasilAPI /        (CORS            base oficial
+              Correios oficial   OpenCEP: sem       aberto)248;      dos Correios
+              (contrato),        auth246            Cepify 600       (e-DNE) tem
+              ViaCEP                                req/min          versão Básica
+              (viacep.com.br                        (e-DNE           gratuita e
+              /ws/{cep}/json/)                      Básico)247;      Master
+              , BrasilAPI                           ViaCEP busca     paga247.
+              (brasilapi.com.                       reversa máx.     Recomenda-se
+              br/api/cep/v2/{c                      50 CEPs244       fallback
+              ep}), OpenCEP,                                         multi-provedor
+              ConsultaDeCE                                           ou contrato
+              P, Cepify243                                           Correios para
+                                                                     SLA246. Tier 1
+                                                                         (Correios) /
+                                                                         Tier 2
+
+RFB Dados        Dumps               Dumps: sem       Dumps:             Lacuna:
+Abertos CNPJ     abertos:            auth. SERPRO     download em        schema exato
+& APIs           gov.br/receitaf     PIN / API Gov:   lote               dos ficheiros
+SERPRO/Gov.      ederal/dados e      contrato e       (atualização       CSV de CNPJ e
+br               dados.gov.br25      autenticação     periódica, não     licença formal
+                 0
+                  ; APIs pagas       empresarial      tempo real)256.    do dump RFB
+                 oficiais: Loja      paga252          SERPRO:            não constam
+                 SERPRO / PIN                         tarifação por      nos excertos;
+                 (loja.serpro.go                      consulta com       atenção crítica
+                 v.br/.../product/                    SLA oficial252     à coluna CNPJ
+                 pin)252; APIs                                           em CHAR(14)
+                 gratuitas CBS                                           alfanumérico
+                 (out/2026)253                                           (vigente desde
+                                                                         27/07/2026)1.
+                                                                         SERPRO
+                                                                         oferece
+                                                                         consulta direta
+                                                                         em tempo real
+                                                                         para CNPJ,
+                                                                         CPF, CND,
+                                                                         PGFN, DU-E,
+                                                                         CCIR, Renda e
+                                                                         Faturamento252
+                                                                         . Tier 1
+
+CNJ DataJud      Wiki/Acesso:        Cabeçalho        Máx. 120           Restrição
+(API Pública —   datajud-wiki.cn     Authorization:   req/min            severa: uso
+Conformidade     j.jus.br/api-publ   APIKey <Chave    (cláusula 3.13),   exclusivo para
+)                ica/acesso/;        Pública>         salvo              fins não
+                 Termo de Uso        (Portaria CNJ    autorização        comerciais
+                 v1.2                160/2020)258     expressa           (cláusula 3.3);
+                 (27/11/2023)257                      escrita do         proibido
+                                                      CNJ257             modificar,
+                                                                         distribuir,
+                                                                         vender ou
+                                                                         explorar
+                                                                         comercialmen
+                                                                         te a API ou
+                                                                         dados
+                                                                              derivados
+                                                                              (cláusula 3.8);
+                                                                              proibido
+                                                                              coletar ou
+                                                                              compartilhar
+                                                                              dados
+                                                                              pessoais com
+                                                                              terceiros
+                                                                              (cláusulas 3.11
+                                                                              e 4.6)223. Tier 1
+
+Diretrizes de Implementação e Lacunas Residuais para
+a brasil-interface
+Para assegurar previsibilidade e conformidade de auditoria em todas as linguagens suportadas
+pela brasil-interface, o desenho dos módulos deve incorporar quatro diretrizes operacionais:
+  1.​ Representação exclusivamente textual (CHAR/VARCHAR) de todos os
+      identificadores: Nenhum validador ou parser deve converter entradas para inteiros
+      antes da verificação de dígitos, pois zeros à esquerda, letras alfanuméricas (CNPJ desde
+      julho/2026, NFS-e NT 009/2026 desde dezembro/2026) e dígitos verificadores 'X' (RG SP)
+      quebram qualquer modelo numérico4.
+  2.​ Modos configuráveis (estrito vs. permissivo) nas zonas de divergência normativa:
+      Expor opções explícitas para (a) Título de Eleitor em SP/MG (r == 0 → 1 estrito vs.
+      aceitar {0, 1} permissivo)38; (b) VIN no Brasil (sem obrigatoriedade do DV na 9.ª posição
+      por defeito, com flag opcional para América do Norte/China)65; (c) Chave Pix Telefone
+      (sintaxe E.164 +55 + 11 dígitos vs. validação cruzada contra os 67 DDDs ativos da
+      ANATEL)24; e (d) Inscrições Estaduais com formatos legados ou rurais coexistentes (BA
+      8/9d, PE 9/14d, RN 9/10d, TO 9/11d, MT 9→11d e SP Rural)17.
+  3.​ Isolamento de licenças e migrações obrigatórias de API: Não redistribuir nem derivar
+      ficheiros da CID-11 OMS sem verificar a compatibilidade com CC BY-ND187; incluir avisos
+      explícitos nos adaptadores CNJ DataJud e Registro.br RDAP acerca da proibição
+      contratual de uso comercial e redistribuição223; e direcionar o cliente BCB SGS para a
+      nova interface OData (www3.bcb.gov.br/sgspub/rest/odata-docs) com paginação
+      automática em janelas ≤ 10 anos na API REST antes da desativação do SOAP em
+      15/01/202713.
+  4.​ Monitorização de lacunas primárias remanescentes: Permanecem sem confirmação
+      documental direta nos registos analisados — exigindo consulta pontual aos portais
+      oficiais em rondas futuras — a URL direta em normas.receita.fazenda.gov.br da IN RFB
+      2.172/2024; a fórmula oficial do DV do CRC (CFC) e o formato oficial do CRP; o texto
+      verbatim dos pesos da CNH (Res. 192/2006), do caso de 13 dígitos do Título de Eleitor
+      (SP/MG), da seção 7 do SIB-XML 2019 (ANS) e da tabela do Anexo II da Res. CONTRAN
+      969/2022; os links diretos de download em massa de pgcn.zip (ANATEL), CSV aberto da
+     CBO (MTE), bulk NCM (Siscomex), correlação LC 116×NBS e schema oficial dos CSVs
+     abertos de CNPJ (RFB); bem como os textos legais estaduais específicos de feriados
+     para ES, MS, RN, RS, RR, SE e TO.

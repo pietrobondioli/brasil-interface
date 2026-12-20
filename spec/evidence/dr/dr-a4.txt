@@ -1,0 +1,28 @@
+A4. Título de Eleitor
+No plano normativo (Tier 1), a Resolução TSE nº 23.659, de 26 de outubro de 2021 (que
+revogou a Res. TSE nº 21.538/2003), em conjunto com a Resolução TSE nº 20.132, de 19 de
+março de 1998 (Art. 10), estabelece a inscrição eleitoral de 12 dígitos: 8 dígitos sequenciais + 2
+dígitos do código de UF de emissão (01 a 28, onde 28 designa eleitores inscritos no Exterior) + 2
+dígitos verificadores24. Todavia, os vetores de pesos e a regra de exceção para SP e MG não
+constam do texto da Resolução TSE 23.659/2021, assentando em consenso técnico (Tier 2
+— Ghiorzi / validadores comunitários)24. O código de UF representa o estado de emissão
+original e mantém-se inalterado após transferência de domicílio eleitoral: 01 SP, 02 MG, 03 RJ,
+04 RS, 05 BA, 06 PR, 07 CE, 08 PE, 09 SC, 10 GO, 11 MA, 12 PB, 13 PA, 14 ES, 15 PI, 16 RN, 17 AL,
+18 MT, 19 MS, 20 DF, 21 SE, 22 AM, 23 RO, 24 AC, 25 AP, 26 RR, 27 TO e 28 Exterior38.
+No algoritmo consensual (Tier 2):
+   1.​ 1.º DV: multiplicam-se os 8 dígitos sequenciais pelos pesos [2, 3, 4, 5, 6, 7, 8, 9], obtendo
+       r1 = s1 % 11. Se r1 == 10, dv1 = 0; se r1 == 0 e UF ∈ {"01", "02"} (SP ou MG), dv1 = 1; nos
+       demais casos, dv1 = r116.
+   2.​ 2.º DV: multiplicam-se [UF0, UF1, dv1] pelos pesos [7, 8, 9], obtendo r2 = s2 % 11,
+       aplicando-se exatamente a mesma regra (10 → 0; 0 → 1 se UF ∈ {"01", "02"}; senão r2)17.
+Por não constar do texto expresso da Resolução 23.659/2021, a exceção r = 0 → 1 em SP/MG
+gera divergências entre implementações: validadores defensivos em produção costumam
+aceitar ambos os valores (0 e 1) quando r == 0 em SP/MG para evitar falsos negativos em
+títulos reais, enquanto geradores de teste evitam essa condição38. Quanto ao caso de
+fronteira de 13 dígitos em SP/MG (9 dígitos sequenciais + 2 UF + 2 DV), o registo
+open-data-brazil/br-validators confirma a sua existência24, mas o vetor de pesos para a 9.ª
+posição sequencial não constou das fontes primárias ou secundárias recolhidas — lacuna que a
+brasil-interface deve sinalizar explicitamente. Exemplos verificados: 102345670388 (RJ 03:
+s1=195, r1=8; s2=96, r2=8); 004356870906 (SC 09: s1=230, r1=10 → 0; s2=72, r2=6);
+100000010116 (SP 01, exceção r1=0: s1=11, r1=0 → dv1=1; s2=17, r2=6 → 6); 100000080281
+(MG 02, exceção r2=0: s1=74, r1=8 → dv1=8; s2=88, r2=0 → dv2=1)17.
