@@ -136,6 +136,8 @@ def main():
             written = {x["op"] for x in catalog if x["domain"] == c["domain"] and x["doc"] == "written" and x["status"] == "ship"}
             if set(c["functions"]) != written:
                 errs.append(f"{name}: functions {sorted(c['functions'])} differ from the catalog's written functions {sorted(written)}")
+        case_ids = [k["id"] for k in c["cases"]]
+        errs += [f"{name}: duplicate case id {i}" for i in sorted({i for i in case_ids if case_ids.count(i) > 1})]
         fns = {f"{c['domain']}.{op}" for op in c["functions"]}
         errs += [f"{name}: {k['id']} calls {k['fn']}, not a function of this contract" for k in c["cases"] if k["fn"] not in fns]
         kinds = {r["descriptor"]["type"] for r in c["rules"] if r.get("descriptor")}
