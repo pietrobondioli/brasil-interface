@@ -153,6 +153,21 @@
    ]
   },
   {
+   "id": "bcb-sgs-rest",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024",
+     "sha256": "045ca74958f1e4ca2816b8b1b07ab2aae51289eed995fb4c9dc48137db84cd2b",
+     "format": "json",
+     "files": [
+      "bcb-sgs-rest.json"
+     ]
+    }
+   ]
+  },
+  {
    "id": "brasilapi",
    "status": "present",
    "fetched": "2026-12-20",

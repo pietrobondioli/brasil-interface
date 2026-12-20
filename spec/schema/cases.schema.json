@@ -114,6 +114,11 @@
      "items": {
       "type": "string"
      }
+    },
+    "fixture": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_.-]+$",
+     "description": "Recorded HTTP exchanges in spec/domains/<d>/fixtures/<name>.json (network cases)"
     }
    }
   },

@@ -1,0 +1,5788 @@
+{
+  "$schema": "../../schema/contract.schema.json",
+  "$comment": "Draft from the behaviour doc. Format features used: select with reject cases, lengths, validity, extract, an option of type date, and the record type BoletoInfo with optional fields.",
+  "domain": "boleto",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "Boleto",
+    "en": "Boleto"
+  },
+  "summary": {
+    "pt-BR": "Boleto bancário e de arrecadação: validação, código de barras e leitura dos campos.",
+    "en": "Bancário and arrecadação slips: validation, barcode and field reading."
+  },
+  "normalisation": {
+    "separators": [
+      ".",
+      "-",
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      44,
+      47,
+      48
+    ],
+    "padding": null,
+    "mask": null
+  },
+  "types": {
+    "BoletoInfo": {
+      "type": "string",
+      "bankCode": "optional<string>",
+      "currency": "optional<string>",
+      "dueDate": "optional<date>",
+      "amount": "optional<decimal>",
+      "freeField": "string",
+      "segment": "optional<string>",
+      "valueType": "optional<string>",
+      "reference": "optional<string>",
+      "companyId": "optional<string>"
+    }
+  },
+  "rules": [
+    {
+      "id": "boleto.R1",
+      "text": {
+        "pt-BR": "Formas aceitas por `isValid`, depois da normalização: 44 dígitos (código de barras), 47 (LD bancária) ou 48 (LD de arrecadação). Qualquer outro tamanho: `false`.",
+        "en": "Forms accepted by `isValid`, after normalisation: 44 digits (barcode), 47 (bancário LD) or 48 (arrecadação LD). Any other length: `false`."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "febraban-fb-0061-2021",
+          "locator": "[page 36], campos 1 a 5 (47 dígitos)",
+          "status": "read"
+        },
+        {
+          "id": "febraban-arrecadacao-v8",
+          "locator": "[page 5], itens B e E (44 dados; 4 blocos de 11 + DV)",
+          "status": "read"
+        },
+        {
+          "id": "bcb-cc-2926-2000",
+          "locator": "[page 4], leiaute (posições 1 a 44)",
+          "status": "read"
+        }
+      ],
+      "docOnly": true
+    },
+    {
+      "id": "boleto.R2",
+      "text": {
+        "pt-BR": "Os separadores `.`, `-` e espaço saem antes da validação, em qualquer posição e quantidade. Qualquer outro caractere, inclusive letra ou dígito não ASCII, torna o valor inválido.",
+        "en": "The separators `.`, `-` and space are removed before validation, at any position and count. Any other character, including a letter or a non-ASCII digit, makes the value invalid."
+      },
+      "provenance": "convention",
+      "sources": [],
+      "docOnly": true
+    },
+    {
+      "id": "boleto.R3",
+      "text": {
+        "pt-BR": "Primeiro dígito de um código de barras de 44 dígitos: 8 é arrecadação (R7 a R11); qualquer outro é bancário (R4 a R6). LD de 48 dígitos tem de começar com 8. LD de 47 dígitos que começa com 8 é `false`: nenhum código de barras bancário começa com 8 (ponto 3). Os demais LD de 47 dígitos são bancários.",
+        "en": "First digit of a 44-digit barcode: 8 is arrecadação (R7 to R11); any other digit is bancário (R4 to R6). A 48-digit LD must start with 8. A 47-digit LD that starts with 8 is `false`: no bancário barcode starts with 8 (open point 3). Other 47-digit LDs are bancário."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "febraban-arrecadacao-v8",
+          "locator": "[page 6], campo 1 (identificação do produto, constante 8)",
+          "status": "read"
+        },
+        {
+          "id": "febraban-fb-0061-2021",
+          "locator": "[page 36], LD de 47 dígitos (bancário)",
+          "status": "read"
+        },
+        {
+          "id": "bcb-cc-2926-2000",
+          "locator": "[page 4], leiaute bancário",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "select",
+        "on": {
+          "length": true
+        },
+        "cases": {
+          "47": [
+            {
+              "type": "select",
+              "on": {
+                "positions": [
+                  1
+                ]
+              },
+              "cases": {
+                "8": [
+                  {
+                    "type": "reject"
+                  }
+                ]
+              }
+            }
+          ],
+          "48": [
+            {
+              "type": "select",
+              "on": {
+                "positions": [
+                  1
+                ]
+              },
+              "cases": {
+                "0": [
+                  {
+                    "type": "reject"
+                  }
+                ],
+                "1": [
+                  {
+                    "type": "reject"
+                  }
+                ],
+                "2": [
+                  {
+                    "type": "reject"
+                  }
+                ],
+                "3": [
+                  {
+                    "type": "reject"
+                  }
+                ],
+                "4": [
+                  {
+                    "type": "reject"
+                  }
+                ],
+                "5": [
+                  {
+                    "type": "reject"
+                  }
+                ],
+                "6": [
+                  {
+                    "type": "reject"
+                  }
+                ],
+                "7": [
+                  {
+                    "type": "reject"
+                  }
+                ],
+                "9": [
+                  {
+                    "type": "reject"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "docOnly": false
+    },
+    {
+      "id": "boleto.R4",
+      "text": {
+        "pt-BR": "DAC bancário (posição 5 do código de barras): módulo 11 sobre as posições 1 a 4 e 6 a 44, pesos 2 a 9 cíclicos da direita para a esquerda. Resto 0, 1 ou 10 dá DAC 1; senão DAC = 11 - resto. Ver algoritmo A1 e mapa M11-B.",
+        "en": "Bancário DAC (barcode position 5): modulus 11 over positions 1 to 4 and 6 to 44, weights 2 to 9 cyclic from the right. Remainder 0, 1 or 10 gives DAC 1; otherwise DAC = 11 - remainder. See algorithm A1 and map M11-B."
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "bcb-cc-2926-2000",
+          "locator": "[page 4], nota 1 do leiaute (\"módulo 11, de 2 a 9 ... restos 0, 10 ou 1\")",
+          "status": "read"
+        },
+        {
+          "id": "febraban-fb-0061-2021",
+          "locator": "[page 36], campo 4 (DV pelo módulo 11)",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "select",
+        "on": {
+          "length": true
+        },
+        "cases": {
+          "44": [
+            {
+              "type": "select",
+              "on": {
+                "positions": [
+                  1
+                ]
+              },
+              "cases": {
+                "0": [
+                  {
+                    "type": "weighted-sum",
+                    "target": 5,
+                    "inputs": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      6,
+                      7,
+                      8,
+                      9,
+                      10,
+                      11,
+                      12,
+                      13,
+                      14,
+                      15,
+                      16,
+                      17,
+                      18,
+                      19,
+                      20,
+                      21,
+                      22,
+                      23,
+                      24,
+                      25,
+                      26,
+                      27,
+                      28,
+                      29,
+                      30,
+                      31,
+                      32,
+                      33,
+                      34,
+                      35,
+                      36,
+                      37,
+                      38,
+                      39,
+                      40,
+                      41,
+                      42,
+                      43,
+                      44
+                    ],
+                    "charValue": "digit",
+                    "weights": [
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2
+                    ],
+                    "productTransform": "none",
+                    "modulus": 11,
+                    "value": "complement",
+                    "map": {
+                      "10": "1",
+                      "11": "1"
+                    }
+                  }
+                ],
+                "1": [
+                  {
+                    "type": "weighted-sum",
+                    "target": 5,
+                    "inputs": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      6,
+                      7,
+                      8,
+                      9,
+                      10,
+                      11,
+                      12,
+                      13,
+                      14,
+                      15,
+                      16,
+                      17,
+                      18,
+                      19,
+                      20,
+                      21,
+                      22,
+                      23,
+                      24,
+                      25,
+                      26,
+                      27,
+                      28,
+                      29,
+                      30,
+                      31,
+                      32,
+                      33,
+                      34,
+                      35,
+                      36,
+                      37,
+                      38,
+                      39,
+                      40,
+                      41,
+                      42,
+                      43,
+                      44
+                    ],
+                    "charValue": "digit",
+                    "weights": [
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2
+                    ],
+                    "productTransform": "none",
+                    "modulus": 11,
+                    "value": "complement",
+                    "map": {
+                      "10": "1",
+                      "11": "1"
+                    }
+                  }
+                ],
+                "2": [
+                  {
+                    "type": "weighted-sum",
+                    "target": 5,
+                    "inputs": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      6,
+                      7,
+                      8,
+                      9,
+                      10,
+                      11,
+                      12,
+                      13,
+                      14,
+                      15,
+                      16,
+                      17,
+                      18,
+                      19,
+                      20,
+                      21,
+                      22,
+                      23,
+                      24,
+                      25,
+                      26,
+                      27,
+                      28,
+                      29,
+                      30,
+                      31,
+                      32,
+                      33,
+                      34,
+                      35,
+                      36,
+                      37,
+                      38,
+                      39,
+                      40,
+                      41,
+                      42,
+                      43,
+                      44
+                    ],
+                    "charValue": "digit",
+                    "weights": [
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2
+                    ],
+                    "productTransform": "none",
+                    "modulus": 11,
+                    "value": "complement",
+                    "map": {
+                      "10": "1",
+                      "11": "1"
+                    }
+                  }
+                ],
+                "3": [
+                  {
+                    "type": "weighted-sum",
+                    "target": 5,
+                    "inputs": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      6,
+                      7,
+                      8,
+                      9,
+                      10,
+                      11,
+                      12,
+                      13,
+                      14,
+                      15,
+                      16,
+                      17,
+                      18,
+                      19,
+                      20,
+                      21,
+                      22,
+                      23,
+                      24,
+                      25,
+                      26,
+                      27,
+                      28,
+                      29,
+                      30,
+                      31,
+                      32,
+                      33,
+                      34,
+                      35,
+                      36,
+                      37,
+                      38,
+                      39,
+                      40,
+                      41,
+                      42,
+                      43,
+                      44
+                    ],
+                    "charValue": "digit",
+                    "weights": [
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2
+                    ],
+                    "productTransform": "none",
+                    "modulus": 11,
+                    "value": "complement",
+                    "map": {
+                      "10": "1",
+                      "11": "1"
+                    }
+                  }
+                ],
+                "4": [
+                  {
+                    "type": "weighted-sum",
+                    "target": 5,
+                    "inputs": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      6,
+                      7,
+                      8,
+                      9,
+                      10,
+                      11,
+                      12,
+                      13,
+                      14,
+                      15,
+                      16,
+                      17,
+                      18,
+                      19,
+                      20,
+                      21,
+                      22,
+                      23,
+                      24,
+                      25,
+                      26,
+                      27,
+                      28,
+                      29,
+                      30,
+                      31,
+                      32,
+                      33,
+                      34,
+                      35,
+                      36,
+                      37,
+                      38,
+                      39,
+                      40,
+                      41,
+                      42,
+                      43,
+                      44
+                    ],
+                    "charValue": "digit",
+                    "weights": [
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2
+                    ],
+                    "productTransform": "none",
+                    "modulus": 11,
+                    "value": "complement",
+                    "map": {
+                      "10": "1",
+                      "11": "1"
+                    }
+                  }
+                ],
+                "5": [
+                  {
+                    "type": "weighted-sum",
+                    "target": 5,
+                    "inputs": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      6,
+                      7,
+                      8,
+                      9,
+                      10,
+                      11,
+                      12,
+                      13,
+                      14,
+                      15,
+                      16,
+                      17,
+                      18,
+                      19,
+                      20,
+                      21,
+                      22,
+                      23,
+                      24,
+                      25,
+                      26,
+                      27,
+                      28,
+                      29,
+                      30,
+                      31,
+                      32,
+                      33,
+                      34,
+                      35,
+                      36,
+                      37,
+                      38,
+                      39,
+                      40,
+                      41,
+                      42,
+                      43,
+                      44
+                    ],
+                    "charValue": "digit",
+                    "weights": [
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2
+                    ],
+                    "productTransform": "none",
+                    "modulus": 11,
+                    "value": "complement",
+                    "map": {
+                      "10": "1",
+                      "11": "1"
+                    }
+                  }
+                ],
+                "6": [
+                  {
+                    "type": "weighted-sum",
+                    "target": 5,
+                    "inputs": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      6,
+                      7,
+                      8,
+                      9,
+                      10,
+                      11,
+                      12,
+                      13,
+                      14,
+                      15,
+                      16,
+                      17,
+                      18,
+                      19,
+                      20,
+                      21,
+                      22,
+                      23,
+                      24,
+                      25,
+                      26,
+                      27,
+                      28,
+                      29,
+                      30,
+                      31,
+                      32,
+                      33,
+                      34,
+                      35,
+                      36,
+                      37,
+                      38,
+                      39,
+                      40,
+                      41,
+                      42,
+                      43,
+                      44
+                    ],
+                    "charValue": "digit",
+                    "weights": [
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2
+                    ],
+                    "productTransform": "none",
+                    "modulus": 11,
+                    "value": "complement",
+                    "map": {
+                      "10": "1",
+                      "11": "1"
+                    }
+                  }
+                ],
+                "7": [
+                  {
+                    "type": "weighted-sum",
+                    "target": 5,
+                    "inputs": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      6,
+                      7,
+                      8,
+                      9,
+                      10,
+                      11,
+                      12,
+                      13,
+                      14,
+                      15,
+                      16,
+                      17,
+                      18,
+                      19,
+                      20,
+                      21,
+                      22,
+                      23,
+                      24,
+                      25,
+                      26,
+                      27,
+                      28,
+                      29,
+                      30,
+                      31,
+                      32,
+                      33,
+                      34,
+                      35,
+                      36,
+                      37,
+                      38,
+                      39,
+                      40,
+                      41,
+                      42,
+                      43,
+                      44
+                    ],
+                    "charValue": "digit",
+                    "weights": [
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2
+                    ],
+                    "productTransform": "none",
+                    "modulus": 11,
+                    "value": "complement",
+                    "map": {
+                      "10": "1",
+                      "11": "1"
+                    }
+                  }
+                ],
+                "9": [
+                  {
+                    "type": "weighted-sum",
+                    "target": 5,
+                    "inputs": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      6,
+                      7,
+                      8,
+                      9,
+                      10,
+                      11,
+                      12,
+                      13,
+                      14,
+                      15,
+                      16,
+                      17,
+                      18,
+                      19,
+                      20,
+                      21,
+                      22,
+                      23,
+                      24,
+                      25,
+                      26,
+                      27,
+                      28,
+                      29,
+                      30,
+                      31,
+                      32,
+                      33,
+                      34,
+                      35,
+                      36,
+                      37,
+                      38,
+                      39,
+                      40,
+                      41,
+                      42,
+                      43,
+                      44
+                    ],
+                    "charValue": "digit",
+                    "weights": [
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2,
+                      9,
+                      8,
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2
+                    ],
+                    "productTransform": "none",
+                    "modulus": 11,
+                    "value": "complement",
+                    "map": {
+                      "10": "1",
+                      "11": "1"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "docOnly": false
+    },
+    {
+      "id": "boleto.R5",
+      "text": {
+        "pt-BR": "DV de cada um dos campos 1, 2 e 3 da LD bancária: módulo 10, pesos 2 e 1 alternados da direita para a esquerda; produto maior que 9 soma os dígitos. Ver algoritmo A2 e mapa M10.",
+        "en": "Check digit of each of LD fields 1, 2 and 3 of the bancário LD: modulus 10, weights 2 and 1 alternating from the right; a product above 9 is summed by its digits. See algorithm A2 and map M10."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "febraban-fb-0061-2021",
+          "locator": "[page 36], campos 1 a 3 (DV pelo módulo 10)",
+          "status": "read"
+        },
+        {
+          "id": "febraban-arrecadacao-v8",
+          "locator": "[page 14], pesos 2 e 1 e soma dos dígitos (mesmo cálculo)",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "select",
+        "on": {
+          "length": true
+        },
+        "cases": {
+          "47": [
+            {
+              "type": "weighted-sum",
+              "target": 10,
+              "inputs": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "charValue": "digit",
+              "weights": [
+                2,
+                1,
+                2,
+                1,
+                2,
+                1,
+                2,
+                1,
+                2
+              ],
+              "productTransform": "digit-sum",
+              "modulus": 10,
+              "value": "complement",
+              "map": {
+                "10": "0"
+              }
+            },
+            {
+              "type": "weighted-sum",
+              "target": 21,
+              "inputs": [
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              "charValue": "digit",
+              "weights": [
+                1,
+                2,
+                1,
+                2,
+                1,
+                2,
+                1,
+                2,
+                1,
+                2
+              ],
+              "productTransform": "digit-sum",
+              "modulus": 10,
+              "value": "complement",
+              "map": {
+                "10": "0"
+              }
+            },
+            {
+              "type": "weighted-sum",
+              "target": 32,
+              "inputs": [
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31
+              ],
+              "charValue": "digit",
+              "weights": [
+                1,
+                2,
+                1,
+                2,
+                1,
+                2,
+                1,
+                2,
+                1,
+                2
+              ],
+              "productTransform": "digit-sum",
+              "modulus": 10,
+              "value": "complement",
+              "map": {
+                "10": "0"
+              }
+            }
+          ]
+        }
+      },
+      "docOnly": false
+    },
+    {
+      "id": "boleto.R6",
+      "text": {
+        "pt-BR": "LD bancária (47 dígitos). Campo 1 = posições 1 a 4 e 20 a 24 do código de barras, mais DV1. Campo 2 = posições 25 a 34, mais DV2. Campo 3 = posições 35 a 44, mais DV3. Campo 4 = posição 5 (DAC). Campo 5 = posições 6 a 19 (fator e valor). Para validar, monte o código de barras (A6) e confira R4; o campo 4 tem de ser o DAC.",
+        "en": "Bancário LD (47 digits). Field 1 = barcode positions 1 to 4 and 20 to 24, plus DV1. Field 2 = positions 25 to 34, plus DV2. Field 3 = positions 35 to 44, plus DV3. Field 4 = position 5 (DAC). Field 5 = positions 6 to 19 (factor and value). To validate, rebuild the barcode (A6) and check R4; field 4 must be the DAC."
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "bcb-cc-2926-2000",
+          "locator": "[pages 2 and 3], campos 1 a 5 do leiaute",
+          "status": "read"
+        },
+        {
+          "id": "febraban-fb-0061-2021",
+          "locator": "[page 36], campos 1 a 5",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "select",
+        "on": {
+          "length": true
+        },
+        "cases": {
+          "47": [
+            {
+              "type": "weighted-sum",
+              "target": 33,
+              "inputs": [
+                1,
+                2,
+                3,
+                4,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                5,
+                6,
+                7,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31
+              ],
+              "charValue": "digit",
+              "weights": [
+                4,
+                3,
+                2,
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2,
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2,
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2,
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2,
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2
+              ],
+              "productTransform": "none",
+              "modulus": 11,
+              "value": "complement",
+              "map": {
+                "10": "1",
+                "11": "1"
+              }
+            }
+          ]
+        }
+      },
+      "docOnly": false
+    },
+    {
+      "id": "boleto.R7",
+      "text": {
+        "pt-BR": "Código de barras de arrecadação (44 dígitos): posição 1 = 8 (identificação do produto); posição 2 = segmento; posição 3 = identificador do valor (R8); posição 4 = DV geral (R9); posições 5 a 15 = valor ou referência; posições 16 a 44 = empresa e campo livre (R21).",
+        "en": "Arrecadação barcode (44 digits): position 1 = 8 (product); position 2 = segment; position 3 = value identifier (R8); position 4 = general DV (R9); positions 5 to 15 = value or reference; positions 16 to 44 = company and free field (R21)."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "febraban-arrecadacao-v8",
+          "locator": "[pages 5 a 8], itens 05 e 08 (posições 1 a 4)",
+          "status": "read"
+        }
+      ],
+      "docOnly": true
+    },
+    {
+      "id": "boleto.R8",
+      "text": {
+        "pt-BR": "Identificador do valor (posição 3): 6 (valor efetivo em reais, DV módulo 10) e 7 (quantidade de moeda ou referência, DV módulo 10) usam módulo 10; 8 (valor efetivo em reais, DV módulo 11) e 9 (quantidade ou referência, DV módulo 11) usam módulo 11. Qualquer outro valor, inclusive 0 a 5: `false` (convenção, ponto 3).",
+        "en": "Value identifier (position 3): 6 (effective value, module 10 DV) and 7 (currency amount or reference, module 10) use mod 10; 8 (effective value, module 11 DV) and 9 (currency amount or reference, module 11) use mod 11. Any other value, including 0 to 5: `false` (convention, open point 3)."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "febraban-arrecadacao-v8",
+          "locator": "[page 7], identificador de valor efetivo ou referência (6, 7, 8 e 9)",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "select",
+        "on": {
+          "length": true
+        },
+        "cases": {
+          "44": [
+            {
+              "type": "select",
+              "on": {
+                "positions": [
+                  1
+                ]
+              },
+              "cases": {
+                "8": [
+                  {
+                    "type": "select",
+                    "on": {
+                      "positions": [
+                        3
+                      ]
+                    },
+                    "cases": {
+                      "6": [],
+                      "7": [],
+                      "8": [],
+                      "9": [],
+                      "0": [
+                        {
+                          "type": "reject"
+                        }
+                      ],
+                      "1": [
+                        {
+                          "type": "reject"
+                        }
+                      ],
+                      "2": [
+                        {
+                          "type": "reject"
+                        }
+                      ],
+                      "3": [
+                        {
+                          "type": "reject"
+                        }
+                      ],
+                      "4": [
+                        {
+                          "type": "reject"
+                        }
+                      ],
+                      "5": [
+                        {
+                          "type": "reject"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "48": [
+            {
+              "type": "select",
+              "on": {
+                "positions": [
+                  1
+                ]
+              },
+              "cases": {
+                "8": [
+                  {
+                    "type": "select",
+                    "on": {
+                      "positions": [
+                        3
+                      ]
+                    },
+                    "cases": {
+                      "6": [],
+                      "7": [],
+                      "8": [],
+                      "9": [],
+                      "0": [
+                        {
+                          "type": "reject"
+                        }
+                      ],
+                      "1": [
+                        {
+                          "type": "reject"
+                        }
+                      ],
+                      "2": [
+                        {
+                          "type": "reject"
+                        }
+                      ],
+                      "3": [
+                        {
+                          "type": "reject"
+                        }
+                      ],
+                      "4": [
+                        {
+                          "type": "reject"
+                        }
+                      ],
+                      "5": [
+                        {
+                          "type": "reject"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "docOnly": false
+    },
+    {
+      "id": "boleto.R9",
+      "text": {
+        "pt-BR": "DV geral (posição 4), calculado sobre as 43 posições que não são a 4. Módulo 10 (identificador 6 e 7): algoritmo A3, mapa M10. Módulo 11 (identificador 8 e 9): algoritmo A4, mapa M11-A. Resto 0 ou 1 dá DV 0; resto 10 dá DV 1. Na LD de 48 dígitos, a mesma conta vale sobre o código de barras montado (A7).",
+        "en": "General DV (position 4), computed over the 43 positions other than 4. Module 10 (identifier 6 and 7): algorithm A3, map M10. Module 11 (identifier 8 and 9): algorithm A4, map M11-A. Remainder 0 or 1 gives DV 0; remainder 10 gives DV 1. In the 48-digit LD, the same check applies to the rebuilt barcode (A7)."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "febraban-arrecadacao-v8",
+          "locator": "[pages 14 e 15], itens 07 e 08 (módulo 10, exemplo com soma 139)",
+          "status": "read"
+        },
+        {
+          "id": "febraban-arrecadacao-v8",
+          "locator": "[pages 16 e 17], itens 09 e 10 (módulo 11: \"resto 0 ou 1 ... 0 ... resto 10 ... 1\"; exemplo com soma 705)",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "select",
+        "on": {
+          "length": true
+        },
+        "cases": {
+          "44": [
+            {
+              "type": "select",
+              "on": {
+                "positions": [
+                  1
+                ]
+              },
+              "cases": {
+                "8": [
+                  {
+                    "type": "select",
+                    "on": {
+                      "positions": [
+                        3
+                      ]
+                    },
+                    "cases": {
+                      "6": [
+                        {
+                          "type": "weighted-sum",
+                          "target": 4,
+                          "inputs": [
+                            1,
+                            2,
+                            3,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11,
+                            12,
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            18,
+                            19,
+                            20,
+                            21,
+                            22,
+                            23,
+                            24,
+                            25,
+                            26,
+                            27,
+                            28,
+                            29,
+                            30,
+                            31,
+                            32,
+                            33,
+                            34,
+                            35,
+                            36,
+                            37,
+                            38,
+                            39,
+                            40,
+                            41,
+                            42,
+                            43,
+                            44
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2
+                          ],
+                          "productTransform": "digit-sum",
+                          "modulus": 10,
+                          "value": "complement",
+                          "map": {
+                            "10": "0"
+                          }
+                        }
+                      ],
+                      "7": [
+                        {
+                          "type": "weighted-sum",
+                          "target": 4,
+                          "inputs": [
+                            1,
+                            2,
+                            3,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11,
+                            12,
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            18,
+                            19,
+                            20,
+                            21,
+                            22,
+                            23,
+                            24,
+                            25,
+                            26,
+                            27,
+                            28,
+                            29,
+                            30,
+                            31,
+                            32,
+                            33,
+                            34,
+                            35,
+                            36,
+                            37,
+                            38,
+                            39,
+                            40,
+                            41,
+                            42,
+                            43,
+                            44
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2
+                          ],
+                          "productTransform": "digit-sum",
+                          "modulus": 10,
+                          "value": "complement",
+                          "map": {
+                            "10": "0"
+                          }
+                        }
+                      ],
+                      "8": [
+                        {
+                          "type": "weighted-sum",
+                          "target": 4,
+                          "inputs": [
+                            1,
+                            2,
+                            3,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11,
+                            12,
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            18,
+                            19,
+                            20,
+                            21,
+                            22,
+                            23,
+                            24,
+                            25,
+                            26,
+                            27,
+                            28,
+                            29,
+                            30,
+                            31,
+                            32,
+                            33,
+                            34,
+                            35,
+                            36,
+                            37,
+                            38,
+                            39,
+                            40,
+                            41,
+                            42,
+                            43,
+                            44
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2
+                          ],
+                          "productTransform": "none",
+                          "modulus": 11,
+                          "value": "complement",
+                          "map": {
+                            "10": "0",
+                            "11": "0"
+                          }
+                        }
+                      ],
+                      "9": [
+                        {
+                          "type": "weighted-sum",
+                          "target": 4,
+                          "inputs": [
+                            1,
+                            2,
+                            3,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11,
+                            12,
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            18,
+                            19,
+                            20,
+                            21,
+                            22,
+                            23,
+                            24,
+                            25,
+                            26,
+                            27,
+                            28,
+                            29,
+                            30,
+                            31,
+                            32,
+                            33,
+                            34,
+                            35,
+                            36,
+                            37,
+                            38,
+                            39,
+                            40,
+                            41,
+                            42,
+                            43,
+                            44
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2
+                          ],
+                          "productTransform": "none",
+                          "modulus": 11,
+                          "value": "complement",
+                          "map": {
+                            "10": "0",
+                            "11": "0"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "48": [
+            {
+              "type": "select",
+              "on": {
+                "positions": [
+                  1
+                ]
+              },
+              "cases": {
+                "8": [
+                  {
+                    "type": "select",
+                    "on": {
+                      "positions": [
+                        3
+                      ]
+                    },
+                    "cases": {
+                      "6": [
+                        {
+                          "type": "weighted-sum",
+                          "target": 4,
+                          "inputs": [
+                            1,
+                            2,
+                            3,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11,
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            18,
+                            19,
+                            20,
+                            21,
+                            22,
+                            23,
+                            25,
+                            26,
+                            27,
+                            28,
+                            29,
+                            30,
+                            31,
+                            32,
+                            33,
+                            34,
+                            35,
+                            37,
+                            38,
+                            39,
+                            40,
+                            41,
+                            42,
+                            43,
+                            44,
+                            45,
+                            46,
+                            47
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2
+                          ],
+                          "productTransform": "digit-sum",
+                          "modulus": 10,
+                          "value": "complement",
+                          "map": {
+                            "10": "0"
+                          }
+                        }
+                      ],
+                      "7": [
+                        {
+                          "type": "weighted-sum",
+                          "target": 4,
+                          "inputs": [
+                            1,
+                            2,
+                            3,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11,
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            18,
+                            19,
+                            20,
+                            21,
+                            22,
+                            23,
+                            25,
+                            26,
+                            27,
+                            28,
+                            29,
+                            30,
+                            31,
+                            32,
+                            33,
+                            34,
+                            35,
+                            37,
+                            38,
+                            39,
+                            40,
+                            41,
+                            42,
+                            43,
+                            44,
+                            45,
+                            46,
+                            47
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2
+                          ],
+                          "productTransform": "digit-sum",
+                          "modulus": 10,
+                          "value": "complement",
+                          "map": {
+                            "10": "0"
+                          }
+                        }
+                      ],
+                      "8": [
+                        {
+                          "type": "weighted-sum",
+                          "target": 4,
+                          "inputs": [
+                            1,
+                            2,
+                            3,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11,
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            18,
+                            19,
+                            20,
+                            21,
+                            22,
+                            23,
+                            25,
+                            26,
+                            27,
+                            28,
+                            29,
+                            30,
+                            31,
+                            32,
+                            33,
+                            34,
+                            35,
+                            37,
+                            38,
+                            39,
+                            40,
+                            41,
+                            42,
+                            43,
+                            44,
+                            45,
+                            46,
+                            47
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2
+                          ],
+                          "productTransform": "none",
+                          "modulus": 11,
+                          "value": "complement",
+                          "map": {
+                            "10": "0",
+                            "11": "0"
+                          }
+                        }
+                      ],
+                      "9": [
+                        {
+                          "type": "weighted-sum",
+                          "target": 4,
+                          "inputs": [
+                            1,
+                            2,
+                            3,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11,
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            18,
+                            19,
+                            20,
+                            21,
+                            22,
+                            23,
+                            25,
+                            26,
+                            27,
+                            28,
+                            29,
+                            30,
+                            31,
+                            32,
+                            33,
+                            34,
+                            35,
+                            37,
+                            38,
+                            39,
+                            40,
+                            41,
+                            42,
+                            43,
+                            44,
+                            45,
+                            46,
+                            47
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2
+                          ],
+                          "productTransform": "none",
+                          "modulus": 11,
+                          "value": "complement",
+                          "map": {
+                            "10": "0",
+                            "11": "0"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "docOnly": false
+    },
+    {
+      "id": "boleto.R10",
+      "text": {
+        "pt-BR": "LD de arrecadação (48 dígitos): 4 blocos de 11 dígitos, cada um seguido de um DV. Bloco 1 = posições 1 a 11 do código de barras (inclui a posição 4), bloco 2 = 12 a 22, bloco 3 = 23 a 33, bloco 4 = 34 a 44. O DV de cada bloco usa o módulo do identificador (R8): 6 e 7 módulo 10; 8 e 9 módulo 11. Confira também R9 no código de barras montado (A7).",
+        "en": "Arrecadação LD (48 digits): 4 blocks of 11 digits, each followed by a DV. Block 1 = barcode positions 1 to 11 (includes position 4), block 2 = 12 to 22, block 3 = 23 to 33, block 4 = 34 to 44. Each block's DV uses the module of the identifier (R8): 6 and 7 module 10; 8 and 9 module 11. Also check R9 on the rebuilt barcode (A7)."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "febraban-arrecadacao-v8",
+          "locator": "[page 5], item E (campos de 11 posições + DV, módulo 10 ou 11 conforme o código de moeda)",
+          "status": "read"
+        },
+        {
+          "id": "dr-a14",
+          "locator": "seção A14, exemplos impressos das LDs de arrecadação",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "select",
+        "on": {
+          "length": true
+        },
+        "cases": {
+          "48": [
+            {
+              "type": "select",
+              "on": {
+                "positions": [
+                  1
+                ]
+              },
+              "cases": {
+                "8": [
+                  {
+                    "type": "select",
+                    "on": {
+                      "positions": [
+                        3
+                      ]
+                    },
+                    "cases": {
+                      "6": [
+                        {
+                          "type": "weighted-sum",
+                          "target": 12,
+                          "inputs": [
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2
+                          ],
+                          "productTransform": "digit-sum",
+                          "modulus": 10,
+                          "value": "complement",
+                          "map": {
+                            "10": "0"
+                          }
+                        },
+                        {
+                          "type": "weighted-sum",
+                          "target": 24,
+                          "inputs": [
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            18,
+                            19,
+                            20,
+                            21,
+                            22,
+                            23
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2
+                          ],
+                          "productTransform": "digit-sum",
+                          "modulus": 10,
+                          "value": "complement",
+                          "map": {
+                            "10": "0"
+                          }
+                        },
+                        {
+                          "type": "weighted-sum",
+                          "target": 36,
+                          "inputs": [
+                            25,
+                            26,
+                            27,
+                            28,
+                            29,
+                            30,
+                            31,
+                            32,
+                            33,
+                            34,
+                            35
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2
+                          ],
+                          "productTransform": "digit-sum",
+                          "modulus": 10,
+                          "value": "complement",
+                          "map": {
+                            "10": "0"
+                          }
+                        },
+                        {
+                          "type": "weighted-sum",
+                          "target": 48,
+                          "inputs": [
+                            37,
+                            38,
+                            39,
+                            40,
+                            41,
+                            42,
+                            43,
+                            44,
+                            45,
+                            46,
+                            47
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2
+                          ],
+                          "productTransform": "digit-sum",
+                          "modulus": 10,
+                          "value": "complement",
+                          "map": {
+                            "10": "0"
+                          }
+                        }
+                      ],
+                      "7": [
+                        {
+                          "type": "weighted-sum",
+                          "target": 12,
+                          "inputs": [
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2
+                          ],
+                          "productTransform": "digit-sum",
+                          "modulus": 10,
+                          "value": "complement",
+                          "map": {
+                            "10": "0"
+                          }
+                        },
+                        {
+                          "type": "weighted-sum",
+                          "target": 24,
+                          "inputs": [
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            18,
+                            19,
+                            20,
+                            21,
+                            22,
+                            23
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2
+                          ],
+                          "productTransform": "digit-sum",
+                          "modulus": 10,
+                          "value": "complement",
+                          "map": {
+                            "10": "0"
+                          }
+                        },
+                        {
+                          "type": "weighted-sum",
+                          "target": 36,
+                          "inputs": [
+                            25,
+                            26,
+                            27,
+                            28,
+                            29,
+                            30,
+                            31,
+                            32,
+                            33,
+                            34,
+                            35
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2
+                          ],
+                          "productTransform": "digit-sum",
+                          "modulus": 10,
+                          "value": "complement",
+                          "map": {
+                            "10": "0"
+                          }
+                        },
+                        {
+                          "type": "weighted-sum",
+                          "target": 48,
+                          "inputs": [
+                            37,
+                            38,
+                            39,
+                            40,
+                            41,
+                            42,
+                            43,
+                            44,
+                            45,
+                            46,
+                            47
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2,
+                            1,
+                            2
+                          ],
+                          "productTransform": "digit-sum",
+                          "modulus": 10,
+                          "value": "complement",
+                          "map": {
+                            "10": "0"
+                          }
+                        }
+                      ],
+                      "8": [
+                        {
+                          "type": "weighted-sum",
+                          "target": 12,
+                          "inputs": [
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2
+                          ],
+                          "productTransform": "none",
+                          "modulus": 11,
+                          "value": "complement",
+                          "map": {
+                            "10": "0",
+                            "11": "0"
+                          }
+                        },
+                        {
+                          "type": "weighted-sum",
+                          "target": 24,
+                          "inputs": [
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            18,
+                            19,
+                            20,
+                            21,
+                            22,
+                            23
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2
+                          ],
+                          "productTransform": "none",
+                          "modulus": 11,
+                          "value": "complement",
+                          "map": {
+                            "10": "0",
+                            "11": "0"
+                          }
+                        },
+                        {
+                          "type": "weighted-sum",
+                          "target": 36,
+                          "inputs": [
+                            25,
+                            26,
+                            27,
+                            28,
+                            29,
+                            30,
+                            31,
+                            32,
+                            33,
+                            34,
+                            35
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2
+                          ],
+                          "productTransform": "none",
+                          "modulus": 11,
+                          "value": "complement",
+                          "map": {
+                            "10": "0",
+                            "11": "0"
+                          }
+                        },
+                        {
+                          "type": "weighted-sum",
+                          "target": 48,
+                          "inputs": [
+                            37,
+                            38,
+                            39,
+                            40,
+                            41,
+                            42,
+                            43,
+                            44,
+                            45,
+                            46,
+                            47
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2
+                          ],
+                          "productTransform": "none",
+                          "modulus": 11,
+                          "value": "complement",
+                          "map": {
+                            "10": "0",
+                            "11": "0"
+                          }
+                        }
+                      ],
+                      "9": [
+                        {
+                          "type": "weighted-sum",
+                          "target": 12,
+                          "inputs": [
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2
+                          ],
+                          "productTransform": "none",
+                          "modulus": 11,
+                          "value": "complement",
+                          "map": {
+                            "10": "0",
+                            "11": "0"
+                          }
+                        },
+                        {
+                          "type": "weighted-sum",
+                          "target": 24,
+                          "inputs": [
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            18,
+                            19,
+                            20,
+                            21,
+                            22,
+                            23
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2
+                          ],
+                          "productTransform": "none",
+                          "modulus": 11,
+                          "value": "complement",
+                          "map": {
+                            "10": "0",
+                            "11": "0"
+                          }
+                        },
+                        {
+                          "type": "weighted-sum",
+                          "target": 36,
+                          "inputs": [
+                            25,
+                            26,
+                            27,
+                            28,
+                            29,
+                            30,
+                            31,
+                            32,
+                            33,
+                            34,
+                            35
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2
+                          ],
+                          "productTransform": "none",
+                          "modulus": 11,
+                          "value": "complement",
+                          "map": {
+                            "10": "0",
+                            "11": "0"
+                          }
+                        },
+                        {
+                          "type": "weighted-sum",
+                          "target": 48,
+                          "inputs": [
+                            37,
+                            38,
+                            39,
+                            40,
+                            41,
+                            42,
+                            43,
+                            44,
+                            45,
+                            46,
+                            47
+                          ],
+                          "charValue": "digit",
+                          "weights": [
+                            4,
+                            3,
+                            2,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4,
+                            3,
+                            2
+                          ],
+                          "productTransform": "none",
+                          "modulus": 11,
+                          "value": "complement",
+                          "map": {
+                            "10": "0",
+                            "11": "0"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "docOnly": false
+    },
+    {
+      "id": "boleto.R11",
+      "text": {
+        "pt-BR": "Pesos dos DVs de arrecadação. DV geral (R9): pesos 2 e 1 (módulo 10) e 2 a 9 cíclicos da direita (módulo 11), como no layout. DV dos blocos (R10): os mesmos pesos e o mesmo mapa; o layout diz só \"módulo 10 ou 11\", e as quatro LDs impressas batem. Não confirmado: resto 10 nos blocos (sem exemplo impresso).",
+        "en": "Weights of the arrecadação DVs. General DV (R9): weights 2 and 1 (module 10) and 2 to 9 cyclic from the right (module 11), as in the layout. Block DVs (R10): the same weights and map; the layout only says \"module 10 or 11\", and the printed LD examples match. Unconfirmed: remainder 10 in a block (no printed example)."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "febraban-arrecadacao-v8",
+          "locator": "[pages 14 e 16], pesos do DV geral",
+          "status": "read"
+        },
+        {
+          "id": "dr-a14",
+          "locator": "seção A14, LDs impressas (8 blocos: 4 de módulo 10 e 4 de módulo 11)",
+          "status": "read"
+        },
+        {
+          "id": "febraban-arrecadacao-v8",
+          "locator": "[page 5], item E: pesos dos blocos não dados",
+          "status": "unconfirmed"
+        }
+      ],
+      "docOnly": true
+    },
+    {
+      "id": "boleto.R12",
+      "text": {
+        "pt-BR": "`isValid` não confere: o fator de vencimento, a moeda (posição 4 do bancário), o código do banco, o segmento (posição 2 da arrecadação; o layout define 1 a 7 e 9), a identificação da empresa e a Situação (1 ou 2). Na Situação 2 (código de banco 988), os DVs valem do mesmo jeito. Ver pontos 9 e 11.",
+        "en": "`isValid` does not check: the due-date factor, the currency (position 4 of the bancário), the bank code, the segment (position 2 of the arrecadação; the layout defines 1 to 7 and 9), the company identifier, or the Situação (1 or 2). In Situação 2 (bank code 988) the DVs apply the same way. See open points 9 and 11."
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "febraban-fb-0061-2021",
+          "locator": "[pages 35 e 36], Situação 2: código 988, moeda 0, DVs dos campos 1 a 4 iguais",
+          "status": "read"
+        }
+      ],
+      "docOnly": true
+    },
+    {
+      "id": "boleto.R13",
+      "text": {
+        "pt-BR": "Fator de vencimento (só getInfo): dias desde 07/10/1997 até o vencimento; fator = ((dias - 1000) mod 9000) + 1000, entre 1000 e 9999. Fator 9999 em 21/02/2025; volta a 1000 em 22/02/2025. Origem: Carta-Circular BCB 2.926/2000 (o texto lido cria o campo, mas não traz a data-base nem a fórmula). Circular BCB 3.598/2012 revogada a partir de 03/02/2025 pela Resolução BCB 443/2024. Ver algoritmo A5.",
+        "en": "Due-date factor (getInfo only): days from 07/10/1997 to the due date; factor = ((days - 1000) mod 9000) + 1000, between 1000 and 9999. Factor 9999 on 21/02/2025; back to 1000 on 22/02/2025. Origin: Carta-Circular BCB 2.926/2000 (the text we read creates the field, but does not give the base date or the formula). Circular BCB 3.598/2012 revoked from 03/02/2025 by Resolução BCB 443/2024. See algorithm A5."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a14",
+          "locator": "seção A14, fórmula e exemplos (20/12/2026 → 1666; 20/01/2027 → 1697)",
+          "status": "cited"
+        },
+        {
+          "id": "kmee-fator-2025",
+          "locator": "nota 5, data do reinício (22/02/2025)",
+          "status": "cited"
+        },
+        {
+          "id": "bcb-cc-2926-2000",
+          "locator": "[page 3], campo 6 a 9 (fator) no leiaute",
+          "status": "read"
+        },
+        {
+          "id": "res-bcb-443-2024",
+          "locator": "texto lido: revoga Circular 3.598/2012 a partir de 3/2/2025",
+          "status": "read"
+        }
+      ],
+      "docOnly": true
+    },
+    {
+      "id": "boleto.R14",
+      "text": {
+        "pt-BR": "getInfo exige valor válido pelo `isValid` (C-SIG-6). Forma errada (tamanho, caractere, LD de 48 sem 8, identificador fora de 6 a 9, fator fora de 1000 a 9999 e 0000) dá `invalid_input`. DV errado dá `invalid_check_digit`. Situação 2 dá `unsupported` (R17).",
+        "en": "getInfo needs a value that `isValid` accepts (C-SIG-6). A wrong form (length, character, a 48-digit LD without 8, identifier outside 6 to 9, factor outside 1000 to 9999 and 0000) gives `invalid_input`. A wrong check digit gives `invalid_check_digit`. Situação 2 gives `unsupported` (R17)."
+      },
+      "provenance": "convention",
+      "sources": [],
+      "docOnly": true
+    },
+    {
+      "id": "boleto.R15",
+      "text": {
+        "pt-BR": "`parse` aceita só o código de barras: 44 dígitos depois da normalização. LD de 47 ou 48 dígitos dá `invalid_input` (DEC-47). `parse` não confere DV (C-SIG-2). Ver ponto 1.",
+        "en": "`parse` takes the barcode only: 44 digits after normalisation. A 47- or 48-digit LD gives `invalid_input` (DEC-47). `parse` does not check DVs (C-SIG-2). See open point 1."
+      },
+      "provenance": "convention",
+      "sources": [],
+      "docOnly": true
+    },
+    {
+      "id": "boleto.R16",
+      "text": {
+        "pt-BR": "Campos do bancário (getInfo): banco = posições 1 a 3; moeda = posição 4 (9 é real); valor = posições 10 a 19, 10 dígitos em centavos, dado como texto decimal com 2 casas ('123.45'); zeros são '0.00' (sem valor no código de barras); campo livre = posições 20 a 44, como texto.",
+        "en": "Bancário fields (getInfo): bank = positions 1 to 3; currency = position 4 (9 is real); value = positions 10 to 19, 10 digits in cents, given as a decimal string with 2 places ('123.45'); zeros are '0.00' (no value on the barcode); free field = positions 20 to 44, as text."
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "bcb-cc-2926-2000",
+          "locator": "[page 4], leiaute (posições 01-03, 04, 10-19 V99, 20-44); [page 3], zeros sem valor",
+          "status": "read"
+        }
+      ],
+      "docOnly": true
+    },
+    {
+      "id": "boleto.R17",
+      "text": {
+        "pt-BR": "Situação 2 (código do banco 988, moeda 0, ISPB no campo 5 da LD): `getInfo` dá `unsupported`, porque a saída para essa situação não foi decidida (decisão pendente DEC-85). `isValid` aceita se os DVs conferem (R12).",
+        "en": "Situação 2 (bank code 988, currency 0, ISPB in field 5 of the LD): `getInfo` gives `unsupported`, because the output for this situation is not decided (pending decision DEC-85). `isValid` accepts it when the DVs match (R12)."
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "febraban-fb-0061-2021",
+          "locator": "[pages 35 e 36], Situação 2 e campo 5 (ISPB com zeros à esquerda)",
+          "status": "read"
+        }
+      ],
+      "docOnly": true
+    },
+    {
+      "id": "boleto.R18",
+      "text": {
+        "pt-BR": "Fator 0000: o código de barras não tem data de vencimento. `dueDate` = `null`. `asOf` é validado, mas não muda o resultado.",
+        "en": "Factor 0000: the barcode has no due date. `dueDate` = `null`. `asOf` is still validated but does not change the result."
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "bcb-cc-2926-2000",
+          "locator": "[page 1], item 2 (\"0000\" no fator = código de barras sem fator)",
+          "status": "read"
+        }
+      ],
+      "docOnly": true
+    },
+    {
+      "id": "boleto.R19",
+      "text": {
+        "pt-BR": "Data do fator (getInfo, com `asOf` opcional). Um fator volta a cada 9000 dias. Com `asOf`: a data com esse fator no intervalo (asOf - 4500 dias, asOf + 4500 dias]. Sem `asOf`: a data com esse fator em [22/02/2025, 22/02/2025 + 9000 dias), o início do último ciclo citado. Decisão pendente DEC-85.",
+        "en": "Date of the factor (getInfo, with optional `asOf`). A factor repeats every 9000 days. With `asOf`: the date with this factor in (asOf - 4500 days, asOf + 4500 days]. Without `asOf`: the date with this factor in [22/02/2025, 22/02/2025 + 9000 days), the start of the last cycle cited. Pending decision DEC-85."
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "dr-a14",
+          "locator": "seção A14, ciclo de 9000 dias e reinício de 22/02/2025",
+          "status": "cited"
+        }
+      ],
+      "docOnly": true
+    },
+    {
+      "id": "boleto.R20",
+      "text": {
+        "pt-BR": "Fator entre 0001 e 0999: `invalid_input`. A fórmula de R13 só dá 1000 a 9999, e 0000 quer dizer sem data (R18). Convenção nossa; a fonte não diz o que fazer com esses valores.",
+        "en": "Factor between 0001 and 0999: `invalid_input`. The R13 formula gives only 1000 to 9999, and 0000 means no date (R18). Our convention; the sources do not say what to do with these values."
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "dr-a14",
+          "locator": "seção A14, fórmula do fator (1000 a 9999)",
+          "status": "cited"
+        }
+      ],
+      "docOnly": true
+    },
+    {
+      "id": "boleto.R21",
+      "text": {
+        "pt-BR": "Campos da arrecadação (getInfo): segmento = posição 2; identificador = posição 3; empresa = posições 16 a 19 (4 caracteres) ou, no segmento 6 (CNPJ numérico), posições 16 a 23 (8 dígitos); campo livre = posições 20 a 44, ou 24 a 44 no segmento 6. Valor (identificador 6 e 8) ou referência (7 e 9) = posições 5 a 15. O campo livre é devolvido cru; a data de vencimento que ele pode trazer não é lida.",
+        "en": "Arrecadação fields (getInfo): segment = position 2; identifier = position 3; company = positions 16 to 19 (4 characters) or, for segment 6 (numeric CNPJ), positions 16 to 23 (8 digits); free field = positions 20 to 44, or 24 to 44 for segment 6. Value (identifier 6 and 8) or reference (7 and 9) = positions 5 to 15. The free field is returned raw; a due date it may carry is not read."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "febraban-arrecadacao-v8",
+          "locator": "[pages 6 a 8], itens 05 (identificação do segmento, campos 16 a 44) e 08",
+          "status": "read"
+        }
+      ],
+      "docOnly": true
+    },
+    {
+      "id": "boleto.R22",
+      "text": {
+        "pt-BR": "Valor da arrecadação (identificador 6 e 8): 11 posições, dado como texto decimal com 2 casas ('143.59'). O layout diz \"em reais\" e 11 posições, mas não diz as casas decimais. Não confirmado (ponto 4).",
+        "en": "Arrecadação value (identifier 6 and 8): 11 positions, given as a decimal string with 2 places ('143.59'). The layout says \"em reais\" and 11 positions, but does not say how many decimal places. Unconfirmed (open point 4)."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "febraban-arrecadacao-v8",
+          "locator": "[page 5], item E (\"em reais\"; 11 posições)",
+          "status": "unconfirmed"
+        }
+      ],
+      "docOnly": true
+    },
+    {
+      "id": "boleto.R23",
+      "text": {
+        "pt-BR": "Opção `asOf` (data ISO `YYYY-MM-DD`). Data inexistente ou fora do formato: `invalid_argument` (C-OPT-2). Opção desconhecida: `invalid_argument` (C-OPT-1). As opções são checadas antes do valor.",
+        "en": "Option `asOf` (ISO date `YYYY-MM-DD`). A date that does not exist or has the wrong form: `invalid_argument` (C-OPT-2). Unknown option: `invalid_argument` (C-OPT-1). Options are checked before the value."
+      },
+      "provenance": "convention",
+      "sources": [],
+      "docOnly": true
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Valida a forma e os DVs de boleto bancário (44 e 47 dígitos) e de arrecadação (44 e 48 dígitos).",
+        "en": "Validates the form and check digits of bancário (44 and 47 digits) and arrecadação (44 and 48 digits) slips."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": [],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "boleto.R1",
+        "boleto.R2",
+        "boleto.R3",
+        "boleto.R4",
+        "boleto.R5",
+        "boleto.R6",
+        "boleto.R7",
+        "boleto.R8",
+        "boleto.R9",
+        "boleto.R10",
+        "boleto.R11",
+        "boleto.R12"
+      ],
+      "errors": []
+    },
+    "parse": {
+      "kind": "parse",
+      "summary": {
+        "pt-BR": "Devolve o código de barras de 44 dígitos (só forma; sem DV).",
+        "en": "Returns the 44-digit barcode (shape only; no DV check)."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": [],
+      "returns": {
+        "type": "string"
+      },
+      "lengths": [
+        44
+      ],
+      "rules": [
+        "boleto.R1",
+        "boleto.R2",
+        "boleto.R15"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "getInfo": {
+      "kind": "inspect",
+      "summary": {
+        "pt-BR": "Tipo, banco, moeda, vencimento, valor e campo livre de um boleto válido.",
+        "en": "Type, bank, currency, due date, amount and free field of a valid slip."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": [
+        {
+          "name": "asOf",
+          "type": "date",
+          "default": null,
+          "rule": "boleto.R23",
+          "window": "boleto.R19"
+        }
+      ],
+      "returns": {
+        "type": "record<BoletoInfo>"
+      },
+      "rules": [
+        "boleto.R1",
+        "boleto.R2",
+        "boleto.R3",
+        "boleto.R4",
+        "boleto.R5",
+        "boleto.R6",
+        "boleto.R7",
+        "boleto.R8",
+        "boleto.R9",
+        "boleto.R10",
+        "boleto.R11",
+        "boleto.R12",
+        "boleto.R13",
+        "boleto.R14",
+        "boleto.R15",
+        "boleto.R16",
+        "boleto.R17",
+        "boleto.R18",
+        "boleto.R19",
+        "boleto.R20",
+        "boleto.R21",
+        "boleto.R22",
+        "boleto.R23"
+      ],
+      "errors": [
+        "invalid_input",
+        "invalid_check_digit",
+        "invalid_argument",
+        "unsupported"
+      ],
+      "validity": "isValid",
+      "extract": {
+        "bancario": {
+          "bankCode": {
+            "positions": [
+              1,
+              2,
+              3
+            ]
+          },
+          "currency": {
+            "positions": [
+              4
+            ]
+          },
+          "dueDate": {
+            "factor": {
+              "positions": [
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "zero": null,
+            "rules": [
+              "boleto.R13",
+              "boleto.R18",
+              "boleto.R19",
+              "boleto.R20"
+            ]
+          },
+          "amount": {
+            "positions": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "decimalPlaces": 2,
+            "rule": "boleto.R16"
+          },
+          "freeField": {
+            "positions": [
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44
+            ]
+          },
+          "hold": {
+            "bankCode": "988",
+            "rule": "boleto.R17",
+            "error": "unsupported"
+          }
+        },
+        "arrecadacao": {
+          "segment": {
+            "positions": [
+              2
+            ]
+          },
+          "valueType": {
+            "positions": [
+              3
+            ]
+          },
+          "amount": {
+            "positions": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "decimalPlaces": 2,
+            "when": {
+              "valueType": [
+                "6",
+                "8"
+              ]
+            },
+            "rule": "boleto.R22"
+          },
+          "reference": {
+            "positions": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "when": {
+              "valueType": [
+                "7",
+                "9"
+              ]
+            }
+          },
+          "companyId": {
+            "positions": [
+              16,
+              17,
+              18,
+              19
+            ],
+            "segment6": {
+              "segment": "6",
+              "positions": [
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ]
+            },
+            "rule": "boleto.R21"
+          },
+          "freeField": {
+            "positions": [
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44
+            ],
+            "segment6": {
+              "segment": "6",
+              "positions": [
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "boleto.isValid.0001",
+      "fn": "boleto.isValid",
+      "args": [
+        "00196100000000123450000001234567890123456789"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R3",
+        "boleto.R4"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14, código de barras bancário impresso (DAC 6)"
+      }
+    },
+    {
+      "id": "boleto.isValid.0002",
+      "fn": "boleto.isValid",
+      "args": [
+        "00190.00009 01234.567897 01234.567897 6 10000000012345"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R5",
+        "boleto.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14, linha digitável impressa do mesmo exemplo"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "boleto.isValid.0003",
+      "fn": "boleto.isValid",
+      "args": [
+        "00190000090123456789701234567897610000000012345"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R6"
+      }
+    },
+    {
+      "id": "boleto.isValid.0004",
+      "fn": "boleto.isValid",
+      "args": [
+        "34191999900000000001091234567851234567890000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R4"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14, \"caso r=0 → DAC=1\""
+      }
+    },
+    {
+      "id": "boleto.isValid.0005",
+      "fn": "boleto.isValid",
+      "args": [
+        "00191100000000123450000001234567890123456787"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R4"
+      }
+    },
+    {
+      "id": "boleto.isValid.0006",
+      "fn": "boleto.isValid",
+      "args": [
+        "00191100000000123450123456789012345678901204"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R4"
+      }
+    },
+    {
+      "id": "boleto.isValid.0007",
+      "fn": "boleto.isValid",
+      "args": [
+        "00197100000000123450000001234567890123456789"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R4"
+      }
+    },
+    {
+      "id": "boleto.isValid.0008",
+      "fn": "boleto.isValid",
+      "args": [
+        "00000000000000000000000000000000000000000000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R4"
+      }
+    },
+    {
+      "id": "boleto.isValid.0009",
+      "fn": "boleto.isValid",
+      "args": [
+        "00190000080123456789701234567897610000000012345"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R5"
+      }
+    },
+    {
+      "id": "boleto.isValid.0010",
+      "fn": "boleto.isValid",
+      "args": [
+        "00190000090123456789801234567897610000000012345"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R5"
+      }
+    },
+    {
+      "id": "boleto.isValid.0011",
+      "fn": "boleto.isValid",
+      "args": [
+        "00190000090123456789701234567898610000000012345"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R5"
+      }
+    },
+    {
+      "id": "boleto.isValid.0012",
+      "fn": "boleto.isValid",
+      "args": [
+        "00190000090123456789701234567897510000000012345"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R6"
+      }
+    },
+    {
+      "id": "boleto.isValid.0013",
+      "fn": "boleto.isValid",
+      "args": [
+        "0019000009012345678970123456789761000000001234"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R1"
+      }
+    },
+    {
+      "id": "boleto.isValid.0014",
+      "fn": "boleto.isValid",
+      "args": [
+        "001900000901234567897012345678976100000000123450"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R1"
+      }
+    },
+    {
+      "id": "boleto.isValid.0015",
+      "fn": "boleto.isValid",
+      "args": [
+        "0019610000000012345000000123456789012345678"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R1"
+      }
+    },
+    {
+      "id": "boleto.isValid.0016",
+      "fn": "boleto.isValid",
+      "args": [
+        "001961000000001234500000012345678901234567890"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R1"
+      }
+    },
+    {
+      "id": "boleto.isValid.0017",
+      "fn": "boleto.isValid",
+      "args": [
+        "00196100000000123450A00001234567890123456789"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "boleto.isValid.0018",
+      "fn": "boleto.isValid",
+      "args": [
+        "００１９６100000000123450000001234567890123456789"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "boleto.isValid.0019",
+      "fn": "boleto.isValid",
+      "args": [
+        "   "
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "boleto.isValid.0020",
+      "fn": "boleto.isValid",
+      "args": [
+        "  00196100000000123450000001234567890123456789\t"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "boleto.isValid.0021",
+      "fn": "boleto.isValid",
+      "args": [
+        "0019 6100 0000 0012 3450 0000 0123 4567 8901 2345 6789"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "boleto.isValid.0022",
+      "fn": "boleto.isValid",
+      "args": [
+        "90495166600000001001234567890123456789012345"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R3",
+        "boleto.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R3"
+      }
+    },
+    {
+      "id": "boleto.isValid.0023",
+      "fn": "boleto.isValid",
+      "args": [
+        "98802000000123456781234567890123456789012345"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R4",
+        "boleto.R12"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R12"
+      }
+    },
+    {
+      "id": "boleto.isValid.0024",
+      "fn": "boleto.isValid",
+      "args": [
+        "23797000000000010009999999999999999999999999"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R4",
+        "boleto.R12"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R12"
+      }
+    },
+    {
+      "id": "boleto.isValid.0025",
+      "fn": "boleto.isValid",
+      "args": [
+        "80190123465678901234356789012343616660000012345"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R3"
+      }
+    },
+    {
+      "id": "boleto.isValid.0026",
+      "fn": "boleto.isValid",
+      "args": [
+        "84670000001435900240200240500024384221010811"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R3",
+        "boleto.R7",
+        "boleto.R8",
+        "boleto.R9"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14, código de barras de arrecadação impresso (id 6)"
+      }
+    },
+    {
+      "id": "boleto.isValid.0027",
+      "fn": "boleto.isValid",
+      "args": [
+        "84670000001-7 43590024020-9 02405000243-5 84221010811-9"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R10",
+        "boleto.R11"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14, linha digitável impressa (id 6)"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "boleto.isValid.0028",
+      "fn": "boleto.isValid",
+      "args": [
+        "85880000002500000642026122000000000000123456"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R8",
+        "boleto.R9"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14, código de barras de arrecadação impresso (id 8)"
+      }
+    },
+    {
+      "id": "boleto.isValid.0029",
+      "fn": "boleto.isValid",
+      "args": [
+        "85880000002-4 50000064202-0 61220000000-6 00000123456-0"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R10",
+        "boleto.R11"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14, linha digitável impressa (id 8)"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "boleto.isValid.0030",
+      "fn": "boleto.isValid",
+      "args": [
+        "84750000001435900240200240500024384221010811"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R8",
+        "boleto.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R9"
+      }
+    },
+    {
+      "id": "boleto.isValid.0031",
+      "fn": "boleto.isValid",
+      "args": [
+        "85960000002500000642026122000000000000123456"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R8",
+        "boleto.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R9"
+      }
+    },
+    {
+      "id": "boleto.isValid.0032",
+      "fn": "boleto.isValid",
+      "args": [
+        "85800005002500000642026122000000000000123456"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R9"
+      }
+    },
+    {
+      "id": "boleto.isValid.0033",
+      "fn": "boleto.isValid",
+      "args": [
+        "85800007002500000642026122000000000000123456"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R9"
+      }
+    },
+    {
+      "id": "boleto.isValid.0034",
+      "fn": "boleto.isValid",
+      "args": [
+        "82810000001234501234567890123456789012345605"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R9"
+      }
+    },
+    {
+      "id": "boleto.isValid.0035",
+      "fn": "boleto.isValid",
+      "args": [
+        "82910000001234501234567890123456789012345604"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R9"
+      }
+    },
+    {
+      "id": "boleto.isValid.0036",
+      "fn": "boleto.isValid",
+      "args": [
+        "86610000001234512345678123456789012345678901"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R9"
+      }
+    },
+    {
+      "id": "boleto.isValid.0037",
+      "fn": "boleto.isValid",
+      "args": [
+        "84680000001435900240200240500024384221010811"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R9"
+      }
+    },
+    {
+      "id": "boleto.isValid.0038",
+      "fn": "boleto.isValid",
+      "args": [
+        "84370000001435900240200240500024384221010811"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R8"
+      }
+    },
+    {
+      "id": "boleto.isValid.0039",
+      "fn": "boleto.isValid",
+      "args": [
+        "84070000001435900240200240500024384221010811"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R8"
+      }
+    },
+    {
+      "id": "boleto.isValid.0040",
+      "fn": "boleto.isValid",
+      "args": [
+        "74670000001435900240200240500024384221010811"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R3"
+      }
+    },
+    {
+      "id": "boleto.isValid.0041",
+      "fn": "boleto.isValid",
+      "args": [
+        "88888888888888888888888888888888888888888888"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R9"
+      }
+    },
+    {
+      "id": "boleto.isValid.0042",
+      "fn": "boleto.isValid",
+      "args": [
+        "858800000025000006420261220000000000001234569"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R1"
+      }
+    },
+    {
+      "id": "boleto.isValid.0043",
+      "fn": "boleto.isValid",
+      "args": [
+        "8588000000250000064202612200000000000012345"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R1"
+      }
+    },
+    {
+      "id": "boleto.isValid.0044",
+      "fn": "boleto.isValid",
+      "args": [
+        "85880000002-4 50000064202-0 61220000000-5 00000123456-0"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R10"
+      }
+    },
+    {
+      "id": "boleto.isValid.0045",
+      "fn": "boleto.isValid",
+      "args": [
+        "84670000001-7 43590024020-9 02405000243-6 84221010811-9"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R10"
+      }
+    },
+    {
+      "id": "boleto.isValid.0046",
+      "fn": "boleto.isValid",
+      "args": [
+        "84670000001-8 43590024020-9 02405000243-5 84221010811-9"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R10"
+      }
+    },
+    {
+      "id": "boleto.isValid.0047",
+      "fn": "boleto.isValid",
+      "args": [
+        "84670000001-7 43590024020-9 02405000243-5 84221010811-8"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R10"
+      }
+    },
+    {
+      "id": "boleto.isValid.0048",
+      "fn": "boleto.isValid",
+      "args": [
+        "85880000002-4 50000064202-0 61220000000-6 00000123456-1"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R10"
+      }
+    },
+    {
+      "id": "boleto.isValid.0049",
+      "fn": "boleto.isValid",
+      "args": [
+        "846700000017435900240209024050002435842210108119"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R10"
+      }
+    },
+    {
+      "id": "boleto.isValid.0050",
+      "fn": "boleto.isValid",
+      "args": [
+        "828300000015234501234567789012345675890123456041"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R10",
+        "boleto.R11"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R11"
+      },
+      "tags": [
+        "unconfirmed"
+      ]
+    },
+    {
+      "id": "boleto.isValid.0051",
+      "fn": "boleto.isValid",
+      "args": [
+        "858800000024500000642020612200000006000001234560"
+      ],
+      "options": {},
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R10"
+      }
+    },
+    {
+      "id": "boleto.isValid.0052",
+      "fn": "boleto.isValid",
+      "args": [
+        "746700000017435900240209024050002435842210108119"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R3"
+      }
+    },
+    {
+      "id": "boleto.isValid.0053",
+      "fn": "boleto.isValid",
+      "args": [
+        "846700000017435900240209024050002435842210108118"
+      ],
+      "options": {},
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "boleto.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R10"
+      }
+    },
+    {
+      "id": "boleto.parse.0001",
+      "fn": "boleto.parse",
+      "args": [
+        "00196100000000123450000001234567890123456789"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "00196100000000123450000001234567890123456789"
+      },
+      "rules": [
+        "boleto.R1",
+        "boleto.R2",
+        "boleto.R15"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14, código de barras impresso"
+      }
+    },
+    {
+      "id": "boleto.parse.0002",
+      "fn": "boleto.parse",
+      "args": [
+        "0019 6100 0000 0012 3450 0000 0123 4567 8901 2345 6789"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "00196100000000123450000001234567890123456789"
+      },
+      "rules": [
+        "boleto.R2",
+        "boleto.R15"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "boleto.parse.0003",
+      "fn": "boleto.parse",
+      "args": [
+        "00190.00009 01234.567897 01234.567897 6 10000000012345"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R15"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-47"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "boleto.parse.0004",
+      "fn": "boleto.parse",
+      "args": [
+        "00190000090123456789701234567897610000000012345"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R15"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-47"
+      }
+    },
+    {
+      "id": "boleto.parse.0005",
+      "fn": "boleto.parse",
+      "args": [
+        "84670000001-7 43590024020-9 02405000243-5 84221010811-9"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R15"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-47"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "boleto.parse.0006",
+      "fn": "boleto.parse",
+      "args": [
+        "0019610000000012345000000123456789012345678"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R15"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R1"
+      }
+    },
+    {
+      "id": "boleto.parse.0007",
+      "fn": "boleto.parse",
+      "args": [
+        "00197100000000123450000001234567890123456789"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "00197100000000123450000001234567890123456789"
+      },
+      "rules": [
+        "boleto.R15"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "boleto.parse.0008",
+      "fn": "boleto.parse",
+      "args": [
+        "85880000002500000642026122000000000000123456"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "85880000002500000642026122000000000000123456"
+      },
+      "rules": [
+        "boleto.R15"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "boleto.parse.0009",
+      "fn": "boleto.parse",
+      "args": [
+        "0019A100000000012345000000123456789012345678"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "boleto.parse.0010",
+      "fn": "boleto.parse",
+      "args": [
+        ""
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0001",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00196100000000123450000001234567890123456789"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "type": "bancario",
+          "bankCode": "001",
+          "currency": "9",
+          "dueDate": "2025-02-22",
+          "amount": "123.45",
+          "freeField": "0000001234567890123456789",
+          "segment": null,
+          "valueType": null,
+          "reference": null,
+          "companyId": null
+        }
+      },
+      "rules": [
+        "boleto.R13",
+        "boleto.R16",
+        "boleto.R19"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14 (fator 1000 em 22/02/2025); Carta-Circular 2.926 (campos)"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0002",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00196100000000123450000001234567890123456789"
+      ],
+      "options": {
+        "asOf": "2025-02-22"
+      },
+      "expect": {
+        "returns": {
+          "type": "bancario",
+          "bankCode": "001",
+          "currency": "9",
+          "dueDate": "2025-02-22",
+          "amount": "123.45",
+          "freeField": "0000001234567890123456789",
+          "segment": null,
+          "valueType": null,
+          "reference": null,
+          "companyId": null
+        }
+      },
+      "rules": [
+        "boleto.R19"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R19"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0003",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00190.00009 01234.567897 01234.567897 6 10000000012345"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "type": "bancario",
+          "bankCode": "001",
+          "currency": "9",
+          "dueDate": "2025-02-22",
+          "amount": "123.45",
+          "freeField": "0000001234567890123456789",
+          "segment": null,
+          "valueType": null,
+          "reference": null,
+          "companyId": null
+        }
+      },
+      "rules": [
+        "boleto.R6",
+        "boleto.R16"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14, linha digitável impressa"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "boleto.getInfo.0004",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00190000090123456789701234567897610000000012345"
+      ],
+      "options": {
+        "asOf": "2025-02-22"
+      },
+      "expect": {
+        "returns": {
+          "type": "bancario",
+          "bankCode": "001",
+          "currency": "9",
+          "dueDate": "2025-02-22",
+          "amount": "123.45",
+          "freeField": "0000001234567890123456789",
+          "segment": null,
+          "valueType": null,
+          "reference": null,
+          "companyId": null
+        }
+      },
+      "rules": [
+        "boleto.R6",
+        "boleto.R19"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R6"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0005",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00198999900000123450123456789012345678901234"
+      ],
+      "options": {
+        "asOf": "2025-02-21"
+      },
+      "expect": {
+        "returns": {
+          "type": "bancario",
+          "bankCode": "001",
+          "currency": "9",
+          "dueDate": "2025-02-21",
+          "amount": "123.45",
+          "freeField": "0123456789012345678901234",
+          "segment": null,
+          "valueType": null,
+          "reference": null,
+          "companyId": null
+        }
+      },
+      "rules": [
+        "boleto.R13",
+        "boleto.R19"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14 e kmee-fator-2025: fator 9999 em 21/02/2025"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0006",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00198999900000123450123456789012345678901234"
+      ],
+      "options": {
+        "asOf": "2025-02-22"
+      },
+      "expect": {
+        "returns": {
+          "type": "bancario",
+          "bankCode": "001",
+          "currency": "9",
+          "dueDate": "2025-02-21",
+          "amount": "123.45",
+          "freeField": "0123456789012345678901234",
+          "segment": null,
+          "valueType": null,
+          "reference": null,
+          "companyId": null
+        }
+      },
+      "rules": [
+        "boleto.R19"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R19"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0007",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00193100000000123450123456789012345678901234"
+      ],
+      "options": {
+        "asOf": "2025-02-21"
+      },
+      "expect": {
+        "returns": {
+          "type": "bancario",
+          "bankCode": "001",
+          "currency": "9",
+          "dueDate": "2025-02-22",
+          "amount": "123.45",
+          "freeField": "0123456789012345678901234",
+          "segment": null,
+          "valueType": null,
+          "reference": null,
+          "companyId": null
+        }
+      },
+      "rules": [
+        "boleto.R13",
+        "boleto.R19"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14 e kmee-fator-2025: fator 1000 em 22/02/2025"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0008",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00193100000000123450123456789012345678901234"
+      ],
+      "options": {
+        "asOf": "2000-07-03"
+      },
+      "expect": {
+        "returns": {
+          "type": "bancario",
+          "bankCode": "001",
+          "currency": "9",
+          "dueDate": "2000-07-03",
+          "amount": "123.45",
+          "freeField": "0123456789012345678901234",
+          "segment": null,
+          "valueType": null,
+          "reference": null,
+          "companyId": null
+        }
+      },
+      "rules": [
+        "boleto.R19"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R19"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0009",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00195166600000123450123456789012345678901234"
+      ],
+      "options": {
+        "asOf": "2026-12-20"
+      },
+      "expect": {
+        "returns": {
+          "type": "bancario",
+          "bankCode": "001",
+          "currency": "9",
+          "dueDate": "2026-12-20",
+          "amount": "123.45",
+          "freeField": "0123456789012345678901234",
+          "segment": null,
+          "valueType": null,
+          "reference": null,
+          "companyId": null
+        }
+      },
+      "rules": [
+        "boleto.R13",
+        "boleto.R19"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14: 20/12/2026 dá o fator 1666"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0010",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00195166600000123450123456789012345678901234"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "type": "bancario",
+          "bankCode": "001",
+          "currency": "9",
+          "dueDate": "2026-12-20",
+          "amount": "123.45",
+          "freeField": "0123456789012345678901234",
+          "segment": null,
+          "valueType": null,
+          "reference": null,
+          "companyId": null
+        }
+      },
+      "rules": [
+        "boleto.R19"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R19"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0011",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00194169700000123450123456789012345678901234"
+      ],
+      "options": {
+        "asOf": "2027-01-20"
+      },
+      "expect": {
+        "returns": {
+          "type": "bancario",
+          "bankCode": "001",
+          "currency": "9",
+          "dueDate": "2027-01-20",
+          "amount": "123.45",
+          "freeField": "0123456789012345678901234",
+          "segment": null,
+          "valueType": null,
+          "reference": null,
+          "companyId": null
+        }
+      },
+      "rules": [
+        "boleto.R13",
+        "boleto.R19"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14: 20/01/2027 dá o fator 1697"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0012",
+      "fn": "boleto.getInfo",
+      "args": [
+        "23797000000000010009999999999999999999999999"
+      ],
+      "options": {
+        "asOf": "2026-12-20"
+      },
+      "expect": {
+        "returns": {
+          "type": "bancario",
+          "bankCode": "237",
+          "currency": "9",
+          "dueDate": null,
+          "amount": "10.00",
+          "freeField": "9999999999999999999999999",
+          "segment": null,
+          "valueType": null,
+          "reference": null,
+          "companyId": null
+        }
+      },
+      "rules": [
+        "boleto.R18"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R18"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0013",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00194166600000000000123456789012345678901234"
+      ],
+      "options": {
+        "asOf": "2026-12-20"
+      },
+      "expect": {
+        "returns": {
+          "type": "bancario",
+          "bankCode": "001",
+          "currency": "9",
+          "dueDate": "2026-12-20",
+          "amount": "0.00",
+          "freeField": "0123456789012345678901234",
+          "segment": null,
+          "valueType": null,
+          "reference": null,
+          "companyId": null
+        }
+      },
+      "rules": [
+        "boleto.R16"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R16"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0014",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00199050000000123450123456789012345678901234"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R20"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R20"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0015",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00197100000000123450000001234567890123456789"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_check_digit"
+        }
+      },
+      "rules": [
+        "boleto.R14"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R14"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0016",
+      "fn": "boleto.getInfo",
+      "args": [
+        "0019610000000012345000000123456789012345678"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R14"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R14"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0017",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00196100000000123450000001234567890123456789"
+      ],
+      "options": {
+        "asOf": "2026-02-30"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "boleto.R23"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-2"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0018",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00196100000000123450000001234567890123456789"
+      ],
+      "options": {
+        "foo": true
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "boleto.R23"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-1"
+      },
+      "tags": [
+        "unknown-option"
+      ]
+    },
+    {
+      "id": "boleto.getInfo.0019",
+      "fn": "boleto.getInfo",
+      "args": [
+        "98802000000123456781234567890123456789012345"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "boleto.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R17"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0020",
+      "fn": "boleto.getInfo",
+      "args": [
+        "98803000000123456781234567890123456789012345"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_check_digit"
+        }
+      },
+      "rules": [
+        "boleto.R14"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R14"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0021",
+      "fn": "boleto.getInfo",
+      "args": [
+        "84670000001435900240200240500024384221010811"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "type": "arrecadacao",
+          "bankCode": null,
+          "currency": null,
+          "dueDate": null,
+          "amount": "143.59",
+          "freeField": "0200240500024384221010811",
+          "segment": "4",
+          "valueType": "6",
+          "reference": null,
+          "companyId": "0024"
+        }
+      },
+      "rules": [
+        "boleto.R21",
+        "boleto.R22"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14, código de barras impresso (id 6, segmento 4)"
+      },
+      "tags": [
+        "unconfirmed"
+      ]
+    },
+    {
+      "id": "boleto.getInfo.0022",
+      "fn": "boleto.getInfo",
+      "args": [
+        "84670000001-7 43590024020-9 02405000243-5 84221010811-9"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "type": "arrecadacao",
+          "bankCode": null,
+          "currency": null,
+          "dueDate": null,
+          "amount": "143.59",
+          "freeField": "0200240500024384221010811",
+          "segment": "4",
+          "valueType": "6",
+          "reference": null,
+          "companyId": "0024"
+        }
+      },
+      "rules": [
+        "boleto.R10",
+        "boleto.R21",
+        "boleto.R22"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14, linha digitável impressa (id 6)"
+      },
+      "tags": [
+        "unconfirmed",
+        "masked"
+      ]
+    },
+    {
+      "id": "boleto.getInfo.0023",
+      "fn": "boleto.getInfo",
+      "args": [
+        "85880000002500000642026122000000000000123456"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "type": "arrecadacao",
+          "bankCode": null,
+          "currency": null,
+          "dueDate": null,
+          "amount": "250.00",
+          "freeField": "2026122000000000000123456",
+          "segment": "5",
+          "valueType": "8",
+          "reference": null,
+          "companyId": "0064"
+        }
+      },
+      "rules": [
+        "boleto.R21",
+        "boleto.R22"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14, código de barras impresso (id 8, segmento 5)"
+      },
+      "tags": [
+        "unconfirmed"
+      ]
+    },
+    {
+      "id": "boleto.getInfo.0024",
+      "fn": "boleto.getInfo",
+      "args": [
+        "85880000002-4 50000064202-0 61220000000-6 00000123456-0"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "type": "arrecadacao",
+          "bankCode": null,
+          "currency": null,
+          "dueDate": null,
+          "amount": "250.00",
+          "freeField": "2026122000000000000123456",
+          "segment": "5",
+          "valueType": "8",
+          "reference": null,
+          "companyId": "0064"
+        }
+      },
+      "rules": [
+        "boleto.R10",
+        "boleto.R21",
+        "boleto.R22"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14, linha digitável impressa (id 8)"
+      },
+      "tags": [
+        "unconfirmed",
+        "masked"
+      ]
+    },
+    {
+      "id": "boleto.getInfo.0025",
+      "fn": "boleto.getInfo",
+      "args": [
+        "84750000001435900240200240500024384221010811"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "type": "arrecadacao",
+          "bankCode": null,
+          "currency": null,
+          "dueDate": null,
+          "amount": null,
+          "freeField": "0200240500024384221010811",
+          "segment": "4",
+          "valueType": "7",
+          "reference": "00000014359",
+          "companyId": "0024"
+        }
+      },
+      "rules": [
+        "boleto.R21"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R21"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0026",
+      "fn": "boleto.getInfo",
+      "args": [
+        "85960000002500000642026122000000000000123456"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "type": "arrecadacao",
+          "bankCode": null,
+          "currency": null,
+          "dueDate": null,
+          "amount": null,
+          "freeField": "2026122000000000000123456",
+          "segment": "5",
+          "valueType": "9",
+          "reference": "00000025000",
+          "companyId": "0064"
+        }
+      },
+      "rules": [
+        "boleto.R21"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R21"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0027",
+      "fn": "boleto.getInfo",
+      "args": [
+        "86610000001234512345678123456789012345678901"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "type": "arrecadacao",
+          "bankCode": null,
+          "currency": null,
+          "dueDate": null,
+          "amount": "123.45",
+          "freeField": "123456789012345678901",
+          "segment": "6",
+          "valueType": "6",
+          "reference": null,
+          "companyId": "12345678"
+        }
+      },
+      "rules": [
+        "boleto.R21",
+        "boleto.R22"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R21"
+      },
+      "tags": [
+        "unconfirmed"
+      ]
+    },
+    {
+      "id": "boleto.getInfo.0028",
+      "fn": "boleto.getInfo",
+      "args": [
+        "86620000000000012345678123456789012345678901"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "type": "arrecadacao",
+          "bankCode": null,
+          "currency": null,
+          "dueDate": null,
+          "amount": "0.00",
+          "freeField": "123456789012345678901",
+          "segment": "6",
+          "valueType": "6",
+          "reference": null,
+          "companyId": "12345678"
+        }
+      },
+      "rules": [
+        "boleto.R22"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R22"
+      },
+      "tags": [
+        "unconfirmed"
+      ]
+    },
+    {
+      "id": "boleto.getInfo.0029",
+      "fn": "boleto.getInfo",
+      "args": [
+        "84680000001435900240200240500024384221010811"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_check_digit"
+        }
+      },
+      "rules": [
+        "boleto.R14"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R9"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0030",
+      "fn": "boleto.getInfo",
+      "args": [
+        "85880000002-4 50000064202-0 61220000000-5 00000123456-0"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_check_digit"
+        }
+      },
+      "rules": [
+        "boleto.R14"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R10"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0031",
+      "fn": "boleto.getInfo",
+      "args": [
+        "858800000025000006420261220000000000001234569"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R14"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R1"
+      }
+    }
+  ]
+}

@@ -167,6 +167,44 @@ def run(c, case):
     return None
 
 
+def data_errors(c, path):
+    """Packages, row tables, table lookups and network fixtures must point at things that exist."""
+    errs, tables = [], {}
+    for t, d in c.get("data", {}).items():
+        if "package" in d:
+            pkg = SPEC / "data" / (d["package"].split(".", 1)[1] + ".json")
+            if not pkg.is_file():
+                errs.append(f"data {t}: package file {pkg.relative_to(SPEC)} does not exist")
+                continue
+            d = json.loads(pkg.read_text())
+        if "columns" in d:
+            tables[t] = d["columns"]
+            errs += [f"data {t}: row {i} has {len(r)} cells, not {len(d['columns'])}" for i, r in enumerate(d["rows"]) if len(r) != len(d["columns"])]
+        else:
+            tables[t] = None
+    for op, fn in c["functions"].items():
+        tl = fn.get("tableLookup")
+        if tl:
+            params = {p["name"] for p in fn["params"]}
+            if tl["table"] not in tables:
+                errs.append(f"{op}: tableLookup table {tl['table']} is not in data")
+            for m in tl["match"]:
+                if m["param"] not in params:
+                    errs.append(f"{op}: tableLookup param {m['param']} is not a parameter")
+                if tables.get(tl["table"]) and m["column"] not in tables[tl["table"]]:
+                    errs.append(f"{op}: tableLookup column {m['column']} is not in {tl['table']}")
+        if (fn["kind"] == "network") != ("request" in fn):
+            errs.append(f"{op}: a network function needs `request`, and only a network function has one")
+    kinds = {f"{c['domain']}.{op}": fn["kind"] for op, fn in c["functions"].items()}
+    for k in c["cases"]:
+        fx = k.get("fixture")
+        if fx and not (path.parent / "fixtures" / f"{fx}.json").is_file():
+            errs.append(f"{k['id']}: fixture {fx} does not exist")
+        if kinds.get(k["fn"]) == "network" and "fixture" not in k and "error" not in k["expect"]:
+            errs.append(f"{k['id']}: a network case that returns needs a fixture")
+    return errs
+
+
 def main():
     errs, ran = [], 0
     files = sorted(SPEC.glob("interface/examples/*.json")) + sorted(SPEC.glob("domains/*/contract.json"))
@@ -183,6 +221,7 @@ def main():
         errs += [f"{name}: duplicate case id {i}" for i in sorted({i for i in case_ids if case_ids.count(i) > 1})]
         fns = {f"{c['domain']}.{op}" for op in c["functions"]}
         errs += [f"{name}: {k['id']} calls {k['fn']}, not a function of this contract" for k in c["cases"] if k["fn"] not in fns]
+        errs += [f"{name}: {e}" for e in data_errors(c, f)]
         for op, fn in c["functions"].items():  # a constraint and a lookup table on the same positions must agree
             lk = fn.get("lookup")
             for k in c.get("constraints", []):

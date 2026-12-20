@@ -23,9 +23,11 @@ The product contract of brasil-interface: what every function does, in every lan
 | [`conventions/behaviour-doc-template.md`](conventions/behaviour-doc-template.md) | Template for `domains/<d>/rules.*.md` |
 | [`interface/contract-format.md`](interface/contract-format.md) | Contract format: JSON layout, check-digit descriptors, cases, oracle hooks, consumers |
 | [`interface/examples/`](interface/examples/) | Descriptor examples in the contract format, validated against the schema |
-| [`schema/`](schema/) | JSON Schemas for catalog, contract and cases |
+| [`schema/`](schema/) | JSON Schemas for catalog, contract, cases, data packages and fixtures |
 | [`domains/<d>/rules.{pt-br,en}.md`](domains/) | Behaviour docs. Line 3 of each is generated from the catalog |
-| `domains/<d>/contract.json` | Machine contract of a domain's written functions: normalisation, rules with descriptors, signatures, cases. Today: cpf, cnpj, pis, renavam, voterId, cnh |
+| `domains/<d>/contract.json` | Machine contract of a domain's written functions: normalisation, rules with descriptors, signatures, cases. Today: cpf, cnpj, pis, renavam, voterId, cnh, ie (SP), municipality, currency, date, pixCode, boleto, bcbSgs, ibge |
+| `domains/<d>/fixtures/*.json` | Recorded HTTP exchanges that network cases replay; CI never calls the network |
+| `data/<name>.json` | Data packages: tables too large for a contract (municipalities), with source, version and licence |
 
 ## Checks (CI runs all three)
 

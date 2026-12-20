@@ -1,0 +1,41 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+      "status": 503,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8"
+      },
+      "body": ""
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+      "status": 503,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8"
+      },
+      "body": ""
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+      "status": 503,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8"
+      },
+      "body": ""
+    }
+  }
+]

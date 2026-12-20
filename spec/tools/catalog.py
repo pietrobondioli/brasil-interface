@@ -21,7 +21,7 @@ SOURCES = SPEC / "catalog/sources.json"
 OUT = SPEC / "catalog/catalog.md"
 EVIDENCE = SPEC / "evidence"
 
-KINDS = {"predicate", "format", "parse", "generate", "inspect", "lookup", "list", "convert", "calendar", "network"}
+KINDS = {"predicate", "format", "parse", "generate", "inspect", "lookup", "list", "convert", "calendar", "network", "build"}
 PROVENANCE = {"official", "consensus", "none", "unverified"}
 SOURCE_STATUS = {"read", "cited", "unconfirmed"}
 STATUS = {"ship", "hold"}
@@ -153,6 +153,8 @@ def errors(cat, sources, write):
         rows = rule_rows(d, [f["op"] for f in dfs])
         for f in written:
             prov, status = computed(rows, f["op"])
+            if prov == "none":
+                errs.append(f"{f['id']}: written, but no official or consensus rule row names it (check the rule ids are `{d}.Rn`)")
             if (f["provenance"], f["sourceStatus"]) != (prov, status):
                 errs.append(f"{f['id']}: catalog says {f['provenance']}/{f['sourceStatus']}, its rules give {prov}/{status} (C-PROV-1)")
         for lang in LANGS:

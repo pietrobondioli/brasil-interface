@@ -1,0 +1,54 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "fixture.schema.json",
+ "title": "brasil-interface recorded HTTP exchanges (spec/domains/<d>/fixtures/<name>.json), in call order",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "request",
+   "response"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "request": {
+    "type": "object",
+    "required": [
+     "method",
+     "url"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "method": {
+      "enum": [
+       "GET"
+      ]
+     },
+     "url": {
+      "type": "string"
+     }
+    }
+   },
+   "response": {
+    "type": "object",
+    "required": [
+     "status",
+     "body"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "status": {
+      "type": "integer"
+     },
+     "headers": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      }
+     },
+     "body": {}
+    }
+   }
+  }
+ }
+}

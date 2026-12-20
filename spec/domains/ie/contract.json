@@ -1,0 +1,1648 @@
+{
+  "$schema": "../../schema/contract.schema.json",
+  "$comment": "SP only. The 26 other UFs are unsupported until written (pending decision DEC-84). Normalisation is keyed by the uf argument (contract-format 3). Two forms by length: 12 digits and P + 12 digits (ie.R2). Format features used here: a mask keyed by length inside a UF, positionAlphabet per UF, and select on length with a case list (empty for the form it does not apply to).",
+  "domain": "ie",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "Inscrição estadual (SP)",
+    "en": "State registration (SP)"
+  },
+  "summary": {
+    "pt-BR": "Valida, formata e normaliza a inscrição estadual de São Paulo, nas formas comercial (12 dígitos) e produtor rural (P + 12 dígitos).",
+    "en": "Validates, formats and normalises the São Paulo state registration, in the commercial (12 digits) and rural producer (P + 12 digits) forms."
+  },
+  "normalisation": {
+    "separators": [
+      ".",
+      "-",
+      "/",
+      " "
+    ],
+    "alphabet": {
+      "argument": "uf",
+      "cases": {
+        "SP": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "P"
+        ]
+      }
+    },
+    "positionAlphabet": {
+      "2-13": "digits"
+    },
+    "case": "upper",
+    "length": {
+      "argument": "uf",
+      "cases": {
+        "SP": [
+          12,
+          13
+        ]
+      }
+    },
+    "padding": null,
+    "mask": {
+      "argument": "uf",
+      "cases": {
+        "SP": {
+          "12": "ddd.ddd.ddd.ddd",
+          "13": "d-dddddddd.d/ddd"
+        }
+      }
+    }
+  },
+  "types": {},
+  "data": {},
+  "constraints": [],
+  "rules": [
+    {
+      "id": "ie.R1",
+      "text": {
+        "pt-BR": "UF (C-NORM-9): duas letras ASCII, sem diferença de caixa, espaços da borda removidos. Código que não está entre os 27: `invalid_argument`. Os outros 26 códigos: `unsupported` (pendente, ver Pontos em aberto).",
+        "en": "UF (C-NORM-9): two ASCII letters, case-insensitive, edge spaces removed. A code that is not one of the 27: `invalid_argument`. The other 26 codes: `unsupported` (pending, see Open points)."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "ie.R2",
+      "text": {
+        "pt-BR": "Forma (SP). Depois da normalização, o valor tem uma de duas formas: (a) comercial ou industrial: 12 dígitos; (b) produtor rural: `P` seguido de 12 dígitos (13 caracteres). Qualquer outro tamanho ou caractere, ou um `P` fora da posição 1, torna o valor inválido.",
+        "en": "Shape (SP). After normalisation the value has one of two forms: (a) commercial or industrial: 12 digits; (b) rural producer: `P` followed by 12 digits (13 characters). Any other length or character, or a `P` outside position 1, makes the value invalid."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "sintegra-roteiros-2023",
+          "locator": "SP, itens I e II, campo Formato",
+          "status": "read"
+        },
+        {
+          "id": "dr-partb",
+          "locator": "Parte B, tabela mestre, SP",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "ie.R3",
+      "text": {
+        "pt-BR": "DV1 comercial, posição 9 (só 12 caracteres). Pesos 1, 3, 4, 5, 6, 7, 8, 10 nas posições 1 a 8; s1 = soma; r1 = s1 mod 11; DV1 = r1 mod 10 (r1 = 10 dá 0).",
+        "en": "Commercial DV1, position 9 (12 characters only). Weights 1, 3, 4, 5, 6, 7, 8, 10 on positions 1 to 8; s1 = sum; r1 = s1 mod 11; DV1 = r1 mod 10 (r1 = 10 gives 0)."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "sintegra-roteiros-2023",
+          "locator": "SP, item I, alínea a",
+          "status": "read"
+        },
+        {
+          "id": "dr-partb",
+          "locator": "Parte B, SP (DV1 comercial)",
+          "status": "read"
+        },
+        {
+          "id": "ie-comparison",
+          "locator": "seção 2, linha SP (industrial)",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "select",
+        "on": {
+          "length": true
+        },
+        "cases": {
+          "12": [
+            {
+              "type": "weighted-sum",
+              "target": 9,
+              "inputs": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "charValue": "digit",
+              "weights": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                10
+              ],
+              "productTransform": "none",
+              "modulus": 11,
+              "value": "remainder",
+              "map": {
+                "10": "0"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ie.R4",
+      "text": {
+        "pt-BR": "DV2 comercial, posição 12 (só 12 caracteres). Pesos 3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2 nas posições 1 a 11, com o DV1 na posição 9; s2 = soma; r2 = s2 mod 11; DV2 = r2 mod 10 (r2 = 10 dá 0).",
+        "en": "Commercial DV2, position 12 (12 characters only). Weights 3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2 on positions 1 to 11, DV1 at position 9 included; s2 = sum; r2 = s2 mod 11; DV2 = r2 mod 10 (r2 = 10 gives 0)."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "sintegra-roteiros-2023",
+          "locator": "SP, item I, alínea b",
+          "status": "read"
+        },
+        {
+          "id": "dr-partb",
+          "locator": "Parte B, SP (DV2 comercial)",
+          "status": "read"
+        },
+        {
+          "id": "ie-comparison",
+          "locator": "seção 2, linha SP (industrial)",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "select",
+        "on": {
+          "length": true
+        },
+        "cases": {
+          "12": [
+            {
+              "type": "weighted-sum",
+              "target": 12,
+              "inputs": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "charValue": "digit",
+              "weights": [
+                3,
+                2,
+                10,
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2
+              ],
+              "productTransform": "none",
+              "modulus": 11,
+              "value": "remainder",
+              "map": {
+                "10": "0"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ie.R5",
+      "text": {
+        "pt-BR": "DV do produtor rural, posição 10 de 13 (só 13 caracteres). O `P` não tem peso. Pesos 1, 3, 4, 5, 6, 7, 8, 10 nas posições 2 a 9; s = soma; r = s mod 11; DV = r mod 10 (r = 10 dá 0). As posições 11 a 13 não entram no cálculo.",
+        "en": "Rural producer DV, position 10 of 13 (13 characters only). The `P` has no weight. Weights 1, 3, 4, 5, 6, 7, 8, 10 on positions 2 to 9; s = sum; r = s mod 11; DV = r mod 10 (r = 10 gives 0). Positions 11 to 13 are not in the sum."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "sintegra-roteiros-2023",
+          "locator": "SP, item II, Cálculo do dígito verificador",
+          "status": "read"
+        },
+        {
+          "id": "dr-partb",
+          "locator": "Parte B, SP (produtor rural)",
+          "status": "read"
+        },
+        {
+          "id": "ie-comparison",
+          "locator": "seção 4 (SP rural)",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "select",
+        "on": {
+          "length": true
+        },
+        "cases": {
+          "13": [
+            {
+              "type": "weighted-sum",
+              "target": 10,
+              "inputs": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "charValue": "digit",
+              "weights": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                10
+              ],
+              "productTransform": "none",
+              "modulus": 11,
+              "value": "remainder",
+              "map": {
+                "10": "0"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ie.R6",
+      "text": {
+        "pt-BR": "Forma canônica (`parse`, `format`): sem separadores e em maiúsculas, 12 dígitos ou `P` + 12 dígitos. `p` minúsculo vira `P` (C-NORM-5).",
+        "en": "Canonical form (`parse`, `format`): no separators, upper case, 12 digits or `P` + 12 digits. A lower-case `p` becomes `P` (C-NORM-5)."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "ie.R7",
+      "text": {
+        "pt-BR": "Máscara (`format`): comercial `ddd.ddd.ddd.ddd` (`110.042.490.114`); rural `P-dddddddd.d/ddd` (`P-01100424.3/002`). No contrato o `P` é escrito como `d` (`d-dddddddd.d/ddd`), porque cada `d` imprime o próximo caractere e o `P` precisa consumir um.",
+        "en": "Mask (`format`): commercial `ddd.ddd.ddd.ddd` (`110.042.490.114`); rural `P-dddddddd.d/ddd` (`P-01100424.3/002`). In the contract the `P` is written as `d` (`d-dddddddd.d/ddd`), because each `d` prints the next character and the `P` has to consume one."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "sintegra-roteiros-2023",
+          "locator": "SP, exemplos impressos em itens I e II",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "ie.R8",
+      "text": {
+        "pt-BR": "Modo (`mode`, C-MODE-1). Para SP, `permissive` e `strict` dão o mesmo resultado: as duas formas saem no roteiro vigente (itens I e II), então `strict` aceita as duas. Se uma fonte mostrar que a forma rural deixou de ser emitida, `strict` passa a recusá-la: é mudança de regra, com DEC próprio.",
+        "en": "Mode (`mode`, C-MODE-1). For SP, `permissive` and `strict` give the same answer: both forms come out of the current roteiro (items I and II), so `strict` accepts both. If a source shows the rural form is no longer issued, `strict` starts to refuse it: that is a rule change with its own DEC."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "ie.R9",
+      "text": {
+        "pt-BR": "`format` e `parse` checam só a forma (C-SIG-2). Não conferem DV1, DV2 nem o DV rural.",
+        "en": "`format` and `parse` check the shape only (C-SIG-2). They do not check DV1, DV2 or the rural DV."
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se a inscrição estadual é válida para a UF. Hoje só SP.",
+        "en": "Tells whether the state registration is valid for the UF. Only SP for now."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "uf",
+          "type": "uf"
+        }
+      ],
+      "options": [
+        {
+          "name": "mode",
+          "type": "enum<permissive,strict>",
+          "default": "permissive",
+          "rule": "ie.R8"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R3",
+        "ie.R4",
+        "ie.R5",
+        "ie.R8"
+      ],
+      "errors": [
+        "invalid_argument",
+        "unsupported"
+      ]
+    },
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Formata uma inscrição de SP com a máscara de exibição.",
+        "en": "Formats an SP registration with the display mask."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "uf",
+          "type": "uf"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R6",
+        "ie.R7",
+        "ie.R9"
+      ],
+      "errors": [
+        "invalid_input",
+        "invalid_argument",
+        "unsupported"
+      ]
+    },
+    "parse": {
+      "kind": "parse",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de uma inscrição de SP.",
+        "en": "Returns the canonical form of an SP registration."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "uf",
+          "type": "uf"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R6",
+        "ie.R9"
+      ],
+      "errors": [
+        "invalid_input",
+        "invalid_argument",
+        "unsupported"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "ie.isValid.0001",
+      "fn": "ie.isValid",
+      "args": [
+        "110.042.490.114",
+        "SP"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R3",
+        "ie.R4"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "sintegra-roteiros-2023",
+        "locator": "SP, item I, exemplo 110.042.490.114"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "ie.isValid.0002",
+      "fn": "ie.isValid",
+      "args": [
+        "110042490114",
+        "SP"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R3",
+        "ie.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R3"
+      }
+    },
+    {
+      "id": "ie.isValid.0003",
+      "fn": "ie.isValid",
+      "args": [
+        "P-01100424.3/002",
+        "SP"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R5"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "sintegra-roteiros-2023",
+        "locator": "SP, item II, exemplo P-01100424.3/002"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "ie.isValid.0004",
+      "fn": "ie.isValid",
+      "args": [
+        "p-01100424.3/002",
+        "SP"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R5"
+      },
+      "tags": [
+        "masked",
+        "lower-case"
+      ]
+    },
+    {
+      "id": "ie.isValid.0005",
+      "fn": "ie.isValid",
+      "args": [
+        "P011004243002",
+        "SP"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R5"
+      }
+    },
+    {
+      "id": "ie.isValid.0006",
+      "fn": "ie.isValid",
+      "args": [
+        "P-01100424.3/999",
+        "SP"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R5"
+      },
+      "tags": [
+        "suffix-not-checked"
+      ]
+    },
+    {
+      "id": "ie.isValid.0007",
+      "fn": "ie.isValid",
+      "args": [
+        "P000000010001",
+        "SP"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R5"
+      },
+      "tags": [
+        "mod10-branch"
+      ]
+    },
+    {
+      "id": "ie.isValid.0008",
+      "fn": "ie.isValid",
+      "args": [
+        "000000010080",
+        "SP"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R3",
+        "ie.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R3"
+      },
+      "tags": [
+        "mod10-branch",
+        "leading-zeros"
+      ]
+    },
+    {
+      "id": "ie.isValid.0009",
+      "fn": "ie.isValid",
+      "args": [
+        "000000000000",
+        "SP"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R3",
+        "ie.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R3"
+      },
+      "tags": [
+        "all-zero",
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "ie.isValid.0010",
+      "fn": "ie.isValid",
+      "args": [
+        "110.042.490.115",
+        "SP"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R4"
+      },
+      "tags": [
+        "wrong-dv"
+      ]
+    },
+    {
+      "id": "ie.isValid.0011",
+      "fn": "ie.isValid",
+      "args": [
+        "110.042.491.114",
+        "SP"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R3"
+      },
+      "tags": [
+        "wrong-dv"
+      ]
+    },
+    {
+      "id": "ie.isValid.0012",
+      "fn": "ie.isValid",
+      "args": [
+        "P-01100424.4/002",
+        "SP"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R5"
+      },
+      "tags": [
+        "wrong-dv"
+      ]
+    },
+    {
+      "id": "ie.isValid.0013",
+      "fn": "ie.isValid",
+      "args": [
+        "011004243002",
+        "SP"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R4"
+      },
+      "tags": [
+        "rural-without-p"
+      ]
+    },
+    {
+      "id": "ie.isValid.0014",
+      "fn": "ie.isValid",
+      "args": [
+        "110.042.490.11",
+        "SP"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R2"
+      },
+      "tags": [
+        "wrong-length"
+      ]
+    },
+    {
+      "id": "ie.isValid.0015",
+      "fn": "ie.isValid",
+      "args": [
+        "1100424901140",
+        "SP"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R2"
+      },
+      "tags": [
+        "wrong-length"
+      ]
+    },
+    {
+      "id": "ie.isValid.0016",
+      "fn": "ie.isValid",
+      "args": [
+        "P-01100424.3/00",
+        "SP"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R2"
+      },
+      "tags": [
+        "wrong-length"
+      ]
+    },
+    {
+      "id": "ie.isValid.0017",
+      "fn": "ie.isValid",
+      "args": [
+        "110.042.490.11A",
+        "SP"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R2"
+      },
+      "tags": [
+        "letter"
+      ]
+    },
+    {
+      "id": "ie.isValid.0018",
+      "fn": "ie.isValid",
+      "args": [
+        "１１００４２４９０１１４",
+        "SP"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      },
+      "tags": [
+        "unicode-digits"
+      ]
+    },
+    {
+      "id": "ie.isValid.0019",
+      "fn": "ie.isValid",
+      "args": [
+        "",
+        "SP"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "ie.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-1"
+      },
+      "tags": [
+        "empty"
+      ]
+    },
+    {
+      "id": "ie.isValid.0020",
+      "fn": "ie.isValid",
+      "args": [
+        "   ",
+        "SP"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "ie.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "id": "ie.isValid.0021",
+      "fn": "ie.isValid",
+      "args": [
+        null,
+        "SP"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "ie.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "ie.isValid.0022",
+      "fn": "ie.isValid",
+      "args": [
+        "110042490114",
+        "sp"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R3",
+        "ie.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      },
+      "tags": [
+        "uf-lower"
+      ]
+    },
+    {
+      "id": "ie.isValid.0023",
+      "fn": "ie.isValid",
+      "args": [
+        " 110042490114 ",
+        "SP"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "ie.R2",
+        "ie.R3",
+        "ie.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "tags": [
+        "trim"
+      ]
+    },
+    {
+      "id": "ie.isValid.0024",
+      "fn": "ie.isValid",
+      "args": [
+        "110-042-490-114",
+        "SP"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "ie.R2",
+        "ie.R3",
+        "ie.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "tags": [
+        "other-separator"
+      ]
+    },
+    {
+      "id": "ie.isValid.0025",
+      "fn": "ie.isValid",
+      "args": [
+        "110042490114",
+        "XX"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      },
+      "tags": [
+        "uf-unknown"
+      ]
+    },
+    {
+      "id": "ie.isValid.0026",
+      "fn": "ie.isValid",
+      "args": [
+        "110042490114",
+        "SPX"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      },
+      "tags": [
+        "uf-unknown"
+      ]
+    },
+    {
+      "id": "ie.isValid.0027",
+      "fn": "ie.isValid",
+      "args": [
+        "110042490114",
+        "MG"
+      ],
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-70"
+      },
+      "tags": [
+        "uf-on-hold"
+      ]
+    },
+    {
+      "id": "ie.isValid.0028",
+      "fn": "ie.isValid",
+      "args": [
+        "110042490114",
+        "SP"
+      ],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "ie.R3",
+        "ie.R4",
+        "ie.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-MODE-1"
+      },
+      "tags": [
+        "mode-strict"
+      ]
+    },
+    {
+      "id": "ie.isValid.0029",
+      "fn": "ie.isValid",
+      "args": [
+        "P011004243002",
+        "SP"
+      ],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "ie.R5",
+        "ie.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-MODE-1"
+      },
+      "tags": [
+        "mode-strict"
+      ]
+    },
+    {
+      "id": "ie.isValid.0030",
+      "fn": "ie.isValid",
+      "args": [
+        "110042490115",
+        "SP"
+      ],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "ie.R4",
+        "ie.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-MODE-1"
+      },
+      "tags": [
+        "mode-strict"
+      ]
+    },
+    {
+      "id": "ie.isValid.0031",
+      "fn": "ie.isValid",
+      "args": [
+        "110042490114",
+        "SP"
+      ],
+      "options": {
+        "mode": "loose"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ie.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-2"
+      },
+      "tags": [
+        "bad-option-value"
+      ]
+    },
+    {
+      "id": "ie.isValid.0032",
+      "fn": "ie.isValid",
+      "args": [
+        "110042490114",
+        "SP"
+      ],
+      "options": {
+        "modo": "strict"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ie.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-1"
+      },
+      "tags": [
+        "unknown-option"
+      ]
+    },
+    {
+      "id": "ie.format.0001",
+      "fn": "ie.format",
+      "args": [
+        "110042490114",
+        "SP"
+      ],
+      "expect": {
+        "returns": "110.042.490.114"
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R6",
+        "ie.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R7"
+      }
+    },
+    {
+      "id": "ie.format.0002",
+      "fn": "ie.format",
+      "args": [
+        "110.042.490.114",
+        "SP"
+      ],
+      "expect": {
+        "returns": "110.042.490.114"
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R6",
+        "ie.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "ie.format.0003",
+      "fn": "ie.format",
+      "args": [
+        "P011004243002",
+        "SP"
+      ],
+      "expect": {
+        "returns": "P-01100424.3/002"
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R6",
+        "ie.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R7"
+      }
+    },
+    {
+      "id": "ie.format.0004",
+      "fn": "ie.format",
+      "args": [
+        "p-01100424.3/002",
+        "SP"
+      ],
+      "expect": {
+        "returns": "P-01100424.3/002"
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R6",
+        "ie.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-5"
+      },
+      "tags": [
+        "masked",
+        "lower-case"
+      ]
+    },
+    {
+      "id": "ie.format.0005",
+      "fn": "ie.format",
+      "args": [
+        "110042490115",
+        "SP"
+      ],
+      "expect": {
+        "returns": "110.042.490.115"
+      },
+      "rules": [
+        "ie.R2",
+        "ie.R7",
+        "ie.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      },
+      "tags": [
+        "no-check-digit"
+      ]
+    },
+    {
+      "id": "ie.format.0006",
+      "fn": "ie.format",
+      "args": [
+        "11004249011",
+        "SP"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "ie.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-4"
+      },
+      "tags": [
+        "wrong-length"
+      ]
+    },
+    {
+      "id": "ie.format.0007",
+      "fn": "ie.format",
+      "args": [
+        "11004249011A",
+        "SP"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "ie.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "tags": [
+        "letter"
+      ]
+    },
+    {
+      "id": "ie.format.0008",
+      "fn": "ie.format",
+      "args": [
+        "P-01100424.3/00",
+        "SP"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "ie.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-4"
+      },
+      "tags": [
+        "wrong-length"
+      ]
+    },
+    {
+      "id": "ie.format.0009",
+      "fn": "ie.format",
+      "args": [
+        "",
+        "SP"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "ie.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-1"
+      },
+      "tags": [
+        "empty"
+      ]
+    },
+    {
+      "id": "ie.format.0010",
+      "fn": "ie.format",
+      "args": [
+        null,
+        "SP"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "ie.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "ie.format.0011",
+      "fn": "ie.format",
+      "args": [
+        "110042490114",
+        "XX"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      },
+      "tags": [
+        "uf-unknown"
+      ]
+    },
+    {
+      "id": "ie.format.0012",
+      "fn": "ie.format",
+      "args": [
+        "110042490114",
+        "MG"
+      ],
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-70"
+      },
+      "tags": [
+        "uf-on-hold"
+      ]
+    },
+    {
+      "id": "ie.parse.0001",
+      "fn": "ie.parse",
+      "args": [
+        "110.042.490.114",
+        "SP"
+      ],
+      "expect": {
+        "returns": "110042490114"
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "ie.parse.0002",
+      "fn": "ie.parse",
+      "args": [
+        "P-01100424.3/002",
+        "SP"
+      ],
+      "expect": {
+        "returns": "P011004243002"
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "ie.parse.0003",
+      "fn": "ie.parse",
+      "args": [
+        "p-01100424.3/002",
+        "SP"
+      ],
+      "expect": {
+        "returns": "P011004243002"
+      },
+      "rules": [
+        "ie.R1",
+        "ie.R2",
+        "ie.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-5"
+      },
+      "tags": [
+        "lower-case"
+      ]
+    },
+    {
+      "id": "ie.parse.0004",
+      "fn": "ie.parse",
+      "args": [
+        "110042490115",
+        "SP"
+      ],
+      "expect": {
+        "returns": "110042490115"
+      },
+      "rules": [
+        "ie.R2",
+        "ie.R6",
+        "ie.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      },
+      "tags": [
+        "no-check-digit"
+      ]
+    },
+    {
+      "id": "ie.parse.0005",
+      "fn": "ie.parse",
+      "args": [
+        "11004249011",
+        "SP"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "ie.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-1"
+      },
+      "tags": [
+        "wrong-length"
+      ]
+    },
+    {
+      "id": "ie.parse.0006",
+      "fn": "ie.parse",
+      "args": [
+        "110042490114",
+        "XX"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      },
+      "tags": [
+        "uf-unknown"
+      ]
+    },
+    {
+      "id": "ie.parse.0007",
+      "fn": "ie.parse",
+      "args": [
+        "110042490114",
+        "MG"
+      ],
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-70"
+      },
+      "tags": [
+        "uf-on-hold"
+      ]
+    },
+    {
+      "id": "ie.parse.0008",
+      "fn": "ie.parse",
+      "args": [
+        "P011004243002",
+        "SP"
+      ],
+      "expect": {
+        "returns": "P011004243002"
+      },
+      "rules": [
+        "ie.R2",
+        "ie.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      }
+    }
+  ]
+}

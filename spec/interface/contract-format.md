@@ -83,7 +83,7 @@ With named masks, `format` uses `default`, and an option that selects another ma
 "constraints": [ { "positions": [9, 10], "in": ["01", "02", …, "28"], "rule": "voterId.R4" } ]
 ```
 
-`alphabet`, `length` and `mask` may each depend on an argument instead of being one value, for identifiers whose shape changes with it (IE per UF): `{ "argument": "uf", "cases": { "BA": [8, 9], "SP": [12] } }`. A value of the argument with no entry is `unsupported` (C-ERR-1).
+`alphabet`, `length` and `mask` may each depend on an argument instead of being one value, for identifiers whose shape changes with it (IE per UF): `{ "argument": "uf", "cases": { "BA": [8, 9], "SP": [12] } }`. A value of the argument with no entry is `unsupported` (C-ERR-1). When one argument value allows several lengths with different masks, its mask entry is keyed by canonical length: `"mask": { "argument": "uf", "cases": { "SP": { "12": "ddd.ddd.ddd.ddd", "13": "d-dddddddd.d/ddd" } } }`. A letter that is part of the canonical form (SP rural `P`) is printed by a `d`, never written as a literal.
 
 The trim (C-NORM-2), ASCII-only digits (C-NORM-4) and the 256-character cap (C-NORM-8) are global and not repeated per domain.
 
@@ -157,7 +157,7 @@ Fixed algorithms with no parameters to get wrong. Each has one Lean definition a
 |---|---|---|
 | `luhn` | creditCard | ISO/IEC 7812-1 Annex B (Luhn mod 10) over all digits |
 | `iso7064-mod97-10` | legalProcess, iban | `int(digits) mod 97 == 1`; check pair `98 − (int(digits + "00") mod 97)`. `reorder` param lists the positions that form the number (CNJ moves DD to the end) |
-| `crc16-ccitt-false` | pixPayload | poly 0x1021, init 0xFFFF, no reflection, xorout 0, over the payload up to and including `6304`; output 4 upper-case hex |
+| `crc16-ccitt-false` | pixCode | poly 0x1021, init 0xFFFF, no reflection, xorout 0, over the payload up to and including `6304`; output 4 upper-case hex |
 | `iso3779` | vin (strict) | weights 8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2; transliteration table; mod 11; 10 → `X` |
 
 ### 4.3 Custom descriptors
@@ -176,6 +176,8 @@ Selectors (one identifier, several rule sets: BA 8 vs 9 digits, boleto bancário
 "descriptor": { "type": "select", "on": { "length": true } | { "positions": [3] } | { "argument": "uf" },
                 "cases": { "8": [ …descriptors… ], "9": [ … ] } }
 ```
+
+A value with no `cases` entry gets none of the selected rules (the other rules still apply); the shape rules decide whether it is valid at all. A case may hold `{ "type": "reject" }`: the values it selects fail the rule (boleto LD first digits, arrecadação segments).
 
 ## 5. Functions
 
@@ -211,6 +213,16 @@ Canonical types (codegen maps each to the language type through `naming.json`):
 An `inspect` function that only reads a `data` table says how in `lookup`, so it needs no hand-written code: `"getInfo": { …, "lookup": { "table": "ufCodes", "key": [9, 10], "field": "uf" } }`. The key is the canonical chars at those 1-based positions, joined; the result is `{ <field>: table.values[key] }`. With `keyField`, the key itself is returned too: `"lookup": { "table": "regions", "key": [9], "keyField": "fiscalRegion", "field": "states" }` gives `{ fiscalRegion: "7", states: [] }`. A constraint on the same positions must list the same keys as the table (the lint checks it). The function first requires a valid value (C-SIG-6). A key with no row is a spec error the lint catches, not a runtime case.
 
 `types` and `data` are plain JSON. `types` maps a record name to its fields and their canonical types (`"CpfInfo": { "fiscalRegion": "string", "states": "list<string>" }`). `data` holds the small tables an `inspect` or `lookup` function reads, keyed by name, each with the rule that defines it: `"regions": { "rule": "cpf.R6", "values": { "1": ["DF", "GO", "MS", "MT", "TO"], …, "5": [], … } }` (an unconfirmed row holds an empty value, never a guess: DEC-76). Codegen, the oracle and docs read the table from here, so no language retypes it. A table name does not repeat the domain (`regions`, not `cpfRegions`), because generated names already carry it (`CPF_REGIONS`). Tables large enough to be a data package (C-VER-3) do not belong here. Tables whose rows change with the law (holidays, DDDs) carry `validFrom` and `validUntil` per row (C-SIG-11); the first one, the holiday table, has its columns fixed in the `date` doc and enters this format (and the schema) with that doc.
+
+Row tables. A table whose rows have several columns (holidays) is `{ "rule", "columns": [...], "rows": [[...], ...] }`: dates as ISO strings, an absent value as `null`. A table whose rows change with the law carries `validFrom` and `validUntil` columns (C-SIG-11).
+
+Data packages. A table too large for a contract (municipalities) lives in `spec/data/<name>.json` (schema [`data.schema.json`](../schema/data.schema.json): `id`, `dataVersion`, `sources`, `licence`, `rule`, `columns`, `rows`) and the contract names it: `"data": { "municipalities": { "package": "data.municipalities", "rule": "municipality.R1" } }`. Codegen ships the package with the `data` package of each language (C-VER-3).
+
+Table lookup. A `lookup` or `list` function that reads a table says how: `"tableLookup": { "table": "municipalities", "match": [ { "param": "name", "column": "name", "fold": "C-NORM-10" }, { "param": "uf", "column": "uf", "fold": null } ], "returns": "record<Municipality>" }`. `match` entries are ANDed; `fold` names the normalisation both sides go through before comparing: a convention (`C-NORM-9` for a UF, `C-NORM-10` for accents and case) or a domain rule that defines more (`municipality.R3`: trim, collapse spaces, then C-NORM-10), or `null` for an exact match; `returns` is a record type (fields named after columns) or one column. No match gives none (C-NULL-1).
+
+Network functions. A `network` function adds `"request": { "method": "GET", "url": "https://host/path/{param}", "query": { "name": "{param}" } }` and `"response": { … }` (how the upstream says "no result", and which body path fills each record field). Its cases replay recorded exchanges: `"fixture": "<name>"` points to `spec/domains/<d>/fixtures/<name>.json` (schema [`fixture.schema.json`](../schema/fixture.schema.json)), a list of `{ request, response }` in call order, so a call split into several requests replays in sequence. The harness serves the responses and fails the case if the requests differ, or if the function makes a request past the end of the list; an empty list means the call must raise before any request. A fixture whose replies were not recorded from the live service has a name ending in `-synthetic`. CI never calls the network (DEC-82).
+
+Positional records. A `parse` or `inspect` function may add `lengths` (the canonical lengths it accepts; any other is `invalid_input`), `validity` (the op of the predicate whose rules run first, so `getInfo` fails exactly where `isValid` is false) and `extract` (per variant, each output field with its 1-based `positions`, and optional `decimalPlaces`, `when` and `rule`). `boleto` uses all three.
 
 `fuzz.classes` must include `separators`, `letters`, `whitespace` and `unicode-digits` for every identifier domain. An oracle that generates none of them misses the normalisation bugs that matter most in practice.
 

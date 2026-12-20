@@ -1,34 +1,40 @@
 # Boleto (`boleto`)
 
-> Catálogo (gerado, não editar): família `payments` · `boleto.format` (pendente), `boleto.generate` (pendente), `boleto.getInfo` (pendente), `boleto.isValid` (consensus, unconfirmed), `boleto.parse` (pendente)
+> Catálogo (gerado, não editar): família `payments` · `boleto.format` (pendente), `boleto.generate` (pendente), `boleto.getInfo` (consensus, unconfirmed), `boleto.isValid` (consensus, unconfirmed), `boleto.parse` (consensus, read)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
 ## O que é
 
-Boleto é a cobrança impressa com código de barras. Há dois layouts com regras de dígito verificador (DV) diferentes:
+Boleto é a cobrança impressa com código de barras. Há dois tipos, com regras de dígito verificador (DV) diferentes:
 
 - **Boleto bancário**: código de barras de 44 dígitos e linha digitável (LD) de 47 dígitos. Cobrança de banco.
-- **Boleto de arrecadação**: código de barras de 44 dígitos que começa com 8, e LD de 48 dígitos. Pagamento de tributos e concessionárias.
+- **Boleto de arrecadação**: código de barras de 44 dígitos que começa com 8, e LD de 48 dígitos. Tributos e contas de concessionárias.
 
-O `isValid` confere a forma e os DVs. Não confere se o banco existe, o valor, a data de vencimento nem a moeda.
+`isValid` confere forma e DVs. `parse` devolve o código de barras de 44 dígitos. `getInfo` lê os campos de um boleto válido (ver "Campos do retorno de getInfo"). Nenhuma função confere se o banco existe, se o valor é devido ou se a moeda é a esperada.
+
+`format` e `generate` continuam pendentes.
 
 ## Fontes
 
 | Id | Fonte | Tier | Localização | Status | Notas |
 |---|---|---|---|---|---|
-| `dr-a14` | Compilação secundária de pesquisa (dez/2026), A14 boleto | 2 | Seção A14 | read | Única fonte das regras de DV, do fator e do layout. Os exemplos bancários e os de arrecadação estão impressos na seção. Notas citadas no texto: 5, 6, 17, 24 e 90. Lista de referências: as notas 92 e 93 são os PDFs da FEBRABAN. A nota 17 é `unknown_url`. A nota 24 é uma lista de fontes do br-validators, não o layout. Conferimos a aritmética, não a proveniência |
-| `res-bcb-443-2024` | Resolução BCB 443/2024 (de 12/12/2024) | 1 | `dr-a14` (nota 6 é a página da Circular 3.598, não da Res. 443) | cited | Revoga a Circular BCB 3.598/2012 a partir de 03/02/2025, segundo a compilação. Não lida. Não sabemos se traz o algoritmo |
-| `bcb-cc-2926-2000` (proposta) | Carta-Circular BCB 2.926/2000 | 1 | `dr-a14` (nota 90) | cited | Origem do fator de vencimento. Só a ferramenta de busca foi lida; o PDF foi hasheado, não lido. Data em conflito: 24/07/2000 no texto da compilação, 25/07/2000 na nota 90 e no metadado do PDF |
-| `febraban-fb-0061-2021` | Convenção da Cobrança FEBRABAN FB-0061/2021 | 2 | `dr-a14` (o texto cita a nota 24; a lista de referências dá o arquivo FEBRABAN na nota 92) | cited | Entidade do setor, não governo. Texto não lido (o arquivo não pôde ser lido). Não confirma a regra de DAC |
-| `febraban-arrecadacao-v8` | Layout Padrão de Arrecadação/Recebimento FEBRABAN v8 (11/05/2026) | 2 | `dr-a14` (o texto cita a nota 24; a lista de referências dá o arquivo FEBRABAN na nota 93) | cited | Entidade do setor. Texto não lido. A URL da compilação tem o nome "Layout - Código de Barras - Versão 8". Ver ponto em aberto 5 |
-| `kmee-fator-2025` (proposta) | Blog Kmee, "Mudança no fator de vencimento dos boletos a partir de 22/02/2025" | 2 | `dr-a14` (nota 5) | cited | Só para a data do reinício do fator. Lido pela compilação, não por nós |
+| `dr-a14` | Compilação secundária de pesquisa (dez/2026), A14 boleto | 2 | Seção A14 | read | Fonte das fórmulas do fator e de alguns exemplos impressos (bancário e arrecadação). Usada onde os textos lidos não cobrem a regra (ciclo do fator). Conferimos a aritmética dos exemplos, não a proveniência. Nota 17 é `unknown_url`. |
+| `bcb-cc-2926-2000` | Carta-Circular BCB 2.926/2000 | 1 | Texto lido: páginas 1 a 4 | read | Lida: fator "0000" = sem data (página 1, item 2); campos da LD e posições do código de barras (páginas 2 a 4); DAC módulo 11 com restos 0, 10 e 1 dando DAC 1 (página 4, nota 1). Data no texto: 24/07/2000. Não traz a data-base nem a fórmula do fator. Não sabemos se segue em vigor (a Res. 443 não a cita). |
+| `res-bcb-443-2024` | Resolução BCB 443/2024 (de 12/12/2024) | 1 | Texto lido (JSON do normativo) | read | Lida: revoga as Circulares BCB 3.598/2012, 3.656/2013 e 3.956/2019 a partir de 03/02/2025. Não trata do fator nem dos DVs. |
+| `febraban-fb-0061-2021` | Convenção da Cobrança FEBRABAN FB-0061/2021 | 2 | Anexo V, item 2.3.4: páginas 35 a 37 | read | Lida: campos da LD; DV módulo 10 (campos 1 a 3) e módulo 11 (campo 4); moeda 9 (real); Situação 2 com código 988, moeda 0 e ISPB no campo 5. O campo 5 manda o fator para o "anexo VI", mas o anexo VI do texto lido (página 38) trata de devoluções, não do fator. Entidade do setor, não governo. |
+| `febraban-arrecadacao-v8` | Layout Padrão de Arrecadação/Recebimento FEBRABAN, versão 08 (vigência 01/06/2026) | 2 | Páginas 1 a 17 | read | Lida: produto 8, segmentos, identificadores 6 a 9, campos do código de barras, pesos e mapas dos DVs (módulo 10 e módulo 11) e os exemplos de cálculo (somas 139 e 705). O item 03 E diz "código de moeda" para escolher o módulo dos blocos; lemos isso como o identificador da posição 3. Entidade do setor, não governo. |
+| `kmee-fator-2025` | Blog Kmee, "Mudança no fator de vencimento dos boletos a partir de 22/02/2025" | 2 | Texto lido | read | Lido: fator 9999 em 21/02/2025 e reinício em 1000 em 22/02/2025. Fonte secundária; só confirma a data do reinício. |
 
-O que as fontes **não** resolvem: nenhum texto de layout FEBRABAN foi lido. As regras de DV e de fator vêm da compilação secundária (`dr-a14`). A FEBRABAN é entidade do setor, não governo, e nossa revisão de fontes não achou fonte oficial do governo para boleto. Por isso a proveniência é `consensus`, não `official`.
+O que as fontes **não** resolvem:
+- A fórmula do fator (data-base 07/10/1997 e ciclo de 9000 dias) não está em nenhum texto lido. Vem da compilação (`dr-a14`), e o blog Kmee confirma só as datas do reinício.
+- As casas decimais do valor de arrecadação (R22).
+
+A FEBRABAN é entidade do setor, não governo: a proveniência das regras de layout é `consensus` (DEC-21, DEC-51). As regras só da Carta-Circular e da Resolução que lemos, e que estão no texto, são `official`.
 
 Não são fontes destas regras:
-- Nota 24 da compilação (br-validators) como fonte do layout de arrecadação ou da Situação 2.
-- Nota 17 da compilação (`unknown_url`) como fonte dos exemplos de arrecadação e da regra de DAC.
+- Nota 24 da compilação (br-validators) como fonte do layout de arrecadação ou da Situação 2. A fonte é o texto lido de cada layout.
+- Nota 17 da compilação (`unknown_url`) como fonte dos exemplos impressos. Os exemplos de `dr-a14` continuam `secondary` só porque a compilação os imprime.
 
 ## Funções
 
@@ -36,53 +42,83 @@ Não são fontes destas regras:
 |---|---|---|---|---|---|
 | `boleto.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) | este documento |
 | `boleto.format` | format · **pendente** | `(value: string) -> string` (código de barras de 44 dígitos para LD com máscara; proposta) | nenhuma | `invalid_input` | sem behaviour doc ainda |
-| `boleto.parse` | parse · **pendente** | `(value: string) -> string` (código de barras canônico de 44 dígitos; proposta, ver ponto em aberto 1 e 2) | nenhuma | `invalid_input` | sem behaviour doc ainda |
-| `boleto.generate` | generate · **pendente** | `(options?) -> string` | a definir (ponto em aberto 9) | `invalid_argument` | sem behaviour doc ainda (usa R13) |
-| `boleto.getInfo` | inspect · **pendente** | `(value: string) -> Record` (tipo, fator, valor; a definir) | nenhuma | `invalid_input`, `invalid_check_digit` | sem behaviour doc ainda (usa R13) |
+| `boleto.parse` | parse | `(value: string) -> string` (código de barras canônico de 44 dígitos; só código de barras, DEC-47) | nenhuma | `invalid_input` | este documento (R15) |
+| `boleto.generate` | generate · **pendente** | `(options?) -> string` | a definir (ponto 9) | `invalid_argument` | sem behaviour doc ainda (usa R13) |
+| `boleto.getInfo` | inspect | `(value: string, options?) -> BoletoInfo` | `asOf` (data ISO, R23) | `invalid_input`, `invalid_check_digit`, `invalid_argument`, `unsupported` | este documento |
 
-`isValid` está na core 40 da brazilian-utils (catálogo). As demais funções não são deste documento; as assinaturas são propostas e não estão aprovadas.
+`isValid` está na core 40 da brazilian-utils (catálogo). `getInfo` aceita LD e código de barras, como `isValid` (C-SIG-6). `parse` aceita só o código de barras (DEC-47).
 
 ## Normalização
 
 - Valem C-NORM-1, C-NORM-2, C-NORM-4, C-NORM-7 e C-NORM-8. C-NORM-5 não se aplica: não há letras.
 - Separadores (C-NORM-3): `.`, `-` e espaço ASCII, em qualquer posição e quantidade. O `-` só aparece na LD de arrecadação, mas aceitamos em todas as formas (convenção, R2).
 - Alfabeto: dígitos ASCII `0`-`9`.
-- Tamanhos exatos depois da normalização: 44 (código de barras), 47 (LD bancário), 48 (LD de arrecadação). Sem preenchimento.
-- Forma canônica: proposta como código de barras de 44 dígitos (ponto em aberto 2).
-- Máscaras de exibição, como a compilação imprime (secundário):
-  - LD bancário: `00190.00009 01234.567897 01234.567897 6 10000000012345`. Ponto depois do 5º dígito dos campos 1 a 3; espaço entre campos.
+- Tamanhos exatos depois da normalização: 44 (código de barras), 47 (LD bancária), 48 (LD de arrecadação). `isValid` e `getInfo` aceitam os três. `parse` aceita só 44 (R15).
+- Forma canônica: código de barras de 44 dígitos (DEC-47).
+- Máscaras de exibição, como o texto impresso (secundário):
+  - LD bancária: `00190.00009 01234.567897 01234.567897 6 10000000012345`. Ponto depois do 5º dígito dos campos 1 a 3; espaço entre campos.
   - LD de arrecadação: `84670000001-7 43590024020-9 02405000243-5 84221010811-9`. Traço antes do DV de cada bloco; espaço entre blocos.
+
+## Campos do retorno de getInfo
+
+`getInfo` devolve um registro `BoletoInfo`. Campo sem valor para o tipo recebe `null`. Posições são do código de barras de 44 dígitos (uma LD é montada antes, A6 e A7).
+
+| Campo | `bancario` | `arrecadacao` |
+|---|---|---|
+| `type` | `bancario` | `arrecadacao` |
+| `bankCode` | posições 1 a 3 | `null` |
+| `currency` | posição 4 (9 é real) | `null` |
+| `dueDate` | fator (posições 6 a 9) pelas regras R13, R18 e R19; `null` se fator 0000 | `null` (não lemos a data que o campo livre pode trazer) |
+| `amount` | posições 10 a 19, texto decimal com 2 casas; zeros dão `"0.00"` | posições 5 a 15 para identificador 6 e 8 (R22); `null` para 7 e 9 |
+| `freeField` | posições 20 a 44 | posições 20 a 44 (24 a 44 no segmento 6) |
+| `segment` | `null` | posição 2 |
+| `valueType` | `null` | posição 3 (identificador, R8) |
+| `reference` | `null` | posições 5 a 15 para identificador 7 e 9; `null` para 6 e 8 |
+| `companyId` | `null` | posições 16 a 19 (16 a 23 no segmento 6, CNPJ numérico) |
+
+Situação 2 (código de banco 988) dá `unsupported` em `getInfo` (R17, ponto 11).
 
 ## Regras
 
 | Id da regra | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `boleto.R1` | Formas aceitas por `isValid`, depois da normalização: 44 dígitos (código de barras), 47 dígitos (LD bancário) ou 48 dígitos (LD de arrecadação). Qualquer outro tamanho: `false` | isValid | `dr-a14` ("44 dígitos ... 47 dígitos", "48 dígitos") | consensus | cited |
-| `boleto.R2` | Os separadores `.`, `-` e espaço saem antes da validação, em qualquer posição. Qualquer outro caractere, inclusive letra ou dígito não ASCII, torna o valor inválido | todas | C-NORM-3, C-NORM-4 | convention | n/a |
-| `boleto.R3` | Código de barras de 44 dígitos com primeiro dígito 8 é de arrecadação (R7 a R11). Qualquer outro é bancário (R4 a R6). LD de 48 dígitos tem de começar com 8. LD de 47 dígitos é bancário | isValid | `dr-a14` ("44 dígitos iniciados em 8") | consensus | cited |
-| `boleto.R4` | DAC bancário (posição 5 do código de barras). Ver algoritmo A1 e mapa M11-B | isValid, getInfo, generate | `dr-a14` ("Módulo 11 sobre as 43 posições restantes ... dv ∈ {0, 10, 11} → 1") | consensus | cited |
-| `boleto.R5` | DV de cada um dos campos 1, 2 e 3 da LD bancária: mod 10. Ver algoritmo A2 e mapa M10 | isValid | `dr-a14` ("Módulo 10 ... dv = (10 - (s % 10)) % 10") | consensus | cited |
-| `boleto.R6` | LD bancária (47 dígitos). Campo 1 = posições 1-4 e 20-24 do código de barras, mais DV1. Campo 2 = posições 25-34, mais DV2. Campo 3 = posições 35-44, mais DV3. Campo 4 = posição 5 (DAC). Campo 5 = posições 6-19 (fator e valor; não conferido). Para validar, monte o código de barras e aplique R4 e R5 e confira o campo 4 com o DAC | isValid | `dr-a14` (campo 4 = posição 5; 47 dígitos). Divisão dos campos só pelo exemplo impresso, que este mapa reproduz | consensus | unconfirmed |
-| `boleto.R7` | Código de barras de arrecadação: 44 dígitos. Posição 1 = 8. Posição 3 = identificador. Posição 4 = DV geral | isValid | `dr-a14` | consensus | cited |
-| `boleto.R8` | Identificador (posição 3): 6 e 7 usam mod 10 (R9 e R10); 8 e 9 usam mod 11. Outro valor: `false` | isValid, getInfo | `dr-a14` (valores 6, 7, 8, 9). Valores 0 a 5: convenção (ponto em aberto 3) | consensus | cited |
-| `boleto.R9` | DV geral (posição 4), calculado sobre as 43 posições que não são a 4. Mod 10 (identificador 6 e 7): algoritmo A3, mapa M10. Mod 11 (identificador 8 e 9): algoritmo A4, mapa M11-A (arrecadação) | isValid, getInfo, generate | `dr-a14` ("DV Geral ocupa a posição 4"; "r ∈ {0, 1} → dv = 0"). Escopo de 43 posições: reproduzido pelos dois exemplos impressos | consensus | cited; r = 10 (M11-A): unconfirmed |
-| `boleto.R10` | LD de arrecadação: 48 dígitos em 4 blocos de 11 dígitos mais DV. Bloco 1 = posições 1-11, bloco 2 = 12-22, bloco 3 = 23-33, bloco 4 = 34-44. O DV de cada bloco usa o módulo do identificador (R8) sobre os 11 dígitos do bloco. O bloco 1 inclui a posição 4 | isValid | `dr-a14` ("4 blocos de 11 + DV"). Módulo por bloco: reproduzido pelos dois exemplos impressos | consensus | cited |
-| `boleto.R11` | Pesos dos DVs de arrecadação: mod 10 com pesos 2 e 1; mod 11 com pesos 2 a 9 cíclicos da direita. São os mesmos pesos do bancário. A compilação não diz os pesos de arrecadação; os exemplos impressos batem | isValid (R9, R10) | `dr-a14` (exemplos). Sem texto de layout lido | consensus | unconfirmed |
-| `boleto.R12` | `isValid` não confere: fator de vencimento, dígito da moeda (posição 4 do código de barras bancário), código do banco, segmento, identificação da empresa e Situação (1 ou 2). Os DVs valem do mesmo jeito | isValid | Convenção: as fontes não dão regra comum para estes campos. Situação 2: `dr-a14` (Tier 2, não lido) | convention | n/a |
-| `boleto.R13` | Fator de vencimento (só `getInfo` e `generate`): dias contados desde 07/10/1997 até o vencimento; fator = ((dias - 1000) mod 9000) + 1000. Fator 9999 em 21/02/2025; volta a 1000 em 22/02/2025. Origem: Carta-Circular BCB 2.926/2000. Circular BCB 3.598/2012 revogada a partir de 03/02/2025 pela Resolução BCB 443/2024. Ver algoritmo A5 | getInfo, generate | `dr-a14`; `bcb-cc-2926-2000` (proposta); `res-bcb-443-2024`; `kmee-fator-2025` (proposta, nota 5) | consensus | cited |
+| `boleto.R1` | Formas aceitas por `isValid`, depois da normalização: 44 dígitos (código de barras), 47 (LD bancária) ou 48 (LD de arrecadação). Qualquer outro tamanho: `false`. | isValid, parse | `febraban-fb-0061-2021` [page 36], campos 1 a 5 (47 dígitos); `febraban-arrecadacao-v8` [page 5], itens B e E (44 dados; 4 blocos de 11 + DV); `bcb-cc-2926-2000` [page 4], leiaute (posições 1 a 44) | consensus | read |
+| `boleto.R2` | Os separadores `.`, `-` e espaço saem antes da validação, em qualquer posição e quantidade. Qualquer outro caractere, inclusive letra ou dígito não ASCII, torna o valor inválido. | isValid | convenção (C-NORM, DEC-47) | convention | n/a |
+| `boleto.R3` | Primeiro dígito de um código de barras de 44 dígitos: 8 é arrecadação (R7 a R11); qualquer outro é bancário (R4 a R6). LD de 48 dígitos tem de começar com 8. LD de 47 dígitos que começa com 8 é `false`: nenhum código de barras bancário começa com 8 (ponto 3). Os demais LD de 47 dígitos são bancários. | isValid, getInfo | `febraban-arrecadacao-v8` [page 6], campo 1 (identificação do produto, constante 8); `febraban-fb-0061-2021` [page 36], LD de 47 dígitos (bancário); `bcb-cc-2926-2000` [page 4], leiaute bancário | consensus | read |
+| `boleto.R4` | DAC bancário (posição 5 do código de barras): módulo 11 sobre as posições 1 a 4 e 6 a 44, pesos 2 a 9 cíclicos da direita para a esquerda. Resto 0, 1 ou 10 dá DAC 1; senão DAC = 11 - resto. Ver algoritmo A1 e mapa M11-B. | isValid | `bcb-cc-2926-2000` [page 4], nota 1 do leiaute ("módulo 11, de 2 a 9 ... restos 0, 10 ou 1"); `febraban-fb-0061-2021` [page 36], campo 4 (DV pelo módulo 11) | official | read |
+| `boleto.R5` | DV de cada um dos campos 1, 2 e 3 da LD bancária: módulo 10, pesos 2 e 1 alternados da direita para a esquerda; produto maior que 9 soma os dígitos. Ver algoritmo A2 e mapa M10. | isValid | `febraban-fb-0061-2021` [page 36], campos 1 a 3 (DV pelo módulo 10); `febraban-arrecadacao-v8` [page 14], pesos 2 e 1 e soma dos dígitos (mesmo cálculo) | consensus | read |
+| `boleto.R6` | LD bancária (47 dígitos). Campo 1 = posições 1 a 4 e 20 a 24 do código de barras, mais DV1. Campo 2 = posições 25 a 34, mais DV2. Campo 3 = posições 35 a 44, mais DV3. Campo 4 = posição 5 (DAC). Campo 5 = posições 6 a 19 (fator e valor). Para validar, monte o código de barras (A6) e confira R4; o campo 4 tem de ser o DAC. | isValid | `bcb-cc-2926-2000` [pages 2 and 3], campos 1 a 5 do leiaute; `febraban-fb-0061-2021` [page 36], campos 1 a 5 | official | read |
+| `boleto.R7` | Código de barras de arrecadação (44 dígitos): posição 1 = 8 (identificação do produto); posição 2 = segmento; posição 3 = identificador do valor (R8); posição 4 = DV geral (R9); posições 5 a 15 = valor ou referência; posições 16 a 44 = empresa e campo livre (R21). | isValid | `febraban-arrecadacao-v8` [pages 5 a 8], itens 05 e 08 (posições 1 a 4) | consensus | read |
+| `boleto.R8` | Identificador do valor (posição 3): 6 (valor efetivo em reais, DV módulo 10) e 7 (quantidade de moeda ou referência, DV módulo 10) usam módulo 10; 8 (valor efetivo em reais, DV módulo 11) e 9 (quantidade ou referência, DV módulo 11) usam módulo 11. Qualquer outro valor, inclusive 0 a 5: `false` (convenção, ponto 3). | isValid | `febraban-arrecadacao-v8` [page 7], identificador de valor efetivo ou referência (6, 7, 8 e 9) | consensus | read |
+| `boleto.R9` | DV geral (posição 4), calculado sobre as 43 posições que não são a 4. Módulo 10 (identificador 6 e 7): algoritmo A3, mapa M10. Módulo 11 (identificador 8 e 9): algoritmo A4, mapa M11-A. Resto 0 ou 1 dá DV 0; resto 10 dá DV 1. Na LD de 48 dígitos, a mesma conta vale sobre o código de barras montado (A7). | isValid | `febraban-arrecadacao-v8` [pages 14 e 15], itens 07 e 08 (módulo 10, exemplo com soma 139); `febraban-arrecadacao-v8` [pages 16 e 17], itens 09 e 10 (módulo 11: "resto 0 ou 1 ... 0 ... resto 10 ... 1"; exemplo com soma 705) | consensus | read |
+| `boleto.R10` | LD de arrecadação (48 dígitos): 4 blocos de 11 dígitos, cada um seguido de um DV. Bloco 1 = posições 1 a 11 do código de barras (inclui a posição 4), bloco 2 = 12 a 22, bloco 3 = 23 a 33, bloco 4 = 34 a 44. O DV de cada bloco usa o módulo do identificador (R8): 6 e 7 módulo 10; 8 e 9 módulo 11. Confira também R9 no código de barras montado (A7). | isValid | `febraban-arrecadacao-v8` [page 5], item E (campos de 11 posições + DV, módulo 10 ou 11 conforme o código de moeda); `dr-a14` seção A14, exemplos impressos das LDs de arrecadação | consensus | read |
+| `boleto.R11` | Pesos dos DVs de arrecadação. DV geral (R9): pesos 2 e 1 (módulo 10) e 2 a 9 cíclicos da direita (módulo 11), como no layout. DV dos blocos (R10): os mesmos pesos e o mesmo mapa; o layout diz só "módulo 10 ou 11", e as quatro LDs impressas batem. Não confirmado: resto 10 nos blocos (sem exemplo impresso). | isValid | `febraban-arrecadacao-v8` [pages 14 e 16], pesos do DV geral; `dr-a14` seção A14, LDs impressas (8 blocos: 4 de módulo 10 e 4 de módulo 11); `febraban-arrecadacao-v8` [page 5], item E: pesos dos blocos não dados | consensus | unconfirmed |
+| `boleto.R12` | `isValid` não confere: o fator de vencimento, a moeda (posição 4 do bancário), o código do banco, o segmento (posição 2 da arrecadação; o layout define 1 a 7 e 9), a identificação da empresa e a Situação (1 ou 2). Na Situação 2 (código de banco 988), os DVs valem do mesmo jeito. Ver pontos 9 e 11. | isValid | `febraban-fb-0061-2021` [pages 35 e 36], Situação 2: código 988, moeda 0, DVs dos campos 1 a 4 iguais | convention | read |
+| `boleto.R13` | Fator de vencimento (só getInfo): dias desde 07/10/1997 até o vencimento; fator = ((dias - 1000) mod 9000) + 1000, entre 1000 e 9999. Fator 9999 em 21/02/2025; volta a 1000 em 22/02/2025. Origem: Carta-Circular BCB 2.926/2000 (o texto lido cria o campo, mas não traz a data-base nem a fórmula). Circular BCB 3.598/2012 revogada a partir de 03/02/2025 pela Resolução BCB 443/2024. Ver algoritmo A5. | getInfo | `dr-a14` seção A14, fórmula e exemplos (20/12/2026 → 1666; 20/01/2027 → 1697); `kmee-fator-2025` nota 5, data do reinício (22/02/2025); `bcb-cc-2926-2000` [page 3], campo 6 a 9 (fator) no leiaute; `res-bcb-443-2024` texto lido: revoga Circular 3.598/2012 a partir de 3/2/2025 | consensus | cited |
+| `boleto.R14` | getInfo exige valor válido pelo `isValid` (C-SIG-6). Forma errada (tamanho, caractere, LD de 48 sem 8, identificador fora de 6 a 9, fator fora de 1000 a 9999 e 0000) dá `invalid_input`. DV errado dá `invalid_check_digit`. Situação 2 dá `unsupported` (R17). | getInfo | convenção (C-NORM, DEC-47) | convention | n/a |
+| `boleto.R15` | `parse` aceita só o código de barras: 44 dígitos depois da normalização. LD de 47 ou 48 dígitos dá `invalid_input` (DEC-47). `parse` não confere DV (C-SIG-2). Ver ponto 1. | parse | convenção (C-NORM, DEC-47) | convention | n/a |
+| `boleto.R16` | Campos do bancário (getInfo): banco = posições 1 a 3; moeda = posição 4 (9 é real); valor = posições 10 a 19, 10 dígitos em centavos, dado como texto decimal com 2 casas ('123.45'); zeros são '0.00' (sem valor no código de barras); campo livre = posições 20 a 44, como texto. | getInfo | `bcb-cc-2926-2000` [page 4], leiaute (posições 01-03, 04, 10-19 V99, 20-44); [page 3], zeros sem valor | official | read |
+| `boleto.R17` | Situação 2 (código do banco 988, moeda 0, ISPB no campo 5 da LD): `getInfo` dá `unsupported`, porque a saída para essa situação não foi decidida (decisão pendente DEC-85). `isValid` aceita se os DVs conferem (R12). | getInfo | `febraban-fb-0061-2021` [pages 35 e 36], Situação 2 e campo 5 (ISPB com zeros à esquerda) | convention | read |
+| `boleto.R18` | Fator 0000: o código de barras não tem data de vencimento. `dueDate` = `null`. `asOf` é validado, mas não muda o resultado. | getInfo | `bcb-cc-2926-2000` [page 1], item 2 ("0000" no fator = código de barras sem fator) | official | read |
+| `boleto.R19` | Data do fator (getInfo, com `asOf` opcional). Um fator volta a cada 9000 dias. Com `asOf`: a data com esse fator no intervalo (asOf - 4500 dias, asOf + 4500 dias]. Sem `asOf`: a data com esse fator em [22/02/2025, 22/02/2025 + 9000 dias), o início do último ciclo citado. Decisão pendente DEC-85. | getInfo | `dr-a14` seção A14, ciclo de 9000 dias e reinício de 22/02/2025 | convention | cited |
+| `boleto.R20` | Fator entre 0001 e 0999: `invalid_input`. A fórmula de R13 só dá 1000 a 9999, e 0000 quer dizer sem data (R18). Convenção nossa; a fonte não diz o que fazer com esses valores. | getInfo | `dr-a14` seção A14, fórmula do fator (1000 a 9999) | convention | cited |
+| `boleto.R21` | Campos da arrecadação (getInfo): segmento = posição 2; identificador = posição 3; empresa = posições 16 a 19 (4 caracteres) ou, no segmento 6 (CNPJ numérico), posições 16 a 23 (8 dígitos); campo livre = posições 20 a 44, ou 24 a 44 no segmento 6. Valor (identificador 6 e 8) ou referência (7 e 9) = posições 5 a 15. O campo livre é devolvido cru; a data de vencimento que ele pode trazer não é lida. | getInfo | `febraban-arrecadacao-v8` [pages 6 a 8], itens 05 (identificação do segmento, campos 16 a 44) e 08 | consensus | read |
+| `boleto.R22` | Valor da arrecadação (identificador 6 e 8): 11 posições, dado como texto decimal com 2 casas ('143.59'). O layout diz "em reais" e 11 posições, mas não diz as casas decimais. Não confirmado (ponto 4). | getInfo | `febraban-arrecadacao-v8` [page 5], item E ("em reais"; 11 posições) | consensus | unconfirmed |
+| `boleto.R23` | Opção `asOf` (data ISO `YYYY-MM-DD`). Data inexistente ou fora do formato: `invalid_argument` (C-OPT-2). Opção desconhecida: `invalid_argument` (C-OPT-1). As opções são checadas antes do valor. | getInfo | convenção (C-NORM, DEC-47) | convention | n/a |
 
-### Algoritmos e mapas: boleto bancário (grupo A)
+## Algoritmos e mapas
+
+Os algoritmos usam as posições do código de barras de 44 dígitos (d1 a d44). "Da direita para a esquerda" começa em d44.
 
 **A1. DAC bancário (posição 5), R4.**
 
-1. Pegue os 44 dígitos d1 a d44 do código de barras.
-2. Deixe de fora d5 (o DAC). Sobram 43 dígitos, na ordem d1 a d4 e d6 a d44.
-3. Da direita para a esquerda, multiplique por 2, 3, 4, 5, 6, 7, 8, 9 e de novo 2, 3 ... (pesos cíclicos 2 a 9).
-4. s = soma dos produtos. r = s mod 11.
-5. DAC = 11 - r. Se DAC for 10 ou 11 (isto é, r = 1 ou r = 0), DAC = 1.
-6. Válido se d5 = DAC.
+1. Pegue as 43 posições d1 a d4 e d6 a d44. Deixe de fora d5 (o DAC).
+2. Da direita para a esquerda, multiplique por 2, 3, 4, 5, 6, 7, 8, 9 e recomece em 2 (pesos cíclicos 2 a 9).
+3. s = soma dos produtos. r = s mod 11.
+4. DAC = 11 - r. Se o resultado for 10 ou 11 (r = 1 ou r = 0), DAC = 1. Resto 10 dá DAC 1 pela mesma conta. (A Carta-Circular: "restos 0, 10 ou 1" dão DV 1, página 4.)
+5. Válido se d5 = DAC.
 
-Mapa M11-B (boleto bancário): linha de restos, linha de DAC.
+Mapa M11-B (bancário): linha de restos, linha de DAC.
 
 | r = s mod 11 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -102,24 +138,22 @@ Mapa M10 (usado em A2 e A3): linha de restos, linha de DV.
 |---|---|---|---|---|---|---|---|---|---|---|
 | DV | 0 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 |
 
-### Algoritmos e mapas: boleto de arrecadação (grupo B)
+**A3. DV geral de arrecadação, módulo 10 (identificador 6 e 7), R9.**
 
-**A3. DV geral de arrecadação (posição 4), mod 10 (identificador 6 e 7), R9.**
-
-1. Pegue as 43 posições do código de barras que não são a 4 (posições 1-3 e 5-44).
+1. Pegue as 43 posições que não são a 4 (posições 1 a 3 e 5 a 44).
 2. Da direita para a esquerda, multiplique alternando 2 e 1. Produto > 9 entra com a soma dos dígitos.
 3. s = soma. r = s mod 10. DV = (10 - r) mod 10.
-4. Válido se o DV é igual à posição 4.
+4. Válido se o DV é igual à posição 4. Confere com o texto lido (página 15): soma 139, resto 9, DV 1.
 
-Usa o mapa M10 (acima).
+Usa o mapa M10.
 
-**A4. DV geral de arrecadação, mod 11 (identificador 8 e 9), R9.**
+**A4. DV geral de arrecadação, módulo 11 (identificador 8 e 9), R9.**
 
 1. Pegue as 43 posições que não são a 4.
 2. Da direita para a esquerda, multiplique por 2, 3, ..., 9 e recomece em 2 (pesos cíclicos 2 a 9).
 3. s = soma. r = s mod 11.
-4. DV = 0 se r = 0 ou r = 1; senão DV = 11 - r.
-5. Válido se o DV é igual à posição 4.
+4. DV = 0 se r = 0 ou r = 1; se r = 10, DV = 1; senão DV = 11 - r. (Texto lido, página 17: "resto 0 ou 1 ... 0"; "quando for 10 ... 1".)
+5. Válido se o DV é igual à posição 4. Confere com o texto lido (página 17): soma 705, resto 1, DV 0.
 
 Mapa M11-A (arrecadação): linha de restos, linha de DV.
 
@@ -127,92 +161,169 @@ Mapa M11-A (arrecadação): linha de restos, linha de DV.
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | DV | 0 | 0 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 |
 
-r = 10 → 1 decorre da fórmula `11 − r` de `dr-a14`. Nenhum exemplo impresso cai em r = 10, e o layout de código de barras da FEBRABAN (versão 8), que confirmaria, não foi lido. Esta coluna fica não confirmada até um vetor ou o texto do layout sustentá-la.
+Os dois mapas mod 11 (M11-B e M11-A) diferem em r = 0 e r = 1: o bancário dá 1 e o de arrecadação dá 0. Não reutilize uma rotina para os dois.
 
-Os dois mapas mod 11 (M11-B e M11-A) diferem só em r = 0 e r = 1: o bancário dá 1 e o de arrecadação dá 0. Não reutilize uma rotina para os dois.
+**A5. Fator de vencimento e data (getInfo), R13, R18, R19 e R20.**
 
-**A5. Fator de vencimento (só `getInfo` e `generate`), R13.**
+1. Fator 0000: sem data (R18). Fator fora de 1000 a 9999 (e diferente de 0000): `invalid_input` (R20).
+2. Fator f entre 1000 e 9999 repete a cada 9000 dias. Dias contados de 07/10/1997 até o vencimento: fator = ((dias - 1000) mod 9000) + 1000 (R13, fonte `dr-a14`).
+3. Com `asOf`: a data é a única com fator f no intervalo (asOf - 4500 dias, asOf + 4500 dias].
+4. Sem `asOf`: a data é a única com fator f no intervalo [22/02/2025, 22/02/2025 + 9000 dias). É o ciclo que começa no último reinício citado.
+5. Exemplos: 21/02/2025 dá 9999; 22/02/2025 dá 1000; 20/12/2026 dá 1666; 20/01/2027 dá 1697 (`dr-a14`, conferido por script).
 
-1. dias = número de dias entre 07/10/1997 e a data de vencimento.
-2. fator = ((dias - 1000) mod 9000) + 1000. O resultado fica entre 1000 e 9999.
-3. O fator repete a cada 9000 dias (cerca de 24,6 anos). Sem data de referência, ele não diz a data (ponto em aberto 9).
-
-**A6. LD bancária para código de barras (mapa de campos), R6.**
+**A6. LD bancária para código de barras, R6.**
 
 Entrada: 47 dígitos L1 a L47, sem separadores.
 
 1. Campo 1 = L1 a L10 (L10 é DV1). Campo 2 = L11 a L21 (L21 é DV2). Campo 3 = L22 a L32 (L32 é DV3). Campo 4 = L33 (DAC). Campo 5 = L34 a L47.
 2. Código de barras = L1 a L4, L33, L34 a L47, L5 a L9, L11 a L20, L22 a L31. Ordem: posições 1-4, 5 (DAC), 6-19, 20-24, 25-34, 35-44.
-3. Aplique R4 ao código de barras montado e confira R5 nos campos 1 a 3.
+3. Confira DV1, DV2 e DV3 (A2) e o DAC (A1) no código de barras montado.
 
 **A7. LD de arrecadação para código de barras, R10.**
 
 1. Entrada: 48 dígitos. Bloco k = 12 dígitos: 11 de dados e 1 de DV. Blocos 1 a 4.
 2. Código de barras = os 11 dígitos de dados de cada bloco, em ordem (44 dígitos).
-3. Confira o DV de cada bloco com o módulo do identificador (posição 3, R8) e confira R9 no código de barras.
+3. Confira o DV de cada bloco com o módulo do identificador (posição 3, R8; mesmos pesos e mapa do DV geral, R11) e confira R9 no código de barras montado.
 
 ### Casos de borda
 
-- `""` e `"   "`: `false` (R1). Convenção.
+- `""` e `"   "`: `false` (R1). `parse` dá `invalid_input`.
 - `"00196.100000000123450000001234567890123456789"`: ponto dentro do código de barras. Aceito como se não houvesse ponto (R2). Convenção.
-- LD bancária com `-` no lugar de `.` (ex.: `00190-00009 ...`): aceita (R2). Convenção.
+- LD bancária com `-` no lugar de `.`: aceita (R2). Convenção.
 - Letras, maiúsculas ou minúsculas: `false` (R2).
 - Dígitos de largura total (ex.: `０`): `false` (C-NORM-4).
 - 43, 46, 49 ou 50 dígitos: `false` (R1).
 - 44 zeros: `false`. r = 0, DAC esperado 1, posição 5 é 0 (R4).
 - 44 oitos: `false`. Primeiro dígito 8, identificador 8 (mod 11). DV geral esperado 5, posição 4 é 8 (R9).
-- Código de barras que começa com 8 com identificador de 0 a 5: `false` (R8; convenção até a fonte dizer o contrário).
+- Código de barras que começa com 8 com identificador de 0 a 5: `false` (R8; convenção, ponto 3).
 - LD de 48 dígitos que não começa com 8: `false` (R3).
-- LD bancária com DV de campo errado (um só): `false` (R5). O código de barras montado a partir dela passa em R4 e em R5. Ver ponto em aberto 1.
-- DAC bancário com r = 0 (dá 1) e com r = 1 (também dá 1): ver exemplos.
-- Fator 0000 (sem vencimento) e Situação 2 (moeda 0): `isValid` aceita se os DVs conferem (R12). Ver ponto em aberto 11.
+- LD de 47 dígitos que começa com 8: `false` (R3, correção desta revisão: não existe código de barras bancário com 8).
+- LD bancária com um DV de campo errado: `false` (R5). Ponto 1 trata o caso de `parse`.
+- Situação 2 (código 988, moeda 0): `isValid` aceita se os DVs conferem (R12); `getInfo` dá `unsupported` (R17).
+- Fator 0000: `isValid` aceita se os DVs conferem; `getInfo` dá `dueDate` `null` (R18).
+- Fator entre 0001 e 0999: `isValid` aceita (R12); `getInfo` dá `invalid_input` (R20).
+- Valor zero: `getInfo` dá `"0.00"` (R16).
+- `asOf` com data inexistente ou formato errado: `invalid_argument` (R23).
+- Opção desconhecida: `invalid_argument` (C-OPT-1).
 - Mais de 256 caracteres: `false` (C-NORM-8).
 
 ## Exemplos
 
-Todos os exemplos foram conferidos por script. Cada linha do bloco "derivado" é contas nossas sobre as regras acima; não é fonte.
+Todos os exemplos foram conferidos por script independente do texto (vetores em `contract.json`, campo `cases`). Cada linha "derivado" é conta nossa sobre as regras acima; não é fonte. Os exemplos de `dr-a14` vêm impressos nela. A tabela abaixo é a mesma de `contract.json`.
 
 | Entrada | Função | Resultado | Regras | Tipo de caso | Fonte |
 |---|---|---|---|---|---|
-| `00196100000000123450000001234567890123456789` | isValid | true | R1, R3, R4 (DAC 6) | secondary | `dr-a14` (impresso) |
-| `00190.00009 01234.567897 01234.567897 6 10000000012345` | isValid | true | R1, R2, R5, R6 | secondary | `dr-a14` (LD impressa do exemplo acima); campos: DV1 9, DV2 7, DV3 7, DAC 6 |
-| `00190000090123456789701234567897610000000012345` | isValid | true | R1, R2 (sem máscara) | convention | C-NORM-3 |
-| `34191999900000000001091234567851234567890000` | isValid | true | R4 (r = 0, DAC 1) | secondary | `dr-a14` (impresso, "caso r=0 → DAC=1") |
-| `00191100000000123450000001234567890123456787` | isValid | true | R4 (r = 1, DAC 1) | derived | Nossa conta: posição 44 escolhida para dar r = 1 |
-| `00190.00009 01234.567897 01234.567871 1 10000000012345` | isValid | true | R5, R6 | derived | LD do exemplo anterior |
-| `00197100000000123450000001234567890123456789` | isValid | false | R4 (DAC 7, esperado 6) | derived | Exemplo impresso com o DAC trocado |
-| `00190.00009 01234.567898 01234.567897 6 10000000012345` | isValid | false | R5 (DV2 8, esperado 7) | derived | LD impressa com só o DV2 trocado |
-| `00000000000000000000000000000000000000000000` | isValid | false | R4 (DAC esperado 1, é 0) | derived | 44 zeros |
-| `84670000001435900240200240500024384221010811` | isValid | true | R7, R8 (id 6), R9 (DV 7), R10 | secondary | `dr-a14` (impresso) |
-| `84670000001-7 43590024020-9 02405000243-5 84221010811-9` | isValid | true | R10, R11 | secondary | `dr-a14` (LD impressa) |
-| `85880000002500000642026122000000000000123456` | isValid | true | R7, R8 (id 8), R9 (mod 11, DV 8) | secondary | `dr-a14` (impresso; nota 17, `unknown_url`) |
-| `85880000002-4 50000064202-0 61220000000-6 00000123456-0` | isValid | true | R10, R11 | secondary | `dr-a14` (LD impressa) |
-| `84750000001435900240200240500024384221010811` | isValid | true | R8 (id 7, mod 10), R9 | derived | Exemplo de id 6 com id 7 e DV geral recalculado |
-| `85960000002500000642026122000000000000123456` | isValid | true | R8 (id 9, mod 11), R9 | derived | Exemplo de id 8 com id 9 e DV geral recalculado |
-| `85800005002500000642026122000000000000123456` | isValid | true | R9 (mod 11, r = 0, DV 0) | derived | Nossa conta: posições 5-8 escolhidas para dar r = 0 |
-| `85800007002500000642026122000000000000123456` | isValid | true | R9 (mod 11, r = 1, DV 0) | derived | Nossa conta: posições 5-8 escolhidas para dar r = 1 |
-| `84370000001435900240200240500024384221010811` | isValid | false | R8 (id 3, fora de 6 a 9) | derived | Exemplo de id 6 com identificador 3 |
-| `84670000001-7 43590024020-9 02405000243-6 84221010811-9` | isValid | false | R10 (DV do bloco 3) | derived | LD impressa com só o DV do bloco 3 trocado |
-| `21/02/2025` (data) → fator 9999 | getInfo, generate | 9999 | R13 | secondary | `dr-a14` (impresso) |
-| `22/02/2025` (data) → fator 1000 | getInfo, generate | 1000 | R13 | secondary | `dr-a14` (impresso) |
-| `20/12/2026` (data) → fator 1666 | getInfo, generate | 1666 | R13 | secondary | `dr-a14` (impresso) |
-| `20/01/2027` (data) → fator 1697 | getInfo, generate | 1697 | R13 | secondary | `dr-a14` (impresso) |
+| `00196100000000123450000001234567890123456789` | isValid | `true` | R3, R4 | secondary | `dr-a14` (seção A14, código de barras bancário impresso (DAC 6)) |
+| `00190.00009 01234.567897 01234.567897 6 10000000012345` | isValid | `true` | R5, R6 | secondary, masked | `dr-a14` (seção A14, linha digitável impressa do mesmo exemplo) |
+| `00190000090123456789701234567897610000000012345` | isValid | `true` | R6 | derived | derivado de `boleto.R6` |
+| `34191999900000000001091234567851234567890000` | isValid | `true` | R4 | secondary | `dr-a14` (seção A14, "caso r=0 → DAC=1") |
+| `00191100000000123450000001234567890123456787` | isValid | `true` | R4 | derived | derivado de `boleto.R4` |
+| `00191100000000123450123456789012345678901204` | isValid | `true` | R4 | derived | derivado de `boleto.R4` |
+| `00197100000000123450000001234567890123456789` | isValid | `false` | R4 | derived | derivado de `boleto.R4` |
+| `00000000000000000000000000000000000000000000` | isValid | `false` | R4 | derived | derivado de `boleto.R4` |
+| `00190000080123456789701234567897610000000012345` | isValid | `false` | R5 | derived | derivado de `boleto.R5` |
+| `00190000090123456789801234567897610000000012345` | isValid | `false` | R5 | derived | derivado de `boleto.R5` |
+| `00190000090123456789701234567898610000000012345` | isValid | `false` | R5 | derived | derivado de `boleto.R5` |
+| `00190000090123456789701234567897510000000012345` | isValid | `false` | R6 | derived | derivado de `boleto.R6` |
+| `0019000009012345678970123456789761000000001234` | isValid | `false` | R1 | derived | derivado de `boleto.R1` |
+| `001900000901234567897012345678976100000000123450` | isValid | `false` | R1 | derived | derivado de `boleto.R1` |
+| `0019610000000012345000000123456789012345678` | isValid | `false` | R1 | derived | derivado de `boleto.R1` |
+| `001961000000001234500000012345678901234567890` | isValid | `false` | R1 | derived | derivado de `boleto.R1` |
+| `00196100000000123450A00001234567890123456789` | isValid | `false` | R2 | convention | `C-NORM-4` |
+| `００１９６100000000123450000001234567890123456789` | isValid | `false` | R2 | convention | `C-NORM-4` |
+| `   ` | isValid | `false` | R1 | convention | `C-NORM-2` |
+| `  00196100000000123450000001234567890123456789	` | isValid | `true` | R2 | convention | `C-NORM-2` |
+| `0019 6100 0000 0012 3450 0000 0123 4567 8901 2345 6789` | isValid | `true` | R2 | convention, masked | `C-NORM-3` |
+| `90495166600000001001234567890123456789012345` | isValid | `true` | R3, R4 | derived | derivado de `boleto.R3` |
+| `98802000000123456781234567890123456789012345` | isValid | `true` | R4, R12 | derived | derivado de `boleto.R12` |
+| `23797000000000010009999999999999999999999999` | isValid | `true` | R4, R12 | derived | derivado de `boleto.R12` |
+| `80190123465678901234356789012343616660000012345` | isValid | `false` | R3 | derived | derivado de `boleto.R3` |
+| `84670000001435900240200240500024384221010811` | isValid | `true` | R3, R7, R8, R9 | secondary | `dr-a14` (seção A14, código de barras de arrecadação impresso (id 6)) |
+| `84670000001-7 43590024020-9 02405000243-5 84221010811-9` | isValid | `true` | R10, R11 | secondary, masked | `dr-a14` (seção A14, linha digitável impressa (id 6)) |
+| `85880000002500000642026122000000000000123456` | isValid | `true` | R8, R9 | secondary | `dr-a14` (seção A14, código de barras de arrecadação impresso (id 8)) |
+| `85880000002-4 50000064202-0 61220000000-6 00000123456-0` | isValid | `true` | R10, R11 | secondary, masked | `dr-a14` (seção A14, linha digitável impressa (id 8)) |
+| `84750000001435900240200240500024384221010811` | isValid | `true` | R8, R9 | derived | derivado de `boleto.R9` |
+| `85960000002500000642026122000000000000123456` | isValid | `true` | R8, R9 | derived | derivado de `boleto.R9` |
+| `85800005002500000642026122000000000000123456` | isValid | `true` | R9 | derived | derivado de `boleto.R9` |
+| `85800007002500000642026122000000000000123456` | isValid | `true` | R9 | derived | derivado de `boleto.R9` |
+| `82810000001234501234567890123456789012345605` | isValid | `true` | R9 | derived | derivado de `boleto.R9` |
+| `82910000001234501234567890123456789012345604` | isValid | `true` | R9 | derived | derivado de `boleto.R9` |
+| `86610000001234512345678123456789012345678901` | isValid | `true` | R9 | derived | derivado de `boleto.R9` |
+| `84680000001435900240200240500024384221010811` | isValid | `false` | R9 | derived | derivado de `boleto.R9` |
+| `84370000001435900240200240500024384221010811` | isValid | `false` | R8 | derived | derivado de `boleto.R8` |
+| `84070000001435900240200240500024384221010811` | isValid | `false` | R8 | derived | derivado de `boleto.R8` |
+| `74670000001435900240200240500024384221010811` | isValid | `false` | R3 | derived | derivado de `boleto.R3` |
+| `88888888888888888888888888888888888888888888` | isValid | `false` | R9 | derived | derivado de `boleto.R9` |
+| `858800000025000006420261220000000000001234569` | isValid | `false` | R1 | derived | derivado de `boleto.R1` |
+| `8588000000250000064202612200000000000012345` | isValid | `false` | R1 | derived | derivado de `boleto.R1` |
+| `85880000002-4 50000064202-0 61220000000-5 00000123456-0` | isValid | `false` | R10 | derived | derivado de `boleto.R10` |
+| `84670000001-7 43590024020-9 02405000243-6 84221010811-9` | isValid | `false` | R10 | derived | derivado de `boleto.R10` |
+| `84670000001-8 43590024020-9 02405000243-5 84221010811-9` | isValid | `false` | R10 | derived | derivado de `boleto.R10` |
+| `84670000001-7 43590024020-9 02405000243-5 84221010811-8` | isValid | `false` | R10 | derived | derivado de `boleto.R10` |
+| `85880000002-4 50000064202-0 61220000000-6 00000123456-1` | isValid | `false` | R10 | derived | derivado de `boleto.R10` |
+| `846700000017435900240209024050002435842210108119` | isValid | `true` | R10 | derived | derivado de `boleto.R10` |
+| `828300000015234501234567789012345675890123456041` | isValid | `true` | R10, R11 | derived, unconfirmed | derivado de `boleto.R11` |
+| `858800000024500000642020612200000006000001234560` | isValid | `true` | R10 | derived | derivado de `boleto.R10` |
+| `746700000017435900240209024050002435842210108119` | isValid | `false` | R3 | derived | derivado de `boleto.R3` |
+| `846700000017435900240209024050002435842210108118` | isValid | `false` | R10 | derived | derivado de `boleto.R10` |
+| `00196100000000123450000001234567890123456789` | parse | `00196100000000123450000001234567890123456789` | R1, R2, R15 | secondary | `dr-a14` (seção A14, código de barras impresso) |
+| `0019 6100 0000 0012 3450 0000 0123 4567 8901 2345 6789` | parse | `00196100000000123450000001234567890123456789` | R2, R15 | convention, masked | `C-NORM-3` |
+| `00190.00009 01234.567897 01234.567897 6 10000000012345` | parse | `invalid_input` | R15 | convention, masked | `DEC-47` |
+| `00190000090123456789701234567897610000000012345` | parse | `invalid_input` | R15 | convention | `DEC-47` |
+| `84670000001-7 43590024020-9 02405000243-5 84221010811-9` | parse | `invalid_input` | R15 | convention, masked | `DEC-47` |
+| `0019610000000012345000000123456789012345678` | parse | `invalid_input` | R15 | derived | derivado de `boleto.R1` |
+| `00197100000000123450000001234567890123456789` | parse | `00197100000000123450000001234567890123456789` | R15 | convention | `C-SIG-2` |
+| `85880000002500000642026122000000000000123456` | parse | `85880000002500000642026122000000000000123456` | R15 | convention | `C-SIG-2` |
+| `0019A100000000012345000000123456789012345678` | parse | `invalid_input` | R2 | convention | `C-NORM-4` |
+| `""` | parse | `invalid_input` | R1 | convention | `C-NORM-1` |
+| `00196100000000123450000001234567890123456789` | getInfo | `type=bancario, bankCode=001, currency=9, dueDate=2025-02-22, amount=123.45, segment=null, valueType=null, reference=null, companyId=null, freeField=0000001234567890123456789` | R13, R16, R19 | secondary | `dr-a14` (seção A14 (fator 1000 em 22/02/2025); Carta-Circular 2.926 (campos)) |
+| `00196100000000123450000001234567890123456789` | getInfo (asOf=2025-02-22) | `type=bancario, bankCode=001, currency=9, dueDate=2025-02-22, amount=123.45, segment=null, valueType=null, reference=null, companyId=null, freeField=0000001234567890123456789` | R19 | derived | derivado de `boleto.R19` |
+| `00190.00009 01234.567897 01234.567897 6 10000000012345` | getInfo | `type=bancario, bankCode=001, currency=9, dueDate=2025-02-22, amount=123.45, segment=null, valueType=null, reference=null, companyId=null, freeField=0000001234567890123456789` | R6, R16 | secondary, masked | `dr-a14` (seção A14, linha digitável impressa) |
+| `00190000090123456789701234567897610000000012345` | getInfo (asOf=2025-02-22) | `type=bancario, bankCode=001, currency=9, dueDate=2025-02-22, amount=123.45, segment=null, valueType=null, reference=null, companyId=null, freeField=0000001234567890123456789` | R6, R19 | derived | derivado de `boleto.R6` |
+| `00198999900000123450123456789012345678901234` | getInfo (asOf=2025-02-21) | `type=bancario, bankCode=001, currency=9, dueDate=2025-02-21, amount=123.45, segment=null, valueType=null, reference=null, companyId=null, freeField=0123456789012345678901234` | R13, R19 | secondary | `dr-a14` (seção A14 e kmee-fator-2025: fator 9999 em 21/02/2025) |
+| `00198999900000123450123456789012345678901234` | getInfo (asOf=2025-02-22) | `type=bancario, bankCode=001, currency=9, dueDate=2025-02-21, amount=123.45, segment=null, valueType=null, reference=null, companyId=null, freeField=0123456789012345678901234` | R19 | derived | derivado de `boleto.R19` |
+| `00193100000000123450123456789012345678901234` | getInfo (asOf=2025-02-21) | `type=bancario, bankCode=001, currency=9, dueDate=2025-02-22, amount=123.45, segment=null, valueType=null, reference=null, companyId=null, freeField=0123456789012345678901234` | R13, R19 | secondary | `dr-a14` (seção A14 e kmee-fator-2025: fator 1000 em 22/02/2025) |
+| `00193100000000123450123456789012345678901234` | getInfo (asOf=2000-07-03) | `type=bancario, bankCode=001, currency=9, dueDate=2000-07-03, amount=123.45, segment=null, valueType=null, reference=null, companyId=null, freeField=0123456789012345678901234` | R19 | derived | derivado de `boleto.R19` |
+| `00195166600000123450123456789012345678901234` | getInfo (asOf=2026-12-20) | `type=bancario, bankCode=001, currency=9, dueDate=2026-12-20, amount=123.45, segment=null, valueType=null, reference=null, companyId=null, freeField=0123456789012345678901234` | R13, R19 | secondary | `dr-a14` (seção A14: 20/12/2026 dá o fator 1666) |
+| `00195166600000123450123456789012345678901234` | getInfo | `type=bancario, bankCode=001, currency=9, dueDate=2026-12-20, amount=123.45, segment=null, valueType=null, reference=null, companyId=null, freeField=0123456789012345678901234` | R19 | derived | derivado de `boleto.R19` |
+| `00194169700000123450123456789012345678901234` | getInfo (asOf=2027-01-20) | `type=bancario, bankCode=001, currency=9, dueDate=2027-01-20, amount=123.45, segment=null, valueType=null, reference=null, companyId=null, freeField=0123456789012345678901234` | R13, R19 | secondary | `dr-a14` (seção A14: 20/01/2027 dá o fator 1697) |
+| `23797000000000010009999999999999999999999999` | getInfo (asOf=2026-12-20) | `type=bancario, bankCode=237, currency=9, dueDate=null, amount=10.00, segment=null, valueType=null, reference=null, companyId=null, freeField=9999999999999999999999999` | R18 | derived | derivado de `boleto.R18` |
+| `00194166600000000000123456789012345678901234` | getInfo (asOf=2026-12-20) | `type=bancario, bankCode=001, currency=9, dueDate=2026-12-20, amount=0.00, segment=null, valueType=null, reference=null, companyId=null, freeField=0123456789012345678901234` | R16 | derived | derivado de `boleto.R16` |
+| `00199050000000123450123456789012345678901234` | getInfo | `invalid_input` | R20 | derived | derivado de `boleto.R20` |
+| `00197100000000123450000001234567890123456789` | getInfo | `invalid_check_digit` | R14 | derived | derivado de `boleto.R14` |
+| `0019610000000012345000000123456789012345678` | getInfo | `invalid_input` | R14 | derived | derivado de `boleto.R14` |
+| `00196100000000123450000001234567890123456789` | getInfo (asOf=2026-02-30) | `invalid_argument` | R23 | convention | `C-OPT-2` |
+| `00196100000000123450000001234567890123456789` | getInfo (foo=True) | `invalid_argument` | R23 | convention, unknown-option | `C-OPT-1` |
+| `98802000000123456781234567890123456789012345` | getInfo | `unsupported` | R17 | derived | derivado de `boleto.R17` |
+| `98803000000123456781234567890123456789012345` | getInfo | `invalid_check_digit` | R14 | derived | derivado de `boleto.R14` |
+| `84670000001435900240200240500024384221010811` | getInfo | `type=arrecadacao, bankCode=null, currency=null, dueDate=null, amount=143.59, segment=4, valueType=6, reference=null, companyId=0024, freeField=0200240500024384221010811` | R21, R22 | secondary, unconfirmed | `dr-a14` (seção A14, código de barras impresso (id 6, segmento 4)) |
+| `84670000001-7 43590024020-9 02405000243-5 84221010811-9` | getInfo | `type=arrecadacao, bankCode=null, currency=null, dueDate=null, amount=143.59, segment=4, valueType=6, reference=null, companyId=0024, freeField=0200240500024384221010811` | R10, R21, R22 | secondary, unconfirmed, masked | `dr-a14` (seção A14, linha digitável impressa (id 6)) |
+| `85880000002500000642026122000000000000123456` | getInfo | `type=arrecadacao, bankCode=null, currency=null, dueDate=null, amount=250.00, segment=5, valueType=8, reference=null, companyId=0064, freeField=2026122000000000000123456` | R21, R22 | secondary, unconfirmed | `dr-a14` (seção A14, código de barras impresso (id 8, segmento 5)) |
+| `85880000002-4 50000064202-0 61220000000-6 00000123456-0` | getInfo | `type=arrecadacao, bankCode=null, currency=null, dueDate=null, amount=250.00, segment=5, valueType=8, reference=null, companyId=0064, freeField=2026122000000000000123456` | R10, R21, R22 | secondary, unconfirmed, masked | `dr-a14` (seção A14, linha digitável impressa (id 8)) |
+| `84750000001435900240200240500024384221010811` | getInfo | `type=arrecadacao, bankCode=null, currency=null, dueDate=null, amount=null, segment=4, valueType=7, reference=00000014359, companyId=0024, freeField=0200240500024384221010811` | R21 | derived | derivado de `boleto.R21` |
+| `85960000002500000642026122000000000000123456` | getInfo | `type=arrecadacao, bankCode=null, currency=null, dueDate=null, amount=null, segment=5, valueType=9, reference=00000025000, companyId=0064, freeField=2026122000000000000123456` | R21 | derived | derivado de `boleto.R21` |
+| `86610000001234512345678123456789012345678901` | getInfo | `type=arrecadacao, bankCode=null, currency=null, dueDate=null, amount=123.45, segment=6, valueType=6, reference=null, companyId=12345678, freeField=123456789012345678901` | R21, R22 | derived, unconfirmed | derivado de `boleto.R21` |
+| `86620000000000012345678123456789012345678901` | getInfo | `type=arrecadacao, bankCode=null, currency=null, dueDate=null, amount=0.00, segment=6, valueType=6, reference=null, companyId=12345678, freeField=123456789012345678901` | R22 | derived, unconfirmed | derivado de `boleto.R22` |
+| `84680000001435900240200240500024384221010811` | getInfo | `invalid_check_digit` | R14 | derived | derivado de `boleto.R9` |
+| `85880000002-4 50000064202-0 61220000000-5 00000123456-0` | getInfo | `invalid_check_digit` | R14 | derived | derivado de `boleto.R10` |
+| `858800000025000006420261220000000000001234569` | getInfo | `invalid_input` | R14 | derived | derivado de `boleto.R1` |
 
-Ida e volta (C-SIG-3): vale para as formas em que `parse` tem sucesso. Ver ponto em aberto 1: uma LD com DV de campo errado não passa.
+Ida e volta (C-SIG-3): vale para as formas em que `parse` tem sucesso (código de barras de 44 dígitos). Para LD, ver ponto 1.
 
 ## Pontos em aberto
 
-## Pontos em aberto
-
-1. **Formas LD e C-SIG-3 (DEC-47).** `parse` aceita só o código de barras de 44 dígitos e dá `invalid_input` para LD, então `isValid(x) == isValid(parse(x))` vale onde `parse` tem sucesso. A conversão de LD para código de barras pode ser uma função própria depois.
-2. **Forma canônica.** Em aberto: manter o código de barras de 44 dígitos como forma canônica (proposta), ou usar a LD bancária ou de arrecadação, o que obriga a calcular os DVs de campo.
-3. **Identificadores 0 a 5 e primeiro dígito 8.** A compilação só dá 6, 7, 8 e 9. Hoje rejeitamos 0 a 5 (convenção). Em aberto: confirmar no layout de arrecadação. Também: despachar pelo primeiro dígito 8 supõe que nenhum código de banco (COMPE, 3 dígitos) começa com 8. Em aberto: confirmar em `ParticipantesSTR.csv` (`bcb-participantes-str`, lido; o arquivo não está neste repositório).
-4. **Pesos de arrecadação (R11).** A compilação não diz os pesos de arrecadação. Usamos os do bancário, e os dois exemplos impressos batem. Em aberto: o texto do layout (`febraban-arrecadacao-v8`, não lido) deve confirmar.
-5. **Qual documento é o layout de arrecadação.** `febraban-arrecadacao-v8` não tem URL em `sources.json`. O texto da compilação cita a nota 24 para este layout, mas a lista de referências dá o arquivo FEBRABAN na nota 93: "Layout - Código de Barras - Versão 8 - 11_05_2026". Em aberto: confirmar se é o layout de arrecadação e não o do código de barras bancário. A nota 24 não serve como fonte deste layout.
-6. **Texto do layout bancário.** `febraban-fb-0061-2021` não foi lido. As regras bancárias dependem só de `dr-a14`, e o mapa de campos (R6) tem só o exemplo impresso como prova. Em aberto: isso basta, ou precisamos do texto do layout?
-7. **Data da Carta-Circular 2.926/2000.** 24/07/2000 no texto da compilação e na busca; 25/07/2000 na nota 90 e no metadado do PDF. Em aberto: qual data está certa. A fonte fica `cited` até o PDF ser lido.
-8. **Exemplos sem fonte acessível.** A nota 17 da compilação (`unknown_url`) é a fonte citada para a regra de DAC e para os exemplos de arrecadação. Esses exemplos são `secondary` só porque a compilação os imprime. Em aberto: é preciso uma cópia do layout para confirmá-los.
-9. **Fator e getInfo (sem behaviour doc ainda).** O fator repete a cada 9000 dias (cerca de 24,6 anos), então não dá uma data sozinho. `getInfo` precisa de data de referência ou devolve só o fator. Também em aberto: fator 0000 (sem vencimento), datas antes de 07/10/1997 e a forma de `generate` (opções). Nenhum deles está nas fontes.
-10. **Fonte do reinício do fator.** Além do texto da compilação, a data de 22/02/2025 só aparece no blog Kmee (nota 5), `kmee-fator-2025`, Tier 2, status `cited`. Em aberto: é preciso uma segunda fonte para a data do reinício?
-11. **Situação 2.** A compilação (Tier 2, nota 24) diz que a Situação 2 usa código 988, moeda 0 e ISPB de 8 dígitos no campo 5. Não lido. `isValid` só fica igual se os DVs da Situação 2 forem os mesmos, e a compilação não diz isso. Em aberto: confirmar.
-12. **DEC-60 "5/5".** A contagem da compilação cobre o fator (3 exemplos) e o DAC bancário (2 exemplos). Não cobre a LD nem a arrecadação. Os exemplos de arrecadação não estavam entre os vetores de teste da compilação.
+1. **LD em `parse` e `getInfo` (DEC-47).** `parse` aceita só o código de barras; LD dá `invalid_input`. `getInfo` aceita LD, como `isValid` (C-SIG-6). Recomendação: manter DEC-47 agora, com `parse` só para código de barras. Se a LD também tiver de entrar em `parse`, a regra é simples: `parse` confere os DVs da LD (como `isValid`) antes de montar o código de barras. Assim um DV errado não vira código válido, e o motivo de DEC-47 deixa de valer. Decisão pendente DEC-85.
+2. **Forma canônica.** Código de barras de 44 dígitos (DEC-47). Sem mudança.
+3. **Identificadores 0 a 5 e primeiro dígito 8.** O layout de arrecadação (lido) define só 6 a 9 para o identificador; 0 a 5 ficam como convenção (`false`). O primeiro dígito 8 é "constante 8 para identificar arrecadação" (página 6). Seis códigos do STR começam com 8 (803, 804, 805, 807, 808 e 810, em `bcb-participantes-str`), mas nenhum participa da compensação (coluna "Participa_da_Compe" = Não). Recomendação: manter R3. O STR não diz se algum deles emite boleto.
+4. **Casas decimais e blocos (R11, R22).** O layout de arrecadação diz "em reais" e 11 posições, mas não diz as casas decimais do valor. Usamos 2 casas (não confirmado). Os blocos da LD usam os pesos e o mapa do DV geral: o layout não diz isso, mas as oito LDs impressas (`dr-a14`) batem, e não há exemplo impresso de resto 10 nos blocos (não confirmado).
+5. **Layout de arrecadação.** Resolvido: o texto lido é o layout versão 08 (vigência 01/06/2026), o mesmo arquivo de `sources.json`.
+6. **Texto bancário.** Resolvido para os campos e os DVs (FB-0061, anexo V). Continua em aberto a fórmula do fator: o campo 5 manda para o "anexo VI", que no texto lido trata de devoluções. Ver ponto 9.
+7. **Data da Carta-Circular 2.926/2000.** O texto lido diz 24/07/2000. A nota 90 da compilação e o metadado do PDF dizem 25/07/2000; o PDF não foi lido. Resolvido pelo texto.
+8. **Exemplos impressos do layout.** Os exemplos de cálculo do layout (itens 08 e 10, páginas 14 a 17) usam identificador 2, que o próprio layout não define (6 a 9). Eles provam a conta (somas 139 e 705), mas não entram como vetores de `isValid`. Os vetores de LD e de código de barras impressos vêm de `dr-a14` (nota 17 é `unknown_url`).
+9. **Fator e data (R19, R23).** Decisão pendente DEC-85. Recomendação: (a) com `asOf`, a data com esse fator mais perto de `asOf`, na janela de 4500 dias para cada lado; isso cobre qualquer par emissão e vencimento a menos de 12 anos. (b) Sem `asOf`, o ciclo que começa em 22/02/2025 (último reinício citado), até 22/02/2025 + 9000 dias. Alternativas: exigir `asOf` (sem ele, `invalid_argument`). C-SIG-11 não serve de regra: o fator não é linha de tabela, e "contar todas as datas" não dá uma data. O padrão em 22/02/2025 perde validade quando esse ciclo acabar (por volta de 2049); o integrador deve ter isso na lista de revisão.
+10. **Fonte do reinício (22/02/2025).** Só `dr-a14` e o blog Kmee (ambos Tier 2) dão a data. Precisamos de uma segunda fonte (Carta, Circular ou FEBRABAN) para o reinício.
+11. **Situação 2 (R17).** Em `isValid`, fechado: os DVs da Situação 2 são os mesmos (FB-0061, campos 1 a 4). Em `getInfo`, decisão pendente DEC-85. Recomendação: `unsupported` até decidir a saída do ISPB. Alternativa: devolver o ISPB em campo próprio.
+12. **Segmentos 0 e 8 (R12).** O layout define os segmentos 1 a 7 e 9. `isValid` hoje aceita 0 e 8, porque R12 não confere o segmento. Decisão pendente DEC-85. Opções: (a) manter R12; (b) recusar 0 e 8. Recomendação: (b), porque o layout lido não define esses segmentos.
+13. **A Carta-Circular ainda vale?** A Res. 443 revoga a Circular 3.598 (e a 3.656 e a 3.956) e não cita a Carta 2.926. Não conferimos se a Carta segue em vigor. R4, R6, R16 e R18 se apoiam nela.
+14. **Fator entre 0001 e 0999 (R20).** Convenção: `getInfo` dá `invalid_input`; `isValid` aceita (R12). Recomendação: manter.
+15. **Valor zero.** Valor zero vira `"0.00"`, não `null`. A Carta-Circular (página 3) diz que sem valor no código de barras vai zero. Recomendação: manter.

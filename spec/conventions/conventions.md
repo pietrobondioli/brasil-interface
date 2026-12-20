@@ -21,6 +21,7 @@ Every catalog function has exactly one `kind`. The kind fixes the shape of the s
 | `list` | `list`, `listBy*`, `getRegions`, `getHolidays` | `(options?) -> list<T>`; `listBy*` take their key as the first argument | Bad option or key -> `invalid_argument`. Empty result -> empty list. Order: C-NULL-2. No generic `filter` parameter: `listBy*` covers filtering (DEC-72) |
 | `convert` | `convertTo*`, `removeInternationalDialingCode`, `removeAccents`, `capitalize` | `(value, options?) -> value` | Raises `invalid_input` |
 | `calendar` | `addBusinessDays`, `subBusinessDays`, `differenceInBusinessDays` | `(date, n \| date, options?) -> date \| int` (dates are ISO strings, C-SIG-10) | Raises `invalid_input` for a bad date, `invalid_argument` / `unsupported` for options |
+| `build` | `build` | `(record<T>) -> string`: assembles a payload from a record (`pixCode.build`) | Raises `invalid_argument` for a bad field (C-ERR-3 `field` names it) |
 | `network` | Functions of upstream domains (`ibge.getMunicipality`, `bcbSgs.getSeries`, …), `cep.getAddressInfo`, `cep.getInfoByAddress` | `(args..., options?) -> Record \| none` for single results, `Record[]` (possibly empty, C-NULL-2) for searches; async where the platform is async (C-NET-1) | Raises a network error kind (C-ERR-2) |
 
 Rules:
