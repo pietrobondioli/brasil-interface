@@ -1,0 +1,10 @@
+[package]
+name = "brasil_interface_apis"
+description = "Clients for official Brazilian public APIs (IBGE localidades)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true

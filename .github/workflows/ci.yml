@@ -42,6 +42,8 @@ jobs:
         run: make spec
       - name: Script tests
         run: make scripts-test
+      - name: Draft contracts answer their own cases
+        run: make contracts
       - name: Generated files are up to date
         run: make check-generated
       - name: Workflow lint

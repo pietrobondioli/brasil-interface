@@ -1,0 +1,958 @@
+{
+ "$schema": "../../../spec/schema/contract.schema.json",
+ "domain": "cnh",
+ "status": "draft",
+ "specVersion": "0.1.0",
+ "title": {
+  "pt-BR": "CNH",
+  "en": "CNH"
+ },
+ "summary": {
+  "pt-BR": "Número de registro nacional da CNH: 11 posições, 2 dígitos verificadores.",
+  "en": "National driver licence registration number: 11 positions, 2 check digits."
+ },
+ "provenance": "consensus",
+ "normalisation": {
+  "separators": [
+   " "
+  ],
+  "alphabet": "digits",
+  "case": "none",
+  "length": [
+   11
+  ],
+  "padding": null,
+  "mask": null,
+  "rejectAllSame": {
+   "rule": "cnh.R6"
+  }
+ },
+ "types": {},
+ "rules": [
+  {
+   "id": "cnh.R1",
+   "text": {
+    "pt-BR": "O número tem 11 posições: as posições 1-9 são a base (BINCO), as posições 10-11 são os dígitos verificadores DV1 e DV2. Qualquer outro tamanho é inválido",
+    "en": "The number has 11 positions: positions 1-9 are the base (BINCO), positions 10-11 are the check digits DV1 and DV2. Any other length is invalid"
+   },
+   "provenance": "official",
+   "sources": [
+    {
+     "id": "res-contran-1020-2025",
+     "locator": "`res-contran-1020-2025` art. 10, I",
+     "status": "read"
+    }
+   ]
+  },
+  {
+   "id": "cnh.R2",
+   "text": {
+    "pt-BR": "O alfabeto são os dígitos ASCII `0`-`9`. A Resolução 1.020 diz \"caracteres\", então letras podem ser permitidas. Até ler a regra, uma letra torna o valor inválido",
+    "en": "The alphabet is ASCII digits `0`-`9`. Res. 1.020 says \"caracteres\", so letters may be allowed. Until that is read, a letter makes the value invalid"
+   },
+   "provenance": "convention",
+   "sources": [
+    {
+     "id": "res-contran-1020-2025",
+     "locator": "`res-contran-1020-2025` art. 10, I; C-NORM-3",
+     "status": "unconfirmed"
+    }
+   ]
+  },
+  {
+   "id": "cnh.R3",
+   "text": {
+    "pt-BR": "Só o espaço ASCII é removido como separador (C-NORM-2, C-NORM-3). Qualquer outro caractere que não seja dígito torna o valor inválido",
+    "en": "Only the ASCII space is removed as a separator (C-NORM-2, C-NORM-3). Any other non-digit character makes the value invalid"
+   },
+   "provenance": "convention",
+   "sources": []
+  },
+  {
+   "id": "cnh.R4",
+   "text": {
+    "pt-BR": "DV1 (posição 10): s1 = Σ d[i] × (9 − i) para i = 0..8 (pesos 9, 8, …, 1 nas posições 1-9). r1 = s1 mod 11. Se r1 = 10, então dv1 = 0 e dsc = 2. Senão dv1 = r1 e dsc = 0. Mapa completo na tabela abaixo",
+    "en": "DV1 (position 10): s1 = Σ d[i] × (9 − i) for i = 0..8 (weights 9, 8, …, 1 on positions 1-9). r1 = s1 mod 11. If r1 = 10, then dv1 = 0 and dsc = 2. Otherwise dv1 = r1 and dsc = 0. Full map in the table below"
+   },
+   "provenance": "consensus",
+   "sources": [
+    {
+     "id": "dr-a3",
+     "locator": "`dr-a3` item 1",
+     "status": "cited"
+    }
+   ],
+   "descriptor": {
+    "type": "custom",
+    "lean": "Brasil.Cnh.checkDigits",
+    "steps": {
+     "pt-BR": [
+      "DV1 (posição 10): s1 = Σ d[i] × (9 − i) para i = 0..8 (pesos 9, 8, …, 1 nas posições 1-9). r1 = s1 mod 11. Se r1 = 10, então dv1 = 0 e dsc = 2. Senão dv1 = r1 e dsc = 0. Mapa completo na tabela abaixo"
+     ],
+     "en": [
+      "DV1 (position 10): s1 = Σ d[i] × (9 − i) for i = 0..8 (weights 9, 8, …, 1 on positions 1-9). r1 = s1 mod 11. If r1 = 10, then dv1 = 0 and dsc = 2. Otherwise dv1 = r1 and dsc = 0. Full map in the table below"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cnh.R5",
+   "text": {
+    "pt-BR": "DV2 (posição 11): s2 = Σ d[i] × (i + 1) para i = 0..8 (pesos 1, …, 9 nas posições 1-9; o DV1 não entra na soma). r2 = s2 mod 11. x2 = r2 − dsc. Se x2 < 0, x2 = x2 + 11. dv2 = 0 se x2 ≥ 10, senão dv2 = x2. Mapa completo na tabela abaixo",
+    "en": "DV2 (position 11): s2 = Σ d[i] × (i + 1) for i = 0..8 (weights 1, …, 9 on positions 1-9; DV1 is not in the sum). r2 = s2 mod 11. x2 = r2 − dsc. If x2 < 0, x2 = x2 + 11. dv2 = 0 if x2 ≥ 10, else dv2 = x2. Full map in the table below"
+   },
+   "provenance": "consensus",
+   "sources": [
+    {
+     "id": "dr-a3",
+     "locator": "`dr-a3` item 2",
+     "status": "cited"
+    }
+   ],
+   "descriptor": {
+    "type": "custom",
+    "lean": "Brasil.Cnh.checkDigits",
+    "steps": {
+     "pt-BR": [
+      "DV2 (posição 11): s2 = Σ d[i] × (i + 1) para i = 0..8 (pesos 1, …, 9 nas posições 1-9; o DV1 não entra na soma). r2 = s2 mod 11. x2 = r2 − dsc. Se x2 < 0, x2 = x2 + 11. dv2 = 0 se x2 ≥ 10, senão dv2 = x2. Mapa completo na tabela abaixo"
+     ],
+     "en": [
+      "DV2 (position 11): s2 = Σ d[i] × (i + 1) for i = 0..8 (weights 1, …, 9 on positions 1-9; DV1 is not in the sum). r2 = s2 mod 11. x2 = r2 − dsc. If x2 < 0, x2 = x2 + 11. dv2 = 0 if x2 ≥ 10, else dv2 = x2. Full map in the table below"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cnh.R6",
+   "text": {
+    "pt-BR": "Um número cujos 11 dígitos são todos iguais é inválido, mesmo que DV1 e DV2 batam. Exemplo: `00000000000`",
+    "en": "A number whose 11 digits are all the same is invalid, even if DV1 and DV2 match. Example: `00000000000`"
+   },
+   "provenance": "consensus",
+   "sources": [
+    {
+     "id": "dr-a3",
+     "locator": "`dr-a3` item 2 (\"rejeitando-se sequências de 11 dígitos repetidos\")",
+     "status": "cited"
+    }
+   ]
+  },
+  {
+   "id": "cnh.R7",
+   "text": {
+    "pt-BR": "`isValid` retorna `true` só se R1 a R5 valerem (DV1 e DV2 iguais aos valores calculados) e R6 não se aplicar",
+    "en": "`isValid` returns `true` only if R1 to R5 hold (DV1 and DV2 equal the computed values) and R6 does not apply"
+   },
+   "provenance": "consensus",
+   "sources": []
+  },
+  {
+   "id": "cnh.R8",
+   "text": {
+    "pt-BR": "A variante do site toolsgratis.com.br não é usada. Ela inverte os pesos (1..9 no DV1, 9..1 no DV2) e soma o dsc em vez de subtrair. Falha no vetor de ouro da compilação `62472927637` (o DV1 dela dá 7, o DV1 real é 3) e em registros reais de DETRAN",
+    "en": "The toolsgratis.com.br variant is not used. It reverses the weights (1..9 on DV1, 9..1 on DV2) and adds dsc instead of subtracting it. It fails the compilation's gold vector `62472927637` (its DV1 is 7, the real DV1 is 3) and real DETRAN records"
+   },
+   "provenance": "convention",
+   "sources": [
+    {
+     "id": "dr-a3",
+     "locator": "`dr-a3` (names the variant)",
+     "status": "cited"
+    }
+   ],
+   "docOnly": true
+  },
+  {
+   "id": "cnh.R9",
+   "text": {
+    "pt-BR": "`format` retorna a máscara de exibição. Nenhuma fonte dá uma, então `format` não é especificado até o ponto em aberto 2 ser decidido",
+    "en": "`format` returns the display mask. No source gives one, so `format` is not specified until open point 2 is decided"
+   },
+   "provenance": "convention",
+   "sources": []
+  },
+  {
+   "id": "cnh.R10",
+   "text": {
+    "pt-BR": "`parse` retorna a forma canônica de 11 dígitos de um valor que cumpre R1-R3. Não confere R4-R7 (C-SIG-2)",
+    "en": "`parse` returns the 11-digit canonical form of a value that passes R1-R3. It does not check R4-R7 (C-SIG-2)"
+   },
+   "provenance": "convention",
+   "sources": []
+  },
+  {
+   "id": "cnh.R11",
+   "text": {
+    "pt-BR": "`generate` retorna um valor que cumpre R1-R3 e R4-R7. Os 9 dígitos da base são aleatórios uniformes. A saída é só para teste: uma CNH gerada pode pertencer a uma pessoa real",
+    "en": "`generate` returns a value that passes R1-R3, R4-R7. The 9 base digits are uniform random. The output is test data only: a generated CNH can belong to a real person"
+   },
+   "provenance": "convention",
+   "sources": []
+  }
+ ],
+ "functions": {
+  "isValid": {
+   "kind": "predicate",
+   "summary": {
+    "pt-BR": "Diz se o valor é um número de CNH válido.",
+    "en": "Tells whether the value is a valid CNH number."
+   },
+   "params": [
+    {
+     "name": "value",
+     "type": "string"
+    }
+   ],
+   "returns": {
+    "type": "bool"
+   },
+   "rules": [
+    "cnh.R1",
+    "cnh.R2",
+    "cnh.R3",
+    "cnh.R4",
+    "cnh.R5",
+    "cnh.R6",
+    "cnh.R7"
+   ],
+   "errors": [],
+   "oracle": {
+    "lean": "Brasil.Cnh.isValid",
+    "fuzz": {
+     "lengths": [
+      0,
+      20
+     ],
+     "classes": [
+      "digits",
+      "separators",
+      "letters",
+      "lowercase",
+      "whitespace",
+      "unicode-digits",
+      "near-valid"
+     ]
+    }
+   }
+  },
+  "format": {
+   "kind": "format",
+   "summary": {
+    "pt-BR": "Sem máscara definida por fonte (DEC-43): levanta unsupported.",
+    "en": "No sourced mask (DEC-43): raises unsupported."
+   },
+   "params": [
+    {
+     "name": "value",
+     "type": "string"
+    }
+   ],
+   "returns": {
+    "type": "string"
+   },
+   "rules": [
+    "cnh.R9"
+   ],
+   "errors": [
+    "unsupported"
+   ]
+  },
+  "parse": {
+   "kind": "parse",
+   "summary": {
+    "pt-BR": "Devolve a forma canônica (11 dígitos).",
+    "en": "Returns the canonical form (11 digits)."
+   },
+   "params": [
+    {
+     "name": "value",
+     "type": "string"
+    }
+   ],
+   "returns": {
+    "type": "string"
+   },
+   "rules": [
+    "cnh.R1",
+    "cnh.R2",
+    "cnh.R3",
+    "cnh.R10"
+   ],
+   "errors": [
+    "invalid_input"
+   ]
+  },
+  "generate": {
+   "kind": "generate",
+   "summary": {
+    "pt-BR": "Gera uma CNH válida. Só para dados de teste.",
+    "en": "Generates a valid CNH. Test data only."
+   },
+   "params": [],
+   "returns": {
+    "type": "string"
+   },
+   "rules": [
+    "cnh.R11"
+   ],
+   "errors": []
+  }
+ },
+ "cases": [
+  {
+   "id": "cnh.isValid.0001",
+   "fn": "cnh.isValid",
+   "args": [
+    "62472927637"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cnh.R4",
+    "cnh.R5",
+    "cnh.R7"
+   ],
+   "source": {
+    "kind": "secondary",
+    "doc": "dr-a3",
+    "locator": "section A3 item 2 (s1 = 212, s2 = 238)"
+   }
+  },
+  {
+   "id": "cnh.isValid.0002",
+   "fn": "cnh.isValid",
+   "args": [
+    "54321987682"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cnh.R4",
+    "cnh.R5",
+    "cnh.R7"
+   ],
+   "source": {
+    "kind": "secondary",
+    "doc": "dr-a3",
+    "locator": "section A3 item 2 (s1 = 195, s2 = 255)"
+   }
+  },
+  {
+   "id": "cnh.isValid.0003",
+   "fn": "cnh.isValid",
+   "args": [
+    "98765432109"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cnh.R4",
+    "cnh.R5",
+    "cnh.R7"
+   ],
+   "source": {
+    "kind": "secondary",
+    "doc": "dr-a3",
+    "locator": "section A3 item 2 (s1 = 285, s2 = 165)"
+   }
+  },
+  {
+   "id": "cnh.isValid.0004",
+   "fn": "cnh.isValid",
+   "args": [
+    "01234567807"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cnh.R4",
+    "cnh.R5",
+    "cnh.R7"
+   ],
+   "source": {
+    "kind": "secondary",
+    "doc": "dr-a3",
+    "locator": "section A3 item 2 (s1 = 120, s2 = 240)"
+   }
+  },
+  {
+   "id": "cnh.isValid.0005",
+   "fn": "cnh.isValid",
+   "args": [
+    "32771318490"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cnh.R4",
+    "cnh.R5",
+    "cnh.R7"
+   ],
+   "source": {
+    "kind": "secondary",
+    "doc": "dr-a3",
+    "locator": "section A3 item 2 (s1 = 174, s2 = 186)"
+   }
+  },
+  {
+   "id": "cnh.isValid.0006",
+   "fn": "cnh.isValid",
+   "args": [
+    "00000018200"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cnh.R4",
+    "cnh.R5"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cnh.R5"
+   }
+  },
+  {
+   "id": "cnh.isValid.0007",
+   "fn": "cnh.isValid",
+   "args": [
+    "62472927630"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnh.R5"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cnh.R5"
+   }
+  },
+  {
+   "id": "cnh.isValid.0008",
+   "fn": "cnh.isValid",
+   "args": [
+    "98765432100"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnh.R5"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cnh.R5"
+   }
+  },
+  {
+   "id": "cnh.isValid.0009",
+   "fn": "cnh.isValid",
+   "args": [
+    "00000000000"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnh.R6"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cnh.R6"
+   }
+  },
+  {
+   "id": "cnh.isValid.0010",
+   "fn": "cnh.isValid",
+   "args": [
+    "11111111111"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnh.R6"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cnh.R6"
+   }
+  },
+  {
+   "id": "cnh.isValid.0011",
+   "fn": "cnh.isValid",
+   "args": [
+    "6247292763"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnh.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-7"
+   }
+  },
+  {
+   "id": "cnh.isValid.0012",
+   "fn": "cnh.isValid",
+   "args": [
+    "624729276370"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnh.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-7"
+   }
+  },
+  {
+   "id": "cnh.isValid.0013",
+   "fn": "cnh.isValid",
+   "args": [
+    "6247292763A"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnh.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cnh.isValid.0014",
+   "fn": "cnh.isValid",
+   "args": [
+    "62472927637"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cnh.R7"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-6"
+   }
+  },
+  {
+   "id": "cnh.isValid.0015",
+   "fn": "cnh.isValid",
+   "args": [
+    ""
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnh.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "cnh.isValid.0016",
+   "fn": "cnh.isValid",
+   "args": [
+    "   "
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnh.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "cnh.isValid.0017",
+   "fn": "cnh.isValid",
+   "args": [
+    "62472 927637"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cnh.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   },
+   "tags": [
+    "masked"
+   ]
+  },
+  {
+   "id": "cnh.isValid.0018",
+   "fn": "cnh.isValid",
+   "args": [
+    " 62472927637 "
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cnh.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   },
+   "tags": [
+    "masked"
+   ]
+  },
+  {
+   "id": "cnh.isValid.0019",
+   "fn": "cnh.isValid",
+   "args": [
+    "624.729.276-37"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnh.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cnh.isValid.0020",
+   "fn": "cnh.isValid",
+   "args": [
+    " 62472927637 "
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cnh.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cnh.isValid.0021",
+   "fn": "cnh.isValid",
+   "args": [
+    "　62472927637"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cnh.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cnh.isValid.0022",
+   "fn": "cnh.isValid",
+   "args": [
+    "624 72927637"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnh.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cnh.isValid.0023",
+   "fn": "cnh.isValid",
+   "args": [
+    "６２４７２９２７６３７"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnh.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   },
+   "tags": [
+    "unicode-digits"
+   ]
+  },
+  {
+   "id": "cnh.isValid.0024",
+   "fn": "cnh.isValid",
+   "args": [
+    "٦٢٤٧٢٩٢٧٦٣٧"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnh.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   },
+   "tags": [
+    "unicode-digits"
+   ]
+  },
+  {
+   "id": "cnh.isValid.0025",
+   "fn": "cnh.isValid",
+   "args": [
+    "62472927637                                                                                                                                                                                                                                                          "
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnh.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [
+    "length-cap"
+   ]
+  },
+  {
+   "id": "cnh.isValid.0026",
+   "fn": "cnh.isValid",
+   "args": [
+    52998224725
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnh.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "cnh.parse.0001",
+   "fn": "cnh.parse",
+   "args": [
+    ""
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnh.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "cnh.parse.0002",
+   "fn": "cnh.parse",
+   "args": [
+    52998224725
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnh.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "cnh.parse.0003",
+   "fn": "cnh.parse",
+   "args": [
+    "62472927637                                                                                                                                                                                                                                                          "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnh.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [
+    "length-cap"
+   ]
+  },
+  {
+   "id": "cnh.parse.0004",
+   "fn": "cnh.parse",
+   "args": [
+    "62472 927637"
+   ],
+   "expect": {
+    "returns": "62472927637"
+   },
+   "rules": [
+    "cnh.R10"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-6"
+   }
+  },
+  {
+   "id": "cnh.parse.0005",
+   "fn": "cnh.parse",
+   "args": [
+    "6247292763"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnh.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-7"
+   }
+  },
+  {
+   "id": "cnh.parse.0006",
+   "fn": "cnh.parse",
+   "args": [
+    "624.729.276-37"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnh.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cnh.generate.0001",
+   "fn": "cnh.generate",
+   "args": [],
+   "expect": {
+    "satisfies": {
+     "fn": "cnh.isValid",
+     "repeat": 200
+    }
+   },
+   "rules": [
+    "cnh.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-5"
+   }
+  },
+  {
+   "id": "cnh.generate.0002",
+   "fn": "cnh.generate",
+   "args": [],
+   "expect": {
+    "matches": "^[0-9]{11}$"
+   },
+   "rules": [
+    "cnh.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-6"
+   }
+  },
+  {
+   "id": "cnh.format.0001",
+   "fn": "cnh.format",
+   "args": [
+    "62472927637"
+   ],
+   "expect": {
+    "error": {
+     "kind": "unsupported"
+    }
+   },
+   "rules": [
+    "cnh.R9"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "DEC-43"
+   }
+  }
+ ]
+}

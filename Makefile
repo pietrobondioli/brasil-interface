@@ -18,10 +18,14 @@ spec: ## Spec checks (catalog, docs, descriptor format)
 
 scripts-test: ## Unit tests for scripts/ and tools/
 	python3 -I -m unittest discover -s scripts
-	@if [ -d tools ]; then python3 -I -m unittest discover -s tools -p 'test_*.py'; fi
+	@for d in tools/*/; do if ls $$d/test_*.py >/dev/null 2>&1; then python3 -I -m unittest discover -s $$d -p 'test_*.py'; fi; done
 
-generate: ## Regenerate every generated file from spec/
-	@if [ -f tools/codegen/main.py ]; then python3 -I tools/codegen/main.py; fi
+contracts: ## Contract interpreter over every draft contract case (gaps = facts the contract JSON lacks)
+	python3 -I tools/contract/check.py
+
+generate: ## Regenerate every generated file from spec/ (and spec-draft/)
+	python3 -I spec-draft/build_contracts.py >/dev/null
+	python3 -I tools/codegen/main.py
 
 check-generated: generate ## Fail if generated files are out of date
 	@git diff --exit-code --stat -- . || { echo "Generated files are stale: run 'make generate' and commit."; exit 1; }
@@ -44,4 +48,4 @@ setup-hooks: ## Use .githooks (gitleaks on staged files)
 doctor: ## Show tool versions in the default shell
 	@nix develop -c bash -c 'for t in node cargo lean python3 java php dotnet go ruby dart elixir; do printf "%-8s " $$t; $$t --version 2>&1 | head -1; done'
 
-.PHONY: help spec scripts-test generate check-generated ci plan pr-ready setup-hooks doctor
+.PHONY: help spec contracts scripts-test generate check-generated ci plan pr-ready setup-hooks doctor

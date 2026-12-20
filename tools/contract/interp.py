@@ -1,0 +1,206 @@
+"""Contract interpreter: runs isValid, parse, format and generate from contract.json alone.
+
+It proves a contract is complete: if a case needs knowledge that is not in the
+contract (prose tables, custom descriptors), the interpreter says so instead of
+guessing. It is a spec tool and a second oracle next to the Lean model; no
+library may import it. Stdlib only.
+"""
+
+import json
+import random
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DIGITS = "0123456789"
+UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+# C-NORM-2: Unicode White_Space, listed so no platform trim is involved.
+WHITE_SPACE = frozenset(
+    [chr(c) for c in range(0x09, 0x0E)]
+    + [" ", "\u0085", " ", " "]
+    + [chr(c) for c in range(0x2000, 0x200B)]
+    + [" ", " ", " ", " ", "　"]
+)
+CAP = 256  # C-NORM-8, counted in code points here (see feedback F4)
+
+
+class NotInContract(Exception):
+    """The contract does not hold enough to answer; the answer lives in prose or Lean."""
+
+
+class Error(Exception):
+    def __init__(self, kind):
+        super().__init__(kind)
+        self.kind = kind
+
+
+def contract_path(domain):
+    for base in ("spec/domains", "spec-draft/domains"):
+        p = ROOT / base / domain / "contract.json"
+        if p.exists():
+            return p
+    raise FileNotFoundError(domain)
+
+
+def load(domain):
+    return json.loads(contract_path(domain).read_text())
+
+
+def alphabet(name):
+    return {"digits": DIGITS, "alnum-upper": DIGITS + UPPER}[name] if isinstance(name, str) else "".join(name)
+
+
+def trim(s):
+    a, b = 0, len(s)
+    while a < b and s[a] in WHITE_SPACE:
+        a += 1
+    while b > a and s[b - 1] in WHITE_SPACE:
+        b -= 1
+    return s[a:b]
+
+
+def normalise(n, value):
+    """C-NORM-1..8 for one domain. Returns the canonical form, or raises Error(invalid_input)."""
+    if not isinstance(value, str) or len(value) > CAP:
+        raise Error("invalid_input")
+    s = trim(value)
+    s = "".join(c for c in s if c not in n["separators"])
+    if n.get("case") == "upper":
+        s = "".join(chr(ord(c) - 32) if "a" <= c <= "z" else c for c in s)
+    alpha = alphabet(n["alphabet"])
+    if len(s) not in n["length"] or any(c not in alpha for c in s):
+        raise Error("invalid_input")
+    for span, kind in n.get("positionAlphabet", {}).items():
+        a, _, b = span.partition("-")
+        if any(c not in alphabet(kind) for c in s[int(a) - 1 : int(b or a)]):
+            raise Error("invalid_input")
+    pad = n.get("padding")
+    if pad and len(s) in pad["from"]:
+        s = s.rjust(pad["to"], "0")
+    return s
+
+
+def char_value(c, how):
+    return int(c) if how == "digit" else ord(c) - 48
+
+
+def weights(d, n):
+    w = d["weights"]
+    if isinstance(w, list):
+        return w
+    out = [w["cycle"][i % len(w["cycle"])] for i in range(n)]
+    return out[::-1] if w["from"] == "right" else out
+
+
+def accepted(d, s, mode):
+    """Set of chars accepted at d.target (generators take `strict`, or the first of a list)."""
+    if d["type"] != "weighted-sum":
+        raise NotInContract(f"descriptor type {d['type']} ({d.get('lean')}) is only executable in Lean")
+    xs = [char_value(s[p - 1], d["charValue"]) for p in d["inputs"]]
+    prods = [x * w for x, w in zip(xs, weights(d, len(xs)))]
+    if d.get("productTransform") == "digit-sum":
+        prods = [sum(map(int, str(p))) for p in prods]
+    total, m = sum(prods), d["modulus"]
+    v = {
+        "remainder": total % m,
+        "complement": m - total % m,
+        "times10-remainder": (total * 10) % m,
+        "complement-mod": (m - total % m) % m,
+    }[d["value"]]
+    table = dict(d.get("map", {}))
+    for cond in d.get("mapWhen", []):
+        if "".join(s[p - 1] for p in cond["if"]["positions"]) in cond["if"]["in"]:
+            table.update(cond["map"])
+            break
+    out = table.get(str(v), str(v))
+    if isinstance(out, dict):
+        out = out[mode] if mode else out["strict"]
+    return [out] if isinstance(out, str) else list(out)
+
+
+def descriptors(c):
+    ds = [r["descriptor"] for r in c["rules"] if "descriptor" in r]
+    for d in ds:
+        if d["type"] != "weighted-sum":
+            raise NotInContract(f"descriptor type {d['type']} ({d.get('lean')}) is only executable in Lean")
+    return sorted(ds, key=lambda d: d["target"])
+
+
+def check_options(fn, options):
+    spec = {o["name"]: o for o in fn.get("options", [])}
+    for k, v in options.items():
+        o = spec.get(k)
+        if o is None:
+            raise Error("invalid_argument")
+        t = o["type"]
+        if t.startswith("enum<") and v not in t[5:-1].split(","):
+            raise Error("invalid_argument")
+        if t == "bool" and not isinstance(v, bool):
+            raise Error("invalid_argument")
+    return {**{k: o["default"] for k, o in spec.items()}, **options}
+
+
+def is_valid(c, value, mode="permissive"):
+    try:
+        s = normalise(c["normalisation"], value)
+    except Error:
+        return False
+    if c["normalisation"].get("rejectAllSame") and len(set(s)) == 1:
+        return False
+    for k in c.get("constraints", []):  # proposed field, feedback F17
+        if "".join(s[p - 1] for p in k["positions"]) not in k["in"]:
+            return False
+    return all(s[d["target"] - 1] in accepted(d, s, mode) for d in descriptors(c))
+
+
+def apply_mask(mask, s):
+    if not mask:
+        raise NotInContract("no mask")
+    it = iter(s)
+    return "".join(next(it) if ch == "d" else ch for ch in mask)
+
+
+def generate(c, opts):
+    n = c["normalisation"]
+    length = max(n["length"])
+    alpha = alphabet(n["alphabet"])
+    ds = descriptors(c)
+    targets = {d["target"] for d in ds}
+    while True:
+        s = [random.choice(alpha) for _ in range(length)]
+        for span, kind in n.get("positionAlphabet", {}).items():
+            a, _, b = span.partition("-")
+            for i in range(int(a) - 1, int(b or a)):
+                s[i] = random.choice(alphabet(kind))
+        for d in ds:
+            s[d["target"] - 1] = "0"
+        for d in ds:
+            s[d["target"] - 1] = accepted(d, "".join(s), None)[0]
+        out = "".join(s)
+        if targets and is_valid(c, out, "strict"):
+            break
+        if not targets:
+            raise NotInContract("no executable descriptors")
+    return apply_mask(n["mask"], out) if opts.get("formatted") else out
+
+
+def call(fn_id, args, options=None):
+    domain, op = fn_id.split(".")
+    c = load(domain)
+    fn = c["functions"][op]
+    opts = check_options(fn, options or {})
+    n = c["normalisation"]
+    kind = fn["kind"]
+    if kind == "predicate":
+        return is_valid(c, args[0], opts.get("mode", "permissive"))
+    if "unsupported" in fn["errors"] and kind == "format":
+        raise Error("unsupported")
+    if kind == "parse":
+        return normalise(n, args[0])
+    if kind == "format":
+        s = apply_mask(n["mask"], normalise(n, args[0]))
+        if opts.get("obfuscate"):
+            raise NotInContract("obfuscate pattern lives in prose (cpf.R8)")
+        return s
+    if kind == "generate":
+        return generate(c, opts)
+    raise NotInContract(f"kind {kind} has no machine form in the contract")
