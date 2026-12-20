@@ -4048,7 +4048,7 @@
    "sources": [
     "ibge-localidades-api"
    ],
-   "note": "DEC-52."
+   "note": "DEC-52. Lead for the doc: IBGE answers HTTP 200 with [] for an unknown municipality or UF, never 404, so the doc maps [] to none; a malformed code or unknown UF raises invalid_argument before the request (C-ERR-2)."
   },
   {
    "id": "ibge.getMunicipality",
@@ -4067,7 +4067,7 @@
    "sources": [
     "ibge-localidades-api"
    ],
-   "note": "DEC-52."
+   "note": "DEC-52. Lead for the doc: IBGE answers HTTP 200 with [] for an unknown municipality or UF, never 404, so the doc maps [] to none; a malformed code or unknown UF raises invalid_argument before the request (C-ERR-2)."
   },
   {
    "id": "ibge.getCnae",
