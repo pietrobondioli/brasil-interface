@@ -1,209 +1,324 @@
 {
- "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written from its behaviour doc.",
- "domain": "cpf",
- "normalisation": {
-  "separators": [
-   ".",
-   "-",
-   " "
+  "$schema": "../../schema/contract.schema.json",
+  "$comment": "Format example, not an approved contract. Shows normalisation, two weighted-sum descriptors and rejectAllSame.",
+  "domain": "cpf",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "CPF",
+    "en": "CPF"
+  },
+  "summary": {
+    "pt-BR": "Valida um CPF pelos dígitos verificadores.",
+    "en": "Validates a CPF by its check digits."
+  },
+  "normalisation": {
+    "separators": [
+      ".",
+      "-",
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      11
+    ],
+    "mask": "ddd.ddd.ddd-dd",
+    "rejectAllSame": {
+      "rule": "cpf.R5"
+    }
+  },
+  "rules": [
+    {
+      "id": "cpf.R1",
+      "text": {
+        "pt-BR": "Depois da normalização o valor tem exatamente 11 dígitos ASCII",
+        "en": "After normalisation the value is exactly 11 ASCII digits"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a1",
+          "locator": "`dr-a1` (length); C-NORM-1..8",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cpf.R2",
+      "text": {
+        "pt-BR": "Os separadores são `.`, `-` e espaço, em qualquer posição e quantidade. Qualquer outro caractere torna o valor inválido",
+        "en": "Separators are `.`, `-` and space, at any position, any number of times. Any other character makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cpf.R3",
+      "text": {
+        "pt-BR": "DV1 (posição 10): pesos 10,9,8,7,6,5,4,3,2 nas posições 1-9; s1 = Σ; r1 = s1 mod 11; DV1 = 0 se r1 ∈ {0,1}, senão 11 − r1",
+        "en": "DV1 (position 10): weights 10,9,8,7,6,5,4,3,2 on positions 1-9; s1 = Σ; r1 = s1 mod 11; DV1 = 0 if r1 ∈ {0,1}, else 11 − r1"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a1",
+          "locator": "`dr-a1`",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "weighted-sum",
+        "target": 10,
+        "inputs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "charValue": "digit",
+        "weights": [
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2
+        ],
+        "modulus": 11,
+        "value": "complement",
+        "map": {
+          "10": "0",
+          "11": "0"
+        }
+      }
+    },
+    {
+      "id": "cpf.R4",
+      "text": {
+        "pt-BR": "DV2 (posição 11): pesos 11,10,9,8,7,6,5,4,3,2 nas posições 1-10 (com o DV1); s2 = Σ; r2 = s2 mod 11; DV2 = 0 se r2 ∈ {0,1}, senão 11 − r2",
+        "en": "DV2 (position 11): weights 11,10,9,8,7,6,5,4,3,2 on positions 1-10 (DV1 included); s2 = Σ; r2 = s2 mod 11; DV2 = 0 if r2 ∈ {0,1}, else 11 − r2"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a1",
+          "locator": "`dr-a1`",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "weighted-sum",
+        "target": 11,
+        "inputs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "charValue": "digit",
+        "weights": [
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2
+        ],
+        "modulus": 11,
+        "value": "complement",
+        "map": {
+          "10": "0",
+          "11": "0"
+        }
+      }
+    },
+    {
+      "id": "cpf.R5",
+      "text": {
+        "pt-BR": "Um valor com os 11 dígitos iguais (`00000000000` a `99999999999`) é inválido, mesmo passando em R3 e R4",
+        "en": "A value whose 11 digits are all the same (`00000000000` to `99999999999`) is invalid, even though it passes R3 and R4"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a1",
+          "locator": "`dr-a1` (\"devem ser rejeitadas por inexistirem na base da RFB\")",
+          "status": "read"
+        }
+      ]
+    }
   ],
-  "alphabet": [
-   "0",
-   "1",
-   "2",
-   "3",
-   "4",
-   "5",
-   "6",
-   "7",
-   "8",
-   "9"
-  ],
-  "length": [
-   11
-  ],
-  "case": "none",
-  "rejectAllSame": true
- },
- "descriptors": [
-  {
-   "id": "cpf.R3",
-   "target": 10,
-   "inputs": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9
-   ],
-   "charValue": "digit",
-   "weights": [
-    10,
-    9,
-    8,
-    7,
-    6,
-    5,
-    4,
-    3,
-    2
-   ],
-   "modulus": 11,
-   "value": "complement",
-   "map": {
-    "10": "0",
-    "11": "0"
-   }
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Valida um CPF pelos dígitos verificadores.",
+        "en": "Validates a CPF by its check digits."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "cpf.R1",
+        "cpf.R2",
+        "cpf.R3",
+        "cpf.R4",
+        "cpf.R5"
+      ],
+      "errors": []
+    }
   },
-  {
-   "id": "cpf.R4",
-   "target": 11,
-   "inputs": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10
-   ],
-   "charValue": "digit",
-   "weights": [
-    11,
-    10,
-    9,
-    8,
-    7,
-    6,
-    5,
-    4,
-    3,
-    2
-   ],
-   "modulus": 11,
-   "value": "complement",
-   "map": {
-    "10": "0",
-    "11": "0"
-   }
-  }
- ],
- "cases": [
-  {
-   "id": "cpf.isValid.ex1",
-   "fn": "cpf.isValid",
-   "args": [
-    "111.444.777-35"
-   ],
-   "expect": {
-    "returns": true
-   },
-   "rules": [],
-   "source": {
-    "kind": "secondary",
-    "doc": "dr-a1",
-    "locator": "test vectors"
-   }
-  },
-  {
-   "id": "cpf.isValid.ex2",
-   "fn": "cpf.isValid",
-   "args": [
-    "123.456.789-09"
-   ],
-   "expect": {
-    "returns": true
-   },
-   "rules": [],
-   "source": {
-    "kind": "secondary",
-    "doc": "dr-a1",
-    "locator": "test vectors"
-   }
-  },
-  {
-   "id": "cpf.isValid.ex3",
-   "fn": "cpf.isValid",
-   "args": [
-    "145.382.206-20"
-   ],
-   "expect": {
-    "returns": true
-   },
-   "rules": [],
-   "source": {
-    "kind": "secondary",
-    "doc": "dr-a1",
-    "locator": "test vectors"
-   }
-  },
-  {
-   "id": "cpf.isValid.ex4",
-   "fn": "cpf.isValid",
-   "args": [
-    "52998224726"
-   ],
-   "expect": {
-    "returns": false
-   },
-   "rules": [],
-   "source": {
-    "kind": "derived",
-    "rule": "cpf.R4"
-   }
-  },
-  {
-   "id": "cpf.isValid.ex5",
-   "fn": "cpf.isValid",
-   "args": [
-    "11111111111"
-   ],
-   "expect": {
-    "returns": false
-   },
-   "rules": [],
-   "source": {
-    "kind": "secondary",
-    "doc": "dr-a1",
-    "locator": "test vectors"
-   }
-  },
-  {
-   "id": "cpf.isValid.ex6",
-   "fn": "cpf.isValid",
-   "args": [
-    "529/982/247-25"
-   ],
-   "expect": {
-    "returns": false
-   },
-   "rules": [],
-   "source": {
-    "kind": "convention",
-    "rule": "C-NORM-3"
-   }
-  },
-  {
-   "id": "cpf.isValid.ex7",
-   "fn": "cpf.isValid",
-   "args": [
-    "５２９９８２２４７２５"
-   ],
-   "expect": {
-    "returns": false
-   },
-   "rules": [],
-   "source": {
-    "kind": "convention",
-    "rule": "C-NORM-4"
-   }
-  }
- ]
+  "cases": [
+    {
+      "id": "cpf.isValid.ex1",
+      "fn": "cpf.isValid",
+      "args": [
+        "111.444.777-35"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R3",
+        "cpf.R4"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a1",
+        "locator": "section A1, test vectors"
+      }
+    },
+    {
+      "id": "cpf.isValid.ex2",
+      "fn": "cpf.isValid",
+      "args": [
+        "123.456.789-09"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R3",
+        "cpf.R4"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a1",
+        "locator": "section A1, test vectors"
+      }
+    },
+    {
+      "id": "cpf.isValid.ex3",
+      "fn": "cpf.isValid",
+      "args": [
+        "145.382.206-20"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R3",
+        "cpf.R4"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a1",
+        "locator": "section A1, test vectors"
+      }
+    },
+    {
+      "id": "cpf.isValid.ex4",
+      "fn": "cpf.isValid",
+      "args": [
+        "52998224726"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cpf.R4"
+      }
+    },
+    {
+      "id": "cpf.isValid.ex5",
+      "fn": "cpf.isValid",
+      "args": [
+        "11111111111"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R5"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a1",
+        "locator": "section A1, test vectors"
+      }
+    },
+    {
+      "id": "cpf.isValid.ex6",
+      "fn": "cpf.isValid",
+      "args": [
+        "529/982/247-25"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cpf.isValid.ex7",
+      "fn": "cpf.isValid",
+      "args": [
+        "５２９９８２２４７２５"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    }
+  ]
 }

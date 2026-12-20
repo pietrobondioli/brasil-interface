@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Reference evaluator for check-digit rule descriptors (spec/interface/contract-format.md §4).
+"""Reference evaluator for weighted-sum rule descriptors (spec/interface/contract-format.md §3, §4.1).
 
-It exists to prove the descriptor format is complete and unambiguous: it checks that every
-descriptor maps every reachable value (no default map), then runs the cases in
-spec/interface/examples/*.json. It is not the oracle (that is the Lean model) and no
-library may import it. Stdlib only.
+It proves the descriptor format is complete and unambiguous. For every contract in
+spec/interface/examples/ and spec/domains/*/contract.json it lints each weighted-sum
+descriptor (every reachable value mapped, no default map, strict inside permissive,
+weights aligned with inputs) and runs the `isValid` cases. It is not the oracle (that is
+the Lean model) and no library may import it. Stdlib only.
 
 Usage: python3 -I spec/tools/descriptor.py
 """
@@ -12,119 +13,135 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-EXAMPLES = ROOT / "spec/interface/examples"
-DIGITS = set("0123456789")
+SPEC = Path(__file__).resolve().parents[1]
+DIGITS = "0123456789"
+ALPHABETS = {"digits": DIGITS, "alnum-upper": DIGITS + "ABCDEFGHIJKLMNOPQRSTUVWXYZ"}
+# C-NORM-2: Unicode White_Space, exactly.
+WHITE = "".join(map(chr, [*range(0x09, 0x0E), 0x20, 0x85, 0xA0, 0x1680, *range(0x2000, 0x200B),
+                          0x2028, 0x2029, 0x202F, 0x205F, 0x3000]))
+VALUE = {"remainder": lambda s, m: s % m, "complement": lambda s, m: m - s % m,
+         "times10-remainder": lambda s, m: (s * 10) % m}
+REACHABLE = {"remainder": lambda m: range(m), "complement": lambda m: range(1, m + 1),
+             "times10-remainder": lambda m: range(m)}
 
 
-def reachable(d):
-    """Values the `value` step can produce before the map, for the descriptor's modulus."""
-    m = d["modulus"]
-    if d["value"] == "remainder" or d["value"] == "times10-remainder":
-        return set(range(m))
-    if d["value"] == "complement":
-        return set(range(1, m + 1))
-    if d["value"] == "complement-mod":
-        return set(range(m))
-    raise ValueError(f"unknown value step {d['value']}")
+def alphabet(a):
+    return set(ALPHABETS[a] if isinstance(a, str) else a)
 
 
-def map_errors(d, alphabet=DIGITS):
-    """Every reachable value whose decimal string is not a single allowed char must be mapped."""
+def position_alphabet(norm, pos):
+    """Allowed chars at a 1-based position: the narrowest positionAlphabet span, else the domain alphabet."""
+    for span, a in norm.get("positionAlphabet", {}).items():
+        lo, _, hi = span.partition("-")
+        if int(lo) <= pos <= int(hi or lo):
+            return alphabet(a)
+    return alphabet(norm["alphabet"])
+
+
+def entry_sets(entry):
+    """(strict set, permissive set) of one map entry. A list is accepted in both modes."""
+    if isinstance(entry, str):
+        return {entry}, {entry}
+    if isinstance(entry, list):
+        return set(entry), set(entry)
+    return {entry["strict"]}, set(entry["permissive"])
+
+
+def lint(rid, d, norm):
     errs = []
-    mapped = set(d.get("map", {})) | {k for c in d.get("mapWhen", []) for k in c["map"]}
-    for v in sorted(reachable(d)):
-        if (str(v) not in alphabet) and str(v) not in d.get("map", {}):
-            errs.append(f"{d['id']}: reachable value {v} has no map entry (no default map)")
-    for k in mapped:
-        if int(k) not in reachable(d):
-            errs.append(f"{d['id']}: map key {k} is not reachable")
+    target = position_alphabet(norm, d["target"])
+    if len(d["weights"]) != len(d["inputs"]):
+        errs.append(f"{rid}: {len(d['weights'])} weights for {len(d['inputs'])} inputs")
+    if d["target"] in d["inputs"]:
+        errs.append(f"{rid}: target {d['target']} is one of its own inputs")
+    if d["charValue"] == "digit":
+        for p in d["inputs"]:
+            if not position_alphabet(norm, p) <= set(DIGITS):
+                errs.append(f"{rid}: charValue digit on position {p}, whose alphabet has non-digits")
+    reach = set(REACHABLE[d["value"]](d["modulus"]))
+    maps = [d["map"]] + [w["map"] for w in d.get("mapWhen", [])]
+    for v in sorted(reach):
+        if str(v) not in target and str(v) not in d["map"]:
+            errs.append(f"{rid}: reachable value {v} is not one {sorted(target)[0]}..{sorted(target)[-1]} char and has no map entry")
+    for m in maps:
+        for k, e in m.items():
+            if int(k) not in reach:
+                errs.append(f"{rid}: map key {k} is not reachable")
+            strict, permissive = entry_sets(e)
+            if not strict <= permissive:
+                errs.append(f"{rid}: map key {k}: strict {sorted(strict)} is not inside permissive {sorted(permissive)}")
+            if not permissive <= target:
+                errs.append(f"{rid}: map key {k}: {sorted(permissive - target)} not allowed at position {d['target']}")
     return errs
 
 
-def char_value(c, how):
-    if how == "digit":
-        if c not in DIGITS:
-            raise ValueError(f"non-digit {c!r}")
-        return int(c)
-    if how == "ascii-minus-48":
-        return ord(c) - 48
-    raise ValueError(how)
-
-
-def weights(d, n):
-    w = d["weights"]
-    if isinstance(w, list):
-        if len(w) != n:
-            raise ValueError(f"{d['id']}: {len(w)} weights for {n} inputs")
-        return w
-    cyc, out = w["cycle"], []
-    for i in range(n):
-        out.append(cyc[i % len(cyc)])
-    return out[::-1] if w["from"] == "right" else out
-
-
-def digit_sum(x):
-    return sum(int(c) for c in str(x))
-
-
-def compute(d, value, mode):
-    """Return the set of accepted chars for the target position."""
-    xs = [char_value(value[p - 1], d["charValue"]) for p in d["inputs"]]
-    ws = weights(d, len(xs))
-    prods = [x * w for x, w in zip(xs, ws)]
+def accepted(d, s, mode):
+    """Chars accepted at the target position (§4.1 steps 1-5)."""
+    def cv(c):
+        return int(c) if d["charValue"] == "digit" else ord(c) - 48
+    total = sum(cv(s[p - 1]) * w for p, w in zip(d["inputs"], d["weights"]))
     if d.get("productTransform") == "digit-sum":
-        prods = [digit_sum(p) for p in prods]
-    s = sum(prods)
-    m = d["modulus"]
-    v = {"remainder": s % m, "complement": m - s % m, "times10-remainder": (s * 10) % m,
-         "complement-mod": (m - s % m) % m}[d["value"]]
-    table = dict(d.get("map", {}))
-    for cond in d.get("mapWhen", []):
-        seg = "".join(value[p - 1] for p in cond["if"]["positions"])
-        if seg in cond["if"]["in"]:
-            table.update(cond["map"])
-    out = table.get(str(v), str(v))
-    if isinstance(out, dict):
-        out = out[mode]
-    return {out} if isinstance(out, str) else set(out)
+        total = sum(sum(map(int, str(cv(s[p - 1]) * w))) for p, w in zip(d["inputs"], d["weights"]))
+    v = str(VALUE[d["value"]](total, d["modulus"]))
+    table = d["map"]
+    for w in d.get("mapWhen", []):  # first matching condition wins
+        if "".join(s[p - 1] for p in w["if"]["positions"]) in w["if"]["in"] and v in w["map"]:
+            table = w["map"]
+            break
+    if v not in table:
+        return {v}  # lint guarantees v is one allowed char
+    strict, permissive = entry_sets(table[v])
+    return strict if mode == "strict" else permissive
 
 
-def is_valid(contract, value, mode="permissive"):
-    n = contract["normalisation"]
-    s = value.strip()
-    for sep in n["separators"]:
+def is_valid(contract, value, mode):
+    if not isinstance(value, str) or len(value) > 256:  # C-NORM-1, C-NORM-8
+        return False
+    norm = contract["normalisation"]
+    s = value.strip(WHITE)
+    for sep in norm["separators"]:
         s = s.replace(sep, "")
-    if n.get("case") == "upper":  # C-NORM-5: fold ASCII a-z only
+    if norm.get("case") == "upper":  # C-NORM-5: ASCII a-z only
         s = "".join(chr(ord(c) - 32) if "a" <= c <= "z" else c for c in s)
-    if len(s) not in n["length"] or any(c not in n["alphabet"] for c in s):
+    pad = norm.get("padding")
+    if pad and len(s) in pad["from"]:
+        s = s.rjust(pad["to"], "0")
+    if len(s) not in norm["length"]:
         return False
-    for span, kind in n.get("positionAlphabet", {}).items():
-        a, _, b = span.partition("-")
-        if kind == "digits" and any(c not in DIGITS for c in s[int(a) - 1:int(b or a)]):
-            return False
-    if n.get("rejectAllSame") and len(set(s)) == 1:
+    if any(c not in position_alphabet(norm, i + 1) for i, c in enumerate(s)):
         return False
-    for d in contract["descriptors"]:
-        if s[d["target"] - 1] not in compute(d, s, mode):
+    if norm.get("rejectAllSame") and len(set(s)) == 1:
+        return False
+    for r in contract["rules"]:
+        d = r.get("descriptor")
+        if d and d["type"] == "weighted-sum" and s[d["target"] - 1] not in accepted(d, s, mode):
             return False
     return True
 
 
 def main():
     errs, ran = [], 0
-    for f in sorted(EXAMPLES.glob("*.json")):
+    files = sorted(SPEC.glob("interface/examples/*.json")) + sorted(SPEC.glob("domains/*/contract.json"))
+    for f in files:
         c = json.loads(f.read_text())
-        for d in c["descriptors"]:
-            errs += [f"{f.name}: {e}" for e in map_errors(d)]
+        name = f.relative_to(SPEC)
+        ids = {r["id"] for r in c["rules"]}
+        for r in c["rules"]:
+            d = r.get("descriptor")
+            if d and d["type"] == "weighted-sum":
+                errs += [f"{name}: {e}" for e in lint(r["id"], d, c["normalisation"])]
         for case in c["cases"]:
-            got = is_valid(c, case["args"][0], case.get("options", {}).get("mode", "permissive"))
+            errs += [f"{name}: {case['id']} cites unknown rule {x}" for x in case["rules"] if x not in ids]
+            if case["fn"].split(".")[1] != "isValid":
+                continue
             ran += 1
-            if got != case["expect"]["returns"]:
-                errs.append(f"{f.name}: {case['id']} {case['args'][0]!r} expected {case['expect']['returns']} got {got}")
+            got = is_valid(c, case["args"][0], case.get("options", {}).get("mode", "permissive"))
+            want = case["expect"].get("returns")
+            if got != want:
+                errs.append(f"{name}: {case['id']} {case['args'][0]!r} expected {case['expect']} got {got}")
     for e in errs:
         print(f"error: {e}", file=sys.stderr)
-    print(f"{ran} cases, {len(errs)} errors")
+    print(f"{len(files)} contracts, {ran} cases, {len(errs)} errors")
     sys.exit(1 if errs else 0)
 
 

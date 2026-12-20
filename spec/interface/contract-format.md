@@ -43,7 +43,6 @@ Schema: [`../schema/contract.schema.json`](../schema/contract.schema.json). Top 
   "specVersion": "0.1.0",
   "title":   { "pt-BR": "CPF", "en": "CPF" },
   "summary": { "pt-BR": "…", "en": "…" },
-  "provenance": "consensus",               // must equal the catalog's value for every function
   "normalisation": { … },                  // §3
   "types": { … },                          // record types returned by inspect/lookup/list, §5
   "rules": [ … ],                          // §4, one per behaviour-doc rule id
@@ -52,6 +51,8 @@ Schema: [`../schema/contract.schema.json`](../schema/contract.schema.json). Top 
 }
 ```
 
+There is no contract-level provenance: each function's provenance is computed from its rules (C-PROV-1) and lives in the catalog. A top-level `"$comment"` string is allowed for notes.
+
 ## 3. `normalisation`
 
 The machine form of C-NORM-1..9 for the domain. One block per domain; a function may override with its own block only if its input is a different identifier.
@@ -59,15 +60,17 @@ The machine form of C-NORM-1..9 for the domain. One block per domain; a function
 ```jsonc
 "normalisation": {
   "separators": [".", "-", " "],           // C-NORM-3, removed anywhere
-  "alphabet": "digits",                    // digits | alnum-upper | alnum-lower | explicit list
+  "alphabet": "digits",                    // digits | alnum-upper | explicit list of single chars
   "positionAlphabet": { "13-14": "digits" },  // optional per-position narrowing (1-based, inclusive)
   "case": "none",                          // none | upper (ASCII a-z upper-cased first) | lower (C-NORM-5)
   "length": [11],                          // allowed canonical lengths
-  "padding": null,                         // or { "from": [9], "to": 11, "rule": "renavam.R2" } (C-NORM-7)
+  "padding": null,                         // or { "from": [9], "to": 11, "rule": "renavam.R3" } (C-NORM-7)
   "mask": "ddd.ddd.ddd-dd",                // d = canonical char; anything else is literal
   "rejectAllSame": { "rule": "cpf.R5" }    // optional; must cite a rule id
 }
 ```
+
+`alphabet`, `length` and `mask` may each depend on an argument instead of being one value, for identifiers whose shape changes with it (IE per UF): `{ "argument": "uf", "cases": { "BA": [8, 9], "SP": [12] } }`. A value of the argument with no entry is `unsupported` (C-ERR-1).
 
 The trim (C-NORM-2), ASCII-only digits (C-NORM-4) and the 256-character cap (C-NORM-8) are global and not repeated per domain.
 
@@ -77,7 +80,7 @@ The trim (C-NORM-2), ASCII-only digits (C-NORM-4) and the 256-character cap (C-N
 {
   "id": "cpf.R3",
   "text": { "pt-BR": "DV1 (posição 10): …", "en": "DV1 (position 10): …" },
-  "provenance": "consensus",               // official | consensus | convention | model
+  "provenance": "consensus",               // official | consensus | convention | none: the doc's rule-table value
   "sources": [ { "id": "dr-a1", "locator": "section A1, CPF algorithm", "status": "cited" } ],
   "descriptor": { … },                     // optional: machine form, §4.1-4.3
   "docOnly": false                         // true = no executable content (e.g. cpf.R11); exempt from the case-coverage check
@@ -94,15 +97,13 @@ Covers CPF, CNPJ (numeric and alphanumeric), PIS, RENAVAM, voter ID, SUFRAMA, NF
   "target": 10,                            // 1-based position of the check char this descriptor produces
   "inputs": [1,2,3,4,5,6,7,8,9],           // 1-based positions summed; may include earlier targets
   "charValue": "digit",                    // digit | ascii-minus-48 (CNPJ alnum: '0'=0 … '9'=9, 'A'=17 … 'Z'=42)
-  "weights": [10,9,8,7,6,5,4,3,2],         // aligned with inputs, left to right
-                                           // or { "cycle": [2,3,4,5,6,7,8,9], "from": "right" }
+  "weights": [10,9,8,7,6,5,4,3,2],         // one per input, same order; written out in full, no cycle shorthand
   "productTransform": "none",              // none | digit-sum (sum the decimal digits of each product: MG IE D1, RJ/MG RG, mod-10 boleto fields)
   "modulus": 11,
   "value": "complement",                   // remainder: s mod m        -> 0 .. m-1
                                            // complement: m - (s mod m) -> 1 .. m
-                                           // complement-mod: (m - s mod m) mod m -> 0 .. m-1
                                            // times10-remainder: (s * 10) mod m -> 0 .. m-1
-  "map": { "10": "0", "11": "0" },         // REQUIRED for every reachable value that is not a single allowed char
+  "map": { "10": "0", "11": "0" },         // always present; REQUIRED entry for every reachable value that is not one allowed char
   "mapWhen": [                             // optional conditional overrides, checked in order
     { "if": { "positions": [9,10], "in": ["01","02"] },
       "map": { "0": { "strict": "1", "permissive": ["0","1"] } } }
@@ -115,11 +116,11 @@ Semantics, exactly:
 1. `x_i = charValue(value[inputs[i]])` on the canonical form.
 2. `p_i = x_i * w_i`; if `productTransform` is `digit-sum`, `p_i = sum of decimal digits of p_i`.
 3. `s = Σ p_i`; `v = value(s, modulus)`.
-4. Look `v` up in `mapWhen` (first matching condition), then in `map`. If absent, the result is the decimal string of `v`.
-5. A map entry is a char, a list of accepted chars, or `{ "strict": …, "permissive": … }` (C-MODE-1). Validation accepts any char in the resolved set. **Generators always use the strict entry, or the first list element** (C-MODE-3).
-6. Lint (CI): for every descriptor, every reachable `v` (from `value` and `modulus`) whose decimal string is not one char of the target's alphabet must have a `map` entry. Every map key must be reachable. A missing entry is a spec error, never a runtime default. This closes the v1 ModAlg default bug (RO) at the format level.
+4. Resolve `v`: the first `mapWhen` entry whose condition holds (the chars at `positions`, joined, are in `in`) and whose map has key `v` gives the entry. Else `map[v]`. Else the decimal string of `v`, which the lint allows only when it is one char allowed at the target position.
+5. A map entry is a char, a list of chars accepted in every mode, or `{ "strict": "1", "permissive": ["0", "1"] }` (C-MODE-1). Validation accepts any char of the entry for the chosen mode. **Generators always use the strict char, or the first list element** (C-MODE-3).
+6. Lint (CI, `spec/tools/descriptor.py`): every reachable `v` (from `value` and `modulus`) whose decimal string is not one allowed char of the target position has a `map` entry; every map key is reachable; every map char is allowed at the target position; each strict set is inside its permissive set (C-MODE-2); `weights` and `inputs` have the same length; the target is not one of its inputs; `charValue: digit` reads only positions whose alphabet is digits. A missing entry is a spec error, never a runtime default. This closes the v1 ModAlg default bug (RO) at the format level.
 
-Examples written in this format, with their cases, are in [`examples/`](examples/) (CPF, CNPJ alphanumeric, voter ID with modes, IE RO with `{10: 0, 11: 1}`, RENAVAM `times10-remainder`, boleto DAC with cyclic weights and `{10: 1, 11: 1}`). `python3 -I spec/tools/descriptor.py` evaluates them (28 cases pass) and runs the map lint. That script is a format check only; the oracle is the Lean model.
+Six contracts written in this format are in [`examples/`](examples/): CPF, CNPJ alphanumeric, voter ID with modes, IE RO with `{10: 0, 11: 1}`, RENAVAM with `times10-remainder` and padding, boleto bancário DAC with 43 weights and `{10: 1, 11: 1}`. They are format examples, not approved contracts, and cover `isValid` only. `spec/tools/schemas.py` validates them against the schema; `spec/tools/descriptor.py` lints their descriptors and runs their cases. That script is a format check only; the oracle is the Lean model.
 
 Remainder maps found in the sources, all expressible here:
 
@@ -132,7 +133,7 @@ Remainder maps found in the sources, all expressible here:
 | Voter ID | remainder | `{10: 0}` + `mapWhen` SP/MG `{0: strict 1 / permissive 0,1}` |
 | RR IE | remainder, modulus 9 | none needed |
 | SP IE | remainder, then `{10: 0}` (r mod 10) | `{10: 0}` |
-| Boleto mod-10 fields, MG IE D1, RJ/MG RG | complement-mod, modulus 10, digit-sum | none needed |
+| Boleto mod-10 fields, MG IE D1, RJ/MG RG | complement, modulus 10, digit-sum | `{10: 0}` |
 | PE CACEPE | complement | `{10: 0, 11: 1}` (d − 10) |
 
 ### 4.2 Named standard descriptors
@@ -170,7 +171,7 @@ Selectors (one identifier, several rule sets: BA 8 vs 9 digits, boleto bancário
   "kind": "predicate",                     // must equal the catalog kind; fixes the shape (C-SIG)
   "summary": { "pt-BR": "…", "en": "…" },
   "params":  [ { "name": "value", "type": "string" } ],
-  "options": [ { "name": "mode", "type": "enum<permissive,strict>", "default": "permissive", "rule": "voterId.R6" } ],
+  "options": [ { "name": "mode", "type": "enum<permissive,strict>", "default": "permissive", "rule": "voterId.R8" } ],
   "returns": { "type": "bool" },
   "rules":   ["cpf.R1", "cpf.R2", "cpf.R3", "cpf.R4", "cpf.R5"],
   "errors":  [],                           // kinds this function may raise (C-ERR-1/2); predicates: [] (+ invalid_argument if it has options)
@@ -208,7 +209,7 @@ Schema: [`../schema/cases.schema.json`](../schema/cases.schema.json).
   "options": {},
   "expect": { "returns": true },
   "rules": ["cpf.R3", "cpf.R4"],
-  "source": { "kind": "secondary", "doc": "dr-a1", "locator": "l. 74" },
+  "source": { "kind": "secondary", "id": "dr-a1", "locator": "section A1, test vectors" },
   "tags": ["masked"]
 }
 ```
@@ -220,11 +221,9 @@ Schema: [`../schema/cases.schema.json`](../schema/cases.schema.json).
 | `returns` | Deep-equal to this JSON value (records by lowerCamel field, `null` = none) |
 | `error` | `{ "kind": "invalid_input" }`; the harness checks the kind and the error type (C-ERR-6) |
 | `matches` | Result is a string matching this regex (ECMAScript subset: no lookbehind, no backreferences) |
-| `satisfies` | `{ "fn": "cpf.isValid", "repeat": 1000 }`: call `fn` with each result, expect `true` |
-| `roundTrip` | `{ "via": ["cpf.format", "cpf.parse"] }`: composing returns the canonical input |
-| `property` | `{ "name": "strictImpliesPermissive" }`: a named property from §7, run with oracle inputs |
+| `property` | `{ "name": "generateIsValid" }`: a named property from §7, run with oracle inputs. Round trips and "every generated value is valid" are properties, not separate case kinds |
 
-`source.kind` is one of `official`, `secondary`, `derived`, `model`, `convention` (C-PROV-3). `official` and `secondary` need `doc` + `locator`; `derived` needs `rule`; `model` needs `generator` (the oracle command and seed); `convention` needs `rule` (a C-* id). CI rejects a case without a valid source.
+`source.kind` is one of `official`, `secondary`, `derived`, `model`, `convention` (C-PROV-3). `official` and `secondary` need `id` (a `sources.json` id) + `locator`; `derived` needs `rule` (a rule id); `model` needs `generator` (the oracle command and seed); `convention` needs `rule` (a C-* id). CI rejects a case without a valid source.
 
 Cases live in the contract. `make cases` writes `spec/cases/<d>.json` = contract cases + `lake exe oracle gen <d>` model cases (every remainder branch of every descriptor, boundaries, all-same values), sorted by id. The generated file is committed and checked by `check-generated`.
 

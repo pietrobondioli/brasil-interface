@@ -1,134 +1,179 @@
 {
- "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written from its behaviour doc.",
- "domain": "ie (RO)",
- "normalisation": {
-  "separators": [
-   ".",
-   "-",
-   "/",
-   " "
-  ],
-  "alphabet": [
-   "0",
-   "1",
-   "2",
-   "3",
-   "4",
-   "5",
-   "6",
-   "7",
-   "8",
-   "9"
-  ],
-  "length": [
-   14
-  ],
-  "case": "none"
- },
- "descriptors": [
-  {
-   "id": "ie.RO.DV",
-   "target": 14,
-   "inputs": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13
-   ],
-   "charValue": "digit",
-   "weights": [
-    6,
-    5,
-    4,
-    3,
-    2,
-    9,
-    8,
-    7,
-    6,
-    5,
-    4,
-    3,
-    2
-   ],
-   "modulus": 11,
-   "value": "complement",
-   "map": {
-    "10": "0",
-    "11": "1"
-   }
-  }
- ],
- "cases": [
-  {
-   "id": "ie.RO.ex1",
-   "fn": "ie.isValid",
-   "args": [
-    "0000000062521-3"
-   ],
-   "expect": {
-    "returns": true
-   },
-   "rules": [],
-   "source": {
-    "kind": "secondary",
-    "doc": "sintegra-roteiros-2023",
-    "locator": "Rondonia.pdf p.1-2 (SINTEGRA printout)"
-   }
+  "$schema": "../../schema/contract.schema.json",
+  "$comment": "Format example, not an approved contract. The ie domain has no behaviour doc yet, so ie.R1 is a placeholder id. Shows the RO map {10: 0, 11: 1}: remainder 0 gives 1 (ex2), and ex3 is the value the old default map accepted.",
+  "domain": "ie",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "Inscrição estadual (RO)",
+    "en": "State registration (RO)"
   },
-  {
-   "id": "ie.RO.ex2",
-   "fn": "ie.isValid",
-   "args": [
-    "29141777631701"
-   ],
-   "expect": {
-    "returns": true
-   },
-   "rules": [],
-   "source": {
-    "kind": "derived",
-    "rule": "r = 0 gives 1"
-   }
+  "summary": {
+    "pt-BR": "Valida uma IE de Rondônia pelo dígito verificador.",
+    "en": "Validates a Rondônia IE by its check digit."
   },
-  {
-   "id": "ie.RO.ex3",
-   "fn": "ie.isValid",
-   "args": [
-    "29141777631700"
-   ],
-   "expect": {
-    "returns": false
-   },
-   "rules": [],
-   "source": {
-    "kind": "derived",
-    "rule": "v1 bug: r = 0 gave 0"
-   }
+  "normalisation": {
+    "separators": [
+      ".",
+      "-",
+      "/",
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      14
+    ]
   },
-  {
-   "id": "ie.RO.ex4",
-   "fn": "ie.isValid",
-   "args": [
-    "33740681241580"
-   ],
-   "expect": {
-    "returns": true
-   },
-   "rules": [],
-   "source": {
-    "kind": "derived",
-    "rule": "r = 1 gives 0"
-   }
-  }
- ]
+  "rules": [
+    {
+      "id": "ie.R1",
+      "text": {
+        "pt-BR": "RO: DV na posição 14, pesos 6,5,4,3,2,9,8,7,6,5,4,3,2 nas posições 1-13, complemento de 11; 10 dá 0, 11 dá 1.",
+        "en": "RO: DV at position 14, weights 6,5,4,3,2,9,8,7,6,5,4,3,2 on positions 1-13, 11 minus the remainder; 10 gives 0, 11 gives 1."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "sintegra-roteiros-2023",
+          "locator": "Rondonia.pdf p.1-2",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "weighted-sum",
+        "target": 14,
+        "inputs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "charValue": "digit",
+        "weights": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2
+        ],
+        "modulus": 11,
+        "value": "complement",
+        "map": {
+          "10": "0",
+          "11": "1"
+        }
+      }
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Valida uma IE de Rondônia pelo dígito verificador.",
+        "en": "Validates a Rondônia IE by its check digit."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "errors": []
+    }
+  },
+  "cases": [
+    {
+      "id": "ie.isValid.ex1",
+      "fn": "ie.isValid",
+      "args": [
+        "0000000062521-3"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "sintegra-roteiros-2023",
+        "locator": "Rondonia.pdf p.1-2"
+      }
+    },
+    {
+      "id": "ie.isValid.ex2",
+      "fn": "ie.isValid",
+      "args": [
+        "29141777631701"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R1"
+      }
+    },
+    {
+      "id": "ie.isValid.ex3",
+      "fn": "ie.isValid",
+      "args": [
+        "29141777631700"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R1"
+      }
+    },
+    {
+      "id": "ie.isValid.ex4",
+      "fn": "ie.isValid",
+      "args": [
+        "33740681241580"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ie.R1"
+      }
+    }
+  ]
 }

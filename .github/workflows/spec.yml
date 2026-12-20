@@ -20,3 +20,8 @@ jobs:
         run: python3 -I spec/tools/catalog.py --check
       - name: Check-digit descriptor format
         run: python3 -I spec/tools/descriptor.py
+      - name: JSON files against the schemas
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet jsonschema==4.23.0
+          "$RUNNER_TEMP/venv/bin/python" -I spec/tools/schemas.py

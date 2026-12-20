@@ -9,7 +9,6 @@
   "specVersion",
   "title",
   "summary",
-  "provenance",
   "rules",
   "functions",
   "cases"
@@ -64,13 +63,6 @@
    },
    "additionalProperties": false
   },
-  "provenance": {
-   "enum": [
-    "official",
-    "consensus",
-    "none"
-   ]
-  },
   "normalisation": {
    "type": "object",
    "properties": {
@@ -82,9 +74,91 @@
       "maxLength": 1
      }
     },
-    "alphabet": {},
+    "alphabet": {
+     "oneOf": [
+      {
+       "oneOf": [
+        {
+         "enum": [
+          "digits",
+          "alnum-upper"
+         ]
+        },
+        {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1
+         },
+         "minItems": 1,
+         "uniqueItems": true
+        }
+       ]
+      },
+      {
+       "type": "object",
+       "required": [
+        "argument",
+        "cases"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "argument": {
+         "type": "string"
+        },
+        "cases": {
+         "type": "object",
+         "additionalProperties": {
+          "oneOf": [
+           {
+            "enum": [
+             "digits",
+             "alnum-upper"
+            ]
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
     "positionAlphabet": {
-     "type": "object"
+     "type": "object",
+     "propertyNames": {
+      "pattern": "^[0-9]+(-[0-9]+)?$"
+     },
+     "additionalProperties": {
+      "oneOf": [
+       {
+        "enum": [
+         "digits",
+         "alnum-upper"
+        ]
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+       }
+      ]
+     }
     },
     "case": {
      "enum": [
@@ -94,22 +168,114 @@
      ]
     },
     "length": {
-     "type": "array",
-     "items": {
-      "type": "integer"
-     }
+     "oneOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "minItems": 1
+      },
+      {
+       "type": "object",
+       "required": [
+        "argument",
+        "cases"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "argument": {
+         "type": "string"
+        },
+        "cases": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "array",
+          "items": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "minItems": 1
+         }
+        }
+       }
+      }
+     ]
     },
-    "padding": {},
+    "padding": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "required": [
+        "from",
+        "to",
+        "rule"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "from": {
+         "type": "array",
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         },
+         "minItems": 1
+        },
+        "to": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "rule": {
+         "$ref": "#/$defs/ruleId"
+        }
+       }
+      }
+     ]
+    },
     "mask": {
-     "type": "string"
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "object",
+       "required": [
+        "argument",
+        "cases"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "argument": {
+         "type": "string"
+        },
+        "cases": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
     },
     "rejectAllSame": {
      "type": "object",
      "required": [
       "rule"
-     ]
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "rule": {
+       "$ref": "#/$defs/ruleId"
+      }
+     }
     }
-   }
+   },
+   "additionalProperties": false
   },
   "types": {
    "type": "object"
@@ -126,8 +292,7 @@
     ],
     "properties": {
      "id": {
-      "type": "string",
-      "pattern": "^[a-z][A-Za-z0-9]*\\.R[0-9]+$"
+      "$ref": "#/$defs/ruleId"
      },
      "text": {
       "type": "object",
@@ -150,7 +315,7 @@
        "official",
        "consensus",
        "convention",
-       "model"
+       "none"
       ]
      },
      "sources": {
@@ -176,7 +341,8 @@
           "unconfirmed"
          ]
         }
-       }
+       },
+       "additionalProperties": false
       }
      },
      "descriptor": {
@@ -185,7 +351,8 @@
      "docOnly": {
       "type": "boolean"
      }
-    }
+    },
+    "additionalProperties": false
    }
   },
   "functions": {
@@ -199,6 +366,9 @@
    "items": {
     "$ref": "cases.schema.json#/$defs/case"
    }
+  },
+  "$comment": {
+   "type": "string"
   }
  },
  "$defs": {
@@ -213,7 +383,8 @@
       "charValue",
       "weights",
       "modulus",
-      "value"
+      "value",
+      "map"
      ],
      "properties": {
       "type": {
@@ -238,35 +409,11 @@
        ]
       },
       "weights": {
-       "oneOf": [
-        {
-         "type": "array",
-         "items": {
-          "type": "integer"
-         }
-        },
-        {
-         "type": "object",
-         "required": [
-          "cycle",
-          "from"
-         ],
-         "properties": {
-          "cycle": {
-           "type": "array",
-           "items": {
-            "type": "integer"
-           }
-          },
-          "from": {
-           "enum": [
-            "left",
-            "right"
-           ]
-          }
-         }
-        }
-       ]
+       "type": "array",
+       "items": {
+        "type": "integer"
+       },
+       "minItems": 1
       },
       "productTransform": {
        "enum": [
@@ -282,7 +429,6 @@
        "enum": [
         "remainder",
         "complement",
-        "complement-mod",
         "times10-remainder"
        ]
       },
@@ -292,46 +438,7 @@
         "pattern": "^[0-9]+$"
        },
        "additionalProperties": {
-        "oneOf": [
-         {
-          "type": "string",
-          "maxLength": 1
-         },
-         {
-          "type": "array",
-          "items": {
-           "type": "string",
-           "maxLength": 1
-          },
-          "minItems": 1
-         },
-         {
-          "type": "object",
-          "required": [
-           "strict",
-           "permissive"
-          ],
-          "properties": {
-           "strict": {
-            "type": "string",
-            "maxLength": 1
-           },
-           "permissive": {
-            "oneOf": [
-             {
-              "type": "string"
-             },
-             {
-              "type": "array",
-              "items": {
-               "type": "string"
-              }
-             }
-            ]
-           }
-          }
-         }
-        ]
+        "$ref": "#/$defs/mapEntry"
        }
       },
       "mapWhen": {
@@ -342,13 +449,32 @@
          "if",
          "map"
         ],
+        "additionalProperties": false,
         "properties": {
          "if": {
           "type": "object",
           "required": [
            "positions",
            "in"
-          ]
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "positions": {
+            "type": "array",
+            "items": {
+             "type": "integer",
+             "minimum": 1
+            },
+            "minItems": 1
+           },
+           "in": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            },
+            "minItems": 1
+           }
+          }
          },
          "map": {
           "type": "object",
@@ -356,52 +482,14 @@
            "pattern": "^[0-9]+$"
           },
           "additionalProperties": {
-           "oneOf": [
-            {
-             "type": "string",
-             "maxLength": 1
-            },
-            {
-             "type": "array",
-             "items": {
-              "type": "string",
-              "maxLength": 1
-             },
-             "minItems": 1
-            },
-            {
-             "type": "object",
-             "required": [
-              "strict",
-              "permissive"
-             ],
-             "properties": {
-              "strict": {
-               "type": "string",
-               "maxLength": 1
-              },
-              "permissive": {
-               "oneOf": [
-                {
-                 "type": "string"
-                },
-                {
-                 "type": "array",
-                 "items": {
-                  "type": "string"
-                 }
-                }
-               ]
-              }
-             }
-            }
-           ]
+           "$ref": "#/$defs/mapEntry"
           }
          }
         }
        }
       }
-     }
+     },
+     "additionalProperties": false
     },
     {
      "type": "object",
@@ -545,7 +633,7 @@
        },
        "default": {},
        "rule": {
-        "type": "string"
+        "$ref": "#/$defs/ruleId"
        }
       }
      }
@@ -565,8 +653,7 @@
     "rules": {
      "type": "array",
      "items": {
-      "type": "string",
-      "pattern": "^[a-z][A-Za-z0-9]*\\.R[0-9]+$"
+      "$ref": "#/$defs/ruleId"
      }
     },
     "errors": {
@@ -619,8 +706,79 @@
        }
       }
      }
+    },
+    "deprecated": {
+     "$ref": "catalog.schema.json#/$defs/deprecated"
     }
-   }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "predicate"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "returns": {
+        "properties": {
+         "type": {
+          "const": "bool"
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "ruleId": {
+   "type": "string",
+   "pattern": "^[a-z][A-Za-z0-9]*\\.R[0-9]+$"
+  },
+  "mapEntry": {
+   "oneOf": [
+    {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 1
+    },
+    {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1
+     },
+     "minItems": 1
+    },
+    {
+     "type": "object",
+     "required": [
+      "strict",
+      "permissive"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "strict": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 1
+      },
+      "permissive": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1
+       },
+       "minItems": 1
+      }
+     }
+    }
+   ]
   }
  }
 }

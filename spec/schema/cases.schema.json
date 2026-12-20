@@ -72,28 +72,30 @@
           "upstream"
          ]
         }
-       }
+       },
+       "additionalProperties": false
       },
       "matches": {
        "type": "string"
-      },
-      "satisfies": {
-       "type": "object",
-       "required": [
-        "fn"
-       ]
-      },
-      "roundTrip": {
-       "type": "object",
-       "required": [
-        "via"
-       ]
       },
       "property": {
        "type": "object",
        "required": [
         "name"
-       ]
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "name": {
+         "enum": [
+          "formatParseRoundTrip",
+          "validIffValidFormatted",
+          "generateIsValid",
+          "strictImpliesPermissive",
+          "normalisationIdempotent",
+          "allSameRejected"
+         ]
+        }
+       }
       }
      },
      "additionalProperties": false
@@ -130,16 +132,17 @@
       "convention"
      ]
     },
-    "doc": {
-     "type": "string"
-    },
     "locator": {
      "type": "string"
     },
     "rule": {
-     "type": "string"
+     "type": "string",
+     "pattern": "^([a-z][A-Za-z0-9]*\\.R[0-9]+|C-[A-Z]+-[0-9]+)$"
     },
     "generator": {
+     "type": "string"
+    },
+    "id": {
      "type": "string"
     }
    },
@@ -157,7 +160,7 @@
      },
      "then": {
       "required": [
-       "doc",
+       "id",
        "locator"
       ]
      }
@@ -193,7 +196,8 @@
       ]
      }
     }
-   ]
+   ],
+   "additionalProperties": false
   }
  }
 }
