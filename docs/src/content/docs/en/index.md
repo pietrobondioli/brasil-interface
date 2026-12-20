@@ -49,6 +49,7 @@ Brazilian document validators in 10 languages, from one spec.
 | [`voterId.isValid`](/en/functions/voterid/isvalid/) | Tells whether the value is a valid voter ID. | consensus |
 | [`voterId.parse`](/en/functions/voterid/parse/) | Returns the canonical form (12 digits). | consensus |
 | [`voterId.generate`](/en/functions/voterid/generate/) | Generates a voter ID valid in strict mode. Test data only. | consensus |
+| [`voterId.getInfo`](/en/functions/voterid/getinfo/) | UF of issue of a valid voter ID. | consensus |
 
 ## RENAVAM
 

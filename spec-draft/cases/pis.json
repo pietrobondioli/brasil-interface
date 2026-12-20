@@ -433,7 +433,7 @@
    ],
    "source": {
     "kind": "convention",
-    "rule": "pis.R6"
+    "rule": "DEC-62"
    }
   },
   {

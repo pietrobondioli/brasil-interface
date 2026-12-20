@@ -23,7 +23,7 @@ Só para dados de teste.
 | Java | `Cpf.generate(GenerateOptions.builder().formatted(…).build())` |
 | PHP | `Cpf::generate(formatted: …)` |
 | C# | `Cpf.Generate(formatted: …)` |
-| Go | `cpf.Generate(cpf.WithFormatted(…))` |
+| Go | `cpf.Generate(cpf. type GenerateOption; constructor WithFormatted, or GenerateWithFormatted when two functions of the domain share the option name(…))` |
 | Rust | `cpf::generate_with(GenerateOptions { formatted: …, ..Default::default() })` |
 | Ruby | `Cpf.generate(formatted: …)` |
 | Dart | `cpf.generate(formatted: …)` |

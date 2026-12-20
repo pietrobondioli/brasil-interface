@@ -222,7 +222,7 @@
    }
   },
   {
-   "id": "cpf.getInfo.0001",
+   "id": "cpf.getInfo.0003",
    "fn": "cpf.getInfo",
    "args": [
     "00000000191"
@@ -248,7 +248,7 @@
    }
   },
   {
-   "id": "cpf.getInfo.0002",
+   "id": "cpf.getInfo.0005",
    "fn": "cpf.getInfo",
    "args": [
     "52998224726"
@@ -267,7 +267,7 @@
    }
   },
   {
-   "id": "cpf.getInfo.0003",
+   "id": "cpf.getInfo.0006",
    "fn": "cpf.getInfo",
    "args": [
     "11111111111"
@@ -286,7 +286,7 @@
    }
   },
   {
-   "id": "cpf.getInfo.0004",
+   "id": "cpf.getInfo.0007",
    "fn": "cpf.getInfo",
    "args": [
     "5299822472"
@@ -941,6 +941,126 @@
    },
    "tags": [
     "dynamic-only"
+   ]
+  },
+  {
+   "id": "cpf.isValid.0035",
+   "fn": "cpf.isValid",
+   "args": [
+    " 52998224725"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cpf.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cpf.isValid.0036",
+   "fn": "cpf.isValid",
+   "args": [
+    "52998224725"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cpf.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cpf.isValid.0037",
+   "fn": "cpf.isValid",
+   "args": [
+    "﻿52998224725"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cpf.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cpf.isValid.0038",
+   "fn": "cpf.isValid",
+   "args": [
+    "\u001c52998224725"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cpf.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cpf.isValid.0039",
+   "fn": "cpf.isValid",
+   "args": [
+    "52998224725                                                                                                                                                                                                                                                     "
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cpf.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [
+    "length-cap"
+   ]
+  },
+  {
+   "id": "cpf.isValid.0040",
+   "fn": "cpf.isValid",
+   "args": [
+    "52998224725                                                                                                                                                                                                                                                      "
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cpf.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [
+    "length-cap"
    ]
   },
   {

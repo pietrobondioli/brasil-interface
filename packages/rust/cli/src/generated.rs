@@ -332,6 +332,18 @@ pub const COMMANDS: &[CommandSpec] = &[
         options: &[],
     },
     CommandSpec {
+        id: "voterId.getInfo",
+        domain: "voterId",
+        op: "getInfo",
+        cli_domain: "voter-id",
+        cli_op: "get-info",
+        takes_value: true,
+        summary: "UF of issue of a valid voter ID.",
+        help: "UF of issue of a valid voter ID.\n\nProvenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
+        mcp_tool: "inspect",
+        options: &[],
+    },
+    CommandSpec {
         id: "renavam.isValid",
         domain: "renavam",
         op: "isValid",
@@ -376,7 +388,7 @@ pub const MCP_TOOLS: &[McpTool] = &[
     },
     McpTool {
         name: "inspect",
-        description: "Gives details of a valid value. A value that is not valid gives an error, never partial details.\n\nFunctions:\n- cpf: Fiscal region (9th digit) of a valid CPF. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).",
+        description: "Gives details of a valid value. A value that is not valid gives an error, never partial details.\n\nFunctions:\n- cpf: Fiscal region (9th digit) of a valid CPF. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).\n- voterId: UF of issue of a valid voter ID. Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
     },
     McpTool {
         name: "api_call",
@@ -503,6 +515,7 @@ fn call_voter_id(op: &str, value: &str, options: &Map<String, Value>) -> Result<
         }
         "parse" => voter_id::parse(value).map(Value::from),
         "generate" => Ok(Value::from(voter_id::generate())),
+        "getInfo" => voter_id::get_info(value).map(|info| voter_id_info_json(&info)),
         _ => Err(call::unknown()),
     }
 }
@@ -517,6 +530,14 @@ fn call_renavam(op: &str, value: &str, _options: &Map<String, Value>) -> Result<
 
 fn cpf_info_json(info: &cpf::CpfInfo) -> Value {
     json!({ "fiscalRegion": info.fiscal_region, "states": info.states })
+}
+
+fn cnpj_info_json(info: &cnpj::CnpjInfo) -> Value {
+    json!({ "root": info.root, "branch": info.branch, "checkDigits": info.check_digits })
+}
+
+fn voter_id_info_json(info: &voter_id::VoterIdInfo) -> Value {
+    json!({ "uf": info.uf })
 }
 
 /// Runs one API operation. `base_url` replaces the public host when given.

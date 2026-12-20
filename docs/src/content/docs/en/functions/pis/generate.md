@@ -23,7 +23,7 @@ Test data only.
 | Java | `Pis.generate(GenerateOptions.builder().formatted(…).build())` |
 | PHP | `Pis::generate(formatted: …)` |
 | C# | `Pis.Generate(formatted: …)` |
-| Go | `pis.Generate(pis.WithFormatted(…))` |
+| Go | `pis.Generate(pis. type GenerateOption; constructor WithFormatted, or GenerateWithFormatted when two functions of the domain share the option name(…))` |
 | Rust | `pis::generate_with(GenerateOptions { formatted: …, ..Default::default() })` |
 | Ruby | `Pis.generate(formatted: …)` |
 | Dart | `pis.generate(formatted: …)` |

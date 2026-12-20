@@ -49,6 +49,8 @@ type PinVoterIdParse = (value: string) => string;
 export const pinVoterIdParse: PinVoterIdParse = voterId.parse;
 type PinVoterIdGenerate = () => string;
 export const pinVoterIdGenerate: PinVoterIdGenerate = voterId.generate;
+type PinVoterIdGetInfo = (value: string) => voterId.VoterIdInfo;
+export const pinVoterIdGetInfo: PinVoterIdGetInfo = voterId.getInfo;
 type PinRenavamIsValid = (value: string) => boolean;
 export const pinRenavamIsValid: PinRenavamIsValid = renavam.isValid;
 type PinRenavamGenerate = () => string;

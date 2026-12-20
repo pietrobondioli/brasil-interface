@@ -49,6 +49,7 @@ Validadores de documentos brasileiros em 10 linguagens, a partir de uma só espe
 | [`voterId.isValid`](/funcoes/voterid/isvalid/) | Diz se o valor é um título de eleitor válido. | consensus |
 | [`voterId.parse`](/funcoes/voterid/parse/) | Devolve a forma canônica (12 dígitos). | consensus |
 | [`voterId.generate`](/funcoes/voterid/generate/) | Gera um título válido no modo strict. Só para dados de teste. | consensus |
+| [`voterId.getInfo`](/funcoes/voterid/getinfo/) | UF de emissão de um título válido. | consensus |
 
 ## RENAVAM
 

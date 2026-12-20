@@ -19,7 +19,7 @@ Tells whether the value is a valid voter ID.
 | Java | `VoterId.isValid(v, IsValidOptions.builder().mode(…).build())` |
 | PHP | `VoterId::isValid($v, mode: …)` |
 | C# | `VoterId.IsValid(v, mode: …)` |
-| Go | `voterid.IsValid(v, voterid.WithMode(…))` |
+| Go | `voterid.IsValid(v, voterid. type IsValidOption; constructor WithMode, or IsValidWithMode when two functions of the domain share the option name(…))` |
 | Rust | `voter_id::is_valid_with(v, IsValidOptions { mode: …, ..Default::default() })` |
 | Ruby | `VoterId.valid?(v, mode: …)` |
 | Dart | `voterId.isValid(v, mode: …)` |
@@ -30,7 +30,7 @@ Tells whether the value is a valid voter ID.
 
 | Name | Type | Default | Rule |
 |---|---|---|---|
-| `mode` | enum<permissive,strict> | `"permissive"` | voterId.R8 |
+| `mode` | enum<permissive,strict> | `"permissive"` | voterId.R7 |
 
 ## Errors
 
@@ -44,7 +44,7 @@ Tells whether the value is a valid voter ID.
 | `voterId.R2` | The alphabet is ASCII digits. Only the ASCII space is removed as a separator (C-NORM-3). Any other character makes the value invalid | — | convention |
 | `voterId.R3` | The UF code (positions 9-10) names the UF of issue. Valid codes: 01 SP, 02 MG, 03 RJ, 04 RS, 05 BA, 06 PR, 07 CE, 08 PE, 09 SC, 10 GO, 11 MA, 12 PB, 13 PA, 14 ES, 15 PI, 16 RN, 17 AL, 18 MT, 19 MS, 20 DF, 21 SE, 22 AM, 23 RO, 24 AC, 25 AP, 26 RR, 27 TO, 28 Exterior | `dr-a4` (UF table) · cited | consensus |
 | `voterId.R4` | A UF code outside 01-28 makes the value invalid. `dr-a4` gives the range "01 a 28" and no express rejection rule. Rejecting the other codes is our reading of that range | `dr-a4` (range) · cited | consensus |
-| `voterId.R5` | DV1 (position 11): s1 = Σ d[i] × (i + 2) for i = 1..8 (weights 2, 3, …, 9 on the sequence digits). r1 = s1 mod 11. dv1 = map(r1, UF) from R7 | `dr-a4` item 1; `res-tse-20132-1998` snippet (first DV on the sequence) · cited; `dr-a4` item 1; `res-tse-20132-1998` snippet (first DV on the sequence) · cited | consensus |
+| `voterId.R5` | DV1 (position 11): s1 = Σ d[i] × (i + 1) for i = 1..8 (weights 2, 3, …, 9 on sequence positions 1-8). r1 = s1 mod 11. dv1 = map(r1, UF) from R7 | `dr-a4` item 1; `res-tse-20132-1998` snippet (first DV on the sequence) · cited; `dr-a4` item 1; `res-tse-20132-1998` snippet (first DV on the sequence) · cited | consensus |
 | `voterId.R6` | DV2 (position 12): s2 = 7 × d9 + 8 × d10 + 9 × dv1, where d9 and d10 are the UF digits and dv1 is the DV1 digit as written. r2 = s2 mod 11. dv2 = map(r2, UF) from R7. This doc reads dv1 as written, also in permissive mode (open point 5) | `dr-a4` item 2; snippet (second DV on UF plus first DV) · cited | consensus |
 | `voterId.R7` | Remainder map, used for DV1 and DV2 (table below). Remainder 10 gives 0. Remainder 0 gives 0, except for UF 01 and 02 (SP and MG): strict gives 1 only, permissive accepts 0 or 1. Other remainders give the remainder itself | `dr-a4` item 1 and item 2 (SP/MG rule, consensus); C-MODE-1, DEC-65 · cited | consensus |
 | `voterId.R8` | `isValid` is true only if R1 to R4 hold and dv1 and dv2 are in their R7 map for the chosen mode. Strict accepts a subset of permissive (C-MODE-2) | — | consensus |

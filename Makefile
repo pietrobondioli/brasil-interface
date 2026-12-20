@@ -23,8 +23,7 @@ scripts-test: ## Unit tests for scripts/ and tools/
 contracts: ## Contract interpreter over every draft contract case (gaps = facts the contract JSON lacks)
 	python3 -I tools/contract/check.py
 
-generate: ## Regenerate every generated file from spec/ (and spec-draft/)
-	python3 -I spec-draft/build_contracts.py >/dev/null
+generate: ## Regenerate every generated file from spec/
 	python3 -I tools/codegen/main.py
 
 check-generated: generate ## Fail if generated files are out of date

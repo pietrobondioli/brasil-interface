@@ -152,11 +152,22 @@ def is_valid(c, value, mode="permissive"):
     return all(s[d["target"] - 1] in accepted(d, s, mode) for d in descriptors(c))
 
 
+def pick_mask(n, name="default"):
+    """`normalisation.mask` is one mask or named masks (`default`, `obfuscated`, ...)."""
+    m = n.get("mask")
+    if isinstance(m, dict):
+        m = m.get(name)
+    if not m:
+        raise NotInContract(f"no mask {name!r}")
+    return m
+
+
 def apply_mask(mask, s):
-    if not mask:
-        raise NotInContract("no mask")
+    """`d` takes the next canonical char. `*` also consumes one and prints `*`: the
+    cpf.R8 example (`***.982.247-**`) needs that, while contract-format §3 calls `*`
+    a literal, which would print `***.529.982-**` (feedback F44)."""
     it = iter(s)
-    return "".join(next(it) if ch == "d" else ch for ch in mask)
+    return "".join(next(it) if ch == "d" else (next(it) and "*") if ch == "*" else ch for ch in mask)
 
 
 def generate(c, opts):
@@ -180,7 +191,7 @@ def generate(c, opts):
             break
         if not targets:
             raise NotInContract("no executable descriptors")
-    return apply_mask(n["mask"], out) if opts.get("formatted") else out
+    return apply_mask(pick_mask(n), out) if opts.get("formatted") else out
 
 
 def call(fn_id, args, options=None):
@@ -197,10 +208,8 @@ def call(fn_id, args, options=None):
     if kind == "parse":
         return normalise(n, args[0])
     if kind == "format":
-        s = apply_mask(n["mask"], normalise(n, args[0]))
-        if opts.get("obfuscate"):
-            raise NotInContract("obfuscate pattern lives in prose (cpf.R8)")
-        return s
+        chosen = [o["mask"] for o in fn.get("options", []) if o.get("mask") and opts.get(o["name"])]
+        return apply_mask(pick_mask(n, chosen[0] if chosen else "default"), normalise(n, args[0]))
     if kind == "generate":
         return generate(c, opts)
     raise NotInContract(f"kind {kind} has no machine form in the contract")

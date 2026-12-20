@@ -19,7 +19,7 @@ Formats as 000.000.000-00.
 | Java | `Cpf.format(v, FormatOptions.builder().obfuscate(…).build())` |
 | PHP | `Cpf::format($v, obfuscate: …)` |
 | C# | `Cpf.Format(v, obfuscate: …)` |
-| Go | `cpf.Format(v, cpf.WithObfuscate(…))` |
+| Go | `cpf.Format(v, cpf. type FormatOption; constructor WithObfuscate, or FormatWithObfuscate when two functions of the domain share the option name(…))` |
 | Rust | `cpf::format_with(v, FormatOptions { obfuscate: …, ..Default::default() })` |
 | Ruby | `Cpf.format(v, obfuscate: …)` |
 | Dart | `cpf.format(v, obfuscate: …)` |

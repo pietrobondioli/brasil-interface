@@ -19,7 +19,7 @@ Diz se o valor é um título de eleitor válido.
 | Java | `VoterId.isValid(v, IsValidOptions.builder().mode(…).build())` |
 | PHP | `VoterId::isValid($v, mode: …)` |
 | C# | `VoterId.IsValid(v, mode: …)` |
-| Go | `voterid.IsValid(v, voterid.WithMode(…))` |
+| Go | `voterid.IsValid(v, voterid. type IsValidOption; constructor WithMode, or IsValidWithMode when two functions of the domain share the option name(…))` |
 | Rust | `voter_id::is_valid_with(v, IsValidOptions { mode: …, ..Default::default() })` |
 | Ruby | `VoterId.valid?(v, mode: …)` |
 | Dart | `voterId.isValid(v, mode: …)` |
@@ -30,7 +30,7 @@ Diz se o valor é um título de eleitor válido.
 
 | Nome | Tipo | Padrão | Regra |
 |---|---|---|---|
-| `mode` | enum<permissive,strict> | `"permissive"` | voterId.R8 |
+| `mode` | enum<permissive,strict> | `"permissive"` | voterId.R7 |
 
 ## Erros
 
@@ -44,7 +44,7 @@ Diz se o valor é um título de eleitor válido.
 | `voterId.R2` | O alfabeto são dígitos ASCII. Só o espaço ASCII é removido como separador (C-NORM-3). Qualquer outro caractere torna o valor inválido | — | convention |
 | `voterId.R3` | O código da UF (posições 9-10) indica a UF de emissão. Códigos válidos: 01 SP, 02 MG, 03 RJ, 04 RS, 05 BA, 06 PR, 07 CE, 08 PE, 09 SC, 10 GO, 11 MA, 12 PB, 13 PA, 14 ES, 15 PI, 16 RN, 17 AL, 18 MT, 19 MS, 20 DF, 21 SE, 22 AM, 23 RO, 24 AC, 25 AP, 26 RR, 27 TO, 28 Exterior | `dr-a4` (UF table) · cited | consensus |
 | `voterId.R4` | Um código de UF fora de 01-28 torna o valor inválido. `dr-a4` dá a faixa "01 a 28" e nenhuma regra expressa de rejeição. Rejeitar os outros códigos é nossa leitura dessa faixa | `dr-a4` (range) · cited | consensus |
-| `voterId.R5` | DV1 (posição 11): s1 = Σ d[i] × (i + 2) para i = 1..8 (pesos 2, 3, …, 9 nos dígitos sequenciais). r1 = s1 mod 11. dv1 = mapa(r1, UF) da R7 | `dr-a4` item 1; `res-tse-20132-1998` snippet (first DV on the sequence) · cited; `dr-a4` item 1; `res-tse-20132-1998` snippet (first DV on the sequence) · cited | consensus |
+| `voterId.R5` | DV1 (posição 11): s1 = Σ d[i] × (i + 1) para i = 1..8 (pesos 2, 3, …, 9 nas posições sequenciais 1-8). r1 = s1 mod 11. dv1 = mapa(r1, UF) da R7 | `dr-a4` item 1; `res-tse-20132-1998` snippet (first DV on the sequence) · cited; `dr-a4` item 1; `res-tse-20132-1998` snippet (first DV on the sequence) · cited | consensus |
 | `voterId.R6` | DV2 (posição 12): s2 = 7 × d9 + 8 × d10 + 9 × dv1, em que d9 e d10 são os dígitos da UF e dv1 é o dígito DV1 como está escrito. r2 = s2 mod 11. dv2 = mapa(r2, UF) da R7. Este documento lê o dv1 como escrito, também no modo permissivo (ponto em aberto 5) | `dr-a4` item 2; snippet (second DV on UF plus first DV) · cited | consensus |
 | `voterId.R7` | Mapa de restos, usado para DV1 e DV2 (tabela abaixo). O resto 10 dá 0. O resto 0 dá 0, exceto para UF 01 e 02 (SP e MG): o estrito aceita só 1, o permissivo aceita 0 ou 1. Os outros restos dão o próprio resto | `dr-a4` item 1 and item 2 (SP/MG rule, consensus); C-MODE-1, DEC-65 · cited | consensus |
 | `voterId.R8` | `isValid` é `true` só se R1 a R4 valerem e dv1 e dv2 estiverem no mapa R7 do modo escolhido. O estrito aceita um subconjunto do permissivo (C-MODE-2) | — | consensus |

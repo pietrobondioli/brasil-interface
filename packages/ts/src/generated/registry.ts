@@ -28,6 +28,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   "voterId.isValid": (a, o) => voterId.isValid(a[0] as string, o as voterId.IsValidOptions),
   "voterId.parse": (a) => voterId.parse(a[0] as string),
   "voterId.generate": () => voterId.generate(),
+  "voterId.getInfo": (a) => voterId.getInfo(a[0] as string),
   "renavam.isValid": (a) => renavam.isValid(a[0] as string),
   "renavam.generate": () => renavam.generate(),
 };

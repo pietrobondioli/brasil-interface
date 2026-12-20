@@ -23,7 +23,7 @@ Test data only.
 | Java | `Cnpj.generate(GenerateOptions.builder().formatted(…).build())` |
 | PHP | `Cnpj::generate(formatted: …)` |
 | C# | `Cnpj.Generate(formatted: …)` |
-| Go | `cnpj.Generate(cnpj.WithFormatted(…))` |
+| Go | `cnpj.Generate(cnpj. type GenerateOption; constructor WithFormatted, or GenerateWithFormatted when two functions of the domain share the option name(…))` |
 | Rust | `cnpj::generate_with(GenerateOptions { formatted: …, ..Default::default() })` |
 | Ruby | `Cnpj.generate(formatted: …)` |
 | Dart | `cnpj.generate(formatted: …)` |

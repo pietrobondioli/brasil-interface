@@ -78,3 +78,9 @@ None.
 | `"٥٢٩٩٨٢٢٤٧٢٥"` | — | `false` | convention |
 | `"52998224725                                                … (263 chars)` | — | `false` | convention |
 | `52998224725` | — | `false` | convention |
+| `" 52998224725"` | — | `true` | convention |
+| `"52998224725"` | — | `true` | convention |
+| `"﻿52998224725"` | — | `false` | convention |
+| `"\u001c52998224725"` | — | `false` | convention |
+| `"52998224725                                                … (258 chars)` | — | `true` | convention |
+| `"52998224725                                                … (259 chars)` | — | `false` | convention |
