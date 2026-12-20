@@ -392,7 +392,7 @@ pub const MCP_TOOLS: &[McpTool] = &[
     },
     McpTool {
         name: "api_call",
-        description: "Calls a public Brazilian API over the network. Offered only when brasili mcp runs with --allow-network.\n\nOperations:\n- ibge.listStates: List the Brazilian states (UF), with their regions. Provenance: unverified.\n- ibge.listRegions: List the five Brazilian regions. Provenance: unverified.\n- ibge.listMunicipalities: List the municipalities of one UF. Provenance: unverified.\n- ibge.getMunicipality: Look up a municipality by IBGE code. Prints null if the code is unknown. Provenance: unverified.",
+        description: "Calls a public Brazilian API over the network. Offered only when brasili mcp runs with --allow-network.\n\nOperations:\n- ibge.listStates: List the Brazilian states (UF), with their regions. Provenance: official.\n- ibge.listRegions: List the five Brazilian regions. Provenance: consensus.\n- ibge.listMunicipalities: List the municipalities of one UF. Provenance: consensus.\n- ibge.getMunicipality: Look up a municipality by IBGE code. Prints null if the code is unknown. Provenance: consensus.",
     },
 ];
 
