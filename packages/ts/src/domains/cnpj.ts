@@ -1,16 +1,9 @@
-import { BrasilInterfaceError } from "../errors.js";
 import { ALNUM_UPPER, mask, mod11, randomChars, valueAt, weightedSum } from "../digits.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
 import { flagOf } from "../options.js";
 
 export interface GenerateOptions {
   formatted?: boolean;
-}
-
-export interface CnpjInfo {
-  root: string;
-  branch: string;
-  checkDigits: string;
 }
 
 const SHAPE: Shape = { separators: " ./-", upper: true, pattern: /^[0-9A-Z]{12}[0-9]{2}$/ };
@@ -49,16 +42,4 @@ export function generate(options?: GenerateOptions): string {
   let s = build();
   while (!checkDigitsOk(s)) s = build();
   return formatted ? mask(MASK, s) : s;
-}
-
-export function getInfo(value: string): CnpjInfo {
-  const s = canonicalOrThrow("cnpj.getInfo", value, SHAPE);
-  if (!checkDigitsOk(s)) {
-    throw new BrasilInterfaceError(
-      "invalid_check_digit",
-      "cnpj.getInfo",
-      "cnpj.getInfo: check digits do not match",
-    );
-  }
-  return { root: s.slice(0, 8), branch: s.slice(8, 12), checkDigits: s.slice(12) };
 }

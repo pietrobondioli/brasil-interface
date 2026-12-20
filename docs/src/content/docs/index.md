@@ -24,24 +24,22 @@ Validadores de documentos brasileiros em 10 linguagens, a partir de uma só espe
 | [`cnpj.format`](/funcoes/cnpj/format/) | Formata como AA.AAA.AAA/AAAA-DD. | consensus |
 | [`cnpj.parse`](/funcoes/cnpj/parse/) | Devolve a forma canônica (14 caracteres, maiúsculas). | consensus |
 | [`cnpj.generate`](/funcoes/cnpj/generate/) | Gera um CNPJ alfanumérico válido. Só para dados de teste. | consensus |
-| [`cnpj.getInfo`](/funcoes/cnpj/getinfo/) | Separa raiz, ordem e dígitos verificadores de um CNPJ válido. | consensus |
 
 ## PIS/PASEP
 
 | Função | Resumo | Proveniência |
 |---|---|---|
-| [`pis.isValid`](/funcoes/pis/isvalid/) | Diz se o valor é um PIS/PASEP válido. | official |
-| [`pis.format`](/funcoes/pis/format/) | Formata como 000.00000.00-0. | official |
-| [`pis.parse`](/funcoes/pis/parse/) | Devolve a forma canônica (11 dígitos). | official |
-| [`pis.generate`](/funcoes/pis/generate/) | Gera um PIS válido. Só para dados de teste. | official |
+| [`pis.isValid`](/funcoes/pis/isvalid/) | Diz se o valor é um PIS/PASEP válido. | consensus |
+| [`pis.format`](/funcoes/pis/format/) | Formata como 000.00000.00-0. | consensus |
+| [`pis.parse`](/funcoes/pis/parse/) | Devolve a forma canônica (11 dígitos). | consensus |
+| [`pis.generate`](/funcoes/pis/generate/) | Gera um PIS válido. Só para dados de teste. | consensus |
 
 ## CNH
 
 | Função | Resumo | Proveniência |
 |---|---|---|
 | [`cnh.isValid`](/funcoes/cnh/isvalid/) | Diz se o valor é um número de CNH válido. | consensus |
-| [`cnh.format`](/funcoes/cnh/format/) | Sem máscara definida por fonte (DEC-43): levanta unsupported. | consensus |
-| [`cnh.parse`](/funcoes/cnh/parse/) | Devolve a forma canônica (11 dígitos). | consensus |
+| [`cnh.parse`](/funcoes/cnh/parse/) | Devolve a forma canônica (11 dígitos). | official |
 | [`cnh.generate`](/funcoes/cnh/generate/) | Gera uma CNH válida. Só para dados de teste. | consensus |
 
 ## Título de eleitor
@@ -49,10 +47,8 @@ Validadores de documentos brasileiros em 10 linguagens, a partir de uma só espe
 | Função | Resumo | Proveniência |
 |---|---|---|
 | [`voterId.isValid`](/funcoes/voterid/isvalid/) | Diz se o valor é um título de eleitor válido. | consensus |
-| [`voterId.format`](/funcoes/voterid/format/) | Sem máscara definida por fonte (DEC-43): levanta unsupported. | consensus |
 | [`voterId.parse`](/funcoes/voterid/parse/) | Devolve a forma canônica (12 dígitos). | consensus |
 | [`voterId.generate`](/funcoes/voterid/generate/) | Gera um título válido no modo strict. Só para dados de teste. | consensus |
-| [`voterId.getInfo`](/funcoes/voterid/getinfo/) | UF de emissão de um título válido. | consensus |
 
 ## RENAVAM
 

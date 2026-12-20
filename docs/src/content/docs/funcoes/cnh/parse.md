@@ -6,7 +6,7 @@ description: "Devolve a forma canônica (11 dígitos)."
 
 Devolve a forma canônica (11 dígitos).
 
-**Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários). Apoiado em: Resolução CONTRAN 1.020/2025.
+**Proveniência:** `official`. Toda regra normativa desta função se apoia em fonte de nível 1 (lei, decreto, resolução, manual oficial ou decisão do STF).
 
 [Regras de comportamento (PT-BR, normativo)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cnh/rules.pt-br.md)
 

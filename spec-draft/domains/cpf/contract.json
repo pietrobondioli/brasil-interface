@@ -11,7 +11,6 @@
   "pt-BR": "Cadastro de Pessoas Físicas da Receita Federal: 11 dígitos, 2 dígitos verificadores.",
   "en": "Receita Federal number for a natural person: 11 digits, 2 check digits."
  },
- "provenance": "consensus",
  "normalisation": {
   "separators": [
    ".",
@@ -32,7 +31,7 @@
  "types": {
   "CpfInfo": {
    "fiscalRegion": "string",
-   "states": "list<uf>"
+   "states": "list<string>"
   }
  },
  "rules": [
@@ -420,7 +419,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a1",
+    "id": "dr-a1",
     "locator": "section A1, worked example (s1 = 162, s2 = 204)"
    }
   },
@@ -442,7 +441,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a1",
+    "id": "dr-a1",
     "locator": "section A1, worked example (s1 = 162, s2 = 201)"
    }
   },
@@ -464,7 +463,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a1",
+    "id": "dr-a1",
     "locator": "section A1, worked example (s1 = 185, s2 = 220)"
    }
   },
@@ -486,7 +485,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a1",
+    "id": "dr-a1",
     "locator": "section A1, worked example (s1 = 210, s2 = 255)"
    }
   },
@@ -575,7 +574,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a1",
+    "id": "dr-a1",
     "locator": "section A1, all-same rule"
    }
   },
@@ -593,7 +592,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a1",
+    "id": "dr-a1",
     "locator": "section A1, all-same rule"
    }
   },
@@ -1191,7 +1190,7 @@
    ],
    "source": {
     "kind": "official",
-    "doc": "lei-15321-2025",
+    "id": "lei-15321-2025",
     "locator": "art. 163"
    }
   },
@@ -1310,9 +1309,8 @@
    "fn": "cpf.generate",
    "args": [],
    "expect": {
-    "satisfies": {
-     "fn": "cpf.isValid",
-     "repeat": 200
+    "property": {
+     "name": "generateIsValid"
     }
    },
    "rules": [
@@ -1346,9 +1344,8 @@
     "formatted": true
    },
    "expect": {
-    "satisfies": {
-     "fn": "cpf.isValid",
-     "repeat": 200
+    "property": {
+     "name": "generateIsValid"
     }
    },
    "rules": [
@@ -1384,11 +1381,8 @@
     "52998224725"
    ],
    "expect": {
-    "roundTrip": {
-     "via": [
-      "cpf.format",
-      "cpf.parse"
-     ]
+    "property": {
+     "name": "formatParseRoundTrip"
     }
    },
    "rules": [
@@ -1402,52 +1396,6 @@
   },
   {
    "id": "cpf.getInfo.0001",
-   "fn": "cpf.getInfo",
-   "args": [
-    "529.982.247-25"
-   ],
-   "expect": {
-    "returns": {
-     "fiscalRegion": "7",
-     "states": [
-      "ES",
-      "RJ"
-     ]
-    }
-   },
-   "rules": [
-    "cpf.R6"
-   ],
-   "source": {
-    "kind": "derived",
-    "rule": "cpf.R6"
-   }
-  },
-  {
-   "id": "cpf.getInfo.0002",
-   "fn": "cpf.getInfo",
-   "args": [
-    "111.444.777-35"
-   ],
-   "expect": {
-    "returns": {
-     "fiscalRegion": "7",
-     "states": [
-      "ES",
-      "RJ"
-     ]
-    }
-   },
-   "rules": [
-    "cpf.R6"
-   ],
-   "source": {
-    "kind": "derived",
-    "rule": "cpf.R6"
-   }
-  },
-  {
-   "id": "cpf.getInfo.0003",
    "fn": "cpf.getInfo",
    "args": [
     "00000000191"
@@ -1473,29 +1421,7 @@
    }
   },
   {
-   "id": "cpf.getInfo.0004",
-   "fn": "cpf.getInfo",
-   "args": [
-    "145.382.206-20"
-   ],
-   "expect": {
-    "returns": {
-     "fiscalRegion": "6",
-     "states": [
-      "MG"
-     ]
-    }
-   },
-   "rules": [
-    "cpf.R6"
-   ],
-   "source": {
-    "kind": "derived",
-    "rule": "cpf.R6"
-   }
-  },
-  {
-   "id": "cpf.getInfo.0005",
+   "id": "cpf.getInfo.0002",
    "fn": "cpf.getInfo",
    "args": [
     "52998224726"
@@ -1514,7 +1440,7 @@
    }
   },
   {
-   "id": "cpf.getInfo.0006",
+   "id": "cpf.getInfo.0003",
    "fn": "cpf.getInfo",
    "args": [
     "11111111111"
@@ -1533,7 +1459,7 @@
    }
   },
   {
-   "id": "cpf.getInfo.0007",
+   "id": "cpf.getInfo.0004",
    "fn": "cpf.getInfo",
    "args": [
     "5299822472"

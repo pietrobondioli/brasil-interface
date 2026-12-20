@@ -6,7 +6,7 @@ description: "Formata como 000.00000.00-0."
 
 Formata como 000.00000.00-0.
 
-**Proveniência:** `official`. Toda regra normativa desta função se apoia em fonte de nível 1 (lei, decreto, resolução, manual oficial ou decisão do STF).
+**Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários). Apoiado em: SIPREV Regras de Validação v1.14, RV_03; Secondary research compilation (Dec 2026), A6 PIS; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP.
 
 [Regras de comportamento (PT-BR, normativo)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/pis/rules.pt-br.md)
 
@@ -34,9 +34,9 @@ Formata como 000.00000.00-0.
 
 | Id | Enunciado | Fonte | Proveniência |
 |---|---|---|---|
-| `pis.R1` | Depois da normalização o valor tem exatamente 11 dígitos ASCII. Qualquer outro tamanho ou caractere torna o valor inválido | `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 · cited; `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 · cited; `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 · cited | official |
+| `pis.R1` | Depois da normalização o valor tem exatamente 11 dígitos ASCII. Qualquer outro tamanho ou caractere torna o valor inválido | `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 · cited; `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 · cited; `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 · cited | consensus |
 | `pis.R2` | Os separadores são `.`, `-` e espaço, em qualquer posição e quantidade. Qualquer outro caractere torna o valor inválido | — | convention |
-| `pis.R7` | format devolve `XXX.XXXXX.XX-X` para um valor que cumpre R1 e R2. Não confere R3 a R6 (C-SIG-2) | C-SIG-2, C-NORM-6; mask from `dr-a6` · cited | official |
+| `pis.R7` | format devolve `XXX.XXXXX.XX-X` para um valor que cumpre R1 e R2. Não confere R3 a R6 (C-SIG-2) | C-SIG-2, C-NORM-6; mask from `dr-a6` · cited | consensus |
 
 ## Exemplos
 

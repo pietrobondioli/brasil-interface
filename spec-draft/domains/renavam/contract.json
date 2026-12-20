@@ -11,7 +11,6 @@
   "pt-BR": "Código RENAVAM do veículo: 11 dígitos (9 históricos com zeros à esquerda).",
   "en": "Vehicle RENAVAM code: 11 digits (historical 9-digit codes are left-padded)."
  },
- "provenance": "consensus",
  "normalisation": {
   "separators": [
    " "
@@ -28,8 +27,7 @@
    ],
    "to": 11,
    "rule": "renavam.R3"
-  },
-  "mask": null
+  }
  },
  "types": {},
  "rules": [
@@ -39,7 +37,7 @@
     "pt-BR": "A forma canônica tem 11 dígitos ASCII: 10 dígitos de base e 1 dígito verificador (posição 11)",
     "en": "The canonical form has 11 ASCII digits: 10 base digits and 1 check digit (position 11)"
    },
-   "provenance": "official",
+   "provenance": "consensus",
    "sources": [
     {
      "id": "portaria-denatran-27-2013",
@@ -68,7 +66,7 @@
     "pt-BR": "Um valor de 9 dígitos é código histórico. Completa-se com dois zeros à esquerda até 11 dígitos (`00` + os 9 dígitos). Aplicam-se R5 a R7 ao valor completado. Não existe outro preenchimento",
     "en": "A 9-digit value is a historical code. Pad it with two zeros on the left to 11 digits (`00` + the 9 digits). Apply R5 to R7 to the padded value. No other padding exists"
    },
-   "provenance": "official",
+   "provenance": "consensus",
    "sources": [
     {
      "id": "portaria-denatran-27-2013",
@@ -265,7 +263,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a9",
+    "id": "dr-a9",
     "locator": "section A9 example (s = 304, r = 4)"
    }
   },
@@ -286,7 +284,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a9",
+    "id": "dr-a9",
     "locator": "section A9 example (s = 204, r = 5)"
    }
   },
@@ -307,7 +305,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a9",
+    "id": "dr-a9",
     "locator": "section A9 example (s = 284, r = 2)"
    }
   },
@@ -328,7 +326,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a9",
+    "id": "dr-a9",
     "locator": "section A9 example (s = 231)"
    }
   },
@@ -349,7 +347,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a9",
+    "id": "dr-a9",
     "locator": "section A9 example (s = 112, r = 9)"
    }
   },
@@ -743,9 +741,8 @@
    "fn": "renavam.generate",
    "args": [],
    "expect": {
-    "satisfies": {
-     "fn": "renavam.isValid",
-     "repeat": 200
+    "property": {
+     "name": "generateIsValid"
     }
    },
    "rules": [

@@ -16,15 +16,9 @@ describe("voterId", () => {
     });
   });
 
-  it("returns the UF of issue, Exterior for code 28", () => {
-    expect(voterId.getInfo("102345670388")).toEqual({ uf: "RJ" });
-    expect(voterId.getInfo("102345672887")).toEqual({ uf: "Exterior" });
-  });
-
-  it("generates numbers that pass strict mode, and format is unsupported", () => {
+  it("generates numbers that pass strict mode", () => {
     for (let i = 0; i < 50; i++) {
       expect(voterId.isValid(voterId.generate(), { mode: "strict" })).toBe(true);
     }
-    expect(thrown(() => voterId.format("102345670388"))).toMatchObject({ kind: "unsupported" });
   });
 });

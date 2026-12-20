@@ -14,14 +14,6 @@ describe("cnpj", () => {
     expect(cnpj.parse("12.ABC.345/01DE-35")).toBe("12ABC34501DE35");
   });
 
-  it("splits getInfo into root, branch and check digits", () => {
-    expect(cnpj.getInfo("12ABC34501DE35")).toEqual({
-      root: "12ABC345",
-      branch: "01DE",
-      checkDigits: "35",
-    });
-  });
-
   it("generates values that pass isValid", () => {
     expect(cnpj.isValid(cnpj.generate())).toBe(true);
     expect(thrown(() => cnpj.format("12ABC34501DEA5"))).toMatchObject({ kind: "invalid_input" });

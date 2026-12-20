@@ -1,7 +1,6 @@
 //! CNH (driving licence): 11 digits, the last two are check digits (`cnh.R1`-`cnh.R11`).
 //!
-//! DV2 depends on DV1 through `dsc` (`cnh.R4`, `cnh.R5`). No display mask is
-//! sourced, so [`format`] always returns [`Error::Unsupported`].
+//! DV2 depends on DV1 through `dsc` (`cnh.R4`, `cnh.R5`).
 //!
 //! ```
 //! use brasil_interface::cnh;
@@ -39,18 +38,6 @@ fn holds(d: &[u32]) -> bool {
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
     canonical("cnh.isValid", value).is_ok_and(|s| holds(&digits(&s)))
-}
-
-/// Always [`Error::Unsupported`]: no display mask is sourced (`cnh.R9`).
-///
-/// # Errors
-///
-/// Always [`Error::Unsupported`].
-pub fn format(_value: &str) -> Result<String, Error> {
-    Err(Error::Unsupported {
-        function: "cnh.format",
-        message: "no display mask is defined",
-    })
 }
 
 /// The canonical form, 11 digits. Checks the shape only (`cnh.R10`).
@@ -102,9 +89,7 @@ mod tests {
     }
 
     #[test]
-    fn format_is_unsupported_and_parse_is_canonical() {
-        let err = format("62472927637").unwrap_err();
-        assert_eq!(err.kind(), "unsupported");
+    fn parse_is_canonical() {
         assert_eq!(parse("624 729 276 37").unwrap(), "62472927637");
         assert_eq!(parse("6247292763"), Err(invalid_input("cnh.parse")));
     }

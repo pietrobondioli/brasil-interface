@@ -3,32 +3,12 @@
  "domain": "cnh",
  "cases": [
   {
-   "id": "cnh.format.0001",
-   "fn": "cnh.format",
-   "args": [
-    "62472927637"
-   ],
-   "expect": {
-    "error": {
-     "kind": "unsupported"
-    }
-   },
-   "rules": [
-    "cnh.R9"
-   ],
-   "source": {
-    "kind": "convention",
-    "rule": "DEC-43"
-   }
-  },
-  {
    "id": "cnh.generate.0001",
    "fn": "cnh.generate",
    "args": [],
    "expect": {
-    "satisfies": {
-     "fn": "cnh.isValid",
-     "repeat": 200
+    "property": {
+     "name": "generateIsValid"
     }
    },
    "rules": [
@@ -70,7 +50,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a3",
+    "id": "dr-a3",
     "locator": "section A3 item 2 (s1 = 212, s2 = 238)"
    }
   },
@@ -90,7 +70,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a3",
+    "id": "dr-a3",
     "locator": "section A3 item 2 (s1 = 195, s2 = 255)"
    }
   },
@@ -110,7 +90,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a3",
+    "id": "dr-a3",
     "locator": "section A3 item 2 (s1 = 285, s2 = 165)"
    }
   },
@@ -130,7 +110,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a3",
+    "id": "dr-a3",
     "locator": "section A3 item 2 (s1 = 120, s2 = 240)"
    }
   },
@@ -150,7 +130,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a3",
+    "id": "dr-a3",
     "locator": "section A3 item 2 (s1 = 174, s2 = 186)"
    }
   },

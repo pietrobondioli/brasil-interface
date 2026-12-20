@@ -96,24 +96,34 @@ fn lists_five_tools_and_calls_them() {
 
     let valid = session.call(
         "validate",
-        &json!({ "domain": "cpf", "value": "529.982.247-25" }),
+        &json!({ "domain": "cpf", "op": "isValid", "args": ["529.982.247-25"] }),
     );
     assert_eq!(valid["isError"], false, "{valid}");
     assert_eq!(valid["content"][0]["text"], "true");
 
     let info = session.call(
         "inspect",
-        &json!({ "domain": "cpf", "value": "529.982.247-25" }),
+        &json!({ "domain": "cpf", "op": "getInfo", "args": ["529.982.247-25"] }),
     );
     let text = info["content"][0]["text"].as_str().expect("text");
     let record: Value = serde_json::from_str(text).expect("json text");
     assert_eq!(record["fiscalRegion"], "7");
 
-    let bad = session.call("format", &json!({ "domain": "cpf", "value": "123" }));
+    let bad = session.call(
+        "format",
+        &json!({ "domain": "cpf", "op": "format", "args": ["123"] }),
+    );
     assert_eq!(bad["isError"], true);
     let error: Value =
         serde_json::from_str(bad["content"][0]["text"].as_str().expect("text")).expect("json");
     assert_eq!(error["error"]["kind"], "invalid_input");
+
+    // An op of another kind is not in this tool.
+    let wrong = session.call(
+        "format",
+        &json!({ "domain": "cpf", "op": "isValid", "args": ["529.982.247-25"] }),
+    );
+    assert_eq!(wrong["isError"], true, "{wrong}");
 
     let api = session.call(
         "api_call",

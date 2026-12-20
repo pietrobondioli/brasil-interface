@@ -1,6 +1,7 @@
 //! MCP server over stdio, on the official SDK (`rmcp`). Tools come from the generated table.
 //! Tool results are JSON text; a library error is an `isError` result with the spec kind.
 
+use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::future::Future;
 use std::sync::Arc;
@@ -39,8 +40,8 @@ impl ServerHandler for Brasili {
         ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             .with_server_info(Implementation::new("brasili", env!("CARGO_PKG_VERSION")))
             .with_instructions(
-                "Brazilian document checks. Pick a domain id (for example voterId) and pass a value. \
-                 generate returns test data only.",
+                "Brazilian document checks. Pick a domain and an op (for example voterId and isValid) \
+                 and pass the value in args. generate returns test data only.",
             )
     }
 
@@ -149,26 +150,47 @@ fn run_tool(
         .get("domain")
         .and_then(Value::as_str)
         .unwrap_or_default();
+    let op = arguments
+        .get("op")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
     let Some(command) = COMMANDS
         .iter()
-        .find(|c| c.mcp_tool == tool && c.domain == domain)
+        .find(|c| c.mcp_tool == tool && c.domain == domain && c.op == op)
     else {
         return Err(Failure::new(
             "invalid_argument",
             tool,
-            format!("no function {domain:?} for this tool"),
+            format!("no function {domain}.{op} for this tool"),
         ));
     };
-    let value = match (command.takes_value, arguments.get("value")) {
-        (true, Some(Value::String(value))) => value.as_str(),
+    let args = match arguments.get("args") {
+        Some(Value::Array(args)) => args.as_slice(),
+        _ => {
+            return Err(Failure::new(
+                "invalid_argument",
+                command.id,
+                "args must be an array",
+            ));
+        }
+    };
+    let value = match (command.takes_value, args) {
+        (true, [Value::String(value)]) => value.as_str(),
+        (false, []) => "",
         (true, _) => {
             return Err(Failure::new(
                 "invalid_argument",
                 command.id,
-                "value must be a string",
+                "args must hold one string, the value",
             ));
         }
-        (false, _) => "",
+        (false, _) => {
+            return Err(Failure::new(
+                "invalid_argument",
+                command.id,
+                "args must be empty",
+            ));
+        }
     };
     let empty = Map::new();
     let options = match arguments.get("options") {
@@ -217,10 +239,13 @@ fn run_api(arguments: &Map<String, Value>) -> Result<Value, Failure> {
     crate::generated::call_api(spec.id, None, args).map_err(Failure::from)
 }
 
-/// Input schema of a grouped tool: a domain id, a value (unless generate) and the options.
+/// Input schema of a grouped tool: a spec domain id, a spec op id, the args (one value, or none
+/// for generate) and the options.
 fn grouped_schema(tool: &str) -> Arc<Map<String, Value>> {
     let commands: Vec<_> = COMMANDS.iter().filter(|c| c.mcp_tool == tool).collect();
-    let domains: Vec<&str> = commands.iter().map(|c| c.domain).collect();
+    let domains: BTreeSet<&str> = commands.iter().map(|c| c.domain).collect();
+    let ops: BTreeSet<&str> = commands.iter().map(|c| c.op).collect();
+    let arity = usize::from(commands.iter().any(|c| c.takes_value));
     let mut options = Map::new();
     for command in &commands {
         for option in command.options {
@@ -237,11 +262,11 @@ fn grouped_schema(tool: &str) -> Arc<Map<String, Value>> {
         "domain".to_owned(),
         json!({ "type": "string", "enum": domains }),
     );
-    let mut required = vec!["domain"];
-    if commands.iter().any(|c| c.takes_value) {
-        properties.insert("value".to_owned(), json!({ "type": "string" }));
-        required.push("value");
-    }
+    properties.insert("op".to_owned(), json!({ "type": "string", "enum": ops }));
+    properties.insert(
+        "args".to_owned(),
+        json!({ "type": "array", "items": { "type": "string" }, "minItems": arity, "maxItems": arity }),
+    );
     properties.insert(
         "options".to_owned(),
         json!({ "type": "object", "properties": options, "additionalProperties": false }),
@@ -249,7 +274,7 @@ fn grouped_schema(tool: &str) -> Arc<Map<String, Value>> {
     object(json!({
         "type": "object",
         "properties": properties,
-        "required": required,
+        "required": ["domain", "op", "args"],
         "additionalProperties": false,
     }))
 }

@@ -1,4 +1,3 @@
-import { BrasilInterfaceError } from "../errors.js";
 import { allSame, DIGITS, randomChars, valueAt, weightedSum } from "../digits.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
 
@@ -27,15 +26,6 @@ function valid(s: string): boolean {
 export function isValid(value: string): boolean {
   const s = canonical(value, SHAPE);
   return s !== undefined && valid(s);
-}
-
-/** No sourced mask exists (DEC-43, cnh.R9). */
-export function format(_value: string): string {
-  throw new BrasilInterfaceError(
-    "unsupported",
-    "cnh.format",
-    "cnh.format: no sourced mask (DEC-43)",
-  );
 }
 
 export function parse(value: string): string {

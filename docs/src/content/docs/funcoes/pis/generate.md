@@ -6,7 +6,7 @@ description: "Gera um PIS válido. Só para dados de teste."
 
 Gera um PIS válido. Só para dados de teste.
 
-**Proveniência:** `official`. Toda regra normativa desta função se apoia em fonte de nível 1 (lei, decreto, resolução, manual oficial ou decisão do STF).
+**Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários).
 
 :::caution
 Só para dados de teste.

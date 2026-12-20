@@ -135,11 +135,8 @@
     "12ABC34501DE35"
    ],
    "expect": {
-    "roundTrip": {
-     "via": [
-      "cnpj.format",
-      "cnpj.parse"
-     ]
+    "property": {
+     "name": "formatParseRoundTrip"
     }
    },
    "rules": [
@@ -156,9 +153,8 @@
    "fn": "cnpj.generate",
    "args": [],
    "expect": {
-    "satisfies": {
-     "fn": "cnpj.isValid",
-     "repeat": 200
+    "property": {
+     "name": "generateIsValid"
     }
    },
    "rules": [
@@ -192,9 +188,8 @@
     "formatted": true
    },
    "expect": {
-    "satisfies": {
-     "fn": "cnpj.isValid",
-     "repeat": 200
+    "property": {
+     "name": "generateIsValid"
     }
    },
    "rules": [
@@ -225,86 +220,6 @@
    }
   },
   {
-   "id": "cnpj.getInfo.0001",
-   "fn": "cnpj.getInfo",
-   "args": [
-    "12ABC34501DE35"
-   ],
-   "expect": {
-    "returns": {
-     "root": "12ABC345",
-     "branch": "01DE",
-     "checkDigits": "35"
-    }
-   },
-   "rules": [
-    "cnpj.R12"
-   ],
-   "source": {
-    "kind": "derived",
-    "rule": "cnpj.R12"
-   }
-  },
-  {
-   "id": "cnpj.getInfo.0002",
-   "fn": "cnpj.getInfo",
-   "args": [
-    "11.222.333/0001-81"
-   ],
-   "expect": {
-    "returns": {
-     "root": "11222333",
-     "branch": "0001",
-     "checkDigits": "81"
-    }
-   },
-   "rules": [
-    "cnpj.R12"
-   ],
-   "source": {
-    "kind": "derived",
-    "rule": "cnpj.R12"
-   }
-  },
-  {
-   "id": "cnpj.getInfo.0003",
-   "fn": "cnpj.getInfo",
-   "args": [
-    "12ABC34501DE36"
-   ],
-   "expect": {
-    "error": {
-     "kind": "invalid_check_digit"
-    }
-   },
-   "rules": [
-    "cnpj.R6"
-   ],
-   "source": {
-    "kind": "convention",
-    "rule": "C-SIG-6"
-   }
-  },
-  {
-   "id": "cnpj.getInfo.0004",
-   "fn": "cnpj.getInfo",
-   "args": [
-    "12ABC34501DE3"
-   ],
-   "expect": {
-    "error": {
-     "kind": "invalid_input"
-    }
-   },
-   "rules": [
-    "cnpj.R1"
-   ],
-   "source": {
-    "kind": "convention",
-    "rule": "C-SIG-6"
-   }
-  },
-  {
    "id": "cnpj.isValid.0001",
    "fn": "cnpj.isValid",
    "args": [
@@ -322,7 +237,7 @@
    ],
    "source": {
     "kind": "official",
-    "doc": "rfb-faq-cnpj-alfa",
+    "id": "rfb-faq-cnpj-alfa",
     "locator": "Q14 (sums 459, 424)"
    }
   },
@@ -342,7 +257,7 @@
    ],
    "source": {
     "kind": "official",
-    "doc": "rfb-faq-cnpj-alfa",
+    "id": "rfb-faq-cnpj-alfa",
     "locator": "Q23/Q24"
    }
   },
@@ -361,7 +276,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a1",
+    "id": "dr-a1",
     "locator": "section A2, issued 31/07/2026"
    }
   },

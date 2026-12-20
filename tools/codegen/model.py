@@ -1,15 +1,32 @@
 """Load catalog + contracts into one model that every language backend renders from.
 
 Contracts come from spec/domains/<d>/contract.json, or spec-draft/ until the spec
-has them (feedback F1). Only catalog functions with status `ship` whose domain has
-a contract are in the model.
+has them (feedback F1). Only catalog functions with status `ship` and `doc: written`
+whose domain has a contract are in the model (contract-format.md §8).
 """
 
 import json
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from names import kebab  # noqa: E402
+
+# C-NAME-6: the MCP tool is derived from the function's kind.
+MCP_TOOL = {
+    "predicate": "validate",
+    "format": "format",
+    "parse": "parse",
+    "generate": "generate",
+    "inspect": "inspect",
+    "lookup": "lookup",
+    "list": "lookup",
+    "calendar": "lookup",
+    "convert": "convert",
+    "network": "api_call",
+}
 DOMAINS = ["cpf", "cnpj", "pis", "cnh", "voterId", "renavam"]
 
 
@@ -66,7 +83,7 @@ def load() -> list[Domain]:
         dom = Domain(d, c, types=c.get("types", {}))
         for op, f in c["functions"].items():
             cat = by_id[f"{d}.{op}"]
-            if cat["status"] != "ship":
+            if cat["status"] != "ship" or cat.get("doc") != "written":
                 continue
             if cat["kind"] != f["kind"]:
                 raise SystemExit(f"{d}.{op}: contract kind {f['kind']} != catalog kind {cat['kind']}")
@@ -83,8 +100,8 @@ def load() -> list[Domain]:
                     summary=f["summary"],
                     rules=f["rules"],
                     provenance=cat["provenance"],
-                    mcp_tool=cat["mcpTool"],
-                    cli=cat["cli"],
+                    mcp_tool=MCP_TOOL[f["kind"]],
+                    cli=f"brasili {kebab(d)} {kebab(op)}",
                 )
             )
         out.append(dom)

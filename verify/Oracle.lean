@@ -129,9 +129,6 @@ def call (fn : String) (args : Array Json) (opts : Json) : Option (Except Kind J
       pure (Json.bool (match strArg args with
         | some s => Cnh.isValid s
         | none => false))
-  | "cnh.format" => some do
-      checkKeys opts []
-      throw .unsupported
   | "cnh.parse" => some do
       checkKeys opts []
       toJson <$> (Cnh.parse (← strOr args))
@@ -174,29 +171,17 @@ def call (fn : String) (args : Array Json) (opts : Json) : Option (Except Kind J
   | "cnpj.generate" => some do
       let f ← boolOpt opts ["formatted"] "formatted"
       pure (toJson (Cnpj.generate f))
-  | "cnpj.getInfo" => some do
-      checkKeys opts []
-      let i ← Cnpj.getInfo (← strOr args)
-      pure (Json.mkObj [("root", toJson i.root), ("branch", toJson i.branch),
-        ("checkDigits", toJson i.checkDigits)])
   | "voterId.isValid" => some do
       let m ← modeOpt opts
       pure (Json.bool (match strArg args with
         | some s => VoterId.isValid s m
         | none => false))
-  | "voterId.format" => some do
-      checkKeys opts []
-      throw .unsupported
   | "voterId.parse" => some do
       checkKeys opts []
       toJson <$> (VoterId.parse (← strOr args))
   | "voterId.generate" => some do
       checkKeys opts []
       pure (toJson VoterId.generate)
-  | "voterId.getInfo" => some do
-      checkKeys opts []
-      let i ← VoterId.getInfo (← strOr args)
-      pure (Json.mkObj [("uf", toJson i.uf)])
   | _ => none
 
 def respond (fn : String) : Option (Except Kind Json) → Json

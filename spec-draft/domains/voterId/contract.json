@@ -11,7 +11,6 @@
   "pt-BR": "Número de inscrição eleitoral: 12 dígitos (sequência, UF, 2 DVs).",
   "en": "Voter registration number: 12 digits (sequence, UF, 2 check digits)."
  },
- "provenance": "consensus",
  "normalisation": {
   "separators": [
    " "
@@ -21,14 +20,9 @@
   "length": [
    12
   ],
-  "padding": null,
-  "mask": null
+  "padding": null
  },
- "types": {
-  "VoterIdInfo": {
-   "uf": "string"
-  }
- },
+ "types": {},
  "rules": [
   {
    "id": "voterId.R1",
@@ -348,7 +342,7 @@
      "name": "mode",
      "type": "enum<permissive,strict>",
      "default": "permissive",
-     "rule": "voterId.R7"
+     "rule": "voterId.R8"
     }
    ],
    "oracle": {
@@ -369,28 +363,6 @@
      ]
     }
    }
-  },
-  "format": {
-   "kind": "format",
-   "summary": {
-    "pt-BR": "Sem máscara definida por fonte (DEC-43): levanta unsupported.",
-    "en": "No sourced mask (DEC-43): raises unsupported."
-   },
-   "params": [
-    {
-     "name": "value",
-     "type": "string"
-    }
-   ],
-   "returns": {
-    "type": "string"
-   },
-   "rules": [
-    "voterId.R13"
-   ],
-   "errors": [
-    "unsupported"
-   ]
   },
   "parse": {
    "kind": "parse",
@@ -430,30 +402,6 @@
     "voterId.R14"
    ],
    "errors": []
-  },
-  "getInfo": {
-   "kind": "inspect",
-   "summary": {
-    "pt-BR": "UF de emissão de um título válido.",
-    "en": "UF of issue of a valid voter ID."
-   },
-   "params": [
-    {
-     "name": "value",
-     "type": "string"
-    }
-   ],
-   "returns": {
-    "type": "record<VoterIdInfo>"
-   },
-   "rules": [
-    "voterId.R10",
-    "voterId.R11"
-   ],
-   "errors": [
-    "invalid_input",
-    "invalid_check_digit"
-   ]
   }
  },
  "cases": [
@@ -474,7 +422,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a4",
+    "id": "dr-a4",
     "locator": "section A4 item 1 (s1 = 195, s2 = 96)"
    }
   },
@@ -498,7 +446,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a4",
+    "id": "dr-a4",
     "locator": "section A4 item 1 (s1 = 195, s2 = 96)"
    }
   },
@@ -522,7 +470,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a4",
+    "id": "dr-a4",
     "locator": "section A4 item 1 (s1 = 195, s2 = 96)"
    }
   },
@@ -543,7 +491,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a4",
+    "id": "dr-a4",
     "locator": "section A4 item 1 (s1 = 230, s2 = 72)"
    }
   },
@@ -567,7 +515,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a4",
+    "id": "dr-a4",
     "locator": "section A4 item 1 (s1 = 230, s2 = 72)"
    }
   },
@@ -591,7 +539,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a4",
+    "id": "dr-a4",
     "locator": "section A4 item 1 (s1 = 230, s2 = 72)"
    }
   },
@@ -612,7 +560,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a4",
+    "id": "dr-a4",
     "locator": "section A4 item 1 (s1 = 11, s2 = 17)"
    }
   },
@@ -636,7 +584,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a4",
+    "id": "dr-a4",
     "locator": "section A4 item 1 (s1 = 11, s2 = 17)"
    }
   },
@@ -660,7 +608,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a4",
+    "id": "dr-a4",
     "locator": "section A4 item 1 (s1 = 11, s2 = 17)"
    }
   },
@@ -681,7 +629,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a4",
+    "id": "dr-a4",
     "locator": "section A4 item 2 (s1 = 74, s2 = 88)"
    }
   },
@@ -705,7 +653,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a4",
+    "id": "dr-a4",
     "locator": "section A4 item 2 (s1 = 74, s2 = 88)"
    }
   },
@@ -729,7 +677,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a4",
+    "id": "dr-a4",
     "locator": "section A4 item 2 (s1 = 74, s2 = 88)"
    }
   },
@@ -966,7 +914,7 @@
    ],
    "source": {
     "kind": "convention",
-    "rule": "DEC-60"
+    "rule": "voterId.R9"
    }
   },
   {
@@ -1365,123 +1313,6 @@
    }
   },
   {
-   "id": "voterId.getInfo.0001",
-   "fn": "voterId.getInfo",
-   "args": [
-    "102345670388"
-   ],
-   "expect": {
-    "returns": {
-     "uf": "RJ"
-    }
-   },
-   "rules": [
-    "voterId.R10"
-   ],
-   "source": {
-    "kind": "derived",
-    "rule": "voterId.R10"
-   }
-  },
-  {
-   "id": "voterId.getInfo.0002",
-   "fn": "voterId.getInfo",
-   "args": [
-    "004356870906"
-   ],
-   "expect": {
-    "returns": {
-     "uf": "SC"
-    }
-   },
-   "rules": [
-    "voterId.R10"
-   ],
-   "source": {
-    "kind": "derived",
-    "rule": "voterId.R10"
-   }
-  },
-  {
-   "id": "voterId.getInfo.0003",
-   "fn": "voterId.getInfo",
-   "args": [
-    "102345672887"
-   ],
-   "expect": {
-    "returns": {
-     "uf": "Exterior"
-    }
-   },
-   "rules": [
-    "voterId.R10"
-   ],
-   "source": {
-    "kind": "derived",
-    "rule": "voterId.R10"
-   }
-  },
-  {
-   "id": "voterId.getInfo.0004",
-   "fn": "voterId.getInfo",
-   "args": [
-    "102345670389"
-   ],
-   "expect": {
-    "error": {
-     "kind": "invalid_check_digit"
-    }
-   },
-   "rules": [
-    "voterId.R11"
-   ],
-   "source": {
-    "kind": "convention",
-    "rule": "C-SIG-6"
-   }
-  },
-  {
-   "id": "voterId.getInfo.0005",
-   "fn": "voterId.getInfo",
-   "args": [
-    "10234567038"
-   ],
-   "expect": {
-    "error": {
-     "kind": "invalid_input"
-    }
-   },
-   "rules": [
-    "voterId.R11"
-   ],
-   "source": {
-    "kind": "convention",
-    "rule": "C-SIG-6"
-   }
-  },
-  {
-   "id": "voterId.getInfo.0006",
-   "fn": "voterId.getInfo",
-   "args": [
-    "102345672984"
-   ],
-   "expect": {
-    "error": {
-     "kind": "invalid_input"
-    }
-   },
-   "rules": [
-    "voterId.R11"
-   ],
-   "source": {
-    "kind": "convention",
-    "rule": "C-SIG-6"
-   },
-   "tags": [
-    "open-point"
-   ]
-  },
-  {
    "id": "voterId.parse.0004",
    "fn": "voterId.parse",
    "args": [
@@ -1539,9 +1370,8 @@
    "fn": "voterId.generate",
    "args": [],
    "expect": {
-    "satisfies": {
-     "fn": "voterId.isValid",
-     "repeat": 200
+    "property": {
+     "name": "generateIsValid"
     }
    },
    "rules": [
@@ -1565,25 +1395,6 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-6"
-   }
-  },
-  {
-   "id": "voterId.format.0001",
-   "fn": "voterId.format",
-   "args": [
-    "102345670388"
-   ],
-   "expect": {
-    "error": {
-     "kind": "unsupported"
-    }
-   },
-   "rules": [
-    "voterId.R13"
-   ],
-   "source": {
-    "kind": "convention",
-    "rule": "DEC-43"
    }
   }
  ],

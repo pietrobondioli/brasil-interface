@@ -49,9 +49,6 @@ def isValid (s : String) (m : Mode) : Bool :=
   | some l => validDigits m l
   | none => false
 
-/-- voterId.R13: no display mask is sourced (DEC-43). -/
-def format (_s : String) : Except Kind String := .error .unsupported
-
 /-- voterId.R12 -/
 def parse (s : String) : Except Kind String :=
   match canonical s.toList with
@@ -62,22 +59,5 @@ def parse (s : String) : Except Kind String :=
 def generateChars : List Char := fill checkDigits ("1023456703".toList ++ ['0', '0'])
 
 def generate : String := String.ofList generateChars
-
-/-- voterId.R3, in code order 01 to 28. -/
-def ufTable : List String :=
-  ["SP", "MG", "RJ", "RS", "BA", "PR", "CE", "PE", "SC", "GO", "MA", "PB", "PA", "ES",
-   "PI", "RN", "AL", "MT", "MS", "DF", "SE", "AM", "RO", "AC", "AP", "RR", "TO", "Exterior"]
-
-structure Info where
-  uf : String
-
-/-- voterId.R10, R11. The check digits are read in permissive mode (the default). -/
-def getInfo (s : String) : Except Kind Info :=
-  match canonical s.toList with
-  | some l =>
-    if !validUf l then .error .invalidInput
-    else if validDigits .permissive l then .ok { uf := ufTable.getD (ufCode l - 1) "" }
-    else .error .invalidCheckDigit
-  | none => .error .invalidInput
 
 end Brasil.VoterId

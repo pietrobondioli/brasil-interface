@@ -10,7 +10,7 @@
 //! ```
 
 use crate::check::{mod11_complement, text, weighted};
-use crate::error::{bad_check_digit, invalid_input};
+use crate::error::invalid_input;
 use crate::norm::{canonical as normalise, mask};
 use crate::{Error, random};
 
@@ -23,17 +23,6 @@ const MASK: &str = "dd.ddd.ddd/dddd-dd";
 pub struct GenerateOptions {
     /// Return the masked form `dd.ddd.ddd/dddd-dd`.
     pub formatted: bool,
-}
-
-/// Result of [`get_info`] (`cnpj.R12`).
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct CnpjInfo {
-    /// Positions 1-8. May contain letters.
-    pub root: String,
-    /// Positions 9-12. May contain letters.
-    pub branch: String,
-    /// Positions 13-14.
-    pub check_digits: String,
 }
 
 /// Character value used by the weighted sums (`cnpj.R4`).
@@ -115,24 +104,6 @@ pub fn generate_with(options: GenerateOptions) -> String {
     if options.formatted { mask(MASK, &s) } else { s }
 }
 
-/// Root, branch and check digits of a valid CNPJ (`cnpj.R12`).
-///
-/// # Errors
-///
-/// [`Error::InvalidInput`] for a bad shape, [`Error::InvalidCheckDigit`] when the
-/// check digits do not match.
-pub fn get_info(value: &str) -> Result<CnpjInfo, Error> {
-    let s = canonical("cnpj.getInfo", value)?;
-    if !holds(&values(&s)) {
-        return Err(bad_check_digit("cnpj.getInfo"));
-    }
-    Ok(CnpjInfo {
-        root: s.chars().take(8).collect(),
-        branch: s.chars().skip(8).take(4).collect(),
-        check_digits: s.chars().skip(12).collect(),
-    })
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -176,13 +147,5 @@ mod tests {
             assert!(is_valid(&masked));
             assert_eq!(masked.len(), 18);
         }
-    }
-
-    #[test]
-    fn info_splits_root_branch_and_check_digits() {
-        let info = get_info("12.ABC.345/01DE-35").unwrap();
-        assert_eq!(info.root, "12ABC345");
-        assert_eq!(info.branch, "01DE");
-        assert_eq!(info.check_digits, "35");
     }
 }

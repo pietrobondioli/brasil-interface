@@ -41,10 +41,7 @@ Região fiscal (9º dígito) de um CPF válido.
 
 | Entrada | Opções | Resultado | Tipo de fonte |
 |---|---|---|---|
-| `"529.982.247-25"` | — | `{"fiscalRegion": "7", "states": ["ES", "RJ"]}` | derived |
-| `"111.444.777-35"` | — | `{"fiscalRegion": "7", "states": ["ES", "RJ"]}` | derived |
 | `"00000000191"` | — | `{"fiscalRegion": "1", "states": ["DF", "GO", "MS", "MT", "TO"]}` | derived |
-| `"145.382.206-20"` | — | `{"fiscalRegion": "6", "states": ["MG"]}` | derived |
 | `"52998224726"` | — | erro: `invalid_check_digit` | convention |
 | `"11111111111"` | — | erro: `invalid_check_digit` | convention |
 | `"5299822472"` | — | erro: `invalid_input` | convention |

@@ -43,9 +43,6 @@ def isValid (s : String) : Bool :=
   | some l => validDigits l
   | none => false
 
-/-- cnh.R9: no display mask is sourced, so `format` is unsupported (DEC-43). -/
-def format (_s : String) : Except Kind String := .error .unsupported
-
 /-- cnh.R10 -/
 def parse (s : String) : Except Kind String :=
   match canonical s.toList with

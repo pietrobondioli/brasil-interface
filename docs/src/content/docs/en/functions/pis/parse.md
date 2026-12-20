@@ -6,7 +6,7 @@ description: "Returns the canonical form (11 digits)."
 
 Returns the canonical form (11 digits).
 
-**Provenance:** `official`. Every normative rule of this function rests on a Tier 1 source (law, decree, resolution, official manual or STF ruling).
+**Provenance:** `consensus`. At least one rule rests only on Tier 2 sources (open-data validators, acquirer and ERP docs, secondary guides). Rests on: SIPREV Regras de Validação v1.14, RV_03; Secondary research compilation (Dec 2026), A6 PIS; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP.
 
 [Behaviour rules (PT-BR, normative)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/pis/rules.pt-br.md)
 
@@ -34,7 +34,7 @@ Returns the canonical form (11 digits).
 
 | Id | Statement | Source | Provenance |
 |---|---|---|---|
-| `pis.R1` | After normalisation the value is exactly 11 ASCII digits. Any other length or character makes it invalid | `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 · cited; `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 · cited; `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 · cited | official |
+| `pis.R1` | After normalisation the value is exactly 11 ASCII digits. Any other length or character makes it invalid | `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 · cited; `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 · cited; `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 · cited | consensus |
 | `pis.R2` | Separators are `.`, `-` and space, at any position and any number of times. Any other character makes the value invalid | — | convention |
 | `pis.R8` | parse returns the canonical form (11 digits) for a value that passes R1 and R2. It does not check R3 to R6 | — | convention |
 

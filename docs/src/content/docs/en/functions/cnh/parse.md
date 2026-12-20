@@ -6,7 +6,7 @@ description: "Returns the canonical form (11 digits)."
 
 Returns the canonical form (11 digits).
 
-**Provenance:** `consensus`. At least one rule rests only on Tier 2 sources (open-data validators, acquirer and ERP docs, secondary guides). Rests on: Resolução CONTRAN 1.020/2025.
+**Provenance:** `official`. Every normative rule of this function rests on a Tier 1 source (law, decree, resolution, official manual or STF ruling).
 
 [Behaviour rules (PT-BR, normative)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cnh/rules.pt-br.md)
 

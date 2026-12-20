@@ -11,7 +11,6 @@
   "pt-BR": "Cadastro Nacional da Pessoa Jurídica: 14 caracteres, alfanumérico desde julho de 2026.",
   "en": "Receita Federal number for a legal entity: 14 characters, alphanumeric since July 2026."
  },
- "provenance": "consensus",
  "normalisation": {
   "separators": [
    ".",
@@ -30,13 +29,7 @@
   "padding": null,
   "mask": "dd.ddd.ddd/dddd-dd"
  },
- "types": {
-  "CnpjInfo": {
-   "root": "string",
-   "branch": "string",
-   "checkDigits": "string"
-  }
- },
+ "types": {},
  "rules": [
   {
    "id": "cnpj.R1",
@@ -102,7 +95,12 @@
    "sources": [
     {
      "id": "rfb-faq-cnpj-alfa",
-     "locator": "`rfb-faq-cnpj-alfa` Q14 (weights, `11 − (soma mod 11)`); remainder 0 and 1: Open points 2",
+     "locator": "`rfb-faq-cnpj-alfa` Q14 (weights, `11 − (soma mod 11)`); remainder 0 and 1: `dr-a1` (r < 2 → 0)",
+     "status": "read"
+    },
+    {
+     "id": "dr-a1",
+     "locator": "`rfb-faq-cnpj-alfa` Q14 (weights, `11 − (soma mod 11)`); remainder 0 and 1: `dr-a1` (r < 2 → 0)",
      "status": "read"
     }
    ],
@@ -157,7 +155,12 @@
    "sources": [
     {
      "id": "rfb-faq-cnpj-alfa",
-     "locator": "`rfb-faq-cnpj-alfa` Q14",
+     "locator": "`rfb-faq-cnpj-alfa` Q14; remainder 0 and 1: `dr-a1` (r < 2 → 0)",
+     "status": "read"
+    },
+    {
+     "id": "dr-a1",
+     "locator": "`rfb-faq-cnpj-alfa` Q14; remainder 0 and 1: `dr-a1` (r < 2 → 0)",
      "status": "read"
     }
    ],
@@ -279,8 +282,8 @@
   {
    "id": "cnpj.R13",
    "text": {
-    "pt-BR": "Limite conhecido: um `6` e um `A` na mesma posição 1-12 dão o mesmo DV1 e o mesmo DV2, porque os dois valores diferem de 11 e cada peso vezes 11 é 0 mod 11. A conferência dos DVs não distingue os dois",
-    "en": "Known limit: a `6` and an `A` in the same position 1-12 give the same DV1 and DV2, because the two values differ by 11 and each weight times 11 is 0 mod 11. A DV check cannot tell them apart"
+    "pt-BR": "Limite conhecido: dois caracteres cujos valores (R4) diferem de um múltiplo de 11 dão o mesmo DV1 e o mesmo DV2 em qualquer posição 1-12, porque cada peso vezes 11 é 0 mod 11. As classes são {0,F,Q}, {1,G,R}, {2,H,S}, {3,I,T}, {4,J,U}, {5,K,V}, {6,A,L,W}, {7,B,M,X}, {8,C,N,Y}, {9,D,O,Z}, {E,P} (43 pares). `isValid` não detecta uma troca dentro de uma classe, por exemplo `6` ↔ `A` ou `0` ↔ `F`",
+    "en": "Known limit: two characters whose values (R4) differ by a multiple of 11 give the same DV1 and DV2 in any position 1-12, because each weight times 11 is 0 mod 11. The classes are {0,F,Q}, {1,G,R}, {2,H,S}, {3,I,T}, {4,J,U}, {5,K,V}, {6,A,L,W}, {7,B,M,X}, {8,C,N,Y}, {9,D,O,Z}, {E,P} (43 pairs). `isValid` cannot catch a swap inside a class, for example `6` ↔ `A` or `0` ↔ `F`"
    },
    "provenance": "consensus",
    "sources": [
@@ -409,29 +412,6 @@
      "default": false
     }
    ]
-  },
-  "getInfo": {
-   "kind": "inspect",
-   "summary": {
-    "pt-BR": "Separa raiz, ordem e dígitos verificadores de um CNPJ válido.",
-    "en": "Splits a valid CNPJ into root, branch and check digits."
-   },
-   "params": [
-    {
-     "name": "value",
-     "type": "string"
-    }
-   ],
-   "returns": {
-    "type": "record<CnpjInfo>"
-   },
-   "rules": [
-    "cnpj.R12"
-   ],
-   "errors": [
-    "invalid_input",
-    "invalid_check_digit"
-   ]
   }
  },
  "cases": [
@@ -453,7 +433,7 @@
    ],
    "source": {
     "kind": "official",
-    "doc": "rfb-faq-cnpj-alfa",
+    "id": "rfb-faq-cnpj-alfa",
     "locator": "Q14 (sums 459, 424)"
    }
   },
@@ -473,7 +453,7 @@
    ],
    "source": {
     "kind": "official",
-    "doc": "rfb-faq-cnpj-alfa",
+    "id": "rfb-faq-cnpj-alfa",
     "locator": "Q23/Q24"
    }
   },
@@ -492,7 +472,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a1",
+    "id": "dr-a1",
     "locator": "section A2, issued 31/07/2026"
    }
   },
@@ -1277,11 +1257,8 @@
     "12ABC34501DE35"
    ],
    "expect": {
-    "roundTrip": {
-     "via": [
-      "cnpj.format",
-      "cnpj.parse"
-     ]
+    "property": {
+     "name": "formatParseRoundTrip"
     }
    },
    "rules": [
@@ -1298,9 +1275,8 @@
    "fn": "cnpj.generate",
    "args": [],
    "expect": {
-    "satisfies": {
-     "fn": "cnpj.isValid",
-     "repeat": 200
+    "property": {
+     "name": "generateIsValid"
     }
    },
    "rules": [
@@ -1334,9 +1310,8 @@
     "formatted": true
    },
    "expect": {
-    "satisfies": {
-     "fn": "cnpj.isValid",
-     "repeat": 200
+    "property": {
+     "name": "generateIsValid"
     }
    },
    "rules": [
@@ -1364,86 +1339,6 @@
    "source": {
     "kind": "convention",
     "rule": "C-SIG-5"
-   }
-  },
-  {
-   "id": "cnpj.getInfo.0001",
-   "fn": "cnpj.getInfo",
-   "args": [
-    "12ABC34501DE35"
-   ],
-   "expect": {
-    "returns": {
-     "root": "12ABC345",
-     "branch": "01DE",
-     "checkDigits": "35"
-    }
-   },
-   "rules": [
-    "cnpj.R12"
-   ],
-   "source": {
-    "kind": "derived",
-    "rule": "cnpj.R12"
-   }
-  },
-  {
-   "id": "cnpj.getInfo.0002",
-   "fn": "cnpj.getInfo",
-   "args": [
-    "11.222.333/0001-81"
-   ],
-   "expect": {
-    "returns": {
-     "root": "11222333",
-     "branch": "0001",
-     "checkDigits": "81"
-    }
-   },
-   "rules": [
-    "cnpj.R12"
-   ],
-   "source": {
-    "kind": "derived",
-    "rule": "cnpj.R12"
-   }
-  },
-  {
-   "id": "cnpj.getInfo.0003",
-   "fn": "cnpj.getInfo",
-   "args": [
-    "12ABC34501DE36"
-   ],
-   "expect": {
-    "error": {
-     "kind": "invalid_check_digit"
-    }
-   },
-   "rules": [
-    "cnpj.R6"
-   ],
-   "source": {
-    "kind": "convention",
-    "rule": "C-SIG-6"
-   }
-  },
-  {
-   "id": "cnpj.getInfo.0004",
-   "fn": "cnpj.getInfo",
-   "args": [
-    "12ABC34501DE3"
-   ],
-   "expect": {
-    "error": {
-     "kind": "invalid_input"
-    }
-   },
-   "rules": [
-    "cnpj.R1"
-   ],
-   "source": {
-    "kind": "convention",
-    "rule": "C-SIG-6"
    }
   }
  ]

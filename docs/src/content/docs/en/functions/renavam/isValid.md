@@ -34,9 +34,9 @@ None.
 
 | Id | Statement | Source | Provenance |
 |---|---|---|---|
-| `renavam.R1` | The canonical form has 11 ASCII digits: 10 base digits and 1 check digit (position 11) | `portaria-denatran-27-2013` (11 digits, via `dr-a9`); C-NORM-6 · cited; `portaria-denatran-27-2013` (11 digits, via `dr-a9`); C-NORM-6 · cited | official |
+| `renavam.R1` | The canonical form has 11 ASCII digits: 10 base digits and 1 check digit (position 11) | `portaria-denatran-27-2013` (11 digits, via `dr-a9`); C-NORM-6 · cited; `portaria-denatran-27-2013` (11 digits, via `dr-a9`); C-NORM-6 · cited | consensus |
 | `renavam.R2` | Separators: ASCII space only. Any other character makes the value invalid | — | convention |
-| `renavam.R3` | A 9-digit value is a historical code. Pad it with two zeros on the left to 11 digits (`00` + the 9 digits). Apply R5 to R7 to the padded value. No other padding exists | `portaria-denatran-27-2013` via `dr-a9` ("preenchidos com dois zeros à esquerda"); C-NORM-7 · cited; `portaria-denatran-27-2013` via `dr-a9` ("preenchidos com dois zeros à esquerda"); C-NORM-7 · cited | official |
+| `renavam.R3` | A 9-digit value is a historical code. Pad it with two zeros on the left to 11 digits (`00` + the 9 digits). Apply R5 to R7 to the padded value. No other padding exists | `portaria-denatran-27-2013` via `dr-a9` ("preenchidos com dois zeros à esquerda"); C-NORM-7 · cited; `portaria-denatran-27-2013` via `dr-a9` ("preenchidos com dois zeros à esquerda"); C-NORM-7 · cited | consensus |
 | `renavam.R4` | Any other length (10 digits, or more than 11) makes the value invalid | — | convention |
 | `renavam.R5` | s = Σ dᵢ × wᵢ over digits 1 to 10, with weights w = 3, 2, 9, 8, 7, 6, 5, 4, 3, 2. Digit 11 is not in the sum | `dr-a9`; `portaria-denatran-27-2013` says only "peso 9" · cited; `dr-a9`; `portaria-denatran-27-2013` says only "peso 9" · cited | consensus |
 | `renavam.R6` | r = (s × 10) mod 11. DV = 0 if r = 10. Otherwise DV = r. The full map is in the table below | `dr-a9` · cited | consensus |

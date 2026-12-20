@@ -30,7 +30,7 @@ Tells whether the value is a valid voter ID.
 
 | Name | Type | Default | Rule |
 |---|---|---|---|
-| `mode` | enum<permissive,strict> | `"permissive"` | voterId.R7 |
+| `mode` | enum<permissive,strict> | `"permissive"` | voterId.R8 |
 
 ## Errors
 

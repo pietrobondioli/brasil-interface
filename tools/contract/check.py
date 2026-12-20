@@ -10,19 +10,19 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import interp  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "conformance"))
+import properties  # noqa: E402
+
 
 def run_case(case):
     fn, args, opts, exp = case["fn"], case["args"], case.get("options", {}), case["expect"]
-    if "satisfies" in exp:
-        for _ in range(exp["satisfies"]["repeat"]):
-            v = interp.call(fn, args, opts)
-            if interp.call(exp["satisfies"]["fn"], [v]) is not True:
-                return f"satisfies failed on {v!r}"
-        return None
-    if "roundTrip" in exp:
-        f, g = exp["roundTrip"]["via"]
-        got = interp.call(g, [interp.call(f, args, opts)])
-        return None if got == args[0] else f"roundTrip gave {got!r}"
+    if "property" in exp:
+        def call(f, a, o):
+            try:
+                return {"returns": interp.call(f, a, o)}
+            except interp.Error as e:
+                return {"error": {"kind": e.kind, "function": f}}
+        return properties.check(call, case, None)
     try:
         got = interp.call(fn, args, opts)
     except interp.Error as e:

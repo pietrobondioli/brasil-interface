@@ -56,20 +56,4 @@ def generateChars : List Char := fill checkDigits ("12ABC34501DE".toList ++ ['0'
 def generate (formatted : Bool) : String :=
   if formatted then maskChars "dd.ddd.ddd/dddd-dd" generateChars else String.ofList generateChars
 
-structure Info where
-  root : String
-  branch : String
-  checkDigits : String
-
-/-- cnpj.R12: root (1-8), branch (9-12), check digits (13-14) of a valid value. -/
-def getInfo (s : String) : Except Kind Info :=
-  match canonical s.toList with
-  | none => .error .invalidInput
-  | some l =>
-    if validDigits l then
-      .ok { root := String.ofList (l.take 8),
-            branch := String.ofList ((l.drop 8).take 4),
-            checkDigits := String.ofList (l.drop 12) }
-    else .error .invalidCheckDigit
-
 end Brasil.Cnpj

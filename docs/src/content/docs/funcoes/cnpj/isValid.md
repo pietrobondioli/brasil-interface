@@ -6,7 +6,7 @@ description: "Diz se o valor é um CNPJ válido (numérico ou alfanumérico)."
 
 Diz se o valor é um CNPJ válido (numérico ou alfanumérico).
 
-**Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários). Apoiado em: CNPJ Alfanumérico, Dúvidas e Respostas.
+**Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários). Apoiado em: CNPJ Alfanumérico, Dúvidas e Respostas; Secondary research compilation (Dec 2026), A1 CPF/CNPJ.
 
 [Regras de comportamento (PT-BR, normativo)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cnpj/rules.pt-br.md)
 
@@ -38,8 +38,8 @@ Nenhum.
 | `cnpj.R2` | Os separadores são `.`, `/`, `-` e espaço, em qualquer posição e quantidade. Qualquer outro caractere torna o valor inválido | — | convention |
 | `cnpj.R3` | Letras minúsculas ASCII são dobradas para maiúsculas antes de qualquer outra conferência (C-NORM-5), então `a`-`z` são aceitas e lidas como `A`-`Z`. Outras letras tornam o valor inválido, em qualquer posição | `rfb-faq-cnpj-alfa` Q2 (upper-case letters); DEC-13; C-NORM-5 · read | consensus |
 | `cnpj.R4` | Valor do caractere: um dígito vale o próprio número (0-9). Uma letra vale o código ASCII menos 48 (`A` = 17 … `Z` = 42) | `rfb-faq-cnpj-alfa` Q14 · read | consensus |
-| `cnpj.R5` | DV1 (posição 13): pesos 5,4,3,2,9,8,7,6,5,4,3,2 nas posições 1-12; s1 = Σ(valor × peso); r1 = s1 mod 11; DV1 = mapa(r1) da tabela de restos abaixo | `rfb-faq-cnpj-alfa` Q14 (weights, `11 − (soma mod 11)`); remainder 0 and 1: Open points 2 · read | consensus |
-| `cnpj.R6` | DV2 (posição 14): pesos 6,5,4,3,2,9,8,7,6,5,4,3,2 nas posições 1-13 (com o DV1); s2 = Σ; r2 = s2 mod 11; DV2 = mapa(r2) da tabela de restos abaixo | `rfb-faq-cnpj-alfa` Q14 · read | consensus |
+| `cnpj.R5` | DV1 (posição 13): pesos 5,4,3,2,9,8,7,6,5,4,3,2 nas posições 1-12; s1 = Σ(valor × peso); r1 = s1 mod 11; DV1 = mapa(r1) da tabela de restos abaixo | `rfb-faq-cnpj-alfa` Q14 (weights, `11 − (soma mod 11)`); remainder 0 and 1: `dr-a1` (r < 2 → 0) · read; `rfb-faq-cnpj-alfa` Q14 (weights, `11 − (soma mod 11)`); remainder 0 and 1: `dr-a1` (r < 2 → 0) · read | consensus |
+| `cnpj.R6` | DV2 (posição 14): pesos 6,5,4,3,2,9,8,7,6,5,4,3,2 nas posições 1-13 (com o DV1); s2 = Σ; r2 = s2 mod 11; DV2 = mapa(r2) da tabela de restos abaixo | `rfb-faq-cnpj-alfa` Q14; remainder 0 and 1: `dr-a1` (r < 2 → 0) · read; `rfb-faq-cnpj-alfa` Q14; remainder 0 and 1: `dr-a1` (r < 2 → 0) · read | consensus |
 | `cnpj.R7` | Um valor é válido quando valem R1, R3, R5 e R6 (R2 e C-NORM-5 rodam na normalização; R4 dá os valores usados por R5 e R6). Só forma e dígitos verificadores; não há teste de UF, data ou filial | — | consensus |
 
 ## Exemplos

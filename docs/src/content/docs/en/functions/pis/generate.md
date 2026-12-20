@@ -6,7 +6,7 @@ description: "Generates a valid PIS. Test data only."
 
 Generates a valid PIS. Test data only.
 
-**Provenance:** `official`. Every normative rule of this function rests on a Tier 1 source (law, decree, resolution, official manual or STF ruling).
+**Provenance:** `consensus`. At least one rule rests only on Tier 2 sources (open-data validators, acquirer and ERP docs, secondary guides).
 
 :::caution
 Test data only.

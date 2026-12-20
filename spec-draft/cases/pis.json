@@ -98,11 +98,8 @@
     "10027230888"
    ],
    "expect": {
-    "roundTrip": {
-     "via": [
-      "pis.format",
-      "pis.parse"
-     ]
+    "property": {
+     "name": "formatParseRoundTrip"
     }
    },
    "rules": [
@@ -119,9 +116,8 @@
    "fn": "pis.generate",
    "args": [],
    "expect": {
-    "satisfies": {
-     "fn": "pis.isValid",
-     "repeat": 200
+    "property": {
+     "name": "generateIsValid"
     }
    },
    "rules": [
@@ -155,9 +151,8 @@
     "formatted": true
    },
    "expect": {
-    "satisfies": {
-     "fn": "pis.isValid",
-     "repeat": 200
+    "property": {
+     "name": "generateIsValid"
     }
    },
    "rules": [
@@ -203,7 +198,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a6",
+    "id": "dr-a6",
     "locator": "section A6 example (s = 135, r = 3)"
    }
   },
@@ -224,7 +219,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a6",
+    "id": "dr-a6",
     "locator": "section A6 example (s = 202, r = 4)"
    }
   },
@@ -245,7 +240,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a6",
+    "id": "dr-a6",
     "locator": "section A6 example (s = 119, r = 9)"
    }
   },
@@ -266,7 +261,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a6",
+    "id": "dr-a6",
     "locator": "section A6 example (s = 141, r = 9)"
    }
   },
@@ -287,7 +282,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a6",
+    "id": "dr-a6",
     "locator": "section A6 example (s = 150, r = 7)"
    }
   },
@@ -438,7 +433,7 @@
    ],
    "source": {
     "kind": "convention",
-    "rule": "DEC-62"
+    "rule": "pis.R6"
    }
   },
   {

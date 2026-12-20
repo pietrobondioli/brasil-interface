@@ -30,7 +30,7 @@ Diz se o valor é um título de eleitor válido.
 
 | Nome | Tipo | Padrão | Regra |
 |---|---|---|---|
-| `mode` | enum<permissive,strict> | `"permissive"` | voterId.R7 |
+| `mode` | enum<permissive,strict> | `"permissive"` | voterId.R8 |
 
 ## Erros
 

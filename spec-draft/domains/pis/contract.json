@@ -11,7 +11,6 @@
   "pt-BR": "Número PIS/PASEP/NIT do trabalhador: 11 dígitos, 1 dígito verificador.",
   "en": "Worker PIS/PASEP/NIT number: 11 digits, 1 check digit."
  },
- "provenance": "official",
  "normalisation": {
   "separators": [
    ".",
@@ -37,7 +36,7 @@
     "pt-BR": "Depois da normalização o valor tem exatamente 11 dígitos ASCII. Qualquer outro tamanho ou caractere torna o valor inválido",
     "en": "After normalisation the value is exactly 11 ASCII digits. Any other length or character makes it invalid"
    },
-   "provenance": "official",
+   "provenance": "consensus",
    "sources": [
     {
      "id": "siprev-rv03",
@@ -71,7 +70,7 @@
     "pt-BR": "s = Σ dᵢ × wᵢ sobre os dígitos 1 a 10, com pesos w = 3, 2, 9, 8, 7, 6, 5, 4, 3, 2. O dígito 11 não entra na soma",
     "en": "s = Σ dᵢ × wᵢ over digits 1 to 10, with weights w = 3, 2, 9, 8, 7, 6, 5, 4, 3, 2. Digit 11 is not in the sum"
    },
-   "provenance": "official",
+   "provenance": "consensus",
    "sources": [
     {
      "id": "siprev-rv03",
@@ -91,7 +90,7 @@
     "pt-BR": "r = s mod 11. DV = 0 se r for 0 ou 1. Senão DV = 11 − r. O mapa completo está na tabela abaixo",
     "en": "r = s mod 11. DV = 0 if r is 0 or 1. Otherwise DV = 11 − r. The full map is in the table below"
    },
-   "provenance": "official",
+   "provenance": "consensus",
    "sources": [
     {
      "id": "siprev-rv03",
@@ -147,7 +146,7 @@
     "pt-BR": "O dígito 11 deve ser igual ao DV de R4. Senão o valor é inválido",
     "en": "Digit 11 must equal DV from R4. Otherwise the value is invalid"
    },
-   "provenance": "official",
+   "provenance": "consensus",
    "sources": [
     {
      "id": "siprev-rv03",
@@ -171,7 +170,7 @@
     "pt-BR": "format devolve `XXX.XXXXX.XX-X` para um valor que cumpre R1 e R2. Não confere R3 a R6 (C-SIG-2)",
     "en": "format returns `XXX.XXXXX.XX-X` for a value that passes R1 and R2. It does not check R3 to R6 (C-SIG-2)"
    },
-   "provenance": "official",
+   "provenance": "consensus",
    "sources": [
     {
      "id": "dr-a6",
@@ -332,7 +331,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a6",
+    "id": "dr-a6",
     "locator": "section A6 example (s = 135, r = 3)"
    }
   },
@@ -353,7 +352,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a6",
+    "id": "dr-a6",
     "locator": "section A6 example (s = 202, r = 4)"
    }
   },
@@ -374,7 +373,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a6",
+    "id": "dr-a6",
     "locator": "section A6 example (s = 119, r = 9)"
    }
   },
@@ -395,7 +394,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a6",
+    "id": "dr-a6",
     "locator": "section A6 example (s = 141, r = 9)"
    }
   },
@@ -416,7 +415,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a6",
+    "id": "dr-a6",
     "locator": "section A6 example (s = 150, r = 7)"
    }
   },
@@ -567,7 +566,7 @@
    ],
    "source": {
     "kind": "convention",
-    "rule": "DEC-62"
+    "rule": "pis.R6"
    }
   },
   {
@@ -1101,11 +1100,8 @@
     "10027230888"
    ],
    "expect": {
-    "roundTrip": {
-     "via": [
-      "pis.format",
-      "pis.parse"
-     ]
+    "property": {
+     "name": "formatParseRoundTrip"
     }
    },
    "rules": [
@@ -1122,9 +1118,8 @@
    "fn": "pis.generate",
    "args": [],
    "expect": {
-    "satisfies": {
-     "fn": "pis.isValid",
-     "repeat": 200
+    "property": {
+     "name": "generateIsValid"
     }
    },
    "rules": [
@@ -1158,9 +1153,8 @@
     "formatted": true
    },
    "expect": {
-    "satisfies": {
-     "fn": "pis.isValid",
-     "repeat": 200
+    "property": {
+     "name": "generateIsValid"
     }
    },
    "rules": [

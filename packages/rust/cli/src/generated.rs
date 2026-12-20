@@ -24,6 +24,7 @@ pub struct DomainSpec {
 pub struct CommandSpec {
     pub id: &'static str,
     pub domain: &'static str,
+    pub op: &'static str,
     pub cli_domain: &'static str,
     pub cli_op: &'static str,
     pub takes_value: bool,
@@ -80,6 +81,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     CommandSpec {
         id: "cpf.isValid",
         domain: "cpf",
+        op: "isValid",
         cli_domain: "cpf",
         cli_op: "is-valid",
         takes_value: true,
@@ -91,6 +93,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     CommandSpec {
         id: "cpf.format",
         domain: "cpf",
+        op: "format",
         cli_domain: "cpf",
         cli_op: "format",
         takes_value: true,
@@ -107,6 +110,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     CommandSpec {
         id: "cpf.parse",
         domain: "cpf",
+        op: "parse",
         cli_domain: "cpf",
         cli_op: "parse",
         takes_value: true,
@@ -118,6 +122,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     CommandSpec {
         id: "cpf.generate",
         domain: "cpf",
+        op: "generate",
         cli_domain: "cpf",
         cli_op: "generate",
         takes_value: false,
@@ -134,6 +139,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     CommandSpec {
         id: "cpf.getInfo",
         domain: "cpf",
+        op: "getInfo",
         cli_domain: "cpf",
         cli_op: "get-info",
         takes_value: true,
@@ -145,6 +151,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     CommandSpec {
         id: "cnpj.isValid",
         domain: "cnpj",
+        op: "isValid",
         cli_domain: "cnpj",
         cli_op: "is-valid",
         takes_value: true,
@@ -156,6 +163,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     CommandSpec {
         id: "cnpj.format",
         domain: "cnpj",
+        op: "format",
         cli_domain: "cnpj",
         cli_op: "format",
         takes_value: true,
@@ -167,6 +175,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     CommandSpec {
         id: "cnpj.parse",
         domain: "cnpj",
+        op: "parse",
         cli_domain: "cnpj",
         cli_op: "parse",
         takes_value: true,
@@ -178,6 +187,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     CommandSpec {
         id: "cnpj.generate",
         domain: "cnpj",
+        op: "generate",
         cli_domain: "cnpj",
         cli_op: "generate",
         takes_value: false,
@@ -192,57 +202,50 @@ pub const COMMANDS: &[CommandSpec] = &[
         }],
     },
     CommandSpec {
-        id: "cnpj.getInfo",
-        domain: "cnpj",
-        cli_domain: "cnpj",
-        cli_op: "get-info",
-        takes_value: true,
-        summary: "Splits a valid CNPJ into root, branch and check digits.",
-        help: "Splits a valid CNPJ into root, branch and check digits.\n\nProvenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.",
-        mcp_tool: "inspect",
-        options: &[],
-    },
-    CommandSpec {
         id: "pis.isValid",
         domain: "pis",
+        op: "isValid",
         cli_domain: "pis",
         cli_op: "is-valid",
         takes_value: true,
         summary: "Tells whether the value is a valid PIS/PASEP.",
-        help: "Tells whether the value is a valid PIS/PASEP.\n\nProvenance: official, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.",
+        help: "Tells whether the value is a valid PIS/PASEP.\n\nProvenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.",
         mcp_tool: "validate",
         options: &[],
     },
     CommandSpec {
         id: "pis.format",
         domain: "pis",
+        op: "format",
         cli_domain: "pis",
         cli_op: "format",
         takes_value: true,
         summary: "Formats as 000.00000.00-0.",
-        help: "Formats as 000.00000.00-0.\n\nProvenance: official, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.",
+        help: "Formats as 000.00000.00-0.\n\nProvenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.",
         mcp_tool: "format",
         options: &[],
     },
     CommandSpec {
         id: "pis.parse",
         domain: "pis",
+        op: "parse",
         cli_domain: "pis",
         cli_op: "parse",
         takes_value: true,
         summary: "Returns the canonical form (11 digits).",
-        help: "Returns the canonical form (11 digits).\n\nProvenance: official, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.",
+        help: "Returns the canonical form (11 digits).\n\nProvenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.",
         mcp_tool: "parse",
         options: &[],
     },
     CommandSpec {
         id: "pis.generate",
         domain: "pis",
+        op: "generate",
         cli_domain: "pis",
         cli_op: "generate",
         takes_value: false,
         summary: "Generates a valid PIS. Test data only.",
-        help: "Generates a valid PIS. Test data only.\n\nProvenance: official, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.",
+        help: "Generates a valid PIS. Test data only.\n\nProvenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.",
         mcp_tool: "generate",
         options: &[OptionSpec {
             cli: "formatted",
@@ -254,6 +257,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     CommandSpec {
         id: "cnh.isValid",
         domain: "cnh",
+        op: "isValid",
         cli_domain: "cnh",
         cli_op: "is-valid",
         takes_value: true,
@@ -263,30 +267,21 @@ pub const COMMANDS: &[CommandSpec] = &[
         options: &[],
     },
     CommandSpec {
-        id: "cnh.format",
-        domain: "cnh",
-        cli_domain: "cnh",
-        cli_op: "format",
-        takes_value: true,
-        summary: "No sourced mask (DEC-43): raises unsupported.",
-        help: "No sourced mask (DEC-43): raises unsupported.\n\nProvenance: consensus, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.",
-        mcp_tool: "format",
-        options: &[],
-    },
-    CommandSpec {
         id: "cnh.parse",
         domain: "cnh",
+        op: "parse",
         cli_domain: "cnh",
         cli_op: "parse",
         takes_value: true,
         summary: "Returns the canonical form (11 digits).",
-        help: "Returns the canonical form (11 digits).\n\nProvenance: consensus, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.",
+        help: "Returns the canonical form (11 digits).\n\nProvenance: official, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.",
         mcp_tool: "parse",
         options: &[],
     },
     CommandSpec {
         id: "cnh.generate",
         domain: "cnh",
+        op: "generate",
         cli_domain: "cnh",
         cli_op: "generate",
         takes_value: false,
@@ -298,6 +293,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     CommandSpec {
         id: "voterId.isValid",
         domain: "voterId",
+        op: "isValid",
         cli_domain: "voter-id",
         cli_op: "is-valid",
         takes_value: true,
@@ -312,19 +308,9 @@ pub const COMMANDS: &[CommandSpec] = &[
         }],
     },
     CommandSpec {
-        id: "voterId.format",
-        domain: "voterId",
-        cli_domain: "voter-id",
-        cli_op: "format",
-        takes_value: true,
-        summary: "No sourced mask (DEC-43): raises unsupported.",
-        help: "No sourced mask (DEC-43): raises unsupported.\n\nProvenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
-        mcp_tool: "format",
-        options: &[],
-    },
-    CommandSpec {
         id: "voterId.parse",
         domain: "voterId",
+        op: "parse",
         cli_domain: "voter-id",
         cli_op: "parse",
         takes_value: true,
@@ -336,6 +322,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     CommandSpec {
         id: "voterId.generate",
         domain: "voterId",
+        op: "generate",
         cli_domain: "voter-id",
         cli_op: "generate",
         takes_value: false,
@@ -345,19 +332,9 @@ pub const COMMANDS: &[CommandSpec] = &[
         options: &[],
     },
     CommandSpec {
-        id: "voterId.getInfo",
-        domain: "voterId",
-        cli_domain: "voter-id",
-        cli_op: "get-info",
-        takes_value: true,
-        summary: "UF of issue of a valid voter ID.",
-        help: "UF of issue of a valid voter ID.\n\nProvenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
-        mcp_tool: "inspect",
-        options: &[],
-    },
-    CommandSpec {
         id: "renavam.isValid",
         domain: "renavam",
+        op: "isValid",
         cli_domain: "renavam",
         cli_op: "is-valid",
         takes_value: true,
@@ -369,6 +346,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     CommandSpec {
         id: "renavam.generate",
         domain: "renavam",
+        op: "generate",
         cli_domain: "renavam",
         cli_op: "generate",
         takes_value: false,
@@ -382,27 +360,27 @@ pub const COMMANDS: &[CommandSpec] = &[
 pub const MCP_TOOLS: &[McpTool] = &[
     McpTool {
         name: "validate",
-        description: "Checks whether a Brazilian document number is valid, check digits included. A bad value gives false, not an error.\n\nFunctions:\n- cpf: Tells whether the value is a valid CPF. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).\n- cnpj: Tells whether the value is a valid CNPJ (numeric or alphanumeric). Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- pis: Tells whether the value is a valid PIS/PASEP. Provenance: official, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.\n- cnh: Tells whether the value is a valid CNH number. Provenance: consensus, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.\n- voterId: Tells whether the value is a valid voter ID. Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.\n- renavam: Tells whether the value is a valid RENAVAM. Provenance: consensus, sources: Portaria DENATRAN 27/2013 (RENAVAM); Secondary research compilation (Dec 2026), A9 RENAVAM.",
+        description: "Checks whether a Brazilian document number is valid, check digits included. A bad value gives false, not an error.\n\nFunctions:\n- cpf: Tells whether the value is a valid CPF. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).\n- cnpj: Tells whether the value is a valid CNPJ (numeric or alphanumeric). Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- pis: Tells whether the value is a valid PIS/PASEP. Provenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.\n- cnh: Tells whether the value is a valid CNH number. Provenance: consensus, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.\n- voterId: Tells whether the value is a valid voter ID. Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.\n- renavam: Tells whether the value is a valid RENAVAM. Provenance: consensus, sources: Portaria DENATRAN 27/2013 (RENAVAM); Secondary research compilation (Dec 2026), A9 RENAVAM.",
     },
     McpTool {
         name: "format",
-        description: "Formats a value with the document's display mask. Checks the shape only, not the check digits.\n\nFunctions:\n- cpf: Formats as 000.000.000-00. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog); Lei 15.321/2025 (LDO 2026) art. 163: CPF masking in published data.\n- cnpj: Formats as AA.AAA.AAA/AAAA-DD. Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- pis: Formats as 000.00000.00-0. Provenance: official, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.\n- cnh: No sourced mask (DEC-43): raises unsupported. Provenance: consensus, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.\n- voterId: No sourced mask (DEC-43): raises unsupported. Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
+        description: "Formats a value with the document's display mask. Checks the shape only, not the check digits.\n\nFunctions:\n- cpf: Formats as 000.000.000-00. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog); Lei 15.321/2025 (LDO 2026) art. 163: CPF masking in published data.\n- cnpj: Formats as AA.AAA.AAA/AAAA-DD. Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- pis: Formats as 000.00000.00-0. Provenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.",
     },
     McpTool {
         name: "parse",
-        description: "Gives the canonical form of a value. Checks the shape only, not the check digits.\n\nFunctions:\n- cpf: Returns the canonical form (11 digits). Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).\n- cnpj: Returns the canonical form (14 characters, upper case). Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- pis: Returns the canonical form (11 digits). Provenance: official, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.\n- cnh: Returns the canonical form (11 digits). Provenance: consensus, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.\n- voterId: Returns the canonical form (12 digits). Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
+        description: "Gives the canonical form of a value. Checks the shape only, not the check digits.\n\nFunctions:\n- cpf: Returns the canonical form (11 digits). Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).\n- cnpj: Returns the canonical form (14 characters, upper case). Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- pis: Returns the canonical form (11 digits). Provenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.\n- cnh: Returns the canonical form (11 digits). Provenance: official, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.\n- voterId: Returns the canonical form (12 digits). Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
     },
     McpTool {
         name: "generate",
-        description: "Generates a random valid value. Test data only: never use the output as a real person's or company's document.\n\nFunctions:\n- cpf: Generates a valid CPF. Test data only. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).\n- cnpj: Generates a valid alphanumeric CNPJ. Test data only. Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- pis: Generates a valid PIS. Test data only. Provenance: official, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.\n- cnh: Generates a valid CNH. Test data only. Provenance: consensus, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.\n- voterId: Generates a voter ID valid in strict mode. Test data only. Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.\n- renavam: Generates a valid 11-digit RENAVAM. Test data only. Provenance: consensus, sources: Portaria DENATRAN 27/2013 (RENAVAM); Secondary research compilation (Dec 2026), A9 RENAVAM.",
+        description: "Generates a random valid value. Test data only: never use the output as a real person's or company's document.\n\nFunctions:\n- cpf: Generates a valid CPF. Test data only. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).\n- cnpj: Generates a valid alphanumeric CNPJ. Test data only. Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- pis: Generates a valid PIS. Test data only. Provenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.\n- cnh: Generates a valid CNH. Test data only. Provenance: consensus, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.\n- voterId: Generates a voter ID valid in strict mode. Test data only. Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.\n- renavam: Generates a valid 11-digit RENAVAM. Test data only. Provenance: consensus, sources: Portaria DENATRAN 27/2013 (RENAVAM); Secondary research compilation (Dec 2026), A9 RENAVAM.",
     },
     McpTool {
         name: "inspect",
-        description: "Gives details of a valid value. A value that is not valid gives an error, never partial details.\n\nFunctions:\n- cpf: Fiscal region (9th digit) of a valid CPF. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).\n- cnpj: Splits a valid CNPJ into root, branch and check digits. Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- voterId: UF of issue of a valid voter ID. Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
+        description: "Gives details of a valid value. A value that is not valid gives an error, never partial details.\n\nFunctions:\n- cpf: Fiscal region (9th digit) of a valid CPF. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).",
     },
     McpTool {
         name: "api_call",
-        description: "Calls a public Brazilian API over the network. Offered only when brasili mcp runs with --allow-network.\n\nOperations:\n- ibge.listStates: List the Brazilian states (UF), with their regions. Provenance: official.\n- ibge.listRegions: List the five Brazilian regions. Provenance: official.\n- ibge.listMunicipalities: List the municipalities of one UF. Provenance: official.\n- ibge.getMunicipality: Look up a municipality by IBGE code. Prints null if the code is unknown. Provenance: official.",
+        description: "Calls a public Brazilian API over the network. Offered only when brasili mcp runs with --allow-network.\n\nOperations:\n- ibge.listStates: List the Brazilian states (UF), with their regions. Provenance: unverified.\n- ibge.listRegions: List the five Brazilian regions. Provenance: unverified.\n- ibge.listMunicipalities: List the municipalities of one UF. Provenance: unverified.\n- ibge.getMunicipality: Look up a municipality by IBGE code. Prints null if the code is unknown. Provenance: unverified.",
     },
 ];
 
@@ -484,7 +462,6 @@ fn call_cnpj(op: &str, value: &str, options: &Map<String, Value>) -> Result<Valu
             let settings = cnpj::GenerateOptions { formatted };
             Ok(Value::from(cnpj::generate_with(settings)))
         }
-        "getInfo" => cnpj::get_info(value).map(|info| cnpj_info_json(&info)),
         _ => Err(call::unknown()),
     }
 }
@@ -506,7 +483,6 @@ fn call_pis(op: &str, value: &str, options: &Map<String, Value>) -> Result<Value
 fn call_cnh(op: &str, value: &str, _options: &Map<String, Value>) -> Result<Value, Error> {
     match op {
         "isValid" => Ok(Value::from(cnh::is_valid(value))),
-        "format" => cnh::format(value).map(Value::from),
         "parse" => cnh::parse(value).map(Value::from),
         "generate" => Ok(Value::from(cnh::generate())),
         _ => Err(call::unknown()),
@@ -525,10 +501,8 @@ fn call_voter_id(op: &str, value: &str, options: &Map<String, Value>) -> Result<
             let settings = voter_id::IsValidOptions { mode };
             Ok(Value::from(voter_id::is_valid_with(value, settings)))
         }
-        "format" => voter_id::format(value).map(Value::from),
         "parse" => voter_id::parse(value).map(Value::from),
         "generate" => Ok(Value::from(voter_id::generate())),
-        "getInfo" => voter_id::get_info(value).map(|info| voter_id_info_json(&info)),
         _ => Err(call::unknown()),
     }
 }
@@ -543,14 +517,6 @@ fn call_renavam(op: &str, value: &str, _options: &Map<String, Value>) -> Result<
 
 fn cpf_info_json(info: &cpf::CpfInfo) -> Value {
     json!({ "fiscalRegion": info.fiscal_region, "states": info.states })
-}
-
-fn cnpj_info_json(info: &cnpj::CnpjInfo) -> Value {
-    json!({ "root": info.root, "branch": info.branch, "checkDigits": info.check_digits })
-}
-
-fn voter_id_info_json(info: &voter_id::VoterIdInfo) -> Value {
-    json!({ "uf": info.uf })
 }
 
 /// Runs one API operation. `base_url` replaces the public host when given.

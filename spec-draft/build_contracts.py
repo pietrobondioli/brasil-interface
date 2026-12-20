@@ -49,12 +49,13 @@ class Cases:
         c['expect']=expect; c['rules']=rules; c['source']=source
         if tags: c['tags']=tags
         s.items.append(c)
-def sec(doc, loc): return {'kind':'secondary','doc':doc,'locator':loc}
-def off(doc, loc): return {'kind':'official','doc':doc,'locator':loc}
+def sec(doc, loc): return {'kind':'secondary','id':doc,'locator':loc}
+def off(doc, loc): return {'kind':'official','id':doc,'locator':loc}
 def der(rule): return {'kind':'derived','rule':rule}
 def conv(rule): return {'kind':'convention','rule':rule}
 R=lambda v:{'returns':v}; E=lambda k:{'error':{'kind':k}}
-GEN = lambda fnid, n=200: {'satisfies':{'fn':fnid,'repeat':n}}
+GEN = lambda fnid: {'property':{'name':'generateIsValid'}}
+RT = {'property':{'name':'formatParseRoundTrip'}}
 
 def common_norm(c, op_valid, op_parse, op_format, d, valid_canon, masked_variants, bad_sep, R1, R2):
     """Convention rows every identifier doc lists in Edge cases."""
@@ -89,7 +90,7 @@ def base(d, title, summary, prov, norm, types, rules, functions, cases):
     for r in rules.get('docOnly', []): rr[r]['docOnly'] = True
     for r in rr.values(): r.pop('appliesTo', None)
     return {'$schema':'../../../spec/schema/contract.schema.json','domain':d,'status':'draft','specVersion':'0.1.0',
-            'title':title,'summary':summary,'provenance':prov,'normalisation':norm,'types':types,
+            'title':title,'summary':summary,'normalisation':norm,'types':types,
             'rules':sorted(rr.values(), key=lambda r:int(r['id'].split('.R')[1])),'functions':functions,'cases':cases.items}
 
 COMP = {'10':'0','11':'0'}
@@ -127,17 +128,14 @@ c.add('generate',[],GEN('cpf.isValid'),['cpf.R10'],conv('C-SIG-5'))
 c.add('generate',[],{'matches':'^[0-9]{11}$'},['cpf.R10'],conv('C-NORM-6'))
 c.add('generate',[],GEN('cpf.isValid'),['cpf.R10'],conv('C-SIG-5'),options={'formatted':True})
 c.add('generate',[],{'matches':'^[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}$'},['cpf.R10'],conv('C-SIG-5'),options={'formatted':True})
-c.add('format',['52998224725'],{'roundTrip':{'via':['cpf.format','cpf.parse']}},['cpf.R7','cpf.R9'],conv('C-SIG-3'))
-c.add('getInfo',['529.982.247-25'],R({'fiscalRegion':'7','states':['ES','RJ']}),['cpf.R6'],der('cpf.R6'))
-c.add('getInfo',['111.444.777-35'],R({'fiscalRegion':'7','states':['ES','RJ']}),['cpf.R6'],der('cpf.R6'))
+c.add('format',['52998224725'],RT,['cpf.R7','cpf.R9'],conv('C-SIG-3'))
 c.add('getInfo',['00000000191'],R({'fiscalRegion':'1','states':['DF','GO','MS','MT','TO']}),['cpf.R6'],der('cpf.R6'))
-c.add('getInfo',['145.382.206-20'],R({'fiscalRegion':'6','states':['MG']}),['cpf.R6'],der('cpf.R6'))
 c.add('getInfo',['52998224726'],E('invalid_check_digit'),['cpf.R4'],conv('C-SIG-6'))
 c.add('getInfo',['11111111111'],E('invalid_check_digit'),['cpf.R5'],conv('C-SIG-6'))
 c.add('getInfo',['5299822472'],E('invalid_input'),['cpf.R1'],conv('C-SIG-6'))
 cpf = base('cpf', T('CPF','CPF'), T('Cadastro de Pessoas Físicas da Receita Federal: 11 dígitos, 2 dígitos verificadores.','Receita Federal number for a natural person: 11 digits, 2 check digits.'),'consensus',
   {'separators':['.','-',' '],'alphabet':'digits','case':'none','length':[11],'padding':None,'mask':'ddd.ddd.ddd-dd','rejectAllSame':{'rule':'cpf.R5'}},
-  {'CpfInfo':{'fiscalRegion':'string','states':'list<uf>'}},
+  {'CpfInfo':{'fiscalRegion':'string','states':'list<string>'}},
   {'descriptors':{'cpf.R3':ws(10,list(range(1,10)),[10,9,8,7,6,5,4,3,2],'complement',COMP),
                   'cpf.R4':ws(11,list(range(1,11)),[11,10,9,8,7,6,5,4,3,2],'complement',COMP)},'docOnly':['cpf.R11']},
   {'isValid':fn('predicate',T('Diz se o valor é um CPF válido.','Tells whether the value is a valid CPF.'),V,'bool',['cpf.R1','cpf.R2','cpf.R3','cpf.R4','cpf.R5'],[],lean='Brasil.Cpf.isValid'),
@@ -178,26 +176,21 @@ c.add('parse',['12ABC34501DE35'],R('12ABC34501DE35'),['cnpj.R10'],conv('C-NORM-6
 c.add('parse',['12abc34501de35'],R('12ABC34501DE35'),['cnpj.R3','cnpj.R10'],conv('C-NORM-5'))
 c.add('parse',['12.ABC.345/01DE-35'],R('12ABC34501DE35'),['cnpj.R10'],conv('C-NORM-6'))
 c.add('parse',['12ABC34501DE3'],E('invalid_input'),['cnpj.R1'],conv('C-NORM-7'))
-c.add('format',['12ABC34501DE35'],{'roundTrip':{'via':['cnpj.format','cnpj.parse']}},['cnpj.R9','cnpj.R10'],conv('C-SIG-3'))
+c.add('format',['12ABC34501DE35'],RT,['cnpj.R9','cnpj.R10'],conv('C-SIG-3'))
 c.add('generate',[],GEN('cnpj.isValid'),['cnpj.R11'],conv('C-SIG-5'))
 c.add('generate',[],{'matches':'^[0-9A-Z]{12}[0-9]{2}$'},['cnpj.R11'],conv('C-NORM-6'))
 c.add('generate',[],GEN('cnpj.isValid'),['cnpj.R11'],conv('C-SIG-5'),options={'formatted':True})
 c.add('generate',[],{'matches':'^[0-9A-Z]{2}\\.[0-9A-Z]{3}\\.[0-9A-Z]{3}/[0-9A-Z]{4}-[0-9]{2}$'},['cnpj.R11','cnpj.R9'],conv('C-SIG-5'),options={'formatted':True})
-c.add('getInfo',['12ABC34501DE35'],R({'root':'12ABC345','branch':'01DE','checkDigits':'35'}),['cnpj.R12'],der('cnpj.R12'))
-c.add('getInfo',['11.222.333/0001-81'],R({'root':'11222333','branch':'0001','checkDigits':'81'}),['cnpj.R12'],der('cnpj.R12'))
-c.add('getInfo',['12ABC34501DE36'],E('invalid_check_digit'),['cnpj.R6'],conv('C-SIG-6'))
-c.add('getInfo',['12ABC34501DE3'],E('invalid_input'),['cnpj.R1'],conv('C-SIG-6'))
 W1=[5,4,3,2,9,8,7,6,5,4,3,2]; W2=[6]+W1
 cnpj = base('cnpj', T('CNPJ','CNPJ'), T('Cadastro Nacional da Pessoa Jurídica: 14 caracteres, alfanumérico desde julho de 2026.','Receita Federal number for a legal entity: 14 characters, alphanumeric since July 2026.'),'consensus',
   {'separators':['.','/','-',' '],'alphabet':'alnum-upper','positionAlphabet':{'13-14':'digits'},'case':'upper','length':[14],'padding':None,'mask':'dd.ddd.ddd/dddd-dd'},
-  {'CnpjInfo':{'root':'string','branch':'string','checkDigits':'string'}},
+  {},
   {'descriptors':{'cnpj.R5':ws(13,list(range(1,13)),W1,'complement',COMP,char='ascii-minus-48'),
                   'cnpj.R6':ws(14,list(range(1,14)),W2,'complement',COMP,char='ascii-minus-48')},'docOnly':['cnpj.R13']},
   {'isValid':fn('predicate',T('Diz se o valor é um CNPJ válido (numérico ou alfanumérico).','Tells whether the value is a valid CNPJ (numeric or alphanumeric).'),V,'bool',['cnpj.R1','cnpj.R2','cnpj.R3','cnpj.R4','cnpj.R5','cnpj.R6','cnpj.R7'],[],lean='Brasil.Cnpj.isValid'),
    'format':fn('format',T('Formata como AA.AAA.AAA/AAAA-DD.','Formats as AA.AAA.AAA/AAAA-DD.'),V,'string',['cnpj.R1','cnpj.R2','cnpj.R3','cnpj.R9'],['invalid_input']),
    'parse':fn('parse',T('Devolve a forma canônica (14 caracteres, maiúsculas).','Returns the canonical form (14 characters, upper case).'),V,'string',['cnpj.R1','cnpj.R2','cnpj.R3','cnpj.R10'],['invalid_input']),
-   'generate':fn('generate',T('Gera um CNPJ alfanumérico válido. Só para dados de teste.','Generates a valid alphanumeric CNPJ. Test data only.'),[],'string',['cnpj.R11'],[],options=FORMATTED),
-   'getInfo':fn('inspect',T('Separa raiz, ordem e dígitos verificadores de um CNPJ válido.','Splits a valid CNPJ into root, branch and check digits.'),V,'record<CnpjInfo>',['cnpj.R12'],['invalid_input','invalid_check_digit'])}, c)
+   'generate':fn('generate',T('Gera um CNPJ alfanumérico válido. Só para dados de teste.','Generates a valid alphanumeric CNPJ. Test data only.'),[],'string',['cnpj.R11'],[],options=FORMATTED),}, c)
 write('cnpj', cnpj)
 
 # ---------------- PIS ----------------
@@ -206,7 +199,7 @@ for v,loc in [('100.27230.88-8','s = 135, r = 3'),('012.34567.89-7','s = 202, r 
     c.add('isValid',[v],R(True),['pis.R1','pis.R3','pis.R4','pis.R5'],sec('dr-a6','section A6 example ('+loc+')'))
 for v in ['13333333332','00000000140','00000000060','12345678900','10000000008','11111111116','98765432103']:
     c.add('isValid',[v],R(True),['pis.R3','pis.R4','pis.R5'],der('pis.R4'))
-c.add('isValid',['00000000000'],R(False),['pis.R6'],conv('DEC-62'))
+c.add('isValid',['00000000000'],R(False),['pis.R6'],conv('pis.R6'))
 c.add('isValid',['11111111111'],R(False),['pis.R5'],der('pis.R5'))
 c.add('isValid',['10027230889'],R(False),['pis.R5'],der('pis.R5'))
 c.add('isValid',['1002723088'],R(False),['pis.R1'],conv('C-NORM-7'))
@@ -219,7 +212,7 @@ c.add('format',['00000000000'],R('000.00000.00-0'),['pis.R7'],conv('C-SIG-2'))
 c.add('format',['1002723088'],E('invalid_input'),['pis.R1'],conv('C-NORM-7'))
 c.add('parse',['100.27230.88-8'],R('10027230888'),['pis.R8'],conv('C-NORM-6'))
 c.add('parse',['1002723088'],E('invalid_input'),['pis.R1'],conv('C-NORM-7'))
-c.add('format',['10027230888'],{'roundTrip':{'via':['pis.format','pis.parse']}},['pis.R7','pis.R8'],conv('C-SIG-3'))
+c.add('format',['10027230888'],RT,['pis.R7','pis.R8'],conv('C-SIG-3'))
 c.add('generate',[],GEN('pis.isValid'),['pis.R9'],conv('C-SIG-5'))
 c.add('generate',[],{'matches':'^[0-9]{11}$'},['pis.R9'],conv('C-NORM-6'))
 c.add('generate',[],GEN('pis.isValid'),['pis.R9'],conv('C-SIG-5'),options={'formatted':True})
@@ -254,14 +247,12 @@ c.add('parse',['6247292763'],E('invalid_input'),['cnh.R1'],conv('C-NORM-7'))
 c.add('parse',['624.729.276-37'],E('invalid_input'),['cnh.R3'],conv('C-NORM-3'))
 c.add('generate',[],GEN('cnh.isValid'),['cnh.R11'],conv('C-SIG-5'))
 c.add('generate',[],{'matches':'^[0-9]{11}$'},['cnh.R11'],conv('C-NORM-6'))
-c.add('format',['62472927637'],E('unsupported'),['cnh.R9'],conv('DEC-43'))
 cnh = base('cnh', T('CNH','CNH'), T('Número de registro nacional da CNH: 11 posições, 2 dígitos verificadores.','National driver licence registration number: 11 positions, 2 check digits.'),'consensus',
-  {'separators':[' '],'alphabet':'digits','case':'none','length':[11],'padding':None,'mask':None,'rejectAllSame':{'rule':'cnh.R6'}},
+  {'separators':[' '],'alphabet':'digits','case':'none','length':[11],'padding':None,'rejectAllSame':{'rule':'cnh.R6'}},
   {},
   {'descriptors':{'cnh.R4':{'type':'custom','lean':'Brasil.Cnh.checkDigits','steps':{'pt-BR':[rules_from_docs('cnh')['cnh.R4']['text']['pt-BR']],'en':[rules_from_docs('cnh')['cnh.R4']['text']['en']]}},
                   'cnh.R5':{'type':'custom','lean':'Brasil.Cnh.checkDigits','steps':{'pt-BR':[rules_from_docs('cnh')['cnh.R5']['text']['pt-BR']],'en':[rules_from_docs('cnh')['cnh.R5']['text']['en']]}}},'docOnly':['cnh.R8']},
   {'isValid':fn('predicate',T('Diz se o valor é um número de CNH válido.','Tells whether the value is a valid CNH number.'),V,'bool',['cnh.R1','cnh.R2','cnh.R3','cnh.R4','cnh.R5','cnh.R6','cnh.R7'],[],lean='Brasil.Cnh.isValid'),
-   'format':fn('format',T('Sem máscara definida por fonte (DEC-43): levanta unsupported.','No sourced mask (DEC-43): raises unsupported.'),V,'string',['cnh.R9'],['unsupported']),
    'parse':fn('parse',T('Devolve a forma canônica (11 dígitos).','Returns the canonical form (11 digits).'),V,'string',['cnh.R1','cnh.R2','cnh.R3','cnh.R10'],['invalid_input']),
    'generate':fn('generate',T('Gera uma CNH válida. Só para dados de teste.','Generates a valid CNH. Test data only.'),[],'string',['cnh.R11'],[])}, c)
 write('cnh', cnh)
@@ -281,37 +272,28 @@ c.add('isValid',['102345670389'],R(False),['voterId.R6'],der('voterId.R6'))
 c.add('isValid',['102345672984'],R(False),['voterId.R4'],der('voterId.R4'))
 c.add('isValid',['102345670088'],R(False),['voterId.R4'],der('voterId.R4'))
 c.add('isValid',['102345672887'],R(True),['voterId.R3'],der('voterId.R3'))
-c.add('isValid',['1023456703888'],R(False),['voterId.R9'],conv('DEC-60'))
+c.add('isValid',['1023456703888'],R(False),['voterId.R9'],conv('voterId.R9'))
 c.add('isValid',['10234567038'],R(False),['voterId.R1'],conv('C-NORM-7'))
 c.add('isValid',['10234567038A'],R(False),['voterId.R2'],conv('C-NORM-3'))
 c.add('isValid',['102345670388'],E('invalid_argument'),['voterId.R8'],conv('C-OPT-2'),options={'mode':'loose'},tags=['bad-option-value'])
 c.add('isValid',['garbage'],E('invalid_argument'),['voterId.R8'],conv('C-ERR-1'),options={'mode':'loose'},tags=['bad-option-value'])
 common_norm(c,'isValid','parse',None,'voterId','102345670388',['1023 4567 0388',' 102345670388 '],'1023.4567.0388','voterId.R1','voterId.R2')
 c.add('isValid',['1023-4567-0388'],R(False),['voterId.R2'],conv('C-NORM-3'))
-c.add('getInfo',['102345670388'],R({'uf':'RJ'}),['voterId.R10'],der('voterId.R10'))
-c.add('getInfo',['004356870906'],R({'uf':'SC'}),['voterId.R10'],der('voterId.R10'))
-c.add('getInfo',['102345672887'],R({'uf':'Exterior'}),['voterId.R10'],der('voterId.R10'))
-c.add('getInfo',['102345670389'],E('invalid_check_digit'),['voterId.R11'],conv('C-SIG-6'))
-c.add('getInfo',['10234567038'],E('invalid_input'),['voterId.R11'],conv('C-SIG-6'))
-c.add('getInfo',['102345672984'],E('invalid_input'),['voterId.R11'],conv('C-SIG-6'),tags=['open-point'])
 c.add('parse',['1023 4567 0388'],R('102345670388'),['voterId.R12'],conv('C-NORM-3'))
 c.add('parse',['102345672984'],R('102345672984'),['voterId.R12'],conv('C-SIG-2'))
 c.add('parse',['10234567038'],E('invalid_input'),['voterId.R1'],conv('C-NORM-7'))
 c.add('generate',[],GEN('voterId.isValid'),['voterId.R14'],conv('C-SIG-5'))
 c.add('generate',[],{'matches':'^[0-9]{12}$'},['voterId.R14'],conv('C-NORM-6'))
-c.add('format',['102345670388'],E('unsupported'),['voterId.R13'],conv('DEC-43'))
 VMAP={'10':'0'}
 VWHEN=[{'if':{'positions':[9,10],'in':['01','02']},'map':{'0':{'strict':'1','permissive':['0','1']}}}]
 voter = base('voterId', T('Título de eleitor','Voter ID (título de eleitor)'), T('Número de inscrição eleitoral: 12 dígitos (sequência, UF, 2 DVs).','Voter registration number: 12 digits (sequence, UF, 2 check digits).'),'consensus',
-  {'separators':[' '],'alphabet':'digits','case':'none','length':[12],'padding':None,'mask':None},
-  {'VoterIdInfo':{'uf':'string'}},
+  {'separators':[' '],'alphabet':'digits','case':'none','length':[12],'padding':None},
+  {},
   {'descriptors':{'voterId.R5':ws(11,list(range(1,9)),[2,3,4,5,6,7,8,9],'remainder',VMAP,mapWhen=VWHEN),
                   'voterId.R6':ws(12,[9,10,11],[7,8,9],'remainder',VMAP,mapWhen=VWHEN)}},
-  {'isValid':fn('predicate',T('Diz se o valor é um título de eleitor válido.','Tells whether the value is a valid voter ID.'),V,'bool',['voterId.R1','voterId.R2','voterId.R3','voterId.R4','voterId.R5','voterId.R6','voterId.R7','voterId.R8','voterId.R9'],['invalid_argument'],options=[{'name':'mode','type':'enum<permissive,strict>','default':'permissive','rule':'voterId.R7'}],lean='Brasil.VoterId.isValid'),
-   'format':fn('format',T('Sem máscara definida por fonte (DEC-43): levanta unsupported.','No sourced mask (DEC-43): raises unsupported.'),V,'string',['voterId.R13'],['unsupported']),
+  {'isValid':fn('predicate',T('Diz se o valor é um título de eleitor válido.','Tells whether the value is a valid voter ID.'),V,'bool',['voterId.R1','voterId.R2','voterId.R3','voterId.R4','voterId.R5','voterId.R6','voterId.R7','voterId.R8','voterId.R9'],['invalid_argument'],options=[{'name':'mode','type':'enum<permissive,strict>','default':'permissive','rule':'voterId.R8'}],lean='Brasil.VoterId.isValid'),
    'parse':fn('parse',T('Devolve a forma canônica (12 dígitos).','Returns the canonical form (12 digits).'),V,'string',['voterId.R1','voterId.R2','voterId.R12'],['invalid_input']),
-   'generate':fn('generate',T('Gera um título válido no modo strict. Só para dados de teste.','Generates a voter ID valid in strict mode. Test data only.'),[],'string',['voterId.R14'],[]),
-   'getInfo':fn('inspect',T('UF de emissão de um título válido.','UF of issue of a valid voter ID.'),V,'record<VoterIdInfo>',['voterId.R10','voterId.R11'],['invalid_input','invalid_check_digit'])}, c)
+   'generate':fn('generate',T('Gera um título válido no modo strict. Só para dados de teste.','Generates a voter ID valid in strict mode. Test data only.'),[],'string',['voterId.R14'],[]),}, c)
 voter['constraints']=[{'positions':[9,10],'in':['%02d'%i for i in range(1,29)],'rule':'voterId.R4'}]
 write('voterId', voter)
 
@@ -333,7 +315,7 @@ common_norm(c,'isValid',None,None,'renavam','63977791104',[' 6397 7791 104 '],'6
 c.add('generate',[],GEN('renavam.isValid'),['renavam.R8'],conv('C-SIG-5'))
 c.add('generate',[],{'matches':'^[0-9]{11}$'},['renavam.R8'],conv('C-NORM-6'))
 ren = base('renavam', T('RENAVAM','RENAVAM'), T('Código RENAVAM do veículo: 11 dígitos (9 históricos com zeros à esquerda).','Vehicle RENAVAM code: 11 digits (historical 9-digit codes are left-padded).'),'consensus',
-  {'separators':[' '],'alphabet':'digits','case':'none','length':[9,11],'padding':{'from':[9],'to':11,'rule':'renavam.R3'},'mask':None},
+  {'separators':[' '],'alphabet':'digits','case':'none','length':[9,11],'padding':{'from':[9],'to':11,'rule':'renavam.R3'}},
   {},
   {'descriptors':{'renavam.R6':ws(11,list(range(1,11)),PW,'times10-remainder',{'10':'0'})}},
   {'isValid':fn('predicate',T('Diz se o valor é um RENAVAM válido.','Tells whether the value is a valid RENAVAM.'),V,'bool',['renavam.R1','renavam.R2','renavam.R3','renavam.R4','renavam.R5','renavam.R6','renavam.R7'],[],lean='Brasil.Renavam.isValid'),

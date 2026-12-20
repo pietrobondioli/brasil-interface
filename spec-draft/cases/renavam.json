@@ -7,9 +7,8 @@
    "fn": "renavam.generate",
    "args": [],
    "expect": {
-    "satisfies": {
-     "fn": "renavam.isValid",
-     "repeat": 200
+    "property": {
+     "name": "generateIsValid"
     }
    },
    "rules": [
@@ -52,7 +51,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a9",
+    "id": "dr-a9",
     "locator": "section A9 example (s = 304, r = 4)"
    }
   },
@@ -73,7 +72,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a9",
+    "id": "dr-a9",
     "locator": "section A9 example (s = 204, r = 5)"
    }
   },
@@ -94,7 +93,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a9",
+    "id": "dr-a9",
     "locator": "section A9 example (s = 284, r = 2)"
    }
   },
@@ -115,7 +114,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a9",
+    "id": "dr-a9",
     "locator": "section A9 example (s = 231)"
    }
   },
@@ -136,7 +135,7 @@
    ],
    "source": {
     "kind": "secondary",
-    "doc": "dr-a9",
+    "id": "dr-a9",
     "locator": "section A9 example (s = 112, r = 9)"
    }
   },

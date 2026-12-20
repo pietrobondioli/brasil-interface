@@ -12,43 +12,11 @@
 //! ```
 
 use crate::check::{digits, text, weighted};
-use crate::error::{bad_check_digit, invalid_input};
 use crate::norm::canonical as normalise;
 use crate::{Error, random};
 
 const SEPARATORS: [char; 1] = [' '];
 const LENGTHS: [usize; 1] = [12];
-/// UF code to UF name (`voterId.R3`).
-const UFS: [(u32, &str); 28] = [
-    (1, "SP"),
-    (2, "MG"),
-    (3, "RJ"),
-    (4, "RS"),
-    (5, "BA"),
-    (6, "PR"),
-    (7, "CE"),
-    (8, "PE"),
-    (9, "SC"),
-    (10, "GO"),
-    (11, "MA"),
-    (12, "PB"),
-    (13, "PA"),
-    (14, "ES"),
-    (15, "PI"),
-    (16, "RN"),
-    (17, "AL"),
-    (18, "MT"),
-    (19, "MS"),
-    (20, "DF"),
-    (21, "SE"),
-    (22, "AM"),
-    (23, "RO"),
-    (24, "AC"),
-    (25, "AP"),
-    (26, "RR"),
-    (27, "TO"),
-    (28, "Exterior"),
-];
 
 /// How strictly the check digits are read (`voterId.R7`, C-MODE-1).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -67,19 +35,8 @@ pub struct IsValidOptions {
     pub mode: Mode,
 }
 
-/// Result of [`get_info`] (`voterId.R10`).
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct VoterIdInfo {
-    /// UF of issue, e.g. `RJ`, or `Exterior` for code 28.
-    pub uf: &'static str,
-}
-
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
     normalise(function, value, &SEPARATORS, false, &LENGTHS)
-}
-
-fn uf_name(code: u32) -> Option<&'static str> {
-    UFS.iter().find(|(c, _)| *c == code).map(|(_, name)| *name)
 }
 
 /// The digit a remainder gives in strict mode (`voterId.R7`).
@@ -133,18 +90,6 @@ pub fn is_valid_with(value: &str, options: IsValidOptions) -> bool {
     canonical("voterId.isValid", value).is_ok_and(|s| holds(&digits(&s), options.mode))
 }
 
-/// Always [`Error::Unsupported`]: no display mask is sourced (`voterId.R13`).
-///
-/// # Errors
-///
-/// Always [`Error::Unsupported`].
-pub fn format(_value: &str) -> Result<String, Error> {
-    Err(Error::Unsupported {
-        function: "voterId.format",
-        message: "no display mask is defined",
-    })
-}
-
 /// The canonical form, 12 digits. Checks the shape only (`voterId.R12`).
 ///
 /// # Errors
@@ -166,23 +111,6 @@ pub fn generate() -> String {
     let dv2 = strict_digit(weighted(&[hi, lo, dv1], &[7, 8, 9]) % 11, sp_or_mg);
     d.extend([dv1, dv2]);
     text(&d)
-}
-
-/// UF of issue of a valid voter ID (`voterId.R10`).
-///
-/// # Errors
-///
-/// [`Error::InvalidInput`] for a bad shape or a UF code outside 01-28,
-/// [`Error::InvalidCheckDigit`] when the check digits do not match.
-pub fn get_info(value: &str) -> Result<VoterIdInfo, Error> {
-    let d = digits(&canonical("voterId.getInfo", value)?);
-    let uf = uf_code(&d)
-        .and_then(uf_name)
-        .ok_or_else(|| invalid_input("voterId.getInfo"))?;
-    if !holds(&d, Mode::Permissive) {
-        return Err(bad_check_digit("voterId.getInfo"));
-    }
-    Ok(VoterIdInfo { uf })
 }
 
 #[cfg(test)]
@@ -226,20 +154,6 @@ mod tests {
     }
 
     #[test]
-    fn info_gives_uf_and_rejects_bad_uf() {
-        assert_eq!(get_info("102345670388").unwrap().uf, "RJ");
-        assert_eq!(get_info("102345672887").unwrap().uf, "Exterior");
-        assert_eq!(
-            get_info("102345672984").unwrap_err().kind(),
-            "invalid_input"
-        );
-        assert_eq!(
-            get_info("102345670389").unwrap_err().kind(),
-            "invalid_check_digit"
-        );
-    }
-
-    #[test]
     fn generated_values_are_valid_in_strict_mode() {
         let strict = IsValidOptions { mode: Mode::Strict };
         for _ in 0..200 {
@@ -248,8 +162,7 @@ mod tests {
     }
 
     #[test]
-    fn format_is_unsupported() {
-        assert_eq!(format("102345670388").unwrap_err().kind(), "unsupported");
+    fn parse_is_canonical() {
         assert_eq!(parse("1023 4567 0388").unwrap(), "102345670388");
     }
 }

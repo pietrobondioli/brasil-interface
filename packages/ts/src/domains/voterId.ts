@@ -1,4 +1,3 @@
-import { BrasilInterfaceError } from "../errors.js";
 import { DIGITS, randomChars, randomIndex, valueAt, weightedSum } from "../digits.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
 import { type Mode, modeOf } from "../options.js";
@@ -7,45 +6,12 @@ export interface IsValidOptions {
   mode?: Mode;
 }
 
-export interface VoterIdInfo {
-  uf: string;
-}
-
 const SHAPE: Shape = { separators: " ", upper: false, pattern: /^[0-9]{12}$/ };
 const W1 = [2, 3, 4, 5, 6, 7, 8, 9];
 const W2 = [7, 8, 9];
 
-// UF codes 01-28 in order (voterId.R3). Code 28 is abroad.
-const UFS = [
-  "SP",
-  "MG",
-  "RJ",
-  "RS",
-  "BA",
-  "PR",
-  "CE",
-  "PE",
-  "SC",
-  "GO",
-  "MA",
-  "PB",
-  "PA",
-  "ES",
-  "PI",
-  "RN",
-  "AL",
-  "MT",
-  "MS",
-  "DF",
-  "SE",
-  "AM",
-  "RO",
-  "AC",
-  "AP",
-  "RR",
-  "TO",
-  "Exterior",
-];
+// UF codes 01-28 (voterId.R3). Code 28 is abroad.
+const UF_COUNT = 28;
 
 /** The UF code at positions 9-10, as a number (01-99). */
 function ufCode(s: string): number {
@@ -55,7 +21,7 @@ function ufCode(s: string): number {
 /** UF code is 01-28 (R4). parse does not check it (R12). */
 function ufOk(s: string): boolean {
   const code = ufCode(s);
-  return code >= 1 && code <= UFS.length;
+  return code >= 1 && code <= UF_COUNT;
 }
 
 /**
@@ -83,7 +49,7 @@ function checkDigitsOk(s: string, mode: Mode): boolean {
 
 /** A strict-mode voter ID with a random UF in 01-28. */
 function build(): string {
-  const uf = 1 + randomIndex(UFS.length);
+  const uf = 1 + randomIndex(UF_COUNT);
   const head = `${randomChars(8, DIGITS)}${String(uf).padStart(2, "0")}`;
   const dv1 = acceptedDigits(weightedSum(head.slice(0, 8), W1), uf, "strict")[0] ?? 0;
   const dv2 = acceptedDigits(weightedSum(`${head.slice(8)}${dv1}`, W2), uf, "strict")[0] ?? 0;
@@ -96,38 +62,10 @@ export function isValid(value: string, options?: IsValidOptions): boolean {
   return s !== undefined && ufOk(s) && checkDigitsOk(s, mode);
 }
 
-/** No sourced mask exists (DEC-43, voterId.R13). */
-export function format(_value: string): string {
-  throw new BrasilInterfaceError(
-    "unsupported",
-    "voterId.format",
-    "voterId.format: no sourced mask (DEC-43)",
-  );
-}
-
 export function parse(value: string): string {
   return canonicalOrThrow("voterId.parse", value, SHAPE);
 }
 
 export function generate(): string {
   return build();
-}
-
-export function getInfo(value: string): VoterIdInfo {
-  const s = canonicalOrThrow("voterId.getInfo", value, SHAPE);
-  if (!ufOk(s)) {
-    throw new BrasilInterfaceError(
-      "invalid_input",
-      "voterId.getInfo",
-      "voterId.getInfo: UF code outside 01-28",
-    );
-  }
-  if (!checkDigitsOk(s, "permissive")) {
-    throw new BrasilInterfaceError(
-      "invalid_check_digit",
-      "voterId.getInfo",
-      "voterId.getInfo: check digits do not match",
-    );
-  }
-  return { uf: UFS[ufCode(s) - 1] ?? "" };
 }

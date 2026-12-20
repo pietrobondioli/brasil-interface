@@ -14,28 +14,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
+import properties  # noqa: E402
 from evalproc import EvalProc  # noqa: E402
 
 
 def check(ev: EvalProc, case: dict) -> str | None:
     """None when the case passes, else the reason."""
     fn, args, opts, exp = case["fn"], case["args"], case.get("options", {}), case["expect"]
-    if "satisfies" in exp:
-        for _ in range(exp["satisfies"]["repeat"]):
-            r = ev.call(fn, args, opts)
-            if "returns" not in r:
-                return f"generate gave {r}"
-            v = ev.call(exp["satisfies"]["fn"], [r["returns"]])
-            if v != {"returns": True}:
-                return f"{exp['satisfies']['fn']}({r['returns']!r}) gave {v}"
-        return None
-    if "roundTrip" in exp:
-        f, g = exp["roundTrip"]["via"]
-        r1 = ev.call(f, args, opts)
-        if "returns" not in r1:
-            return f"{f} gave {r1}"
-        r2 = ev.call(g, [r1["returns"]])
-        return None if r2 == {"returns": args[0]} else f"{g}({r1['returns']!r}) gave {r2}"
+    if "property" in exp:
+        return properties.check(ev.call, case, None)
     r = ev.call(fn, args, opts)
     if "error" in exp:
         want = {"error": {"kind": exp["error"]["kind"], "function": fn}}

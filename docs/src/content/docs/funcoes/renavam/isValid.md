@@ -34,9 +34,9 @@ Nenhum.
 
 | Id | Enunciado | Fonte | Proveniência |
 |---|---|---|---|
-| `renavam.R1` | A forma canônica tem 11 dígitos ASCII: 10 dígitos de base e 1 dígito verificador (posição 11) | `portaria-denatran-27-2013` (11 digits, via `dr-a9`); C-NORM-6 · cited; `portaria-denatran-27-2013` (11 digits, via `dr-a9`); C-NORM-6 · cited | official |
+| `renavam.R1` | A forma canônica tem 11 dígitos ASCII: 10 dígitos de base e 1 dígito verificador (posição 11) | `portaria-denatran-27-2013` (11 digits, via `dr-a9`); C-NORM-6 · cited; `portaria-denatran-27-2013` (11 digits, via `dr-a9`); C-NORM-6 · cited | consensus |
 | `renavam.R2` | Separadores: só espaço ASCII. Qualquer outro caractere torna o valor inválido | — | convention |
-| `renavam.R3` | Um valor de 9 dígitos é código histórico. Completa-se com dois zeros à esquerda até 11 dígitos (`00` + os 9 dígitos). Aplicam-se R5 a R7 ao valor completado. Não existe outro preenchimento | `portaria-denatran-27-2013` via `dr-a9` ("preenchidos com dois zeros à esquerda"); C-NORM-7 · cited; `portaria-denatran-27-2013` via `dr-a9` ("preenchidos com dois zeros à esquerda"); C-NORM-7 · cited | official |
+| `renavam.R3` | Um valor de 9 dígitos é código histórico. Completa-se com dois zeros à esquerda até 11 dígitos (`00` + os 9 dígitos). Aplicam-se R5 a R7 ao valor completado. Não existe outro preenchimento | `portaria-denatran-27-2013` via `dr-a9` ("preenchidos com dois zeros à esquerda"); C-NORM-7 · cited; `portaria-denatran-27-2013` via `dr-a9` ("preenchidos com dois zeros à esquerda"); C-NORM-7 · cited | consensus |
 | `renavam.R4` | Qualquer outro tamanho (10 dígitos, ou mais de 11) torna o valor inválido | — | convention |
 | `renavam.R5` | s = Σ dᵢ × wᵢ sobre os dígitos 1 a 10, com pesos w = 3, 2, 9, 8, 7, 6, 5, 4, 3, 2. O dígito 11 não entra na soma | `dr-a9`; `portaria-denatran-27-2013` says only "peso 9" · cited; `dr-a9`; `portaria-denatran-27-2013` says only "peso 9" · cited | consensus |
 | `renavam.R6` | r = (s × 10) mod 11. DV = 0 se r = 10. Senão DV = r. O mapa completo está na tabela abaixo | `dr-a9` · cited | consensus |

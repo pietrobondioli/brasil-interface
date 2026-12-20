@@ -18,22 +18,18 @@ const _: fn(&str) -> Result<String, Error> = cnpj::format;
 const _: fn(&str) -> Result<String, Error> = cnpj::parse;
 const _: fn() -> String = cnpj::generate;
 const _: fn(cnpj::GenerateOptions) -> String = cnpj::generate_with;
-const _: fn(&str) -> Result<cnpj::CnpjInfo, Error> = cnpj::get_info;
 const _: fn(&str) -> bool = pis::is_valid;
 const _: fn(&str) -> Result<String, Error> = pis::format;
 const _: fn(&str) -> Result<String, Error> = pis::parse;
 const _: fn() -> String = pis::generate;
 const _: fn(pis::GenerateOptions) -> String = pis::generate_with;
 const _: fn(&str) -> bool = cnh::is_valid;
-const _: fn(&str) -> Result<String, Error> = cnh::format;
 const _: fn(&str) -> Result<String, Error> = cnh::parse;
 const _: fn() -> String = cnh::generate;
 const _: fn(&str) -> bool = voter_id::is_valid;
 const _: fn(&str, voter_id::IsValidOptions) -> bool = voter_id::is_valid_with;
-const _: fn(&str) -> Result<String, Error> = voter_id::format;
 const _: fn(&str) -> Result<String, Error> = voter_id::parse;
 const _: fn() -> String = voter_id::generate;
-const _: fn(&str) -> Result<voter_id::VoterIdInfo, Error> = voter_id::get_info;
 const _: fn(&str) -> bool = renavam::is_valid;
 const _: fn() -> String = renavam::generate;
 
@@ -77,10 +73,6 @@ fn dispatch_cpf(op: &str, args: &[Value], opts: &Map<String, Value>) -> Result<V
     }
 }
 
-fn cnpj_info_json(i: &cnpj::CnpjInfo) -> Value {
-    json!({ "root": i.root, "branch": i.branch, "checkDigits": i.check_digits })
-}
-
 fn dispatch_cnpj(op: &str, args: &[Value], opts: &Map<String, Value>) -> Result<Value, String> {
     match op {
         "isValid" => Ok(returns(cnpj::is_valid(text(args, 0)?))),
@@ -90,10 +82,6 @@ fn dispatch_cnpj(op: &str, args: &[Value], opts: &Map<String, Value>) -> Result<
             let formatted = flag(opts, "formatted", false)?;
             let options = cnpj::GenerateOptions { formatted };
             Ok(returns(cnpj::generate_with(options)))
-        }
-        "getInfo" => {
-            let result = cnpj::get_info(text(args, 0)?);
-            Ok(outcome(result.map(|i| cnpj_info_json(&i))))
         }
         _ => Err(format!("unknown function cnpj.{op}")),
     }
@@ -116,15 +104,10 @@ fn dispatch_pis(op: &str, args: &[Value], opts: &Map<String, Value>) -> Result<V
 fn dispatch_cnh(op: &str, args: &[Value], _opts: &Map<String, Value>) -> Result<Value, String> {
     match op {
         "isValid" => Ok(returns(cnh::is_valid(text(args, 0)?))),
-        "format" => Ok(outcome(cnh::format(text(args, 0)?))),
         "parse" => Ok(outcome(cnh::parse(text(args, 0)?))),
         "generate" => Ok(returns(cnh::generate())),
         _ => Err(format!("unknown function cnh.{op}")),
     }
-}
-
-fn voter_id_info_json(i: &voter_id::VoterIdInfo) -> Value {
-    json!({ "uf": i.uf })
 }
 
 fn dispatch_voter_id(op: &str, args: &[Value], opts: &Map<String, Value>) -> Result<Value, String> {
@@ -138,13 +121,8 @@ fn dispatch_voter_id(op: &str, args: &[Value], opts: &Map<String, Value>) -> Res
             let options = voter_id::IsValidOptions { mode };
             Ok(returns(voter_id::is_valid_with(text(args, 0)?, options)))
         }
-        "format" => Ok(outcome(voter_id::format(text(args, 0)?))),
         "parse" => Ok(outcome(voter_id::parse(text(args, 0)?))),
         "generate" => Ok(returns(voter_id::generate())),
-        "getInfo" => {
-            let result = voter_id::get_info(text(args, 0)?);
-            Ok(outcome(result.map(|i| voter_id_info_json(&i))))
-        }
         _ => Err(format!("unknown function voterId.{op}")),
     }
 }

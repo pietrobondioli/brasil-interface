@@ -6,7 +6,7 @@ description: "Diz se o valor é um PIS/PASEP válido."
 
 Diz se o valor é um PIS/PASEP válido.
 
-**Proveniência:** `official`. Toda regra normativa desta função se apoia em fonte de nível 1 (lei, decreto, resolução, manual oficial ou decisão do STF).
+**Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários). Apoiado em: SIPREV Regras de Validação v1.14, RV_03; Secondary research compilation (Dec 2026), A6 PIS; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP.
 
 [Regras de comportamento (PT-BR, normativo)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/pis/rules.pt-br.md)
 
@@ -34,11 +34,11 @@ Nenhum.
 
 | Id | Enunciado | Fonte | Proveniência |
 |---|---|---|---|
-| `pis.R1` | Depois da normalização o valor tem exatamente 11 dígitos ASCII. Qualquer outro tamanho ou caractere torna o valor inválido | `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 · cited; `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 · cited; `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 · cited | official |
+| `pis.R1` | Depois da normalização o valor tem exatamente 11 dígitos ASCII. Qualquer outro tamanho ou caractere torna o valor inválido | `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 · cited; `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 · cited; `siprev-rv03` and `dr-a6` (11 digits); `ans-sib-xml-2019` §7 (length 11); C-NORM-1 to C-NORM-7 · cited | consensus |
 | `pis.R2` | Os separadores são `.`, `-` e espaço, em qualquer posição e quantidade. Qualquer outro caractere torna o valor inválido | — | convention |
-| `pis.R3` | s = Σ dᵢ × wᵢ sobre os dígitos 1 a 10, com pesos w = 3, 2, 9, 8, 7, 6, 5, 4, 3, 2. O dígito 11 não entra na soma | `siprev-rv03` (A6); `ans-sib-xml-2019` §7 · cited; `siprev-rv03` (A6); `ans-sib-xml-2019` §7 · cited | official |
-| `pis.R4` | r = s mod 11. DV = 0 se r for 0 ou 1. Senão DV = 11 − r. O mapa completo está na tabela abaixo | `siprev-rv03` (A6); `ans-sib-xml-2019` §7 · cited; `siprev-rv03` (A6); `ans-sib-xml-2019` §7 · cited | official |
-| `pis.R5` | O dígito 11 deve ser igual ao DV de R4. Senão o valor é inválido | `siprev-rv03` (A6) · cited | official |
+| `pis.R3` | s = Σ dᵢ × wᵢ sobre os dígitos 1 a 10, com pesos w = 3, 2, 9, 8, 7, 6, 5, 4, 3, 2. O dígito 11 não entra na soma | `siprev-rv03` (A6); `ans-sib-xml-2019` §7 · cited; `siprev-rv03` (A6); `ans-sib-xml-2019` §7 · cited | consensus |
+| `pis.R4` | r = s mod 11. DV = 0 se r for 0 ou 1. Senão DV = 11 − r. O mapa completo está na tabela abaixo | `siprev-rv03` (A6); `ans-sib-xml-2019` §7 · cited; `siprev-rv03` (A6); `ans-sib-xml-2019` §7 · cited | consensus |
+| `pis.R5` | O dígito 11 deve ser igual ao DV de R4. Senão o valor é inválido | `siprev-rv03` (A6) · cited | consensus |
 | `pis.R6` | `00000000000` é inválido. Ele passa em R3 a R5 (s = 0, DV = 0), e só esta regra o rejeita | — | convention |
 
 ## Exemplos

@@ -24,24 +24,22 @@ Brazilian document validators in 10 languages, from one spec.
 | [`cnpj.format`](/en/functions/cnpj/format/) | Formats as AA.AAA.AAA/AAAA-DD. | consensus |
 | [`cnpj.parse`](/en/functions/cnpj/parse/) | Returns the canonical form (14 characters, upper case). | consensus |
 | [`cnpj.generate`](/en/functions/cnpj/generate/) | Generates a valid alphanumeric CNPJ. Test data only. | consensus |
-| [`cnpj.getInfo`](/en/functions/cnpj/getinfo/) | Splits a valid CNPJ into root, branch and check digits. | consensus |
 
 ## PIS/PASEP
 
 | Function | Summary | Provenance |
 |---|---|---|
-| [`pis.isValid`](/en/functions/pis/isvalid/) | Tells whether the value is a valid PIS/PASEP. | official |
-| [`pis.format`](/en/functions/pis/format/) | Formats as 000.00000.00-0. | official |
-| [`pis.parse`](/en/functions/pis/parse/) | Returns the canonical form (11 digits). | official |
-| [`pis.generate`](/en/functions/pis/generate/) | Generates a valid PIS. Test data only. | official |
+| [`pis.isValid`](/en/functions/pis/isvalid/) | Tells whether the value is a valid PIS/PASEP. | consensus |
+| [`pis.format`](/en/functions/pis/format/) | Formats as 000.00000.00-0. | consensus |
+| [`pis.parse`](/en/functions/pis/parse/) | Returns the canonical form (11 digits). | consensus |
+| [`pis.generate`](/en/functions/pis/generate/) | Generates a valid PIS. Test data only. | consensus |
 
 ## CNH
 
 | Function | Summary | Provenance |
 |---|---|---|
 | [`cnh.isValid`](/en/functions/cnh/isvalid/) | Tells whether the value is a valid CNH number. | consensus |
-| [`cnh.format`](/en/functions/cnh/format/) | No sourced mask (DEC-43): raises unsupported. | consensus |
-| [`cnh.parse`](/en/functions/cnh/parse/) | Returns the canonical form (11 digits). | consensus |
+| [`cnh.parse`](/en/functions/cnh/parse/) | Returns the canonical form (11 digits). | official |
 | [`cnh.generate`](/en/functions/cnh/generate/) | Generates a valid CNH. Test data only. | consensus |
 
 ## Voter ID (título de eleitor)
@@ -49,10 +47,8 @@ Brazilian document validators in 10 languages, from one spec.
 | Function | Summary | Provenance |
 |---|---|---|
 | [`voterId.isValid`](/en/functions/voterid/isvalid/) | Tells whether the value is a valid voter ID. | consensus |
-| [`voterId.format`](/en/functions/voterid/format/) | No sourced mask (DEC-43): raises unsupported. | consensus |
 | [`voterId.parse`](/en/functions/voterid/parse/) | Returns the canonical form (12 digits). | consensus |
 | [`voterId.generate`](/en/functions/voterid/generate/) | Generates a voter ID valid in strict mode. Test data only. | consensus |
-| [`voterId.getInfo`](/en/functions/voterid/getinfo/) | UF of issue of a valid voter ID. | consensus |
 
 ## RENAVAM
 
