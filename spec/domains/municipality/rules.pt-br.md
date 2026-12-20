@@ -49,7 +49,7 @@ A UF é argumento explícito (C-SIG-9). Sem ela, o nome não tem sentido: nomes 
 | `municipality.R5` | Nome bem formado sem casamento: `none` (C-NULL-1). Nome bem formado é o que não é vazio depois de `trim` e tem até 256 caracteres. Nome vazio ou longo: `invalid_input` | getCodeByName | C-NULL-1; C-NORM-8; C-ERR-1 | convention | - |
 | `municipality.R6` | O resultado é o código de 7 dígitos como texto | getCodeByName | Proposta. A tabela de tipos (seção 1, `lookup`) diz `Record \| none` (conflito, ver Pontos em aberto, item 3) | convention | - |
 
-Sem algoritmo de dígito: não há soma nem mapa de restos para mostrar.
+O 7º dígito do código do IBGE seria um dígito verificador (ponto em aberto 10). Nenhuma regra aqui calcula ou confere esse dígito: `getCodeByName` devolve os códigos da tabela da DTB como estão.
 
 ## Casos de borda
 
@@ -84,3 +84,4 @@ Nenhuma fonte que temos traz código de município, então os exemplos que devol
 7. **Exemplos com código estão pendentes.** Sem a DTB lida, nenhum código de município pode ir para a doc como exemplo verificado.
 8. **Versão de dados.** DTB 2025 (publicada em 30/03/2026) entra como `dataVersion` (C-VER-3) quando o arquivo for lido.
 9. **Funções sem regras.** `getByCode`, `list` e `listByAreaCode` ainda não têm regras nesta doc.
+10. **Dígito verificador do IBGE.** Uma revisão informa que o dígito 7 é verificador: pesos 1,2,1,2,1,2 nos dígitos 1-6, soma dos algarismos de cada produto, DV = (10 − total mod 10) mod 10. Confere com 3550308 (São Paulo), 3304557 (Rio de Janeiro) e 5300108 (Brasília). Nenhuma fonte foi lida para isso (candidatas: a documentação da DTB, o MOC da NF-e). Não confirmado. Em aberto: alguma função deve conferir esse dígito quando uma fonte for lida?

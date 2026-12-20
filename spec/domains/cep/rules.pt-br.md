@@ -34,7 +34,7 @@ Não reusar: `correios-busca-cep` como base de dados (é consulta interativa), n
 | `cep.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (devolve `false`) |
 | `cep.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `cep.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (só opção inválida) |
-| `cep.getAddressInfo` | network (`apis`) · **pendente** | `(cep: string, options?) -> Record \| none` | `provider: "viacep" \| "brasilapi"` (padrão a decidir, ver Pontos em aberto) | `invalid_input`; `network`, `timeout`, `rate_limited`, `upstream` (C-ERR-2) |
+| `cep.getAddressInfo` | network (`apis`) · **pendente** | `(cep: string, options?) -> Record \| none` | `provider: "viaCep" \| "brasilApi"` (padrão a decidir, ver Pontos em aberto) | `invalid_input`; `network`, `timeout`, `rate_limited`, `upstream` (C-ERR-2) |
 | `cep.getInfoByAddress` | network (`apis`) · **pendente** | `(uf: string, city: string, street: string, options?) -> Record[]` | nenhuma | `invalid_argument` (UF); `invalid_input` (cidade ou rua com menos de 3 caracteres); `network`, `timeout`, `rate_limited`, `upstream` |
 | `cep.parse` | parse · **pendente** | `(value: string) -> string` | nenhuma | sem doc de comportamento ainda |
 | `cep.getState` | inspect · **pendente** | `(value: string) -> Record` | nenhuma | sem doc de comportamento ainda (depende de `data.cepRanges`, não lido) |
@@ -115,7 +115,7 @@ Pendentes, sem resultado verificado: `getAddressInfo("01310100")` (resposta do V
 2. **Máscara `00000-000` (R6) sem fonte.** `cep.format` continua `consensus` no catálogo, porque convenção não rebaixa o selo (C-PROV-1). Em aberto: aceitar isso, ou esperar a leitura do guia?
 3. **Faixas por UF (`data.cepRanges`, licença desconhecida).** Sem a tabela, `generate` só garante R7 e `isValid` só checa forma. `cep.getState` (sem doc de comportamento ainda) depende dela. Em aberto: a tabela entra, e de qual fonte (faixas dos Correios ou e-DNE)?
 4. **Conflito com C-NULL-2 em `getInfoByAddress`.** Uma proposta anterior previa `none` sem resultado. A família `network` aceita `none`, mas C-NULL-2 manda lista vazia para lista. A doc segue C-NULL-2 (R14). Em aberto: confirmar esta leitura. Não mudamos a convenção.
-5. **`provider` em `getAddressInfo`.** Em aberto: (a) qual é o padrão? Nenhuma fonte dá um. Proposta: `viacep`, que é o endpoint sondado com 200. (b) `provider` é opção da operação (C-SIG-7) ou configuração do cliente (C-NET-2)? Proposta: opção da operação.
+5. **`provider` em `getAddressInfo`.** Em aberto: (a) qual é o padrão? Nenhuma fonte dá um. Proposta: `viaCep`, que é o endpoint sondado com 200. (b) `provider` é opção da operação (C-SIG-7) ou configuração do cliente (C-NET-2)? Proposta: opção da operação.
 6. **Campos de `Record` de `getAddressInfo`.** Nenhuma fonte lista os campos da resposta. O v1 do repo tem um tipo com dez campos (`packages/sdks/src/core/via-cep/via-cep.types.ts`). Esse código não é fonte. Em aberto: fechar a lista com uma resposta real.
 7. **Resposta de "não encontrado" do ViaCEP não lida.** C-ERR-2 cita `{"erro": true}`, mas nenhuma fonte leu esse corpo nem o código HTTP. O cliente v1 do repo só checa o status HTTP e devolve o JSON, sem olhar `erro`. Em aberto: o que o ViaCEP responde para um CEP bem formado e sem uso? Até testar, R11 segue `unconfirmed`.
 8. **Resposta de bloqueio por uso em massa não lida.** Em aberto: o ViaCEP responde 429, 403 ou outro código ao bloquear? Isso decide se vira `rate_limited` ou `upstream`.

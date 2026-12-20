@@ -34,7 +34,7 @@ Do not reuse: `correios-busca-cep` as a dataset (it is an interactive lookup), o
 | `cep.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) |
 | `cep.format` | format | `(value: string) -> string` | none | `invalid_input` |
 | `cep.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (bad option only) |
-| `cep.getAddressInfo` | network (`apis`) · **pending** | `(cep: string, options?) -> Record \| none` | `provider: "viacep" \| "brasilapi"` (default to be decided, see Open points) | `invalid_input`; `network`, `timeout`, `rate_limited`, `upstream` (C-ERR-2) |
+| `cep.getAddressInfo` | network (`apis`) · **pending** | `(cep: string, options?) -> Record \| none` | `provider: "viaCep" \| "brasilApi"` (default to be decided, see Open points) | `invalid_input`; `network`, `timeout`, `rate_limited`, `upstream` (C-ERR-2) |
 | `cep.getInfoByAddress` | network (`apis`) · **pending** | `(uf: string, city: string, street: string, options?) -> Record[]` | none | `invalid_argument` (UF); `invalid_input` (city or street under 3 characters); `network`, `timeout`, `rate_limited`, `upstream` |
 | `cep.parse` | parse · **pending** | `(value: string) -> string` | none | no behaviour doc yet |
 | `cep.getState` | inspect · **pending** | `(value: string) -> Record` | none | no behaviour doc yet (needs `data.cepRanges`, not read) |
@@ -115,7 +115,7 @@ Pending, no verified result: `getAddressInfo("01310100")` (the ViaCEP reply with
 2. **Mask `00000-000` (R6) has no source.** `cep.format` stays `consensus` in the catalog, because a convention does not lower the label (C-PROV-1). Open: accept that, or wait for the guide?
 3. **Ranges per UF (`data.cepRanges`, licence unknown).** Without the table, `generate` only guarantees R7 and `isValid` only checks the shape. `cep.getState` (no behaviour doc yet) depends on it. Open: does the table go in, and from which source (Correios ranges or e-DNE)?
 4. **Conflict with C-NULL-2 on `getInfoByAddress`.** An earlier proposal asked for `none` with no result. The `network` kind allows `none`, but C-NULL-2 says lists return an empty list. This doc follows C-NULL-2 (R14). Open: confirm this reading. The convention is not changed.
-5. **`provider` on `getAddressInfo`.** Open: (a) what is the default? No source gives one. Proposal: `viacep`, the endpoint probed with a 200. (b) Is `provider` an operation option (C-SIG-7) or a client setting (C-NET-2)? Proposal: an operation option.
+5. **`provider` on `getAddressInfo`.** Open: (a) what is the default? No source gives one. Proposal: `viaCep`, the endpoint probed with a 200. (b) Is `provider` an operation option (C-SIG-7) or a client setting (C-NET-2)? Proposal: an operation option.
 6. **`Record` fields of `getAddressInfo`.** No source lists the reply fields. The v1 code in the repo has a type with ten fields (`packages/sdks/src/core/via-cep/via-cep.types.ts`). That code is not a source. Open: fix the list from a real reply.
 7. **ViaCEP "not found" reply not read.** C-ERR-2 cites `{"erro": true}`, but no source read that body or its HTTP status. The v1 client in the repo checks only the HTTP status and returns the JSON, without looking at `erro`. Open: what does ViaCEP reply for a well-formed CEP that is not in use? Until it is tested, R11 stays `unconfirmed`.
 8. **Reply when ViaCEP blocks mass use not read.** Open: does ViaCEP answer 429, 403 or another code when it blocks a client? That decides whether it maps to `rate_limited` or `upstream`.

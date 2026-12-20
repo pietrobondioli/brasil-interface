@@ -65,7 +65,7 @@ Not sources for these rules:
 | `boleto.R6` | Bancário LD (47 digits). Field 1 = barcode positions 1-4 and 20-24, plus DV1. Field 2 = positions 25-34, plus DV2. Field 3 = positions 35-44, plus DV3. Field 4 = position 5 (DAC). Field 5 = positions 6-19 (factor and value; not checked). To validate, rebuild the barcode, apply R4 and R5, and check field 4 against the DAC | isValid | `dr-a14` (field 4 = position 5; 47 digits). The field split comes only from the printed example, which this map reproduces | consensus | unconfirmed |
 | `boleto.R7` | Arrecadação barcode: 44 digits. Position 1 = 8. Position 3 = identifier. Position 4 = DV geral | isValid | `dr-a14` | consensus | cited |
 | `boleto.R8` | Identifier (position 3): 6 and 7 use mod 10 (R9 and R10); 8 and 9 use mod 11. Any other value: `false` | isValid, getInfo | `dr-a14` (values 6, 7, 8, 9). Values 0 to 5: convention (open point 3) | consensus | cited |
-| `boleto.R9` | DV geral (position 4), computed over the 43 positions other than 4. Mod 10 (identifier 6 and 7): algorithm A3, map M10. Mod 11 (identifier 8 and 9): algorithm A4, map M11-A | isValid, getInfo, generate | `dr-a14` ("DV Geral ocupa a posição 4"; "r ∈ {0, 1} → dv = 0"). The 43-position scope is reproduced by both printed examples | consensus | cited |
+| `boleto.R9` | DV geral (position 4), computed over the 43 positions other than 4. Mod 10 (identifier 6 and 7): algorithm A3, map M10. Mod 11 (identifier 8 and 9): algorithm A4, map M11-A | isValid, getInfo, generate | `dr-a14` ("DV Geral ocupa a posição 4"; "r ∈ {0, 1} → dv = 0"). The 43-position scope is reproduced by both printed examples | consensus | cited; r = 10 (M11-A): unconfirmed |
 | `boleto.R10` | Arrecadação LD: 48 digits in 4 blocks of 11 digits plus a DV. Block 1 = positions 1-11, block 2 = 12-22, block 3 = 23-33, block 4 = 34-44. Each block's DV uses the module of the identifier (R8) over the block's 11 digits. Block 1 includes position 4 | isValid | `dr-a14` ("4 blocos de 11 + DV"). Module per block: reproduced by both printed examples | consensus | cited |
 | `boleto.R11` | Weights of the arrecadação DVs: mod 10 with weights 2 and 1; mod 11 with weights 2 to 9 cyclic from the right. These are the same weights as the bancário rules. The compilation does not state the arrecadação weights; the printed examples match | isValid (R9, R10) | `dr-a14` (examples). No layout text read | consensus | unconfirmed |
 | `boleto.R12` | `isValid` does not check: the due-date factor, the currency digit (position 4 of the bancário barcode), the bank code, the segment, the company identifier, or the Situação (1 or 2). The DVs apply the same way | isValid | Convention: the sources give no common rule for these fields. Situação 2: `dr-a14` (Tier 2, not read) | convention | n/a |
@@ -126,6 +126,8 @@ Map M11-A (arrecadação): remainder row, DV row.
 | r = s mod 11 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | DV | 0 | 0 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 |
+
+r = 10 → 1 follows from the `11 − r` formula in `dr-a14`. No printed example hits r = 10, and the FEBRABAN barcode layout (version 8) that would confirm it has not been read, so this column is unconfirmed until a vector or the layout text backs it.
 
 The two mod 11 maps (M11-B and M11-A) differ only at r = 0 and r = 1: the bancário gives 1 and the arrecadação gives 0. Do not reuse one routine for both.
 

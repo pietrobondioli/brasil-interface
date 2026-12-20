@@ -1,6 +1,6 @@
 # CPF (`cpf`)
 
-> Catalog (generated, do not edit): family `check-digit-documents` · `cpf.format` (consensus, cited), `cpf.generate` (consensus, cited), `cpf.getInfo` (consensus, cited), `cpf.isValid` (consensus, cited), `cpf.parse` (consensus, cited)
+> Catalog (generated, do not edit): family `check-digit-documents` · `cpf.format` (consensus, cited), `cpf.generate` (consensus, cited), `cpf.getInfo` (consensus, unconfirmed), `cpf.isValid` (consensus, cited), `cpf.parse` (consensus, cited)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -128,8 +128,8 @@ Worked example on the r < 2 branch (`123.456.789-09`, from `dr-a1`): s1 = 210, r
 | `529982247` | parse | error `invalid_input` | R1 | convention | C-NORM-7 |
 | n/a | generate | 11 digits, `isValid` true, not all-same | R10 | model | property (oracle) |
 | `{formatted: true}` | generate | matches `^\d{3}\.\d{3}\.\d{3}-\d{2}$` and `isValid` true | R10 | model | property |
-| `529.982.247-25` | getInfo | `{ fiscalRegion: "7", states: ["ES", "RJ"] }` | R6 | derived | region 7 unconfirmed |
-| `111.444.777-35` | getInfo | `{ fiscalRegion: "7", states: ["ES", "RJ"] }` | R6 | derived | region 7 unconfirmed |
+| `529.982.247-25` | getInfo | `fiscalRegion: "7"`; `states` waits for DEC-20 | R6 | derived | region 7 states unconfirmed: not a vector for `states` until DEC-20 is decided |
+| `111.444.777-35` | getInfo | `fiscalRegion: "7"`; `states` waits for DEC-20 | R6 | derived | region 7 states unconfirmed: not a vector for `states` until DEC-20 is decided |
 | `00000000191` | getInfo | `{ fiscalRegion: "1", states: ["DF", "GO", "MS", "MT", "TO"] }` | R6 | derived | `dr-a1` |
 | `52998224726` | getInfo | error `invalid_check_digit` | C-SIG-6 | convention | n/a |
 | `00000000604` / `10000000604` | isValid | true / true | R11 | model | `lean-cpf-model` witness |

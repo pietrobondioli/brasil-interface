@@ -65,7 +65,7 @@ Não são fontes destas regras:
 | `boleto.R6` | LD bancária (47 dígitos). Campo 1 = posições 1-4 e 20-24 do código de barras, mais DV1. Campo 2 = posições 25-34, mais DV2. Campo 3 = posições 35-44, mais DV3. Campo 4 = posição 5 (DAC). Campo 5 = posições 6-19 (fator e valor; não conferido). Para validar, monte o código de barras e aplique R4 e R5 e confira o campo 4 com o DAC | isValid | `dr-a14` (campo 4 = posição 5; 47 dígitos). Divisão dos campos só pelo exemplo impresso, que este mapa reproduz | consensus | unconfirmed |
 | `boleto.R7` | Código de barras de arrecadação: 44 dígitos. Posição 1 = 8. Posição 3 = identificador. Posição 4 = DV geral | isValid | `dr-a14` | consensus | cited |
 | `boleto.R8` | Identificador (posição 3): 6 e 7 usam mod 10 (R9 e R10); 8 e 9 usam mod 11. Outro valor: `false` | isValid, getInfo | `dr-a14` (valores 6, 7, 8, 9). Valores 0 a 5: convenção (ponto em aberto 3) | consensus | cited |
-| `boleto.R9` | DV geral (posição 4), calculado sobre as 43 posições que não são a 4. Mod 10 (identificador 6 e 7): algoritmo A3, mapa M10. Mod 11 (identificador 8 e 9): algoritmo A4, mapa M11-A (arrecadação) | isValid, getInfo, generate | `dr-a14` ("DV Geral ocupa a posição 4"; "r ∈ {0, 1} → dv = 0"). Escopo de 43 posições: reproduzido pelos dois exemplos impressos | consensus | cited |
+| `boleto.R9` | DV geral (posição 4), calculado sobre as 43 posições que não são a 4. Mod 10 (identificador 6 e 7): algoritmo A3, mapa M10. Mod 11 (identificador 8 e 9): algoritmo A4, mapa M11-A (arrecadação) | isValid, getInfo, generate | `dr-a14` ("DV Geral ocupa a posição 4"; "r ∈ {0, 1} → dv = 0"). Escopo de 43 posições: reproduzido pelos dois exemplos impressos | consensus | cited; r = 10 (M11-A): unconfirmed |
 | `boleto.R10` | LD de arrecadação: 48 dígitos em 4 blocos de 11 dígitos mais DV. Bloco 1 = posições 1-11, bloco 2 = 12-22, bloco 3 = 23-33, bloco 4 = 34-44. O DV de cada bloco usa o módulo do identificador (R8) sobre os 11 dígitos do bloco. O bloco 1 inclui a posição 4 | isValid | `dr-a14` ("4 blocos de 11 + DV"). Módulo por bloco: reproduzido pelos dois exemplos impressos | consensus | cited |
 | `boleto.R11` | Pesos dos DVs de arrecadação: mod 10 com pesos 2 e 1; mod 11 com pesos 2 a 9 cíclicos da direita. São os mesmos pesos do bancário. A compilação não diz os pesos de arrecadação; os exemplos impressos batem | isValid (R9, R10) | `dr-a14` (exemplos). Sem texto de layout lido | consensus | unconfirmed |
 | `boleto.R12` | `isValid` não confere: fator de vencimento, dígito da moeda (posição 4 do código de barras bancário), código do banco, segmento, identificação da empresa e Situação (1 ou 2). Os DVs valem do mesmo jeito | isValid | Convenção: as fontes não dão regra comum para estes campos. Situação 2: `dr-a14` (Tier 2, não lido) | convention | n/a |
@@ -126,6 +126,8 @@ Mapa M11-A (arrecadação): linha de restos, linha de DV.
 | r = s mod 11 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | DV | 0 | 0 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 |
+
+r = 10 → 1 decorre da fórmula `11 − r` de `dr-a14`. Nenhum exemplo impresso cai em r = 10, e o layout de código de barras da FEBRABAN (versão 8), que confirmaria, não foi lido. Esta coluna fica não confirmada até um vetor ou o texto do layout sustentá-la.
 
 Os dois mapas mod 11 (M11-B e M11-A) diferem só em r = 0 e r = 1: o bancário dá 1 e o de arrecadação dá 0. Não reutilize uma rotina para os dois.
 

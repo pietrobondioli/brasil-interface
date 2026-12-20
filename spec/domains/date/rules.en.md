@@ -62,7 +62,7 @@ Wrong citations, do not re-add:
 | `date.R4` | Good Friday is a national holiday: Easter minus 2 days. Basis: federal practice (MGI ordinances and day counting in the CPC), per `dr-partc` C1. No law read makes it a national holiday: `lei-9093-1995` art. 2 treats it as a municipal religious holiday. Open point 1 | isHoliday, isBusinessDay, getHolidays | `dr-partc` C1 and C2 (03/04/2026); `lei-9093-1995` art. 2 | consensus | cited |
 | `date.R5` | Outside the national scope these are not holidays: Carnival (Monday and Tuesday), Ash Wednesday, Corpus Christi, the eve of Tiradentes, 24/12 and 31/12 afternoons, Dia do Servidor and other federal optional points. `isHoliday` without `uf` returns `false` for them | isHoliday | `dr-partc` C1 and C2; `mgi-portaria-11460-2025` (via `dr-partc`) | consensus | cited |
 | `date.R6` | With `uf`, the answer is `true` if the date is a national holiday (R3, R4) or falls on a confirmed row of the UF. Otherwise `false`. Proposal: the UF scope includes the national one (open point 5) | isHoliday | DEC-57; C-SIG-9; `dr-partc` C3 | per row (see table) | cited |
-| `date.R7` | A UF on hold (ES, MS, RN, RS, RR, SE, TO): with that UF the function raises `unsupported` for any date, including 25/12. Without `uf`, the national scope works | isHoliday (and other functions with `uf`) | DEC-57; catalog holds; C-ERR-1 | convention (DEC-57 decision) | - |
+| `date.R7` | A UF on hold (ES, MS, RN, RS, RR, SE, TO): with that UF the function raises `unsupported` for any date that is not a national holiday. A national holiday is `true` with any UF (R6), so `isHoliday(2026-12-25, "ES")` is `true`. Without `uf`, the national scope works | isHoliday (and other functions with `uf`) | DEC-57; catalog holds; C-ERR-1 | convention (DEC-57 decision) | - |
 | `date.R8` | Without `uf`, only the national scope applies. `uf` is an optional positional argument (open point 6) | isHoliday | C-SIG-9 | convention | - |
 | `date.R9` | Rows backed only by the secondary compilation (`dr-partc`, Tier 2) or by a text we could not fully read ship as `consensus` (DEC-57) and answer `true`. Rows where a text we read **contradicts** the secondary compilation (PE 06/03, CE 25/03, AM 08/12 as a state holiday) raise `unsupported` for that date until the conflict is resolved (DEC-48). A UF with no row from any source (MT) answers national holidays only. `false` means "not a holiday in the shipped rows" | isHoliday | DEC-48; DEC-57 | convention | cited |
 | `date.R10` | Municipal holidays are out. Example: 8/12 in Manaus. With `uf` = AM, 8/12 is not `false` because of the municipal holiday: it goes through the AM conflict row, which raises `unsupported` (R9) | isHoliday | DEC-58; Manaus municipal council database | convention | cited |
@@ -157,7 +157,7 @@ All 27 UFs are in the table. For UFs on hold, the table records leads only, unti
 - `isHoliday(2026-03-19, "CE")`: `true`, `consensus` row backed by `dr-partc` (R9, DEC-57).
 - `isHoliday(2026-03-06, "PE")`: `unsupported` (R9 conflict row: the laws we read say data magna and optional point; `dr-partc` says holiday).
 - `isHoliday(2026-07-08, "SE")`: `unsupported` (R7, UF on hold).
-- `isHoliday(2026-12-25, "ES")`: `unsupported` (R7). The hold applies to any date with that UF.
+- `isHoliday(2026-12-25, "ES")`: `true` (R6: a national holiday is a holiday in every UF; the R7 hold covers the other dates).
 - `isHoliday(2026-12-25, "sp")`: counts as SP (C-NORM-9). `isHoliday(2026-12-25, "XX")`: `invalid_argument` (unknown UF).
 
 ## Examples
@@ -177,7 +177,7 @@ All 27 UFs are in the table. For UFs on hold, the table records leads only, unti
 | `2026-12-19` (PR) | isHoliday | false | PR row | official | Lei 18.384/2014 (read) |
 | `2026-11-25` (SC) | isHoliday | false | R13 | derived | Wednesday. Moves to 29/11 (Sunday) |
 | `2026-12-25` (SP) | isHoliday | true | R3, R6 | secondary | `dr-partc` C2 |
-| `2026-12-25` (ES) | isHoliday | unsupported | R7 | convention | DEC-57 (ES on hold) |
+| `2026-12-25` (ES) | isHoliday | true | R6, R7 | convention | national holiday, so the ES hold does not apply |
 | `2026-02-30` | isHoliday | invalid_argument | R2 | convention | Open point 4 |
 | `2026-12-25` (XX) | isHoliday | invalid_argument | C-NORM-9 | convention | Unknown UF |
 

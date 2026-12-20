@@ -49,7 +49,7 @@ The UF is an explicit argument (C-SIG-9). Without it the name has no meaning: mu
 | `municipality.R5` | A well-formed name with no match returns `none` (C-NULL-1). A well-formed name is one that is not empty after `trim` and has at most 256 characters. An empty or long name returns `invalid_input` | getCodeByName | C-NULL-1; C-NORM-8; C-ERR-1 | convention | - |
 | `municipality.R6` | The result is the 7-digit code as text | getCodeByName | Proposal. The kind table (section 1, `lookup`) says `Record \| none` (conflict, see Open points, item 3) | convention | - |
 
-No digit algorithm: there is no sum or remainder map to show.
+The 7th digit of the IBGE code is reported to be a check digit (open point 10). No rule here computes or checks it: `getCodeByName` returns codes from the DTB table as they are.
 
 ## Edge cases
 
@@ -84,3 +84,4 @@ No source we have gives a municipality code, so the examples that return a code 
 7. **Examples with codes are pending.** Without the DTB read, no municipality code can go into the doc as a verified example.
 8. **Data version.** DTB 2025 (published 30/03/2026) goes in as `dataVersion` (C-VER-3) once the file is read.
 9. **Functions without rules.** `getByCode`, `list` and `listByAreaCode` have no rules in this doc yet.
+10. **IBGE check digit.** A review reports that digit 7 is a check digit: weights 1,2,1,2,1,2 on digits 1-6, each product's digits summed, DV = (10 − total mod 10) mod 10. It matches 3550308 (São Paulo), 3304557 (Rio de Janeiro) and 5300108 (Brasília). No source has been read for it (candidates: the DTB documentation, the NF-e MOC). Unconfirmed. Open: should any function check it once a source is read?

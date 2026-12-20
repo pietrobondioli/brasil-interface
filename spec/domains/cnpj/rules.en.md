@@ -1,6 +1,6 @@
 # CNPJ (`cnpj`)
 
-> Catalog (generated, do not edit): family `check-digit-documents` · `cnpj.format` (consensus, read), `cnpj.generate` (consensus, read), `cnpj.getInfo` (pending), `cnpj.isValid` (consensus, cited), `cnpj.parse` (consensus, read)
+> Catalog (generated, do not edit): family `check-digit-documents` · `cnpj.format` (consensus, read), `cnpj.generate` (consensus, cited), `cnpj.getInfo` (pending), `cnpj.isValid` (consensus, cited), `cnpj.parse` (consensus, read)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -14,7 +14,7 @@ The CNPJ (Cadastro Nacional da Pessoa Jurídica) is the Receita Federal number f
 |---|---|---|---|---|---|
 | `rfb-faq-cnpj-alfa` | Receita Federal, CNPJ Alfanumérico, Dúvidas e Respostas | 1 | Q2 (layout, mask, mod 11), Q4 (start, July 2026), Q14 (ASCII value, weights, `11 − (soma mod 11)`, worked example `12.ABC.345/01DE-35`), Q15 (numeric CNPJs keep digits), Q18 (letters carry no UF or legal-nature meaning), Q23 and Q24 (root 1-8 and branch 9-12 may be alphanumeric; examples `12.345.678/000A-08` and `AA345678/0003-29`) | read | Read by text extraction. It does **not** state the mapping for remainders 0 and 1 as a rule. The example `AA345678/0003-29` does not match its own rule (see Open points 1). The FAQ is a Receita publication, not a normative act (see Open points 3) |
 | `in-rfb-2229-2024` | IN RFB 2.229/2024 (alphanumeric CNPJ) | 1 | whole act | cited | Named in `dr-a1` as the normative act (DOU 16/10/2024). Not read by us. Blocks the `official` label until read |
-| `dr-a1` | Secondary research compilation (Dec 2026), A1 CPF/CNPJ | 2 | Sections A1/A2 | read | Weights, `ord(c) − 48`, the example `00.000.000/E08G-12` (live 27/07/2026, issued 31/07/2026) and the `6` ↔ `A` observation (R13). Its figures for `AA.345.678/0003` are our own computation and disagree with the FAQ text we read (Open points 1) |
+| `dr-a1` | Secondary research compilation (Dec 2026), A1 CPF/CNPJ | 2 | Sections A1/A2 | read | Weights, `ord(c) − 48`, r < 2 → 0, the example `00.000.000/E08G-12` (live 27/07/2026, issued 31/07/2026) and the `6` ↔ `A` observation (R13). Its figures for `AA.345.678/0003` are our own computation and disagree with the FAQ text we read (Open points 1) |
 
 What the sources do **not** settle: the remainder map for r = 0 and r = 1 as an explicit rule (R5, R6), the meaning of the digits in positions 1-8 and 9-12 beyond what Q18, Q23 and Q24 say, whether branch `0001` is the head office, and any rule for all-same digits. Each is an open point below.
 
@@ -48,23 +48,23 @@ Wrong citations, do not re-add: `manual-dv-cnpj.pdf` (not found on the Receita p
 | `cnpj.R2` | Separators are `.`, `/`, `-` and space, at any position, any number of times. Any other character makes the value invalid | all | C-NORM-3 | convention | n/a |
 | `cnpj.R3` | Lower-case ASCII letters are folded to upper case before any other check (C-NORM-5), so `a`-`z` are accepted and read as `A`-`Z`. Other letters make the value invalid, in any position | all | `rfb-faq-cnpj-alfa` Q2 (upper-case letters); DEC-13; C-NORM-5 | consensus | read |
 | `cnpj.R4` | Character value: a digit has its own value (0-9). A letter has its ASCII code minus 48 (`A` = 17 … `Z` = 42) | isValid, generate, getInfo | `rfb-faq-cnpj-alfa` Q14 | consensus | read |
-| `cnpj.R5` | DV1 (position 13): weights 5,4,3,2,9,8,7,6,5,4,3,2 on positions 1-12; s1 = Σ(value × weight); r1 = s1 mod 11; DV1 = map(r1) from the remainder table below | isValid, generate, getInfo | `rfb-faq-cnpj-alfa` Q14 (weights, `11 − (soma mod 11)`); remainder 0 and 1: Open points 2 | consensus | read (r = 0: unconfirmed) |
-| `cnpj.R6` | DV2 (position 14): weights 6,5,4,3,2,9,8,7,6,5,4,3,2 on positions 1-13 (DV1 included); s2 = Σ; r2 = s2 mod 11; DV2 = map(r2) from the remainder table below | isValid, generate, getInfo | `rfb-faq-cnpj-alfa` Q14 | consensus | read (r = 0: unconfirmed) |
+| `cnpj.R5` | DV1 (position 13): weights 5,4,3,2,9,8,7,6,5,4,3,2 on positions 1-12; s1 = Σ(value × weight); r1 = s1 mod 11; DV1 = map(r1) from the remainder table below | isValid, generate, getInfo | `rfb-faq-cnpj-alfa` Q14 (weights, `11 − (soma mod 11)`); remainder 0 and 1: `dr-a1` (r < 2 → 0) | consensus | read; r < 2: cited |
+| `cnpj.R6` | DV2 (position 14): weights 6,5,4,3,2,9,8,7,6,5,4,3,2 on positions 1-13 (DV1 included); s2 = Σ; r2 = s2 mod 11; DV2 = map(r2) from the remainder table below | isValid, generate, getInfo | `rfb-faq-cnpj-alfa` Q14; remainder 0 and 1: `dr-a1` (r < 2 → 0) | consensus | read; r < 2: cited |
 | `cnpj.R7` | A value is valid when R1, R3, R5 and R6 hold (R2 and C-NORM-5 run during normalisation; R4 gives the values used by R5 and R6). Shape and check digits only; there is no UF, date or branch test | isValid | C-SIG-1, C-SIG-2; R1-R6 | consensus | read |
 | `cnpj.R8` | When positions 1-12 are all digits, R4 to R6 give the numeric CNPJ check digits. Numeric CNPJs keep their digits and check digits | all | `rfb-faq-cnpj-alfa` Q14, Q15 | consensus | read |
 | `cnpj.R9` | `format` returns `AA.AAA.AAA/AAAA-DD` from a value that satisfies R1 and R2. It does not check R5 and R6 (C-SIG-2) | format | `rfb-faq-cnpj-alfa` Q2 (mask); C-SIG-2 | consensus | read |
 | `cnpj.R10` | `parse` returns the canonical form of a value that satisfies R1 and R2. It does not check R5 and R6 | parse | C-SIG-2, C-NORM-6 | convention | n/a |
 | `cnpj.R11` | `generate` returns a value that satisfies R1, R3, R5 and R6, in canonical form unless `formatted: true`. Test data only: a generated CNPJ can belong to a real company. The distribution of positions 1-12 is open (Open points 7) | generate | C-SIG-5, DEC-6 | convention | n/a |
 | `cnpj.R12` | `getInfo` splits a valid value into `root` (positions 1-8), `branch` (positions 9-12) and `checkDigits` (positions 13-14). Root and branch may contain letters. The result has no UF or legal-nature field | getInfo | `rfb-faq-cnpj-alfa` Q18, Q23, Q24; C-SIG-6 | consensus | read |
-| `cnpj.R13` | Known limit: a `6` and an `A` in the same position 1-12 give the same DV1 and DV2, because the two values differ by 11 and each weight times 11 is 0 mod 11. A DV check cannot tell them apart | docs, isValid | `dr-a1` (statement for position 1); arithmetic from R4-R6, checked by script | consensus | cited |
+| `cnpj.R13` | Known limit: two characters whose values (R4) differ by a multiple of 11 give the same DV1 and DV2 in any position 1-12, because each weight times 11 is 0 mod 11. The classes are {0,F,Q}, {1,G,R}, {2,H,S}, {3,I,T}, {4,J,U}, {5,K,V}, {6,A,L,W}, {7,B,M,X}, {8,C,N,Y}, {9,D,O,Z}, {E,P} (43 pairs). `isValid` cannot catch a swap inside a class, for example `6` ↔ `A` or `0` ↔ `F` | docs, isValid | `dr-a1` (statement for position 1); arithmetic from R4-R6, checked by script | consensus | cited |
 
 Remainder map for R5 and R6, written in full (no default map is assumed):
 
 | r = s mod 11 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| DV | 0 (unconfirmed) | 0 (FAQ example, Q23/Q24) | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 |
+| DV | 0 (`dr-a1`) | 0 (`dr-a1`; FAQ example, Q23/Q24) | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 |
 
-Reading of the map. For r = 2 to 10 the FAQ Q14 formula `11 − (soma mod 11)` gives a single digit. For r = 0 and r = 1 that formula would give 11 or 10, which are not digits, so the FAQ must use another value. The FAQ example `12.345.678/000A-08` shows r1 = 1 gives 0. No source we read shows r = 0. The only value we can give is 0, and it stays unconfirmed (Open points 2).
+Reading of the map. For r = 2 to 10 the FAQ Q14 formula `11 − (soma mod 11)` gives a single digit. For r = 0 and r = 1 that formula would give 11 or 10, which are not digits, so the FAQ must use another value. `dr-a1` states the numeric rule for both: r < 2 gives 0, so numeric and alphanumeric CNPJs share one routine (and FAQ Q15 says numeric CNPJs keep their check digits). The FAQ example `12.345.678/000A-08` shows r1 = 1 gives 0. No Tier 1 text we read shows r = 0, so the label stays `consensus` (Open points 2).
 
 Worked example (`12.ABC.345/01DE-35`, FAQ Q14):
 
@@ -96,8 +96,8 @@ Worked example on the r = 1 branch (`12.345.678/000A-08`, FAQ Q23/Q24):
 - `"00.000.000/0001-91"`: leading zeros are significant. Valid (R5, R6, derived). Leading zeros matter (C-NORM-1).
 - A numeric value passed as a number to a dynamic-language API: `isValid` false, others `invalid_input` (C-NORM-1).
 - `"11222333000181"`: numeric, valid (R8). `"11222333000182"`: wrong DV2, invalid (R6).
-- `"40000000000106"`: DV1 uses r = 0, so it depends on the unconfirmed row (R5). Do not use it as a vector until confirmed.
-- All-same digits, for example `"000000000000"` (DV `00`) and `"111111111111"` (DV `80`): both pass R5 and R6 arithmetically. No source states a rule for CNPJ. Left open (Open points 4).
+- `"40000000000106"`: DV1 uses r = 0 (R5, `dr-a1` row): valid.
+- All-same base, for example `"00000000000000"` (DV `00`) and `"11111111111180"` (DV `80`): both pass R5 and R6 arithmetically. No source states a rule for CNPJ. Left open (Open points 4).
 - `"61222333000150"` and `"A1222333000150"`: both valid, same check digits (R13).
 - A value longer than 256 characters: `isValid` false without further work (C-NORM-8).
 - `"12ABC34501DE35"` with `formatted` not set: `generate` and `parse` use canonical form.
@@ -122,7 +122,8 @@ Worked example on the r = 1 branch (`12.345.678/000A-08`, FAQ Q23/Q24):
 | `12ABC34501DE35` | getInfo | `{ root: "12ABC345", branch: "01DE", checkDigits: "35" }` | R12 | derived | split only; shape is a proposal (Open points 6) |
 | `12ABC34501DE36` | getInfo | error `invalid_check_digit` | C-SIG-6 | convention | n/a |
 | `61.222.333/0001-50` and `A1.222.333/0001-50` | isValid | true / true | R13 | derived | computed from R5, R6 (both DV1 = 5, DV2 = 0, r2 = 1 → 0) |
-| `40.000.000/0001-06` | isValid | true | R5 (r1 = 0) | derived | depends on unconfirmed r = 0 row. Do not use as a vector until confirmed |
+| `40.000.000/0001-06` | isValid | true | R5 (r1 = 0) | derived | computed from R5, R6 with the `dr-a1` row r < 2 → 0 |
+| `12ABC345F1DE35` | isValid | true | R13 | derived | known limit: `0` → `F` at position 9 of `12ABC34501DE35` keeps both DVs. Not a must-fail case |
 | `00.000.000/0001-91` | isValid | true | R5, R6 (leading zeros) | derived | computed from R5, R6 |
 | generated value | generate | 14 characters, `isValid` true | R11 | model | property (oracle), no fixed vector |
 | `{formatted: true}` | generate | matches `^[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-[0-9]{2}$` and `isValid` true | R11, R9 | model | property |
@@ -132,9 +133,9 @@ Round-trip properties (C-SIG-3): for every `x` with `parse(x)` ok, `parse(format
 ## Open points
 
 1. **FAQ example `AA345678/0003-29` (Q23/Q24).** The FAQ text we read prints `29`. The rule gives `86` (s1 = 366, r1 = 3 → 8; s2 = 412, r2 = 5 → 6). The secondary compilation says the opposite: the FAQ prints `86`, and an earlier `-29` reading "was wrong". The two readings disagree about the printed text. The saved copy of the FAQ, checked on 2026-12-20, came back as an image-only PDF with no text layer, and there is no OCR here, so this could not be settled. Until the printed page is read: do not use `AA.345.678/0003-86` as an `official` vector, and do not use the FAQ `-29` as a test either. Open: does the printed FAQ show `29` or `86`? A reader with OCR, or the printed page, can settle it.
-2. **Remainder 0 and 1 map (R5, R6).** Remainder 1 → 0 is shown only by the FAQ example `12.345.678/000A-08`. Remainder 0 → 0 is not shown by any source. Both block the `official` label. Open: does the IN RFB 2.229/2024 text, or the Receita manual, state the map?
+2. **Remainder 0 and 1 map (R5, R6).** `dr-a1` gives r < 2 → 0, the numeric rule, and the FAQ example `12.345.678/000A-08` shows r = 1 → 0. No Tier 1 text we read shows r = 0, which blocks the `official` label. Open: does the IN RFB 2.229/2024 text, or the Receita manual, state the map?
 3. **Provenance label.** The FAQ is Tier 1, but it is a Q&A, not a normative act. The normative act is IN RFB 2.229/2024, which we have only as a cited source. Catalog keeps `consensus`. Open: does the FAQ count as `official` for R1-R4, or should the IN be read first?
-4. **All-same digits.** No source states a rule for CNPJ. The CPF rule R5 comes from `dr-a1` and does not carry over to CNPJ. Arithmetic accepts `000000000000` and `111111111111`. Open: accept all-same digits (no rule), or reject them as CPF R5 does? Not added as a rule until decided.
+4. **All-same digits.** No source states a rule for CNPJ. The CPF rule R5 comes from `dr-a1` and does not carry over to CNPJ. Arithmetic accepts `00000000000000` and `11111111111180`. Open: accept all-same digits (no rule), or reject them as CPF R5 does? Not added as a rule until decided.
 5. **Branch `0001` is the head office.** No source we have says this. Unconfirmed. `getInfo` does not return a head-office flag until a source says so.
 6. **`getInfo` return shape.** Only the positions are sourced (Q23/Q24). `{ root, branch, checkDigits }` is a proposal, not a sourced shape. Open: are `root`, `branch` and `checkDigits` the right field names? The meaning of the root and branch digits beyond the FAQ is not claimed here.
 7. **`generate` distribution.** Option (a): draw positions 1-12 from the 36 characters `0`-`9` and `A`-`Z`. Option (b): digits only. Both pass `isValid`. We recommend (a), because it is the current rule and a digit-only generator would never test letters. No option is added in v1 (C-SIG-5, DEC-6). Open: which option should `generate` use?

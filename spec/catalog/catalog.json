@@ -508,7 +508,7 @@
    "partialHolds": [],
    "doc": "written",
    "provenance": "consensus",
-   "sourceStatus": "read",
+   "sourceStatus": "cited",
    "sources": [
     "rfb-faq-cnpj-alfa",
     "in-rfb-2229-2024",
@@ -695,7 +695,7 @@
    "partialHolds": [],
    "doc": "written",
    "provenance": "consensus",
-   "sourceStatus": "cited",
+   "sourceStatus": "unconfirmed",
    "sources": [
     "lei-14534-2023",
     "dr-a1",

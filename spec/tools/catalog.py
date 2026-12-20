@@ -52,7 +52,8 @@ def rule_rows(domain, ops):
         hit = set(ops) if re.search(r"\ball\b", applies.lower()) else set()
         hit |= {o for o in ops if re.search(rf"(?<![A-Za-z]){o}(?![A-Za-z])", applies)}
         prov = cells[-2].split()[0] if cells[-2] else ""
-        status = cells[-1].split()[0] if cells[-1] else ""
+        named = re.findall(r"\b(read|cited|unconfirmed)\b", cells[-1])  # the weakest status named in the cell counts
+        status = max(named, key=RANK.get) if named else ""
         rows.append((m.group(2), hit, prov, status))
     return rows
 

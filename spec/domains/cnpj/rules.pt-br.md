@@ -1,6 +1,6 @@
 # CNPJ (`cnpj`)
 
-> Catálogo (gerado, não editar): família `check-digit-documents` · `cnpj.format` (consensus, read), `cnpj.generate` (consensus, read), `cnpj.getInfo` (pendente), `cnpj.isValid` (consensus, cited), `cnpj.parse` (consensus, read)
+> Catálogo (gerado, não editar): família `check-digit-documents` · `cnpj.format` (consensus, read), `cnpj.generate` (consensus, cited), `cnpj.getInfo` (pendente), `cnpj.isValid` (consensus, cited), `cnpj.parse` (consensus, read)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -14,7 +14,7 @@ O CNPJ (Cadastro Nacional da Pessoa Jurídica) é o número da Receita Federal p
 |---|---|---|---|---|---|
 | `rfb-faq-cnpj-alfa` | Receita Federal, CNPJ Alfanumérico, Dúvidas e Respostas | 1 | Q2 (layout, máscara, mod 11), Q4 (início, julho de 2026), Q14 (valor ASCII, pesos, `11 − (soma mod 11)`, exemplo `12.ABC.345/01DE-35`), Q15 (CNPJ numéricos mantêm os dígitos), Q18 (letras não têm significado de UF ou natureza jurídica), Q23 e Q24 (raiz 1-8 e ordem da filial 9-12 podem ser alfanuméricas; exemplos `12.345.678/000A-08` e `AA345678/0003-29`) | read | Lido por extração de texto. **Não** traz o mapa dos restos 0 e 1 como regra. O exemplo `AA345678/0003-29` não confere com a própria regra (ver Pontos em aberto 1). A FAQ é publicação da Receita, não ato normativo (ver Pontos em aberto 3) |
 | `in-rfb-2229-2024` | IN RFB 2.229/2024 (CNPJ alfanumérico) | 1 | ato inteiro | cited | Citada em `dr-a1` como o ato normativo (DOU 16/10/2024). Não lida por nós. Impede o selo `official` até ser lida |
-| `dr-a1` | Compilação secundária de pesquisa (dez. 2026), A1 CPF/CNPJ | 2 | Seções A1/A2 | read | Pesos, `ord(c) − 48`, o exemplo `00.000.000/E08G-12` (em produção 27/07/2026, emitido 31/07/2026) e a observação `6` ↔ `A` (R13). Os números de `AA.345.678/0003` são cálculo nosso e divergem do texto da FAQ que lemos (Pontos em aberto 1) |
+| `dr-a1` | Compilação secundária de pesquisa (dez. 2026), A1 CPF/CNPJ | 2 | Seções A1/A2 | read | Pesos, `ord(c) − 48`, r < 2 → 0, o exemplo `00.000.000/E08G-12` (em produção 27/07/2026, emitido 31/07/2026) e a observação `6` ↔ `A` (R13). Os números de `AA.345.678/0003` são cálculo nosso e divergem do texto da FAQ que lemos (Pontos em aberto 1) |
 
 O que as fontes **não** resolvem: o mapa de restos 0 e 1 como regra explícita (R5, R6), o significado dos dígitos nas posições 1-8 e 9-12 além do que dizem Q18, Q23 e Q24, se a filial `0001` é a matriz, e qualquer regra para dígitos todos iguais. Cada um está nos pontos em aberto abaixo.
 
@@ -48,23 +48,23 @@ Citações erradas, não readicionar: `manual-dv-cnpj.pdf` (não encontrado nas 
 | `cnpj.R2` | Os separadores são `.`, `/`, `-` e espaço, em qualquer posição e quantidade. Qualquer outro caractere torna o valor inválido | todas | C-NORM-3 | convention | n/a |
 | `cnpj.R3` | Letras minúsculas ASCII são dobradas para maiúsculas antes de qualquer outra conferência (C-NORM-5), então `a`-`z` são aceitas e lidas como `A`-`Z`. Outras letras tornam o valor inválido, em qualquer posição | todas | `rfb-faq-cnpj-alfa` Q2 (letras maiúsculas); DEC-13; C-NORM-5 | consensus | read |
 | `cnpj.R4` | Valor do caractere: um dígito vale o próprio número (0-9). Uma letra vale o código ASCII menos 48 (`A` = 17 … `Z` = 42) | isValid, generate, getInfo | `rfb-faq-cnpj-alfa` Q14 | consensus | read |
-| `cnpj.R5` | DV1 (posição 13): pesos 5,4,3,2,9,8,7,6,5,4,3,2 nas posições 1-12; s1 = Σ(valor × peso); r1 = s1 mod 11; DV1 = mapa(r1) da tabela de restos abaixo | isValid, generate, getInfo | `rfb-faq-cnpj-alfa` Q14 (pesos, `11 − (soma mod 11)`); restos 0 e 1: Pontos em aberto 2 | consensus | read (r = 0: não confirmado) |
-| `cnpj.R6` | DV2 (posição 14): pesos 6,5,4,3,2,9,8,7,6,5,4,3,2 nas posições 1-13 (com o DV1); s2 = Σ; r2 = s2 mod 11; DV2 = mapa(r2) da tabela de restos abaixo | isValid, generate, getInfo | `rfb-faq-cnpj-alfa` Q14 | consensus | read (r = 0: não confirmado) |
+| `cnpj.R5` | DV1 (posição 13): pesos 5,4,3,2,9,8,7,6,5,4,3,2 nas posições 1-12; s1 = Σ(valor × peso); r1 = s1 mod 11; DV1 = mapa(r1) da tabela de restos abaixo | isValid, generate, getInfo | `rfb-faq-cnpj-alfa` Q14 (pesos, `11 − (soma mod 11)`); restos 0 e 1: `dr-a1` (r < 2 → 0) | consensus | read; r < 2: cited |
+| `cnpj.R6` | DV2 (posição 14): pesos 6,5,4,3,2,9,8,7,6,5,4,3,2 nas posições 1-13 (com o DV1); s2 = Σ; r2 = s2 mod 11; DV2 = mapa(r2) da tabela de restos abaixo | isValid, generate, getInfo | `rfb-faq-cnpj-alfa` Q14; restos 0 e 1: `dr-a1` (r < 2 → 0) | consensus | read; r < 2: cited |
 | `cnpj.R7` | Um valor é válido quando valem R1, R3, R5 e R6 (R2 e C-NORM-5 rodam na normalização; R4 dá os valores usados por R5 e R6). Só forma e dígitos verificadores; não há teste de UF, data ou filial | isValid | C-SIG-1, C-SIG-2; R1-R6 | consensus | read |
 | `cnpj.R8` | Quando as posições 1-12 são todas dígitos, R4 a R6 dão os dígitos verificadores do CNPJ numérico. Os CNPJ numéricos mantêm os dígitos e os DVs | todas | `rfb-faq-cnpj-alfa` Q14, Q15 | consensus | read |
 | `cnpj.R9` | `format` devolve `AA.AAA.AAA/AAAA-DD` para um valor que cumpre R1 e R2. Não confere R5 e R6 (C-SIG-2) | format | `rfb-faq-cnpj-alfa` Q2 (máscara); C-SIG-2 | consensus | read |
 | `cnpj.R10` | `parse` devolve a forma canônica de um valor que cumpre R1 e R2. Não confere R5 e R6 | parse | C-SIG-2, C-NORM-6 | convention | n/a |
 | `cnpj.R11` | `generate` devolve um valor que cumpre R1, R3, R5 e R6, na forma canônica salvo `formatted: true`. Só para teste: um CNPJ gerado pode pertencer a uma empresa real. A distribuição das posições 1-12 está em aberto (Pontos em aberto 7) | generate | C-SIG-5, DEC-6 | convention | n/a |
 | `cnpj.R12` | `getInfo` separa um valor válido em `root` (posições 1-8), `branch` (posições 9-12) e `checkDigits` (posições 13-14). Raiz e ordem podem ter letras. O resultado não tem campo de UF nem de natureza jurídica | getInfo | `rfb-faq-cnpj-alfa` Q18, Q23, Q24; C-SIG-6 | consensus | read |
-| `cnpj.R13` | Limite conhecido: um `6` e um `A` na mesma posição 1-12 dão o mesmo DV1 e o mesmo DV2, porque os dois valores diferem de 11 e cada peso vezes 11 é 0 mod 11. A conferência dos DVs não distingue os dois | docs, isValid | `dr-a1` (enunciado para a posição 1); aritmética de R4-R6, conferida por script | consensus | cited |
+| `cnpj.R13` | Limite conhecido: dois caracteres cujos valores (R4) diferem de um múltiplo de 11 dão o mesmo DV1 e o mesmo DV2 em qualquer posição 1-12, porque cada peso vezes 11 é 0 mod 11. As classes são {0,F,Q}, {1,G,R}, {2,H,S}, {3,I,T}, {4,J,U}, {5,K,V}, {6,A,L,W}, {7,B,M,X}, {8,C,N,Y}, {9,D,O,Z}, {E,P} (43 pares). `isValid` não detecta uma troca dentro de uma classe, por exemplo `6` ↔ `A` ou `0` ↔ `F` | docs, isValid | `dr-a1` (enunciado para a posição 1); aritmética de R4-R6, conferida por script | consensus | cited |
 
 Mapa de restos de R5 e R6, completo (sem mapa padrão assumido):
 
 | r = s mod 11 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| DV | 0 (não confirmado) | 0 (exemplo da FAQ, Q23/Q24) | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 |
+| DV | 0 (`dr-a1`) | 0 (`dr-a1`; exemplo da FAQ, Q23/Q24) | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 |
 
-Leitura do mapa. Para r = 2 a 10, a fórmula da FAQ Q14 `11 − (soma mod 11)` dá um dígito. Para r = 0 e r = 1, essa fórmula daria 11 ou 10, que não são dígitos, então a FAQ deve usar outro valor. O exemplo da FAQ `12.345.678/000A-08` mostra que r1 = 1 dá 0. Nenhuma fonte que lemos mostra r = 0. O único valor que podemos dar é 0, e ele fica não confirmado (Pontos em aberto 2).
+Leitura do mapa. Para r = 2 a 10, a fórmula da FAQ Q14 `11 − (soma mod 11)` dá um dígito. Para r = 0 e r = 1, essa fórmula daria 11 ou 10, que não são dígitos, então a FAQ deve usar outro valor. `dr-a1` traz a regra numérica para os dois: r < 2 dá 0, de modo que CNPJ numérico e alfanumérico usam uma só rotina (e a FAQ Q15 diz que o CNPJ numérico mantém seus DVs). O exemplo da FAQ `12.345.678/000A-08` mostra que r1 = 1 dá 0. Nenhum texto Tier 1 que lemos mostra r = 0, então o selo fica `consensus` (Pontos em aberto 2).
 
 Exemplo trabalhado (`12.ABC.345/01DE-35`, FAQ Q14):
 
@@ -96,8 +96,8 @@ Exemplo no ramo r = 1 (`12.345.678/000A-08`, FAQ Q23/Q24):
 - `"00.000.000/0001-91"`: zeros à esquerda contam. Válido (R5, R6, derivado). Zeros à esquerda importam (C-NORM-1).
 - Um número passado como número a uma API de linguagem dinâmica: `isValid` falso, os outros `invalid_input` (C-NORM-1).
 - `"11222333000181"`: numérico, válido (R8). `"11222333000182"`: DV2 errado, inválido (R6).
-- `"40000000000106"`: o DV1 usa r = 0, então depende da linha não confirmada (R5). Não usar como vetor até confirmar.
-- Dígitos todos iguais, por exemplo `"000000000000"` (DV `00`) e `"111111111111"` (DV `80`): passam em R5 e R6 pela aritmética. Nenhuma fonte traz regra para CNPJ. Fica em aberto (Pontos em aberto 4).
+- `"40000000000106"`: o DV1 usa r = 0 (R5, linha de `dr-a1`): válido.
+- Base com dígitos todos iguais, por exemplo `"00000000000000"` (DV `00`) e `"11111111111180"` (DV `80`): passam em R5 e R6 pela aritmética. Nenhuma fonte traz regra para CNPJ. Fica em aberto (Pontos em aberto 4).
 - `"61222333000150"` e `"A1222333000150"`: ambos válidos, mesmos dígitos verificadores (R13).
 - Valor com mais de 256 caracteres: `isValid` falso sem mais trabalho (C-NORM-8).
 - `"12ABC34501DE35"` sem `formatted`: `generate` e `parse` usam a forma canônica.
@@ -122,7 +122,8 @@ Exemplo no ramo r = 1 (`12.345.678/000A-08`, FAQ Q23/Q24):
 | `12ABC34501DE35` | getInfo | `{ root: "12ABC345", branch: "01DE", checkDigits: "35" }` | R12 | derived | só separação; o formato é proposta (Pontos em aberto 6) |
 | `12ABC34501DE36` | getInfo | erro `invalid_check_digit` | C-SIG-6 | convention | n/a |
 | `61.222.333/0001-50` e `A1.222.333/0001-50` | isValid | true / true | R13 | derived | calculado de R5, R6 (ambos DV1 = 5, DV2 = 0, r2 = 1 → 0) |
-| `40.000.000/0001-06` | isValid | true | R5 (r1 = 0) | derived | depende da linha r = 0 não confirmada. Não usar como vetor até confirmar |
+| `40.000.000/0001-06` | isValid | true | R5 (r1 = 0) | derived | calculado de R5, R6 com a linha de `dr-a1` r < 2 → 0 |
+| `12ABC345F1DE35` | isValid | true | R13 | derived | limite conhecido: `0` → `F` na posição 9 de `12ABC34501DE35` mantém os dois DVs. Não é caso de falha obrigatória |
 | `00.000.000/0001-91` | isValid | true | R5, R6 (zeros à esquerda) | derived | calculado de R5, R6 |
 | valor gerado | generate | 14 caracteres, `isValid` true | R11 | model | propriedade (oráculo), sem vetor fixo |
 | `{formatted: true}` | generate | casa com `^[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-[0-9]{2}$` e `isValid` true | R11, R9 | model | propriedade |
@@ -132,9 +133,9 @@ Propriedades de ida e volta (C-SIG-3): para todo `x` em que `parse(x)` dá certo
 ## Pontos em aberto
 
 1. **Exemplo da FAQ `AA345678/0003-29` (Q23/Q24).** O texto da FAQ que lemos traz `29`. A regra dá `86` (s1 = 366, r1 = 3 → 8; s2 = 412, r2 = 5 → 6). A compilação secundária diz o contrário: a FAQ traz `86`, e uma leitura anterior de `-29` "estava errada". As duas leituras divergem sobre o texto impresso. A cópia salva da FAQ, conferida em 2026-12-20, veio como PDF só com imagem, sem camada de texto, e não há OCR aqui, então não deu para resolver. Até a página impressa ser lida: não usar `AA.345.678/0003-86` como vetor `official`, e não usar o `-29` da FAQ como teste. Em aberto: a FAQ impressa mostra `29` ou `86`? Quem tiver OCR, ou a página impressa, resolve.
-2. **Mapa dos restos 0 e 1 (R5, R6).** O resto 1 → 0 só aparece no exemplo da FAQ `12.345.678/000A-08`. O resto 0 → 0 não aparece em nenhuma fonte. Os dois impedem o selo `official`. Em aberto: o texto da IN RFB 2.229/2024, ou o manual da Receita, traz o mapa?
+2. **Mapa dos restos 0 e 1 (R5, R6).** `dr-a1` dá r < 2 → 0, a regra numérica, e o exemplo da FAQ `12.345.678/000A-08` mostra r = 1 → 0. Nenhum texto Tier 1 que lemos mostra r = 0, o que impede o selo `official`. Em aberto: o texto da IN RFB 2.229/2024, ou o manual da Receita, traz o mapa?
 3. **Rótulo de proveniência.** A FAQ é Tier 1, mas é perguntas e respostas, não ato normativo. O ato normativo é a IN RFB 2.229/2024, que temos só como fonte citada. O catálogo mantém `consensus`. Em aberto: a FAQ conta como `official` para R1-R4, ou a IN deve ser lida antes?
-4. **Dígitos todos iguais.** Nenhuma fonte traz regra para CNPJ. A regra R5 do CPF vem de `dr-a1` e não se aplica ao CNPJ. A aritmética aceita `000000000000` e `111111111111`. Em aberto: aceitar dígitos todos iguais (sem regra), ou rejeitá-los como faz o CPF R5? Não entra como regra até decidir.
+4. **Dígitos todos iguais.** Nenhuma fonte traz regra para CNPJ. A regra R5 do CPF vem de `dr-a1` e não se aplica ao CNPJ. A aritmética aceita `00000000000000` e `11111111111180`. Em aberto: aceitar dígitos todos iguais (sem regra), ou rejeitá-los como faz o CPF R5? Não entra como regra até decidir.
 5. **Filial `0001` é a matriz.** Nenhuma fonte que temos diz isso. Não confirmado. `getInfo` não devolve sinal de matriz até uma fonte dizer.
 6. **Formato de retorno de `getInfo`.** Só as posições são citadas (Q23/Q24). `{ root, branch, checkDigits }` é proposta, não formato citado. Em aberto: os nomes `root`, `branch` e `checkDigits` estão certos? O significado dos dígitos de raiz e de filial além da FAQ não é afirmado aqui.
 7. **Distribuição de `generate`.** Opção (a): sortear as posições 1-12 entre os 36 caracteres `0`-`9` e `A`-`Z`. Opção (b): só dígitos. As duas passam em `isValid`. Recomendamos (a), porque é a regra atual e um gerador só com dígitos nunca testaria letras. Nenhuma opção entra na v1 (C-SIG-5, DEC-6). Em aberto: qual opção `generate` deve usar?

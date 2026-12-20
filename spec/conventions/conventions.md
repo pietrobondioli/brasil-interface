@@ -47,7 +47,7 @@ The machine-readable map is [`naming.json`](naming.json). Codegen, docs, CLI and
 |---|---|---|---|---|
 | TS/JS | `@brasil-interface/core/license-plate`, namespace `licensePlate` | `cpf.isValid(v)` | `licensePlate.convertToMercosul(v)` | object literal, typed interface |
 | Python | `brasil_interface.license_plate` | `cpf.is_valid(v)` | `license_plate.convert_to_mercosul(v)` | keyword-only args |
-| Java | `io.github.pietrobondioli.brasilinterface.LicensePlate` (final class, static methods) | `Cpf.isValid(v)` | `LicensePlate.convertToMercosul(v)` | overload without options + `Options` record with builder |
+| Java | `io.github.pietrobondioli.brasilinterface.LicensePlate` (final class, static methods) | `Cpf.isValid(v)` | `LicensePlate.convertToMercosul(v)` | overload without options + an `Options` final class with a builder (one per function; records have no builders) |
 | PHP | `BrasilInterface\LicensePlate` (final class, static methods) | `Cpf::isValid($v)` | `LicensePlate::convertToMercosul($v)` | named args |
 | C# | `BrasilInterface.LicensePlate` (static class) | `Cpf.IsValid(v)` | `LicensePlate.ConvertToMercosul(v)` | optional named params |
 | Go | package `licenseplate` | `cpf.IsValid(v)` | `licenseplate.ConvertToMercosul(v)` | variadic functional options `cpf.WithMode(...)` (DEC-8) |

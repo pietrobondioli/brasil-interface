@@ -47,7 +47,7 @@ Wrong, do not use: the validation "== 117" in `dr-a19` (its paragraph on §2). A
 | `legalProcess.R2` | Separators are `-`, `.` and ASCII space, at any position. Any other character makes the value invalid. `/` is not a separator | all | C-NORM-3 | convention | - |
 | `legalProcess.R3` | DD for generation. Steps: (1) write NNNNNNN, AAAA, J, TR, OOOO as digits in that order and append `00`. This 20-digit number is N. (2) r = N mod 97. (3) DD = 98 - r, written with two digits. The table below is the full map. | generate | `dr-a19` (formula, quoting art. 1 §2); module read in `res-cnj-65-2008` | consensus | cited |
 | `legalProcess.R4` | Check. Steps: (1) normalise (R1, R2). (2) Write NNNNNNN, AAAA, J, TR, OOOO and DD in that order (DD last, 20 digits). (3) Compute the integer mod 97. (4) The value passes if the remainder is **1** (ISO 7064 MOD 97-10). | isValid | `res-cnj-65-2008` art. 1 §2 (module, read); `dr-a19` (order). The "== 117" in `dr-a19` is wrong | consensus | cited |
-| `legalProcess.R5` | R4 is the same test as N x 100 + DD ≡ 1 (mod 97). Generation (R3) gives DD from 02 to 98 only. But for three remainders R4 also passes a second DD: r = 0 passes 01 (and 98), r = 1 passes 00 (and 97), r = 96 passes 99 (and 02). Whether `isValid` must reject these is open (open point 2). | isValid | derived from R3 and R4 (checked with python, see examples) | consensus | cited |
+| `legalProcess.R5` | R4 is the same test as N x 100 + DD ≡ 1 (mod 97). Generation (R3) gives DD from 02 to 98 only. But for three remainders R4 also passes a second DD: r = 0 passes 01 (and 98), r = 1 passes 00 (and 97), r = 96 passes 99 (and 02). `isValid` accepts them: it applies the literal test (DEC-40). | isValid | derived from R3 and R4 (checked with python, see examples); DEC-40 | consensus | cited |
 | `legalProcess.R6` | `isValid` checks the check digits only (R4). It does not check J, TR or OOOO against the segment table (R7). | isValid | `dr-a19` states only the mod 97 test; open point 1 | convention | - |
 | `legalProcess.R7` | Segment table (reference data, not used by R4 or R8). J is the branch of the judiciary, TR the court code, OOOO the originating unit. Table below. | none yet | `dr-a19` (Tier 2, quoting Res. annexes; J = 7 incomplete) | consensus | cited |
 | `legalProcess.R8` | `format` returns the mask `NNNNNNN-DD.AAAA.J.TR.OOOO` for a value that passes R1 and R2. It does not run R4 (C-SIG-2). | format | C-SIG-2; `dr-a19` (mask) | consensus | cited |
@@ -112,8 +112,8 @@ TR map for J = 6, 8 and 9, as listed in `dr-a19` (order not confirmed, open poin
 - Any letter, or a fullwidth or Arabic-Indic digit: invalid (R1, C-NORM-4).
 - Leading zeros count: `0000100-...` is not `100-...` (C-NORM-1).
 - DD `00` is invalid unless the base has r = 1 (R4, R5). Example `0122386-00.2025.1.00.0000`, where r = 29.
-- DD `01` on a base with r = 0: valid under R4 as written (R5). Example `1000046-01.2025.8.26.0000`. Open point 2.
-- DD `99` on a base with r = 96: valid under R4 as written (R5). Open point 2.
+- DD `01` on a base with r = 0: valid (R5, DEC-40). Example `1000046-01.2025.8.26.0000`.
+- DD `99` on a base with r = 96: valid (R5, DEC-40).
 - The annex example `0000100-15.2008.4.03.0000`: invalid. The DD it should have is 52. It is a must-fail canary (DEC-64), not a positive vector.
 - Segment values such as J = 0 or a TR outside the table: `isValid` ignores them (R6) if the DD is right. Open point 1.
 - A value longer than 256 characters: `isValid` false without further work (C-NORM-8).
@@ -131,7 +131,7 @@ All values were checked by running the R3 and R4 steps (mod 97) in Python.
 | `0000100-15.2008.4.03.0000` | isValid | false | R4 | official | Printed in the Res. 65/2008 annexes (`dr-a19` says Anexos I to VII). Must-fail canary only (DEC-64) |
 | `0122386-00.2025.1.00.0000` | isValid | false | R4, R5 | derived | DD 00 fails: this base has r = 29, and 00 passes only for r = 1 |
 | `1000046-98.2025.8.26.0000` | isValid | true | R3, R4 | derived | Base with r = 0: generated DD is 98 |
-| `1000046-01.2025.8.26.0000` | isValid | true | R4, R5 | derived | Same base, DD 01 also passes R4. Open point 2 |
+| `1000046-01.2025.8.26.0000` | isValid | true | R4, R5 | derived | Same base, DD 01 also passes R4 (DEC-40) |
 | `01223866920251000000` | format | `0122386-69.2025.1.00.0000` | R8 | derived | Mask |
 | `00001001520084030000` | format | `0000100-15.2008.4.03.0000` | R8 | derived | Format does not run R4: the output is the mask of an invalid number |
 | `0122386-69.2025.1.00.000` (19 digits) | format | error `invalid_input` | R1 | convention | C-NORM-7 |
@@ -144,7 +144,7 @@ Round trip (C-SIG-3, when `parse` is documented): for every `x` where `parse(x)`
 ## Open points
 
 1. **Segment checks in `isValid`.** `dr-a19` gives a segment table headed "Códigos TR Válidos", but the only validation test stated in any source is the mod 97 test. Today `isValid` checks the check digits only (R6). Open: should `isValid` also check J (1 to 9), TR per J and OOOO per J? If yes, the examples and the TR table become normative, and J = 0 becomes invalid. `getInfo` fields also wait for this answer.
-2. **Two DD values pass for r = 0, 1 and 96 (R5).** Generation never gives 00, 01 or 99. The literal test accepts them. Open: reject them (stricter than the literal rule, needs a new DEC entry) or accept them (literal)? Example: `1000046-01.2025.8.26.0000`.
+2. **Two DD values pass for r = 0, 1 and 96 (R5).** Generation never gives 00, 01 or 99. Decided by DEC-40: `isValid` applies the literal test and accepts them. Example: `1000046-01.2025.8.26.0000` is `true`.
 3. **How `generate` picks NNNNNNN, AAAA, J, TR and OOOO.** Open: how should `generate` pick them? Random digits can give segments that do not exist. Fixed or table-valid values give plausible numbers. Until then only R4 is promised.
 4. **TR order for J = 6, 8 and 9.** `dr-a19` calls the order "ordem alfabética UF", but its list (AC, AL, AP, AM, ...) is not a UF-code sort. It matches a full-name sort except SE and SP are swapped (SE is 25, SP is 26). Open: what order does the Res. 65/2008 annex give? Use that order, not this list, for any TR lookup.
 5. **J = 7 (Justiça Militar da União).** Anexo V was not fully extracted from `dr-a19`. The military circuit codes are unknown.

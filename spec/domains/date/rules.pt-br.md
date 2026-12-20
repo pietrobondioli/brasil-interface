@@ -62,7 +62,7 @@ Citações erradas, não readicionar:
 | `date.R4` | Sexta-feira Santa é feriado nacional: Páscoa menos 2 dias. Base: prática federal (Portarias do MGI e contagem de dias úteis no CPC), segundo `dr-partc` C1. Não é feriado nacional por lei lida: `lei-9093-1995` art. 2 a trata como feriado religioso municipal. Ponto em aberto 1 | isHoliday, isBusinessDay, getHolidays | `dr-partc` C1 e C2 (03/04/2026); `lei-9093-1995` art. 2 | consensus | cited |
 | `date.R5` | Fora do escopo nacional, não são feriados: Carnaval (segunda e terça), Quarta-feira de Cinzas, Corpus Christi, Véspera de Tiradentes, 24/12 e 31/12 à tarde, Dia do Servidor e demais pontos facultativos federais. `isHoliday` sem `uf` devolve `false` para eles | isHoliday | `dr-partc` C1 e C2; `mgi-portaria-11460-2025` (via `dr-partc`) | consensus | cited |
 | `date.R6` | Com `uf`, a resposta é `true` se a data for feriado nacional (R3, R4) ou cair em linha confirmada da UF. Caso contrário, `false`. Proposta: escopo UF inclui o nacional (ponto em aberto 5) | isHoliday | DEC-57; C-SIG-9; `dr-partc` C3 | por linha (ver tabela) | cited |
-| `date.R7` | UF em espera (ES, MS, RN, RS, RR, SE, TO): com essa UF, a função levanta `unsupported` para qualquer data, inclusive 25/12. Sem `uf`, o escopo nacional funciona | isHoliday (e os demais com `uf`) | DEC-57; holds do catálogo; C-ERR-1 | convention (decisão DEC-57) | - |
+| `date.R7` | UF em espera (ES, MS, RN, RS, RR, SE, TO): com essa UF, a função levanta `unsupported` para qualquer data que não seja feriado nacional. Um feriado nacional é `true` com qualquer UF (R6), então `isHoliday(2026-12-25, "ES")` é `true`. Sem `uf`, o escopo nacional funciona | isHoliday (e os demais com `uf`) | DEC-57; holds do catálogo; C-ERR-1 | convention (decisão DEC-57) | - |
 | `date.R8` | Sem `uf`, só o escopo nacional. `uf` é argumento opcional de posição (ponto em aberto 6) | isHoliday | C-SIG-9 | convention | - |
 | `date.R9` | Linhas apoiadas só na compilação secundária (`dr-partc`, Tier 2) ou num texto que não lemos por inteiro saem como `consensus` (DEC-57) e respondem `true`. Linhas em que um texto que lemos **contradiz** a compilação secundária (PE 06/03, CE 25/03, AM 08/12 como feriado estadual) levantam `unsupported` para essa data até o conflito ser resolvido (DEC-48). Uma UF sem linha em nenhuma fonte (MT) responde só os feriados nacionais. `false` quer dizer "não é feriado nas linhas publicadas" | isHoliday | DEC-48; DEC-57 | convention | cited |
 | `date.R10` | Feriado municipal fica fora. Ex.: 8/12 em Manaus. Com `uf` = AM, 8/12 não é `false` pelo municipal: vai pela linha AM em conflito, que levanta `unsupported` (R9) | isHoliday | DEC-58; base de atos da Câmara Municipal de Manaus | convention | cited |
@@ -157,7 +157,7 @@ As 27 UFs estão na tabela. Para as UFs em espera, a tabela só registra leads a
 - `isHoliday(2026-03-19, "CE")`: `true`, linha `consensus` apoiada em `dr-partc` (R9, DEC-57).
 - `isHoliday(2026-03-06, "PE")`: `unsupported` (linha em conflito do R9: as leis que lemos dizem data magna e ponto facultativo; `dr-partc` diz feriado).
 - `isHoliday(2026-07-08, "SE")`: `unsupported` (R7, UF em espera).
-- `isHoliday(2026-12-25, "ES")`: `unsupported` (R7). Espera vale para qualquer data com UF.
+- `isHoliday(2026-12-25, "ES")`: `true` (R6: feriado nacional é feriado em toda UF; a espera de R7 cobre as demais datas).
 - `isHoliday(2026-12-25, "sp")`: vale como SP (C-NORM-9). `isHoliday(2026-12-25, "XX")`: `invalid_argument` (UF desconhecida).
 
 ## Exemplos
@@ -177,7 +177,7 @@ As 27 UFs estão na tabela. Para as UFs em espera, a tabela só registra leads a
 | `2026-12-19` (PR) | isHoliday | false | Tabela PR | official | Lei 18.384/2014 (lida) |
 | `2026-11-25` (SC) | isHoliday | false | R13 | derived | Quarta-feira. Passa para 29/11 (domingo) |
 | `2026-12-25` (SP) | isHoliday | true | R3, R6 | secondary | `dr-partc` C2 |
-| `2026-12-25` (ES) | isHoliday | unsupported | R7 | convention | DEC-57 (ES em espera) |
+| `2026-12-25` (ES) | isHoliday | true | R6, R7 | convention | feriado nacional, então a espera do ES não se aplica |
 | `2026-02-30` | isHoliday | invalid_argument | R2 | convention | Ponto em aberto 4 |
 | `2026-12-25` (XX) | isHoliday | invalid_argument | C-NORM-9 | convention | UF desconhecida |
 

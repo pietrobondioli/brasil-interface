@@ -1,6 +1,6 @@
 # CPF (`cpf`)
 
-> Catálogo (gerado, não editar): família `check-digit-documents` · `cpf.format` (consensus, cited), `cpf.generate` (consensus, cited), `cpf.getInfo` (consensus, cited), `cpf.isValid` (consensus, cited), `cpf.parse` (consensus, cited)
+> Catálogo (gerado, não editar): família `check-digit-documents` · `cpf.format` (consensus, cited), `cpf.generate` (consensus, cited), `cpf.getInfo` (consensus, unconfirmed), `cpf.isValid` (consensus, cited), `cpf.parse` (consensus, cited)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -128,8 +128,8 @@ Exemplo no ramo r < 2 (`123.456.789-09`, de `dr-a1`): s1 = 210, r1 = 1, DV1 = 0;
 | `529982247` | parse | erro `invalid_input` | R1 | convention | C-NORM-7 |
 | n/a | generate | 11 dígitos, `isValid` true, não todos iguais | R10 | model | propriedade (oráculo) |
 | `{formatted: true}` | generate | casa com `^\d{3}\.\d{3}\.\d{3}-\d{2}$` e `isValid` true | R10 | model | propriedade |
-| `529.982.247-25` | getInfo | `{ fiscalRegion: "7", states: ["ES", "RJ"] }` | R6 | derived | região 7 não confirmada |
-| `111.444.777-35` | getInfo | `{ fiscalRegion: "7", states: ["ES", "RJ"] }` | R6 | derived | região 7 não confirmada |
+| `529.982.247-25` | getInfo | `fiscalRegion: "7"`; `states` aguarda a DEC-20 | R6 | derived | estados da região 7 não confirmados: não é vetor para `states` até decidir a DEC-20 |
+| `111.444.777-35` | getInfo | `fiscalRegion: "7"`; `states` aguarda a DEC-20 | R6 | derived | estados da região 7 não confirmados: não é vetor para `states` até decidir a DEC-20 |
 | `00000000191` | getInfo | `{ fiscalRegion: "1", states: ["DF", "GO", "MS", "MT", "TO"] }` | R6 | derived | `dr-a1` |
 | `52998224726` | getInfo | erro `invalid_check_digit` | C-SIG-6 | convention | n/a |
 | `00000000604` / `10000000604` | isValid | true / true | R11 | model | testemunha de `lean-cpf-model` |
