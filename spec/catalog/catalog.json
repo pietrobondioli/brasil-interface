@@ -115,17 +115,21 @@
      "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
     }
    ],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "lei-662-1949",
     "lei-6802-1980",
     "lei-14759-2023",
     "lei-9093-1995",
+    "mgi-portaria-11460-2025",
+    "stf-adi-7898",
+    "stf-adi-4820",
+    "stf-adi-3940",
     "dr-partc"
    ],
-   "note": "DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+   "note": "DEC-57, DEC-58, DEC-73, DEC-88: getHolidays(year, options?) lists the rows in force that year, with names."
   },
   {
    "id": "date.isBusinessDay",
@@ -188,17 +192,21 @@
      "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
     }
    ],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "lei-662-1949",
     "lei-6802-1980",
     "lei-14759-2023",
     "lei-9093-1995",
+    "mgi-portaria-11460-2025",
+    "stf-adi-7898",
+    "stf-adi-4820",
+    "stf-adi-3940",
     "dr-partc"
    ],
-   "note": "DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+   "note": "DEC-57, DEC-58, DEC-73, DEC-88: answers from the holiday row table in the contract; state rows are cited until their laws are vendored."
   },
   {
    "id": "date.subBusinessDays",
@@ -1539,16 +1547,22 @@
    "inBrazilianUtils": false,
    "status": "ship",
    "hold": null,
-   "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "partialHolds": [
+    {
+     "item": "The 26 UFs other than SP",
+     "decision": "DEC-84",
+     "behaviour": "raise unsupported for every value (DEC-70) until each UF is written"
+    }
+   ],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "sintegra-roteiros-2023",
     "dr-partb",
     "ie-comparison"
    ],
-   "note": "DEC-59: the `dr-partb` table is the master; six UF items on hold; no state act read in full for any UF."
+   "note": "SP only (DEC-84). The mask depends on the form: commercial 000.000.000.000, rural P-00000000.0/000."
   },
   {
    "id": "ie.generate",
@@ -1583,50 +1597,20 @@
    "hold": null,
    "partialHolds": [
     {
-     "item": "MS prefix 50 (live page only)",
-     "decision": "DEC-59",
-     "behaviour": "permissive accepts 28 and 50; strict raises unsupported for 50"
-    },
-    {
-     "item": "MT length 9 vs 11 (Portaria 59/2025, 93/2025)",
-     "decision": "DEC-59",
-     "behaviour": "permissive accepts both; strict raises unsupported"
-    },
-    {
-     "item": "GO prefixes (IN 1.535/2022 art. 1)",
-     "decision": "DEC-59",
-     "behaviour": "prefix not enforced until read"
-    },
-    {
-     "item": "PA prefix 75 (live page, blog)",
-     "decision": "DEC-59",
-     "behaviour": "permissive accepts 15 and 75; strict raises unsupported for 75"
-    },
-    {
-     "item": "SE exclusion of identifying digits 1, 5, 8 (Portaria 818/2002 art. 1)",
-     "decision": "DEC-59",
-     "behaviour": "not enforced until read"
-    },
-    {
-     "item": "PE e-Fisco formula citation (cite SINTEGRA PE, not Portaria SF 87/2007)",
-     "decision": "DEC-59",
-     "behaviour": "rule ships, citation changes only"
-    },
-    {
-     "item": "TO 9-digit legacy format",
-     "decision": "DEC-59",
-     "behaviour": "permissive uses v1 and `dr-partb` rule (8 digits, weights 9..2), cases marked derived; strict rejects"
+     "item": "The 26 UFs other than SP",
+     "decision": "DEC-84",
+     "behaviour": "raise unsupported for every value (DEC-70) until each UF is written"
     }
    ],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "sintegra-roteiros-2023",
     "dr-partb",
     "ie-comparison"
    ],
-   "note": "DEC-59: the `dr-partb` table is the master; six UF items on hold; no state act read in full for any UF."
+   "note": "SP only: commercial 12 digits and rural P form, both accepted in strict. Other UFs raise unsupported (DEC-84). DEC-59 still governs the UF items once written."
   },
   {
    "id": "ie.parse",
@@ -1638,16 +1622,22 @@
    "inBrazilianUtils": false,
    "status": "ship",
    "hold": null,
-   "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "partialHolds": [
+    {
+     "item": "The 26 UFs other than SP",
+     "decision": "DEC-84",
+     "behaviour": "raise unsupported for every value (DEC-70) until each UF is written"
+    }
+   ],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "sintegra-roteiros-2023",
     "dr-partb",
     "ie-comparison"
    ],
-   "note": "DEC-59: the `dr-partb` table is the master; six UF items on hold; no state act read in full for any UF."
+   "note": "SP only (DEC-84)."
   },
   {
    "id": "certidao.format",
@@ -2218,17 +2208,29 @@
    "inBrazilianUtils": true,
    "status": "ship",
    "hold": null,
-   "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "partialHolds": [
+    {
+     "item": "Situação 2 (bank code 988, ISPB in field 5)",
+     "decision": "DEC-85",
+     "behaviour": "getInfo raises unsupported; isValid checks it as any bancário slip"
+    },
+    {
+     "item": "Arrecadação amount decimals",
+     "decision": "DEC-85",
+     "behaviour": "two decimals, rule unconfirmed"
+    }
+   ],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "unconfirmed",
    "sources": [
-    "res-bcb-443-2024",
     "febraban-fb-0061-2021",
     "febraban-arrecadacao-v8",
+    "bcb-cc-2926-2000",
+    "kmee-fator-2025",
     "dr-a14"
    ],
-   "note": "DEC-60: bancário and arrecadação are separate rules; factor restarts at 1000 on 2025-02-22."
+   "note": "DEC-60, DEC-85: due-date factor restarts at 1000 on 2025-02-22 (cycle of 9000 days); with asOf, the date nearest asOf within 4500 days."
   },
   {
    "id": "boleto.isValid",
@@ -2245,12 +2247,13 @@
    "provenance": "consensus",
    "sourceStatus": "unconfirmed",
    "sources": [
-    "res-bcb-443-2024",
     "febraban-fb-0061-2021",
     "febraban-arrecadacao-v8",
+    "bcb-cc-2926-2000",
+    "res-bcb-443-2024",
     "dr-a14"
    ],
-   "note": "DEC-60: bancário and arrecadação are separate rules; factor restarts at 1000 on 2025-02-22."
+   "note": "DEC-47, DEC-60: bancário (mod 10 fields, mod 11 DAC) and arrecadação (mod 10 or mod 11 by identifier) are separate rules. Accepts the barcode or the LD. Segments 0 and 8 are accepted today (DEC-85)."
   },
   {
    "id": "boleto.parse",
@@ -2263,16 +2266,16 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
-    "res-bcb-443-2024",
     "febraban-fb-0061-2021",
     "febraban-arrecadacao-v8",
+    "bcb-cc-2926-2000",
     "dr-a14"
    ],
-   "note": "DEC-60: bancário and arrecadação are separate rules; factor restarts at 1000 on 2025-02-22."
+   "note": "DEC-47: barcode only; an LD is invalid_input."
   },
   {
    "id": "creditCard.isValid",
@@ -2419,29 +2422,28 @@
    "note": "DEC-60, DEC-65: formats ship; DICT validity rule on hold; phone DDD check is strict mode."
   },
   {
-   "id": "pixPayload.generate",
-   "domain": "pixPayload",
-   "op": "generate",
+   "id": "pixCode.build",
+   "domain": "pixCode",
+   "op": "build",
    "family": "payments",
-   "kind": "generate",
+   "kind": "build",
    "package": "core",
    "inBrazilianUtils": true,
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "bcb-manual-iniciacao-pix",
-    "bcb-manual-brcode",
-    "dr-a15"
+    "bcb-manual-brcode"
    ],
-   "note": "CRC-16/CCITT-FALSE over the payload including '6304'. Manual version conflict 2.10.0 vs 2.11.0."
+   "note": "DEC-83, DEC-91: Pix BR Code (static and dynamic parse, static build). CRC-16/CCITT-FALSE over the payload up to and including 6304; checked against the four payloads printed in the manuals."
   },
   {
-   "id": "pixPayload.getInfo",
-   "domain": "pixPayload",
+   "id": "pixCode.getInfo",
+   "domain": "pixCode",
    "op": "getInfo",
    "family": "payments",
    "kind": "inspect",
@@ -2450,19 +2452,19 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "bcb-manual-iniciacao-pix",
     "bcb-manual-brcode",
     "dr-a15"
    ],
-   "note": "CRC-16/CCITT-FALSE over the payload including '6304'. Manual version conflict 2.10.0 vs 2.11.0."
+   "note": "DEC-83, DEC-91: Pix BR Code (static and dynamic parse, static build). CRC-16/CCITT-FALSE over the payload up to and including 6304; checked against the four payloads printed in the manuals."
   },
   {
-   "id": "pixPayload.isValid",
-   "domain": "pixPayload",
+   "id": "pixCode.isValid",
+   "domain": "pixCode",
    "op": "isValid",
    "family": "payments",
    "kind": "predicate",
@@ -2471,15 +2473,15 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "bcb-manual-iniciacao-pix",
     "bcb-manual-brcode",
     "dr-a15"
    ],
-   "note": "CRC-16/CCITT-FALSE over the payload including '6304'. Manual version conflict 2.10.0 vs 2.11.0."
+   "note": "DEC-83, DEC-91: Pix BR Code (static and dynamic parse, static build). CRC-16/CCITT-FALSE over the payload up to and including 6304; checked against the four payloads printed in the manuals."
   },
   {
    "id": "gtin.getInfo",
@@ -3479,14 +3481,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "ibge-dtb-2025",
-    "anatel-pgcn"
+    "ibge-localidades-api"
    ],
-   "note": "IBGE codes (DTB 2025 files not parsed); Anatel pgcn for area codes (header verified)."
+   "note": "Table lookup over data.municipalities (DTB 2025, 5,571 rows). The 7th digit is not checked: 9 codes fail the formula."
   },
   {
    "id": "municipality.getCodeByName",
@@ -3499,14 +3501,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "ibge-dtb-2025",
-    "anatel-pgcn"
+    "ibge-localidades-api"
    ],
-   "note": "IBGE codes (DTB 2025 files not parsed); Anatel pgcn for area codes (header verified)."
+   "note": "DEC-45, DEC-86: table lookup over data.municipalities; names fold per municipality.R3, the UF per C-NORM-9."
   },
   {
    "id": "municipality.list",
@@ -3526,7 +3528,7 @@
     "ibge-dtb-2025",
     "anatel-pgcn"
    ],
-   "note": "IBGE codes (DTB 2025 files not parsed); Anatel pgcn for area codes (header verified)."
+   "note": "Lead: data.municipalities (DTB 2025)."
   },
   {
    "id": "municipality.listByAreaCode",
@@ -3546,7 +3548,7 @@
     "ibge-dtb-2025",
     "anatel-pgcn"
    ],
-   "note": "IBGE codes (DTB 2025 files not parsed); Anatel pgcn for area codes (header verified)."
+   "note": "Lead: data.municipalities joined with Anatel pgcn area codes (header verified)."
   },
   {
    "id": "state.getByIbgeCode",
@@ -3881,16 +3883,20 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "lei-9069-1995",
     "lei-7357-1985",
     "res-cmn-5071-2023",
+    "lc-214-2025",
+    "lei-15321-2025",
+    "febraban-fb-0061-2021",
+    "decreto-12002-2024",
     "dr-a18"
    ],
-   "note": "DEC-60: words spec is ours (consensus); Lei 9.069 defines Real and centavo."
+   "note": "DEC-60, DEC-87: words grammar is consensus; printed amounts in LC 214/2025 and Lei 15.321/2025 confirm the forms. Masculine only (real, centavo)."
   },
   {
    "id": "currency.format",
@@ -4004,13 +4010,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "ibge-localidades-api"
    ],
-   "note": "DEC-52."
+   "note": "DEC-52, DEC-79. Fixtures recorded 2026-12-20."
   },
   {
    "id": "ibge.listRegions",
@@ -4023,13 +4029,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "ibge-localidades-api"
    ],
-   "note": "DEC-52."
+   "note": "DEC-52, DEC-79. Fixtures recorded 2026-12-20."
   },
   {
    "id": "ibge.listMunicipalities",
@@ -4042,13 +4048,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "ibge-localidades-api"
    ],
-   "note": "DEC-52. Lead for the doc: IBGE answers HTTP 200 with [] for an unknown municipality or UF, never 404, so the doc maps [] to none; a malformed code or unknown UF raises invalid_argument before the request (C-ERR-2). Argument lead: uf."
+   "note": "DEC-52, DEC-79. IBGE answers 200 [] for an unknown UF, so the client validates the UF first."
   },
   {
    "id": "ibge.getMunicipality",
@@ -4061,13 +4067,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "ibge-localidades-api"
    ],
-   "note": "DEC-52. Lead for the doc: IBGE answers HTTP 200 with [] for an unknown municipality or UF, never 404, so the doc maps [] to none; a malformed code or unknown UF raises invalid_argument before the request (C-ERR-2). Argument lead: code."
+   "note": "DEC-52, DEC-79. IBGE answers 200 [] for an unknown or malformed code; the client returns none or raises before the request."
   },
   {
    "id": "ibge.getCnae",
@@ -4080,13 +4086,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "unconfirmed",
    "sources": [
     "ibge-cnae-api"
    ],
-   "note": "DEC-52. Argument lead: code."
+   "note": "DEC-52, DEC-79, DEC-90. 7-digit subclass code only."
   },
   {
    "id": "bcbSgs.getSeries",
@@ -4099,11 +4105,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
-   "sources": [],
-   "note": "DEC-52, DEC-67. REST only; client splits ranges into 10-year windows. Argument lead: code, start, end."
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "unconfirmed",
+   "sources": [
+    "bcb-sgs-rest",
+    "dr-parte"
+   ],
+   "note": "DEC-52, DEC-67, DEC-89. REST; ranges split into 10-year windows (BCB answers 406 above 10 years for daily series)."
   },
   {
    "id": "bcbSgs.selic",
@@ -4120,7 +4129,7 @@
    "provenance": "unverified",
    "sourceStatus": null,
    "sources": [],
-   "note": "DEC-52, DEC-67."
+   "note": "DEC-52, DEC-67. Lead: series 11."
   },
   {
    "id": "bcbSgs.ipca",
@@ -4137,7 +4146,7 @@
    "provenance": "unverified",
    "sourceStatus": null,
    "sources": [],
-   "note": "DEC-52, DEC-67."
+   "note": "DEC-52, DEC-67. Lead: series 433 (live only, no source names it)."
   },
   {
    "id": "bcbSgs.cdi",
@@ -4657,8 +4666,8 @@
    "partialHolds": [],
    "status": "ship",
    "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
+   "doc": "written",
+   "provenance": "official"
   },
   {
    "id": "data.areaCodes",
@@ -4704,6 +4713,10 @@
     "lei-6802-1980",
     "lei-14759-2023",
     "lei-9093-1995",
+    "mgi-portaria-11460-2025",
+    "stf-adi-7898",
+    "stf-adi-4820",
+    "stf-adi-3940",
     "dr-partc"
    ],
    "licence": "Public law",
@@ -4724,8 +4737,8 @@
    ],
    "status": "ship",
    "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
+   "doc": "written",
+   "provenance": "consensus"
   },
   {
    "id": "data.banks",

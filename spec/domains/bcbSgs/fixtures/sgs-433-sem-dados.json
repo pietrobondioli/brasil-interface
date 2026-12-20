@@ -1,0 +1,20 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/1900&dataFinal=31/12/1900"
+    },
+    "response": {
+      "status": 404,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "erro": {
+          "statusCode": 404,
+          "detail": "br.gov.bcb.pec.sgs.comum.excecoes.SGSNegocioException: Value(s) not found"
+        }
+      }
+    }
+  }
+]

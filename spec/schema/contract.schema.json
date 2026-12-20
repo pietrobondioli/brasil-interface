@@ -267,7 +267,21 @@
         "cases": {
          "type": "object",
          "additionalProperties": {
-          "type": "string"
+          "oneOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "object",
+            "propertyNames": {
+             "pattern": "^[0-9]+$"
+            },
+            "additionalProperties": {
+             "type": "string"
+            },
+            "description": "mask per canonical length"
+           }
+          ]
          }
         }
        }
@@ -386,18 +400,66 @@
   "data": {
    "type": "object",
    "additionalProperties": {
-    "type": "object",
-    "required": [
-     "rule",
-     "values"
-    ],
-    "additionalProperties": false,
-    "properties": {
-     "rule": {
-      "$ref": "#/$defs/ruleId"
+    "oneOf": [
+     {
+      "type": "object",
+      "required": [
+       "rule",
+       "values"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "rule": {
+        "$ref": "#/$defs/ruleId"
+       },
+       "values": {}
+      }
      },
-     "values": {}
-    }
+     {
+      "type": "object",
+      "required": [
+       "rule",
+       "columns",
+       "rows"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "rule": {
+        "$ref": "#/$defs/ruleId"
+       },
+       "columns": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "minItems": 1
+       },
+       "rows": {
+        "type": "array",
+        "items": {
+         "type": "array"
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "rule",
+       "package"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "rule": {
+        "$ref": "#/$defs/ruleId"
+       },
+       "package": {
+        "type": "string",
+        "pattern": "^data\\.[a-z][A-Za-z0-9]*$"
+       }
+      }
+     }
+    ]
    }
   },
   "constraints": {
@@ -612,6 +674,19 @@
        "type": "object"
       }
      }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "type": {
+       "const": "reject"
+      }
+     },
+     "description": "Inside a select case: the value fails this rule."
     }
    ]
   },
@@ -638,7 +713,8 @@
       "list",
       "convert",
       "calendar",
-      "network"
+      "network",
+      "build"
      ]
     },
     "summary": {
@@ -803,6 +879,101 @@
        "description": "Also return the key itself under this field name"
       }
      }
+    },
+    "tableLookup": {
+     "type": "object",
+     "required": [
+      "table",
+      "match",
+      "returns"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "table": {
+       "type": "string"
+      },
+      "match": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "object",
+        "required": [
+         "param",
+         "column"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "param": {
+          "type": "string"
+         },
+         "column": {
+          "type": "string"
+         },
+         "fold": {
+          "description": "Normalisation both sides go through before comparing: a convention (C-NORM-9 for a UF, C-NORM-10 for accents and case) or a domain rule id that defines it; null = exact",
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "string",
+            "pattern": "^(C-NORM-[0-9]+|[a-z][A-Za-z0-9]*\\.R[0-9]+)$"
+           }
+          ]
+         }
+        }
+       }
+      },
+      "returns": {
+       "type": "string"
+      }
+     }
+    },
+    "request": {
+     "type": "object",
+     "required": [
+      "method",
+      "url"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "method": {
+       "enum": [
+        "GET"
+       ]
+      },
+      "url": {
+       "type": "string"
+      },
+      "query": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "response": {
+     "type": "object",
+     "additionalProperties": true
+    },
+    "lengths": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "minItems": 1,
+     "description": "Canonical lengths a parse or inspect accepts; another length is invalid_input."
+    },
+    "validity": {
+     "type": "string",
+     "pattern": "^[a-z][A-Za-z0-9]*$",
+     "description": "Op of the predicate in this contract whose rules decide validity before the function reads fields (inspect)."
+    },
+    "extract": {
+     "type": "object",
+     "description": "Field positions an inspect reads, per variant: field -> { positions (1-based), optional decimalPlaces, when, rule }. Free-form below the field level."
     }
    },
    "allOf": [

@@ -312,7 +312,8 @@
     "lookup",
     "network",
     "parse",
-    "predicate"
+    "predicate",
+    "build"
    ]
   },
   "provenance": {

@@ -17,21 +17,23 @@ The product contract of brasil-interface: what every function does, in every lan
 | [`catalog/catalog.json`](catalog/catalog.json) | v1.0 scope: functions (API client functions included, package `apis`), data packages, CLI, MCP. Each item has a status (`ship` or `hold`) and a doc status (`written` or `pending`). `family` only groups rows for reading |
 | [`catalog/catalog.md`](catalog/catalog.md) | Generated readable table |
 | [`catalog/sources.json`](catalog/sources.json) | Source registry: id, issuer, tier, URL, read status |
-| [`evidence/`](evidence/) | A copy of every source: extracted text, or the original file where tables or data matter. [`evidence/index.json`](evidence/index.json) gives each source id its URL, fetch date, sha256 of the fetched bytes and files, or marks it `missing` with the reason it could not be fetched |
+| [`evidence/`](evidence/) | A copy of every source: extracted text, or the original file where tables or data matter. [`evidence/index.json`](evidence/index.json) gives each source id its URL, fetch date, sha256 of the fetched bytes and files, or marks it `missing` with the reason it could not be fetched, or `elsewhere` with a repository path. It holds no code: the Lean models live in the top-level `proofs/` project |
 | [`conventions/conventions.md`](conventions/conventions.md) | Cross-cutting rules: kinds and signatures, names, errors, null and options, normalisation, modes, provenance, network, versioning, docs |
 | [`conventions/naming.json`](conventions/naming.json) | Machine-readable naming and type map for 10 languages, CLI, MCP |
 | [`conventions/behaviour-doc-template.md`](conventions/behaviour-doc-template.md) | Template for `domains/<d>/rules.*.md` |
 | [`interface/contract-format.md`](interface/contract-format.md) | Contract format: JSON layout, check-digit descriptors, cases, oracle hooks, consumers |
 | [`interface/examples/`](interface/examples/) | Descriptor examples in the contract format, validated against the schema |
-| [`schema/`](schema/) | JSON Schemas for catalog, contract and cases |
+| [`schema/`](schema/) | JSON Schemas for catalog, contract, cases, data packages and fixtures |
 | [`domains/<d>/rules.{pt-br,en}.md`](domains/) | Behaviour docs. Line 3 of each is generated from the catalog |
-| `domains/<d>/contract.json` | Machine contract of a domain's written functions: normalisation, rules with descriptors, signatures, cases. Today: cpf, cnpj, pis, renavam, voterId, cnh |
+| `domains/<d>/contract.json` | Machine contract of a domain's written functions: normalisation, rules with descriptors, signatures, cases. Today: cpf, cnpj, pis, renavam, voterId, cnh, ie (SP), municipality, currency, date, pixCode, boleto, bcbSgs, ibge |
+| `domains/<d>/fixtures/*.json` | Recorded HTTP exchanges that network cases replay; CI never calls the network |
+| `data/<name>.json` | Data packages: tables too large for a contract (municipalities), with source, version and licence |
 
 ## Checks (CI runs all three)
 
 ```
 python3 -I spec/tools/catalog.py --check   # catalog vs docs: doc status, computed provenance, rule ids, source ids, generated text, an evidence entry per source
-python3 -I spec/tools/descriptor.py        # lints descriptors, checks contract functions against the catalog, runs isValid cases
+python3 -I spec/tools/descriptor.py        # lints descriptors, checks contract functions against the catalog, answers the cases (-v lists the rest)
 python3 -I spec/tools/schemas.py           # validates JSON against the schemas (needs the jsonschema package)
 ```
 

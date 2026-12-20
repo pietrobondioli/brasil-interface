@@ -1,87 +1,117 @@
 # Município (`municipality`)
 
-> Catálogo (gerado, não editar): família `territory` · `municipality.getByCode` (pendente), `municipality.getCodeByName` (pendente), `municipality.list` (pendente), `municipality.listByAreaCode` (pendente)
+> Catálogo (gerado, não editar): família `territory` · `municipality.getByCode` (official, read), `municipality.getCodeByName` (official, read), `municipality.list` (pendente), `municipality.listByAreaCode` (pendente)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
 ## O que é
 
-A Divisão Territorial Brasileira (DTB) do IBGE lista as UFs, os municípios, os distritos e os subdistritos. Cada município tem um código do IBGE de 7 dígitos. Usamos a DTB 2025 como fonte de nomes e códigos. Os arquivos ainda não foram lidos, então nenhum código foi conferido (R1, R4).
+A Divisão Territorial Brasileira (DTB) do IBGE lista as UFs, os municípios, os distritos e os subdistritos. Cada município tem um código do IBGE de 7 dígitos. Usamos a planilha de municípios da DTB 2025 (data-base 31/12/2025) como fonte de códigos e nomes: 5.571 municípios, nas 27 UFs. Esta doc cobre `getByCode` e `getCodeByName`. `list` e `listByAreaCode` seguem pendentes.
 
 ## Fontes
 
 | Id | Fonte | Tier | Localização | Status | Notas |
 |---|---|---|---|---|---|
-| `ibge-dtb-2025` | IBGE, Divisão Territorial Brasileira 2025 | 1 | Listagem em `dr-partd` (Parte D, publicada em 30/03/2026) | cited | Zip `DTB_2025.zip` com 8 arquivos (municípios, distritos, subdistritos; .ods e .xls). A listagem foi confirmada. Os arquivos não foram lidos. |
-| `ibge-localidades-api` | IBGE, API de localidades | 1 | `/estados` (UFs); `/estados/35/municipios` (municípios) | read | A rota de municípios respondeu 200, em JSON, 284 KB. O conteúdo não foi lido. Possível fonte alternativa (Pontos em aberto, item 6). A lista de UFs foi lida. |
-| `anatel-pgcn` | Anatel, `pgcn.zip` | 1 | `pgcn.zip` (arquivo município para CN) | read | Cabeçalho confirmado: `CO_MUNICIPIO, SG_UF, NO_UF, NO_MUNICIPIO, CN, DT_INICIO_VIGENCIA, DT_FIM_VIGENCIA`. UTF-8 com BOM. Serve para `listByAreaCode`, que ainda não tem doc de comportamento. O catálogo a lista para `getCodeByName`, mas ela não define o casamento por nome. |
-| `dr-a16` | Compilação secundária de pesquisa (dez/2026), A16 chaves NF-e/NFS-e | 2 | Seção A16 | read | Diz que o cMun do IBGE tem 7 dígitos, na chave da NFS-e. É a única leitura que temos sobre o tamanho do código. Tier 2. |
+| `ibge-dtb-2025` | IBGE, Divisão Territorial Brasileira 2025 | 1 | Arquivo `RELATORIO_DTB_BRASIL_2025_MUNICIPIOS.ods` dentro de `DTB_2025.zip`; planilha `DTB_Municípios`, linhas 8 a 5578 | read | Lida em 20/12/2026: 5.571 linhas, códigos de 7 dígitos sem repetição, 27 UFs. A data-base (31/12/2025) está na linha 4. O arquivo não traz licença. A publicação (30/03/2026) vem só de `dr-partd`. Não traz a fórmula do dígito 7 (Pontos em aberto, item 10). |
+| `ibge-localidades-api` | IBGE, API de localidades | 1 | `/estados`: campos `id` e `sigla` | read | Usada só para a sigla de cada UF (R9). A rota `/estados/{UF}/municipios` não é usada. |
+| `dr-a16` | Compilação secundária de pesquisa (dez/2026), A16 chaves NF-e/NFS-e | 2 | Seção A16 | read | Diz que o cMun do IBGE tem 7 dígitos. A DTB confirma. Tier 2, só reforço. |
+| `dr-partd` | Compilação secundária de pesquisa (dez/2026), Parte D | 2 | Listagem da DTB 2025 | read | Diz a data de publicação (30/03/2026) e que a licença formal não consta nos excertos. Tier 2. |
+| `anatel-pgcn` | Anatel, `pgcn.zip` | 1 | `pgcn.zip` (arquivo município para CN) | read | Cabeçalho confirmado. Não é usada por `getByCode` nem por `getCodeByName`. Serve `listByAreaCode`, pendente. |
 
-O que as fontes **não** resolvem: os códigos de cada município (a DTB não foi lida), a regra de casamento por nome (nenhuma fonte), e se o `CO_MUNICIPIO` do Anatel é o código IBGE (Pontos em aberto, item 5).
+O que as fontes **não** resolvem: a regra de casamento por nome (a decisão é DEC-45, não uma fonte) e os caracteres especiais dos nomes (Pontos em aberto, itens 2 e 3).
+
+Licença: o arquivo da DTB não diz. `dr-partd` diz "dados públicos oficiais IBGE" e que a licença formal não consta nos excertos. O pacote traz `IBGE public data, licence not stated in the file`.
 
 ## Funções
 
 | Id | Tipo | Assinatura (canônica) | Opções | Erros |
 |---|---|---|---|---|
-| `municipality.getCodeByName` | lookup · **pendente** | `(name: string, uf: string) -> string \| none` (proposta, ver Pontos em aberto, item 3) | nenhuma | `invalid_argument` (UF); `invalid_input` (nome vazio ou com mais de 256 caracteres); `none` (sem casamento) |
-| `municipality.getByCode` | lookup · **pendente** | sem doc de comportamento ainda | | |
-| `municipality.list` | list · **pendente** | sem doc de comportamento ainda | | |
-| `municipality.listByAreaCode` | list · **pendente** | sem doc de comportamento ainda | | |
+| `municipality.getByCode` | lookup | `(code: string) -> optional<record<Municipality>>` | nenhuma | nenhum: a chave nunca gera erro (C-NULL-1) |
+| `municipality.getCodeByName` | lookup | `(name: string, uf: string) -> optional<string>` | nenhuma | `invalid_argument` (UF); `invalid_input` (nome vazio, não texto ou longo demais, R5) |
+| `municipality.list` | list · **pendente** | sem doc de comportamento ainda (Pontos em aberto, item 9) | | |
+| `municipality.listByAreaCode` | list · **pendente** | sem doc de comportamento ainda (Pontos em aberto, item 6) | | |
 
-A UF é argumento explícito (C-SIG-9). Sem ela, o nome não tem sentido: nomes de município se repetem entre UFs.
+Registro `Municipality`: `code` (texto, 7 dígitos), `name` (nome como publicado), `uf` (sigla, 2 letras).
+
+A UF é argumento obrigatório (C-SIG-9). Sem ela, o nome não tem sentido: 240 nomes (sem acento e sem caixa) aparecem em mais de uma UF, como `Pau D'Arco`, que existe no Pará e no Tocantins.
 
 ## Normalização
 
-- Nome (convenção, sem fonte; R3): `trim` (C-NORM-2); espaços internos viram um; caixa e acentos dobrados pela tabela de C-NORM-10 (DEC-77).
-- Caracteres aceitos num nome: nenhuma fonte que temos define isso (Pontos em aberto, item 2).
-- UF: C-NORM-9. Duas letras ASCII, sem diferença de caixa, sem espaços. Tem de ser uma das UFs da lista de estados do IBGE (`ibge-localidades-api`).
-- Código: 7 dígitos ASCII (R1). Forma canônica: os 7 dígitos, sem separador.
-- Versão de dados: DTB 2025, publicada em 30/03/2026 (`dr-partd`, Parte D). C-VER-3 pede esse `dataVersion` quando o arquivo for lido.
+- Código (`getByCode`): `trim` (C-NORM-2); sem separadores; só dígitos ASCII (C-NORM-4); 7 dígitos (R7). Caixa não se aplica.
+- Nome (`getCodeByName`): R3.
+- UF: C-NORM-9. Duas letras ASCII, sem diferença de caixa, com `trim` antes. Tem de ser uma das 27 siglas de `ibge-localidades-api` (R2).
+- Forma canônica do código: os 7 dígitos, sem separador (R1). `getByCode` e `getCodeByName` devolvem essa forma.
+- Dados: pacote `data.municipalities` (`spec/data/municipalities.json`), 5.571 linhas, colunas `code`, `name`, `uf`, ordenadas por código. `dataVersion` 2025-12-31 (R8).
 
 ## Regras
 
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `municipality.R1` | O código de município do IBGE tem 7 dígitos ASCII | getCodeByName | `dr-a16` (seção A16, cMun com 7 posições); `ibge-dtb-2025` (códigos não conferidos) | consensus | cited |
-| `municipality.R2` | `getCodeByName` exige a UF. UF que não atende C-NORM-9, ou que não é uma UF do IBGE, devolve `invalid_argument` | getCodeByName | C-SIG-9; C-NORM-9; C-ERR-1 (`invalid_argument`); `ibge-localidades-api` (lista de UFs) | convention | - |
-| `municipality.R3` | Antes de comparar, o nome passa por: `trim`; espaços internos viram um; caixa e acentos dobrados pela tabela de C-NORM-10 (DEC-77) | getCodeByName | Nenhuma fonte. Convenção proposta. C-NORM-5 manda cada domínio declarar a regra de caixa, e aqui a escolha é desta biblioteca | convention | - |
-| `municipality.R4` | Dentro de uma UF, o nome normalizado casa com no máximo um município | getCodeByName | Nenhuma fonte ainda. `ibge-dtb-2025` não conferido | convention | unconfirmed |
-| `municipality.R5` | Nome bem formado sem casamento: `none` (C-NULL-1). Nome bem formado é o que não é vazio depois de `trim` e tem até 256 caracteres. Nome vazio ou longo: `invalid_input` | getCodeByName | C-NULL-1; C-NORM-8; C-ERR-1 | convention | - |
-| `municipality.R6` | O resultado é o código de 7 dígitos como texto | getCodeByName | Proposta. A tabela de tipos (seção 1, `lookup`) diz `Record \| none` (conflito, ver Pontos em aberto, item 3) | convention | - |
+| `municipality.R1` | O código do IBGE tem 7 dígitos ASCII. Os 5.571 códigos da DTB 2025 têm 7 dígitos, e os dois primeiros são o código da UF | getByCode, getCodeByName, data.municipalities | `ibge-dtb-2025` (planilha `DTB_Municípios`, coluna H, linhas 8 a 5578); `dr-a16` (seção A16, Tier 2) | official | read |
+| `municipality.R2` | `getCodeByName` exige a UF. UF que não atende C-NORM-9, ou que não é uma das 27 siglas, dá `invalid_argument`. DEC-45 | getCodeByName | C-SIG-9; C-NORM-9; C-ERR-1; `ibge-localidades-api` (`/estados`) | convention | - |
+| `municipality.R3` | Antes de comparar, o nome passa por três passos, nesta ordem: (1) `trim` (C-NORM-2); (2) cada sequência de caracteres de espaço de C-NORM-2 dentro do nome vira um espaço U+0020; (3) cada letra com acento da tabela de C-NORM-10 vira a letra sem acento, e cada letra ASCII A-Z vira minúscula, junto com as letras da tabela. Os dois lados (entrada e dados) passam pelo mesmo passo. Sem NFD: letra decomposta não dobra. Letra fora do ASCII e da tabela não muda de caixa | getCodeByName | DEC-45 (ignora caixa, acento e espaço extra); C-NORM-2; C-NORM-10 (DEC-77) | convention | - |
+| `municipality.R4` | Dentro de uma UF, o nome normalizado (R3) casa com no máximo um município. Conferido na DTB 2025: 5.571 linhas, nenhum par colide na mesma UF, mesmo sem acento e sem caixa | getCodeByName | Nenhuma fonte define isso. Conferido na planilha (Pontos em aberto, item 4) | convention | - |
+| `municipality.R5` | Chave bem formada sem casamento dá `none` (C-NULL-1). Nome que fica vazio depois do `trim`, nome que não é texto, ou nome com mais de 256 pontos de código no texto antes do `trim` dá `invalid_input` (C-NORM-8). Nome com caracteres que não aparecem em nenhum município (dígitos, pontuação) não é erro: não casa, dá `none` | getCodeByName | C-NULL-1; C-NORM-1; C-NORM-8; C-ERR-1 | convention | - |
+| `municipality.R6` | O resultado de `getCodeByName` é o código de 7 dígitos como texto, ou `none`. DEC-45 | getCodeByName | DEC-45; C-NULL-1; tabela de tipos da seção 1 (`lookup`: `T` é registro ou texto) | convention | - |
+| `municipality.R7` | `getByCode`: o `trim` (C-NORM-2) é aplicado à chave. Se o resultado não são exatamente 7 dígitos ASCII (C-NORM-4), a chave é malformada e o resultado é `none`. Separadores não são removidos: `3550.308` é `none`. Código de 7 dígitos que não está na tabela também dá `none`. Nunca dá erro (C-NULL-1) | getByCode | C-NORM-2; C-NORM-4; C-NULL-1 | convention | - |
+| `municipality.R8` | O pacote `data.municipalities` tem uma linha por município da planilha DTB 2025 (5.571 linhas), com `code` (código como publicado), `name` (nome como publicado, sem edição) e `uf` (sigla, R9). Ordem: código ascendente (C-NULL-2). `dataVersion` 2025-12-31 (data-base da planilha) | getByCode, getCodeByName | `ibge-dtb-2025` (planilha `DTB_Municípios`, linhas 8 a 5578) | official | read |
+| `municipality.R9` | A coluna `uf` é a sigla da UF cujo `id` em `/estados` é igual aos dois primeiros dígitos do código do município (ex.: `id` 35 é SP). Os nomes de UF da planilha conferem com os nomes de `/estados` nas 27 UFs | getByCode, getCodeByName, data.municipalities | `ibge-localidades-api` (`/estados`, campos `id` e `sigla`); `ibge-dtb-2025` (planilha, colunas A e B) | official | read |
 
-O 7º dígito do código do IBGE seria um dígito verificador (ponto em aberto 10). Nenhuma regra aqui calcula ou confere esse dígito: `getCodeByName` devolve os códigos da tabela da DTB como estão.
+Não há regra que calcule ou confira o 7º dígito do código (Pontos em aberto, item 10). `getByCode` e `getCodeByName` devolvem os códigos da tabela como estão.
 
 ## Casos de borda
 
-- `""` e `"   "`: `invalid_input` (R5). Convenção.
-- Nome com mais de 256 caracteres: `invalid_input` (R5, C-NORM-8). Convenção.
-- `"Sao Paulo"`, `"São Paulo"` e `"  sao   PAULO "` (com a mesma UF): mesmo resultado (R3). Convenção. O código depende da DTB.
-- Nome real em outra UF que não tem município com esse nome: `none` (R4, R5). Depende da DTB.
-- UF `XX`, `"sp1"` ou `"S P"`: `invalid_argument` (R2, C-NORM-9). Convenção.
-- Nome com dígitos (`"Sao Paulo 2"`): a regra de caracteres ainda não existe. Ver Pontos em aberto, item 2.
-- Dois municípios com o mesmo nome dentro de uma UF: se existir, R4 não vale. Ver Pontos em aberto, item 4.
+- `""` e `"   "` como nome, na UF SP: `invalid_input` (R5). Convenção.
+- Nome com 257 pontos de código: `invalid_input` (R5, C-NORM-8). Nome com 256 pontos de código que não casa: `none` (R5).
+- `"São Paulo"`, `"Sao Paulo"`, `"SÃO PAULO"`, `"  sao   PAULO "` e `"São  Paulo"` (dois espaços), com UF SP: mesmo código, 3550308 (R3, DEC-45).
+- `"Goiânia"` com o til como letra separada (`a` seguida de U+0303): `none`, porque não há NFD (R3, C-NORM-10).
+- `"Sant’Ana do Livramento"` com apóstrofo curvo (U+2019): `none`. Decisão pendente (Pontos em aberto, item 2).
+- `"Ji Paraná"` com espaço no lugar do hífen: `none`. Decisão pendente (Pontos em aberto, item 3).
+- `"Pau D'Arco"` existe em PA (1505551) e em TO (1716307). A UF decide.
+- Nome real na UF errada, como `"São Paulo"` com UF `RJ`: `none` (R4, R5).
+- UF `XX`, `"sp1"` ou `"S P"`: `invalid_argument` (R2, C-NORM-9).
+- `getByCode` com `" 3550308 "`: 3550308 (R7, trim). Com `"3550.308"`, `"355030"`, `"35503080"`, `"355030A"` ou dígitos largos (`"３５５０３０８"`): `none` (R7).
+- `getByCode("9999999")`: `none` (R7, R8). Código de 7 dígitos sem linha na DTB.
 
 ## Exemplos
 
 | Entrada | Função | Resultado | Regras | Tipo de caso | Fonte |
 |---|---|---|---|---|---|
-| `getCodeByName("Cidade Inexistente", "SP")` | getCodeByName | `none` | R5 | convention | Nome bem formado sem casamento. Conferir na DTB |
-| `getCodeByName("Sao Paulo", "XX")` | getCodeByName | erro `invalid_argument` | R2 | convention | C-NORM-9 |
-| `getCodeByName("", "SP")` | getCodeByName | erro `invalid_input` | R5 | convention | C-NORM-8 |
-| `getCodeByName("  sao   PAULO ", "sp")` | getCodeByName | código de São Paulo na DTB (pendente) | R2, R3 | convention | Nenhuma fonte traz o código ainda. Preencher quando a DTB for lida |
-| `getCodeByName("Sao Paulo", "RJ")` | getCodeByName | `none` se não houver município com esse nome no RJ (pendente) | R4, R5 | convention | Pendente de DTB |
-
-Nenhuma fonte que temos traz código de município, então os exemplos que devolvem código estão pendentes. Nenhum código é inventado aqui.
+| `getByCode("3550308")` | getByCode | `{code: "3550308", name: "São Paulo", uf: "SP"}` | R1, R7, R8, R9 | official | `ibge-dtb-2025`, planilha `DTB_Municípios`, linha 3839 |
+| `getByCode("5300108")` | getByCode | `{code: "5300108", name: "Brasília", uf: "DF"}` | R8, R9 | official | `ibge-dtb-2025`, linha 5578 |
+| `getByCode(" 3550308 ")` | getByCode | igual a São Paulo | R7 | derived | R7 (trim) |
+| `getByCode("9999999")` | getByCode | `none` | R7, R8 | derived | Código sem linha na planilha |
+| `getByCode("355030")` | getByCode | `none` | R7 | convention | C-NULL-1 |
+| `getByCode("355030A")` | getByCode | `none` | R7 | convention | C-NORM-4 |
+| `getCodeByName("São Paulo", "SP")` | getCodeByName | `"3550308"` | R1, R4, R6, R8, R9 | official | `ibge-dtb-2025`, linha 3839 |
+| `getCodeByName("Sao Paulo", "SP")` | getCodeByName | `"3550308"` | R3 | derived | R3 (acento dobrado) |
+| `getCodeByName("  sao   PAULO ", "sp")` | getCodeByName | `"3550308"` | R2, R3 | derived | R2, R3 (caixa, espaço, UF minúscula) |
+| `getCodeByName("São  Paulo", "SP")` | getCodeByName | `"3550308"` | R3 | derived | R3 (espaço interno) |
+| `getCodeByName("Brasília", "DF")` | getCodeByName | `"5300108"` | R8 | official | `ibge-dtb-2025`, linha 5578 |
+| `getCodeByName("Goiânia", "GO")` | getCodeByName | `"5208707"` | R8 | official | `ibge-dtb-2025`, linha 5426 |
+| `getCodeByName("Goiania", "GO")` | getCodeByName | `"5208707"` | R3 | derived | R3 (acento dobrado) |
+| `getCodeByName("Ji-Paraná", "RO")` | getCodeByName | `"1100122"` | R8 | official | `ibge-dtb-2025`, linha 31 |
+| `getCodeByName("Pau D'Arco", "PA")` | getCodeByName | `"1505551"` | R4, R8 | official | `ibge-dtb-2025`, linha 249 |
+| `getCodeByName("Pau D'Arco", "TO")` | getCodeByName | `"1716307"` | R4, R8 | official | `ibge-dtb-2025`, linha 412 |
+| `getCodeByName("Pau d'Arco", "PA")` | getCodeByName | `"1505551"` | R3 | derived | R3 (caixa) |
+| `getCodeByName("Sant'Ana do Livramento", "RS")` | getCodeByName | `"4317103"` | R8 | official | `ibge-dtb-2025`, linha 4985 |
+| `getCodeByName("Sant’Ana do Livramento", "RS")` | getCodeByName | `none` | R3 | convention | Apóstrofo curvo não dobra (pendente, item 2) |
+| `getCodeByName("Ji Paraná", "RO")` | getCodeByName | `none` | R3 | convention | Espaço no lugar do hífen não casa (pendente, item 3) |
+| `getCodeByName("Goiânia" com til decomposto, "GO")` | getCodeByName | `none` | R3 | convention | Sem NFD (C-NORM-10) |
+| `getCodeByName("São Paulo", "RJ")` | getCodeByName | `none` | R4, R5 | derived | Sem São Paulo na lista de RJ |
+| `getCodeByName("Cidade Inexistente", "SP")` | getCodeByName | `none` | R5 | derived | Sem linha na planilha |
+| `getCodeByName("São Paulo", "XX")` | getCodeByName | erro `invalid_argument` | R2 | convention | C-NORM-9 |
+| `getCodeByName("", "SP")` | getCodeByName | erro `invalid_input` | R5 | convention | C-NULL-1, C-NORM-8 |
 
 ## Pontos em aberto
 
-1. **Sem selo `official` até ler a DTB.** `ibge-dtb-2025` está `cited` ("Files not parsed"), então nenhum código foi conferido. O catálogo marca as funções de município como pendentes.
-2. **Regras de nome (R3, R4).** Em aberto: quais caracteres um nome pode ter? Caixa, acentos, espaços, hífen, apóstrofo e dígitos não são definidos por nenhuma fonte. A proposta de R3 cobre só caixa, acentos e espaços.
-3. **Tipo do retorno (R6).** Em aberto: o resultado deve ser o código como texto (a proposta atual) ou um `Record` com `ibgeCode` (C-NAME-5)? A tabela de tipos (seção 1, `lookup`) diz `Record \| none`, o que conflita com a proposta e com a convenção.
-4. **Nome repetido na mesma UF.** Em aberto: o que acontece quando dois municípios têm o mesmo nome dentro de uma UF? Não sabemos se isso ocorre. C-ERR-1 não tem tipo de erro para ambiguidade. Opções: devolver o primeiro, lançar erro, ou devolver lista. Decidir depois de ler a DTB.
-5. **Coluna do Anatel.** Em aberto: o `CO_MUNICIPIO` do Anatel é o código IBGE de 7 dígitos? Só o cabeçalho do `pgcn.zip` foi lido. `getCodeByName` não usa essa coluna; `listByAreaCode` usa. Confirmar ao ler o CSV.
-6. **Fonte alternativa.** Em aberto: a DTB, a API de localidades, ou as duas alimentam `data.municipalities`? A rota `/estados/{UF}/municipios` da API de localidades respondeu 200 em JSON, mas o conteúdo não foi lido. O catálogo lista só `ibge-dtb-2025`.
-7. **Exemplos com código estão pendentes.** Sem a DTB lida, nenhum código de município pode ir para a doc como exemplo verificado.
-8. **Versão de dados.** DTB 2025 (publicada em 30/03/2026) entra como `dataVersion` (C-VER-3) quando o arquivo for lido.
-9. **Funções sem regras.** `getByCode`, `list` e `listByAreaCode` ainda não têm regras nesta doc.
-10. **Dígito verificador do IBGE.** Uma revisão informa que o dígito 7 é verificador: pesos 1,2,1,2,1,2 nos dígitos 1-6, soma dos algarismos de cada produto, DV = (10 − total mod 10) mod 10. Confere com 3550308 (São Paulo), 3304557 (Rio de Janeiro) e 5300108 (Brasília). Nenhuma fonte foi lida para isso (candidatas: a documentação da DTB, o MOC da NF-e). Não confirmado. Em aberto: alguma função deve conferir esse dígito quando uma fonte for lida?
+1. **Licença da DTB.** Em aberto: o arquivo não traz licença. `dr-partd` diz que a licença formal não consta nos excertos. Antes do pacote ser publicado, checar a licença no site do IBGE (DEC-66: a licença da fonte decide o que o pacote pode levar).
+2. **Apóstrofo curvo (U+2019).** Pendente de decisão DEC-86. Recomendação: não dobrar. C-NORM-10 dobra só acentos, pela tabela, e nada mais. Os dados usam só o apóstrofo reto (U+0027), então `’` dá `none`. Opção: dobrar `’` para `'` no passo 3 de R3.
+3. **Hífen e espaço.** Pendente de decisão DEC-86. Recomendação: não trocar hífen por espaço. A DTB escreve `Ji-Paraná` e `Olhos-d'Água` com hífen. Opção: tratar hífen e espaço como o mesmo caractere no passo 3 de R3.
+4. **Dois municípios com o mesmo nome na mesma UF.** Não há caso na DTB 2025: R4 vale. Recomendação: o build do pacote falha se uma versão futura trouxer colisão, assim R4 vale sempre. Se alguma versão precisar de regra para colisão (pendente de decisão DEC-86), as opções são `none`, o menor código, ou um erro novo. Hoje não há regra para isso.
+5. **Coluna do Anatel.** Em aberto: `CO_MUNICIPIO` do `pgcn.zip` é o código IBGE de 7 dígitos? Só o cabeçalho foi lido. Não afeta `getByCode` nem `getCodeByName`. Confirmar ao ler o CSV, para `listByAreaCode`.
+6. **`listByAreaCode`.** Pendente. Depende da coluna do Anatel (item 5) e de uma regra de área por DDD.
+7. **Data de versão.** `dataVersion` é 2025-12-31, a data-base impressa na planilha. C-VER-3 fala em data de publicação. A publicação (30/03/2026) vem só de `dr-partd`, Tier 2. Confirmar qual usar. Se for a publicação, troca-se só o campo `dataVersion`.
+8. **Fonte alternativa.** Resolvido: `data.municipalities` vem só da planilha DTB. A API de localidades entra só para as siglas (R9).
+9. **`list` pendente.** Listar todas as linhas por código é simples, mas os casos não conseguem afirmar 5.571 linhas sem um formato de contagem ou de prefixo. Fica pendente até o formato ter isso.
+10. **Dígito 7 do código.** Uma revisão diz que o 7º dígito é verificador: pesos 1,2,1,2,1,2 nos seis primeiros dígitos, soma dos dígitos de cada produto, DV = (10 − total mod 10) mod 10. A fórmula confere 5.562 dos 5.571 códigos. Os 9 que não batem: 2201919, 2201988, 2202251, 2611533, 3117836, 3152131, 4305871, 5203939, 5203962. Por isso nenhuma função confere o dígito. Nenhuma fonte com o texto da regra foi lida.
