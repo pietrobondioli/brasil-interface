@@ -1,27 +1,52 @@
-# Root task runner. Every unit (packages/<lang>, verify, docs) has the same verbs:
-# fmt, lint, test, conformance, ci. Run a unit in its Nix shell:
+# Root task runner. Every unit (packages/<lang>, packages/go/brasilinterface, proofs, docs, tools)
+# has the same verbs: fmt, lint, test, conformance, ci. Run a unit in its Nix shell:
 #   nix develop .#ts -c make ci UNIT=ts
+# Repo-wide checks (what the CI `repo` job runs): nix develop .#repo -c make repo-check
 .DEFAULT_GOAL := help
 SHELL := bash
 .SHELLFLAGS := -euo pipefail -c
 
 BASE ?= origin/main
 UNIT ?=
-UNIT_DIR = $(if $(filter lean,$(UNIT)),verify,$(if $(filter docs,$(UNIT)),docs,$(if $(filter go,$(UNIT)),packages/brasilinterface,packages/$(UNIT))))
+UNIT_DIR = $(shell python3 -I scripts/ci_plan.py --dir $(UNIT))
+PY_DIRS = $(wildcard scripts tools)
 
 help: ## List targets
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
 
-spec: ## Spec checks (catalog, docs, descriptor format)
+spec: ## Spec checks (catalog, docs, descriptor format, JSON schemas)
 	python3 -I spec/tools/catalog.py --check
 	python3 -I spec/tools/descriptor.py
+	python3 -I spec/tools/schemas.py
 
-scripts-test: ## Unit tests for scripts/ and tools/
-	python3 -I -m unittest discover -s scripts
-	@for d in tools/*/; do if ls $$d/test_*.py >/dev/null 2>&1; then python3 -I -m unittest discover -s $$d -p 'test_*.py'; fi; done
+scripts-test: ## Tests for scripts/ (tools/ is its own unit)
+	cd scripts && python3 -m pytest -q -p no:cacheprovider
 
 contracts: ## Contract interpreter over every draft contract case (gaps = facts the contract JSON lacks)
 	python3 -I tools/contract/check.py
+
+py-lint: ## Format check, ruff ALL and pyright strict on the repo's own Python (scripts/, tools/)
+	ruff format --check $(PY_DIRS)
+	ruff check $(PY_DIRS)
+	pyright $(PY_DIRS)
+
+arch: ## Architecture rules: no runtime deps or network in core, no adapter imports, 500-line files
+	python3 -I scripts/arch_check.py
+
+commit-lint: ## Conventional Commits on every commit since BASE
+	python3 -I scripts/commit_lint.py $(BASE)
+
+secrets: ## gitleaks over the commits since BASE
+	gitleaks git --log-opts="$(BASE)..HEAD" --no-banner --redact
+
+workflows: ## actionlint and zizmor (offline) on every workflow
+	actionlint
+	zizmor --offline --persona=pedantic .github/workflows
+
+deps-audit: ## OSV-Scanner over every lockfile in the tree
+	osv-scanner scan source --recursive --allow-no-lockfiles .
+
+repo-check: spec contracts py-lint scripts-test arch commit-lint secrets workflows deps-audit check-generated ## Everything the CI repo job runs
 
 generate: ## Regenerate every generated file from spec/
 	python3 -I tools/codegen/main.py
@@ -43,14 +68,15 @@ differential: ## Fresh vectors: TS and Rust against the Lean oracle on all six d
 plan: ## Show which units a change touches (vs BASE)
 	@python3 -I scripts/ci_plan.py $(BASE)
 
-pr-ready: spec scripts-test check-generated ## Pre-push gate: spec, generated drift, every touched unit in its Nix shell
+pr-ready: ## Pre-push gate: the repo checks, then every touched unit, each in its Nix shell
+	nix develop .#repo -c $(MAKE) repo-check
 	@python3 -I scripts/ci_plan.py $(BASE) | python3 -I -c 'import json,sys; [print(u["unit"]) for u in json.load(sys.stdin)["units"]]' | \
 	while read -r u; do echo "== $$u"; nix develop .#$$u -c $(MAKE) ci UNIT=$$u; done
 
-setup-hooks: ## Use .githooks (gitleaks on staged files)
+setup-hooks: ## Use .githooks (gitleaks on staged files, commit message lint)
 	git config core.hooksPath .githooks
 
 doctor: ## Show tool versions in the default shell
 	@nix develop -c bash -c 'for t in node cargo lean python3 java php dotnet go ruby dart elixir; do printf "%-8s " $$t; $$t --version 2>&1 | head -1; done'
 
-.PHONY: help spec contracts differential scripts-test generate check-generated ci plan pr-ready setup-hooks doctor
+.PHONY: help spec contracts differential scripts-test py-lint arch commit-lint secrets workflows deps-audit repo-check generate check-generated ci plan pr-ready setup-hooks doctor

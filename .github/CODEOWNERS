@@ -1,0 +1,9 @@
+# Every path needs Pietro's review (branch protection requires code owner review).
+# The explicit lines keep CI, scripts, the spec and the toolchain owned even if the default changes.
+*                 @pietrobondioli
+/.github/         @pietrobondioli
+/scripts/         @pietrobondioli
+/spec/            @pietrobondioli
+/flake.nix        @pietrobondioli
+/flake.lock       @pietrobondioli
+/Makefile         @pietrobondioli

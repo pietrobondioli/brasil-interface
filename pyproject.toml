@@ -1,0 +1,28 @@
+# Lint and type settings for the repo's own Python: scripts/ and tools/ (packages/python has its own).
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+extend-exclude = ["packages", "spec", "docs/node_modules", "proofs"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "COM812", # conflicts with the formatter
+  "D203",   # incompatible with D211
+  "D213",   # incompatible with D212
+  "CPY001", # the LICENSE file covers every file; no per-file headers
+]
+
+[tool.ruff.lint.per-file-ignores]
+# These scripts exist to run git and the packages' eval programs with fixed argv lists, never a shell.
+# They are run as scripts, not imported as packages (INP001).
+"scripts/**" = ["S603", "S607", "INP001"]
+"tools/**" = ["S603", "S607", "INP001"]
+# Tests check literal values with plain asserts, the pytest way; a test's name is its docstring.
+"**/test_*.py" = ["S101", "D1", "PLR2004"]
+
+[tool.pyright]
+typeCheckingMode = "strict"
+pythonVersion = "3.13"
+include = ["scripts", "tools"]
+exclude = ["**/node_modules", "**/__pycache__"]
