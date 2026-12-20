@@ -32,7 +32,7 @@ A UF é argumento explícito (C-SIG-9). Sem ela, o nome não tem sentido: nomes 
 
 ## Normalização
 
-- Nome (convenção, sem fonte; R3): `trim` (C-NORM-2); espaços internos viram um; caixa ignorada; acentos ignorados.
+- Nome (convenção, sem fonte; R3): `trim` (C-NORM-2); espaços internos viram um; caixa e acentos dobrados pela tabela de C-NORM-10 (DEC-77).
 - Caracteres aceitos num nome: nenhuma fonte que temos define isso (Pontos em aberto, item 2).
 - UF: C-NORM-9. Duas letras ASCII, sem diferença de caixa, sem espaços. Tem de ser uma das UFs da lista de estados do IBGE (`ibge-localidades-api`).
 - Código: 7 dígitos ASCII (R1). Forma canônica: os 7 dígitos, sem separador.
@@ -44,7 +44,7 @@ A UF é argumento explícito (C-SIG-9). Sem ela, o nome não tem sentido: nomes 
 |---|---|---|---|---|---|
 | `municipality.R1` | O código de município do IBGE tem 7 dígitos ASCII | getCodeByName | `dr-a16` (seção A16, cMun com 7 posições); `ibge-dtb-2025` (códigos não conferidos) | consensus | cited |
 | `municipality.R2` | `getCodeByName` exige a UF. UF que não atende C-NORM-9, ou que não é uma UF do IBGE, devolve `invalid_argument` | getCodeByName | C-SIG-9; C-NORM-9; C-ERR-1 (`invalid_argument`); `ibge-localidades-api` (lista de UFs) | convention | - |
-| `municipality.R3` | Antes de comparar, o nome passa por: `trim`; espaços internos viram um; caixa ignorada; acentos ignorados | getCodeByName | Nenhuma fonte. Convenção proposta. C-NORM-5 manda cada domínio declarar a regra de caixa, e aqui a escolha é desta biblioteca | convention | - |
+| `municipality.R3` | Antes de comparar, o nome passa por: `trim`; espaços internos viram um; caixa e acentos dobrados pela tabela de C-NORM-10 (DEC-77) | getCodeByName | Nenhuma fonte. Convenção proposta. C-NORM-5 manda cada domínio declarar a regra de caixa, e aqui a escolha é desta biblioteca | convention | - |
 | `municipality.R4` | Dentro de uma UF, o nome normalizado casa com no máximo um município | getCodeByName | Nenhuma fonte ainda. `ibge-dtb-2025` não conferido | convention | unconfirmed |
 | `municipality.R5` | Nome bem formado sem casamento: `none` (C-NULL-1). Nome bem formado é o que não é vazio depois de `trim` e tem até 256 caracteres. Nome vazio ou longo: `invalid_input` | getCodeByName | C-NULL-1; C-NORM-8; C-ERR-1 | convention | - |
 | `municipality.R6` | O resultado é o código de 7 dígitos como texto | getCodeByName | Proposta. A tabela de tipos (seção 1, `lookup`) diz `Record \| none` (conflito, ver Pontos em aberto, item 3) | convention | - |

@@ -635,9 +635,9 @@
    "title": "Lei 14.759/2023 (20 Nov)",
    "issuer": "Presidência",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14759.htm",
-   "note": ""
+   "note": "Planalto text read; copy in spec/evidence."
   },
   {
    "id": "lei-15321-2025",
@@ -653,18 +653,18 @@
    "title": "Lei 662/1949 as amended by Lei 10.607/2002",
    "issuer": "Presidência",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.planalto.gov.br/ccivil_03/leis/l0662.htm",
-   "note": "Planalto unreachable in the 2026-12-20 run; an earlier read went through a fetch proxy."
+   "note": "Planalto unreachable in the 2026-12-20 run; an earlier read went through a fetch proxy. Planalto text read; copy in spec/evidence."
   },
   {
    "id": "lei-6802-1980",
    "title": "Lei 6.802/1980 (12 Oct)",
    "issuer": "Presidência",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.planalto.gov.br/ccivil_03/leis/l6802.htm",
-   "note": ""
+   "note": "Planalto text read; copy in spec/evidence."
   },
   {
    "id": "lei-7357-1985",
@@ -689,9 +689,9 @@
    "title": "Lei 9.093/1995 (civil and religious holidays)",
    "issuer": "Presidência",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9093.htm",
-   "note": "Use Planalto, not the Senado copy."
+   "note": "Use Planalto, not the Senado copy. Planalto text read; copy in spec/evidence."
   },
   {
    "id": "mdic-nbs",

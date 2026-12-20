@@ -797,6 +797,10 @@
       },
       "field": {
        "type": "string"
+      },
+      "keyField": {
+       "type": "string",
+       "description": "Also return the key itself under this field name"
       }
      }
     }

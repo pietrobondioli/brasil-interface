@@ -1,6 +1,6 @@
 # CPF (`cpf`)
 
-> Catalog (generated, do not edit): family `check-digit-documents` · `cpf.format` (consensus, cited), `cpf.generate` (consensus, cited), `cpf.getInfo` (consensus, unconfirmed), `cpf.isValid` (consensus, cited), `cpf.parse` (consensus, cited)
+> Catalog (generated, do not edit): family `check-digit-documents` · `cpf.format` (consensus, cited), `cpf.generate` (consensus, cited), `cpf.getInfo` (consensus, cited), `cpf.isValid` (consensus, cited), `cpf.parse` (consensus, cited)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -50,7 +50,7 @@ Wrong citations, do not re-add: Lei 12.309/2010 (LDO 2011), Lei 14.194/2021 (bud
 | `cpf.R3` | DV1 (position 10): weights 10,9,8,7,6,5,4,3,2 on positions 1-9; s1 = Σ; r1 = s1 mod 11; DV1 = 0 if r1 ∈ {0,1}, else 11 − r1 | isValid, generate, getInfo | `dr-a1` | consensus | cited |
 | `cpf.R4` | DV2 (position 11): weights 11,10,9,8,7,6,5,4,3,2 on positions 1-10 (DV1 included); s2 = Σ; r2 = s2 mod 11; DV2 = 0 if r2 ∈ {0,1}, else 11 − r2 | isValid, generate, getInfo | `dr-a1` | consensus | cited |
 | `cpf.R5` | A value whose 11 digits are all the same (`00000000000` to `99999999999`) is invalid, even though it passes R3 and R4 | isValid, generate, getInfo | `dr-a1` ("devem ser rejeitadas por inexistirem na base da RFB") | consensus | cited |
-| `cpf.R6` | Position 9 is the fiscal region that issued the CPF. It is information only and never makes a CPF invalid | getInfo | `dr-a1` | consensus | cited (digits 5-8 unconfirmed, see R6 table) |
+| `cpf.R6` | Position 9 is the fiscal region that issued the CPF. It is information only and never makes a CPF invalid. `fiscalRegion` is the digit itself (`0` is the 10th region). `states` lists the UFs of the region only where a source confirms them; digits 5 to 8 give `states: []` (DEC-76) | getInfo | `dr-a1` | consensus | cited |
 | `cpf.R7` | `format` returns `ddd.ddd.ddd-dd` from a value that satisfies R1 and R2. It does not check R3-R5 (C-SIG-2) | format | C-SIG-2, `dr-a1` (mask) | consensus | cited |
 | `cpf.R8` | `format` with `obfuscate: true` replaces positions 1-3 and 10-11 with `*`: `***.ddd.ddd-**` | format | `lei-15321-2025` art. 163 | official | read |
 | `cpf.R9` | `parse` returns the canonical form of a value that satisfies R1 and R2. It does not check R3-R5 | parse | C-SIG-2, C-NORM-6 | convention | n/a |
@@ -71,10 +71,10 @@ R6 region table (position 9):
 | 2 | AC, AM, AP, PA, RO, RR | cited |
 | 3 | CE, MA, PI | cited |
 | 4 | AL, PB, PE, RN | cited |
-| 5 | BA, SE | **unconfirmed**: `dr-a1` says only "além das regiões 5–8". Commonly cited mapping, needs a Receita source |
-| 6 | MG | **unconfirmed** (as above) |
-| 7 | ES, RJ | **unconfirmed** (as above) |
-| 8 | SP | **unconfirmed** (as above) |
+| 5 | none returned (`states: []`) | not confirmed: `dr-a1` says only "além das regiões 5–8". Lead, not returned: BA, SE |
+| 6 | none returned | not confirmed (as above). Lead: MG |
+| 7 | none returned | not confirmed (as above). Lead: ES, RJ |
+| 8 | none returned | not confirmed (as above). Lead: SP |
 | 9 | PR, SC | cited |
 | 0 | RS | cited |
 
@@ -84,7 +84,7 @@ Worked example (`529.982.247-25`):
 
 - R3: 5·10 + 2·9 + 9·8 + 9·7 + 8·6 + 2·5 + 2·4 + 4·3 + 7·2 = 295. r1 = 295 mod 11 = 9. DV1 = 11 − 9 = 2.
 - R4: 5·11 + 2·10 + 9·9 + 9·8 + 8·7 + 2·6 + 2·5 + 4·4 + 7·3 + 2·2 = 347. r2 = 347 mod 11 = 6. DV2 = 11 − 6 = 5.
-- Check digits `25` match: valid. Position 9 is `7`: region 7 (unconfirmed mapping ES, RJ).
+- Check digits `25` match: valid. Position 9 is `7`: region 7, whose UFs no source confirms, so `getInfo` returns `{ fiscalRegion: "7", states: [] }`.
 
 Worked example on the r < 2 branch (`123.456.789-09`, from `dr-a1`): s1 = 210, r1 = 1, DV1 = 0; s2 = 255, r2 = 2, DV2 = 9.
 
@@ -128,8 +128,11 @@ Worked example on the r < 2 branch (`123.456.789-09`, from `dr-a1`): s1 = 210, r
 | `529982247` | parse | error `invalid_input` | R1 | convention | C-NORM-7 |
 | n/a | generate | 11 digits, `isValid` true, not all-same | R10 | model | property (oracle) |
 | `{formatted: true}` | generate | matches `^\d{3}\.\d{3}\.\d{3}-\d{2}$` and `isValid` true | R10 | model | property |
-| `529.982.247-25` | getInfo | `fiscalRegion: "7"`; `states` waits for DEC-20 | R6 | derived | region 7 states unconfirmed: not a vector for `states` until DEC-20 is decided |
-| `111.444.777-35` | getInfo | `fiscalRegion: "7"`; `states` waits for DEC-20 | R6 | derived | region 7 states unconfirmed: not a vector for `states` until DEC-20 is decided |
+| `529.982.247-25` | getInfo | `{ fiscalRegion: "7", states: [] }` | R6 | convention | DEC-76 |
+| `12345678577` | getInfo | `{ fiscalRegion: "5", states: [] }` | R6 | convention | DEC-76 |
+| `12345678909` | getInfo | `{ fiscalRegion: "9", states: ["PR", "SC"] }` | R6 | derived | `dr-a1` |
+| `12345678062` | getInfo | `{ fiscalRegion: "0", states: ["RS"] }` | R6 | derived | `dr-a1` |
+| `11111111111` | getInfo | error `invalid_input` (all-same is a shape error) | R5 | convention | C-SIG-6 |
 | `00000000191` | getInfo | `{ fiscalRegion: "1", states: ["DF", "GO", "MS", "MT", "TO"] }` | R6 | derived | `dr-a1` |
 | `52998224726` | getInfo | error `invalid_check_digit` | C-SIG-6 | convention | n/a |
 | `00000000604` / `10000000604` | isValid | true / true | R11 | model | `lean-cpf-model` witness |
@@ -140,6 +143,6 @@ Round-trip properties (conformance and Lean, C-SIG-3): for every `x` with `parse
 
 1. **Receita text.** Open: does a Receita text state the check-digit algorithm and remainder map (DEC-61)? Until then the function is `consensus`. It blocks only the `official` label, not shipping.
 2. **R5 by rule or by convention.** Settled as a consensus rule (DEC-19), because `dr-a1` states it. The Lean model encodes R5 as a separate predicate, and the oracle applies it.
-3. **R6 digits 5-8** are not in our sources. `getInfo` ships with them marked unconfirmed, or returns only the confirmed digits. Open: should `getInfo` return regions 5-8 marked unconfirmed, or only the confirmed digits (DEC-20)?
+3. **R6 digits 5-8** are not in our sources. Settled: `getInfo` returns `states: []` for them (DEC-76). A Receita source for the mapping would fill those rows as a minor spec change.
 4. **R11** is a documented limit, per the Lean model. No proof may claim universal single-substitution detection.
 5. **`obfuscate`** follows an annual budget law (LDO). If a later LDO changes the pattern, R8 changes as a minor spec version (C-VER-2).

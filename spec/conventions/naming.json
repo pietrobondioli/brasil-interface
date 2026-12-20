@@ -1,7 +1,14 @@
 {
   "$comment": "Naming map read by codegen, docs, CLI and MCP (conventions C-NAME-*). Names are derived mechanically from the spec id domain.op: split lowerCamel into words (acronyms are words), then apply the case below. 'predicate' applies to ops matching ^is[A-Z]. errorKind: the member name of each C-ERR kind, shown for invalid_input; other kinds follow the same case.",
+  "project": {
+    "$comment": "DEC-80. Owned domain; Pietro can still flip this before merge.",
+    "homepage": "https://brasil-interface.com.br",
+    "reverseDomain": "br.com.brasil-interface"
+  },
   "words": "split on lowerCamel boundaries only; a digit run stays with the word before it and never starts a word (cid10 -> [cid10], nfse2 -> [nfse2]); acronyms are ordinary words",
-  "exceptions": {},
+  "exceptions": {
+    "$comment": "Not used: names are mechanical. Clashes with a language's standard types go in 'clashes'."
+  },
   "languages": {
     "ts": {
       "package": {
@@ -39,8 +46,8 @@
     },
     "java": {
       "package": {
-        "core": "io.github.pietrobondioli.brasilinterface",
-        "apis": "io.github.pietrobondioli.brasilinterface.apis"
+        "core": "br.com.brasilinterface",
+        "apis": "br.com.brasilinterface.apis"
       },
       "module": "{package}.{domain:pascal}",
       "function": "{op:camel}",
@@ -51,7 +58,8 @@
       "enum": "enum:UPPER_SNAKE",
       "optionName": "{option:camel}",
       "optionsType": "{op:pascal}Options",
-      "errorKind": "enum INVALID_INPUT"
+      "errorKind": "enum INVALID_INPUT",
+      "coordinates": "Maven groupId br.com.brasil-interface (hyphen allowed in groupId); artifactIds core and apis. Java packages cannot hold a hyphen, so the package drops it: br.com.brasilinterface (DEC-80)"
     },
     "php": {
       "package": {
@@ -84,12 +92,13 @@
       "enum": "enum:Pascal",
       "optionName": "{option:pascal}",
       "optionsType": "{op:pascal}Options",
-      "errorKind": "enum InvalidInput"
+      "errorKind": "enum InvalidInput",
+      "coordinates": "NuGet ids BrasilInterface and BrasilInterface.Apis; .NET namespaces are not reverse-domain, so nothing changes (DEC-80)"
     },
     "go": {
       "package": {
-        "core": "github.com/pietrobondioli/brasil-interface/packages/go",
-        "apis": "github.com/pietrobondioli/brasil-interface/packages/go-apis"
+        "core": "github.com/pietrobondioli/brasil-interface/packages/brasilinterface",
+        "apis": "github.com/pietrobondioli/brasil-interface/packages/brasilinterface-apis"
       },
       "module": "{package}/{domain:lower}",
       "function": "{op:pascal}",
@@ -97,10 +106,11 @@
       "none": "(T, bool)",
       "error": "*Error (errors.Is sentinels)",
       "options": "functional-options: type {op:pascal}Option; constructor With{option:pascal}, or {op:pascal}With{option:pascal} when two functions of the domain share the option name",
-      "enum": "typed-const:{option:pascal}{value:pascal}",
+      "enum": "unexported-struct: type {option:pascal} struct{ name string }; values var {option:pascal}{value:pascal}; the zero value means the option's default, so no bad value can be built (DEC-70)",
       "optionName": "{option:pascal}",
       "optionsType": "{op:pascal}Option",
-      "errorKind": "const KindInvalidInput plus sentinel ErrInvalidInput"
+      "errorKind": "const KindInvalidInput plus sentinel ErrInvalidInput",
+      "predicateReturn": "bool; (bool, error) only when the function takes a free-form string argument or option (a UF) (DEC-70)"
     },
     "rust": {
       "package": {
@@ -117,7 +127,8 @@
       "enum": "enum:Pascal",
       "optionName": "{option:snake}",
       "optionsType": "{op:pascal}Options",
-      "errorKind": "enum variant InvalidInput"
+      "errorKind": "enum variant InvalidInput",
+      "predicateReturn": "bool; Result<bool, Error> only when the function takes a free-form string argument or option (a UF) (DEC-70)"
     },
     "ruby": {
       "package": {
@@ -141,7 +152,7 @@
         "apis": "brasil_interface_apis"
       },
       "module": "package:{package}/{domain:snake}.dart",
-      "importPrefix": "{domain:camel}",
+      "importPrefix": "{domain:snake} (the library_prefixes lint rejects camelCase prefixes)",
       "function": "{op:camel}",
       "predicate": "{op:camel}",
       "none": "null",
@@ -150,7 +161,8 @@
       "enum": "enum:camel",
       "optionName": "{option:camel}",
       "optionsType": null,
-      "errorKind": "enum invalidInput"
+      "errorKind": "enum invalidInput",
+      "publisher": "verified publisher brasil-interface.com.br on pub.dev (DEC-80)"
     },
     "elixir": {
       "package": {
@@ -203,7 +215,7 @@
       "go": "licenseplate.ConvertToMercosul",
       "rust": "license_plate::convert_to_mercosul",
       "ruby": "LicensePlate.convert_to_mercosul",
-      "dart": "licensePlate.convertToMercosul",
+      "dart": "license_plate.convertToMercosul",
       "elixir": "LicensePlate.convert_to_mercosul",
       "cli": "brasili license-plate convert-to-mercosul"
     },
@@ -318,5 +330,19 @@
     "rust": "at first release",
     "elixir": "at first release"
   },
-  "valueParam": "value (the identifier parameter is named `value` in every language and in contracts; `v` in conventions examples is shorthand)"
+  "valueParam": "value (the identifier parameter is named `value` in every language and in contracts; `v` in conventions examples is shorthand)",
+  "clashes": {
+    "$comment": "DEC-78. A domain whose module name clashes with a standard type in a language gets a Br prefix in that language only (java.util.Date, java.lang.Number, java.util.Currency; Ruby and Elixir Date). Every other language keeps the mechanical name.",
+    "date": {
+      "java": "BrDate",
+      "ruby": "BrasilInterface::BrDate",
+      "elixir": "BrasilInterface.BrDate"
+    },
+    "number": {
+      "java": "BrNumber"
+    },
+    "currency": {
+      "java": "BrCurrency"
+    }
+  }
 }

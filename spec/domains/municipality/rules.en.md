@@ -32,7 +32,7 @@ The UF is an explicit argument (C-SIG-9). Without it the name has no meaning: mu
 
 ## Normalisation
 
-- Name (convention, no source; R3): `trim` (C-NORM-2); internal runs of spaces become one space; case ignored; accents ignored.
+- Name (convention, no source; R3): `trim` (C-NORM-2); internal runs of spaces become one space; case and accents folded by the C-NORM-10 table (DEC-77).
 - Characters allowed in a name: no source we have defines this (Open points, item 2).
 - UF: C-NORM-9. Two ASCII letters, case-insensitive, no spaces. Must be one of the UFs in the IBGE state list (`ibge-localidades-api`).
 - Code: 7 ASCII digits (R1). Canonical form: the 7 digits, no separator.
@@ -44,7 +44,7 @@ The UF is an explicit argument (C-SIG-9). Without it the name has no meaning: mu
 |---|---|---|---|---|---|
 | `municipality.R1` | The IBGE municipality code has 7 ASCII digits | getCodeByName | `dr-a16` (section A16, cMun with 7 positions); `ibge-dtb-2025` (codes not checked) | consensus | cited |
 | `municipality.R2` | `getCodeByName` requires the UF. A UF that fails C-NORM-9, or is not an IBGE UF, returns `invalid_argument` | getCodeByName | C-SIG-9; C-NORM-9; C-ERR-1 (`invalid_argument`); `ibge-localidades-api` (UF list) | convention | - |
-| `municipality.R3` | Before comparing, the name goes through: `trim`; internal spaces become one; case ignored; accents ignored | getCodeByName | No source. Proposed convention. C-NORM-5 asks each domain to state its case rule, and here the choice is this library's | convention | - |
+| `municipality.R3` | Before comparing, the name goes through: `trim`; internal spaces become one; case and accents folded by the C-NORM-10 table (DEC-77) | getCodeByName | No source. Proposed convention. C-NORM-5 asks each domain to state its case rule, and here the choice is this library's | convention | - |
 | `municipality.R4` | Inside one UF, the normalised name matches at most one municipality | getCodeByName | No source yet. `ibge-dtb-2025` not checked | convention | unconfirmed |
 | `municipality.R5` | A well-formed name with no match returns `none` (C-NULL-1). A well-formed name is one that is not empty after `trim` and has at most 256 characters. An empty or long name returns `invalid_input` | getCodeByName | C-NULL-1; C-NORM-8; C-ERR-1 | convention | - |
 | `municipality.R6` | The result is the 7-digit code as text | getCodeByName | Proposal. The kind table (section 1, `lookup`) says `Record \| none` (conflict, see Open points, item 3) | convention | - |

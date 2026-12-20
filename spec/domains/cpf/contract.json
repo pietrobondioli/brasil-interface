@@ -401,7 +401,15 @@
       "errors": [
         "invalid_input",
         "invalid_check_digit"
-      ]
+      ],
+      "lookup": {
+        "table": "cpfRegions",
+        "key": [
+          9
+        ],
+        "keyField": "fiscalRegion",
+        "field": "states"
+      }
     }
   },
   "cases": [
@@ -1571,7 +1579,7 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_check_digit"
+          "kind": "invalid_input"
         }
       },
       "rules": [
@@ -1600,6 +1608,205 @@
         "kind": "convention",
         "rule": "C-SIG-6"
       }
+    },
+    {
+      "id": "cpf.getInfo.0008",
+      "fn": "cpf.getInfo",
+      "args": [
+        "529.982.247-25"
+      ],
+      "expect": {
+        "returns": {
+          "fiscalRegion": "7",
+          "states": []
+        }
+      },
+      "rules": [
+        "cpf.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-76"
+      }
+    },
+    {
+      "id": "cpf.getInfo.0009",
+      "fn": "cpf.getInfo",
+      "args": [
+        "12345678909"
+      ],
+      "expect": {
+        "returns": {
+          "fiscalRegion": "9",
+          "states": [
+            "PR",
+            "SC"
+          ]
+        }
+      },
+      "rules": [
+        "cpf.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cpf.R6"
+      }
+    },
+    {
+      "id": "cpf.getInfo.0010",
+      "fn": "cpf.getInfo",
+      "args": [
+        "12345678062"
+      ],
+      "expect": {
+        "returns": {
+          "fiscalRegion": "0",
+          "states": [
+            "RS"
+          ]
+        }
+      },
+      "rules": [
+        "cpf.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cpf.R6"
+      }
+    },
+    {
+      "id": "cpf.getInfo.0011",
+      "fn": "cpf.getInfo",
+      "args": [
+        "12345678577"
+      ],
+      "expect": {
+        "returns": {
+          "fiscalRegion": "5",
+          "states": []
+        }
+      },
+      "rules": [
+        "cpf.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-76"
+      }
+    },
+    {
+      "id": "cpf.getInfo.0012",
+      "fn": "cpf.getInfo",
+      "args": [
+        "12345678810"
+      ],
+      "expect": {
+        "returns": {
+          "fiscalRegion": "8",
+          "states": []
+        }
+      },
+      "rules": [
+        "cpf.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-76"
+      }
+    },
+    {
+      "id": "cpf.format.0101",
+      "fn": "cpf.format",
+      "args": [
+        "52998224725"
+      ],
+      "options": {
+        "obfusc": true
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "cpf.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-1"
+      },
+      "tags": [
+        "unknown-option"
+      ]
+    },
+    {
+      "id": "cpf.parse.0101",
+      "fn": "cpf.parse",
+      "args": [
+        "52998224725"
+      ],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "cpf.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-1"
+      },
+      "tags": [
+        "unknown-option"
+      ]
     }
-  ]
+  ],
+  "data": {
+    "cpfRegions": {
+      "rule": "cpf.R6",
+      "values": {
+        "1": [
+          "DF",
+          "GO",
+          "MS",
+          "MT",
+          "TO"
+        ],
+        "2": [
+          "AC",
+          "AM",
+          "AP",
+          "PA",
+          "RO",
+          "RR"
+        ],
+        "3": [
+          "CE",
+          "MA",
+          "PI"
+        ],
+        "4": [
+          "AL",
+          "PB",
+          "PE",
+          "RN"
+        ],
+        "5": [],
+        "6": [],
+        "7": [],
+        "8": [],
+        "9": [
+          "PR",
+          "SC"
+        ],
+        "0": [
+          "RS"
+        ]
+      }
+    }
+  }
 }

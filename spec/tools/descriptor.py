@@ -116,8 +116,8 @@ def check(contract, value, mode, full=True):
     for c in contract.get("constraints", []):
         if "".join(s[p - 1] for p in c["positions"]) not in c["in"]:
             return s, "shape"
-    if norm.get("rejectAllSame") and len(set(s)) == 1:
-        return s, "digit"
+    if norm.get("rejectAllSame") and len(set(s)) == 1:  # C-SIG-6: a shape error, not a check-digit one
+        return s, "shape"
     for r in contract["rules"]:
         d = r.get("descriptor")
         if d and d["type"] == "weighted-sum" and s[d["target"] - 1] not in accepted(d, s, mode):
@@ -160,7 +160,10 @@ def run(c, case):
         if bad:
             return {"error": {"kind": "invalid_input" if bad == "shape" else "invalid_check_digit"}}
         lk = fn["lookup"]
-        return {"returns": {lk["field"]: c["data"][lk["table"]]["values"]["".join(s[p - 1] for p in lk["key"])]}}
+        key = "".join(s[p - 1] for p in lk["key"])
+        out = {lk["keyField"]: key} if lk.get("keyField") else {}
+        out[lk["field"]] = c["data"][lk["table"]]["values"][key]
+        return {"returns": out}
     return None
 
 
@@ -180,6 +183,11 @@ def main():
         errs += [f"{name}: duplicate case id {i}" for i in sorted({i for i in case_ids if case_ids.count(i) > 1})]
         fns = {f"{c['domain']}.{op}" for op in c["functions"]}
         errs += [f"{name}: {k['id']} calls {k['fn']}, not a function of this contract" for k in c["cases"] if k["fn"] not in fns]
+        for op, fn in c["functions"].items():  # a constraint and a lookup table on the same positions must agree
+            lk = fn.get("lookup")
+            for k in c.get("constraints", []):
+                if lk and k["positions"] == lk["key"] and set(k["in"]) != set(c["data"][lk["table"]]["values"]):
+                    errs.append(f"{name}: constraint {k['rule']} and table {lk['table']} list different keys")
         kinds = {r["descriptor"]["type"] for r in c["rules"] if r.get("descriptor")}
         runnable = kinds <= {"weighted-sum"}
         for r in c["rules"]:

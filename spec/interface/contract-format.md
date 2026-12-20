@@ -202,15 +202,15 @@ Canonical types (codegen maps each to the language type through `naming.json`):
 |---|---|---|
 | `string`, `bool`, `int` | as named; `int` is a safe integer, -(2^53 - 1) to 2^53 - 1, so it is exact in every language including TS; a value outside raises `out_of_range` | string, bool, number |
 | `decimal` | exact decimal, never binary float | string `"1234.56"` |
-| `date` | calendar date, no time zone. The type each language uses is not decided yet (DECISIONS.md, open item); every `date` function is pending until it is | string `"2026-12-20"` |
+| `date` | calendar date, no time zone: an ISO string `YYYY-MM-DD` in every language, checked by the library (C-SIG-10) | string `"2026-12-20"` |
 | `uf` | a `string` in every language, validated at runtime against the 27 UF codes (C-NORM-9); never a typed enum | string |
 | `enum<a,b,…>` | closed set, for option values only (C-NAME-4); values are lowerCamel ASCII (`viaCep`), so every language can map them; record fields with a closed set of values are `string` (C-NORM-9) | string |
 | `record<Name>` | a type from `types` | object, lowerCamel fields |
 | `list<T>`, `optional<T>` | list (never null, C-NULL-2), value or none (C-NULL-1) | array, value or `null` |
 
-An `inspect` function that only reads a `data` table says how in `lookup`, so it needs no hand-written code: `"getInfo": { …, "lookup": { "table": "ufCodes", "key": [9, 10], "field": "uf" } }`. The key is the canonical chars at those 1-based positions, joined; the result is `{ <field>: table.values[key] }`. The function first requires a valid value (C-SIG-6). A key with no row is a spec error the lint catches, not a runtime case.
+An `inspect` function that only reads a `data` table says how in `lookup`, so it needs no hand-written code: `"getInfo": { …, "lookup": { "table": "ufCodes", "key": [9, 10], "field": "uf" } }`. The key is the canonical chars at those 1-based positions, joined; the result is `{ <field>: table.values[key] }`. With `keyField`, the key itself is returned too: `"lookup": { "table": "cpfRegions", "key": [9], "keyField": "fiscalRegion", "field": "states" }` gives `{ fiscalRegion: "7", states: [] }`. A constraint on the same positions must list the same keys as the table (the lint checks it). The function first requires a valid value (C-SIG-6). A key with no row is a spec error the lint catches, not a runtime case.
 
-`types` and `data` are plain JSON. `types` maps a record name to its fields and their canonical types (`"CpfInfo": { "fiscalRegion": "string", "states": "list<string>" }`). `data` holds the small tables an `inspect` or `lookup` function reads, keyed by name, each with the rule that defines it: `"cpfRegions": { "rule": "cpf.R6", "values": { "1": ["DF", "GO", "MS", "MT", "TO"], … } }`. Codegen, the oracle and docs read the table from here, so no language retypes it. Tables large enough to be a data package (C-VER-3) do not belong here.
+`types` and `data` are plain JSON. `types` maps a record name to its fields and their canonical types (`"CpfInfo": { "fiscalRegion": "string", "states": "list<string>" }`). `data` holds the small tables an `inspect` or `lookup` function reads, keyed by name, each with the rule that defines it: `"cpfRegions": { "rule": "cpf.R6", "values": { "1": ["DF", "GO", "MS", "MT", "TO"], …, "5": [], … } }` (an unconfirmed row holds an empty value, never a guess: DEC-76). Codegen, the oracle and docs read the table from here, so no language retypes it. Tables large enough to be a data package (C-VER-3) do not belong here. Tables whose rows change with the law (holidays, DDDs) carry `validFrom` and `validUntil` per row (C-SIG-11); the first one, the holiday table, has its columns fixed in the `date` doc and enters this format (and the schema) with that doc.
 
 `fuzz.classes` must include `separators`, `letters`, `whitespace` and `unicode-digits` for every identifier domain. An oracle that generates none of them misses the normalisation bugs that matter most in practice.
 
@@ -248,7 +248,7 @@ Reserved `tags` (any other tag is free text):
 |---|---|
 | `dynamic-only` | The case passes a non-string or a missing argument (C-NORM-1). A statically typed language cannot express it and reports `n/a` |
 | `bad-option-value` | The case passes an option value outside its enum (C-OPT-2). A language whose options are typed enums reports `n/a` |
-| `unknown-option` | The case passes an option name the function does not have (C-OPT-1). Static languages and kwargs languages (Python, Ruby) report `n/a` |
+| `unknown-option` | The case passes an option name the function does not have, also to a function with no options (C-OPT-1). Static languages, Dart and named-argument languages (Python, Ruby, PHP) report `n/a` |
 | `unconfirmed` | The expected value rests on a row marked unconfirmed in the doc. A source change must revisit it |
 
 `n/a` is not a skip: each language lists the reserved tags it cannot express, and the runner counts only those cases as `n/a`.

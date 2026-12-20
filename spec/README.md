@@ -14,7 +14,7 @@ The product contract of brasil-interface: what every function does, in every lan
 |---|---|
 | [`VERSION`](VERSION) | Spec version (C-VER-1). `catalog.json` must carry the same `specVersion` |
 | [`DECISIONS.md`](DECISIONS.md) | Every contract choice, with the rejected alternative and the reason |
-| [`catalog/catalog.json`](catalog/catalog.json) | v1.0 scope: functions, data packages, API operations, CLI, MCP. Each item has a status (`ship` or `hold`) and a doc status (`written` or `pending`). `family` only groups rows for reading |
+| [`catalog/catalog.json`](catalog/catalog.json) | v1.0 scope: functions (API client functions included, package `apis`), data packages, CLI, MCP. Each item has a status (`ship` or `hold`) and a doc status (`written` or `pending`). `family` only groups rows for reading |
 | [`catalog/catalog.md`](catalog/catalog.md) | Generated readable table |
 | [`catalog/sources.json`](catalog/sources.json) | Source registry: id, issuer, tier, URL, read status |
 | [`evidence/`](evidence/) | A copy of every source: extracted text, or the original file where tables or data matter. [`evidence/index.json`](evidence/index.json) gives each source id its URL, fetch date, sha256 of the fetched bytes and files, or marks it `missing` with the reason it could not be fetched |

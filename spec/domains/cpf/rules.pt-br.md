@@ -1,6 +1,6 @@
 # CPF (`cpf`)
 
-> Catálogo (gerado, não editar): família `check-digit-documents` · `cpf.format` (consensus, cited), `cpf.generate` (consensus, cited), `cpf.getInfo` (consensus, unconfirmed), `cpf.isValid` (consensus, cited), `cpf.parse` (consensus, cited)
+> Catálogo (gerado, não editar): família `check-digit-documents` · `cpf.format` (consensus, cited), `cpf.generate` (consensus, cited), `cpf.getInfo` (consensus, cited), `cpf.isValid` (consensus, cited), `cpf.parse` (consensus, cited)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -50,7 +50,7 @@ Citações erradas, não readicionar: Lei 12.309/2010 (LDO 2011), Lei 14.194/202
 | `cpf.R3` | DV1 (posição 10): pesos 10,9,8,7,6,5,4,3,2 nas posições 1-9; s1 = Σ; r1 = s1 mod 11; DV1 = 0 se r1 ∈ {0,1}, senão 11 − r1 | isValid, generate, getInfo | `dr-a1` | consensus | cited |
 | `cpf.R4` | DV2 (posição 11): pesos 11,10,9,8,7,6,5,4,3,2 nas posições 1-10 (com o DV1); s2 = Σ; r2 = s2 mod 11; DV2 = 0 se r2 ∈ {0,1}, senão 11 − r2 | isValid, generate, getInfo | `dr-a1` | consensus | cited |
 | `cpf.R5` | Um valor com os 11 dígitos iguais (`00000000000` a `99999999999`) é inválido, mesmo passando em R3 e R4 | isValid, generate, getInfo | `dr-a1` ("devem ser rejeitadas por inexistirem na base da RFB") | consensus | cited |
-| `cpf.R6` | A posição 9 é a região fiscal que emitiu o CPF. É só informação e nunca torna um CPF inválido | getInfo | `dr-a1` | consensus | cited (dígitos 5-8 não confirmados, ver tabela R6) |
+| `cpf.R6` | A posição 9 é a região fiscal que emitiu o CPF. É só informação e nunca torna um CPF inválido. `fiscalRegion` é o próprio dígito (`0` é a 10ª região). `states` lista as UFs da região só quando uma fonte as confirma; os dígitos 5 a 8 dão `states: []` (DEC-76) | getInfo | `dr-a1` | consensus | cited |
 | `cpf.R7` | `format` devolve `ddd.ddd.ddd-dd` para um valor que cumpre R1 e R2. Não confere R3-R5 (C-SIG-2) | format | C-SIG-2, `dr-a1` (máscara) | consensus | cited |
 | `cpf.R8` | `format` com `obfuscate: true` troca as posições 1-3 e 10-11 por `*`: `***.ddd.ddd-**` | format | `lei-15321-2025` art. 163 | official | read |
 | `cpf.R9` | `parse` devolve a forma canônica de um valor que cumpre R1 e R2. Não confere R3-R5 | parse | C-SIG-2, C-NORM-6 | convention | n/a |
@@ -71,10 +71,10 @@ Tabela de regiões de R6 (posição 9):
 | 2 | AC, AM, AP, PA, RO, RR | cited |
 | 3 | CE, MA, PI | cited |
 | 4 | AL, PB, PE, RN | cited |
-| 5 | BA, SE | **não confirmado**: `dr-a1` diz só "além das regiões 5–8". Mapeamento citado em geral, precisa de fonte da Receita |
-| 6 | MG | **não confirmado** (idem) |
-| 7 | ES, RJ | **não confirmado** (idem) |
-| 8 | SP | **não confirmado** (idem) |
+| 5 | nenhuma devolvida (`states: []`) | não confirmado: `dr-a1` diz só "além das regiões 5–8". Pista, não devolvida: BA, SE |
+| 6 | nenhuma devolvida | não confirmado (idem). Pista: MG |
+| 7 | nenhuma devolvida | não confirmado (idem). Pista: ES, RJ |
+| 8 | nenhuma devolvida | não confirmado (idem). Pista: SP |
 | 9 | PR, SC | cited |
 | 0 | RS | cited |
 
@@ -84,7 +84,7 @@ Exemplo calculado (`529.982.247-25`):
 
 - R3: 5·10 + 2·9 + 9·8 + 9·7 + 8·6 + 2·5 + 2·4 + 4·3 + 7·2 = 295. r1 = 295 mod 11 = 9. DV1 = 11 − 9 = 2.
 - R4: 5·11 + 2·10 + 9·9 + 9·8 + 8·7 + 2·6 + 2·5 + 4·4 + 7·3 + 2·2 = 347. r2 = 347 mod 11 = 6. DV2 = 11 − 6 = 5.
-- Os DVs `25` conferem: válido. A posição 9 é `7`: região 7 (mapeamento não confirmado ES, RJ).
+- Os DVs `25` conferem: válido. A posição 9 é `7`: região 7, cujas UFs nenhuma fonte confirma, então `getInfo` devolve `{ fiscalRegion: "7", states: [] }`.
 
 Exemplo no ramo r < 2 (`123.456.789-09`, de `dr-a1`): s1 = 210, r1 = 1, DV1 = 0; s2 = 255, r2 = 2, DV2 = 9.
 
@@ -128,8 +128,11 @@ Exemplo no ramo r < 2 (`123.456.789-09`, de `dr-a1`): s1 = 210, r1 = 1, DV1 = 0;
 | `529982247` | parse | erro `invalid_input` | R1 | convention | C-NORM-7 |
 | n/a | generate | 11 dígitos, `isValid` true, não todos iguais | R10 | model | propriedade (oráculo) |
 | `{formatted: true}` | generate | casa com `^\d{3}\.\d{3}\.\d{3}-\d{2}$` e `isValid` true | R10 | model | propriedade |
-| `529.982.247-25` | getInfo | `fiscalRegion: "7"`; `states` aguarda a DEC-20 | R6 | derived | estados da região 7 não confirmados: não é vetor para `states` até decidir a DEC-20 |
-| `111.444.777-35` | getInfo | `fiscalRegion: "7"`; `states` aguarda a DEC-20 | R6 | derived | estados da região 7 não confirmados: não é vetor para `states` até decidir a DEC-20 |
+| `529.982.247-25` | getInfo | `{ fiscalRegion: "7", states: [] }` | R6 | convention | DEC-76 |
+| `12345678577` | getInfo | `{ fiscalRegion: "5", states: [] }` | R6 | convention | DEC-76 |
+| `12345678909` | getInfo | `{ fiscalRegion: "9", states: ["PR", "SC"] }` | R6 | derived | `dr-a1` |
+| `12345678062` | getInfo | `{ fiscalRegion: "0", states: ["RS"] }` | R6 | derived | `dr-a1` |
+| `11111111111` | getInfo | erro `invalid_input` (todos iguais é erro de forma) | R5 | convention | C-SIG-6 |
 | `00000000191` | getInfo | `{ fiscalRegion: "1", states: ["DF", "GO", "MS", "MT", "TO"] }` | R6 | derived | `dr-a1` |
 | `52998224726` | getInfo | erro `invalid_check_digit` | C-SIG-6 | convention | n/a |
 | `00000000604` / `10000000604` | isValid | true / true | R11 | model | testemunha de `lean-cpf-model` |
@@ -140,6 +143,6 @@ Propriedades de ida e volta (conformidade e Lean, C-SIG-3): para todo `x` com `p
 
 1. **Texto da Receita.** Em aberto: algum texto da Receita traz o algoritmo e o mapa de restos (DEC-61)? Até lá a função é `consensus`. Só bloqueia o selo `official`, não o lançamento.
 2. **R5 por regra ou por convenção.** Decidido como regra de consenso (DEC-19), porque `dr-a1` a afirma. O modelo Lean codifica R5 como predicado separado, e o oráculo a aplica.
-3. **R6 dígitos 5-8** não estão nas nossas fontes. `getInfo` sai com eles marcados como não confirmados, ou devolve só os dígitos confirmados. Em aberto: `getInfo` deve devolver as regiões 5-8 marcadas como não confirmadas, ou só os dígitos confirmados (DEC-20)?
+3. **R6 dígitos 5-8** não estão nas nossas fontes. Decidido: `getInfo` devolve `states: []` para eles (DEC-76). Uma fonte da Receita para o mapeamento preencheria essas linhas como mudança minor da spec.
 4. **R11** é um limite documentado, segundo o modelo Lean. Nenhuma prova pode afirmar detecção universal de troca de um dígito.
 5. **`obfuscate`** segue uma lei orçamentária anual (LDO). Se uma LDO futura mudar o padrão, R8 muda como versão minor da spec (C-VER-2).

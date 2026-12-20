@@ -16,7 +16,12 @@
     {
      "item": "State holidays for 7 UFs",
      "decision": "DEC-57",
-     "behaviour": "unsupported for those UFs"
+     "behaviour": "passing one of these UFs as uf raises unsupported for every date (DEC-70); without uf the national scope works"
+    },
+    {
+     "item": "Conflict rows AM 08/12, CE 25/03, PE 06/03",
+     "decision": "DEC-48",
+     "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
     }
    ],
    "doc": "pending",
@@ -68,7 +73,12 @@
     {
      "item": "State holidays for 7 UFs",
      "decision": "DEC-57",
-     "behaviour": "unsupported for those UFs"
+     "behaviour": "passing one of these UFs as uf raises unsupported for every date (DEC-70); without uf the national scope works"
+    },
+    {
+     "item": "Conflict rows AM 08/12, CE 25/03, PE 06/03",
+     "decision": "DEC-48",
+     "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
     }
    ],
    "doc": "pending",
@@ -97,7 +107,12 @@
     {
      "item": "State holidays for ES, MS, RN, RS, RR, SE, TO",
      "decision": "DEC-57",
-     "behaviour": "unsupported for those UFs"
+     "behaviour": "passing one of these UFs as uf raises unsupported for every date (DEC-70); without uf the national scope works"
+    },
+    {
+     "item": "Conflict rows AM 08/12, CE 25/03, PE 06/03",
+     "decision": "DEC-48",
+     "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
     }
    ],
    "doc": "pending",
@@ -126,7 +141,12 @@
     {
      "item": "State holidays for ES, MS, RN, RS, RR, SE, TO",
      "decision": "DEC-57",
-     "behaviour": "unsupported for those UFs"
+     "behaviour": "passing one of these UFs as uf raises unsupported for every date (DEC-70); without uf the national scope works"
+    },
+    {
+     "item": "Conflict rows AM 08/12, CE 25/03, PE 06/03",
+     "decision": "DEC-48",
+     "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
     }
    ],
    "doc": "pending",
@@ -155,12 +175,17 @@
     {
      "item": "State holidays for ES, MS, RN, RS, RR, SE, TO",
      "decision": "DEC-57",
-     "behaviour": "state scope raises unsupported; national scope works"
+     "behaviour": "passing one of these UFs as uf raises unsupported for every date (DEC-70); without uf the national scope works"
     },
     {
      "item": "Municipal holidays (e.g. Manaus 8 Dec)",
      "decision": "DEC-58",
      "behaviour": "out of v1.0; no municipal scope"
+    },
+    {
+     "item": "Conflict rows AM 08/12, CE 25/03, PE 06/03",
+     "decision": "DEC-48",
+     "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
     }
    ],
    "doc": "pending",
@@ -189,7 +214,12 @@
     {
      "item": "State holidays for 7 UFs",
      "decision": "DEC-57",
-     "behaviour": "unsupported for those UFs"
+     "behaviour": "passing one of these UFs as uf raises unsupported for every date (DEC-70); without uf the national scope works"
+    },
+    {
+     "item": "Conflict rows AM 08/12, CE 25/03, PE 06/03",
+     "decision": "DEC-48",
+     "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
     }
    ],
    "doc": "pending",
@@ -695,7 +725,7 @@
    "partialHolds": [],
    "doc": "written",
    "provenance": "consensus",
-   "sourceStatus": "unconfirmed",
+   "sourceStatus": "cited",
    "sources": [
     "lei-14534-2023",
     "dr-a1",
@@ -3962,6 +3992,636 @@
     "unicode-uax15"
    ],
    "note": "No normative rule; Unicode normalisation."
+  },
+  {
+   "id": "ibge.listStates",
+   "domain": "ibge",
+   "op": "listStates",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-localidades-api"
+   ],
+   "note": "DEC-52."
+  },
+  {
+   "id": "ibge.listRegions",
+   "domain": "ibge",
+   "op": "listRegions",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-localidades-api"
+   ],
+   "note": "DEC-52."
+  },
+  {
+   "id": "ibge.listMunicipalities",
+   "domain": "ibge",
+   "op": "listMunicipalities",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-localidades-api"
+   ],
+   "note": "DEC-52."
+  },
+  {
+   "id": "ibge.getMunicipality",
+   "domain": "ibge",
+   "op": "getMunicipality",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-localidades-api"
+   ],
+   "note": "DEC-52."
+  },
+  {
+   "id": "ibge.getCnae",
+   "domain": "ibge",
+   "op": "getCnae",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-cnae-api"
+   ],
+   "note": "DEC-52."
+  },
+  {
+   "id": "bcbSgs.getSeries",
+   "domain": "bcbSgs",
+   "op": "getSeries",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": "DEC-52, DEC-67. REST only; client splits ranges into 10-year windows."
+  },
+  {
+   "id": "bcbSgs.selic",
+   "domain": "bcbSgs",
+   "op": "selic",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": "DEC-52, DEC-67."
+  },
+  {
+   "id": "bcbSgs.ipca",
+   "domain": "bcbSgs",
+   "op": "ipca",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": "DEC-52, DEC-67."
+  },
+  {
+   "id": "bcbSgs.cdi",
+   "domain": "bcbSgs",
+   "op": "cdi",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": "DEC-52, DEC-67."
+  },
+  {
+   "id": "bcbPtax.getRate",
+   "domain": "bcbPtax",
+   "op": "getRate",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": "DEC-52. Olinda OData; parameter names differ by function; host not pinned."
+  },
+  {
+   "id": "bcbFocus.getExpectations",
+   "domain": "bcbFocus",
+   "op": "getExpectations",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": "DEC-52. Always sets $orderby."
+  },
+  {
+   "id": "brasilApi.cnpj",
+   "domain": "brasilApi",
+   "op": "cnpj",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "brasilApi.banks",
+   "domain": "brasilApi",
+   "op": "banks",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "brasilApi.ddd",
+   "domain": "brasilApi",
+   "op": "ddd",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "brasilApi.holidays",
+   "domain": "brasilApi",
+   "op": "holidays",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "brasilApi.fipe",
+   "domain": "brasilApi",
+   "op": "fipe",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "brasilApi.isbn",
+   "domain": "brasilApi",
+   "op": "isbn",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "brasilApi.ncm",
+   "domain": "brasilApi",
+   "op": "ncm",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "brasilApi.pixParticipants",
+   "domain": "brasilApi",
+   "op": "pixParticipants",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "brasilApi.registroBrAvailability",
+   "domain": "brasilApi",
+   "op": "registroBrAvailability",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53. Availability lookup, not RDAP (RDAP terms bar redistribution, DEC-66)."
+  },
+  {
+   "id": "brasilApi.rates",
+   "domain": "brasilApi",
+   "op": "rates",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "brasilApi.cptec",
+   "domain": "brasilApi",
+   "op": "cptec",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "transparencia.sanctions",
+   "domain": "transparencia",
+   "op": "sanctions",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-54",
+    "reason": "v1.1 only, behind a user key; no CPF/NIS lookup until a legal read."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": ""
+  },
+  {
+   "id": "transparencia.spending",
+   "domain": "transparencia",
+   "op": "spending",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-54",
+    "reason": "v1.1 only."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": ""
+  },
+  {
+   "id": "camara.deputies",
+   "domain": "camara",
+   "op": "deputies",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-68",
+    "reason": "v1.1."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": ""
+  },
+  {
+   "id": "camara.bills",
+   "domain": "camara",
+   "op": "bills",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-68",
+    "reason": "v1.1."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": ""
+  },
+  {
+   "id": "senado.senators",
+   "domain": "senado",
+   "op": "senators",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-68",
+    "reason": "v1.1."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": ""
+  },
+  {
+   "id": "pncp.tenders",
+   "domain": "pncp",
+   "op": "tenders",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-68",
+    "reason": "v1.1; host www.pncp.gov.br, pageSize <= 50, handle 204."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": ""
+  },
+  {
+   "id": "cepAberto.cep",
+   "domain": "cepAberto",
+   "op": "cep",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-68",
+    "reason": "v1.1, token."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": ""
+  },
+  {
+   "id": "dataJud.searchProcess",
+   "domain": "dataJud",
+   "op": "searchProcess",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-55",
+    "reason": "Out: Termo v1.2 bars commercial use and redistribution."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": ""
+  },
+  {
+   "id": "registroBrRdap.domain",
+   "domain": "registroBrRdap",
+   "op": "domain",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-66",
+    "reason": "Out: terms bar distribution and commercial use."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": ""
+  },
+  {
+   "id": "correios.buscaCep",
+   "domain": "correios",
+   "op": "buscaCep",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-68",
+    "reason": "Out: commercial contract required."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "correios-manual-api-busca-cep"
+   ],
+   "note": ""
+  },
+  {
+   "id": "pixDict.lookup",
+   "domain": "pixDict",
+   "op": "lookup",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-68",
+    "reason": "Out: Pix participants only (mTLS)."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "bcb-manual-dict"
+   ],
+   "note": ""
   }
  ],
  "dataPackages": [
@@ -4165,435 +4825,6 @@
    "provenance": "unverified"
   }
  ],
- "apiOperations": [
-  {
-   "id": "ibge.listStates",
-   "api": "ibge",
-   "op": "listStates",
-   "decision": "DEC-52",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "ibge.listRegions",
-   "api": "ibge",
-   "op": "listRegions",
-   "decision": "DEC-52",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "ibge.listMunicipalities",
-   "api": "ibge",
-   "op": "listMunicipalities",
-   "args": [
-    "uf"
-   ],
-   "decision": "DEC-52",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "ibge.getMunicipality",
-   "api": "ibge",
-   "op": "getMunicipality",
-   "args": [
-    "code"
-   ],
-   "decision": "DEC-52",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "ibge.getCnae",
-   "api": "ibge",
-   "op": "getCnae",
-   "args": [
-    "code"
-   ],
-   "decision": "DEC-52",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "bcbSgs.getSeries",
-   "api": "bcbSgs",
-   "op": "getSeries",
-   "args": [
-    "code",
-    "start",
-    "end"
-   ],
-   "decision": "DEC-52, DEC-67",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified",
-   "note": "REST only; client splits ranges into 10-year windows."
-  },
-  {
-   "id": "bcbSgs.selic",
-   "api": "bcbSgs",
-   "op": "selic",
-   "decision": "DEC-52, DEC-67",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "bcbSgs.ipca",
-   "api": "bcbSgs",
-   "op": "ipca",
-   "decision": "DEC-52, DEC-67",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "bcbSgs.cdi",
-   "api": "bcbSgs",
-   "op": "cdi",
-   "decision": "DEC-52, DEC-67",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "bcbPtax.getRate",
-   "api": "bcbPtax",
-   "op": "getRate",
-   "args": [
-    "date",
-    "currency"
-   ],
-   "decision": "DEC-52",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified",
-   "note": "Olinda OData; parameter names differ by function; host not pinned."
-  },
-  {
-   "id": "bcbFocus.getExpectations",
-   "api": "bcbFocus",
-   "op": "getExpectations",
-   "args": [
-    "indicator"
-   ],
-   "decision": "DEC-52",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified",
-   "note": "Always sets $orderby."
-  },
-  {
-   "id": "viaCep.getAddress",
-   "api": "viaCep",
-   "op": "getAddress",
-   "args": [
-    "cep"
-   ],
-   "decision": "DEC-53",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified",
-   "note": "Optional provider; no SLA; never a rule source."
-  },
-  {
-   "id": "viaCep.search",
-   "api": "viaCep",
-   "op": "search",
-   "args": [
-    "uf",
-    "city",
-    "street"
-   ],
-   "decision": "DEC-53",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "brasilApi.cep",
-   "api": "brasilApi",
-   "op": "cep",
-   "decision": "DEC-53",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "brasilApi.cnpj",
-   "api": "brasilApi",
-   "op": "cnpj",
-   "decision": "DEC-53",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "brasilApi.banks",
-   "api": "brasilApi",
-   "op": "banks",
-   "decision": "DEC-53",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "brasilApi.ddd",
-   "api": "brasilApi",
-   "op": "ddd",
-   "decision": "DEC-53",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "brasilApi.holidays",
-   "api": "brasilApi",
-   "op": "holidays",
-   "decision": "DEC-53",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "brasilApi.fipe",
-   "api": "brasilApi",
-   "op": "fipe",
-   "decision": "DEC-53",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "brasilApi.isbn",
-   "api": "brasilApi",
-   "op": "isbn",
-   "decision": "DEC-53",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "brasilApi.ncm",
-   "api": "brasilApi",
-   "op": "ncm",
-   "decision": "DEC-53",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "brasilApi.pixParticipants",
-   "api": "brasilApi",
-   "op": "pixParticipants",
-   "decision": "DEC-53",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "brasilApi.registroBrAvailability",
-   "api": "brasilApi",
-   "op": "registroBrAvailability",
-   "decision": "DEC-53",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified",
-   "note": "Availability lookup, not RDAP (RDAP terms bar redistribution, DEC-66)."
-  },
-  {
-   "id": "brasilApi.rates",
-   "api": "brasilApi",
-   "op": "rates",
-   "decision": "DEC-53",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "brasilApi.cptec",
-   "api": "brasilApi",
-   "op": "cptec",
-   "decision": "DEC-53",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "transparencia.sanctions",
-   "api": "transparencia",
-   "op": "sanctions",
-   "decision": null,
-   "status": "hold",
-   "hold": {
-    "decision": "DEC-54",
-    "reason": "v1.1 only, behind a user key; no CPF/NIS lookup until a legal read."
-   },
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "transparencia.spending",
-   "api": "transparencia",
-   "op": "spending",
-   "decision": null,
-   "status": "hold",
-   "hold": {
-    "decision": "DEC-54",
-    "reason": "v1.1 only."
-   },
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "camara.deputies",
-   "api": "camara",
-   "op": "deputies",
-   "decision": null,
-   "status": "hold",
-   "hold": {
-    "decision": "DEC-68",
-    "reason": "v1.1."
-   },
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "camara.bills",
-   "api": "camara",
-   "op": "bills",
-   "decision": null,
-   "status": "hold",
-   "hold": {
-    "decision": "DEC-68",
-    "reason": "v1.1."
-   },
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "senado.senators",
-   "api": "senado",
-   "op": "senators",
-   "decision": null,
-   "status": "hold",
-   "hold": {
-    "decision": "DEC-68",
-    "reason": "v1.1."
-   },
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "pncp.tenders",
-   "api": "pncp",
-   "op": "tenders",
-   "decision": null,
-   "status": "hold",
-   "hold": {
-    "decision": "DEC-68",
-    "reason": "v1.1; host www.pncp.gov.br, pageSize <= 50, handle 204."
-   },
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "cepAberto.cep",
-   "api": "cepAberto",
-   "op": "cep",
-   "decision": null,
-   "status": "hold",
-   "hold": {
-    "decision": "DEC-68",
-    "reason": "v1.1, token."
-   },
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "dataJud.searchProcess",
-   "api": "dataJud",
-   "op": "searchProcess",
-   "decision": null,
-   "status": "hold",
-   "hold": {
-    "decision": "DEC-55",
-    "reason": "Out: Termo v1.2 bars commercial use and redistribution."
-   },
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "registroBrRdap.domain",
-   "api": "registroBrRdap",
-   "op": "domain",
-   "decision": null,
-   "status": "hold",
-   "hold": {
-    "decision": "DEC-66",
-    "reason": "Out: terms bar distribution and commercial use."
-   },
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "correios.buscaCep",
-   "api": "correios",
-   "op": "buscaCep",
-   "decision": null,
-   "status": "hold",
-   "hold": {
-    "decision": "DEC-68",
-    "reason": "Out: commercial contract required."
-   },
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "pixDict.lookup",
-   "api": "pixDict",
-   "op": "lookup",
-   "decision": null,
-   "status": "hold",
-   "hold": {
-    "decision": "DEC-68",
-    "reason": "Out: Pix participants only (mTLS)."
-   },
-   "doc": "pending",
-   "provenance": "unverified"
-  }
- ],
  "cliCommands": [
   {
    "id": "cli.domainOp",
@@ -4617,15 +4848,6 @@
    "id": "cli.explain",
    "command": "brasili explain <domain> <value>",
    "covers": "step-by-step check-digit calculation with rule ids",
-   "status": "ship",
-   "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
-  },
-  {
-   "id": "cli.api",
-   "command": "brasili api <api> <op> [args]",
-   "covers": "every API op with status ship",
    "status": "ship",
    "hold": null,
    "doc": "pending",

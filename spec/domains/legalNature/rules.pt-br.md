@@ -29,7 +29,7 @@ O que as fontes **não** resolvem: os códigos, o formato deles, as descrições
 |---|---|---|---|---|
 | `legalNature.isValid` | predicate · **pendente** | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
 | `legalNature.getDescription` | lookup · **pendente** | `(key: string) -> Record \| none` (o registro traz a descrição) | nenhuma | `invalid_input` para chave malformada. `none` para código bem formado que não está na tabela (C-NULL-1) |
-| `legalNature.list` | list · **pendente** | `(filter?, options?) -> Record[]` | filtro: nenhum informado (ponto em aberto 4) | lista vazia só quando um filtro não casa nada |
+| `legalNature.list` | list · **pendente** | `(options?) -> list<Record>` | nenhuma (DEC-72: sem filtro genérico; `listByCategory` filtra) | nunca vazia: a tabela tem linhas |
 | `legalNature.format` | format · **pendente** | `(value: string) -> string` | nenhuma informada | Sem doc de comportamento ainda |
 | `legalNature.generate` | generate · **pendente** | `(options?) -> string` | nenhuma informada | Sem doc de comportamento ainda |
 | `legalNature.get` | lookup · **pendente** | `(key: string) -> Record \| none` | nenhuma informada | Sem doc de comportamento ainda |
@@ -52,7 +52,7 @@ As assinaturas das funções sem doc de comportamento vêm só do tipo do catál
 | `legalNature.R2` | Os dados saem do PDF de 2021, em `data.classifications` (linhas de natureza jurídica). Um registro por código do PDF. Nenhum código ou descrição é digitado à mão. A versão dos dados é a data de publicação do PDF (C-VER-3), ainda não informada | todas | `concla-natureza-juridica`; catálogo `data.classifications` | consensus | read (tabela não lida em dados) |
 | `legalNature.R3` | `isValid(value)` dá `true` quando o valor, depois do R6, é igual a um código da tabela. Senão dá `false`. Nunca lança erro por causa do valor | isValid | `concla-natureza-juridica`; C-SIG-1 | official | read |
 | `legalNature.R4` | `getDescription(key)` devolve o registro de um código da tabela. Código bem formado que não está na tabela dá `none`. Chave vazia, não string ou malformada dá `invalid_input` | getDescription | `concla-natureza-juridica`; C-NULL-1, C-ERR-1 | convention | read |
-| `legalNature.R5` | `list()` devolve todos os registros da tabela, um por código, na ordem do PDF. Uma lista vazia nunca sai para a tabela completa. Um filtro, se houver, está em aberto (ponto em aberto 4) | list | `concla-natureza-juridica`; C-NULL-2 | convention | read |
+| `legalNature.R5` | `list()` devolve todos os registros da tabela, um por código, na ordem do PDF. Uma lista vazia nunca sai para a tabela completa. Sem filtro (DEC-72) | list | `concla-natureza-juridica`; C-NULL-2 | convention | read |
 | `legalNature.R6` | Normalização: o valor é uma string, e espaços do começo e do fim saem (C-NORM-1, C-NORM-2). Nada mais sai até o R7 ser lido | todas | C-NORM-1, C-NORM-2 | convention | - |
 | `legalNature.R7` | Formato do código: tamanho, dígitos ou letras, zeros à esquerda, separadores e caixa. Nenhuma fonte que temos informa | todas | nenhuma | nenhuma | não confirmado |
 
@@ -85,6 +85,6 @@ Nenhuma fonte que temos traz um código ou uma descrição de natureza jurídica
 1. **Formato do código (R7).** Em aberto: qual o tamanho, se são dígitos ou letras, se têm zeros à esquerda, quais separadores e qual a caixa de um código? Nenhuma fonte que temos diz isso. Ler no PDF. Até lá R3 e R4 não podem ser testados com chaves preenchidas, em minúsculas ou malformadas, e todo exemplo com código real espera.
 2. **Campos do registro.** Em aberto: o PDF traz também grupos, níveis ou códigos-pai, e quais deles viram campos do registro (C-NAME-5)? Decidir depois de ler o PDF.
 3. **Contagem e versão dos dados.** A compilação secundária diz "92 códigos vigentes em 5 grupos" (Tier 2, Parte D). Essa contagem não está conferida, então vale a contagem do PDF. Em aberto: qual é a versão dos dados (C-VER-3)? Ela precisa da data de publicação do PDF, que ainda não está registrada.
-4. **Filtro em `list`.** Em aberto: `list` aceita filtro? O catálogo não dá nenhum. `listByCategory` (sem doc de comportamento ainda) é o que filtra. Se `list` aceitar, o R5 muda.
+4. **Filtro em `list`.** Decidido: `list` não aceita filtro; `listByCategory` é o que filtra (DEC-72).
 5. **Alcance do PDF.** Em aberto: o PDF de 2021 já foi lido em dados? Ele é utilizável, mas ainda não se leu dado nenhum dele. Os outros arquivos do CONCLA listados acima estão bloqueados, malformados ou não são necessários para 2021.
 6. **Versão em vigor.** Em aberto: 2021 é a revisão atual do CONCLA? Nenhuma fonte que temos checou se uma revisão posterior substituiu a tabela. Confirmar antes de liberar os dados.
