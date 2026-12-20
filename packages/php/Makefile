@@ -22,8 +22,8 @@ test: ## PHPUnit unit tests
 	$(BIN)/phpunit
 
 conformance: ## Shared runner (every case), then fresh-oracle fuzz
-	python3 -I $(ROOT)/tools/conformance/run.py $(CURDIR)
-	python3 -I $(ROOT)/tools/conformance/fuzz.py $(CURDIR) --n 10000
+	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)
+	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz $(CURDIR) --n 10000
 
 ci: install fmt lint test conformance ## Everything CI runs for this unit
 

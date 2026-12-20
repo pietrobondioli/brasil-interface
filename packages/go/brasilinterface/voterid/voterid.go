@@ -5,9 +5,9 @@ package voterid
 import (
 	"strconv"
 
-	brasilinterface "github.com/pietrobondioli/brasil-interface/packages/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/brasilinterface/internal/check"
-	"github.com/pietrobondioli/brasil-interface/packages/brasilinterface/internal/norm"
+	brasilinterface "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
 var shape = norm.Shape{Separators: " ", Alphabet: check.Decimal, Lengths: []int{12}}

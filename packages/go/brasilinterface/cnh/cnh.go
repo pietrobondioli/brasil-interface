@@ -5,8 +5,8 @@ package cnh
 import (
 	"strconv"
 
-	"github.com/pietrobondioli/brasil-interface/packages/brasilinterface/internal/check"
-	"github.com/pietrobondioli/brasil-interface/packages/brasilinterface/internal/norm"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
 var shape = norm.Shape{Separators: " ", Alphabet: check.Decimal, Lengths: []int{11}}

@@ -6,9 +6,9 @@ import (
 	"slices"
 	"strconv"
 
-	brasilinterface "github.com/pietrobondioli/brasil-interface/packages/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/brasilinterface/internal/check"
-	"github.com/pietrobondioli/brasil-interface/packages/brasilinterface/internal/norm"
+	brasilinterface "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
 const mask = "ddd.ddd.ddd-dd"

@@ -7,9 +7,7 @@ The library in src/ is hand-written and not generated.
 
 import json
 
-import main
-import model
-import names
+from tools.codegen import model, names
 
 OUT = "packages/csharp/eval/BrasilInterface.Eval/Generated.g.cs"
 DATA_OUT = "packages/csharp/src/BrasilInterface/Data.g.cs"
@@ -87,7 +85,7 @@ def pin_field(d: model.Domain, f: model.Function) -> str:
 def render_file(domains: list[model.Domain]) -> str:
     functions = [(d, f) for d in domains for f in d.functions]
     lines = [
-        f"// {main.HEADER}",
+        f"// {model.HEADER}",
         "#nullable enable",
         "using System;",
         "using System.Collections.Generic;",
@@ -151,7 +149,7 @@ def data_file(domains: list[model.Domain]) -> str:
     """The contract `data` tables, in the library so the hand-written code can read them."""
     body = [line for d in domains for key, block in d.contract.get("data", {}).items() for line in data_table(d, key, block)]
     lines = [
-        f"// {main.HEADER}",
+        f"// {model.HEADER}",
         "#nullable enable",
         "",
         "namespace BrasilInterface;",

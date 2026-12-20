@@ -21,8 +21,8 @@ test: ## JUnit 5 unit tests
 
 conformance: ## Shared runner (every case), then fresh-oracle fuzz
 	$(MVN) test-compile
-	cd $(ROOT) && python3 -I tools/conformance/run.py packages/java
-	cd $(ROOT) && python3 -I tools/conformance/fuzz.py packages/java --n 10000
+	cd $(ROOT) && python3 -E -s -m tools.conformance.run packages/java
+	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz packages/java --n 10000
 
 ci: fmt lint test conformance ## Everything CI runs for this unit
 

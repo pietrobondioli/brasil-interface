@@ -9,9 +9,7 @@ code and the eval adapter are not generated.
 
 import json
 
-import main
-import model
-import names
+from tools.codegen import model, names
 
 OUT = "packages/elixir/lib/brasil_interface"
 COPYRIGHT = "# Copyright 2023-2026 Pietro Bondioli"
@@ -53,7 +51,7 @@ def registry(domains: list[model.Domain]) -> str:
     return "\n".join(
         [
             COPYRIGHT,
-            f"# {main.HEADER}",
+            f"# {model.HEADER}",
             "defmodule BrasilInterface.Registry do",
             "  @moduledoc false",
             "  # Eval dispatch: function id to call, and the options the JSON adapter converts.",
@@ -86,7 +84,7 @@ def data(domains: list[model.Domain]) -> str:
     return "\n".join(
         [
             COPYRIGHT,
-            f"# {main.HEADER}",
+            f"# {model.HEADER}",
             "defmodule BrasilInterface.Data do",
             "  @moduledoc false",
             "  # Tables from the contracts' `data` blocks (generated, never typed by hand).",

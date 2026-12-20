@@ -8,9 +8,7 @@ adapter are not generated.
 
 import json
 
-import main
-import model
-import names
+from tools.codegen import model, names
 
 OUT = "packages/python/src/brasil_interface"
 COPYRIGHT = "# Copyright 2023-2026 Pietro Bondioli"
@@ -61,7 +59,7 @@ def registry(domains: list[model.Domain]) -> str:
     return "\n".join(
         [
             COPYRIGHT,
-            f"# {main.HEADER}",
+            f"# {model.HEADER}",
             '"""Eval dispatch: function id to call (generated, see tools/codegen/langs/python.py)."""',
             "",
             "from collections.abc import Callable, Mapping, Sequence",
@@ -124,7 +122,7 @@ def pins(domains: list[model.Domain]) -> str:
     return "\n".join(
         [
             COPYRIGHT,
-            f"# {main.HEADER}",
+            f"# {model.HEADER}",
             '"""Signature pins (generated). Assigning each function to its pin lets pyright check it."""',
             "",
             "from typing import Literal, Protocol",
@@ -148,7 +146,7 @@ def data(domains: list[model.Domain]) -> str:
     return "\n".join(
         [
             COPYRIGHT,
-            f"# {main.HEADER}",
+            f"# {model.HEADER}",
             '"""Data tables from the contracts `data` blocks (generated, see tools/codegen/langs/python.py)."""',
             "",
             *tables,

@@ -27,7 +27,7 @@ packages/<unit>/
 tools/codegen/langs/<unit>.py   render(domains) -> {path: text}: eval dispatch, signature pins, contract data tables
 ```
 
-The directory is `packages/<unit>`, except where the package id is a path: Go lives in `packages/brasilinterface` (its module path) and is mapped to unit `go` in `scripts/ci_plan.py` and the root `Makefile`.
+The directory is `packages/<unit>`, except where the package id is a path: Go lives in `packages/go/brasilinterface` (its module path) and is mapped to unit `go` in `scripts/ci_plan.py` and the root `Makefile`.
 
 `python3 -I tools/codegen/main.py` runs every backend, so it also rewrites other units' generated files. Commit only your own.
 

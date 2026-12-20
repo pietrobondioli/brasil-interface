@@ -5,8 +5,8 @@ package renavam
 import (
 	"strconv"
 
-	"github.com/pietrobondioli/brasil-interface/packages/brasilinterface/internal/check"
-	"github.com/pietrobondioli/brasil-interface/packages/brasilinterface/internal/norm"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
 // A 9-digit historical code is padded with 00 on the left (renavam.R3).

@@ -5,8 +5,8 @@ package cnpj
 import (
 	"strconv"
 
-	"github.com/pietrobondioli/brasil-interface/packages/brasilinterface/internal/check"
-	"github.com/pietrobondioli/brasil-interface/packages/brasilinterface/internal/norm"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
 const mask = "dd.ddd.ddd/dddd-dd"

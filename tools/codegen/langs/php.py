@@ -5,9 +5,7 @@ Pins.php (every public signature, checked by PHPStan at level max) and <Domain>D
 contract data table. Hand-written domain code is not generated.
 """
 
-import main
-import model
-import names
+from tools.codegen import model, names
 
 OUT = "packages/php/src/Generated"
 NS = "BrasilInterface"
@@ -91,7 +89,7 @@ def registry(domains: list[model.Domain]) -> str:
     lines = [
         "<?php",
         "",
-        f"// {main.HEADER}",
+        f"// {model.HEADER}",
         "",
         "declare(strict_types=1);",
         "",
@@ -138,7 +136,7 @@ def pins(domains: list[model.Domain]) -> str:
     lines = [
         "<?php",
         "",
-        f"// {main.HEADER}",
+        f"// {model.HEADER}",
         "",
         "declare(strict_types=1);",
         "",
@@ -171,7 +169,7 @@ def data_file(d: model.Domain, tables: dict) -> str:
     lines = [
         "<?php",
         "",
-        f"// {main.HEADER}",
+        f"// {model.HEADER}",
         "",
         "declare(strict_types=1);",
         "",

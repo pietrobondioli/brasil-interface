@@ -1,17 +1,15 @@
-"""Go backend: eval dispatch and signature pins for packages/brasilinterface (conventions C-NAME-1, C-SIG).
+"""Go backend: eval dispatch and signature pins for packages/go/brasilinterface (conventions C-NAME-1, C-SIG).
 
-Writes packages/brasilinterface/cmd/eval/generated.go: the function id -> native call registry with JSON adapters,
+Writes packages/go/brasilinterface/cmd/eval/generated.go: the function id -> native call registry with JSON adapters,
 and one compile-time pin per public function, so a signature that drifts from the spec does not build.
 Hand-written code (domain packages, internal/, cmd/eval/main.go and adapt.go) is not generated.
 """
 
 import json
 
-import main
-import model
-import names
+from tools.codegen import model, names
 
-UNIT = "packages/brasilinterface"
+UNIT = "packages/go/brasilinterface"
 OUT = f"{UNIT}/cmd/eval/generated.go"
 SCALARS = {"string": "string", "bool": "bool"}
 
@@ -140,7 +138,7 @@ def go_value(v: object, elem: str) -> str:
 
 def data_file(d: model.Domain) -> str:
     """<unit>/<domain>/data_generated.go: the contract `data` tables as unexported maps (string or []string values)."""
-    lines = [f"// {main.HEADER}", "", f"package {pkg(d)}", ""]
+    lines = [f"// {model.HEADER}", "", f"package {pkg(d)}", ""]
     for key, block in d.contract["data"].items():
         vals = block["values"]
         elem = "[]string" if any(isinstance(v, list) for v in vals.values()) else "string"
@@ -156,7 +154,7 @@ def render(domains: list[model.Domain]) -> dict[str, str]:
     files = {f"{UNIT}/{pkg(d)}/data_generated.go": data_file(d) for d in domains if "data" in d.contract}
     imports = sorted(f'"{core}/{pkg(d)}"' for d in domains)
     lines = [
-        f"// {main.HEADER}",
+        f"// {model.HEADER}",
         "",
         "package main",
         "",

@@ -8,9 +8,7 @@ so there are no signature pins.
 
 import json
 
-import main
-import model
-import names
+from tools.codegen import model, names
 
 OUT = "packages/ruby/lib/brasil_interface"
 MAGIC = "# frozen_string_literal: true"
@@ -43,7 +41,7 @@ def registry(domains: list[model.Domain]) -> str:
         [
             MAGIC,
             "",
-            f"# {main.HEADER}",
+            f"# {model.HEADER}",
             "",
             "module BrasilInterface",
             "  # Eval dispatch: function id to [call, option names] (generated, see tools/codegen/langs/ruby.py).",
@@ -66,7 +64,7 @@ def tables(domains: list[model.Domain]) -> str:
     out = [
         MAGIC,
         "",
-        f"# {main.HEADER}",
+        f"# {model.HEADER}",
         "",
         "module BrasilInterface",
         "  # Data blocks of the spec contracts (generated).",

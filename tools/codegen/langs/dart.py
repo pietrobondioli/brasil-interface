@@ -8,9 +8,7 @@ Hand-written code (domain libraries, src/, bin/eval.dart) is not generated.
 
 import json
 
-import main
-import model
-import names
+from tools.codegen import model, names
 
 PKG = "brasil_interface"
 BIN = "packages/dart/bin/generated"
@@ -111,7 +109,7 @@ def registry(domains: list[model.Domain]) -> str:
     entries = [line for d in domains for f in d.functions for line in registry_entry(d, f)]
     return "\n".join(
         [
-            f"// {main.HEADER}",
+            f"// {model.HEADER}",
             *imports,
             "",
             "typedef Entry = Object? Function(List<Object?> a, Map<String, Object?> o);",
@@ -138,7 +136,7 @@ def pin(d: model.Domain, f: model.Function) -> list[str]:
 def pins(domains: list[model.Domain]) -> str:
     imports = sorted(f"import 'package:{PKG}/{names.snake(d.id)}.dart' as {alias(d)};" for d in domains)
     body = [line for d in domains for f in d.functions for line in pin(d, f)]
-    return "\n".join([f"// {main.HEADER}", *imports, "", *body, ""])
+    return "\n".join([f"// {model.HEADER}", *imports, "", *body, ""])
 
 
 def data_literal(v: object) -> str:
@@ -164,7 +162,7 @@ def data_tables(d: model.Domain) -> str | None:
     tables = d.contract.get("data")
     if not tables:
         return None
-    out = [f"// {main.HEADER}", ""]
+    out = [f"// {model.HEADER}", ""]
     for name, table in tables.items():
         kind = data_type(table["values"])
         out.append(f"/// {d.id} data `{name}` (rule {table['rule']}), generated from the contract.")

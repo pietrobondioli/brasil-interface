@@ -3,12 +3,12 @@
 package main
 
 import (
-	"github.com/pietrobondioli/brasil-interface/packages/brasilinterface/cnh"
-	"github.com/pietrobondioli/brasil-interface/packages/brasilinterface/cnpj"
-	"github.com/pietrobondioli/brasil-interface/packages/brasilinterface/cpf"
-	"github.com/pietrobondioli/brasil-interface/packages/brasilinterface/pis"
-	"github.com/pietrobondioli/brasil-interface/packages/brasilinterface/renavam"
-	"github.com/pietrobondioli/brasil-interface/packages/brasilinterface/voterid"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cnh"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cnpj"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cpf"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/pis"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/renavam"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/voterid"
 )
 
 var registry = map[string]entry{

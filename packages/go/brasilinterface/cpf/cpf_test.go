@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	brasilinterface "github.com/pietrobondioli/brasil-interface/packages/brasilinterface"
+	brasilinterface "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
 )
 
 func TestIsValid(t *testing.T) {

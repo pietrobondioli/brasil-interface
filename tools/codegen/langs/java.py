@@ -14,9 +14,7 @@ google-java-format layout (100 columns, 2-space indent, continuation +4), so spo
 
 import json
 
-import main
-import model
-import names
+from tools.codegen import model, names
 
 PKG = "br.com.brasilinterface"
 OUT = "packages/java/src/test/java/br/com/brasilinterface/conformance"
@@ -100,7 +98,7 @@ def dispatch_file(domains: list[model.Domain]) -> str:
             if name in returned:
                 body += record_json(d, name, fields)
     lines = [
-        f"// {main.HEADER}",
+        f"// {model.HEADER}",
         f"package {PKG}.conformance;",
         "",
         *[f"import {i};" for i in imports],
@@ -161,7 +159,7 @@ def pin_file(domains: list[model.Domain]) -> str:
             for pin in pin_fields(d, f):
                 body += pin
     lines = [
-        f"// {main.HEADER}",
+        f"// {model.HEADER}",
         f"package {PKG}.conformance;",
         "",
         *[f"import {i};" for i in imports],
@@ -215,7 +213,7 @@ def data_file(domains: list[model.Domain]) -> str:
     tables = [block for d in domains for block in d.contract.get("data", {}).values()]
     body = [line for d in domains for key, block in d.contract.get("data", {}).items() for line in data_field(d, key, block)]
     lines = [
-        f"// {main.HEADER}",
+        f"// {model.HEADER}",
         f"package {PKG};",
         "",
         *(["import java.util.List;"] if any(is_list_table(t) for t in tables) else []),

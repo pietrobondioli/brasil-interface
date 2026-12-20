@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"os"
 
-	brasilinterface "github.com/pietrobondioli/brasil-interface/packages/brasilinterface"
+	brasilinterface "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
 )
 
 // entry calls one public function with JSON arguments and options and returns its Go result.
