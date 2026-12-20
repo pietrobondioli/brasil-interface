@@ -1,0 +1,41 @@
+# Copyright 2023-2026 Pietro Bondioli
+"""The eval adapter: protocol responses for the conformance runner."""
+
+import json
+from typing import cast
+
+from brasil_interface._eval import respond
+
+
+def ask(request: dict[str, object]) -> dict[str, object]:
+    """Send one request line through the adapter and decode the response."""
+    return cast("dict[str, object]", json.loads(json.dumps(respond(json.dumps(request).encode()))))
+
+
+def test_returns_json_with_lower_camel_fields() -> None:
+    """Records use the spec's lowerCamel field names (C-NAME-5)."""
+    got = ask({"fn": "cpf.getInfo", "args": ["00000000191"]})
+    assert got == {"returns": {"fiscalRegion": "1", "states": ["DF", "GO", "MS", "MT", "TO"]}}
+
+
+def test_library_error_becomes_error_object() -> None:
+    """Only the library error type becomes `error`."""
+    got = ask({"fn": "cpf.parse", "args": ["123"]})
+    assert got == {"error": {"kind": "invalid_input", "function": "cpf.parse"}}
+
+
+def test_unknown_function_is_crash() -> None:
+    """An unknown function id is a crash, never an error."""
+    assert "crash" in ask({"fn": "cpf.nope", "args": []})
+
+
+def test_unknown_option_key_is_invalid_argument() -> None:
+    """An option the function does not take is invalid_argument (C-OPT-1)."""
+    got = ask({"fn": "cpf.format", "args": ["52998224725"], "options": {"mode": "strict"}})
+    assert got == {"error": {"kind": "invalid_argument", "function": "cpf.format"}}
+
+
+def test_wrong_option_type_is_invalid_argument() -> None:
+    """A bool option given as a string is invalid_argument."""
+    got = ask({"fn": "cpf.format", "args": ["52998224725"], "options": {"obfuscate": "yes"}})
+    assert got == {"error": {"kind": "invalid_argument", "function": "cpf.format"}}

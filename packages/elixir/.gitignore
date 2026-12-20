@@ -1,0 +1,4 @@
+# Mix build output and fetched dependencies (rebuilt by `make install`).
+/_build/
+/deps/
+erl_crash.dump

@@ -1,0 +1,32 @@
+# Unit ruby (brasil_interface gem, Bundler). From the repo root:
+#   nix develop .#ruby -c make ci UNIT=ruby
+.DEFAULT_GOAL := help
+SHELL := bash
+.SHELLFLAGS := -euo pipefail -c
+
+ROOT := $(abspath ../..)
+
+help: ## List targets
+	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
+
+install: ## Install exact dependencies from Gemfile.lock into vendor/bundle
+	bundle config set --local path vendor/bundle
+	bundle config set --local frozen true
+	bundle install
+
+fmt: ## Standard layout cops (format check, writes nothing)
+	bundle exec standardrb --only Layout
+
+lint: ## Standard (RuboCop) at full strictness, no suppressions
+	bundle exec standardrb
+
+test: ## Minitest unit tests
+	bundle exec rake test
+
+conformance: ## Shared runner (every case), then fresh-oracle fuzz
+	python3 -I $(ROOT)/tools/conformance/run.py $(CURDIR)
+	python3 -I $(ROOT)/tools/conformance/fuzz.py $(CURDIR) --n 10000
+
+ci: install fmt lint test conformance ## Everything CI runs for this unit
+
+.PHONY: help install fmt lint test conformance ci

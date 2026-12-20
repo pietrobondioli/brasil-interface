@@ -1,0 +1,38 @@
+# Unit csharp (BrasilInterface). From the repo root: nix develop .#csharp -c make ci UNIT=csharp
+.DEFAULT_GOAL := help
+SHELL := bash
+.SHELLFLAGS := -euo pipefail -c
+
+export DOTNET_CLI_TELEMETRY_OPTOUT := 1
+export DOTNET_NOLOGO := 1
+# The Nix shell inherits DOTNET_ROOT from the host, which can point at another SDK install.
+unexport DOTNET_ROOT
+
+ROOT := $(abspath ../..)
+SLN := BrasilInterface.sln
+TESTS := tests/BrasilInterface.Tests
+EVAL := eval/BrasilInterface.Eval
+
+help: ## List targets
+	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
+
+restore: ## Restore exact NuGet packages from the committed lock files
+	dotnet restore $(SLN) --locked-mode
+
+fmt: ## dotnet format check (writes nothing)
+	dotnet format $(SLN) --verify-no-changes
+
+lint: ## Build every project with warnings as errors (analyzers at latest-recommended)
+	dotnet build $(SLN) -c Release --no-restore -warnaserror
+
+test: ## xUnit tests
+	dotnet test $(TESTS) -c Release --no-restore
+
+conformance: ## Shared runner (every case), then fresh-oracle fuzz
+	dotnet build $(EVAL) -c Release --no-restore -warnaserror
+	python3 -I $(ROOT)/tools/conformance/run.py $(CURDIR)
+	python3 -I $(ROOT)/tools/conformance/fuzz.py $(CURDIR) --n 10000
+
+ci: restore fmt lint test conformance ## Everything CI runs for this unit
+
+.PHONY: help restore fmt lint test conformance ci

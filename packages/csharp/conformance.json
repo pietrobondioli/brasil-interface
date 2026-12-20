@@ -1,0 +1,4 @@
+{
+  "eval": ["dotnet", "eval/BrasilInterface.Eval/bin/Release/net10.0/BrasilInterface.Eval.dll"],
+  "na_tags": ["bad-option-value", "dynamic-only"]
+}

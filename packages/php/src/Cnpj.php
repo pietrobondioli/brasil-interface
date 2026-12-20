@@ -1,0 +1,65 @@
+<?php
+
+declare(strict_types=1);
+
+namespace BrasilInterface;
+
+use BrasilInterface\Internal\Digits;
+use BrasilInterface\Internal\Normalise;
+
+/**
+ * CNPJ, the company number, including the alphanumeric form (cnpj.R1 to cnpj.R13).
+ * `generate()` returns test data only.
+ */
+final class Cnpj
+{
+    private const SEPARATORS = ' ./-';
+    private const PATTERN = '/\A[0-9A-Z]{12}[0-9]{2}\z/';
+    private const MASK = 'dd.ddd.ddd/dddd-dd';
+    private const W1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+    private const W2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+
+    public static function isValid(mixed $value): bool
+    {
+        $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN, upper: true);
+
+        return $s !== null && self::checkDigitsOk($s);
+    }
+
+    public static function format(mixed $value): string
+    {
+        return Digits::mask(self::MASK, Normalise::canonicalOrThrow('cnpj.format', $value, self::SEPARATORS, self::PATTERN, upper: true));
+    }
+
+    public static function parse(mixed $value): string
+    {
+        return Normalise::canonicalOrThrow('cnpj.parse', $value, self::SEPARATORS, self::PATTERN, upper: true);
+    }
+
+    public static function generate(bool $formatted = false): string
+    {
+        do {
+            $s = self::build();
+        } while (!self::checkDigitsOk($s));
+
+        return $formatted ? Digits::mask(self::MASK, $s) : $s;
+    }
+
+    /** Both check digits match (R5, R6). CNPJ has no all-same rule. */
+    private static function checkDigitsOk(string $s): bool
+    {
+        $dv1 = Digits::mod11(Digits::weightedSum($s, self::W1));
+        $dv2 = Digits::mod11(Digits::weightedSum($s, self::W2));
+
+        return $dv1 === Digits::value($s, 12) && $dv2 === Digits::value($s, 13);
+    }
+
+    private static function build(): string
+    {
+        $base = Digits::random(12, Digits::ALNUM_UPPER);
+        $dv1 = Digits::mod11(Digits::weightedSum($base, self::W1));
+        $dv2 = Digits::mod11(Digits::weightedSum($base . $dv1, self::W2));
+
+        return $base . $dv1 . $dv2;
+    }
+}

@@ -1,0 +1,72 @@
+---
+name: add-language
+description: Add a new language package to brasil-interface, from empty directory to `make ci` green on the shared conformance runner and fresh oracle vectors. Use when starting packages/<lang> or porting a domain family to a language that has none.
+---
+
+# Add a language
+
+The exemplars are `packages/ts/` and `packages/rust/`. Read them before writing code: same layout, same order, same helpers. A new language passes the same cases and the same fuzzer as they do.
+
+## 1. Read (in this order)
+
+1. `spec/conventions/conventions.md` §1-6 (kinds, names, errors, null and options, normalisation, modes) and your column of `spec/conventions/naming.json`.
+2. `tools/conformance/PROTOCOL.md` (the eval protocol, `conformance.json`, `na_tags`).
+3. The behaviour docs `spec/domains/<d>/rules.en.md` for cpf, cnpj, pis, cnh, voterId, renavam, and the contracts `spec/domains/<d>/contract.json`.
+4. `tools/contract/interp.py`: the exact semantics of normalisation and the weighted-sum descriptor, in 200 lines.
+5. One exemplar end to end: `packages/ts/src/normalise.ts`, `digits.ts`, `domains/cpf.ts`, `eval.ts`, and its backend `tools/codegen/langs/ts.py`.
+
+## 2. Layout
+
+```
+packages/<unit>/
+  Makefile            fmt, lint, test, conformance, ci   (ci = all four, after installing deps)
+  conformance.json    {"eval": [argv run from this dir], "na_tags": [...]}
+  <manifest>          package name from naming.json; zero runtime dependencies in core
+  src/...             error type, normalise, check digits, one module per domain, eval adapter
+  tests/...           native unit tests (the language's usual dir: test/ in Ruby, Elixir, Dart): a few idiomatic tests per domain, not a copy of the cases
+tools/codegen/langs/<unit>.py   render(domains) -> {path: text}: eval dispatch, signature pins, contract data tables
+```
+
+`python3 -I tools/codegen/main.py` runs every backend, so it also rewrites other units' generated files. Commit only your own.
+
+`conformance` target, run from the repo root (`cd ../..`): build the eval program, then
+`python3 -I tools/conformance/run.py packages/<unit>` and `python3 -I tools/conformance/fuzz.py packages/<unit> --n 10000`.
+
+## 3. Build in this order
+
+1. **Error type** (C-ERR-3/4): one type, `kind` enum (invalid_input, invalid_check_digit, invalid_argument, unsupported, out_of_range), `function` (spec id), message. Use the name in naming.json.
+2. **Normalise** (C-NORM): length cap 256 **code points** first; trim the exact White_Space set (U+0009-000D, U+0020, U+0085, U+00A0, U+1680, U+2000-200A, U+2028, U+2029, U+202F, U+205F, U+3000); drop the domain separators anywhere; upper-case ASCII a-z only (CNPJ); check length and ASCII alphabet. Return the canonical form or fail.
+3. **Check digits**: one weighted-sum helper (`sum(value(c) * w)`, value = code - 48 so CNPJ letters work), then each domain's map from its doc table. CNH is the custom `dsc` rule (cnh.R4, R5). voterId: remainder map with the SP/MG mode rule; DV2 uses DV1 as written.
+4. **Domains**, in family order: cpf, cnpj, pis, renavam, voterId, cnh. Exactly the functions in the codegen model (catalog `ship` + `doc: written`), 22 in total; nothing more (no public symbol without a spec id).
+5. **Options**: in the language's style from naming.json `options` and `optionsType` (kwargs, named params, Java builder, C# overload + `{Op}Options` record with `init` properties, Go functional options `With{Option}`). Mode is `permissive` (default) or `strict`. Error kind members follow naming.json `errorKind`.
+6. **Eval adapter + codegen backend**: generated dispatch from `tools/codegen/model.py`; only the library error type becomes `{"error": {...}}`; anything else is `{"crash": ...}`. The backend also emits every contract `data` table (key -> `{rule, values}`) as a constant; `getInfo` reads that constant, never a retyped table (a function with a `lookup` entry needs no hand-written logic at all). Generated code must already pass the language formatter. Run `python3 -I tools/codegen/main.py`.
+7. **Native tests, Makefile, conformance.json.** Then `nix develop .#<unit> -c make ci UNIT=<unit>` from the repo root until green.
+
+## 4. Traps (each one was hit or nearly hit)
+
+| Trap | Languages | Do instead |
+|---|---|---|
+| Platform trim strips the wrong set | all: JS `trim` (U+FEFF), Java `strip` (misses U+00A0), Python `strip` (U+001C-001F), PHP/Ruby `trim`/`strip` (NUL), Dart `trim` (U+FEFF), C# `Trim` | Explicit character set |
+| Length in UTF-16 units or bytes | Java, C#, Dart, JS (UTF-16); Go, Rust, PHP `strlen` (bytes); Elixir `String.length` (graphemes) | Count code points: `codePointCount`, `EnumerateRunes`, `runes.length`, `utf8.RuneCountInString`, `mb_strlen`, `String.to_charlist |> length` |
+| "Digit" tests accept Unicode digits | Python `str.isdigit` and `re` `\d`, C# `char.IsDigit` and Regex `\d`, Java `Character.isDigit`, Elixir `\d` with `u` | Compare with `'0'..'9'` or `[0-9]` |
+| Upper-case folds non-ASCII (`ç` to `Ç`, `ß` to `SS`, Turkish `i`) | Python `upper`, Ruby `upcase`, Java `toUpperCase()`, C# `ToUpper`, Elixir `String.upcase`, Dart `toUpperCase` | Map `a`-`z` only |
+| Catching every exception in the adapter hides C-ERR-6 bugs | all | Catch only the library error type |
+| A typed enum cannot carry `mode: "loose"` | Java, C#, Go, Rust, Dart | Put `bad-option-value` in `na_tags`; dynamic languages run it. PHP can run it by taking `Mode\|string` |
+| Unknown option names | kwargs languages (Python, Ruby) raise their own `TypeError`/`ArgumentError` | Allowed (C-OPT-1); `unknown-option` in `na_tags`. The adapter still rejects JSON option keys a function does not have, also for functions with no options |
+| Numbers as identifiers | static languages cannot pass them | `dynamic-only` in `na_tags`; dynamic languages return false / invalid_input |
+| Generator never draws one end of a range | all | voterId UF is 01-28 inclusive (28 = Exterior) |
+| Property cases (`generateIsValid`, `formatParseRoundTrip`) | all | Nothing to do: the shared runner composes them from your eval program |
+| `String#delete(a, b)` keeps only chars in all sets (a no-op for separators) | Ruby | One string with every separator |
+| A module named `Data` shadows `::Data`, breaking `Data.define` | Ruby | Name it `Tables` |
+| `IO.binstream` fails on UTF-8 stdin (`no_translation`) | Elixir | `IO.stream(:stdio, :line)` and `IO.write` |
+| No Hex in the Nix shell | Elixir | `install`: `mix local.hex --force --if-missing` and `mix local.rebar --force --if-missing` |
+| Helpers exported by accident | Go | Put them in `internal/`; lint with `.golangci.yml`; `gofumpt -l` exits 0 even with output, so test its output is empty |
+| SDK not found or nullable warnings off | C# | Use the shell's `DOTNET_ROOT`; `<Nullable>enable</Nullable>` and warnings as errors |
+| Locale-dependent case and formatting | Java | `Locale.ROOT`; Error Prone needs the `--add-exports` lines in `.mvn/jvm.config`; NullAway in tests too |
+| Native gems link the host libm | Ruby, any native build | The flake shells unset `NIX_CFLAGS_LINK` and `LD_LIBRARY_PATH`; never add host `-L` paths |
+
+## 5. Done
+
+- `nix develop .#<unit> -c make ci UNIT=<unit>` is green: fmt, lint at the strictest normal level with no suppressions, native tests, 0 failing cases, 0 fuzz differences.
+- Files under 500 lines, functions under 60 lines.
+- Report every place the spec was silent, ambiguous or unidiomatic for the language, with the spec change you propose. Add new traps to the table above.

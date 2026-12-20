@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>BrasilInterface</RootNamespace>
+    <PackageId>BrasilInterface</PackageId>
+    <Version>0.1.0</Version>
+    <Description>Brazilian document validators: CPF, CNPJ, PIS, CNH, voter ID, RENAVAM. Test data only for generate().</Description>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,64 @@
+using System.Buffers;
+using System.Security.Cryptography;
+using System.Text;
+
+namespace BrasilInterface;
+
+/// <summary>Digit helpers shared by every domain: weighted sums, mod-11, masks, random characters.</summary>
+internal static class Digits
+{
+    internal const string Decimal = "0123456789";
+    internal const string AlnumUpper = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    internal static readonly SearchValues<char> DecimalChars = SearchValues.Create(Decimal);
+
+    /// <summary>Character value: its code minus 48, so 0-9 give 0-9 and A-Z give 17-42 (CNPJ R4).</summary>
+    internal static int Value(char c) => c - '0';
+
+    /// <summary>Sum of character values times weights, over the first weights.Length characters.</summary>
+    internal static int WeightedSum(string s, int[] weights)
+    {
+        int sum = 0;
+        for (int i = 0; i < weights.Length; i++)
+        {
+            sum += Value(s[i]) * weights[i];
+        }
+
+        return sum;
+    }
+
+    /// <summary>Mod-11 check digit (CPF R3, CNPJ R5, PIS R4): 0 for remainder 0 or 1, else 11 minus it.</summary>
+    internal static int Mod11(int sum)
+    {
+        int r = sum % 11;
+        return r < 2 ? 0 : 11 - r;
+    }
+
+    internal static bool AllSame(string s) => s.AsSpan().IndexOfAnyExcept(s[0]) < 0;
+
+    internal static char Digit(int value) => (char)('0' + value);
+
+    /// <summary>Uniform random characters from the alphabet (no modulo bias).</summary>
+    internal static string RandomChars(int n, string alphabet)
+    {
+        var chars = new char[n];
+        for (int i = 0; i < n; i++)
+        {
+            chars[i] = alphabet[RandomNumberGenerator.GetInt32(alphabet.Length)];
+        }
+
+        return new string(chars);
+    }
+
+    /// <summary>Writes chars into pattern: each `d` takes the next character, other pattern characters stay.</summary>
+    internal static string Mask(string pattern, string chars)
+    {
+        var sb = new StringBuilder(pattern.Length);
+        int next = 0;
+        foreach (char c in pattern)
+        {
+            sb.Append(c == 'd' ? chars[next++] : c);
+        }
+
+        return sb.ToString();
+    }
+}
