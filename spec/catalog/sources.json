@@ -1,0 +1,934 @@
+{
+ "sources": [
+  {
+   "id": "anatel-pgcn",
+   "title": "Anatel pgcn.zip (municipality to CN)",
+   "issuer": "Anatel",
+   "tier": 1,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "summary impact 17",
+   "note": "Header verified; direct URL unconfirmed."
+  },
+  {
+   "id": "anatel-res-749-2022",
+   "title": "Resolução ANATEL 749/2022 (numbering)",
+   "issuer": "Anatel",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A11",
+   "note": "Anatel blocked (520/challenge)."
+  },
+  {
+   "id": "anatel-res-777-2025",
+   "title": "Resolução ANATEL 777/2025 (RGST)",
+   "issuer": "Anatel",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A11",
+   "note": ""
+  },
+  {
+   "id": "ans-sib-xml-2019",
+   "title": "Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP",
+   "issuer": "ANS",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.gov.br/ans/pt-br/arquivos/assuntos/espaco-da-operadora-de-plano-de-saude/aplicativos-ans/sib/sib-algoritmos-xml10-17012019.pdf",
+   "phase1Ref": "rules.md §5",
+   "note": "Accepts 00000000000. Page number not captured."
+  },
+  {
+   "id": "bcb-iban-guideline",
+   "title": "BCB IBAN guideline",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "unconfirmed",
+   "url": null,
+   "phase1Ref": "sources-4",
+   "note": "Official, text not read."
+  },
+  {
+   "id": "bcb-manual-brcode",
+   "title": "Manual BR Code",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "report",
+   "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/spb_docs/ManualBRCode.pdf",
+   "phase1Ref": "sources-5 #018",
+   "note": "Body not parsed."
+  },
+  {
+   "id": "bcb-manual-dict",
+   "title": "Manual Operacional do DICT v8.5 (IN BCB 766/2026)",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A15",
+   "note": ""
+  },
+  {
+   "id": "bcb-manual-iniciacao-pix",
+   "title": "Manual de Padrões para Iniciação do Pix",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "report",
+   "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/II_ManualdePadroesparaIniciacaodoPix.pdf",
+   "phase1Ref": "sources-5 #017",
+   "note": "Version conflict: 2.11.0 (fetched) vs 2.10.0 (report)."
+  },
+  {
+   "id": "bcb-participantes-str",
+   "title": "ParticipantesSTR.csv",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/str1/ParticipantesSTR.csv",
+   "phase1Ref": "sources-5 #036",
+   "note": "475 rows, ODbL."
+  },
+  {
+   "id": "brasilapi",
+   "title": "BrasilAPI",
+   "issuer": "community",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "apis.md; D2",
+   "note": "Bars crawling and exhaustive loops."
+  },
+  {
+   "id": "cnj-provimento-certidoes",
+   "title": "CNJ acts on certidão models and matrícula",
+   "issuer": "CNJ",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "sources-3 #53-55",
+   "note": "Which act is in force (149/2023 vs 2/2009, 3/2009) unconfirmed."
+  },
+  {
+   "id": "concla-natureza-juridica",
+   "title": "Tabela de Natureza Jurídica 2021",
+   "issuer": "IBGE/CONCLA",
+   "tier": 1,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "sources-3 #37",
+   "note": ""
+  },
+  {
+   "id": "confaz-cvsn-1970",
+   "title": "Convênio s/nº de 15/12/1970 (consolidated)",
+   "issuer": "CONFAZ",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.confaz.fazenda.gov.br/legislacao/ajustes/sinief/cvsn_70",
+   "phase1Ref": "sources-5 #027",
+   "note": ""
+  },
+  {
+   "id": "conv-icms-142-2018",
+   "title": "Convênio ICMS 142/2018 (CEST)",
+   "issuer": "CONFAZ",
+   "tier": 1,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "sources-3 #62",
+   "note": ""
+  },
+  {
+   "id": "correios-guia-enderecamento",
+   "title": "Guia de Endereçamento",
+   "issuer": "Correios",
+   "tier": 1,
+   "status": "report",
+   "url": "https://www.correios.com.br/enviar/precisa-de-ajuda/guia-de-enderecamento/guia-de-enderecamento",
+   "phase1Ref": "sources-4 #5",
+   "note": "Title read only."
+  },
+  {
+   "id": "datasus-cid10",
+   "title": "DATASUS CID-10",
+   "issuer": "DATASUS",
+   "tier": 1,
+   "status": "report",
+   "url": "http://www2.datasus.gov.br/cid10/V2008/cid10.htm",
+   "phase1Ref": "deep research D",
+   "note": ""
+  },
+  {
+   "id": "decreto-10977-2022",
+   "title": "Decreto 10.977/2022 (CIN uses CPF)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "report",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/D10977.htm",
+   "phase1Ref": "rules.md §3",
+   "note": ""
+  },
+  {
+   "id": "decreto-2784-1913",
+   "title": "Decreto 2.784/1913 (time zones)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "sources-4",
+   "note": ""
+  },
+  {
+   "id": "dr-a1",
+   "title": "Deep research (Dec 2026) section A1 CPF/CNPJ",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-a10",
+   "title": "Deep research (Dec 2026) section A10 plates and VIN",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-a11",
+   "title": "Deep research (Dec 2026) section A11 phone/DDD",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-a12",
+   "title": "Deep research (Dec 2026) section A12 SUFRAMA and professional registries",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-a13",
+   "title": "Deep research (Dec 2026) section A13 passport",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-a14",
+   "title": "Deep research (Dec 2026) section A14 boleto",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-a15",
+   "title": "Deep research (Dec 2026) section A15 Pix",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-a16",
+   "title": "Deep research (Dec 2026) section A16 NF-e/NFS-e keys",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-a17",
+   "title": "Deep research (Dec 2026) section A17 credit cards",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-a18",
+   "title": "Deep research (Dec 2026) section A18 amounts in words",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-a19",
+   "title": "Deep research (Dec 2026) section A19 CNJ process number",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-a3",
+   "title": "Deep research (Dec 2026) section A3 CNH",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-a4",
+   "title": "Deep research (Dec 2026) section A4 Título de eleitor",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-a5",
+   "title": "Deep research (Dec 2026) section A5 RG/CIN",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-a6",
+   "title": "Deep research (Dec 2026) section A6 PIS",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-a7",
+   "title": "Deep research (Dec 2026) section A7 CNS",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-a8",
+   "title": "Deep research (Dec 2026) section A8 CAEPF/CEI/CNO",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-a9",
+   "title": "Deep research (Dec 2026) section A9 RENAVAM",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-partb",
+   "title": "Deep research Part B (IE, 27 UFs)",
+   "issuer": "deep research",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt lines 603-871",
+   "note": "Master table per D8."
+  },
+  {
+   "id": "dr-partc",
+   "title": "Deep research (Dec 2026) section Part C holidays",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-parte",
+   "title": "Deep research (Dec 2026) section Part E public APIs",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt",
+   "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "febraban-arrecadacao-v8",
+   "title": "Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026)",
+   "issuer": "FEBRABAN",
+   "tier": 2,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A14",
+   "note": ""
+  },
+  {
+   "id": "febraban-fb-0061-2021",
+   "title": "Convenção da Cobrança FEBRABAN FB-0061/2021",
+   "issuer": "FEBRABAN",
+   "tier": 2,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A14",
+   "note": "Industry document."
+  },
+  {
+   "id": "gs1-gtin",
+   "title": "GS1 General Specifications (GTIN check digit)",
+   "issuer": "GS1",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "sources-4",
+   "note": ""
+  },
+  {
+   "id": "ibge-cnae-api",
+   "title": "IBGE CNAE API (subclasses)",
+   "issuer": "IBGE",
+   "tier": 1,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "sources-5 #059",
+   "note": ""
+  },
+  {
+   "id": "ibge-dtb-2025",
+   "title": "IBGE DTB 2025",
+   "issuer": "IBGE",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "sources-5 #044; deep research D",
+   "note": "Files not parsed."
+  },
+  {
+   "id": "ibge-localidades-api",
+   "title": "IBGE API localidades /estados",
+   "issuer": "IBGE",
+   "tier": 1,
+   "status": "read",
+   "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados",
+   "phase1Ref": "sources-4 #13",
+   "note": ""
+  },
+  {
+   "id": "ie-md",
+   "title": "Phase 1 IE spike",
+   "issuer": "phase 1",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/ie.md",
+   "note": ""
+  },
+  {
+   "id": "in-rfb-1828-2018",
+   "title": "IN RFB 1.828/2018 (CAEPF)",
+   "issuer": "Receita Federal",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A8",
+   "note": "No formula published."
+  },
+  {
+   "id": "in-rfb-1845-2018",
+   "title": "IN RFB 1.845/2018 (CNO)",
+   "issuer": "Receita Federal",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A8",
+   "note": ""
+  },
+  {
+   "id": "in-rfb-2229-2024",
+   "title": "IN RFB 2.229/2024 (alphanumeric CNPJ)",
+   "issuer": "Receita Federal",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A1",
+   "note": ""
+  },
+  {
+   "id": "isbn-international",
+   "title": "ISBN International users' manual and ranges",
+   "issuer": "ISBN International / CBL",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "sources-3 #45-48",
+   "note": ""
+  },
+  {
+   "id": "iso-iec-7812-1",
+   "title": "ISO/IEC 7812-1:2017",
+   "issuer": "ISO",
+   "tier": 2,
+   "status": "unconfirmed",
+   "url": null,
+   "phase1Ref": "deep research A17",
+   "note": "Paid standard, unread."
+  },
+  {
+   "id": "lc-116-2003",
+   "title": "Lei Complementar 116/2003 (service list)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "sources-4",
+   "note": ""
+  },
+  {
+   "id": "lc-214-2025",
+   "title": "Lei Complementar 214/2025",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "sources-3 #44",
+   "note": ""
+  },
+  {
+   "id": "lean-redteam",
+   "title": "Phase 1 Lean spike and gate red-team",
+   "issuer": "phase 1",
+   "tier": null,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/lean-redteam.md",
+   "note": "Machine-checked model facts (CPF single-substitution limit). Not a rule source."
+  },
+  {
+   "id": "lei-11662-2008",
+   "title": "Lei 11.662/2008 (time zones)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "sources-4",
+   "note": ""
+  },
+  {
+   "id": "lei-12876-2013",
+   "title": "Lei 12.876/2013 (time zones)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "sources-4",
+   "note": ""
+  },
+  {
+   "id": "lei-14534-2023",
+   "title": "Lei 14.534/2023 (CPF as single identifier)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "report",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/L14534.htm",
+   "phase1Ref": "summary 4c; sources-3 #10",
+   "note": "Scope only; no check-digit rule."
+  },
+  {
+   "id": "lei-14759-2023",
+   "title": "Lei 14.759/2023 (20 Nov)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research C1",
+   "note": ""
+  },
+  {
+   "id": "lei-15321-2025",
+   "title": "Lei 15.321/2025 (LDO 2026) art. 163: CPF masking in published data",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15321.htm",
+   "phase1Ref": "sources-5 #032; summary 4c",
+   "note": "Display rule only; not a validity source. Annual budget law: re-check each year."
+  },
+  {
+   "id": "lei-662-1949",
+   "title": "Lei 662/1949 as amended by Lei 10.607/2002",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "report",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l0662.htm",
+   "phase1Ref": "rules.md §7; summary D6",
+   "note": "Planalto unreachable in the 2026-12-20 run; rules.md read it via fetch agent."
+  },
+  {
+   "id": "lei-6802-1980",
+   "title": "Lei 6.802/1980 (12 Oct)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research C1",
+   "note": ""
+  },
+  {
+   "id": "lei-7357-1985",
+   "title": "Lei 7.357/1985 art. 12 (cheque amount in words)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A18",
+   "note": ""
+  },
+  {
+   "id": "lei-9069-1995",
+   "title": "Lei 9.069/1995 art. 1 (Real)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "sources-5 #061",
+   "note": ""
+  },
+  {
+   "id": "lei-9093-1995",
+   "title": "Lei 9.093/1995 (civil and religious holidays)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "report",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9093.htm",
+   "phase1Ref": "deep research C1",
+   "note": "Use Planalto, not the Senado copy."
+  },
+  {
+   "id": "mdic-nbs",
+   "title": "MDIC NBS page",
+   "issuer": "MDIC",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "sources-3 #56",
+   "note": ""
+  },
+  {
+   "id": "mte-cbo",
+   "title": "MTE CBO downloads",
+   "issuer": "MTE",
+   "tier": 1,
+   "status": "report",
+   "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads",
+   "phase1Ref": "sources-4",
+   "note": ""
+  },
+  {
+   "id": "nfe-nt-2025-002",
+   "title": "NF-e NT 2025.002 v1.61",
+   "issuer": "ENCAT/Receita",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A16",
+   "note": ""
+  },
+  {
+   "id": "nfe-nt-2026-002",
+   "title": "NF-e NT 2026.002 (Reforma Tributária; SUFRAMA field)",
+   "issuer": "ENCAT/Receita",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A12",
+   "note": ""
+  },
+  {
+   "id": "nfe-ntcj-2025-001",
+   "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+   "issuer": "ENCAT/Receita",
+   "tier": 1,
+   "status": "report",
+   "url": "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=5ZkvIZt10mQ%3D",
+   "phase1Ref": "sources-5 #010",
+   "note": "PDF fetched, body not parsed."
+  },
+  {
+   "id": "nfse-nt-008-2026",
+   "title": "NFS-e Nacional NT 008/2026 v1.02",
+   "issuer": "Receita / NFS-e Nacional",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A16",
+   "note": ""
+  },
+  {
+   "id": "nfse-nt-009-2026",
+   "title": "NFS-e Nacional NT 009/2026 v1.02",
+   "issuer": "Receita / NFS-e Nacional",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A16",
+   "note": ""
+  },
+  {
+   "id": "obmep-cpf",
+   "title": "A matemática dos CPFs (OBMEP clubes blog)",
+   "issuer": "OBMEP",
+   "tier": 2,
+   "status": "read",
+   "url": "https://clubes.obmep.org.br/blog/a-matematica-nos-documentos-a-matematica-dos-cpfs/",
+   "phase1Ref": "sources-3 #3",
+   "note": "Didactic; not an authority."
+  },
+  {
+   "id": "pf-faq-passaporte",
+   "title": "Polícia Federal passport FAQ",
+   "issuer": "Polícia Federal",
+   "tier": 1,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "sources-5 #060",
+   "note": ""
+  },
+  {
+   "id": "portaria-denatran-27-2013",
+   "title": "Portaria DENATRAN 27/2013 (RENAVAM)",
+   "issuer": "DENATRAN",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A9",
+   "note": "Says only 'peso 9'."
+  },
+  {
+   "id": "portaria-gm-ms-940-2011",
+   "title": "Portaria GM/MS 940/2011 (Cartão SUS)",
+   "issuer": "Ministério da Saúde",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A7",
+   "note": "Algorithm not verbatim in the text."
+  },
+  {
+   "id": "res-bcb-443-2024",
+   "title": "Resolução BCB 443/2024 (revokes Circular 3.598/2012)",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A14",
+   "note": ""
+  },
+  {
+   "id": "res-cmn-5071-2023",
+   "title": "Resolução CMN 5.071/2023 (cheque model)",
+   "issuer": "CMN",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A18",
+   "note": ""
+  },
+  {
+   "id": "res-cnj-65-2008",
+   "title": "Resolução CNJ 65/2008 art. 1 §2, Anexo VIII",
+   "issuer": "CNJ",
+   "tier": 1,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "sources-5; deep research A19",
+   "note": "Annex examples fail mod 97."
+  },
+  {
+   "id": "res-contran-1020-2025",
+   "title": "Resolução CONTRAN 1.020/2025",
+   "issuer": "CONTRAN",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao10202025.pdf",
+   "phase1Ref": "rules.md §1",
+   "note": "Art. 10 structure only; no weights."
+  },
+  {
+   "id": "res-contran-886-2021",
+   "title": "Resolução CONTRAN 886/2021",
+   "issuer": "CONTRAN",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao88620212.pdf",
+   "phase1Ref": "rules.md §1",
+   "note": "Art. 4 §1: mod 11, remainder 0 or 1 gives 0, for the RENACH form number."
+  },
+  {
+   "id": "res-contran-968-2022",
+   "title": "Resolução CONTRAN 968/2022 (VIN)",
+   "issuer": "CONTRAN",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A10",
+   "note": ""
+  },
+  {
+   "id": "res-contran-969-2022",
+   "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+   "issuer": "CONTRAN",
+   "tier": 1,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "summary 4a",
+   "note": "Anexo I read; Anexo II (conversion) not extracted."
+  },
+  {
+   "id": "res-tse-20132-1998",
+   "title": "Resolução TSE 20.132/1998 art. 10",
+   "issuer": "TSE",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A4; rules.md §4",
+   "note": ""
+  },
+  {
+   "id": "res-tse-23659-2021",
+   "title": "Resolução TSE 23.659/2021",
+   "issuer": "TSE",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A4",
+   "note": "TSE returned 403. Weights and SP/MG rule not in the text per report."
+  },
+  {
+   "id": "rfb-faq-cnpj-alfa",
+   "title": "CNPJ Alfanumérico, Dúvidas e Respostas",
+   "issuer": "Receita Federal",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/cnpj/cnpj-alfanumerico.pdf",
+   "phase1Ref": "rules.md §2",
+   "note": "Q2, Q4, Q14, Q15, Q18, Q23, Q24. Remainder 0/1 mapping not stated."
+  },
+  {
+   "id": "serpro-cno",
+   "title": "Serpro CNO documentation",
+   "issuer": "Serpro",
+   "tier": 1,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "sources-5 #048",
+   "note": "12-digit format."
+  },
+  {
+   "id": "sintegra-roteiros-2023",
+   "title": "SINTEGRA state roteiros (browser printouts dated 2023-09-13)",
+   "issuer": "SINTEGRA / SEFAZs",
+   "tier": 2,
+   "status": "read",
+   "url": "https://www.sintegra.gov.br/Cad_Estados/cad_XX.html",
+   "phase1Ref": "ie.md §1",
+   "note": "Printouts, not acts. Graded consensus (D8)."
+  },
+  {
+   "id": "siprev-rv03",
+   "title": "SIPREV Regras de Validação v1.14, RV_03",
+   "issuer": "Dataprev/INSS",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A6; D11",
+   "note": ""
+  },
+  {
+   "id": "siscomex-ncm",
+   "title": "Siscomex NCM JSON (Gecex 948/2026)",
+   "issuer": "Siscomex",
+   "tier": 1,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "sources-4",
+   "note": ""
+  },
+  {
+   "id": "svrs-cclasstrib",
+   "title": "SVRS cClassTrib / CST IBS-CBS tables (Informe Técnico 2025.002)",
+   "issuer": "SVRS (state consortium)",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "summary impact 16",
+   "note": "Pin version v1.70/v1.71."
+  },
+  {
+   "id": "unicode-uax15",
+   "title": "Unicode UAX #15",
+   "issuer": "Unicode",
+   "tier": 2,
+   "status": "read",
+   "url": "https://unicode.org/reports/tr15/",
+   "phase1Ref": "sources-4 #2",
+   "note": ""
+  },
+  {
+   "id": "viacep",
+   "title": "ViaCEP",
+   "issuer": "community",
+   "tier": 2,
+   "status": "read",
+   "url": "https://viacep.com.br/",
+   "phase1Ref": "apis.md; D2",
+   "note": "No SLA."
+  },
+  {
+   "id": "whatwg-html-email",
+   "title": "WHATWG HTML: valid e-mail address",
+   "issuer": "WHATWG",
+   "tier": 2,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "sources-4; D9",
+   "note": ""
+  }
+ ]
+}

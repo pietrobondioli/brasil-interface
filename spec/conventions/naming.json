@@ -1,0 +1,126 @@
+{
+  "$comment": "Naming map read by codegen, docs, CLI and MCP (conventions C-NAME-*). Names are derived mechanically from the spec id domain.op: split lowerCamel into words (acronyms are words), then apply the case below. 'predicate' applies to ops matching ^is[A-Z].",
+  "words": "split on lowerCamel boundaries and before a digit run that follows a letter only when the digits end the id (cid10 -> [cid10]); acronyms are ordinary words",
+  "exceptions": {},
+  "languages": {
+    "ts": {
+      "package": { "core": "@brasil-interface/core", "apis": "@brasil-interface/apis" },
+      "module": "{package}/{domain:kebab}",
+      "namespace": "{domain:camel}",
+      "function": "{op:camel}",
+      "predicate": "{op:camel}",
+      "none": "null",
+      "error": "BrasilInterfaceError",
+      "options": "object",
+      "enum": "string-literal"
+    },
+    "python": {
+      "package": { "core": "brasil_interface", "apis": "brasil_interface_apis" },
+      "module": "{package}.{domain:snake}",
+      "function": "{op:snake}",
+      "predicate": "{op:snake}",
+      "none": "None",
+      "error": "BrasilInterfaceError",
+      "options": "keyword-only",
+      "enum": "string-literal"
+    },
+    "java": {
+      "package": { "core": "io.github.pietrobondioli.brasilinterface", "apis": "io.github.pietrobondioli.brasilinterface.apis" },
+      "module": "{package}.{domain:pascal}",
+      "function": "{op:camel}",
+      "predicate": "{op:camel}",
+      "none": "Optional<T>",
+      "error": "BrasilInterfaceException",
+      "options": "record-builder",
+      "enum": "enum:UPPER_SNAKE"
+    },
+    "php": {
+      "package": { "core": "BrasilInterface", "apis": "BrasilInterface\\Apis" },
+      "module": "{package}\\{domain:pascal}",
+      "function": "{op:camel}",
+      "predicate": "{op:camel}",
+      "none": "null",
+      "error": "BrasilInterfaceException",
+      "options": "named-args",
+      "enum": "backed-enum:Pascal"
+    },
+    "csharp": {
+      "package": { "core": "BrasilInterface", "apis": "BrasilInterface.Apis" },
+      "module": "{package}.{domain:pascal}",
+      "function": "{op:pascal}",
+      "predicate": "{op:pascal}",
+      "asyncSuffix": "Async",
+      "none": "T?",
+      "error": "BrasilInterfaceException",
+      "options": "optional-named-params",
+      "enum": "enum:Pascal"
+    },
+    "go": {
+      "package": { "core": "github.com/pietrobondioli/brasil-interface/packages/go", "apis": "github.com/pietrobondioli/brasil-interface/packages/go-apis" },
+      "module": "{package}/{domain:lower}",
+      "function": "{op:pascal}",
+      "predicate": "{op:pascal}",
+      "none": "(T, bool)",
+      "error": "*Error (errors.Is sentinels)",
+      "options": "functional-options:With{option:pascal}",
+      "enum": "typed-const:{option:pascal}{value:pascal}"
+    },
+    "rust": {
+      "package": { "core": "brasil_interface", "apis": "brasil_interface_apis" },
+      "module": "{package}::{domain:snake}",
+      "function": "{op:snake}",
+      "predicate": "{op:snake}",
+      "withOptions": "{op:snake}_with",
+      "none": "Option<T>",
+      "error": "Error (enum)",
+      "options": "struct-default",
+      "enum": "enum:Pascal"
+    },
+    "ruby": {
+      "package": { "core": "brasil_interface", "apis": "brasil_interface-apis" },
+      "module": "BrasilInterface::{domain:pascal}",
+      "function": "{op:snake}",
+      "predicate": "{op:strip-is:snake}?",
+      "none": "nil",
+      "error": "BrasilInterface::Error",
+      "options": "kwargs",
+      "enum": "symbol"
+    },
+    "dart": {
+      "package": { "core": "brasil_interface", "apis": "brasil_interface_apis" },
+      "module": "package:{package}/{domain:snake}.dart",
+      "importPrefix": "{domain:camel}",
+      "function": "{op:camel}",
+      "predicate": "{op:camel}",
+      "none": "null",
+      "error": "BrasilInterfaceException",
+      "options": "named-params",
+      "enum": "enum:camel"
+    },
+    "elixir": {
+      "package": { "core": "brasil_interface", "apis": "brasil_interface_apis" },
+      "module": "BrasilInterface.{domain:pascal}",
+      "function": "{op:snake}",
+      "predicate": "{op:strip-is:snake}?",
+      "raising": "{op:snake}!",
+      "none": "nil",
+      "error": "{:error, %BrasilInterface.Error{}}",
+      "options": "keyword-list",
+      "enum": "atom"
+    },
+    "cli": {
+      "command": "brasili {domain:kebab} {op:kebab}"
+    },
+    "mcp": {
+      "tool": "grouped (catalog field mcpTool)",
+      "domainArg": "{domain:camel}"
+    }
+  },
+  "examples": [
+    { "id": "cpf.isValid", "ts": "cpf.isValid", "python": "cpf.is_valid", "java": "Cpf.isValid", "php": "Cpf::isValid", "csharp": "Cpf.IsValid", "go": "cpf.IsValid", "rust": "cpf::is_valid", "ruby": "Cpf.valid?", "dart": "cpf.isValid", "elixir": "Cpf.valid?", "cli": "brasili cpf is-valid" },
+    { "id": "licensePlate.convertToMercosul", "ts": "licensePlate.convertToMercosul", "python": "license_plate.convert_to_mercosul", "java": "LicensePlate.convertToMercosul", "php": "LicensePlate::convertToMercosul", "csharp": "LicensePlate.ConvertToMercosul", "go": "licenseplate.ConvertToMercosul", "rust": "license_plate::convert_to_mercosul", "ruby": "LicensePlate.convert_to_mercosul", "dart": "licensePlate.convertToMercosul", "elixir": "LicensePlate.convert_to_mercosul", "cli": "brasili license-plate convert-to-mercosul" },
+    { "id": "phone.isValidMobile", "ruby": "Phone.valid_mobile?", "elixir": "Phone.valid_mobile?", "python": "phone.is_valid_mobile", "go": "phone.IsValidMobile" },
+    { "id": "nfeKey.getInfo", "java": "NfeKey.getInfo", "go": "nfekey.GetInfo", "rust": "nfe_key::get_info", "python": "nfe_key.get_info" },
+    { "id": "cid10.get", "java": "Cid10.get", "python": "cid10.get", "ts": "@brasil-interface/core/cid10" }
+  ]
+}

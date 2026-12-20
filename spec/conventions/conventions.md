@@ -1,0 +1,186 @@
+# Cross-cutting conventions
+
+Status: **draft for freeze** (Phase 2). Every rule here has an id (`C-…`) so specs, behaviour docs, codegen and review findings can point at it. Choices Pietro should look at are in [`../DECISIONS.md`](../DECISIONS.md) and are linked as `DEC-n`.
+
+These conventions bind every function in [`../catalog/catalog.json`](../catalog/catalog.json), in all 10 languages, the CLI and the MCP server. The per-language names are machine-readable in [`naming.json`](naming.json).
+
+---
+
+## 1. Function kinds and canonical signatures
+
+Every catalog function has exactly one `kind`. The kind fixes the shape of the signature, the error behaviour and the case kinds the conformance harness runs. A domain cannot invent a new shape; it needs a new kind here first.
+
+| Kind | Ops (catalog) | Canonical signature | On bad input |
+|---|---|---|---|
+| `predicate` | `isValid`, `isValidLandline`, `isValidMobile`, `isValidService`, `isHoliday`, `isBusinessDay` | `(value, options?) -> bool` | Returns `false` for any bad **value**. Raises `invalid_argument` only for a bad **option** (C-ERR-3) |
+| `format` | `format` | `(value: string, options?) -> string` | Raises `invalid_input` |
+| `parse` | `parse` | `(value: string, options?) -> string` (canonical form) | Raises `invalid_input` |
+| `generate` | `generate` | `(options?) -> string` (canonical form unless `formatted: true`) | Raises `invalid_argument` for bad options |
+| `inspect` | `getInfo`, `getFormat`, `getState` | `(value: string, options?) -> Record` | Raises `invalid_input` (shape) or `invalid_check_digit` |
+| `lookup` | `get`, `getBy*`, `getCodeByName`, `getNameByCode`, `getCapital`, `getTimezone`, `getDescription`, `getRegions`, `getHolidays` | `(key, options?) -> Record \| none` | Well-formed key not in the table -> **none** (C-NULL-1). Malformed key -> `invalid_input` |
+| `list` | `list`, `listBy*` | `(filter?, options?) -> Record[]` | Unknown filter value -> `invalid_argument`. Empty result -> empty list |
+| `convert` | `convertTo*`, `removeInternationalDialingCode`, `removeAccents`, `capitalize` | `(value, options?) -> value` | Raises `invalid_input` |
+| `calendar` | `addBusinessDays`, `subBusinessDays`, `differenceInBusinessDays` | `(date, n \| date, options) -> date \| int` | Raises `invalid_argument` / `unsupported` |
+| `network` | API client operations, `cep.getAddressInfo`, `cep.getInfoByAddress` | `(args..., options?) -> Record \| Record[] \| none`, async where the platform is async (C-NET-1) | Raises a network error kind (C-ERR-2) |
+
+Rules:
+
+- **C-SIG-1.** `isValid` never raises because of the value. Any string (empty, garbage, too long, wrong case) gives `false`. Non-string values in dynamic languages give `false`.
+- **C-SIG-2.** `format` and `parse` check **shape only** (length, alphabet, fixed prefixes after normalisation). They do not check check digits. `isValid` is the only function that answers "is this a real-looking number". Reason and the rejected alternative: DEC-4.
+- **C-SIG-3.** `format(x)` returns the domain's display mask. `parse(x)` returns the canonical form (C-NORM-6). For every `x` where `parse(x)` succeeds: `parse(format(parse(x))) == parse(x)` and `isValid(x) == isValid(parse(x)) == isValid(format(parse(x)))`. These are conformance round-trip cases and Lean theorems.
+- **C-SIG-4.** No partial (as-you-type) formatting. A value with the wrong length is `invalid_input` for `format`. DEC-5.
+- **C-SIG-5.** `generate` returns a value that is valid in **every** mode (C-MODE-3) and, for documents, is marked "test data only" in docs, CLI help and the MCP tool description (design G9). No `seed` parameter in v1.0. DEC-6.
+- **C-SIG-6.** `inspect` functions require a valid value (as `isValid` with default options). They never return partial info for an invalid value.
+- **C-SIG-7.** A function has at most one options parameter. All options are optional and have a default stated in the contract. No positional booleans.
+- **C-SIG-8.** Functions are pure and stateless, apart from `generate` (randomness) and `network`. No module-level state, no caches that change results, no dependence on call order (the v1 `decideStrategy` bug, summary item 11).
+- **C-SIG-9.** Domain functions that need a UF take it as an explicit argument (`ie.isValid(value, uf)`), not as an option, because the result is meaningless without it.
+
+## 2. Names (10 languages)
+
+The machine-readable map is [`naming.json`](naming.json). Codegen, docs, CLI and MCP read only that file. The rules:
+
+- **C-NAME-1.** Spec ids are `domain.op` in lowerCamelCase, from brazilian-utils where the function exists there (design decision #1). New ids follow the same pattern (`rg.isValid`, `ie.format`).
+- **C-NAME-2.** Words split on lowerCamel boundaries. Acronyms are words: `nfeKey` -> `NfeKey`, `cnpj` -> `Cnpj`, `cid10` -> `Cid10`. We never upper-case acronyms (`CNPJ`), in any language, so the name is mechanical. DEC-7.
+- **C-NAME-3.** A predicate `isX` becomes `x?` in Ruby and Elixir (`isValid` -> `valid?`, `isHoliday` -> `holiday?`, `isValidMobile` -> `valid_mobile?`). Every other language keeps the `is` prefix in its own case.
+
+| Language | Module of domain `licensePlate` | `cpf.isValid` | `licensePlate.convertToMercosul` | Options |
+|---|---|---|---|---|
+| TS/JS | `@brasil-interface/core/license-plate`, namespace `licensePlate` | `cpf.isValid(v)` | `licensePlate.convertToMercosul(v)` | object literal, typed interface |
+| Python | `brasil_interface.license_plate` | `cpf.is_valid(v)` | `license_plate.convert_to_mercosul(v)` | keyword-only args |
+| Java | `io.github.pietrobondioli.brasilinterface.LicensePlate` (final class, static methods) | `Cpf.isValid(v)` | `LicensePlate.convertToMercosul(v)` | overload without options + `Options` record with builder |
+| PHP | `BrasilInterface\LicensePlate` (final class, static methods) | `Cpf::isValid($v)` | `LicensePlate::convertToMercosul($v)` | named args |
+| C# | `BrasilInterface.LicensePlate` (static class) | `Cpf.IsValid(v)` | `LicensePlate.ConvertToMercosul(v)` | optional named params |
+| Go | package `licenseplate` | `cpf.IsValid(v)` | `licenseplate.ConvertToMercosul(v)` | variadic functional options `cpf.WithMode(...)` (DEC-8) |
+| Rust | `brasil_interface::license_plate` | `cpf::is_valid(v)` | `license_plate::convert_to_mercosul(v)` | `Options` struct + `Default`, `_with(v, opts)` variant |
+| Ruby | `BrasilInterface::LicensePlate` (module functions) | `Cpf.valid?(v)` | `LicensePlate.convert_to_mercosul(v)` | kwargs |
+| Dart | `package:brasil_interface/license_plate.dart` (top-level functions, import with prefix) | `cpf.isValid(v)` | `licensePlate.convertToMercosul(v)` | named params |
+| Elixir | `BrasilInterface.LicensePlate` | `Cpf.valid?(v)` | `LicensePlate.convert_to_mercosul(v)` | keyword list |
+
+- **C-NAME-4.** Option names follow the same case rules (`formatted`, `mode`; Python `mode=`, Go `WithMode`, C# `mode:`). Enum values: TS/Python/Ruby/Elixir use lowercase string/symbol/atom (`"strict"`, `:strict`); Java/C#/PHP/Dart/Rust/Go use a typed enum (`Mode.STRICT`, `Mode.Strict`, `Mode::Strict`, `Mode.strict`, `cpf.ModeStrict`).
+- **C-NAME-5.** Record fields in results follow the language's field case (`ibgeCode` / `ibge_code` / `IbgeCode`). JSON output (CLI `--json`, MCP) always uses the spec's lowerCamel names.
+- **C-NAME-6.** CLI: `brasili <domain-kebab> <op-kebab>` (`brasili license-plate convert-to-mercosul ABC1234`). MCP: grouped tools (design §14.6) take `domain` as the spec domain id (`licensePlate`).
+
+## 3. Errors
+
+- **C-ERR-1. Offline error kinds (closed set):**
+
+| Kind | Meaning | Example |
+|---|---|---|
+| `invalid_input` | The value being processed has the wrong type, is empty, or has the wrong shape after normalisation | `cpf.format("123")` |
+| `invalid_check_digit` | Shape is right, check digit is wrong. Only raised by functions that need a valid value (`inspect`) | `cpf.getInfo("52998224726")` |
+| `invalid_argument` | A parameter other than the value (UF, option, date, count) is wrong. This is a programming error | `ie.isValid("…", "XX")`, `mode: "loose"` |
+| `unsupported` | Input is well-formed but the library has no rule or data for it on purpose (a hold, D-decision) | `date.isHoliday(d, "ES")` while ES is on hold (D6); `rg.isValid(v, "BA")` check digit (D5) |
+| `out_of_range` | A numeric or date value is outside the range the spec supports | `number.convertToWords(10**18)` |
+
+- **C-ERR-2. Network error kinds (apis only):** `network` (DNS, TLS, connection), `timeout`, `not_found` (HTTP 404 on a resource lookup, only when the op does not map 404 to none), `rate_limited` (429, carries `retryAfter` when given), `auth` (missing or rejected key), `upstream` (5xx, or a body that does not match the schema). A network op that finds nothing returns **none**, not `not_found`, when the API signals "no result" distinctly (e.g. ViaCEP `{"erro": true}`); the contract of each op says which.
+- **C-ERR-3.** Every error carries: `kind` (from the sets above, stable, tested), `function` (spec id), `message` (English, free text, not tested), and optionally `rule` (the rule id that failed, e.g. `cpf.R2`) and `field` (the argument name for `invalid_argument`). DEC-9.
+- **C-ERR-4. One error type per package per language**, with `kind` as an enum field. Language mapping:
+
+| Language | Error type | `kind` |
+|---|---|---|
+| TS | `class BrasilInterfaceError extends Error` | `err.kind: ErrorKind` (string union) |
+| Python | `class BrasilInterfaceError(ValueError)` | `err.kind: ErrorKind` (`enum.StrEnum`) |
+| Java | `final class BrasilInterfaceException extends RuntimeException` | `getKind(): ErrorKind` (enum) |
+| PHP | `final class BrasilInterfaceException extends \InvalidArgumentException` | `->kind: ErrorKind` (backed enum) |
+| C# | `sealed class BrasilInterfaceException : ArgumentException` | `.Kind: ErrorKind` (enum) |
+| Go | `*brasilinterface.Error` returned as `error`; sentinels `ErrInvalidInput`, … usable with `errors.Is` | `.Kind` |
+| Rust | `enum Error { InvalidInput{..}, InvalidCheckDigit{..}, … }` implementing `std::error::Error` | the variant |
+| Ruby | `class BrasilInterface::Error < ArgumentError` | `#kind` (symbol) |
+| Dart | `class BrasilInterfaceException extends FormatException` | `.kind` (enum) |
+| Elixir | `{:error, %BrasilInterface.Error{kind: atom}}` from plain functions, raised by the `!` variant | `.kind` |
+
+  `apis` packages use a sibling type (`BrasilInterfaceApiError`, …) with the C-ERR-2 kinds, so catching offline errors never swallows network errors.
+- **C-ERR-5. Elixir and Go return values.** Go: functions that can fail return `(T, error)`; predicates return `bool`; lookups return `(T, bool)`. Elixir: functions that can fail return `{:ok, v} | {:error, e}` and have a raising `name!/n` twin; predicates return booleans; lookups return `v | nil`. Rust: `Result<T, Error>`; lookups `Option<T>`.
+- **C-ERR-6.** No other exception type may escape a public function (no `IndexError`, `NullPointerException`, panic). The conformance harness asserts the type, not only "it threw". A panic in Rust or Go is a failed case.
+
+## 4. "No result" and options per language
+
+- **C-NULL-1.** "No result" is only for `lookup` and `network` ops where a well-formed key is absent. It is never used to signal invalid input.
+
+| Language | No result | Optional option value |
+|---|---|---|
+| TS | `null` (never `undefined`) | `?:` property |
+| Python | `None` | keyword default |
+| Java | `Optional<T>` (never `null` returned) | builder default |
+| PHP | `null` (`?T` return type) | named-arg default |
+| C# | `T?` (nullable reference types on) | optional param default |
+| Go | `(T, false)` | option not passed |
+| Rust | `Option<T>` | `Default` |
+| Ruby | `nil` | kwarg default |
+| Dart | `null` (`T?`) | named param default |
+| Elixir | `nil` | keyword default |
+
+- **C-NULL-2.** Lists are never null: an empty list means none matched.
+- **C-OPT-1.** Unknown option keys: behaviour is the language's own (Python and Ruby raise `TypeError`/`ArgumentError`, TS ignores them at runtime but fails type-check, Elixir raises `invalid_argument`). Not part of conformance, because static languages cannot express the case.
+- **C-OPT-2.** An option with a wrong value of the right type (`mode: "loose"`) raises `invalid_argument` in every language where the type system allows it to be passed.
+
+## 5. Input normalisation
+
+Normalisation runs first in every function that takes an identifier, in this order. It is a spec step with rule ids (`C-NORM-n`), so the Lean model and the oracle run the same steps.
+
+- **C-NORM-1. Identifiers are strings, never integers.** Signatures take `string`. Leading zeros are significant. Letters can appear (CNPJ since 07/2026, NFS-e positions 41 to 49, RG SP `X`, plates, VIN, passport). Dynamic languages: a number passed as the value is `invalid_input` (format/parse/inspect) or `false` (isValid). We do not convert numbers, because `int` drops leading zeros. DEC-10.
+- **C-NORM-2. Trim.** Strip leading and trailing whitespace (Unicode `White_Space`, which includes NBSP U+00A0 and the ideographic space).
+- **C-NORM-3. Mask characters.** Each domain declares its separator set in its contract (`separators`), e.g. CPF `.` `-`; CNPJ `.` `/` `-`; CEP `.` `-`; phone `(` `)` `-` `+` and space. Normalisation removes every separator in that set, at any position, any number of times. The ASCII space is a separator in every identifier domain. Any character that is not a separator and not in the domain's alphabet makes the value invalid. We do **not** strip "all non-digits". DEC-11.
+- **C-NORM-4. Digits are ASCII `0`-`9` only.** Other Unicode decimal digits (Arabic-Indic, Devanagari, fullwidth `０`-`９`, mathematical digits) are invalid characters. No NFKC. DEC-12.
+- **C-NORM-5. Letter case.** Letters must be in the case the source defines. CNPJ: upper-case only (D13); lower-case `a`-`z` in a CNPJ is invalid. The same rule holds for every domain whose source writes letters upper-case (plates, VIN, passport, RG SP `X`, NFS-e key). Pix EVP keys are lower-case only (Pix DICT). Domains where the source defines no case (email local part, text functions) say so in their doc. DEC-13 (this is the D13 reading Pietro should confirm).
+- **C-NORM-6. Canonical form** = the value after C-NORM-2 to C-NORM-5, with no separators: `52998224725`, `12ABC34501DE35`, `ABC1D23`. `parse` returns it. `generate` returns it unless `formatted: true`.
+- **C-NORM-7. No implicit padding.** A value shorter than the domain's length is invalid. Where a source defines padding (RENAVAM 9 to 11 digits, Portaria DENATRAN 27/2013; SUFRAMA 8 to 9 digits, NF-e layout), the domain states it as its own rule with a rule id, and only that domain pads.
+- **C-NORM-8. Length cap.** Inputs longer than 256 characters (after nothing; raw length) are rejected before any work, to bound cost in the CLI, MCP and fuzzing. `isValid` returns `false`; others raise `invalid_input`.
+- **C-NORM-9.** UF arguments: two ASCII letters, case-insensitive (`sp` = `SP`), trimmed. Unknown UF -> `invalid_argument`. UF is an argument, not data, so case is relaxed here on purpose.
+
+## 6. Strict and permissive modes (D18)
+
+- **C-MODE-1.** Only functions listed below take `mode`. Values: `permissive` (default) and `strict`. Adding `mode` to another function needs a D-decision.
+
+| Function(s) | `permissive` (default) | `strict` | Basis |
+|---|---|---|---|
+| `voterId.isValid` | UF 01 (SP) or 02 (MG) with remainder 0: accept check digit 0 or 1 | Remainder 0 gives 1 only | D18; deep research A4 (Tier 2) |
+| `vin.isValid` | Length 17, alphabet `[A-HJ-NPR-Z0-9]`, model-year code at position 10. No check digit | Also ISO 3779 check digit at position 9 (weights 8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2; mod 11; 10 -> `X`) | D18; Res. CONTRAN 968/2022 (report reading) |
+| `pixKey.isValid`, `pixKey.getInfo` (phone keys) | E.164 syntax `+55` + 2-digit area code `[1-9]{2}` + 9 + 8 digits | Area code must be one of the 67 active DDDs | D18; deep research A15 |
+| `ie.isValid`, `ie.parse`, `ie.format` | Accept every format variant still in circulation for the UF (BA 8 or 9, PE 9 or 14, RN 9 or 10, TO 9 or 11, MT 9 to 11, SP industrial or rural) | Accept only the variant(s) the current source issues today; where that is on hold (D8), strict raises `unsupported` | D18, D8 |
+
+- **C-MODE-2.** Permissive never rejects a value that strict accepts. (Conformance property and Lean lemma: `strict ⊆ permissive`.)
+- **C-MODE-3.** `generate` ignores `mode` and always produces values valid under `strict`.
+- **C-MODE-4.** Product rules that reject numbers issued today (MA prefix 12, GO prefixes, AL type digits, TO type codes, AM all-zero base) are **not** modes. Each is a rule with its own id and is on or off in the spec by a D-decision, so every language behaves the same. See D8 and the IE doc.
+
+## 7. Provenance
+
+- **C-PROV-1. Function provenance** (catalog field `provenance`):
+  - `official`: every normative rule of the function rests on a Tier 1 source (law, decree, resolution, normative instruction, government manual, STF ruling).
+  - `consensus`: at least one rule rests on Tier 2 only (open-data validators, acquirer or ERP docs, SINTEGRA printouts, secondary guides) (D0).
+  - `none`: the function has no normative rule; its behaviour is our convention (text helpers, generator randomness aside from validity).
+  The function's provenance is the weakest of its normative rules. Rules marked `convention` (normalisation, error behaviour, product choices such as rejecting all-same digits where no source requires it) are listed in the docs as conventions and do not lower the label.
+- **C-PROV-2. Source status** (catalog `sourceStatus`, also per rule in docs): `read` (we fetched and read the text), `report` (only the deep-research report or a shard cites it; we have not read it), `unconfirmed` (no source found that states the rule; the rule is our best reading and is marked so in docs). Nothing ships as `official` with `sourceStatus: unconfirmed`.
+- **C-PROV-3. Case source kinds** (spec `cases[].source.kind`): `official` (printed in a Tier 1 document), `secondary` (printed in a Tier 2 source, or a real document number published by an authority, e.g. an STF process number), `derived` (computed by us from a cited rule; D0's "derived"; never a source of truth), `model` (generated by the Lean oracle), `convention` (non-normative behaviour fixed in this file). A case with no `source` fails CI.
+- **C-PROV-4.** Every rule cites `source id + locator` (article, page, section, question number). Source ids live in [`../catalog/sources.json`](../catalog/sources.json).
+- **C-PROV-5.** Docs, CLI `--help` and MCP descriptions show the provenance label. Consensus functions say in one line what the consensus rests on.
+
+## 8. Network operations
+
+- **C-NET-1.** Async where the platform is async: TS (`Promise`), Dart (`Future`), C# (`Task`, method name suffix `Async`), Elixir (plain call, the BEAM schedules). Sync in Python, Java, PHP, Go (`context.Context` first argument), Ruby, Rust (`ureq`, blocking). DEC-14.
+- **C-NET-2.** Every client takes `baseUrl`, `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`) and, where needed, `apiKey`. No global configuration.
+- **C-NET-3.** Clients never retry non-idempotent calls. GET retries: at most 2, on `network`, `timeout`, 502, 503, 504, with backoff; honour `Retry-After` on 429 by raising `rate_limited` (no silent sleep).
+- **C-NET-4.** No network call from `core`. `cep.getAddressInfo` and `cep.getInfoByAddress` keep their ids but ship in `apis` (DEC-3).
+
+## 9. Versioning
+
+- **C-VER-1.** Independent semver per package, plus a `SPEC_VERSION` constant (design §9).
+- **C-VER-2. Spec semver** (`spec/VERSION`):
+  - major: a signature, option name, error kind or canonical form changes, or a function is removed;
+  - minor: new functions, new options, a rule change that follows a change in the law or source (the change log cites the act), new data release;
+  - patch: doc, citation or case fixes that change no output.
+  A rule change that follows the law is minor on purpose: tracking the law is the product's promise. The change log entry names the act and the date it takes effect. DEC-15.
+- **C-VER-3.** Data tables carry their own `dataVersion` (source publication date) and are released as minor versions of `data` packages.
+- **C-VER-4.** A language package's major version moves only when its public API breaks, independent of the spec version.
+
+## 10. Documentation language
+
+- **C-DOC-1.** Every behaviour doc, summary and rule text exists in PT-BR and EN. **PT-BR is normative**: if the two differ, PT-BR wins and the EN text is a bug. DEC-16.
+- **C-DOC-2.** Quotes from laws stay in Portuguese in both docs, in quotation marks, with the act, article and page. The EN doc adds a translation after the quote.
+- **C-DOC-3.** Both docs carry the same rule ids, examples and case table. CI compares the rule id sets.
+- **C-DOC-4.** Error messages from the libraries are English only (C-ERR-3); the docs list each `kind` with a PT-BR explanation.
+- **C-DOC-5.** Plain words, short sentences, no em dashes. Generated docs inherit this.
+
+## 11. Behaviour docs
+
+Each domain has `spec/domains/<domain>/rules.pt-br.md` and `rules.en.md`, written to [`behaviour-doc-template.md`](behaviour-doc-template.md). A behaviour doc is the plain-words version of what the contract will encode. It comes **before** the JSON contract (design G1). Every rule gets an id `<domain>.R<n>`, stable once approved: rule ids are never renumbered, only deprecated.
