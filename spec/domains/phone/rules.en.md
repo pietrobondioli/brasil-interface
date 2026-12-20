@@ -111,7 +111,7 @@ Exclusions (`dr-a11`): the candidates are 11 to 99 (89 codes). Out: every code e
 - `"11 3333-3333"`, `"11-99999-9999"`, `"(11) 99999-9999"`: all valid. Separators at any position (R2). Convention.
 - `"11/3333-3333"`, `"11.3333.3333"`: `/` and `.` are not separators, so invalid (C-NORM-3, DEC-11). Convention.
 - `"+55 11 99999-9999"`: `isValid` false, because `+` is not a separator (R2). `removeInternationalDialingCode` first, then `isValid`, gives true. Convention, see Open point 2.
-- `"+1 (2)99999-9999"`: `isValid` false under R2. Literal C-NORM-3 (which removes `+`) gives true, because the digits `12999999999` read as DDD 12 plus a mobile. This is the reason for R2.
+- `"+1 (2)99999-9999"`: `isValid` false under R2. If `+` were removed as a separator, the digits `12999999999` would read as DDD 12 plus a mobile and give true. This is the reason for R2 and for `+` never being a separator.
 - `"55 3333-3333"`: valid (DDD 55 is in the RS list). `removeInternationalDialingCode` returns it unchanged (R9).
 - `"011 99999-9999"`: invalid (12 digits). The trunk `0` is not handled (Open point 4).
 - `"1133333"` (too short), `"1199999999999"` (too long): invalid (R1). No padding, no truncation.

@@ -609,7 +609,7 @@
        },
        "type": {
         "type": "string",
-        "pattern": "^(string|bool|int|decimal|date|uf|enum<[a-z0-9,]+>|record<[A-Z][A-Za-z0-9]*>|list<.+>|optional<.+>)$"
+        "pattern": "^(string|bool|int|decimal|date|uf|enum<[a-z][A-Za-z0-9]*(,[a-z][A-Za-z0-9]*)*>|record<[A-Z][A-Za-z0-9]*>|list<.+>|optional<.+>)$"
        }
       }
      }
@@ -629,7 +629,7 @@
        },
        "type": {
         "type": "string",
-        "pattern": "^(string|bool|int|decimal|date|uf|enum<[a-z0-9,]+>|record<[A-Z][A-Za-z0-9]*>|list<.+>|optional<.+>)$"
+        "pattern": "^(string|bool|int|decimal|date|uf|enum<[a-z][A-Za-z0-9]*(,[a-z][A-Za-z0-9]*)*>|record<[A-Z][A-Za-z0-9]*>|list<.+>|optional<.+>)$"
        },
        "default": {},
        "rule": {
@@ -646,7 +646,7 @@
      "properties": {
       "type": {
        "type": "string",
-       "pattern": "^(string|bool|int|decimal|date|uf|enum<[a-z0-9,]+>|record<[A-Z][A-Za-z0-9]*>|list<.+>|optional<.+>)$"
+       "pattern": "^(string|bool|int|decimal|date|uf|enum<[a-z][A-Za-z0-9]*(,[a-z][A-Za-z0-9]*)*>|record<[A-Z][A-Za-z0-9]*>|list<.+>|optional<.+>)$"
       }
      }
     },

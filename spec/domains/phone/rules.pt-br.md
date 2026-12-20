@@ -111,7 +111,7 @@ Exclusões (`dr-a11`): os candidatos são 11 a 99 (89 códigos). Ficam de fora t
 - `"11 3333-3333"`, `"11-99999-9999"`, `"(11) 99999-9999"`: todos válidos. Separadores em qualquer posição (R2). Convenção.
 - `"11/3333-3333"`, `"11.3333.3333"`: `/` e `.` não são separadores, então são inválidos (C-NORM-3, DEC-11). Convenção.
 - `"+55 11 99999-9999"`: `isValid` falso, porque `+` não é separador (R2). Com `removeInternationalDialingCode` antes e depois `isValid`, dá verdadeiro. Convenção, ver Ponto em aberto 2.
-- `"+1 (2)99999-9999"`: `isValid` falso pela R2. A C-NORM-3 ao pé da letra (que remove `+`) daria verdadeiro, porque os dígitos `12999999999` leem como DDD 12 mais um móvel. Esse é o motivo da R2.
+- `"+1 (2)99999-9999"`: `isValid` falso pela R2. Se `+` fosse removido como separador, os dígitos `12999999999` seriam lidos como DDD 12 mais um móvel e dariam verdadeiro. Esse é o motivo da R2 e de `+` nunca ser separador.
 - `"55 3333-3333"`: válido (DDD 55 está na lista do RS). `removeInternationalDialingCode` devolve sem mudança (R9).
 - `"011 99999-9999"`: inválido (12 dígitos). O zero de tronco não é tratado (Ponto em aberto 4).
 - `"1133333"` (curto demais), `"1199999999999"` (longo demais): inválidos (R1). Sem preenchimento, sem corte.

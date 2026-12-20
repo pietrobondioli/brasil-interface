@@ -191,7 +191,7 @@ Canonical types (codegen maps each to the language type through `naming.json`):
 | `decimal` | exact decimal, never binary float | string `"1234.56"` |
 | `date` | calendar date, no time zone. The type each language uses is not decided yet (DECISIONS.md, open item); every `date` function is pending until it is | string `"2026-12-20"` |
 | `uf` | a `string` in every language, validated at runtime against the 27 UF codes (C-NORM-9); never a typed enum | string |
-| `enum<a,b,…>` | closed set, for option values only (C-NAME-4); record fields with a closed set of values are `string` (C-NORM-9) | string |
+| `enum<a,b,…>` | closed set, for option values only (C-NAME-4); values are lowerCamel ASCII (`viaCep`), so every language can map them; record fields with a closed set of values are `string` (C-NORM-9) | string |
 | `record<Name>` | a type from `types` | object, lowerCamel fields |
 | `list<T>`, `optional<T>` | list (never null, C-NULL-2), value or none (C-NULL-1) | array, value or `null` |
 
