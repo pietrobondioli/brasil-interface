@@ -11,7 +11,7 @@ nix develop .#docs -c bash -c 'cd docs && npm ci && npm run dev'
 Regenerate the pages after a spec change, from the repo root:
 
 ```sh
-nix develop .#docs -c python3 -I tools/codegen/main.py
+nix develop .#docs -c python3 -E -s -m tools.codegen.main
 ```
 
 Build the static site into `docs/dist`:

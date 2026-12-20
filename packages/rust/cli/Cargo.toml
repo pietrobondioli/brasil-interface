@@ -1,6 +1,9 @@
 [package]
 name = "brasili"
 description = "brasil-interface CLI and MCP server"
+readme = "README.md"
+keywords = ["brazil", "cpf", "cnpj", "mcp", "cli"]
+categories = ["command-line-utilities", "value-formatting"]
 version.workspace = true
 edition.workspace = true
 license.workspace = true

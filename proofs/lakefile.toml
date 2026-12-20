@@ -1,0 +1,17 @@
+name = "proofs"
+defaultTargets = ["Brasil", "Evidence", "oracle"]
+# Every Lean linter, warnings as errors. `weak.` because the linter options are declared in Lean itself.
+moreLeanArgs = ["-Dweak.linter.all=true"]
+
+[[lean_lib]]
+name = "Brasil"
+
+[[lean_lib]]
+name = "Evidence"
+
+[[lean_exe]]
+name = "oracle"
+root = "Oracle"
+
+[leanOptions]
+warningAsError = true

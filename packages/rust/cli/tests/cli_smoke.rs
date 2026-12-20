@@ -1,11 +1,14 @@
 //! Runs the shared spec cases through the real binary, and checks batch mode.
 
+use std::error::Error;
 use std::fs;
 use std::io::Write;
 use std::path::PathBuf;
 use std::process::{Command, Output, Stdio};
 
 use serde_json::{Value, json};
+
+type TestResult = Result<(), Box<dyn Error>>;
 
 fn bin() -> Command {
     Command::new(env!("CARGO_BIN_EXE_brasili"))
@@ -27,27 +30,30 @@ fn kebab(ident: &str) -> String {
     out
 }
 
-fn run(args: &[&str]) -> Output {
-    bin().args(args).output().expect("brasili runs")
+fn run(args: &[&str]) -> std::io::Result<Output> {
+    bin().args(args).output()
 }
 
 #[test]
-fn spec_cases_match_the_binary() {
-    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../spec-draft/cases");
-    let mut files: Vec<PathBuf> = fs::read_dir(&dir)
-        .expect("spec-draft/cases")
-        .map(|entry| entry.expect("entry").path())
-        .filter(|path| path.extension().is_some_and(|ext| ext == "json"))
-        .collect();
+fn spec_cases_match_the_binary() -> TestResult {
+    let dir = std::env::var_os("BRASIL_REPO_ROOT")
+        .map_or_else(
+            || PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../.."),
+            PathBuf::from,
+        )
+        .join("spec-draft/cases");
+    let mut files: Vec<PathBuf> = fs::read_dir(&dir)?
+        .map(|entry| entry.map(|e| e.path()))
+        .collect::<Result<_, _>>()?;
+    files.retain(|path| path.extension().is_some_and(|ext| ext == "json"));
     files.sort();
 
     let mut ran = 0;
     let mut failures = Vec::new();
     for path in files {
-        let doc: Value =
-            serde_json::from_str(&fs::read_to_string(&path).expect("read")).expect("json");
-        for case in doc["cases"].as_array().expect("cases") {
-            let id = case["id"].as_str().expect("id");
+        let doc: Value = serde_json::from_str(&fs::read_to_string(&path)?)?;
+        for case in doc["cases"].as_array().ok_or("cases")? {
+            let id = case["id"].as_str().ok_or("id")?;
             let tags: Vec<&str> = case["tags"]
                 .as_array()
                 .map(|tags| tags.iter().filter_map(Value::as_str).collect())
@@ -64,10 +70,10 @@ fn spec_cases_match_the_binary() {
             };
             let inputs: Vec<&str> = case["args"]
                 .as_array()
-                .expect("args")
+                .ok_or("args")?
                 .iter()
-                .map(|a| a.as_str().expect("string argument"))
-                .collect();
+                .map(|a| a.as_str().ok_or("string argument"))
+                .collect::<Result<_, _>>()?;
             let mut argv = vec![kebab(domain), kebab(op)];
             argv.extend(inputs.iter().map(|a| (*a).to_owned()));
             if let Some(options) = case["options"].as_object() {
@@ -79,12 +85,14 @@ fn spec_cases_match_the_binary() {
                             argv.push(format!("--{}", kebab(name)));
                             argv.push(choice.clone());
                         }
-                        other => panic!("{id}: unsupported option value {other}"),
+                        other => {
+                            return Err(format!("{id}: unsupported option value {other}").into());
+                        }
                     }
                 }
             }
             argv.push("--json".to_owned());
-            let output = bin().args(&argv).output().expect("brasili runs");
+            let output = bin().args(&argv).output()?;
             let stdout = String::from_utf8_lossy(&output.stdout).into_owned();
 
             let (want_code, want) = if let Some(returns) = expect.get("returns") {
@@ -96,10 +104,10 @@ fn spec_cases_match_the_binary() {
             };
             ran += 1;
             let got: Value = serde_json::from_str(stdout.trim()).unwrap_or(Value::Null);
-            let matches = match want.get("error") {
-                Some(error) => got["error"]["kind"] == error["kind"],
-                None => got == want,
-            };
+            let matches = want.get("error").map_or_else(
+                || got == want,
+                |error| got["error"]["kind"] == error["kind"],
+            );
             if output.status.code() != Some(want_code) || !matches {
                 failures.push(format!(
                     "{id}: {argv:?} exit {:?} got {stdout}",
@@ -115,64 +123,98 @@ fn spec_cases_match_the_binary() {
         failures.len(),
         failures.join("\n")
     );
+    Ok(())
 }
 
-fn batch(args: &[&str], input: &str) -> Output {
+fn batch(args: &[&str], input: &str) -> std::io::Result<Output> {
     let mut child = bin()
         .args(args)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
-        .spawn()
-        .expect("brasili runs");
-    child
-        .stdin
-        .take()
-        .expect("stdin")
-        .write_all(input.as_bytes())
-        .expect("write stdin");
-    child.wait_with_output().expect("output")
+        .spawn()?;
+    if let Some(mut stdin) = child.stdin.take() {
+        stdin.write_all(input.as_bytes())?;
+    }
+    child.wait_with_output()
 }
 
 #[test]
-fn batch_prints_one_line_per_value() {
+fn batch_prints_one_line_per_value() -> TestResult {
     let output = batch(
         &["cpf", "is-valid", "-"],
         "529.982.247-25\n111.444.777-35\n000\n",
-    );
+    )?;
     assert_eq!(output.status.code(), Some(0));
     assert_eq!(
         String::from_utf8_lossy(&output.stdout),
         "true\ntrue\nfalse\n"
     );
+    Ok(())
 }
 
 #[test]
-fn batch_reports_each_error_on_its_line_and_exits_1() {
-    let output = batch(&["cpf", "parse", "-"], "529.982.247-25\n12\n");
+fn batch_reports_each_error_on_its_line_and_exits_1() -> TestResult {
+    let output = batch(&["cpf", "parse", "-"], "529.982.247-25\n12\n")?;
     assert_eq!(output.status.code(), Some(1));
     assert_eq!(
         String::from_utf8_lossy(&output.stdout),
         "52998224725\ncpf.parse: invalid_input: wrong length or characters\n"
     );
+    Ok(())
 }
 
 #[test]
-fn usage_errors_exit_2() {
-    assert_eq!(run(&["cpf", "is-valid"]).status.code(), Some(2));
-    assert_eq!(run(&["cpf", "generate", "x"]).status.code(), Some(2));
+fn usage_errors_exit_2() -> TestResult {
+    assert_eq!(run(&["cpf", "is-valid"])?.status.code(), Some(2));
+    assert_eq!(run(&["cpf", "generate", "x"])?.status.code(), Some(2));
     assert_eq!(
-        run(&["voter-id", "is-valid", "1", "--mode", "loose"])
+        run(&["voter-id", "is-valid", "1", "--mode", "loose"])?
             .status
             .code(),
         Some(2)
     );
+    Ok(())
 }
 
 #[test]
-fn generate_help_says_test_data_only() {
-    let output = run(&["cpf", "generate", "--help"]);
+fn generate_help_says_test_data_only() -> TestResult {
+    let output = run(&["cpf", "generate", "--help"])?;
     let text = String::from_utf8_lossy(&output.stdout).to_lowercase();
     assert!(text.contains("test data only"), "{text}");
     assert!(text.contains("provenance: consensus"), "{text}");
+    Ok(())
+}
+
+#[test]
+fn a_failed_call_prints_its_error_on_stderr() -> TestResult {
+    let output = run(&["cpf", "parse", "12"])?;
+    assert_eq!(output.status.code(), Some(1));
+    assert_eq!(output.stdout, Vec::<u8>::new());
+    assert_eq!(
+        String::from_utf8_lossy(&output.stderr),
+        "cpf.parse: invalid_input: wrong length or characters\n"
+    );
+    Ok(())
+}
+
+#[test]
+fn batch_stops_on_unreadable_input() -> TestResult {
+    let output = batch(&["cpf", "is-valid", "-"], "")?;
+    assert_eq!(output.status.code(), Some(0));
+    let output = {
+        let mut child = bin()
+            .args(["cpf", "is-valid", "-"])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()?;
+        if let Some(mut stdin) = child.stdin.take() {
+            stdin.write_all(&[0xff, b'\n'])?;
+        }
+        child.wait_with_output()?
+    };
+    assert_eq!(output.status.code(), Some(1));
+    assert!(String::from_utf8_lossy(&output.stderr).contains("cannot read stdin"));
+    Ok(())
 }

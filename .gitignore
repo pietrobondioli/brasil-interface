@@ -6,3 +6,10 @@ dist/
 results/
 .direnv/
 *.log
+.coverage
+.coverage.*
+.stryker-tmp/
+reports/
+mutation.json
+coverage/
+mutants.out*

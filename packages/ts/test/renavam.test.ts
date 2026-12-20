@@ -9,6 +9,8 @@ describe("renavam", () => {
   });
 
   it("generates values that pass isValid", () => {
-    for (let i = 0; i < 50; i++) expect(renavam.isValid(renavam.generate())).toBe(true);
+    for (let i = 0; i < 50; i += 1) {
+      expect(renavam.isValid(renavam.generate())).toBe(true);
+    }
   });
 });

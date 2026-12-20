@@ -4,7 +4,7 @@ A new seed on every run (printed, so a failure can be replayed with --seed).
 Inputs per domain come from the contract (normalisation, length, mask) and the
 fuzz classes of contract-format.md §5.
 
-Usage: python3 -I tools/conformance/fuzz.py packages/<lang> [--oracle CMD] [--n 10000] [--seed S] [--domains ...]
+Usage: python3 -E -s -m tools.conformance.fuzz packages/<lang> [--oracle CMD] [--n 10000] [--seed S] [--domains ...]
 Default oracle: the contract interpreter (tools/contract/eval.py).
 """
 
@@ -14,41 +14,49 @@ import random
 import secrets
 import shlex
 import sys
+from collections.abc import Iterator
 from pathlib import Path
+from typing import Any, cast
+
+from tools.conformance.evalproc import Conformance, EvalProc, Response
+from tools.contract import interp
+
+type Contract = dict[str, Any]
+
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(ROOT / "tools/contract"))
-import interp  # noqa: E402
-from evalproc import EvalProc  # noqa: E402
 
 FAMILY = ["cpf", "cnpj", "pis", "voterId", "renavam"]  # cnh needs --oracle with the Lean oracle
-SPACES = [" ", " ", "　", "\t", " ", "﻿", "\u001c", "​"]
-UNICODE_DIGITS = ["０", "٠", "०", "\U0001d7ce"]
+CLASSES = ["valid", "masked", "near", "digits", "separators", "letters", "lowercase", "whitespace", "unicode", "long"]
+SPACES = [" ", "\xa0", "\u3000", "\t", "\u2007", "\ufeff", "\x1c", "\u200b"]
+UNICODE_DIGITS = ["\uff10", "\u0660", "\u0966", "\U0001d7ce"]
+MAX_PRINTED = 20
 
 
-def near_valid(rng: random.Random, c: dict) -> str:
+def near_valid(rng: random.Random, c: Contract) -> str:
+    """Replace one character of a valid value with another from its alphabet."""
     v = list(interp.generate(c, {}))
     i = rng.randrange(len(v))
     v[i] = rng.choice(interp.alphabet(c["normalisation"]["alphabet"]))
     return "".join(v)
 
 
-def draw(rng: random.Random, c: dict) -> str:
+def draw(rng: random.Random, c: Contract) -> str:
+    """One input for a domain."""
     try:
         return draw_class(rng, c)
-    except interp.NotInContract:
+    except interp.NotInContractError:
         # Custom descriptors (cnh): the interpreter cannot build valid values, so draw
         # canonical-shaped strings; about 1 in 100 is valid. Needs a Lean --oracle.
         n = c["normalisation"]
         return "".join(rng.choice(interp.alphabet(n["alphabet"])) for _ in range(rng.choice(n["length"])))
 
 
-def draw_class(rng: random.Random, c: dict) -> str:
+def draw_class(rng: random.Random, c: Contract) -> str:
+    """One input of a random class; a masked draw on a domain without a mask falls to `long`."""
     n = c["normalisation"]
-    alpha = interp.alphabet(n["alphabet"])
-    cls = rng.choice(["valid", "masked", "near", "digits", "separators", "letters", "lowercase", "whitespace", "unicode", "long"])
+    cls = rng.choice(CLASSES)
     if cls == "valid":
         return interp.generate(c, {})
     if cls == "masked" and n.get("mask"):
@@ -62,8 +70,14 @@ def draw_class(rng: random.Random, c: dict) -> str:
         for _ in range(rng.randint(1, 4)):
             v.insert(rng.randrange(len(v) + 1), rng.choice(n["separators"] + list(".-/_,")))
         return "".join(v)
+    return draw_text(rng, c, cls)
+
+
+def draw_text(rng: random.Random, c: Contract, cls: str) -> str:
+    """One input of a text class: letters, case, whitespace, unicode digits or length."""
+    n = c["normalisation"]
     if cls == "letters":
-        return "".join(rng.choice(alpha + "ABCXYZÇé") for _ in range(rng.choice(n["length"])))
+        return "".join(rng.choice(interp.alphabet(n["alphabet"]) + "ABCXYZÇé") for _ in range(rng.choice(n["length"])))
     if cls == "lowercase":
         return interp.generate(c, {}).lower()
     if cls == "whitespace":
@@ -76,10 +90,23 @@ def draw_class(rng: random.Random, c: dict) -> str:
     return interp.generate(c, {}) + " " * rng.choice([244, 245, 246, 300])
 
 
+def differences(lib: EvalProc, oracle: EvalProc, c: Contract, value: str) -> Iterator[tuple[str, Response, Response]]:
+    """Each (function, oracle answer, lib answer) that differs for one input."""
+    for op, f in c["functions"].items():
+        if f["kind"] not in ("predicate", "parse", "format") or "unsupported" in f["errors"]:
+            continue
+        fn = f"{c['domain']}.{op}"
+        want, got = oracle.call(fn, [value]), lib.call(fn, [value])
+        if "unknown" in want or got == want:
+            continue
+        yield fn, want, got
+
+
 def main() -> None:
+    """Compare one package with an oracle on fresh random inputs; exit 1 on any difference."""
     ap = argparse.ArgumentParser()
     ap.add_argument("package")
-    ap.add_argument("--oracle", default=f"python3 -I {ROOT / 'tools/contract/eval.py'}")
+    ap.add_argument("--oracle", default="python3 -E -s -m tools.contract.eval")
     ap.add_argument("--n", type=int, default=10000)
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--domains", default=",".join(FAMILY))
@@ -88,26 +115,20 @@ def main() -> None:
     rng = random.Random(seed)
     random.seed(seed)  # interp.generate draws from the global RNG
     pkg = (ROOT / a.package).resolve()
-    conf = json.loads((pkg / "conformance.json").read_text())
+    conf = cast("Conformance", json.loads((pkg / "conformance.json").read_text()))
     lib, oracle = EvalProc(conf["eval"], cwd=str(pkg)), EvalProc(shlex.split(a.oracle), cwd=str(ROOT))
-    domains = [interp.load(d) for d in a.domains.split(",") if d]
+    domains: list[Contract] = [interp.load(d) for d in a.domains.split(",") if d]
     diffs = 0
     for i in range(a.n):
         c = domains[i % len(domains)]
         value = draw(rng, c)
-        for op, f in c["functions"].items():
-            if f["kind"] not in ("predicate", "parse", "format") or "unsupported" in f["errors"]:
-                continue
-            fn = f"{c['domain']}.{op}"
-            want, got = oracle.call(fn, [value]), lib.call(fn, [value])
-            if "unknown" in want or got == want:
-                continue
+        for fn, want, got in differences(lib, oracle, c, value):
             diffs += 1
-            if diffs <= 20:
-                print(f"DIFF {fn}({value!r}): oracle {want}, {pkg.name} {got}")
+            if diffs <= MAX_PRINTED:
+                sys.stdout.write(f"DIFF {fn}({value!r}): oracle {want}, {pkg.name} {got}\n")
     lib.close()
     oracle.close()
-    print(f"fuzz seed={seed} n={a.n} domains={a.domains}: {diffs} differences")
+    sys.stdout.write(f"fuzz seed={seed} n={a.n} domains={a.domains}: {diffs} differences\n")
     sys.exit(1 if diffs else 0)
 
 

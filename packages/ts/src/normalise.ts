@@ -14,17 +14,21 @@ const MAX_CODE_POINTS = 256; // C-NORM-8
 
 // Unicode White_Space (C-NORM-2), listed on purpose: String.prototype.trim also strips U+FEFF.
 const WS = "\\t-\\r \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000";
-const TRIM = new RegExp(`^[${WS}]+|[${WS}]+$`, "g");
+const TRIM = new RegExp(`^[${WS}]+|[${WS}]+$`, "gu");
 
 /**
  * The canonical form of `value`, or undefined when it is not a string, is longer than 256 code
  * points, or does not match the shape. Never throws.
  */
 export function canonical(value: unknown, shape: Shape): string | undefined {
-  if (typeof value !== "string") return undefined;
-  if (value.length > MAX_CODE_POINTS && [...value].length > MAX_CODE_POINTS) return undefined;
+  if (typeof value !== "string") {
+    return undefined;
+  }
+  if (value.length > MAX_CODE_POINTS && [...value].length > MAX_CODE_POINTS) {
+    return undefined;
+  }
   const bare = [...value.replace(TRIM, "")].filter((c) => !shape.separators.includes(c)).join("");
-  const folded = shape.upper ? bare.replace(/[a-z]/g, (c) => c.toUpperCase()) : bare;
+  const folded = shape.upper ? bare.replace(/[a-z]/gu, (c) => c.toUpperCase()) : bare;
   return shape.pattern.test(folded) ? folded : undefined;
 }
 

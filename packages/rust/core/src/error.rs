@@ -7,27 +7,37 @@ use std::fmt;
 pub enum Error {
     /// Wrong length, characters or shape after normalisation.
     InvalidInput {
+        /// Spec id of the function, e.g. `cpf.format`.
         function: &'static str,
+        /// English message for humans.
         message: &'static str,
     },
     /// Shape is right, check digits are wrong (`get_info` only).
     InvalidCheckDigit {
+        /// Spec id of the function, e.g. `cpf.getInfo`.
         function: &'static str,
+        /// English message for humans.
         message: &'static str,
     },
     /// A parameter other than the value is wrong.
     InvalidArgument {
+        /// Spec id of the function.
         function: &'static str,
+        /// English message for humans.
         message: &'static str,
     },
     /// Well-formed input the library has no rule or data for, on purpose.
     Unsupported {
+        /// Spec id of the function.
         function: &'static str,
+        /// English message for humans.
         message: &'static str,
     },
     /// A numeric or date value is outside the supported range.
     OutOfRange {
+        /// Spec id of the function.
         function: &'static str,
+        /// English message for humans.
         message: &'static str,
     },
 }
@@ -35,7 +45,7 @@ pub enum Error {
 impl Error {
     /// The spec kind, e.g. `invalid_input`.
     #[must_use]
-    pub fn kind(&self) -> &'static str {
+    pub const fn kind(&self) -> &'static str {
         match self {
             Self::InvalidInput { .. } => "invalid_input",
             Self::InvalidCheckDigit { .. } => "invalid_check_digit",
@@ -47,7 +57,7 @@ impl Error {
 
     /// The spec id of the function that failed, e.g. `cpf.format`.
     #[must_use]
-    pub fn function(&self) -> &'static str {
+    pub const fn function(&self) -> &'static str {
         match *self {
             Self::InvalidInput { function, .. }
             | Self::InvalidCheckDigit { function, .. }
@@ -59,7 +69,7 @@ impl Error {
 
     /// English message for humans. Not part of the contract.
     #[must_use]
-    pub fn message(&self) -> &'static str {
+    pub const fn message(&self) -> &'static str {
         match *self {
             Self::InvalidInput { message, .. }
             | Self::InvalidCheckDigit { message, .. }
@@ -79,7 +89,7 @@ impl fmt::Display for Error {
 impl std::error::Error for Error {}
 
 /// Shape check failed (C-NORM-7, C-SIG-4).
-pub(crate) fn invalid_input(function: &'static str) -> Error {
+pub const fn invalid_input(function: &'static str) -> Error {
     Error::InvalidInput {
         function,
         message: "wrong length or characters",
@@ -87,9 +97,56 @@ pub(crate) fn invalid_input(function: &'static str) -> Error {
 }
 
 /// Shape is right but the check digits do not match (C-SIG-6).
-pub(crate) fn bad_check_digit(function: &'static str) -> Error {
+pub const fn bad_check_digit(function: &'static str) -> Error {
     Error::InvalidCheckDigit {
         function,
         message: "check digits do not match",
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_variant_gives_its_kind_function_message_and_display() {
+        let all = [
+            Error::InvalidInput {
+                function: "f",
+                message: "m",
+            },
+            Error::InvalidCheckDigit {
+                function: "f",
+                message: "m",
+            },
+            Error::InvalidArgument {
+                function: "f",
+                message: "m",
+            },
+            Error::Unsupported {
+                function: "f",
+                message: "m",
+            },
+            Error::OutOfRange {
+                function: "f",
+                message: "m",
+            },
+        ];
+        let kinds: Vec<&str> = all.iter().map(Error::kind).collect();
+        assert_eq!(
+            kinds,
+            [
+                "invalid_input",
+                "invalid_check_digit",
+                "invalid_argument",
+                "unsupported",
+                "out_of_range"
+            ]
+        );
+        for error in all {
+            assert_eq!(error.function(), "f");
+            assert_eq!(error.message(), "m");
+            assert_eq!(error.to_string(), "f: m");
+        }
     }
 }

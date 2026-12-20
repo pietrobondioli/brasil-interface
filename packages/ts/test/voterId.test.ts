@@ -39,7 +39,7 @@ describe("voterId", () => {
   });
 
   it("generates numbers that pass strict mode", () => {
-    for (let i = 0; i < 50; i++) {
+    for (let i = 0; i < 50; i += 1) {
       expect(voterId.isValid(voterId.generate(), { mode: "strict" })).toBe(true);
     }
   });

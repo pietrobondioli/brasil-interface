@@ -7,66 +7,76 @@ code is not generated. The output must pass `biome format`, so lines stay under 
 
 import json
 
-import main
-import model
-import names
+from tools.codegen import model, names
 
 OUT = "packages/ts/src/generated"
-SCALARS = {"string": "string", "bool": "boolean", "int": "number", "decimal": "string", "date": "string", "uf": "string"}
+SCALARS = {
+    "string": "string",
+    "bool": "boolean",
+    "int": "number",
+    "decimal": "string",
+    "date": "string",
+    "uf": "string",
+}
 
 
 def ts_type(t: str, d: model.Domain) -> str:
+    """Return the TypeScript type of a contract type, in the domain's namespace."""
     if t in SCALARS:
         return SCALARS[t]
     if t.startswith("record<"):
         return f"{names.camel(d.id)}.{t[7:-1]}"
-    raise SystemExit(f"ts backend: no TypeScript type for {t} in {d.id}")
+    msg = f"ts backend: no TypeScript type for {t} in {d.id}"
+    raise SystemExit(msg)
 
 
 def ns(d: model.Domain) -> str:
+    """Return the namespace a domain is imported as."""
     return names.camel(d.id)
 
 
 def options_type(d: model.Domain, f: model.Function) -> str:
+    """Return the TypeScript type of a function's options."""
     return f"{ns(d)}.{names.pascal(f.op)}Options"
 
 
 def arrow_params(f: model.Function) -> str:
-    """Only the parameters the body uses, so tsc's noUnusedParameters stays quiet."""
+    """Return the arrow parameters a registry entry needs, so tsc's noUnusedParameters stays quiet."""
     a = "a" if f.params else ("_a" if f.options else "")
     parts = [x for x in (a, "o" if f.options else "") if x]
     return f"({', '.join(parts)})"
 
 
-def registry_entry(d: model.Domain, f: model.Function) -> str:
+def registry_entry(d: model.Domain, f: model.Function) -> list[str]:
+    """Return one registry entry: the declared option names (C-OPT-1) and the native call."""
     args = [f"a[{i}] as {ts_type(p['type'], d)}" for i, p in enumerate(f.params)]
     if f.options:
         args.append(f"o as {options_type(d, f)}")
-    return f'  "{f.id}": {arrow_params(f)} => {ns(d)}.{f.op}({", ".join(args)}),'
+    return [
+        f'  "{f.id}": {{',
+        f"    options: [{', '.join(json.dumps(o.name) for o in f.options)}],",
+        f"    call: {arrow_params(f)} => {ns(d)}.{f.op}({', '.join(args)}),",
+        "  },",
+    ]
 
 
 def registry(domains: list[model.Domain]) -> str:
+    """Return registry.ts: function id -> declared option names and native call."""
     imports = [f'import * as {ns(d)} from "../domains/{d.id}.js";' for d in domains]
-    entries = [registry_entry(d, f) for d in domains for f in d.functions]
-    declared = [
-        f'  "{f.id}": [{", ".join(json.dumps(o.name) for o in f.options)}],'
-        for d in domains
-        for f in d.functions
-    ]
+    entries = [line for d in domains for f in d.functions for line in registry_entry(d, f)]
     return "\n".join(
         [
-            f"// {main.HEADER}",
+            f"// {model.HEADER}",
             *imports,
             "",
-            "type Entry = (a: readonly unknown[], o: unknown) => unknown;",
+            "/** One function: the option names it declares (any other key is invalid_argument) and its call. */",
+            "interface Entry {",
+            "  options: readonly string[];",
+            "  call: (a: readonly unknown[], o: unknown) => unknown;",
+            "}",
             "",
             "export const registry: Readonly<Record<string, Entry>> = {",
             *entries,
-            "};",
-            "",
-            "/** The option names each function declares (C-OPT-1): any other key is invalid_argument. */",
-            "export const declaredOptions: Readonly<Record<string, readonly string[]>> = {",
-            *declared,
             "};",
             "",
         ]
@@ -74,6 +84,7 @@ def registry(domains: list[model.Domain]) -> str:
 
 
 def pins(d: model.Domain, f: model.Function) -> list[str]:
+    """Return the signature pin of one function, and its options literal when it has options."""
     stem = names.pascal(d.id) + names.pascal(f.op)
     params = [f"{p['name']}: {ts_type(p['type'], d)}" for p in f.params]
     if f.options:
@@ -90,26 +101,30 @@ def pins(d: model.Domain, f: model.Function) -> list[str]:
 
 
 def pin_file(domains: list[model.Domain]) -> str:
+    """Return pins.ts: every public signature, checked by tsc."""
     imports = [f'import * as {ns(d)} from "../domains/{d.id}.js";' for d in domains]
     body = [line for d in domains for f in d.functions for line in pins(d, f)]
-    return "\n".join([f"// {main.HEADER}", *imports, "", *body, ""])
+    return "\n".join([f"// {model.HEADER}", *imports, "", *body, ""])
 
 
 def data_file(domains: list[model.Domain]) -> str:
-    """Every `data` table of every contract (contract-format §5), one exported constant each."""
-    out = [f"// {main.HEADER}", ""]
+    """Return data.ts: every `data` table of every contract, one exported constant each."""
+    out = [f"// {model.HEADER}", ""]
     for d in domains:
         for key, table in d.contract.get("data", {}).items():
             values = table["values"]
             kind = "readonly string[]" if any(isinstance(v, list) for v in values.values()) else "string"
+            name = f"{names.camel(d.id)}{names.pascal(key)}"
             out.append(f"// {table['rule']}")
-            out.append(f"export const {names.camel(d.id)}{names.pascal(key)}: Readonly<Record<string, {kind}>> = {{")
+            out.append(f"export const {name} = {{")
             out += [f"  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}," for k, v in values.items()]
-            out += ["};", ""]
+            out.append(f"}} as const satisfies Readonly<Record<string, {kind}>>;")
+            out += [f"export type {names.pascal(name)}Key = keyof typeof {name};", ""]
     return "\n".join(out)
 
 
 def render(domains: list[model.Domain]) -> dict[str, str]:
+    """Render the three generated TypeScript files."""
     return {
         f"{OUT}/registry.ts": registry(domains),
         f"{OUT}/pins.ts": pin_file(domains),

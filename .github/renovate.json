@@ -1,0 +1,28 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:best-practices", "helpers:pinGitHubActionDigestsToSemver"],
+  "timezone": "America/Sao_Paulo",
+  "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "3 days",
+  "semanticCommits": "enabled",
+  "semanticCommitType": "build",
+  "semanticCommitScope": "deps",
+  "prConcurrentLimit": 10,
+  "nix": { "enabled": true },
+  "lockFileMaintenance": { "enabled": true, "schedule": ["before 6am on monday"] },
+  "packageRules": [
+    { "matchManagers": ["github-actions"], "groupName": "github actions" },
+    { "matchManagers": ["nix"], "groupName": "nix flake" },
+    { "matchFileNames": ["packages/ts/**"], "groupName": "ts" },
+    { "matchFileNames": ["packages/rust/**"], "groupName": "rust" },
+    { "matchFileNames": ["packages/python/**"], "groupName": "python" },
+    { "matchFileNames": ["packages/java/**"], "groupName": "java" },
+    { "matchFileNames": ["packages/php/**"], "groupName": "php" },
+    { "matchFileNames": ["packages/csharp/**"], "groupName": "csharp" },
+    { "matchFileNames": ["packages/go/**"], "groupName": "go" },
+    { "matchFileNames": ["packages/ruby/**"], "groupName": "ruby" },
+    { "matchFileNames": ["packages/dart/**"], "groupName": "dart" },
+    { "matchFileNames": ["packages/elixir/**"], "groupName": "elixir" },
+    { "matchFileNames": ["docs/**"], "groupName": "docs" }
+  ]
+}

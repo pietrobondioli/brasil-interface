@@ -49,7 +49,7 @@ fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
 }
 
 /// The digit a remainder gives in strict mode (`voterId.R7`).
-fn strict_digit(remainder: u32, sp_or_mg: bool) -> u32 {
+const fn strict_digit(remainder: u32, sp_or_mg: bool) -> u32 {
     match remainder {
         10 => 0,
         0 if sp_or_mg => 1,
@@ -63,18 +63,11 @@ fn digit_ok(written: u32, remainder: u32, sp_or_mg: bool, mode: Mode) -> bool {
         || (mode == Mode::Permissive && remainder == 0 && sp_or_mg && written == 0)
 }
 
-/// UF code from positions 9-10, when the value has 12 digits.
-fn uf_code(d: &[u32]) -> Option<u32> {
-    match d {
-        [.., hi, lo, _, _] => Some(hi * 10 + lo),
-        _ => None,
-    }
-}
-
+/// Holds for 12 digits. `canonical` guarantees the length, so every read below finds its position.
 fn holds(d: &[u32], mode: Mode) -> bool {
-    let (Some(uf), [.., dv1, dv2]) = (uf_code(d), d) else {
-        return false;
-    };
+    let at = |i: usize| d.get(i).copied().unwrap_or_default();
+    // UF code from positions 9-10.
+    let uf = at(8) * 10 + at(9);
     if !(1..=28).contains(&uf) {
         return false;
     }
@@ -82,7 +75,7 @@ fn holds(d: &[u32], mode: Mode) -> bool {
     let r1 = weighted(d, &[2, 3, 4, 5, 6, 7, 8, 9]) % 11;
     // DV2 reads DV1 as written (`voterId.R6`), in both modes.
     let r2 = weighted(d.get(8..).unwrap_or(&[]), &[7, 8, 9]) % 11;
-    digit_ok(*dv1, r1, sp_or_mg, mode) && digit_ok(*dv2, r2, sp_or_mg, mode)
+    digit_ok(at(10), r1, sp_or_mg, mode) && digit_ok(at(11), r2, sp_or_mg, mode)
 }
 
 /// Whether `value` is a voter ID with valid check digits (`voterId.R1`-`voterId.R9`).
@@ -204,9 +197,9 @@ mod tests {
             get_info("102345670389"),
             Err(bad_check_digit("voterId.getInfo"))
         );
-        assert!(matches!(
+        assert_eq!(
             get_info("100000290000"),
-            Err(Error::InvalidInput { .. })
-        ));
+            Err(invalid_input("voterId.getInfo"))
+        );
     }
 }

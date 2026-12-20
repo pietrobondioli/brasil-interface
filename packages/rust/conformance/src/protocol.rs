@@ -12,12 +12,10 @@ pub fn text(args: &[Value], i: usize) -> Result<&str, String> {
 
 /// A boolean option, `default` when absent.
 pub fn flag(opts: &Map<String, Value>, name: &str, default: bool) -> Result<bool, String> {
-    match opts.get(name) {
-        None => Ok(default),
-        Some(v) => v
-            .as_bool()
-            .ok_or_else(|| format!("option {name} is not a boolean")),
-    }
+    opts.get(name).map_or(Ok(default), |v| {
+        v.as_bool()
+            .ok_or_else(|| format!("option {name} is not a boolean"))
+    })
 }
 
 /// An enum option as its spec string, `default` when absent.
@@ -26,12 +24,10 @@ pub fn choice<'a>(
     name: &str,
     default: &'a str,
 ) -> Result<&'a str, String> {
-    match opts.get(name) {
-        None => Ok(default),
-        Some(v) => v
-            .as_str()
-            .ok_or_else(|| format!("option {name} is not a string")),
-    }
+    opts.get(name).map_or(Ok(default), |v| {
+        v.as_str()
+            .ok_or_else(|| format!("option {name} is not a string"))
+    })
 }
 
 /// `{"returns": v}`.

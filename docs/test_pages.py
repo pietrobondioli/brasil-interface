@@ -3,9 +3,9 @@
 import sys
 from pathlib import Path
 
+from tools.codegen import model
+
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "tools/codegen"))
-import model  # noqa: E402
 
 SITE = HERE / "src/content/docs"
 

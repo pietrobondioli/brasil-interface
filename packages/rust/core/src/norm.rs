@@ -8,7 +8,7 @@ const MAX_CHARS: usize = 256;
 
 /// C-NORM-2: the exact Unicode `White_Space` set. Not the platform trim, which
 /// strips other characters (U+FEFF, U+001C-001F).
-fn is_white_space(c: char) -> bool {
+const fn is_white_space(c: char) -> bool {
     matches!(
         c,
         '\u{9}'..='\u{d}'
@@ -30,7 +30,7 @@ fn is_white_space(c: char) -> bool {
 ///
 /// Folding runs for every domain. In digit-only domains a letter is rejected
 /// either way, so the result is the same as folding only where the spec says.
-pub(crate) fn canonical(
+pub fn canonical(
     function: &'static str,
     value: &str,
     separators: &[char],
@@ -58,7 +58,7 @@ pub(crate) fn canonical(
 
 /// Display mask (contract `normalisation.mask`): each `d` takes the next
 /// canonical char, every other char is literal.
-pub(crate) fn mask(pattern: &str, canonical: &str) -> String {
+pub fn mask(pattern: &str, canonical: &str) -> String {
     let mut chars = canonical.chars();
     pattern
         .chars()

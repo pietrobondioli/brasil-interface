@@ -109,14 +109,9 @@ pub fn generate() -> String {
 /// [`generate`] with options. Test data only (`cpf.R10`).
 #[must_use]
 pub fn generate_with(options: GenerateOptions) -> String {
-    let d = loop {
-        let mut d = random::digits(9);
-        d.push(dv1(&d));
-        d.push(dv2(&d));
-        if !all_same(&d) {
-            break d;
-        }
-    };
+    let mut d = random::digits_not_all_same(9);
+    d.push(dv1(&d));
+    d.push(dv2(&d));
     if options.formatted {
         mask(MASK, &text(&d))
     } else {
@@ -138,10 +133,7 @@ pub fn get_info(value: &str) -> Result<CpfInfo, Error> {
     if !holds(&d) {
         return Err(bad_check_digit("cpf.getInfo"));
     }
-    let Some(&region) = d.get(8) else {
-        return Err(invalid_input("cpf.getInfo"));
-    };
-    let fiscal_region = region.to_string();
+    let fiscal_region = d.get(8).map(u32::to_string).unwrap_or_default();
     let states = CPF_REGIONS
         .iter()
         .find(|(r, _)| *r == fiscal_region)
@@ -216,9 +208,6 @@ mod tests {
         assert_eq!(get_info("123.456.789-09").unwrap().states, ["PR", "SC"]);
         assert_eq!(get_info("11111111111"), Err(invalid_input("cpf.getInfo")));
         assert_eq!(get_info("52998224726"), Err(bad_check_digit("cpf.getInfo")));
-        assert!(matches!(
-            get_info("5299822472"),
-            Err(Error::InvalidInput { .. })
-        ));
+        assert_eq!(get_info("5299822472"), Err(invalid_input("cpf.getInfo")));
     }
 }

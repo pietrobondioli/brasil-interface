@@ -14,7 +14,7 @@ fn next_u64() -> u64 {
 }
 
 /// A value in `0..n`. Modulo bias is negligible for test data. Returns 0 when `n` is 0.
-pub(crate) fn below(n: u32) -> u32 {
+pub fn below(n: u32) -> u32 {
     next_u64()
         .checked_rem(u64::from(n))
         .and_then(|r| u32::try_from(r).ok())
@@ -22,6 +22,16 @@ pub(crate) fn below(n: u32) -> u32 {
 }
 
 /// `count` random decimal digits.
-pub(crate) fn digits(count: usize) -> Vec<u32> {
+pub fn digits(count: usize) -> Vec<u32> {
     (0..count).map(|_| below(10)).collect()
+}
+
+/// `count` random digits, at least two, that are not all the same. The first two always differ,
+/// so no check-digit rule that forbids all-same values needs a retry loop.
+pub fn digits_not_all_same(count: usize) -> Vec<u32> {
+    let first = below(10);
+    let second = (first + 1 + below(9)) % 10;
+    let mut d = vec![first, second];
+    d.extend(digits(count.saturating_sub(2)));
+    d
 }

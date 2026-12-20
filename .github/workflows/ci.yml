@@ -1,3 +1,10 @@
+# CI for every pull request and every push to main. "CI ok" is the one required check.
+#
+# Trust model (docs/ci-security.md):
+# - Pull requests, from forks or not, run only on GitHub-hosted runners, with a read-only token and no secrets.
+# - A self-hosted runner is used only for push to main, and only when the repo variable TRUSTED_RUNNER_LABEL is
+#   set. The runner group must also be restricted to this repo and to this workflow on refs/heads/main, so an
+#   edited workflow in a pull request cannot reach it.
 name: CI
 
 on:
@@ -14,11 +21,14 @@ concurrency:
 
 jobs:
   plan:
+    name: Plan
     runs-on: ubuntu-latest
     outputs:
       units: ${{ steps.plan.outputs.units }}
-      spec: ${{ steps.plan.outputs.spec }}
     steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -30,37 +40,46 @@ jobs:
           plan=$(python3 -I scripts/ci_plan.py "$BASE")
           echo "$plan"
           echo "units=$(jq -c .units <<<"$plan")" >> "$GITHUB_OUTPUT"
-          echo "spec=$(jq -c .spec <<<"$plan")" >> "$GITHUB_OUTPUT"
 
   repo:
-    runs-on: ubuntu-latest
+    name: Repo checks
+    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.TRUSTED_RUNNER_LABEL || 'ubuntu-latest' }}
     steps:
+      - name: Refuse untrusted events on a self-hosted runner
+        if: runner.environment == 'self-hosted' && !(github.event_name == 'push' && github.ref == 'refs/heads/main')
+        run: exit 1
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - name: Spec checks
-        run: make spec
-      - name: Script tests
-        run: make scripts-test
-      - name: Draft contracts answer their own cases
-        run: make contracts
-      - name: Generated files are up to date
-        run: make check-generated
-      - name: Workflow lint
-        run: |
-          bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash) 1.7.12
-          ./actionlint -color
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
+        with:
+          primary-key: nix-repo-${{ hashFiles('flake.lock') }}
+      - name: make repo-check
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+        run: nix develop .#repo -c make repo-check BASE="$BASE"
 
   unit:
     needs: plan
     if: needs.plan.outputs.units != '[]'
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.TRUSTED_RUNNER_LABEL || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.units) }}
     name: unit (${{ matrix.unit }})
     steps:
+      - name: Refuse untrusted events on a self-hosted runner
+        if: runner.environment == 'self-hosted' && !(github.event_name == 'push' && github.ref == 'refs/heads/main')
+        run: exit 1
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -72,6 +91,19 @@ jobs:
         env:
           UNIT: ${{ matrix.unit }}
         run: nix develop ".#$UNIT" -c make ci UNIT="$UNIT"
+      - name: Lean oracle cache
+        if: startsWith(matrix.dir, 'packages/')
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: proofs/.lake
+          key: lean-oracle-${{ hashFiles('flake.lock', 'proofs/**/*.lean', 'proofs/lakefile.toml', 'proofs/lake-manifest.json') }}
+      - name: Differential fuzz against the Lean oracle
+        if: startsWith(matrix.dir, 'packages/')
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: |
+          nix develop .#lean -c make -C proofs oracle
+          nix develop ".#$UNIT" -c make differential UNIT="$UNIT"
 
   ci-ok:
     name: CI ok

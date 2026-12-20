@@ -1,19 +1,19 @@
-import unittest
+"""Tests for the name transforms (C-NAME-1..3)."""
 
-import names
-
-
-class NamesTest(unittest.TestCase):
-    def test_naming_json_examples(self):
-        self.assertEqual(names.snake("licensePlate"), "license_plate")
-        self.assertEqual(names.pascal("nfeKey"), "NfeKey")
-        self.assertEqual(names.kebab("convertToMercosul"), "convert-to-mercosul")
-        self.assertEqual(names.lower("licensePlate"), "licenseplate")
-        self.assertEqual(names.snake("cid10"), "cid10")
-        self.assertEqual(names.snake(names.strip_is("isValidMobile")), "valid_mobile")
-        self.assertEqual(names.pascal("voterId"), "VoterId")
-        self.assertEqual(names.camel("getInfo"), "getInfo")
+from tools.codegen import names
 
 
-if __name__ == "__main__":
-    unittest.main()
+def test_naming_json_examples() -> None:
+    assert names.snake("licensePlate") == "license_plate"
+    assert names.pascal("nfeKey") == "NfeKey"
+    assert names.kebab("convertToMercosul") == "convert-to-mercosul"
+    assert names.lower("licensePlate") == "licenseplate"
+    assert names.snake("cid10") == "cid10"
+    assert names.snake(names.strip_is("isValidMobile")) == "valid_mobile"
+    assert names.pascal("voterId") == "VoterId"
+    assert names.camel("getInfo") == "getInfo"
+
+
+def test_upper_snake_and_strip_is_keep_other_names() -> None:
+    assert names.upper_snake("voterIdUfCodes") == "VOTER_ID_UF_CODES"
+    assert names.strip_is("cpf") == "cpf"

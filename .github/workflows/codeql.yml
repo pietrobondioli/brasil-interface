@@ -1,0 +1,72 @@
+# CodeQL for every language CodeQL supports that is present in the tree, with the security-extended suite.
+# Replaces GitHub's default setup (which covered actions and JS/TS only). Runs on GitHub-hosted runners only.
+name: CodeQL
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "27 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  languages:
+    name: Detect languages
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.detect.outputs.matrix }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: detect
+        # Reads only the file list; runs no code from the tree.
+        run: |
+          langs='[{"language":"actions","build-mode":"none"}]'
+          add() { langs=$(jq -c --arg l "$1" --arg m "$2" '. + [{"language":$l,"build-mode":$m}]' <<<"$langs"); }
+          has() { [ -n "$(git ls-files -- "$@" | head -1)" ]; }
+          has '*.ts' '*.js' '*.mjs' && add javascript-typescript none
+          has '*.py' && add python none
+          has '*.java' && add java-kotlin none
+          has '*.cs' && add csharp none
+          has '*.go' && add go autobuild
+          has '*.rb' && add ruby none
+          has '*.rs' && add rust none
+          echo "matrix=$langs" >> "$GITHUB_OUTPUT"
+
+  analyze:
+    needs: languages
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # upload CodeQL results to code scanning
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.languages.outputs.matrix) }}
+    name: analyze (${{ matrix.language }})
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          queries: security-extended
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: /language:${{ matrix.language }}

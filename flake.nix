@@ -12,12 +12,17 @@
       devShells = forAll (pkgs:
         let
           # Every shell gets the repo tools: make, python (scripts/, tools/), gitleaks, actionlint.
-          base = with pkgs; [ gnumake python3 git gitleaks actionlint jq ];
+          py = pkgs.python3.withPackages (ps: with ps; [ jsonschema pytest pytest-cov ]);
+          base = with pkgs; [ gnumake py git gitleaks actionlint jq ];
           langs = with pkgs; {
+            # Repo-wide checks: Python lint and types for scripts/ and tools/, workflow security, dependency audit.
+            repo = [ ruff pyright zizmor osv-scanner ];
+            tools = [ ruff pyright ];
             ts = [ nodejs_24 ];
-            rust = [ cargo rustc clippy rustfmt ];
+            # llvm 23 matches rustc's LLVM; cargo-llvm-cov needs its llvm-cov and llvm-profdata.
+            rust = [ cargo rustc clippy rustfmt cargo-llvm-cov cargo-mutants llvmPackages_23.llvm ];
             lean = [ lean4 ];
-            python = [ python3 uv ruff pyright ];
+            python = [ uv ruff pyright ];
             java = [ jdk21 maven ];
             php = [ php84 php84Packages.composer ];
             csharp = [ dotnet-sdk_10 ];

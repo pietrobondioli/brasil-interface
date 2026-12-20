@@ -1,8 +1,10 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
-  "vcs": { "enabled": false },
+  "vcs": {
+    "enabled": false
+  },
   "files": {
-    "includes": ["src/**", "test/**", "*.json"]
+    "includes": ["src/**", "test/**", "*.json", "*.ts", "!.stryker-tmp", "!reports", "!coverage"]
   },
   "formatter": {
     "enabled": true,
@@ -11,17 +13,34 @@
     "lineWidth": 100
   },
   "javascript": {
-    "formatter": { "quoteStyle": "double", "semicolons": "always" }
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "always"
+    }
   },
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "recommended",
+      "preset": "all",
       "style": {
+        "noMagicNumbers": "off",
+        "noTernary": "off",
         "noNonNullAssertion": "error",
         "noParameterAssign": "error",
         "useConst": "error",
-        "useExplicitLengthCheck": "error"
+        "useExplicitLengthCheck": "error",
+        "useExportsLast": "off"
+      },
+      "correctness": {
+        "useImportExtensions": "off"
+      },
+      "performance": {
+        "noNamespaceImport": "off",
+        "noReExportAll": "off",
+        "noBarrelFile": "off"
+      },
+      "security": {
+        "noSecrets": "off"
       },
       "suspicious": {
         "noExplicitAny": "error"
@@ -30,6 +49,32 @@
   },
   "assist": {
     "enabled": true,
-    "actions": { "source": { "organizeImports": "on" } }
-  }
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["src/eval.ts", "test/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noNodejsModules": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["vitest.config.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDefaultExport": "off"
+          }
+        }
+      }
+    }
+  ]
 }
