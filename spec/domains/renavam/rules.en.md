@@ -24,7 +24,7 @@ Wrong citations: none found for RENAVAM.
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
 | `renavam.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) |
-| `renavam.generate` | generate | `(options?) -> string` | none (catalog lists none) | none |
+| `renavam.generate` | generate | `() -> string` | none (catalog lists none) | none |
 
 The catalog has no `renavam.format` or `renavam.parse`.
 

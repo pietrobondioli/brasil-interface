@@ -39,7 +39,7 @@ Wrong citations, do not re-add:
 | `date.isBusinessDay` | predicate · **pending** | `(date, uf?: string) -> bool` | none | not shipped yet. Signature proposed from the DEC-57 holds |
 | `date.addBusinessDays` | calendar · **pending** | `(date, n: int, uf?: string) -> date` | none | not shipped yet. Signature proposed from the DEC-57 holds |
 | `date.subBusinessDays` | calendar · **pending** | `(date, n: int, uf?: string) -> date` | none | not shipped yet. Signature proposed from the DEC-57 holds |
-| `date.differenceInBusinessDays` | calendar · **pending** | `(from: date, to: date, uf?: string) -> int` | none | not shipped yet. Signature proposed from the DEC-57 holds |
+| `date.differenceInBusinessDays` | calendar · **pending** | `(start: date, end: date, uf?: string) -> int` | none | not shipped yet. Signature proposed from the DEC-57 holds |
 | `date.getHolidays` | list · **pending** | `(year: int, uf?: string) -> list of holidays` | none | not shipped yet. The catalog says `list`, the convention puts `getHolidays` under `lookup` (open point 6) |
 | `date.convertToWords` | convert · **pending** | not defined here | - | The catalog entry looks wrong (open point 7) |
 

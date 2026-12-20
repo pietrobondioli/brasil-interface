@@ -24,7 +24,7 @@ Citações erradas: nenhuma encontrada para o RENAVAM.
 | Id | Tipo | Assinatura (canônica) | Opções | Erros |
 |---|---|---|---|---|
 | `renavam.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
-| `renavam.generate` | generate | `(options?) -> string` | nenhuma (o catálogo não lista) | nenhum |
+| `renavam.generate` | generate | `() -> string` | nenhuma (o catálogo não lista) | nenhum |
 
 O catálogo não tem `renavam.format` nem `renavam.parse`.
 

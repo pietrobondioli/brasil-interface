@@ -4231,8 +4231,8 @@
    "op": "getSeries",
    "args": [
     "code",
-    "from",
-    "to"
+    "start",
+    "end"
    ],
    "decision": "DEC-52, DEC-67",
    "status": "ship",

@@ -35,12 +35,12 @@ Citações erradas, não readicionar:
 
 | Id | Tipo | Assinatura (canônica) | Opções | Erros |
 |---|---|---|---|---|
-| `date.isHoliday` | predicate · **pendente** | `(data, uf?: string) -> bool` | nenhuma. O escopo vem do argumento `uf` | `invalid_argument` (UF desconhecida ou data inválida, ponto em aberto 4), `unsupported` (UF em espera, R7), `unsupported` (data em conflito, R9) |
-| `date.isBusinessDay` | predicate · **pendente** | `(data, uf?: string) -> bool` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
-| `date.addBusinessDays` | calendar · **pendente** | `(data, n: int, uf?: string) -> data` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
-| `date.subBusinessDays` | calendar · **pendente** | `(data, n: int, uf?: string) -> data` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
-| `date.differenceInBusinessDays` | calendar · **pendente** | `(de: data, ate: data, uf?: string) -> int` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
-| `date.getHolidays` | list · **pendente** | `(ano: int, uf?: string) -> lista de feriados` | nenhuma | ainda não entregue. O catálogo diz `list`, a convenção põe `getHolidays` em `lookup` (ponto em aberto 6) |
+| `date.isHoliday` | predicate · **pendente** | `(date, uf?: string) -> bool` | nenhuma. O escopo vem do argumento `uf` | `invalid_argument` (UF desconhecida ou data inválida, ponto em aberto 4), `unsupported` (UF em espera, R7), `unsupported` (data em conflito, R9) |
+| `date.isBusinessDay` | predicate · **pendente** | `(date, uf?: string) -> bool` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
+| `date.addBusinessDays` | calendar · **pendente** | `(date, n: int, uf?: string) -> date` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
+| `date.subBusinessDays` | calendar · **pendente** | `(date, n: int, uf?: string) -> date` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
+| `date.differenceInBusinessDays` | calendar · **pendente** | `(start: date, end: date, uf?: string) -> int` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
+| `date.getHolidays` | list · **pendente** | `(year: int, uf?: string) -> lista de feriados` | nenhuma | ainda não entregue. O catálogo diz `list`, a convenção põe `getHolidays` em `lookup` (ponto em aberto 6) |
 | `date.convertToWords` | convert · **pendente** | não definida aqui | - | Entrada do catálogo parece errada (ponto em aberto 7) |
 
 "data" é o tipo de data por linguagem, ainda não decidido (ponto em aberto 3). Os tipos de retorno seguem a tabela de tipos de C-SIG (seção 1).

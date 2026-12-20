@@ -1,10 +1,13 @@
 {
   "$comment": "Naming map read by codegen, docs, CLI and MCP (conventions C-NAME-*). Names are derived mechanically from the spec id domain.op: split lowerCamel into words (acronyms are words), then apply the case below. 'predicate' applies to ops matching ^is[A-Z].",
-  "words": "split on lowerCamel boundaries and before a digit run that follows a letter only when the digits end the id (cid10 -> [cid10]); acronyms are ordinary words",
+  "words": "split on lowerCamel boundaries only; a digit run stays with the word before it and never starts a word (cid10 -> [cid10], nfse2 -> [nfse2]); acronyms are ordinary words",
   "exceptions": {},
   "languages": {
     "ts": {
-      "package": { "core": "@brasil-interface/core", "apis": "@brasil-interface/apis" },
+      "package": {
+        "core": "@brasil-interface/core",
+        "apis": "@brasil-interface/apis"
+      },
       "module": "{package}/{domain:kebab}",
       "namespace": "{domain:camel}",
       "function": "{op:camel}",
@@ -15,7 +18,10 @@
       "enum": "string-literal"
     },
     "python": {
-      "package": { "core": "brasil_interface", "apis": "brasil_interface_apis" },
+      "package": {
+        "core": "brasil_interface",
+        "apis": "brasil_interface_apis"
+      },
       "module": "{package}.{domain:snake}",
       "function": "{op:snake}",
       "predicate": "{op:snake}",
@@ -25,7 +31,10 @@
       "enum": "string-literal"
     },
     "java": {
-      "package": { "core": "io.github.pietrobondioli.brasilinterface", "apis": "io.github.pietrobondioli.brasilinterface.apis" },
+      "package": {
+        "core": "io.github.pietrobondioli.brasilinterface",
+        "apis": "io.github.pietrobondioli.brasilinterface.apis"
+      },
       "module": "{package}.{domain:pascal}",
       "function": "{op:camel}",
       "predicate": "{op:camel}",
@@ -35,7 +44,10 @@
       "enum": "enum:UPPER_SNAKE"
     },
     "php": {
-      "package": { "core": "BrasilInterface", "apis": "BrasilInterface\\Apis" },
+      "package": {
+        "core": "BrasilInterface",
+        "apis": "BrasilInterface\\Apis"
+      },
       "module": "{package}\\{domain:pascal}",
       "function": "{op:camel}",
       "predicate": "{op:camel}",
@@ -45,7 +57,10 @@
       "enum": "backed-enum:Pascal"
     },
     "csharp": {
-      "package": { "core": "BrasilInterface", "apis": "BrasilInterface.Apis" },
+      "package": {
+        "core": "BrasilInterface",
+        "apis": "BrasilInterface.Apis"
+      },
       "module": "{package}.{domain:pascal}",
       "function": "{op:pascal}",
       "predicate": "{op:pascal}",
@@ -56,7 +71,10 @@
       "enum": "enum:Pascal"
     },
     "go": {
-      "package": { "core": "github.com/pietrobondioli/brasil-interface/packages/go", "apis": "github.com/pietrobondioli/brasil-interface/packages/go-apis" },
+      "package": {
+        "core": "github.com/pietrobondioli/brasil-interface/packages/go",
+        "apis": "github.com/pietrobondioli/brasil-interface/packages/go-apis"
+      },
       "module": "{package}/{domain:lower}",
       "function": "{op:pascal}",
       "predicate": "{op:pascal}",
@@ -66,18 +84,24 @@
       "enum": "typed-const:{option:pascal}{value:pascal}"
     },
     "rust": {
-      "package": { "core": "brasil_interface", "apis": "brasil_interface_apis" },
+      "package": {
+        "core": "brasil_interface",
+        "apis": "brasil_interface_apis"
+      },
       "module": "{package}::{domain:snake}",
       "function": "{op:snake}",
       "predicate": "{op:snake}",
       "withOptions": "{op:snake}_with",
       "none": "Option<T>",
-      "error": "Error (enum)",
+      "error": "Error (struct with kind: ErrorKind)",
       "options": "struct-default",
       "enum": "enum:Pascal"
     },
     "ruby": {
-      "package": { "core": "brasil_interface", "apis": "brasil_interface-apis" },
+      "package": {
+        "core": "brasil_interface",
+        "apis": "brasil_interface-apis"
+      },
       "module": "BrasilInterface::{domain:pascal}",
       "function": "{op:snake}",
       "predicate": "{op:strip-is:snake}?",
@@ -87,7 +111,10 @@
       "enum": "symbol"
     },
     "dart": {
-      "package": { "core": "brasil_interface", "apis": "brasil_interface_apis" },
+      "package": {
+        "core": "brasil_interface",
+        "apis": "brasil_interface_apis"
+      },
       "module": "package:{package}/{domain:snake}.dart",
       "importPrefix": "{domain:camel}",
       "function": "{op:camel}",
@@ -98,11 +125,14 @@
       "enum": "enum:camel"
     },
     "elixir": {
-      "package": { "core": "brasil_interface", "apis": "brasil_interface_apis" },
+      "package": {
+        "core": "brasil_interface",
+        "apis": "brasil_interface_apis"
+      },
       "module": "BrasilInterface.{domain:pascal}",
       "function": "{op:snake}",
       "predicate": "{op:strip-is:snake}?",
-      "raising": "{op:snake}!",
+      "raising": "{op:snake}! (non-predicates only; predicates have no raising twin)",
       "none": "nil",
       "error": "{:error, %BrasilInterface.Error{}}",
       "options": "keyword-list",
@@ -117,10 +147,143 @@
     }
   },
   "examples": [
-    { "id": "cpf.isValid", "ts": "cpf.isValid", "python": "cpf.is_valid", "java": "Cpf.isValid", "php": "Cpf::isValid", "csharp": "Cpf.IsValid", "go": "cpf.IsValid", "rust": "cpf::is_valid", "ruby": "Cpf.valid?", "dart": "cpf.isValid", "elixir": "Cpf.valid?", "cli": "brasili cpf is-valid" },
-    { "id": "licensePlate.convertToMercosul", "ts": "licensePlate.convertToMercosul", "python": "license_plate.convert_to_mercosul", "java": "LicensePlate.convertToMercosul", "php": "LicensePlate::convertToMercosul", "csharp": "LicensePlate.ConvertToMercosul", "go": "licenseplate.ConvertToMercosul", "rust": "license_plate::convert_to_mercosul", "ruby": "LicensePlate.convert_to_mercosul", "dart": "licensePlate.convertToMercosul", "elixir": "LicensePlate.convert_to_mercosul", "cli": "brasili license-plate convert-to-mercosul" },
-    { "id": "phone.isValidMobile", "ruby": "Phone.valid_mobile?", "elixir": "Phone.valid_mobile?", "python": "phone.is_valid_mobile", "go": "phone.IsValidMobile" },
-    { "id": "nfeKey.getInfo", "java": "NfeKey.getInfo", "go": "nfekey.GetInfo", "rust": "nfe_key::get_info", "python": "nfe_key.get_info" },
-    { "id": "cid10.get", "java": "Cid10.get", "python": "cid10.get", "ts": "@brasil-interface/core/cid10" }
-  ]
+    {
+      "id": "cpf.isValid",
+      "ts": "cpf.isValid",
+      "python": "cpf.is_valid",
+      "java": "Cpf.isValid",
+      "php": "Cpf::isValid",
+      "csharp": "Cpf.IsValid",
+      "go": "cpf.IsValid",
+      "rust": "cpf::is_valid",
+      "ruby": "Cpf.valid?",
+      "dart": "cpf.isValid",
+      "elixir": "Cpf.valid?",
+      "cli": "brasili cpf is-valid"
+    },
+    {
+      "id": "licensePlate.convertToMercosul",
+      "ts": "licensePlate.convertToMercosul",
+      "python": "license_plate.convert_to_mercosul",
+      "java": "LicensePlate.convertToMercosul",
+      "php": "LicensePlate::convertToMercosul",
+      "csharp": "LicensePlate.ConvertToMercosul",
+      "go": "licenseplate.ConvertToMercosul",
+      "rust": "license_plate::convert_to_mercosul",
+      "ruby": "LicensePlate.convert_to_mercosul",
+      "dart": "licensePlate.convertToMercosul",
+      "elixir": "LicensePlate.convert_to_mercosul",
+      "cli": "brasili license-plate convert-to-mercosul"
+    },
+    {
+      "id": "phone.isValidMobile",
+      "ruby": "Phone.valid_mobile?",
+      "elixir": "Phone.valid_mobile?",
+      "python": "phone.is_valid_mobile",
+      "go": "phone.IsValidMobile"
+    },
+    {
+      "id": "nfeKey.getInfo",
+      "java": "NfeKey.getInfo",
+      "go": "nfekey.GetInfo",
+      "rust": "nfe_key::get_info",
+      "python": "nfe_key.get_info"
+    },
+    {
+      "id": "cid10.get",
+      "java": "Cid10.get",
+      "python": "cid10.get",
+      "ts": "@brasil-interface/core/cid10"
+    }
+  ],
+  "parameterNames": "Parameter and option names must not be a reserved word in any of the 10 languages. Use `start`/`end` for ranges, never `from`/`to` (`from` is a Python keyword). Reserved here: from, in, is, as, def, class, import, global, lambda, pass, yield, with, not, and, or, del, assert, async, await, type, fn, mod, use, ref, match, impl, self, super, crate, move, func, go, chan, defer, map, range, select, struct, interface, package, var, const, default, case, switch, end, do, when, begin, rescue, unless, until, module, new, final, object, record, enum, extends, implements, function, echo, print",
+  "types": {
+    "$comment": "Canonical types from contract-format §5. record<Name>: Name is given by the contract's types section.",
+    "string": {
+      "ts": "string",
+      "python": "str",
+      "java": "String",
+      "php": "string",
+      "csharp": "string",
+      "go": "string",
+      "rust": "String (params &str)",
+      "ruby": "String",
+      "dart": "String",
+      "elixir": "String.t()"
+    },
+    "bool": {
+      "ts": "boolean",
+      "python": "bool",
+      "java": "boolean",
+      "php": "bool",
+      "csharp": "bool",
+      "go": "bool",
+      "rust": "bool",
+      "ruby": "true | false",
+      "dart": "bool",
+      "elixir": "boolean()"
+    },
+    "int": {
+      "$comment": "safe integer: -(2^53-1) to 2^53-1; outside raises out_of_range",
+      "ts": "number",
+      "python": "int",
+      "java": "long",
+      "php": "int",
+      "csharp": "long",
+      "go": "int64",
+      "rust": "i64",
+      "ruby": "Integer",
+      "dart": "int",
+      "elixir": "integer()"
+    },
+    "record<Name>": {
+      "ts": "interface Name (readonly fields)",
+      "python": "@dataclass(frozen=True) class Name",
+      "java": "record Name",
+      "php": "final class Name (readonly properties)",
+      "csharp": "sealed record Name",
+      "go": "struct Name",
+      "rust": "struct Name",
+      "ruby": "Name = Data.define(...)",
+      "dart": "final class Name",
+      "elixir": "%Name{} (defstruct)"
+    },
+    "list<T>": {
+      "ts": "readonly T[]",
+      "python": "list[T]",
+      "java": "List<T> (unmodifiable)",
+      "php": "list<T> (array)",
+      "csharp": "IReadOnlyList<T>",
+      "go": "[]T",
+      "rust": "Vec<T>",
+      "ruby": "Array",
+      "dart": "List<T> (unmodifiable)",
+      "elixir": "[T]"
+    },
+    "optional<T>": {
+      "ts": "T | null",
+      "python": "T | None",
+      "java": "Optional<T>",
+      "php": "?T",
+      "csharp": "T?",
+      "go": "see C-ERR-5",
+      "rust": "Option<T>",
+      "ruby": "T or nil",
+      "dart": "T?",
+      "elixir": "T | nil"
+    }
+  },
+  "runtimeFloors": {
+    "$comment": "Lowest runtime forced by a feature the conventions use. Languages marked 'at first release' have no forcing feature yet.",
+    "python": "3.11 (enum.StrEnum)",
+    "java": "17 (records; first LTS with them)",
+    "php": "8.1 (backed enums, readonly properties)",
+    "ruby": "3.2 (Data)",
+    "dart": "3.0 (final class)",
+    "ts": "at first release",
+    "csharp": "at first release",
+    "go": "at first release",
+    "rust": "at first release",
+    "elixir": "at first release"
+  }
 }

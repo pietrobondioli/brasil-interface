@@ -30,7 +30,7 @@ Wrong citations, do not re-add: Lei 12.309/2010 (LDO 2011), Lei 14.194/2021 (bud
 | `cpf.format` | format | `(value: string, options?) -> string` | `obfuscate: bool = false` | `invalid_input` |
 | `cpf.parse` | parse | `(value: string) -> string` | none | `invalid_input` |
 | `cpf.generate` | generate | `(options?) -> string` | `formatted: bool = false` | none |
-| `cpf.getInfo` | inspect | `(value: string) -> { fiscalRegion: string, states: string[] }` | none | `invalid_input`, `invalid_check_digit` |
+| `cpf.getInfo` | inspect | `(value: string) -> record<CpfInfo>` where `CpfInfo = { fiscalRegion: string, states: list<string> }` | none | `invalid_input`, `invalid_check_digit` |
 
 ## Normalisation
 

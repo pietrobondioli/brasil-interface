@@ -29,7 +29,7 @@ Wrong citations, do not re-add: Lei 12.309/2010 (LDO 2011) and Lei 15.321/2025 a
 | `voterId.isValid` | predicate | `(value: string, options?) -> bool` | `mode`: `permissive` (default) or `strict` (DEC-65, C-MODE-1) | `invalid_argument` for a bad `mode`; otherwise none (returns `false`) |
 | `voterId.format` | format · **hold (DEC-43)** | `(value: string) -> string` | none; output is open point 3 | `invalid_input` |
 | `voterId.parse` | parse | `(value: string) -> string` | none | `invalid_input` |
-| `voterId.generate` | generate | `(options?) -> string` | none | none |
+| `voterId.generate` | generate | `() -> string` | none | none |
 | `voterId.getInfo` | inspect · **pending** | `(value: string) -> { uf: string }` (proposed shape, open point 4) | none | `invalid_input`, `invalid_check_digit` |
 
 ## Normalisation

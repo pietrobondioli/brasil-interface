@@ -29,7 +29,7 @@ Citações erradas, não readicionar: Lei 12.309/2010 (LDO 2011) e Lei 15.321/20
 | `voterId.isValid` | predicate | `(value: string, options?) -> bool` | `mode`: `permissive` (padrão) ou `strict` (DEC-65, C-MODE-1) | `invalid_argument` para `mode` inválido; fora isso nenhum (retorna `false`) |
 | `voterId.format` | format · **em espera (DEC-43)** | `(value: string) -> string` | nenhuma; a saída é o ponto em aberto 3 | `invalid_input` |
 | `voterId.parse` | parse | `(value: string) -> string` | nenhuma | `invalid_input` |
-| `voterId.generate` | generate | `(options?) -> string` | nenhuma | nenhum |
+| `voterId.generate` | generate | `() -> string` | nenhuma | nenhum |
 | `voterId.getInfo` | inspect · **pendente** | `(value: string) -> { uf: string }` (formato proposto, ponto em aberto 4) | nenhuma | `invalid_input`, `invalid_check_digit` |
 
 ## Normalização

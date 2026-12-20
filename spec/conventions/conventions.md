@@ -17,21 +17,21 @@ Every catalog function has exactly one `kind`. The kind fixes the shape of the s
 | `parse` | `parse` | `(value: string, options?) -> string` (canonical form) | Raises `invalid_input` |
 | `generate` | `generate` | `(options?) -> string` (canonical form unless `formatted: true`) | Raises `invalid_argument` for bad options |
 | `inspect` | `getInfo`, `getFormat`, `getState` | `(value: string, options?) -> Record` | Raises `invalid_input` (shape) or `invalid_check_digit` |
-| `lookup` | `get`, `getBy*`, `getCodeByName`, `getNameByCode`, `getCapital`, `getTimezone`, `getDescription` | `(key, options?) -> Record \| scalar \| none` | Well-formed key not in the table -> **none** (C-NULL-1). Malformed key -> `invalid_input` |
-| `list` | `list`, `listBy*`, `getRegions`, `getHolidays` | `(filter?, options?) -> Record[]` | Unknown filter value -> `invalid_argument`. Empty result -> empty list |
+| `lookup` | `get`, `getBy*`, `getCodeByName`, `getNameByCode`, `getCapital`, `getTimezone`, `getDescription` | `(key) -> optional<T>`, where `T` is a record or a string | Never raises for the key: any key not in the table, malformed or not, gives **none** (C-NULL-1). A bad non-key argument (UF) raises `invalid_argument` |
+| `list` | `list`, `listBy*`, `getRegions`, `getHolidays` | `(filter?, options?) -> list<T>` | Unknown filter value -> `invalid_argument`. Empty result -> empty list. Order: C-NULL-2 |
 | `convert` | `convertTo*`, `removeInternationalDialingCode`, `removeAccents`, `capitalize` | `(value, options?) -> value` | Raises `invalid_input` |
 | `calendar` | `addBusinessDays`, `subBusinessDays`, `differenceInBusinessDays` | `(date, n \| date, options) -> date \| int` | Raises `invalid_argument` / `unsupported` |
 | `network` | API client operations, `cep.getAddressInfo`, `cep.getInfoByAddress` | `(args..., options?) -> Record \| none` for single results, `Record[]` (possibly empty, C-NULL-2) for searches; async where the platform is async (C-NET-1) | Raises a network error kind (C-ERR-2) |
 
 Rules:
 
-- **C-SIG-1.** `isValid` never raises because of the value. Any string (empty, garbage, too long) gives `false`. Non-string values in dynamic languages give `false`.
+- **C-SIG-1.** `isValid` never raises because of the value. Any string (empty, garbage, too long) gives `false`. A value that is not a string (C-NORM-1) gives `false`.
 - **C-SIG-2.** `format` and `parse` check **shape only** (length, alphabet, fixed prefixes after normalisation). They do not check check digits. `isValid` is the only function that answers "is this a real-looking number". Reason and the rejected alternative: DEC-4.
 - **C-SIG-3.** `format(x)` returns the domain's display mask. `parse(x)` returns the canonical form (C-NORM-6). For every `x` where `parse(x)` succeeds: `parse(format(parse(x))) == parse(x)` and `isValid(x) == isValid(parse(x)) == isValid(format(parse(x)))`. These are conformance round-trip cases and Lean theorems.
 - **C-SIG-4.** No partial (as-you-type) formatting. A value with the wrong length is `invalid_input` for `format`. DEC-5.
 - **C-SIG-5.** `generate` returns a value that is valid in **every** mode (C-MODE-3) and, for documents, is marked "test data only" in docs, CLI help and the MCP tool description. No `seed` parameter in v1.0. DEC-6.
 - **C-SIG-6.** `inspect` functions require a valid value (as `isValid` with default options). They never return partial info for an invalid value.
-- **C-SIG-7.** A function has at most one options parameter. All options are optional and have a default stated in the contract. No positional booleans.
+- **C-SIG-7.** A function has at most one options parameter. All options are optional and have a default stated in the contract. No positional booleans. A function with no options has no options parameter (`cnpj.format(value)`, not `cnpj.format(value, options?)`), so no language gets an empty options type.
 - **C-SIG-8.** Functions are pure and stateless, apart from `generate` (randomness) and `network`. No module-level state, no caches that change results, no dependence on call order (v1's `decideStrategy` broke this).
 - **C-SIG-9.** Domain functions that need a UF take it as an explicit argument (`ie.isValid(value, uf)`), not as an option, because the result is meaningless without it. Exception: `generate` takes `uf` as an option (a random supported UF when absent), so every generator keeps the `(options?)` shape.
 
@@ -81,16 +81,16 @@ The machine-readable map is [`naming.json`](naming.json). Codegen, docs, CLI and
 | TS | `class BrasilInterfaceError extends Error` | `err.kind: ErrorKind` (string union) |
 | Python | `class BrasilInterfaceError(ValueError)` | `err.kind: ErrorKind` (`enum.StrEnum`) |
 | Java | `final class BrasilInterfaceException extends RuntimeException` | `getKind(): ErrorKind` (enum) |
-| PHP | `final class BrasilInterfaceException extends \InvalidArgumentException` | `->kind: ErrorKind` (backed enum) |
-| C# | `sealed class BrasilInterfaceException : ArgumentException` | `.Kind: ErrorKind` (enum) |
+| PHP | `final class BrasilInterfaceException extends \UnexpectedValueException` | `->kind: ErrorKind` (backed enum) |
+| C# | `sealed class BrasilInterfaceException : Exception` | `.Kind: ErrorKind` (enum) |
 | Go | `*brasilinterface.Error` returned as `error`; sentinels `ErrInvalidInput`, … usable with `errors.Is` | `.Kind` |
-| Rust | `enum Error { InvalidInput{..}, InvalidCheckDigit{..}, … }` implementing `std::error::Error` | the variant |
+| Rust | `struct Error { kind: ErrorKind, function, message, rule, field }` implementing `std::error::Error`; `#[non_exhaustive] enum ErrorKind` | `.kind` |
 | Ruby | `class BrasilInterface::Error < ArgumentError` | `#kind` (symbol) |
-| Dart | `class BrasilInterfaceException extends FormatException` | `.kind` (enum) |
+| Dart | `class BrasilInterfaceException implements Exception` | `.kind` (enum) |
 | Elixir | `{:error, %BrasilInterface.Error{kind: atom}}` from plain functions, raised by the `!` variant | `.kind` |
 
   `apis` packages use a sibling type (`BrasilInterfaceApiError`, …) with the C-ERR-2 kinds, so catching offline errors never swallows network errors.
-- **C-ERR-5. Elixir and Go return values.** Go: functions that can fail return `(T, error)`; predicates return `bool`; lookups return `(T, bool)`. Elixir: functions that can fail return `{:ok, v} | {:error, e}` and have a raising `name!/n` twin; predicates return booleans; lookups return `v | nil`. Rust: `Result<T, Error>`; lookups `Option<T>`.
+- **C-ERR-5. Go, Rust and Elixir return values.** Functions that can fail: Go `(T, error)`, Rust `Result<T, Error>`, Elixir `{:ok, v} | {:error, e}` plus a raising `name!/n` twin. Lookups never fail (C-SIG table): Go `(T, bool)`, Rust `Option<T>`, Elixir `v | nil`. Network ops that can return none: Go `(*T, error)` with a nil pointer for none, Rust `Result<Option<T>, Error>`, Elixir `{:ok, v | nil} | {:error, e}`. Predicates return `bool`.
 - **C-ERR-6.** No other exception type may escape a public function (no `IndexError`, `NullPointerException`, panic). The conformance harness asserts the type, not only "it threw". A panic in Rust or Go is a failed case.
 
 ## 4. "No result" and options per language
@@ -110,23 +110,23 @@ The machine-readable map is [`naming.json`](naming.json). Codegen, docs, CLI and
 | Dart | `null` (`T?`) | named param default |
 | Elixir | `nil` | keyword default |
 
-- **C-NULL-2.** Lists are never null: an empty list means none matched.
-- **C-OPT-1.** Unknown option keys: behaviour is the language's own (Python and Ruby raise `TypeError`/`ArgumentError`, TS ignores them at runtime but fails type-check, Elixir raises `invalid_argument`). Not part of conformance, because static languages cannot express the case.
+- **C-NULL-2.** Lists are never null: an empty list means none matched. List results are sorted ascending by the record's code or key (string order on the canonical code), unless the function's doc states another order. Cases compare lists in order.
+- **C-OPT-1.** Unknown option keys raise `invalid_argument` wherever the language lets a caller pass one: TS, Python, Ruby, PHP, Dart maps and Elixir keyword lists check keys at runtime. In TS this matters because `{ mod: "strict" }` type-checks only under strict settings and would otherwise silently give the permissive answer. Static languages cannot express the case, so its conformance case runs only in the dynamic ones.
 - **C-OPT-2.** An option with a wrong value of the right type (`mode: "loose"`) raises `invalid_argument` in every language where the type system allows it to be passed.
 
 ## 5. Input normalisation
 
 Normalisation runs first in every function that takes an identifier, in this order. It is a spec step with rule ids (`C-NORM-n`), so the Lean model and the oracle run the same steps.
 
-- **C-NORM-1. Identifiers are strings, never integers.** Signatures take `string`. Leading zeros are significant. Letters can appear (CNPJ since 07/2026, NFS-e positions 41 to 49, RG SP `X`, plates, VIN, passport). Dynamic languages: a number passed as the value is `invalid_input` (format/parse/inspect) or `false` (isValid). We do not convert numbers, because `int` drops leading zeros. DEC-10.
-- **C-NORM-2. Trim.** Strip leading and trailing whitespace (Unicode `White_Space`, which includes NBSP U+00A0 and the ideographic space).
+- **C-NORM-1. Identifiers are strings, never integers.** Signatures take `string`. A value that is not a string (null, undefined, nil, a number, a list) or a byte string that is not valid UTF-8 is not a value: predicates return `false`, every other function raises `invalid_input`. Each package checks this on entry, so no `NullPointerException`, `TypeError` or `ArgumentNullException` escapes (C-ERR-6). In Java and C# the parameter accepts null and carries no non-null annotation. Leading zeros are significant. Letters can appear (CNPJ since 07/2026, NFS-e positions 41 to 49, RG SP `X`, plates, VIN, passport). Dynamic languages: a number passed as the value is `invalid_input` (format/parse/inspect) or `false` (isValid). We do not convert numbers, because `int` drops leading zeros. DEC-10.
+- **C-NORM-2. Trim.** Strip leading and trailing characters of the Unicode `White_Space` property, exactly: U+0009 to U+000D, U+0020, U+0085, U+00A0, U+1680, U+2000 to U+200A, U+2028, U+2029, U+202F, U+205F, U+3000. Not U+FEFF, not U+001C to U+001F. Built-in `trim` differs by language (Java and PHP keep U+00A0, JavaScript strips U+FEFF, Python strips U+001C to U+001F), so every package uses one shared helper with this list. Conformance cases cover U+0085, U+00A0, U+3000, U+FEFF and U+001C.
 - **C-NORM-3. Mask characters.** Each domain declares its separator set in its contract (`separators`), e.g. CPF `.` `-`; CNPJ `.` `/` `-`; CEP `.` `-`; phone `(` `)` `-` and space. A `+` is never a separator: a domain that accepts a prefix such as `+55` states it as its own rule (phone.R9), so `+1 (2)99999-9999` cannot slip through as a Brazilian number. Normalisation removes every separator in that set, at any position, any number of times. The ASCII space is a separator in every identifier domain. Any character that is not a separator and not in the domain's alphabet makes the value invalid. We do **not** strip "all non-digits". DEC-11.
-- **C-NORM-4. Digits are ASCII `0`-`9` only.** Other Unicode decimal digits (Arabic-Indic, Devanagari, fullwidth `０`-`９`, mathematical digits) are invalid characters. No NFKC. DEC-12.
+- **C-NORM-4. Digits are ASCII `0`-`9` only.** Other Unicode decimal digits (Arabic-Indic, Devanagari, fullwidth `０`-`９`, mathematical digits) are invalid characters. No NFKC. Implementations test `'0' <= c <= '9'` (or the class `[0-9]`), never `\d`, `isdigit`, `isDigit`, `Character.isDigit` or `int()` on the value, which accept other digits in Python, Java, .NET and Rust's `regex`. DEC-12.
 - **C-NORM-5. Letter case.** In every domain whose canonical form uses upper-case letters (CNPJ, plates, VIN, passport, RG SP `X`, NFS-e key), ASCII `a`-`z` are upper-cased in one global step, after C-NORM-3 and before any other check: `12.abc.345/01de-35` = `12.ABC.345/01DE-35`, `abc1d23` = `ABC1D23`. Only ASCII is folded; any other letter stays an invalid character. `parse`, `format` and `generate` return upper case. Pix EVP keys are the exception: the source writes them lower-case and their doc defines their case. Domains where the source defines no case (email local part, text functions) say so in their doc. DEC-13.
 - **C-NORM-6. Canonical form** = the value after C-NORM-2 to C-NORM-5, with no separators: `52998224725`, `12ABC34501DE35`, `ABC1D23`. `parse` returns it. `generate` returns it unless `formatted: true`.
-- **C-NORM-7. No implicit padding.** A value shorter than the domain's length is invalid. Where a source defines padding (RENAVAM 9 to 11 digits, Portaria DENATRAN 27/2013; SUFRAMA 8 to 9 digits, NF-e layout), the domain states it as its own rule with a rule id, and only that domain pads.
-- **C-NORM-8. Length cap.** Inputs longer than 256 characters (after nothing; raw length) are rejected before any work, to bound cost in the CLI, MCP and fuzzing. `isValid` returns `false`; others raise `invalid_input`.
-- **C-NORM-9.** UF arguments: two ASCII letters, case-insensitive (`sp` = `SP`), trimmed. Unknown UF -> `invalid_argument`. UF is an argument, not data, so case is relaxed here on purpose.
+- **C-NORM-7. No implicit padding.** A value shorter than the domain's length is invalid. Where a source defines padding (today only RENAVAM, 9 to 11 digits, DEC-42), the domain states it as its own rule with a rule id, and only that domain pads.
+- **C-NORM-8. Length cap (runs first, before C-NORM-1 to C-NORM-7).** An input of more than 256 Unicode code points, counted on the raw input before trim, is rejected before any other work, to bound cost in the CLI, MCP and fuzzing. `isValid` returns `false`; others raise `invalid_input`. Count code points, not bytes or UTF-16 units: Go `utf8.RuneCountInString`, Java `codePointCount`, C# `EnumerateRunes().Count()`, JS `[...s].length`, Dart `runes.length`, PHP `mb_strlen`, Elixir `length(String.codepoints(s))`, Python and Ruby `len`/`length`, Rust `chars().count()`. Conformance cases sit at 256 and 257 code points, one of them with astral characters.
+- **C-NORM-9.** UF arguments: two ASCII letters, case-insensitive (`sp` = `SP`), trimmed. Unknown UF -> `invalid_argument`. UF is an argument, not data, so case is relaxed here on purpose. A UF is a `string` in every language, never a typed enum, so `"sp"` can be passed; record fields that hold a value from a closed set (`format: "mercosul"`) are strings too, with the values listed in the doc (DEC-25).
 
 ## 6. Strict and permissive modes (DEC-65)
 
@@ -160,20 +160,22 @@ Normalisation runs first in every function that takes an identifier, in this ord
 ## 8. Network operations
 
 - **C-NET-1.** Async where the platform is async: TS (`Promise`), Dart (`Future`), C# (`Task`, method name suffix `Async`), Elixir (plain call, the BEAM schedules). Sync in Python, Java, PHP, Go (`context.Context` first argument), Ruby, Rust (`ureq`, blocking). DEC-14.
-- **C-NET-2.** Every client takes `baseUrl`, `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`) and, where needed, `apiKey`. No global configuration.
+- **C-NET-2.** Every client takes `baseUrl`, `timeout` (default 10 s; Go `time.Duration`, Java and Rust `Duration`, C# `TimeSpan`, Dart `Duration`, Python, PHP and Ruby seconds as a number, TS and Elixir milliseconds as an integer; `retryAfter` uses the same type), `userAgent` (default `brasil-interface/<version>`) and, where needed, `apiKey`. No global configuration.
 - **C-NET-3.** Clients never retry non-idempotent calls. GET retries: at most 2, on `network`, `timeout`, 502, 503, 504, waiting 1 s before the first retry and 2 s before the second; honour `Retry-After` on 429 by raising `rate_limited` (no silent sleep).
 - **C-NET-4.** No network call from `core`. `cep.getAddressInfo` and `cep.getInfoByAddress` keep their ids but ship in `apis` (DEC-3).
 
 ## 9. Versioning
 
-- **C-VER-1.** Independent semver per package, plus a `SPEC_VERSION` constant.
+- **C-VER-1.** Independent semver per package, plus a `SPEC_VERSION` constant naming the spec version the package implements. Packages adopt a new spec version in their own release; adopting a spec minor is at least a package minor.
 - **C-VER-2. Spec semver** (`spec/VERSION`):
   - major: a signature, option name, error kind or canonical form changes, or a function is removed;
   - minor: new functions, new options, a rule change that follows a change in the law or source (the change log cites the act), new data release;
-  - patch: doc, citation or case fixes that change no output.
+  - patch: doc, citation or case fixes that change no output; and a rule corrected to match the source it already cites (output changes; the change log names the source).
+  Lifting a hold (a call that raised `unsupported` now returns a value) is minor. A new error kind stays major, because callers match the kind set exhaustively.
   A rule change that follows the law is minor on purpose: tracking the law is the product's promise. The change log entry names the act and the date it takes effect. DEC-15.
 - **C-VER-3.** Data tables carry their own `dataVersion` (source publication date) and are released as minor versions of `data` packages.
 - **C-VER-4.** A language package's major version moves only when its public API breaks, independent of the spec version.
+- **C-VER-5. Deprecation.** A function or option is deprecated in a minor (catalog field `deprecated: { since, replacedBy, removeIn }`, a warning in docs and CLI help) and removed no earlier than the next major. Rule ids are never reused.
 
 ## 10. Documentation language
 

@@ -26,7 +26,7 @@ Wrong citations: none for this function. Do not use Lei 9.069/1995 as a source f
 
 | Id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
-| `currency.format` | format | `(value: string, options?) -> string` | none | `invalid_input` |
+| `currency.format` | format | `(value: string) -> string` | none | `invalid_input` |
 | `currency.convertToWords` | convert · **pending** | `(value: string, options?) -> string` | `fourteen: "quatorze" \| "catorze" = "quatorze"` (proposed name, open point 7) | `invalid_input`, `out_of_range` (limit to be set, open point 2), `invalid_argument` (option with a wrong value) |
 | `currency.parse` | parse · **pending** | `(value: string) -> string` | none | not specified yet (no behaviour doc) |
 

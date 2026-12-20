@@ -186,11 +186,11 @@ Canonical types (codegen maps each to the language type through `naming.json`):
 
 | Type | Meaning | JSON in cases |
 |---|---|---|
-| `string`, `bool`, `int` (64-bit) | as named | string, bool, number |
+| `string`, `bool`, `int` | as named; `int` is a safe integer, -(2^53 - 1) to 2^53 - 1, so it is exact in every language including TS; a value outside raises `out_of_range` | string, bool, number |
 | `decimal` | exact decimal, never binary float | string `"1234.56"` |
-| `date` | calendar date, no time zone | string `"2026-12-20"` |
-| `uf` | one of the 27 UF codes (C-NORM-9) | string |
-| `enum<a,b,…>` | closed set (C-NAME-4) | string |
+| `date` | calendar date, no time zone. The type each language uses is not decided yet (DECISIONS.md, open item); every `date` function is pending until it is | string `"2026-12-20"` |
+| `uf` | a `string` in every language, validated at runtime against the 27 UF codes (C-NORM-9); never a typed enum | string |
+| `enum<a,b,…>` | closed set, for option values only (C-NAME-4); record fields with a closed set of values are `string` (C-NORM-9) | string |
 | `record<Name>` | a type from `types` | object, lowerCamel fields |
 | `list<T>`, `optional<T>` | list (never null, C-NULL-2), value or none (C-NULL-1) | array, value or `null` |
 

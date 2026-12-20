@@ -26,7 +26,7 @@ Citações erradas: nenhuma para esta função. Não use Lei 9.069/1995 como fon
 
 | Id | Tipo | Assinatura (canônica) | Opções | Erros |
 |---|---|---|---|---|
-| `currency.format` | format | `(value: string, options?) -> string` | nenhuma | `invalid_input` |
+| `currency.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `currency.convertToWords` | convert · **pendente** | `(value: string, options?) -> string` | `fourteen: "quatorze" \| "catorze" = "quatorze"` (nome proposto, ponto em aberto 7) | `invalid_input`, `out_of_range` (limite a definir, ponto em aberto 2), `invalid_argument` (opção com valor errado) |
 | `currency.parse` | parse · **pendente** | `(value: string) -> string` | nenhuma | não especificada (sem doc de comportamento ainda) |
 
