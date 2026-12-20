@@ -92,7 +92,94 @@
           "locator": "Parte B, tabela mestre, SP",
           "status": "read"
         }
-      ]
+      ],
+      "descriptor": {
+        "type": "select",
+        "on": {
+          "length": true
+        },
+        "cases": {
+          "12": [
+            {
+              "type": "select",
+              "on": {
+                "positions": [
+                  1
+                ]
+              },
+              "cases": {
+                "P": [
+                  {
+                    "type": "reject"
+                  }
+                ]
+              }
+            }
+          ],
+          "13": [
+            {
+              "type": "select",
+              "on": {
+                "positions": [
+                  1
+                ]
+              },
+              "cases": {
+                "0": [
+                  {
+                    "type": "reject"
+                  }
+                ],
+                "1": [
+                  {
+                    "type": "reject"
+                  }
+                ],
+                "2": [
+                  {
+                    "type": "reject"
+                  }
+                ],
+                "3": [
+                  {
+                    "type": "reject"
+                  }
+                ],
+                "4": [
+                  {
+                    "type": "reject"
+                  }
+                ],
+                "5": [
+                  {
+                    "type": "reject"
+                  }
+                ],
+                "6": [
+                  {
+                    "type": "reject"
+                  }
+                ],
+                "7": [
+                  {
+                    "type": "reject"
+                  }
+                ],
+                "8": [
+                  {
+                    "type": "reject"
+                  }
+                ],
+                "9": [
+                  {
+                    "type": "reject"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "id": "ie.R3",

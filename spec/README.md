@@ -33,7 +33,7 @@ The product contract of brasil-interface: what every function does, in every lan
 
 ```
 python3 -I spec/tools/catalog.py --check   # catalog vs docs: doc status, computed provenance, rule ids, source ids, generated text, an evidence entry per source
-python3 -I spec/tools/descriptor.py        # lints descriptors, checks contract functions against the catalog, runs isValid cases
+python3 -I spec/tools/descriptor.py        # lints descriptors, checks contract functions against the catalog, answers the cases (-v lists the rest)
 python3 -I spec/tools/schemas.py           # validates JSON against the schemas (needs the jsonschema package)
 ```
 

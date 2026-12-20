@@ -1,21 +1,38 @@
 #!/usr/bin/env python3
-"""Reference evaluator for weighted-sum rule descriptors (spec/interface/contract-format.md §3, §4.1).
+"""Reference evaluator for contracts (spec/interface/contract-format.md).
 
-It proves the descriptor format is complete and unambiguous. For every contract in
+It proves the contract format is complete and unambiguous. For every contract in
 spec/interface/examples/ and spec/domains/*/contract.json it lints each weighted-sum
-descriptor (every reachable value mapped, no default map, strict inside permissive,
-weights aligned with inputs), checks that a domain contract lists exactly the catalog's
-written functions, and runs the `isValid`, masked `format` and `lookup` cases of contracts whose check
-digits are all weighted-sum descriptors. It is not the oracle (that is
-the Lean model) and no library may import it. Stdlib only.
+descriptor, also inside `select` (every reachable value mapped, no default map, strict inside
+permissive, weights aligned with inputs), checks that a domain contract lists exactly the
+catalog's written functions, and answers the cases it can:
 
-Usage: python3 -I spec/tools/descriptor.py
+- from the contract alone: `isValid`, masked `format`, `parse`, `lookup` (table or `tableLookup`),
+  with argument-keyed normalisation and `select`/`reject` descriptors;
+- through spec/tools/reference/ where a rule is not data: currency words, the holiday table
+  (Easter), the Pix BR Code, boleto fields and due date, and the BCB SGS and IBGE clients, which run
+  against the recorded fixtures (no network).
+
+It is not the oracle (that is the Lean model) and no library may import it. Stdlib only.
+
+Usage: python3 -I spec/tools/descriptor.py [-v]   (-v lists the cases it cannot answer)
 """
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 SPEC = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent / "reference"))  # -I leaves the script dir out
+
+import boleto  # noqa: E402
+import bcbsgs  # noqa: E402
+import currency  # noqa: E402
+import date  # noqa: E402
+import ibge  # noqa: E402
+import network  # noqa: E402
+import pixcode  # noqa: E402
+from norm import Err, collapse, fold, trim, uf as norm_uf  # noqa: E402
 DIGITS = "0123456789"
 ALPHABETS = {"digits": DIGITS, "alnum-upper": DIGITS + "ABCDEFGHIJKLMNOPQRSTUVWXYZ"}
 # C-NORM-2: Unicode White_Space, exactly.
@@ -49,7 +66,8 @@ def entry_sets(entry):
     return {entry["strict"]}, set(entry["permissive"])
 
 
-def lint(rid, d, norm):
+def lint(rid, d, norm, refused=frozenset()):
+    """refused: (position, char) pairs a reject removes for the length this descriptor runs on."""
     errs = []
     target = position_alphabet(norm, d["target"])
     if len(d["weights"]) != len(d["inputs"]):
@@ -58,7 +76,7 @@ def lint(rid, d, norm):
         errs.append(f"{rid}: target {d['target']} is one of its own inputs")
     if d["charValue"] == "digit":
         for p in d["inputs"]:
-            if not position_alphabet(norm, p) <= set(DIGITS):
+            if not {c for c in position_alphabet(norm, p) if (p, c) not in refused} <= set(DIGITS):
                 errs.append(f"{rid}: charValue digit on position {p}, whose alphabet has non-digits")
     reach = set(REACHABLE[d["value"]](d["modulus"]))
     maps = [d["map"]] + [w["map"] for w in d.get("mapWhen", [])]
@@ -96,11 +114,75 @@ def accepted(d, s, mode):
     return strict if mode == "strict" else permissive
 
 
-def check(contract, value, mode, full=True):
-    """(canonical value, failure) where failure is None, "shape" or "digit". full=False checks shape only (C-SIG-2)."""
+def resolve(norm, fn, args):
+    """Normalisation for one call: a field keyed by an argument (`{"argument": "uf", "cases": {...}}`)
+    takes that argument's entry. A bad UF is invalid_argument (C-NORM-9); a UF with no entry is unsupported."""
+    out, chosen = {}, {}
+    names = [p["name"] for p in fn["params"]]
+    for k, v in norm.items():
+        if isinstance(v, dict) and "argument" in v:
+            arg = v["argument"]
+            if arg not in chosen:
+                chosen[arg] = norm_uf(args[names.index(arg)])
+            if chosen[arg] not in v["cases"]:
+                raise Err("unsupported")
+            v = v["cases"][chosen[arg]]
+        out[k] = v
+    return out, chosen
+
+
+def scoped(d, length=None):
+    """(descriptor, length it is reached under) for d and every descriptor inside it."""
+    yield d, length
+    if d["type"] == "select":
+        for key, ds in d["cases"].items():
+            for x in ds:
+                yield from scoped(x, int(key) if d["on"].get("length") else length)
+
+
+def refusals(rules):
+    """{length: {(position, char)}} that a select on one position rejects outright."""
+    out = {}
+    for r in rules:
+        for d, length in scoped(r.get("descriptor") or {"type": "none"}):
+            if d["type"] == "select" and len(d["on"].get("positions", [])) == 1:
+                for key, ds in d["cases"].items():
+                    if ds and all(x["type"] == "reject" for x in ds):
+                        out.setdefault(length, set()).add((d["on"]["positions"][0], key))
+    return out
+
+
+def descriptors(d):
+    """Every descriptor inside d, d included (select cases are walked)."""
+    yield d
+    if d["type"] == "select":
+        for ds in d["cases"].values():
+            for x in ds:
+                yield from descriptors(x)
+
+
+def evaluate(d, s, mode, chosen, digits=True):
+    """Outcome of one descriptor: None, "shape" (a reject) or "digit" (a check digit fails).
+    digits=False evaluates rejects only, so a check digit never reads a value a reject refuses."""
+    if d["type"] == "reject":
+        return "shape"
+    if d["type"] == "weighted-sum":
+        return None if not digits or s[d["target"] - 1] in accepted(d, s, mode) else "digit"
+    if d["type"] == "select":
+        on = d["on"]
+        key = (str(len(s)) if on.get("length") else chosen[on["argument"]] if "argument" in on
+               else "".join(s[p - 1] for p in on["positions"]))
+        found = [evaluate(x, s, mode, chosen, digits) for x in d["cases"].get(key, [])]  # no entry: no rule (§4)
+        return "shape" if "shape" in found else "digit" if "digit" in found else None
+    raise ValueError(d["type"])
+
+
+def check(contract, value, mode, full=True, fn=None, args=None):
+    """(canonical value, failure) where failure is None, "shape" or "digit". full=False checks shape only
+    (C-SIG-2): rejects still apply, check digits do not. fn and args resolve argument-keyed normalisation."""
     if not isinstance(value, str) or len(value) > 256:  # C-NORM-1, C-NORM-8
         return None, "shape"
-    norm = contract["normalisation"]
+    norm, chosen = resolve(contract["normalisation"], fn, args) if fn else (contract["normalisation"], {})
     s = value.strip(WHITE)
     for sep in norm["separators"]:
         s = s.replace(sep, "")
@@ -111,22 +193,19 @@ def check(contract, value, mode, full=True):
         s = s.rjust(pad["to"], "0")
     if len(s) not in norm["length"] or any(c not in position_alphabet(norm, i + 1) for i, c in enumerate(s)):
         return None, "shape"
-    if not full:
-        return s, None
     for c in contract.get("constraints", []):
-        if "".join(s[p - 1] for p in c["positions"]) not in c["in"]:
+        if full and "".join(s[p - 1] for p in c["positions"]) not in c["in"]:
             return s, "shape"
-    if norm.get("rejectAllSame") and len(set(s)) == 1:  # C-SIG-6: a shape error, not a check-digit one
+    if full and norm.get("rejectAllSame") and len(set(s)) == 1:  # C-SIG-6: a shape error, not a check-digit one
         return s, "shape"
-    for r in contract["rules"]:
-        d = r.get("descriptor")
-        if d and d["type"] == "weighted-sum" and s[d["target"] - 1] not in accepted(d, s, mode):
-            return s, "digit"
+    rules = set(fn["rules"]) if fn else None
+    ds = [r["descriptor"] for r in contract["rules"] if r.get("descriptor")
+          and r["descriptor"]["type"] in ("weighted-sum", "select") and (rules is None or r["id"] in rules)]
+    if any(evaluate(d, s, mode, chosen, digits=False) for d in ds):
+        return s, "shape"
+    if full and any(evaluate(d, s, mode, chosen) for d in ds):
+        return s, "digit"
     return s, None
-
-
-def is_valid(contract, value, mode):
-    return check(contract, value, mode)[1] is None
 
 
 def apply_mask(mask, s):
@@ -137,26 +216,81 @@ def apply_mask(mask, s):
     return "".join(out)
 
 
-def run(c, case):
-    """Expected-result form for the cases this script can answer, or None."""
-    op = case["fn"].split(".")[1]
-    fn = c["functions"][op]
-    opts = {o["name"]: o for o in fn.get("options", [])}
-    for k, v in case.get("options", {}).items():  # C-OPT-1/2: unknown key or value outside the enum
-        t = opts.get(k, {}).get("type", "")
-        if not t or (t.startswith("enum<") and v not in t[5:-1].split(",")):
-            return {"error": {"kind": "invalid_argument"}}
-    if op == "isValid":
-        return {"returns": is_valid(c, case["args"][0], case.get("options", {}).get("mode", "permissive"))}
-    if fn["kind"] == "format" and c["normalisation"].get("mask"):
-        s, bad = check(c, case["args"][0], "permissive", full=False)
-        if bad:
-            return {"error": {"kind": "invalid_input"}}
-        masks = c["normalisation"]["mask"]
-        name = next((o["mask"] for k, o in opts.items() if o.get("mask") and case.get("options", {}).get(k)), "default")
-        return {"returns": apply_mask(masks if isinstance(masks, str) else masks[name], s)}
+def pick_mask(masks, name, s):
+    """A mask string, a set of named masks, or masks keyed by canonical length (§3)."""
+    if isinstance(masks, str):
+        return masks
+    if all(k.isdigit() for k in masks):
+        return masks[str(len(s))]
+    return masks[name]
+
+
+FOLDS = {None: lambda v: v, "C-NORM-9": norm_uf, "C-NORM-10": fold, "municipality.R3": lambda v: fold(collapse(v))}
+
+
+def table(c, name):
+    d = c["data"][name]
+    if "package" in d:
+        d = json.loads((SPEC / "data" / (d["package"].split(".", 1)[1] + ".json")).read_text())
+    return [dict(zip(d["columns"], r)) for r in d["rows"]]
+
+
+def table_lookup(c, fn, args):
+    """tableLookup: fold each argument as its match says, then the one row whose folded column equals it.
+    A key that fails the contract's normalisation, or matches nothing, gives none (C-NULL-1)."""
+    tl, names = fn["tableLookup"], [p["name"] for p in fn["params"]]
+    keys = {}
+    for m in tl["match"]:
+        v = args[names.index(m["param"])]
+        if m["fold"] == "C-NORM-9":
+            keys[m["column"]] = norm_uf(v)
+            continue
+        if not isinstance(v, str) or len(v) > 256 or (m["fold"] and not trim(v)):  # C-NORM-1, C-NORM-8
+            if "invalid_input" in fn["errors"]:
+                raise Err("invalid_input")
+            return None
+        if m["fold"] is None:  # the key itself: the domain normalisation decides its shape
+            s, bad = check(c, v, "permissive", full=False)
+            if bad:
+                return None
+            keys[m["column"]] = s
+        else:
+            keys[m["column"]] = FOLDS[m["fold"]](v)
+    folds = {m["column"]: FOLDS[m["fold"]] for m in tl["match"]}
+    hits = [r for r in table(c, tl["table"]) if all(folds[k](r[k]) == v for k, v in keys.items())]
+    if len(hits) > 1:
+        raise ValueError(f"tableLookup {keys} matches {len(hits)} rows")
+    if not hits:
+        return None
+    return hits[0] if tl["returns"].startswith("record<") else hits[0][tl["returns"]]
+
+
+def generic(c, case, fn, op, opts):
+    """Answer from the contract alone, or None."""
+    args = case["args"]
+    if "tableLookup" in fn:
+        return {"returns": table_lookup(c, fn, args)}
+    if fn["kind"] in ("predicate", "format", "parse") and "normalisation" in c and "length" in c["normalisation"]:
+        if any(r.get("descriptor") and r["descriptor"]["type"] not in ("weighted-sum", "select")
+               for r in c["rules"]):
+            return None
+        argfn = fn if any(p["type"] == "uf" for p in fn["params"]) or any(
+            r.get("descriptor", {}).get("type") == "select" for r in c["rules"]) else None
+        if op == "isValid":
+            return {"returns": check(c, args[0], opts.get("mode", "permissive"), fn=argfn, args=args)[1] is None}
+        if fn["kind"] == "parse" and "lengths" not in fn:
+            s, bad = check(c, args[0], "permissive", full=False, fn=argfn, args=args)
+            return {"error": {"kind": "invalid_input"}} if bad else {"returns": s}
+        if fn["kind"] == "format" and c["normalisation"].get("mask"):
+            s, bad = check(c, args[0], "permissive", full=False, fn=argfn, args=args)
+            if bad:
+                return {"error": {"kind": "invalid_input"}}
+            norm = resolve(c["normalisation"], argfn, args)[0] if argfn else c["normalisation"]
+            opt = {o["name"]: o for o in fn.get("options", [])}
+            name = next((o["mask"] for k, o in opt.items() if o.get("mask") and opts.get(k)), "default")
+            return {"returns": apply_mask(pick_mask(norm["mask"], name, s), s)}
     if "lookup" in fn:
-        s, bad = check(c, case["args"][0], "permissive")
+        s, bad = check(c, args[0], "permissive")
         if bad:
             return {"error": {"kind": "invalid_input" if bad == "shape" else "invalid_check_digit"}}
         lk = fn["lookup"]
@@ -164,6 +298,36 @@ def run(c, case):
         out = {lk["keyField"]: key} if lk.get("keyField") else {}
         out[lk["field"]] = c["data"][lk["table"]]["values"][key]
         return {"returns": out}
+    return None
+
+
+NETWORK = {"bcbSgs": bcbsgs.answer, "ibge": ibge.answer}
+REFERENCE = {"currency": currency.answer, "date": date.answer, "pixCode": pixcode.answer}
+
+
+def run(c, case, path):
+    """Expected-result form for a case, or None when nothing here can answer it."""
+    op = case["fn"].split(".")[1]
+    fn = c["functions"][op]
+    opts = case.get("options") or {}
+    known = {o["name"]: o for o in fn.get("options", [])}
+    for k, v in opts.items():  # C-OPT-1/2: unknown key or value outside the enum
+        t = known.get(k, {}).get("type", "")
+        if not t or (t.startswith("enum<") and v not in t[5:-1].split(",")):
+            return {"error": {"kind": "invalid_argument"}}
+    if fn["kind"] == "network":
+        return network.run(lambda http: NETWORK[c["domain"]](c, case, http), case, path.parent / "fixtures")
+    try:
+        got = generic(c, case, fn, op, opts)
+    except Err as e:
+        return {"error": {"kind": e.kind}}
+    if got is not None:
+        return got
+    if c["domain"] == "boleto" and "extract" in c["functions"].get("getInfo", {}):
+        status = lambda o, v, full=True: check(c, v, "permissive", full, fn=c["functions"][o], args=[v])
+        return boleto.answer(c, case, status)
+    if c["domain"] in REFERENCE:
+        return REFERENCE[c["domain"]](c, case)
     return None
 
 
@@ -205,8 +369,19 @@ def data_errors(c, path):
     return errs
 
 
+def norm_variants(norm):
+    """The normalisation once per argument value it is keyed by (all keyed fields share one argument)."""
+    keyed = {k: v for k, v in norm.items() if isinstance(v, dict) and "argument" in v}
+    if not keyed:
+        return [norm]
+    values = sorted({x for v in keyed.values() for x in v["cases"]})
+    return [{k: (v["cases"][x] if k in keyed else v) for k, v in norm.items()} for x in values
+            if all(x in v["cases"] for v in keyed.values())]
+
+
 def main():
-    errs, ran = [], 0
+    errs, ran, skipped = [], 0, []
+    total, answered = Counter(), Counter()
     files = sorted(SPEC.glob("interface/examples/*.json")) + sorted(SPEC.glob("domains/*/contract.json"))
     catalog = json.loads((SPEC / "catalog/catalog.json").read_text())["functions"]
     for f in files:
@@ -227,25 +402,36 @@ def main():
             for k in c.get("constraints", []):
                 if lk and k["positions"] == lk["key"] and set(k["in"]) != set(c["data"][lk["table"]]["values"]):
                     errs.append(f"{name}: constraint {k['rule']} and table {lk['table']} list different keys")
-        kinds = {r["descriptor"]["type"] for r in c["rules"] if r.get("descriptor")}
-        runnable = kinds <= {"weighted-sum"}
         for r in c["rules"]:
-            d = r.get("descriptor")
-            if d and d["type"] == "weighted-sum":
-                errs += [f"{name}: {e}" for e in lint(r["id"], d, c["normalisation"])]
+            if not r.get("descriptor"):
+                continue
+            for norm in norm_variants(c.get("normalisation", {})):
+                for d, length in scoped(r["descriptor"]):
+                    if d["type"] == "weighted-sum":
+                        refused = refusals(c["rules"]).get(length, set()) | refusals(c["rules"]).get(None, set())
+                        errs += [f"{name}: {e}" for e in lint(r["id"], d, norm, refused) if f"{name}: {e}" not in errs]
         for case in c["cases"]:
             errs += [f"{name}: {case['id']} cites unknown rule {x}" for x in case["rules"] if x not in ids]
-            if not runnable or not isinstance(case["expect"], dict) or set(case["expect"]) - {"returns", "error"}:
+            total[c["domain"]] += 1
+            if not isinstance(case["expect"], dict) or set(case["expect"]) - {"returns", "error"}:
+                skipped.append(case["id"])  # property and matches cases belong to the oracle (§7)
                 continue
-            got = run(c, case)
+            got = run(c, case, f)
             if got is None:
+                skipped.append(case["id"])
                 continue
             ran += 1
+            answered[c["domain"]] += 1
             if got != case["expect"]:
-                errs.append(f"{name}: {case['id']} {case['args'][:1]!r} expected {case['expect']} got {got}")
+                errs.append(f"{name}: {case['id']} {repr(case['args'])[:80]} expected {case['expect']} got {got}")
+    errs += date.self_check() + pixcode.self_check()
     for e in errs:
         print(f"error: {e}", file=sys.stderr)
-    print(f"{len(files)} contracts, {ran} cases, {len(errs)} errors")
+    if "-v" in sys.argv[1:]:
+        for d in sorted(total):
+            print(f"{d}: {answered[d]} of {total[d]} cases answered")
+        print("not answered here:", " ".join(skipped))
+    print(f"{len(files)} contracts, {ran} of {sum(total.values())} cases answered, {len(errs)} errors")
     sys.exit(1 if errs else 0)
 
 

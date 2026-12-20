@@ -303,4 +303,6 @@ Named properties for `expect.property` (each is also a Lean theorem): `formatPar
 3. It writes `results/<lang>.json`: `domain.op -> pass | fail | missing | n/a` (n/a only for the reserved tags of §6 the language declares), with zero skips.
 4. The fuzzer draws inputs from `oracle.fuzz`, sends each to the language's eval program and to `oracle eval`, and fails on any difference.
 
+**Spec self-check** (spec CI, `spec/tools/descriptor.py`): before any language exists, the contracts answer their own cases. The script evaluates normalisation, `weighted-sum`, `select` and `reject` descriptors, masks, `parse`, `lookup` and `tableLookup` from the contract alone. Where a rule is not data (currency words, Easter and the holiday table, the Pix BR Code, boleto fields and due date, the BCB SGS and IBGE clients) a reference evaluator in `spec/tools/reference/` answers, and network cases replay their fixtures through the same harness rules as above. A case it answers differently fails CI. `generate`, `property` and `matches` cases and `custom` descriptors are left to the oracle.
+
 **Traceability check** (spec CI): every behaviour-doc rule id appears in the contract; every non-`docOnly` rule has at least one case; every case's rules exist; PT-BR and EN docs have the same rule ids (already enforced by `spec/tools/catalog.py` for every doc in the catalog).

@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - name: Catalog, generated table and behaviour docs
         run: python3 -I spec/tools/catalog.py --check
-      - name: Check-digit descriptor format
+      - name: Contract descriptors and cases
         run: python3 -I spec/tools/descriptor.py
       - name: JSON files against the schemas
         run: |
