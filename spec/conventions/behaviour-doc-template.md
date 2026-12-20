@@ -48,7 +48,7 @@ One row per rule. A rule is one testable statement. Algorithms are written as nu
 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `<domain>.R1` | Canonical form is 11 ASCII digits | all | `C-NORM-6` | convention | — |
+| `<domain>.R1` | Canonical form is 11 ASCII digits | all | `C-NORM-6` | convention | n/a |
 | `<domain>.R2` | DV1 = … weights [..], r = s mod 11, map {r<2 → 0, else 11 − r} | isValid, generate | `src-id`, p. 4 | consensus | report |
 
 Then, for each algorithmic rule, a short worked example with the intermediate sums.

@@ -1,0 +1,228 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "catalog.schema.json",
+ "title": "brasil-interface v1.0 catalog (spec/catalog/catalog.json)",
+ "type": "object",
+ "required": [
+  "catalogVersion",
+  "specVersion",
+  "functions",
+  "dataPackages",
+  "apiOperations",
+  "cliCommands",
+  "mcpTools"
+ ],
+ "properties": {
+  "catalogVersion": {
+   "type": "string"
+  },
+  "specVersion": {
+   "type": "string"
+  },
+  "generatedFrom": {
+   "type": "string"
+  },
+  "functions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "domain",
+     "op",
+     "family",
+     "kind",
+     "package",
+     "network",
+     "inBrazilianUtils",
+     "core40",
+     "provenance",
+     "sourceStatus",
+     "sources",
+     "status",
+     "holdDecision",
+     "holdReason",
+     "holds",
+     "mode",
+     "mcpTool",
+     "cli",
+     "docs",
+     "docsPhase2",
+     "note"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "domain": {
+      "type": "string"
+     },
+     "op": {
+      "type": "string"
+     },
+     "family": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "predicate",
+       "format",
+       "parse",
+       "generate",
+       "inspect",
+       "lookup",
+       "list",
+       "convert",
+       "calendar",
+       "network"
+      ]
+     },
+     "package": {
+      "enum": [
+       "core",
+       "apis"
+      ]
+     },
+     "network": {
+      "type": "boolean"
+     },
+     "inBrazilianUtils": {
+      "type": "boolean"
+     },
+     "core40": {
+      "type": "boolean"
+     },
+     "provenance": {
+      "enum": [
+       "official",
+       "consensus",
+       "none"
+      ]
+     },
+     "sourceStatus": {
+      "enum": [
+       "read",
+       "report",
+       "unconfirmed"
+      ]
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "status": {
+      "enum": [
+       "ship",
+       "hold"
+      ]
+     },
+     "holdDecision": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "holdReason": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "holds": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "item",
+        "decision"
+       ],
+       "properties": {
+        "item": {
+         "type": "string"
+        },
+        "decision": {
+         "type": "string"
+        },
+        "behaviour": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "mode": {
+      "type": "boolean"
+     },
+     "mcpTool": {
+      "type": "string"
+     },
+     "cli": {
+      "type": "string"
+     },
+     "docs": {
+      "type": "string"
+     },
+     "docsPhase2": {
+      "type": "boolean"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "dataPackages": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "table",
+     "source",
+     "provenance",
+     "licence",
+     "usedBy",
+     "status"
+    ]
+   }
+  },
+  "apiOperations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "api",
+     "op",
+     "provenance",
+     "status"
+    ]
+   }
+  },
+  "cliCommands": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "command",
+     "covers",
+     "status"
+    ]
+   }
+  },
+  "mcpTools": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "covers",
+     "status"
+    ]
+   }
+  }
+ }
+}

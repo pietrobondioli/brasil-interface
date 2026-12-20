@@ -1,0 +1,626 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "contract.schema.json",
+ "title": "brasil-interface domain contract (spec/domains/<domain>/contract.json)",
+ "type": "object",
+ "required": [
+  "domain",
+  "status",
+  "specVersion",
+  "title",
+  "summary",
+  "provenance",
+  "rules",
+  "functions",
+  "cases"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "domain": {
+   "type": "string",
+   "pattern": "^[a-z][A-Za-z0-9]*$"
+  },
+  "status": {
+   "enum": [
+    "draft",
+    "approved"
+   ]
+  },
+  "specVersion": {
+   "type": "string"
+  },
+  "title": {
+   "type": "object",
+   "required": [
+    "pt-BR",
+    "en"
+   ],
+   "properties": {
+    "pt-BR": {
+     "type": "string"
+    },
+    "en": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "summary": {
+   "type": "object",
+   "required": [
+    "pt-BR",
+    "en"
+   ],
+   "properties": {
+    "pt-BR": {
+     "type": "string"
+    },
+    "en": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "provenance": {
+   "enum": [
+    "official",
+    "consensus",
+    "none"
+   ]
+  },
+  "normalisation": {
+   "type": "object",
+   "properties": {
+    "separators": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1
+     }
+    },
+    "alphabet": {},
+    "positionAlphabet": {
+     "type": "object"
+    },
+    "case": {
+     "enum": [
+      "none",
+      "upper",
+      "lower"
+     ]
+    },
+    "length": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "padding": {},
+    "mask": {
+     "type": "string"
+    },
+    "rejectAllSame": {
+     "type": "object",
+     "required": [
+      "rule"
+     ]
+    }
+   }
+  },
+  "types": {
+   "type": "object"
+  },
+  "rules": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "text",
+     "provenance",
+     "sources"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9]*\\.R[0-9]+$"
+     },
+     "text": {
+      "type": "object",
+      "required": [
+       "pt-BR",
+       "en"
+      ],
+      "properties": {
+       "pt-BR": {
+        "type": "string"
+       },
+       "en": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     },
+     "provenance": {
+      "enum": [
+       "official",
+       "consensus",
+       "convention",
+       "model"
+      ]
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "locator",
+        "status"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "locator": {
+         "type": "string"
+        },
+        "status": {
+         "enum": [
+          "read",
+          "report",
+          "unconfirmed"
+         ]
+        }
+       }
+      }
+     },
+     "descriptor": {
+      "$ref": "#/$defs/descriptor"
+     },
+     "docOnly": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "functions": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/function"
+   }
+  },
+  "cases": {
+   "type": "array",
+   "items": {
+    "$ref": "cases.schema.json#/$defs/case"
+   }
+  }
+ },
+ "$defs": {
+  "descriptor": {
+   "oneOf": [
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "target",
+      "inputs",
+      "charValue",
+      "weights",
+      "modulus",
+      "value"
+     ],
+     "properties": {
+      "type": {
+       "const": "weighted-sum"
+      },
+      "target": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "inputs": {
+       "type": "array",
+       "items": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "minItems": 1
+      },
+      "charValue": {
+       "enum": [
+        "digit",
+        "ascii-minus-48"
+       ]
+      },
+      "weights": {
+       "oneOf": [
+        {
+         "type": "array",
+         "items": {
+          "type": "integer"
+         }
+        },
+        {
+         "type": "object",
+         "required": [
+          "cycle",
+          "from"
+         ],
+         "properties": {
+          "cycle": {
+           "type": "array",
+           "items": {
+            "type": "integer"
+           }
+          },
+          "from": {
+           "enum": [
+            "left",
+            "right"
+           ]
+          }
+         }
+        }
+       ]
+      },
+      "productTransform": {
+       "enum": [
+        "none",
+        "digit-sum"
+       ]
+      },
+      "modulus": {
+       "type": "integer",
+       "minimum": 2
+      },
+      "value": {
+       "enum": [
+        "remainder",
+        "complement",
+        "complement-mod",
+        "times10-remainder"
+       ]
+      },
+      "map": {
+       "type": "object",
+       "propertyNames": {
+        "pattern": "^[0-9]+$"
+       },
+       "additionalProperties": {
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 1
+         },
+         {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "maxLength": 1
+          },
+          "minItems": 1
+         },
+         {
+          "type": "object",
+          "required": [
+           "strict",
+           "permissive"
+          ],
+          "properties": {
+           "strict": {
+            "type": "string",
+            "maxLength": 1
+           },
+           "permissive": {
+            "oneOf": [
+             {
+              "type": "string"
+             },
+             {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             }
+            ]
+           }
+          }
+         }
+        ]
+       }
+      },
+      "mapWhen": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "if",
+         "map"
+        ],
+        "properties": {
+         "if": {
+          "type": "object",
+          "required": [
+           "positions",
+           "in"
+          ]
+         },
+         "map": {
+          "type": "object",
+          "propertyNames": {
+           "pattern": "^[0-9]+$"
+          },
+          "additionalProperties": {
+           "oneOf": [
+            {
+             "type": "string",
+             "maxLength": 1
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "string",
+              "maxLength": 1
+             },
+             "minItems": 1
+            },
+            {
+             "type": "object",
+             "required": [
+              "strict",
+              "permissive"
+             ],
+             "properties": {
+              "strict": {
+               "type": "string",
+               "maxLength": 1
+              },
+              "permissive": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ]
+              }
+             }
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type"
+     ],
+     "properties": {
+      "type": {
+       "enum": [
+        "luhn",
+        "iso7064-mod97-10",
+        "crc16-ccitt-false",
+        "iso3779"
+       ]
+      },
+      "reorder": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "lean",
+      "steps"
+     ],
+     "properties": {
+      "type": {
+       "const": "custom"
+      },
+      "lean": {
+       "type": "string"
+      },
+      "steps": {
+       "type": "object"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "on",
+      "cases"
+     ],
+     "properties": {
+      "type": {
+       "const": "select"
+      },
+      "on": {
+       "type": "object"
+      },
+      "cases": {
+       "type": "object"
+      }
+     }
+    }
+   ]
+  },
+  "function": {
+   "type": "object",
+   "required": [
+    "kind",
+    "summary",
+    "params",
+    "returns",
+    "rules",
+    "errors"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "predicate",
+      "format",
+      "parse",
+      "generate",
+      "inspect",
+      "lookup",
+      "list",
+      "convert",
+      "calendar",
+      "network"
+     ]
+    },
+    "summary": {
+     "type": "object",
+     "required": [
+      "pt-BR",
+      "en"
+     ],
+     "properties": {
+      "pt-BR": {
+       "type": "string"
+      },
+      "en": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "params": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "type"
+      ],
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "type": {
+        "type": "string",
+        "pattern": "^(string|bool|int|decimal|date|uf|enum<[a-z0-9,]+>|record<[A-Z][A-Za-z0-9]*>|list<.+>|optional<.+>)$"
+       }
+      }
+     }
+    },
+    "options": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "type",
+       "default"
+      ],
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "type": {
+        "type": "string",
+        "pattern": "^(string|bool|int|decimal|date|uf|enum<[a-z0-9,]+>|record<[A-Z][A-Za-z0-9]*>|list<.+>|optional<.+>)$"
+       },
+       "default": {},
+       "rule": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "returns": {
+     "type": "object",
+     "required": [
+      "type"
+     ],
+     "properties": {
+      "type": {
+       "type": "string",
+       "pattern": "^(string|bool|int|decimal|date|uf|enum<[a-z0-9,]+>|record<[A-Z][A-Za-z0-9]*>|list<.+>|optional<.+>)$"
+      }
+     }
+    },
+    "rules": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9]*\\.R[0-9]+$"
+     }
+    },
+    "errors": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "invalid_input",
+       "invalid_check_digit",
+       "invalid_argument",
+       "unsupported",
+       "out_of_range",
+       "network",
+       "timeout",
+       "not_found",
+       "rate_limited",
+       "auth",
+       "upstream"
+      ]
+     }
+    },
+    "proofs": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "oracle": {
+     "type": "object",
+     "properties": {
+      "lean": {
+       "type": "string"
+      },
+      "fuzz": {
+       "type": "object",
+       "properties": {
+        "lengths": {
+         "type": "array",
+         "items": {
+          "type": "integer"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "classes": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

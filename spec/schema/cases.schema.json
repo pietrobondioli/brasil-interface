@@ -1,0 +1,199 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "cases.schema.json",
+ "title": "brasil-interface conformance cases (spec/cases/<domain>.json and contract cases[])",
+ "type": "object",
+ "required": [
+  "domain",
+  "cases"
+ ],
+ "properties": {
+  "domain": {
+   "type": "string"
+  },
+  "cases": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/case"
+   }
+  }
+ },
+ "$defs": {
+  "case": {
+   "type": "object",
+   "required": [
+    "id",
+    "fn",
+    "args",
+    "expect",
+    "rules",
+    "source"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z][A-Za-z0-9]*\\.[a-z][A-Za-z0-9]*\\.[A-Za-z0-9_-]+$"
+    },
+    "fn": {
+     "type": "string",
+     "pattern": "^[a-z][A-Za-z0-9]*\\.[a-z][A-Za-z0-9]*$"
+    },
+    "args": {
+     "type": "array"
+    },
+    "options": {
+     "type": "object"
+    },
+    "expect": {
+     "type": "object",
+     "minProperties": 1,
+     "maxProperties": 1,
+     "properties": {
+      "returns": {},
+      "error": {
+       "type": "object",
+       "required": [
+        "kind"
+       ],
+       "properties": {
+        "kind": {
+         "enum": [
+          "invalid_input",
+          "invalid_check_digit",
+          "invalid_argument",
+          "unsupported",
+          "out_of_range",
+          "network",
+          "timeout",
+          "not_found",
+          "rate_limited",
+          "auth",
+          "upstream"
+         ]
+        }
+       }
+      },
+      "matches": {
+       "type": "string"
+      },
+      "satisfies": {
+       "type": "object",
+       "required": [
+        "fn"
+       ]
+      },
+      "roundTrip": {
+       "type": "object",
+       "required": [
+        "via"
+       ]
+      },
+      "property": {
+       "type": "object",
+       "required": [
+        "name"
+       ]
+      }
+     },
+     "additionalProperties": false
+    },
+    "rules": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "source": {
+     "$ref": "#/$defs/source"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "source": {
+   "type": "object",
+   "required": [
+    "kind"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "official",
+      "secondary",
+      "derived",
+      "model",
+      "convention"
+     ]
+    },
+    "doc": {
+     "type": "string"
+    },
+    "locator": {
+     "type": "string"
+    },
+    "rule": {
+     "type": "string"
+    },
+    "generator": {
+     "type": "string"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "enum": [
+         "official",
+         "secondary"
+        ]
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "doc",
+       "locator"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "enum": [
+         "derived",
+         "convention"
+        ]
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "rule"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "model"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "generator"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

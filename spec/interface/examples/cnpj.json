@@ -1,0 +1,234 @@
+{
+ "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written in Phase 5+ from its behaviour doc.",
+ "domain": "cnpj",
+ "normalisation": {
+  "separators": [
+   ".",
+   "/",
+   "-",
+   " "
+  ],
+  "alphabet": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J",
+   "K",
+   "L",
+   "M",
+   "N",
+   "O",
+   "P",
+   "Q",
+   "R",
+   "S",
+   "T",
+   "U",
+   "V",
+   "W",
+   "X",
+   "Y",
+   "Z"
+  ],
+  "length": [
+   14
+  ],
+  "case": "upper",
+  "positionAlphabet": {
+   "13-14": "digits"
+  }
+ },
+ "descriptors": [
+  {
+   "id": "cnpj.DV1",
+   "target": 13,
+   "inputs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "charValue": "ascii-minus-48",
+   "weights": [
+    5,
+    4,
+    3,
+    2,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "modulus": 11,
+   "value": "complement",
+   "map": {
+    "10": "0",
+    "11": "0"
+   }
+  },
+  {
+   "id": "cnpj.DV2",
+   "target": 14,
+   "inputs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "charValue": "ascii-minus-48",
+   "weights": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "modulus": 11,
+   "value": "complement",
+   "map": {
+    "10": "0",
+    "11": "0"
+   }
+  }
+ ],
+ "cases": [
+  {
+   "id": "cnpj.isValid.ex1",
+   "fn": "cnpj.isValid",
+   "args": [
+    "12.ABC.345/01DE-35"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [],
+   "source": {
+    "kind": "official",
+    "doc": "rfb-faq-cnpj-alfa",
+    "locator": "Q14"
+   }
+  },
+  {
+   "id": "cnpj.isValid.ex2",
+   "fn": "cnpj.isValid",
+   "args": [
+    "00.000.000/E08G-12"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [],
+   "source": {
+    "kind": "secondary",
+    "doc": "dr-a1",
+    "locator": "line 89"
+   }
+  },
+  {
+   "id": "cnpj.isValid.ex3",
+   "fn": "cnpj.isValid",
+   "args": [
+    "AA.345.678/0003-86"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [],
+   "source": {
+    "kind": "secondary",
+    "doc": "dr-a1",
+    "locator": "line 90; FAQ prints -29, see rules.md §2"
+   }
+  },
+  {
+   "id": "cnpj.isValid.ex4",
+   "fn": "cnpj.isValid",
+   "args": [
+    "12.abc.345/01de-35"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-5 (D13)"
+   }
+  },
+  {
+   "id": "cnpj.isValid.ex5",
+   "fn": "cnpj.isValid",
+   "args": [
+    "11.222.333/0001-81"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [],
+   "source": {
+    "kind": "derived",
+    "rule": "DV1, DV2"
+   }
+  },
+  {
+   "id": "cnpj.isValid.ex6",
+   "fn": "cnpj.isValid",
+   "args": [
+    "12.ABC.345/01DE-36"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [],
+   "source": {
+    "kind": "derived",
+    "rule": "DV2"
+   }
+  }
+ ]
+}

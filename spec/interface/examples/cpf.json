@@ -1,0 +1,209 @@
+{
+ "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written in Phase 5+ from its behaviour doc.",
+ "domain": "cpf",
+ "normalisation": {
+  "separators": [
+   ".",
+   "-",
+   " "
+  ],
+  "alphabet": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "length": [
+   11
+  ],
+  "case": "none",
+  "rejectAllSame": true
+ },
+ "descriptors": [
+  {
+   "id": "cpf.R3",
+   "target": 10,
+   "inputs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "charValue": "digit",
+   "weights": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "modulus": 11,
+   "value": "complement",
+   "map": {
+    "10": "0",
+    "11": "0"
+   }
+  },
+  {
+   "id": "cpf.R4",
+   "target": 11,
+   "inputs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "charValue": "digit",
+   "weights": [
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "modulus": 11,
+   "value": "complement",
+   "map": {
+    "10": "0",
+    "11": "0"
+   }
+  }
+ ],
+ "cases": [
+  {
+   "id": "cpf.isValid.ex1",
+   "fn": "cpf.isValid",
+   "args": [
+    "111.444.777-35"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [],
+   "source": {
+    "kind": "secondary",
+    "doc": "dr-a1",
+    "locator": "line 74"
+   }
+  },
+  {
+   "id": "cpf.isValid.ex2",
+   "fn": "cpf.isValid",
+   "args": [
+    "123.456.789-09"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [],
+   "source": {
+    "kind": "secondary",
+    "doc": "dr-a1",
+    "locator": "line 76"
+   }
+  },
+  {
+   "id": "cpf.isValid.ex3",
+   "fn": "cpf.isValid",
+   "args": [
+    "145.382.206-20"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [],
+   "source": {
+    "kind": "secondary",
+    "doc": "dr-a1",
+    "locator": "line 75"
+   }
+  },
+  {
+   "id": "cpf.isValid.ex4",
+   "fn": "cpf.isValid",
+   "args": [
+    "52998224726"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [],
+   "source": {
+    "kind": "derived",
+    "rule": "cpf.R4"
+   }
+  },
+  {
+   "id": "cpf.isValid.ex5",
+   "fn": "cpf.isValid",
+   "args": [
+    "11111111111"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [],
+   "source": {
+    "kind": "secondary",
+    "doc": "dr-a1",
+    "locator": "line 64"
+   }
+  },
+  {
+   "id": "cpf.isValid.ex6",
+   "fn": "cpf.isValid",
+   "args": [
+    "529/982/247-25"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cpf.isValid.ex7",
+   "fn": "cpf.isValid",
+   "args": [
+    "５２９９８２２４７２５"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  }
+ ]
+}

@@ -16,7 +16,7 @@ The CPF (Cadastro de Pessoas Físicas) is the Receita Federal number for a natur
 | `dr-a1` | Deep research, section A1 | 2 | `deep-research.txt` lines 47-76 | read | Algorithm (weights, remainder map), all-same rejection, 9th digit region, 4 worked examples |
 | `obmep-cpf` | OBMEP clubes, "A matemática dos CPFs" | 2 | whole page | read | Didactic. Its variant (last 9 digits, weights 10..2) gives the same result because 11 × d ≡ 0 (mod 11) |
 | `lei-15321-2025` | Lei 15.321/2025 (LDO 2026) | 1 | art. 163 | read | Masking of CPFs in published data. Display rule only, never a validity source |
-| `lean-redteam` | Phase 1 Lean spike | — | `reports/phase1/lean-redteam.md` | read | Machine-checked: some single-digit substitutions pass (R11) |
+| `lean-redteam` | Phase 1 Lean spike | n/a | `reports/phase1/lean-redteam.md` | read | Machine-checked: some single-digit substitutions pass (R11) |
 
 What the sources do **not** settle: no Receita text we read states the check-digit algorithm or the remainder map (IN RFB 2.172/2024 is cited only through a secondary database, per `dr-a1`). The rule below is the consensus algorithm. Blocks an `official` label: the Receita text (summary §7 item 2, D10).
 
@@ -46,15 +46,15 @@ Wrong citations, do not re-add: Lei 12.309/2010 (LDO 2011), Lei 14.194/2021 (bud
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
 | `cpf.R1` | After normalisation the value is exactly 11 ASCII digits | all | `dr-a1` (length); C-NORM-1..8 | consensus | report |
-| `cpf.R2` | Separators are `.`, `-` and space, at any position, any number of times. Any other character makes the value invalid | all | C-NORM-3 | convention | — |
+| `cpf.R2` | Separators are `.`, `-` and space, at any position, any number of times. Any other character makes the value invalid | all | C-NORM-3 | convention | n/a |
 | `cpf.R3` | DV1 (position 10): weights 10,9,8,7,6,5,4,3,2 on positions 1-9; s1 = Σ; r1 = s1 mod 11; DV1 = 0 if r1 ∈ {0,1}, else 11 − r1 | isValid, generate, getInfo | `dr-a1` | consensus | report |
 | `cpf.R4` | DV2 (position 11): weights 11,10,9,8,7,6,5,4,3,2 on positions 1-10 (DV1 included); s2 = Σ; r2 = s2 mod 11; DV2 = 0 if r2 ∈ {0,1}, else 11 − r2 | isValid, generate, getInfo | `dr-a1` | consensus | report |
 | `cpf.R5` | A value whose 11 digits are all the same (`00000000000` to `99999999999`) is invalid, even though it passes R3 and R4 | isValid, generate, getInfo | `dr-a1` ("devem ser rejeitadas por inexistirem na base da RFB") | consensus | report |
 | `cpf.R6` | Position 9 is the fiscal region that issued the CPF. It is information only and never makes a CPF invalid | getInfo | `dr-a1` | consensus | report (digits 5-8 unconfirmed, see R6 table) |
 | `cpf.R7` | `format` returns `ddd.ddd.ddd-dd` from a value that satisfies R1 and R2. It does not check R3-R5 (C-SIG-2) | format | C-SIG-2, `dr-a1` (mask) | consensus | report |
 | `cpf.R8` | `format` with `obfuscate: true` replaces positions 1-3 and 10-11 with `*`: `***.ddd.ddd-**` | format | `lei-15321-2025` art. 163 | official | read |
-| `cpf.R9` | `parse` returns the canonical form of a value that satisfies R1 and R2. It does not check R3-R5 | parse | C-SIG-2, C-NORM-6 | convention | — |
-| `cpf.R10` | `generate` returns a value that satisfies R1, R3, R4 and R5, canonical unless `formatted: true`. The 9 base digits are uniform random. Test data only: a generated CPF can belong to a real person | generate | C-SIG-5, design G9 | convention | — |
+| `cpf.R9` | `parse` returns the canonical form of a value that satisfies R1 and R2. It does not check R3-R5 | parse | C-SIG-2, C-NORM-6 | convention | n/a |
+| `cpf.R10` | `generate` returns a value that satisfies R1, R3, R4 and R5, canonical unless `formatted: true`. The 9 base digits are uniform random. Test data only: a generated CPF can belong to a real person | generate | C-SIG-5, design G9 | convention | n/a |
 | `cpf.R11` | Known limit: R3 + R4 do not detect every single-digit substitution. A change at position 1 or 6 can leave both check digits valid. All other positions are always caught. Docs, CLI `explain` and the Lean model state this; no proof claims otherwise | docs, Lean | `lean-redteam` (exhaustive count, Lean witness) | model | read |
 
 The remainder map for R3 and R4, written in full (summary contract impact 3, no default map):
@@ -126,12 +126,12 @@ Worked example on the r < 2 branch (`123.456.789-09`, from `dr-a1`): s1 = 210, r
 | `52998224725` + `obfuscate` | format | `***.982.247-**` | R8 | official | `lei-15321-2025` art. 163 |
 | `529.982.247-25` | parse | `52998224725` | R9 | convention | C-NORM-6 |
 | `529982247` | parse | error `invalid_input` | R1 | convention | C-NORM-7 |
-| — | generate | 11 digits, `isValid` true, not all-same | R10 | model | property (oracle) |
+| n/a | generate | 11 digits, `isValid` true, not all-same | R10 | model | property (oracle) |
 | `{formatted: true}` | generate | matches `^\d{3}\.\d{3}\.\d{3}-\d{2}$` and `isValid` true | R10 | model | property |
 | `529.982.247-25` | getInfo | `{ fiscalRegion: "7", states: ["ES", "RJ"] }` | R6 | derived | region 7 unconfirmed |
 | `111.444.777-35` | getInfo | `{ fiscalRegion: "7", states: ["ES", "RJ"] }` | R6 | derived | region 7 unconfirmed |
 | `00000000191` | getInfo | `{ fiscalRegion: "1", states: ["DF", "GO", "MS", "MT", "TO"] }` | R6 | derived | `dr-a1` |
-| `52998224726` | getInfo | error `invalid_check_digit` | C-SIG-6 | convention | — |
+| `52998224726` | getInfo | error `invalid_check_digit` | C-SIG-6 | convention | n/a |
 | `00000000604` / `10000000604` | isValid | true / true | R11 | model | `lean-redteam` witness |
 
 Round-trip properties (conformance and Lean, C-SIG-3): for every `x` with `parse(x)` ok, `parse(format(x)) == parse(x)` and `isValid(format(x)) == isValid(x)`; `isValid(generate()) == true` for every draw.

@@ -17,11 +17,11 @@ Every catalog function has exactly one `kind`. The kind fixes the shape of the s
 | `parse` | `parse` | `(value: string, options?) -> string` (canonical form) | Raises `invalid_input` |
 | `generate` | `generate` | `(options?) -> string` (canonical form unless `formatted: true`) | Raises `invalid_argument` for bad options |
 | `inspect` | `getInfo`, `getFormat`, `getState` | `(value: string, options?) -> Record` | Raises `invalid_input` (shape) or `invalid_check_digit` |
-| `lookup` | `get`, `getBy*`, `getCodeByName`, `getNameByCode`, `getCapital`, `getTimezone`, `getDescription`, `getRegions`, `getHolidays` | `(key, options?) -> Record \| none` | Well-formed key not in the table -> **none** (C-NULL-1). Malformed key -> `invalid_input` |
-| `list` | `list`, `listBy*` | `(filter?, options?) -> Record[]` | Unknown filter value -> `invalid_argument`. Empty result -> empty list |
+| `lookup` | `get`, `getBy*`, `getCodeByName`, `getNameByCode`, `getCapital`, `getTimezone`, `getDescription` | `(key, options?) -> Record \| scalar \| none` | Well-formed key not in the table -> **none** (C-NULL-1). Malformed key -> `invalid_input` |
+| `list` | `list`, `listBy*`, `getRegions`, `getHolidays` | `(filter?, options?) -> Record[]` | Unknown filter value -> `invalid_argument`. Empty result -> empty list |
 | `convert` | `convertTo*`, `removeInternationalDialingCode`, `removeAccents`, `capitalize` | `(value, options?) -> value` | Raises `invalid_input` |
 | `calendar` | `addBusinessDays`, `subBusinessDays`, `differenceInBusinessDays` | `(date, n \| date, options) -> date \| int` | Raises `invalid_argument` / `unsupported` |
-| `network` | API client operations, `cep.getAddressInfo`, `cep.getInfoByAddress` | `(args..., options?) -> Record \| Record[] \| none`, async where the platform is async (C-NET-1) | Raises a network error kind (C-ERR-2) |
+| `network` | API client operations, `cep.getAddressInfo`, `cep.getInfoByAddress` | `(args..., options?) -> Record \| none` for single results, `Record[]` (possibly empty, C-NULL-2) for searches; async where the platform is async (C-NET-1) | Raises a network error kind (C-ERR-2) |
 
 Rules:
 
@@ -33,7 +33,7 @@ Rules:
 - **C-SIG-6.** `inspect` functions require a valid value (as `isValid` with default options). They never return partial info for an invalid value.
 - **C-SIG-7.** A function has at most one options parameter. All options are optional and have a default stated in the contract. No positional booleans.
 - **C-SIG-8.** Functions are pure and stateless, apart from `generate` (randomness) and `network`. No module-level state, no caches that change results, no dependence on call order (the v1 `decideStrategy` bug, summary item 11).
-- **C-SIG-9.** Domain functions that need a UF take it as an explicit argument (`ie.isValid(value, uf)`), not as an option, because the result is meaningless without it.
+- **C-SIG-9.** Domain functions that need a UF take it as an explicit argument (`ie.isValid(value, uf)`), not as an option, because the result is meaningless without it. Exception: `generate` takes `uf` as an option (a random supported UF when absent), so every generator keeps the `(options?)` shape.
 
 ## 2. Names (10 languages)
 
@@ -120,7 +120,7 @@ Normalisation runs first in every function that takes an identifier, in this ord
 
 - **C-NORM-1. Identifiers are strings, never integers.** Signatures take `string`. Leading zeros are significant. Letters can appear (CNPJ since 07/2026, NFS-e positions 41 to 49, RG SP `X`, plates, VIN, passport). Dynamic languages: a number passed as the value is `invalid_input` (format/parse/inspect) or `false` (isValid). We do not convert numbers, because `int` drops leading zeros. DEC-10.
 - **C-NORM-2. Trim.** Strip leading and trailing whitespace (Unicode `White_Space`, which includes NBSP U+00A0 and the ideographic space).
-- **C-NORM-3. Mask characters.** Each domain declares its separator set in its contract (`separators`), e.g. CPF `.` `-`; CNPJ `.` `/` `-`; CEP `.` `-`; phone `(` `)` `-` `+` and space. Normalisation removes every separator in that set, at any position, any number of times. The ASCII space is a separator in every identifier domain. Any character that is not a separator and not in the domain's alphabet makes the value invalid. We do **not** strip "all non-digits". DEC-11.
+- **C-NORM-3. Mask characters.** Each domain declares its separator set in its contract (`separators`), e.g. CPF `.` `-`; CNPJ `.` `/` `-`; CEP `.` `-`; phone `(` `)` `-` and space. A `+` is never a separator: a domain that accepts a prefix such as `+55` states it as its own rule (phone.R9), so `+1 (2)99999-9999` cannot slip through as a Brazilian number. Normalisation removes every separator in that set, at any position, any number of times. The ASCII space is a separator in every identifier domain. Any character that is not a separator and not in the domain's alphabet makes the value invalid. We do **not** strip "all non-digits". DEC-11.
 - **C-NORM-4. Digits are ASCII `0`-`9` only.** Other Unicode decimal digits (Arabic-Indic, Devanagari, fullwidth `０`-`９`, mathematical digits) are invalid characters. No NFKC. DEC-12.
 - **C-NORM-5. Letter case.** Letters must be in the case the source defines. CNPJ: upper-case only (D13); lower-case `a`-`z` in a CNPJ is invalid. The same rule holds for every domain whose source writes letters upper-case (plates, VIN, passport, RG SP `X`, NFS-e key). Pix EVP keys are lower-case only (Pix DICT). Domains where the source defines no case (email local part, text functions) say so in their doc. DEC-13 (this is the D13 reading Pietro should confirm).
 - **C-NORM-6. Canonical form** = the value after C-NORM-2 to C-NORM-5, with no separators: `52998224725`, `12ABC34501DE35`, `ABC1D23`. `parse` returns it. `generate` returns it unless `formatted: true`.

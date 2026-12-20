@@ -1,0 +1,232 @@
+{
+ "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written in Phase 5+ from its behaviour doc.",
+ "domain": "voterId",
+ "normalisation": {
+  "separators": [
+   " ",
+   "."
+  ],
+  "alphabet": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "length": [
+   12
+  ],
+  "case": "none"
+ },
+ "descriptors": [
+  {
+   "id": "voterId.DV1",
+   "target": 11,
+   "inputs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "charValue": "digit",
+   "weights": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "modulus": 11,
+   "value": "remainder",
+   "map": {
+    "10": "0"
+   },
+   "mapWhen": [
+    {
+     "if": {
+      "positions": [
+       9,
+       10
+      ],
+      "in": [
+       "01",
+       "02"
+      ]
+     },
+     "map": {
+      "0": {
+       "strict": "1",
+       "permissive": [
+        "0",
+        "1"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "voterId.DV2",
+   "target": 12,
+   "inputs": [
+    9,
+    10,
+    11
+   ],
+   "charValue": "digit",
+   "weights": [
+    7,
+    8,
+    9
+   ],
+   "modulus": 11,
+   "value": "remainder",
+   "map": {
+    "10": "0"
+   },
+   "mapWhen": [
+    {
+     "if": {
+      "positions": [
+       9,
+       10
+      ],
+      "in": [
+       "01",
+       "02"
+      ]
+     },
+     "map": {
+      "0": {
+       "strict": "1",
+       "permissive": [
+        "0",
+        "1"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "voterId.isValid.ex1",
+   "fn": "voterId.isValid",
+   "args": [
+    "102345670388"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [],
+   "source": {
+    "kind": "secondary",
+    "doc": "dr-a4",
+    "locator": "line 148"
+   }
+  },
+  {
+   "id": "voterId.isValid.ex2",
+   "fn": "voterId.isValid",
+   "args": [
+    "004356870906"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [],
+   "source": {
+    "kind": "secondary",
+    "doc": "dr-a4",
+    "locator": "line 149"
+   }
+  },
+  {
+   "id": "voterId.isValid.ex3",
+   "fn": "voterId.isValid",
+   "args": [
+    "100000010116"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [],
+   "source": {
+    "kind": "secondary",
+    "doc": "dr-a4",
+    "locator": "line 150"
+   },
+   "options": {
+    "mode": "strict"
+   }
+  },
+  {
+   "id": "voterId.isValid.ex4",
+   "fn": "voterId.isValid",
+   "args": [
+    "100000080281"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [],
+   "source": {
+    "kind": "secondary",
+    "doc": "dr-a4",
+    "locator": "line 151"
+   },
+   "options": {
+    "mode": "strict"
+   }
+  },
+  {
+   "id": "voterId.isValid.ex5",
+   "fn": "voterId.isValid",
+   "args": [
+    "100000010108"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [],
+   "source": {
+    "kind": "derived",
+    "rule": "DV1 permissive"
+   },
+   "options": {
+    "mode": "permissive"
+   }
+  },
+  {
+   "id": "voterId.isValid.ex6",
+   "fn": "voterId.isValid",
+   "args": [
+    "100000010108"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [],
+   "source": {
+    "kind": "derived",
+    "rule": "DV1 strict"
+   },
+   "options": {
+    "mode": "strict"
+   }
+  }
+ ]
+}

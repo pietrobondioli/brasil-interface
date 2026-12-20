@@ -1548,7 +1548,9 @@
    "sourceStatus": "report",
    "sources": [
     "anatel-res-749-2022",
+    "anatel-res-755-2022",
     "anatel-res-777-2025",
+    "anatel-res-794-2026",
     "dr-a11"
    ],
    "status": "ship",
@@ -1576,7 +1578,9 @@
    "sourceStatus": "report",
    "sources": [
     "anatel-res-749-2022",
+    "anatel-res-755-2022",
     "anatel-res-777-2025",
+    "anatel-res-794-2026",
     "dr-a11"
    ],
    "status": "ship",
@@ -1604,7 +1608,9 @@
    "sourceStatus": "report",
    "sources": [
     "anatel-res-749-2022",
+    "anatel-res-755-2022",
     "anatel-res-777-2025",
+    "anatel-res-794-2026",
     "dr-a11"
    ],
    "status": "ship",
@@ -1616,7 +1622,7 @@
    "cli": "brasili phone is-valid",
    "docs": "spec/domains/phone/rules.pt-br.md",
    "docsPhase2": true,
-   "note": "D18: no mode on phone itself; strict DDD check applies to pixKey phone keys. phone.isValid always checks the 67 DDDs (DEC-18). D9, D18: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+   "note": "DEC-18: always checks the 67 DDDs (no mode); the D18 strict/permissive DDD split applies to pixKey phone keys. D9, D18: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
   },
   {
    "id": "phone.isValidLandline",
@@ -1632,7 +1638,9 @@
    "sourceStatus": "report",
    "sources": [
     "anatel-res-749-2022",
+    "anatel-res-755-2022",
     "anatel-res-777-2025",
+    "anatel-res-794-2026",
     "dr-a11"
    ],
    "status": "ship",
@@ -1660,7 +1668,9 @@
    "sourceStatus": "report",
    "sources": [
     "anatel-res-749-2022",
+    "anatel-res-755-2022",
     "anatel-res-777-2025",
+    "anatel-res-794-2026",
     "dr-a11"
    ],
    "status": "ship",
@@ -1688,7 +1698,9 @@
    "sourceStatus": "report",
    "sources": [
     "anatel-res-749-2022",
+    "anatel-res-755-2022",
     "anatel-res-777-2025",
+    "anatel-res-794-2026",
     "dr-a11"
    ],
    "status": "ship",
@@ -1716,7 +1728,9 @@
    "sourceStatus": "report",
    "sources": [
     "anatel-res-749-2022",
+    "anatel-res-755-2022",
     "anatel-res-777-2025",
+    "anatel-res-794-2026",
     "dr-a11"
    ],
    "status": "ship",
@@ -1744,7 +1758,9 @@
    "sourceStatus": "report",
    "sources": [
     "anatel-res-749-2022",
+    "anatel-res-755-2022",
     "anatel-res-777-2025",
+    "anatel-res-794-2026",
     "dr-a11"
    ],
    "status": "ship",
@@ -2217,7 +2233,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "read",
+   "sourceStatus": "report",
    "sources": [
     "concla-natureza-juridica"
    ],
@@ -2230,7 +2246,7 @@
    "cli": "brasili legal-nature format",
    "docs": "spec/domains/legalNature/rules.pt-br.md",
    "docsPhase2": false,
-   "note": "Table of legal nature codes (CONCLA/IBGE)."
+   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
   },
   {
    "id": "legalNature.generate",
@@ -2243,7 +2259,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "read",
+   "sourceStatus": "report",
    "sources": [
     "concla-natureza-juridica"
    ],
@@ -2256,7 +2272,7 @@
    "cli": "brasili legal-nature generate",
    "docs": "spec/domains/legalNature/rules.pt-br.md",
    "docsPhase2": false,
-   "note": "Table of legal nature codes (CONCLA/IBGE)."
+   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
   },
   {
    "id": "legalNature.get",
@@ -2269,7 +2285,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "read",
+   "sourceStatus": "report",
    "sources": [
     "concla-natureza-juridica"
    ],
@@ -2282,7 +2298,7 @@
    "cli": "brasili legal-nature get",
    "docs": "spec/domains/legalNature/rules.pt-br.md",
    "docsPhase2": false,
-   "note": "Table of legal nature codes (CONCLA/IBGE)."
+   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
   },
   {
    "id": "legalNature.getDescription",
@@ -2295,7 +2311,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "official",
-   "sourceStatus": "read",
+   "sourceStatus": "report",
    "sources": [
     "concla-natureza-juridica"
    ],
@@ -2308,7 +2324,7 @@
    "cli": "brasili legal-nature get-description",
    "docs": "spec/domains/legalNature/rules.pt-br.md",
    "docsPhase2": true,
-   "note": "Table of legal nature codes (CONCLA/IBGE)."
+   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
   },
   {
    "id": "legalNature.isValid",
@@ -2321,7 +2337,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "official",
-   "sourceStatus": "read",
+   "sourceStatus": "report",
    "sources": [
     "concla-natureza-juridica"
    ],
@@ -2334,7 +2350,7 @@
    "cli": "brasili legal-nature is-valid",
    "docs": "spec/domains/legalNature/rules.pt-br.md",
    "docsPhase2": true,
-   "note": "Table of legal nature codes (CONCLA/IBGE)."
+   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
   },
   {
    "id": "legalNature.list",
@@ -2347,7 +2363,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "official",
-   "sourceStatus": "read",
+   "sourceStatus": "report",
    "sources": [
     "concla-natureza-juridica"
    ],
@@ -2360,7 +2376,7 @@
    "cli": "brasili legal-nature list",
    "docs": "spec/domains/legalNature/rules.pt-br.md",
    "docsPhase2": true,
-   "note": "Table of legal nature codes (CONCLA/IBGE)."
+   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
   },
   {
    "id": "legalNature.listByCategory",
@@ -2373,7 +2389,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "read",
+   "sourceStatus": "report",
    "sources": [
     "concla-natureza-juridica"
    ],
@@ -2386,7 +2402,7 @@
    "cli": "brasili legal-nature list-by-category",
    "docs": "spec/domains/legalNature/rules.pt-br.md",
    "docsPhase2": false,
-   "note": "Table of legal nature codes (CONCLA/IBGE)."
+   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
   },
   {
    "id": "legalNature.parse",
@@ -2399,7 +2415,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "read",
+   "sourceStatus": "report",
    "sources": [
     "concla-natureza-juridica"
    ],
@@ -2412,7 +2428,7 @@
    "cli": "brasili legal-nature parse",
    "docs": "spec/domains/legalNature/rules.pt-br.md",
    "docsPhase2": false,
-   "note": "Table of legal nature codes (CONCLA/IBGE)."
+   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
   },
   {
    "id": "legalProcess.format",
@@ -2428,7 +2444,8 @@
    "sourceStatus": "read",
    "sources": [
     "res-cnj-65-2008",
-    "dr-a19"
+    "dr-a19",
+    "cnj-res-477-2022"
    ],
    "status": "ship",
    "holdDecision": null,
@@ -2455,7 +2472,8 @@
    "sourceStatus": "read",
    "sources": [
     "res-cnj-65-2008",
-    "dr-a19"
+    "dr-a19",
+    "cnj-res-477-2022"
    ],
    "status": "ship",
    "holdDecision": null,
@@ -2482,7 +2500,8 @@
    "sourceStatus": "read",
    "sources": [
     "res-cnj-65-2008",
-    "dr-a19"
+    "dr-a19",
+    "cnj-res-477-2022"
    ],
    "status": "ship",
    "holdDecision": null,
@@ -2509,7 +2528,8 @@
    "sourceStatus": "read",
    "sources": [
     "res-cnj-65-2008",
-    "dr-a19"
+    "dr-a19",
+    "cnj-res-477-2022"
    ],
    "status": "ship",
    "holdDecision": null,
@@ -2536,7 +2556,8 @@
    "sourceStatus": "read",
    "sources": [
     "res-cnj-65-2008",
-    "dr-a19"
+    "dr-a19",
+    "cnj-res-477-2022"
    ],
    "status": "ship",
    "holdDecision": null,
@@ -4562,7 +4583,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "read",
+   "sourceStatus": "report",
    "sources": [
     "ibge-dtb-2025",
     "anatel-pgcn"
@@ -4576,7 +4597,7 @@
    "cli": "brasili municipality get-by-code",
    "docs": "spec/domains/municipality/rules.pt-br.md",
    "docsPhase2": false,
-   "note": "IBGE codes; Anatel pgcn for area codes (header verified)."
+   "note": "IBGE codes (DTB 2025 files not parsed); Anatel pgcn for area codes (header verified)."
   },
   {
    "id": "municipality.getCodeByName",
@@ -4589,7 +4610,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "official",
-   "sourceStatus": "read",
+   "sourceStatus": "report",
    "sources": [
     "ibge-dtb-2025",
     "anatel-pgcn"
@@ -4603,7 +4624,7 @@
    "cli": "brasili municipality get-code-by-name",
    "docs": "spec/domains/municipality/rules.pt-br.md",
    "docsPhase2": true,
-   "note": "IBGE codes; Anatel pgcn for area codes (header verified)."
+   "note": "IBGE codes (DTB 2025 files not parsed); Anatel pgcn for area codes (header verified)."
   },
   {
    "id": "municipality.list",
@@ -4616,7 +4637,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "read",
+   "sourceStatus": "report",
    "sources": [
     "ibge-dtb-2025",
     "anatel-pgcn"
@@ -4630,7 +4651,7 @@
    "cli": "brasili municipality list",
    "docs": "spec/domains/municipality/rules.pt-br.md",
    "docsPhase2": false,
-   "note": "IBGE codes; Anatel pgcn for area codes (header verified)."
+   "note": "IBGE codes (DTB 2025 files not parsed); Anatel pgcn for area codes (header verified)."
   },
   {
    "id": "municipality.listByAreaCode",
@@ -4643,7 +4664,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "read",
+   "sourceStatus": "report",
    "sources": [
     "ibge-dtb-2025",
     "anatel-pgcn"
@@ -4657,7 +4678,7 @@
    "cli": "brasili municipality list-by-area-code",
    "docs": "spec/domains/municipality/rules.pt-br.md",
    "docsPhase2": false,
-   "note": "IBGE codes; Anatel pgcn for area codes (header verified)."
+   "note": "IBGE codes (DTB 2025 files not parsed); Anatel pgcn for area codes (header verified)."
   },
   {
    "id": "state.getByIbgeCode",
@@ -4905,7 +4926,8 @@
    "sourceStatus": "report",
    "sources": [
     "res-contran-969-2022",
-    "dr-a10"
+    "dr-a10",
+    "res-contran-231-2007"
    ],
    "status": "ship",
    "holdDecision": null,
@@ -4932,7 +4954,8 @@
    "sourceStatus": "read",
    "sources": [
     "res-contran-969-2022",
-    "dr-a10"
+    "dr-a10",
+    "res-contran-231-2007"
    ],
    "status": "ship",
    "holdDecision": null,
@@ -4959,7 +4982,8 @@
    "sourceStatus": "read",
    "sources": [
     "res-contran-969-2022",
-    "dr-a10"
+    "dr-a10",
+    "res-contran-231-2007"
    ],
    "status": "ship",
    "holdDecision": null,
@@ -4986,7 +5010,8 @@
    "sourceStatus": "read",
    "sources": [
     "res-contran-969-2022",
-    "dr-a10"
+    "dr-a10",
+    "res-contran-231-2007"
    ],
    "status": "ship",
    "holdDecision": null,
@@ -5013,7 +5038,8 @@
    "sourceStatus": "read",
    "sources": [
     "res-contran-969-2022",
-    "dr-a10"
+    "dr-a10",
+    "res-contran-231-2007"
    ],
    "status": "ship",
    "holdDecision": null,
@@ -5040,7 +5066,8 @@
    "sourceStatus": "read",
    "sources": [
     "res-contran-969-2022",
-    "dr-a10"
+    "dr-a10",
+    "res-contran-231-2007"
    ],
    "status": "ship",
    "holdDecision": null,

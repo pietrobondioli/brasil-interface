@@ -1,0 +1,111 @@
+{
+ "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written in Phase 5+ from its behaviour doc.",
+ "domain": "renavam",
+ "normalisation": {
+  "separators": [
+   " "
+  ],
+  "alphabet": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "length": [
+   11
+  ],
+  "case": "none"
+ },
+ "descriptors": [
+  {
+   "id": "renavam.DV",
+   "target": 11,
+   "inputs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "charValue": "digit",
+   "weights": [
+    3,
+    2,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "modulus": 11,
+   "value": "times10-remainder",
+   "map": {
+    "10": "0"
+   }
+  }
+ ],
+ "cases": [
+  {
+   "id": "renavam.ex1",
+   "fn": "renavam.isValid",
+   "args": [
+    "63977791104"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [],
+   "source": {
+    "kind": "secondary",
+    "doc": "dr-a9",
+    "locator": "line 238"
+   }
+  },
+  {
+   "id": "renavam.ex2",
+   "fn": "renavam.isValid",
+   "args": [
+    "72176426415"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [],
+   "source": {
+    "kind": "secondary",
+    "doc": "dr-a9",
+    "locator": "line 239"
+   }
+  },
+  {
+   "id": "renavam.ex3",
+   "fn": "renavam.isValid",
+   "args": [
+    "12345678900"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [],
+   "source": {
+    "kind": "secondary",
+    "doc": "dr-a9",
+    "locator": "line 239"
+   }
+  }
+ ]
+}

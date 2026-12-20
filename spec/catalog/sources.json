@@ -21,8 +21,28 @@
    "note": "Anatel blocked (520/challenge)."
   },
   {
+   "id": "anatel-res-755-2022",
+   "title": "Resolução ANATEL 755/2022",
+   "issuer": "Anatel",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A11",
+   "note": ""
+  },
+  {
    "id": "anatel-res-777-2025",
    "title": "Resolução ANATEL 777/2025 (RGST)",
+   "issuer": "Anatel",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A11",
+   "note": ""
+  },
+  {
+   "id": "anatel-res-794-2026",
+   "title": "Resolução ANATEL 794/2026",
    "issuer": "Anatel",
    "tier": 1,
    "status": "report",
@@ -39,6 +59,16 @@
    "url": "https://www.gov.br/ans/pt-br/arquivos/assuntos/espaco-da-operadora-de-plano-de-saude/aplicativos-ans/sib/sib-algoritmos-xml10-17012019.pdf",
    "phase1Ref": "rules.md §5",
    "note": "Accepts 00000000000. Page number not captured."
+  },
+  {
+   "id": "bcb-cc-2926-2000",
+   "title": "Carta-Circular BCB 2.926/2000 (due-date factor origin)",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "report",
+   "url": null,
+   "phase1Ref": "deep research A14 note 90; sources-5 #055",
+   "note": "Date conflict: 24/07/2000 (report text) vs 25/07/2000 (note 90, PDF metadata)."
   },
   {
    "id": "bcb-iban-guideline",
@@ -111,6 +141,16 @@
    "note": "Which act is in force (149/2023 vs 2/2009, 3/2009) unconfirmed."
   },
   {
+   "id": "cnj-res-477-2022",
+   "title": "Resolução CNJ 477/2022 (amends Res. 65/2008)",
+   "issuer": "CNJ",
+   "tier": 1,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "sources-5 #057",
+   "note": "Confirm it is the only amendment in force."
+  },
+  {
    "id": "concla-natureza-juridica",
    "title": "Tabela de Natureza Jurídica 2021",
    "issuer": "IBGE/CONCLA",
@@ -139,6 +179,16 @@
    "url": null,
    "phase1Ref": "sources-3 #62",
    "note": ""
+  },
+  {
+   "id": "correios-edne-basica",
+   "title": "Correios e-DNE Básica (CEP database)",
+   "issuer": "Correios",
+   "tier": 1,
+   "status": "unconfirmed",
+   "url": null,
+   "phase1Ref": "deep research Part E notes 246-247",
+   "note": "Claim rests on secondary notes."
   },
   {
    "id": "correios-guia-enderecamento",
@@ -179,6 +229,16 @@
    "url": null,
    "phase1Ref": "sources-4",
    "note": ""
+  },
+  {
+   "id": "df-cqc-manual",
+   "title": "DF CQC manual (NIS placeholder 13333333332)",
+   "issuer": "GDF",
+   "tier": 1,
+   "status": "unconfirmed",
+   "url": null,
+   "phase1Ref": "deep research A6 (ref 18 is mis-cited)",
+   "note": "Report's citation is wrong; not found."
   },
   {
    "id": "dr-a1",
@@ -379,6 +439,16 @@
    "url": null,
    "phase1Ref": "reports/phase1/deep-research.txt",
    "note": "Consensus algorithms and its own citations; most vectors cite reference 17 (unknown_url). Checked for consistency (74/74 script), not provenance."
+  },
+  {
+   "id": "dr-partd",
+   "title": "Deep research Part D (reference tables)",
+   "issuer": "deep research report",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "reports/phase1/deep-research.txt lines 1196-1388",
+   "note": ""
   },
   {
    "id": "dr-parte",
@@ -791,6 +861,26 @@
    "note": "Art. 10 structure only; no weights."
   },
   {
+   "id": "res-contran-192-2006",
+   "title": "Resolução CONTRAN 192/2006 (old CNH model)",
+   "issuer": "CONTRAN",
+   "tier": 1,
+   "status": "unconfirmed",
+   "url": null,
+   "phase1Ref": "rules.md §1; deep research A3",
+   "note": "Revoked per report; may hold the CNH weights. Not read."
+  },
+  {
+   "id": "res-contran-231-2007",
+   "title": "Resolução CONTRAN 231/2007 (legacy plates)",
+   "issuer": "CONTRAN",
+   "tier": 1,
+   "status": "read",
+   "url": null,
+   "phase1Ref": "sources-2 #047",
+   "note": "Art. 1: LLLNNNN."
+  },
+  {
    "id": "res-contran-886-2021",
    "title": "Resolução CONTRAN 886/2021",
    "issuer": "CONTRAN",
@@ -925,10 +1015,10 @@
    "title": "WHATWG HTML: valid e-mail address",
    "issuer": "WHATWG",
    "tier": 2,
-   "status": "report",
-   "url": null,
+   "status": "read",
+   "url": "https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address",
    "phase1Ref": "sources-4; D9",
-   "note": ""
+   "note": "Fetched 2026-12-20 by the email doc helper through a summarising fetch; check the regex character by character before freeze."
   }
  ]
 }

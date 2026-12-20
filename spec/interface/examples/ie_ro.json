@@ -1,0 +1,134 @@
+{
+ "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written in Phase 5+ from its behaviour doc.",
+ "domain": "ie (RO)",
+ "normalisation": {
+  "separators": [
+   ".",
+   "-",
+   "/",
+   " "
+  ],
+  "alphabet": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "length": [
+   14
+  ],
+  "case": "none"
+ },
+ "descriptors": [
+  {
+   "id": "ie.RO.DV",
+   "target": 14,
+   "inputs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "charValue": "digit",
+   "weights": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "modulus": 11,
+   "value": "complement",
+   "map": {
+    "10": "0",
+    "11": "1"
+   }
+  }
+ ],
+ "cases": [
+  {
+   "id": "ie.RO.ex1",
+   "fn": "ie.isValid",
+   "args": [
+    "0000000062521-3"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [],
+   "source": {
+    "kind": "secondary",
+    "doc": "sintegra-roteiros-2023",
+    "locator": "Rondonia.pdf p.1-2 (via ie.md)"
+   }
+  },
+  {
+   "id": "ie.RO.ex2",
+   "fn": "ie.isValid",
+   "args": [
+    "29141777631701"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [],
+   "source": {
+    "kind": "derived",
+    "rule": "r = 0 gives 1"
+   }
+  },
+  {
+   "id": "ie.RO.ex3",
+   "fn": "ie.isValid",
+   "args": [
+    "29141777631700"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [],
+   "source": {
+    "kind": "derived",
+    "rule": "v1 bug: r = 0 gave 0"
+   }
+  },
+  {
+   "id": "ie.RO.ex4",
+   "fn": "ie.isValid",
+   "args": [
+    "33740681241580"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [],
+   "source": {
+    "kind": "derived",
+    "rule": "r = 1 gives 0"
+   }
+  }
+ ]
+}
