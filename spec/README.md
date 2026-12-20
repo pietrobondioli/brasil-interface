@@ -24,12 +24,13 @@ The product contract of brasil-interface: what every function does, in every lan
 | [`interface/examples/`](interface/examples/) | Descriptor examples in the contract format, validated against the schema |
 | [`schema/`](schema/) | JSON Schemas for catalog, contract and cases |
 | [`domains/<d>/rules.{pt-br,en}.md`](domains/) | Behaviour docs. Line 3 of each is generated from the catalog |
+| `domains/<d>/contract.json` | Machine contract of a domain's written functions: normalisation, rules with descriptors, signatures, cases. Today: cpf, cnpj, pis, renavam, voterId, cnh |
 
 ## Checks (CI runs all three)
 
 ```
 python3 -I spec/tools/catalog.py --check   # catalog vs docs: doc status, computed provenance, rule ids, source ids, generated text
-python3 -I spec/tools/descriptor.py        # evaluates and lints the check-digit descriptors in the examples
+python3 -I spec/tools/descriptor.py        # lints descriptors, checks contract functions against the catalog, runs isValid cases
 python3 -I spec/tools/schemas.py           # validates JSON against the schemas (needs the jsonschema package)
 ```
 

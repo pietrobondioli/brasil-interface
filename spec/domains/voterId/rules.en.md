@@ -1,6 +1,6 @@
 # Voter registration number, título de eleitor (`voterId`)
 
-> Catalog (generated, do not edit): family `check-digit-documents` · `voterId.format` (hold, DEC-43), `voterId.generate` (consensus, cited), `voterId.getInfo` (pending), `voterId.isValid` (consensus, cited), `voterId.parse` (consensus, cited)
+> Catalog (generated, do not edit): family `check-digit-documents` · `voterId.format` (hold, DEC-43), `voterId.generate` (consensus, cited), `voterId.getInfo` (consensus, cited), `voterId.isValid` (consensus, cited), `voterId.parse` (consensus, cited)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -30,7 +30,7 @@ Wrong citations, do not re-add: Lei 12.309/2010 (LDO 2011) and Lei 15.321/2025 a
 | `voterId.format` | format · **hold (DEC-43)** | `(value: string) -> string` | none; output is open point 3 | `invalid_input` |
 | `voterId.parse` | parse | `(value: string) -> string` | none | `invalid_input` |
 | `voterId.generate` | generate | `() -> string` | none | none |
-| `voterId.getInfo` | inspect · **pending** | `(value: string) -> { uf: string }` (proposed shape, open point 4) | none | `invalid_input`, `invalid_check_digit` |
+| `voterId.getInfo` | inspect | `(value: string) -> record<VoterIdInfo>` where `VoterIdInfo = { uf: string }` (R10) | none | `invalid_input`, `invalid_check_digit` |
 
 ## Normalisation
 
@@ -49,13 +49,13 @@ Wrong citations, do not re-add: Lei 12.309/2010 (LDO 2011) and Lei 15.321/2025 a
 | `voterId.R2` | The alphabet is ASCII digits. Only the ASCII space is removed as a separator (C-NORM-3). Any other character makes the value invalid | all | C-NORM-3 | convention | n/a |
 | `voterId.R3` | The UF code (positions 9-10) names the UF of issue. Valid codes: 01 SP, 02 MG, 03 RJ, 04 RS, 05 BA, 06 PR, 07 CE, 08 PE, 09 SC, 10 GO, 11 MA, 12 PB, 13 PA, 14 ES, 15 PI, 16 RN, 17 AL, 18 MT, 19 MS, 20 DF, 21 SE, 22 AM, 23 RO, 24 AC, 25 AP, 26 RR, 27 TO, 28 Exterior | isValid, generate, getInfo | `dr-a4` (UF table) | consensus | cited |
 | `voterId.R4` | A UF code outside 01-28 makes the value invalid. `dr-a4` gives the range "01 a 28" and no express rejection rule. Rejecting the other codes is our reading of that range | isValid | `dr-a4` (range) | consensus | cited |
-| `voterId.R5` | DV1 (position 11): s1 = Σ d[i] × (i + 2) for i = 1..8 (weights 2, 3, …, 9 on the sequence digits). r1 = s1 mod 11. dv1 = map(r1, UF) from R7 | isValid, generate | `dr-a4` item 1; `res-tse-20132-1998` snippet (first DV on the sequence) | consensus | cited |
+| `voterId.R5` | DV1 (position 11): s1 = Σ d[i] × (i + 1) for i = 1..8 (weights 2, 3, …, 9 on sequence positions 1-8). r1 = s1 mod 11. dv1 = map(r1, UF) from R7 | isValid, generate | `dr-a4` item 1; `res-tse-20132-1998` snippet (first DV on the sequence) | consensus | cited |
 | `voterId.R6` | DV2 (position 12): s2 = 7 × d9 + 8 × d10 + 9 × dv1, where d9 and d10 are the UF digits and dv1 is the DV1 digit as written. r2 = s2 mod 11. dv2 = map(r2, UF) from R7. This doc reads dv1 as written, also in permissive mode (open point 5) | isValid, generate | `dr-a4` item 2; snippet (second DV on UF plus first DV) | consensus | cited |
 | `voterId.R7` | Remainder map, used for DV1 and DV2 (table below). Remainder 10 gives 0. Remainder 0 gives 0, except for UF 01 and 02 (SP and MG): strict gives 1 only, permissive accepts 0 or 1. Other remainders give the remainder itself | isValid, generate | `dr-a4` item 1 and item 2 (SP/MG rule, consensus); C-MODE-1, DEC-65 | consensus | cited |
 | `voterId.R8` | `isValid` is true only if R1 to R4 hold and dv1 and dv2 are in their R7 map for the chosen mode. Strict accepts a subset of permissive (C-MODE-2) | isValid | R1-R7; DEC-65 | consensus | cited |
 | `voterId.R9` | 13-digit SP and MG numbers (9 sequence digits, UF, 2 check digits) are a hold. `isValid` returns `false`. `dr-a4` reports that an open-data validator accepts this form, but no weight for the 9th sequence position was found | isValid | DEC-60; `dr-a4` (gap); catalog holds | convention | unconfirmed |
-| `voterId.R10` | `getInfo` returns the UF of issue from the UF code in R3. The code stays after a transfer (`dr-a4`). For code 28 the result is "Exterior", the wording of `dr-a4` | getInfo | `dr-a4` (UF table, transfer) | consensus | cited |
-| `voterId.R11` | `getInfo` requires a valid value (C-SIG-6). A wrong check digit gives `invalid_check_digit`. A wrong shape gives `invalid_input`. The error for a UF outside 01-28 and for the 13-digit hold is open point 4 | getInfo | C-SIG-6, C-ERR-1 | convention | n/a |
+| `voterId.R10` | `getInfo` returns the UF of issue from the UF code in R3. The code stays after a transfer (`dr-a4`). `uf` is a `string` (C-NORM-9): the two-letter UF code, or "Exterior" for code 28, the wording of `dr-a4` | getInfo | `dr-a4` (UF table, transfer) | consensus | cited |
+| `voterId.R11` | `getInfo` requires a value valid in the default mode, permissive (C-SIG-6). A wrong check digit gives `invalid_check_digit`. Any other failure gives `invalid_input`: a wrong shape, a UF code outside 01-28 (R4 is a structure rule) and the 13-digit form (R9) | getInfo | C-SIG-6, C-ERR-1 | convention | n/a |
 | `voterId.R12` | `parse` returns the 12-digit canonical form of a value that passes R1 and R2 (shape only, C-SIG-2). It does not check the UF range or the check digits | parse | C-SIG-2, C-NORM-6 | convention | n/a |
 | `voterId.R13` | `format` returns the display mask. No source gives one, so `format` is not specified until open point 3 is decided | format | none | n/a | unconfirmed |
 | `voterId.R14` | `generate` returns a 12-digit value that passes R1 to R8 in strict mode, so it is valid in every mode (C-MODE-3, C-SIG-5). Sequence digits are uniform random. The UF is drawn from 01-28 (our choice). The result is test data only: a generated number can belong to a real voter | generate | C-MODE-3, C-SIG-5 | convention | n/a |
@@ -125,7 +125,7 @@ Round-trip (C-SIG-3, pending open point 3): for every `x` where `parse(x)` succe
 1. **TSE text.** Res. 23.659/2021 was not read (403). Res. 20.132/1998 is known only from a search snippet and may be revoked. Until a TSE text is read, every rule here is `consensus`, and nothing is `official`. Open: where can a readable text of Res. 23.659/2021 be found (another network path, a DJe copy, or the TSE consolidation draft of 2026 that may replace it, unconfirmed)?
 2. **SP and MG rule (R7).** `dr-a4` says the rule is not in the TSE text. It is a consensus of open-data validators. Default is permissive (DEC-65). Open: should the default stay permissive, and should `strict` reject the 0 case or only accept 1?
 3. **Display mask (R13, `format`).** No source gives a mask. Open: use canonical 12 digits only, or a mask from the TSE text once read? Until then `format` is not specified.
-4. **`getInfo` shape and errors (R10, R11).** The shape `{ uf }` is our proposal. `dr-a4` gives only the UF name. For code 28 it gives "Exterior" and no two-letter code. Open: which shape, which text for code 28, and which errors for a UF outside 01-28 and for a 13-digit SP/MG value?
+4. **`getInfo` shape and errors (R10, R11).** Settled: `{ uf }` with the two-letter code, "Exterior" for code 28 (the `dr-a4` wording, as `dr-a4` gives no code), and `invalid_input` for a UF outside 01-28 and for the 13-digit form. A field name change would need a new decision.
 5. **DV2 uses DV1 as written (R6).** `dr-a4` says the DV2 sum uses the DV1 digit. In permissive mode the digit can be 0 or 1, so DV2 depends on which one is written. We read it as written. A validator that uses the computed DV1 would give different results for the example `100000010108`. Confirm once the TSE text is read.
 6. **13-digit SP and MG form (R9).** The weight for the 9th sequence position is not in any source we have. Format and parse for 13 digits are not decided (`invalid_input` or `unsupported`). Blocks the full SP and MG check (DEC-60 hold).
 7. **Wrong citations.** Lei 12.309/2010 and Lei 15.321/2025 art. 163 are not voter law. Do not re-add them.

@@ -27,7 +27,7 @@ Wrong citations, not to be used: Caixa GRRF layout 028 (an FGTS layout; service 
 | `pis.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) |
 | `pis.format` | format | `(value: string) -> string` | none | `invalid_input` |
 | `pis.parse` | parse | `(value: string) -> string` | none | `invalid_input` |
-| `pis.generate` | generate | `(options?) -> string` | `formatted: bool = false` (catalog lists none, see Open points) | none |
+| `pis.generate` | generate | `(options?) -> string` | `formatted: bool = false` (C-NORM-6) | none |
 
 ## Normalisation
 
@@ -122,5 +122,5 @@ Round-trip properties (C-SIG-3): for every `x` where `parse(x)` succeeds, `parse
 4. **ANS non-digit stripping.** The ANS code is reported to strip all non-digits (`ans-sib-xml-2019`). That conflicts with C-NORM-3 and DEC-11, which this doc follows.
 5. **`format` and `parse` accept `00000000000`.** They check shape only (C-SIG-2); only `isValid` rejects it, and `generate` never returns it.
 6. **DF placeholder `13333333332`.** It passes R3 to R5, so `isValid` returns true. `dr-a6` says the DF manual documents it as a fictitious default for workers without NIS. The compilation cites an eSocial article for this, not the DF manual. Open: accept it as valid (current behaviour), or reject it as a known placeholder? No source says to reject it.
-7. **`generate` option.** The catalog lists no options for `pis.generate`. This doc adds `formatted: bool = false` from C-NORM-6. Open: is this option right?
+7. **`generate` option.** Settled: `formatted: bool = false` (C-NORM-6), like every generator in the family whose domain has a mask.
 8. **Unsourced vectors.** The examples in `dr-a6` cite a URL we could not resolve, and two are labelled "vetor de ouro" with no source. They are kept as `secondary` only.

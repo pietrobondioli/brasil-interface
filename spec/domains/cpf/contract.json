@@ -1,0 +1,1485 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "cpf",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "CPF",
+    "en": "CPF"
+  },
+  "summary": {
+    "pt-BR": "Cadastro de Pessoas Físicas da Receita Federal: 11 dígitos, 2 dígitos verificadores.",
+    "en": "Receita Federal number for a natural person: 11 digits, 2 check digits."
+  },
+  "normalisation": {
+    "separators": [
+      ".",
+      "-",
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      11
+    ],
+    "padding": null,
+    "mask": {
+      "default": "ddd.ddd.ddd-dd",
+      "obfuscated": "***.ddd.ddd-**"
+    },
+    "rejectAllSame": {
+      "rule": "cpf.R5"
+    }
+  },
+  "types": {
+    "CpfInfo": {
+      "fiscalRegion": "string",
+      "states": "list<string>"
+    }
+  },
+  "rules": [
+    {
+      "id": "cpf.R1",
+      "text": {
+        "pt-BR": "Depois da normalização o valor tem exatamente 11 dígitos ASCII",
+        "en": "After normalisation the value is exactly 11 ASCII digits"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a1",
+          "locator": "`dr-a1` (length); C-NORM-1..8",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "cpf.R2",
+      "text": {
+        "pt-BR": "Os separadores são `.`, `-` e espaço, em qualquer posição e quantidade. Qualquer outro caractere torna o valor inválido",
+        "en": "Separators are `.`, `-` and space, at any position, any number of times. Any other character makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cpf.R3",
+      "text": {
+        "pt-BR": "DV1 (posição 10): pesos 10,9,8,7,6,5,4,3,2 nas posições 1-9; s1 = Σ; r1 = s1 mod 11; DV1 = 0 se r1 ∈ {0,1}, senão 11 − r1",
+        "en": "DV1 (position 10): weights 10,9,8,7,6,5,4,3,2 on positions 1-9; s1 = Σ; r1 = s1 mod 11; DV1 = 0 if r1 ∈ {0,1}, else 11 − r1"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a1",
+          "locator": "`dr-a1`",
+          "status": "cited"
+        }
+      ],
+      "descriptor": {
+        "type": "weighted-sum",
+        "target": 10,
+        "inputs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "charValue": "digit",
+        "weights": [
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2
+        ],
+        "productTransform": "none",
+        "modulus": 11,
+        "value": "complement",
+        "map": {
+          "10": "0",
+          "11": "0"
+        }
+      }
+    },
+    {
+      "id": "cpf.R4",
+      "text": {
+        "pt-BR": "DV2 (posição 11): pesos 11,10,9,8,7,6,5,4,3,2 nas posições 1-10 (com o DV1); s2 = Σ; r2 = s2 mod 11; DV2 = 0 se r2 ∈ {0,1}, senão 11 − r2",
+        "en": "DV2 (position 11): weights 11,10,9,8,7,6,5,4,3,2 on positions 1-10 (DV1 included); s2 = Σ; r2 = s2 mod 11; DV2 = 0 if r2 ∈ {0,1}, else 11 − r2"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a1",
+          "locator": "`dr-a1`",
+          "status": "cited"
+        }
+      ],
+      "descriptor": {
+        "type": "weighted-sum",
+        "target": 11,
+        "inputs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "charValue": "digit",
+        "weights": [
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2
+        ],
+        "productTransform": "none",
+        "modulus": 11,
+        "value": "complement",
+        "map": {
+          "10": "0",
+          "11": "0"
+        }
+      }
+    },
+    {
+      "id": "cpf.R5",
+      "text": {
+        "pt-BR": "Um valor com os 11 dígitos iguais (`00000000000` a `99999999999`) é inválido, mesmo passando em R3 e R4",
+        "en": "A value whose 11 digits are all the same (`00000000000` to `99999999999`) is invalid, even though it passes R3 and R4"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a1",
+          "locator": "`dr-a1` (\"devem ser rejeitadas por inexistirem na base da RFB\")",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "cpf.R6",
+      "text": {
+        "pt-BR": "A posição 9 é a região fiscal que emitiu o CPF. É só informação e nunca torna um CPF inválido",
+        "en": "Position 9 is the fiscal region that issued the CPF. It is information only and never makes a CPF invalid"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a1",
+          "locator": "`dr-a1`",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cpf.R7",
+      "text": {
+        "pt-BR": "`format` devolve `ddd.ddd.ddd-dd` para um valor que cumpre R1 e R2. Não confere R3-R5 (C-SIG-2)",
+        "en": "`format` returns `ddd.ddd.ddd-dd` from a value that satisfies R1 and R2. It does not check R3-R5 (C-SIG-2)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a1",
+          "locator": "C-SIG-2, `dr-a1` (mask)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "cpf.R8",
+      "text": {
+        "pt-BR": "`format` com `obfuscate: true` troca as posições 1-3 e 10-11 por `*`: `***.ddd.ddd-**`",
+        "en": "`format` with `obfuscate: true` replaces positions 1-3 and 10-11 with `*`: `***.ddd.ddd-**`"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "lei-15321-2025",
+          "locator": "`lei-15321-2025` art. 163",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cpf.R9",
+      "text": {
+        "pt-BR": "`parse` devolve a forma canônica de um valor que cumpre R1 e R2. Não confere R3-R5",
+        "en": "`parse` returns the canonical form of a value that satisfies R1 and R2. It does not check R3-R5"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cpf.R10",
+      "text": {
+        "pt-BR": "`generate` devolve um valor que cumpre R1, R3, R4 e R5, na forma canônica salvo `formatted: true`. Os 9 dígitos de base são aleatórios uniformes. Só para teste: um CPF gerado pode pertencer a uma pessoa real",
+        "en": "`generate` returns a value that satisfies R1, R3, R4 and R5, canonical unless `formatted: true`. The 9 base digits are uniform random. Test data only: a generated CPF can belong to a real person"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cpf.R11",
+      "text": {
+        "pt-BR": "Limite conhecido: R3 + R4 não detectam toda troca de um dígito. Uma troca na posição 1 ou 6 pode manter os dois DVs válidos. As outras posições são sempre detectadas. A documentação, o `explain` da CLI e o modelo Lean dizem isso; nenhuma prova afirma o contrário",
+        "en": "Known limit: R3 + R4 do not detect every single-digit substitution. A change at position 1 or 6 can leave both check digits valid. All other positions are always caught. Docs, CLI `explain` and the Lean model state this; no proof claims otherwise"
+      },
+      "provenance": "model",
+      "sources": [
+        {
+          "id": "lean-cpf-model",
+          "locator": "`lean-cpf-model` (exhaustive count, Lean witness)",
+          "status": "read"
+        }
+      ],
+      "docOnly": true
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor é um CPF válido.",
+        "en": "Tells whether the value is a valid CPF."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "cpf.R1",
+        "cpf.R2",
+        "cpf.R3",
+        "cpf.R4",
+        "cpf.R5"
+      ],
+      "errors": [],
+      "oracle": {
+        "lean": "Brasil.Cpf.isValid",
+        "fuzz": {
+          "lengths": [
+            0,
+            20
+          ],
+          "classes": [
+            "digits",
+            "separators",
+            "letters",
+            "lowercase",
+            "whitespace",
+            "unicode-digits",
+            "near-valid"
+          ]
+        }
+      }
+    },
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Formata como 000.000.000-00.",
+        "en": "Formats as 000.000.000-00."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "cpf.R1",
+        "cpf.R2",
+        "cpf.R7",
+        "cpf.R8"
+      ],
+      "errors": [
+        "invalid_input"
+      ],
+      "options": [
+        {
+          "name": "obfuscate",
+          "type": "bool",
+          "default": false,
+          "rule": "cpf.R8",
+          "mask": "obfuscated"
+        }
+      ]
+    },
+    "parse": {
+      "kind": "parse",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica (11 dígitos).",
+        "en": "Returns the canonical form (11 digits)."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "cpf.R1",
+        "cpf.R2",
+        "cpf.R9"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "generate": {
+      "kind": "generate",
+      "summary": {
+        "pt-BR": "Gera um CPF válido. Só para dados de teste.",
+        "en": "Generates a valid CPF. Test data only."
+      },
+      "params": [],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "cpf.R10"
+      ],
+      "errors": [],
+      "options": [
+        {
+          "name": "formatted",
+          "type": "bool",
+          "default": false
+        }
+      ]
+    },
+    "getInfo": {
+      "kind": "inspect",
+      "summary": {
+        "pt-BR": "Região fiscal (9º dígito) de um CPF válido.",
+        "en": "Fiscal region (9th digit) of a valid CPF."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "record<CpfInfo>"
+      },
+      "rules": [
+        "cpf.R6"
+      ],
+      "errors": [
+        "invalid_input",
+        "invalid_check_digit"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "cpf.isValid.0001",
+      "fn": "cpf.isValid",
+      "args": [
+        "111.444.777-35"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R1",
+        "cpf.R2",
+        "cpf.R3",
+        "cpf.R4",
+        "cpf.R5"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a1",
+        "locator": "section A1, worked example (s1 = 162, s2 = 204)"
+      }
+    },
+    {
+      "id": "cpf.isValid.0002",
+      "fn": "cpf.isValid",
+      "args": [
+        "280.012.389-38"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R1",
+        "cpf.R2",
+        "cpf.R3",
+        "cpf.R4",
+        "cpf.R5"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a1",
+        "locator": "section A1, worked example (s1 = 162, s2 = 201)"
+      }
+    },
+    {
+      "id": "cpf.isValid.0003",
+      "fn": "cpf.isValid",
+      "args": [
+        "145.382.206-20"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R1",
+        "cpf.R2",
+        "cpf.R3",
+        "cpf.R4",
+        "cpf.R5"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a1",
+        "locator": "section A1, worked example (s1 = 185, s2 = 220)"
+      }
+    },
+    {
+      "id": "cpf.isValid.0004",
+      "fn": "cpf.isValid",
+      "args": [
+        "123.456.789-09"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R1",
+        "cpf.R2",
+        "cpf.R3",
+        "cpf.R4",
+        "cpf.R5"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a1",
+        "locator": "section A1, worked example (s1 = 210, s2 = 255)"
+      }
+    },
+    {
+      "id": "cpf.isValid.0005",
+      "fn": "cpf.isValid",
+      "args": [
+        "529.982.247-25"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R3",
+        "cpf.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cpf.R3"
+      }
+    },
+    {
+      "id": "cpf.isValid.0006",
+      "fn": "cpf.isValid",
+      "args": [
+        "00000000191"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R1",
+        "cpf.R3",
+        "cpf.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cpf.R4"
+      }
+    },
+    {
+      "id": "cpf.isValid.0007",
+      "fn": "cpf.isValid",
+      "args": [
+        "52998224726"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cpf.R4"
+      }
+    },
+    {
+      "id": "cpf.isValid.0008",
+      "fn": "cpf.isValid",
+      "args": [
+        "12345678900"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cpf.R3"
+      }
+    },
+    {
+      "id": "cpf.isValid.0009",
+      "fn": "cpf.isValid",
+      "args": [
+        "11111111111"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R5"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a1",
+        "locator": "section A1, all-same rule"
+      }
+    },
+    {
+      "id": "cpf.isValid.0010",
+      "fn": "cpf.isValid",
+      "args": [
+        "00000000000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R5"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a1",
+        "locator": "section A1, all-same rule"
+      }
+    },
+    {
+      "id": "cpf.isValid.0011",
+      "fn": "cpf.isValid",
+      "args": [
+        "5299822472"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cpf.isValid.0012",
+      "fn": "cpf.isValid",
+      "args": [
+        "529982247250"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cpf.isValid.0013",
+      "fn": "cpf.isValid",
+      "args": [
+        "191"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cpf.isValid.0014",
+      "fn": "cpf.isValid",
+      "args": [
+        "529.982.247-2a"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cpf.R1"
+      }
+    },
+    {
+      "id": "cpf.isValid.0015",
+      "fn": "cpf.isValid",
+      "args": [
+        "529.982.247-2A"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cpf.R1"
+      }
+    },
+    {
+      "id": "cpf.isValid.0016",
+      "fn": "cpf.isValid",
+      "args": [
+        "00000000604"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R11"
+      ],
+      "source": {
+        "kind": "model",
+        "generator": "lean-cpf-model witness"
+      }
+    },
+    {
+      "id": "cpf.isValid.0017",
+      "fn": "cpf.isValid",
+      "args": [
+        "10000000604"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R11"
+      ],
+      "source": {
+        "kind": "model",
+        "generator": "lean-cpf-model witness"
+      }
+    },
+    {
+      "id": "cpf.isValid.0018",
+      "fn": "cpf.isValid",
+      "args": [
+        "95917961700"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R11"
+      ],
+      "source": {
+        "kind": "model",
+        "generator": "lean-cpf-model witness"
+      }
+    },
+    {
+      "id": "cpf.isValid.0019",
+      "fn": "cpf.isValid",
+      "args": [
+        "95917061700"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R11"
+      ],
+      "source": {
+        "kind": "model",
+        "generator": "lean-cpf-model witness"
+      }
+    },
+    {
+      "id": "cpf.isValid.0020",
+      "fn": "cpf.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cpf.isValid.0021",
+      "fn": "cpf.isValid",
+      "args": [
+        "   "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cpf.isValid.0022",
+      "fn": "cpf.isValid",
+      "args": [
+        "52998224725"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "cpf.isValid.0023",
+      "fn": "cpf.isValid",
+      "args": [
+        " 529.982.247-25 "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "cpf.isValid.0024",
+      "fn": "cpf.isValid",
+      "args": [
+        "529 982 247 25"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "cpf.isValid.0025",
+      "fn": "cpf.isValid",
+      "args": [
+        "529.982247-25"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "cpf.isValid.0026",
+      "fn": "cpf.isValid",
+      "args": [
+        "529.982.247-25"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "cpf.isValid.0027",
+      "fn": "cpf.isValid",
+      "args": [
+        "529/982/247-25"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cpf.isValid.0028",
+      "fn": "cpf.isValid",
+      "args": [
+        " 52998224725 "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "id": "cpf.isValid.0029",
+      "fn": "cpf.isValid",
+      "args": [
+        "　52998224725"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cpf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "id": "cpf.isValid.0030",
+      "fn": "cpf.isValid",
+      "args": [
+        "529 98224725"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "id": "cpf.isValid.0031",
+      "fn": "cpf.isValid",
+      "args": [
+        "５２９９８２２４７２５"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      },
+      "tags": [
+        "unicode-digits"
+      ]
+    },
+    {
+      "id": "cpf.isValid.0032",
+      "fn": "cpf.isValid",
+      "args": [
+        "٥٢٩٩٨٢٢٤٧٢٥"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      },
+      "tags": [
+        "unicode-digits"
+      ]
+    },
+    {
+      "id": "cpf.isValid.0033",
+      "fn": "cpf.isValid",
+      "args": [
+        "52998224725                                                                                                                                                                                                                                                          "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "tags": [
+        "length-cap"
+      ]
+    },
+    {
+      "id": "cpf.isValid.0034",
+      "fn": "cpf.isValid",
+      "args": [
+        52998224725
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "cpf.parse.0001",
+      "fn": "cpf.parse",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cpf.parse.0002",
+      "fn": "cpf.parse",
+      "args": [
+        52998224725
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "cpf.parse.0003",
+      "fn": "cpf.parse",
+      "args": [
+        "52998224725                                                                                                                                                                                                                                                          "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "tags": [
+        "length-cap"
+      ]
+    },
+    {
+      "id": "cpf.format.0001",
+      "fn": "cpf.format",
+      "args": [
+        "   "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cpf.format.0002",
+      "fn": "cpf.format",
+      "args": [
+        "52998224725"
+      ],
+      "expect": {
+        "returns": "529.982.247-25"
+      },
+      "rules": [
+        "cpf.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cpf.R7"
+      }
+    },
+    {
+      "id": "cpf.format.0003",
+      "fn": "cpf.format",
+      "args": [
+        "12345678900"
+      ],
+      "expect": {
+        "returns": "123.456.789-00"
+      },
+      "rules": [
+        "cpf.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "cpf.format.0004",
+      "fn": "cpf.format",
+      "args": [
+        "529.982.247-25"
+      ],
+      "expect": {
+        "returns": "529.982.247-25"
+      },
+      "rules": [
+        "cpf.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cpf.R7"
+      }
+    },
+    {
+      "id": "cpf.format.0005",
+      "fn": "cpf.format",
+      "args": [
+        "52998224725"
+      ],
+      "options": {
+        "obfuscate": true
+      },
+      "expect": {
+        "returns": "***.982.247-**"
+      },
+      "rules": [
+        "cpf.R8"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lei-15321-2025",
+        "locator": "art. 163"
+      }
+    },
+    {
+      "id": "cpf.format.0006",
+      "fn": "cpf.format",
+      "args": [
+        "5299822472"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cpf.format.0007",
+      "fn": "cpf.format",
+      "args": [
+        "529/982/247-25"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cpf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cpf.parse.0004",
+      "fn": "cpf.parse",
+      "args": [
+        "529.982.247-25"
+      ],
+      "expect": {
+        "returns": "52998224725"
+      },
+      "rules": [
+        "cpf.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      }
+    },
+    {
+      "id": "cpf.parse.0005",
+      "fn": "cpf.parse",
+      "args": [
+        "12345678900"
+      ],
+      "expect": {
+        "returns": "12345678900"
+      },
+      "rules": [
+        "cpf.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "cpf.parse.0006",
+      "fn": "cpf.parse",
+      "args": [
+        "529982247"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cpf.parse.0007",
+      "fn": "cpf.parse",
+      "args": [
+        "529.982.247-2a"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cpf.R1"
+      }
+    },
+    {
+      "id": "cpf.generate.0001",
+      "fn": "cpf.generate",
+      "args": [],
+      "expect": {
+        "property": {
+          "name": "generateIsValid"
+        }
+      },
+      "rules": [
+        "cpf.R10"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-5"
+      }
+    },
+    {
+      "id": "cpf.generate.0002",
+      "fn": "cpf.generate",
+      "args": [],
+      "expect": {
+        "matches": "^[0-9]{11}$"
+      },
+      "rules": [
+        "cpf.R10"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      }
+    },
+    {
+      "id": "cpf.generate.0003",
+      "fn": "cpf.generate",
+      "args": [],
+      "options": {
+        "formatted": true
+      },
+      "expect": {
+        "property": {
+          "name": "generateIsValid"
+        }
+      },
+      "rules": [
+        "cpf.R10"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-5"
+      }
+    },
+    {
+      "id": "cpf.generate.0004",
+      "fn": "cpf.generate",
+      "args": [],
+      "options": {
+        "formatted": true
+      },
+      "expect": {
+        "matches": "^[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}$"
+      },
+      "rules": [
+        "cpf.R10"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-5"
+      }
+    },
+    {
+      "id": "cpf.format.0008",
+      "fn": "cpf.format",
+      "args": [
+        "52998224725"
+      ],
+      "expect": {
+        "property": {
+          "name": "formatParseRoundTrip"
+        }
+      },
+      "rules": [
+        "cpf.R7",
+        "cpf.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-3"
+      }
+    },
+    {
+      "id": "cpf.getInfo.0003",
+      "fn": "cpf.getInfo",
+      "args": [
+        "00000000191"
+      ],
+      "expect": {
+        "returns": {
+          "fiscalRegion": "1",
+          "states": [
+            "DF",
+            "GO",
+            "MS",
+            "MT",
+            "TO"
+          ]
+        }
+      },
+      "rules": [
+        "cpf.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cpf.R6"
+      }
+    },
+    {
+      "id": "cpf.getInfo.0005",
+      "fn": "cpf.getInfo",
+      "args": [
+        "52998224726"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_check_digit"
+        }
+      },
+      "rules": [
+        "cpf.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-6"
+      }
+    },
+    {
+      "id": "cpf.getInfo.0006",
+      "fn": "cpf.getInfo",
+      "args": [
+        "11111111111"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_check_digit"
+        }
+      },
+      "rules": [
+        "cpf.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-6"
+      }
+    },
+    {
+      "id": "cpf.getInfo.0007",
+      "fn": "cpf.getInfo",
+      "args": [
+        "5299822472"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cpf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-6"
+      }
+    }
+  ]
+}

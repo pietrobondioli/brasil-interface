@@ -21,15 +21,15 @@ spec/domains/<d>/contract.json ───────────────► 
 
 | File | Written by | Read by |
 |---|---|---|
-| `spec/catalog/catalog.json` | Hand (spec loop) | codegen (which stubs exist), catalog drift tool, docs |
-| `spec/catalog/sources.json` | `add-official-source` skill | contract lint (every cited id exists), docs sources page |
-| `spec/conventions/naming.json` | Hand (fabric loop) | codegen, naming-consistency tool, docs |
-| `spec/domains/<d>/rules.{pt-br,en}.md` | Spec loop (behaviour docs) | humans; traceability check (rule ids) |
-| `spec/domains/<d>/contract.json` | Spec loop, from the behaviour doc | codegen, Lean parity check, case generator |
+| `spec/catalog/catalog.json` | Hand | codegen (which stubs exist), catalog drift tool, docs |
+| `spec/catalog/sources.json` | Hand | contract lint (every cited id exists), docs sources page |
+| `spec/conventions/naming.json` | Hand | codegen, naming-consistency tool, docs |
+| `spec/domains/<d>/rules.{pt-br,en}.md` | Hand (behaviour docs) | humans; traceability check (rule ids) |
+| `spec/domains/<d>/contract.json` | Hand, from the behaviour doc | codegen, Lean parity check, case generator |
 | `spec/cases/<d>.json` | **Generated** (`make cases`) | every language harness, oracle `check` |
-| `spec/schema/*.schema.json` | Fabric loop | all of the above (lint) |
+| `spec/schema/*.schema.json` | Hand | all of the above (lint) |
 
-A domain's contract may exist only after its behaviour doc is approved. `contract.json` never introduces a rule id that the behaviour doc does not have.
+A domain's contract lists only the functions whose catalog doc status is `written` (C-PROV-6). `contract.json` never introduces a rule id that the behaviour doc does not have.
 
 ## 2. `contract.json`
 
@@ -45,6 +45,8 @@ Schema: [`../schema/contract.schema.json`](../schema/contract.schema.json). Top 
   "summary": { "pt-BR": "…", "en": "…" },
   "normalisation": { … },                  // §3
   "types": { … },                          // record types returned by inspect/lookup/list, §5
+  "data": { … },                           // small tables functions read (CPF regions, voter UF codes), §5
+  "constraints": [ … ],                    // validity rules on positions that are not check digits, §3
   "rules": [ … ],                          // §4, one per behaviour-doc rule id
   "functions": { "isValid": { … }, … },    // §5
   "cases": [ … ]                           // §6
@@ -65,9 +67,20 @@ The machine form of C-NORM-1..9 for the domain. One block per domain; a function
   "case": "none",                          // none | upper (ASCII a-z upper-cased first) | lower (C-NORM-5)
   "length": [11],                          // allowed canonical lengths
   "padding": null,                         // or { "from": [9], "to": 11, "rule": "renavam.R3" } (C-NORM-7)
-  "mask": "ddd.ddd.ddd-dd",                // d = canonical char; anything else is literal
+  "mask": "ddd.ddd.ddd-dd",                // d = canonical char; anything else is literal; null = no mask
+                                           // or named masks: { "default": "ddd.ddd.ddd-dd", "obfuscated": "***.ddd.ddd-**" }
   "rejectAllSame": { "rule": "cpf.R5" }    // optional; must cite a rule id
 }
+```
+
+With named masks, `format` uses `default`, and an option that selects another mask says so in its entry: `{ "name": "obfuscate", "type": "bool", "default": false, "mask": "obfuscated", "rule": "cpf.R8" }`. In a mask, `d` is a canonical char and every other char is literal, so `*` is printed as is.
+
+`rejectAllSame` rejects every value whose canonical chars are all equal. PIS uses it for `pis.R6`, which names only `00000000000`: DEC-41 shows the other all-same values already fail the check digit, so the two are the same set.
+
+`constraints` holds validity rules that are neither shape nor check digit, applied by `isValid` and by functions that need a valid value (`inspect`), not by `parse` or `format`:
+
+```jsonc
+"constraints": [ { "positions": [9, 10], "in": ["01", "02", …, "28"], "rule": "voterId.R4" } ]
 ```
 
 `alphabet`, `length` and `mask` may each depend on an argument instead of being one value, for identifiers whose shape changes with it (IE per UF): `{ "argument": "uf", "cases": { "BA": [8, 9], "SP": [12] } }`. A value of the argument with no entry is `unsupported` (C-ERR-1).
@@ -80,7 +93,7 @@ The trim (C-NORM-2), ASCII-only digits (C-NORM-4) and the 256-character cap (C-N
 {
   "id": "cpf.R3",
   "text": { "pt-BR": "DV1 (posição 10): …", "en": "DV1 (position 10): …" },
-  "provenance": "consensus",               // official | consensus | convention | none: the doc's rule-table value
+  "provenance": "consensus",               // official | consensus | convention | model | none: the doc's rule-table value
   "sources": [ { "id": "dr-a1", "locator": "section A1, CPF algorithm", "status": "cited" } ],
   "descriptor": { … },                     // optional: machine form, §4.1-4.3
   "docOnly": false                         // true = no executable content (e.g. cpf.R11); exempt from the case-coverage check
@@ -155,7 +168,7 @@ For rules that do not fit 4.1 or 4.2 (CNH dsc step, CAEPF +12 mod 100, CEI tens 
 "descriptor": { "type": "custom", "lean": "Brasil.Cnh.checkDigits", "steps": { "pt-BR": ["…"], "en": ["…"] } }
 ```
 
-`steps` repeat the behaviour doc's numbered steps. The Lean definition is the executable meaning; there is no third encoding. A custom descriptor needs a reviewer note in the PR saying why 4.1 does not fit. If three customs share a shape, the fabric loop adds a new descriptor type here (minor spec version).
+`steps` repeat the behaviour doc's numbered steps. The Lean definition is the executable meaning; there is no third encoding. Descriptor parity (§7) can compare only `type` and `lean` for a custom descriptor; `steps` is prose and is reviewed by hand. A custom descriptor needs a reviewer note in the PR saying why 4.1 does not fit. If three customs share a shape, a new descriptor type is added here (minor spec version).
 
 Selectors (one identifier, several rule sets: BA 8 vs 9 digits, boleto bancário vs arrecadação, IE per UF) are written as:
 
@@ -195,6 +208,8 @@ Canonical types (codegen maps each to the language type through `naming.json`):
 | `record<Name>` | a type from `types` | object, lowerCamel fields |
 | `list<T>`, `optional<T>` | list (never null, C-NULL-2), value or none (C-NULL-1) | array, value or `null` |
 
+`types` and `data` are plain JSON. `types` maps a record name to its fields and their canonical types (`"CpfInfo": { "fiscalRegion": "string", "states": "list<string>" }`). `data` holds the small tables an `inspect` or `lookup` function reads, keyed by name, each with the rule that defines it: `"cpfRegions": { "rule": "cpf.R6", "values": { "1": ["DF", "GO", "MS", "MT", "TO"], … } }`. Codegen, the oracle and docs read the table from here, so no language retypes it. Tables large enough to be a data package (C-VER-3) do not belong here.
+
 `fuzz.classes` must include `separators`, `letters`, `whitespace` and `unicode-digits` for every identifier domain. An oracle that generates none of them misses the normalisation bugs that matter most in practice.
 
 ## 6. Cases
@@ -223,13 +238,25 @@ Schema: [`../schema/cases.schema.json`](../schema/cases.schema.json).
 | `matches` | Result is a string matching this regex (ECMAScript subset: no lookbehind, no backreferences) |
 | `property` | `{ "name": "generateIsValid" }`: a named property from §7, run with oracle inputs. Round trips and "every generated value is valid" are properties, not separate case kinds |
 
-`source.kind` is one of `official`, `secondary`, `derived`, `model`, `convention` (C-PROV-3). `official` and `secondary` need `id` (a `sources.json` id) + `locator`; `derived` needs `rule` (a rule id); `model` needs `generator` (the oracle command and seed); `convention` needs `rule` (a C-* id). CI rejects a case without a valid source.
+A behaviour-doc example row with two expectations ("matches `^…$` and `isValid` true") becomes two cases: one `matches`, one `property: generateIsValid`.
+
+Reserved `tags` (any other tag is free text):
+
+| Tag | Meaning |
+|---|---|
+| `dynamic-only` | The case passes a non-string or a missing argument (C-NORM-1). A statically typed language cannot express it and reports `n/a` |
+| `bad-option-value` | The case passes an option value outside its enum (C-OPT-2). A language whose options are typed enums reports `n/a` |
+| `unconfirmed` | The expected value rests on a row marked unconfirmed in the doc. A source change must revisit it |
+
+`n/a` is not a skip: each language lists the reserved tags it cannot express, and the runner counts only those cases as `n/a`.
+
+`source.kind` is one of `official`, `secondary`, `derived`, `model`, `convention` (C-PROV-3). `official` and `secondary` need `id` (a `sources.json` id) + `locator`; `derived` needs `rule` (a rule id); `model` needs `generator` (the oracle command and seed); `convention` needs `rule` (a C-* or DEC-n id). CI rejects a case without a valid source.
 
 Cases live in the contract. `make cases` writes `spec/cases/<d>.json` = contract cases + `lake exe oracle gen <d>` model cases (every remainder branch of every descriptor, boundaries, all-same values), sorted by id. The generated file is committed and checked by `check-generated`.
 
 ## 7. Oracle hooks
 
-The Lean project exposes one executable, `oracle`, with four commands. All speak JSON.
+The Lean project exposes one executable, `oracle`, with four commands. All speak JSON. CI builds it once per run and shares it with every language job as an artefact, so the fresh-vector gate needs no Lean toolchain per language.
 
 | Command | In | Out | Used by |
 |---|---|---|---|
@@ -243,21 +270,22 @@ Named properties for `expect.property` (each is also a Lean theorem): `formatPar
 ## 8. How each consumer reads it
 
 **Codegen** (`tools/codegen`):
-1. Load `catalog.json`, keep `status: ship` and `doc: written`. A function whose domain contract is `approved` gets a stub; pending functions get nothing.
+1. Load `catalog.json`, keep `status: ship` and `doc: written`. Those functions are generated from their contract whether it is `draft` or `approved`; `approved` gates a release, not generation. Held and pending functions get nothing.
 2. From `functions.<op>`: build the signature from `kind` (C-SIG table), `params`, `options`, `returns`; names from `naming.json`.
-3. Emit per language: stub body ("not implemented" error of kind `unsupported`), signature pin, registry entry mapping `domain.op` to the native callable and its JSON adapters, error enum from C-ERR-1/2, CLI subcommand, MCP tool schema entry (tool chosen from the function's kind, C-NAME-6), docs page data.
-4. Fail on: a ship function with no contract in an approved domain; an option without a default; an error kind outside C-ERR; a `kind` mismatch with the catalog.
+3. Emit per language, regenerated and checked by `check-generated`: signature pin, registry entry mapping `domain.op` to the native callable and its JSON adapters, error enum from C-ERR-1/2, CLI subcommand, MCP tool schema entry (tool chosen from the function's kind, C-NAME-6), docs page data.
+4. Scaffold, once: `make scaffold` writes a stub body ("not implemented", kind `unsupported`) for a function that has none and never overwrites an existing body. Bodies are hand-written; everything in step 3 is generated.
+5. Fail on: a written function with no contract entry; an option without a default; an error kind outside C-ERR; a `kind` mismatch with the catalog.
 
 **Lean model** (`verify/`):
-1. Hand-written per domain, using the generic `WeightedSum` structure that mirrors §4.1 (G4: one generic mod-11 library, CPF first).
+1. Hand-written per domain, using the generic `WeightedSum` structure that mirrors §4.1 (one generic mod-11 library).
 2. `oracle describe` must equal the contract descriptors (parity).
 3. Every name in `proofs[]` must exist (`lake build` + name check).
 4. R5-style rules (all-same rejection) are separate predicates, so the model says exactly what the rule says.
 
-**Conformance harness** (`packages/<lang>/conformance`):
-1. Read `spec/cases/<d>.json` directly (no copies in the monorepo).
-2. For each case: resolve `fn` in the generated registry, convert JSON args with the canonical-type adapters, call, compare with `equality.json` rules (strings exact; records deep-equal; `null` = the language's none; errors by kind and by error type).
-3. Write `results/<lang>.json`: `domain.op -> pass | fail | missing`, with zero skips allowed.
-4. `--fuzz N --seed S`: draw inputs from `oracle.fuzz`, send each to the library and to `oracle eval`, fail on any difference.
+**Conformance harness**: one shared runner and one shared fuzzer for all languages, over the `oracle eval` protocol.
+1. Every package ships an eval program that speaks the `oracle eval` JSON-lines protocol: it resolves `fn` in the generated registry, converts JSON args with the canonical-type adapters, calls, and prints `{"returns": …}`. Only the library's own error type becomes `{"error": kind}`; any other exception is a crash, so C-ERR-6 is tested.
+2. The runner reads `spec/cases/<d>.json` (no copies in the monorepo), sends each case to the eval program and compares (strings exact; records deep-equal by lowerCamel field; `null` = none; errors by kind).
+3. It writes `results/<lang>.json`: `domain.op -> pass | fail | missing | n/a` (n/a only for the reserved tags of §6 the language declares), with zero skips.
+4. The fuzzer draws inputs from `oracle.fuzz`, sends each to the language's eval program and to `oracle eval`, and fails on any difference.
 
 **Traceability check** (spec CI): every behaviour-doc rule id appears in the contract; every non-`docOnly` rule has at least one case; every case's rules exist; PT-BR and EN docs have the same rule ids (already enforced by `spec/tools/catalog.py` for every doc in the catalog).

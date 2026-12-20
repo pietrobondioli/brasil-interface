@@ -4,7 +4,9 @@
 It proves the descriptor format is complete and unambiguous. For every contract in
 spec/interface/examples/ and spec/domains/*/contract.json it lints each weighted-sum
 descriptor (every reachable value mapped, no default map, strict inside permissive,
-weights aligned with inputs) and runs the `isValid` cases. It is not the oracle (that is
+weights aligned with inputs), checks that a domain contract lists exactly the catalog's
+written functions, and runs the `isValid` cases of contracts whose check digits are all
+weighted-sum descriptors. It is not the oracle (that is
 the Lean model) and no library may import it. Stdlib only.
 
 Usage: python3 -I spec/tools/descriptor.py
@@ -112,6 +114,9 @@ def is_valid(contract, value, mode):
         return False
     if norm.get("rejectAllSame") and len(set(s)) == 1:
         return False
+    for c in contract.get("constraints", []):
+        if "".join(s[p - 1] for p in c["positions"]) not in c["in"]:
+            return False
     for r in contract["rules"]:
         d = r.get("descriptor")
         if d and d["type"] == "weighted-sum" and s[d["target"] - 1] not in accepted(d, s, mode):
@@ -122,21 +127,35 @@ def is_valid(contract, value, mode):
 def main():
     errs, ran = [], 0
     files = sorted(SPEC.glob("interface/examples/*.json")) + sorted(SPEC.glob("domains/*/contract.json"))
+    catalog = json.loads((SPEC / "catalog/catalog.json").read_text())["functions"]
     for f in files:
         c = json.loads(f.read_text())
         name = f.relative_to(SPEC)
         ids = {r["id"] for r in c["rules"]}
+        if f.name == "contract.json":
+            written = {x["op"] for x in catalog if x["domain"] == c["domain"] and x["doc"] == "written" and x["status"] == "ship"}
+            if set(c["functions"]) != written:
+                errs.append(f"{name}: functions {sorted(c['functions'])} differ from the catalog's written functions {sorted(written)}")
+        fns = {f"{c['domain']}.{op}" for op in c["functions"]}
+        errs += [f"{name}: {k['id']} calls {k['fn']}, not a function of this contract" for k in c["cases"] if k["fn"] not in fns]
+        kinds = {r["descriptor"]["type"] for r in c["rules"] if r.get("descriptor")}
+        runnable = kinds <= {"weighted-sum"}
         for r in c["rules"]:
             d = r.get("descriptor")
             if d and d["type"] == "weighted-sum":
                 errs += [f"{name}: {e}" for e in lint(r["id"], d, c["normalisation"])]
         for case in c["cases"]:
             errs += [f"{name}: {case['id']} cites unknown rule {x}" for x in case["rules"] if x not in ids]
-            if case["fn"].split(".")[1] != "isValid":
+            if case["fn"].split(".")[1] != "isValid" or not runnable:
                 continue
             ran += 1
-            got = is_valid(c, case["args"][0], case.get("options", {}).get("mode", "permissive"))
-            want = case["expect"].get("returns")
+            got = {"returns": is_valid(c, case["args"][0], case.get("options", {}).get("mode", "permissive"))}
+            opts = {o["name"]: o["type"] for o in c["functions"]["isValid"].get("options", [])}
+            for k, v in case.get("options", {}).items():  # C-OPT-1/2: unknown key or value outside the enum
+                t = opts.get(k, "")
+                if not t or (t.startswith("enum<") and v not in t[5:-1].split(",")):
+                    got = {"error": {"kind": "invalid_argument"}}
+            want = case["expect"]
             if got != want:
                 errs.append(f"{name}: {case['id']} {case['args'][0]!r} expected {case['expect']} got {got}")
     for e in errs:

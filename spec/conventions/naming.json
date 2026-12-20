@@ -15,7 +15,9 @@
       "none": "null",
       "error": "BrasilInterfaceError",
       "options": "object",
-      "enum": "string-literal"
+      "enum": "string-literal",
+      "optionName": "{option:camel}",
+      "optionsType": "{op:pascal}Options"
     },
     "python": {
       "package": {
@@ -28,7 +30,9 @@
       "none": "None",
       "error": "BrasilInterfaceError",
       "options": "keyword-only",
-      "enum": "string-literal"
+      "enum": "string-literal",
+      "optionName": "{option:snake}",
+      "optionsType": null
     },
     "java": {
       "package": {
@@ -41,7 +45,9 @@
       "none": "Optional<T>",
       "error": "BrasilInterfaceException",
       "options": "record-builder",
-      "enum": "enum:UPPER_SNAKE"
+      "enum": "enum:UPPER_SNAKE",
+      "optionName": "{option:camel}",
+      "optionsType": "{op:pascal}Options"
     },
     "php": {
       "package": {
@@ -54,7 +60,9 @@
       "none": "null",
       "error": "BrasilInterfaceException",
       "options": "named-args",
-      "enum": "backed-enum:Pascal"
+      "enum": "backed-enum:Pascal",
+      "optionName": "{option:camel}",
+      "optionsType": null
     },
     "csharp": {
       "package": {
@@ -68,7 +76,9 @@
       "none": "T?",
       "error": "BrasilInterfaceException",
       "options": "optional-named-params",
-      "enum": "enum:Pascal"
+      "enum": "enum:Pascal",
+      "optionName": "{option:pascal}",
+      "optionsType": "{op:pascal}Options"
     },
     "go": {
       "package": {
@@ -80,8 +90,10 @@
       "predicate": "{op:pascal}",
       "none": "(T, bool)",
       "error": "*Error (errors.Is sentinels)",
-      "options": "functional-options:With{option:pascal}",
-      "enum": "typed-const:{option:pascal}{value:pascal}"
+      "options": "functional-options: type {op:pascal}Option; constructor With{option:pascal}, or {op:pascal}With{option:pascal} when two functions of the domain share the option name",
+      "enum": "typed-const:{option:pascal}{value:pascal}",
+      "optionName": "{option:pascal}",
+      "optionsType": "{op:pascal}Option"
     },
     "rust": {
       "package": {
@@ -95,7 +107,9 @@
       "none": "Option<T>",
       "error": "Error (struct with kind: ErrorKind)",
       "options": "struct-default",
-      "enum": "enum:Pascal"
+      "enum": "enum:Pascal",
+      "optionName": "{option:snake}",
+      "optionsType": "{op:pascal}Options"
     },
     "ruby": {
       "package": {
@@ -108,7 +122,9 @@
       "none": "nil",
       "error": "BrasilInterface::Error",
       "options": "kwargs",
-      "enum": "symbol"
+      "enum": "symbol",
+      "optionName": "{option:snake}",
+      "optionsType": null
     },
     "dart": {
       "package": {
@@ -122,7 +138,9 @@
       "none": "null",
       "error": "BrasilInterfaceException",
       "options": "named-params",
-      "enum": "enum:camel"
+      "enum": "enum:camel",
+      "optionName": "{option:camel}",
+      "optionsType": null
     },
     "elixir": {
       "package": {
@@ -136,10 +154,13 @@
       "none": "nil",
       "error": "{:error, %BrasilInterface.Error{}}",
       "options": "keyword-list",
-      "enum": "atom"
+      "enum": "atom",
+      "optionName": "{option:snake}",
+      "optionsType": null
     },
     "cli": {
-      "command": "brasili {domain:kebab} {op:kebab}"
+      "command": "brasili {domain:kebab} {op:kebab}",
+      "flag": "--{option:kebab}; enum values as written in the spec (lowerCamel); a bool flag takes no value (--formatted); --json prints the C-NAME-5 JSON"
     },
     "mcp": {
       "tool": "by kind: predicate -> validate; format; parse; generate; inspect; lookup, list, calendar -> lookup; convert; network -> api_call",
@@ -285,5 +306,6 @@
     "go": "at first release",
     "rust": "at first release",
     "elixir": "at first release"
-  }
+  },
+  "valueParam": "value (the identifier parameter is named `value` in every language and in contracts; `v` in conventions examples is shorthand)"
 }

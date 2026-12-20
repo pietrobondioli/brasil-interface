@@ -27,7 +27,7 @@ Citações erradas, não usar: GRRF da Caixa layout 028 (layout do FGTS; só o n
 | `pis.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
 | `pis.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `pis.parse` | parse | `(value: string) -> string` | nenhuma | `invalid_input` |
-| `pis.generate` | generate | `(options?) -> string` | `formatted: bool = false` (o catálogo não lista opções, ver Pontos em aberto) | nenhum |
+| `pis.generate` | generate | `(options?) -> string` | `formatted: bool = false` (C-NORM-6) | nenhum |
 
 ## Normalização
 
@@ -122,5 +122,5 @@ Propriedades de ida e volta (C-SIG-3): para todo `x` em que `parse(x)` tem suces
 4. **Remoção de não dígitos na ANS.** O código da ANS remove todos os não dígitos (`ans-sib-xml-2019`). Isso conflita com C-NORM-3 e DEC-11, que este texto segue.
 5. **`format` e `parse` aceitam `00000000000`.** Eles checam só a forma (C-SIG-2); só o `isValid` rejeita, e o `generate` nunca o retorna.
 6. **Valor fictício do DF `13333333332`.** Passa em R3 a R5, então `isValid` devolve true. `dr-a6` diz que o manual do DF o documenta como padrão fictício para trabalhadores sem NIS. Para isso a compilação cita um artigo do eSocial, não o manual do DF. Em aberto: aceitar como válido (comportamento atual) ou rejeitar como marcador conhecido? Nenhuma fonte manda rejeitar.
-7. **Opção de `generate`.** O catálogo não lista opções para `pis.generate`. Este doc acrescenta `formatted: bool = false` por C-NORM-6. Em aberto: essa opção está certa?
+7. **Opção de `generate`.** Decidido: `formatted: bool = false` (C-NORM-6), como todo gerador da família cujo domínio tem máscara.
 8. **Vetores sem fonte.** Os exemplos de `dr-a6` citam uma URL que não resolvemos, e dois têm o rótulo "vetor de ouro" sem fonte. Ficam só como `secondary`.

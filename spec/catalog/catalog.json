@@ -1091,9 +1091,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "res-tse-23659-2021",
     "res-tse-20132-1998",

@@ -239,7 +239,19 @@
     "mask": {
      "oneOf": [
       {
-       "type": "string"
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      {
+       "type": "object",
+       "required": [
+        "default"
+       ],
+       "additionalProperties": {
+        "type": "string"
+       }
       },
       {
        "type": "object",
@@ -315,6 +327,7 @@
        "official",
        "consensus",
        "convention",
+       "model",
        "none"
       ]
      },
@@ -369,6 +382,55 @@
   },
   "$comment": {
    "type": "string"
+  },
+  "data": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "rule",
+     "values"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "rule": {
+      "$ref": "#/$defs/ruleId"
+     },
+     "values": {}
+    }
+   }
+  },
+  "constraints": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "positions",
+     "in",
+     "rule"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "positions": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "minItems": 1
+     },
+     "in": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1
+     },
+     "rule": {
+      "$ref": "#/$defs/ruleId"
+     }
+    }
+   }
   }
  },
  "$defs": {
@@ -634,6 +696,9 @@
        "default": {},
        "rule": {
         "$ref": "#/$defs/ruleId"
+       },
+       "mask": {
+        "type": "string"
        }
       }
      }

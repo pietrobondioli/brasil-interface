@@ -1,0 +1,1618 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "voterId",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "Título de eleitor",
+    "en": "Voter ID (título de eleitor)"
+  },
+  "summary": {
+    "pt-BR": "Número de inscrição eleitoral: 12 dígitos (sequência, UF, 2 DVs).",
+    "en": "Voter registration number: 12 digits (sequence, UF, 2 check digits)."
+  },
+  "normalisation": {
+    "separators": [
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      12
+    ],
+    "padding": null,
+    "mask": null
+  },
+  "types": {
+    "VoterIdInfo": {
+      "uf": "string"
+    }
+  },
+  "data": {
+    "ufCodes": {
+      "rule": "voterId.R3",
+      "values": {
+        "01": "SP",
+        "02": "MG",
+        "03": "RJ",
+        "04": "RS",
+        "05": "BA",
+        "06": "PR",
+        "07": "CE",
+        "08": "PE",
+        "09": "SC",
+        "10": "GO",
+        "11": "MA",
+        "12": "PB",
+        "13": "PA",
+        "14": "ES",
+        "15": "PI",
+        "16": "RN",
+        "17": "AL",
+        "18": "MT",
+        "19": "MS",
+        "20": "DF",
+        "21": "SE",
+        "22": "AM",
+        "23": "RO",
+        "24": "AC",
+        "25": "AP",
+        "26": "RR",
+        "27": "TO",
+        "28": "Exterior"
+      }
+    }
+  },
+  "constraints": [
+    {
+      "positions": [
+        9,
+        10
+      ],
+      "in": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28"
+      ],
+      "rule": "voterId.R4"
+    }
+  ],
+  "rules": [
+    {
+      "id": "voterId.R1",
+      "text": {
+        "pt-BR": "A forma canônica tem 12 dígitos: posições 1-8 são a sequência, 9-10 são o código da UF, 11-12 são os dígitos verificadores DV1 e DV2. Qualquer outro tamanho é inválido (exceto a espera de R9)",
+        "en": "The canonical form is 12 digits: positions 1-8 are the sequence, 9-10 are the UF code, 11-12 are the check digits DV1 and DV2. Any other length is invalid (except the hold in R9)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a4",
+          "locator": "`dr-a4` (layout); `res-tse-20132-1998` art. 10 (snippet)",
+          "status": "cited"
+        },
+        {
+          "id": "res-tse-20132-1998",
+          "locator": "`dr-a4` (layout); `res-tse-20132-1998` art. 10 (snippet)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "voterId.R2",
+      "text": {
+        "pt-BR": "O alfabeto são dígitos ASCII. Só o espaço ASCII é removido como separador (C-NORM-3). Qualquer outro caractere torna o valor inválido",
+        "en": "The alphabet is ASCII digits. Only the ASCII space is removed as a separator (C-NORM-3). Any other character makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "voterId.R3",
+      "text": {
+        "pt-BR": "O código da UF (posições 9-10) indica a UF de emissão. Códigos válidos: 01 SP, 02 MG, 03 RJ, 04 RS, 05 BA, 06 PR, 07 CE, 08 PE, 09 SC, 10 GO, 11 MA, 12 PB, 13 PA, 14 ES, 15 PI, 16 RN, 17 AL, 18 MT, 19 MS, 20 DF, 21 SE, 22 AM, 23 RO, 24 AC, 25 AP, 26 RR, 27 TO, 28 Exterior",
+        "en": "The UF code (positions 9-10) names the UF of issue. Valid codes: 01 SP, 02 MG, 03 RJ, 04 RS, 05 BA, 06 PR, 07 CE, 08 PE, 09 SC, 10 GO, 11 MA, 12 PB, 13 PA, 14 ES, 15 PI, 16 RN, 17 AL, 18 MT, 19 MS, 20 DF, 21 SE, 22 AM, 23 RO, 24 AC, 25 AP, 26 RR, 27 TO, 28 Exterior"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a4",
+          "locator": "`dr-a4` (UF table)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "voterId.R4",
+      "text": {
+        "pt-BR": "Um código de UF fora de 01-28 torna o valor inválido. `dr-a4` dá a faixa \"01 a 28\" e nenhuma regra expressa de rejeição. Rejeitar os outros códigos é nossa leitura dessa faixa",
+        "en": "A UF code outside 01-28 makes the value invalid. `dr-a4` gives the range \"01 a 28\" and no express rejection rule. Rejecting the other codes is our reading of that range"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a4",
+          "locator": "`dr-a4` (range)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "voterId.R5",
+      "text": {
+        "pt-BR": "DV1 (posição 11): s1 = Σ d[i] × (i + 1) para i = 1..8 (pesos 2, 3, …, 9 nas posições sequenciais 1-8). r1 = s1 mod 11. dv1 = mapa(r1, UF) da R7",
+        "en": "DV1 (position 11): s1 = Σ d[i] × (i + 1) for i = 1..8 (weights 2, 3, …, 9 on sequence positions 1-8). r1 = s1 mod 11. dv1 = map(r1, UF) from R7"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a4",
+          "locator": "`dr-a4` item 1; `res-tse-20132-1998` snippet (first DV on the sequence)",
+          "status": "cited"
+        },
+        {
+          "id": "res-tse-20132-1998",
+          "locator": "`dr-a4` item 1; `res-tse-20132-1998` snippet (first DV on the sequence)",
+          "status": "cited"
+        }
+      ],
+      "descriptor": {
+        "type": "weighted-sum",
+        "target": 11,
+        "inputs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "charValue": "digit",
+        "weights": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "productTransform": "none",
+        "modulus": 11,
+        "value": "remainder",
+        "map": {
+          "10": "0"
+        },
+        "mapWhen": [
+          {
+            "if": {
+              "positions": [
+                9,
+                10
+              ],
+              "in": [
+                "01",
+                "02"
+              ]
+            },
+            "map": {
+              "0": {
+                "strict": "1",
+                "permissive": [
+                  "0",
+                  "1"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "voterId.R6",
+      "text": {
+        "pt-BR": "DV2 (posição 12): s2 = 7 × d9 + 8 × d10 + 9 × dv1, em que d9 e d10 são os dígitos da UF e dv1 é o dígito DV1 como está escrito. r2 = s2 mod 11. dv2 = mapa(r2, UF) da R7. Este documento lê o dv1 como escrito, também no modo permissivo (ponto em aberto 5)",
+        "en": "DV2 (position 12): s2 = 7 × d9 + 8 × d10 + 9 × dv1, where d9 and d10 are the UF digits and dv1 is the DV1 digit as written. r2 = s2 mod 11. dv2 = map(r2, UF) from R7. This doc reads dv1 as written, also in permissive mode (open point 5)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a4",
+          "locator": "`dr-a4` item 2; snippet (second DV on UF plus first DV)",
+          "status": "cited"
+        }
+      ],
+      "descriptor": {
+        "type": "weighted-sum",
+        "target": 12,
+        "inputs": [
+          9,
+          10,
+          11
+        ],
+        "charValue": "digit",
+        "weights": [
+          7,
+          8,
+          9
+        ],
+        "productTransform": "none",
+        "modulus": 11,
+        "value": "remainder",
+        "map": {
+          "10": "0"
+        },
+        "mapWhen": [
+          {
+            "if": {
+              "positions": [
+                9,
+                10
+              ],
+              "in": [
+                "01",
+                "02"
+              ]
+            },
+            "map": {
+              "0": {
+                "strict": "1",
+                "permissive": [
+                  "0",
+                  "1"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "voterId.R7",
+      "text": {
+        "pt-BR": "Mapa de restos, usado para DV1 e DV2 (tabela abaixo). O resto 10 dá 0. O resto 0 dá 0, exceto para UF 01 e 02 (SP e MG): o estrito aceita só 1, o permissivo aceita 0 ou 1. Os outros restos dão o próprio resto",
+        "en": "Remainder map, used for DV1 and DV2 (table below). Remainder 10 gives 0. Remainder 0 gives 0, except for UF 01 and 02 (SP and MG): strict gives 1 only, permissive accepts 0 or 1. Other remainders give the remainder itself"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a4",
+          "locator": "`dr-a4` item 1 and item 2 (SP/MG rule, consensus); C-MODE-1, DEC-65",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "voterId.R8",
+      "text": {
+        "pt-BR": "`isValid` é `true` só se R1 a R4 valerem e dv1 e dv2 estiverem no mapa R7 do modo escolhido. O estrito aceita um subconjunto do permissivo (C-MODE-2)",
+        "en": "`isValid` is true only if R1 to R4 hold and dv1 and dv2 are in their R7 map for the chosen mode. Strict accepts a subset of permissive (C-MODE-2)"
+      },
+      "provenance": "consensus",
+      "sources": []
+    },
+    {
+      "id": "voterId.R9",
+      "text": {
+        "pt-BR": "Números de 13 dígitos de SP e MG (9 dígitos sequenciais, UF, 2 dígitos verificadores) estão em espera. `isValid` retorna `false`. `dr-a4` registra que um validador de dados abertos aceita essa forma, mas não achou peso para a 9ª posição sequencial",
+        "en": "13-digit SP and MG numbers (9 sequence digits, UF, 2 check digits) are a hold. `isValid` returns `false`. `dr-a4` reports that an open-data validator accepts this form, but no weight for the 9th sequence position was found"
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "dr-a4",
+          "locator": "DEC-60; `dr-a4` (gap); catalog holds",
+          "status": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "id": "voterId.R10",
+      "text": {
+        "pt-BR": "`getInfo` retorna a UF de emissão a partir do código da UF da R3. O código fica depois de uma transferência (`dr-a4`). `uf` é `string` (C-NORM-9): a sigla da UF, ou \"Exterior\" para o código 28, a redação de `dr-a4`",
+        "en": "`getInfo` returns the UF of issue from the UF code in R3. The code stays after a transfer (`dr-a4`). `uf` is a `string` (C-NORM-9): the two-letter UF code, or \"Exterior\" for code 28, the wording of `dr-a4`"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a4",
+          "locator": "`dr-a4` (UF table, transfer)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "voterId.R11",
+      "text": {
+        "pt-BR": "`getInfo` exige um valor válido no modo padrão, permissivo (C-SIG-6). Dígito verificador errado dá `invalid_check_digit`. Qualquer outra falha dá `invalid_input`: formato errado, código de UF fora de 01-28 (R4 é regra de estrutura) e a forma de 13 dígitos (R9)",
+        "en": "`getInfo` requires a value valid in the default mode, permissive (C-SIG-6). A wrong check digit gives `invalid_check_digit`. Any other failure gives `invalid_input`: a wrong shape, a UF code outside 01-28 (R4 is a structure rule) and the 13-digit form (R9)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "voterId.R12",
+      "text": {
+        "pt-BR": "`parse` retorna a forma canônica de 12 dígitos de um valor que cumpre R1 e R2 (só forma, C-SIG-2). Não confere a faixa de UF nem os dígitos verificadores",
+        "en": "`parse` returns the 12-digit canonical form of a value that passes R1 and R2 (shape only, C-SIG-2). It does not check the UF range or the check digits"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "voterId.R13",
+      "text": {
+        "pt-BR": "`format` retorna a máscara de exibição. Nenhuma fonte dá uma, então `format` não é especificado até o ponto em aberto 3 ser decidido",
+        "en": "`format` returns the display mask. No source gives one, so `format` is not specified until open point 3 is decided"
+      },
+      "provenance": "none",
+      "sources": []
+    },
+    {
+      "id": "voterId.R14",
+      "text": {
+        "pt-BR": "`generate` retorna um valor de 12 dígitos que cumpre R1 a R8 no modo estrito, então vale em todos os modos (C-MODE-3, C-SIG-5). Os dígitos da sequência são aleatórios uniformes. A UF é sorteada entre 01-28 (escolha nossa). A saída é só para teste: um número gerado pode pertencer a um eleitor real",
+        "en": "`generate` returns a 12-digit value that passes R1 to R8 in strict mode, so it is valid in every mode (C-MODE-3, C-SIG-5). Sequence digits are uniform random. The UF is drawn from 01-28 (our choice). The result is test data only: a generated number can belong to a real voter"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor é um título de eleitor válido.",
+        "en": "Tells whether the value is a valid voter ID."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "voterId.R1",
+        "voterId.R2",
+        "voterId.R3",
+        "voterId.R4",
+        "voterId.R5",
+        "voterId.R6",
+        "voterId.R7",
+        "voterId.R8",
+        "voterId.R9"
+      ],
+      "errors": [
+        "invalid_argument"
+      ],
+      "options": [
+        {
+          "name": "mode",
+          "type": "enum<permissive,strict>",
+          "default": "permissive",
+          "rule": "voterId.R7"
+        }
+      ],
+      "oracle": {
+        "lean": "Brasil.VoterId.isValid",
+        "fuzz": {
+          "lengths": [
+            0,
+            20
+          ],
+          "classes": [
+            "digits",
+            "separators",
+            "letters",
+            "lowercase",
+            "whitespace",
+            "unicode-digits",
+            "near-valid"
+          ]
+        }
+      }
+    },
+    "parse": {
+      "kind": "parse",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica (12 dígitos).",
+        "en": "Returns the canonical form (12 digits)."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "voterId.R1",
+        "voterId.R2",
+        "voterId.R12"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "generate": {
+      "kind": "generate",
+      "summary": {
+        "pt-BR": "Gera um título válido no modo strict. Só para dados de teste.",
+        "en": "Generates a voter ID valid in strict mode. Test data only."
+      },
+      "params": [],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "voterId.R14"
+      ],
+      "errors": []
+    },
+    "getInfo": {
+      "kind": "inspect",
+      "summary": {
+        "pt-BR": "UF de emissão de um título válido.",
+        "en": "UF of issue of a valid voter ID."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "record<VoterIdInfo>"
+      },
+      "rules": [
+        "voterId.R10",
+        "voterId.R11"
+      ],
+      "errors": [
+        "invalid_input",
+        "invalid_check_digit"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "voterId.isValid.0001",
+      "fn": "voterId.isValid",
+      "args": [
+        "102345670388"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R5",
+        "voterId.R6",
+        "voterId.R7",
+        "voterId.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a4",
+        "locator": "section A4 item 1 (s1 = 195, s2 = 96)"
+      }
+    },
+    {
+      "id": "voterId.isValid.0002",
+      "fn": "voterId.isValid",
+      "args": [
+        "102345670388"
+      ],
+      "options": {
+        "mode": "permissive"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R5",
+        "voterId.R6",
+        "voterId.R7",
+        "voterId.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a4",
+        "locator": "section A4 item 1 (s1 = 195, s2 = 96)"
+      }
+    },
+    {
+      "id": "voterId.isValid.0003",
+      "fn": "voterId.isValid",
+      "args": [
+        "102345670388"
+      ],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R5",
+        "voterId.R6",
+        "voterId.R7",
+        "voterId.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a4",
+        "locator": "section A4 item 1 (s1 = 195, s2 = 96)"
+      }
+    },
+    {
+      "id": "voterId.isValid.0004",
+      "fn": "voterId.isValid",
+      "args": [
+        "004356870906"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R5",
+        "voterId.R6",
+        "voterId.R7",
+        "voterId.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a4",
+        "locator": "section A4 item 1 (s1 = 230, s2 = 72)"
+      }
+    },
+    {
+      "id": "voterId.isValid.0005",
+      "fn": "voterId.isValid",
+      "args": [
+        "004356870906"
+      ],
+      "options": {
+        "mode": "permissive"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R5",
+        "voterId.R6",
+        "voterId.R7",
+        "voterId.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a4",
+        "locator": "section A4 item 1 (s1 = 230, s2 = 72)"
+      }
+    },
+    {
+      "id": "voterId.isValid.0006",
+      "fn": "voterId.isValid",
+      "args": [
+        "004356870906"
+      ],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R5",
+        "voterId.R6",
+        "voterId.R7",
+        "voterId.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a4",
+        "locator": "section A4 item 1 (s1 = 230, s2 = 72)"
+      }
+    },
+    {
+      "id": "voterId.isValid.0007",
+      "fn": "voterId.isValid",
+      "args": [
+        "100000010116"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R5",
+        "voterId.R6",
+        "voterId.R7",
+        "voterId.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a4",
+        "locator": "section A4 item 1 (s1 = 11, s2 = 17)"
+      }
+    },
+    {
+      "id": "voterId.isValid.0008",
+      "fn": "voterId.isValid",
+      "args": [
+        "100000010116"
+      ],
+      "options": {
+        "mode": "permissive"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R5",
+        "voterId.R6",
+        "voterId.R7",
+        "voterId.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a4",
+        "locator": "section A4 item 1 (s1 = 11, s2 = 17)"
+      }
+    },
+    {
+      "id": "voterId.isValid.0009",
+      "fn": "voterId.isValid",
+      "args": [
+        "100000010116"
+      ],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R5",
+        "voterId.R6",
+        "voterId.R7",
+        "voterId.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a4",
+        "locator": "section A4 item 1 (s1 = 11, s2 = 17)"
+      }
+    },
+    {
+      "id": "voterId.isValid.0010",
+      "fn": "voterId.isValid",
+      "args": [
+        "100000080281"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R5",
+        "voterId.R6",
+        "voterId.R7",
+        "voterId.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a4",
+        "locator": "section A4 item 2 (s1 = 74, s2 = 88)"
+      }
+    },
+    {
+      "id": "voterId.isValid.0011",
+      "fn": "voterId.isValid",
+      "args": [
+        "100000080281"
+      ],
+      "options": {
+        "mode": "permissive"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R5",
+        "voterId.R6",
+        "voterId.R7",
+        "voterId.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a4",
+        "locator": "section A4 item 2 (s1 = 74, s2 = 88)"
+      }
+    },
+    {
+      "id": "voterId.isValid.0012",
+      "fn": "voterId.isValid",
+      "args": [
+        "100000080281"
+      ],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R5",
+        "voterId.R6",
+        "voterId.R7",
+        "voterId.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a4",
+        "locator": "section A4 item 2 (s1 = 74, s2 = 88)"
+      }
+    },
+    {
+      "id": "voterId.isValid.0013",
+      "fn": "voterId.isValid",
+      "args": [
+        "100000010108"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "voterId.R7"
+      }
+    },
+    {
+      "id": "voterId.isValid.0014",
+      "fn": "voterId.isValid",
+      "args": [
+        "100000010108"
+      ],
+      "options": {
+        "mode": "permissive"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "voterId.R7"
+      }
+    },
+    {
+      "id": "voterId.isValid.0015",
+      "fn": "voterId.isValid",
+      "args": [
+        "100000010108"
+      ],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "voterId.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "voterId.R7"
+      }
+    },
+    {
+      "id": "voterId.isValid.0016",
+      "fn": "voterId.isValid",
+      "args": [
+        "100000080280"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "voterId.R7"
+      }
+    },
+    {
+      "id": "voterId.isValid.0017",
+      "fn": "voterId.isValid",
+      "args": [
+        "100000080280"
+      ],
+      "options": {
+        "mode": "permissive"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "voterId.R7"
+      }
+    },
+    {
+      "id": "voterId.isValid.0018",
+      "fn": "voterId.isValid",
+      "args": [
+        "100000080280"
+      ],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "voterId.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "voterId.R7"
+      }
+    },
+    {
+      "id": "voterId.isValid.0019",
+      "fn": "voterId.isValid",
+      "args": [
+        "100000010302"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "voterId.R7"
+      }
+    },
+    {
+      "id": "voterId.isValid.0020",
+      "fn": "voterId.isValid",
+      "args": [
+        "100000010302"
+      ],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "voterId.R7"
+      }
+    },
+    {
+      "id": "voterId.isValid.0021",
+      "fn": "voterId.isValid",
+      "args": [
+        "102345670389"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "voterId.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "voterId.R6"
+      }
+    },
+    {
+      "id": "voterId.isValid.0022",
+      "fn": "voterId.isValid",
+      "args": [
+        "102345672984"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "voterId.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "voterId.R4"
+      }
+    },
+    {
+      "id": "voterId.isValid.0023",
+      "fn": "voterId.isValid",
+      "args": [
+        "102345670088"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "voterId.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "voterId.R4"
+      }
+    },
+    {
+      "id": "voterId.isValid.0024",
+      "fn": "voterId.isValid",
+      "args": [
+        "102345672887"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "voterId.R3"
+      }
+    },
+    {
+      "id": "voterId.isValid.0025",
+      "fn": "voterId.isValid",
+      "args": [
+        "1023456703888"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "voterId.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-60"
+      }
+    },
+    {
+      "id": "voterId.isValid.0026",
+      "fn": "voterId.isValid",
+      "args": [
+        "10234567038"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "voterId.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "voterId.isValid.0027",
+      "fn": "voterId.isValid",
+      "args": [
+        "10234567038A"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "voterId.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "voterId.isValid.0028",
+      "fn": "voterId.isValid",
+      "args": [
+        "102345670388"
+      ],
+      "options": {
+        "mode": "loose"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "voterId.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-2"
+      },
+      "tags": [
+        "bad-option-value"
+      ]
+    },
+    {
+      "id": "voterId.isValid.0029",
+      "fn": "voterId.isValid",
+      "args": [
+        "garbage"
+      ],
+      "options": {
+        "mode": "loose"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "voterId.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-1"
+      },
+      "tags": [
+        "bad-option-value"
+      ]
+    },
+    {
+      "id": "voterId.isValid.0030",
+      "fn": "voterId.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "voterId.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "voterId.isValid.0031",
+      "fn": "voterId.isValid",
+      "args": [
+        "   "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "voterId.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "voterId.isValid.0032",
+      "fn": "voterId.isValid",
+      "args": [
+        "1023 4567 0388"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "voterId.isValid.0033",
+      "fn": "voterId.isValid",
+      "args": [
+        " 102345670388 "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "tags": [
+        "masked"
+      ]
+    },
+    {
+      "id": "voterId.isValid.0034",
+      "fn": "voterId.isValid",
+      "args": [
+        "1023.4567.0388"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "voterId.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "voterId.isValid.0035",
+      "fn": "voterId.isValid",
+      "args": [
+        " 102345670388 "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "id": "voterId.isValid.0036",
+      "fn": "voterId.isValid",
+      "args": [
+        "　102345670388"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "id": "voterId.isValid.0037",
+      "fn": "voterId.isValid",
+      "args": [
+        "102 345670388"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "voterId.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "id": "voterId.isValid.0038",
+      "fn": "voterId.isValid",
+      "args": [
+        "１０２３４５６７０３８８"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "voterId.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      },
+      "tags": [
+        "unicode-digits"
+      ]
+    },
+    {
+      "id": "voterId.isValid.0039",
+      "fn": "voterId.isValid",
+      "args": [
+        "١٠٢٣٤٥٦٧٠٣٨٨"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "voterId.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      },
+      "tags": [
+        "unicode-digits"
+      ]
+    },
+    {
+      "id": "voterId.isValid.0040",
+      "fn": "voterId.isValid",
+      "args": [
+        "102345670388                                                                                                                                                                                                                                                          "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "voterId.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "tags": [
+        "length-cap"
+      ]
+    },
+    {
+      "id": "voterId.isValid.0041",
+      "fn": "voterId.isValid",
+      "args": [
+        52998224725
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "voterId.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "voterId.parse.0001",
+      "fn": "voterId.parse",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "voterId.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "voterId.parse.0002",
+      "fn": "voterId.parse",
+      "args": [
+        52998224725
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "voterId.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "voterId.parse.0003",
+      "fn": "voterId.parse",
+      "args": [
+        "102345670388                                                                                                                                                                                                                                                          "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "voterId.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "tags": [
+        "length-cap"
+      ]
+    },
+    {
+      "id": "voterId.isValid.0042",
+      "fn": "voterId.isValid",
+      "args": [
+        "1023-4567-0388"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "voterId.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "voterId.getInfo.0001",
+      "fn": "voterId.getInfo",
+      "args": [
+        "102345670388"
+      ],
+      "expect": {
+        "returns": {
+          "uf": "RJ"
+        }
+      },
+      "rules": [
+        "voterId.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "voterId.R10"
+      }
+    },
+    {
+      "id": "voterId.getInfo.0002",
+      "fn": "voterId.getInfo",
+      "args": [
+        "004356870906"
+      ],
+      "expect": {
+        "returns": {
+          "uf": "SC"
+        }
+      },
+      "rules": [
+        "voterId.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "voterId.R10"
+      }
+    },
+    {
+      "id": "voterId.getInfo.0003",
+      "fn": "voterId.getInfo",
+      "args": [
+        "102345672887"
+      ],
+      "expect": {
+        "returns": {
+          "uf": "Exterior"
+        }
+      },
+      "rules": [
+        "voterId.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "voterId.R10"
+      }
+    },
+    {
+      "id": "voterId.getInfo.0004",
+      "fn": "voterId.getInfo",
+      "args": [
+        "102345670389"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_check_digit"
+        }
+      },
+      "rules": [
+        "voterId.R11"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-6"
+      }
+    },
+    {
+      "id": "voterId.getInfo.0005",
+      "fn": "voterId.getInfo",
+      "args": [
+        "10234567038"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "voterId.R11"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-6"
+      }
+    },
+    {
+      "id": "voterId.getInfo.0006",
+      "fn": "voterId.getInfo",
+      "args": [
+        "102345672984"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "voterId.R11"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-6"
+      }
+    },
+    {
+      "id": "voterId.parse.0004",
+      "fn": "voterId.parse",
+      "args": [
+        "1023 4567 0388"
+      ],
+      "expect": {
+        "returns": "102345670388"
+      },
+      "rules": [
+        "voterId.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "voterId.parse.0005",
+      "fn": "voterId.parse",
+      "args": [
+        "102345672984"
+      ],
+      "expect": {
+        "returns": "102345672984"
+      },
+      "rules": [
+        "voterId.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "voterId.parse.0006",
+      "fn": "voterId.parse",
+      "args": [
+        "10234567038"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "voterId.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "voterId.generate.0001",
+      "fn": "voterId.generate",
+      "args": [],
+      "expect": {
+        "property": {
+          "name": "generateIsValid"
+        }
+      },
+      "rules": [
+        "voterId.R14"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-5"
+      }
+    },
+    {
+      "id": "voterId.generate.0002",
+      "fn": "voterId.generate",
+      "args": [],
+      "expect": {
+        "matches": "^[0-9]{12}$"
+      },
+      "rules": [
+        "voterId.R14"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      }
+    }
+  ]
+}

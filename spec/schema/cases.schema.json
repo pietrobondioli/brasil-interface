@@ -137,7 +137,7 @@
     },
     "rule": {
      "type": "string",
-     "pattern": "^([a-z][A-Za-z0-9]*\\.R[0-9]+|C-[A-Z]+-[0-9]+)$"
+     "pattern": "^([a-z][A-Za-z0-9]*\\.R[0-9]+|C-[A-Z]+-[0-9]+|DEC-[0-9]+)$"
     },
     "generator": {
      "type": "string"
