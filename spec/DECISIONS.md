@@ -1,37 +1,27 @@
-# Contract decisions for Pietro
+# Contract decisions
 
-Phase 2 draft. Each entry: what I chose, the alternative I rejected, and why. Where it lands: the rule id in `conventions/conventions.md` (C-…), `interface/contract-format.md` (§…) or a behaviour doc. Reply on the PR with the DEC number; anything you override, I change in the spec and in every doc that depends on it.
+Every choice the contract makes where a reasonable library could choose otherwise. Each entry gives the decision, the alternative it rejects and the reason. Where it lands: a rule id in `conventions/conventions.md` (C-…), a section of `interface/contract-format.md` (§…) or a behaviour doc.
 
-D0 to D20 from `reports/phase1/summary.md` are applied as recommended. Section 3 lists the ones whose reading I had to interpret.
+A change to one is a spec change: update this file, the convention or doc that applies it, and the affected cases in the same change.
 
-## 1. Look at these first
-
-| # | Decision | Why it matters |
-|---|---|---|
-| DEC-13 | Letters are case-sensitive as the source writes them: lower-case `a`-`z` in a CNPJ, plate, VIN, passport or RG `X` is **invalid**, not upper-cased | Follows D13 ("uppercase input only") and applies it to every domain for consistency. Hostile for plates (people type `abc1d23`). The alternative is one global "upper-case first" step. I lean to normalising, but D13 says reject, so the spec rejects until you say otherwise |
-| DEC-4 | `format` and `parse` check shape only, never check digits | Decides whether `cpf.format("12345678900")` returns `123.456.789-00` or raises |
-| DEC-11 | Normalisation removes only the domain's declared separators plus space; any other character makes the value invalid | Decides whether `"CPF: 529.982.247-25"` or `"529_982_247_25"` is valid. brazilian-utils and v1 strip every non-digit |
-| DEC-10 | Identifiers are strings only; a number passed in a dynamic language is invalid | Breaks the brazilian-utils habit of accepting `52998224725` as an int |
-| DEC-3 | `cep.getAddressInfo` and `cep.getInfoByAddress` keep their ids but ship in `apis`, not `core` | Two of brazilian-utils' core 40 are network calls; `core` stays offline with zero deps |
-| DEC-2 | Three new holds not listed in D9: `bankAccount.isValid`, `certidao.isValid`, `certidao.generate` | No rule for them in any Phase 1 source. Shipping means inventing one |
-| DEC-1 | "Full CPF family" read as every op of `cpf` **plus** every op of its mod-11 siblings `cnpj`, `pis`, `cnh`, `voterId`, `renavam` (51 functions documented, not 45) | Superset of both readings of the task; costs 11 extra functions |
-| DEC-19 | CPF all-same rejection (`111.111.111-11`) is a consensus **rule** (`cpf.R5`), encoded as its own predicate in Lean and the oracle | Summary impact 4 asked rule vs convention. The deep research states it, so it is a rule with a source |
-| DEC-18 | `phone.isValid` always checks the 67 DDDs (no `mode`); only Pix phone keys get the D18 strict/permissive split | D18 names Pix keys only. A phone validator that accepts DDD 10 would surprise users |
-| DEC-15 | A rule change that follows a change in the law is a **minor** spec version, not major | Major would be honest about behaviour change but would force a major bump in 10 packages several times a year |
-
-## 2. All contract decisions
-
-### Scope and catalog
+## Scope and catalog
 
 | # | Decision | Rejected alternative | Why |
 |---|---|---|---|
-| DEC-1 | Phase 2 docs cover the core 40 plus every op of `cpf`, `cnpj`, `pis`, `cnh`, `voterId`, `renavam` (`docsPhase2` flag in the catalog) | Only `cpf.*` (5 functions) | "CPF family" means the mod-11 family in design §11.4. Covering both readings cost 11 functions |
-| DEC-2 | `bankAccount.isValid`, `certidao.isValid`, `certidao.generate` are `hold (D9)` | Ship as consensus from v1 or brazilian-utils code | D9 ships consensus only where a Tier 2 source exists. None of the reports has one (CNAB layouts are per bank and unread; the CNJ matrícula DV text is not in the shards). Code from other libraries is not a source |
-| DEC-3 | `cep.getAddressInfo`, `cep.getInfoByAddress` live in `apis` with `package: "apis"` in the catalog | Keep them in `core` as brazilian-utils does | Design §6: `core` is offline with zero runtime deps. Keeping the ids keeps the coverage table one-to-one with brazilian-utils |
-| DEC-21 | Standards bodies (ISO, GS1, ISBN International, WHATWG, EMVCo, FEBRABAN) are labelled `consensus`, not `official` | A third label `standard` | D0 defines `official` as Brazilian government Tier 1. A third label adds a value every consumer must handle, for a distinction the source column already shows |
-| DEC-22 | `licensePlate.convertToMercosul` ships as `consensus` (Anexo II of Res. 969/2022 not extracted) | Hold until Anexo II is read (summary impact 19) | D0 ships consensus rules with a label. It is in brazilian-utils' core 40, and the 0→A … 9→J mapping is uniform across the sources we have |
+| DEC-1 | Behaviour docs cover the core 40 plus every op of `cpf`, `cnpj`, `pis`, `cnh`, `voterId`, `renavam` (`behaviourDoc` flag in the catalog) | Only `cpf.*` | The six share the weighted mod-11 check-digit family; documenting them together gives one tested description of that family |
+| DEC-2 | `bankAccount.isValid`, `certidao.isValid`, `certidao.generate` are on hold | Ship as consensus from v1 or brazilian-utils code | No source states a rule. CNAB layouts are per bank, and the CNJ matrícula check-digit text has not been found. Code from other libraries is not a source |
+| DEC-3 | `cep.getAddressInfo`, `cep.getInfoByAddress` live in `apis` (`package: "apis"` in the catalog) | Keep them in `core` as brazilian-utils does | `core` is offline with zero runtime dependencies. Keeping the ids keeps a one-to-one map with brazilian-utils |
+| DEC-21 | Standards bodies (ISO, GS1, ISBN International, WHATWG, EMVCo, FEBRABAN) are labelled `consensus`, not `official` | A third label `standard` | `official` means Brazilian government text (DEC-51). A third label adds a value every consumer must handle, for a distinction the source list already shows |
+| DEC-22 | `licensePlate.convertToMercosul` ships as `consensus` (Res. CONTRAN 969/2022 Anexo II not read) | Hold until Anexo II is read | Consensus rules ship with a label (DEC-51). The 0→A … 9→J mapping is the same in every source we have |
+| DEC-51 | Every function carries a provenance label: `official` (Brazilian law, decree, resolution, normative instruction, government manual, STF) or `consensus` (open-data libraries, acquirer and ERP documents, secondary guides). Consensus rules ship (C-PROV) | Ship official rules only | CNH, RENAVAM, voter ID and most IEs have no published official algorithm, yet every Brazilian system validates them. The label tells users how far to trust each answer |
+| DEC-52 | The `apis` package covers IBGE localidades, BCB SGS, BCB PTAX and BCB Focus | A wider set (Transparência, DataJud, community APIs) | All four are official, need no key and allow CORS |
+| DEC-53 | BrasilAPI and ViaCEP are optional providers only and are never cited for a rule | Default providers | Community services with no SLA; BrasilAPI's terms bar crawling and exhaustive loops. The official CEP source is the Correios e-DNE |
+| DEC-54 | Portal da Transparência is out of `apis` 1.0. If added, it needs the user's own key and has no CPF or NIS lookup | Ship it with the rest | Its person and benefit endpoints expose data on named people, and it has tight rate limits |
+| DEC-55 | DataJud is out | Ship a DataJud client | Its terms bar commercial use, redistribution of derived data and collection of personal data |
+| DEC-68 | Câmara, Senado, PNCP and CEP Aberto clients wait for `apis` 1.1; Correios `buscaCep` and the Pix DICT lookup are out | Ship them in 1.0 | 1.0 keeps to the four official keyless APIs (DEC-52). Correios needs a commercial contract and DICT is open to Pix participants only (mTLS) |
+| DEC-60 | Functions with no official source ship as `consensus`, except the holds (`registroProfissional.isValid`, DEC-2) | Hold every function without an official source | Same reason as DEC-51. The holds are the functions with no rule from any source |
 
-### Signatures and kinds
+## Signatures and kinds
 
 | # | Decision | Rejected alternative | Why |
 |---|---|---|---|
@@ -42,97 +32,98 @@ D0 to D20 from `reports/phase1/summary.md` are applied as recommended. Section 3
 | DEC-24 | `inspect` (`getInfo`, `getFormat`, `getState`) raises on invalid input; `lookup` returns none only for a well-formed absent key (C-SIG-6, C-NULL-1) | `getInfo` returns null for invalid input | Null would mean both "invalid" and "not found". Two kinds keep them apart |
 | DEC-25 | `getFormat` returns a record `{ format: "mercosul" \| "legacy" }` | A bare string | All `inspect` ops return records, so they can grow fields without a breaking change |
 | DEC-26 | `generate` takes `uf` as an option (C-SIG-9 exception); other UF-dependent functions take it as an argument | UF as an argument everywhere | Keeps every generator `(options?)`; the CLI and MCP `generate` tool stay uniform |
+| DEC-50 | A typed non-identifier argument that is not valid (a date that does not exist, an unknown UF) raises `invalid_argument`, not `invalid_input` | `invalid_input` | `invalid_input` is kept for the identifier being checked; the date and UF are arguments |
 
-### Names
+## Names
 
 | # | Decision | Rejected alternative | Why |
 |---|---|---|---|
 | DEC-7 | Acronyms are ordinary words in every language: `Cnpj`, `NfeKey`, `Cid10` (C-NAME-2) | Idiomatic initialisms (`CNPJ` in Go/C#, `NFeKey`) | Mechanical names: the naming tool can check every symbol without an exception list. Go lint accepts it in package-qualified names |
-| DEC-8 | Go options are functional options (`cpf.IsValid(v, cpf.WithMode(cpf.ModeStrict))`) | `Options` struct (design §2) | `cpf.IsValid(v)` stays the common call, and adding an option never changes a signature |
-| DEC-27 | Elixir returns `{:ok, v} \| {:error, e}` plus a raising `name!` twin; predicates return booleans | Only `{:error, reason}` (design §2) | The standard Elixir pair (`File.read`/`File.read!`). Design named the error shape only |
-| DEC-28 | Java returns `Optional<T>` for "no result" and never `null` | Nullable returns with `@Nullable` | Matches design §2 and NullAway; one rule for all Java APIs |
+| DEC-8 | Go options are functional options (`cpf.IsValid(v, cpf.WithMode(cpf.ModeStrict))`) | An `Options` struct | `cpf.IsValid(v)` stays the common call, and adding an option never changes a signature |
+| DEC-27 | Elixir returns `{:ok, v} \| {:error, e}` plus a raising `name!` twin; predicates return booleans | Only `{:error, reason}` | The standard Elixir pair (`File.read`/`File.read!`) |
+| DEC-28 | Java returns `Optional<T>` for "no result" and never `null` | Nullable returns with `@Nullable` | Works with NullAway; one rule for all Java APIs |
 
-### Errors
+## Errors
 
 | # | Decision | Rejected alternative | Why |
 |---|---|---|---|
 | DEC-9 | One error type per package and language, with a closed `kind` enum (5 offline, 6 network kinds) plus `function`, `message`, optional `rule` and `field`. Messages are English and not tested (C-ERR-1..4) | A class per kind; localised PT-BR messages | 11 classes × 10 languages is a lot of surface, and Go and Rust use one type with a kind anyway. Tests compare kinds, never text. The docs explain each kind in PT-BR |
 | DEC-29 | `apis` errors use a sibling type, so catching offline errors never swallows network errors | One error type for both packages | Packages version independently; mixing kinds would couple them |
 
-### Normalisation
+## Normalisation
 
 | # | Decision | Rejected alternative | Why |
 |---|---|---|---|
 | DEC-10 | Identifiers are strings only; numbers are invalid in dynamic languages (C-NORM-1) | Accept integers and left-pad | `int` drops leading zeros and cannot hold CNPJ letters. Padding guesses the length |
 | DEC-11 | Strip only the domain's declared separators plus space (C-NORM-3) | Strip every non-alphanumeric (v1, brazilian-utils); or match the mask positions exactly | "Strip all" accepts `"52998224725abc"`-style garbage and hides data errors. Exact mask matching rejects common pasted forms like `529982247-25` |
 | DEC-12 | Only ASCII digits; no NFKC folding (C-NORM-4) | NFKC (fullwidth `５` becomes `5`) | No Brazilian input method produces non-ASCII digits. NFKC needs Unicode tables in every runtime and the Lean model. Rejecting is simple and testable |
-| DEC-13 | Case as the source writes it; lower-case invalid in upper-case domains (C-NORM-5) | Upper-case every letter first | D13. See section 1 |
-| DEC-30 | UF arguments are case-insensitive (C-NORM-9), unlike identifier letters | Same strictness as DEC-13 | A UF is a parameter, not data being validated |
+| DEC-13 | ASCII letters `a`-`z` are upper-cased as one global normalisation step in every domain whose canonical form uses upper-case letters (CNPJ, plate, VIN, passport, RG `X`, and the rest). Outputs are upper case (C-NORM-5) | Reject lower case as invalid | People type plates and CNPJs in lower case, and no source gives letter case any meaning. One global step keeps every domain the same and the model simple |
+| DEC-30 | UF arguments are case-insensitive (C-NORM-9) | Exact upper case only | A UF is a parameter, and the same reasoning as DEC-13 applies |
 | DEC-31 | Inputs over 256 characters are rejected before any work (C-NORM-8) | No cap | Bounds CLI, MCP and fuzz cost. No Brazilian identifier is close to 256 |
-| DEC-32 | `+` is never a separator; a domain that accepts `+55` states it as a rule (C-NORM-3, `phone.R9`) | `+` as a phone separator | Found by the phone doc: with `+` as a separator, `+1 (2)99999-9999` reads as DDD 12 + a valid mobile |
+| DEC-32 | `+` is never a separator; a domain that accepts `+55` states it as a rule (C-NORM-3, `phone.R9`) | `+` as a phone separator | With `+` as a separator, `+1 (2)99999-9999` reads as DDD 12 + a valid mobile |
 
-### Modes, provenance, versioning, docs
+## Modes, provenance, versioning, docs
 
 | # | Decision | Rejected alternative | Why |
 |---|---|---|---|
 | DEC-14 | Async only where the platform is async (TS, Dart, C#); sync elsewhere, Go takes `context.Context` (C-NET-1) | Async everywhere; or sync everywhere | Each package follows its ecosystem. A Python user does not want `asyncio` for a CEP lookup |
 | DEC-15 | Law-driven rule changes are minor spec versions (C-VER-2) | Major for any behaviour change | Tracking the law is the product. The changelog names the act and the date |
-| DEC-16 | PT-BR is the normative text; EN must match (C-DOC-1) | EN normative | Every source is in Portuguese and the default docs language is PT-BR (design #12) |
-| DEC-17 | Business day = not Saturday, Sunday or a holiday in the requested scope | Banking business days (Res. CMN 4.880/2020) | The CMN rule is unread (sources-1, row 062). A `calendar: "banking"` option can come later |
-| DEC-18 | `phone.isValid` always checks the 67 DDDs | A `mode` on phone too | See section 1 |
+| DEC-16 | PT-BR is the normative text; EN must match (C-DOC-1) | EN normative | Every source is in Portuguese and the primary audience reads PT-BR |
+| DEC-17 | Business day = not Saturday, Sunday or a holiday in the requested scope | Banking business days (Res. CMN 4.880/2020) | The CMN text has not been read. A `calendar: "banking"` option can come later |
+| DEC-18 | `phone.isValid` always checks the 67 DDDs (no `mode`); only Pix phone keys get the strict/permissive split (DEC-65) | A `mode` on phone too | A phone validator that accepts DDD 10 would surprise users. Pix keys are the one place a payment system defines its own syntax |
 | DEC-33 | Function provenance = weakest **normative** rule; `convention` rules (normalisation, product choices) do not lower it (C-PROV-1) | Conventions count as `none` and lower the label | Otherwise every function would be labelled by our own normalisation choices |
-| DEC-34 | Case source kinds: `official`, `secondary`, `derived`, `model`, `convention` (C-PROV-3) | Design §2's `official`, `rule`, `model`, `convention` | D0 calls hand-computed vectors "derived". `secondary` separates "printed in the deep research or a real published number" from "we computed it" |
+| DEC-34 | Case source kinds: `official`, `secondary`, `derived`, `model`, `convention` (C-PROV-3) | `official`, `rule`, `model`, `convention` | `derived` marks values we computed; `secondary` marks values printed in a secondary source or a real published number. A computed vector is never a source |
+| DEC-65 | An explicit `mode` (`permissive` default, `strict` opt-in) on four divergences: voter ID SP/MG remainder 0, VIN position-9 check, Pix phone DDD, dual-format IEs (BA, PE, RN, TO, MT, SP rural). Generators always produce the strict form (C-MODE) | Strict by default; or no modes | Where only consensus supports the strict rule, strict by default would reject valid numbers issued today. Strict stays available for systems that need it |
 
-### Interface format
+## Interface format and testing
 
 | # | Decision | Rejected alternative | Why |
 |---|---|---|---|
-| DEC-35 | Check digits are described by a generic `weighted-sum` descriptor with an explicit `map` and **no default**; lint fails on any unmapped reachable value (§4.1) | Weights plus an implicit "10, 11 → 0" | The v1 RO bug came from a default map. The six examples in `interface/examples/` (CPF, CNPJ alphanumeric, voter ID with modes, RO IE, RENAVAM, boleto DAC) cover every remainder map Phase 1 found; `spec/tools/descriptor.py` runs 28 cases over them |
+| DEC-35 | Check digits are described by a generic `weighted-sum` descriptor with an explicit `map` and **no default**; lint fails on any unmapped reachable value (§4.1) | Weights plus an implicit "10, 11 → 0" | A default map caused a real bug in v1 (RO IE). The six examples in `interface/examples/` (CPF, CNPJ alphanumeric, voter ID with modes, RO IE, RENAVAM, boleto DAC) cover every remainder map in the sources; `spec/tools/descriptor.py` runs 28 cases over them |
 | DEC-36 | Modes live inside the map (`{ "strict": "1", "permissive": ["0","1"] }`); generators use the strict entry | Separate descriptors per mode | One descriptor per rule, and `strict ⊆ permissive` holds by construction |
-| DEC-37 | Rules that do not fit get `custom` with a Lean name, not a bigger DSL (§4.3) | Grow the descriptor language until CNH, CAEPF and AP IE fit | Design §2 already rejected a logic DSL. Lean is the executable meaning; three customs with one shape trigger a new descriptor type |
+| DEC-37 | Rules that do not fit get `custom` with a Lean name, not a bigger DSL (§4.3) | Grow the descriptor language until CNH, CAEPF and AP IE fit | A logic DSL would be a second programming language to specify and test. Lean is the executable meaning; three customs with one shape trigger a new descriptor type |
 | DEC-38 | Descriptor parity: `oracle describe` must equal the contract descriptors in CI (§7) | Trust the Lean author to match the JSON | Two encodings of one rule drift unless a machine compares them |
 | DEC-39 | Cases live in `contract.json`; `spec/cases/<d>.json` is generated (contract + oracle model cases) and committed | Hand-written case files | One place to edit; generated files are checked by `check-generated` |
+| DEC-64 | Conformance runs against an independent oracle that generates fresh cases in CI, with permanent canaries (a lookup-table implementation, a hashed lookup, an edge-case bug) and the CNJ annex example `0000100-15.2008.4.03.0000` as a must-fail case (§7) | Committed vectors only | An implementation that memorises the committed vectors passes them. Only fresh cases catch it |
 
-### From the behaviour docs
+## Domain rules
 
 | # | Decision | Rejected alternative | Why |
 |---|---|---|---|
-| DEC-20 | `cpf.getInfo` returns regions 5-8 (BA/SE, MG, ES/RJ, SP) marked unconfirmed in the docs | Return only digits whose mapping a source states | The deep research lists only 0-4 and 9. The 5-8 mapping is widely known but unsourced; your call |
-| DEC-40 | `legalProcess.isValid` checks the mod-97 check digits only, not J, TR or OOOO | Also check segment and court codes | The reports state only the mod-97 test; the TR order in the report has a SE/SP swap. Note: the literal test also accepts DD `00`, `01`, `99`, which generation never produces |
-| DEC-41 | `pis.isValid` rejects only `00000000000` (D11). It is the only all-same value that passes the arithmetic, so "all-zero" and "all-same" give the same result | Copy the CPF all-same wording | Found by the PIS doc: s = 49d, so only d = 0 passes |
-| DEC-42 | `renavam.isValid` accepts 9-digit input by left-padding with `00` (source-defined padding, C-NORM-7) | 11 digits only | The report reads Portaria DENATRAN 27/2013 as defining the padding. Only domain that pads |
-| DEC-43 | CNH and voter ID have no display mask; `format` is unspecified until a source gives one | Invent `000000000-00` style masks | No report states one |
-| DEC-44 | `cnpj.generate` draws positions 1-12 from `0-9A-Z` | Digits only | Tests should exercise the alphanumeric path. Digits-only is still reachable through `formatted`/options later |
+| DEC-19 | CPF all-same rejection (`111.111.111-11`) is a consensus **rule** (`cpf.R5`), encoded as its own predicate in Lean and the oracle | A convention | The secondary compilation (`dr-a1`) states it, so it is a rule with a source |
+| DEC-20 | `cpf.getInfo` returns regions 5-8 (BA/SE, MG, ES/RJ, SP) marked unconfirmed in the docs | Return only digits whose mapping a source states | `dr-a1` lists only 0-4 and 9. The 5-8 mapping is widely used but unsourced |
+| DEC-40 | `legalProcess.isValid` checks the mod-97 check digits only, not J, TR or OOOO | Also check segment and court codes | The sources state only the mod-97 test; the court table in `dr-a19` has an SE/SP swap. The literal test also accepts DD `00`, `01`, `99`, which generation never produces |
+| DEC-41 | `pis.isValid` rejects only `00000000000`. It is the only all-same value that passes the arithmetic, so "all-zero" and "all-same" give the same result | Copy the CPF all-same wording | s = 49d, so only d = 0 passes |
+| DEC-42 | `renavam.isValid` accepts 9-digit input by left-padding with `00` (source-defined padding, C-NORM-7) | 11 digits only | `dr-a9` reads Portaria DENATRAN 27/2013 as defining the padding. Only domain that pads |
+| DEC-43 | CNH and voter ID have no display mask; `format` is unspecified until a source gives one | Invent `000000000-00` style masks | No source states one |
+| DEC-44 | `cnpj.generate` draws positions 1-12 from `0-9A-Z` | Digits only | Tests should exercise the alphanumeric path. Digits-only can come later as an option |
 | DEC-45 | `municipality.getCodeByName` matches names ignoring case, accents and extra spaces, requires the UF, returns the 7-digit code as a string or none | Exact match | No source defines matching. Exact match fails on `Sao Paulo` vs `São Paulo` |
-| DEC-46 | `email.isValid` follows WHATWG "valid e-mail address", ASCII only, no length limits beyond the 256 cap | RFC 5322 | D9. WHATWG is what browsers enforce; RFC 5322 accepts forms nobody wants in a form field |
-| DEC-47 | `boleto` canonical form is the 44-digit barcode. `isValid` accepts barcode or linha digitável (47/48 digits, all field DVs checked); `parse` and `format` take the barcode only (later phase) | `parse` converts an LD to the barcode | Found by the boleto doc: an LD with a wrong field DV would parse to a valid barcode and break the C-SIG-3 round trip. Conversion can be its own op later |
-| DEC-48 | `date.isHoliday` state rows backed only by `dr-partc` ship as `consensus` and answer `true`. Rows where a text we read contradicts the report (PE 06/03, CE 25/03, AM 08/12) raise `unsupported` for that date | `unsupported` for every unconfirmed row | D6 already lists the UFs on hold. Holding every unconfirmed row would put BA, CE, MG, PA, PE and more on hold without a D-decision |
-| DEC-49 | `date` functions are `consensus` in the catalog, not `official` | Keep `official` for the national scope | C-PROV-1: the function takes the weakest normative rule, and with `uf` it answers from `consensus` rows (and Good Friday, D6) |
-| DEC-50 | A typed non-identifier argument that is not valid (a date that does not exist, an unknown UF) raises `invalid_argument`, not `invalid_input` | `invalid_input` | C-ERR keeps `invalid_input` for the identifier being checked; the date and UF are arguments |
+| DEC-46 | `email.isValid` follows WHATWG "valid e-mail address", ASCII only, no length limits beyond the 256 cap | RFC 5322 | There is no government rule (DEC-60). WHATWG is what browsers enforce; RFC 5322 accepts forms nobody wants in a form field |
+| DEC-47 | `boleto` canonical form is the 44-digit barcode. `isValid` accepts barcode or linha digitável (47/48 digits, all field DVs checked); `parse` and `format` take the barcode only | `parse` converts an LD to the barcode | An LD with a wrong field DV would parse to a valid barcode and break the C-SIG-3 round trip. Conversion can be its own op later |
+| DEC-48 | `date.isHoliday` state rows backed only by `dr-partc` ship as `consensus` and answer `true`. Rows where a text we read contradicts it (PE 06/03, CE 25/03, AM 08/12) raise `unsupported` for that date | `unsupported` for every row not backed by a read text | Holding every such row would take BA, CE, MG, PA, PE and more off the table with no conflict to justify it. A known conflict is the only reason to refuse |
+| DEC-49 | `date` functions are `consensus` in the catalog, not `official` | Keep `official` for the national scope | C-PROV-1: the function takes the weakest normative rule, and with `uf` it answers from `consensus` rows (and Good Friday, DEC-57) |
+| DEC-56 | `rg.isValid` checks SP, RJ and MG check digits as `consensus`; other UFs are format only, and asking for a check digit there raises `unsupported` | Format only everywhere; or extend one algorithm to all UFs | Only those three UFs have a known rule. The CIN uses the CPF as its number (Decreto 10.977/2022) |
+| DEC-57 | Holidays: national list (1/1, 21/4, 1/5, 7/9, 12/10, 2/11, 15/11, 20/11, 25/12, plus Good Friday). State rows ship by provenance. ES, MS, RN, RS, RR, SE and TO raise `unsupported` with a `uf`, also in the business-day functions, until their laws are read | Ship every state from the secondary compilation | For those seven the evidence conflicts or is incomplete (several candidate laws, an unclear act, a date not recovered). A wrong holiday silently shifts business-day results |
+| DEC-58 | Municipal holidays are out | A municipal table | The holiday table covers federal and state scope. Lei 9.093/1995 art. 2 allows up to four municipal religious holidays per city, a separate dataset |
+| DEC-59 | IE: the `dr-partb` table is the master, using the `ie-comparison` result where SINTEGRA and the compilation agree. Six items are partial holds; strict mode raises `unsupported` where the current format is on hold (MT, MS 50, PA 75). Rules that would reject numbers issued today (MA prefix 12, GO prefixes, AL type digits, TO type codes) are rules with their own provenance, not modes | SINTEGRA printouts as master | No state act was read in full for any UF, and the SINTEGRA pages are 2023 printouts, not acts. SP and PE are graded `consensus` |
+| DEC-61 | CPF ships with its known detection limit: a single-digit change at positions 1 and 6 can go undetected (178,512,392 of 99 billion substitutions, 0.18%) | Claim every single-digit error is caught; or hold CPF until the Receita text is read | The algorithm is universal consensus. The Lean model (`lean-cpf-model`) proves the limit, so the docs state it |
+| DEC-62 | PIS uses the SIPREV RV_03 algorithm (Dataprev) and rejects all-zero. RENAVAM has no all-zero rule | Accept all-zero, as the ANS code does | All-zero is not an issued number. The all-zero rule is a PIS choice and is not extended to domains whose sources do not state it |
+| DEC-63 | CNH structure and check digit (with the discount step) ship as `consensus` | Structure only | Res. CONTRAN 1.020/2025 gives the structure; the weights come from `dr-a3`. The discount step explains why other libraries disagree on about 9% of numbers |
+| DEC-66 | Data licences: the BCB bank list ships under ODbL with a notice; CID-11 is not bundled (CC BY-ND), CID-10 (DATASUS) is used; Registro.br RDAP is out (its terms bar redistribution and commercial use) | Bundle every table under the package licence | Each source's licence decides what the package may ship |
+| DEC-67 | BCB SGS is read through REST; OData only after a live test | Move to OData now | The SOAP service ends 15/01/2027 and REST stays. The OData documentation could not be verified |
 
-## 3. D-decisions I had to interpret
-
-| D | Reading used | Check |
-|---|---|---|
-| D5 | `rg.isValid` for other UFs is format-only; asking for a check digit raises `unsupported` | Fine? |
-| D6 | State holidays for ES, MS, RN, RS, RR, SE, TO raise `unsupported`, also in the business-day functions | Fine? |
-| D8 | The six IE items are partial holds; strict mode raises `unsupported` where the current format is on hold (MT, MS 50, PA 75) | Fine? |
-| D11 | Applied to PIS only. RENAVAM has no all-zero rule (the PIS doc asked) | Confirm |
-| D13 | "Uppercase input only" read as reject, and extended to all upper-case domains (DEC-13) | Confirm |
-| D18 | Default permissive for voter ID, VIN, Pix phone and dual-format IE; generators always strict | Confirm |
-
-## 4. Source gaps (not decisions, but they block an `official` label)
+## Source gaps (they block an `official` label)
 
 | Gap | Affects | Next step |
 |---|---|---|
-| Receita text for the CPF algorithm and remainder map | `cpf.*` | Fetch from another network (summary §7 item 2) |
+| Receita text for the CPF algorithm and remainder map | `cpf.*` | Read the Receita text |
 | Remainder 0 for CNPJ: the FAQ formula gives 11, not a digit; only r = 1 → 0 is shown by an example | `cnpj.*` | Ask Receita or read IN RFB 2.229/2024 |
-| FAQ example `AA.345.678/0003-??`: `-29` (rules.md) vs `-86` (summary). The saved PDF has no text layer | `cnpj` vectors | Read the printed page |
-| Res. 192/2006 (CNH weights) and the scope of Res. 886/2021 art. 4 §1 | `cnh.*` | Read |
-| TSE Res. 23.659/2021 and 20.132/1998 (403) | `voterId.*` | Fetch from another network |
+| FAQ example `AA.345.678/0003-??`: two readings disagree (`-29` vs `-86`); the saved PDF has no text layer. Our computation gives `-86` | `cnpj` cases | Read the printed page |
+| Res. CONTRAN 192/2006 (CNH weights) and the scope of Res. 886/2021 art. 4 §1 | `cnh.*` | Read |
+| TSE Res. 23.659/2021 and 20.132/1998 | `voterId.*` | Read |
 | Correios addressing guide body: CEP length and mask are unsourced | `cep.*` | Read the guide |
 | CONCLA 2021 PDF: legal-nature code format and table | `legalNature.*` | Parse the PDF (data package) |
 | IBGE DTB 2025 files not parsed | `municipality.*` | Parse |
-| Anatel Res. 749/2022 (520 from our host) | `phone.*`, `areaCode.*` | Fetch; or check the 67 DDDs against `pgcn.zip` |
-| Planalto holiday laws | `date.*` | Fetch from another network |
-| WHATWG regex came through a summarising fetch | `email.isValid` | Character-by-character check before freeze |
+| Anatel Res. 749/2022 not read | `phone.*`, `areaCode.*` | Read; or check the 67 DDDs against `pgcn.zip` |
+| Holiday laws on Planalto not read | `date.*` | Read |
+| WHATWG regex not checked character by character | `email.isValid` | Check before freeze |

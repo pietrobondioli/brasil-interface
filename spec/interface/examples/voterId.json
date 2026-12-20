@@ -1,5 +1,5 @@
 {
- "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written in Phase 5+ from its behaviour doc.",
+ "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written from its behaviour doc.",
  "domain": "voterId",
  "normalisation": {
   "separators": [
@@ -135,7 +135,7 @@
    "source": {
     "kind": "secondary",
     "doc": "dr-a4",
-    "locator": "line 148"
+    "locator": "test vectors"
    }
   },
   {
@@ -151,7 +151,7 @@
    "source": {
     "kind": "secondary",
     "doc": "dr-a4",
-    "locator": "line 149"
+    "locator": "test vectors"
    }
   },
   {
@@ -167,7 +167,7 @@
    "source": {
     "kind": "secondary",
     "doc": "dr-a4",
-    "locator": "line 150"
+    "locator": "test vectors"
    },
    "options": {
     "mode": "strict"
@@ -186,7 +186,7 @@
    "source": {
     "kind": "secondary",
     "doc": "dr-a4",
-    "locator": "line 151"
+    "locator": "test vectors"
    },
    "options": {
     "mode": "strict"

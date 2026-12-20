@@ -1,6 +1,6 @@
 # CPF (`cpf`)
 
-> Provenance: **consensus** · Source status: **report** · Family: `check-digit-documents` · Catalog: `cpf.isValid`, `cpf.format`, `cpf.parse`, `cpf.generate`, `cpf.getInfo` · Status: ship (D10)
+> Provenance: **consensus** · Source status: **cited** · Family: `check-digit-documents` · Catalog: `cpf.isValid`, `cpf.format`, `cpf.parse`, `cpf.generate`, `cpf.getInfo` · Status: ship (DEC-61)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -12,15 +12,15 @@ The CPF (Cadastro de Pessoas Físicas) is the Receita Federal number for a natur
 
 | Id | Source | Tier | Locator | Status | Notes |
 |---|---|---|---|---|---|
-| `lei-14534-2023` | Lei 14.534/2023 | 1 | art. 1 | report | CPF as single, permanent identifier. Scope only, no check-digit rule |
-| `dr-a1` | Deep research, section A1 | 2 | `deep-research.txt` lines 47-76 | read | Algorithm (weights, remainder map), all-same rejection, 9th digit region, 4 worked examples |
+| `lei-14534-2023` | Lei 14.534/2023 | 1 | art. 1 | cited | CPF as single, permanent identifier. Scope only, no check-digit rule |
+| `dr-a1` | Secondary research compilation (Dec 2026), A1 CPF/CNPJ | 2 | Section A1, CPF part | read | Algorithm (weights, remainder map), all-same rejection, 9th digit region, 4 worked examples |
 | `obmep-cpf` | OBMEP clubes, "A matemática dos CPFs" | 2 | whole page | read | Didactic. Its variant (last 9 digits, weights 10..2) gives the same result because 11 × d ≡ 0 (mod 11) |
 | `lei-15321-2025` | Lei 15.321/2025 (LDO 2026) | 1 | art. 163 | read | Masking of CPFs in published data. Display rule only, never a validity source |
-| `lean-redteam` | Phase 1 Lean spike | n/a | `reports/phase1/lean-redteam.md` | read | Machine-checked: some single-digit substitutions pass (R11) |
+| `lean-cpf-model` | Lean model of the CPF check digit | n/a | exhaustive count and Lean witness | read | Machine-checked: some single-digit substitutions pass (R11) |
 
-What the sources do **not** settle: no Receita text we read states the check-digit algorithm or the remainder map (IN RFB 2.172/2024 is cited only through a secondary database, per `dr-a1`). The rule below is the consensus algorithm. Blocks an `official` label: the Receita text (summary §7 item 2, D10).
+What the sources do **not** settle: no Receita text we read states the check-digit algorithm or the remainder map (IN RFB 2.172/2024 is cited only through a secondary database, per `dr-a1`). The rule below is the consensus algorithm. The `official` label waits for the Receita text (DEC-61).
 
-Wrong citations, do not re-add: Lei 12.309/2010 (LDO 2011), Lei 14.194/2021 (budget law), Lei 15.321/2025 as a validity source (summary §4c).
+Wrong citations, do not re-add: Lei 12.309/2010 (LDO 2011), Lei 14.194/2021 (budget law), Lei 15.321/2025 as a validity source.
 
 ## Functions
 
@@ -45,19 +45,19 @@ Wrong citations, do not re-add: Lei 12.309/2010 (LDO 2011), Lei 14.194/2021 (bud
 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `cpf.R1` | After normalisation the value is exactly 11 ASCII digits | all | `dr-a1` (length); C-NORM-1..8 | consensus | report |
+| `cpf.R1` | After normalisation the value is exactly 11 ASCII digits | all | `dr-a1` (length); C-NORM-1..8 | consensus | cited |
 | `cpf.R2` | Separators are `.`, `-` and space, at any position, any number of times. Any other character makes the value invalid | all | C-NORM-3 | convention | n/a |
-| `cpf.R3` | DV1 (position 10): weights 10,9,8,7,6,5,4,3,2 on positions 1-9; s1 = Σ; r1 = s1 mod 11; DV1 = 0 if r1 ∈ {0,1}, else 11 − r1 | isValid, generate, getInfo | `dr-a1` | consensus | report |
-| `cpf.R4` | DV2 (position 11): weights 11,10,9,8,7,6,5,4,3,2 on positions 1-10 (DV1 included); s2 = Σ; r2 = s2 mod 11; DV2 = 0 if r2 ∈ {0,1}, else 11 − r2 | isValid, generate, getInfo | `dr-a1` | consensus | report |
-| `cpf.R5` | A value whose 11 digits are all the same (`00000000000` to `99999999999`) is invalid, even though it passes R3 and R4 | isValid, generate, getInfo | `dr-a1` ("devem ser rejeitadas por inexistirem na base da RFB") | consensus | report |
-| `cpf.R6` | Position 9 is the fiscal region that issued the CPF. It is information only and never makes a CPF invalid | getInfo | `dr-a1` | consensus | report (digits 5-8 unconfirmed, see R6 table) |
-| `cpf.R7` | `format` returns `ddd.ddd.ddd-dd` from a value that satisfies R1 and R2. It does not check R3-R5 (C-SIG-2) | format | C-SIG-2, `dr-a1` (mask) | consensus | report |
+| `cpf.R3` | DV1 (position 10): weights 10,9,8,7,6,5,4,3,2 on positions 1-9; s1 = Σ; r1 = s1 mod 11; DV1 = 0 if r1 ∈ {0,1}, else 11 − r1 | isValid, generate, getInfo | `dr-a1` | consensus | cited |
+| `cpf.R4` | DV2 (position 11): weights 11,10,9,8,7,6,5,4,3,2 on positions 1-10 (DV1 included); s2 = Σ; r2 = s2 mod 11; DV2 = 0 if r2 ∈ {0,1}, else 11 − r2 | isValid, generate, getInfo | `dr-a1` | consensus | cited |
+| `cpf.R5` | A value whose 11 digits are all the same (`00000000000` to `99999999999`) is invalid, even though it passes R3 and R4 | isValid, generate, getInfo | `dr-a1` ("devem ser rejeitadas por inexistirem na base da RFB") | consensus | cited |
+| `cpf.R6` | Position 9 is the fiscal region that issued the CPF. It is information only and never makes a CPF invalid | getInfo | `dr-a1` | consensus | cited (digits 5-8 unconfirmed, see R6 table) |
+| `cpf.R7` | `format` returns `ddd.ddd.ddd-dd` from a value that satisfies R1 and R2. It does not check R3-R5 (C-SIG-2) | format | C-SIG-2, `dr-a1` (mask) | consensus | cited |
 | `cpf.R8` | `format` with `obfuscate: true` replaces positions 1-3 and 10-11 with `*`: `***.ddd.ddd-**` | format | `lei-15321-2025` art. 163 | official | read |
 | `cpf.R9` | `parse` returns the canonical form of a value that satisfies R1 and R2. It does not check R3-R5 | parse | C-SIG-2, C-NORM-6 | convention | n/a |
-| `cpf.R10` | `generate` returns a value that satisfies R1, R3, R4 and R5, canonical unless `formatted: true`. The 9 base digits are uniform random. Test data only: a generated CPF can belong to a real person | generate | C-SIG-5, design G9 | convention | n/a |
-| `cpf.R11` | Known limit: R3 + R4 do not detect every single-digit substitution. A change at position 1 or 6 can leave both check digits valid. All other positions are always caught. Docs, CLI `explain` and the Lean model state this; no proof claims otherwise | docs, Lean | `lean-redteam` (exhaustive count, Lean witness) | model | read |
+| `cpf.R10` | `generate` returns a value that satisfies R1, R3, R4 and R5, canonical unless `formatted: true`. The 9 base digits are uniform random. Test data only: a generated CPF can belong to a real person | generate | C-SIG-5 | convention | n/a |
+| `cpf.R11` | Known limit: R3 + R4 do not detect every single-digit substitution. A change at position 1 or 6 can leave both check digits valid. All other positions are always caught. Docs, CLI `explain` and the Lean model state this; no proof claims otherwise | docs, Lean | `lean-cpf-model` (exhaustive count, Lean witness) | model | read |
 
-The remainder map for R3 and R4, written in full (summary contract impact 3, no default map):
+The remainder map for R3 and R4, written in full (no default map is assumed):
 
 | r = s mod 11 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -67,16 +67,16 @@ R6 region table (position 9):
 
 | Digit | UFs | Status |
 |---|---|---|
-| 1 | DF, GO, MS, MT, TO | report (`dr-a1`) |
-| 2 | AC, AM, AP, PA, RO, RR | report |
-| 3 | CE, MA, PI | report |
-| 4 | AL, PB, PE, RN | report |
+| 1 | DF, GO, MS, MT, TO | cited (`dr-a1`) |
+| 2 | AC, AM, AP, PA, RO, RR | cited |
+| 3 | CE, MA, PI | cited |
+| 4 | AL, PB, PE, RN | cited |
 | 5 | BA, SE | **unconfirmed**: `dr-a1` says only "além das regiões 5–8". Commonly cited mapping, needs a Receita source |
 | 6 | MG | **unconfirmed** (as above) |
 | 7 | ES, RJ | **unconfirmed** (as above) |
 | 8 | SP | **unconfirmed** (as above) |
-| 9 | PR, SC | report |
-| 0 | RS | report |
+| 9 | PR, SC | cited |
+| 0 | RS | cited |
 
 Receita warns against refusing a registration from the 9th digit alone (`dr-a1`), so R6 never feeds `isValid`.
 
@@ -132,14 +132,14 @@ Worked example on the r < 2 branch (`123.456.789-09`, from `dr-a1`): s1 = 210, r
 | `111.444.777-35` | getInfo | `{ fiscalRegion: "7", states: ["ES", "RJ"] }` | R6 | derived | region 7 unconfirmed |
 | `00000000191` | getInfo | `{ fiscalRegion: "1", states: ["DF", "GO", "MS", "MT", "TO"] }` | R6 | derived | `dr-a1` |
 | `52998224726` | getInfo | error `invalid_check_digit` | C-SIG-6 | convention | n/a |
-| `00000000604` / `10000000604` | isValid | true / true | R11 | model | `lean-redteam` witness |
+| `00000000604` / `10000000604` | isValid | true / true | R11 | model | `lean-cpf-model` witness |
 
 Round-trip properties (conformance and Lean, C-SIG-3): for every `x` with `parse(x)` ok, `parse(format(x)) == parse(x)` and `isValid(format(x)) == isValid(x)`; `isValid(generate()) == true` for every draw.
 
 ## Open points
 
-1. **Receita text** with the algorithm and remainder map (D10, summary §7 item 2). Until then the function is `consensus`. Blocks the Phase 5 spec only for the `official` label, not for shipping.
-2. **R5 by rule or by convention** (summary contract impact 4). This doc files it as a consensus rule (`dr-a1` states it). The Lean model must encode R5 as a separate predicate, and the oracle must apply it. Pietro: DEC-19.
-3. **R6 digits 5-8** are not in our sources. `getInfo` ships with them marked unconfirmed, or returns only the confirmed digits. Pietro: DEC-20.
-4. **R11** is a documented limit, per the Lean spike's recommendation. No proof may claim universal single-substitution detection.
+1. **Receita text.** Open: does a Receita text state the check-digit algorithm and remainder map (DEC-61)? Until then the function is `consensus`. It blocks only the `official` label, not shipping.
+2. **R5 by rule or by convention.** Settled as a consensus rule (DEC-19), because `dr-a1` states it. The Lean model encodes R5 as a separate predicate, and the oracle applies it.
+3. **R6 digits 5-8** are not in our sources. `getInfo` ships with them marked unconfirmed, or returns only the confirmed digits. Open: should `getInfo` return regions 5-8 marked unconfirmed, or only the confirmed digits (DEC-20)?
+4. **R11** is a documented limit, per the Lean model. No proof may claim universal single-substitution detection.
 5. **`obfuscate`** follows an annual budget law (LDO). If a later LDO changes the pattern, R8 changes as a minor spec version (C-VER-2).

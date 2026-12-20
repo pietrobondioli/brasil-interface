@@ -1,6 +1,6 @@
 # CNH, número da Carteira Nacional de Habilitação (`cnh`)
 
-> Proveniência: **consensus** · Status da fonte: **report** · Família: `check-digit-documents` · Catálogo: `cnh.isValid`, `cnh.format`, `cnh.parse`, `cnh.generate` · Status: ship (D12); formato de exibição é ponto em aberto
+> Proveniência: **consensus** · Status da fonte: **cited** · Família: `check-digit-documents` · Catálogo: `cnh.isValid`, `cnh.format`, `cnh.parse`, `cnh.generate` · Status: ship (DEC-63); formato de exibição é ponto em aberto
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -8,20 +8,20 @@
 
 O número da CNH é o registro nacional da habilitação (registro nacional, gerado pelo sistema da BINCO e vedada a reutilização). A Resolução CONTRAN 1.020/2025 art. 10 I dá a estrutura: nove caracteres e dois dígitos verificadores, ou seja, 11 posições. O mesmo artigo traz outros dois identificadores do documento: o espelho (nove caracteres e um dígito verificador, art. 10 II) e o número do formulário RENACH (11 caracteres, art. 10 III). Este documento cobre só o número de registro de 11 posições.
 
-A regra do dígito verificador não está em nenhum texto oficial que lemos. Ela vem do relatório de pesquisa profunda (A3), um consenso de nível 2 da BINCO e das práticas dos DETRANs.
+A regra do dígito verificador não está em nenhum texto oficial que lemos. Ela vem da compilação secundária (`dr-a3`), um consenso de nível 2 da BINCO e das práticas dos DETRANs.
 
 ## Fontes
 
 | Id | Fonte | Tier | Localização | Status | Notas |
 |---|---|---|---|---|---|
 | `res-contran-1020-2025` | Resolução CONTRAN 1.020/2025 | 1 | Art. 10, I e II (p. 3 do PDF) | read | Só estrutura: 9 caracteres + 2 dígitos verificadores (I); 9 caracteres + 1 dígito verificador no espelho (II). Diz "caracteres", não "dígitos" (ponto em aberto 1). Sem pesos, sem regra de dígito. O art. 140 XIII cita "1.008, de 24 de abril de 2004" (o ano parece errado, não usado aqui). Art. 142 não lido. |
-| `res-contran-886-2021` | Resolução CONTRAN 886/2021 | 1 | Art. 4, III e §1 | read | Texto: "O dígito é calculado pelo sistema DSR, utilizando rotina denominada 'módulo 11' e sempre que o resto da divisão for 0 (zero) ou 1 (um), o dígito será 0 (zero)." Sem pesos, sem posições. Nossa leitura (`rules.md` §1) diz que essa regra vale para o número do formulário RENACH. O `sources-2.md` (linha 050) diz que vale para o registro nacional de 2 dígitos, o espelho e o RENACH. Conflito (ponto em aberto 5). Nenhuma regra abaixo cita essa fonte. |
-| `dr-a3` | Pesquisa profunda, seção A3 | 2 | `deep-research.txt` linhas 91-123 | read | Algoritmo completo (pesos, passo dsc), rejeição de dígitos repetidos, variante rejeitada, 5 exemplos calculados. Consenso, não oficial. |
-| `res-contran-192-2006` | Resolução CONTRAN 192/2006 | 1 | não lida | unconfirmed | **Id novo proposto** (não está em `sources.json`). O relatório diz que ela foi revogada e trazia os pesos antigos. O texto não estava nos registros coletados (`deep-research.txt` A3, `rules.md` §1). Precisa existir antes de R4 e R5 virarem `official`. |
+| `res-contran-886-2021` | Resolução CONTRAN 886/2021 | 1 | Art. 4, III e §1 | read | Texto: "O dígito é calculado pelo sistema DSR, utilizando rotina denominada 'módulo 11' e sempre que o resto da divisão for 0 (zero) ou 1 (um), o dígito será 0 (zero)." Sem pesos, sem posições. Nossa leitura diz que essa regra vale para o número do formulário RENACH. Outra leitura diz que vale para o registro nacional de 2 dígitos, o espelho e o RENACH. Conflito (ponto em aberto 5). Nenhuma regra abaixo cita essa fonte. |
+| `dr-a3` | Compilação secundária de pesquisa (dez 2026), A3 CNH | 2 | Seção A3 | read | Algoritmo completo (pesos, passo dsc), rejeição de dígitos repetidos, variante rejeitada, 5 exemplos calculados. Consenso, não oficial. |
+| `res-contran-192-2006` | Resolução CONTRAN 192/2006 | 1 | não lida | unconfirmed | **Ainda não está no catálogo de fontes.** A compilação secundária diz que ela foi revogada e trazia os pesos antigos (`dr-a3`). O texto não foi lido. Precisa existir antes de R4 e R5 virarem `official`. |
 
 O que as fontes **não** resolvem: os pesos do dígito verificador num texto oficial, se a CNH pode ter letras e o formato de exibição.
 
-Citações erradas, não readicionar: Lei 12.309/2010 (LDO 2011) e Lei 15.321/2025 art. 163 (LDO 2026, ocultação de CPF). Nenhuma das duas é lei da CNH (`summary.md` §4c). A afirmação do desenho "5 de cada 1.000 bases" não bate com os 91 por 1.000 que medimos (ver R5 e ponto em aberto 3).
+Citações erradas, não readicionar: Lei 12.309/2010 (LDO 2011) e Lei 15.321/2025 art. 163 (LDO 2026, ocultação de CPF). Nenhuma das duas é lei da CNH. A afirmação de "5 de cada 1.000 bases" não bate com os 91 por 1.000 que medimos (ver R5 e ponto em aberto 3).
 
 ## Funções
 
@@ -51,14 +51,14 @@ Sem opção `mode`: nenhuma fonte dá uma leitura estrita e outra permissiva (C-
 | `cnh.R1` | O número tem 11 posições: as posições 1-9 são a base (BINCO), as posições 10-11 são os dígitos verificadores DV1 e DV2. Qualquer outro tamanho é inválido | todas | `res-contran-1020-2025` art. 10, I | official | read |
 | `cnh.R2` | O alfabeto são os dígitos ASCII `0`-`9`. A Resolução 1.020 diz "caracteres", então letras podem ser permitidas. Até ler a regra, uma letra torna o valor inválido | todas | `res-contran-1020-2025` art. 10, I; C-NORM-3 | convention | unconfirmed |
 | `cnh.R3` | Só o espaço ASCII é removido como separador (C-NORM-2, C-NORM-3). Qualquer outro caractere que não seja dígito torna o valor inválido | todas | C-NORM-3 | convention | n/a |
-| `cnh.R4` | DV1 (posição 10): s1 = Σ d[i] × (9 − i) para i = 0..8 (pesos 9, 8, …, 1 nas posições 1-9). r1 = s1 mod 11. Se r1 = 10, então dv1 = 0 e dsc = 2. Senão dv1 = r1 e dsc = 0. Mapa completo na tabela abaixo | isValid, generate | `dr-a3` item 1 | consensus | report |
-| `cnh.R5` | DV2 (posição 11): s2 = Σ d[i] × (i + 1) para i = 0..8 (pesos 1, …, 9 nas posições 1-9; o DV1 não entra na soma). r2 = s2 mod 11. x2 = r2 − dsc. Se x2 < 0, x2 = x2 + 11. dv2 = 0 se x2 ≥ 10, senão dv2 = x2. Mapa completo na tabela abaixo | isValid, generate | `dr-a3` item 2 | consensus | report |
-| `cnh.R6` | Um número cujos 11 dígitos são todos iguais é inválido, mesmo que DV1 e DV2 batam. Exemplo: `00000000000` | isValid, generate | `dr-a3` item 2 ("rejeitando-se sequências de 11 dígitos repetidos") | consensus | report |
-| `cnh.R7` | `isValid` retorna `true` só se R1 a R5 valerem (DV1 e DV2 iguais aos valores calculados) e R6 não se aplicar | isValid | R1-R6 | consensus | report |
-| `cnh.R8` | A variante do site toolsgratis.com.br não é usada. Ela inverte os pesos (1..9 no DV1, 9..1 no DV2) e soma o dsc em vez de subtrair. Falha no vetor de ouro do relatório `62472927637` (o DV1 dela dá 7, o DV1 real é 3) e em registros reais de DETRAN | n/a | `dr-a3` (cita a variante) | convention | report |
+| `cnh.R4` | DV1 (posição 10): s1 = Σ d[i] × (9 − i) para i = 0..8 (pesos 9, 8, …, 1 nas posições 1-9). r1 = s1 mod 11. Se r1 = 10, então dv1 = 0 e dsc = 2. Senão dv1 = r1 e dsc = 0. Mapa completo na tabela abaixo | isValid, generate | `dr-a3` item 1 | consensus | cited |
+| `cnh.R5` | DV2 (posição 11): s2 = Σ d[i] × (i + 1) para i = 0..8 (pesos 1, …, 9 nas posições 1-9; o DV1 não entra na soma). r2 = s2 mod 11. x2 = r2 − dsc. Se x2 < 0, x2 = x2 + 11. dv2 = 0 se x2 ≥ 10, senão dv2 = x2. Mapa completo na tabela abaixo | isValid, generate | `dr-a3` item 2 | consensus | cited |
+| `cnh.R6` | Um número cujos 11 dígitos são todos iguais é inválido, mesmo que DV1 e DV2 batam. Exemplo: `00000000000` | isValid, generate | `dr-a3` item 2 ("rejeitando-se sequências de 11 dígitos repetidos") | consensus | cited |
+| `cnh.R7` | `isValid` retorna `true` só se R1 a R5 valerem (DV1 e DV2 iguais aos valores calculados) e R6 não se aplicar | isValid | R1-R6 | consensus | cited |
+| `cnh.R8` | A variante do site toolsgratis.com.br não é usada. Ela inverte os pesos (1..9 no DV1, 9..1 no DV2) e soma o dsc em vez de subtrair. Falha no vetor de ouro da compilação `62472927637` (o DV1 dela dá 7, o DV1 real é 3) e em registros reais de DETRAN | n/a | `dr-a3` (cita a variante) | convention | cited |
 | `cnh.R9` | `format` retorna a máscara de exibição. Nenhuma fonte dá uma, então `format` não é especificado até o ponto em aberto 2 ser decidido | format | nenhuma | n/a | unconfirmed |
 | `cnh.R10` | `parse` retorna a forma canônica de 11 dígitos de um valor que cumpre R1-R3. Não confere R4-R7 (C-SIG-2) | parse | C-SIG-2, C-NORM-6 | convention | n/a |
-| `cnh.R11` | `generate` retorna um valor que cumpre R1-R3 e R4-R7. Os 9 dígitos da base são aleatórios uniformes. A saída é só para teste: uma CNH gerada pode pertencer a uma pessoa real | generate | C-SIG-5, design G9 | convention | n/a |
+| `cnh.R11` | `generate` retorna um valor que cumpre R1-R3 e R4-R7. Os 9 dígitos da base são aleatórios uniformes. A saída é só para teste: uma CNH gerada pode pertencer a uma pessoa real | generate | C-SIG-5 | convention | n/a |
 
 **Mapa de restos do DV1 (R4)**
 
@@ -99,7 +99,7 @@ Com dsc = 2, o x2 intermediário é r2 − 2, somado a 11 quando dá negativo. P
 
 | Entrada | Função | Resultado | Regras | Tipo de caso | Fonte |
 |---|---|---|---|---|---|
-| `62472927637` | isValid | true | R4 (r1 = 3), R5 (r2 = 7) | secondary | `dr-a3` item 2 (s1 = 212, s2 = 238). Vetor de ouro no relatório |
+| `62472927637` | isValid | true | R4 (r1 = 3), R5 (r2 = 7) | secondary | `dr-a3` item 2 (s1 = 212, s2 = 238). Vetor de ouro da compilação |
 | `54321987682` | isValid | true | R4 (r1 = 8), R5 (r2 = 2) | secondary | `dr-a3` item 2 (s1 = 195, s2 = 255) |
 | `98765432109` | isValid | true | R4 (r1 = 10, dsc = 2), R5 (r2 = 0, dv2 = 9) | secondary | `dr-a3` item 2 (s1 = 285, s2 = 165) |
 | `01234567807` | isValid | true | R4 (r1 = 10, dsc = 2), R5 (r2 = 9, dv2 = 7) | secondary | `dr-a3` item 2 (s1 = 120, s2 = 240) |
@@ -120,10 +120,10 @@ Ida e volta (C-SIG-3, depende do ponto em aberto 2): para todo `x` em que `parse
 
 ## Pontos em aberto
 
-1. **Letras (R2).** A Resolução 1.020 art. 10 I diz "caracteres", não "dígitos". Letras podem ser permitidas. Até lermos a regra, R2 trata letras como inválidas. Isso é convenção, não leitura da lei. Pietro: decidir se mantemos só dígitos até termos uma fonte. Bloqueia `official` só para R2. Impacto de contrato 5 e D12 (`summary.md`).
-2. **Máscara de exibição (R9, `format`, `generate` com `formatted`).** Nenhuma fonte traz máscara para a CNH. Opções: só a forma canônica de 11 dígitos, ou uma máscara de fonte posterior. Não inventamos uma. Pietro decide. Até lá `format` não é especificado.
-3. **Três leituras divergem.** (a) A forma com dsc (A3, nossa reconstrução em `rules.md` §1) e a v1 concordam nas bases que amostramos. (b) O brazilian-utils não tem passo dsc. (c) Em 300.000 bases aleatórias, as duas leituras diferem em 91 por 1.000. A diferença é exatamente a fatia de r1 = 10 (1/11): toda base assim recebe um DV2 diferente sem o dsc. Isso torna errada a afirmação "5 de cada 1.000" do desenho, §12 (`summary.md` §4c). O caso de conflito `98765432100` é inválido pela forma com dsc e pela v1, e válido pelo brazilian-utils. Pietro: decidir depois que R4 e R5 forem conferidos com um texto oficial. Até lá vale a forma com dsc (D12).
-4. **Resolução 192/2006 (R4, R5).** O relatório diz que essa resolução trazia os pesos antigos e foi revogada. O texto não foi coletado. Próximo passo: achar o texto (`rules.md` §1, recomendação 2). É o único lugar que conhecemos para os pesos.
-5. **Escopo da Resolução 886/2021.** Nossa leitura (`rules.md` §1) diz que o art. 4 §1 cobre o número do formulário RENACH. O `sources-2.md` diz que cobre o registro nacional de 2 dígitos. O relatório (A3) a cita para a estrutura 9 + 2. O catálogo a cita para `cnh.*`. Pietro: decidir se ela continua em `sources.json` para a CNH. A citação acima é do `rules.md`; a redação no `sources-2.md` é um pouco diferente, então conferir no PDF.
-6. **Regra de dígitos iguais (R6).** Afirmada pelo A3 (consenso). Pietro pode preferir rótulo de convenção, como a R5 do CPF (`spec/domains/cpf/rules.pt-br.md`, ponto em aberto 2).
+1. **Letras (R2).** A Resolução 1.020 art. 10 I diz "caracteres", não "dígitos". Letras podem ser permitidas. Até lermos a regra, R2 trata letras como inválidas. Isso é convenção, não leitura da lei. Em aberto: manter só dígitos até termos uma fonte? Bloqueia `official` só para R2. Ver DEC-63.
+2. **Máscara de exibição (R9, `format`, `generate` com `formatted`).** Nenhuma fonte traz máscara para a CNH. Em aberto: só a forma canônica de 11 dígitos, ou uma máscara de fonte posterior? Não inventamos uma. Até lá `format` não é especificado.
+3. **Três leituras divergem.** (a) A forma com dsc (`dr-a3`, nossa reconstrução) e a v1 concordam nas bases que amostramos. (b) O brazilian-utils não tem passo dsc. (c) Em 300.000 bases aleatórias, as duas leituras diferem em 91 por 1.000. A diferença é exatamente a fatia de r1 = 10 (1/11): toda base assim recebe um DV2 diferente sem o dsc. Isso torna errada a afirmação "5 de cada 1.000". O caso de conflito `98765432100` é inválido pela forma com dsc e pela v1, e válido pelo brazilian-utils. Em aberto: decidir depois que R4 e R5 forem conferidos com um texto oficial? Até lá vale a forma com dsc (DEC-63).
+4. **Resolução 192/2006 (R4, R5).** A compilação secundária diz que essa resolução trazia os pesos antigos e foi revogada (`dr-a3`). O texto não foi lido. Em aberto: onde está o texto? É o único lugar que conhecemos para os pesos.
+5. **Escopo da Resolução 886/2021.** Nossa leitura diz que o art. 4 §1 cobre o número do formulário RENACH. Outra leitura diz que cobre o registro nacional de 2 dígitos. O `dr-a3` a cita para a estrutura 9 + 2. O catálogo a cita para `cnh.*`. Em aberto: ela continua no catálogo de fontes para a CNH? A citação acima é das nossas notas, e a outra redação é um pouco diferente, então conferir no PDF.
+6. **Regra de dígitos iguais (R6).** Afirmada pelo `dr-a3` (consenso). Em aberto: rótulo de convenção, como a R5 do CPF (`spec/domains/cpf/rules.pt-br.md`, ponto em aberto 2)?
 7. **Nota do catálogo.** A nota diz "estrutura oficial (Res. 1.020/2025 art. 10, lida)". Isso cobre só R1. R2 não está confirmada. R4 a R7 são consenso.

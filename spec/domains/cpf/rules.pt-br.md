@@ -1,6 +1,6 @@
 # CPF (`cpf`)
 
-> Proveniência: **consensus** · Status da fonte: **report** · Família: `check-digit-documents` · Catálogo: `cpf.isValid`, `cpf.format`, `cpf.parse`, `cpf.generate`, `cpf.getInfo` · Status: ship (D10)
+> Proveniência: **consensus** · Status da fonte: **cited** · Família: `check-digit-documents` · Catálogo: `cpf.isValid`, `cpf.format`, `cpf.parse`, `cpf.generate`, `cpf.getInfo` · Status: ship (DEC-61)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -12,15 +12,15 @@ O CPF (Cadastro de Pessoas Físicas) é o número da Receita Federal para pessoa
 
 | Id | Fonte | Tier | Localização | Status | Notas |
 |---|---|---|---|---|---|
-| `lei-14534-2023` | Lei 14.534/2023 | 1 | art. 1 | report | CPF como identificador único e definitivo. Só escopo, sem regra de dígito |
-| `dr-a1` | Deep research, seção A1 | 2 | `deep-research.txt` linhas 47-76 | read | Algoritmo (pesos, mapa de restos), rejeição de dígitos repetidos, região do 9º dígito, 4 exemplos |
+| `lei-14534-2023` | Lei 14.534/2023 | 1 | art. 1 | cited | CPF como identificador único e definitivo. Só escopo, sem regra de dígito |
+| `dr-a1` | Compilação secundária de pesquisa (dez. 2026), A1 CPF/CNPJ | 2 | Seção A1, parte CPF | read | Algoritmo (pesos, mapa de restos), rejeição de dígitos repetidos, região do 9º dígito, 4 exemplos |
 | `obmep-cpf` | OBMEP clubes, "A matemática dos CPFs" | 2 | página inteira | read | Didático. A variante (últimos 9 dígitos, pesos 10..2) dá o mesmo resultado porque 11 × d ≡ 0 (mod 11) |
 | `lei-15321-2025` | Lei 15.321/2025 (LDO 2026) | 1 | art. 163 | read | Ocultação de CPF em dados publicados. Só regra de exibição, nunca fonte de validade |
-| `lean-redteam` | Spike de Lean da Fase 1 | n/a | `reports/phase1/lean-redteam.md` | read | Verificado por máquina: algumas trocas de um dígito passam (R11) |
+| `lean-cpf-model` | Modelo Lean do dígito verificador do CPF | n/a | contagem exaustiva e testemunha em Lean | read | Verificado por máquina: algumas trocas de um dígito passam (R11) |
 
-O que as fontes **não** resolvem: nenhum texto da Receita que lemos traz o algoritmo do dígito verificador nem o mapa de restos (a IN RFB 2.172/2024 só aparece por base jurídica secundária, segundo `dr-a1`). A regra abaixo é o algoritmo de consenso. O que falta para o selo `official`: o texto da Receita (resumo §7 item 2, D10).
+O que as fontes **não** resolvem: nenhum texto da Receita que lemos traz o algoritmo do dígito verificador nem o mapa de restos (a IN RFB 2.172/2024 só aparece por base jurídica secundária, segundo `dr-a1`). A regra abaixo é o algoritmo de consenso. O selo `official` depende do texto da Receita (DEC-61).
 
-Citações erradas, não readicionar: Lei 12.309/2010 (LDO 2011), Lei 14.194/2021 (lei orçamentária), Lei 15.321/2025 como fonte de validade (resumo §4c).
+Citações erradas, não readicionar: Lei 12.309/2010 (LDO 2011), Lei 14.194/2021 (lei orçamentária), Lei 15.321/2025 como fonte de validade.
 
 ## Funções
 
@@ -45,19 +45,19 @@ Citações erradas, não readicionar: Lei 12.309/2010 (LDO 2011), Lei 14.194/202
 
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `cpf.R1` | Depois da normalização o valor tem exatamente 11 dígitos ASCII | todas | `dr-a1` (tamanho); C-NORM-1..8 | consensus | report |
+| `cpf.R1` | Depois da normalização o valor tem exatamente 11 dígitos ASCII | todas | `dr-a1` (tamanho); C-NORM-1..8 | consensus | cited |
 | `cpf.R2` | Os separadores são `.`, `-` e espaço, em qualquer posição e quantidade. Qualquer outro caractere torna o valor inválido | todas | C-NORM-3 | convention | n/a |
-| `cpf.R3` | DV1 (posição 10): pesos 10,9,8,7,6,5,4,3,2 nas posições 1-9; s1 = Σ; r1 = s1 mod 11; DV1 = 0 se r1 ∈ {0,1}, senão 11 − r1 | isValid, generate, getInfo | `dr-a1` | consensus | report |
-| `cpf.R4` | DV2 (posição 11): pesos 11,10,9,8,7,6,5,4,3,2 nas posições 1-10 (com o DV1); s2 = Σ; r2 = s2 mod 11; DV2 = 0 se r2 ∈ {0,1}, senão 11 − r2 | isValid, generate, getInfo | `dr-a1` | consensus | report |
-| `cpf.R5` | Um valor com os 11 dígitos iguais (`00000000000` a `99999999999`) é inválido, mesmo passando em R3 e R4 | isValid, generate, getInfo | `dr-a1` ("devem ser rejeitadas por inexistirem na base da RFB") | consensus | report |
-| `cpf.R6` | A posição 9 é a região fiscal que emitiu o CPF. É só informação e nunca torna um CPF inválido | getInfo | `dr-a1` | consensus | report (dígitos 5-8 não confirmados, ver tabela R6) |
-| `cpf.R7` | `format` devolve `ddd.ddd.ddd-dd` para um valor que cumpre R1 e R2. Não confere R3-R5 (C-SIG-2) | format | C-SIG-2, `dr-a1` (máscara) | consensus | report |
+| `cpf.R3` | DV1 (posição 10): pesos 10,9,8,7,6,5,4,3,2 nas posições 1-9; s1 = Σ; r1 = s1 mod 11; DV1 = 0 se r1 ∈ {0,1}, senão 11 − r1 | isValid, generate, getInfo | `dr-a1` | consensus | cited |
+| `cpf.R4` | DV2 (posição 11): pesos 11,10,9,8,7,6,5,4,3,2 nas posições 1-10 (com o DV1); s2 = Σ; r2 = s2 mod 11; DV2 = 0 se r2 ∈ {0,1}, senão 11 − r2 | isValid, generate, getInfo | `dr-a1` | consensus | cited |
+| `cpf.R5` | Um valor com os 11 dígitos iguais (`00000000000` a `99999999999`) é inválido, mesmo passando em R3 e R4 | isValid, generate, getInfo | `dr-a1` ("devem ser rejeitadas por inexistirem na base da RFB") | consensus | cited |
+| `cpf.R6` | A posição 9 é a região fiscal que emitiu o CPF. É só informação e nunca torna um CPF inválido | getInfo | `dr-a1` | consensus | cited (dígitos 5-8 não confirmados, ver tabela R6) |
+| `cpf.R7` | `format` devolve `ddd.ddd.ddd-dd` para um valor que cumpre R1 e R2. Não confere R3-R5 (C-SIG-2) | format | C-SIG-2, `dr-a1` (máscara) | consensus | cited |
 | `cpf.R8` | `format` com `obfuscate: true` troca as posições 1-3 e 10-11 por `*`: `***.ddd.ddd-**` | format | `lei-15321-2025` art. 163 | official | read |
 | `cpf.R9` | `parse` devolve a forma canônica de um valor que cumpre R1 e R2. Não confere R3-R5 | parse | C-SIG-2, C-NORM-6 | convention | n/a |
-| `cpf.R10` | `generate` devolve um valor que cumpre R1, R3, R4 e R5, na forma canônica salvo `formatted: true`. Os 9 dígitos de base são aleatórios uniformes. Só para teste: um CPF gerado pode pertencer a uma pessoa real | generate | C-SIG-5, design G9 | convention | n/a |
-| `cpf.R11` | Limite conhecido: R3 + R4 não detectam toda troca de um dígito. Uma troca na posição 1 ou 6 pode manter os dois DVs válidos. As outras posições são sempre detectadas. A documentação, o `explain` da CLI e o modelo Lean dizem isso; nenhuma prova afirma o contrário | docs, Lean | `lean-redteam` (contagem exaustiva, testemunha em Lean) | model | read |
+| `cpf.R10` | `generate` devolve um valor que cumpre R1, R3, R4 e R5, na forma canônica salvo `formatted: true`. Os 9 dígitos de base são aleatórios uniformes. Só para teste: um CPF gerado pode pertencer a uma pessoa real | generate | C-SIG-5 | convention | n/a |
+| `cpf.R11` | Limite conhecido: R3 + R4 não detectam toda troca de um dígito. Uma troca na posição 1 ou 6 pode manter os dois DVs válidos. As outras posições são sempre detectadas. A documentação, o `explain` da CLI e o modelo Lean dizem isso; nenhuma prova afirma o contrário | docs, Lean | `lean-cpf-model` (contagem exaustiva, testemunha em Lean) | model | read |
 
-Mapa de restos de R3 e R4, completo (resumo, impacto de contrato 3, sem mapa padrão):
+Mapa de restos de R3 e R4, completo (sem mapa padrão assumido):
 
 | r = s mod 11 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -67,16 +67,16 @@ Tabela de regiões de R6 (posição 9):
 
 | Dígito | UFs | Status |
 |---|---|---|
-| 1 | DF, GO, MS, MT, TO | report (`dr-a1`) |
-| 2 | AC, AM, AP, PA, RO, RR | report |
-| 3 | CE, MA, PI | report |
-| 4 | AL, PB, PE, RN | report |
+| 1 | DF, GO, MS, MT, TO | cited (`dr-a1`) |
+| 2 | AC, AM, AP, PA, RO, RR | cited |
+| 3 | CE, MA, PI | cited |
+| 4 | AL, PB, PE, RN | cited |
 | 5 | BA, SE | **não confirmado**: `dr-a1` diz só "além das regiões 5–8". Mapeamento citado em geral, precisa de fonte da Receita |
 | 6 | MG | **não confirmado** (idem) |
 | 7 | ES, RJ | **não confirmado** (idem) |
 | 8 | SP | **não confirmado** (idem) |
-| 9 | PR, SC | report |
-| 0 | RS | report |
+| 9 | PR, SC | cited |
+| 0 | RS | cited |
 
 A Receita alerta contra recusar um cadastro só pelo 9º dígito (`dr-a1`), por isso R6 nunca entra no `isValid`.
 
@@ -132,14 +132,14 @@ Exemplo no ramo r < 2 (`123.456.789-09`, de `dr-a1`): s1 = 210, r1 = 1, DV1 = 0;
 | `111.444.777-35` | getInfo | `{ fiscalRegion: "7", states: ["ES", "RJ"] }` | R6 | derived | região 7 não confirmada |
 | `00000000191` | getInfo | `{ fiscalRegion: "1", states: ["DF", "GO", "MS", "MT", "TO"] }` | R6 | derived | `dr-a1` |
 | `52998224726` | getInfo | erro `invalid_check_digit` | C-SIG-6 | convention | n/a |
-| `00000000604` / `10000000604` | isValid | true / true | R11 | model | testemunha de `lean-redteam` |
+| `00000000604` / `10000000604` | isValid | true / true | R11 | model | testemunha de `lean-cpf-model` |
 
 Propriedades de ida e volta (conformidade e Lean, C-SIG-3): para todo `x` com `parse(x)` ok, `parse(format(x)) == parse(x)` e `isValid(format(x)) == isValid(x)`; `isValid(generate()) == true` em toda geração.
 
 ## Pontos em aberto
 
-1. **Texto da Receita** com o algoritmo e o mapa de restos (D10, resumo §7 item 2). Até lá a função é `consensus`. Bloqueia só o selo `official` na spec da Fase 5, não o lançamento.
-2. **R5 por regra ou por convenção** (resumo, impacto de contrato 4). Este documento trata como regra de consenso (`dr-a1` afirma). O modelo Lean deve codificar R5 como predicado separado, e o oráculo deve aplicá-lo. Pietro: DEC-19.
-3. **R6 dígitos 5-8** não estão nas nossas fontes. `getInfo` sai com eles marcados como não confirmados, ou devolve só os dígitos confirmados. Pietro: DEC-20.
-4. **R11** é um limite documentado, como recomendou o spike de Lean. Nenhuma prova pode afirmar detecção universal de troca de um dígito.
+1. **Texto da Receita.** Em aberto: algum texto da Receita traz o algoritmo e o mapa de restos (DEC-61)? Até lá a função é `consensus`. Só bloqueia o selo `official`, não o lançamento.
+2. **R5 por regra ou por convenção.** Decidido como regra de consenso (DEC-19), porque `dr-a1` a afirma. O modelo Lean codifica R5 como predicado separado, e o oráculo a aplica.
+3. **R6 dígitos 5-8** não estão nas nossas fontes. `getInfo` sai com eles marcados como não confirmados, ou devolve só os dígitos confirmados. Em aberto: `getInfo` deve devolver as regiões 5-8 marcadas como não confirmadas, ou só os dígitos confirmados (DEC-20)?
+4. **R11** é um limite documentado, segundo o modelo Lean. Nenhuma prova pode afirmar detecção universal de troca de um dígito.
 5. **`obfuscate`** segue uma lei orçamentária anual (LDO). Se uma LDO futura mudar o padrão, R8 muda como versão minor da spec (C-VER-2).

@@ -1,23 +1,23 @@
 # RENAVAM (`renavam`)
 
-> Proveniência: **consensus** · Status da fonte: **report** · Família: `check-digit-documents` · Catálogo: `renavam.isValid`, `renavam.generate` · Status: ship (D9)
+> Proveniência: **consensus** · Status da fonte: **cited** · Família: `check-digit-documents` · Catálogo: `renavam.isValid`, `renavam.generate` · Status: ship (DEC-60)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
 ## O que é
 
-O código RENAVAM é o número de cadastro do veículo no sistema RENAVAM. O relatório de pesquisa profunda (A9) diz que a Portaria DENATRAN 27/2013 o consolida como código de 11 dígitos: 10 dígitos de base e 1 dígito verificador. Códigos históricos antigos têm 9 dígitos. A Portaria dá o dígito verificador só como "peso 9". Os pesos e a regra do resto abaixo são de consenso (D9).
+O código RENAVAM é o número de cadastro do veículo no sistema RENAVAM. A compilação secundária (`dr-a9`) diz que a Portaria DENATRAN 27/2013 o consolida como código de 11 dígitos: 10 dígitos de base e 1 dígito verificador. Códigos históricos antigos têm 9 dígitos. A Portaria dá o dígito verificador só como "peso 9". Os pesos e a regra do resto abaixo são de consenso (DEC-60).
 
 ## Fontes
 
 | Id | Fonte | Tier | Localização | Status | Notas |
 |---|---|---|---|---|---|
-| `portaria-denatran-27-2013` | Portaria DENATRAN 27/2013 (RENAVAM) | 1 | Artigo não capturado; "peso 9" (segundo `dr-a9`) | report | Leitura parcial (resumo §4a). Diz só "peso 9" para o dígito verificador. O tamanho de 11 dígitos e o preenchimento de 9 dígitos vêm da leitura do relatório (`dr-a9`, ref. 24). Não confirmado por nós |
-| `dr-a9` | Pesquisa profunda, seção A9 (RENAVAM) | 2 | `deep-research.txt` linhas 232-240 | read | Pesos, `r = (s × 10) mod 11`, o preenchimento de 9 dígitos, cinco exemplos (citados à ref. 17, `unknown_url`; dois rotulados "vetor de ouro") |
+| `portaria-denatran-27-2013` | Portaria DENATRAN 27/2013 (RENAVAM) | 1 | Artigo não capturado; "peso 9" (segundo `dr-a9`) | cited | Leitura parcial. Diz só "peso 9" para o dígito verificador. O tamanho de 11 dígitos e o preenchimento de 9 dígitos vêm da leitura da compilação (`dr-a9`). Não confirmado por nós |
+| `dr-a9` | Compilação secundária de pesquisa (dez. 2026), seção A9 (RENAVAM) | 2 | seção A9 | read | Pesos, `r = (s × 10) mod 11`, o preenchimento de 9 dígitos, cinco exemplos (sem fonte rastreável; dois rotulados "vetor de ouro") |
 
 O que as fontes **não** resolvem: o texto da Portaria para os pesos (diz só "peso 9"), qualquer máscara de exibição, e qualquer regra para o número zerado. Nenhuma fonte traz máscara. Nenhuma fonte rejeita o número zerado.
 
-Citações erradas: nenhuma encontrada para o RENAVAM no resumo §4c.
+Citações erradas: nenhuma encontrada para o RENAVAM.
 
 ## Funções
 
@@ -41,13 +41,13 @@ O catálogo não tem `renavam.format` nem `renavam.parse`.
 
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `renavam.R1` | A forma canônica tem 11 dígitos ASCII: 10 dígitos de base e 1 dígito verificador (posição 11) | isValid, generate | `portaria-denatran-27-2013` (11 dígitos, via `dr-a9`); C-NORM-6 | official | report |
+| `renavam.R1` | A forma canônica tem 11 dígitos ASCII: 10 dígitos de base e 1 dígito verificador (posição 11) | isValid, generate | `portaria-denatran-27-2013` (11 dígitos, via `dr-a9`); C-NORM-6 | official | cited |
 | `renavam.R2` | Separadores: só espaço ASCII. Qualquer outro caractere torna o valor inválido | todas | C-NORM-3 | convention | n/a |
-| `renavam.R3` | Um valor de 9 dígitos é código histórico. Completa-se com dois zeros à esquerda até 11 dígitos (`00` + os 9 dígitos). Aplicam-se R5 a R7 ao valor completado. Não existe outro preenchimento | isValid | `portaria-denatran-27-2013` via `dr-a9` ("preenchidos com dois zeros à esquerda"); C-NORM-7 | official | report |
+| `renavam.R3` | Um valor de 9 dígitos é código histórico. Completa-se com dois zeros à esquerda até 11 dígitos (`00` + os 9 dígitos). Aplicam-se R5 a R7 ao valor completado. Não existe outro preenchimento | isValid | `portaria-denatran-27-2013` via `dr-a9` ("preenchidos com dois zeros à esquerda"); C-NORM-7 | official | cited |
 | `renavam.R4` | Qualquer outro tamanho (10 dígitos, ou mais de 11) torna o valor inválido | isValid | C-NORM-7 | convention | n/a |
-| `renavam.R5` | s = Σ dᵢ × wᵢ sobre os dígitos 1 a 10, com pesos w = 3, 2, 9, 8, 7, 6, 5, 4, 3, 2. O dígito 11 não entra na soma | isValid, generate | `dr-a9`; `portaria-denatran-27-2013` diz só "peso 9" | consensus | report |
-| `renavam.R6` | r = (s × 10) mod 11. DV = 0 se r = 10. Senão DV = r. O mapa completo está na tabela abaixo | isValid, generate | `dr-a9` | consensus | report |
-| `renavam.R7` | O dígito 11 deve ser igual ao DV de R6. Senão o valor é inválido | isValid | `dr-a9` | consensus | report |
+| `renavam.R5` | s = Σ dᵢ × wᵢ sobre os dígitos 1 a 10, com pesos w = 3, 2, 9, 8, 7, 6, 5, 4, 3, 2. O dígito 11 não entra na soma | isValid, generate | `dr-a9`; `portaria-denatran-27-2013` diz só "peso 9" | consensus | cited |
+| `renavam.R6` | r = (s × 10) mod 11. DV = 0 se r = 10. Senão DV = r. O mapa completo está na tabela abaixo | isValid, generate | `dr-a9` | consensus | cited |
+| `renavam.R7` | O dígito 11 deve ser igual ao DV de R6. Senão o valor é inválido | isValid | `dr-a9` | consensus | cited |
 | `renavam.R8` | generate devolve um valor que cumpre R1 e R5 a R7. Os 10 dígitos de base são uniformes e aleatórios. Só para teste (C-SIG-5) | generate | C-SIG-5 | convention | n/a |
 
 Mapa de restos de R6, completo. A linha m é s mod 11. A linha r é (s × 10) mod 11, que é igual a (11 − m) mod 11:
@@ -72,7 +72,7 @@ Exemplo com entrada de 9 dígitos (`123456789`, calculado):
 
 ## Casos de borda
 
-- `""` e `"   "`: `isValid` false (R4). Convenção.
+- `""` e `"   "`: `isValid` falso (R4). Convenção.
 - `"63977791104"`, `" 6397 7791 104 "`: os dois normalizam para `63977791104` e são válidos (R2). Convenção.
 - `"6397-7791104"`, `"6397.7791104"`: `-` e `.` não são separadores de RENAVAM, então inválidos (R2). Convenção (Pontos em aberto).
 - `"6397779110"` (10 dígitos): inválido (R4). Convenção.
@@ -107,9 +107,9 @@ Propriedade de ida e volta (C-SIG-3 não se aplica: não há `parse` nem `format
 
 ## Pontos em aberto
 
-1. **Preenchimento (R3).** A regra de 9 dígitos é a leitura do relatório da Portaria 27/2013 (A9: "devendo códigos históricos de 9 dígitos ser preenchidos com dois zeros à esquerda"). O resumo §4a marca a Portaria como leitura parcial, e não lemos essa frase. `isValid` segue o relatório e aceita 9 dígitos depois de completados. Se o texto da Portaria disser outra coisa, R3 e as linhas de 9 dígitos mudam. Pietro: ler a Portaria antes de R3 ficar definitiva.
-2. **Pesos e resto.** A Portaria diz só "peso 9". Os pesos (R5) e a regra do resto (R6) são de consenso (`dr-a9`, ref. 16). O rótulo da função fica `consensus` até a Portaria ou outro texto Tier 1 trazer os pesos.
-3. **Número zerado.** `00000000000` passa em R5 a R7. É a única string de dígitos iguais que passa. Nenhuma fonte o rejeita. É a mesma questão do D11 do PIS (`pis.R6`). Pietro: rejeitar como convenção, ou aceitar como válido (comportamento atual).
-4. **Separadores.** Só espaço ASCII, por C-NORM-3, porque nenhuma fonte traz máscara. `-` e `.` são inválidos. Pietro: confirmar, ou dizer quais separadores aceitar.
-5. **Opções de `generate`.** O catálogo não lista nenhuma. Não há máscara nas fontes, então não se acrescenta `formatted` aqui. Confirmar.
-6. **Vetores sem fonte.** Os cinco exemplos do A9 são citados à ref. 17 (`unknown_url`). Dois têm o rótulo "vetor de ouro" sem fonte. Ficam só como `secondary`.
+1. **Preenchimento (R3).** A regra de 9 dígitos vem da leitura que a compilação faz da Portaria 27/2013 (`dr-a9`: "devendo códigos históricos de 9 dígitos ser preenchidos com dois zeros à esquerda"). A Portaria é leitura parcial, e não lemos essa frase. `isValid` segue a compilação e aceita 9 dígitos depois de completados. Se o texto da Portaria disser outra coisa, R3 e as linhas de 9 dígitos mudam. Em aberto: o texto da Portaria confirma o preenchimento de 9 dígitos da R3?
+2. **Pesos e resto.** A Portaria diz só "peso 9". Os pesos (R5) e a regra do resto (R6) são de consenso (`dr-a9`). O rótulo da função fica `consensus` até a Portaria ou outro texto Tier 1 trazer os pesos.
+3. **Número zerado.** `00000000000` passa em R5 a R7. É a única string de dígitos iguais que passa. Nenhuma fonte o rejeita. A mesma questão vale para o PIS (DEC-62, `pis.R6`). Em aberto: rejeitar como convenção, ou aceitar como válido (comportamento atual)?
+4. **Separadores.** Só espaço ASCII, por C-NORM-3, porque nenhuma fonte traz máscara. `-` e `.` são inválidos. Em aberto: manter assim, ou dizer quais separadores aceitar?
+5. **Opções de `generate`.** O catálogo não lista nenhuma. Não há máscara nas fontes, então não se acrescenta `formatted` aqui. Em aberto: `renavam.generate` deve receber uma opção `formatted` quando houver uma máscara com fonte?
+6. **Vetores sem fonte.** Os cinco exemplos do `dr-a9` não têm fonte rastreável. Dois têm o rótulo "vetor de ouro" sem fonte. Ficam só como `secondary`.

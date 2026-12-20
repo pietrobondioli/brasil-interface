@@ -1,6 +1,6 @@
 # Shared interface contract
 
-Status: **draft for freeze** (Phase 2). This is the format every function is described in, and how codegen, the Lean model and the conformance harness read it. Conventions it relies on are in [`../conventions/conventions.md`](../conventions/conventions.md). Choices for Pietro: [`../DECISIONS.md`](../DECISIONS.md).
+This is the format every function is described in, and how codegen, the Lean model and the conformance harness read it. Conventions it relies on are in [`../conventions/conventions.md`](../conventions/conventions.md). Contract choices and their rejected alternatives: [`../DECISIONS.md`](../DECISIONS.md).
 
 ```
 behaviour docs (rules.*.md, rule ids)          catalog.json (scope, status)      naming.json
@@ -39,7 +39,7 @@ Schema: [`../schema/contract.schema.json`](../schema/contract.schema.json). Top 
 {
   "$schema": "../../schema/contract.schema.json",
   "domain": "cpf",
-  "status": "draft",                       // draft | approved (approved = Pietro or family reviewer signed)
+  "status": "draft",                       // draft | approved (approved = maintainer review signed off)
   "specVersion": "0.1.0",
   "title":   { "pt-BR": "CPF", "en": "CPF" },
   "summary": { "pt-BR": "…", "en": "…" },
@@ -61,7 +61,7 @@ The machine form of C-NORM-1..9 for the domain. One block per domain; a function
   "separators": [".", "-", " "],           // C-NORM-3, removed anywhere
   "alphabet": "digits",                    // digits | alnum-upper | alnum-lower | explicit list
   "positionAlphabet": { "13-14": "digits" },  // optional per-position narrowing (1-based, inclusive)
-  "case": "none",                          // none | upper | lower (C-NORM-5)
+  "case": "none",                          // none | upper (ASCII a-z upper-cased first) | lower (C-NORM-5)
   "length": [11],                          // allowed canonical lengths
   "padding": null,                         // or { "from": [9], "to": 11, "rule": "renavam.R2" } (C-NORM-7)
   "mask": "ddd.ddd.ddd-dd",                // d = canonical char; anything else is literal
@@ -78,7 +78,7 @@ The trim (C-NORM-2), ASCII-only digits (C-NORM-4) and the 256-character cap (C-N
   "id": "cpf.R3",
   "text": { "pt-BR": "DV1 (posição 10): …", "en": "DV1 (position 10): …" },
   "provenance": "consensus",               // official | consensus | convention | model
-  "sources": [ { "id": "dr-a1", "locator": "deep-research.txt l. 59-64", "status": "report" } ],
+  "sources": [ { "id": "dr-a1", "locator": "section A1, CPF algorithm", "status": "cited" } ],
   "descriptor": { … },                     // optional: machine form, §4.1-4.3
   "docOnly": false                         // true = no executable content (e.g. cpf.R11); exempt from the case-coverage check
 }
@@ -86,7 +86,7 @@ The trim (C-NORM-2), ASCII-only digits (C-NORM-4) and the 256-character cap (C-N
 
 ### 4.1 Generic weighted-sum descriptor (the mod-11 family)
 
-Covers CPF, CNPJ (numeric and alphanumeric), PIS, RENAVAM, voter ID, SUFRAMA, NF-e and NFS-e keys, boleto DAC, and most IE states. This is the "generic mod-11 rule description" from the Phase 1 contract impacts: **the remainder map is per rule and there is no default**.
+Covers CPF, CNPJ (numeric and alphanumeric), PIS, RENAVAM, voter ID, SUFRAMA, NF-e and NFS-e keys, boleto DAC, and most IE states. **The remainder map is per rule and there is no default** (DEC-35).
 
 ```jsonc
 "descriptor": {
@@ -121,7 +121,7 @@ Semantics, exactly:
 
 Examples written in this format, with their cases, are in [`examples/`](examples/) (CPF, CNPJ alphanumeric, voter ID with modes, IE RO with `{10: 0, 11: 1}`, RENAVAM `times10-remainder`, boleto DAC with cyclic weights and `{10: 1, 11: 1}`). `python3 -I spec/tools/descriptor.py` evaluates them (28 cases pass) and runs the map lint. That script is a format check only; the oracle is the Lean model.
 
-Remainder maps seen in Phase 1, all expressible here:
+Remainder maps found in the sources, all expressible here:
 
 | Rule | `value` | `map` |
 |---|---|---|
@@ -137,7 +137,7 @@ Remainder maps seen in Phase 1, all expressible here:
 
 ### 4.2 Named standard descriptors
 
-Fixed algorithms with no parameters to get wrong. Each has one Lean definition and one reference implementation per language helper (Wave 0).
+Fixed algorithms with no parameters to get wrong. Each has one Lean definition and one reference implementation per language.
 
 | `type` | Used by | Definition |
 |---|---|---|
@@ -194,7 +194,7 @@ Canonical types (codegen maps each to the language type through `naming.json`):
 | `record<Name>` | a type from `types` | object, lowerCamel fields |
 | `list<T>`, `optional<T>` | list (never null, C-NULL-2), value or none (C-NULL-1) | array, value or `null` |
 
-`fuzz.classes` must include `separators`, `letters`, `whitespace` and `unicode-digits` for every identifier domain. The Phase 1 red-team found the oracle generated none of them.
+`fuzz.classes` must include `separators`, `letters`, `whitespace` and `unicode-digits` for every identifier domain. An oracle that generates none of them misses the normalisation bugs that matter most in practice.
 
 ## 6. Cases
 
@@ -253,7 +253,7 @@ Named properties for `expect.property` (each is also a Lean theorem): `formatPar
 1. Hand-written per domain, using the generic `WeightedSum` structure that mirrors §4.1 (G4: one generic mod-11 library, CPF first).
 2. `oracle describe` must equal the contract descriptors (parity).
 3. Every name in `proofs[]` must exist (`lake build` + name check).
-4. R5-style rules (all-same rejection) are separate predicates, so the model says exactly what the rule says (summary contract impact 4).
+4. R5-style rules (all-same rejection) are separate predicates, so the model says exactly what the rule says.
 
 **Conformance harness** (`packages/<lang>/conformance`):
 1. Read `spec/cases/<d>.json` directly (no copies in the monorepo).
@@ -261,4 +261,4 @@ Named properties for `expect.property` (each is also a Lean theorem): `formatPar
 3. Write `results/<lang>.json`: `domain.op -> pass | fail | missing`, with zero skips allowed.
 4. `--fuzz N --seed S`: draw inputs from `oracle.fuzz`, send each to the library and to `oracle eval`, fail on any difference.
 
-**Traceability check** (spec CI): every behaviour-doc rule id appears in the contract; every non-`docOnly` rule has at least one case; every case's rules exist; PT-BR and EN docs have the same rule ids (already enforced by `spec/tools/catalog.py` for Phase 2 docs).
+**Traceability check** (spec CI): every behaviour-doc rule id appears in the contract; every non-`docOnly` rule has at least one case; every case's rules exist; PT-BR and EN docs have the same rule ids (already enforced by `spec/tools/catalog.py` for every doc in the catalog).

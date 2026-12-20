@@ -1,10 +1,10 @@
-# spec/ (v2, Phase 2 draft)
+# spec/
 
-New spec for the v2 rebuild. v1 code in `packages/` is reference only and stays until the Phase 3 clean-slate commit.
+The product contract of brasil-interface: what every function does, in every language, and why. Implementations, the Lean model and the conformance tests are built from these files.
 
 | Path | What |
 |---|---|
-| [`DECISIONS.md`](DECISIONS.md) | Every contract choice for Pietro's review, with the rejected alternative |
+| [`DECISIONS.md`](DECISIONS.md) | Every contract choice, with the rejected alternative and the reason |
 | [`catalog/catalog.json`](catalog/catalog.json) | v1.0 scope: functions, data packages, API ops, CLI, MCP (source of truth) |
 | [`catalog/catalog.md`](catalog/catalog.md) | Generated readable table (`python3 -I spec/tools/catalog.py`) |
 | [`catalog/sources.json`](catalog/sources.json) | Source registry: id, issuer, tier, URL, read status |

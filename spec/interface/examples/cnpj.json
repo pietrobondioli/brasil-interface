@@ -1,5 +1,5 @@
 {
- "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written in Phase 5+ from its behaviour doc.",
+ "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written from its behaviour doc.",
  "domain": "cnpj",
  "normalisation": {
   "separators": [
@@ -166,7 +166,7 @@
    "source": {
     "kind": "secondary",
     "doc": "dr-a1",
-    "locator": "line 89"
+    "locator": "test vectors"
    }
   },
   {
@@ -182,7 +182,7 @@
    "source": {
     "kind": "secondary",
     "doc": "dr-a1",
-    "locator": "line 90; FAQ prints -29, see rules.md §2"
+    "locator": "test vectors (Receita FAQ example; the FAQ PDF has no text layer and one reading of it gives -29)"
    }
   },
   {
@@ -192,12 +192,12 @@
     "12.abc.345/01de-35"
    ],
    "expect": {
-    "returns": false
+    "returns": true
    },
    "rules": [],
    "source": {
     "kind": "convention",
-    "rule": "C-NORM-5 (D13)"
+    "rule": "C-NORM-5 (DEC-13)"
    }
   },
   {

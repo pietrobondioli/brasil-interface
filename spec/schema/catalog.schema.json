@@ -48,7 +48,7 @@
      "mcpTool",
      "cli",
      "docs",
-     "docsPhase2",
+     "behaviourDoc",
      "note"
     ],
     "properties": {
@@ -103,7 +103,7 @@
      "sourceStatus": {
       "enum": [
        "read",
-       "report",
+       "cited",
        "unconfirmed"
       ]
      },
@@ -164,7 +164,7 @@
      "docs": {
       "type": "string"
      },
-     "docsPhase2": {
+     "behaviourDoc": {
       "type": "boolean"
      },
      "note": {

@@ -18,7 +18,7 @@ OUT = ROOT / "spec/catalog/catalog.md"
 
 KINDS = {"predicate", "format", "parse", "generate", "inspect", "lookup", "list", "convert", "calendar", "network"}
 PROVENANCE = {"official", "consensus", "none"}
-SOURCE_STATUS = {"read", "report", "unconfirmed"}
+SOURCE_STATUS = {"read", "cited", "unconfirmed"}
 STATUS = {"ship", "hold"}
 RULE_ID = re.compile(r"`([a-zA-Z0-9]+\.R\d+)`")
 
@@ -67,9 +67,9 @@ def errors(cat, sources):
 
 
 def doc_errors(cat):
-    """Every function marked docsPhase2 has both docs, and both carry the same rule ids."""
+    """Every function marked behaviourDoc has both docs, and both carry the same rule ids."""
     errs = []
-    for d in sorted({f["domain"] for f in cat["functions"] if f["docsPhase2"]}):
+    for d in sorted({f["domain"] for f in cat["functions"] if f["behaviourDoc"]}):
         pt = ROOT / f"spec/domains/{d}/rules.pt-br.md"
         en = ROOT / f"spec/domains/{d}/rules.en.md"
         if not pt.exists() or not en.exists():
@@ -103,14 +103,14 @@ def render(cat):
         "Provenance: " + ", ".join(f"{k} {v}" for k, v in sorted(Counter(f["provenance"] for f in fs).items()))
         + ". Source status: " + ", ".join(f"{k} {v}" for k, v in sorted(Counter(f["sourceStatus"] for f in fs).items())) + ".",
         "",
-        "Legend: **core** = in brazilian-utils' core 40; **bu** = id exists in brazilian-utils; **P2 doc** = behaviour doc due in Phase 2. "
+        "Legend: **core** = in brazilian-utils' core 40; **bu** = id exists in brazilian-utils; **doc** = has a behaviour doc. "
         "Partial holds (a UF, a variant) are listed under the table.",
         "",
         "## Functions",
         "",
     ]
     for fam in sorted({f["family"] for f in fs}):
-        lines += [f"### {fam}", "", "| Id | Kind | Pkg | Provenance | Source status | Sources | Status | core | bu | P2 doc | Note |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+        lines += [f"### {fam}", "", "| Id | Kind | Pkg | Provenance | Source status | Sources | Status | core | bu | doc | Note |", "|---|---|---|---|---|---|---|---|---|---|---|"]
         for f in (f for f in fs if f["family"] == fam):
             status = f["status"] if f["status"] == "ship" else f"**hold ({f['holdDecision']})**"
             if f["holds"]:
@@ -119,7 +119,7 @@ def render(cat):
             lines.append(
                 f"| `{f['id']}` | {f['kind']}{mode} | {f['package']} | {f['provenance']} | {f['sourceStatus']} | "
                 f"{', '.join(f['sources'])} | {status} | {'✓' if f['core40'] else ''} | {'✓' if f['inBrazilianUtils'] else 'new'} | "
-                f"{'✓' if f['docsPhase2'] else ''} | {cell(f['holdReason'] or f['note'])} |"
+                f"{'✓' if f['behaviourDoc'] else ''} | {cell(f['holdReason'] or f['note'])} |"
             )
         lines.append("")
     lines += ["## Partial holds", "", "| Function | Item | Decision | Behaviour while on hold |", "|---|---|---|---|"]

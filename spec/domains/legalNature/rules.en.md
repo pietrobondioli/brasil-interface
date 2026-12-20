@@ -1,25 +1,25 @@
 # Legal nature codes (`legalNature`)
 
-> Provenance: **official** · Source status: **read** · Family: `legal-and-registries` · Catalog: `legalNature.isValid`, `legalNature.getDescription`, `legalNature.list` (behaviour doc now); `legalNature.format`, `legalNature.generate`, `legalNature.get`, `legalNature.listByCategory`, `legalNature.parse` (later phase) · Status: ship (data not yet parsed)
+> Provenance: **official** · Source status: **read** · Family: `legal-and-registries` · Catalog: `legalNature.isValid`, `legalNature.getDescription`, `legalNature.list` (with a behaviour doc); `legalNature.format`, `legalNature.generate`, `legalNature.get`, `legalNature.listByCategory`, `legalNature.parse` (no behaviour doc yet) · Status: ship (data not yet parsed)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
 ## What it is
 
-The CONCLA/IBGE table of legal nature codes (Tabela de Natureza Jurídica 2021). It is a list of codes, each with a description. The catalog puts its data in the package `data.classifications`, which also holds the CNAE and CBO tables. The reports we have do not contain the table: the codes and descriptions must come from the CONCLA 2021 PDF.
+The CONCLA/IBGE table of legal nature codes (Tabela de Natureza Jurídica 2021). It is a list of codes, each with a description. The catalog puts its data in the package `data.classifications`, which also holds the CNAE and CBO tables. No source we have reproduces the table: the codes and descriptions must come from the CONCLA 2021 PDF.
 
 ## Sources
 
 | Id | Source | Tier | Locator | Status | Notes |
 |---|---|---|---|---|---|
-| `concla-natureza-juridica` | Tabela de Natureza Jurídica 2021, IBGE/CONCLA | 1 | PDF `CONCLA-TNJ2021-EstruturaDetalhada.pdf` (sources-3 #37) | read | Usable: a readable official structure (395 text runs). The only source for the table. Not parsed yet. Its publication date is not in the report row (C-VER-3). |
-| `dr-partd` (proposed) | Deep research, Part D, CONCLA row | 2 | `deep-research.txt` lines 1225-1240 | read | Gives "92 códigos vigentes em 5 grupos". Tier 2 count, not checked. Not used as data. Not in `sources.json`: add it. |
+| `concla-natureza-juridica` | Tabela de Natureza Jurídica 2021, IBGE/CONCLA | 1 | PDF `CONCLA-TNJ2021-EstruturaDetalhada.pdf` | read | Usable: a readable official structure (395 text runs). The only source for the table. Not parsed yet. Its publication date is not recorded yet (C-VER-3). |
+| `dr-partd` | Secondary research compilation (Dec 2026), Part D, CONCLA entry | 2 | Part D, CONCLA entry | read | Gives "92 códigos vigentes em 5 grupos". Tier 2 count, not checked. Not used as data. |
 
 Not used, with the reason:
 
-- sources-3 #35 and #36 (CONCLA pages, `correspondencias` and `natjur-estrutura/natureza-juridica-2021`): HTTP 403, Cloudflare challenge. Bot protection, not a dead link. Not bypassed.
-- sources-3 #38 (`correspTNJ1995-2002-2003.xls`): fetched, not read. Covers earlier years' correspondences, not the 2021 table.
-- sources-3 #39 (`correspTNJ2003(1`): malformed URL in the report. Not used.
+- The CONCLA web pages for the correspondences and for the 2021 nature table: HTTP 403, Cloudflare challenge. Bot protection, not a dead link. Not bypassed.
+- `correspTNJ1995-2002-2003.xls`: downloaded, not read. Covers earlier years' correspondences, not the 2021 table.
+- `correspTNJ2003(1`: malformed URL in our source notes. Not used.
 
 What the sources do **not** settle: the codes, their format, the descriptions, the number of records in the 2021 PDF, and whether 2021 is the current version (open points 1 to 3, 6).
 
@@ -30,13 +30,13 @@ What the sources do **not** settle: the codes, their format, the descriptions, t
 | `legalNature.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) |
 | `legalNature.getDescription` | lookup | `(key: string) -> Record \| none` (the record carries the description) | none | `invalid_input` for a malformed key. `none` for a well-formed code not in the table (C-NULL-1) |
 | `legalNature.list` | list | `(filter?, options?) -> Record[]` | filter: none stated (open point 4) | empty list only when a filter matches nothing |
-| `legalNature.format` | format | `(value: string) -> string` | none stated | Later phase |
-| `legalNature.generate` | generate | `(options?) -> string` | none stated | Later phase |
-| `legalNature.get` | lookup | `(key: string) -> Record \| none` | none stated | Later phase |
-| `legalNature.listByCategory` | list | `(filter, options?) -> Record[]` | none stated | Later phase |
-| `legalNature.parse` | parse | `(value: string) -> string` | none stated | Later phase |
+| `legalNature.format` | format | `(value: string) -> string` | none stated | No behaviour doc yet |
+| `legalNature.generate` | generate | `(options?) -> string` | none stated | No behaviour doc yet |
+| `legalNature.get` | lookup | `(key: string) -> Record \| none` | none stated | No behaviour doc yet |
+| `legalNature.listByCategory` | list | `(filter, options?) -> Record[]` | none stated | No behaviour doc yet |
+| `legalNature.parse` | parse | `(value: string) -> string` | none stated | No behaviour doc yet |
 
-Signatures of the later-phase functions are from the catalog kinds only. Their rules are not written here.
+Signatures of the functions without a behaviour doc come from the catalog kinds only. Their rules are not written here yet.
 
 ## Normalisation
 
@@ -48,13 +48,13 @@ Signatures of the later-phase functions are from the catalog kinds only. Their r
 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `legalNature.R1` | The table is CONCLA's Tabela de Natureza Jurídica 2021. It is the only source for codes and descriptions, for every function | all | `concla-natureza-juridica` (sources-3 #37) | official | read |
+| `legalNature.R1` | The table is CONCLA's Tabela de Natureza Jurídica 2021. It is the only source for codes and descriptions, for every function | all | `concla-natureza-juridica` | official | read |
 | `legalNature.R2` | The data is built from the 2021 PDF, into `data.classifications` (legal nature rows). One record per code in the PDF. No code or description is typed by hand. The data version is the PDF's publication date (C-VER-3), not yet stated | all | `concla-natureza-juridica`; catalog `data.classifications` | official | read (table not parsed) |
 | `legalNature.R3` | `isValid(value)` is `true` when the value, after R6, equals a code of the table. Otherwise `false`. It never raises because of the value | isValid | `concla-natureza-juridica`; C-SIG-1 | official | read |
 | `legalNature.R4` | `getDescription(key)` returns the record of a code in the table. A well-formed code that is not in the table gives `none`. An empty, non-string or malformed key gives `invalid_input` | getDescription | `concla-natureza-juridica`; C-NULL-1, C-ERR-1 | convention | read |
 | `legalNature.R5` | `list()` returns every record of the table, one per code, in PDF order. An empty list is never returned for the full table. A filter, if any, is open (open point 4) | list | `concla-natureza-juridica`; C-NULL-2 | convention | read |
 | `legalNature.R6` | Normalisation: the value is a string, leading and trailing whitespace are removed (C-NORM-1, C-NORM-2). Nothing else is removed until R7 is read | all | C-NORM-1, C-NORM-2 | convention | - |
-| `legalNature.R7` | Code format: length, digits or letters, leading zeros, separators and case. No report we have states them | all | none | none | unconfirmed |
+| `legalNature.R7` | Code format: length, digits or letters, leading zeros, separators and case. No source we have states them | all | none | none | unconfirmed |
 
 ## Edge cases
 
@@ -67,7 +67,7 @@ Signatures of the later-phase functions are from the catalog kinds only. Their r
 
 ## Examples
 
-No report contains a legal nature code or description. Every example that needs a real code is **pending data**: fill it from the 2021 PDF, then set the case kind to `official`. No code or description is invented here.
+No source we have contains a legal nature code or description. Every example that needs a real code is **pending data**: fill it from the 2021 PDF, then set the case kind to `official`. No code or description is invented here.
 
 | Input | Function | Result | Rules | Case source kind | Source |
 |---|---|---|---|---|---|
@@ -82,9 +82,9 @@ No report contains a legal nature code or description. Every example that needs 
 
 ## Open points
 
-1. **Code format (R7).** Length, digits or letters, leading zeros, separators and case are not in any report. Read them from the PDF. Until then R3 and R4 cannot be tested for padded, lower-case or malformed keys, and every real-code example waits.
-2. **Record fields.** The PDF gives codes and descriptions. Whether it also has groups, levels or parent codes, and which of these become record fields (C-NAME-5), is not stated. Pietro decides the record shape after the PDF is read.
-3. **Count and data version.** The deep research says "92 códigos vigentes em 5 grupos" (Tier 2, Part D). That is a secondary count and is not checked. The PDF count wins. The data version (C-VER-3) needs the PDF's publication date, which is not in the report row.
-4. **Filter on `list`.** The catalog gives `list` no filter. `listByCategory` (later phase) is the filtered one. Confirm `list` takes no filter. If it does, R5 changes.
-5. **Scope of the PDF.** `sources-3` says the 2021 PDF is usable but does not say it was parsed. The other CONCLA files (35 to 39) are blocked, malformed or not needed for 2021. Do not bypass the Cloudflare challenge (sources-3 #35 records it as "Not bypassed").
-6. **Version in force.** No report checked whether a later CONCLA revision replaced the 2021 table. Confirm 2021 is current before the data is released.
+1. **Code format (R7).** Open: what are the length, the digits or letters, the leading zeros, the separators and the case of a code? No source we have states them. Read them from the PDF. Until then R3 and R4 cannot be tested for padded, lower-case or malformed keys, and every real-code example waits.
+2. **Record fields.** Open: does the PDF also give groups, levels or parent codes, and which of them become record fields (C-NAME-5)? Decide after the PDF is read.
+3. **Count and data version.** The secondary compilation says "92 códigos vigentes em 5 grupos" (Tier 2, Part D). That count is not checked, so the PDF count wins. Open: what is the data version (C-VER-3)? It needs the PDF's publication date, which is not recorded yet.
+4. **Filter on `list`.** Open: does `list` take a filter? The catalog gives it none. `listByCategory` (no behaviour doc yet) is the filtered one. If `list` takes one, R5 changes.
+5. **Scope of the PDF.** Open: has the 2021 PDF been parsed into data? It is usable, but no data has been read from it yet. The other CONCLA files listed above are blocked, malformed or not needed for 2021.
+6. **Version in force.** Open: is 2021 the current CONCLA revision? No source we have checks whether a later revision replaced it. Confirm before the data is released.

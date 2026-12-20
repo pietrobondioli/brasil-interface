@@ -18,7 +18,7 @@ Copy this into `spec/domains/<domain>/rules.pt-br.md` and `rules.en.md`. Keep th
 ```markdown
 # <Domain title> (`<domain>`)
 
-> Provenance: **official | consensus | none** · Source status: **read | report | unconfirmed** · Family: `<family>` · Catalog: `<domain>.<op>`, … · Status: ship | hold (D<n>)
+> Provenance: **official | consensus | none** · Source status: **read | cited | unconfirmed** · Family: `<family>` · Catalog: `<domain>.<op>`, … · Status: ship | hold (D<n>)
 
 ## What it is
 
@@ -28,15 +28,15 @@ Two to four sentences: what the identifier or table is, who issues it, length an
 
 | Id | Source | Tier | Locator | Status | Notes |
 |---|---|---|---|---|---|
-| `<source-id from catalog/sources.json>` | Act, number, date | 1 or 2 | Art. / page / question | read / report / unconfirmed | Dead link, wrong citation, version conflict… |
+| `<source-id from catalog/sources.json>` | Act, number, date | 1 or 2 | Art. / page / question | read / cited / unconfirmed | Dead link, wrong citation, version conflict… |
 
-Name every source the rules below cite, and say what each one does **not** settle. List wrong citations found in Phase 1 so nobody re-adds them.
+Name every source the rules below cite, and say what each one does **not** settle. List known wrong citations so nobody re-adds them.
 
 ## Functions
 
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
-| `<domain>.isValid` | predicate | `(value: string, options?) -> bool` | `mode` (if D18) | none (returns false) |
+| `<domain>.isValid` | predicate | `(value: string, options?) -> bool` | `mode` (if DEC-65) | none (returns false) |
 
 ## Normalisation
 
@@ -49,7 +49,7 @@ One row per rule. A rule is one testable statement. Algorithms are written as nu
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
 | `<domain>.R1` | Canonical form is 11 ASCII digits | all | `C-NORM-6` | convention | n/a |
-| `<domain>.R2` | DV1 = … weights [..], r = s mod 11, map {r<2 → 0, else 11 − r} | isValid, generate | `src-id`, p. 4 | consensus | report |
+| `<domain>.R2` | DV1 = … weights [..], r = s mod 11, map {r<2 → 0, else 11 − r} | isValid, generate | `src-id`, p. 4 | consensus | cited |
 
 Then, for each algorithmic rule, a short worked example with the intermediate sums.
 
@@ -67,5 +67,5 @@ Case source kinds: official, secondary, derived, model, convention (C-PROV-3). N
 
 ## Open points
 
-What is unverified, what blocks an `official` label, which D-decision applies, and what Pietro must decide.
+What is unverified, what blocks an `official` label, which `DEC-n` applies, and which questions are still open.
 ```

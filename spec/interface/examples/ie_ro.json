@@ -1,5 +1,5 @@
 {
- "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written in Phase 5+ from its behaviour doc.",
+ "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written from its behaviour doc.",
  "domain": "ie (RO)",
  "normalisation": {
   "separators": [
@@ -82,7 +82,7 @@
    "source": {
     "kind": "secondary",
     "doc": "sintegra-roteiros-2023",
-    "locator": "Rondonia.pdf p.1-2 (via ie.md)"
+    "locator": "Rondonia.pdf p.1-2 (SINTEGRA printout)"
    }
   },
   {

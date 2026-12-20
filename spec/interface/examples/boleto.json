@@ -1,5 +1,5 @@
 {
- "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written in Phase 5+ from its behaviour doc.",
+ "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written from its behaviour doc.",
  "domain": "boleto (bancário barcode DAC)",
  "normalisation": {
   "separators": [
@@ -107,7 +107,7 @@
    "source": {
     "kind": "secondary",
     "doc": "dr-a14",
-    "locator": "line 441"
+    "locator": "test vectors"
    }
   },
   {
@@ -123,7 +123,7 @@
    "source": {
     "kind": "secondary",
     "doc": "dr-a14",
-    "locator": "line 443 (r = 0 gives 1)"
+    "locator": "test vectors (r = 0 gives 1)"
    }
   }
  ]

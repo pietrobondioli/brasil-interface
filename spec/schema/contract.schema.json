@@ -172,7 +172,7 @@
         "status": {
          "enum": [
           "read",
-          "report",
+          "cited",
           "unconfirmed"
          ]
         }

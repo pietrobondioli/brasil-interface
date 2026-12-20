@@ -1,23 +1,23 @@
 # RENAVAM (`renavam`)
 
-> Provenance: **consensus** · Source status: **report** · Family: `check-digit-documents` · Catalog: `renavam.isValid`, `renavam.generate` · Status: ship (D9)
+> Provenance: **consensus** · Source status: **cited** · Family: `check-digit-documents` · Catalog: `renavam.isValid`, `renavam.generate` · Status: ship (DEC-60)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
 ## What it is
 
-The RENAVAM code is the vehicle registry number of the RENAVAM system. The deep research report (A9) says Portaria DENATRAN 27/2013 consolidates it as an 11-digit code: 10 base digits and 1 check digit. Older historical codes have 9 digits. The Portaria gives the check digit only as "peso 9". The weights and the remainder rule below are consensus (D9).
+The RENAVAM code is the vehicle registry number of the RENAVAM system. The secondary compilation (`dr-a9`) says Portaria DENATRAN 27/2013 consolidates it as an 11-digit code: 10 base digits and 1 check digit. Older historical codes have 9 digits. The Portaria gives the check digit only as "peso 9". The weights and the remainder rule below are consensus (DEC-60).
 
 ## Sources
 
 | Id | Source | Tier | Locator | Status | Notes |
 |---|---|---|---|---|---|
-| `portaria-denatran-27-2013` | Portaria DENATRAN 27/2013 (RENAVAM) | 1 | Article not captured; "peso 9" (per `dr-a9`) | report | Partial read (summary §4a). Says only "peso 9" for the check digit. The 11-digit length and the 9-digit padding come from the report's reading (`dr-a9`, ref. 24). Not confirmed by us |
-| `dr-a9` | Deep research, section A9 (RENAVAM) | 2 | `deep-research.txt` lines 232-240 | read | Weights, `r = (s × 10) mod 11`, the 9-digit padding, five examples (cited to ref. 17, `unknown_url`; two labelled "vetor de ouro") |
+| `portaria-denatran-27-2013` | Portaria DENATRAN 27/2013 (RENAVAM) | 1 | Article not captured; "peso 9" (per `dr-a9`) | cited | Partial read. Says only "peso 9" for the check digit. The 11-digit length and the 9-digit padding come from the compilation's reading (`dr-a9`). Not confirmed by us |
+| `dr-a9` | Secondary research compilation (Dec 2026), section A9 (RENAVAM) | 2 | section A9 | read | Weights, `r = (s × 10) mod 11`, the 9-digit padding, five examples (no traceable source; two labelled "vetor de ouro") |
 
 What the sources do **not** settle: the Portaria text for the weights (it says only "peso 9"), any display mask, and any rule for the all-zero number. No source gives a mask. No source rejects the all-zero number.
 
-Wrong citations: none found for RENAVAM in summary §4c.
+Wrong citations: none found for RENAVAM.
 
 ## Functions
 
@@ -41,13 +41,13 @@ The catalog has no `renavam.format` or `renavam.parse`.
 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `renavam.R1` | The canonical form has 11 ASCII digits: 10 base digits and 1 check digit (position 11) | isValid, generate | `portaria-denatran-27-2013` (11 digits, via `dr-a9`); C-NORM-6 | official | report |
+| `renavam.R1` | The canonical form has 11 ASCII digits: 10 base digits and 1 check digit (position 11) | isValid, generate | `portaria-denatran-27-2013` (11 digits, via `dr-a9`); C-NORM-6 | official | cited |
 | `renavam.R2` | Separators: ASCII space only. Any other character makes the value invalid | all | C-NORM-3 | convention | n/a |
-| `renavam.R3` | A 9-digit value is a historical code. Pad it with two zeros on the left to 11 digits (`00` + the 9 digits). Apply R5 to R7 to the padded value. No other padding exists | isValid | `portaria-denatran-27-2013` via `dr-a9` ("preenchidos com dois zeros à esquerda"); C-NORM-7 | official | report |
+| `renavam.R3` | A 9-digit value is a historical code. Pad it with two zeros on the left to 11 digits (`00` + the 9 digits). Apply R5 to R7 to the padded value. No other padding exists | isValid | `portaria-denatran-27-2013` via `dr-a9` ("preenchidos com dois zeros à esquerda"); C-NORM-7 | official | cited |
 | `renavam.R4` | Any other length (10 digits, or more than 11) makes the value invalid | isValid | C-NORM-7 | convention | n/a |
-| `renavam.R5` | s = Σ dᵢ × wᵢ over digits 1 to 10, with weights w = 3, 2, 9, 8, 7, 6, 5, 4, 3, 2. Digit 11 is not in the sum | isValid, generate | `dr-a9`; `portaria-denatran-27-2013` says only "peso 9" | consensus | report |
-| `renavam.R6` | r = (s × 10) mod 11. DV = 0 if r = 10. Otherwise DV = r. The full map is in the table below | isValid, generate | `dr-a9` | consensus | report |
-| `renavam.R7` | Digit 11 must equal DV from R6. Otherwise the value is invalid | isValid | `dr-a9` | consensus | report |
+| `renavam.R5` | s = Σ dᵢ × wᵢ over digits 1 to 10, with weights w = 3, 2, 9, 8, 7, 6, 5, 4, 3, 2. Digit 11 is not in the sum | isValid, generate | `dr-a9`; `portaria-denatran-27-2013` says only "peso 9" | consensus | cited |
+| `renavam.R6` | r = (s × 10) mod 11. DV = 0 if r = 10. Otherwise DV = r. The full map is in the table below | isValid, generate | `dr-a9` | consensus | cited |
+| `renavam.R7` | Digit 11 must equal DV from R6. Otherwise the value is invalid | isValid | `dr-a9` | consensus | cited |
 | `renavam.R8` | generate returns a value that passes R1 and R5 to R7. The 10 base digits are uniform random. Test data only (C-SIG-5) | generate | C-SIG-5 | convention | n/a |
 
 Remainder map for R6, written in full. Row m is s mod 11. Row r is (s × 10) mod 11, which is the same as (11 − m) mod 11:
@@ -107,9 +107,9 @@ Round-trip property (C-SIG-3 does not apply: there is no `parse` or `format`). F
 
 ## Open points
 
-1. **Padding (R3).** The 9-digit rule is the report's reading of Portaria 27/2013 (A9: "devendo códigos históricos de 9 dígitos ser preenchidos com dois zeros à esquerda"). Summary §4a marks the Portaria as a partial read, and we have not read this sentence. `isValid` follows the report and accepts 9 digits after padding. If the Portaria text says otherwise, R3 and the 9-digit rows change. Pietro: read the Portaria before R3 is final.
-2. **Weights and remainder.** The Portaria says only "peso 9". The weights (R5) and the remainder rule (R6) are consensus (`dr-a9`, ref. 16). The function label stays `consensus` until the Portaria or another Tier 1 text gives them.
-3. **All-zero number.** `00000000000` passes R5 to R7. It is the only all-same string that passes. No source rejects it. This is the same question as PIS D11 (`pis.R6`). Pietro: reject it as a convention, or accept it as valid (current behaviour).
-4. **Separators.** ASCII space only, under C-NORM-3, because no source gives a display mask. `-` and `.` are invalid. Pietro: confirm this, or name the separators to accept.
-5. **`generate` options.** The catalog lists none. No display mask exists in the sources, so no `formatted` option is added here. Confirm.
-6. **Unsourced vectors.** The five examples in A9 are cited to ref. 17 (`unknown_url`). Two are labelled "vetor de ouro" with no source. They are kept as `secondary` only.
+1. **Padding (R3).** The 9-digit rule comes from the compilation's reading of Portaria 27/2013 (`dr-a9`: "devendo códigos históricos de 9 dígitos ser preenchidos com dois zeros à esquerda"). The Portaria is a partial read, and we have not read this sentence. `isValid` follows the compilation and accepts 9 digits after padding. If the Portaria text says otherwise, R3 and the 9-digit rows change. Open: does the Portaria text confirm the 9-digit padding in R3?
+2. **Weights and remainder.** The Portaria says only "peso 9". The weights (R5) and the remainder rule (R6) are consensus (`dr-a9`). The function label stays `consensus` until the Portaria or another Tier 1 text gives them.
+3. **All-zero number.** `00000000000` passes R5 to R7. It is the only all-same string that passes. No source rejects it. The same question applies to PIS (DEC-62, `pis.R6`). Open: reject it as a convention, or accept it as valid (current behaviour)?
+4. **Separators.** ASCII space only, under C-NORM-3, because no source gives a display mask. `-` and `.` are invalid. Open: keep this, or name the separators to accept?
+5. **`generate` options.** The catalog lists none. No display mask exists in the sources, so no `formatted` option is added here. Open: should `renavam.generate` take a `formatted` option once a display mask is sourced?
+6. **Unsourced vectors.** The five examples in `dr-a9` have no traceable source. Two are labelled "vetor de ouro" with no source. They are kept as `secondary` only.

@@ -14,7 +14,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "lei-662-1949",
     "lei-6802-1980",
@@ -28,7 +28,7 @@
    "holds": [
     {
      "item": "State holidays for 7 UFs",
-     "decision": "D6",
+     "decision": "DEC-57",
      "behaviour": "unsupported for those UFs"
     }
    ],
@@ -36,8 +36,8 @@
    "mcpTool": "lookup",
    "cli": "brasili date add-business-days",
    "docs": "spec/domains/date/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D6, D7: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+   "behaviourDoc": false,
+   "note": "DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
   },
   {
    "id": "date.convertToWords",
@@ -50,7 +50,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "lei-662-1949",
     "lei-6802-1980",
@@ -66,8 +66,8 @@
    "mcpTool": "convert",
    "cli": "brasili date convert-to-words",
    "docs": "spec/domains/date/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: our own words spec. D6, D7: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+   "behaviourDoc": false,
+   "note": "DEC-60: our own words spec. DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
   },
   {
    "id": "date.differenceInBusinessDays",
@@ -80,7 +80,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "lei-662-1949",
     "lei-6802-1980",
@@ -94,7 +94,7 @@
    "holds": [
     {
      "item": "State holidays for 7 UFs",
-     "decision": "D6",
+     "decision": "DEC-57",
      "behaviour": "unsupported for those UFs"
     }
    ],
@@ -102,8 +102,8 @@
    "mcpTool": "lookup",
    "cli": "brasili date difference-in-business-days",
    "docs": "spec/domains/date/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D6, D7: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+   "behaviourDoc": false,
+   "note": "DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
   },
   {
    "id": "date.getHolidays",
@@ -116,7 +116,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "lei-662-1949",
     "lei-6802-1980",
@@ -130,7 +130,7 @@
    "holds": [
     {
      "item": "State holidays for ES, MS, RN, RS, RR, SE, TO",
-     "decision": "D6",
+     "decision": "DEC-57",
      "behaviour": "unsupported for those UFs"
     }
    ],
@@ -138,8 +138,8 @@
    "mcpTool": "lookup",
    "cli": "brasili date get-holidays",
    "docs": "spec/domains/date/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D6, D7: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+   "behaviourDoc": false,
+   "note": "DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
   },
   {
    "id": "date.isBusinessDay",
@@ -152,7 +152,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "lei-662-1949",
     "lei-6802-1980",
@@ -166,7 +166,7 @@
    "holds": [
     {
      "item": "State holidays for ES, MS, RN, RS, RR, SE, TO",
-     "decision": "D6",
+     "decision": "DEC-57",
      "behaviour": "unsupported for those UFs"
     }
    ],
@@ -174,8 +174,8 @@
    "mcpTool": "lookup",
    "cli": "brasili date is-business-day",
    "docs": "spec/domains/date/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D6, D7: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+   "behaviourDoc": false,
+   "note": "DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
   },
   {
    "id": "date.isHoliday",
@@ -188,7 +188,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "lei-662-1949",
     "lei-6802-1980",
@@ -202,12 +202,12 @@
    "holds": [
     {
      "item": "State holidays for ES, MS, RN, RS, RR, SE, TO",
-     "decision": "D6",
+     "decision": "DEC-57",
      "behaviour": "state scope raises unsupported; national scope works"
     },
     {
      "item": "Municipal holidays (e.g. Manaus 8 Dec)",
-     "decision": "D7",
+     "decision": "DEC-58",
      "behaviour": "out of v1.0; no municipal scope"
     }
    ],
@@ -215,8 +215,8 @@
    "mcpTool": "lookup",
    "cli": "brasili date is-holiday",
    "docs": "spec/domains/date/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D6, D7: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+   "behaviourDoc": true,
+   "note": "DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
   },
   {
    "id": "date.subBusinessDays",
@@ -229,7 +229,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "lei-662-1949",
     "lei-6802-1980",
@@ -243,7 +243,7 @@
    "holds": [
     {
      "item": "State holidays for 7 UFs",
-     "decision": "D6",
+     "decision": "DEC-57",
      "behaviour": "unsupported for those UFs"
     }
    ],
@@ -251,8 +251,8 @@
    "mcpTool": "lookup",
    "cli": "brasili date sub-business-days",
    "docs": "spec/domains/date/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D6, D7: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+   "behaviourDoc": false,
+   "note": "DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
   },
   {
    "id": "caepf.format",
@@ -265,7 +265,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1828-2018",
     "dr-a8"
@@ -278,8 +278,8 @@
    "mcpTool": "format",
    "cli": "brasili caepf format",
    "docs": "spec/domains/caepf/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: +12 mod 100 offset."
+   "behaviourDoc": false,
+   "note": "DEC-60: +12 mod 100 offset."
   },
   {
    "id": "caepf.isValid",
@@ -292,7 +292,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1828-2018",
     "dr-a8"
@@ -305,8 +305,8 @@
    "mcpTool": "validate",
    "cli": "brasili caepf is-valid",
    "docs": "spec/domains/caepf/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: +12 mod 100 offset."
+   "behaviourDoc": false,
+   "note": "DEC-60: +12 mod 100 offset."
   },
   {
    "id": "caepf.parse",
@@ -319,7 +319,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1828-2018",
     "dr-a8"
@@ -332,8 +332,8 @@
    "mcpTool": "parse",
    "cli": "brasili caepf parse",
    "docs": "spec/domains/caepf/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: +12 mod 100 offset."
+   "behaviourDoc": false,
+   "note": "DEC-60: +12 mod 100 offset."
   },
   {
    "id": "cei.format",
@@ -346,7 +346,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1828-2018",
     "dr-a8"
@@ -359,8 +359,8 @@
    "mcpTool": "format",
    "cli": "brasili cei format",
    "docs": "spec/domains/cei/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9."
+   "behaviourDoc": false,
+   "note": "DEC-60."
   },
   {
    "id": "cei.isValid",
@@ -373,7 +373,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1828-2018",
     "dr-a8"
@@ -386,8 +386,8 @@
    "mcpTool": "validate",
    "cli": "brasili cei is-valid",
    "docs": "spec/domains/cei/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9."
+   "behaviourDoc": false,
+   "note": "DEC-60."
   },
   {
    "id": "cei.parse",
@@ -400,7 +400,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1828-2018",
     "dr-a8"
@@ -413,8 +413,8 @@
    "mcpTool": "parse",
    "cli": "brasili cei parse",
    "docs": "spec/domains/cei/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9."
+   "behaviourDoc": false,
+   "note": "DEC-60."
   },
   {
    "id": "cnh.format",
@@ -427,7 +427,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "res-contran-1020-2025",
     "res-contran-886-2021",
@@ -441,8 +441,8 @@
    "mcpTool": "format",
    "cli": "brasili cnh format",
    "docs": "spec/domains/cnh/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D12: structure official (Res. 1.020/2025 art. 10, read); check digit with dsc step is consensus. Open: Res. 192/2006 weights; letters in 'caracteres'."
+   "behaviourDoc": true,
+   "note": "DEC-63: structure official (Res. 1.020/2025 art. 10, read); check digit with dsc step is consensus. Open: Res. 192/2006 weights; letters in 'caracteres'."
   },
   {
    "id": "cnh.generate",
@@ -455,7 +455,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "res-contran-1020-2025",
     "res-contran-886-2021",
@@ -469,8 +469,8 @@
    "mcpTool": "generate",
    "cli": "brasili cnh generate",
    "docs": "spec/domains/cnh/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D12: structure official (Res. 1.020/2025 art. 10, read); check digit with dsc step is consensus. Open: Res. 192/2006 weights; letters in 'caracteres'."
+   "behaviourDoc": true,
+   "note": "DEC-63: structure official (Res. 1.020/2025 art. 10, read); check digit with dsc step is consensus. Open: Res. 192/2006 weights; letters in 'caracteres'."
   },
   {
    "id": "cnh.isValid",
@@ -483,7 +483,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "res-contran-1020-2025",
     "res-contran-886-2021",
@@ -497,8 +497,8 @@
    "mcpTool": "validate",
    "cli": "brasili cnh is-valid",
    "docs": "spec/domains/cnh/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D12: dsc step; reject all-same digits (consensus). D12: structure official (Res. 1.020/2025 art. 10, read); check digit with dsc step is consensus. Open: Res. 192/2006 weights; letters in 'caracteres'."
+   "behaviourDoc": true,
+   "note": "DEC-63: dsc step; reject all-same digits (consensus). DEC-63: structure official (Res. 1.020/2025 art. 10, read); check digit with dsc step is consensus. Open: Res. 192/2006 weights; letters in 'caracteres'."
   },
   {
    "id": "cnh.parse",
@@ -511,7 +511,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "res-contran-1020-2025",
     "res-contran-886-2021",
@@ -525,8 +525,8 @@
    "mcpTool": "parse",
    "cli": "brasili cnh parse",
    "docs": "spec/domains/cnh/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D12: structure official (Res. 1.020/2025 art. 10, read); check digit with dsc step is consensus. Open: Res. 192/2006 weights; letters in 'caracteres'."
+   "behaviourDoc": true,
+   "note": "DEC-63: structure official (Res. 1.020/2025 art. 10, read); check digit with dsc step is consensus. Open: Res. 192/2006 weights; letters in 'caracteres'."
   },
   {
    "id": "cno.format",
@@ -539,7 +539,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1845-2018",
     "serpro-cno",
@@ -553,8 +553,8 @@
    "mcpTool": "format",
    "cli": "brasili cno format",
    "docs": "spec/domains/cno/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: CNO keeps the CEI number and its check digit."
+   "behaviourDoc": false,
+   "note": "DEC-60: CNO keeps the CEI number and its check digit."
   },
   {
    "id": "cno.isValid",
@@ -567,7 +567,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1845-2018",
     "serpro-cno",
@@ -581,8 +581,8 @@
    "mcpTool": "validate",
    "cli": "brasili cno is-valid",
    "docs": "spec/domains/cno/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: CNO keeps the CEI number and its check digit."
+   "behaviourDoc": false,
+   "note": "DEC-60: CNO keeps the CEI number and its check digit."
   },
   {
    "id": "cno.parse",
@@ -595,7 +595,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1845-2018",
     "serpro-cno",
@@ -609,8 +609,8 @@
    "mcpTool": "parse",
    "cli": "brasili cno parse",
    "docs": "spec/domains/cno/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: CNO keeps the CEI number and its check digit."
+   "behaviourDoc": false,
+   "note": "DEC-60: CNO keeps the CEI number and its check digit."
   },
   {
    "id": "cnpj.format",
@@ -637,8 +637,8 @@
    "mcpTool": "format",
    "cli": "brasili cnpj format",
    "docs": "spec/domains/cnpj/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D13: alphanumeric supported, upper-case only. Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
+   "behaviourDoc": true,
+   "note": "Alphanumeric supported; lower-case letters are upper-cased first (DEC-13). Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
   },
   {
    "id": "cnpj.generate",
@@ -665,8 +665,8 @@
    "mcpTool": "generate",
    "cli": "brasili cnpj generate",
    "docs": "spec/domains/cnpj/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D13: alphanumeric supported, upper-case only. Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
+   "behaviourDoc": true,
+   "note": "Alphanumeric supported; lower-case letters are upper-cased first (DEC-13). Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
   },
   {
    "id": "cnpj.getInfo",
@@ -693,8 +693,8 @@
    "mcpTool": "inspect",
    "cli": "brasili cnpj get-info",
    "docs": "spec/domains/cnpj/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D13: alphanumeric supported, upper-case only. Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
+   "behaviourDoc": true,
+   "note": "Alphanumeric supported; lower-case letters are upper-cased first (DEC-13). Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
   },
   {
    "id": "cnpj.isValid",
@@ -721,8 +721,8 @@
    "mcpTool": "validate",
    "cli": "brasili cnpj is-valid",
    "docs": "spec/domains/cnpj/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D13: alphanumeric supported, upper-case only. Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
+   "behaviourDoc": true,
+   "note": "Alphanumeric supported; lower-case letters are upper-cased first (DEC-13). Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
   },
   {
    "id": "cnpj.parse",
@@ -749,8 +749,8 @@
    "mcpTool": "parse",
    "cli": "brasili cnpj parse",
    "docs": "spec/domains/cnpj/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D13: alphanumeric supported, upper-case only. Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
+   "behaviourDoc": true,
+   "note": "Alphanumeric supported; lower-case letters are upper-cased first (DEC-13). Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
   },
   {
    "id": "cns.format",
@@ -763,7 +763,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "portaria-gm-ms-940-2011",
     "dr-a7"
@@ -776,8 +776,8 @@
    "mcpTool": "format",
    "cli": "brasili cns format",
    "docs": "spec/domains/cns/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: provisional numbers (7-9) rule from consensus."
+   "behaviourDoc": false,
+   "note": "DEC-60: provisional numbers (7-9) rule from consensus."
   },
   {
    "id": "cns.isValid",
@@ -790,7 +790,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "portaria-gm-ms-940-2011",
     "dr-a7"
@@ -803,8 +803,8 @@
    "mcpTool": "validate",
    "cli": "brasili cns is-valid",
    "docs": "spec/domains/cns/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: provisional numbers (7-9) rule from consensus."
+   "behaviourDoc": false,
+   "note": "DEC-60: provisional numbers (7-9) rule from consensus."
   },
   {
    "id": "cns.parse",
@@ -817,7 +817,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "portaria-gm-ms-940-2011",
     "dr-a7"
@@ -830,8 +830,8 @@
    "mcpTool": "parse",
    "cli": "brasili cns parse",
    "docs": "spec/domains/cns/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: provisional numbers (7-9) rule from consensus."
+   "behaviourDoc": false,
+   "note": "DEC-60: provisional numbers (7-9) rule from consensus."
   },
   {
    "id": "cpf.format",
@@ -844,7 +844,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "lei-14534-2023",
     "dr-a1",
@@ -859,8 +859,8 @@
    "mcpTool": "format",
    "cli": "brasili cpf format",
    "docs": "spec/domains/cpf/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D10: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean, summary impact 4)."
+   "behaviourDoc": true,
+   "note": "DEC-61: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean model, `lean-cpf-model`)."
   },
   {
    "id": "cpf.generate",
@@ -873,7 +873,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "lei-14534-2023",
     "dr-a1",
@@ -887,8 +887,8 @@
    "mcpTool": "generate",
    "cli": "brasili cpf generate",
    "docs": "spec/domains/cpf/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D10: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean, summary impact 4)."
+   "behaviourDoc": true,
+   "note": "DEC-61: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean model, `lean-cpf-model`)."
   },
   {
    "id": "cpf.getInfo",
@@ -901,7 +901,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "lei-14534-2023",
     "dr-a1",
@@ -915,8 +915,8 @@
    "mcpTool": "inspect",
    "cli": "brasili cpf get-info",
    "docs": "spec/domains/cpf/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D10: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean, summary impact 4)."
+   "behaviourDoc": true,
+   "note": "DEC-61: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean model, `lean-cpf-model`)."
   },
   {
    "id": "cpf.isValid",
@@ -929,7 +929,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "lei-14534-2023",
     "dr-a1",
@@ -943,8 +943,8 @@
    "mcpTool": "validate",
    "cli": "brasili cpf is-valid",
    "docs": "spec/domains/cpf/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D10: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean, summary impact 4)."
+   "behaviourDoc": true,
+   "note": "DEC-61: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean model, `lean-cpf-model`)."
   },
   {
    "id": "cpf.parse",
@@ -957,7 +957,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "lei-14534-2023",
     "dr-a1",
@@ -971,8 +971,8 @@
    "mcpTool": "parse",
    "cli": "brasili cpf parse",
    "docs": "spec/domains/cpf/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D10: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean, summary impact 4)."
+   "behaviourDoc": true,
+   "note": "DEC-61: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean model, `lean-cpf-model`)."
   },
   {
    "id": "pis.format",
@@ -985,7 +985,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "siprev-rv03",
     "ans-sib-xml-2019",
@@ -999,8 +999,8 @@
    "mcpTool": "format",
    "cli": "brasili pis format",
    "docs": "spec/domains/pis/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D11: SIPREV RV_03 algorithm; all-zero rejected (convention, ANS code accepts it)."
+   "behaviourDoc": true,
+   "note": "DEC-62: SIPREV RV_03 algorithm. Checks shape only (C-SIG-2)."
   },
   {
    "id": "pis.generate",
@@ -1013,7 +1013,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "siprev-rv03",
     "ans-sib-xml-2019",
@@ -1027,8 +1027,8 @@
    "mcpTool": "generate",
    "cli": "brasili pis generate",
    "docs": "spec/domains/pis/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D11: SIPREV RV_03 algorithm; all-zero rejected (convention, ANS code accepts it)."
+   "behaviourDoc": true,
+   "note": "DEC-62: SIPREV RV_03 algorithm; never returns all-zero."
   },
   {
    "id": "pis.isValid",
@@ -1041,7 +1041,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "siprev-rv03",
     "ans-sib-xml-2019",
@@ -1055,8 +1055,8 @@
    "mcpTool": "validate",
    "cli": "brasili pis is-valid",
    "docs": "spec/domains/pis/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D11: reject all-zero (convention). D11: SIPREV RV_03 algorithm; all-zero rejected (convention, ANS code accepts it)."
+   "behaviourDoc": true,
+   "note": "DEC-62: SIPREV RV_03 algorithm; all-zero rejected (convention; the ANS code accepts it)."
   },
   {
    "id": "pis.parse",
@@ -1069,7 +1069,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "siprev-rv03",
     "ans-sib-xml-2019",
@@ -1083,8 +1083,8 @@
    "mcpTool": "parse",
    "cli": "brasili pis parse",
    "docs": "spec/domains/pis/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D11: SIPREV RV_03 algorithm; all-zero rejected (convention, ANS code accepts it)."
+   "behaviourDoc": true,
+   "note": "DEC-62: SIPREV RV_03 algorithm. Checks shape only (C-SIG-2)."
   },
   {
    "id": "renavam.generate",
@@ -1097,7 +1097,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "portaria-denatran-27-2013",
     "dr-a9"
@@ -1110,8 +1110,8 @@
    "mcpTool": "generate",
    "cli": "brasili renavam generate",
    "docs": "spec/domains/renavam/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D9: Portaria says only 'peso 9'; weights from consensus."
+   "behaviourDoc": true,
+   "note": "DEC-60: Portaria says only 'peso 9'; weights from consensus."
   },
   {
    "id": "renavam.isValid",
@@ -1124,7 +1124,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "portaria-denatran-27-2013",
     "dr-a9"
@@ -1137,8 +1137,8 @@
    "mcpTool": "validate",
    "cli": "brasili renavam is-valid",
    "docs": "spec/domains/renavam/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D9: Portaria says only 'peso 9'; weights from consensus."
+   "behaviourDoc": true,
+   "note": "DEC-60: Portaria says only 'peso 9'; weights from consensus."
   },
   {
    "id": "rg.format",
@@ -1151,7 +1151,7 @@
    "inBrazilianUtils": false,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "decreto-10977-2022",
     "dr-a5"
@@ -1164,8 +1164,8 @@
    "mcpTool": "format",
    "cli": "brasili rg format",
    "docs": "spec/domains/rg/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D5: SP, RJ, MG check digits as consensus; other UFs format only. No RG vector from a real document yet."
+   "behaviourDoc": false,
+   "note": "DEC-56: SP, RJ, MG check digits as consensus; other UFs format only. No RG vector from a real document yet."
   },
   {
    "id": "rg.generate",
@@ -1178,7 +1178,7 @@
    "inBrazilianUtils": false,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "decreto-10977-2022",
     "dr-a5"
@@ -1191,8 +1191,8 @@
    "mcpTool": "generate",
    "cli": "brasili rg generate",
    "docs": "spec/domains/rg/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "SP, RJ, MG only (D5); other UFs raise unsupported. D5: SP, RJ, MG check digits as consensus; other UFs format only. No RG vector from a real document yet."
+   "behaviourDoc": false,
+   "note": "SP, RJ, MG only (DEC-56); other UFs raise unsupported. DEC-56: SP, RJ, MG check digits as consensus; other UFs format only. No RG vector from a real document yet."
   },
   {
    "id": "rg.isValid",
@@ -1205,7 +1205,7 @@
    "inBrazilianUtils": false,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "decreto-10977-2022",
     "dr-a5"
@@ -1216,7 +1216,7 @@
    "holds": [
     {
      "item": "Check digit for UFs other than SP, RJ, MG",
-     "decision": "D5",
+     "decision": "DEC-56",
      "behaviour": "format-only check; option checkDigit raises unsupported"
     }
    ],
@@ -1224,8 +1224,8 @@
    "mcpTool": "validate",
    "cli": "brasili rg is-valid",
    "docs": "spec/domains/rg/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D5: SP, RJ, MG check digits as consensus; other UFs format only. No RG vector from a real document yet."
+   "behaviourDoc": false,
+   "note": "DEC-56: SP, RJ, MG check digits as consensus; other UFs format only. No RG vector from a real document yet."
   },
   {
    "id": "rg.parse",
@@ -1238,7 +1238,7 @@
    "inBrazilianUtils": false,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "decreto-10977-2022",
     "dr-a5"
@@ -1251,8 +1251,8 @@
    "mcpTool": "parse",
    "cli": "brasili rg parse",
    "docs": "spec/domains/rg/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D5: SP, RJ, MG check digits as consensus; other UFs format only. No RG vector from a real document yet."
+   "behaviourDoc": false,
+   "note": "DEC-56: SP, RJ, MG check digits as consensus; other UFs format only. No RG vector from a real document yet."
   },
   {
    "id": "suframa.format",
@@ -1265,7 +1265,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "nfe-nt-2026-002",
     "dr-a12"
@@ -1278,8 +1278,8 @@
    "mcpTool": "format",
    "cli": "brasili suframa format",
    "docs": "spec/domains/suframa/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9."
+   "behaviourDoc": false,
+   "note": "DEC-60."
   },
   {
    "id": "suframa.generate",
@@ -1292,7 +1292,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "nfe-nt-2026-002",
     "dr-a12"
@@ -1305,8 +1305,8 @@
    "mcpTool": "generate",
    "cli": "brasili suframa generate",
    "docs": "spec/domains/suframa/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9."
+   "behaviourDoc": false,
+   "note": "DEC-60."
   },
   {
    "id": "suframa.isValid",
@@ -1319,7 +1319,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "nfe-nt-2026-002",
     "dr-a12"
@@ -1332,8 +1332,8 @@
    "mcpTool": "validate",
    "cli": "brasili suframa is-valid",
    "docs": "spec/domains/suframa/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9."
+   "behaviourDoc": false,
+   "note": "DEC-60."
   },
   {
    "id": "suframa.parse",
@@ -1346,7 +1346,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "nfe-nt-2026-002",
     "dr-a12"
@@ -1359,8 +1359,8 @@
    "mcpTool": "parse",
    "cli": "brasili suframa parse",
    "docs": "spec/domains/suframa/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9."
+   "behaviourDoc": false,
+   "note": "DEC-60."
   },
   {
    "id": "voterId.format",
@@ -1373,7 +1373,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "res-tse-23659-2021",
     "res-tse-20132-1998",
@@ -1387,8 +1387,8 @@
    "mcpTool": "format",
    "cli": "brasili voter-id format",
    "docs": "spec/domains/voterId/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D9, D18: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
+   "behaviourDoc": true,
+   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
   },
   {
    "id": "voterId.generate",
@@ -1401,7 +1401,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "res-tse-23659-2021",
     "res-tse-20132-1998",
@@ -1415,8 +1415,8 @@
    "mcpTool": "generate",
    "cli": "brasili voter-id generate",
    "docs": "spec/domains/voterId/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D9, D18: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
+   "behaviourDoc": true,
+   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
   },
   {
    "id": "voterId.getInfo",
@@ -1429,7 +1429,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "res-tse-23659-2021",
     "res-tse-20132-1998",
@@ -1443,8 +1443,8 @@
    "mcpTool": "inspect",
    "cli": "brasili voter-id get-info",
    "docs": "spec/domains/voterId/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D9, D18: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
+   "behaviourDoc": true,
+   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
   },
   {
    "id": "voterId.isValid",
@@ -1457,7 +1457,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "res-tse-23659-2021",
     "res-tse-20132-1998",
@@ -1469,16 +1469,16 @@
    "holds": [
     {
      "item": "13-digit SP/MG numbers (9 sequential digits)",
-     "decision": "D9",
-     "behaviour": "isValid returns false; weights for the 9th position not found (deep research A4)"
+     "decision": "DEC-60",
+     "behaviour": "isValid returns false; weights for the 9th position not found (`dr-a4`)"
     }
    ],
    "mode": true,
    "mcpTool": "validate",
    "cli": "brasili voter-id is-valid",
    "docs": "spec/domains/voterId/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D9, D18: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
+   "behaviourDoc": true,
+   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
   },
   {
    "id": "voterId.parse",
@@ -1491,7 +1491,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "res-tse-23659-2021",
     "res-tse-20132-1998",
@@ -1505,8 +1505,8 @@
    "mcpTool": "parse",
    "cli": "brasili voter-id parse",
    "docs": "spec/domains/voterId/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D9, D18: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
+   "behaviourDoc": true,
+   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
   },
   {
    "id": "email.isValid",
@@ -1531,8 +1531,8 @@
    "mcpTool": "validate",
    "cli": "brasili email is-valid",
    "docs": "spec/domains/email/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D9: WHATWG valid e-mail address; no government rule."
+   "behaviourDoc": true,
+   "note": "DEC-60: WHATWG valid e-mail address; no government rule."
   },
   {
    "id": "phone.format",
@@ -1545,7 +1545,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "anatel-res-749-2022",
     "anatel-res-755-2022",
@@ -1561,8 +1561,8 @@
    "mcpTool": "format",
    "cli": "brasili phone format",
    "docs": "spec/domains/phone/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D9, D18: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+   "behaviourDoc": true,
+   "note": "DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
   },
   {
    "id": "phone.generate",
@@ -1575,7 +1575,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "anatel-res-749-2022",
     "anatel-res-755-2022",
@@ -1591,8 +1591,8 @@
    "mcpTool": "generate",
    "cli": "brasili phone generate",
    "docs": "spec/domains/phone/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D9, D18: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+   "behaviourDoc": true,
+   "note": "DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
   },
   {
    "id": "phone.isValid",
@@ -1605,7 +1605,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "anatel-res-749-2022",
     "anatel-res-755-2022",
@@ -1621,8 +1621,8 @@
    "mcpTool": "validate",
    "cli": "brasili phone is-valid",
    "docs": "spec/domains/phone/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "DEC-18: always checks the 67 DDDs (no mode); the D18 strict/permissive DDD split applies to pixKey phone keys. D9, D18: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+   "behaviourDoc": true,
+   "note": "DEC-18: always checks the 67 DDDs (no mode); the DEC-65 strict/permissive DDD split applies to pixKey phone keys. DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
   },
   {
    "id": "phone.isValidLandline",
@@ -1635,7 +1635,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "anatel-res-749-2022",
     "anatel-res-755-2022",
@@ -1651,8 +1651,8 @@
    "mcpTool": "validate",
    "cli": "brasili phone is-valid-landline",
    "docs": "spec/domains/phone/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9, D18: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+   "behaviourDoc": false,
+   "note": "DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
   },
   {
    "id": "phone.isValidMobile",
@@ -1665,7 +1665,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "anatel-res-749-2022",
     "anatel-res-755-2022",
@@ -1681,8 +1681,8 @@
    "mcpTool": "validate",
    "cli": "brasili phone is-valid-mobile",
    "docs": "spec/domains/phone/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9, D18: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+   "behaviourDoc": false,
+   "note": "DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
   },
   {
    "id": "phone.isValidService",
@@ -1695,7 +1695,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "anatel-res-749-2022",
     "anatel-res-755-2022",
@@ -1711,8 +1711,8 @@
    "mcpTool": "validate",
    "cli": "brasili phone is-valid-service",
    "docs": "spec/domains/phone/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "Res. 749/2022 arts. 27-28: 3-digit public utility codes and 11-digit CNG (0300, 0303, 0500, 0800, 0900). D9, D18: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+   "behaviourDoc": false,
+   "note": "Res. 749/2022 arts. 27-28: 3-digit public utility codes and 11-digit CNG (0300, 0303, 0500, 0800, 0900). DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
   },
   {
    "id": "phone.parse",
@@ -1725,7 +1725,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "anatel-res-749-2022",
     "anatel-res-755-2022",
@@ -1741,8 +1741,8 @@
    "mcpTool": "parse",
    "cli": "brasili phone parse",
    "docs": "spec/domains/phone/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9, D18: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+   "behaviourDoc": false,
+   "note": "DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
   },
   {
    "id": "phone.removeInternationalDialingCode",
@@ -1755,7 +1755,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "anatel-res-749-2022",
     "anatel-res-755-2022",
@@ -1771,8 +1771,8 @@
    "mcpTool": "convert",
    "cli": "brasili phone remove-international-dialing-code",
    "docs": "spec/domains/phone/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D9, D18: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+   "behaviourDoc": true,
+   "note": "DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
   },
   {
    "id": "nfeKey.format",
@@ -1785,7 +1785,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "nfe-nt-2025-002",
     "nfe-ntcj-2025-001",
@@ -1799,8 +1799,8 @@
    "mcpTool": "format",
    "cli": "brasili nfe-key format",
    "docs": "spec/domains/nfeKey/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: layout from NT (report); alphanumeric CNPJ uses ASCII-48."
+   "behaviourDoc": false,
+   "note": "DEC-60: layout from the NT, cited by the secondary compilation; alphanumeric CNPJ uses ASCII-48."
   },
   {
    "id": "nfeKey.getInfo",
@@ -1813,7 +1813,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "nfe-nt-2025-002",
     "nfe-ntcj-2025-001",
@@ -1827,8 +1827,8 @@
    "mcpTool": "inspect",
    "cli": "brasili nfe-key get-info",
    "docs": "spec/domains/nfeKey/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: layout from NT (report); alphanumeric CNPJ uses ASCII-48."
+   "behaviourDoc": false,
+   "note": "DEC-60: layout from the NT, cited by the secondary compilation; alphanumeric CNPJ uses ASCII-48."
   },
   {
    "id": "nfeKey.isValid",
@@ -1841,7 +1841,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "nfe-nt-2025-002",
     "nfe-ntcj-2025-001",
@@ -1855,8 +1855,8 @@
    "mcpTool": "validate",
    "cli": "brasili nfe-key is-valid",
    "docs": "spec/domains/nfeKey/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: layout from NT (report); alphanumeric CNPJ uses ASCII-48."
+   "behaviourDoc": false,
+   "note": "DEC-60: layout from the NT, cited by the secondary compilation; alphanumeric CNPJ uses ASCII-48."
   },
   {
    "id": "nfeKey.parse",
@@ -1869,7 +1869,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "nfe-nt-2025-002",
     "nfe-ntcj-2025-001",
@@ -1883,8 +1883,8 @@
    "mcpTool": "parse",
    "cli": "brasili nfe-key parse",
    "docs": "spec/domains/nfeKey/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: layout from NT (report); alphanumeric CNPJ uses ASCII-48."
+   "behaviourDoc": false,
+   "note": "DEC-60: layout from the NT, cited by the secondary compilation; alphanumeric CNPJ uses ASCII-48."
   },
   {
    "id": "nfseKey.getInfo",
@@ -1897,7 +1897,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "nfse-nt-009-2026",
     "nfse-nt-008-2026",
@@ -1911,8 +1911,8 @@
    "mcpTool": "inspect",
    "cli": "brasili nfse-key get-info",
    "docs": "spec/domains/nfseKey/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: positions 41-49 = DPS series (5) + 4-char code since NT 009/2026 v1.02."
+   "behaviourDoc": false,
+   "note": "DEC-60: positions 41-49 = DPS series (5) + 4-char code since NT 009/2026 v1.02."
   },
   {
    "id": "nfseKey.isValid",
@@ -1925,7 +1925,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "nfse-nt-009-2026",
     "nfse-nt-008-2026",
@@ -1939,8 +1939,8 @@
    "mcpTool": "validate",
    "cli": "brasili nfse-key is-valid",
    "docs": "spec/domains/nfseKey/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: positions 41-49 = DPS series (5) + 4-char code since NT 009/2026 v1.02."
+   "behaviourDoc": false,
+   "note": "DEC-60: positions 41-49 = DPS series (5) + 4-char code since NT 009/2026 v1.02."
   },
   {
    "id": "nfseKey.parse",
@@ -1953,7 +1953,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "nfse-nt-009-2026",
     "nfse-nt-008-2026",
@@ -1967,8 +1967,8 @@
    "mcpTool": "parse",
    "cli": "brasili nfse-key parse",
    "docs": "spec/domains/nfseKey/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: positions 41-49 = DPS series (5) + 4-char code since NT 009/2026 v1.02."
+   "behaviourDoc": false,
+   "note": "DEC-60: positions 41-49 = DPS series (5) + 4-char code since NT 009/2026 v1.02."
   },
   {
    "id": "ie.format",
@@ -1981,11 +1981,11 @@
    "inBrazilianUtils": false,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "sintegra-roteiros-2023",
     "dr-partb",
-    "ie-md"
+    "ie-comparison"
    ],
    "status": "ship",
    "holdDecision": null,
@@ -1995,8 +1995,8 @@
    "mcpTool": "format",
    "cli": "brasili ie format",
    "docs": "spec/domains/ie/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D8: report Part B is the master; six UF items on hold; no state act read in full for any UF."
+   "behaviourDoc": false,
+   "note": "DEC-59: the `dr-partb` table is the master; six UF items on hold; no state act read in full for any UF."
   },
   {
    "id": "ie.generate",
@@ -2009,11 +2009,11 @@
    "inBrazilianUtils": false,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "sintegra-roteiros-2023",
     "dr-partb",
-    "ie-md"
+    "ie-comparison"
    ],
    "status": "ship",
    "holdDecision": null,
@@ -2023,8 +2023,8 @@
    "mcpTool": "generate",
    "cli": "brasili ie generate",
    "docs": "spec/domains/ie/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "Generates the current (strict) format per UF; UFs whose current format is on hold (MT) raise unsupported. D8: report Part B is the master; six UF items on hold; no state act read in full for any UF."
+   "behaviourDoc": false,
+   "note": "Generates the current (strict) format per UF; UFs whose current format is on hold (MT) raise unsupported. DEC-59: the `dr-partb` table is the master; six UF items on hold; no state act read in full for any UF."
   },
   {
    "id": "ie.isValid",
@@ -2037,11 +2037,11 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "sintegra-roteiros-2023",
     "dr-partb",
-    "ie-md"
+    "ie-comparison"
    ],
    "status": "ship",
    "holdDecision": null,
@@ -2049,46 +2049,46 @@
    "holds": [
     {
      "item": "MS prefix 50 (live page only)",
-     "decision": "D8",
+     "decision": "DEC-59",
      "behaviour": "permissive accepts 28 and 50; strict raises unsupported for 50"
     },
     {
      "item": "MT length 9 vs 11 (Portaria 59/2025, 93/2025)",
-     "decision": "D8",
+     "decision": "DEC-59",
      "behaviour": "permissive accepts both; strict raises unsupported"
     },
     {
      "item": "GO prefixes (IN 1.535/2022 art. 1)",
-     "decision": "D8",
+     "decision": "DEC-59",
      "behaviour": "prefix not enforced until read"
     },
     {
      "item": "PA prefix 75 (live page, blog)",
-     "decision": "D8",
+     "decision": "DEC-59",
      "behaviour": "permissive accepts 15 and 75; strict raises unsupported for 75"
     },
     {
      "item": "SE exclusion of identifying digits 1, 5, 8 (Portaria 818/2002 art. 1)",
-     "decision": "D8",
+     "decision": "DEC-59",
      "behaviour": "not enforced until read"
     },
     {
      "item": "PE e-Fisco formula citation (cite SINTEGRA PE, not Portaria SF 87/2007)",
-     "decision": "D8",
+     "decision": "DEC-59",
      "behaviour": "rule ships, citation changes only"
     },
     {
      "item": "TO 9-digit legacy format",
-     "decision": "D8",
-     "behaviour": "permissive uses v1/report rule (8 digits, weights 9..2), cases marked derived; strict rejects"
+     "decision": "DEC-59",
+     "behaviour": "permissive uses v1 and `dr-partb` rule (8 digits, weights 9..2), cases marked derived; strict rejects"
     }
    ],
    "mode": true,
    "mcpTool": "validate",
    "cli": "brasili ie is-valid",
    "docs": "spec/domains/ie/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D8: report Part B is the master; six UF items on hold; no state act read in full for any UF."
+   "behaviourDoc": false,
+   "note": "DEC-59: the `dr-partb` table is the master; six UF items on hold; no state act read in full for any UF."
   },
   {
    "id": "ie.parse",
@@ -2101,11 +2101,11 @@
    "inBrazilianUtils": false,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "sintegra-roteiros-2023",
     "dr-partb",
-    "ie-md"
+    "ie-comparison"
    ],
    "status": "ship",
    "holdDecision": null,
@@ -2115,8 +2115,8 @@
    "mcpTool": "parse",
    "cli": "brasili ie parse",
    "docs": "spec/domains/ie/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D8: report Part B is the master; six UF items on hold; no state act read in full for any UF."
+   "behaviourDoc": false,
+   "note": "DEC-59: the `dr-partb` table is the master; six UF items on hold; no state act read in full for any UF."
   },
   {
    "id": "certidao.format",
@@ -2129,7 +2129,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "cnj-provimento-certidoes"
    ],
@@ -2141,8 +2141,8 @@
    "mcpTool": "format",
    "cli": "brasili certidao format",
    "docs": "spec/domains/certidao/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "CNJ acts define the certificate models and the matrícula fields; the matrícula check-digit text is not in Phase 1 sources."
+   "behaviourDoc": false,
+   "note": "CNJ acts define the certificate models and the matrícula fields; the matrícula check-digit text has not been found in any source."
   },
   {
    "id": "certidao.getInfo",
@@ -2155,7 +2155,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "cnj-provimento-certidoes"
    ],
@@ -2167,8 +2167,8 @@
    "mcpTool": "inspect",
    "cli": "brasili certidao get-info",
    "docs": "spec/domains/certidao/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "CNJ acts define the certificate models and the matrícula fields; the matrícula check-digit text is not in Phase 1 sources."
+   "behaviourDoc": false,
+   "note": "CNJ acts define the certificate models and the matrícula fields; the matrícula check-digit text has not been found in any source."
   },
   {
    "id": "certidao.isValid",
@@ -2181,20 +2181,20 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "cnj-provimento-certidoes"
    ],
    "status": "hold",
-   "holdDecision": "D9",
-   "holdReason": "Matrícula check-digit text not in Phase 1 sources (DEC-2).",
+   "holdDecision": "DEC-60",
+   "holdReason": "Matrícula check-digit text not found in any source (DEC-2).",
    "holds": [],
    "mode": false,
    "mcpTool": "validate",
    "cli": "brasili certidao is-valid",
    "docs": "spec/domains/certidao/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "CNJ acts define the certificate models and the matrícula fields; the matrícula check-digit text is not in Phase 1 sources."
+   "behaviourDoc": false,
+   "note": "CNJ acts define the certificate models and the matrícula fields; the matrícula check-digit text has not been found in any source."
   },
   {
    "id": "certidao.parse",
@@ -2207,7 +2207,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "cnj-provimento-certidoes"
    ],
@@ -2219,8 +2219,8 @@
    "mcpTool": "parse",
    "cli": "brasili certidao parse",
    "docs": "spec/domains/certidao/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "CNJ acts define the certificate models and the matrícula fields; the matrícula check-digit text is not in Phase 1 sources."
+   "behaviourDoc": false,
+   "note": "CNJ acts define the certificate models and the matrícula fields; the matrícula check-digit text has not been found in any source."
   },
   {
    "id": "legalNature.format",
@@ -2233,7 +2233,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "concla-natureza-juridica"
    ],
@@ -2245,7 +2245,7 @@
    "mcpTool": "format",
    "cli": "brasili legal-nature format",
    "docs": "spec/domains/legalNature/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
   },
   {
@@ -2259,7 +2259,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "concla-natureza-juridica"
    ],
@@ -2271,7 +2271,7 @@
    "mcpTool": "generate",
    "cli": "brasili legal-nature generate",
    "docs": "spec/domains/legalNature/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
   },
   {
@@ -2285,7 +2285,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "concla-natureza-juridica"
    ],
@@ -2297,7 +2297,7 @@
    "mcpTool": "lookup",
    "cli": "brasili legal-nature get",
    "docs": "spec/domains/legalNature/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
   },
   {
@@ -2311,7 +2311,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "concla-natureza-juridica"
    ],
@@ -2323,7 +2323,7 @@
    "mcpTool": "lookup",
    "cli": "brasili legal-nature get-description",
    "docs": "spec/domains/legalNature/rules.pt-br.md",
-   "docsPhase2": true,
+   "behaviourDoc": true,
    "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
   },
   {
@@ -2337,7 +2337,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "concla-natureza-juridica"
    ],
@@ -2349,7 +2349,7 @@
    "mcpTool": "validate",
    "cli": "brasili legal-nature is-valid",
    "docs": "spec/domains/legalNature/rules.pt-br.md",
-   "docsPhase2": true,
+   "behaviourDoc": true,
    "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
   },
   {
@@ -2363,7 +2363,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "concla-natureza-juridica"
    ],
@@ -2375,7 +2375,7 @@
    "mcpTool": "lookup",
    "cli": "brasili legal-nature list",
    "docs": "spec/domains/legalNature/rules.pt-br.md",
-   "docsPhase2": true,
+   "behaviourDoc": true,
    "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
   },
   {
@@ -2389,7 +2389,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "concla-natureza-juridica"
    ],
@@ -2401,7 +2401,7 @@
    "mcpTool": "lookup",
    "cli": "brasili legal-nature list-by-category",
    "docs": "spec/domains/legalNature/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
   },
   {
@@ -2415,7 +2415,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "concla-natureza-juridica"
    ],
@@ -2427,7 +2427,7 @@
    "mcpTool": "parse",
    "cli": "brasili legal-nature parse",
    "docs": "spec/domains/legalNature/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
   },
   {
@@ -2455,8 +2455,8 @@
    "mcpTool": "format",
    "cli": "brasili legal-process format",
    "docs": "spec/domains/legalProcess/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D17: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
+   "behaviourDoc": true,
+   "note": "DEC-64: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
   },
   {
    "id": "legalProcess.generate",
@@ -2483,8 +2483,8 @@
    "mcpTool": "generate",
    "cli": "brasili legal-process generate",
    "docs": "spec/domains/legalProcess/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D17: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
+   "behaviourDoc": true,
+   "note": "DEC-64: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
   },
   {
    "id": "legalProcess.getInfo",
@@ -2511,8 +2511,8 @@
    "mcpTool": "inspect",
    "cli": "brasili legal-process get-info",
    "docs": "spec/domains/legalProcess/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D17: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
+   "behaviourDoc": false,
+   "note": "DEC-64: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
   },
   {
    "id": "legalProcess.isValid",
@@ -2539,8 +2539,8 @@
    "mcpTool": "validate",
    "cli": "brasili legal-process is-valid",
    "docs": "spec/domains/legalProcess/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D17: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
+   "behaviourDoc": true,
+   "note": "DEC-64: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
   },
   {
    "id": "legalProcess.parse",
@@ -2567,8 +2567,8 @@
    "mcpTool": "parse",
    "cli": "brasili legal-process parse",
    "docs": "spec/domains/legalProcess/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D17: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
+   "behaviourDoc": false,
+   "note": "DEC-64: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
   },
   {
    "id": "passport.format",
@@ -2594,8 +2594,8 @@
    "mcpTool": "format",
    "cli": "brasili passport format",
    "docs": "spec/domains/passport/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: format only, 2 letters + 6 digits, no check digit."
+   "behaviourDoc": false,
+   "note": "DEC-60: format only, 2 letters + 6 digits, no check digit."
   },
   {
    "id": "passport.generate",
@@ -2621,8 +2621,8 @@
    "mcpTool": "generate",
    "cli": "brasili passport generate",
    "docs": "spec/domains/passport/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: format only, 2 letters + 6 digits, no check digit."
+   "behaviourDoc": false,
+   "note": "DEC-60: format only, 2 letters + 6 digits, no check digit."
   },
   {
    "id": "passport.isValid",
@@ -2648,8 +2648,8 @@
    "mcpTool": "validate",
    "cli": "brasili passport is-valid",
    "docs": "spec/domains/passport/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: format only, 2 letters + 6 digits, no check digit."
+   "behaviourDoc": false,
+   "note": "DEC-60: format only, 2 letters + 6 digits, no check digit."
   },
   {
    "id": "passport.parse",
@@ -2675,8 +2675,8 @@
    "mcpTool": "parse",
    "cli": "brasili passport parse",
    "docs": "spec/domains/passport/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: format only, 2 letters + 6 digits, no check digit."
+   "behaviourDoc": false,
+   "note": "DEC-60: format only, 2 letters + 6 digits, no check digit."
   },
   {
    "id": "registroProfissional.isValid",
@@ -2694,15 +2694,15 @@
     "dr-a12"
    ],
    "status": "hold",
-   "holdDecision": "D9",
+   "holdDecision": "DEC-60",
    "holdReason": "No federal check digit; council formats (CRC, CRO, CRP, OAB, CRM) not read.",
    "holds": [],
    "mode": false,
    "mcpTool": "validate",
    "cli": "brasili registro-profissional is-valid",
    "docs": "spec/domains/registroProfissional/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: no federal check digit; council formats not read."
+   "behaviourDoc": false,
+   "note": "DEC-60: no federal check digit; council formats not read."
   },
   {
    "id": "bank.getByCode",
@@ -2727,8 +2727,8 @@
    "mcpTool": "lookup",
    "cli": "brasili bank get-by-code",
    "docs": "spec/domains/bank/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D19: ParticipantesSTR.csv is ODbL; ship with notice."
+   "behaviourDoc": false,
+   "note": "DEC-66: ParticipantesSTR.csv is ODbL; ship with notice."
   },
   {
    "id": "bank.getByIspb",
@@ -2753,8 +2753,8 @@
    "mcpTool": "lookup",
    "cli": "brasili bank get-by-ispb",
    "docs": "spec/domains/bank/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D19: ParticipantesSTR.csv is ODbL; ship with notice."
+   "behaviourDoc": false,
+   "note": "DEC-66: ParticipantesSTR.csv is ODbL; ship with notice."
   },
   {
    "id": "bank.list",
@@ -2779,8 +2779,8 @@
    "mcpTool": "lookup",
    "cli": "brasili bank list",
    "docs": "spec/domains/bank/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D19: ParticipantesSTR.csv is ODbL; ship with notice."
+   "behaviourDoc": false,
+   "note": "DEC-66: ParticipantesSTR.csv is ODbL; ship with notice."
   },
   {
    "id": "bankAccount.isValid",
@@ -2796,15 +2796,15 @@
    "sourceStatus": "unconfirmed",
    "sources": [],
    "status": "hold",
-   "holdDecision": "D9",
-   "holdReason": "No official or consensus check-digit rule in Phase 1 sources; each bank uses its own (DEC-2).",
+   "holdDecision": "DEC-60",
+   "holdReason": "No official or consensus check-digit rule found; each bank uses its own (DEC-2).",
    "holds": [],
    "mode": false,
    "mcpTool": "validate",
    "cli": "brasili bank-account is-valid",
    "docs": "spec/domains/bankAccount/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "No official or Tier 2 check-digit rule in Phase 1 sources (CNAB layouts are per-bank documents, unread)."
+   "behaviourDoc": false,
+   "note": "No official or Tier 2 check-digit rule found (CNAB layouts are per-bank documents, unread)."
   },
   {
    "id": "boleto.format",
@@ -2817,7 +2817,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "res-bcb-443-2024",
     "febraban-fb-0061-2021",
@@ -2832,8 +2832,8 @@
    "mcpTool": "format",
    "cli": "brasili boleto format",
    "docs": "spec/domains/boleto/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: bancário and arrecadação are separate rules; factor restarts at 1000 on 2025-02-22."
+   "behaviourDoc": false,
+   "note": "DEC-60: bancário and arrecadação are separate rules; factor restarts at 1000 on 2025-02-22."
   },
   {
    "id": "boleto.generate",
@@ -2846,7 +2846,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "res-bcb-443-2024",
     "febraban-fb-0061-2021",
@@ -2861,8 +2861,8 @@
    "mcpTool": "generate",
    "cli": "brasili boleto generate",
    "docs": "spec/domains/boleto/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: bancário and arrecadação are separate rules; factor restarts at 1000 on 2025-02-22."
+   "behaviourDoc": false,
+   "note": "DEC-60: bancário and arrecadação are separate rules; factor restarts at 1000 on 2025-02-22."
   },
   {
    "id": "boleto.getInfo",
@@ -2875,7 +2875,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "res-bcb-443-2024",
     "febraban-fb-0061-2021",
@@ -2890,8 +2890,8 @@
    "mcpTool": "inspect",
    "cli": "brasili boleto get-info",
    "docs": "spec/domains/boleto/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: bancário and arrecadação are separate rules; factor restarts at 1000 on 2025-02-22."
+   "behaviourDoc": false,
+   "note": "DEC-60: bancário and arrecadação are separate rules; factor restarts at 1000 on 2025-02-22."
   },
   {
    "id": "boleto.isValid",
@@ -2904,7 +2904,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "res-bcb-443-2024",
     "febraban-fb-0061-2021",
@@ -2919,8 +2919,8 @@
    "mcpTool": "validate",
    "cli": "brasili boleto is-valid",
    "docs": "spec/domains/boleto/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D9: bancário and arrecadação are separate rules; factor restarts at 1000 on 2025-02-22."
+   "behaviourDoc": true,
+   "note": "DEC-60: bancário and arrecadação are separate rules; factor restarts at 1000 on 2025-02-22."
   },
   {
    "id": "boleto.parse",
@@ -2933,7 +2933,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "res-bcb-443-2024",
     "febraban-fb-0061-2021",
@@ -2948,8 +2948,8 @@
    "mcpTool": "parse",
    "cli": "brasili boleto parse",
    "docs": "spec/domains/boleto/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: bancário and arrecadação are separate rules; factor restarts at 1000 on 2025-02-22."
+   "behaviourDoc": false,
+   "note": "DEC-60: bancário and arrecadação are separate rules; factor restarts at 1000 on 2025-02-22."
   },
   {
    "id": "creditCard.isValid",
@@ -2975,8 +2975,8 @@
    "mcpTool": "validate",
    "cli": "brasili credit-card is-valid",
    "docs": "spec/domains/creditCard/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: Luhn; test-data note in docs. D9: Luhn; ISO/IEC 7812-1 is paid and unread; brand prefixes from acquirer tables; test-data note."
+   "behaviourDoc": false,
+   "note": "DEC-60: Luhn; test-data note in docs. DEC-60: Luhn; ISO/IEC 7812-1 is paid and unread; brand prefixes from acquirer tables; test-data note."
   },
   {
    "id": "iban.format",
@@ -3001,7 +3001,7 @@
    "mcpTool": "format",
    "cli": "brasili iban format",
    "docs": "spec/domains/iban/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "BCB guideline is official but unread (shard 4); IBAN check is ISO 13616 / ISO 7064 mod 97-10."
   },
   {
@@ -3027,7 +3027,7 @@
    "mcpTool": "inspect",
    "cli": "brasili iban get-info",
    "docs": "spec/domains/iban/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "BCB guideline is official but unread (shard 4); IBAN check is ISO 13616 / ISO 7064 mod 97-10."
   },
   {
@@ -3053,7 +3053,7 @@
    "mcpTool": "validate",
    "cli": "brasili iban is-valid",
    "docs": "spec/domains/iban/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "BCB guideline is official but unread (shard 4); IBAN check is ISO 13616 / ISO 7064 mod 97-10."
   },
   {
@@ -3079,7 +3079,7 @@
    "mcpTool": "parse",
    "cli": "brasili iban parse",
    "docs": "spec/domains/iban/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "BCB guideline is official but unread (shard 4); IBAN check is ISO 13616 / ISO 7064 mod 97-10."
   },
   {
@@ -3093,7 +3093,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "bcb-manual-iniciacao-pix",
     "bcb-manual-dict",
@@ -3107,8 +3107,8 @@
    "mcpTool": "inspect",
    "cli": "brasili pix-key get-info",
    "docs": "spec/domains/pixKey/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9, D18: formats ship; DICT validity rule on hold; phone DDD check is strict mode."
+   "behaviourDoc": false,
+   "note": "DEC-60, DEC-65: formats ship; DICT validity rule on hold; phone DDD check is strict mode."
   },
   {
    "id": "pixKey.isValid",
@@ -3121,7 +3121,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "bcb-manual-iniciacao-pix",
     "bcb-manual-dict",
@@ -3133,7 +3133,7 @@
    "holds": [
     {
      "item": "DICT validity rule (Manual Operacional DICT v8.5)",
-     "decision": "D9",
+     "decision": "DEC-60",
      "behaviour": "format checks only"
     }
    ],
@@ -3141,8 +3141,8 @@
    "mcpTool": "validate",
    "cli": "brasili pix-key is-valid",
    "docs": "spec/domains/pixKey/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9, D18: formats ship; DICT validity rule on hold; phone DDD check is strict mode."
+   "behaviourDoc": false,
+   "note": "DEC-60, DEC-65: formats ship; DICT validity rule on hold; phone DDD check is strict mode."
   },
   {
    "id": "pixPayload.generate",
@@ -3155,7 +3155,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "bcb-manual-iniciacao-pix",
     "bcb-manual-brcode",
@@ -3169,7 +3169,7 @@
    "mcpTool": "pix_payload",
    "cli": "brasili pix-payload generate",
    "docs": "spec/domains/pixPayload/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "CRC-16/CCITT-FALSE over the payload including '6304'. Manual version conflict 2.10.0 vs 2.11.0."
   },
   {
@@ -3183,7 +3183,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "bcb-manual-iniciacao-pix",
     "bcb-manual-brcode",
@@ -3197,7 +3197,7 @@
    "mcpTool": "pix_payload",
    "cli": "brasili pix-payload get-info",
    "docs": "spec/domains/pixPayload/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "CRC-16/CCITT-FALSE over the payload including '6304'. Manual version conflict 2.10.0 vs 2.11.0."
   },
   {
@@ -3211,7 +3211,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "bcb-manual-iniciacao-pix",
     "bcb-manual-brcode",
@@ -3225,7 +3225,7 @@
    "mcpTool": "pix_payload",
    "cli": "brasili pix-payload is-valid",
    "docs": "spec/domains/pixPayload/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "CRC-16/CCITT-FALSE over the payload including '6304'. Manual version conflict 2.10.0 vs 2.11.0."
   },
   {
@@ -3251,7 +3251,7 @@
    "mcpTool": "inspect",
    "cli": "brasili gtin get-info",
    "docs": "spec/domains/gtin/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Standards body (GS1), not government."
   },
   {
@@ -3277,7 +3277,7 @@
    "mcpTool": "validate",
    "cli": "brasili gtin is-valid",
    "docs": "spec/domains/gtin/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Standards body (GS1), not government."
   },
   {
@@ -3303,7 +3303,7 @@
    "mcpTool": "format",
    "cli": "brasili isbn format",
    "docs": "spec/domains/isbn/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Standards body (ISBN International, CBL)."
   },
   {
@@ -3329,7 +3329,7 @@
    "mcpTool": "inspect",
    "cli": "brasili isbn get-info",
    "docs": "spec/domains/isbn/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Standards body (ISBN International, CBL)."
   },
   {
@@ -3355,7 +3355,7 @@
    "mcpTool": "validate",
    "cli": "brasili isbn is-valid",
    "docs": "spec/domains/isbn/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Standards body (ISBN International, CBL)."
   },
   {
@@ -3381,7 +3381,7 @@
    "mcpTool": "parse",
    "cli": "brasili isbn parse",
    "docs": "spec/domains/isbn/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Standards body (ISBN International, CBL)."
   },
   {
@@ -3395,7 +3395,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "mte-cbo"
    ],
@@ -3407,7 +3407,7 @@
    "mcpTool": "format",
    "cli": "brasili cbo format",
    "docs": "spec/domains/cbo/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Index page only."
   },
   {
@@ -3421,7 +3421,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "mte-cbo"
    ],
@@ -3433,7 +3433,7 @@
    "mcpTool": "lookup",
    "cli": "brasili cbo get",
    "docs": "spec/domains/cbo/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Index page only."
   },
   {
@@ -3447,7 +3447,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "mte-cbo"
    ],
@@ -3459,7 +3459,7 @@
    "mcpTool": "validate",
    "cli": "brasili cbo is-valid",
    "docs": "spec/domains/cbo/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Index page only."
   },
   {
@@ -3473,7 +3473,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "mte-cbo"
    ],
@@ -3485,7 +3485,7 @@
    "mcpTool": "parse",
    "cli": "brasili cbo parse",
    "docs": "spec/domains/cbo/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Index page only."
   },
   {
@@ -3511,7 +3511,7 @@
    "mcpTool": "format",
    "cli": "brasili cest format",
    "docs": "spec/domains/cest/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Code list after parsing annexes."
   },
   {
@@ -3537,7 +3537,7 @@
    "mcpTool": "lookup",
    "cli": "brasili cest get",
    "docs": "spec/domains/cest/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Code list after parsing annexes."
   },
   {
@@ -3563,7 +3563,7 @@
    "mcpTool": "validate",
    "cli": "brasili cest is-valid",
    "docs": "spec/domains/cest/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Code list after parsing annexes."
   },
   {
@@ -3589,7 +3589,7 @@
    "mcpTool": "parse",
    "cli": "brasili cest parse",
    "docs": "spec/domains/cest/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Code list after parsing annexes."
   },
   {
@@ -3615,7 +3615,7 @@
    "mcpTool": "format",
    "cli": "brasili cfop format",
    "docs": "spec/domains/cfop/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "CONFAZ Convênio s/nº 1970 and Ajustes SINIEF."
   },
   {
@@ -3641,7 +3641,7 @@
    "mcpTool": "lookup",
    "cli": "brasili cfop get",
    "docs": "spec/domains/cfop/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "CONFAZ Convênio s/nº 1970 and Ajustes SINIEF."
   },
   {
@@ -3667,7 +3667,7 @@
    "mcpTool": "validate",
    "cli": "brasili cfop is-valid",
    "docs": "spec/domains/cfop/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "CONFAZ Convênio s/nº 1970 and Ajustes SINIEF."
   },
   {
@@ -3693,7 +3693,7 @@
    "mcpTool": "parse",
    "cli": "brasili cfop parse",
    "docs": "spec/domains/cfop/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "CONFAZ Convênio s/nº 1970 and Ajustes SINIEF."
   },
   {
@@ -3707,7 +3707,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "datasus-cid10"
    ],
@@ -3719,8 +3719,8 @@
    "mcpTool": "format",
    "cli": "brasili cid10 format",
    "docs": "spec/domains/cid10/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D19: CID-10 only; CID-11 not bundled (CC BY-ND)."
+   "behaviourDoc": false,
+   "note": "DEC-66: CID-10 only; CID-11 not bundled (CC BY-ND)."
   },
   {
    "id": "cid10.get",
@@ -3733,7 +3733,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "datasus-cid10"
    ],
@@ -3745,8 +3745,8 @@
    "mcpTool": "lookup",
    "cli": "brasili cid10 get",
    "docs": "spec/domains/cid10/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D19: CID-10 only; CID-11 not bundled (CC BY-ND)."
+   "behaviourDoc": false,
+   "note": "DEC-66: CID-10 only; CID-11 not bundled (CC BY-ND)."
   },
   {
    "id": "cid10.isValid",
@@ -3759,7 +3759,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "datasus-cid10"
    ],
@@ -3771,8 +3771,8 @@
    "mcpTool": "validate",
    "cli": "brasili cid10 is-valid",
    "docs": "spec/domains/cid10/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D19: CID-10 only; CID-11 not bundled (CC BY-ND)."
+   "behaviourDoc": false,
+   "note": "DEC-66: CID-10 only; CID-11 not bundled (CC BY-ND)."
   },
   {
    "id": "cid10.parse",
@@ -3785,7 +3785,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "datasus-cid10"
    ],
@@ -3797,8 +3797,8 @@
    "mcpTool": "parse",
    "cli": "brasili cid10 parse",
    "docs": "spec/domains/cid10/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D19: CID-10 only; CID-11 not bundled (CC BY-ND)."
+   "behaviourDoc": false,
+   "note": "DEC-66: CID-10 only; CID-11 not bundled (CC BY-ND)."
   },
   {
    "id": "classTrib.get",
@@ -3811,7 +3811,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "svrs-cclasstrib",
     "lc-214-2025"
@@ -3824,7 +3824,7 @@
    "mcpTool": "lookup",
    "cli": "brasili class-trib get",
    "docs": "spec/domains/classTrib/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Summary 16: SVRS (state consortium), pin Informe Técnico version (v1.70/1.71)."
   },
   {
@@ -3838,7 +3838,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "svrs-cclasstrib",
     "lc-214-2025"
@@ -3851,7 +3851,7 @@
    "mcpTool": "validate",
    "cli": "brasili class-trib is-valid",
    "docs": "spec/domains/classTrib/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Summary 16: SVRS (state consortium), pin Informe Técnico version (v1.70/1.71)."
   },
   {
@@ -3877,7 +3877,7 @@
    "mcpTool": "format",
    "cli": "brasili cnae format",
    "docs": "spec/domains/cnae/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "CNAE 2.3 subclasses."
   },
   {
@@ -3903,7 +3903,7 @@
    "mcpTool": "lookup",
    "cli": "brasili cnae get",
    "docs": "spec/domains/cnae/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "CNAE 2.3 subclasses."
   },
   {
@@ -3929,7 +3929,7 @@
    "mcpTool": "validate",
    "cli": "brasili cnae is-valid",
    "docs": "spec/domains/cnae/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "CNAE 2.3 subclasses."
   },
   {
@@ -3955,7 +3955,7 @@
    "mcpTool": "parse",
    "cli": "brasili cnae parse",
    "docs": "spec/domains/cnae/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "CNAE 2.3 subclasses."
   },
   {
@@ -3981,7 +3981,7 @@
    "mcpTool": "validate",
    "cli": "brasili csosn is-valid",
    "docs": "spec/domains/csosn/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Simples Nacional codes."
   },
   {
@@ -4007,7 +4007,7 @@
    "mcpTool": "validate",
    "cli": "brasili cst is-valid",
    "docs": "spec/domains/cst/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Tabela A + B of the Convênio annex."
   },
   {
@@ -4021,7 +4021,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "svrs-cclasstrib",
     "lc-214-2025"
@@ -4034,7 +4034,7 @@
    "mcpTool": "lookup",
    "cli": "brasili cst-ibs-cbs get",
    "docs": "spec/domains/cstIbsCbs/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Same table family as classTrib."
   },
   {
@@ -4048,7 +4048,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "svrs-cclasstrib",
     "lc-214-2025"
@@ -4061,7 +4061,7 @@
    "mcpTool": "validate",
    "cli": "brasili cst-ibs-cbs is-valid",
    "docs": "spec/domains/cstIbsCbs/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Same table family as classTrib."
   },
   {
@@ -4075,7 +4075,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "mdic-nbs"
    ],
@@ -4087,7 +4087,7 @@
    "mcpTool": "format",
    "cli": "brasili nbs format",
    "docs": "spec/domains/nbs/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "NBS table file not linked from the MDIC page."
   },
   {
@@ -4101,7 +4101,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "mdic-nbs"
    ],
@@ -4113,7 +4113,7 @@
    "mcpTool": "lookup",
    "cli": "brasili nbs get",
    "docs": "spec/domains/nbs/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "NBS table file not linked from the MDIC page."
   },
   {
@@ -4127,7 +4127,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "mdic-nbs"
    ],
@@ -4139,7 +4139,7 @@
    "mcpTool": "validate",
    "cli": "brasili nbs is-valid",
    "docs": "spec/domains/nbs/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "NBS table file not linked from the MDIC page."
   },
   {
@@ -4153,7 +4153,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "mdic-nbs"
    ],
@@ -4165,7 +4165,7 @@
    "mcpTool": "parse",
    "cli": "brasili nbs parse",
    "docs": "spec/domains/nbs/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "NBS table file not linked from the MDIC page."
   },
   {
@@ -4191,7 +4191,7 @@
    "mcpTool": "format",
    "cli": "brasili ncm format",
    "docs": "spec/domains/ncm/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Siscomex JSON (Gecex 948/2026)."
   },
   {
@@ -4217,7 +4217,7 @@
    "mcpTool": "validate",
    "cli": "brasili ncm is-valid",
    "docs": "spec/domains/ncm/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Siscomex JSON (Gecex 948/2026)."
   },
   {
@@ -4243,7 +4243,7 @@
    "mcpTool": "parse",
    "cli": "brasili ncm parse",
    "docs": "spec/domains/ncm/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Siscomex JSON (Gecex 948/2026)."
   },
   {
@@ -4257,7 +4257,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "lc-116-2003",
     "lc-214-2025"
@@ -4270,7 +4270,7 @@
    "mcpTool": "lookup",
    "cli": "brasili service-item get",
    "docs": "spec/domains/serviceItem/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "LC 116 list; LC 214/2025 may change it."
   },
   {
@@ -4284,7 +4284,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "lc-116-2003",
     "lc-214-2025"
@@ -4297,7 +4297,7 @@
    "mcpTool": "validate",
    "cli": "brasili service-item is-valid",
    "docs": "spec/domains/serviceItem/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "LC 116 list; LC 214/2025 may change it."
   },
   {
@@ -4311,7 +4311,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "anatel-pgcn",
     "anatel-res-749-2022",
@@ -4325,7 +4325,7 @@
    "mcpTool": "lookup",
    "cli": "brasili area-code get-by-municipality-code",
    "docs": "spec/domains/areaCode/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "67 DDDs; Anatel acts not read by us (520/challenge)."
   },
   {
@@ -4339,7 +4339,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "anatel-pgcn",
     "anatel-res-749-2022",
@@ -4353,7 +4353,7 @@
    "mcpTool": "inspect",
    "cli": "brasili area-code get-info",
    "docs": "spec/domains/areaCode/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "67 DDDs; Anatel acts not read by us (520/challenge)."
   },
   {
@@ -4367,7 +4367,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "anatel-pgcn",
     "anatel-res-749-2022",
@@ -4381,7 +4381,7 @@
    "mcpTool": "lookup",
    "cli": "brasili area-code list-by-state",
    "docs": "spec/domains/areaCode/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "67 DDDs; Anatel acts not read by us (520/challenge)."
   },
   {
@@ -4395,7 +4395,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "correios-guia-enderecamento",
     "dr-parte"
@@ -4408,7 +4408,7 @@
    "mcpTool": "format",
    "cli": "brasili cep format",
    "docs": "spec/domains/cep/rules.pt-br.md",
-   "docsPhase2": true,
+   "behaviourDoc": true,
    "note": "Format from Correios guide (title read); CEP ranges per UF not read."
   },
   {
@@ -4422,7 +4422,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "correios-guia-enderecamento",
     "dr-parte"
@@ -4435,7 +4435,7 @@
    "mcpTool": "generate",
    "cli": "brasili cep generate",
    "docs": "spec/domains/cep/rules.pt-br.md",
-   "docsPhase2": true,
+   "behaviourDoc": true,
    "note": "Generates a CEP inside a known UF range; ranges source (Correios faixas) unread. Format from Correios guide (title read); CEP ranges per UF not read."
   },
   {
@@ -4462,8 +4462,8 @@
    "mcpTool": "api_call",
    "cli": "brasili api cep get-address-info",
    "docs": "spec/domains/cep/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D2: ViaCEP/BrasilAPI as optional providers; moved from core to apis (C-NET-4, DEC-3). Format from Correios guide (title read); CEP ranges per UF not read."
+   "behaviourDoc": true,
+   "note": "DEC-53: ViaCEP/BrasilAPI as optional providers; moved from core to apis (C-NET-4, DEC-3). Format from Correios guide (title read); CEP ranges per UF not read."
   },
   {
    "id": "cep.getInfoByAddress",
@@ -4488,8 +4488,8 @@
    "mcpTool": "api_call",
    "cli": "brasili api cep get-info-by-address",
    "docs": "spec/domains/cep/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D2: ViaCEP search by UF/city/street; moved to apis (DEC-3). Format from Correios guide (title read); CEP ranges per UF not read."
+   "behaviourDoc": true,
+   "note": "DEC-53: ViaCEP search by UF/city/street; moved to apis (DEC-3). Format from Correios guide (title read); CEP ranges per UF not read."
   },
   {
    "id": "cep.getState",
@@ -4515,8 +4515,8 @@
    "mcpTool": "inspect",
    "cli": "brasili cep get-state",
    "docs": "spec/domains/cep/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "Needs the Correios CEP range table, not read in Phase 1. Format from Correios guide (title read); CEP ranges per UF not read."
+   "behaviourDoc": false,
+   "note": "Needs the Correios CEP range table, not read yet. Format from Correios guide (title read); CEP ranges per UF not read."
   },
   {
    "id": "cep.isValid",
@@ -4529,7 +4529,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "correios-guia-enderecamento",
     "dr-parte"
@@ -4542,7 +4542,7 @@
    "mcpTool": "validate",
    "cli": "brasili cep is-valid",
    "docs": "spec/domains/cep/rules.pt-br.md",
-   "docsPhase2": true,
+   "behaviourDoc": true,
    "note": "Format from Correios guide (title read); CEP ranges per UF not read."
   },
   {
@@ -4556,7 +4556,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "correios-guia-enderecamento",
     "dr-parte"
@@ -4569,7 +4569,7 @@
    "mcpTool": "parse",
    "cli": "brasili cep parse",
    "docs": "spec/domains/cep/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Format from Correios guide (title read); CEP ranges per UF not read."
   },
   {
@@ -4583,7 +4583,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "ibge-dtb-2025",
     "anatel-pgcn"
@@ -4596,7 +4596,7 @@
    "mcpTool": "lookup",
    "cli": "brasili municipality get-by-code",
    "docs": "spec/domains/municipality/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "IBGE codes (DTB 2025 files not parsed); Anatel pgcn for area codes (header verified)."
   },
   {
@@ -4610,7 +4610,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "ibge-dtb-2025",
     "anatel-pgcn"
@@ -4623,7 +4623,7 @@
    "mcpTool": "lookup",
    "cli": "brasili municipality get-code-by-name",
    "docs": "spec/domains/municipality/rules.pt-br.md",
-   "docsPhase2": true,
+   "behaviourDoc": true,
    "note": "IBGE codes (DTB 2025 files not parsed); Anatel pgcn for area codes (header verified)."
   },
   {
@@ -4637,7 +4637,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "ibge-dtb-2025",
     "anatel-pgcn"
@@ -4650,7 +4650,7 @@
    "mcpTool": "lookup",
    "cli": "brasili municipality list",
    "docs": "spec/domains/municipality/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "IBGE codes (DTB 2025 files not parsed); Anatel pgcn for area codes (header verified)."
   },
   {
@@ -4664,7 +4664,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "ibge-dtb-2025",
     "anatel-pgcn"
@@ -4677,7 +4677,7 @@
    "mcpTool": "lookup",
    "cli": "brasili municipality list-by-area-code",
    "docs": "spec/domains/municipality/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "IBGE codes (DTB 2025 files not parsed); Anatel pgcn for area codes (header verified)."
   },
   {
@@ -4706,7 +4706,7 @@
    "mcpTool": "lookup",
    "cli": "brasili state get-by-ibge-code",
    "docs": "spec/domains/state/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "UF list, regions, capitals, time zones."
   },
   {
@@ -4735,7 +4735,7 @@
    "mcpTool": "lookup",
    "cli": "brasili state get-capital",
    "docs": "spec/domains/state/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "UF list, regions, capitals, time zones."
   },
   {
@@ -4764,7 +4764,7 @@
    "mcpTool": "lookup",
    "cli": "brasili state get-code-by-name",
    "docs": "spec/domains/state/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "UF list, regions, capitals, time zones."
   },
   {
@@ -4793,7 +4793,7 @@
    "mcpTool": "lookup",
    "cli": "brasili state get-name-by-code",
    "docs": "spec/domains/state/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "UF list, regions, capitals, time zones."
   },
   {
@@ -4822,7 +4822,7 @@
    "mcpTool": "lookup",
    "cli": "brasili state get-regions",
    "docs": "spec/domains/state/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "UF list, regions, capitals, time zones."
   },
   {
@@ -4851,7 +4851,7 @@
    "mcpTool": "lookup",
    "cli": "brasili state get-timezone",
    "docs": "spec/domains/state/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "UF list, regions, capitals, time zones."
   },
   {
@@ -4880,7 +4880,7 @@
    "mcpTool": "lookup",
    "cli": "brasili state list",
    "docs": "spec/domains/state/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "UF list, regions, capitals, time zones."
   },
   {
@@ -4909,7 +4909,7 @@
    "mcpTool": "lookup",
    "cli": "brasili state list-by-region",
    "docs": "spec/domains/state/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "UF list, regions, capitals, time zones."
   },
   {
@@ -4923,7 +4923,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "res-contran-969-2022",
     "dr-a10",
@@ -4937,8 +4937,8 @@
    "mcpTool": "convert",
    "cli": "brasili license-plate convert-to-mercosul",
    "docs": "spec/domains/licensePlate/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "Res. 969/2022 Anexo II not extracted; mapping 0-9 -> A-J on the 5th character is Tier 2 (deep research A10). Summary impact 19. Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
+   "behaviourDoc": true,
+   "note": "Res. 969/2022 Anexo II not extracted; mapping 0-9 -> A-J on the 5th character is Tier 2 (`dr-a10`). Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
   },
   {
    "id": "licensePlate.format",
@@ -4965,7 +4965,7 @@
    "mcpTool": "format",
    "cli": "brasili license-plate format",
    "docs": "spec/domains/licensePlate/rules.pt-br.md",
-   "docsPhase2": true,
+   "behaviourDoc": true,
    "note": "Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
   },
   {
@@ -4993,7 +4993,7 @@
    "mcpTool": "generate",
    "cli": "brasili license-plate generate",
    "docs": "spec/domains/licensePlate/rules.pt-br.md",
-   "docsPhase2": true,
+   "behaviourDoc": true,
    "note": "Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
   },
   {
@@ -5021,7 +5021,7 @@
    "mcpTool": "inspect",
    "cli": "brasili license-plate get-format",
    "docs": "spec/domains/licensePlate/rules.pt-br.md",
-   "docsPhase2": true,
+   "behaviourDoc": true,
    "note": "Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
   },
   {
@@ -5049,7 +5049,7 @@
    "mcpTool": "validate",
    "cli": "brasili license-plate is-valid",
    "docs": "spec/domains/licensePlate/rules.pt-br.md",
-   "docsPhase2": true,
+   "behaviourDoc": true,
    "note": "Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
   },
   {
@@ -5077,7 +5077,7 @@
    "mcpTool": "parse",
    "cli": "brasili license-plate parse",
    "docs": "spec/domains/licensePlate/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
   },
   {
@@ -5091,7 +5091,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "official",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "res-contran-968-2022",
     "dr-a10"
@@ -5104,8 +5104,8 @@
    "mcpTool": "validate",
    "cli": "brasili vin is-valid",
    "docs": "spec/domains/vin/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D18: no check digit by default; ISO 3779 check in strict mode."
+   "behaviourDoc": false,
+   "note": "DEC-65: no check digit by default; ISO 3779 check in strict mode."
   },
   {
    "id": "currency.convertToWords",
@@ -5118,7 +5118,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "lei-9069-1995",
     "lei-7357-1985",
@@ -5133,8 +5133,8 @@
    "mcpTool": "convert",
    "cli": "brasili currency convert-to-words",
    "docs": "spec/domains/currency/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "D9: words spec is ours (consensus); Lei 9.069 defines Real and centavo."
+   "behaviourDoc": true,
+   "note": "DEC-60: words spec is ours (consensus); Lei 9.069 defines Real and centavo."
   },
   {
    "id": "currency.format",
@@ -5147,7 +5147,7 @@
    "inBrazilianUtils": true,
    "core40": true,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "lei-9069-1995",
     "lei-7357-1985",
@@ -5162,8 +5162,8 @@
    "mcpTool": "format",
    "cli": "brasili currency format",
    "docs": "spec/domains/currency/rules.pt-br.md",
-   "docsPhase2": true,
-   "note": "Display format R$ 1.234,56 is convention backed by Res. CMN 5.071/2023 cheque model. D9: words spec is ours (consensus); Lei 9.069 defines Real and centavo."
+   "behaviourDoc": true,
+   "note": "Display format R$ 1.234,56 is convention backed by Res. CMN 5.071/2023 cheque model. DEC-60: words spec is ours (consensus); Lei 9.069 defines Real and centavo."
   },
   {
    "id": "currency.parse",
@@ -5176,7 +5176,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "lei-9069-1995",
     "lei-7357-1985",
@@ -5191,8 +5191,8 @@
    "mcpTool": "parse",
    "cli": "brasili currency parse",
    "docs": "spec/domains/currency/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: words spec is ours (consensus); Lei 9.069 defines Real and centavo."
+   "behaviourDoc": false,
+   "note": "DEC-60: words spec is ours (consensus); Lei 9.069 defines Real and centavo."
   },
   {
    "id": "number.convertToWords",
@@ -5205,7 +5205,7 @@
    "inBrazilianUtils": true,
    "core40": false,
    "provenance": "consensus",
-   "sourceStatus": "report",
+   "sourceStatus": "cited",
    "sources": [
     "dr-a18"
    ],
@@ -5217,8 +5217,8 @@
    "mcpTool": "convert",
    "cli": "brasili number convert-to-words",
    "docs": "spec/domains/number/rules.pt-br.md",
-   "docsPhase2": false,
-   "note": "D9: our own words spec."
+   "behaviourDoc": false,
+   "note": "DEC-60: our own words spec."
   },
   {
    "id": "text.capitalize",
@@ -5243,7 +5243,7 @@
    "mcpTool": "convert",
    "cli": "brasili text capitalize",
    "docs": "spec/domains/text/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "No normative rule; Unicode normalisation."
   },
   {
@@ -5269,7 +5269,7 @@
    "mcpTool": "convert",
    "cli": "brasili text remove-accents",
    "docs": "spec/domains/text/rules.pt-br.md",
-   "docsPhase2": false,
+   "behaviourDoc": false,
    "note": "No normative rule; Unicode normalisation."
   }
  ],
@@ -5336,7 +5336,7 @@
     "cep.getState",
     "cep.generate"
    ],
-   "note": "Range table not read in Phase 1; e-DNE Básica is the contracted official source (D2).",
+   "note": "Range table not read yet; e-DNE Básica is the contracted official source (DEC-53).",
    "status": "ship",
    "holdDecision": null,
    "holdReason": null
@@ -5359,11 +5359,11 @@
    "holds": [
     {
      "item": "ES, MS, RN, RS, RR, SE, TO state rows",
-     "decision": "D6"
+     "decision": "DEC-57"
     },
     {
      "item": "Municipal holidays",
-     "decision": "D7"
+     "decision": "DEC-58"
     }
    ],
    "status": "ship",
@@ -5377,7 +5377,7 @@
     "bcb-participantes-str"
    ],
    "provenance": "official",
-   "licence": "ODbL 1.0 (share-alike), notice required (D19)",
+   "licence": "ODbL 1.0 (share-alike), notice required (DEC-66)",
    "usedBy": [
     "bank.*"
    ],
@@ -5439,7 +5439,7 @@
     "datasus-cid10"
    ],
    "provenance": "official",
-   "licence": "DATASUS public data; CID-11 excluded (CC BY-ND, D19)",
+   "licence": "DATASUS public data; CID-11 excluded (CC BY-ND, DEC-66)",
    "usedBy": [
     "cid10.*"
    ],
@@ -5472,7 +5472,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D1"
+   "decision": "DEC-52"
   },
   {
    "id": "ibge.listRegions",
@@ -5482,7 +5482,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D1"
+   "decision": "DEC-52"
   },
   {
    "id": "ibge.listMunicipalities",
@@ -5492,7 +5492,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D1",
+   "decision": "DEC-52",
    "args": [
     "uf"
    ]
@@ -5505,7 +5505,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D1",
+   "decision": "DEC-52",
    "args": [
     "code"
    ]
@@ -5518,7 +5518,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D1",
+   "decision": "DEC-52",
    "args": [
     "code"
    ]
@@ -5531,7 +5531,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D1, D20",
+   "decision": "DEC-52, DEC-67",
    "args": [
     "code",
     "from",
@@ -5547,7 +5547,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D1, D20"
+   "decision": "DEC-52, DEC-67"
   },
   {
    "id": "bcbSgs.ipca",
@@ -5557,7 +5557,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D1, D20"
+   "decision": "DEC-52, DEC-67"
   },
   {
    "id": "bcbSgs.cdi",
@@ -5567,7 +5567,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D1, D20"
+   "decision": "DEC-52, DEC-67"
   },
   {
    "id": "bcbPtax.getRate",
@@ -5577,7 +5577,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D1",
+   "decision": "DEC-52",
    "args": [
     "date",
     "currency"
@@ -5592,7 +5592,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D1",
+   "decision": "DEC-52",
    "args": [
     "indicator"
    ],
@@ -5606,7 +5606,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D2",
+   "decision": "DEC-53",
    "args": [
     "cep"
    ],
@@ -5620,7 +5620,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D2",
+   "decision": "DEC-53",
    "args": [
     "uf",
     "city",
@@ -5635,7 +5635,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D2"
+   "decision": "DEC-53"
   },
   {
    "id": "brasilApi.cnpj",
@@ -5645,7 +5645,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D2"
+   "decision": "DEC-53"
   },
   {
    "id": "brasilApi.banks",
@@ -5655,7 +5655,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D2"
+   "decision": "DEC-53"
   },
   {
    "id": "brasilApi.ddd",
@@ -5665,7 +5665,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D2"
+   "decision": "DEC-53"
   },
   {
    "id": "brasilApi.holidays",
@@ -5675,7 +5675,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D2"
+   "decision": "DEC-53"
   },
   {
    "id": "brasilApi.fipe",
@@ -5685,7 +5685,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D2"
+   "decision": "DEC-53"
   },
   {
    "id": "brasilApi.isbn",
@@ -5695,7 +5695,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D2"
+   "decision": "DEC-53"
   },
   {
    "id": "brasilApi.ncm",
@@ -5705,7 +5705,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D2"
+   "decision": "DEC-53"
   },
   {
    "id": "brasilApi.pixParticipants",
@@ -5715,7 +5715,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D2"
+   "decision": "DEC-53"
   },
   {
    "id": "brasilApi.registroBrAvailability",
@@ -5725,8 +5725,8 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D2",
-   "note": "Availability lookup, not RDAP (summary 4c)."
+   "decision": "DEC-53",
+   "note": "Availability lookup, not RDAP (RDAP terms bar redistribution, DEC-66)."
   },
   {
    "id": "brasilApi.rates",
@@ -5736,7 +5736,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D2"
+   "decision": "DEC-53"
   },
   {
    "id": "brasilApi.cptec",
@@ -5746,7 +5746,7 @@
    "status": "ship",
    "holdDecision": null,
    "holdReason": null,
-   "decision": "D2"
+   "decision": "DEC-53"
   },
   {
    "id": "transparencia.sanctions",
@@ -5754,7 +5754,7 @@
    "op": "sanctions",
    "provenance": "official",
    "status": "hold",
-   "holdDecision": "D3",
+   "holdDecision": "DEC-54",
    "holdReason": "v1.1 only, behind a user key; no CPF/NIS lookup until a legal read."
   },
   {
@@ -5763,7 +5763,7 @@
    "op": "spending",
    "provenance": "official",
    "status": "hold",
-   "holdDecision": "D3",
+   "holdDecision": "DEC-54",
    "holdReason": "v1.1 only."
   },
   {
@@ -5772,7 +5772,7 @@
    "op": "deputies",
    "provenance": "official",
    "status": "hold",
-   "holdDecision": "design #8",
+   "holdDecision": "DEC-68",
    "holdReason": "v1.1."
   },
   {
@@ -5781,7 +5781,7 @@
    "op": "bills",
    "provenance": "official",
    "status": "hold",
-   "holdDecision": "design #8",
+   "holdDecision": "DEC-68",
    "holdReason": "v1.1."
   },
   {
@@ -5790,7 +5790,7 @@
    "op": "senators",
    "provenance": "official",
    "status": "hold",
-   "holdDecision": "design #8",
+   "holdDecision": "DEC-68",
    "holdReason": "v1.1."
   },
   {
@@ -5799,7 +5799,7 @@
    "op": "tenders",
    "provenance": "official",
    "status": "hold",
-   "holdDecision": "design #8",
+   "holdDecision": "DEC-68",
    "holdReason": "v1.1; host www.pncp.gov.br, pageSize <= 50, handle 204."
   },
   {
@@ -5808,7 +5808,7 @@
    "op": "cep",
    "provenance": "consensus",
    "status": "hold",
-   "holdDecision": "design #8",
+   "holdDecision": "DEC-68",
    "holdReason": "v1.1, token."
   },
   {
@@ -5817,7 +5817,7 @@
    "op": "searchProcess",
    "provenance": "official",
    "status": "hold",
-   "holdDecision": "D4",
+   "holdDecision": "DEC-55",
    "holdReason": "Out: Termo v1.2 bars commercial use and redistribution."
   },
   {
@@ -5826,7 +5826,7 @@
    "op": "domain",
    "provenance": "official",
    "status": "hold",
-   "holdDecision": "D19",
+   "holdDecision": "DEC-66",
    "holdReason": "Out: terms bar distribution and commercial use."
   },
   {
@@ -5835,7 +5835,7 @@
    "op": "buscaCep",
    "provenance": "official",
    "status": "hold",
-   "holdDecision": "design #8",
+   "holdDecision": "DEC-68",
    "holdReason": "Out: commercial contract required."
   },
   {
@@ -5844,7 +5844,7 @@
    "op": "lookup",
    "provenance": "official",
    "status": "hold",
-   "holdDecision": "design #8",
+   "holdDecision": "DEC-68",
    "holdReason": "Out: Pix participants only (mTLS)."
   }
  ],

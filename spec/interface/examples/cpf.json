@@ -1,5 +1,5 @@
 {
- "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written in Phase 5+ from its behaviour doc.",
+ "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written from its behaviour doc.",
  "domain": "cpf",
  "normalisation": {
   "separators": [
@@ -109,7 +109,7 @@
    "source": {
     "kind": "secondary",
     "doc": "dr-a1",
-    "locator": "line 74"
+    "locator": "test vectors"
    }
   },
   {
@@ -125,7 +125,7 @@
    "source": {
     "kind": "secondary",
     "doc": "dr-a1",
-    "locator": "line 76"
+    "locator": "test vectors"
    }
   },
   {
@@ -141,7 +141,7 @@
    "source": {
     "kind": "secondary",
     "doc": "dr-a1",
-    "locator": "line 75"
+    "locator": "test vectors"
    }
   },
   {
@@ -172,7 +172,7 @@
    "source": {
     "kind": "secondary",
     "doc": "dr-a1",
-    "locator": "line 64"
+    "locator": "test vectors"
    }
   },
   {

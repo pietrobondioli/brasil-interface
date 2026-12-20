@@ -1,5 +1,5 @@
 {
- "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written in Phase 5+ from its behaviour doc.",
+ "comment": "EXAMPLE ONLY: shows the descriptor format. The approved contract for this domain is written from its behaviour doc.",
  "domain": "renavam",
  "normalisation": {
   "separators": [
@@ -72,7 +72,7 @@
    "source": {
     "kind": "secondary",
     "doc": "dr-a9",
-    "locator": "line 238"
+    "locator": "test vectors"
    }
   },
   {
@@ -88,7 +88,7 @@
    "source": {
     "kind": "secondary",
     "doc": "dr-a9",
-    "locator": "line 239"
+    "locator": "test vectors"
    }
   },
   {
@@ -104,7 +104,7 @@
    "source": {
     "kind": "secondary",
     "doc": "dr-a9",
-    "locator": "line 239"
+    "locator": "test vectors"
    }
   }
  ]

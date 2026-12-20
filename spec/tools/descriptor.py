@@ -95,14 +95,14 @@ def is_valid(contract, value, mode="permissive"):
     s = value.strip()
     for sep in n["separators"]:
         s = s.replace(sep, "")
+    if n.get("case") == "upper":  # C-NORM-5: fold ASCII a-z only
+        s = "".join(chr(ord(c) - 32) if "a" <= c <= "z" else c for c in s)
     if len(s) not in n["length"] or any(c not in n["alphabet"] for c in s):
         return False
     for span, kind in n.get("positionAlphabet", {}).items():
         a, _, b = span.partition("-")
         if kind == "digits" and any(c not in DIGITS for c in s[int(a) - 1:int(b or a)]):
             return False
-    if n.get("case") == "upper" and any("a" <= c <= "z" for c in s):
-        return False
     if n.get("rejectAllSame") and len(set(s)) == 1:
         return False
     for d in contract["descriptors"]:
