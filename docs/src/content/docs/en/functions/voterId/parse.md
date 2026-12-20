@@ -22,7 +22,7 @@ Returns the canonical form (12 digits).
 | Go | `voterid.Parse(v)` |
 | Rust | `voter_id::parse(v)` |
 | Ruby | `VoterId.parse(v)` |
-| Dart | `voterId.parse(v)` |
+| Dart | `voter_id.parse(v)` |
 | Elixir | `VoterId.parse(v)` |
 | CLI | `brasili voter-id parse VALUE` |
 

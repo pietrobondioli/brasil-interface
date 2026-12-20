@@ -2,7 +2,7 @@ import { DIGITS, randomChars, randomIndex, valueAt, weightedSum } from "../digit
 import { BrasilInterfaceError } from "../errors.js";
 import { voterIdUfCodes } from "../generated/data.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { type Mode, modeOf } from "../options.js";
+import { type Mode, modeOf, rejectUndeclared } from "../options.js";
 
 export interface IsValidOptions {
   mode?: Mode;
@@ -63,6 +63,7 @@ function build(): string {
 }
 
 export function isValid(value: string, options?: IsValidOptions): boolean {
+  rejectUndeclared("voterId.isValid", ["mode"], options);
   const mode = modeOf("voterId.isValid", options?.mode);
   const s = canonical(value, SHAPE);
   return s !== undefined && ufOk(s) && checkDigitsOk(s, mode);

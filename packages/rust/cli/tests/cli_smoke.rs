@@ -54,7 +54,7 @@ fn spec_cases_match_the_binary() {
                 .unwrap_or_default();
             if tags
                 .iter()
-                .any(|t| *t == "dynamic-only" || *t == "bad-option-value")
+                .any(|t| *t == "dynamic-only" || *t == "bad-option-value" || *t == "unknown-option")
             {
                 continue;
             }

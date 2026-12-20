@@ -49,3 +49,4 @@ Returns the canonical form (11 digits).
 | `"12345678900"` | — | `"12345678900"` | convention |
 | `"529982247"` | — | error: `invalid_input` | convention |
 | `"529.982.247-2a"` | — | error: `invalid_input` | derived |
+| `"52998224725"` | `{"mode": "strict"}` | error: `invalid_argument` | convention |

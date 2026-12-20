@@ -56,3 +56,4 @@ Formata como 000.000.000-00.
 | `"52998224725"` | `{"obfuscate": true}` | `"***.982.247-**"` | official |
 | `"5299822472"` | — | erro: `invalid_input` | convention |
 | `"529/982/247-25"` | — | erro: `invalid_input` | convention |
+| `"52998224725"` | `{"obfusc": true}` | erro: `invalid_argument` | convention |

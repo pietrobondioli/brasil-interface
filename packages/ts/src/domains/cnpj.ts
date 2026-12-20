@@ -1,6 +1,6 @@
 import { ALNUM_UPPER, mask, mod11, randomChars, valueAt, weightedSum } from "../digits.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { flagOf } from "../options.js";
+import { flagOf, rejectUndeclared } from "../options.js";
 
 export interface GenerateOptions {
   formatted?: boolean;
@@ -38,6 +38,7 @@ export function parse(value: string): string {
 }
 
 export function generate(options?: GenerateOptions): string {
+  rejectUndeclared("cnpj.generate", ["formatted"], options);
   const formatted = flagOf("cnpj.generate", options?.formatted);
   let s = build();
   while (!checkDigitsOk(s)) s = build();

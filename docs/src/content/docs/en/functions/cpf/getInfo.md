@@ -43,5 +43,10 @@ Fiscal region (9th digit) of a valid CPF.
 |---|---|---|---|
 | `"00000000191"` | — | `{"fiscalRegion": "1", "states": ["DF", "GO", "MS", "MT", "TO"]}` | derived |
 | `"52998224726"` | — | error: `invalid_check_digit` | convention |
-| `"11111111111"` | — | error: `invalid_check_digit` | convention |
+| `"11111111111"` | — | error: `invalid_input` | convention |
 | `"5299822472"` | — | error: `invalid_input` | convention |
+| `"529.982.247-25"` | — | `{"fiscalRegion": "7", "states": []}` | convention |
+| `"12345678909"` | — | `{"fiscalRegion": "9", "states": ["PR", "SC"]}` | derived |
+| `"12345678062"` | — | `{"fiscalRegion": "0", "states": ["RS"]}` | derived |
+| `"12345678577"` | — | `{"fiscalRegion": "5", "states": []}` | convention |
+| `"12345678810"` | — | `{"fiscalRegion": "8", "states": []}` | convention |

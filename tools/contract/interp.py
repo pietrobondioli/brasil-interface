@@ -222,5 +222,7 @@ def call(fn_id, args, options=None):
     if "lookup" in fn:
         lk = fn["lookup"]
         s = require_valid(c, args[0])
-        return {lk["field"]: c["data"][lk["table"]]["values"]["".join(s[p - 1] for p in lk["key"])]}
+        key = "".join(s[p - 1] for p in lk["key"])
+        row = {lk["field"]: c["data"][lk["table"]]["values"][key]}
+        return {lk["keyField"]: key, **row} if "keyField" in lk else row
     raise NotInContract(f"kind {kind} has no machine form in the contract")

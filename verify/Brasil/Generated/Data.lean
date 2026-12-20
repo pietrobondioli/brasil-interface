@@ -2,6 +2,19 @@
 
 namespace Brasil.Generated
 
+/-- cpf.R6 -/
+def cpfRegions : List (String × List String) :=
+  [ ("1", ["DF", "GO", "MS", "MT", "TO"]),
+    ("2", ["AC", "AM", "AP", "PA", "RO", "RR"]),
+    ("3", ["CE", "MA", "PI"]),
+    ("4", ["AL", "PB", "PE", "RN"]),
+    ("5", []),
+    ("6", []),
+    ("7", []),
+    ("8", []),
+    ("9", ["PR", "SC"]),
+    ("0", ["RS"]) ]
+
 /-- voterId.R3 -/
 def voterIdUfCodes : List (String × String) :=
   [ ("01", "SP"),

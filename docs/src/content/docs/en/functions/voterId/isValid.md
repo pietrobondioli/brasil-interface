@@ -22,7 +22,7 @@ Tells whether the value is a valid voter ID.
 | Go | `voterid.IsValid(v, voterid. type IsValidOption; constructor WithMode, or IsValidWithMode when two functions of the domain share the option name(…))` |
 | Rust | `voter_id::is_valid_with(v, IsValidOptions { mode: …, ..Default::default() })` |
 | Ruby | `VoterId.valid?(v, mode: …)` |
-| Dart | `voterId.isValid(v, mode: …)` |
+| Dart | `voter_id.isValid(v, mode: …)` |
 | Elixir | `VoterId.valid?(v, mode: …)` |
 | CLI | `brasili voter-id is-valid VALUE [--mode <permissive\|strict>]` |
 
@@ -96,3 +96,4 @@ Tells whether the value is a valid voter ID.
 | `"102345670388                                               … (264 chars)` | — | `false` | convention |
 | `52998224725` | — | `false` | convention |
 | `"1023-4567-0388"` | — | `false` | convention |
+| `"102345670388"` | `{"mod": "strict"}` | error: `invalid_argument` | convention |

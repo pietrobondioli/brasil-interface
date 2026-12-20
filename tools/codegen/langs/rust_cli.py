@@ -21,6 +21,8 @@ API_METHODS = {
     "ibge.listMunicipalities": "list_municipalities",
     "ibge.getMunicipality": "get_municipality",
 }
+# Network functions are `doc: pending`, so the spec gives no arguments yet (spec-draft/apis/ibge proposal).
+API_ARGS = {"ibge.listMunicipalities": ["uf"], "ibge.getMunicipality": ["code"]}
 # The catalog has no summaries for API ops; these are the CLI help texts (spec gap, reported).
 API_HELP = {
     "ibge.listStates": "List the Brazilian states (UF), with their regions.",
@@ -169,7 +171,7 @@ def render(domains: list[Domain]) -> dict[str, str]:
     cat_by_id = {f["id"]: f for f in catalog["functions"]}
     sources = json.loads((ROOT / "spec/catalog/sources.json").read_text())["sources"]
     titles = {s["id"]: s["title"] for s in sources}
-    api_ops = [op for op in catalog["apiOperations"] if op["status"] == "ship" and op["id"] in API_METHODS]
+    api_ops = [f for f in catalog["functions"] if f["kind"] == "network" and f["status"] == "ship" and f["id"] in API_METHODS]
 
     rows = []
     for d in domains:
@@ -264,7 +266,7 @@ def render(domains: list[Domain]) -> dict[str, str]:
     out += ["];", "", "pub const API_OPS: &[ApiOp] = &["]
     for op in api_ops:
         api, name = op["id"].split(".", 1)
-        args = ", ".join(rs(a) for a in op.get("args", []))
+        args = ", ".join(rs(a) for a in API_ARGS.get(op["id"], []))
         out += [
             "    ApiOp {",
             f"        id: {rs(op['id'])},",
@@ -303,7 +305,7 @@ def render(domains: list[Domain]) -> dict[str, str]:
     ]
     for op in api_ops:
         method = API_METHODS[op["id"]]
-        needs = op.get("args", [])
+        needs = API_ARGS.get(op["id"], [])
         if not needs:
             out += [
                 f'        "{op["id"]}" => {{',

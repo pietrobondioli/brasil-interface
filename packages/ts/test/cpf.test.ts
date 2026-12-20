@@ -21,7 +21,8 @@ describe("cpf", () => {
   });
 
   it("reports the fiscal region and rejects a bad check digit in getInfo", () => {
-    expect(cpf.getInfo("529.982.247-25")).toEqual({ fiscalRegion: "7", states: ["ES", "RJ"] });
+    expect(cpf.getInfo("529.982.247-25")).toEqual({ fiscalRegion: "7", states: [] });
+    expect(cpf.getInfo("12345678909")).toEqual({ fiscalRegion: "9", states: ["PR", "SC"] });
     expect(thrown(() => cpf.getInfo("52998224726"))).toMatchObject({
       kind: "invalid_check_digit",
       function: "cpf.getInfo",

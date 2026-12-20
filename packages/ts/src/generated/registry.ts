@@ -32,3 +32,29 @@ export const registry: Readonly<Record<string, Entry>> = {
   "renavam.isValid": (a) => renavam.isValid(a[0] as string),
   "renavam.generate": () => renavam.generate(),
 };
+
+/** The option names each function declares (C-OPT-1): any other key is invalid_argument. */
+export const declaredOptions: Readonly<Record<string, readonly string[]>> = {
+  "cpf.isValid": [],
+  "cpf.format": ["obfuscate"],
+  "cpf.parse": [],
+  "cpf.generate": ["formatted"],
+  "cpf.getInfo": [],
+  "cnpj.isValid": [],
+  "cnpj.format": [],
+  "cnpj.parse": [],
+  "cnpj.generate": ["formatted"],
+  "pis.isValid": [],
+  "pis.format": [],
+  "pis.parse": [],
+  "pis.generate": ["formatted"],
+  "cnh.isValid": [],
+  "cnh.parse": [],
+  "cnh.generate": [],
+  "voterId.isValid": ["mode"],
+  "voterId.parse": [],
+  "voterId.generate": [],
+  "voterId.getInfo": [],
+  "renavam.isValid": [],
+  "renavam.generate": [],
+};

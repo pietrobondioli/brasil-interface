@@ -993,6 +993,31 @@
    }
   },
   {
+   "id": "voterId.isValid.0101",
+   "fn": "voterId.isValid",
+   "args": [
+    "102345670388"
+   ],
+   "options": {
+    "mod": "strict"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "voterId.R7"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-1"
+   },
+   "tags": [
+    "unknown-option"
+   ]
+  },
+  {
    "id": "voterId.parse.0001",
    "fn": "voterId.parse",
    "args": [

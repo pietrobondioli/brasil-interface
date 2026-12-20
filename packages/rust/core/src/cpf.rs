@@ -8,25 +8,13 @@
 
 use crate::check::{all_same, digits, mod11_complement, text, weighted};
 use crate::error::{bad_check_digit, invalid_input};
+use crate::generated_data::CPF_REGIONS;
 use crate::norm::{canonical as normalise, mask};
 use crate::{Error, random};
 
 const SEPARATORS: [char; 3] = ['.', '-', ' '];
 const LENGTHS: [usize; 1] = [11];
 const MASK: &str = "ddd.ddd.ddd-dd";
-/// cpf.R6 fiscal region table, indexed by the 9th digit. Digits 5-8 are unconfirmed.
-const REGIONS: [(u32, &[&str]); 10] = [
-    (0, &["RS"]),
-    (1, &["DF", "GO", "MS", "MT", "TO"]),
-    (2, &["AC", "AM", "AP", "PA", "RO", "RR"]),
-    (3, &["CE", "MA", "PI"]),
-    (4, &["AL", "PB", "PE", "RN"]),
-    (5, &["BA", "SE"]),
-    (6, &["MG"]),
-    (7, &["ES", "RJ"]),
-    (8, &["SP"]),
-    (9, &["PR", "SC"]),
-];
 
 /// Options for [`format_with`]. The default is the plain mask.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -140,22 +128,26 @@ pub fn generate_with(options: GenerateOptions) -> String {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidInput`] for a bad shape, [`Error::InvalidCheckDigit`] when the
-/// check digits or the all-same rule fail.
+/// [`Error::InvalidInput`] for a bad shape or an all-same value (C-SIG-6),
+/// [`Error::InvalidCheckDigit`] when the check digits fail.
 pub fn get_info(value: &str) -> Result<CpfInfo, Error> {
     let d = digits(&canonical("cpf.getInfo", value)?);
+    if all_same(&d) {
+        return Err(invalid_input("cpf.getInfo"));
+    }
     if !holds(&d) {
         return Err(bad_check_digit("cpf.getInfo"));
     }
     let Some(&region) = d.get(8) else {
         return Err(invalid_input("cpf.getInfo"));
     };
-    let states = REGIONS
+    let fiscal_region = region.to_string();
+    let states = CPF_REGIONS
         .iter()
-        .find(|(r, _)| *r == region)
+        .find(|(r, _)| *r == fiscal_region)
         .map_or(&[][..], |(_, s)| *s);
     Ok(CpfInfo {
-        fiscal_region: region.to_string(),
+        fiscal_region,
         states: states.to_vec(),
     })
 }
@@ -220,7 +212,9 @@ mod tests {
     fn info_reports_region_and_states() {
         let info = get_info("529.982.247-25").unwrap();
         assert_eq!(info.fiscal_region, "7");
-        assert_eq!(info.states, ["ES", "RJ"]);
+        assert_eq!(info.states, Vec::<&str>::new());
+        assert_eq!(get_info("123.456.789-09").unwrap().states, ["PR", "SC"]);
+        assert_eq!(get_info("11111111111"), Err(invalid_input("cpf.getInfo")));
         assert_eq!(get_info("52998224726"), Err(bad_check_digit("cpf.getInfo")));
         assert!(matches!(
             get_info("5299822472"),

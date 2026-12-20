@@ -49,3 +49,4 @@ Devolve a forma canônica (11 dígitos).
 | `"12345678900"` | — | `"12345678900"` | convention |
 | `"529982247"` | — | erro: `invalid_input` | convention |
 | `"529.982.247-2a"` | — | erro: `invalid_input` | derived |
+| `"52998224725"` | `{"mode": "strict"}` | erro: `invalid_argument` | convention |

@@ -16,6 +16,15 @@ describe("voterId", () => {
     });
   });
 
+  it("rejects a misspelt option name with invalid_argument (C-OPT-1)", () => {
+    expect(thrown(() => voterId.isValid("102345670388", { mod: "strict" } as never))).toMatchObject(
+      {
+        kind: "invalid_argument",
+        function: "voterId.isValid",
+      },
+    );
+  });
+
   it("gives the UF of issue, and refuses an unknown UF code or wrong check digits", () => {
     expect(voterId.getInfo("102345670388")).toEqual({ uf: "RJ" });
     expect(voterId.getInfo("102345672887")).toEqual({ uf: "Exterior" });

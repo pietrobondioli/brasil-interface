@@ -22,7 +22,7 @@ UF of issue of a valid voter ID.
 | Go | `voterid.GetInfo(v)` |
 | Rust | `voter_id::get_info(v)` |
 | Ruby | `VoterId.get_info(v)` |
-| Dart | `voterId.getInfo(v)` |
+| Dart | `voter_id.getInfo(v)` |
 | Elixir | `VoterId.get_info(v)` |
 | CLI | `brasili voter-id get-info VALUE` |
 

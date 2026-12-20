@@ -48,6 +48,11 @@ def registry_entry(d: model.Domain, f: model.Function) -> str:
 def registry(domains: list[model.Domain]) -> str:
     imports = [f'import * as {ns(d)} from "../domains/{d.id}.js";' for d in domains]
     entries = [registry_entry(d, f) for d in domains for f in d.functions]
+    declared = [
+        f'  "{f.id}": [{", ".join(json.dumps(o.name) for o in f.options)}],'
+        for d in domains
+        for f in d.functions
+    ]
     return "\n".join(
         [
             f"// {main.HEADER}",
@@ -57,6 +62,11 @@ def registry(domains: list[model.Domain]) -> str:
             "",
             "export const registry: Readonly<Record<string, Entry>> = {",
             *entries,
+            "};",
+            "",
+            "/** The option names each function declares (C-OPT-1): any other key is invalid_argument. */",
+            "export const declaredOptions: Readonly<Record<string, readonly string[]>> = {",
+            *declared,
             "};",
             "",
         ]

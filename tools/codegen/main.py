@@ -44,12 +44,20 @@ def main() -> None:
     for d in domains:
         doc = {"$comment": HEADER, "domain": d.id, "cases": model.cases(d.id)}
         write(model.ROOT / "spec-draft/cases" / f"{d.id}.json", json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+    failed = []
     for backend in sorted((HERE / "langs").glob("*.py")):
         if backend.name.startswith("_"):
             continue
         mod = importlib.import_module(f"langs.{backend.stem}")
-        for rel, text in mod.render(domains).items():
+        try:
+            rendered = mod.render(domains)
+        except (SystemExit, Exception) as e:  # one broken backend must not block the others
+            failed.append(f"{backend.stem}: {e}")
+            continue
+        for rel, text in rendered.items():
             write(model.ROOT / rel, text)
+    if failed:
+        sys.exit("backends failed (stale files kept):\n" + "\n".join(failed))
     remove_stale()
 
 

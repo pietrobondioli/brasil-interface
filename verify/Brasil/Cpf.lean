@@ -1,3 +1,4 @@
+import Brasil.Generated.Data
 import Brasil.Normalise
 import Brasil.WeightedSum
 
@@ -67,22 +68,17 @@ structure Info where
   fiscalRegion : String
   states : List String
 
-/-- cpf.R6 region table, digit 9. Digits 5-8 are unconfirmed in the sources (contract open point 3). -/
-def regionStates : List (Char × List String) :=
-  [('1', ["DF", "GO", "MS", "MT", "TO"]), ('2', ["AC", "AM", "AP", "PA", "RO", "RR"]),
-   ('3', ["CE", "MA", "PI"]), ('4', ["AL", "PB", "PE", "RN"]), ('5', ["BA", "SE"]),
-   ('6', ["MG"]), ('7', ["ES", "RJ"]), ('8', ["SP"]), ('9', ["PR", "SC"]), ('0', ["RS"])]
-
-/-- cpf.R6: the fiscal region of a valid CPF. Invalid shape is invalid_input,
-wrong check digits (or all-same) is invalid_check_digit. -/
+/-- cpf.R6: the fiscal region of a valid CPF (digit 9) and its states from the generated
+`cpfRegions` table. Invalid shape and all-same are invalid_input; wrong check digits are
+invalid_check_digit. -/
 def getInfo (s : String) : Except Kind Info :=
   match canonical s.toList with
   | none => .error .invalidInput
   | some l =>
-    if validDigits l then
-      let r := charAt l 9
-      .ok { fiscalRegion := String.singleton r,
-            states := ((regionStates.find? (fun e => e.1 == r)).map (·.2)).getD [] }
+    if allSame l then .error .invalidInput
+    else if validDigits l then
+      let r := String.singleton (charAt l 9)
+      .ok { fiscalRegion := r, states := (Brasil.Generated.cpfRegions.lookup r).getD [] }
     else .error .invalidCheckDigit
 
 end Brasil.Cpf

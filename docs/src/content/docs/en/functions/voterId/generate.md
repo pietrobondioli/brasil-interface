@@ -26,7 +26,7 @@ Test data only.
 | Go | `voterid.Generate()` |
 | Rust | `voter_id::generate()` |
 | Ruby | `VoterId.generate()` |
-| Dart | `voterId.generate()` |
+| Dart | `voter_id.generate()` |
 | Elixir | `VoterId.generate()` |
 | CLI | `brasili voter-id generate` |
 
