@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if command -v gitleaks >/dev/null; then
+  gitleaks git --staged --no-banner --redact
+else
+  echo "pre-commit: gitleaks not found; run inside 'nix develop'" >&2
+fi
