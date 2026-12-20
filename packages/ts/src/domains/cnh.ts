@@ -1,7 +1,7 @@
 import { allSame, DIGITS, randomChars, valueAt, weightedSum } from "../digits.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
 
-const SHAPE: Shape = { separators: " ", upper: false, pattern: /^[0-9]{11}$/ };
+const SHAPE: Shape = { separators: " ", upper: false, pattern: /^[0-9]{11}$/u };
 const W_DV1 = [9, 8, 7, 6, 5, 4, 3, 2, 1];
 const W_DV2 = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
@@ -33,10 +33,12 @@ export function parse(value: string): string {
 }
 
 export function generate(): string {
-  for (;;) {
+  while (true) {
     const base = randomChars(9, DIGITS);
     const [dv1, dv2] = checkDigits(base);
     const s = `${base}${dv1}${dv2}`;
-    if (valid(s)) return s;
+    if (valid(s)) {
+      return s;
+    }
   }
 }

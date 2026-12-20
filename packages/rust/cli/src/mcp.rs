@@ -28,11 +28,13 @@ struct Brasili {
 
 /// Serves MCP on stdin and stdout until the client closes the connection.
 pub async fn serve(allow_network: bool) -> Result<(), Box<dyn StdError>> {
-    let running = Brasili { allow_network }
+    Brasili { allow_network }
         .serve(rmcp::transport::stdio())
-        .await?;
-    running.waiting().await?;
-    Ok(())
+        .await?
+        .waiting()
+        .await
+        .map(|_| ())
+        .map_err(Box::<dyn StdError>::from)
 }
 
 impl ServerHandler for Brasili {
@@ -65,22 +67,17 @@ impl ServerHandler for Brasili {
         std::future::ready(Ok(ListToolsResult::with_all_items(tools)))
     }
 
-    async fn call_tool(
+    fn call_tool(
         &self,
         request: CallToolRequestParams,
         _context: RequestContext<RoleServer>,
-    ) -> Result<CallToolResponse, ErrorData> {
+    ) -> impl Future<Output = Result<CallToolResponse, ErrorData>> + '_ {
         let name = request.name.to_string();
         let arguments = request.arguments.unwrap_or_default();
-        let allow_network = self.allow_network;
-        // The library and the API client block, so they run off the async runtime.
+        // The library and the API client block, so the call runs where blocking is allowed.
         let outcome =
-            tokio::task::spawn_blocking(move || run_tool(&name, &arguments, allow_network))
-                .await
-                .unwrap_or_else(|error| {
-                    Err(Failure::new("internal", "brasili", error.to_string()))
-                });
-        Ok(to_result(outcome).into())
+            tokio::task::block_in_place(|| run_tool(&name, &arguments, self.allow_network));
+        std::future::ready(Ok(to_result(outcome).into()))
     }
 }
 
@@ -204,7 +201,7 @@ fn run_tool(
             ));
         }
     };
-    call::invoke(command.id, value, options).map_err(Failure::from)
+    call::invoke(command, value, options).map_err(Failure::from)
 }
 
 /// `api_call`: `{ api, op, args }`. Runs the IBGE client against the public host.
@@ -271,7 +268,7 @@ fn grouped_schema(tool: &str) -> Arc<Map<String, Value>> {
         "options".to_owned(),
         json!({ "type": "object", "properties": options, "additionalProperties": false }),
     );
-    object(json!({
+    object(&json!({
         "type": "object",
         "properties": properties,
         "required": ["domain", "op", "args"],
@@ -288,7 +285,7 @@ fn api_schema() -> Arc<Map<String, Value>> {
         }
     }
     let ops: Vec<&str> = API_OPS.iter().map(|o| o.op).collect();
-    object(json!({
+    object(&json!({
         "type": "object",
         "properties": {
             "api": { "type": "string", "enum": apis },
@@ -300,9 +297,6 @@ fn api_schema() -> Arc<Map<String, Value>> {
     }))
 }
 
-fn object(value: Value) -> Arc<Map<String, Value>> {
-    match value {
-        Value::Object(map) => Arc::new(map),
-        _ => Arc::new(Map::new()),
-    }
+fn object(value: &Value) -> Arc<Map<String, Value>> {
+    Arc::new(value.as_object().cloned().unwrap_or_default())
 }

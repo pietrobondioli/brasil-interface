@@ -68,13 +68,8 @@ pub fn generate() -> String {
 /// [`generate`] with options. Test data only (`pis.R9`).
 #[must_use]
 pub fn generate_with(options: GenerateOptions) -> String {
-    let d = loop {
-        let mut d = random::digits(10);
-        d.push(check_digit(&d));
-        if !all_same(&d) {
-            break d;
-        }
-    };
+    let mut d = random::digits_not_all_same(10);
+    d.push(check_digit(&d));
     if options.formatted {
         mask(MASK, &text(&d))
     } else {

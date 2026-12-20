@@ -9,6 +9,8 @@ describe("cnh", () => {
   });
 
   it("generates valid numbers", () => {
-    for (let i = 0; i < 50; i++) expect(cnh.isValid(cnh.generate())).toBe(true);
+    for (let i = 0; i < 50; i += 1) {
+      expect(cnh.isValid(cnh.generate())).toBe(true);
+    }
   });
 });

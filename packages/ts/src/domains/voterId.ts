@@ -12,7 +12,7 @@ export interface VoterIdInfo {
   uf: string;
 }
 
-const SHAPE: Shape = { separators: " ", upper: false, pattern: /^[0-9]{12}$/ };
+const SHAPE: Shape = { separators: " ", upper: false, pattern: /^[0-9]{12}$/u };
 const W1 = [2, 3, 4, 5, 6, 7, 8, 9];
 const W2 = [7, 8, 9];
 
@@ -35,10 +35,19 @@ function ufOk(s: string): boolean {
  * for SP and MG (strict: 1 only). Other remainders give themselves.
  */
 function acceptedDigits(sum: number, uf: number, mode: Mode): number[] {
+  if (mode === "permissive" && sum % 11 === 0 && (uf === 1 || uf === 2)) {
+    return [0, 1];
+  }
+  return [strictDigit(sum, uf)];
+}
+
+/** The one digit strict mode accepts for `sum` (R7). */
+function strictDigit(sum: number, uf: number): number {
   const r = sum % 11;
-  if (r === 10) return [0];
-  if (r === 0 && (uf === 1 || uf === 2)) return mode === "strict" ? [1] : [0, 1];
-  return [r];
+  if (r === 10) {
+    return 0;
+  }
+  return r === 0 && (uf === 1 || uf === 2) ? 1 : r;
 }
 
 /** DV1 (position 11) and DV2 (position 12) match in `mode` (R5, R6). DV2 uses DV1 as written. */
@@ -57,8 +66,8 @@ function checkDigitsOk(s: string, mode: Mode): boolean {
 function build(): string {
   const uf = 1 + randomIndex(UF_COUNT);
   const head = `${randomChars(8, DIGITS)}${String(uf).padStart(2, "0")}`;
-  const dv1 = acceptedDigits(weightedSum(head.slice(0, 8), W1), uf, "strict")[0] ?? 0;
-  const dv2 = acceptedDigits(weightedSum(`${head.slice(8)}${dv1}`, W2), uf, "strict")[0] ?? 0;
+  const dv1 = strictDigit(weightedSum(head.slice(0, 8), W1), uf);
+  const dv2 = strictDigit(weightedSum(`${head.slice(8)}${dv1}`, W2), uf);
   return `${head}${dv1}${dv2}`;
 }
 
@@ -83,7 +92,8 @@ export function generate(): string {
  */
 export function getInfo(value: string): VoterIdInfo {
   const s = canonicalOrThrow("voterId.getInfo", value, SHAPE);
-  const uf = voterIdUfCodes[s.slice(8, 10)];
+  const codes: Readonly<Record<string, string>> = voterIdUfCodes;
+  const uf = codes[s.slice(8, 10)];
   if (uf === undefined) {
     throw new BrasilInterfaceError(
       "invalid_input",

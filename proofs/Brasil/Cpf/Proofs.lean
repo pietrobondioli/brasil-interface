@@ -9,6 +9,7 @@ theorem singleSubstitutionLimit :
     isValid "00000000604" = true ∧ isValid "10000000604" = true := by
   decide
 
+/-- Every digit character is one of the ten ASCII digits. -/
 theorem digitOfFin (c : Char) (h : isDigitChar c = true) :
     ∃ i : Fin 10, c = Char.ofNat (48 + i.val) := by
   have hb : 48 ≤ c.toNat ∧ c.toNat ≤ 57 := by simpa [isDigitChar] using h
@@ -44,6 +45,7 @@ theorem checkDigitIsDigit (base : List Char) :
   unfold dv1 dv2
   exact ⟨g3 _, g4 _⟩
 
+/-- The ten digit characters are not white space and not a separator. -/
 theorem digit_props : ∀ i : Fin 10,
     isWhiteSpace (Char.ofNat (48 + i.val)) = false ∧
       [' ', '.', '-'].contains (Char.ofNat (48 + i.val)) = false ∧
@@ -51,15 +53,18 @@ theorem digit_props : ∀ i : Fin 10,
         Char.ofNat (48 + i.val) ≠ '-') := by
   decide
 
+/-- A digit character is not white space. -/
 theorem ws_false (c : Char) (h : isDigitChar c = true) : isWhiteSpace c = false := by
   obtain ⟨i, rfl⟩ := digitOfFin c h
   exact (digit_props i).1
 
+/-- A digit character is not one of the separators `' '`, `.`, `-`. -/
 theorem not_sep (c : Char) (h : isDigitChar c = true) :
     c ≠ ' ' ∧ c ≠ '.' ∧ c ≠ '-' := by
   obtain ⟨i, rfl⟩ := digitOfFin c h
   exact (digit_props i).2.2
 
+/-- If every position passes the digit test, every character is a digit. -/
 theorem allPos_digits (i : Nat) (s : List Char)
     (h : allPos (fun _ c => isDigitChar c) i s = true) : ∀ c ∈ s, isDigitChar c = true := by
   induction s generalizing i with
@@ -71,6 +76,7 @@ theorem allPos_digits (i : Nat) (s : List Char)
     · exact h.1
     · exact ih (i + 1) h.2 c hc'
 
+/-- A masked 11-digit list canonicalises back to itself. -/
 theorem canonical_mask (l : List Char) (hlen : l.length = 11)
     (hd : ∀ c ∈ l, isDigitChar c = true) :
     canonical (applyMask "ddd.ddd.ddd-dd".toList l) = some l := by
@@ -90,6 +96,7 @@ theorem canonical_mask (l : List Char) (hlen : l.length = 11)
     simp [canonical, Brasil.canonical, clean, trimChars, applyMask, ws_false, not_sep,
       allPos, ha, hb, hc, hd', he, hf, hg, hh, hi, hj, hk, cap]
 
+/-- A canonical CPF has 11 characters, all digits. -/
 theorem canonical_digits (cs l : List Char) (h : canonical cs = some l) :
     l.length = 11 ∧ ∀ c ∈ l, isDigitChar c = true := by
   unfold canonical Brasil.canonical at h
@@ -104,6 +111,7 @@ theorem canonical_digits (cs l : List Char) (h : canonical cs = some l) :
       exact ⟨by simpa using h1.1, allPos_digits 1 _ h1.2⟩
     · cases h
 
+/-- Formatting without obfuscation keeps validity: `isValid x = isValid s`. -/
 theorem validIffValidFormatted (x s : String) (h : format x false = .ok s) :
     isValid x = isValid s := by
   unfold format at h

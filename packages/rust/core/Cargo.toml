@@ -1,6 +1,9 @@
 [package]
 name = "brasil_interface"
 description = "Brazilian documents (CPF, CNPJ, PIS, CNH, voter ID, RENAVAM) from one cited spec"
+readme = "README.md"
+keywords = ["brazil", "cpf", "cnpj", "validation", "check-digit"]
+categories = ["value-formatting", "parser-implementations"]
 version.workspace = true
 edition.workspace = true
 license.workspace = true

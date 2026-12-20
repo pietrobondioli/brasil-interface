@@ -8,9 +8,8 @@ reformats it here.
 
 import json
 
-import names
-from main import HEADER
-from model import Domain, Function
+from tools.codegen import names
+from tools.codegen.model import HEADER, Domain, Function
 
 OUT = "packages/rust/conformance/src/generated.rs"
 DATA_OUT = "packages/rust/core/src/generated_data.rs"
@@ -18,14 +17,17 @@ WIDTH = 100
 
 
 def module_of(d: Domain) -> str:
+    """Return the Rust module name of a domain."""
     return names.snake(d.id)
 
 
 def record_of(f: Function) -> str:
+    """Return the record type named by a `record<...>` return type."""
     return f.returns[len("record<") : -1]
 
 
 def ret_type(f: Function, m: str) -> str:
+    """Return the Rust return type of a function's public signature."""
     if f.kind == "predicate":
         return "bool"
     if f.kind == "generate":
@@ -36,21 +38,23 @@ def ret_type(f: Function, m: str) -> str:
 
 
 def pins(d: Domain) -> list[str]:
+    """Return the signature pins of a domain: one per function, and one per options form."""
     m = module_of(d)
-    out = []
+    out: list[str] = []
     for f in d.functions:
         params = ["&str"] * len(f.params)
         base = names.snake(f.op)
         out.append(f"const _: fn({', '.join(params)}) -> {ret_type(f, m)} = {m}::{base};")
         if f.options:
             opts = f"{m}::{names.pascal(f.op)}Options"
-            sig = ", ".join(params + [opts])
+            sig = ", ".join([*params, opts])
             out.append(f"const _: fn({sig}) -> {ret_type(f, m)} = {m}::{base}_with;")
     return out
 
 
 def option_lines(m: str, f: Function) -> list[str]:
-    lines = []
+    """Return the Rust lines that read a function's options from the request."""
+    lines: list[str] = []
     for o in f.options:
         var = names.snake(o.name)
         if o.type == "bool":
@@ -62,19 +66,20 @@ def option_lines(m: str, f: Function) -> list[str]:
             lines.append(f'    other => return Err(format!("option {o.name}={{other}} has no variant")),')
             lines.append("};")
         else:
-            raise SystemExit(f"{f.id}: option type {o.type} has no rust form")
+            msg = f"{f.id}: option type {o.type} has no rust form"
+            raise SystemExit(msg)
     return lines
 
 
 def arm(m: str, f: Function) -> list[str]:
-    """One match arm, relative indentation 0 (dispatch_fn indents it)."""
+    """Return one match arm, relative indentation 0 (dispatch_fn indents it)."""
     args = [f"text(args, {i})?" for i in range(len(f.params))]
     fn = names.snake(f.op)
     pre = option_lines(m, f)
     if f.options:
         fields = ", ".join(names.snake(o.name) for o in f.options)
         pre.append(f"let options = {m}::{names.pascal(f.op)}Options {{ {fields} }};")
-        call = f"{m}::{fn}_with({', '.join(args + ['options'])})"
+        call = f"{m}::{fn}_with({', '.join([*args, 'options'])})"
     else:
         call = f"{m}::{fn}({', '.join(args)})"
     if f.kind in ("predicate", "generate"):
@@ -90,7 +95,7 @@ def arm(m: str, f: Function) -> list[str]:
 
 
 def signature(name: str, params: list[str], width_indent: int) -> list[str]:
-    """A fn header, split one parameter per line when it does not fit WIDTH (rustfmt style)."""
+    """Return a fn header, split one parameter per line when it does not fit WIDTH (rustfmt style)."""
     one = f"fn {name}({', '.join(params)}"
     if width_indent + len(one) + len(") -> Result<Value, String> {") <= WIDTH:
         return [one + ") -> Result<Value, String> {"]
@@ -98,10 +103,13 @@ def signature(name: str, params: list[str], width_indent: int) -> list[str]:
 
 
 def dispatch_fn(d: Domain) -> list[str]:
+    """Return the dispatch function of a domain: one match arm per function."""
     m = module_of(d)
     has_args = any(f.params for f in d.functions)
     has_opts = any(f.options for f in d.functions)
-    params = ["op: &str", f"{'args' if has_args else '_args'}: &[Value]", f"{'opts' if has_opts else '_opts'}: &Map<String, Value>"]
+    args = "args" if has_args else "_args"
+    opts = "opts" if has_opts else "_opts"
+    params = ["op: &str", f"{args}: &[Value]", f"{opts}: &Map<String, Value>"]
     lines = signature(f"dispatch_{m}", params, 0)
     lines.append("    match op {")
     for f in d.functions:
@@ -111,8 +119,9 @@ def dispatch_fn(d: Domain) -> list[str]:
 
 
 def record_fns(d: Domain) -> list[str]:
+    """Return the JSON adapter of every record type that a function returns."""
     m = module_of(d)
-    out = []
+    out: list[str] = []
     returned = {record_of(f) for f in d.functions if f.returns.startswith("record<")}
     for name, fields in d.types.items():
         if name not in returned:
@@ -123,28 +132,29 @@ def record_fns(d: Domain) -> list[str]:
 
 
 def data_file(domains: list[Domain]) -> str:
-    """Every `data` table of every contract, as a static slice in the core crate (contract-format §5)."""
+    """Return generated_data.rs: every `data` table of every contract (contract-format §5)."""
     out = [f"// {HEADER}", ""]
     for d in domains:
         for key, table in d.contract.get("data", {}).items():
             values = table["values"]
-            is_list = any(isinstance(v, list) for v in values.values())
-            ty = "&[(&str, &[&str])]" if is_list else "&[(&str, &str)]"
+            ty = "&[(&str, &[&str])]" if any(isinstance(v, list) for v in values.values()) else "&[(&str, &str)]"
             name = names.upper_snake(f"{names.camel(d.id)}{names.pascal(key)}")
             out.append(f"/// {table['rule']}.")
-            out.append(f"pub(crate) const {name}: {ty} = &[")
+            out.append(f"pub const {name}: {ty} = &[")
             out += [f"    ({json.dumps(k)}, {rs_value(v)})," for k, v in values.items()]
             out += ["];", ""]
     return "\n".join(out)
 
 
-def rs_value(v: object) -> str:
+def rs_value(v: str | list[str]) -> str:
+    """Return one data value as a Rust literal: a string, or a slice of strings."""
     if isinstance(v, list):
         return "&[" + ", ".join(json.dumps(x, ensure_ascii=False) for x in v) + "]"
     return json.dumps(v, ensure_ascii=False)
 
 
 def render(domains: list[Domain]) -> dict[str, str]:
+    """Render the conformance dispatch and the core data tables."""
     lines = [
         f"// {HEADER}",
         "",

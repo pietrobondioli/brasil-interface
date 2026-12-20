@@ -1,10 +1,9 @@
 //! `brasili`: the brasil-interface command line and its MCP server. The commands are built from
 //! the table in `generated.rs`, so the names and help text come from the spec.
 
-mod call;
-mod generated;
-mod mcp;
+use brasili::{call, generated, mcp};
 
+use std::error::Error as StdError;
 use std::io::{self, BufRead};
 use std::process::ExitCode;
 
@@ -21,12 +20,14 @@ const FAILED: u8 = 1;
 fn main() -> ExitCode {
     let matches = cli().get_matches();
     let json = matches.get_flag("json");
-    match matches.subcommand() {
-        Some(("api", sub)) => run_api(sub),
-        Some(("mcp", sub)) => run_mcp(sub),
-        Some((domain, sub)) => run_command(domain, sub, json),
-        None => ExitCode::from(USAGE),
-    }
+    let usage = ExitCode::from(USAGE);
+    matches
+        .subcommand()
+        .map_or(usage, |(name, sub)| match name {
+            "api" => run_api(sub),
+            "mcp" => run_mcp(sub),
+            domain => run_command(domain, sub, json),
+        })
 }
 
 fn cli() -> Command {
@@ -128,15 +129,17 @@ fn api_operation(op: &ApiOp) -> Command {
 
 /// Spec function from a command line: `<domain> <op> [VALUE] [options]`.
 fn run_command(domain: &str, sub: &ArgMatches, json: bool) -> ExitCode {
-    let Some((op, args)) = sub.subcommand() else {
-        return ExitCode::from(USAGE);
-    };
-    let Some(command) = COMMANDS
-        .iter()
-        .find(|c| c.cli_domain == domain && c.cli_op == op)
-    else {
-        return ExitCode::from(USAGE);
-    };
+    let usage = ExitCode::from(USAGE);
+    sub.subcommand().map_or(usage, |(op, args)| {
+        let usage = ExitCode::from(USAGE);
+        COMMANDS
+            .iter()
+            .find(|c| c.cli_domain == domain && c.cli_op == op)
+            .map_or(usage, |command| run_operation(command, args, json))
+    })
+}
+
+fn run_operation(command: &CommandSpec, args: &ArgMatches, json: bool) -> ExitCode {
     let mut options = Map::new();
     for option in command.options {
         if option.choices.is_empty() {
@@ -155,7 +158,7 @@ fn run_command(domain: &str, sub: &ArgMatches, json: bool) -> ExitCode {
     if command.takes_value && value == "-" {
         return batch(command, &options, json);
     }
-    let outcome = call::invoke(command.id, value, &options);
+    let outcome = call::invoke(command, value, &options);
     let text = result_line(&outcome, json);
     if outcome.is_ok() || json {
         println!("{text}");
@@ -176,7 +179,7 @@ fn batch(command: &CommandSpec, options: &Map<String, Value>, json: bool) -> Exi
                 return ExitCode::from(FAILED);
             }
         };
-        let outcome = call::invoke(command.id, &value, options);
+        let outcome = call::invoke(command, &value, options);
         failed |= outcome.is_err();
         println!("{}", result_line(&outcome, json));
     }
@@ -213,21 +216,27 @@ fn result_line(outcome: &Result<Value, Error>, json: bool) -> String {
 
 /// `brasili api <api> <op> <ARGS...> [--base-url URL]`. Always prints JSON.
 fn run_api(sub: &ArgMatches) -> ExitCode {
-    let Some((api, api_sub)) = sub.subcommand() else {
-        return ExitCode::from(USAGE);
-    };
-    let Some((op, args)) = api_sub.subcommand() else {
-        return ExitCode::from(USAGE);
-    };
-    let Some(spec) = API_OPS.iter().find(|o| o.api == api && o.cli_op == op) else {
-        return ExitCode::from(USAGE);
-    };
-    let mut arguments = Map::new();
-    for name in spec.args {
-        if let Some(value) = args.get_one::<String>(name) {
-            arguments.insert((*name).to_owned(), Value::String(value.clone()));
-        }
-    }
+    let usage = ExitCode::from(USAGE);
+    sub.subcommand()
+        .and_then(|(api, api_sub)| api_sub.subcommand().map(|(op, args)| (api, op, args)))
+        .and_then(|(api, op, args)| {
+            API_OPS
+                .iter()
+                .find(|o| o.api == api && o.cli_op == op)
+                .map(|spec| (spec, args))
+        })
+        .map_or(usage, |(spec, args)| run_api_operation(spec, args))
+}
+
+fn run_api_operation(spec: &ApiOp, args: &ArgMatches) -> ExitCode {
+    let arguments: Map<String, Value> = spec
+        .args
+        .iter()
+        .filter_map(|name| {
+            args.get_one::<String>(name)
+                .map(|value| ((*name).to_owned(), Value::String(value.clone())))
+        })
+        .collect();
     let base_url = args.get_one::<String>("base-url").map(String::as_str);
     match generated::call_api(spec.id, base_url, &arguments) {
         Ok(value) => {
@@ -248,16 +257,13 @@ fn run_api(sub: &ArgMatches) -> ExitCode {
     }
 }
 
+/// Serves MCP until the client closes stdin. A runtime or server failure exits 1.
 fn run_mcp(sub: &ArgMatches) -> ExitCode {
     let allow_network = sub.get_flag("allow-network");
-    let runtime = match tokio::runtime::Runtime::new() {
-        Ok(runtime) => runtime,
-        Err(error) => {
-            eprintln!("brasili mcp: cannot start the runtime: {error}");
-            return ExitCode::from(FAILED);
-        }
-    };
-    match runtime.block_on(mcp::serve(allow_network)) {
+    let outcome = tokio::runtime::Runtime::new()
+        .map_err(Box::<dyn StdError>::from)
+        .and_then(|runtime| runtime.block_on(mcp::serve(allow_network)));
+    match outcome {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
             eprintln!("brasili mcp: {error}");

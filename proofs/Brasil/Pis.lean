@@ -11,6 +11,7 @@ namespace Brasil.Pis
 
 open Brasil Brasil.WeightedSum
 
+/-- pis.R1, R2: 11 ASCII digits after the separators `.`, `-` and space are removed. -/
 def canonical (cs : List Char) : Option (List Char) :=
   Brasil.canonical [' ', '.', '-'] false [11] (fun _ c => isDigitChar c) cs
 
@@ -24,6 +25,7 @@ def dv : Desc :=
 def validDigits (l : List Char) : Bool :=
   !allSame l && accepts dv l .permissive
 
+/-- pis.R1-R6: is `s` a valid PIS/PASEP number? -/
 def isValid (s : String) : Bool :=
   match canonical s.toList with
   | some l => validDigits l
@@ -44,6 +46,7 @@ def parse (s : String) : Except Kind String :=
 /-- pis.R9. Deterministic: the base 1002723088 with its check digit. -/
 def generateChars : List Char := fill [dv] ("1002723088".toList ++ ['0'])
 
+/-- pis.R9: the generated number, with the `ddd.ddddd.dd-d` mask when `formatted`. -/
 def generate (formatted : Bool) : String :=
   if formatted then maskChars "ddd.ddddd.dd-d" generateChars else String.ofList generateChars
 

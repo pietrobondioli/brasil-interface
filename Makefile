@@ -9,7 +9,7 @@ SHELL := bash
 BASE ?= origin/main
 UNIT ?=
 UNIT_DIR = $(shell python3 -I scripts/ci_plan.py --dir $(UNIT))
-PY_DIRS = $(wildcard scripts tools)
+PY_DIRS = scripts
 
 help: ## List targets
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -23,7 +23,7 @@ scripts-test: ## Tests for scripts/ (tools/ is its own unit)
 	cd scripts && python3 -m pytest -q -p no:cacheprovider
 
 contracts: ## Contract interpreter over every draft contract case (gaps = facts the contract JSON lacks)
-	python3 -I tools/contract/check.py
+	python3 -E -s -m tools.contract.check
 
 py-lint: ## Format check, ruff ALL and pyright strict on the repo's own Python (scripts/, tools/)
 	ruff format --check $(PY_DIRS)
@@ -49,7 +49,7 @@ deps-audit: ## OSV-Scanner over every lockfile in the tree
 repo-check: spec contracts py-lint scripts-test arch commit-lint secrets workflows deps-audit check-generated ## Everything the CI repo job runs
 
 generate: ## Regenerate every generated file from spec/
-	python3 -I tools/codegen/main.py
+	python3 -E -s -m tools.codegen.main
 
 check-generated: generate ## Fail if generated files are out of date
 	@git diff --exit-code --stat -- . || { echo "Generated files are stale: run 'make generate' and commit."; exit 1; }
@@ -59,11 +59,8 @@ ci: ## Run one unit's CI: make ci UNIT=ts
 	@test -n "$(UNIT)" || { echo "UNIT is required"; exit 2; }
 	$(MAKE) -C $(UNIT_DIR) ci
 
-differential: ## Fresh vectors: TS and Rust against the Lean oracle on all six domains (needs the default shell)
-	$(MAKE) -C verify test
-	$(MAKE) -C packages/ts build
-	cd packages/rust && cargo build -q -p brasil_interface_conformance
-	for p in packages/ts packages/rust; do python3 -I tools/conformance/fuzz.py $$p --oracle "verify/.lake/build/bin/oracle eval" --domains cpf,cnpj,pis,cnh,voterId,renavam --n 10000; done
+differential: ## Fuzz UNIT's eval against the Lean oracle on every modelled domain, CNH included (run after make -C proofs oracle and the unit's conformance)
+	python3 -E -s -m tools.conformance.fuzz $(UNIT_DIR) --oracle "proofs/.lake/build/bin/oracle eval" --domains cpf,cnpj,pis,cnh,voterId,renavam --n 10000
 
 plan: ## Show which units a change touches (vs BASE)
 	@python3 -I scripts/ci_plan.py $(BASE)

@@ -12,19 +12,26 @@ use std::time::Duration;
 /// C-ERR-2 network error kinds.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ErrorKind {
+    /// Connection failed before a reply.
     Network,
+    /// The request ran past the timeout.
     Timeout,
+    /// HTTP 404.
     NotFound,
+    /// HTTP 429.
     RateLimited,
+    /// HTTP 401 or 403.
     Auth,
+    /// Any other HTTP error, or a reply whose body does not match.
     Upstream,
+    /// A bad argument. No request was sent.
     InvalidArgument,
 }
 
 impl ErrorKind {
     /// The stable kind name, as in the spec (`rate_limited`, `invalid_argument`, ...).
     #[must_use]
-    pub fn as_str(self) -> &'static str {
+    pub const fn as_str(self) -> &'static str {
         match self {
             Self::Network => "network",
             Self::Timeout => "timeout",
@@ -40,9 +47,11 @@ impl ErrorKind {
 /// Error from an API client (C-ERR-3 fields).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ApiError {
+    /// The kind, as in C-ERR-2.
     pub kind: ErrorKind,
     /// Spec id of the operation, e.g. `ibge.listStates`.
     pub function: &'static str,
+    /// English message for humans.
     pub message: String,
     /// The argument name, for `InvalidArgument`.
     pub field: Option<&'static str>,

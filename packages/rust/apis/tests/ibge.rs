@@ -15,8 +15,11 @@ struct Replay {
 }
 
 impl Replay {
-    fn start() -> Self {
-        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..");
+    fn start() -> Result<Self, String> {
+        let root = std::env::var_os("BRASIL_REPO_ROOT").map_or_else(
+            || PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../.."),
+            PathBuf::from,
+        );
         let mut child = Command::new("python3")
             .arg("-I")
             .arg(root.join("tools/replay/server.py"))
@@ -24,19 +27,20 @@ impl Replay {
             .arg(root.join("spec-draft/apis/ibge/fixtures"))
             .stdout(Stdio::piped())
             .spawn()
-            .expect("python3 must be on PATH for the replay server");
+            .map_err(|error| format!("python3 must be on PATH for the replay server: {error}"))?;
         let mut line = String::new();
-        BufReader::new(child.stdout.as_mut().expect("piped stdout"))
+        let stdout = child.stdout.as_mut().ok_or("piped stdout")?;
+        BufReader::new(stdout)
             .read_line(&mut line)
-            .expect("replay server output");
+            .map_err(|error| format!("replay server output: {error}"))?;
         let port = line
             .trim()
             .strip_prefix("LISTENING ")
-            .expect("replay server did not report its port");
-        Self {
+            .ok_or("replay server did not report its port")?;
+        Ok(Self {
             child,
             base_url: format!("http://127.0.0.1:{port}/api/v1/localidades"),
-        }
+        })
     }
 
     fn client(&self) -> Client {
@@ -56,7 +60,7 @@ impl Drop for Replay {
 
 #[test]
 fn list_states_returns_the_27_states() {
-    let replay = Replay::start();
+    let replay = Replay::start().expect("replay server");
     let states = replay.client().list_states().expect("listStates");
     assert_eq!(states.len(), 27);
     let sp = states.iter().find(|state| state.code == "SP").expect("SP");
@@ -67,7 +71,7 @@ fn list_states_returns_the_27_states() {
 
 #[test]
 fn list_regions_returns_the_5_regions() {
-    let replay = Replay::start();
+    let replay = Replay::start().expect("replay server");
     let regions = replay.client().list_regions().expect("listRegions");
     let codes: Vec<&str> = regions.iter().map(|region| region.code.as_str()).collect();
     assert_eq!(codes, ["N", "NE", "SE", "S", "CO"]);
@@ -75,7 +79,7 @@ fn list_regions_returns_the_5_regions() {
 
 #[test]
 fn list_municipalities_takes_a_case_insensitive_uf() {
-    let replay = Replay::start();
+    let replay = Replay::start().expect("replay server");
     let municipalities = replay
         .client()
         .list_municipalities(" rr ")
@@ -92,7 +96,7 @@ fn list_municipalities_takes_a_case_insensitive_uf() {
 
 #[test]
 fn get_municipality_returns_a_known_code() {
-    let replay = Replay::start();
+    let replay = Replay::start().expect("replay server");
     let municipality = replay
         .client()
         .get_municipality("3550308")
@@ -105,7 +109,7 @@ fn get_municipality_returns_a_known_code() {
 
 #[test]
 fn get_municipality_maps_an_unknown_code_to_none() {
-    let replay = Replay::start();
+    let replay = Replay::start().expect("replay server");
     assert_eq!(
         replay
             .client()
@@ -117,7 +121,7 @@ fn get_municipality_maps_an_unknown_code_to_none() {
 
 #[test]
 fn get_municipality_404_is_not_found() {
-    let replay = Replay::start();
+    let replay = Replay::start().expect("replay server");
     let error = replay.client().get_municipality("1100015").unwrap_err();
     assert_eq!(error.kind, ErrorKind::NotFound);
     assert_eq!(error.function, "ibge.getMunicipality");
@@ -125,7 +129,7 @@ fn get_municipality_404_is_not_found() {
 
 #[test]
 fn server_error_is_upstream() {
-    let replay = Replay::start();
+    let replay = Replay::start().expect("replay server");
     let error = replay.client().list_municipalities("MG").unwrap_err();
     assert_eq!(error.kind, ErrorKind::Upstream);
     assert_eq!(error.function, "ibge.listMunicipalities");
@@ -133,14 +137,14 @@ fn server_error_is_upstream() {
 
 #[test]
 fn service_unavailable_is_upstream_after_retries() {
-    let replay = Replay::start();
+    let replay = Replay::start().expect("replay server");
     let error = replay.client().list_municipalities("AM").unwrap_err();
     assert_eq!(error.kind, ErrorKind::Upstream);
 }
 
 #[test]
 fn too_many_requests_is_rate_limited_with_retry_after() {
-    let replay = Replay::start();
+    let replay = Replay::start().expect("replay server");
     let error: ApiError = replay.client().list_municipalities("PA").unwrap_err();
     assert_eq!(error.kind, ErrorKind::RateLimited);
     assert_eq!(error.retry_after, Some(Duration::from_secs(7)));

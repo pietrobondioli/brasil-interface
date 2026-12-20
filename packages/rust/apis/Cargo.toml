@@ -1,6 +1,9 @@
 [package]
 name = "brasil_interface_apis"
 description = "Clients for official Brazilian public APIs (IBGE localidades)"
+readme = "README.md"
+keywords = ["brazil", "ibge", "api", "http"]
+categories = ["api-bindings"]
 version.workspace = true
 edition.workspace = true
 license.workspace = true

@@ -1,0 +1,70 @@
+// Every spec case through respond(), the same handler the eval program uses, compared the way
+// tools/conformance/run.py compares. Property cases stay with the shared runner.
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { describe, expect, it, vi } from "vitest";
+import { respond } from "../src/respond.js";
+
+interface Case {
+  id: string;
+  fn: string;
+  args: unknown[];
+  options?: unknown;
+  expect: { returns?: unknown; error?: { kind: string }; matches?: string; property?: unknown };
+}
+
+/** spec-draft/cases/ in the nearest ancestor that has it (Stryker runs tests from a sandbox copy). */
+function casesDir(): URL {
+  for (let dir = new URL("./", import.meta.url); dir.pathname !== "/"; dir = new URL("../", dir)) {
+    const cases = new URL("spec-draft/cases/", dir);
+    if (existsSync(cases)) {
+      return cases;
+    }
+  }
+  throw new Error("spec-draft/cases/ not found above the test file");
+}
+
+const DIR = casesDir();
+const cases: Case[] = readdirSync(DIR)
+  .filter((f) => f.endsWith(".json"))
+  .flatMap((f) => (JSON.parse(readFileSync(new URL(f, DIR), "utf8")) as { cases: Case[] }).cases)
+  .filter((c) => c.expect.property === undefined);
+
+/** The response run.py accepts for a case. */
+function wanted(c: Case): unknown {
+  if (c.expect.error !== undefined) {
+    return { error: { kind: c.expect.error.kind, function: c.fn } };
+  }
+  if (c.expect.matches !== undefined) {
+    return { returns: expect.stringMatching(new RegExp(`^(?:${c.expect.matches})$`, "u")) };
+  }
+  return { returns: c.expect.returns };
+}
+
+describe("conformance cases", () => {
+  it.each(cases.map((c) => [c.id, c] as const))("%s", (_id, c) => {
+    const got = respond(JSON.stringify({ fn: c.fn, args: c.args, options: c.options ?? {} }));
+    expect(got).toEqual(wanted(c));
+  });
+
+  it("defaults missing args and options", () => {
+    expect(respond(JSON.stringify({ fn: "cpf.isValid", args: ["52998224725"] }))).toEqual({
+      returns: true,
+    });
+    expect(respond(JSON.stringify({ fn: "cpf.generate" }))).toEqual({
+      returns: expect.any(String),
+    });
+  });
+
+  it("reports an unknown function and any non-library failure as a crash", () => {
+    expect(respond(JSON.stringify({ fn: "nope.fn" }))).toEqual({
+      crash: "unknown function: nope.fn",
+    });
+    expect(respond("not json")).toEqual({ crash: expect.stringContaining("SyntaxError") });
+    const noStack = new Error("no stack");
+    Object.defineProperty(noStack, "stack", { value: undefined });
+    vi.spyOn(JSON, "parse").mockImplementationOnce(() => {
+      throw noStack;
+    });
+    expect(respond("{}")).toEqual({ crash: "Error: no stack" });
+  });
+});

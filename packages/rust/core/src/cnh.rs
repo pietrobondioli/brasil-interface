@@ -19,16 +19,16 @@ fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
 }
 
 /// DV1 and DV2 from the nine base digits (`cnh.R4`, `cnh.R5`).
-fn check_digits(d: &[u32]) -> (u32, u32) {
+fn check_digits(d: &[u32]) -> [u32; 2] {
     let r1 = weighted(d, &[9, 8, 7, 6, 5, 4, 3, 2, 1]) % 11;
     let (dv1, dsc) = if r1 == 10 { (0, 2) } else { (r1, 0) };
     let r2 = weighted(d, &[1, 2, 3, 4, 5, 6, 7, 8, 9]) % 11;
     let x2 = if r2 >= dsc { r2 - dsc } else { r2 + 11 - dsc };
-    (dv1, if x2 >= 10 { 0 } else { x2 })
+    [dv1, if x2 >= 10 { 0 } else { x2 }]
 }
 
 fn holds(d: &[u32]) -> bool {
-    let (dv1, dv2) = check_digits(d);
+    let [dv1, dv2] = check_digits(d);
     matches!(d, [.., a, b] if *a == dv1 && *b == dv2) && !all_same(d)
 }
 
@@ -52,14 +52,8 @@ pub fn parse(value: &str) -> Result<String, Error> {
 /// A random valid CNH in canonical form. Test data only (`cnh.R11`).
 #[must_use]
 pub fn generate() -> String {
-    let d = loop {
-        let mut d = random::digits(9);
-        let (dv1, dv2) = check_digits(&d);
-        d.extend([dv1, dv2]);
-        if !all_same(&d) {
-            break d;
-        }
-    };
+    let mut d = random::digits_not_all_same(9);
+    d.extend(check_digits(&d));
     text(&d)
 }
 

@@ -27,12 +27,14 @@ def r4 : Desc :=
     weights := [11, 10, 9, 8, 7, 6, 5, 4, 3, 2], product := .plain, modulus := 11,
     valueKind := .complement, map := [(10, .char '0'), (11, .char '0')] }
 
+/-- cpf.R3, R4: the two check digit descriptors, in target order. -/
 def checkDigits : List Desc := [r3, r4]
 
 /-- cpf.R3, R4, R5 on canonical digits (R5 is `allSame`, shared with CNH). -/
 def validDigits (l : List Char) : Bool :=
   !allSame l && allAccept checkDigits l .permissive
 
+/-- cpf.R1-R5: is `s` a valid CPF? -/
 def isValid (s : String) : Bool :=
   match canonical s.toList with
   | some l => validDigits l
@@ -55,17 +57,22 @@ def parse (s : String) : Except Kind String :=
 /-- The check digits of a 9-digit base (cpf.R3, R4). -/
 def dv1 (base : List Char) : Char := gen r3 (base ++ ['0', '0'])
 
+/-- cpf.R4: DV2 for a 9-digit base, with DV1 written in at position 10. -/
 def dv2 (base : List Char) : Char := gen r4 (base ++ [dv1 base, '0'])
 
 /-- cpf.R10. Deterministic: the base 012345678 with its check digits. The oracle needs
 no randomness; the property (valid, not all-same) holds for this draw. -/
 def generateChars : List Char := fill checkDigits ("012345678".toList ++ ['0', '0'])
 
+/-- cpf.R10: the generated CPF, with the `ddd.ddd.ddd-dd` mask when `formatted`. -/
 def generate (formatted : Bool) : String :=
   if formatted then maskChars "ddd.ddd.ddd-dd" generateChars else String.ofList generateChars
 
+/-- The fiscal region and states of a valid CPF (cpf.R6). -/
 structure Info where
+  /-- The fiscal region, digit 9 of the CPF. -/
   fiscalRegion : String
+  /-- The states of that fiscal region, from the generated table. -/
   states : List String
 
 /-- cpf.R6: the fiscal region of a valid CPF (digit 9) and its states from the generated

@@ -1,7 +1,7 @@
 import { DIGITS, randomChars, valueAt, weightedSum } from "../digits.js";
 import { canonical, type Shape } from "../normalise.js";
 
-const SHAPE: Shape = { separators: " ", upper: false, pattern: /^[0-9]{9}([0-9]{2})?$/ };
+const SHAPE: Shape = { separators: " ", upper: false, pattern: /^[0-9]{9}(?:[0-9]{2})?$/u };
 const W = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 
 /** Check digit of the 10 base digits (R6): (s * 10) mod 11, with 10 giving 0. */

@@ -1,6 +1,6 @@
 import { BrasilInterfaceError } from "../errors.js";
 import { allSame, DIGITS, mask, mod11, randomChars, valueAt, weightedSum } from "../digits.js";
-import { cpfRegions } from "../generated/data.js";
+import { type CpfRegionsKey, cpfRegions } from "../generated/data.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
 import { flagOf, rejectUndeclared } from "../options.js";
 
@@ -17,7 +17,7 @@ export interface CpfInfo {
   states: string[];
 }
 
-const SHAPE: Shape = { separators: " .-", upper: false, pattern: /^[0-9]{11}$/ };
+const SHAPE: Shape = { separators: " .-", upper: false, pattern: /^[0-9]{11}$/u };
 const MASK = "ddd.ddd.ddd-dd";
 const W1 = [10, 9, 8, 7, 6, 5, 4, 3, 2];
 const W2 = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2];
@@ -59,7 +59,9 @@ export function generate(options?: GenerateOptions): string {
   rejectUndeclared("cpf.generate", ["formatted"], options);
   const formatted = flagOf("cpf.generate", options?.formatted);
   let s = build();
-  while (!valid(s)) s = build();
+  while (!valid(s)) {
+    s = build();
+  }
   return formatted ? mask(MASK, s) : s;
 }
 
@@ -79,6 +81,7 @@ export function getInfo(value: string): CpfInfo {
       "cpf.getInfo: check digits do not match",
     );
   }
-  const fiscalRegion = s.charAt(8);
-  return { fiscalRegion, states: [...(cpfRegions[fiscalRegion] ?? [])] };
+  // Canonical, so position 9 is a digit, and the R6 table lists all ten digits.
+  const fiscalRegion = s.charAt(8) as CpfRegionsKey;
+  return { fiscalRegion, states: [...cpfRegions[fiscalRegion]] };
 }

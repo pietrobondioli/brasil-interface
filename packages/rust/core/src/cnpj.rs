@@ -40,7 +40,7 @@ fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
 }
 
 /// DV1 and DV2 over the first twelve values (`cnpj.R5`, `cnpj.R6`).
-fn check_digits(v: &[u32]) -> (u32, u32) {
+fn check_digits(v: &[u32]) -> [u32; 2] {
     let dv1 = mod11_complement(weighted(v, &[5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]));
     let mut with_dv1 = v.to_vec();
     with_dv1.push(dv1);
@@ -48,11 +48,11 @@ fn check_digits(v: &[u32]) -> (u32, u32) {
         &with_dv1,
         &[6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2],
     ));
-    (dv1, dv2)
+    [dv1, dv2]
 }
 
 fn holds(v: &[u32]) -> bool {
-    let (dv1, dv2) = check_digits(v);
+    let [dv1, dv2] = check_digits(v);
     matches!(v, [.., a, b] if *a == dv1 && *b == dv2)
 }
 
@@ -99,8 +99,7 @@ pub fn generate_with(options: GenerateOptions) -> String {
     let root: String = (0..12)
         .map(|_| char::from_digit(random::below(36), 36).map_or('0', |c| c.to_ascii_uppercase()))
         .collect();
-    let (dv1, dv2) = check_digits(&values(&root));
-    let s = format!("{root}{}", text(&[dv1, dv2]));
+    let s = format!("{root}{}", text(&check_digits(&values(&root))));
     if options.formatted { mask(MASK, &s) } else { s }
 }
 

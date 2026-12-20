@@ -19,7 +19,8 @@
             repo = [ ruff pyright zizmor osv-scanner ];
             tools = [ ruff pyright ];
             ts = [ nodejs_24 ];
-            rust = [ cargo rustc clippy rustfmt ];
+            # llvm 23 matches rustc's LLVM; cargo-llvm-cov needs its llvm-cov and llvm-profdata.
+            rust = [ cargo rustc clippy rustfmt cargo-llvm-cov cargo-mutants llvmPackages_23.llvm ];
             lean = [ lean4 ];
             python = [ uv ruff pyright ];
             java = [ jdk21 maven ];

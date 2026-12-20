@@ -28,11 +28,14 @@ def r6 : Desc :=
     weights := [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2], product := .plain, modulus := 11,
     valueKind := .complement, map := [(10, .char '0'), (11, .char '0')] }
 
+/-- cnpj.R5, R6: the two check digit descriptors, in target order. -/
 def checkDigits : List Desc := [r5, r6]
 
+/-- The two check digits match the base, in permissive mode. -/
 def validDigits (l : List Char) : Bool :=
   allAccept checkDigits l .permissive
 
+/-- Is `s` a valid CNPJ, numeric or alphanumeric? -/
 def isValid (s : String) : Bool :=
   match canonical s.toList with
   | some l => validDigits l
@@ -53,6 +56,7 @@ def parse (s : String) : Except Kind String :=
 /-- cnpj.R11. Deterministic: the base 12ABC34501DE with its check digits. -/
 def generateChars : List Char := fill checkDigits ("12ABC34501DE".toList ++ ['0', '0'])
 
+/-- cnpj.R11: the generated CNPJ, with the `dd.ddd.ddd/dddd-dd` mask when `formatted`. -/
 def generate (formatted : Bool) : String :=
   if formatted then maskChars "dd.ddd.ddd/dddd-dd" generateChars else String.ofList generateChars
 

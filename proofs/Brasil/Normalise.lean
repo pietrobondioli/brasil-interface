@@ -7,13 +7,19 @@ namespace Brasil
 
 /-- Error kinds (C-ERR-1/2). The function name is added by the caller. -/
 inductive Kind where
+  /-- Wrong type, empty, or wrong shape after normalisation (`invalid_input`). -/
   | invalidInput
+  /-- Shape is right, check digit is wrong (`invalid_check_digit`). -/
   | invalidCheckDigit
+  /-- A parameter other than the value is wrong (`invalid_argument`). -/
   | invalidArgument
+  /-- Well-formed input the library has no rule for, on purpose (`unsupported`). -/
   | unsupported
+  /-- Numeric or date value outside the supported range (`out_of_range`). -/
   | outOfRange
   deriving DecidableEq, Repr
 
+/-- The stable kind name used in the contract (`invalid_input`, ...). -/
 def Kind.name : Kind → String
   | .invalidInput => "invalid_input"
   | .invalidCheckDigit => "invalid_check_digit"
@@ -34,6 +40,7 @@ def isWhiteSpace (c : Char) : Bool :=
     (0x2000 ≤ n && n ≤ 0x200A) || n == 0x2028 || n == 0x2029 || n == 0x202F ||
     n == 0x205F || n == 0x3000
 
+/-- Drop the White_Space characters at both ends (C-NORM-2). -/
 def trimChars (cs : List Char) : List Char :=
   ((cs.dropWhile isWhiteSpace).reverse.dropWhile isWhiteSpace).reverse
 
@@ -72,6 +79,7 @@ def applyMask : List Char → List Char → List Char
   | 'd' :: m, [] => applyMask m []
   | ch :: m, cs => ch :: applyMask m cs
 
+/-- Apply a shape mask to canonical characters (contract §3). -/
 def maskChars (mask : String) (l : List Char) : String :=
   String.ofList (applyMask mask.toList l)
 

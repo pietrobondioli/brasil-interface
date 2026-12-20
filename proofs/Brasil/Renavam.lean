@@ -22,6 +22,7 @@ def dv : Desc :=
     weights := [3, 2, 9, 8, 7, 6, 5, 4, 3, 2], product := .plain, modulus := 11,
     valueKind := .times10Remainder, map := [(10, .char '0')] }
 
+/-- renavam.R1-R6: is `s` a valid RENAVAM code? -/
 def isValid (s : String) : Bool :=
   match canonical s.toList with
   | some l => accepts dv l .permissive

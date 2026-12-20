@@ -16,34 +16,42 @@ open Lean Brasil Brasil.WeightedSum
 
 namespace Oracle
 
+/-- A character as a one-char JSON string. -/
 def charJson (c : Char) : Json := Json.str (String.singleton c)
 
+/-- An accept entry as JSON: a char, a list, or `{strict, permissive}`. -/
 def acceptJson : Accept → Json
   | .char c => charJson c
   | .list cs => Json.arr (cs.map charJson).toArray
   | .modes s p => Json.mkObj [("strict", charJson s), ("permissive", Json.arr (p.map charJson).toArray)]
 
+/-- A value-to-accept map as a JSON object keyed by the decimal value. -/
 def mapJson (m : List (Nat × Accept)) : Json :=
   Json.mkObj (m.map fun (k, a) => (toString k, acceptJson a))
 
+/-- A `mapWhen` rule as JSON, with its `if` and `map`. -/
 def ruleJson (r : Rule) : Json :=
   Json.mkObj [("if", Json.mkObj [("positions", toJson r.cond.positions), ("in", toJson r.cond.values)]),
     ("map", mapJson r.map)]
 
+/-- The contract name of a `charValue`. -/
 def charValueName : CharValue → String
   | .digit => "digit"
   | .asciiMinus48 => "ascii-minus-48"
 
+/-- The contract name of a `productTransform`. -/
 def productName : Product → String
   | .plain => "none"
   | .digitSum => "digit-sum"
 
+/-- The contract name of a `value`. -/
 def valueName : ValueKind → String
   | .remainder => "remainder"
   | .complement => "complement"
   | .complementMod => "complement-mod"
   | .times10Remainder => "times10-remainder"
 
+/-- A weighted-sum descriptor as contract JSON, field for field. -/
 def descJson (d : Desc) : Json :=
   Json.mkObj ([("type", Json.str "weighted-sum"), ("target", toJson d.target), ("inputs", toJson d.inputs),
     ("charValue", Json.str (charValueName d.charValue)), ("weights", toJson d.weights),
@@ -90,6 +98,7 @@ def strArg (args : Array Json) : Option String :=
   | some (.str s) => some s
   | _ => none
 
+/-- The first argument as a string, or invalid_input (C-NORM-1). -/
 def strOr (args : Array Json) : Except Kind String :=
   match strArg args with
   | some s => pure s
@@ -188,12 +197,14 @@ def call (fn : String) (args : Array Json) (opts : Json) : Option (Except Kind J
       pure (Json.mkObj [("uf", toJson uf)])
   | _ => none
 
+/-- The JSON reply for one call: `unknown`, `returns`, or `error`. -/
 def respond (fn : String) : Option (Except Kind Json) → Json
   | none => Json.mkObj [("unknown", Json.str fn)]
   | some (.ok j) => Json.mkObj [("returns", j)]
   | some (.error k) =>
     Json.mkObj [("error", Json.mkObj [("kind", Json.str k.name), ("function", Json.str fn)])]
 
+/-- Answer one request line (PROTOCOL.md) with its JSON reply. -/
 def handleLine (line : String) : Json :=
   match Json.parse line with
   | .error e => Json.mkObj [("crash", Json.str s!"bad request: {e}")]
@@ -205,6 +216,7 @@ def handleLine (line : String) : Json :=
     let opts := (req.getObjVal? "options").toOption.getD (Json.mkObj [])
     respond fn (call fn args opts)
 
+/-- Answer request lines until end of input, one reply per line. -/
 partial def serve (stdin stdout : IO.FS.Stream) : IO Unit := do
   let line ← stdin.getLine
   if line.isEmpty then return
@@ -216,6 +228,7 @@ partial def serve (stdin stdout : IO.FS.Stream) : IO Unit := do
 
 end Oracle
 
+/-- `oracle eval` serves requests; `oracle describe <domain>` prints descriptors. -/
 def main (args : List String) : IO UInt32 := do
   match args with
   | ["eval"] =>

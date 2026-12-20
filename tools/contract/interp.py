@@ -8,32 +8,50 @@ library may import it. Stdlib only.
 
 import json
 import random
+from collections.abc import Sequence
 from pathlib import Path
+from typing import Any, cast
+
+type Obj = dict[str, Any]  # one JSON object of a contract, read as is
 
 ROOT = Path(__file__).resolve().parents[2]
 DIGITS = "0123456789"
 UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 # C-NORM-2: Unicode White_Space, listed so no platform trim is involved.
 WHITE_SPACE = frozenset(
-    [chr(c) for c in range(0x09, 0x0E)]
-    + [" ", "\u0085", " ", " "]
-    + [chr(c) for c in range(0x2000, 0x200B)]
-    + [" ", " ", " ", " ", "　"]
+    chr(c)
+    for c in (
+        *range(0x09, 0x0E),
+        0x20,
+        0x85,
+        0xA0,
+        0x1680,
+        *range(0x2000, 0x200B),
+        0x2028,
+        0x2029,
+        0x202F,
+        0x205F,
+        0x3000,
+    )
 )
 CAP = 256  # C-NORM-8, counted in code points here (see feedback F4)
 
 
-class NotInContract(Exception):
+class NotInContractError(Exception):
     """The contract does not hold enough to answer; the answer lives in prose or Lean."""
 
 
 class Error(Exception):
-    def __init__(self, kind):
+    """A library error. `kind` is one of the spec's error kinds (C-ERR-4)."""
+
+    def __init__(self, kind: str) -> None:
+        """Keep the kind as the message and as the `kind` attribute."""
         super().__init__(kind)
         self.kind = kind
 
 
-def contract_path(domain):
+def contract_path(domain: str) -> Path:
+    """Return the contract.json of a domain, from spec/ or else from spec-draft/."""
     for base in ("spec/domains", "spec-draft/domains"):
         p = ROOT / base / domain / "contract.json"
         if p.exists():
@@ -41,15 +59,20 @@ def contract_path(domain):
     raise FileNotFoundError(domain)
 
 
-def load(domain):
+def load(domain: str) -> Obj:
+    """Parse the contract.json of a domain."""
     return json.loads(contract_path(domain).read_text())
 
 
-def alphabet(name):
-    return {"digits": DIGITS, "alnum-upper": DIGITS + UPPER}[name] if isinstance(name, str) else "".join(name)
+def alphabet(name: str | list[str]) -> str:
+    """Return the characters of a named alphabet, or the joined list of an explicit one."""
+    if isinstance(name, str):
+        return {"digits": DIGITS, "alnum-upper": DIGITS + UPPER}[name]
+    return "".join(name)
 
 
-def trim(s):
+def trim(s: str) -> str:
+    """Strip Unicode White_Space from both ends of `s`."""
     a, b = 0, len(s)
     while a < b and s[a] in WHITE_SPACE:
         a += 1
@@ -58,45 +81,53 @@ def trim(s):
     return s[a:b]
 
 
-def normalise(n, value):
+def normalise(n: Obj, value: object) -> str:
     """C-NORM-1..8 for one domain. Returns the canonical form, or raises Error(invalid_input)."""
     if not isinstance(value, str) or len(value) > CAP:
-        raise Error("invalid_input")
+        raise Error(kind="invalid_input")
     s = trim(value)
     s = "".join(c for c in s if c not in n["separators"])
     if n.get("case") == "upper":
         s = "".join(chr(ord(c) - 32) if "a" <= c <= "z" else c for c in s)
     alpha = alphabet(n["alphabet"])
     if len(s) not in n["length"] or any(c not in alpha for c in s):
-        raise Error("invalid_input")
+        raise Error(kind="invalid_input")
     for span, kind in n.get("positionAlphabet", {}).items():
         a, _, b = span.partition("-")
         if any(c not in alphabet(kind) for c in s[int(a) - 1 : int(b or a)]):
-            raise Error("invalid_input")
+            raise Error(kind="invalid_input")
     pad = n.get("padding")
     if pad and len(s) in pad["from"]:
         s = s.rjust(pad["to"], "0")
     return s
 
 
-def char_value(c, how):
+def char_value(c: str, how: str) -> int:
+    """Return the value of one check character: its digit, or its code minus `ord("0")`."""
     return int(c) if how == "digit" else ord(c) - 48
 
 
-def weights(d, n):
+def weights(d: Obj, n: int) -> list[int]:
+    """Return the weights of `n` inputs: an explicit list, or a cycle read from the left or the right."""
     w = d["weights"]
     if isinstance(w, list):
-        return w
+        return cast("list[int]", w)
     out = [w["cycle"][i % len(w["cycle"])] for i in range(n)]
     return out[::-1] if w["from"] == "right" else out
 
 
-def accepted(d, s, mode):
-    """Set of chars accepted at d.target (generators take `strict`, or the first of a list)."""
+def _check_weighted_sum(d: Obj) -> None:
+    """Raise NotInContractError for a descriptor that only Lean can run."""
     if d["type"] != "weighted-sum":
-        raise NotInContract(f"descriptor type {d['type']} ({d.get('lean')}) is only executable in Lean")
+        msg = f"descriptor type {d['type']} ({d.get('lean')}) is only executable in Lean"
+        raise NotInContractError(msg)
+
+
+def accepted(d: Obj, s: str, mode: str | None) -> list[str]:
+    """Return the characters accepted at `d.target` (generators take `strict`, or the first of a list)."""
+    _check_weighted_sum(d)
     xs = [char_value(s[p - 1], d["charValue"]) for p in d["inputs"]]
-    prods = [x * w for x, w in zip(xs, weights(d, len(xs)))]
+    prods = [x * w for x, w in zip(xs, weights(d, len(xs)), strict=True)]
     if d.get("productTransform") == "digit-sum":
         prods = [sum(map(int, str(p))) for p in prods]
     total, m = sum(prods), d["modulus"]
@@ -106,54 +137,59 @@ def accepted(d, s, mode):
         "times10-remainder": (total * 10) % m,
         "complement-mod": (m - total % m) % m,
     }[d["value"]]
-    table = dict(d.get("map", {}))
+    table: Obj = dict(d.get("map", {}))
     for cond in d.get("mapWhen", []):
         if "".join(s[p - 1] for p in cond["if"]["positions"]) in cond["if"]["in"]:
             table.update(cond["map"])
             break
-    out = table.get(str(v), str(v))
+    out: str | Obj | list[str] = table.get(str(v), str(v))
     if isinstance(out, dict):
         out = out[mode] if mode else out["strict"]
     return [out] if isinstance(out, str) else list(out)
 
 
-def descriptors(c):
+def descriptors(c: Obj) -> list[Obj]:
+    """Return the check-digit descriptors of a contract, sorted by target."""
     ds = [r["descriptor"] for r in c["rules"] if "descriptor" in r]
     for d in ds:
-        if d["type"] != "weighted-sum":
-            raise NotInContract(f"descriptor type {d['type']} ({d.get('lean')}) is only executable in Lean")
+        _check_weighted_sum(d)
     return sorted(ds, key=lambda d: d["target"])
 
 
-def check_options(fn, options):
+def check_options(fn: Obj, options: Obj) -> Obj:
+    """Check the options of a call against the function's spec and fill in the defaults."""
     spec = {o["name"]: o for o in fn.get("options", [])}
     for k, v in options.items():
         o = spec.get(k)
         if o is None:
-            raise Error("invalid_argument")
+            raise Error(kind="invalid_argument")
         t = o["type"]
         if t.startswith("enum<") and v not in t[5:-1].split(","):
-            raise Error("invalid_argument")
+            raise Error(kind="invalid_argument")
         if t == "bool" and not isinstance(v, bool):
-            raise Error("invalid_argument")
+            raise Error(kind="invalid_argument")
     return {**{k: o["default"] for k, o in spec.items()}, **options}
 
 
-def require_valid(c, value, mode="permissive"):
-    """Canonical form of a valid value (C-SIG-6). Shape faults (normalisation, all-same,
-    constraints) raise invalid_input; a wrong check digit raises invalid_check_digit."""
+def require_valid(c: Obj, value: object, mode: str = "permissive") -> str:
+    """Return the canonical form of a valid value (C-SIG-6).
+
+    Shape faults (normalisation, all-same, constraints) raise invalid_input; a wrong
+    check digit raises invalid_check_digit.
+    """
     s = normalise(c["normalisation"], value)
     if c["normalisation"].get("rejectAllSame") and len(set(s)) == 1:
-        raise Error("invalid_input")
+        raise Error(kind="invalid_input")
     for k in c.get("constraints", []):
         if "".join(s[p - 1] for p in k["positions"]) not in k["in"]:
-            raise Error("invalid_input")
+            raise Error(kind="invalid_input")
     if not all(s[d["target"] - 1] in accepted(d, s, mode) for d in descriptors(c)):
-        raise Error("invalid_check_digit")
+        raise Error(kind="invalid_check_digit")
     return s
 
 
-def is_valid(c, value, mode="permissive"):
+def is_valid(c: Obj, value: object, mode: str = "permissive") -> bool:
+    """Return whether `value` is valid under the contract. Never raises Error."""
     try:
         require_valid(c, value, mode)
     except Error:
@@ -161,28 +197,32 @@ def is_valid(c, value, mode="permissive"):
     return True
 
 
-def pick_mask(n, name="default"):
-    """`normalisation.mask` is one mask or named masks (`default`, `obfuscated`, ...)."""
+def pick_mask(n: Obj, name: str = "default") -> str:
+    """Return the mask named `name`; `normalisation.mask` is one mask or named masks (`default`, `obfuscated`, ...)."""
     m = n.get("mask")
     if isinstance(m, dict):
-        m = m.get(name)
+        m = cast("dict[str, str]", m).get(name)
     if not m:
-        raise NotInContract(f"no mask {name!r}")
-    return m
+        msg = f"no mask {name!r}"
+        raise NotInContractError(msg)
+    return cast("str", m)
 
 
-def apply_mask(mask, s):
-    """`d` prints the next canonical char, `*` consumes it and prints `*`, others are literal."""
+def apply_mask(mask: str, s: str) -> str:
+    """Fill a mask: `d` prints the next canonical char, `*` consumes it and prints `*`, others are literal."""
     it = iter(s)
     return "".join(next(it) if ch == "d" else (next(it) and "*") if ch == "*" else ch for ch in mask)
 
 
-def generate(c, opts):
+def generate(c: Obj, opts: Obj) -> str:
+    """Draw random values until one is valid under strict rules; format it when `opts["formatted"]` is set."""
     n = c["normalisation"]
     length = max(n["length"])
     alpha = alphabet(n["alphabet"])
     ds = descriptors(c)
-    targets = {d["target"] for d in ds}
+    if not ds:
+        msg = "no executable descriptors"
+        raise NotInContractError(msg)
     while True:
         s = [random.choice(alpha) for _ in range(length)]
         for span, kind in n.get("positionAlphabet", {}).items():
@@ -194,35 +234,44 @@ def generate(c, opts):
         for d in ds:
             s[d["target"] - 1] = accepted(d, "".join(s), None)[0]
         out = "".join(s)
-        if targets and is_valid(c, out, "strict"):
+        if is_valid(c, out, "strict"):
             break
-        if not targets:
-            raise NotInContract("no executable descriptors")
     return apply_mask(pick_mask(n), out) if opts.get("formatted") else out
 
 
-def call(fn_id, args, options=None):
+def format_value(c: Obj, fn: Obj, opts: Obj, value: object) -> str:
+    """Format a value with the mask named by the option that is set, else the default mask."""
+    chosen = [o["mask"] for o in fn.get("options", []) if o.get("mask") and opts.get(o["name"])]
+    mask = pick_mask(c["normalisation"], chosen[0] if chosen else "default")
+    return apply_mask(mask, normalise(c["normalisation"], value))
+
+
+def lookup(c: Obj, lk: Obj, value: object) -> Obj:
+    """Return the table row of a valid value's key, with the key too when the lookup names a `keyField`."""
+    s = require_valid(c, value)
+    key = "".join(s[p - 1] for p in lk["key"])
+    row = {lk["field"]: c["data"][lk["table"]]["values"][key]}
+    return {lk["keyField"]: key, **row} if "keyField" in lk else row
+
+
+def call(fn_id: str, args: Sequence[object], options: Obj | None = None) -> object:
+    """Run a contract function, such as `cpf.isValid`, on JSON args and options."""
     domain, op = fn_id.split(".")
     c = load(domain)
     fn = c["functions"][op]
     opts = check_options(fn, options or {})
-    n = c["normalisation"]
     kind = fn["kind"]
     if kind == "predicate":
         return is_valid(c, args[0], opts.get("mode", "permissive"))
     if "unsupported" in fn["errors"] and kind == "format":
-        raise Error("unsupported")
+        raise Error(kind="unsupported")
     if kind == "parse":
-        return normalise(n, args[0])
+        return normalise(c["normalisation"], args[0])
     if kind == "format":
-        chosen = [o["mask"] for o in fn.get("options", []) if o.get("mask") and opts.get(o["name"])]
-        return apply_mask(pick_mask(n, chosen[0] if chosen else "default"), normalise(n, args[0]))
+        return format_value(c, fn, opts, args[0])
     if kind == "generate":
         return generate(c, opts)
     if "lookup" in fn:
-        lk = fn["lookup"]
-        s = require_valid(c, args[0])
-        key = "".join(s[p - 1] for p in lk["key"])
-        row = {lk["field"]: c["data"][lk["table"]]["values"][key]}
-        return {lk["keyField"]: key, **row} if "keyField" in lk else row
-    raise NotInContract(f"kind {kind} has no machine form in the contract")
+        return lookup(c, fn["lookup"], args[0])
+    msg = f"kind {kind} has no machine form in the contract"
+    raise NotInContractError(msg)

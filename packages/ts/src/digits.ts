@@ -22,14 +22,16 @@ export function allSame(s: string): boolean {
   return new Set(s).size === 1;
 }
 
-const RANGE = 0x1_0000_0000;
+const RANGE = 0x1_00_00_00_00;
 
 /** Uniform random integer in [0, n), by rejection sampling (no modulo bias). */
 export function randomIndex(n: number): number {
   const limit = RANGE - (RANGE % n);
-  for (;;) {
+  while (true) {
     const [x = 0] = crypto.getRandomValues(new Uint32Array(1));
-    if (x < limit) return x % n;
+    if (x < limit) {
+      return x % n;
+    }
   }
 }
 
@@ -41,6 +43,13 @@ export function randomChars(n: number, alphabet: string): string {
 export function mask(pattern: string, chars: string): string {
   let next = 0;
   let out = "";
-  for (const c of pattern) out += c === "d" ? chars.charAt(next++) : c;
+  for (const c of pattern) {
+    if (c === "d") {
+      out += chars.charAt(next);
+      next += 1;
+    } else {
+      out += c;
+    }
+  }
   return out;
 }

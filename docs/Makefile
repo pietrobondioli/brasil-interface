@@ -5,13 +5,13 @@ SHELL := bash
 fmt:
 	@echo ok
 
-lint:
-	@echo ok
+lint: ## astro check (types and content schema, strictest tsconfig)
+	npx astro check
 
 test:
-	python3 -I test_pages.py
+	cd .. && python3 -E -s -m docs.test_pages
 
-conformance:
+conformance: ## Build the site; starlight-links-validator fails it on any broken internal link
 	npm run build
 
 ci:

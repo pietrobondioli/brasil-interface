@@ -8,6 +8,25 @@ edition = "2024"
 license = "MIT"
 repository = "https://github.com/pietrobondioli/brasil-interface"
 
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unused_qualifications = "warn"
+
 [workspace.lints.clippy]
 all = { level = "deny", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+cargo = { level = "warn", priority = -1 }
+# Duplicate versions come from transitive deps (windows-sys, getrandom) this workspace does not pin.
+multiple_crate_versions = "allow"
+# Restriction picks: no panicking shortcuts, no leftovers, every allow says why.
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+indexing_slicing = "warn"
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"

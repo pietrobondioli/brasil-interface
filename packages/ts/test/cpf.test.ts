@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { cpf } from "../src/index.js";
 import { thrown } from "./helpers.js";
 
+const MASKED = /^\d{3}\.\d{3}\.\d{3}-\d{2}$/u;
+
 describe("cpf", () => {
   it("accepts masked and bare forms and rejects a wrong check digit", () => {
     expect(cpf.isValid("529.982.247-25")).toBe(true);
@@ -17,7 +19,7 @@ describe("cpf", () => {
 
   it("generates values that pass isValid, masked or not", () => {
     expect(cpf.isValid(cpf.generate())).toBe(true);
-    expect(cpf.generate({ formatted: true })).toMatch(/^\d{3}\.\d{3}\.\d{3}-\d{2}$/);
+    expect(cpf.generate({ formatted: true })).toMatch(MASKED);
   });
 
   it("reports the fiscal region and rejects a bad check digit in getInfo", () => {

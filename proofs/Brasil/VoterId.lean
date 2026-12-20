@@ -33,6 +33,7 @@ def r6 : Desc :=
     weights := [7, 8, 9], product := .plain, modulus := 11,
     valueKind := .remainder, map := [(10, .char '0')], mapWhen := [spMg] }
 
+/-- voterId.R5, R6: the two check digit descriptors, in target order. -/
 def checkDigits : List Desc := [r5, r6]
 
 /-- The UF code at positions 9-10, as a number. -/
@@ -45,6 +46,7 @@ def validUf (l : List Char) : Bool := decide (1 ≤ ufCode l ∧ ufCode l ≤ 28
 def validDigits (m : Mode) (l : List Char) : Bool :=
   validUf l && allAccept checkDigits l m
 
+/-- voterId.R1-R8: is `s` a valid voter ID in mode `m`? -/
 def isValid (s : String) (m : Mode) : Bool :=
   match canonical s.toList with
   | some l => validDigits m l
@@ -69,6 +71,7 @@ def getInfo (s : String) : Except Kind String :=
 /-- voterId.R14. Deterministic: sequence 10234567, UF 03 (RJ), then the check digits. -/
 def generateChars : List Char := fill checkDigits ("1023456703".toList ++ ['0', '0'])
 
+/-- voterId.R14: the generated voter ID. -/
 def generate : String := String.ofList generateChars
 
 end Brasil.VoterId

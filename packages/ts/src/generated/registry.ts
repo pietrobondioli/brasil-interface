@@ -6,55 +6,99 @@ import * as cnh from "../domains/cnh.js";
 import * as voterId from "../domains/voterId.js";
 import * as renavam from "../domains/renavam.js";
 
-type Entry = (a: readonly unknown[], o: unknown) => unknown;
+/** One function: the option names it declares (any other key is invalid_argument) and its call. */
+interface Entry {
+  options: readonly string[];
+  call: (a: readonly unknown[], o: unknown) => unknown;
+}
 
 export const registry: Readonly<Record<string, Entry>> = {
-  "cpf.isValid": (a) => cpf.isValid(a[0] as string),
-  "cpf.format": (a, o) => cpf.format(a[0] as string, o as cpf.FormatOptions),
-  "cpf.parse": (a) => cpf.parse(a[0] as string),
-  "cpf.generate": (_a, o) => cpf.generate(o as cpf.GenerateOptions),
-  "cpf.getInfo": (a) => cpf.getInfo(a[0] as string),
-  "cnpj.isValid": (a) => cnpj.isValid(a[0] as string),
-  "cnpj.format": (a) => cnpj.format(a[0] as string),
-  "cnpj.parse": (a) => cnpj.parse(a[0] as string),
-  "cnpj.generate": (_a, o) => cnpj.generate(o as cnpj.GenerateOptions),
-  "pis.isValid": (a) => pis.isValid(a[0] as string),
-  "pis.format": (a) => pis.format(a[0] as string),
-  "pis.parse": (a) => pis.parse(a[0] as string),
-  "pis.generate": (_a, o) => pis.generate(o as pis.GenerateOptions),
-  "cnh.isValid": (a) => cnh.isValid(a[0] as string),
-  "cnh.parse": (a) => cnh.parse(a[0] as string),
-  "cnh.generate": () => cnh.generate(),
-  "voterId.isValid": (a, o) => voterId.isValid(a[0] as string, o as voterId.IsValidOptions),
-  "voterId.parse": (a) => voterId.parse(a[0] as string),
-  "voterId.generate": () => voterId.generate(),
-  "voterId.getInfo": (a) => voterId.getInfo(a[0] as string),
-  "renavam.isValid": (a) => renavam.isValid(a[0] as string),
-  "renavam.generate": () => renavam.generate(),
-};
-
-/** The option names each function declares (C-OPT-1): any other key is invalid_argument. */
-export const declaredOptions: Readonly<Record<string, readonly string[]>> = {
-  "cpf.isValid": [],
-  "cpf.format": ["obfuscate"],
-  "cpf.parse": [],
-  "cpf.generate": ["formatted"],
-  "cpf.getInfo": [],
-  "cnpj.isValid": [],
-  "cnpj.format": [],
-  "cnpj.parse": [],
-  "cnpj.generate": ["formatted"],
-  "pis.isValid": [],
-  "pis.format": [],
-  "pis.parse": [],
-  "pis.generate": ["formatted"],
-  "cnh.isValid": [],
-  "cnh.parse": [],
-  "cnh.generate": [],
-  "voterId.isValid": ["mode"],
-  "voterId.parse": [],
-  "voterId.generate": [],
-  "voterId.getInfo": [],
-  "renavam.isValid": [],
-  "renavam.generate": [],
+  "cpf.isValid": {
+    options: [],
+    call: (a) => cpf.isValid(a[0] as string),
+  },
+  "cpf.format": {
+    options: ["obfuscate"],
+    call: (a, o) => cpf.format(a[0] as string, o as cpf.FormatOptions),
+  },
+  "cpf.parse": {
+    options: [],
+    call: (a) => cpf.parse(a[0] as string),
+  },
+  "cpf.generate": {
+    options: ["formatted"],
+    call: (_a, o) => cpf.generate(o as cpf.GenerateOptions),
+  },
+  "cpf.getInfo": {
+    options: [],
+    call: (a) => cpf.getInfo(a[0] as string),
+  },
+  "cnpj.isValid": {
+    options: [],
+    call: (a) => cnpj.isValid(a[0] as string),
+  },
+  "cnpj.format": {
+    options: [],
+    call: (a) => cnpj.format(a[0] as string),
+  },
+  "cnpj.parse": {
+    options: [],
+    call: (a) => cnpj.parse(a[0] as string),
+  },
+  "cnpj.generate": {
+    options: ["formatted"],
+    call: (_a, o) => cnpj.generate(o as cnpj.GenerateOptions),
+  },
+  "pis.isValid": {
+    options: [],
+    call: (a) => pis.isValid(a[0] as string),
+  },
+  "pis.format": {
+    options: [],
+    call: (a) => pis.format(a[0] as string),
+  },
+  "pis.parse": {
+    options: [],
+    call: (a) => pis.parse(a[0] as string),
+  },
+  "pis.generate": {
+    options: ["formatted"],
+    call: (_a, o) => pis.generate(o as pis.GenerateOptions),
+  },
+  "cnh.isValid": {
+    options: [],
+    call: (a) => cnh.isValid(a[0] as string),
+  },
+  "cnh.parse": {
+    options: [],
+    call: (a) => cnh.parse(a[0] as string),
+  },
+  "cnh.generate": {
+    options: [],
+    call: () => cnh.generate(),
+  },
+  "voterId.isValid": {
+    options: ["mode"],
+    call: (a, o) => voterId.isValid(a[0] as string, o as voterId.IsValidOptions),
+  },
+  "voterId.parse": {
+    options: [],
+    call: (a) => voterId.parse(a[0] as string),
+  },
+  "voterId.generate": {
+    options: [],
+    call: () => voterId.generate(),
+  },
+  "voterId.getInfo": {
+    options: [],
+    call: (a) => voterId.getInfo(a[0] as string),
+  },
+  "renavam.isValid": {
+    options: [],
+    call: (a) => renavam.isValid(a[0] as string),
+  },
+  "renavam.generate": {
+    options: [],
+    call: () => renavam.generate(),
+  },
 };

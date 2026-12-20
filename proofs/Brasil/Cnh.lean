@@ -29,8 +29,10 @@ def checkDigits (base : List Nat) : Nat × Nat :=
   let x2 := if r2 < dsc then r2 + 11 - dsc else r2 - dsc
   (dv1, if 10 ≤ x2 then 0 else x2)
 
+/-- The digit value of an ASCII digit character. -/
 def digitValue (c : Char) : Nat := c.toNat - 48
 
+/-- The ASCII digit character for `n`. -/
 def digitChar (n : Nat) : Char := Char.ofNat (48 + n)
 
 /-- cnh.R4-R7 on canonical digits. -/
@@ -38,6 +40,7 @@ def validDigits (l : List Char) : Bool :=
   let (dv1, dv2) := checkDigits ((l.take 9).map digitValue)
   !allSame l && l.getD 9 default == digitChar dv1 && l.getD 10 default == digitChar dv2
 
+/-- cnh.R1-R11: is `s` a valid CNH number? Any other string is `false`. -/
 def isValid (s : String) : Bool :=
   match canonical s.toList with
   | some l => validDigits l

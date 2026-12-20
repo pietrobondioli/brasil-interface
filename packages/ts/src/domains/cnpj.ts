@@ -6,7 +6,7 @@ export interface GenerateOptions {
   formatted?: boolean;
 }
 
-const SHAPE: Shape = { separators: " ./-", upper: true, pattern: /^[0-9A-Z]{12}[0-9]{2}$/ };
+const SHAPE: Shape = { separators: " ./-", upper: true, pattern: /^[0-9A-Z]{12}[0-9]{2}$/u };
 const MASK = "dd.ddd.ddd/dddd-dd";
 const W1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 const W2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
@@ -40,7 +40,6 @@ export function parse(value: string): string {
 export function generate(options?: GenerateOptions): string {
   rejectUndeclared("cnpj.generate", ["formatted"], options);
   const formatted = flagOf("cnpj.generate", options?.formatted);
-  let s = build();
-  while (!checkDigitsOk(s)) s = build();
+  const s = build();
   return formatted ? mask(MASK, s) : s;
 }

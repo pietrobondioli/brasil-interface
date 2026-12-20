@@ -21,8 +21,11 @@ const UFS: [&str; 27] = [
 /// Blocking IBGE client. `Client::default()` uses the official host, a 10 s timeout and `brasil-interface/<version>`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Client {
+    /// API root, without a trailing slash.
     pub base_url: String,
+    /// Timeout for the whole request.
     pub timeout: Duration,
+    /// Sent as the `User-Agent` header.
     pub user_agent: String,
 }
 
@@ -39,25 +42,35 @@ impl Default for Client {
 /// An IBGE region (`regiao`). `code` is the sigla (`N`, `NE`, `SE`, `S`, `CO`).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Region {
+    /// IBGE id.
     pub id: u32,
+    /// The sigla, e.g. `SE`.
     pub code: String,
+    /// The name, e.g. `Sudeste`.
     pub name: String,
 }
 
 /// A unidade da federação. `code` is the two-letter sigla (`SP`).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct State {
+    /// IBGE id.
     pub id: u32,
+    /// The two-letter sigla, e.g. `SP`.
     pub code: String,
+    /// The name, e.g. `São Paulo`.
     pub name: String,
+    /// The region the state belongs to.
     pub region: Region,
 }
 
 /// A município. `id` is the 7-digit IBGE code as a string. `uf` is the state sigla.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Municipality {
+    /// The 7-digit IBGE code.
     pub id: String,
+    /// The name.
     pub name: String,
+    /// The state sigla.
     pub uf: String,
 }
 

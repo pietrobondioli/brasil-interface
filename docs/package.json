@@ -10,5 +10,10 @@
   "dependencies": {
     "@astrojs/starlight": "0.43.3",
     "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "starlight-links-validator": "0.27.2",
+    "typescript": "6.0.3"
   }
 }

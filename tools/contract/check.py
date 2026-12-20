@@ -1,28 +1,30 @@
 """Run every contract case through the interpreter. Reports cases the contract alone cannot answer.
 
-Usage: python3 -I tools/contract/check.py [domain ...]
+Usage: python3 -E -s -m tools.contract.check [domain ...]
 """
 
 import re
 import sys
-from pathlib import Path
+from typing import Any, cast
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import interp  # noqa: E402
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "conformance"))
-import properties  # noqa: E402
+from tools.conformance import properties
+from tools.conformance.evalproc import JSON, Response
+from tools.contract import interp
 
 
-def run_case(case):
+def answer(fn: str, args: list[JSON], opts: dict[str, JSON] | None) -> Response:
+    """Answer a property's call the way the eval protocol does: `returns`, or `error` for the library's errors."""
+    try:
+        return {"returns": cast("JSON", interp.call(fn, args, opts))}
+    except interp.Error as e:
+        return {"error": {"kind": e.kind, "function": fn}}
+
+
+def run_case(case: dict[str, Any]) -> str | None:
+    """Return why `case` fails, or None when the interpreter gives the expected answer."""
     fn, args, opts, exp = case["fn"], case["args"], case.get("options", {}), case["expect"]
     if "property" in exp:
-        def call(f, a, o):
-            try:
-                return {"returns": interp.call(f, a, o)}
-            except interp.Error as e:
-                return {"error": {"kind": e.kind, "function": f}}
-        return properties.check(call, case, None)
+        return properties.check(answer, exp["property"]["name"], fn, args, opts)
     try:
         got = interp.call(fn, args, opts)
     except interp.Error as e:
@@ -36,22 +38,23 @@ def run_case(case):
     return None if got == exp["returns"] else f"expected {exp['returns']!r}, got {got!r}"
 
 
-def main(domains):
+def main(domains: list[str]) -> None:
+    """Run the cases of each domain, print every gap and failure, and exit 1 when a case fails."""
     bad = gaps = ok = 0
     for d in domains:
         for case in interp.load(d)["cases"]:
             try:
                 err = run_case(case)
-            except interp.NotInContract as e:
+            except interp.NotInContractError as e:
                 gaps += 1
-                print(f"gap  {case['id']}: {e}")
+                sys.stdout.write(f"gap  {case['id']}: {e}\n")
                 continue
             if err:
                 bad += 1
-                print(f"FAIL {case['id']} {case['args']!r}: {err}")
+                sys.stdout.write(f"FAIL {case['id']} {case['args']!r}: {err}\n")
             else:
                 ok += 1
-    print(f"{ok} pass, {bad} fail, {gaps} not answerable from the contract")
+    sys.stdout.write(f"{ok} pass, {bad} fail, {gaps} not answerable from the contract\n")
     sys.exit(1 if bad else 0)
 
 
