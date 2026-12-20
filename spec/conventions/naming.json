@@ -193,7 +193,7 @@
       "id": "cid10.get",
       "java": "Cid10.get",
       "python": "cid10.get",
-      "ts": "@brasil-interface/core/cid10"
+      "ts": "cid10.get"
     }
   ],
   "parameterNames": "Parameter and option names must not be a reserved word in any of the 10 languages. Use `start`/`end` for ranges, never `from`/`to` (`from` is a Python keyword). Reserved here: from, in, is, as, def, class, import, global, lambda, pass, yield, with, not, and, or, del, assert, async, await, type, fn, mod, use, ref, match, impl, self, super, crate, move, func, go, chan, defer, map, range, select, struct, interface, package, var, const, default, case, switch, end, do, when, begin, rescue, unless, until, module, new, final, object, record, enum, extends, implements, function, echo, print",

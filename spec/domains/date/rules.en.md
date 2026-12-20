@@ -40,7 +40,7 @@ Wrong citations, do not re-add:
 | `date.addBusinessDays` | calendar · **pending** | `(date, n: int, uf?: string) -> date` | none | not shipped yet. Signature proposed from the DEC-57 holds |
 | `date.subBusinessDays` | calendar · **pending** | `(date, n: int, uf?: string) -> date` | none | not shipped yet. Signature proposed from the DEC-57 holds |
 | `date.differenceInBusinessDays` | calendar · **pending** | `(start: date, end: date, uf?: string) -> int` | none | not shipped yet. Signature proposed from the DEC-57 holds |
-| `date.getHolidays` | list · **pending** | `(year: int, uf?: string) -> list of holidays` | none | not shipped yet. The catalog says `list`, the convention puts `getHolidays` under `lookup` (open point 6) |
+| `date.getHolidays` | list · **pending** | `(year: int, uf?: string) -> list<Holiday>` (record not defined yet) | none | not shipped yet. Kind `list` in the catalog and in the C-SIG table |
 | `date.convertToWords` | convert · **pending** | not defined here | - | The catalog entry looks wrong (open point 7) |
 
 "date" is the native date type of each language, not decided yet (open point 3). Return types follow the kind table in section 1 of `conventions.md` (C-SIG).
@@ -190,7 +190,7 @@ All 27 UFs are in the table. For UFs on hold, the table records leads only, unti
 3. **Date type per language.** No rule in `conventions.md` sets the date type. Proposal: each language's native date type in the API, and `YYYY-MM-DD` as text in the CLI and MCP. Open: confirm.
 4. **Invalid date.** C-ERR-1 puts `date` under `invalid_argument`. The `predicate` kind says a bad value returns `false`. Proposal: a date that does not exist is `invalid_argument` (R2). Open: which rule wins? The answer changes either the predicate rule or C-ERR-1.
 5. **Does the UF scope include the national one?** R6 says yes. No source says so. It comes from the catalog note: "state scope raises unsupported; national scope works". Open: confirm.
-6. **Optional `uf`.** C-SIG-9 asks for the UF as an explicit argument. Here `uf` is optional, and without it only the national scope applies. Alternative: a required `uf`, with a code for the national scope. Open: which form? Also open: `getHolidays` is `list` in the catalog and `lookup` in the C-SIG kind table. The catalog and the convention disagree on the kind.
+6. **Optional `uf`.** C-SIG-9 asks for the UF as an explicit argument. Here `uf` is optional, and without it only the national scope applies. Alternative: a required `uf`, with a code for the national scope. Open: which form?
 7. **`date.convertToWords` in the catalog.** It sits in the `date` domain, with the holiday sources and the note "DEC-60: our own words spec". It looks like a wrong entry. Currency words are in `currency`, number words in `number`. Not changed. Open: fix the catalog entry.
 8. **Easter algorithm (R11).** No source read defines Easter. The algorithm is our choice. It matches the 2026 dates in `dr-partc` and the known Easter Sundays we checked as a sanity test. Open: is there a citable source or test vectors from an official document?
 9. **SC 29/11.** The secondary compilation says 25/11 "transfers to Sunday". It does not say whether the Sunday shows as a holiday in `isHoliday`, or whether the move only affects business days. Open: which one?

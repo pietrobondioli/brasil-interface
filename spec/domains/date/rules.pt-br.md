@@ -40,7 +40,7 @@ Citações erradas, não readicionar:
 | `date.addBusinessDays` | calendar · **pendente** | `(date, n: int, uf?: string) -> date` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
 | `date.subBusinessDays` | calendar · **pendente** | `(date, n: int, uf?: string) -> date` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
 | `date.differenceInBusinessDays` | calendar · **pendente** | `(start: date, end: date, uf?: string) -> int` | nenhuma | ainda não entregue. Assinatura proposta a partir dos holds de DEC-57 |
-| `date.getHolidays` | list · **pendente** | `(year: int, uf?: string) -> lista de feriados` | nenhuma | ainda não entregue. O catálogo diz `list`, a convenção põe `getHolidays` em `lookup` (ponto em aberto 6) |
+| `date.getHolidays` | list · **pendente** | `(year: int, uf?: string) -> list<Holiday>` (registro ainda não definido) | nenhuma | ainda não entregue. Tipo `list` no catálogo e na tabela C-SIG |
 | `date.convertToWords` | convert · **pendente** | não definida aqui | - | Entrada do catálogo parece errada (ponto em aberto 7) |
 
 "data" é o tipo de data por linguagem, ainda não decidido (ponto em aberto 3). Os tipos de retorno seguem a tabela de tipos de C-SIG (seção 1).
@@ -190,7 +190,7 @@ Casos `secondary` vêm da compilação secundária (`dr-partc` ou leis citadas p
 3. **Tipo da data por linguagem.** Nenhuma regra de `conventions.md` define o tipo da data. Proposta: o tipo de data nativo de cada linguagem na API, e `AAAA-MM-DD` como texto na CLI e no MCP. Em aberto: confirmar.
 4. **Data inválida.** C-ERR-1 põe `date` em `invalid_argument`. O tipo `predicate` manda devolver `false` para valor ruim. Proposta: data inexistente é `invalid_argument` (R2). Em aberto: qual regra vale? A resposta muda a regra de predicado ou C-ERR-1.
 5. **O escopo UF inclui o nacional?** R6 diz que sim. Nenhuma fonte diz isso. Vem da leitura do catálogo: "state scope raises unsupported; national scope works". Em aberto: confirmar.
-6. **`uf` opcional.** C-SIG-9 pede UF como argumento explícito. Aqui `uf` é opcional, e sem ele vale só o nacional. Alternativa: `uf` obrigatório, com um código de nacional. Em aberto: qual forma? Também em aberto: `getHolidays` aparece como `list` no catálogo e `lookup` em C-SIG (tabela de tipos). Conflito de tipo entre catálogo e convenção.
+6. **`uf` opcional.** C-SIG-9 pede UF como argumento explícito. Aqui `uf` é opcional, e sem ele vale só o nacional. Alternativa: `uf` obrigatório, com um código de nacional. Em aberto: qual forma?
 7. **`date.convertToWords` no catálogo.** Está no domínio `date`, com as fontes de feriado e a nota "DEC-60: our own words spec". Parece entrada errada. Palavras de moeda estão em `currency` e de números em `number`. Não foi alterado. Em aberto: corrigir a entrada do catálogo.
 8. **Algoritmo da Páscoa (R11).** Nenhuma fonte lida define a Páscoa. O algoritmo é uma escolha nossa. Confere com as datas de 2026 de `dr-partc` e com os anos conhecidos em uma checagem de sanidade. Em aberto: há uma fonte citável ou vetores de teste de um documento oficial?
 9. **SC 29/11.** A compilação secundária diz que 25/11 "transfere para o domingo". Não diz se o domingo aparece como feriado em `isHoliday`, ou se a transferência só afeta dia útil. Em aberto: qual dos dois?
