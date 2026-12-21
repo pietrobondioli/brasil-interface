@@ -20,7 +20,7 @@ Diz se o dia é feriado nacional ou, com uf, feriado nacional ou da UF.
 | Python | `date.is_holiday(date, uf=…)` |
 | Java | `BrDate.isHoliday(date, BrDate.IsHolidayOptions.builder().uf(…).build())` |
 | PHP | `Date::isHoliday($date, uf: …)` |
-| C# | `Date.IsHoliday(date, new Date.IsHolidayOptions { Uf = … })` |
+| C# | `BrDate.IsHoliday(date, new BrDate.IsHolidayOptions { Uf = … })` |
 | Go | `date.IsHoliday(date, date.IsHolidayWithUf(…))` |
 | Rust | `date::is_holiday_with(date, date::IsHolidayOptions { uf: …, ..Default::default() })` |
 | Ruby | `BrDate.holiday?(date, uf: …)` |
