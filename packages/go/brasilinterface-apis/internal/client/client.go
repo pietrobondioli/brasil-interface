@@ -1,0 +1,309 @@
+// Package client is the HTTP side of the apis: the options of a call, the GET with its retries, and the reading
+// of replies (conventions C-NET-1 to C-NET-3).
+package client
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"net"
+	"net/http"
+	"net/url"
+	"strconv"
+	"strings"
+	"time"
+)
+
+const (
+	defaultTimeout = 10 * time.Second
+	longestTimeout = 365 * 24 * time.Hour // the HTTP client adds the timeout to a clock; a longer one overflows
+	userAgent      = "brasil-interface/0.1.0"
+)
+
+// waits are the pauses before the first and the second retry (C-NET-3).
+var waits = [...]time.Duration{time.Second, 2 * time.Second}
+
+// Kind is the kind of an error (C-ERR-2).
+type Kind string
+
+// The error kinds. The values are the spec's kind names.
+const (
+	KindNetwork         Kind = "network"
+	KindTimeout         Kind = "timeout"
+	KindNotFound        Kind = "not_found"
+	KindRateLimited     Kind = "rate_limited"
+	KindUpstream        Kind = "upstream"
+	KindInvalidArgument Kind = "invalid_argument"
+	KindInvalidInput    Kind = "invalid_input"
+)
+
+// Error is the failure of a call (C-ERR-3). Function is the spec id, such as ibge.listStates. Field names the
+// argument or option of invalid_argument and invalid_input. RetryAfter is set on rate_limited when the API says
+// how long to wait.
+type Error struct {
+	Kind       Kind
+	Function   string
+	Message    string
+	Field      string
+	RetryAfter *time.Duration
+}
+
+// Error returns the message in English.
+func (e *Error) Error() string {
+	return e.Message
+}
+
+// Is reports whether target is an *Error of the same kind, so errors.Is(err, ErrNotFound) works.
+func (e *Error) Is(target error) bool {
+	t, ok := target.(*Error)
+	return ok && t.Kind == e.Kind
+}
+
+// Sentinels for errors.Is. They match every error of their kind.
+var (
+	ErrNetwork         = &Error{Kind: KindNetwork}
+	ErrTimeout         = &Error{Kind: KindTimeout}
+	ErrNotFound        = &Error{Kind: KindNotFound}
+	ErrRateLimited     = &Error{Kind: KindRateLimited}
+	ErrUpstream        = &Error{Kind: KindUpstream}
+	ErrInvalidArgument = &Error{Kind: KindInvalidArgument}
+	ErrInvalidInput    = &Error{Kind: KindInvalidInput}
+)
+
+// Config holds what the options set. A nil field keeps the default.
+type Config struct {
+	BaseURL   *string
+	Timeout   *time.Duration
+	UserAgent *string
+}
+
+// Option sets one field of Config (C-NET-2).
+type Option func(*Config)
+
+// Client is the settings and HTTP client of one call. function is the spec id its errors carry.
+type Client struct {
+	function  string
+	baseURL   string
+	userAgent string
+	http      *http.Client
+}
+
+// Reply is a 2xx or a 404 answer. A 404 is a reply here, because some APIs say something in its body.
+type Reply struct {
+	NotFound bool
+	Body     []byte
+}
+
+// New is the client of one call, with the options applied. A timeout of 0 or less is invalid_argument; a longer
+// one is cut to a year.
+func New(function, defaultBaseURL string, opts []Option) (*Client, error) {
+	var cfg Config
+	for _, opt := range opts {
+		opt(&cfg)
+	}
+	timeout := defaultTimeout
+	if cfg.Timeout != nil {
+		timeout = *cfg.Timeout
+	}
+	if timeout <= 0 {
+		return nil, Refuse(function, KindInvalidArgument, "timeout", "timeout must be above 0")
+	}
+	base := defaultBaseURL
+	if cfg.BaseURL != nil {
+		base = *cfg.BaseURL
+	}
+	if !absoluteHTTP(base) {
+		return nil, Refuse(function, KindInvalidArgument, "baseUrl", "baseUrl must be an absolute http or https URL")
+	}
+	agent := userAgent
+	if cfg.UserAgent != nil {
+		agent = *cfg.UserAgent
+	}
+	return &Client{
+		function:  function,
+		baseURL:   strings.TrimSuffix(base, "/"),
+		userAgent: agent,
+		http: &http.Client{
+			Timeout:       min(timeout, longestTimeout),
+			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+		},
+	}, nil
+}
+
+// absoluteHTTP reports whether v is an absolute http or https URL with a host (C-NET-2).
+func absoluteHTTP(v string) bool {
+	u, err := url.Parse(v)
+	return err == nil && (u.Scheme == "http" || u.Scheme == "https") && u.Hostname() != ""
+}
+
+// Refuse is the error of a bad argument or option, found before any request.
+func Refuse(function string, kind Kind, field, message string) *Error {
+	return &Error{Kind: kind, Function: function, Message: message, Field: field}
+}
+
+// Error is an error of this call.
+func (c *Client) Error(kind Kind, message string) *Error {
+	return &Error{Kind: kind, Function: c.function, Message: message}
+}
+
+// Shape is the upstream error of a reply that does not have the expected shape.
+func (c *Client) Shape() *Error {
+	return c.Error(KindUpstream, "the reply has an unknown shape")
+}
+
+// Get sends GET path, retrying as C-NET-3 says. A cancelled context is not retried.
+func (c *Client) Get(ctx context.Context, path string) (Reply, error) {
+	for try := 0; ; try++ {
+		reply, retry, err := c.request(ctx, path)
+		if err == nil || !retry || try == len(waits) {
+			return reply, err
+		}
+		if !pause(ctx, waits[try]) {
+			return Reply{}, err
+		}
+	}
+}
+
+// pause waits d, or until ctx ends. It reports whether the wait ran out.
+func pause(ctx context.Context, d time.Duration) bool {
+	select {
+	case <-ctx.Done():
+		return false
+	case <-time.After(d):
+		return true
+	}
+}
+
+// request is one try. The flag says whether another try can help.
+func (c *Client) request(ctx context.Context, path string) (Reply, bool, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, c.baseURL+path, http.NoBody)
+	if err != nil {
+		return Reply{}, true, c.transport(err)
+	}
+	req.Header.Set("User-Agent", c.userAgent)
+	resp, err := c.http.Do(req)
+	if err != nil {
+		return Reply{}, true, c.transport(err)
+	}
+	defer func() { _ = resp.Body.Close() }()
+	return c.reply(resp)
+}
+
+// reply reads a 2xx or 404 reply, or makes the error of any other status. The flag says whether another try can
+// help: only 502, 503 and 504 can (C-NET-3).
+func (c *Client) reply(resp *http.Response) (Reply, bool, error) {
+	status := resp.StatusCode
+	switch {
+	case status == http.StatusTooManyRequests:
+		e := c.Error(KindRateLimited, "HTTP 429")
+		e.RetryAfter = retryAfter(resp.Header.Get("Retry-After"))
+		return Reply{}, false, e
+	case status == http.StatusNotFound || (status >= 200 && status < 300):
+		body, err := io.ReadAll(resp.Body)
+		if err != nil {
+			return Reply{}, true, c.transport(err)
+		}
+		return Reply{NotFound: status == http.StatusNotFound, Body: body}, false, nil
+	default:
+		retry := status == http.StatusBadGateway || status == http.StatusServiceUnavailable ||
+			status == http.StatusGatewayTimeout
+		return Reply{}, retry, c.Error(KindUpstream, fmt.Sprintf("HTTP %d", status))
+	}
+}
+
+// transport is the error of a request that got no reply: timeout when the time ran out, else network.
+func (c *Client) transport(err error) *Error {
+	var netErr net.Error
+	if errors.As(err, &netErr) && netErr.Timeout() {
+		return c.Error(KindTimeout, err.Error())
+	}
+	return c.Error(KindNetwork, err.Error())
+}
+
+// Body is the body of a 2xx reply. A 404 is not_found.
+func (c *Client) Body(ctx context.Context, path string) ([]byte, error) {
+	reply, err := c.Get(ctx, path)
+	if err != nil {
+		return nil, err
+	}
+	if reply.NotFound {
+		return nil, c.Error(KindNotFound, "HTTP 404")
+	}
+	return reply.Body, nil
+}
+
+// Decode reads body as JSON into v. A body of another shape is upstream.
+func (c *Client) Decode(body []byte, v any) error {
+	if err := json.Unmarshal(body, v); err != nil {
+		return c.Shape()
+	}
+	return nil
+}
+
+// List decodes body as a JSON list and converts each record with conv. A null list, or a record conv refuses,
+// is upstream.
+func List[R, T any](c *Client, body []byte, conv func(R) (T, bool)) ([]T, error) {
+	var raw []R
+	if err := c.Decode(body, &raw); err != nil {
+		return nil, err
+	}
+	if raw == nil {
+		return nil, c.Shape()
+	}
+	out := make([]T, 0, len(raw))
+	for _, r := range raw {
+		v, ok := conv(r)
+		if !ok {
+			return nil, c.Shape()
+		}
+		out = append(out, v)
+	}
+	return out, nil
+}
+
+// One decodes body as one JSON record and converts it. A null record, or one conv refuses, is upstream.
+func One[R, T any](c *Client, body []byte, conv func(R) (T, bool)) (*T, error) {
+	var raw *R
+	if err := c.Decode(body, &raw); err != nil {
+		return nil, err
+	}
+	if raw == nil {
+		return nil, c.Shape()
+	}
+	v, ok := conv(*raw)
+	if !ok {
+		return nil, c.Shape()
+	}
+	return &v, nil
+}
+
+// retryAfter reads a Retry-After header: delta-seconds up to 2^31 - 1, or an HTTP date, which gives the time until
+// it. A date in the past gives 0, and text in neither form gives nil (C-NET-3).
+func retryAfter(header string) *time.Duration {
+	if secs, err := strconv.ParseUint(header, 10, 31); err == nil {
+		d := time.Duration(secs) * time.Second
+		return &d
+	}
+	when, err := http.ParseTime(header)
+	if err != nil || when.Unix() < 0 {
+		return nil
+	}
+	d := max(time.Until(when), 0)
+	return &d
+}
+
+// Trim is v without the C-NORM-2 spaces at its ends. Unlike strings.TrimSpace it keeps U+FEFF and U+001C to U+001F.
+func Trim(v string) string {
+	return strings.TrimFunc(v, isWhiteSpace)
+}
+
+func isWhiteSpace(r rune) bool {
+	switch {
+	case r >= 0x09 && r <= 0x0d, r == 0x20, r == 0x85, r == 0xa0, r == 0x1680,
+		r >= 0x2000 && r <= 0x200a, r == 0x2028, r == 0x2029, r == 0x202f, r == 0x205f, r == 0x3000:
+		return true
+	}
+	return false
+}

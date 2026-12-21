@@ -1,0 +1,240 @@
+package eval_test
+
+import (
+	"bytes"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/eval"
+)
+
+const (
+	listStates = "ibge.listStates"
+	bcbSgs     = "bcbSgs.getSeries"
+	badOption  = `{"retries":1}`
+	day        = "2024-01-01"
+)
+
+// answer runs one request line through Serve and returns the one response, decoded.
+func answer(t *testing.T, line string) map[string]any {
+	t.Helper()
+	var out bytes.Buffer
+	if err := eval.Serve(strings.NewReader(line+"\n"), &out); err != nil {
+		t.Fatal(err)
+	}
+	var resp map[string]any
+	if err := json.Unmarshal(out.Bytes(), &resp); err != nil {
+		t.Fatalf("response %q: %v", out.String(), err)
+	}
+	return resp
+}
+
+// request is a request line for fn, with the given args and options, as JSON.
+func request(t *testing.T, fn string, args []any, options string) string {
+	t.Helper()
+	m := map[string]any{"fn": fn, "args": args}
+	if options != "" {
+		m["options"] = json.RawMessage(options)
+	}
+	line, err := json.Marshal(m)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(line)
+}
+
+// apiError is the error response of kind invalid_argument for fn.
+func apiError(fn string) map[string]any {
+	return map[string]any{"error": map[string]any{"kind": "invalid_argument", "function": fn}}
+}
+
+func crash(msg string) map[string]any {
+	return map[string]any{"crash": msg}
+}
+
+func TestUnknownAndBadLines(t *testing.T) {
+	t.Parallel()
+	if got := answer(t, `{"fn":"nope","args":[]}`); fmt.Sprint(got) != fmt.Sprint(crash("unknown function: nope")) {
+		t.Errorf("unknown function = %v", got)
+	}
+	if got := answer(t, `not json`); got["crash"] == nil {
+		t.Errorf("not JSON = %v; want a crash", got)
+	}
+}
+
+// TestRequestsAnswer covers the protocol's answers for bad arguments and options. None of these reaches the network.
+func TestRequestsAnswer(t *testing.T) {
+	t.Parallel()
+	cases := map[string]struct {
+		line string
+		want map[string]any
+	}{
+		"zero timeout": {
+			request(t, listStates, nil, `{"timeout":0}`), apiError(listStates),
+		},
+		"unknown option": {request(t, listStates, nil, badOption), apiError(listStates)},
+		"relative baseUrl": {
+			request(t, listStates, nil, `{"baseUrl":"/x"}`), apiError(listStates),
+		},
+		"bad code":       {request(t, "ibge.getMunicipality", []any{"123"}, ""), apiError("ibge.getMunicipality")},
+		"bad UF":         {request(t, "ibge.listMunicipalities", []any{"XX"}, ""), apiError("ibge.listMunicipalities")},
+		"UF is a number": {request(t, "ibge.listMunicipalities", []any{1}, ""), crash("argument is not a string")},
+		"fraction code": {
+			request(t, bcbSgs, []any{1.5, "2024-01-01", "2024-01-02"}, ""),
+			crash("argument is not a whole number"),
+		},
+		"code past 2^53": {
+			request(t, bcbSgs, []any{9007199254740994.0, "a", "b"}, ""),
+			crash("argument is not a whole number"),
+		},
+		"baseUrl not a string": {request(t, listStates, nil, `{"baseUrl":1}`), crash("option baseUrl is not a string")},
+		"userAgent not a string": {
+			request(t, listStates, nil, `{"userAgent":1}`), crash("option userAgent is not a string"),
+		},
+		"timeout not a number": {
+			request(t, listStates, nil, `{"timeout":"x"}`), crash("option timeout is not a number"),
+		},
+		"negative timeout": {request(t, listStates, nil, `{"timeout":-1}`), apiError(listStates)},
+	}
+	for name, c := range cases {
+		if got := answer(t, c.line); fmt.Sprint(got) != fmt.Sprint(c.want) {
+			t.Errorf("%s: %v; want %v", name, got, c.want)
+		}
+	}
+}
+
+func TestSuccessfulCallsUseTheOptions(t *testing.T) {
+	t.Parallel()
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.UserAgent() != "tester" {
+			w.WriteHeader(599)
+			return
+		}
+		body := map[string]string{
+			"/api/v1/localidades/regioes":       `[{"id":1,"sigla":"N","nome":"Norte"}]`,
+			"/api/v2/cnae/subclasses/4929902":   "[]",
+			"/dados/serie/bcdata.sgs.433/dados": "[]",
+		}[r.URL.Path]
+		if body == "" {
+			w.WriteHeader(599)
+			return
+		}
+		_, _ = io.WriteString(w, body)
+	}))
+	t.Cleanup(s.Close)
+	options := fmt.Sprintf(`{"baseUrl":%q,"userAgent":"tester","timeout":1e300}`, s.URL)
+	got := answer(t, request(t, "ibge.listRegions", nil, options))
+	if returns, ok := got["returns"].([]any); !ok || len(returns) != 1 {
+		t.Fatalf("listRegions = %v", got)
+	}
+	if got := answer(t, request(t, "ibge.getCnae", []any{"4929902"}, options)); got["returns"] != nil {
+		t.Errorf("getCnae = %v; want null", got)
+	}
+}
+
+func TestSeriesCallUsesTheOptions(t *testing.T) {
+	t.Parallel()
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.UserAgent() != "tester" || r.URL.Path != "/dados/serie/bcdata.sgs.433/dados" {
+			w.WriteHeader(599)
+			return
+		}
+		_, _ = io.WriteString(w, "[]")
+	}))
+	t.Cleanup(s.Close)
+	options := fmt.Sprintf(`{"baseUrl":%q,"userAgent":"tester","timeout":1e300}`, s.URL)
+	got := answer(t, request(t, bcbSgs, []any{433, day, day}, options))
+	if returns, ok := got["returns"].([]any); !ok || len(returns) != 0 {
+		t.Errorf("getSeries = %v; want an empty list", got)
+	}
+}
+
+// TestEveryEntryChecksItsArguments breaks or drops each argument of each entry. The entry answers with a crash,
+// and makes no request.
+func TestEveryEntryChecksItsArguments(t *testing.T) {
+	t.Parallel()
+	entries := map[string][]any{
+		bcbSgs:                    {433, "2024-01-01", "2024-01-02"},
+		listStates:                {},
+		"ibge.listRegions":        {},
+		"ibge.listMunicipalities": {"SP"},
+		"ibge.getMunicipality":    {"1302603"},
+		"ibge.getCnae":            {"4929902"},
+	}
+	for fn, args := range entries {
+		for i := range args {
+			broken := append([]any{}, args...)
+			broken[i] = nil
+			checkCrash(t, request(t, fn, broken, ""), fn)
+			checkCrash(t, request(t, fn, args[:i], ""), fn)
+		}
+		if got := answer(t, request(t, fn, args, badOption)); got["error"] == nil {
+			t.Errorf("%s with an unknown option: %v; want invalid_argument", fn, got)
+		}
+	}
+}
+
+// checkCrash fails unless the request line gets a crash.
+func checkCrash(t *testing.T, line, fn string) {
+	t.Helper()
+	if got := answer(t, line); got["crash"] == nil {
+		t.Errorf("%s: %v; want a crash", fn, got)
+	}
+}
+
+// TestBlankLinesAreSkipped checks that blank lines get no response line.
+func TestBlankLinesAreSkipped(t *testing.T) {
+	t.Parallel()
+	var out bytes.Buffer
+	if err := eval.Serve(strings.NewReader("\n\n"), &out); err != nil || out.Len() != 0 {
+		t.Errorf("blank lines answered %q, %v", out.String(), err)
+	}
+}
+
+func TestRateLimitIsGivenRetryAfter(t *testing.T) {
+	t.Parallel()
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Retry-After", "30")
+		w.WriteHeader(http.StatusTooManyRequests)
+	}))
+	t.Cleanup(s.Close)
+	got := answer(t, request(t, listStates, nil, fmt.Sprintf(`{"baseUrl":%q}`, s.URL)))
+	want := map[string]any{"kind": "rate_limited", "function": listStates, "retryAfter": float64(30)}
+	if fmt.Sprint(got["error"]) != fmt.Sprint(want) {
+		t.Errorf("429 = %v; want %v", got, want)
+	}
+}
+
+func TestPanicIsACrash(t *testing.T) {
+	t.Parallel()
+	reg := map[string]eval.Entry{"p": func([]any, map[string]any) (any, error) { panic("boom") }}
+	got := eval.RespondWith([]byte(`{"fn":"p"}`), reg)
+	if got["crash"] != "panic: boom" {
+		t.Errorf("panic = %v", got)
+	}
+}
+
+func TestServeFailures(t *testing.T) {
+	t.Parallel()
+	if err := eval.Serve(strings.NewReader(`{"fn":"nope"}`+"\n"), failingWriter{}); err == nil ||
+		!strings.HasPrefix(err.Error(), "write response:") {
+		t.Errorf("write failure = %v", err)
+	}
+	long := strings.Repeat("x", 16*1024*1024+1)
+	if err := eval.Serve(strings.NewReader(long), io.Discard); err == nil ||
+		!strings.HasPrefix(err.Error(), "read request:") {
+		t.Errorf("oversized line = %v", err)
+	}
+}
+
+type failingWriter struct{}
+
+func (failingWriter) Write([]byte) (int, error) {
+	return 0, errors.New("closed")
+}

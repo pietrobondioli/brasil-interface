@@ -1,15 +1,21 @@
-"""Tests for the Go backend's branches the real spec never reaches (tools/codegen/langs/go.py)."""
+"""Tests for the Go backend (tools/codegen/langs/go.py): pins, the request registry, data tables and the files.
+
+The spec tree is a temporary one whose naming.json names both Go modules, so the tests do not depend on the real
+spec. Assertions on the generated header are left out: its wording is the codegen's to change.
+"""
 
 import json
 from dataclasses import replace
 from pathlib import Path
+from typing import cast
 
 import pytest
 
 from tools.codegen import model
 from tools.codegen.langs import go
 
-SPEC_CORE = "example.com/brasil/packages/go/brasilinterface"
+CORE = "example.com/brasil/packages/go/brasilinterface"
+APIS = "example.com/brasil/packages/go/brasilinterface-apis"
 
 
 def check_fn() -> model.Function:
@@ -30,125 +36,131 @@ def check_fn() -> model.Function:
     )
 
 
+def fn(**changes: object) -> model.Function:
+    """Return the demo predicate with some fields changed."""
+    return replace(check_fn(), **changes)
+
+
 def make_domain(
     functions: list[model.Function],
-    data: dict[str, model.DataTable] | None = None,
+    package: str = "core",
+    data: dict[str, object] | None = None,
+    domain_id: str = "demo",
 ) -> model.Domain:
-    """Return the demo domain with the given functions and, when given, its data tables."""
-    contract: model.Contract = {
+    """Return a domain whose one function is a network call for apis and a predicate otherwise."""
+    kind = "network" if package == "apis" else "predicate"
+    contract: dict[str, object] = {
         "title": {"en": "Demo"},
         "summary": {"en": "Demo."},
         "rules": [],
-        "functions": {},
+        "functions": {"check": {"kind": kind}},
         "cases": [],
     }
     if data is not None:
         contract["data"] = data
-    return model.Domain("demo", contract, functions, {})
+    return model.Domain(domain_id, cast("model.Contract", contract), functions, {})
 
 
 @pytest.fixture
 def spec_root(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    """Return a spec tree whose naming.json names the Go core module, so core_path reads it."""
+    """Return a spec tree whose naming.json names both Go modules."""
     (tmp_path / "spec/conventions").mkdir(parents=True)
-    naming = {"languages": {"go": {"package": {"core": SPEC_CORE}}}}
+    naming = {"languages": {"go": {"package": {"core": CORE, "apis": APIS}}}}
     (tmp_path / "spec/conventions/naming.json").write_text(json.dumps(naming))
     monkeypatch.setattr(model, "ROOT", tmp_path)
     return tmp_path
 
 
 @pytest.mark.usefixtures("spec_root")
-def test_core_path_is_the_module_named_in_naming_json() -> None:
-    assert go.core_path() == SPEC_CORE
+def test_module_path_is_the_module_named_in_naming_json() -> None:
+    assert go.module_path("core") == CORE
+    assert go.module_path("apis") == APIS
 
 
-def test_fallible_is_false_for_a_plain_predicate() -> None:
-    assert not go.fallible(check_fn())
+@pytest.mark.usefixtures("spec_root")
+def test_folder_is_the_last_element_of_the_module_path() -> None:
+    assert go.folder("core") == "packages/go/brasilinterface"
+    assert go.folder("apis") == "packages/go/brasilinterface-apis"
 
 
-def test_fallible_is_true_for_a_predicate_with_two_arguments() -> None:
-    two = replace(check_fn(), params=[{"name": "a", "type": "string"}, {"name": "b", "type": "string"}])
-    assert go.fallible(two)
+def test_pkg_and_option_type_name_the_package_and_its_option() -> None:
+    core = make_domain([check_fn()])
+    assert go.pkg(core) == "demo"
+    assert go.option_type(core, check_fn()) == "demo.CheckOption"
+    net = make_domain([check_fn()], "apis")
+    assert go.option_type(net, check_fn()) == "apis.Option"
 
 
-def test_fallible_is_false_for_an_enum_option() -> None:
-    fn = replace(check_fn(), options=[model.Option("mode", "enum<a,b>", "a")])
-    assert not go.fallible(fn)
+def test_go_type_maps_scalars_lists_and_records() -> None:
+    d = make_domain([])
+    assert go.go_type(d, "string") == "string"
+    assert go.go_type(d, "decimal") == "string"
+    assert go.go_type(d, "int") == "int64"
+    assert go.go_type(d, "list<string>") == "[]string"
+    assert go.go_type(d, "list<DemoInfo>") == "[]demo.Info"
+    assert go.go_type(d, "record<DemoInfo>") == "demo.Info"
+    assert go.go_type(d, "DemoInfo") == "demo.Info"
 
 
-def test_fallible_is_true_for_a_free_form_option() -> None:
-    fn = replace(check_fn(), options=[model.Option("uf", "string", "")])
-    assert go.fallible(fn)
+@pytest.mark.parametrize("bad", ["blob", "optional<string>"])
+def test_go_type_rejects_a_type_with_no_go_form(bad: str) -> None:
+    with pytest.raises(SystemExit, match=f"no Go type for {bad} in demo"):
+        go.go_type(make_domain([]), bad)
 
 
-def test_fallible_is_false_for_a_bool_option() -> None:
-    fn = replace(check_fn(), options=[model.Option("strict", "bool", default=False)])
-    assert not go.fallible(fn)
+def test_result_types_for_a_plain_return() -> None:
+    d = make_domain([])
+    assert go.result_types(d, check_fn()) == ["bool"]
+    fallible = fn(kind="lookup", returns="record<DemoInfo>", errors=["demo.E1"])
+    assert go.result_types(d, fallible) == ["demo.Info", "error"]
 
 
-def test_fallible_follows_the_errors_of_a_lookup() -> None:
-    with_errors = replace(check_fn(), kind="lookup", returns="record<DemoInfo>", errors=["demo.E1"])
-    without = replace(check_fn(), kind="lookup", returns="record<DemoInfo>")
-    assert go.fallible(with_errors)
-    assert not go.fallible(without)
-
-
-def test_result_type_drops_the_domain_prefix_of_a_record() -> None:
-    fn = replace(check_fn(), kind="lookup", returns="record<DemoInfo>")
-    assert go.result_type(make_domain([fn]), fn) == "demo.Info"
-
-
-def test_result_type_wraps_an_error_when_the_call_can_fail() -> None:
-    fn = replace(check_fn(), kind="generate", returns="string", errors=["demo.E1"])
-    assert go.result_type(make_domain([fn]), fn) == "(string, error)"
-
-
-def test_result_type_rejects_a_type_with_no_go_form() -> None:
-    fn = replace(check_fn(), returns="blob")
-    with pytest.raises(SystemExit, match="no Go type for blob in demo"):
-        go.result_type(make_domain([fn]), fn)
-
-
-def test_param_type_maps_a_scalar_and_rejects_anything_else() -> None:
-    assert go.param_type({"name": "value", "type": "string"}) == "string"
-    with pytest.raises(SystemExit, match="no Go type for blob"):
-        go.param_type({"name": "value", "type": "blob"})
+def test_result_types_for_an_optional_return() -> None:
+    d = make_domain([])
+    plain = fn(kind="lookup", returns="optional<record<DemoInfo>>")
+    assert go.result_types(d, plain) == ["demo.Info", "bool"]
+    fallible = fn(kind="lookup", returns="optional<record<DemoInfo>>", errors=["demo.E1"])
+    assert go.result_types(d, fallible) == ["*demo.Info", "error"]
 
 
 def test_pin_adds_the_options_variadic_and_the_error_result() -> None:
-    fn = replace(
-        check_fn(),
+    f = fn(
         options=[model.Option("obfuscate", "bool", default=False)],
         kind="generate",
         returns="string",
         errors=["demo.E1"],
     )
-    assert go.pin(make_domain([fn]), fn) == ("func(string, ...demo.CheckOption) (string, error)", "demo.Check")
+    assert go.pin(make_domain([f]), f) == ("func(string, ...demo.CheckOption) (string, error)", "demo.Check")
 
 
-def test_option_call_reads_a_bool_with_its_with_function() -> None:
-    call = go.option_call(make_domain([]), model.Option("strict", "bool", default=False))
-    assert call == ['boolOpts(o, "strict", demo.WithStrict)']
+def test_pin_of_a_network_call_takes_the_context_and_the_shared_option() -> None:
+    f = fn(options=[model.Option("timeout", "int", default=10)], kind="network", returns="bool")
+    assert go.pin(make_domain([f], "apis"), f) == ("func(context.Context, string, ...apis.Option) bool", "demo.Check")
 
 
-def test_option_call_maps_an_enum_one_entry_per_line_and_aligns_them() -> None:
-    call = go.option_call(make_domain([]), model.Option("mode", "enum<permissive,strict>", "permissive"))
-    assert call == [
-        'enumOpts(o, "mode", map[string]demo.Mode{',
-        '"permissive": demo.ModePermissive,',
-        '"strict":     demo.ModeStrict,',
-        "}, demo.WithMode)",
-    ]
+def test_pin_block_pads_every_signature_to_one_width() -> None:
+    short = make_domain([check_fn()], domain_id="a")
+    long = make_domain([fn(kind="generate", returns="string", errors=["demo.E1"])], domain_id="b")
+    lines = go.pin_block([short, long])
+    assert lines[0] == "var ("
+    assert lines[-1] == ")"
+    columns = {line.index(" = ") for line in lines[1:-1]}
+    assert len(columns) == 1
 
 
-def test_option_call_rejects_a_type_with_no_mapping() -> None:
-    with pytest.raises(SystemExit, match="no option mapping for int"):
-        go.option_call(make_domain([]), model.Option("count", "int", 1))
+def test_with_name_prefixes_the_function_only_when_two_share_the_option() -> None:
+    mode = model.Option("mode", "enum<a,b>", "a")
+    lone = fn(options=[mode])
+    d = make_domain([lone])
+    assert go.with_name(d, lone, mode) == "demo.WithMode"
+    other = fn(id="demo.other", op="other", options=[mode])
+    shared = make_domain([lone, other])
+    assert go.with_name(shared, lone, mode) == "demo.CheckWithMode"
 
 
-def test_option_lines_declare_opts_then_check_the_error() -> None:
-    lines = go.option_lines(make_domain([]), model.Option("strict", "bool", default=False))
-    assert lines == [
+def test_option_lines_for_a_bool_reads_it_with_its_with_function() -> None:
+    f = fn(options=[model.Option("strict", "bool", default=False)])
+    assert go.option_lines(make_domain([f]), f) == [
         'opts, err := boolOpts(o, "strict", demo.WithStrict)',
         "if err != nil {",
         "return nil, err",
@@ -156,26 +168,57 @@ def test_option_lines_declare_opts_then_check_the_error() -> None:
     ]
 
 
+def test_option_lines_for_a_string_uses_stringopts() -> None:
+    f = fn(options=[model.Option("uf", "string", default="")])
+    assert go.option_lines(make_domain([f]), f)[0] == 'opts, err := stringOpts(o, "uf", demo.WithUf)'
+
+
+def test_option_lines_for_an_enum_maps_one_entry_per_line_and_aligns_them() -> None:
+    f = fn(options=[model.Option("mode", "enum<permissive,strict>", "permissive")])
+    assert go.option_lines(make_domain([f]), f)[:5] == [
+        'opts, err := enumOpts(o, "mode", map[string]demo.Mode{',
+        '"permissive": demo.ModePermissive,',
+        '"strict":     demo.ModeStrict,',
+        "}, demo.WithMode)",
+        "if err != nil {",
+    ]
+
+
+def test_option_lines_of_a_network_call_are_the_client_options() -> None:
+    f = fn(options=[model.Option("timeout", "int", default=10)], kind="network")
+    assert go.option_lines(make_domain([f], "apis"), f) == [
+        "opts, err := clientOpts(o)",
+        "if err != nil {",
+        "return nil, err",
+        "}",
+    ]
+
+
+def test_option_lines_reject_more_than_one_option() -> None:
+    f = fn(options=[model.Option("a", "bool", default=False), model.Option("b", "bool", default=False)])
+    with pytest.raises(SystemExit, match=r"demo\.check has more than one option"):
+        go.option_lines(make_domain([f]), f)
+
+
 def test_adapter_without_arguments_or_options_ignores_both() -> None:
-    fn = replace(check_fn(), params=[])
-    assert go.adapter(make_domain([fn]), fn) == [
+    f = fn(params=[])
+    assert go.adapter(make_domain([f]), f) == [
         '"demo.check": func(_ []any, _ map[string]any) (any, error) {',
         "return demo.Check(), nil",
         "},",
     ]
 
 
-def test_adapter_reads_one_argument_and_one_option_into_a_fallible_call() -> None:
-    fn = replace(
-        check_fn(),
+def test_adapter_reads_an_argument_and_an_option_into_a_fallible_call() -> None:
+    f = fn(
         options=[model.Option("strict", "bool", default=False)],
         kind="generate",
         returns="string",
         errors=["demo.E1"],
     )
-    assert go.adapter(make_domain([fn]), fn) == [
+    assert go.adapter(make_domain([f]), f) == [
         '"demo.check": func(a []any, o map[string]any) (any, error) {',
-        "v0, err := argString(a)",
+        "v0, err := argString(a, 0)",
         "if err != nil {",
         "return nil, err",
         "}",
@@ -188,19 +231,32 @@ def test_adapter_reads_one_argument_and_one_option_into_a_fallible_call() -> Non
     ]
 
 
-def test_adapter_rejects_more_than_one_argument() -> None:
-    fn = replace(check_fn(), params=[{"name": "a", "type": "string"}, {"name": "b", "type": "string"}])
-    with pytest.raises(SystemExit, match=r"demo\.check needs more than one argument or option"):
-        go.adapter(make_domain([fn]), fn)
+def test_adapter_reads_an_int_and_a_record_with_their_readers() -> None:
+    f = fn(params=[{"name": "n", "type": "int"}, {"name": "info", "type": "record<DemoInfo>"}])
+    lines = go.adapter(make_domain([f]), f)
+    assert "v0, err := argInt(a, 0)" in lines
+    assert "v1, err := argRecord[demo.Info](a, 1)" in lines
+    assert lines[-2] == "return demo.Check(v0, v1), nil"
 
 
-def test_adapter_rejects_more_than_one_option() -> None:
-    fn = replace(
-        check_fn(),
-        options=[model.Option("a", "bool", default=False), model.Option("b", "bool", default=False)],
-    )
-    with pytest.raises(SystemExit, match=r"demo\.check needs more than one argument or option"):
-        go.adapter(make_domain([fn]), fn)
+def test_adapter_of_an_optional_bool_reports_absence_as_nil() -> None:
+    f = fn(kind="lookup", returns="optional<bool>")
+    lines = go.adapter(make_domain([f]), f)
+    assert lines[-6:] == ["v, ok := demo.Check(v0)", "if !ok {", "return nil, nil", "}", "return v, nil", "},"]
+
+
+def test_adapter_of_a_network_call_passes_the_context_and_the_options() -> None:
+    f = fn(options=[model.Option("timeout", "int", default=10)], kind="network", returns="bool")
+    lines = go.adapter(make_domain([f], "apis"), f)
+    assert "opts, err := clientOpts(o)" in lines
+    assert lines[-2] == "return demo.Check(context.Background(), v0, opts...), nil"
+
+
+def test_registry_has_one_entry_per_function_in_domain_order() -> None:
+    lines = go.registry([make_domain([check_fn()])])
+    assert lines[0] == "var registry = map[string]entry{"
+    assert lines[-1] == "}"
+    assert '"demo.check": func(a []any, _ map[string]any) (any, error) {' in lines
 
 
 def test_indent_nests_by_brace_and_paren_depth() -> None:
@@ -210,45 +266,85 @@ def test_indent_nests_by_brace_and_paren_depth() -> None:
 
 def test_go_value_quotes_a_string_and_braces_a_list() -> None:
     assert go.go_value("GO") == '"GO"'
+    assert go.go_value(None) == '""'
     assert go.go_value(["DF", "GO"]) == '{"DF", "GO"}'
     assert go.go_value([]) == "{}"
 
 
-def test_data_file_writes_each_table_as_an_unexported_map() -> None:
-    data: dict[str, model.DataTable] = {
-        "regions": {"rule": "demo.R1", "values": {"1": ["DF", "GO"], "5": []}},
-        "names": {"rule": "demo.R2", "values": {"a": "x"}},
-    }
-    expected = [
-        f"// {model.HEADER}",
-        "",
-        "package demo",
-        "",
-        "// Data for demo.R1.",
-        "var regions = map[string][]string{",
-        '\t"1": {"DF", "GO"},',
-        '\t"5": {},',
-        "}",
-        "",
+def test_table_lines_of_a_key_table_use_a_string_or_a_list_element() -> None:
+    names_table = model.KeyTable("demo.R2", {"a": "x"})
+    assert go.table_lines("names", names_table) == [
         "// Data for demo.R2.",
         "var names = map[string]string{",
         '\t"a": "x",',
         "}",
         "",
     ]
-    assert go.data_file(make_domain([]), data) == "\n".join(expected[:-1]) + "\n"
+    regions = model.KeyTable("demo.R1", {"1": ["DF", "GO"], "5": []})
+    assert go.table_lines("regions", regions)[1] == "var regions = map[string][]string{"
+
+
+def test_table_lines_of_a_row_table_declare_a_row_struct() -> None:
+    rows = model.RowTable("demo.R3", ["uf", "code"], [["DF", "53"], ["GO", None]], large=False)
+    lines = go.table_lines("districts", rows)
+    assert lines[:3] == [
+        "// districtsRow is one row of districts. An absent cell is empty.",
+        "type districtsRow struct {",
+        "\tuf, code string",
+    ]
+    assert '\t{"DF", "53"},' in lines
+    assert '\t{"GO", ""},' in lines
+
+
+def test_data_file_writes_each_table_of_the_domain() -> None:
+    data: dict[str, object] = {
+        "regions": {"rule": "demo.R1", "values": {"1": ["DF", "GO"], "5": []}},
+        "names": {"rule": "demo.R2", "values": {"a": "x"}},
+        "codes": {
+            "rule": "demo.R3",
+            "columns": ["code", "name", "source"],
+            "rows": [["53", "Brasilia", "x"]],
+        },
+    }
+    text = go.data_file(make_domain([], data=data))
+    assert text.startswith("// ")
+    assert "\npackage demo\n" in text
+    assert 'var regions = map[string][]string{\n\t"1": {"DF", "GO"},\n\t"5": {},\n}' in text
+    assert 'var names = map[string]string{\n\t"a": "x",\n}' in text
+    assert "type codesRow struct {\n\tcode, name string\n}" in text
+    assert '\t{"53", "Brasilia"},' in text
 
 
 @pytest.mark.usefixtures("spec_root")
-def test_render_writes_the_registry_pins_and_only_the_domains_with_data() -> None:
-    data: dict[str, model.DataTable] = {"names": {"rule": "demo.R2", "values": {"a": "x"}}}
-    with_data = make_domain([check_fn()], data)
-    without = model.Domain("plain", make_domain([]).contract, [check_fn()], {})
-    files = go.render([with_data, without])
-    assert set(files) == {go.OUT, f"{go.UNIT}/demo/data_generated.go"}
-    text = files[go.OUT]
-    assert text.startswith(f"// {model.HEADER}\n\npackage eval\n\nimport (\n")
-    assert f'\t"{SPEC_CORE}/demo"\n' in text
-    assert f'\t"{SPEC_CORE}/plain"\n' in text
-    assert '\t"demo.check": func(a []any, _ map[string]any) (any, error) {' in text
-    assert "var (\n\t_ func(string) bool = demo.Check\n" in text
+def test_eval_file_of_core_imports_its_domains_only() -> None:
+    text = go.eval_file("core", [make_domain([check_fn()])])
+    assert "\npackage eval\n" in text
+    assert f'\t"{CORE}/demo"\n' in text
+    assert "context" not in text.split("var registry")[0]
+    assert '"demo.check": func(a []any, _ map[string]any) (any, error) {' in text
+
+
+@pytest.mark.usefixtures("spec_root")
+def test_eval_file_of_apis_imports_the_module_and_the_context() -> None:
+    f = fn(options=[model.Option("timeout", "int", default=10)], kind="network", returns="bool")
+    text = go.eval_file("apis", [make_domain([f], "apis")])
+    assert f'\tapis "{APIS}"\n' in text
+    assert '\t"context"\n' in text
+    assert "demo.Check(context.Background(), v0, opts...)" in text
+
+
+@pytest.mark.usefixtures("spec_root")
+def test_render_writes_each_module_and_only_the_domains_with_data() -> None:
+    data: dict[str, object] = {"names": {"rule": "demo.R2", "values": {"a": "x"}}}
+    with_data = make_domain([check_fn()], data=data)
+    plain = make_domain([check_fn()], domain_id="plain")
+    net = make_domain([fn(kind="network")], "apis", domain_id="net")
+    files = go.render([with_data, plain, net])
+    assert set(files) == {
+        "packages/go/brasilinterface/internal/eval/generated.go",
+        "packages/go/brasilinterface-apis/internal/eval/generated.go",
+        "packages/go/brasilinterface/demo/data_generated.go",
+    }
+    core_text = files["packages/go/brasilinterface/internal/eval/generated.go"]
+    assert f'\t"{CORE}/plain"\n' in core_text
+    assert "var (\n\t_ func(string) bool = demo.Check\n" in core_text

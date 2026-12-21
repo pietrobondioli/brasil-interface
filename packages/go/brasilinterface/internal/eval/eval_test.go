@@ -17,7 +17,7 @@ import (
 
 const argsKey = "args"
 
-// specCase is one case of spec-draft/cases.
+// specCase is one case of spec/cases.
 type specCase struct {
 	ID      string         `json:"id"`
 	Fn      string         `json:"fn"`
@@ -48,6 +48,9 @@ func loadCases(t *testing.T) []*specCase {
 	must(t, err)
 	out := make([]*specCase, 0, len(files))
 	for _, f := range files {
+		if apiFiles[f] {
+			continue
+		}
 		out = append(out, runnable(t, cases, f, na)...)
 	}
 	if len(out) == 0 {
@@ -86,19 +89,22 @@ func naTags(t *testing.T) map[string]bool {
 	return na
 }
 
-// specDir is spec-draft/cases in the nearest ancestor of the working directory that has it.
+// apiFiles are the spec case files of the apis module, which this module does not run (C-NET-4).
+var apiFiles = map[string]bool{"bcbSgs.json": true, "ibge.json": true}
+
+// specDir is spec/cases in the nearest ancestor of the working directory that has it.
 func specDir(t *testing.T) string {
 	t.Helper()
 	dir, err := os.Getwd()
 	must(t, err)
 	for {
-		cases := filepath.Join(dir, "spec-draft", "cases")
+		cases := filepath.Join(dir, "spec", "cases")
 		if info, err := os.Stat(cases); err == nil && info.IsDir() {
 			return cases
 		}
 		parent := filepath.Dir(dir)
 		if parent == dir {
-			t.Fatal("spec-draft/cases not found above the working directory")
+			t.Fatal("spec/cases not found above the working directory")
 		}
 		dir = parent
 	}
@@ -292,5 +298,19 @@ func TestRespondReportsAPanicAsACrash(t *testing.T) {
 	got := eval.RespondWith([]byte(`{"fn":"x.panic"}`), reg)
 	if got["crash"] != "panic: boom" || len(got) != 1 {
 		t.Fatalf("RespondWith = %v, want a crash naming the panic", got)
+	}
+}
+
+// TestWrongArgumentShapeIsACrash sends a fraction where a whole number is expected, and a record with a key the
+// record does not have. Both are crashes, not library errors.
+func TestWrongArgumentShapeIsACrash(t *testing.T) {
+	t.Parallel()
+	for _, req := range []map[string]any{
+		{"fn": "date.getHolidays", argsKey: []any{2026.5}},
+		{"fn": "pixCode.build", argsKey: []any{map[string]any{"pixKey": "x", "bogus": 1}}},
+	} {
+		if got := serve(t, req); !crashed(got) {
+			t.Fatalf("%v gave %v, want a crash", req, got)
+		}
 	}
 }

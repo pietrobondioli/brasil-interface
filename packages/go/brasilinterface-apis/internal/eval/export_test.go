@@ -1,0 +1,9 @@
+package eval
+
+// Entry and RespondWith let a test run a registry of its own, such as one entry that panics.
+type Entry = entry
+
+// RespondWith is the handler Serve runs for each line, with the registry given.
+func RespondWith(line []byte, reg map[string]Entry) map[string]any {
+	return respond(line, reg)
+}

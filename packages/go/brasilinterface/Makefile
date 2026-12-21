@@ -35,6 +35,9 @@ conformance: ## Shared runner (every case), then fresh-oracle fuzz
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz $(CURDIR) --n 10000
 
-ci: fmt lint test conformance ## Everything CI runs for this unit
+apis: ## The apis module's own ci (packages/go/brasilinterface-apis)
+	$(MAKE) -C ../brasilinterface-apis ci
 
-.PHONY: help generate fmt lint test mutation conformance ci
+ci: fmt lint test conformance apis ## Everything CI runs for this unit
+
+.PHONY: help generate fmt lint test mutation conformance apis ci

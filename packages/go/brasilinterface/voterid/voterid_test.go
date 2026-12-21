@@ -25,7 +25,7 @@ func TestIsValid(t *testing.T) {
 func TestGetInfo(t *testing.T) {
 	t.Parallel()
 	info, err := voterid.GetInfo("102345670388")
-	if err != nil || info.UF != "RJ" {
+	if err != nil || info.Uf != "RJ" {
 		t.Fatalf("GetInfo = %+v, %v; want UF RJ", info, err)
 	}
 	if _, err := voterid.GetInfo("102345670389"); !errors.Is(err, brasilinterface.ErrInvalidCheckDigit) {

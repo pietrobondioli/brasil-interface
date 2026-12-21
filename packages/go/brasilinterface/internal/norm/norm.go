@@ -89,3 +89,54 @@ func isWhiteSpace(r rune) bool {
 	}
 	return false
 }
+
+// Bounded is v without the C-NORM-2 spaces at its ends, or false when v is over the C-NORM-8 cap. For a
+// lookup, an over-long key is simply none, so the caller does not need the error.
+func Bounded(v string) (string, bool) {
+	if utf8.RuneCountInString(v) > maxRunes {
+		return "", false
+	}
+	return strings.TrimFunc(v, isWhiteSpace), true
+}
+
+// Collapse is v with each run of C-NORM-2 spaces, at the ends included, replaced by one U+0020 (municipality.R3).
+func Collapse(v string) string {
+	return strings.Join(strings.FieldsFunc(v, isWhiteSpace), " ")
+}
+
+// ufs is the 27 UF codes (C-NORM-9).
+var ufs = []string{
+	"AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR",
+	"PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO",
+}
+
+// UF is the canonical UF of v: trimmed, ASCII letters upper-cased. Only ASCII case is folded, so the long s
+// (U+017F) is not an S. Any other value is invalid_argument for fn.
+func UF(fn, v string) (string, error) {
+	code := strings.TrimFunc(v, isWhiteSpace)
+	upper := []byte(code)
+	for i, c := range upper {
+		if c >= 'a' && c <= 'z' {
+			upper[i] = c - ('a' - 'A')
+		}
+	}
+	if !slices.Contains(ufs, string(upper)) {
+		return "", Fail(brasilinterface.KindInvalidArgument, fn, "uf is not one of the 27 codes")
+	}
+	return string(upper), nil
+}
+
+// Digits reports whether s is ASCII digits only (C-NORM-4). An empty s is true.
+func Digits(s string) bool {
+	for i := range len(s) {
+		if s[i] < '0' || s[i] > '9' {
+			return false
+		}
+	}
+	return true
+}
+
+// Trim is v without the C-NORM-2 spaces at its ends. Unlike strings.TrimSpace it keeps U+FEFF and U+001C to U+001F.
+func Trim(v string) string {
+	return strings.TrimFunc(v, isWhiteSpace)
+}

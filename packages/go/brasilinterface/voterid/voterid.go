@@ -52,7 +52,7 @@ func IsValid(v string, opts ...IsValidOption) bool {
 
 // Info is the result of GetInfo.
 type Info struct {
-	UF string `json:"uf"`
+	Uf string `json:"uf"`
 }
 
 // GetInfo returns the UF of issue of a valid voter ID (voterId.R10). It checks the value in permissive
@@ -68,7 +68,7 @@ func GetInfo(v string) (Info, error) {
 	if !checkDigits(s, ModePermissive) {
 		return Info{}, norm.Fail(brasilinterface.KindInvalidCheckDigit, "voterId.getInfo", "check digits do not match")
 	}
-	return Info{UF: ufCodes[s[8:10]]}, nil
+	return Info{Uf: ufCodes[s[8:10]]}, nil
 }
 
 // Parse returns the 12-digit canonical form. It checks the shape only (voterId.R12).
