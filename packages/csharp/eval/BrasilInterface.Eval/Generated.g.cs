@@ -111,6 +111,49 @@ internal static class Pins
 // Request id -> call. Only the library error type becomes `error` (see Program.cs).
 internal static class Registry
 {
+    // The option names each function declares: any other key is invalid_argument (C-OPT-1).
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DeclaredOptions =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["boleto.getInfo"] = ["asOf"],
+            ["boleto.isValid"] = [],
+            ["boleto.parse"] = [],
+            ["cnh.generate"] = [],
+            ["cnh.isValid"] = [],
+            ["cnh.parse"] = [],
+            ["cnpj.format"] = [],
+            ["cnpj.generate"] = ["formatted"],
+            ["cnpj.isValid"] = [],
+            ["cnpj.parse"] = [],
+            ["cpf.format"] = ["obfuscate"],
+            ["cpf.generate"] = ["formatted"],
+            ["cpf.getInfo"] = [],
+            ["cpf.isValid"] = [],
+            ["cpf.parse"] = [],
+            ["currency.convertToWords"] = ["fourteen"],
+            ["currency.format"] = [],
+            ["date.getHolidays"] = ["uf"],
+            ["date.isHoliday"] = ["uf"],
+            ["ie.format"] = [],
+            ["ie.isValid"] = ["mode"],
+            ["ie.parse"] = [],
+            ["municipality.getByCode"] = [],
+            ["municipality.getCodeByName"] = [],
+            ["pis.format"] = [],
+            ["pis.generate"] = ["formatted"],
+            ["pis.isValid"] = [],
+            ["pis.parse"] = [],
+            ["pixCode.build"] = [],
+            ["pixCode.getInfo"] = [],
+            ["pixCode.isValid"] = [],
+            ["renavam.generate"] = [],
+            ["renavam.isValid"] = [],
+            ["voterId.generate"] = [],
+            ["voterId.getInfo"] = [],
+            ["voterId.isValid"] = ["mode"],
+            ["voterId.parse"] = [],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {

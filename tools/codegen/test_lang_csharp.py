@@ -130,6 +130,27 @@ def test_call_of_a_client_takes_client_options_and_no_await() -> None:
     assert csharp.call(APIS, make_domain(), make_fn()) == "Demo.CheckAsync(Args.Str(r, 0))"
 
 
+def test_declared_options_lists_each_function_sorted_by_id_with_its_option_names() -> None:
+    zeta = make_fn(
+        op="zeta",
+        options=[
+            model.Option(name="obfuscate", type="bool", default=False),
+            model.Option(name="baseUrl", type="string", default=""),
+        ],
+    )
+    alpha = make_fn(op="alpha")
+    assert csharp.declared_options([(make_domain(), zeta), (make_domain(), alpha)]) == [
+        "    // The option names each function declares: any other key is invalid_argument (C-OPT-1).",
+        "    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DeclaredOptions =",
+        "        new Dictionary<string, IReadOnlyList<string>>",
+        "        {",
+        '            ["demo.alpha"] = [],',
+        '            ["demo.zeta"] = ["baseUrl", "obfuscate"],',
+        "        };",
+        "",
+    ]
+
+
 def test_entry_registers_a_core_call_and_an_awaited_client_call() -> None:
     assert csharp.entry(CORE, make_domain(), make_fn()) == (
         '            ["demo.check"] = r => Demo.Check(Args.Str(r, 0)),'

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
 
@@ -37,6 +38,32 @@ internal static class Args
         return value.Deserialize<T>(RecordJson);
     }
 
+    /// <summary>
+    /// The one check of a request's options, before its call (C-OPT-1). Missing means none. Anything but an object is
+    /// invalid_argument for options, and a key the function does not declare is invalid_argument for that key.
+    /// </summary>
+    internal static void CheckOptions(JsonElement request, string fn)
+    {
+        if (!request.TryGetProperty("options", out JsonElement options))
+        {
+            return;
+        }
+
+        if (options.ValueKind != JsonValueKind.Object)
+        {
+            throw new BrasilInterfaceException(ErrorKind.InvalidArgument, fn, $"{fn}: options must be an object", "options");
+        }
+
+        IReadOnlyList<string> declared = Registry.DeclaredOptions[fn];
+        foreach (JsonProperty property in options.EnumerateObject())
+        {
+            if (!declared.Contains(property.Name))
+            {
+                throw new BrasilInterfaceException(ErrorKind.InvalidArgument, fn, $"{fn}: unknown option {property.Name}", property.Name);
+            }
+        }
+    }
+
     internal static bool Flag(JsonElement request, string name, bool fallback) =>
         Option(request, name) is { } value ? value.GetBoolean() : fallback;
 
@@ -53,11 +80,9 @@ internal static class Args
             : throw new ArgumentException($"option {name} has no variant {text}");
     }
 
-    /// <summary>The option, or null when the request has none. A null options object counts as none.</summary>
+    /// <summary>The option, or null when the request has none. CheckOptions has already made options an object.</summary>
     private static JsonElement? Option(JsonElement request, string name) =>
-        request.TryGetProperty("options", out JsonElement options)
-            && options.ValueKind == JsonValueKind.Object
-            && options.TryGetProperty(name, out JsonElement value)
+        request.TryGetProperty("options", out JsonElement options) && options.TryGetProperty(name, out JsonElement value)
             ? value
             : null;
 }

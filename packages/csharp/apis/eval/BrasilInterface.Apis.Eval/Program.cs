@@ -33,6 +33,7 @@ internal static class Program
                 return new JsonObject { ["crash"] = $"unknown function: {fn}" };
             }
 
+            Args.CheckOptions(request, fn);
             object? returns = await call(request).ConfigureAwait(false);
             return new JsonObject { ["returns"] = JsonSerializer.SerializeToNode(returns, Json) };
         }
