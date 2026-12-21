@@ -1,0 +1,13 @@
+# gitleaks config. Extends the default rules; the only exception is narrow and says why.
+
+[extend]
+useDefault = true
+
+# The RFC Editor page (spec/evidence/ietf-rfc5322.html, saved as fetched) ships a Typesense
+# search key in its own HTML for its browser search. That key is public by design, so it is
+# allowed here: this file and this one value only. Any other hit still fails.
+[[allowlists]]
+description = "RFC Editor public Typesense search key, shipped in its own page"
+condition = "AND"
+paths = ['''^spec/evidence/ietf-rfc5322\.html$''']
+regexes = ['''^0C8Exv9grP2li1fwQeg34nPtKfccC3Qa$''']

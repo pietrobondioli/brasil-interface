@@ -11,7 +11,8 @@
      "format": "zip",
      "files": [
       "anatel-pgcn.zip"
-     ]
+     ],
+     "original": "anatel-pgcn.zip"
     }
    ]
   },
@@ -55,7 +56,8 @@
      "files": [
       "ans-sib-xml-2019.txt",
       "ans-sib-xml-2019.pdf"
-     ]
+     ],
+     "original": "ans-sib-xml-2019.pdf"
     }
    ]
   },
@@ -71,7 +73,8 @@
      "files": [
       "bcb-cc-2926-2000.txt",
       "bcb-cc-2926-2000.pdf"
-     ]
+     ],
+     "original": "bcb-cc-2926-2000.pdf"
     }
    ]
   },
@@ -87,7 +90,8 @@
      "files": [
       "bcb-iban-guideline.txt",
       "bcb-iban-guideline.pdf"
-     ]
+     ],
+     "original": "bcb-iban-guideline.pdf"
     }
    ]
   },
@@ -103,7 +107,8 @@
      "files": [
       "bcb-manual-brcode.txt",
       "bcb-manual-brcode.pdf"
-     ]
+     ],
+     "original": "bcb-manual-brcode.pdf"
     }
    ]
   },
@@ -118,7 +123,8 @@
      "format": "pdf",
      "files": [
       "bcb-manual-dict.txt"
-     ]
+     ],
+     "original": "bcb-manual-dict.pdf"
     }
    ]
   },
@@ -133,7 +139,8 @@
      "format": "pdf",
      "files": [
       "bcb-manual-iniciacao-pix.txt"
-     ]
+     ],
+     "original": "bcb-manual-iniciacao-pix.pdf"
     }
    ]
   },
@@ -148,7 +155,8 @@
      "format": "csv",
      "files": [
       "bcb-participantes-str.csv"
-     ]
+     ],
+     "original": "bcb-participantes-str.csv"
     }
    ]
   },
@@ -163,7 +171,8 @@
      "format": "json",
      "files": [
       "bcb-sgs-rest.json"
-     ]
+     ],
+     "original": "bcb-sgs-rest.json"
     }
    ]
   },
@@ -178,7 +187,8 @@
      "format": "html",
      "files": [
       "brasilapi.txt"
-     ]
+     ],
+     "original": "brasilapi.html"
     }
    ],
    "note": "Community API home page. Not a rule source."
@@ -194,7 +204,8 @@
      "format": "html",
      "files": [
       "cnj-provimento-certidoes.txt"
-     ]
+     ],
+     "original": "cnj-provimento-certidoes.html"
     }
    ]
   },
@@ -209,7 +220,8 @@
      "format": "html",
      "files": [
       "cnj-res-477-2022.txt"
-     ]
+     ],
+     "original": "cnj-res-477-2022.html"
     }
    ]
   },
@@ -225,7 +237,8 @@
      "files": [
       "concla-natureza-juridica.txt",
       "concla-natureza-juridica.pdf"
-     ]
+     ],
+     "original": "concla-natureza-juridica.pdf"
     }
    ]
   },
@@ -240,7 +253,8 @@
      "format": "html",
      "files": [
       "confaz-cvsn-1970.txt"
-     ]
+     ],
+     "original": "confaz-cvsn-1970.html"
     }
    ]
   },
@@ -255,7 +269,8 @@
      "format": "html",
      "files": [
       "conv-icms-142-2018.txt"
-     ]
+     ],
+     "original": "conv-icms-142-2018.html"
     }
    ]
   },
@@ -270,7 +285,8 @@
      "format": "html",
      "files": [
       "correios-busca-cep.txt"
-     ]
+     ],
+     "original": "correios-busca-cep.html"
     }
    ]
   },
@@ -285,7 +301,8 @@
      "format": "html",
      "files": [
       "correios-edne-basica.txt"
-     ]
+     ],
+     "original": "correios-edne-basica.html"
     }
    ]
   },
@@ -300,7 +317,8 @@
      "format": "html",
      "files": [
       "correios-guia-enderecamento.txt"
-     ]
+     ],
+     "original": "correios-guia-enderecamento.html"
     }
    ]
   },
@@ -315,7 +333,8 @@
      "format": "html",
      "files": [
       "correios-manual-api-busca-cep.txt"
-     ]
+     ],
+     "original": "correios-manual-api-busca-cep.html"
     }
    ]
   },
@@ -330,7 +349,8 @@
      "format": "html",
      "files": [
       "correios-tudo-sobre-cep.txt"
-     ]
+     ],
+     "original": "correios-tudo-sobre-cep.html"
     }
    ]
   },
@@ -345,7 +365,8 @@
      "format": "html",
      "files": [
       "datasus-cid10.txt"
-     ]
+     ],
+     "original": "datasus-cid10.html"
     }
    ],
    "note": "Index page of the CID-10 site (the root URL is a frameset)."
@@ -361,7 +382,8 @@
      "format": "html",
      "files": [
       "decreto-10977-2022.txt"
-     ]
+     ],
+     "original": "decreto-10977-2022.html"
     }
    ]
   },
@@ -376,7 +398,8 @@
      "format": "html",
      "files": [
       "decreto-12002-2024.txt"
-     ]
+     ],
+     "original": "decreto-12002-2024.html"
     }
    ]
   },
@@ -391,7 +414,8 @@
      "format": "html",
      "files": [
       "decreto-2784-1913.txt"
-     ]
+     ],
+     "original": "decreto-2784-1913.html"
     }
    ]
   },
@@ -788,7 +812,8 @@
      "files": [
       "febraban-arrecadacao-v8.txt",
       "febraban-arrecadacao-v8.pdf"
-     ]
+     ],
+     "original": "febraban-arrecadacao-v8.pdf"
     }
    ]
   },
@@ -803,7 +828,8 @@
      "format": "pdf",
      "files": [
       "febraban-fb-0061-2021.txt"
-     ]
+     ],
+     "original": "febraban-fb-0061-2021.pdf"
     }
    ]
   },
@@ -825,7 +851,8 @@
      "format": "json",
      "files": [
       "ibge-cnae-api.json"
-     ]
+     ],
+     "original": "ibge-cnae-api.json"
     }
    ]
   },
@@ -840,7 +867,8 @@
      "format": "zip",
      "files": [
       "ibge-dtb-2025.zip"
-     ]
+     ],
+     "original": "ibge-dtb-2025.zip"
     }
    ]
   },
@@ -855,7 +883,8 @@
      "format": "json",
      "files": [
       "ibge-localidades-api.json"
-     ]
+     ],
+     "original": "ibge-localidades-api.json"
     }
    ]
   },
@@ -886,7 +915,8 @@
      "format": "html",
      "files": [
       "ietf-rfc5322.txt"
-     ]
+     ],
+     "original": "ietf-rfc5322.html"
     }
    ]
   },
@@ -915,7 +945,8 @@
      "format": "html",
      "files": [
       "in-rfb-2229-2024.txt"
-     ]
+     ],
+     "original": "in-rfb-2229-2024.html"
     }
    ],
    "note": "Stored page is the Receita Federal programme page for the alphanumeric CNPJ, not the text of the IN. The IN text was not reachable from the Receita norms portal search."
@@ -931,7 +962,8 @@
      "format": "html",
      "files": [
       "isbn-international.txt"
-     ]
+     ],
+     "original": "isbn-international.html"
     }
    ]
   },
@@ -953,7 +985,8 @@
      "format": "html",
      "files": [
       "kmee-fator-2025.txt"
-     ]
+     ],
+     "original": "kmee-fator-2025.html"
     }
    ]
   },
@@ -968,7 +1001,8 @@
      "format": "html",
      "files": [
       "lc-116-2003.txt"
-     ]
+     ],
+     "original": "lc-116-2003.html"
     }
    ]
   },
@@ -983,7 +1017,8 @@
      "format": "html",
      "files": [
       "lc-214-2025.txt"
-     ]
+     ],
+     "original": "lc-214-2025.html"
     }
    ]
   },
@@ -1004,7 +1039,8 @@
      "format": "html",
      "files": [
       "lei-11662-2008.txt"
-     ]
+     ],
+     "original": "lei-11662-2008.html"
     }
    ]
   },
@@ -1019,7 +1055,8 @@
      "format": "html",
      "files": [
       "lei-12876-2013.txt"
-     ]
+     ],
+     "original": "lei-12876-2013.html"
     }
    ]
   },
@@ -1034,7 +1071,8 @@
      "format": "html",
      "files": [
       "lei-14534-2023.txt"
-     ]
+     ],
+     "original": "lei-14534-2023.html"
     }
    ]
   },
@@ -1049,7 +1087,8 @@
      "format": "html",
      "files": [
       "lei-14759-2023.txt"
-     ]
+     ],
+     "original": "lei-14759-2023.html"
     }
    ]
   },
@@ -1064,7 +1103,8 @@
      "format": "html",
      "files": [
       "lei-15321-2025.txt"
-     ]
+     ],
+     "original": "lei-15321-2025.html"
     }
    ]
   },
@@ -1079,7 +1119,8 @@
      "format": "html",
      "files": [
       "lei-662-1949.txt"
-     ]
+     ],
+     "original": "lei-662-1949.html"
     }
    ]
   },
@@ -1094,7 +1135,8 @@
      "format": "html",
      "files": [
       "lei-6802-1980.txt"
-     ]
+     ],
+     "original": "lei-6802-1980.html"
     }
    ]
   },
@@ -1109,7 +1151,8 @@
      "format": "html",
      "files": [
       "lei-7357-1985.txt"
-     ]
+     ],
+     "original": "lei-7357-1985.html"
     }
    ]
   },
@@ -1124,7 +1167,8 @@
      "format": "html",
      "files": [
       "lei-9069-1995.txt"
-     ]
+     ],
+     "original": "lei-9069-1995.html"
     }
    ]
   },
@@ -1139,7 +1183,8 @@
      "format": "html",
      "files": [
       "lei-9093-1995.txt"
-     ]
+     ],
+     "original": "lei-9093-1995.html"
     }
    ]
   },
@@ -1154,7 +1199,8 @@
      "format": "html",
      "files": [
       "mdic-nbs.txt"
-     ]
+     ],
+     "original": "mdic-nbs.html"
     }
    ]
   },
@@ -1176,7 +1222,8 @@
      "format": "html",
      "files": [
       "mte-cbo.txt"
-     ]
+     ],
+     "original": "mte-cbo.html"
     }
    ]
   },
@@ -1192,7 +1239,8 @@
      "files": [
       "nfe-nt-2025-002.txt"
      ],
-     "note": "TLS not verified: ICP-Brasil chain not in the host trust store"
+     "note": "TLS not verified: ICP-Brasil chain not in the host trust store",
+     "original": "nfe-nt-2025-002.pdf"
     }
    ]
   },
@@ -1216,7 +1264,8 @@
       "nfe-ntcj-2025-001.txt",
       "nfe-ntcj-2025-001.pdf"
      ],
-     "note": "TLS not verified: ICP-Brasil chain not in the host trust store"
+     "note": "TLS not verified: ICP-Brasil chain not in the host trust store",
+     "original": "nfe-ntcj-2025-001.pdf"
     }
    ]
   },
@@ -1231,7 +1280,8 @@
      "format": "pdf",
      "files": [
       "nfse-nt-008-2026.txt"
-     ]
+     ],
+     "original": "nfse-nt-008-2026.pdf"
     }
    ]
   },
@@ -1253,7 +1303,8 @@
      "format": "html",
      "files": [
       "obmep-cpf.txt"
-     ]
+     ],
+     "original": "obmep-cpf.html"
     }
    ]
   },
@@ -1268,7 +1319,8 @@
      "format": "html",
      "files": [
       "pf-faq-passaporte.txt"
-     ]
+     ],
+     "original": "pf-faq-passaporte.html"
     }
    ]
   },
@@ -1284,7 +1336,8 @@
      "files": [
       "portaria-denatran-27-2013.txt",
       "portaria-denatran-27-2013.pdf"
-     ]
+     ],
+     "original": "portaria-denatran-27-2013.pdf"
     }
    ]
   },
@@ -1299,7 +1352,8 @@
      "format": "html",
      "files": [
       "portaria-gm-ms-940-2011.txt"
-     ]
+     ],
+     "original": "portaria-gm-ms-940-2011.html"
     }
    ]
   },
@@ -1314,7 +1368,8 @@
      "format": "json",
      "files": [
       "res-bcb-443-2024.json"
-     ]
+     ],
+     "original": "res-bcb-443-2024.json"
     }
    ]
   },
@@ -1329,7 +1384,8 @@
      "format": "json",
      "files": [
       "res-cmn-5071-2023.json"
-     ]
+     ],
+     "original": "res-cmn-5071-2023.json"
     }
    ]
   },
@@ -1344,7 +1400,8 @@
      "format": "pdf",
      "files": [
       "res-cnj-65-2008.txt"
-     ]
+     ],
+     "original": "res-cnj-65-2008.pdf"
     }
    ]
   },
@@ -1360,7 +1417,8 @@
      "files": [
       "res-contran-1020-2025.txt",
       "res-contran-1020-2025.pdf"
-     ]
+     ],
+     "original": "res-contran-1020-2025.pdf"
     }
    ]
   },
@@ -1375,7 +1433,8 @@
      "format": "doc",
      "files": [
       "res-contran-192-2006.doc"
-     ]
+     ],
+     "original": "res-contran-192-2006.doc"
     }
    ]
   },
@@ -1391,7 +1450,8 @@
      "files": [
       "res-contran-231-2007.txt",
       "res-contran-231-2007.pdf"
-     ]
+     ],
+     "original": "res-contran-231-2007.pdf"
     }
    ]
   },
@@ -1407,7 +1467,8 @@
      "files": [
       "res-contran-886-2021.txt",
       "res-contran-886-2021.pdf"
-     ]
+     ],
+     "original": "res-contran-886-2021.pdf"
     }
    ]
   },
@@ -1423,7 +1484,8 @@
      "files": [
       "res-contran-968-2022.txt",
       "res-contran-968-2022.pdf"
-     ]
+     ],
+     "original": "res-contran-968-2022.pdf"
     }
    ]
   },
@@ -1439,7 +1501,8 @@
      "files": [
       "res-contran-969-2022.txt",
       "res-contran-969-2022.pdf"
-     ]
+     ],
+     "original": "res-contran-969-2022.pdf"
     }
    ]
   },
@@ -1468,7 +1531,8 @@
      "format": "pdf",
      "files": [
       "rfb-faq-cnpj-alfa.txt"
-     ]
+     ],
+     "original": "rfb-faq-cnpj-alfa.pdf"
     }
    ]
   },
@@ -1483,7 +1547,8 @@
      "format": "html",
      "files": [
       "serpro-cno.txt"
-     ]
+     ],
+     "original": "serpro-cno.html"
     }
    ]
   },
@@ -1498,7 +1563,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-AC.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-AC.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_AL.html",
@@ -1506,7 +1572,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-AL.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-AL.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_AP.html",
@@ -1514,7 +1581,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-AP.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-AP.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_AM.html",
@@ -1522,7 +1590,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-AM.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-AM.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_BA.html",
@@ -1530,7 +1599,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-BA.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-BA.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_CE.html",
@@ -1538,7 +1608,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-CE.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-CE.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_DF.html",
@@ -1546,7 +1617,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-DF.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-DF.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_ES.html",
@@ -1554,7 +1626,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-ES.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-ES.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_GO.html",
@@ -1562,7 +1635,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-GO.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-GO.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_MA.html",
@@ -1570,7 +1644,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-MA.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-MA.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_MT.html",
@@ -1578,7 +1653,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-MT.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-MT.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_MS.html",
@@ -1586,7 +1662,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-MS.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-MS.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_MG.html",
@@ -1594,7 +1671,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-MG.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-MG.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_PA.html",
@@ -1602,7 +1680,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-PA.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-PA.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_PB.html",
@@ -1610,7 +1689,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-PB.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-PB.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_PR.html",
@@ -1618,7 +1698,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-PR.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-PR.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_PE.html",
@@ -1626,7 +1707,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-PE.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-PE.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_PI.html",
@@ -1634,7 +1716,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-PI.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-PI.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_RJ.html",
@@ -1642,7 +1725,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-RJ.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-RJ.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_RN.html",
@@ -1650,7 +1734,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-RN.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-RN.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_RS.html",
@@ -1658,7 +1743,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-RS.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-RS.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_RO.html",
@@ -1666,7 +1752,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-RO.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-RO.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_RR.html",
@@ -1674,7 +1761,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-RR.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-RR.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_SC.html",
@@ -1682,7 +1770,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-SC.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-SC.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_SP.html",
@@ -1690,7 +1779,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-SP.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-SP.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_SE.html",
@@ -1698,7 +1788,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-SE.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-SE.html"
     },
     {
      "url": "https://www.sintegra.gov.br/Cad_Estados/cad_TO.html",
@@ -1706,7 +1797,8 @@
      "format": "html",
      "files": [
       "sintegra-roteiros-2023/sintegra-TO.txt"
-     ]
+     ],
+     "original": "sintegra-roteiros-2023/sintegra-TO.html"
     }
    ],
    "note": "Fetched again on this date. The spec graded these rules from printouts dated 2023-09-13; today's pages may differ from those printouts."
@@ -1723,7 +1815,8 @@
      "files": [
       "siprev-rv03.txt",
       "siprev-rv03.pdf"
-     ]
+     ],
+     "original": "siprev-rv03.pdf"
     }
    ]
   },
@@ -1738,7 +1831,8 @@
      "format": "json",
      "files": [
       "siscomex-ncm.json"
-     ]
+     ],
+     "original": "siscomex-ncm.json"
     }
    ]
   },
@@ -1774,7 +1868,8 @@
      "format": "html",
      "files": [
       "svrs-cclasstrib.txt"
-     ]
+     ],
+     "original": "svrs-cclasstrib.html"
     }
    ]
   },
@@ -1789,7 +1884,8 @@
      "format": "html",
      "files": [
       "unicode-uax15.txt"
-     ]
+     ],
+     "original": "unicode-uax15.html"
     }
    ]
   },
@@ -1804,7 +1900,8 @@
      "format": "html",
      "files": [
       "viacep.txt"
-     ]
+     ],
+     "original": "viacep.html"
     }
    ]
   },
@@ -1819,7 +1916,8 @@
      "format": "html",
      "files": [
       "whatwg-html-email.txt"
-     ]
+     ],
+     "original": "whatwg-html-email.html"
     }
    ]
   }

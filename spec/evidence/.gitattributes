@@ -1,1 +1,11 @@
 * -text linguist-generated
+
+# Originals are stored byte for byte: no line-ending or whitespace change, vendored, out of diffs.
+# binary = -diff -merge -text. Extracted text (.txt) and index.json stay diffable.
+*.html binary linguist-vendored
+*.pdf binary linguist-vendored
+*.zip binary linguist-vendored
+*.doc binary linguist-vendored
+*.csv binary linguist-vendored
+*.json binary linguist-vendored
+index.json text diff merge -linguist-generated

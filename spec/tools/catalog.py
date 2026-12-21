@@ -230,8 +230,12 @@ def contract_errors(cat):
     return errs
 
 
+ORIGINAL_FORMATS = {"html", "pdf", "json", "csv", "zip", "doc"}
+
+
 def evidence_errors(sources):
-    """Every source has one evidence entry: present (files on disk), missing (with a reason) or elsewhere (a repository path, for code such as the Lean models)."""
+    """Every source has one evidence entry: present (files on disk), missing (with a reason) or elsewhere (a repository path, for code such as the Lean models).
+    A part fetched as a file has an original, byte for byte, whose sha256 is the part's."""
     errs = []
     entries = json.loads((EVIDENCE / "index.json").read_text())["sources"]
     seen = Counter(e["id"] for e in entries)
@@ -255,11 +259,17 @@ def evidence_errors(sources):
             if not re.fullmatch(r"[0-9a-f]{64}", part.get("sha256", "")):
                 errs.append(f"evidence: {e['id']} part has no sha256")
             for f in part["files"]:
-                path = EVIDENCE / f
-                if not path.is_file():
+                if not (EVIDENCE / f).is_file():
                     errs.append(f"evidence: {e['id']} file {f} does not exist")
-                elif path.suffix in (".pdf", ".json", ".csv", ".zip", ".doc") and hashlib.sha256(path.read_bytes()).hexdigest() != part["sha256"]:
-                    errs.append(f"evidence: {e['id']} file {f} does not match its sha256")
+            if part["format"] not in ORIGINAL_FORMATS:
+                continue
+            original = part.get("original")
+            if not original:
+                errs.append(f"evidence: {e['id']} {part['format']} part has no original")
+            elif not (EVIDENCE / original).is_file():
+                errs.append(f"evidence: {e['id']} original {original} is missing")
+            elif hashlib.sha256((EVIDENCE / original).read_bytes()).hexdigest() != part["sha256"]:
+                errs.append(f"evidence: {e['id']} original {original} does not match its sha256")
     return errs
 
 

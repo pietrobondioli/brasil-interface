@@ -1,0 +1,149 @@
+<html>
+<head>
+<meta name="Microsoft Border" content="none">
+<style type="text/css" class="teste">
+A:link { color: #800000; text-decoration: none; }
+A:visited { color: #800000; text-decoration: none; }
+A:active { color: red;}
+A:hover {  text-decoration: underline; }
+</style>
+<title>Estado do Paraná</title>
+<script type="text/javascript">
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-2819151-1']);
+  _gaq.push(['_trackPageview']);
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+</head>
+
+<body bgcolor="#FFFFFF" background="../figuras/backgdo.gif" bgproperties="fixed">
+
+<p><font face="Verdana" size="3"><b>GOVERNO DO ESTADO DO PARANÁ<br>
+<u><strong>ROTEIRO DE CRÍTICA DA INSCRIÇÃO ESTADUAL</strong></u></b></font></p>
+<div align="center"><center>
+
+<table BORDER="1" CELLSPACING="0" CELLPADDING="0" WIDTH="530">
+  <tr>
+    <td VALIGN="TOP"><font face="Arial" size="2"><strong>Formato da Inscrição: NNNNNNNN-DD</strong></font><p><font face="Arial" size="2">Cálculo do Primeiro Dígito: Módulo 11 com pesos de 2 a 7, aplicados da direita para esquerda, sobre as 8 primeiras posições.</font></p>
+    <p><font face="Arial" size="2">Cálculo do Segundo Dígito: Módulo 11 com pesos de 2 a 7, aplicados da direita para esquerda, sobre as 9 primeiras posições (inclui o primeiro dígito).</font></p>
+    <p><font face="Arial" size="2"><strong>1º Passo:</strong> Multiplicar, da direita para esquerda, cada algarismo por pesos de 2 a 7, respectivamente, somar os resultados, calcular o módulo 11 e subtrair de 11. Se resto for 1 ou 0, veja observação abaixo.</font></p>
+    <blockquote>
+      <p><font face="Arial" size="2">1 2 3 4 5 6 7 8 (CAD)<br>
+      3 2 7 6 5 4 3 2 (pesos)</font></p>
+      <p><font face="Arial" size="2">=&gt; 8x2 + 7x3 + 6x4 + 5x5 + 4x6 + 3x7 + 2x2 + 1x3</font></p>
+      <p><font face="Arial" size="2">=&gt; 16 + 21 + 24 + 25 + 24 + 21 + 4 + 3 = 138</font></p>
+      <p><font face="Arial" size="2">Cálculo de módulo 11 (resto da divisão por 11)</font></p>
+      <p><font face="Arial" size="2">138 / 11 = 12 =&gt; resto 6 (módulo11)</font></p>
+      <p><font face="Arial" size="2">11 - 6 = 5 (1º dígito verificador)</font></p>
+    </blockquote>
+    <p><font face="Arial" size="2"><strong>2º Passo:</strong> Acrescentar o 1º dígito calculado ao CAD.</font></p>
+    <blockquote>
+      <p><font face="Arial" size="2">123.45678-5</font></p>
+    </blockquote>
+    <p><font face="Arial" size="2"><strong>3º Passo:</strong> Repetir 2º passo ao CAD do 3º passo.</font></p>
+    <blockquote>
+      <p><font face="Arial" size="2">1 2 3 4 5 6 7 8 5 (CAD)<br>
+      4 3 2 7 6 5 4 3 2 (pesos)</font></p>
+      <p><font face="Arial" size="2">=&gt; 5x2 + 8x3 + 7x4 + 6x5 + 5x6 + 4x7 + 3x2 + 2x3 1x4</font></p>
+      <p><font face="Arial" size="2">=&gt; 10 + 24 + 28 + 30 + 30 + 28 + 6 + 6 + 4 = 166</font></p>
+      <p><font face="Arial" size="2">Cálculo de módulo 11 (resto da divisão por 11)</font></p>
+      <p><font face="Arial" size="2">166 / 11 = 15 =&gt; resto 1 (módulo 11)</font></p>
+      <p><font face="Arial" size="2">11 - 1 =&nbsp; 10</font></p>
+      <p><font face="Arial" size="2">Obs: Como cada dígito significa um algarismo, no caso do resto ser 1 ou 0, gerando &quot;dígitos&quot; 10 e 11, definimos o dígito como sendo 0.</font></p>
+    </blockquote>
+    <p><font face="Arial" size="2"><strong>4º Passo: </strong>Reslutado final - CAD 123.45678-50</font></p>
+    <table border="0" cellpadding="2" cellspacing="0" width="520">
+      <tr>
+        <td colspan="5" width="603"><strong><font face="Arial" size="2">Exemplo do algoritmo em Access Visual Basic</font></strong><p><font face="Arial" size="2">Public Function verifica_CAD_PR(CAD As Variant) As Boolean</font></td>
+      </tr>
+      <tr>
+        <td width="14"><font face="Arial" size="2"></font></td>
+        <td width="632" colspan="4"><font face="Arial" size="2"><br>
+        Dim Cad1 As String, CAD2 As String<br>
+        Dim Soma As Integer, Digito As Integer<br>
+        Dim i As Integer, j As Integer <br>
+        Dim Controle As String , Mult As String<br>
+        <br>
+        'Identifica as 2 partes do CAD<br>
+        CAD = Format (CAD,&quot;0000000000&quot;)<br>
+        CAD1 = Left$ (CAD, 8)<br>
+        CAD2 = Right$ (CAD,2<br>
+        <br>
+        'Inicializa a variável Controle<br>
+        Controle = &quot;&quot;<br>
+        <br>
+        ' Multiplicadores que fazem parte do algoritmo de checagem<br>
+        Mult = &quot;32765432&quot;<br>
+        <br>
+        'Loop de verificação<br>
+        For j = 1 To 2</font></td>
+      </tr>
+      <tr>
+        <td width="14"><font face="Arial" size="2"></font></td>
+        <td width="22"><font face="Arial" size="2"></font></td>
+        <td width="643" colspan="3"><font face="Arial" size="2">Soma = 0<br>
+        For i = 1 To 8 </font></td>
+      </tr>
+      <tr>
+        <td width="14"><font face="Arial" size="2"></font></td>
+        <td width="22"><font face="Arial" size="2"></font></td>
+        <td width="27" colspan="2"><font face="Arial" size="2"></font></td>
+        <td width="616"><font face="Arial" size="2">Soma = Soma + (Val(Mid$(CAD1,i,1)) * (Val(Mid$(Mult,i,1)))</font></td>
+      </tr>
+      <tr>
+        <td width="14"><font face="Arial" size="2"></font></td>
+        <td width="22"><font face="Arial" size="2"></font></td>
+        <td width="643" colspan="3"><font face="Arial" size="2">Next i <br>
+        If (j&nbsp; = 2) Then Soma = Soma + (2 * Digito)<br>
+        Digito = 11 - (Soma Mod 11)<br>
+        If (Digito = 10 Or Digito = 11) Then Digito = 0 <br>
+        Controle = Controle + Trim$(Str$(Digito))<br>
+        'Sequência de multiplicadores para Cálculo do segundo dígito<br>
+        Mult = &quot;43276543&quot;</font></td>
+      </tr>
+      <tr>
+        <td width="14"><font face="Arial" size="2"></font></td>
+        <td width="665" colspan="4"><font face="Arial" size="2">Next j</font></td>
+      </tr>
+      <tr>
+        <td width="14"><font face="Arial" size="2"></font></td>
+        <td width="665" colspan="4"><font face="Arial" size="2"><br>
+        'Compara dígitos calculados (Controle) com dígitos informados (CAD2)<br>
+        If (Controle &lt;&gt; CAD2) Then </font></td>
+      </tr>
+      <tr>
+        <td width="14"><font face="Arial" size="2"></font></td>
+        <td width="10" colspan="2"><font face="Arial" size="2"></font></td>
+        <td width="655" colspan="2"><font face="Arial" size="2">verifica_CAd_Pr = False</font></td>
+      </tr>
+      <tr>
+        <td width="14"><font face="Arial" size="2"></font></td>
+        <td width="665" colspan="4"><font face="Arial" size="2">Else </font></td>
+      </tr>
+      <tr>
+        <td width="14"><font face="Arial" size="2"></font></td>
+        <td width="10" colspan="2"><font face="Arial" size="2"></font></td>
+        <td width="655" colspan="2"><font face="Arial" size="2">verifica_CAD_PR = True</font></td>
+      </tr>
+      <tr>
+        <td width="14"><font face="Arial" size="2"></font></td>
+        <td width="665" colspan="4"><font face="Arial" size="2">End If</font></td>
+      </tr>
+      <tr>
+        <td width="679" colspan="5"><font face="Arial" size="2"><br>
+        End Function</font></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+</table>
+</center></div>
+
+<p align="center"><strong><font face="Verdana"><a href="../insc_est.html">Voltar</a></font></strong></p>
+</body>
+</html>
+

@@ -1,0 +1,287 @@
+<!DOCTYPE HTML>
+<html lang="pt-br">
+<head>
+<title>ViaCEP - Webservice CEP e IBGE gratuito</title>
+<meta name="keywords" content="webservice, gratuito, gratis, cep, ibge, gia, ddd, siafi, json, xml, query, piped, endereco, busca cep, correios, pesquisa cep, consulta cep, ajax, serviço"/>
+<meta name="description" content="Webservice gratuito para consulta de endereço via CEP, suporta Ajax e retorno nos formatos JSON ou XML."/>
+<meta name="rating" content="General"/>
+<meta name="revisit-after" content="7"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam&display=swap" rel="stylesheet">
+<meta name="google-site-verification" content="UcBPI0QtVFtvB4gxAwjk8ncJuFI5Un5AozPW5yjiNiM"/>
+<link href="/estatico/css/A.viacep.css.pagespeed.cf.gqkyhA-SNZ.css" rel="stylesheet" type="text/css" media="screen"/>
+<link href="/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
+</head>
+<body>
+<div id="topo">
+<div class="titulo1">
+<a href="/">
+<img src="/estatico/images/viacep.png.pagespeed.ce.I80LiA6qpr.png" alt="ViaCEP"/>
+</a>
+</div>
+<div class="titulo2">
+Consulte CEPs de todo o Brasil
+</div>
+</div>
+<div id="barra"></div>
+<div id="conteudo">
+<p>
+Webservice gratuito de alto desempenho para consulta de
+Código de Endereçamento Postal (CEP) do Brasil.
+</p>
+<h2>Acessando o webservice de CEP</h2>
+<p>
+Para acessar o webservice, um CEP no formato de
+<strong>{8}</strong> dígitos deve ser fornecido,
+exemplo: "<span class="cep">01001000</span>".
+<br/>
+Após o CEP, deve ser fornecido o tipo de retorno desejado,
+que deve ser
+"<span class="retorno">json</span>" ou
+"<span class="retorno">xml</span>".
+</p>
+<p class="exemplo">
+Exemplo de consulta de CEP:
+<br/>
+<a href="/ws/01001000/json/" target="_blank">
+viacep.com.br/ws/<span class="cep">01001000</span>/<span class="retorno">json</span>/
+</a>
+</p>
+<h2>Validação do CEP</h2>
+<p>
+Quando consultado um CEP de formato inválido, exemplo:
+"<span class="cepinvalido">950100100</span>" (9 dígitos),
+"<span class="cepinvalido">95010A10</span>" (alfanumérico),
+"<span class="cepinvalido">95010 10</span>" (espaço),
+o código de retorno da consulta será um
+<strong>400</strong> (Bad Request).
+Antes de acessar o webservice, valide o formato
+do CEP e certifique-se que o mesmo possua
+<strong>{8}</strong> dígitos.
+Exemplo de como validar o formato do CEP em javascript
+está disponível nos exemplos abaixo.
+</p>
+<p>
+Quando consultado um CEP de formato válido,
+porém inexistente, por exemplo:
+"<span class="cep">99999999</span>",
+o retorno conterá um valor de
+"<strong>erro</strong>" igual a "<strong>true</strong>".
+Isso significa que o CEP consultado não foi encontrado
+na base de dados. Veja como tratar este "erro"
+em javascript nos exemplos abaixo.
+</p>
+<h2>Formatos de Retorno</h2>
+<p>
+Veja exemplos de acesso ao webservice
+e os diferentes tipos de retorno:
+</p>
+<div class="box">
+<h4>JSON</h4>
+<div class="urlcep">
+URL:
+<a href="/ws/01001000/json/" target="_blank">
+viacep.com.br/ws/<span class="cep">01001000</span>/<span class="retorno">json</span>/
+</a>
+</div>
+<pre><code>
+    {
+      "cep": "01001-000",
+      "logradouro": "Praça da Sé",
+      "complemento": "lado ímpar",
+      "unidade": "",
+      "bairro": "Sé",
+      "localidade": "São Paulo",
+      "uf": "SP",
+      "estado": "São Paulo",
+      "regiao": "Sudeste",
+      "ibge": "3550308",
+      "gia": "1004",
+      "ddd": "11",
+      "siafi": "7107"
+    }
+            </code></pre>
+</div>
+<div class="box">
+<h4>JSONP</h4>
+<div class="urlcep">
+URL:
+<a href="/ws/01001000/json/?callback=callback_name" target="_blank">
+viacep.com.br/ws/<span class="cep">01001000</span>/<span class="retorno">json</span>/?callback=callback_name
+</a>
+</div>
+<pre><code>
+    callback_name({
+      "cep": "01001-000",
+      "logradouro": "Praça da Sé",
+      "complemento": "lado ímpar",
+      "unidade": "",
+      "bairro": "Sé",
+      "localidade": "São Paulo",
+      "uf": "SP",
+      "estado": "São Paulo",
+      "regiao": "Sudeste",
+      "ibge": "3550308",
+      "gia": "1004",
+      "ddd": "11",
+      "siafi": "7107"
+    });
+            </code></pre>
+</div>
+<div class="box">
+<h4>XML</h4>
+<div class="urlcep">
+URL:
+<a href="/ws/01001000/xml/" target="_blank">
+viacep.com.br/ws/<span class="cep">01001000</span>/<span class="retorno">xml</span>/
+</a>
+</div>
+<pre><code>
+    &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+    &lt;xmlcep&gt;
+        &lt;cep&gt;01001-000&lt;/cep&gt;
+        &lt;logradouro&gt;Pra&#231;a da S&#233;&lt;/logradouro&gt;
+        &lt;complemento&gt;lado &#237;mpar&lt;/complemento&gt;
+        &lt;unidade&gt;&lt;/unidade&gt;
+        &lt;bairro&gt;S&#233;&lt;/bairro&gt;
+        &lt;localidade&gt;S&#227;o Paulo&lt;/localidade&gt;
+        &lt;uf&gt;SP&lt;/uf&gt;
+        &lt;estado&gt;S&#227;o Paulo&lt;/estado&gt;
+        &lt;regiao&gt;Sudeste&lt;/regiao&gt;
+        &lt;ibge&gt;3550308&lt;/ibge&gt;
+        &lt;gia&gt;1004&lt;/gia&gt;
+        &lt;ddd&gt;11&lt;/ddd&gt;
+        &lt;siafi&gt;7107&lt;/siafi&gt;
+    &lt;/xmlcep&gt;
+            </code></pre>
+</div>
+<p>
+Origem IBGE:
+<a href="http://www.cidades.ibge.gov.br/" target="_blank">
+Acessar Site
+</a>
+<br/>
+Origem GIA/ICMS (somente SP):
+<a href="https://portal.fazenda.sp.gov.br/servicos/gia/Downloads/pre_formatado_ngia_v0210_gia0801.pdf" target="_blank">
+Visualizar PDF (Pág.137)
+</a>
+<br/>
+Origem DDD:
+<a href="https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1641-resolucao-749" target="_blank">
+Acessar Site
+</a>
+<br/>
+Origem SIAFI:
+<a href="http://www.tesourotransparente.gov.br/ckan/dataset/lista-de-municipios-do-siafi" target="_blank">
+Acessar Site
+</a>
+</p>
+<h2>Exemplos: Auto Preenchimento de Endereço via CEP</h2>
+<div class="box">
+<h4>Exemplo usando jQuery</h4>
+<p>
+Exemplo de acesso ao webservice utilizando jQuery.
+<br/>
+<a href="/exemplo/jquery/">
+Preenchimento de endereço via CEP com jQuery
+</a>
+</p>
+<h4>Exemplo em Javascript</h4>
+<p>
+Exemplo de acesso ao webservice com Javascript.
+<br/>
+<a href="/exemplo/javascript/">
+Preenchimento de endereço via CEP com Javascript
+</a>
+</p>
+</div>
+<h2>Pesquisa de CEP</h2>
+<p>
+Existem necessidades, por exemplo um cadastramento online onde
+o cliente desconhece o CEP da sua rua e será
+necessário realizar uma pesquisa para verificar a existência
+de um CEP que corresponda ao endereço.
+Para consultar um CEP na base de dados
+são necessários três parâmetros obrigatórios
+(UF, Cidade e Logradouro), sendo que para Cidade e Logradouro
+também é obrigatório um número mínimo de três caracteres
+a fim de evitar resultados extremamente abrangentes.
+</p>
+<p>
+Identico a consulta por CEP, na pesquisa por
+endereço também é necessário informar o formato
+do retorno que deve ser
+"<span class="retorno">json</span>" ou
+"<span class="retorno">xml</span>".
+O resultado será ordenado pela proximidade do
+nome do logradouro e possui limite máximo de
+<span class="cepinvalido">50</span> (cinquenta) CEPs.
+Desta forma, quanto mais específico os
+parâmentros de entrada maior será a precisão
+do resultado.
+</p>
+<p class="exemplo">
+Exemplos de pesquisa por endereço:
+<br/>
+<a href="/ws/RS/Porto%20Alegre/Domingos/json/" target="_blank">
+viacep.com.br/ws/<span class="cep">RS</span>/<span class="cep">Porto Alegre</span>/<span class="cep">Domingos</span>/<span class="retorno">json</span>/
+</a>
+<br/>
+<a href="/ws/RS/Porto%20Alegre/Domingos%20Jos%C3%A9/json/" target="_blank">
+viacep.com.br/ws/<span class="cep">RS</span>/<span class="cep">Porto Alegre</span>/<span class="cep">Domingos Jose</span>/<span class="retorno">json</span>/
+</a>
+<br/>
+<a href="/ws/RS/Porto%20Alegre/Domingos+Jos%C3%A9/json/" target="_blank">
+viacep.com.br/ws/<span class="cep">RS</span>/<span class="cep">Porto Alegre</span>/<span class="cep">Domingos+Jose</span>/<span class="retorno">json</span>/
+</a>
+</p>
+<p>
+Os exemplos acima demonstram diferentes formas de pesquisar pelas
+ocorrências "Domingos" e "José" na cidade de "Porto Alegre/RS". Quando o
+nome da cidade ou do logradouro não contiver ao menos três caracteres, o
+código de retorno será um
+<strong>400</strong> (Bad Request).
+</p>
+<h2>Encontrou um CEP desatualizado?</h2>
+<p>
+Acesse o formulário abaixo para atualizar online.
+<br/>
+<a href="/cep/">Atualizar CEP</a>
+</p>
+<h2>Módulos e Pacotes disponibilizados por Colaboradores</h2>
+<p>
+Precisando integrar sua linguagem de programação com o ViaCEP?
+<br/>
+Verifique a existência de módulos ou pacotes para facilitar seu processo.
+<br/>
+<a href="/modulos_e_pacotes/">Módulos e Pacotes</a>
+</p>
+</div>
+<div id="footer">
+<a href="/faleconosco/">Fale Conosco - ViaCEP</a>
+<br/>
+<a href="https://nubank.com.br/pagar/33gza/alHZSi6E5K" target="_blank">
+<img src="/estatico/images/bt_doar_pix.png.pagespeed.ce.3xD2cQahH2.png" class="donatebutton" alt="PIX"/>
+</a>
+<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+<input type="hidden" name="cmd" value="_s-xclick"/>
+<input type="hidden" name="hosted_button_id" value="V7G5BB25AAW4L"/>
+<input type="image" src="/estatico/images/paypal.png.pagespeed.ce.JV2L7As_Be.png" name="submit" class="donatebutton" alt="PayPal - A maneira fácil e segura de enviar pagamentos online!"/>
+</form>
+<br/>
+&raquo; Base de dados em 20/12/2026 com 1.625.581 CEPs &laquo;
+<br/>
+<span class="atencao">
+Atenção: Uso massivo para
+validação de bases de dados locais,
+poderá automaticamente bloquear seu
+acesso por tempo indeterminado.
+<br/>
+Não distribuímos ou comercializamos bases de dados.
+</span>
+</div>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C6MF78Y06D"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-C6MF78Y06D');</script>
+</body>
+</html>
