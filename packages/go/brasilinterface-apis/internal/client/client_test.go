@@ -143,7 +143,8 @@ func newWithBase(base string) (*client.Client, error) {
 func TestBaseURLMustBeAbsoluteHTTP(t *testing.T) {
 	t.Parallel()
 	bad := []string{
-		"", "api.example", "/relative", "ftp://x", "https://", "https:host", "https:///host", "https://:443", "//host/x",
+		"", "api.example", "/relative", "ftp://x", "https://", "https:host", "https:///host", "https://:443",
+		"//host/x",
 	}
 	for _, base := range bad {
 		_, err := newWithBase(base)
