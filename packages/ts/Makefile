@@ -38,7 +38,7 @@ conformance: build ## Shared runner (every case), then fresh-oracle fuzz
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz $(CURDIR) --n 10000
 
-mutation: ## Stryker over src/ (nightly); writes mutation.json {"killed", "total"} for the ratchet
+mutation: install ## Stryker over src/ (nightly); writes mutation.json {"killed", "total"} for the ratchet
 	$(BIN)/stryker run
 	jq '[.files[].mutants[] | select(.status != "Ignored" and .status != "CompileError")] | {killed: map(select(.status == "Killed" or .status == "Timeout")) | length, total: length}' reports/mutation/mutation.json > mutation.json
 
