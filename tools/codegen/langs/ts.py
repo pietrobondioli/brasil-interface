@@ -48,7 +48,9 @@ def ns(d: model.Domain) -> str:
 
 
 def options_type(d: model.Domain, f: model.Function) -> str:
-    """Return the TypeScript type of a function's options."""
+    """Return the TypeScript type of a function's options. All clients share one (C-NET-5)."""
+    if d.package == "apis":
+        return "ClientOptions"
     return f"{ns(d)}.{names.pascal(f.op)}Options"
 
 
@@ -84,9 +86,15 @@ def registry_entry(d: model.Domain, f: model.Function) -> list[str]:
     ]
 
 
+def domain_imports(domains: list[model.Domain]) -> list[str]:
+    """Return the import of each domain, and of the options type the clients share."""
+    out = [f'import * as {ns(d)} from "../domains/{d.id}.js";' for d in domains]
+    return [*out, 'import type { ClientOptions } from "../http.js";'] if domains[0].package == "apis" else out
+
+
 def registry(domains: list[model.Domain]) -> str:
     """Return registry.ts: function id -> declared option names and native call."""
-    imports = [f'import * as {ns(d)} from "../domains/{d.id}.js";' for d in domains]
+    imports = domain_imports(domains)
     entries = [line for d in domains for f in d.functions for line in registry_entry(d, f)]
     return "\n".join(
         [
@@ -136,7 +144,7 @@ def pins(d: model.Domain, f: model.Function) -> list[str]:
 
 def pin_file(domains: list[model.Domain]) -> str:
     """Return pins.ts: every public signature, checked by tsc."""
-    imports = [f'import * as {ns(d)} from "../domains/{d.id}.js";' for d in domains]
+    imports = domain_imports(domains)
     body = [line for d in domains for f in d.functions for line in pins(d, f)]
     return "\n".join([f"// {model.HEADER}", *imports, "", *body, ""])
 

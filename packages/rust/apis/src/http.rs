@@ -56,6 +56,7 @@ impl Client {
             .timeout_global(Some(timeout.min(LONGEST)))
             .user_agent(user_agent)
             .http_status_as_error(false)
+            .max_redirects(0)
             .build()
             .into();
         Ok(Self {

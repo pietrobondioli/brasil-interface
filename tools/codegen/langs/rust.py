@@ -57,6 +57,11 @@ def pin(params: list[str], returns: str, target: str) -> list[str]:
     return ["const _: fn(", *(f"    {p}," for p in params), f") -> {returns} = {target};"]
 
 
+def options_type(d: Domain, f: Function) -> str:
+    """Return the options type of a function. All clients share one (C-NET-5)."""
+    return "ClientOptions" if d.package == "apis" else f"{module_of(d)}::{names.pascal(f.op)}Options"
+
+
 def pins(d: Domain) -> list[str]:
     """Return the signature pins of a domain: one per function, and one per options form."""
     m = module_of(d)
@@ -66,7 +71,7 @@ def pins(d: Domain) -> list[str]:
         base = names.snake(f.op)
         out += pin(params, ret_type(f, d), f"{m}::{base}")
         if f.options:
-            out += pin([*params, f"{m}::{names.pascal(f.op)}Options"], ret_type(f, d), f"{m}::{base}_with")
+            out += pin([*params, options_type(d, f)], ret_type(f, d), f"{m}::{base}_with")
     return out
 
 
@@ -87,7 +92,8 @@ def imports(domains: list[Domain], *, errors: bool = True) -> list[str]:
     for package, crate in CRATES.items():
         modules = sorted(module_of(d) for d in domains if d.package == package)
         error = ["ApiError" if package == "apis" else "Error"] if errors else []
-        out += use(crate, [*error, *modules])
+        shared = ["ClientOptions"] if package == "apis" else []
+        out += use(crate, [*error, *shared, *modules])
     return out
 
 

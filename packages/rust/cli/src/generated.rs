@@ -3,7 +3,7 @@
 use brasil_interface::{
     boleto, cnh, cnpj, cpf, currency, date, ie, municipality, pis, pix_code, renavam, voter_id,
 };
-use brasil_interface_apis::{bcb_sgs, ibge};
+use brasil_interface_apis::{ClientOptions, bcb_sgs, ibge};
 use serde_json::{Value, json};
 
 use crate::call::{Failure, Fields, Request};
@@ -568,7 +568,7 @@ pub const COMMANDS: &[CommandSpec] = &[
         op: "build",
         cli_domain: "pix-code",
         cli_op: "build",
-        params: &[("input", Kind::Record)],
+        params: &[("fields", Kind::Record)],
         summary: "Builds a static Pix BR Code from key, name and city, and when given amount, txid and description.",
         help: "Builds a static Pix BR Code from key, name and city, and when given amount, txid and description.\n\nProvenance: official, sources: Manual de Padrões para Iniciação do Pix; Manual BR Code.",
         mcp_tool: "build",
@@ -857,7 +857,7 @@ pub const MCP_TOOLS: &[McpTool] = &[
     },
     McpTool {
         name: "build",
-        description: "Assembles a payload from its fields, given as one JSON object.\n\nFunctions:\n- pixCode.build(input): Builds a static Pix BR Code from key, name and city, and when given amount, txid and description. Provenance: official, sources: Manual de Padrões para Iniciação do Pix; Manual BR Code.",
+        description: "Assembles a payload from its fields, given as one JSON object.\n\nFunctions:\n- pixCode.build(fields): Builds a static Pix BR Code from key, name and city, and when given amount, txid and description. Provenance: official, sources: Manual de Padrões para Iniciação do Pix; Manual BR Code.",
     },
     McpTool {
         name: "api_call",
@@ -1076,7 +1076,7 @@ fn call_municipality(op: &str, request: &Request) -> Result<Value, Failure> {
         "getByCode" => {
             let code = request.text(0)?;
             let result = municipality::get_by_code(code);
-            Ok(result.as_ref().map(municipality_municipality).into())
+            Ok(result.as_ref().map(municipality_municipality_info).into())
         }
         "getCodeByName" => {
             let name = request.text(0)?;
@@ -1143,8 +1143,8 @@ fn call_pix_code(op: &str, request: &Request) -> Result<Value, Failure> {
             Ok(pix_code_pix_code_info(&result))
         }
         "build" => {
-            let input = &pix_code_pix_code_input(&request.record(0)?)?;
-            let result = pix_code::build(input)?;
+            let fields = &pix_code_pix_code_input(&request.record(0)?)?;
+            let result = pix_code::build(fields)?;
             Ok(Value::from(result))
         }
         _ => Err(request.unknown()),
@@ -1183,7 +1183,7 @@ fn call_bcb_sgs(op: &str, request: &Request) -> Result<Value, Failure> {
             let base_url = request.option_text("baseUrl")?;
             let timeout = request.seconds("timeout")?;
             let user_agent = request.option_text("userAgent")?;
-            let options = bcb_sgs::GetSeriesOptions {
+            let options = ClientOptions {
                 base_url,
                 timeout,
                 user_agent,
@@ -1201,7 +1201,7 @@ fn call_ibge(op: &str, request: &Request) -> Result<Value, Failure> {
             let base_url = request.option_text("baseUrl")?;
             let timeout = request.seconds("timeout")?;
             let user_agent = request.option_text("userAgent")?;
-            let options = ibge::ListStatesOptions {
+            let options = ClientOptions {
                 base_url,
                 timeout,
                 user_agent,
@@ -1213,7 +1213,7 @@ fn call_ibge(op: &str, request: &Request) -> Result<Value, Failure> {
             let base_url = request.option_text("baseUrl")?;
             let timeout = request.seconds("timeout")?;
             let user_agent = request.option_text("userAgent")?;
-            let options = ibge::ListRegionsOptions {
+            let options = ClientOptions {
                 base_url,
                 timeout,
                 user_agent,
@@ -1226,7 +1226,7 @@ fn call_ibge(op: &str, request: &Request) -> Result<Value, Failure> {
             let base_url = request.option_text("baseUrl")?;
             let timeout = request.seconds("timeout")?;
             let user_agent = request.option_text("userAgent")?;
-            let options = ibge::ListMunicipalitiesOptions {
+            let options = ClientOptions {
                 base_url,
                 timeout,
                 user_agent,
@@ -1239,7 +1239,7 @@ fn call_ibge(op: &str, request: &Request) -> Result<Value, Failure> {
             let base_url = request.option_text("baseUrl")?;
             let timeout = request.seconds("timeout")?;
             let user_agent = request.option_text("userAgent")?;
-            let options = ibge::GetMunicipalityOptions {
+            let options = ClientOptions {
                 base_url,
                 timeout,
                 user_agent,
@@ -1252,7 +1252,7 @@ fn call_ibge(op: &str, request: &Request) -> Result<Value, Failure> {
             let base_url = request.option_text("baseUrl")?;
             let timeout = request.seconds("timeout")?;
             let user_agent = request.option_text("userAgent")?;
-            let options = ibge::GetCnaeOptions {
+            let options = ClientOptions {
                 base_url,
                 timeout,
                 user_agent,
@@ -1277,7 +1277,7 @@ fn voter_id_voter_id_info(item: &voter_id::VoterIdInfo) -> Value {
     })
 }
 
-fn municipality_municipality(item: &municipality::Municipality) -> Value {
+fn municipality_municipality_info(item: &municipality::MunicipalityInfo) -> Value {
     json!({
         "code": item.code,
         "name": item.name,

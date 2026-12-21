@@ -180,17 +180,17 @@ export function getInfo(value: string): PixCodeInfo {
   return reading.info;
 }
 
-/** Every field of the input keeps its rule, and there is no other field (R34). */
-function checkInput(input: unknown): void {
-  if (typeof input !== "object" || input === null) {
-    throw badField("input");
+/** Every field keeps its rule, and there is no other field (R34). */
+function checkFields(fields: unknown): void {
+  if (typeof fields !== "object" || fields === null) {
+    throw badField("fields");
   }
-  const unknown = Object.keys(input).find((key) => !Object.hasOwn(INPUT, key));
+  const unknown = Object.keys(fields).find((key) => !Object.hasOwn(INPUT, key));
   if (unknown !== undefined) {
     throw badField(`field ${unknown}`);
   }
   for (const [name, rule] of Object.entries(INPUT)) {
-    const value: unknown = (input as Partial<PixCodeInput>)[name as keyof PixCodeInput] ?? null;
+    const value: unknown = (fields as Partial<PixCodeInput>)[name as keyof PixCodeInput] ?? null;
     const absent = value === null && OPTIONAL.includes(name);
     if (!(absent || (typeof value === "string" && rule.test(value)))) {
       throw badField(name);
@@ -199,11 +199,11 @@ function checkInput(input: unknown): void {
 }
 
 /** A static code (R31, R32). Nothing is trimmed, cut or changed (R34). */
-export function build(input: PixCodeInput): string {
-  checkInput(input);
-  const { pixKey, merchantName, merchantCity } = input;
-  const amount = input.amount ?? null;
-  const description = input.description ?? null;
+export function build(fields: PixCodeInput): string {
+  checkFields(fields);
+  const { pixKey, merchantName, merchantCity } = fields;
+  const amount = fields.amount ?? null;
+  const description = fields.description ?? null;
   const pix =
     tlv("00", GUI) + tlv("01", pixKey) + (description === null ? "" : tlv("02", description));
   if (pix.length > MAX_TEMPLATE) {
@@ -218,7 +218,7 @@ export function build(input: PixCodeInput): string {
     tlv("58", "BR"),
     tlv("59", merchantName),
     tlv("60", merchantCity),
-    tlv("62", tlv("05", input.txid ?? NO_TXID)),
+    tlv("62", tlv("05", fields.txid ?? NO_TXID)),
     "6304",
   ].join("");
   return body + crc16(body);

@@ -2,8 +2,6 @@ import { BrasilInterfaceApiError } from "../errors.js";
 import { type Client, type ClientOptions, clientOf, get, jsonOf, mismatch } from "../http.js";
 import { DAY, isoDate, parseDay, tenYearsLater } from "../isoDate.js";
 
-export type GetSeriesOptions = ClientOptions;
-
 export interface SeriesPoint {
   readonly date: string;
   readonly value: string;
@@ -67,7 +65,7 @@ export async function getSeries(
   code: number,
   startDate: string,
   endDate: string,
-  options?: GetSeriesOptions,
+  options?: ClientOptions,
 ): Promise<readonly SeriesPoint[]> {
   const fn = "bcbSgs.getSeries";
   const client = clientOf(fn, BASE_URL, options);

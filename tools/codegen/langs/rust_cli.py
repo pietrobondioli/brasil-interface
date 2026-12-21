@@ -178,7 +178,7 @@ def arm_lines(d: Domain, f: Function) -> list[str]:
     if f.options:
         fields = [names.snake(o.name) for o in f.options]
         body += [line for o in f.options for line in option_value(m, f, o)]
-        body += rust.fit(f"let options = {m}::{names.pascal(f.op)}Options {{", fields, "};", STRUCT_WIDTH, " ")
+        body += rust.fit(f"let options = {rust.options_type(d, f)} {{", fields, "};", STRUCT_WIDTH, " ")
         target += "_with"
         args.append("options")
     body.append(f"let result = {target}({', '.join(args)}){'?' if f.can_fail else ''};")

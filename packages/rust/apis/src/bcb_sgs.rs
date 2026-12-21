@@ -13,9 +13,6 @@ const BRAZILIAN: &str = "dd/mm/yyyy";
 /// The largest whole number JSON readers agree on, 2^53 - 1 (`bcbSgs.R1`).
 const MAX_CODE: i64 = (1 << 53) - 1;
 
-/// Options for [`get_series_with`].
-pub type GetSeriesOptions = ClientOptions;
-
 /// One value of a series.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SeriesPoint {
@@ -108,7 +105,7 @@ pub fn get_series(
     start_date: &str,
     end_date: &str,
 ) -> Result<Vec<SeriesPoint>, ApiError> {
-    get_series_with(code, start_date, end_date, GetSeriesOptions::default())
+    get_series_with(code, start_date, end_date, ClientOptions::default())
 }
 
 /// [`get_series`] with options.
@@ -120,7 +117,7 @@ pub fn get_series_with(
     code: i64,
     start_date: &str,
     end_date: &str,
-    options: GetSeriesOptions,
+    options: ClientOptions,
 ) -> Result<Vec<SeriesPoint>, ApiError> {
     let client = Client::new(FUNCTION, BASE_URL, options)?;
     let refused = |kind, field, message| ApiError::refused(kind, FUNCTION, field, message);
