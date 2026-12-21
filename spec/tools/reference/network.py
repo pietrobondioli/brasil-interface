@@ -52,9 +52,10 @@ def base_url(opts, default):
         raise Err("invalid_argument")
     try:
         parts = urlsplit(url)
+        port = parts.port  # ValueError above 65535
     except ValueError:
         raise Err("invalid_argument") from None
-    if parts.scheme not in ("http", "https") or not parts.hostname:
+    if parts.scheme not in ("http", "https") or not parts.hostname or port == 0:
         raise Err("invalid_argument")
     return url.removesuffix("/")
 
