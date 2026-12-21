@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
+require "date"
 require "json"
 require "net/http"
-require "time"
 require "timeout"
 require "uri"
 
@@ -18,7 +18,14 @@ module BrasilInterface
       RETRY_STATUS = [502, 503, 504].freeze
       # Printable ASCII and not only spaces: a line break would start another header (C-NET-2).
       AGENT = /\A *[!-~][ -~]*\z/
-      HTTP_DATE = /\A[A-Z][a-z]{2}, [0-9]{2} [A-Z][a-z]{2} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT\z/
+      # The clock of an HTTP date: hour, minute and second (a leap second is 60). The year of the second form has two digits.
+      CLOCK = "(?:[01][0-9]|2[0-3]):[0-5][0-9]:(?:[0-5][0-9]|60)"
+      # The three forms of an HTTP date (RFC 9110, section 5.6.7).
+      HTTP_DATES = [
+        /\A(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) (?<year>[0-9]{4}) (?<time>#{CLOCK}) GMT\z/,
+        /\A(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), (?<day>[0-9]{2})-(?<month>[A-Z][a-z]{2})-(?<year>[0-9]{2}) (?<time>#{CLOCK}) GMT\z/,
+        /\A(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (?<month>[A-Z][a-z]{2}) (?<day>[ 0-9][0-9]) (?<time>#{CLOCK}) (?<year>[0-9]{4})\z/
+      ].freeze
 
       # A reply: its status, its Retry-After header as sent (nil when absent) and its body.
       Reply = Data.define(:status, :retry_after, :text)
@@ -27,22 +34,19 @@ module BrasilInterface
 
       module_function
 
-      # The client of a call. A bad option value is invalid_argument, before any request (C-NET-2).
+      # The client of a call. A bad option value is invalid_argument naming it, before any request (C-NET-2).
       def client(fn, default_url, base_url: default_url, timeout: DEFAULT_TIMEOUT, user_agent: USER_AGENT)
-        unless base_url.is_a?(String) && user_agent.is_a?(String)
-          raise ApiError.new(:invalid_argument, fn, "#{fn}: baseUrl and userAgent must be strings")
-        end
-        raise ApiError.new(:invalid_argument, fn, "#{fn}: timeout must be above 0") unless timeout.is_a?(Numeric) && timeout.positive?
-        raise ApiError.new(:invalid_argument, fn, "#{fn}: baseUrl must be an absolute http or https URL") unless absolute_http?(base_url)
-
-        raise ApiError.new(:invalid_argument, fn, "#{fn}: userAgent must be printable ASCII") unless AGENT.match?(user_agent)
+        raise ApiError.bad_argument(fn, "baseUrl", "baseUrl must be an absolute http or https URL") unless absolute_http?(base_url)
+        raise ApiError.bad_argument(fn, "timeout", "timeout must be above 0") unless timeout.is_a?(Numeric) && timeout.positive?
+        raise ApiError.bad_argument(fn, "userAgent", "userAgent must be printable ASCII") unless user_agent.is_a?(String) && AGENT.match?(user_agent)
 
         Client.new(fn:, base_url: base_url.delete_suffix("/"), timeout: [timeout, LONGEST_TIMEOUT].min, user_agent:)
       end
 
-      # Whether `text` is an absolute http or https URL with a host (C-NET-2). Text the parser refuses is not.
+      # Whether `text` is an absolute http or https URL with a host, and no query or fragment (C-NET-2).
+      # Text the parser refuses is not. The path is added at the end, so a `?` or a `#` would swallow it.
       def absolute_http?(text)
-        return false unless /\A[!-~]+\z/.match?(text)
+        return false unless text.is_a?(String) && /\A[!-~]+\z/.match?(text) && !/[?#]/.match?(text)
 
         uri = URI.parse(text)
         uri.is_a?(URI::HTTP) && !uri.host.to_s.empty? && (1..65_535).cover?(uri.port)
@@ -118,14 +122,36 @@ module BrasilInterface
         Reply.new(status: response.code.to_i, retry_after: response["retry-after"], text: response.body.to_s)
       end
 
-      # Seconds a Retry-After header asks for: delta-seconds, or an HTTP date (0 once past). Other text gives nil.
+      # Seconds a Retry-After header asks for: delta-seconds, or an HTTP date (0 once past). Spaces and tabs around
+      # the value are not part of it. Other text gives nil.
       def retry_after(header)
-        text = header.to_s
-        if text.match?(/\A[0-9]+\z/)
-          text.to_i
-        elsif HTTP_DATE.match?(text)
-          [(Time.httpdate(text) - Time.now).round, 0].max
-        end
+        text = header.to_s.gsub(/\A[ \t]+|[ \t]+\z/, "")
+        return text.to_i if text.match?(/\A[0-9]+\z/)
+
+        instant = http_date(text)
+        [(instant - Time.now).round, 0].max unless instant.nil?
+      end
+
+      # The instant an HTTP date names, in UTC, or nil for text in none of the three forms or a date that is not real.
+      def http_date(text)
+        found = HTTP_DATES.filter_map { |form| form.match(text) }.first
+        return nil if found.nil?
+
+        month = Date::ABBR_MONTHNAMES.index(found[:month])
+        year = found[:year].to_i
+        year = full_year(year) if found[:year].length == 2
+        day = found[:day].to_i
+        return nil if month.nil? || !Date.valid_civil?(year, month, day)
+
+        hour, minute, second = found[:time].split(":").map(&:to_i)
+        Time.utc(year, month, day, hour, minute, second)
+      end
+
+      # The year a two-digit year means: this century, or the one before when that would be over 50 years ahead (C-NET-3).
+      def full_year(year)
+        now = Time.now.utc.year
+        near = now - (now % 100) + year
+        (near > now + 50) ? near - 100 : near
       end
     end
   end

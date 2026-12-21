@@ -17,11 +17,11 @@ module BrasilInterface
     def get_series(code, start_date, end_date, **options)
       fn = "bcbSgs.getSeries"
       client = Apis::Http.client(fn, BASE_URL, **options)
-      raise ApiError.new(:invalid_argument, fn, "#{fn}: code must be 1 or more") unless code.is_a?(Integer) && code.between?(1, MAX_SAFE)
+      raise ApiError.bad_argument(fn, "code", "code must be 1 or more") unless code.is_a?(Integer) && code.between?(1, MAX_SAFE)
 
       start = day_of(fn, start_date)
       finish = day_of(fn, end_date)
-      raise ApiError.new(:invalid_argument, fn, "#{fn}: startDate is after endDate") if start > finish
+      raise ApiError.bad_argument(fn, "startDate", "startDate is after endDate") if start > finish
 
       points = windows(start, finish).flat_map do |from, to|
         window_points(client, "/dados/serie/bcdata.sgs.#{code}/dados?formato=json&dataInicial=#{brazilian(from)}&dataFinal=#{brazilian(to)}")

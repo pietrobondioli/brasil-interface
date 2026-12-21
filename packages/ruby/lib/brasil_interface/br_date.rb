@@ -22,13 +22,13 @@ module BrasilInterface
     def get_holidays(year, uf: nil)
       fn = "date.getHolidays"
       rows = rows_for(fn, uf)
-      raise Error.new(:invalid_argument, fn, "#{fn}: year must be 1 to 9999") unless year.is_a?(Integer) && year.between?(1, 9999)
+      raise Error.bad_argument(fn, "year", "year must be 1 to 9999") unless year.is_a?(Integer) && year.between?(1, 9999)
 
       holidays = rows.filter_map do |row|
         date = date_of(row, year)
         Holiday.new(date:, name: row[5].to_s, scope: row[0].to_s) if date
       end
-      holidays.sort_by { |h| "#{h.date} #{h.scope}" }
+      holidays.sort_by { |h| [h.date, h.scope, h.name] }
     end
 
     # The national rows and the UF's. A UF with a row on hold is unsupported for every day (R7).

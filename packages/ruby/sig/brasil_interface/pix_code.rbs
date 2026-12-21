@@ -45,7 +45,7 @@ module BrasilInterface
     def self?.fields_match?: (Hash[String, String] fields, Hash[String, Regexp] rules) -> bool
     def self?.pix_template: (Hash[String, String] root) -> Hash[String, String]?
     def self?.check_fields: (untyped fields) -> void
-    def self?.bad_field: (String | Symbol field) -> Error
+    def self?.bad_field: (String field) -> Error
     def self?.tlv: (String id, String value) -> String
     def self?.crc16: (String text) -> String
   end

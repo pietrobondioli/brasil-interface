@@ -37,15 +37,19 @@ module BrasilInterface
         {crash: "#{e.class}: #{e.message}"}
       end
 
+      # The five fields of C-ERR-3, read from the error, and retryAfter when a rate limit reply gave one.
       def error_body(error)
-        body = {kind: error.kind.to_s, function: error.function}
+        body = {kind: error.kind.to_s, function: error.function, message: error.message, rule: error.rule, field: error.field}
         error.retry_after.nil? ? body : body.merge(retryAfter: error.retry_after)
       end
 
-      # Unknown option keys are invalid_argument (C-OPT-1). Option names become snake_case keywords.
+      # Options must be an object, and unknown keys are invalid_argument naming the key (C-OPT-1).
+      # Option names become snake_case keywords.
       def options(fn, given, names)
+        raise BrasilInterface::ApiError.bad_argument(fn, "options", "options must be an object") unless given.is_a?(Hash)
+
         unknown = given.keys - names
-        raise BrasilInterface::ApiError.new(:invalid_argument, fn, "#{fn}: bad option #{unknown.first.inspect}") unless unknown.empty?
+        raise BrasilInterface::ApiError.bad_argument(fn, unknown.first, "unknown option #{unknown.first}") unless unknown.empty?
 
         given.to_h { |k, v| [snake(k), v] }
       end

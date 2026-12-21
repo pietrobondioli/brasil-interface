@@ -63,7 +63,7 @@ module BrasilInterface
       code = trim(value) || ""
       return code.upcase if TWO_LETTERS.match?(code) && UFS.include?(code.upcase)
 
-      raise Error.new(:invalid_argument, fn, "#{fn}: uf is not one of the 27 codes")
+      raise Error.bad_argument(fn, "uf", "uf is not one of the 27 codes")
     end
   end
 end

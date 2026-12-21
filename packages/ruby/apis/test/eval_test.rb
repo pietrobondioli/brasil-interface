@@ -18,13 +18,23 @@ class ApisEvalTest < Minitest::Test
   def test_a_bad_option_key_is_invalid_argument
     response = run_line('{"fn":"ibge.listRegions","args":[],"options":{"mode":"strict"}}')
 
-    assert_equal({"error" => {"kind" => "invalid_argument", "function" => "ibge.listRegions"}}, response)
+    assert_equal({"error" => {"kind" => "invalid_argument", "function" => "ibge.listRegions",
+                              "message" => "ibge.listRegions: unknown option mode", "rule" => nil, "field" => "mode"}}, response)
+  end
+
+  def test_options_that_are_not_an_object_are_invalid_argument_naming_options
+    %w[[] null "x"].each do |options|
+      response = run_line(%({"fn":"ibge.listRegions","args":[],"options":#{options}}))
+
+      assert_equal "options", response.dig("error", "field"), options
+    end
   end
 
   def test_a_base_url_that_is_not_absolute_http_is_invalid_argument_before_any_request
     response = with_reply(ok("[]")) { run_line('{"fn":"ibge.listRegions","args":[],"options":{"baseUrl":"https:///host"}}') }
 
-    assert_equal({"error" => {"kind" => "invalid_argument", "function" => "ibge.listRegions"}}, response)
+    assert_equal "baseUrl", response.dig("error", "field")
+    assert_equal "invalid_argument", response.dig("error", "kind")
   end
 
   def test_an_unknown_function_or_a_line_that_is_not_json_is_a_crash
@@ -50,6 +60,7 @@ class ApisEvalTest < Minitest::Test
   def test_a_rate_limit_reply_carries_its_retry_after
     error = BrasilInterface::ApiError.new(:rate_limited, "ibge.listRegions", "x", retry_after: 30)
 
-    assert_equal({kind: "rate_limited", function: "ibge.listRegions", retryAfter: 30}, BrasilInterface::Apis::Eval.error_body(error))
+    assert_equal({kind: "rate_limited", function: "ibge.listRegions", message: "x", rule: nil, field: nil,
+                  retryAfter: 30}, BrasilInterface::Apis::Eval.error_body(error))
   end
 end
