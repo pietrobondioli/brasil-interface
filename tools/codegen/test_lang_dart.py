@@ -149,12 +149,12 @@ def test_option_lines_read_any_other_option_as_a_nullable_string() -> None:
 
 
 def test_argument_line_reads_a_scalar() -> None:
-    assert dart.argument_line({"name": "value", "type": "string"}, 1) == ("final arg1 = a[1]! as String;")
+    assert dart.argument_line("demo.check", {"name": "value", "type": "string"}, 1) == ("final arg1 = a[1]! as String;")
 
 
 def test_argument_line_reads_a_record_through_its_helper() -> None:
-    assert dart.argument_line({"name": "fields", "type": "record<Info>"}, 0) == (
-        "final arg0 = _info(a[0]! as Map<String, Object?>);"
+    assert dart.argument_line("demo.check", {"name": "fields", "type": "record<Info>"}, 0) == (
+        "final arg0 = _info(a[0]! as Map<String, Object?>, 'demo.check');"
     )
 
 
@@ -257,29 +257,30 @@ def test_json_helper_wraps_a_long_record_one_field_per_line() -> None:
     assert lines[-1] == "};"
 
 
-def test_record_helper_keeps_a_short_helper_on_one_line() -> None:
+def test_record_helper_checks_each_key_and_keeps_a_short_helper_on_one_line() -> None:
     domain = make_domain([], {"Info": {"uf": "optional<string>"}})
     assert dart.record_helper(domain, "Info") == [
-        "demo.Info _info(Map<String, Object?> r) => demo.Info(uf: r['uf'] as String?);",
+        "demo.Info _info(Map<String, Object?> r, String fn) {",
+        "  const keys = ['uf'];",
+        "  for (final key in r.keys) {",
+        "    if (!keys.contains(key)) {",
+        "      throw badArgument(fn, key, 'unknown field $key');",
+        "    }",
+        "  }",
+        "  return demo.Info(uf: r['uf'] as String?);",
+        "}",
+        "",
     ]
 
 
 def test_record_helper_wraps_a_long_helper_one_field_per_line() -> None:
     fields = {f"field{i}": "string" for i in range(8)}
     lines = dart.record_helper(make_domain([], {"Info": fields}), "Info")
-    assert lines[0] == "demo.Info _info(Map<String, Object?> r) => demo.Info("
-    assert lines[1] == "  field0: r['field0']! as String,"
-    assert lines[-1] == ");"
-
-
-def test_record_helper_moves_a_long_call_below_the_arrow() -> None:
-    fields = {f"field{i}": "string" for i in range(8)}
-    name = "AVeryLongRecordNameThatPushesTheHelperHeaderPastEightyColumns"
-    lines = dart.record_helper(make_domain([], {name: fields}), name)
-    assert lines[0] == f"demo.{name} _a{name[1:]}(Map<String, Object?> r) =>"
-    assert lines[1] == f"    demo.{name}("
-    assert lines[2] == "      field0: r['field0']! as String,"
-    assert lines[-1] == "    );"
+    assert lines[1] == "  const keys = ["
+    assert lines[2] == "    'field0',"
+    assert "  return demo.Info(" in lines
+    assert lines[lines.index("  return demo.Info(") + 1] == "    field0: r['field0']! as String,"
+    assert lines[-3:] == ["  );", "}", ""]
 
 
 def test_imports_lists_each_domain_library_sorted() -> None:
@@ -295,6 +296,7 @@ def test_registry_lists_the_record_helpers_and_every_entry() -> None:
     text = dart.registry(CORE, [domain])
     assert text.startswith(f"// {model.HEADER}\n")
     assert "import 'package:brasil_interface/demo.dart' as demo;" in text
+    assert "src/errors.dart" not in text
     assert "Map<String, Object?> _jsonInfo(demo.Info r) => {'uf': r.uf};" in text
     assert "typedef Entry = Object? Function(" in text
     assert "  'demo.check': (a, o) {" in text
@@ -303,7 +305,8 @@ def test_registry_lists_the_record_helpers_and_every_entry() -> None:
 def test_registry_adds_an_argument_record_helper_when_one_is_read() -> None:
     fn = make_fn(params=[{"name": "fields", "type": "record<Info>"}])
     text = dart.registry(CORE, [make_domain([fn], {"Info": {"uf": "string"}})])
-    assert "demo.Info _info(Map<String, Object?> r) => demo.Info(uf: r['uf']! as String);" in text
+    assert "import 'package:brasil_interface/src/errors.dart';" in text
+    assert "final arg0 = _info(a[0]! as Map<String, Object?>, 'demo.check');" in text
 
 
 def test_registry_async_typedef_returns_a_future() -> None:
@@ -453,3 +456,23 @@ def test_render_writes_no_data_file_without_tables() -> None:
     files = dart.render([make_domain([make_fn()])])
     assert not any(path.endswith("_data.dart") for path in files)
     assert len(files) == 4
+
+
+def test_declared_lists_the_option_names_sorted_on_one_row() -> None:
+    fn = make_fn(
+        op="build",
+        options=[
+            model.Option(name="mode", type="bool", default=False),
+            model.Option(name="amount", type="bool", default=False),
+        ],
+    )
+    text = "\n".join(dart.declared([make_domain([fn])]))
+    assert "  'demo.build': ['amount', 'mode']," in text
+
+
+def test_declared_breaks_a_long_row_one_name_per_line() -> None:
+    options = [model.Option(name=f"option{i}WithALongName", type="bool", default=False) for i in range(5)]
+    fn = make_fn(op="build", options=options)
+    text = "\n".join(dart.declared([make_domain([fn])]))
+    assert "  'demo.build': [\n    'option0WithALongName',\n" in text
+    assert "    'option4WithALongName',\n  ],\n" in text

@@ -81,11 +81,11 @@ def option_lines(d: model.Domain, o: model.Option) -> list[str]:
     return [f"final {name} = o['{o.name}'] as String?;"]
 
 
-def argument_line(p: model.Param, i: int) -> str:
+def argument_line(fn: str, p: model.Param, i: int) -> str:
     """Return the statement that reads argument i into `arg<i>`: its own name could hide an import, as `date` does."""
     record = model.record_name(p["type"])
     if record is not None:
-        return f"final arg{i} = _{names.camel(record)}(a[{i}]! as Map<String, Object?>);"
+        return f"final arg{i} = _{names.camel(record)}(a[{i}]! as Map<String, Object?>, '{fn}');"
     return f"final arg{i} = a[{i}]! as {SCALARS[p['type']]};"
 
 
@@ -105,7 +105,7 @@ def to_json(t: str, expr: str) -> str:
 
 def registry_entry(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     """Return one map entry: a statement per argument and option, then the call."""
-    lines = [argument_line(x, i) for i, x in enumerate(f.params)]
+    lines = [argument_line(f.id, x, i) for i, x in enumerate(f.params)]
     lines += [line for o in f.options for line in option_lines(d, o)]
     args = [f"arg{i}" for i in range(len(f.params))] + [
         f"{names.camel(o.name)}: {names.camel(o.name)}" for o in f.options
@@ -123,6 +123,24 @@ def registry_entry(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     return [f"{key} {'async ' if p.is_async else ''}{{", *(f"    {line}" for line in lines), "  },"]
 
 
+def declared(domains: list[model.Domain]) -> list[str]:
+    """Return the table of the option names each function declares (C-OPT-1), sorted by function id."""
+    functions = sorted((f for d in domains for f in d.functions), key=lambda f: f.id)
+    rows = [
+        line
+        for f in functions
+        for line in fit(f"  '{f.id}': [", [literal(n) for n in sorted(o.name for o in f.options)], "],")
+    ]
+    return [
+        "/// The option names each function declares (C-OPT-1). The JSON boundary",
+        "/// rejects any other key.",
+        "const Map<String, List<String>> declared = {",
+        *rows,
+        "};",
+        "",
+    ]
+
+
 def json_helper(d: model.Domain, record: str) -> list[str]:
     """Return the record -> JSON map helper, with the spec's field names (C-NAME-5)."""
     head = f"Map<String, Object?> _json{record}({alias(d)}.{record} r) => {{"
@@ -130,17 +148,22 @@ def json_helper(d: model.Domain, record: str) -> list[str]:
 
 
 def record_helper(d: model.Domain, record: str) -> list[str]:
-    """Return the JSON map -> record helper of a record argument."""
+    """Return the JSON map -> record helper of a record argument. An undeclared field is invalid_argument (C-OPT-1)."""
+    const = fit("  const keys = [", [literal(k) for k in sorted(d.types[record])], "];")
+    check = [
+        "  for (final key in r.keys) {",
+        "    if (!keys.contains(key)) {",
+        "      throw badArgument(fn, key, 'unknown field $key');",
+        "    }",
+        "  }",
+    ]
     fields = [
         f"{names.camel(k)}: r['{k}']{'!' if model.inner(t, 'optional') is None else ''} as {dart_type(d, t)}"
         for k, t in d.types[record].items()
     ]
     typ = f"{alias(d)}.{record}"
-    head = f"{typ} _{names.camel(record)}(Map<String, Object?> r) =>"
-    call = fit(f"{typ}(", fields, ");")
-    if len(f"{head} {call[0]}") <= WIDTH:
-        return [f"{head} {call[0]}", *call[1:]]
-    return [head, *(f"    {line}" for line in call)]
+    head = f"{typ} _{names.camel(record)}(Map<String, Object?> r, String fn) {{"
+    return [head, *const, *check, *fit(f"  return {typ}(", fields, ");"), "}", ""]
 
 
 def imports(p: Package, domains: list[model.Domain]) -> list[str]:
@@ -153,21 +176,25 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
     helpers: list[str] = []
     for d in domains:
         for record in model.records_in(d, [f.returns for f in d.functions]):
-            helpers += json_helper(d, record)
+            helpers += [*json_helper(d, record), ""]
         for record in model.records_in(d, [x["type"] for f in d.functions for x in f.params]):
             helpers += record_helper(d, record)
+    reads_records = any(model.record_name(x["type"]) for d in domains for f in d.functions for x in f.params)
+    head = imports(p, domains)
+    if reads_records:
+        head = sorted([*head, f"import 'package:{p.name}/src/errors.dart';"])
     result = "Future<Object?>" if p.is_async else "Object?"
     typedef = fit(f"typedef Entry = {result} Function(", ["List<Object?> a", "Map<String, Object?> o"], ");")
     return "\n".join(
         [
             f"// {model.HEADER}",
-            *imports(p, domains),
+            *head,
             "",
             "/// One eval call: the JSON arguments and options in, the result out.",
             *typedef,
             "",
+            *declared(domains),
             *helpers,
-            "",
             "/// Every public function by id, as the eval program dispatches it.",
             "final Map<String, Entry> registry = {",
             *(line for d in domains for f in d.functions for line in registry_entry(p, d, f)),

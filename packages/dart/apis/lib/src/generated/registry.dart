@@ -8,26 +8,41 @@ typedef Entry = Future<Object?> Function(
   Map<String, Object?> o,
 );
 
+/// The option names each function declares (C-OPT-1). The JSON boundary
+/// rejects any other key.
+const Map<String, List<String>> declared = {
+  'bcbSgs.getSeries': ['baseUrl', 'timeout', 'userAgent'],
+  'ibge.getCnae': ['baseUrl', 'timeout', 'userAgent'],
+  'ibge.getMunicipality': ['baseUrl', 'timeout', 'userAgent'],
+  'ibge.listMunicipalities': ['baseUrl', 'timeout', 'userAgent'],
+  'ibge.listRegions': ['baseUrl', 'timeout', 'userAgent'],
+  'ibge.listStates': ['baseUrl', 'timeout', 'userAgent'],
+};
+
 Map<String, Object?> _jsonSeriesPoint(bcb_sgs.SeriesPoint r) => {
   'date': r.date,
   'value': r.value,
 };
+
 Map<String, Object?> _jsonRegion(ibge.Region r) => {
   'ibgeCode': r.ibgeCode,
   'code': r.code,
   'name': r.name,
 };
+
 Map<String, Object?> _jsonState(ibge.State r) => {
   'ibgeCode': r.ibgeCode,
   'uf': r.uf,
   'name': r.name,
   'region': _jsonRegion(r.region),
 };
+
 Map<String, Object?> _jsonMunicipality(ibge.Municipality r) => {
   'ibgeCode': r.ibgeCode,
   'name': r.name,
   'uf': r.uf,
 };
+
 Map<String, Object?> _jsonCnaeSubclass(ibge.CnaeSubclass r) => {
   'code': r.code,
   'description': r.description,

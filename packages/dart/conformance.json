@@ -1,4 +1,4 @@
 {
   "eval": ["build/eval"],
-  "na_tags": ["bad-option-value", "dynamic-only", "unknown-option"]
+  "na_tags": ["bad-option-value", "dynamic-only"]
 }

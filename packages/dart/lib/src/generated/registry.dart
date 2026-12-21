@@ -10,10 +10,53 @@ import 'package:brasil_interface/municipality.dart' as municipality;
 import 'package:brasil_interface/pis.dart' as pis;
 import 'package:brasil_interface/pix_code.dart' as pix_code;
 import 'package:brasil_interface/renavam.dart' as renavam;
+import 'package:brasil_interface/src/errors.dart';
 import 'package:brasil_interface/voter_id.dart' as voter_id;
 
 /// One eval call: the JSON arguments and options in, the result out.
 typedef Entry = Object? Function(List<Object?> a, Map<String, Object?> o);
+
+/// The option names each function declares (C-OPT-1). The JSON boundary
+/// rejects any other key.
+const Map<String, List<String>> declared = {
+  'boleto.getInfo': ['asOf'],
+  'boleto.isValid': [],
+  'boleto.parse': [],
+  'cnh.generate': [],
+  'cnh.isValid': [],
+  'cnh.parse': [],
+  'cnpj.format': [],
+  'cnpj.generate': ['formatted'],
+  'cnpj.isValid': [],
+  'cnpj.parse': [],
+  'cpf.format': ['obfuscate'],
+  'cpf.generate': ['formatted'],
+  'cpf.getInfo': [],
+  'cpf.isValid': [],
+  'cpf.parse': [],
+  'currency.convertToWords': ['fourteen'],
+  'currency.format': [],
+  'date.getHolidays': ['uf'],
+  'date.isHoliday': ['uf'],
+  'ie.format': [],
+  'ie.isValid': ['mode'],
+  'ie.parse': [],
+  'municipality.getByCode': [],
+  'municipality.getCodeByName': [],
+  'pis.format': [],
+  'pis.generate': ['formatted'],
+  'pis.isValid': [],
+  'pis.parse': [],
+  'pixCode.build': [],
+  'pixCode.getInfo': [],
+  'pixCode.isValid': [],
+  'renavam.generate': [],
+  'renavam.isValid': [],
+  'voterId.generate': [],
+  'voterId.getInfo': [],
+  'voterId.isValid': ['mode'],
+  'voterId.parse': [],
+};
 
 Map<String, Object?> _jsonBoletoInfo(boleto.BoletoInfo r) => {
   'type': r.type,
@@ -27,20 +70,24 @@ Map<String, Object?> _jsonBoletoInfo(boleto.BoletoInfo r) => {
   'reference': r.reference,
   'companyId': r.companyId,
 };
+
 Map<String, Object?> _jsonCpfInfo(cpf.CpfInfo r) => {
   'fiscalRegion': r.fiscalRegion,
   'states': r.states,
 };
+
 Map<String, Object?> _jsonHoliday(date.Holiday r) => {
   'date': r.date,
   'name': r.name,
   'scope': r.scope,
 };
+
 Map<String, Object?> _jsonMunicipalityInfo(municipality.MunicipalityInfo r) => {
   'code': r.code,
   'name': r.name,
   'uf': r.uf,
 };
+
 Map<String, Object?> _jsonPixCodeInfo(pix_code.PixCodeInfo r) => {
   'pixKey': r.pixKey,
   'url': r.url,
@@ -50,15 +97,31 @@ Map<String, Object?> _jsonPixCodeInfo(pix_code.PixCodeInfo r) => {
   'merchantName': r.merchantName,
   'merchantCity': r.merchantCity,
 };
-pix_code.PixCodeInput _pixCodeInput(Map<String, Object?> r) =>
-    pix_code.PixCodeInput(
-      pixKey: r['pixKey']! as String,
-      merchantName: r['merchantName']! as String,
-      merchantCity: r['merchantCity']! as String,
-      amount: r['amount'] as String?,
-      txid: r['txid'] as String?,
-      description: r['description'] as String?,
-    );
+
+pix_code.PixCodeInput _pixCodeInput(Map<String, Object?> r, String fn) {
+  const keys = [
+    'amount',
+    'description',
+    'merchantCity',
+    'merchantName',
+    'pixKey',
+    'txid',
+  ];
+  for (final key in r.keys) {
+    if (!keys.contains(key)) {
+      throw badArgument(fn, key, 'unknown field $key');
+    }
+  }
+  return pix_code.PixCodeInput(
+    pixKey: r['pixKey']! as String,
+    merchantName: r['merchantName']! as String,
+    merchantCity: r['merchantCity']! as String,
+    amount: r['amount'] as String?,
+    txid: r['txid'] as String?,
+    description: r['description'] as String?,
+  );
+}
+
 Map<String, Object?> _jsonVoterIdInfo(voter_id.VoterIdInfo r) => {'uf': r.uf};
 
 /// Every public function by id, as the eval program dispatches it.
@@ -198,7 +261,7 @@ final Map<String, Entry> registry = {
     return _jsonPixCodeInfo(result);
   },
   'pixCode.build': (a, o) {
-    final arg0 = _pixCodeInput(a[0]! as Map<String, Object?>);
+    final arg0 = _pixCodeInput(a[0]! as Map<String, Object?>, 'pixCode.build');
     return pix_code.build(arg0);
   },
   'renavam.isValid': (a, o) {

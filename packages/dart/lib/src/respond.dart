@@ -18,12 +18,21 @@ Map<String, Object?> respond(String line) {
   try {
     final req = jsonDecode(line) as Map<String, Object?>;
     final fn = req['fn']! as String;
-    final call = registry[fn];
-    if (call == null) return {'crash': 'unknown function: $fn'};
+    final keys = declared[fn];
+    if (keys == null) return {'crash': 'unknown function: $fn'};
     final args = (req['args'] as List<Object?>?) ?? const <Object?>[];
-    final options =
-        (req['options'] as Map<String, Object?>?) ?? const <String, Object?>{};
-    return {'returns': call(args, options)};
+    final options = req.containsKey('options')
+        ? req['options']
+        : const <String, Object?>{};
+    if (options is! Map<String, Object?>) {
+      throw badArgument(fn, 'options', 'options must be a JSON object');
+    }
+    for (final key in options.keys) {
+      if (!keys.contains(key)) {
+        throw badArgument(fn, key, 'unknown option $key');
+      }
+    }
+    return {'returns': registry[fn]!(args, options)};
   } on BrasilInterfaceException catch (e) {
     return {
       'error': {
