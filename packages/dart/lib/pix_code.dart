@@ -212,11 +212,8 @@ Map<String, String>? _pixTemplate(Map<String, String> root) {
 }
 
 /// `field` of [build] is wrong (R34).
-BrasilInterfaceException _badField(String field) => BrasilInterfaceException(
-  ErrorKind.invalidArgument,
-  'pixCode.build',
-  'pixCode.build: bad $field',
-);
+BrasilInterfaceException _badField(String field) =>
+    badArgument('pixCode.build', field, 'bad $field');
 
 /// Whether [value] is a Pix code whose CRC matches. Never throws for a bad
 /// value.

@@ -30,6 +30,9 @@ Future<Map<String, Object?>> respond(String line) async {
       'error': {
         'kind': _kindName(e.kind),
         'function': e.function,
+        'message': e.message,
+        'rule': e.rule,
+        'field': e.field,
         if (wait != null) 'retryAfter': (wait.inMilliseconds / 1000).round(),
       },
     };

@@ -9,6 +9,18 @@ void main() {
     });
   });
 
+  test('an error carries the five C-ERR-3 fields', () async {
+    expect(await respond('{"fn": "ibge.getCnae", "args": ["123"]}'), {
+      'error': {
+        'kind': 'invalid_argument',
+        'function': 'ibge.getCnae',
+        'message': 'ibge.getCnae: code is not 7 digits',
+        'rule': null,
+        'field': 'code',
+      },
+    });
+  });
+
   test('a request that is not JSON is a crash', () async {
     expect(await respond('not json'), {'crash': startsWith('FormatException')});
   });

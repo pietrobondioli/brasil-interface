@@ -109,20 +109,12 @@ Future<List<SeriesPoint>> getSeries(
     userAgent: userAgent,
   );
   if (code < 1 || code > _maxSafe) {
-    throw const BrasilInterfaceApiException(
-      ErrorKind.invalidArgument,
-      fn,
-      '$fn: code must be 1 or more',
-    );
+    throw badArgument(fn, 'code', 'code must be 1 or more');
   }
   final start = _dayOf(fn, startDate);
   final end = _dayOf(fn, endDate);
   if (start > end) {
-    throw const BrasilInterfaceApiException(
-      ErrorKind.invalidArgument,
-      fn,
-      '$fn: startDate is after endDate',
-    );
+    throw badArgument(fn, 'startDate', 'startDate is after endDate');
   }
   final points = <SeriesPoint>[];
   for (final (from, to) in _windows(start, end)) {

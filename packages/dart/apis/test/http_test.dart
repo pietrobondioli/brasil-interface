@@ -43,6 +43,21 @@ Future<BrasilInterfaceApiException> _failure(Future<Object?> call) async {
   fail('the call did not fail');
 }
 
+const _days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const _longDays = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
+];
+const _months = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', //
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', //
+];
+
 void main() {
   group('clientOf', () {
     test('takes the defaults and drops one final slash', () {
@@ -56,7 +71,17 @@ void main() {
       expect(c.timeout, const Duration(seconds: 3));
     });
 
-    for (final url in ['https://', 'https:host', 'https:///host', 'h', ':']) {
+    for (final url in [
+      'https://',
+      'https:host',
+      'https:///host',
+      'h',
+      ':',
+      'https://h?',
+      'https://h#',
+      'https://h/p?q',
+      'https://h/#',
+    ]) {
       test('refuses the baseUrl "$url"', () {
         expect(
           () => clientOf(
@@ -66,11 +91,9 @@ void main() {
             timeout: const Duration(seconds: 1),
           ),
           throwsA(
-            isA<BrasilInterfaceApiException>().having(
-              (e) => e.kind,
-              'kind',
-              ErrorKind.invalidArgument,
-            ),
+            isA<BrasilInterfaceApiException>()
+                .having((e) => e.kind, 'kind', ErrorKind.invalidArgument)
+                .having((e) => e.field, 'field', 'baseUrl'),
           ),
         );
       });
@@ -80,11 +103,9 @@ void main() {
       expect(
         () => clientOf('x.y', 'https://h', timeout: Duration.zero),
         throwsA(
-          isA<BrasilInterfaceApiException>().having(
-            (e) => e.kind,
-            'kind',
-            ErrorKind.invalidArgument,
-          ),
+          isA<BrasilInterfaceApiException>()
+              .having((e) => e.kind, 'kind', ErrorKind.invalidArgument)
+              .having((e) => e.field, 'field', 'timeout'),
         ),
       );
     });
@@ -96,6 +117,58 @@ void main() {
         timeout: const Duration(days: 9999),
       );
       expect(c.timeout, const Duration(milliseconds: 2147483647));
+    });
+  });
+
+  group('retryAfterOf', () {
+    test('reads seconds, without the spaces and tabs around them', () {
+      expect(retryAfterOf(' \t7 \t'), const Duration(seconds: 7));
+      expect(retryAfterOf('0'), Duration.zero);
+    });
+
+    test('a past date in each of the three forms gives zero', () {
+      for (final date in [
+        'Sun, 06 Nov 1994 08:49:37 GMT',
+        'Sunday, 06-Nov-94 08:49:37 GMT',
+        'Sun Nov  6 08:49:37 1994',
+      ]) {
+        expect(retryAfterOf(date), Duration.zero, reason: date);
+      }
+    });
+
+    test('a date ten days ahead gives about ten days, in each form', () {
+      String two(int n) => n.toString().padLeft(2, '0');
+      final at = DateTime.now().toUtc().add(const Duration(days: 10));
+      final day = two(at.day);
+      final month = _months[at.month - 1];
+      final clock = '${two(at.hour)}:${two(at.minute)}:${two(at.second)}';
+      final short = _days[at.weekday - 1];
+      final long = _longDays[at.weekday - 1];
+      final asctime = at.day.toString().padLeft(2);
+      final forms = [
+        '$short, $day $month ${at.year} $clock GMT',
+        '$long, $day-$month-${two(at.year % 100)} $clock GMT',
+        '$short $month $asctime $clock ${at.year}',
+      ];
+      for (final date in forms) {
+        expect(
+          retryAfterOf(date)!.inSeconds,
+          closeTo(10 * 86400, 120),
+          reason: date,
+        );
+      }
+    });
+
+    test('a date that does not exist gives none', () {
+      expect(retryAfterOf('Sun, 31 Feb 2027 08:49:37 GMT'), isNull);
+      expect(retryAfterOf('Sun, 06 Nov 1994 25:00:00 GMT'), isNull);
+      expect(retryAfterOf('Sun, 06 Xyz 1994 08:49:37 GMT'), isNull);
+    });
+
+    test('text in neither form gives none', () {
+      for (final text in ['', 'soon', '7 seconds', '-1']) {
+        expect(retryAfterOf(text), isNull, reason: text);
+      }
     });
   });
 

@@ -41,11 +41,7 @@ String ufOf(String fn, String value) {
   final code = trim(value);
   final uf = code.toUpperCase();
   if (!_twoLetters.hasMatch(code) || !_ufs.contains(uf)) {
-    throw BrasilInterfaceApiException(
-      ErrorKind.invalidArgument,
-      fn,
-      '$fn: uf is not one of the 27 codes',
-    );
+    throw badArgument(fn, 'uf', 'uf is not one of the 27 codes');
   }
   return uf;
 }
@@ -54,11 +50,7 @@ String ufOf(String fn, String value) {
 String codeOf(String fn, String value) {
   final code = trim(value);
   if (!_sevenDigits.hasMatch(code)) {
-    throw BrasilInterfaceApiException(
-      ErrorKind.invalidArgument,
-      fn,
-      '$fn: code is not 7 digits',
-    );
+    throw badArgument(fn, 'code', 'code is not 7 digits');
   }
   return code;
 }

@@ -13,17 +13,34 @@ const Duration _longest = Duration(milliseconds: 2147483647);
 
 /// Waits before the first and the second retry (C-NET-3).
 const List<Duration> _waits = [Duration(seconds: 1), Duration(seconds: 2)];
-final RegExp _urlText = RegExp(r'^[!-~]+$');
+// Printable ASCII without `?` and `#`: the path is added at the end (C-NET-2).
+final RegExp _urlText = RegExp(r'^[!"$->@-~]+$');
 // Not only spaces, and no line break, which would start another header.
 final RegExp _agentText = RegExp(r'^ *[!-~][ -~]*$');
 const List<String> _schemes = ['http', 'https'];
 const List<int> _retryStatus = [502, 503, 504];
 // A longer number does not fit a Duration, and no server means it.
 final RegExp _seconds = RegExp(r'^[0-9]{1,12}$');
-final RegExp _httpDate = RegExp(
-  '^[A-Z][a-z]{2}, [0-9]{2} [A-Z][a-z]{2} [0-9]{4} '
-  r'[0-9]{2}:[0-9]{2}:[0-9]{2} GMT$',
-);
+const List<String> _months = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', //
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', //
+];
+
+/// The three forms of an HTTP date (RFC 9110, section 5.6.7).
+final List<RegExp> _httpDates = [
+  RegExp(
+    '^[A-Z][a-z]{2}, (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) '
+    r'(?<year>[0-9]{4}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT$',
+  ),
+  RegExp(
+    '^[A-Z][a-z]{5,8}, (?<day>[0-9]{2})-(?<month>[A-Z][a-z]{2})'
+    r'-(?<year>[0-9]{2}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT$',
+  ),
+  RegExp(
+    '^[A-Z][a-z]{2} (?<month>[A-Z][a-z]{2}) (?<day>[ 0-9][0-9]) '
+    r'(?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) (?<year>[0-9]{4})$',
+  ),
+];
 
 /// Where and how one call sends its requests. [fn] is the spec id its errors
 /// carry.
@@ -72,11 +89,7 @@ Client clientOf(
   String? userAgent,
 }) {
   if (timeout <= Duration.zero) {
-    throw BrasilInterfaceApiException(
-      ErrorKind.invalidArgument,
-      fn,
-      '$fn: timeout must be above 0',
-    );
+    throw badArgument(fn, 'timeout', 'timeout must be above 0');
   }
   final url = baseUrl ?? defaultUrl;
   final root = Uri.tryParse(url);
@@ -86,19 +99,15 @@ Client clientOf(
       root.host.isEmpty ||
       root.port < 1 ||
       root.port > 65535) {
-    throw BrasilInterfaceApiException(
-      ErrorKind.invalidArgument,
+    throw badArgument(
       fn,
-      '$fn: baseUrl must be an absolute http or https URL',
+      'baseUrl',
+      'baseUrl must be an absolute http or https URL',
     );
   }
   final agent = userAgent ?? 'brasil-interface/$version';
   if (!_agentText.hasMatch(agent)) {
-    throw BrasilInterfaceApiException(
-      ErrorKind.invalidArgument,
-      fn,
-      '$fn: userAgent must be printable ASCII',
-    );
+    throw badArgument(fn, 'userAgent', 'userAgent must be printable ASCII');
   }
   return Client(
     fn: fn,
@@ -108,17 +117,45 @@ Client clientOf(
   );
 }
 
-/// The wait a `Retry-After` header asks for, or null for a value in neither of
-/// its two forms (C-NET-3). A date in the past gives zero.
-Duration? _retryAfterOf(String header) {
-  if (_seconds.hasMatch(header)) return Duration(seconds: int.parse(header));
-  if (!_httpDate.hasMatch(header)) return null;
-  try {
-    final wait = HttpDate.parse(header).difference(DateTime.now());
+/// The wait a `Retry-After` header asks for (C-NET-3): seconds, or an HTTP date
+/// that gives zero when it is in the past. Null for text in neither form, or
+/// for a date that does not exist.
+Duration? retryAfterOf(String header) {
+  final text = header.replaceAll(RegExp(r'^[ \t]+|[ \t]+$'), '');
+  if (_seconds.hasMatch(text)) return Duration(seconds: int.parse(text));
+  final now = DateTime.now();
+  for (final form in _httpDates) {
+    final match = form.firstMatch(text);
+    if (match == null) continue;
+    final at = _instantOf(match, now.toUtc().year);
+    if (at == null) return null;
+    final wait = at.difference(now);
     return wait.isNegative ? Duration.zero : wait;
-  } on FormatException {
-    return null;
   }
+  return null;
+}
+
+/// The UTC time of an HTTP date [match], or null when its day, month or time of
+/// day does not exist. A two-digit year is in this century, or in the last one
+/// when that would be more than 50 years ahead (C-NET-3).
+DateTime? _instantOf(RegExpMatch match, int thisYear) {
+  final yearText = match.namedGroup('year')!;
+  var year = int.parse(yearText);
+  if (yearText.length == 2) {
+    final near = thisYear - thisYear % 100 + year;
+    year = near > thisYear + 50 ? near - 100 : near;
+  }
+  final month = _months.indexOf(match.namedGroup('month')!) + 1;
+  final day = int.parse(match.namedGroup('day')!.trim());
+  final clock = match.namedGroup('time')!.split(':').map(int.parse).toList();
+  final hour = clock[0];
+  final minute = clock[1];
+  final second = clock[2];
+  if (month == 0 || hour > 23 || minute > 59 || second > 59) return null;
+  final at = DateTime.utc(year, month, day, hour, minute, second);
+  // DateTime rolls 31 February over to March, so the date must come back
+  // as it went in.
+  return at.month == month && at.day == day ? at : null;
 }
 
 BrasilInterfaceApiException _error(ErrorKind kind, String fn, String message) {
@@ -160,7 +197,7 @@ Future<Reply> _exchange(HttpClient http, Client c, String path) async {
       ErrorKind.rateLimited,
       c.fn,
       '${c.fn}: HTTP 429',
-      retryAfter: _retryAfterOf(header),
+      retryAfter: retryAfterOf(header),
     );
   }
   final text = await response
