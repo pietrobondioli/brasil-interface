@@ -62,12 +62,14 @@ public class ConformanceTests
             Assert.NotNull(reply);
             Assert.Equal(kind, reply["kind"]?.GetValue<string>());
             Assert.Equal(fn, reply["function"]?.GetValue<string>());
-            Assert.False(string.IsNullOrEmpty(reply["message"]?.GetValue<string>()), $"{id}: no message");
+            string message = reply["message"]?.GetValue<string>() ?? "";
+            Assert.StartsWith($"{fn}: ", message, StringComparison.Ordinal);
+            Assert.True(message.Length > fn.Length + 2, $"{id}: no text after the function name");
             Assert.True(reply.ContainsKey("rule") && reply["rule"] is null, $"{id}: rule is not null");
             Assert.True(reply.ContainsKey("field"), $"{id}: no field");
             if (kind == "invalid_argument")
             {
-                Assert.NotNull(reply["field"]);
+                Assert.Matches(@"\A[a-z][A-Za-z0-9]*\z", reply["field"]?.GetValue<string>() ?? "");
             }
         }
         else if (expect.TryGetProperty("matches", out JsonElement matches))
