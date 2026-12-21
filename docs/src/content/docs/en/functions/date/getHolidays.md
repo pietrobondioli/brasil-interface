@@ -20,7 +20,7 @@ Lists the holidays of a year: national ones and, with uf, the UF's.
 | Python | `date.get_holidays(year, uf=…)` |
 | Java | `BrDate.getHolidays(year, BrDate.GetHolidaysOptions.builder().uf(…).build())` |
 | PHP | `Date::getHolidays($year, uf: …)` |
-| C# | `Date.GetHolidays(year, new Date.GetHolidaysOptions { Uf = … })` |
+| C# | `BrDate.GetHolidays(year, new BrDate.GetHolidaysOptions { Uf = … })` |
 | Go | `date.GetHolidays(year, date.GetHolidaysWithUf(…))` |
 | Rust | `date::get_holidays_with(year, date::GetHolidaysOptions { uf: …, ..Default::default() })` |
 | Ruby | `BrDate.get_holidays(year, uf: …)` |

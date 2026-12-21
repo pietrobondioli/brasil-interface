@@ -20,7 +20,7 @@ Lista os feriados de um ano: nacionais e, com uf, os da UF.
 | Python | `date.get_holidays(year, uf=…)` |
 | Java | `BrDate.getHolidays(year, BrDate.GetHolidaysOptions.builder().uf(…).build())` |
 | PHP | `Date::getHolidays($year, uf: …)` |
-| C# | `Date.GetHolidays(year, new Date.GetHolidaysOptions { Uf = … })` |
+| C# | `BrDate.GetHolidays(year, new BrDate.GetHolidaysOptions { Uf = … })` |
 | Go | `date.GetHolidays(year, date.GetHolidaysWithUf(…))` |
 | Rust | `date::get_holidays_with(year, date::GetHolidaysOptions { uf: …, ..Default::default() })` |
 | Ruby | `BrDate.get_holidays(year, uf: …)` |
