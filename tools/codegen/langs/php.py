@@ -120,7 +120,7 @@ def field_helper(t: str) -> str:
 
 
 def record_lines(p: Package, d: model.Domain, record: str) -> list[str]:
-    """Return the Registry function that builds a record argument from its JSON object."""
+    """Return the Registry function that builds a record argument from its JSON object, refusing an undeclared key."""
     rows: list[str] = []
     for name, t in d.types[record].items():
         kind = field_helper(t)
@@ -130,6 +130,11 @@ def record_lines(p: Package, d: model.Domain, record: str) -> list[str]:
         "    {",
         "        if (!is_array($json)) {",
         '            throw new \\LogicException("{$fn}: the argument is not an object");',
+        "        }",
+        f"        $unknown = array_diff_key($json, array_flip({lit(sorted(d.types[record]))}));",
+        "        if ($unknown !== []) {",
+        "            $key = (string) array_key_first($unknown);",
+        f'            throw \\{p.ns}\\{p.error}::badArgument($fn, $key, "unknown field {{$key}}");',
         "        }",
         "",
         f"        return new \\{p.ns}\\{record}(",
@@ -159,8 +164,26 @@ def file(p: Package, body: list[str]) -> str:
     return "\n".join([*head, *body, "}", ""])
 
 
+def options_lines(domains: list[model.Domain]) -> list[str]:
+    """Return the table of the option names each function declares, sorted by function id (C-OPT-1)."""
+    funcs = sorted((f for d in domains for f in d.functions), key=lambda f: f.id)
+    return [
+        "    /** The option names each function declares. The JSON boundary refuses any other key (C-OPT-1). */",
+        "    public const OPTIONS = [",
+        *(f"        {lit(f.id)} => {lit(sorted(o.name for o in f.options))}," for f in funcs),
+        "    ];",
+        "",
+        "    /** @return list<string> */",
+        "    public static function options(string $fn): array",
+        "    {",
+        '        return self::OPTIONS[$fn] ?? throw new \\LogicException("unknown function: {$fn}");',
+        "    }",
+        "",
+    ]
+
+
 def registry(p: Package, domains: list[model.Domain]) -> str:
-    """Return Registry.php: the conformance dispatch, one match arm per function."""
+    """Return Registry.php: the conformance dispatch, one match arm per function, and the declared options."""
     return file(
         p,
         [
@@ -180,6 +203,7 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
             "        };",
             "    }",
             "",
+            *options_lines(domains),
             *helpers(p, domains),
         ],
     )

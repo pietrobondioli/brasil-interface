@@ -28,6 +28,22 @@ final class Registry
         };
     }
 
+    /** The option names each function declares. The JSON boundary refuses any other key (C-OPT-1). */
+    public const OPTIONS = [
+        'bcbSgs.getSeries' => ['baseUrl', 'timeout', 'userAgent'],
+        'ibge.getCnae' => ['baseUrl', 'timeout', 'userAgent'],
+        'ibge.getMunicipality' => ['baseUrl', 'timeout', 'userAgent'],
+        'ibge.listMunicipalities' => ['baseUrl', 'timeout', 'userAgent'],
+        'ibge.listRegions' => ['baseUrl', 'timeout', 'userAgent'],
+        'ibge.listStates' => ['baseUrl', 'timeout', 'userAgent'],
+    ];
+
+    /** @return list<string> */
+    public static function options(string $fn): array
+    {
+        return self::OPTIONS[$fn] ?? throw new \LogicException("unknown function: {$fn}");
+    }
+
     /** @param array<mixed> $given */
     private static function optionalText(string $fn, array $given, string $name, ?string $default): ?string
     {

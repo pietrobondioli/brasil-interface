@@ -69,10 +69,62 @@ final class Registry
         };
     }
 
+    /** The option names each function declares. The JSON boundary refuses any other key (C-OPT-1). */
+    public const OPTIONS = [
+        'boleto.getInfo' => ['asOf'],
+        'boleto.isValid' => [],
+        'boleto.parse' => [],
+        'cnh.generate' => [],
+        'cnh.isValid' => [],
+        'cnh.parse' => [],
+        'cnpj.format' => [],
+        'cnpj.generate' => ['formatted'],
+        'cnpj.isValid' => [],
+        'cnpj.parse' => [],
+        'cpf.format' => ['obfuscate'],
+        'cpf.generate' => ['formatted'],
+        'cpf.getInfo' => [],
+        'cpf.isValid' => [],
+        'cpf.parse' => [],
+        'currency.convertToWords' => ['fourteen'],
+        'currency.format' => [],
+        'date.getHolidays' => ['uf'],
+        'date.isHoliday' => ['uf'],
+        'ie.format' => [],
+        'ie.isValid' => ['mode'],
+        'ie.parse' => [],
+        'municipality.getByCode' => [],
+        'municipality.getCodeByName' => [],
+        'pis.format' => [],
+        'pis.generate' => ['formatted'],
+        'pis.isValid' => [],
+        'pis.parse' => [],
+        'pixCode.build' => [],
+        'pixCode.getInfo' => [],
+        'pixCode.isValid' => [],
+        'renavam.generate' => [],
+        'renavam.isValid' => [],
+        'voterId.generate' => [],
+        'voterId.getInfo' => [],
+        'voterId.isValid' => ['mode'],
+        'voterId.parse' => [],
+    ];
+
+    /** @return list<string> */
+    public static function options(string $fn): array
+    {
+        return self::OPTIONS[$fn] ?? throw new \LogicException("unknown function: {$fn}");
+    }
+
     private static function pixCodeInput(string $fn, mixed $json): \BrasilInterface\PixCodeInput
     {
         if (!is_array($json)) {
             throw new \LogicException("{$fn}: the argument is not an object");
+        }
+        $unknown = array_diff_key($json, array_flip(['amount', 'description', 'merchantCity', 'merchantName', 'pixKey', 'txid']));
+        if ($unknown !== []) {
+            $key = (string) array_key_first($unknown);
+            throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $key, "unknown field {$key}");
         }
 
         return new \BrasilInterface\PixCodeInput(

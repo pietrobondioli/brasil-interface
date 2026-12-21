@@ -76,4 +76,40 @@ final class RespondTest extends TestCase
             \BrasilInterface\Apis\Internal\Http::$transport = $seconds;
         }
     }
+
+    public function testAnUndeclaredOptionIsInvalidArgumentNamingTheKey(): void
+    {
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'ibge.listStates',
+                'message' => 'ibge.listStates: unknown option mode',
+                'rule' => null,
+                'field' => 'mode',
+            ]],
+            Respond::line('{"fn":"ibge.listStates","options":{"mode":"strict"}}'),
+        );
+    }
+
+    public function testAListOfOptionsIsInvalidArgumentNamingOptions(): void
+    {
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'ibge.listStates',
+                'message' => 'ibge.listStates: options must be an object',
+                'rule' => null,
+                'field' => 'options',
+            ]],
+            Respond::line('{"fn":"ibge.listStates","options":[]}'),
+        );
+    }
+
+    public function testAnUnknownFunctionWithOptionsIsACrash(): void
+    {
+        self::assertSame(
+            ['crash' => 'LogicException: unknown function: nope.fn'],
+            Respond::line('{"fn":"nope.fn","options":{"x":1}}'),
+        );
+    }
 }

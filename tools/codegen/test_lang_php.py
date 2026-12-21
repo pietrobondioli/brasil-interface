@@ -150,6 +150,14 @@ def test_record_lines_reads_each_field_and_defaults_an_absent_optional_to_null()
         "        if (!is_array($json)) {",
         r'            throw new \LogicException("{$fn}: the argument is not an object");',
         "        }",
+        "        $unknown = array_diff_key($json, array_flip(['code', 'note']));",
+        "        if ($unknown !== []) {",
+        "            $key = (string) array_key_first($unknown);",
+        (
+            r"            throw \BrasilInterface\BrasilInterfaceException::badArgument("
+            r'$fn, $key, "unknown field {$key}");'
+        ),
+        "        }",
         "",
         r"        return new \BrasilInterface\Info(",
         "            code: self::text($fn, $json, 'code', ''),",
@@ -268,3 +276,23 @@ def test_render_writes_the_real_spec_for_both_packages() -> None:
     assert "packages/php/src/Generated/Registry.php" in files
     assert "packages/php/apis/src/Generated/Registry.php" in files
     assert all(f"// {model.HEADER}" in text for text in files.values())
+
+
+def test_options_lines_lists_each_function_with_its_declared_options_sorted_by_id() -> None:
+    fn = make_fn(
+        options=[model.Option("obfuscate", "bool", default=False), model.Option("formatted", "bool", default=False)]
+    )
+    assert php.options_lines([make_domain([fn, make_fn("alpha")])]) == [
+        "    /** The option names each function declares. The JSON boundary refuses any other key (C-OPT-1). */",
+        "    public const OPTIONS = [",
+        "        'demo.alpha' => [],",
+        "        'demo.check' => ['formatted', 'obfuscate'],",
+        "    ];",
+        "",
+        "    /** @return list<string> */",
+        "    public static function options(string $fn): array",
+        "    {",
+        r'        return self::OPTIONS[$fn] ?? throw new \LogicException("unknown function: {$fn}");',
+        "    }",
+        "",
+    ]

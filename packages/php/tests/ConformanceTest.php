@@ -46,7 +46,8 @@ final class ConformanceTest extends TestCase
     public function testCase(array $case): void
     {
         $line = json_encode(
-            ['fn' => $case['fn'], 'args' => $case['args'], 'options' => $case['options'] ?? []],
+            // Options are an object on the wire, so an empty set is {} and not the list [] (C-OPT-1).
+            ['fn' => $case['fn'], 'args' => $case['args'], 'options' => (object) ($case['options'] ?? [])],
             JSON_THROW_ON_ERROR,
         );
         $got = self::wire(Respond::line($line));

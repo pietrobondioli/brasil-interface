@@ -123,4 +123,88 @@ final class RespondTest extends TestCase
             Respond::line('{"fn":"pixCode.build","args":[{"pixKey":5,"merchantName":"A","merchantCity":"B"}]}'),
         );
     }
+
+    public function testAnUndeclaredOptionIsInvalidArgumentNamingTheKey(): void
+    {
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'cpf.parse',
+                'message' => 'cpf.parse: unknown option mode',
+                'rule' => null,
+                'field' => 'mode',
+            ]],
+            Respond::line('{"fn":"cpf.parse","args":["52998224725"],"options":{"mode":"strict"}}'),
+        );
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'cpf.format',
+                'message' => 'cpf.format: unknown option nope',
+                'rule' => null,
+                'field' => 'nope',
+            ]],
+            Respond::line('{"fn":"cpf.format","args":["52998224725"],"options":{"obfuscate":true,"nope":1}}'),
+        );
+    }
+
+    public function testAnOptionsValueThatIsNotAnObjectIsInvalidArgumentNamingOptions(): void
+    {
+        foreach (['[]', '[1]', '"x"', '5', 'null'] as $options) {
+            self::assertSame(
+                ['error' => [
+                    'kind' => 'invalid_argument',
+                    'function' => 'cpf.format',
+                    'message' => 'cpf.format: options must be an object',
+                    'rule' => null,
+                    'field' => 'options',
+                ]],
+                Respond::line('{"fn":"cpf.format","args":["52998224725"],"options":' . $options . '}'),
+            );
+        }
+    }
+
+    public function testAMissingOptionsIsTheSameAsAnEmptyObject(): void
+    {
+        self::assertSame(
+            Respond::line('{"fn":"cpf.format","args":["52998224725"]}'),
+            Respond::line('{"fn":"cpf.format","args":["52998224725"],"options":{}}'),
+        );
+    }
+
+    public function testAnUndeclaredRecordFieldIsInvalidArgumentNamingTheField(): void
+    {
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'pixCode.build',
+                'message' => 'pixCode.build: unknown field ammount',
+                'rule' => null,
+                'field' => 'ammount',
+            ]],
+            Respond::line('{"fn":"pixCode.build","args":[{"pixKey":"k","merchantName":"A","merchantCity":"B","ammount":"1"}]}'),
+        );
+    }
+
+    public function testAnUnknownFunctionWithOptionsIsACrash(): void
+    {
+        self::assertSame(
+            ['crash' => 'LogicException: unknown function: nope.fn'],
+            Respond::line('{"fn":"nope.fn","options":{"x":1}}'),
+        );
+    }
+
+    public function testAnEmptyRecordFailsOnItsFirstField(): void
+    {
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'pixCode.build',
+                'message' => 'pixCode.build: bad pixKey',
+                'rule' => null,
+                'field' => 'pixKey',
+            ]],
+            Respond::line('{"fn":"pixCode.build","args":[{}]}'),
+        );
+    }
 }
