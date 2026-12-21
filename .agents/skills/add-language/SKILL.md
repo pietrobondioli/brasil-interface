@@ -9,10 +9,10 @@ The exemplars are `packages/ts/` and `packages/rust/`. Read them before writing 
 
 ## 1. Read (in this order)
 
-1. `spec/conventions/conventions.md` §1-6 (kinds, names, errors, null and options, normalisation, modes) and your column of `spec/conventions/naming.json`.
+1. `spec/conventions/conventions.md` (kinds, names, errors, null and options, normalisation, modes, network) and your column of `spec/conventions/naming.json`.
 2. `tools/conformance/PROTOCOL.md` (the eval protocol, `conformance.json`, `na_tags`).
-3. The behaviour docs `spec/domains/<d>/rules.en.md` for cpf, cnpj, pis, cnh, voterId, renavam, and the contracts `spec/domains/<d>/contract.json`.
-4. `tools/contract/interp.py`: the exact semantics of normalisation and the weighted-sum descriptor, in 200 lines.
+3. The behaviour docs `spec/domains/<d>/rules.en.md` and the contracts `spec/domains/<d>/contract.json` of every domain in `DOMAINS` of `tools/codegen/model.py`.
+4. `tools/contract/interp.py` (normalisation and the weighted-sum descriptor of the document numbers) and `spec/tools/descriptor.py` (the other core domains): the exact semantics.
 5. One exemplar end to end: `packages/ts/src/normalise.ts`, `digits.ts`, `domains/cpf.ts`, `eval.ts`, and its backend `tools/codegen/langs/ts.py`.
 
 ## 2. Layout
@@ -24,19 +24,22 @@ packages/<unit>/
   <manifest>          package name from naming.json; zero runtime dependencies in core
   src/...             error type, normalise, check digits, one module per domain, eval adapter
   tests/...           native unit tests (the language's usual dir: test/ in Ruby, Elixir, Dart): a few idiomatic tests per domain, plus one in-process conformance test (below)
+  apis/               the second package: network clients, its own manifest, conformance.json ("package": "apis"), src and tests
 tools/codegen/langs/<unit>.py   render(domains) -> {path: text}: eval dispatch, signature pins, contract data tables
 tools/codegen/test_lang_<unit>.py   its tests: the tools unit gates ruff ALL, pyright strict and 100% line and branch coverage
 ```
 
-The directory is `packages/<unit>`, except where the package id is a path: Go lives in `packages/go/brasilinterface` (its module path) and is mapped to unit `go` in `scripts/ci_plan.py` and the root `Makefile`.
+The `apis` package holds the network functions (C-NET-4). It imports nothing from core, and the same Makefile runs the gates of both.
+
+The directory is `packages/<unit>`, except where the package id is a path: Go lives in `packages/go/brasilinterface` and `packages/go/brasilinterface-apis` (its module paths) and is mapped to unit `go` in `scripts/ci_plan.py` and the root `Makefile`.
 
 `python3 -E -s -m tools.codegen.main` (from the repo root) runs every backend, so it also rewrites other units' generated files. Commit only your own; when several people edit units at once, run it on a scratch copy of `spec/` and `tools/`.
 
 `conformance` target: build the eval program, then from the repo root
-`python3 -E -s -m tools.conformance.run packages/<unit>` and `python3 -E -s -m tools.conformance.fuzz packages/<unit> --n 10000`.
+`python3 -E -s -m tools.conformance.run packages/<unit>`, the same for `packages/<unit>/apis`, and `python3 -E -s -m tools.conformance.fuzz packages/<unit> --n 10000`.
 CI then runs `make differential UNIT=<unit>`: the same fuzz against the Lean oracle on every modelled domain, CNH included.
 
-**Coverage.** `test` fails below 100% lines and branches on the library, generated code included. Count conformance in process: the eval handler lives in the library (the eval program is only the stdin/stdout loop), and one test loads every case from `spec-draft/cases/` (walk up to find it), skips `property` cases and `na_tags`, and judges like `run.py` `check()`. Exemplars: `packages/ts/test/conformance.test.ts`, `packages/rust/conformance/tests/cases.rs`. Delete dead defensive code and unreachable retries instead of testing them; inject the random source to test reachable retries.
+**Coverage.** `test` fails below 100% lines and branches on the library, generated code included. Count conformance in process: the eval handler lives in the library (the eval program is only the stdin/stdout loop), and one test loads every case from `spec/cases/` and `tools/replay/cases/` (walk up to find them), skips `property` cases and `na_tags`, and judges like `run.py` `check()`. Exemplars: `packages/ts/test/conformance.test.ts`, `packages/rust/conformance/tests/cases.rs`. The network cases run against `tools/replay/server.py`, started as a script; no test calls a live service. Delete dead defensive code and unreachable retries instead of testing them; inject the random source to test reachable retries.
 
 **Mutation.** Where the language has a tool (Stryker, cargo-mutants, mutmut, PIT, Infection, Stryker.NET, gremlins), a `mutation` target writes `mutation.json` `{"killed", "total"}` and exits 0 when mutants only survive. Add the unit's score to `.github/mutation-baseline.json`; the nightly ratchet opens an issue on a drop.
 
@@ -45,10 +48,11 @@ CI then runs `make differential UNIT=<unit>`: the same fuzz against the Lean ora
 1. **Error type** (C-ERR-3/4): one type, `kind` enum (invalid_input, invalid_check_digit, invalid_argument, unsupported, out_of_range), `function` (spec id), message. Use the name in naming.json.
 2. **Normalise** (C-NORM): length cap 256 **code points** first; trim the exact White_Space set (U+0009-000D, U+0020, U+0085, U+00A0, U+1680, U+2000-200A, U+2028, U+2029, U+202F, U+205F, U+3000); drop the domain separators anywhere; upper-case ASCII a-z only (CNPJ); check length and ASCII alphabet. Return the canonical form or fail.
 3. **Check digits**: one weighted-sum helper (`sum(value(c) * w)`, value = code - 48 so CNPJ letters work), then each domain's map from its doc table. CNH is the custom `dsc` rule (cnh.R4, R5). voterId: remainder map with the SP/MG mode rule; DV2 uses DV1 as written.
-4. **Domains**, in family order: cpf, cnpj, pis, renavam, voterId, cnh. Exactly the functions in the codegen model (catalog `ship` + `doc: written`), 22 in total; nothing more (no public symbol without a spec id).
+4. **Domains**: the document numbers first (cpf, cnpj, pis, renavam, voterId, cnh), then ie, municipality, currency, date, boleto, pixCode. Exactly the functions in the codegen model (catalog `ship` + `doc: written`), 37 in core and 6 in `apis`; nothing more (no public symbol without a spec id).
 5. **Options**: in the language's style from naming.json `options` and `optionsType` (kwargs, named params, Java builder, C# overload + `{Op}Options` record with `init` properties, Go functional options `With{Option}`). Mode is `permissive` (default) or `strict`. Error kind members follow naming.json `errorKind`.
 6. **Eval adapter + codegen backend**: generated dispatch from `tools/codegen/model.py`; only the library error type becomes `{"error": {...}}`; anything else is `{"crash": ...}`. The backend also emits every contract `data` table (key -> `{rule, values}`) as a constant; `getInfo` reads that constant, never a retyped table (a function with a `lookup` entry needs no hand-written logic at all). Generated code must already pass the language formatter. Run `python3 -E -s -m tools.codegen.main`.
-7. **Native tests, Makefile, conformance.json.** Then `nix develop .#<unit> -c make ci UNIT=<unit>` from the repo root until green.
+7. **`apis`**: error type with the C-ERR-2 kinds, one client options type (C-NET-5), one GET with the C-NET-3 retries, then bcbSgs and ibge.
+8. **Native tests, Makefile, conformance.json.** Then `nix develop .#<unit> -c make ci UNIT=<unit>` from the repo root until green.
 
 ## 4. Traps (each one was hit or nearly hit)
 
@@ -71,6 +75,9 @@ CI then runs `make differential UNIT=<unit>`: the same fuzz against the Lean ora
 | Helpers exported by accident | Go | Put them in `internal/`; lint with `.golangci.yml`; `gofumpt -l` exits 0 even with output, so test its output is empty |
 | SDK not found or nullable warnings off | C# | Use the shell's `DOTNET_ROOT`; `<Nullable>enable</Nullable>` and warnings as errors |
 | Locale-dependent case and formatting | Java | `Locale.ROOT`; Error Prone needs the `--add-exports` lines in `.mvn/jvm.config`; NullAway in tests too |
+| The HTTP library follows redirects | most; not Ruby `net/http` or Java `HttpClient` | Turn it off (C-NET-6); case `ibge.listStates.0005` fails if a client follows one |
+| The timeout covers one socket read, not the whole reply | Python `urllib`, Ruby `net/http`, Java `HttpClient` (headers only) | A deadline over the request and its body |
+| `$` in a regex matches before a final newline | Python, PHP, Ruby, Elixir, C# | `\Z`, `\z` or the `D` flag |
 | Native gems link the host libm | Ruby, any native build | The flake shells unset `NIX_CFLAGS_LINK` and `LD_LIBRARY_PATH`; never add host `-L` paths |
 
 ## 5. Done
