@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+# Binary evidence and archives.
+*.pdf binary
+*.zip binary
+
+# Lock files: reviewed by tools (OSV-Scanner, Renovate), collapsed in diffs.
+*.lock linguist-generated=true -diff
+package-lock.json linguist-generated=true -diff
+packages.lock.json linguist-generated=true -diff
+go.sum linguist-generated=true -diff
+lake-manifest.json linguist-generated=true

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# gitleaks on staged files. Run inside `nix develop` (any shell has gitleaks); refuses to commit without it.
+set -euo pipefail
+if ! command -v gitleaks >/dev/null; then
+  echo "pre-commit: gitleaks not found; run inside 'nix develop' (make setup-hooks)" >&2
+  exit 1
+fi
+gitleaks git --staged --no-banner --redact

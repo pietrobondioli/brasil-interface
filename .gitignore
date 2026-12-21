@@ -1,5 +1,8 @@
+__pycache__/
 node_modules/
-coverage/
+target/
 dist/
-lib/
-tsconfig.tsbuildinfo
+.lake/
+results/
+.direnv/
+*.log
