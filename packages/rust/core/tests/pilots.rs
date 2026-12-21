@@ -50,3 +50,9 @@ fn good_friday_follows_easter() {
         assert!(holidays.iter().any(|holiday| holiday.date == day), "{day}");
     }
 }
+
+#[test]
+fn a_working_day_is_not_a_holiday() {
+    assert_eq!(date::is_holiday("2026-12-24").ok(), Some(false));
+    assert_eq!(date::is_holiday("2026-12-25").ok(), Some(true));
+}

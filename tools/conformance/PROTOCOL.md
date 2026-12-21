@@ -22,6 +22,7 @@ Rules for the adapter (the only per-language code besides the library):
 - Never catch broad exceptions into `error`. Only the library error type becomes `error`; everything else is `crash`.
 - An option value the type system cannot represent (an unknown enum string in a typed-enum language) cannot be sent. Such cases carry the tag `bad-option-value`; a language lists it in `na_tags` (below) instead of faking it.
 - Numbers as identifier args (tag `dynamic-only`, C-NORM-1) are sent only to dynamic languages.
+- The tag `library-resend` marks a case that counts the connections of one call. Java lists it: `java.net.http` sends a GET once more on its own when the server closes the connection without a reply, and has no switch for it. Its own unit tests count our retries.
 
 - An `apis` adapter gets `timeout` in seconds and converts it to the language's own type (C-NET-2).
 

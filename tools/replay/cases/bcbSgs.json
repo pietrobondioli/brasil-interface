@@ -819,7 +819,10 @@
     "bcbSgs.R8",
     "bcbSgs.R9"
    ],
-   "fixture": "getSeries-x011"
+   "fixture": "getSeries-x011",
+   "tags": [
+    "library-resend"
+   ]
   },
   {
    "id": "bcbSgs.getSeries.x012",

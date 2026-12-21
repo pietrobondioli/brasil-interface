@@ -1017,6 +1017,176 @@
    "fixture": "sem-requisicao"
   },
   {
+   "id": "ibge.listStates.x027",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "userAgent": "a\r\nX-Other: 1"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "ibge.listStates.x028",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "userAgent": ""
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "ibge.listStates.x029",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "userAgent": "  "
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "ibge.listStates.x030",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "userAgent": "navegação"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "ibge.listStates.x031",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "userAgent": "a"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "ibge.listStates.x032",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "baseUrl": "https://exa mple.com"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "ibge.listStates.x033",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "baseUrl": " https://example.com"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "ibge.listStates.x034",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "baseUrl": "https://example.com\n"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "ibge.listStates.x035",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "baseUrl": "https://example.com/\u0001"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "ibge.listStates.x036",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "baseUrl": "https://exemplo-ação.com.br"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
    "id": "ibge.listRegions.x001",
    "fn": "ibge.listRegions",
    "args": [],
