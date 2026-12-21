@@ -1,6 +1,6 @@
 import { BrasilInterfaceError, badArgument } from "../errors.js";
 import { trim } from "../normalise.js";
-import { rejectExtra } from "../options.js";
+import { isRecord, rejectExtra } from "../options.js";
 
 export interface PixCodeInput {
   readonly pixKey: string;
@@ -186,7 +186,7 @@ export function getInfo(value: string, extra?: unknown): PixCodeInfo {
 
 /** Every field keeps its rule, and there is no other field (R34). */
 function checkFields(fields: unknown): void {
-  if (typeof fields !== "object" || fields === null) {
+  if (!isRecord(fields)) {
     throw badField("fields");
   }
   const unknown = Object.keys(fields).find((key) => !Object.hasOwn(INPUT, key));

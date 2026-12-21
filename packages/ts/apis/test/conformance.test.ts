@@ -97,4 +97,15 @@ describe("respond", () => {
       },
     });
   });
+
+  it.each([
+    [null, "options"],
+    [[], "options"],
+    ["x", "options"],
+    [{ timeout: "1" }, "timeout"],
+    [{ timeout: null }, "timeout"],
+  ])("refuses the options %o, naming %s", async (options, field) => {
+    const line = JSON.stringify({ fn: "ibge.listStates", options });
+    expect(await respond(line)).toMatchObject({ error: { kind: "invalid_argument", field } });
+  });
 });

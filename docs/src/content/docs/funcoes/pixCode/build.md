@@ -92,3 +92,6 @@ Gera um BR Code Pix estático a partir de chave, nome, cidade e, se houver, valo
 | `{"pixKey": "123456789", "merchantName": "Fulano de Tal", "me… (198 chars)` | — | erro: `invalid_argument` | convention |
 | `{"pixKey": 12345, "merchantName": "Fulano de Tal", "merchant… (129 chars)` | — | erro: `invalid_argument` | convention |
 | `{"pixKey": "123456789", "merchantName": "Fulano de Tal", "me… (104 chars)` | — | erro: `invalid_argument` | convention |
+| `null` | — | erro: `invalid_argument` | convention |
+| `[]` | — | erro: `invalid_argument` | convention |
+| `"52998224725"` | — | erro: `invalid_argument` | convention |

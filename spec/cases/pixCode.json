@@ -761,6 +761,72 @@
    ]
   },
   {
+   "id": "pixCode.build.0030",
+   "fn": "pixCode.build",
+   "args": [
+    null
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "pixCode.R34"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "pixCode.build.0031",
+   "fn": "pixCode.build",
+   "args": [
+    []
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "pixCode.R34"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "pixCode.build.0032",
+   "fn": "pixCode.build",
+   "args": [
+    "52998224725"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "pixCode.R34"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
    "id": "pixCode.getInfo.0001",
    "fn": "pixCode.getInfo",
    "args": [

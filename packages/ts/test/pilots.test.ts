@@ -43,10 +43,11 @@ describe("options", () => {
 });
 
 describe("pixCode.build", () => {
-  it.each([null, "x", 1])("refuses %o as the input", (input) => {
+  it.each([null, "x", 1, [], [{}]])("refuses %o as the input", (input) => {
     expect(thrown(() => pixCode.build(input as never))).toMatchObject({
       kind: "invalid_argument",
       function: "pixCode.build",
+      field: "fields",
     });
   });
 });
