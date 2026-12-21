@@ -64,7 +64,7 @@ CI then runs `make differential UNIT=<unit>`: the same fuzz against the Lean ora
 | Upper-case folds non-ASCII (`ç` to `Ç`, `ß` to `SS`, Turkish `i`) | Python `upper`, Ruby `upcase`, Java `toUpperCase()`, C# `ToUpper`, Elixir `String.upcase`, Dart `toUpperCase` | Map `a`-`z` only |
 | Catching every exception in the adapter hides C-ERR-6 bugs | all | Catch only the library error type |
 | A typed enum cannot carry `mode: "loose"` | Java, C#, Go, Rust, Dart | Put `bad-option-value` in `na_tags`; dynamic languages run it. PHP can run it by taking `Mode\|string` |
-| Unknown option names (`unknown-option` cases) | Typed languages, Dart, and named-argument languages (Python, Ruby, PHP) cannot pass them or raise a native error | Put `unknown-option` in `na_tags` (C-OPT-1). TS and Elixir run them: reject every undeclared key with `invalid_argument`, also on functions with no options |
+| Unknown option names (`unknown-option` cases) dropped without an error | all; the library of a typed or named-argument language cannot receive one, so only the adapter sees it | Generate the declared option keys per function. The adapter checks `options` against them before the call, also on functions with no options, and checks record keys too: `invalid_argument` with `field` = the key (C-OPT-1). Do not put the tag in `na_tags` |
 | Numbers as identifiers | static languages cannot pass them | `dynamic-only` in `na_tags`; dynamic languages return false / invalid_input |
 | Generator never draws one end of a range | all | voterId UF is 01-28 inclusive (28 = Exterior) |
 | Property cases (`generateIsValid`, `formatParseRoundTrip`) | all | Nothing to do: the shared runner composes them from your eval program |

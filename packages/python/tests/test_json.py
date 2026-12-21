@@ -3,7 +3,10 @@
 
 from dataclasses import dataclass
 
+import pytest
+
 from brasil_interface._json import record, to_json
+from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
 
 @dataclass(frozen=True, slots=True)
@@ -16,12 +19,25 @@ class Pair:
 
 def test_record_reads_camel_case_keys_as_snake_case() -> None:
     """A JSON object becomes the record with its keys in snake_case."""
-    assert record(Pair, {"pixKey": "a", "merchantName": "b"}) == Pair("a", "b")
+    assert record("demo.build", Pair, {"pixKey": "a", "merchantName": "b"}) == Pair("a", "b")
+
+
+def test_record_refuses_a_key_it_does_not_declare() -> None:
+    """A typo in a field name is an error that names it, and so is the snake_case name."""
+    for key in ("ammount", "pix_key"):
+        with pytest.raises(BrasilInterfaceError) as caught:
+            record("demo.build", Pair, {key: "a"})
+        error = caught.value
+        assert (error.kind, error.function, error.field) == (
+            ErrorKind.INVALID_ARGUMENT,
+            "demo.build",
+            key,
+        )
 
 
 def test_record_passes_a_value_that_is_not_an_object_through() -> None:
     """The library refuses a non-object record, so it must reach the library unchanged."""
-    got: object = record(Pair, "not an object")
+    got: object = record("demo.build", Pair, "not an object")
     assert got == "not an object"
 
 

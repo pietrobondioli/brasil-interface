@@ -74,15 +74,15 @@ def py_type(d: model.Domain, t: str) -> str:
     return f"{module(d)}.{name}"
 
 
-def argument(d: model.Domain, p: model.Param, i: int) -> str:
+def argument(d: model.Domain, f: model.Function, p: model.Param, i: int) -> str:
     """Return the expression that reads argument i. A record is built from its JSON object."""
     name = model.record_name(p["type"])
-    return f"a[{i}]" if name is None else f"record({module(d)}.{name}, a[{i}])"
+    return f"a[{i}]" if name is None else f'record("{f.id}", {module(d)}.{name}, a[{i}])'
 
 
 def entry(d: model.Domain, f: model.Function) -> list[str]:
     """Return the registry entry of one function."""
-    args = [argument(d, p, i) for i, p in enumerate(f.params)] + (["**o"] if f.options else [])
+    args = [argument(d, f, p, i) for i, p in enumerate(f.params)] + (["**o"] if f.options else [])
     a = "a" if f.params else "_a"
     o = "o" if f.options else "_o"
     call = f"lambda {a}, {o}: {module(d)}.{names.snake(f.op)}({', '.join(args)})"

@@ -261,7 +261,7 @@ Reserved `tags` (any other tag is free text):
 |---|---|
 | `dynamic-only` | The case passes a non-string or a missing argument (C-NORM-1). A statically typed language cannot express it and reports `n/a` |
 | `bad-option-value` | The case passes an option value outside its enum (C-OPT-2). A language whose options are typed enums reports `n/a` |
-| `unknown-option` | The case passes an option name the function does not have, also to a function with no options, or a record field the type does not have (C-OPT-1). Static languages, Dart and named-argument languages (Python, Ruby, PHP) report `n/a` |
+| `unknown-option` | The case passes an option name the function does not have, also to a function with no options, or a record field the type does not have (C-OPT-1). The library of a static or named-argument language cannot receive such a key, but its eval adapter can, and rejects it with `invalid_argument`, so the case runs. An adapter that refuses the whole request instead (Rust) reports `n/a` |
 | `unconfirmed` | The expected value rests on a row marked unconfirmed in the doc. A source change must revisit it |
 
 `n/a` is not a skip: each language lists the reserved tags it cannot express, and the runner counts only those cases as `n/a`.

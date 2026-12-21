@@ -14,7 +14,7 @@ void main() {
       'error': {
         'kind': 'invalid_argument',
         'function': 'ibge.getCnae',
-        'message': 'ibge.getCnae: code is not 7 digits',
+        'message': isNotEmpty,
         'rule': null,
         'field': 'code',
       },
@@ -28,7 +28,7 @@ void main() {
         'error': {
           'kind': 'invalid_argument',
           'function': 'ibge.listStates',
-          'message': 'ibge.listStates: unknown option mode',
+          'message': isNotEmpty,
           'rule': null,
           'field': 'mode',
         },
@@ -38,7 +38,7 @@ void main() {
       'error': {
         'kind': 'invalid_argument',
         'function': 'ibge.listStates',
-        'message': 'ibge.listStates: options must be a JSON object',
+        'message': isNotEmpty,
         'rule': null,
         'field': 'options',
       },

@@ -88,10 +88,10 @@ def test_static_type_and_default_of_each_kind_of_option() -> None:
 
 
 def test_argument_reads_a_record_from_its_json_object() -> None:
-    domain = make_domain([])
-    assert python.argument(domain, {"name": "value", "type": "string"}, 0) == "a[0]"
+    domain, check = make_domain([]), make_fn()
+    assert python.argument(domain, check, {"name": "value", "type": "string"}, 0) == "a[0]"
     info: model.Param = {"name": "info", "type": "record<Info>"}
-    assert python.argument(domain, info, 1) == "record(demo.Info, a[1])"
+    assert python.argument(domain, check, info, 1) == 'record("demo.check", demo.Info, a[1])'
 
 
 def test_entry_calls_the_function_with_its_params_and_options() -> None:

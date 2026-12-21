@@ -2,9 +2,14 @@
 """JSON to records and records to JSON, for the eval adapter (C-NAME-5)."""
 
 import dataclasses
+import inspect
 import re
-from collections.abc import Callable, Sequence
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
+
+from brasil_interface.errors import bad_argument
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 
 def snake(name: str) -> str:
@@ -18,11 +23,19 @@ def camel(name: str) -> str:
     return head + "".join(part.capitalize() for part in rest)
 
 
-def record[T](cls: Callable[..., T], value: object) -> T:
-    """Return the record of a JSON object, or the value itself when it is not one."""
+def record[T](fn: str, cls: type[T], value: object) -> T:
+    """Return the record of a JSON object, or the value itself when it is not one.
+
+    A key the record does not declare is invalid_argument (C-OPT-1).
+    """
     if not isinstance(value, dict):
         return cast("T", value)
-    return cls(**{snake(k): v for k, v in cast("dict[str, Any]", value).items()})
+    given = cast("dict[str, Any]", value)
+    declared = {camel(name) for name in inspect.signature(cls).parameters}
+    for key in given:
+        if key not in declared:
+            raise bad_argument(fn, key, f"unknown field {key}")
+    return cls(**{snake(k): v for k, v in given.items()})
 
 
 def to_json(value: object) -> object:

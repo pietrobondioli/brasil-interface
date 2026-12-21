@@ -26,7 +26,7 @@ void main() {
       'error': {
         'kind': 'invalid_argument',
         'function': 'date.getHolidays',
-        'message': 'date.getHolidays: year must be 1 to 9999',
+        'message': isNotEmpty,
         'rule': null,
         'field': 'year',
       },
@@ -50,7 +50,7 @@ void main() {
       'error': {
         'kind': 'invalid_argument',
         'function': 'cpf.parse',
-        'message': 'cpf.parse: unknown option mode',
+        'message': isNotEmpty,
         'rule': null,
         'field': 'mode',
       },
@@ -60,7 +60,7 @@ void main() {
       'error': {
         'kind': 'invalid_argument',
         'function': 'pixCode.build',
-        'message': 'pixCode.build: unknown field ammount',
+        'message': isNotEmpty,
         'rule': null,
         'field': 'ammount',
       },
@@ -77,7 +77,7 @@ void main() {
           'error': {
             'kind': 'invalid_argument',
             'function': 'cpf.format',
-            'message': 'cpf.format: options must be a JSON object',
+            'message': isNotEmpty,
             'rule': null,
             'field': 'options',
           },

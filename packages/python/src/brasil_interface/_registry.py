@@ -153,7 +153,7 @@ REGISTRY: Final[Mapping[str, Entry]] = {
         (),
     ),
     "pixCode.build": Entry(
-        lambda a, _o: pix_code.build(record(pix_code.PixCodeInput, a[0])),
+        lambda a, _o: pix_code.build(record("pixCode.build", pix_code.PixCodeInput, a[0])),
         (),
     ),
     "renavam.isValid": Entry(
