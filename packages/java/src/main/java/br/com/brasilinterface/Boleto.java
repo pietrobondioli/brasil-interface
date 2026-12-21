@@ -220,7 +220,10 @@ public final class Boleto {
     }
     long day = from + Math.floorMod(factor - (from - BASE), CYCLE);
     if (!IsoDate.inRange(day)) {
-      throw fail(ErrorKind.INVALID_ARGUMENT, "asOf puts the due date outside years 0001 to 9999");
+      throw BrasilInterfaceException.badArgument(
+          "boleto.getInfo",
+          "asOf",
+          "boleto.getInfo: asOf puts the due date outside years 0001 to 9999");
     }
     return Optional.of(IsoDate.isoDate(day));
   }
@@ -228,7 +231,8 @@ public final class Boleto {
   /** Throws when {@code asOf} is not an ISO date (boleto.R19). */
   private static void checkAsOf(Optional<String> asOf) {
     if (asOf.isPresent() && IsoDate.parseDay(asOf.get()).isEmpty()) {
-      throw fail(ErrorKind.INVALID_ARGUMENT, "asOf is not an ISO date");
+      throw BrasilInterfaceException.badArgument(
+          "boleto.getInfo", "asOf", "boleto.getInfo: asOf is not an ISO date");
     }
   }
 

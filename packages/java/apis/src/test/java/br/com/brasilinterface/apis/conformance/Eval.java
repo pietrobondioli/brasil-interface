@@ -50,6 +50,9 @@ public final class Eval {
       Map<String, Object> error = new LinkedHashMap<>();
       error.put("kind", e.getKind().name().toLowerCase(Locale.ROOT));
       error.put("function", e.getFunction());
+      error.put("message", e.getMessage());
+      error.put("rule", e.getRule().orElse(null));
+      error.put("field", e.getField().orElse(null));
       // Whole seconds, as the other packages write them (C-NET-3).
       e.getRetryAfter()
           .ifPresent(d -> error.put("retryAfter", Math.round(d.getSeconds() + d.getNano() / 1e9)));

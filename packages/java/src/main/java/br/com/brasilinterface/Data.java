@@ -23,38 +23,6 @@ final class Data {
           Map.entry("9", List.of("PR", "SC")),
           Map.entry("0", List.of("RS")));
 
-  // voterId.R3
-  static final Map<String, String> VOTER_ID_UF_CODES =
-      Map.ofEntries(
-          Map.entry("01", "SP"),
-          Map.entry("02", "MG"),
-          Map.entry("03", "RJ"),
-          Map.entry("04", "RS"),
-          Map.entry("05", "BA"),
-          Map.entry("06", "PR"),
-          Map.entry("07", "CE"),
-          Map.entry("08", "PE"),
-          Map.entry("09", "SC"),
-          Map.entry("10", "GO"),
-          Map.entry("11", "MA"),
-          Map.entry("12", "PB"),
-          Map.entry("13", "PA"),
-          Map.entry("14", "ES"),
-          Map.entry("15", "PI"),
-          Map.entry("16", "RN"),
-          Map.entry("17", "AL"),
-          Map.entry("18", "MT"),
-          Map.entry("19", "MS"),
-          Map.entry("20", "DF"),
-          Map.entry("21", "SE"),
-          Map.entry("22", "AM"),
-          Map.entry("23", "RO"),
-          Map.entry("24", "AC"),
-          Map.entry("25", "AP"),
-          Map.entry("26", "RR"),
-          Map.entry("27", "TO"),
-          Map.entry("28", "Exterior"));
-
   // date.R14: uf, rule, validFrom, validUntil, answer, name
   static final List<String> DATE_HOLIDAYS =
       List.of(
@@ -118,4 +86,36 @@ final class Data {
           TO|09-08|||unsupported|Nossa Senhora da Natividade
           TO|03-18|||unsupported|
           """);
+
+  // voterId.R3
+  static final Map<String, String> VOTER_ID_UF_CODES =
+      Map.ofEntries(
+          Map.entry("01", "SP"),
+          Map.entry("02", "MG"),
+          Map.entry("03", "RJ"),
+          Map.entry("04", "RS"),
+          Map.entry("05", "BA"),
+          Map.entry("06", "PR"),
+          Map.entry("07", "CE"),
+          Map.entry("08", "PE"),
+          Map.entry("09", "SC"),
+          Map.entry("10", "GO"),
+          Map.entry("11", "MA"),
+          Map.entry("12", "PB"),
+          Map.entry("13", "PA"),
+          Map.entry("14", "ES"),
+          Map.entry("15", "PI"),
+          Map.entry("16", "RN"),
+          Map.entry("17", "AL"),
+          Map.entry("18", "MT"),
+          Map.entry("19", "MS"),
+          Map.entry("20", "DF"),
+          Map.entry("21", "SE"),
+          Map.entry("22", "AM"),
+          Map.entry("23", "RO"),
+          Map.entry("24", "AC"),
+          Map.entry("25", "AP"),
+          Map.entry("26", "RR"),
+          Map.entry("27", "TO"),
+          Map.entry("28", "Exterior"));
 }

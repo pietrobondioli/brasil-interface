@@ -247,7 +247,7 @@ public final class PixCode {
 
   private static BrasilInterfaceException badField(String field) {
     String fn = "pixCode.build";
-    return new BrasilInterfaceException(ErrorKind.INVALID_ARGUMENT, fn, fn + ": bad " + field);
+    return BrasilInterfaceException.badArgument(fn, field, fn + ": bad " + field);
   }
 
   /** One field: ID, two-digit length, value (R3). */

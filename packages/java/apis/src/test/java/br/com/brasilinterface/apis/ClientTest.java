@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Function;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
@@ -68,11 +69,34 @@ class ClientTest {
       "https://ho st",
       "https://host/ ",
       "https://ho|st",
-      "https://h" + (char) 0xe9 + "st"
+      "https://h" + (char) 0xe9 + "st",
+      "https://host?",
+      "https://host#",
+      "https://host/?a=1",
+      "https://host/#x"
     };
     for (String baseUrl : bad) {
       assertInvalid(() -> clientWith(baseUrl, Duration.ofSeconds(1)));
     }
+  }
+
+  @Test
+  void invalidArgumentNamesItsOptionAndHasNoRule() {
+    BrasilInterfaceApiException error =
+        assertThrows(
+            BrasilInterfaceApiException.class,
+            () -> clientWith("http://h?", Duration.ofSeconds(1)));
+    assertEquals(Optional.of("baseUrl"), error.getField());
+    assertEquals(Optional.empty(), error.getRule());
+    assertEquals(
+        Optional.of("timeout"),
+        assertThrows(
+                BrasilInterfaceApiException.class, () -> clientWith("https://host", Duration.ZERO))
+            .getField());
+    BrasilInterfaceApiException code =
+        assertThrows(BrasilInterfaceApiException.class, () -> Text.codeOf(FN, "x"));
+    assertEquals(Optional.of("code"), code.getField());
+    assertEquals(Optional.empty(), code.getRule());
   }
 
   @Test

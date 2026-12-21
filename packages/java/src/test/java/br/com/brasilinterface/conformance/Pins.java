@@ -28,6 +28,19 @@ final class Pins {
     R apply(A a, B b, C c);
   }
 
+  static final Function<String, Boolean> BOLETO_IS_VALID = Boleto::isValid;
+  static final Function<String, String> BOLETO_PARSE = Boleto::parse;
+  static final Function<String, Boleto.BoletoInfo> BOLETO_GET_INFO = Boleto::getInfo;
+  static final BiFunction<String, Boleto.GetInfoOptions, Boleto.BoletoInfo>
+      BOLETO_GET_INFO_WITH_OPTIONS = Boleto::getInfo;
+  static final Function<String, Boolean> CNH_IS_VALID = Cnh::isValid;
+  static final Function<String, String> CNH_PARSE = Cnh::parse;
+  static final Supplier<String> CNH_GENERATE = Cnh::generate;
+  static final Function<String, Boolean> CNPJ_IS_VALID = Cnpj::isValid;
+  static final Function<String, String> CNPJ_FORMAT = Cnpj::format;
+  static final Function<String, String> CNPJ_PARSE = Cnpj::parse;
+  static final Supplier<String> CNPJ_GENERATE = Cnpj::generate;
+  static final Function<Cnpj.GenerateOptions, String> CNPJ_GENERATE_WITH_OPTIONS = Cnpj::generate;
   static final Function<String, Boolean> CPF_IS_VALID = Cpf::isValid;
   static final Function<String, String> CPF_FORMAT = Cpf::format;
   static final BiFunction<String, Cpf.FormatOptions, String> CPF_FORMAT_WITH_OPTIONS = Cpf::format;
@@ -35,36 +48,6 @@ final class Pins {
   static final Supplier<String> CPF_GENERATE = Cpf::generate;
   static final Function<Cpf.GenerateOptions, String> CPF_GENERATE_WITH_OPTIONS = Cpf::generate;
   static final Function<String, Cpf.CpfInfo> CPF_GET_INFO = Cpf::getInfo;
-  static final Function<String, Boolean> CNPJ_IS_VALID = Cnpj::isValid;
-  static final Function<String, String> CNPJ_FORMAT = Cnpj::format;
-  static final Function<String, String> CNPJ_PARSE = Cnpj::parse;
-  static final Supplier<String> CNPJ_GENERATE = Cnpj::generate;
-  static final Function<Cnpj.GenerateOptions, String> CNPJ_GENERATE_WITH_OPTIONS = Cnpj::generate;
-  static final Function<String, Boolean> PIS_IS_VALID = Pis::isValid;
-  static final Function<String, String> PIS_FORMAT = Pis::format;
-  static final Function<String, String> PIS_PARSE = Pis::parse;
-  static final Supplier<String> PIS_GENERATE = Pis::generate;
-  static final Function<Pis.GenerateOptions, String> PIS_GENERATE_WITH_OPTIONS = Pis::generate;
-  static final Function<String, Boolean> CNH_IS_VALID = Cnh::isValid;
-  static final Function<String, String> CNH_PARSE = Cnh::parse;
-  static final Supplier<String> CNH_GENERATE = Cnh::generate;
-  static final Function<String, Boolean> VOTER_ID_IS_VALID = VoterId::isValid;
-  static final BiFunction<String, VoterId.IsValidOptions, Boolean> VOTER_ID_IS_VALID_WITH_OPTIONS =
-      VoterId::isValid;
-  static final Function<String, String> VOTER_ID_PARSE = VoterId::parse;
-  static final Supplier<String> VOTER_ID_GENERATE = VoterId::generate;
-  static final Function<String, VoterId.VoterIdInfo> VOTER_ID_GET_INFO = VoterId::getInfo;
-  static final Function<String, Boolean> RENAVAM_IS_VALID = Renavam::isValid;
-  static final Supplier<String> RENAVAM_GENERATE = Renavam::generate;
-  static final BiFunction<String, String, Boolean> IE_IS_VALID = Ie::isValid;
-  static final Function3<String, String, Ie.IsValidOptions, Boolean> IE_IS_VALID_WITH_OPTIONS =
-      Ie::isValid;
-  static final BiFunction<String, String, String> IE_FORMAT = Ie::format;
-  static final BiFunction<String, String, String> IE_PARSE = Ie::parse;
-  static final Function<String, Optional<Municipality.MunicipalityInfo>> MUNICIPALITY_GET_BY_CODE =
-      Municipality::getByCode;
-  static final BiFunction<String, String, Optional<String>> MUNICIPALITY_GET_CODE_BY_NAME =
-      Municipality::getCodeByName;
   static final Function<String, String> CURRENCY_FORMAT = BrCurrency::format;
   static final Function<String, String> CURRENCY_CONVERT_TO_WORDS = BrCurrency::convertToWords;
   static final BiFunction<String, BrCurrency.ConvertToWordsOptions, String>
@@ -75,12 +58,29 @@ final class Pins {
   static final Function<Long, List<BrDate.Holiday>> DATE_GET_HOLIDAYS = BrDate::getHolidays;
   static final BiFunction<Long, BrDate.GetHolidaysOptions, List<BrDate.Holiday>>
       DATE_GET_HOLIDAYS_WITH_OPTIONS = BrDate::getHolidays;
+  static final BiFunction<String, String, Boolean> IE_IS_VALID = Ie::isValid;
+  static final Function3<String, String, Ie.IsValidOptions, Boolean> IE_IS_VALID_WITH_OPTIONS =
+      Ie::isValid;
+  static final BiFunction<String, String, String> IE_FORMAT = Ie::format;
+  static final BiFunction<String, String, String> IE_PARSE = Ie::parse;
+  static final Function<String, Optional<Municipality.MunicipalityInfo>> MUNICIPALITY_GET_BY_CODE =
+      Municipality::getByCode;
+  static final BiFunction<String, String, Optional<String>> MUNICIPALITY_GET_CODE_BY_NAME =
+      Municipality::getCodeByName;
+  static final Function<String, Boolean> PIS_IS_VALID = Pis::isValid;
+  static final Function<String, String> PIS_FORMAT = Pis::format;
+  static final Function<String, String> PIS_PARSE = Pis::parse;
+  static final Supplier<String> PIS_GENERATE = Pis::generate;
+  static final Function<Pis.GenerateOptions, String> PIS_GENERATE_WITH_OPTIONS = Pis::generate;
   static final Function<String, Boolean> PIX_CODE_IS_VALID = PixCode::isValid;
   static final Function<String, PixCode.PixCodeInfo> PIX_CODE_GET_INFO = PixCode::getInfo;
   static final Function<PixCode.PixCodeInput, String> PIX_CODE_BUILD = PixCode::build;
-  static final Function<String, Boolean> BOLETO_IS_VALID = Boleto::isValid;
-  static final Function<String, String> BOLETO_PARSE = Boleto::parse;
-  static final Function<String, Boleto.BoletoInfo> BOLETO_GET_INFO = Boleto::getInfo;
-  static final BiFunction<String, Boleto.GetInfoOptions, Boleto.BoletoInfo>
-      BOLETO_GET_INFO_WITH_OPTIONS = Boleto::getInfo;
+  static final Function<String, Boolean> RENAVAM_IS_VALID = Renavam::isValid;
+  static final Supplier<String> RENAVAM_GENERATE = Renavam::generate;
+  static final Function<String, Boolean> VOTER_ID_IS_VALID = VoterId::isValid;
+  static final BiFunction<String, VoterId.IsValidOptions, Boolean> VOTER_ID_IS_VALID_WITH_OPTIONS =
+      VoterId::isValid;
+  static final Function<String, String> VOTER_ID_PARSE = VoterId::parse;
+  static final Supplier<String> VOTER_ID_GENERATE = VoterId::generate;
+  static final Function<String, VoterId.VoterIdInfo> VOTER_ID_GET_INFO = VoterId::getInfo;
 }
