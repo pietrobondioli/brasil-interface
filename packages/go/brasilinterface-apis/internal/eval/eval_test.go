@@ -81,6 +81,12 @@ func TestRequestsAnswer(t *testing.T) {
 			request(t, listStates, nil, `{"timeout":0}`), apiError(listStates, "timeout", "timeout must be above 0"),
 		},
 		"unknown option": {request(t, listStates, nil, badOption), apiError(listStates, "retries", "unknown option")},
+		"options not an object": {
+			request(t, listStates, nil, `[1]`), apiError(listStates, "options", "options is not a JSON object"),
+		},
+		"options null": {
+			request(t, listStates, nil, `null`), apiError(listStates, "options", "options is not a JSON object"),
+		},
 		"relative baseUrl": {
 			request(t, listStates, nil, `{"baseUrl":"/x"}`),
 			apiError(listStates, "baseUrl", "baseUrl must be an absolute http or https URL"),

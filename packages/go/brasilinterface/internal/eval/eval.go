@@ -9,6 +9,8 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
+	"slices"
 
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
 )
@@ -17,9 +19,37 @@ import (
 type entry func(a []any, o map[string]any) (any, error)
 
 type request struct {
-	Fn      string         `json:"fn"`
-	Args    []any          `json:"args"`
-	Options map[string]any `json:"options"`
+	Fn      string          `json:"fn"`
+	Args    []any           `json:"args"`
+	Options json.RawMessage `json:"options"`
+}
+
+// invalidArgError is a value the JSON boundary refuses: invalid_argument, naming field (C-OPT-1).
+type invalidArgError struct {
+	field   string
+	message string
+}
+
+func (e invalidArgError) Error() string {
+	return e.message
+}
+
+// checkOptions reads the options of a request before the call. A missing value is {}. A value that is not a JSON
+// object, or a key that fn does not declare, is refused: nothing is dropped.
+func checkOptions(fn string, raw json.RawMessage) (map[string]any, error) {
+	if len(raw) == 0 {
+		return map[string]any{}, nil
+	}
+	var o map[string]any
+	if err := json.Unmarshal(raw, &o); err != nil || o == nil {
+		return nil, invalidArgError{field: "options", message: "options is not a JSON object"}
+	}
+	for _, key := range slices.Sorted(maps.Keys(o)) {
+		if !slices.Contains(optionKeys[fn], key) {
+			return nil, invalidArgError{field: key, message: "unknown option"}
+		}
+	}
+	return o, nil
 }
 
 // Serve answers each request line of in with one response line on out. Blank lines are skipped. It returns
@@ -57,7 +87,17 @@ func respond(line []byte, reg map[string]entry) (resp map[string]any) {
 	if !ok {
 		return crash("unknown function: " + req.Fn)
 	}
-	v, err := call(req.Args, req.Options)
+	var v any
+	o, err := checkOptions(req.Fn, req.Options)
+	if err == nil {
+		v, err = call(req.Args, o)
+	}
+	var refused invalidArgError
+	if errors.As(err, &refused) {
+		err = &brasilinterface.Error{
+			Kind: brasilinterface.KindInvalidArgument, Function: req.Fn, Message: refused.Error(), Field: refused.field,
+		}
+	}
 	var lib *brasilinterface.Error
 	switch {
 	case errors.As(err, &lib):

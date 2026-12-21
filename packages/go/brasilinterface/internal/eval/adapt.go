@@ -6,6 +6,8 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"strconv"
+	"strings"
 )
 
 // The argument readers return a plain error, never a library error: a bad argument type is a crash, because
@@ -45,9 +47,23 @@ func argRecord[T any](a []any, i int) (T, error) {
 	dec := json.NewDecoder(bytes.NewReader(b))
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(&v); err != nil {
+		if key, ok := unknownField(err); ok {
+			return v, invalidArgError{field: key, message: "unknown field"}
+		}
 		return v, fmt.Errorf("argument: %w", err)
 	}
 	return v, nil
+}
+
+// unknownField is the key that encoding/json refused as undeclared, when err is that refusal. The package has no
+// typed error for it, so its message is read: the key is quoted there with %q.
+func unknownField(err error) (string, bool) {
+	rest, ok := strings.CutPrefix(err.Error(), "json: unknown field ")
+	if !ok {
+		return "", false
+	}
+	key, uerr := strconv.Unquote(rest)
+	return key, uerr == nil
 }
 
 // boolOpts is the boolean option at key as one functional option. An absent key gives no option, so

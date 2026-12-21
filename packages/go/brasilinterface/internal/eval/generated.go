@@ -325,6 +325,47 @@ var registry = map[string]entry{
 	},
 }
 
+// optionKeys are the option keys each function declares (C-OPT-1).
+var optionKeys = map[string][]string{
+	"boleto.getInfo":             {"asOf"},
+	"boleto.isValid":             {},
+	"boleto.parse":               {},
+	"cnh.generate":               {},
+	"cnh.isValid":                {},
+	"cnh.parse":                  {},
+	"cnpj.format":                {},
+	"cnpj.generate":              {"formatted"},
+	"cnpj.isValid":               {},
+	"cnpj.parse":                 {},
+	"cpf.format":                 {"obfuscate"},
+	"cpf.generate":               {"formatted"},
+	"cpf.getInfo":                {},
+	"cpf.isValid":                {},
+	"cpf.parse":                  {},
+	"currency.convertToWords":    {"fourteen"},
+	"currency.format":            {},
+	"date.getHolidays":           {"uf"},
+	"date.isHoliday":             {"uf"},
+	"ie.format":                  {},
+	"ie.isValid":                 {"mode"},
+	"ie.parse":                   {},
+	"municipality.getByCode":     {},
+	"municipality.getCodeByName": {},
+	"pis.format":                 {},
+	"pis.generate":               {"formatted"},
+	"pis.isValid":                {},
+	"pis.parse":                  {},
+	"pixCode.build":              {},
+	"pixCode.getInfo":            {},
+	"pixCode.isValid":            {},
+	"renavam.generate":           {},
+	"renavam.isValid":            {},
+	"voterId.generate":           {},
+	"voterId.getInfo":            {},
+	"voterId.isValid":            {"mode"},
+	"voterId.parse":              {},
+}
+
 // Signature pins: each fails to build when a public function drifts from the spec.
 var (
 	_ func(string) bool                                              = boleto.IsValid

@@ -18,6 +18,14 @@ CORE = "example.com/brasil/packages/go/brasilinterface"
 APIS = "example.com/brasil/packages/go/brasilinterface-apis"
 
 
+# The client options every apis call declares (C-NET-5).
+CLIENT = [
+    model.Option("baseUrl", "string", default=""),
+    model.Option("timeout", "int", default=10),
+    model.Option("userAgent", "string", default=""),
+]
+
+
 def check_fn() -> model.Function:
     """Return a predicate with one string parameter, no options and no errors."""
     return model.Function(
@@ -134,7 +142,7 @@ def test_pin_adds_the_options_variadic_and_the_error_result() -> None:
 
 
 def test_pin_of_a_network_call_takes_the_context_and_the_shared_option() -> None:
-    f = fn(options=[model.Option("timeout", "int", default=10)], kind="network", returns="bool")
+    f = fn(options=CLIENT, kind="network", returns="bool")
     assert go.pin(make_domain([f], "apis"), f) == ("func(context.Context, string, ...apis.Option) bool", "demo.Check")
 
 
@@ -187,7 +195,7 @@ def test_option_lines_for_an_enum_maps_one_entry_per_line_and_aligns_them() -> N
 def test_option_lines_of_a_network_call_are_the_client_options() -> None:
     f = fn(options=[model.Option("timeout", "int", default=10)], kind="network")
     assert go.option_lines(make_domain([f], "apis"), f) == [
-        'opts, err := clientOpts("demo.check", o)',
+        "opts, err := clientOpts(o)",
         "if err != nil {",
         "return nil, err",
         "}",
@@ -246,9 +254,9 @@ def test_adapter_of_an_optional_bool_reports_absence_as_nil() -> None:
 
 
 def test_adapter_of_a_network_call_passes_the_context_and_the_options() -> None:
-    f = fn(options=[model.Option("timeout", "int", default=10)], kind="network", returns="bool")
+    f = fn(options=CLIENT, kind="network", returns="bool")
     lines = go.adapter(make_domain([f], "apis"), f)
-    assert 'opts, err := clientOpts("demo.check", o)' in lines
+    assert "opts, err := clientOpts(o)" in lines
     assert lines[-2] == "return demo.Check(context.Background(), v0, opts...), nil"
 
 
@@ -257,6 +265,36 @@ def test_registry_has_one_entry_per_function_in_domain_order() -> None:
     assert lines[0] == "var registry = map[string]entry{"
     assert lines[-1] == "}"
     assert '"demo.check": func(a []any, _ map[string]any) (any, error) {' in lines
+
+
+def test_option_keys_list_each_declared_key_sorted_and_empty_for_none() -> None:
+    f = fn(options=[model.Option("obfuscate", "bool", default=False), model.Option("formatted", "bool", default=False)])
+    lines = go.option_keys([make_domain([f, fn(id="demo.other", op="other")])])
+    assert lines == [
+        "// optionKeys are the option keys each function declares (C-OPT-1).",
+        "var optionKeys = map[string][]string{",
+        '"demo.check": {"formatted", "obfuscate"},',
+        '"demo.other": {},',
+        "}",
+    ]
+
+
+def test_option_keys_of_apis_name_the_client_options_once() -> None:
+    lines = go.option_keys([make_domain([fn(options=CLIENT, kind="network")], "apis")])
+    assert lines == [
+        'var clientOptionKeys = []string{"baseUrl", "timeout", "userAgent"}',
+        "",
+        "// optionKeys are the option keys each function declares (C-OPT-1).",
+        "var optionKeys = map[string][]string{",
+        '"demo.check": clientOptionKeys,',
+        "}",
+    ]
+
+
+def test_option_keys_of_apis_refuse_a_call_with_other_options() -> None:
+    f = fn(options=[model.Option("apiKey", "string", default="")], kind="network")
+    with pytest.raises(SystemExit, match=r"demo\.check declares"):
+        go.option_keys([make_domain([f], "apis")])
 
 
 def test_indent_nests_by_brace_and_paren_depth() -> None:
@@ -326,7 +364,7 @@ def test_eval_file_of_core_imports_its_domains_only() -> None:
 
 @pytest.mark.usefixtures("spec_root")
 def test_eval_file_of_apis_imports_the_module_and_the_context() -> None:
-    f = fn(options=[model.Option("timeout", "int", default=10)], kind="network", returns="bool")
+    f = fn(options=CLIENT, kind="network", returns="bool")
     text = go.eval_file("apis", [make_domain([f], "apis")])
     assert f'\tapis "{APIS}"\n' in text
     assert '\t"context"\n' in text
@@ -338,7 +376,7 @@ def test_render_writes_each_module_and_only_the_domains_with_data() -> None:
     data: dict[str, object] = {"names": {"rule": "demo.R2", "values": {"a": "x"}}}
     with_data = make_domain([check_fn()], data=data)
     plain = make_domain([check_fn()], domain_id="plain")
-    net = make_domain([fn(kind="network")], "apis", domain_id="net")
+    net = make_domain([fn(kind="network", options=CLIENT)], "apis", domain_id="net")
     files = go.render([with_data, plain, net])
     assert set(files) == {
         "packages/go/brasilinterface/internal/eval/generated.go",
