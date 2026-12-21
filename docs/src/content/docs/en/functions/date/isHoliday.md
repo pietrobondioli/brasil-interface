@@ -79,7 +79,7 @@ Tells whether the day is a national holiday, or with uf a national or UF holiday
 | `"2026-04-05"` | — | `false` | derived |
 | `"2026-02-17"` | — | `false` | secondary |
 | `"2026-06-04"` | — | `false` | secondary |
-| `"2026-10-30"` | — | `false` | secondary |
+| `"2026-10-28"` | — | `false` | official |
 | `"2026-02-30"` | — | `false` | convention |
 | `"2026-2-3"` | — | `false` | convention |
 | `"2026-12-25T00:00"` | — | `false` | convention |

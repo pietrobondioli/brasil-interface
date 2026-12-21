@@ -6,16 +6,16 @@
 
 ## What it is
 
-The título de eleitor is the voter registration number. It has 12 digits: 8 sequence digits, 2 digits for the UF code of issue (01 to 28; 28 is abroad), and 2 check digits. The layout comes from TSE Res. 23.659/2021 and Res. 20.132/1998 art. 10, as cited in `dr-a4`. The UF code is the state where the registration was first issued. It does not change when the voter moves.
+The título de eleitor is the voter registration number. TSE Res. 23.659/2021 art. 36 parágrafo único and Res. 20.132/1998 art. 10 parágrafo único define the number as **up to 12 digits** (`até 12 algarismos`): up to 8 sequence digits (leading zeros dropped at issue), 2 digits for the UF code of issue (01 to 28; 28 is abroad), and 2 check digits. This library uses a fixed 12-digit canonical form (convention). The UF code is the state where the registration was first issued. It does not change when the voter moves.
 
-Every check digit rule here is a Tier 2 consensus from `dr-a4`. The TSE text (Res. 23.659/2021) returned HTTP 403 when we fetched it, so it was not read.
+Both TSE texts were read on 2026-12-21 (`spec/evidence`). They confirm the layout (up to 12 digits, UF table 01-28) and the Modulo 11 inputs (DV1 over the sequence; DV2 over UF + DV1). They do not state weights, remainder map, SP/MG rule, leading-zero validity rule, or 13-digit form: all of those remain community consensus (`dr-a4`).
 
 ## Sources
 
 | Id | Source | Tier | Locator | Status | Notes |
 |---|---|---|---|---|---|
-| `res-tse-23659-2021` | Resolução TSE 23.659/2021 | 1 | not read (TSE returned 403) | cited | The layout and UF table are cited to it in `dr-a4`. Weights and the SP/MG rule are not in the text, per `dr-a4`. Revokes Res. TSE 21.538/2003 (`dr-a4`). Needed before any rule is `official`. |
-| `res-tse-20132-1998` | Resolução TSE 20.132/1998 art. 10 | 1 | art. 10, via search snippet (sintse returned 403) | cited | Snippet: 12 digits, UF 01 = SP, 02 = MG, last two are check digits, first on the sequence and second on UF plus first, mod 11. No weights, no SP/MG rule. May be revoked. Unconfirmed (open point 1). |
+| `res-tse-23659-2021` | Resolução TSE 23.659/2021 | 1 | art. 36 par. único; art. 140 | read | Text read 2026-12-21 (`spec/evidence`). Confirms: up to 12 digits (leading zeros of the sequence dropped at issue), UF table 01-28 (same codes and order), and "Módulo 11" inputs (DV1 over the sequence; DV2 over UF + DV1). Does not give weights, remainder map, SP/MG rule, or 13-digit form. Art. 140 revokes Res. TSE 21.538/2003 (and "disposições em contrário"); does not name 20.132/1998. |
+| `res-tse-20132-1998` | Resolução TSE 20.132/1998 art. 10 | 1 | art. 10 par. único | read | Text read 2026-12-21 (`spec/evidence`, PDF). Same wording as 23.659/2021: up to 12 digits, UF table 01-28, two mod-11 check digits (first on the sequence, second on UF + first). No weights, remainder map, or SP/MG rule. Not revoked by name in art. 140 of Res. 23.659/2021 ("disposições em contrário" only); whether it remains in force is unconfirmed (open point 1). |
 | `dr-a4` | Secondary research compilation (Dec 2026), A4 Título de eleitor | 2 | section A4 | read | Full algorithm, UF table 01-28, weights, SP/MG remainder-0 rule (consensus), the 13-digit gap, 4 worked examples. |
 
 What the sources do **not** settle: the weights and the SP/MG rule in an official text; the 13-digit form; a display mask.
@@ -37,7 +37,7 @@ Wrong citations, do not re-add: Lei 12.309/2010 (LDO 2011) and Lei 15.321/2025 a
 - C-NORM-1, C-NORM-2, C-NORM-4, C-NORM-7 and C-NORM-8 apply.
 - Separators (C-NORM-3): ASCII space only. No mask is known, so no other separator is declared. `.` and `-` are invalid characters (convention, open point 3).
 - Alphabet: ASCII digits `0`-`9`. No letters.
-- Length: exactly 12 after normalisation. The 13-digit SP and MG form is a hold (R9), not padding.
+- Length: exactly 12 after normalisation (a convention of this spec; TSE texts say "up to 12 digits", dropping leading zeros at issue). The 13-digit SP and MG form is a hold (R9), not padding.
 - Canonical form: 12 digits, for example `102345670388`.
 - Display mask: none in any source we read. Open point 3.
 
@@ -45,13 +45,13 @@ Wrong citations, do not re-add: Lei 12.309/2010 (LDO 2011) and Lei 15.321/2025 a
 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `voterId.R1` | The canonical form is 12 digits: positions 1-8 are the sequence, 9-10 are the UF code, 11-12 are the check digits DV1 and DV2. Any other length is invalid (except the hold in R9) | all | `dr-a4` (layout); `res-tse-20132-1998` art. 10 (snippet) | consensus | cited |
+| `voterId.R1` | The canonical form is 12 digits: positions 1-8 are the sequence, 9-10 are the UF code, 11-12 are the check digits DV1 and DV2. TSE texts define "up to 12 digits" (dropping leading zeros of the sequence at issue); requiring exactly 12 digits is a choice of this spec. Any other length is invalid (except the hold in R9) | all | `res-tse-23659-2021` art. 36 par. único; `res-tse-20132-1998` art. 10 par. único; `dr-a4` (fixed 12) | consensus | cited |
 | `voterId.R2` | The alphabet is ASCII digits. Only the ASCII space is removed as a separator (C-NORM-3). Any other character makes the value invalid | all | C-NORM-3 | convention | n/a |
-| `voterId.R3` | The UF code (positions 9-10) names the UF of issue. Valid codes: 01 SP, 02 MG, 03 RJ, 04 RS, 05 BA, 06 PR, 07 CE, 08 PE, 09 SC, 10 GO, 11 MA, 12 PB, 13 PA, 14 ES, 15 PI, 16 RN, 17 AL, 18 MT, 19 MS, 20 DF, 21 SE, 22 AM, 23 RO, 24 AC, 25 AP, 26 RR, 27 TO, 28 Exterior | isValid, generate, getInfo | `dr-a4` (UF table) | consensus | cited |
+| `voterId.R3` | The UF code (positions 9-10) names the UF of issue. Valid codes: 01 SP, 02 MG, 03 RJ, 04 RS, 05 BA, 06 PR, 07 CE, 08 PE, 09 SC, 10 GO, 11 MA, 12 PB, 13 PA, 14 ES, 15 PI, 16 RN, 17 AL, 18 MT, 19 MS, 20 DF, 21 SE, 22 AM, 23 RO, 24 AC, 25 AP, 26 RR, 27 TO, 28 Exterior (our abbreviations; TSE texts list the names and "Exterior (ZZ)") | isValid, generate, getInfo | `res-tse-23659-2021` art. 36 par. único b; `res-tse-20132-1998` art. 10 par. único b | official | read |
 | `voterId.R4` | A UF code outside 01-28 makes the value invalid. `dr-a4` gives the range "01 a 28" and no express rejection rule. Rejecting the other codes is our reading of that range | isValid | `dr-a4` (range) | consensus | cited |
-| `voterId.R5` | DV1 (position 11): s1 = Σ d[i] × (i + 1) for i = 1..8 (weights 2, 3, …, 9 on sequence positions 1-8). r1 = s1 mod 11. dv1 = map(r1, UF) from R7 | isValid, generate | `dr-a4` item 1; `res-tse-20132-1998` snippet (first DV on the sequence) | consensus | cited |
-| `voterId.R6` | DV2 (position 12): s2 = 7 × d9 + 8 × d10 + 9 × dv1, where d9 and d10 are the UF digits and dv1 is the DV1 digit as written. r2 = s2 mod 11. dv2 = map(r2, UF) from R7. This doc reads dv1 as written, also in permissive mode (open point 5) | isValid, generate | `dr-a4` item 2; snippet (second DV on UF plus first DV) | consensus | cited |
-| `voterId.R7` | Remainder map, used for DV1 and DV2 (table below). Remainder 10 gives 0. Remainder 0 gives 0, except for UF 01 and 02 (SP and MG): strict gives 1 only, permissive accepts 0 or 1. Other remainders give the remainder itself | isValid, generate | `dr-a4` item 1 and item 2 (SP/MG rule, consensus); C-MODE-1, DEC-65 | consensus | cited |
+| `voterId.R5` | DV1 (position 11): s1 = Σ d[i] × (i + 1) for i = 1..8 (weights 2, 3, …, 9 on sequence positions 1-8). r1 = s1 mod 11. dv1 = map(r1, UF) from R7. TSE texts confirm only "Módulo 11" over the sequence; weights 2..9 are community consensus (`dr-a4`) | isValid, generate | `res-tse-23659-2021` art. 36 par. único c (input); `res-tse-20132-1998` art. 10 par. único c (input); `dr-a4` item 1 (weights, consensus) | consensus | cited |
+| `voterId.R6` | DV2 (position 12): s2 = 7 × d9 + 8 × d10 + 9 × dv1, where d9 and d10 are the UF digits and dv1 is the DV1 digit as written. r2 = s2 mod 11. dv2 = map(r2, UF) from R7. TSE texts confirm only "Módulo 11" over UF + DV1; weights 7, 8, 9 are community consensus (`dr-a4`). This doc reads dv1 as written, also in permissive mode (open point 5) | isValid, generate | `res-tse-23659-2021` art. 36 par. único c (input); `res-tse-20132-1998` art. 10 par. único c (input); `dr-a4` item 2 (weights, consensus) | consensus | cited |
+| `voterId.R7` | Remainder map, used for DV1 and DV2 (table below). Remainder 10 gives 0. Remainder 0 gives 0, except for UF 01 and 02 (SP and MG): strict gives 1 only, permissive accepts 0 or 1. Other remainders give the remainder itself. Neither TSE text contains this map or the SP/MG rule (they say only "Módulo 11"); it is community consensus (`dr-a4`) | isValid, generate | `dr-a4` item 1 and item 2 (map and SP/MG rule, consensus); C-MODE-1, DEC-65 | consensus | cited |
 | `voterId.R8` | `isValid` is true only if R1 to R4 hold and dv1 and dv2 are in their R7 map for the chosen mode. Strict accepts a subset of permissive (C-MODE-2) | isValid | R1-R7; DEC-65 | consensus | cited |
 | `voterId.R9` | 13-digit SP and MG numbers (9 sequence digits, UF, 2 check digits) are a hold. `isValid` returns `false`. `dr-a4` reports that an open-data validator accepts this form, but no weight for the 9th sequence position was found | isValid | DEC-60; `dr-a4` (gap); catalog holds | convention | unconfirmed |
 | `voterId.R10` | `getInfo` returns the UF of issue from the UF code in R3. The code stays after a transfer (`dr-a4`). `uf` is a `string` (C-NORM-9): the two-letter UF code, or "Exterior" for code 28, the wording of `dr-a4` | getInfo | `dr-a4` (UF table, transfer) | consensus | cited |
@@ -88,7 +88,7 @@ Note that the DV is the remainder itself, not 11 minus it.
 - 11 digits, or 12 digits with a letter: invalid (R1, R2).
 - 13 digits: `isValid` false in every case. For SP and MG this is the hold in R9. For other UFs it is R1.
 - Fullwidth or Arabic-Indic digits: invalid (C-NORM-4).
-- Leading zeros are significant: `"004356870906"` (UF 09, SC) is valid (C-NORM-1).
+- Leading zeros are significant: `"004356870906"` (UF 09, SC) is valid (C-NORM-1; choice of this spec — the TSE texts say leading zeros are dropped at issue and do not specify whether a 12-digit padded value is valid).
 - UF `00`, or `29` to `99`: `isValid` false (R4). The check digits may match; the UF decides. Example: `102345672984` (sequence `10234567`, UF `29`, DVs `84`) has DVs that match the sequence, and is invalid by R4.
 - UF `28` (Exterior): a normal check. It is valid when the DVs match. Example: `102345672887` is valid. `getInfo` returns "Exterior" (R10).
 - SP and MG remainder 0: `"100000010116"` (SP, DV1 = 1) and `"100000080281"` (MG, DV2 = 1) are valid in both modes. `"100000010108"` (SP, DV1 = 0) is valid in permissive and invalid in strict. `"100000080280"` (MG, DV2 = 0) is the same.
@@ -122,7 +122,7 @@ Round-trip (C-SIG-3, pending open point 3): for every `x` where `parse(x)` succe
 
 ## Open points
 
-1. **TSE text.** Res. 23.659/2021 was not read (403). Res. 20.132/1998 is known only from a search snippet and may be revoked. Until a TSE text is read, every rule here is `consensus`, and nothing is `official`. Open: where can a readable text of Res. 23.659/2021 be found (another network path, a DJe copy, or the TSE consolidation draft of 2026 that may replace it, unconfirmed)?
+1. **TSE text (read).** `res-tse-23659-2021` and `res-tse-20132-1998` were read on 2026-12-21 (`spec/evidence`). Art. 140 of Res. 23.659/2021 revokes Res. 21.538/2003 by name and "disposições em contrário", without naming 20.132/1998 (its status remains unconfirmed). Because the texts give no weights, remainder map, SP/MG rule, or 13-digit form, the check-digit rules remain `consensus`/`cited`. Also open: accept fewer than 12 digits ("up to 12 digits") or keep exactly 12.
 2. **SP and MG rule (R7).** `dr-a4` says the rule is not in the TSE text. It is a consensus of open-data validators. Default is permissive (DEC-65). Open: should the default stay permissive, and should `strict` reject the 0 case or only accept 1?
 3. **Display mask (R13, `format`).** No source gives a mask. Open: use canonical 12 digits only, or a mask from the TSE text once read? Until then `format` is not specified.
 4. **`getInfo` shape and errors (R10, R11).** Settled: `{ uf }` with the two-letter code, "Exterior" for code 28 (the `dr-a4` wording, as `dr-a4` gives no code), and `invalid_input` for a UF outside 01-28 and for the 13-digit form. A field name change would need a new decision.
