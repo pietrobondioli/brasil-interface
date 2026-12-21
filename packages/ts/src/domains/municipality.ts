@@ -1,9 +1,8 @@
-import { BrasilInterfaceError } from "../errors.js";
 import { municipalityMunicipalities as rows } from "../generated/municipalityMunicipalities.js";
 import { bounded, canonical, collapse, type Shape } from "../normalise.js";
 import { ufOf } from "../uf.js";
 
-export interface Municipality {
+export interface MunicipalityInfo {
   readonly code: string;
   readonly name: string;
   readonly uf: string;
@@ -24,22 +23,17 @@ function fold(name: string): string {
     .join("");
 }
 
-export function getByCode(code: string): Municipality | null {
+export function getByCode(code: string): MunicipalityInfo | null {
   const s = canonical(code, CODE);
   const row = rows.find(([known]) => known === s);
   return row === undefined ? null : { code: row[0], name: row[1], uf: row[2] };
 }
 
 export function getCodeByName(name: string, uf: string): string | null {
-  const fn = "municipality.getCodeByName";
-  const state = ufOf(fn, uf);
+  const state = ufOf("municipality.getCodeByName", uf);
   const wanted = bounded(name);
   if (wanted === undefined || wanted === "") {
-    throw new BrasilInterfaceError(
-      "invalid_input",
-      fn,
-      `${fn}: name is empty, too long or not text`,
-    );
+    return null;
   }
   const key = fold(wanted);
   const row = rows.find(([, known, rowUf]) => rowUf === state && fold(known) === key);

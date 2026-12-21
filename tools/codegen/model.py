@@ -205,12 +205,14 @@ class Function:
 
     @property
     def can_fail(self) -> bool:
-        """Return whether a language with typed options can fail here (contract-format section 5, Errors).
+        """Return whether a language with typed options can fail here (C-ERR-5).
 
-        `invalid_argument` alone counts only when an argument or option can hold a bad value of its type.
+        `invalid_argument` alone counts only when an argument or option has a type that can hold a bad value.
+        The plain text a predicate checks is not one: bad text gives false (C-SIG-1).
         """
         types = [*(p["type"] for p in self.params), *(o.type for o in self.options)]
-        bad_values = any(t in ("uf", "int", "date") or t.startswith("record<") for t in types)
+        safe = ("bool", "string") if self.kind == "predicate" else ("bool",)
+        bad_values = any(t not in safe and not t.startswith("enum<") for t in types)
         return any(e != "invalid_argument" or bad_values for e in self.errors)
 
 

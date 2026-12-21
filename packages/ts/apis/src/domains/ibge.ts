@@ -1,12 +1,6 @@
 import { type ClientOptions, clientOf, getJson, mismatch } from "../http.js";
 import { codeOf, ufOf } from "../text.js";
 
-export type ListStatesOptions = ClientOptions;
-export type ListRegionsOptions = ClientOptions;
-export type ListMunicipalitiesOptions = ClientOptions;
-export type GetMunicipalityOptions = ClientOptions;
-export type GetCnaeOptions = ClientOptions;
-
 export interface Region {
   readonly ibgeCode: string;
   readonly code: string;
@@ -124,14 +118,14 @@ function by<T>(key: (item: T) => string): (a: T, b: T) => number {
 }
 
 /** The 27 states and their regions, by UF. */
-export async function listStates(options?: ListStatesOptions): Promise<readonly State[]> {
+export async function listStates(options?: ClientOptions): Promise<readonly State[]> {
   const fn = "ibge.listStates";
   const body = await getJson(clientOf(fn, BASE_URL, options), "/api/v1/localidades/estados");
   return listOf(fn, body, stateOf).sort(by((s) => s.uf));
 }
 
 /** The five regions, by code. */
-export async function listRegions(options?: ListRegionsOptions): Promise<readonly Region[]> {
+export async function listRegions(options?: ClientOptions): Promise<readonly Region[]> {
   const fn = "ibge.listRegions";
   const body = await getJson(clientOf(fn, BASE_URL, options), "/api/v1/localidades/regioes");
   return listOf(fn, body, regionOf).sort(by((r) => r.code));
@@ -140,7 +134,7 @@ export async function listRegions(options?: ListRegionsOptions): Promise<readonl
 /** The municipalities of a UF, by IBGE code. */
 export async function listMunicipalities(
   uf: string,
-  options?: ListMunicipalitiesOptions,
+  options?: ClientOptions,
 ): Promise<readonly Municipality[]> {
   const fn = "ibge.listMunicipalities";
   const client = clientOf(fn, BASE_URL, options);
@@ -151,7 +145,7 @@ export async function listMunicipalities(
 /** A municipality by its 7-digit IBGE code, or null when IBGE has none with that code. */
 export async function getMunicipality(
   code: string,
-  options?: GetMunicipalityOptions,
+  options?: ClientOptions,
 ): Promise<Municipality | null> {
   const fn = "ibge.getMunicipality";
   const client = clientOf(fn, BASE_URL, options);
@@ -160,10 +154,7 @@ export async function getMunicipality(
 }
 
 /** A CNAE subclass by its 7-digit code, or null when IBGE has none with that code. */
-export async function getCnae(
-  code: string,
-  options?: GetCnaeOptions,
-): Promise<CnaeSubclass | null> {
+export async function getCnae(code: string, options?: ClientOptions): Promise<CnaeSubclass | null> {
   const fn = "ibge.getCnae";
   const client = clientOf(fn, BASE_URL, options);
   const body = await getJson(client, `/api/v2/cnae/subclasses/${codeOf(fn, code)}`);

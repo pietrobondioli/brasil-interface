@@ -80,6 +80,7 @@ async function request(client: Client, path: string): Promise<Reply> {
   try {
     const response = await fetch(baseUrl + path, {
       headers: { accept: "application/json", "user-agent": userAgent },
+      redirect: "manual",
       signal,
     });
     if (response.status === 429) {

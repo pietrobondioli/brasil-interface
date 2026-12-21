@@ -68,7 +68,7 @@ type PinIeFormat = (value: string, uf: string) => string;
 export const pinIeFormat: PinIeFormat = ie.format;
 type PinIeParse = (value: string, uf: string) => string;
 export const pinIeParse: PinIeParse = ie.parse;
-type PinMunicipalityGetByCode = (code: string) => municipality.Municipality | null;
+type PinMunicipalityGetByCode = (code: string) => municipality.MunicipalityInfo | null;
 export const pinMunicipalityGetByCode: PinMunicipalityGetByCode = municipality.getByCode;
 type PinMunicipalityGetCodeByName = (name: string, uf: string) => string | null;
 export const pinMunicipalityGetCodeByName: PinMunicipalityGetCodeByName =
@@ -94,7 +94,7 @@ type PinPixCodeIsValid = (value: string) => boolean;
 export const pinPixCodeIsValid: PinPixCodeIsValid = pixCode.isValid;
 type PinPixCodeGetInfo = (value: string) => pixCode.PixCodeInfo;
 export const pinPixCodeGetInfo: PinPixCodeGetInfo = pixCode.getInfo;
-type PinPixCodeBuild = (input: pixCode.PixCodeInput) => string;
+type PinPixCodeBuild = (fields: pixCode.PixCodeInput) => string;
 export const pinPixCodeBuild: PinPixCodeBuild = pixCode.build;
 type PinBoletoIsValid = (value: string) => boolean;
 export const pinBoletoIsValid: PinBoletoIsValid = boleto.isValid;

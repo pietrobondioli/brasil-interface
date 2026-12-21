@@ -226,25 +226,29 @@ pub fn get_info(value: &str) -> Result<PixCodeInfo, Error> {
 /// # Errors
 ///
 /// [`Error::InvalidArgument`] when a field is outside its rule (`pixCode.R34`).
-pub fn build(input: &PixCodeInput) -> Result<String, Error> {
+pub fn build(fields: &PixCodeInput) -> Result<String, Error> {
     const FUNCTION: &str = "pixCode.build";
-    let (key, name, city) = (&input.pix_key, &input.merchant_name, &input.merchant_city);
-    let txid = input.txid.as_deref().unwrap_or(NO_TXID);
+    let (key, name, city) = (
+        &fields.pix_key,
+        &fields.merchant_name,
+        &fields.merchant_city,
+    );
+    let txid = fields.txid.as_deref().unwrap_or(NO_TXID);
     let is_txid = |t: &str| {
         t == NO_TXID || (matches!(t.len(), 1..=25) && t.bytes().all(|b| b.is_ascii_alphanumeric()))
     };
     let mut pix = tlv("00", GUI) + &tlv("01", key);
-    if let Some(description) = &input.description {
+    if let Some(description) = &fields.description {
         pix += &tlv("02", description);
     }
     let checks = [
         (text(key, 77) && !key.contains(' '), "bad pixKey"),
         (text(name, 25), "bad merchantName"),
         (text(city, 15), "bad merchantCity"),
-        (input.amount.as_deref().is_none_or(is_amount), "bad amount"),
+        (fields.amount.as_deref().is_none_or(is_amount), "bad amount"),
         (is_txid(txid), "bad txid"),
         (
-            input.description.as_deref().is_none_or(|d| text(d, 72)),
+            fields.description.as_deref().is_none_or(|d| text(d, 72)),
             "bad description",
         ),
         (
@@ -255,7 +259,7 @@ pub fn build(input: &PixCodeInput) -> Result<String, Error> {
     if let Some((_, message)) = checks.into_iter().find(|(ok, _)| !ok) {
         return Err(invalid_argument(FUNCTION, message));
     }
-    let amount = input.amount.as_deref().map(|a| tlv("54", a));
+    let amount = fields.amount.as_deref().map(|a| tlv("54", a));
     let body = [
         tlv("00", "01"),
         tlv("26", &pix),

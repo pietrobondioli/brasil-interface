@@ -6,14 +6,13 @@
 //! assert_eq!(municipality::get_code_by_name("sao paulo", "SP").unwrap().as_deref(), Some("3550308"));
 //! ```
 
-use crate::error::invalid_input;
 use crate::generated_municipality_municipalities::MUNICIPALITY_MUNICIPALITIES as ROWS;
 use crate::norm::{all_digits, bounded, collapse};
 use crate::{Error, uf};
 
 /// One municipality.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Municipality {
+pub struct MunicipalityInfo {
     /// The 7-digit IBGE code.
     pub code: String,
     /// The name, as IBGE writes it.
@@ -41,11 +40,11 @@ fn fold(name: &str) -> String {
 
 /// The municipality with an IBGE code, or `None` when no row has it (`municipality.R1`).
 #[must_use]
-pub fn get_by_code(code: &str) -> Option<Municipality> {
+pub fn get_by_code(code: &str) -> Option<MunicipalityInfo> {
     let wanted = bounded(code).filter(|c| all_digits(c))?;
     ROWS.iter()
         .find(|(code, _, _)| *code == wanted)
-        .map(|&(code, name, uf)| Municipality {
+        .map(|&(code, name, uf)| MunicipalityInfo {
             code: code.to_owned(),
             name: name.to_owned(),
             uf: uf.to_owned(),
@@ -53,19 +52,16 @@ pub fn get_by_code(code: &str) -> Option<Municipality> {
 }
 
 /// The IBGE code of the municipality with a name in a UF, or `None` when no row has it. Accents,
-/// ASCII case and extra spaces do not matter (`municipality.R3`).
+/// ASCII case and extra spaces do not matter (`municipality.R3`), and no name is an error (`municipality.R5`).
 ///
 /// # Errors
 ///
-/// [`Error::InvalidArgument`] when `uf` is not one of the 27 codes; [`Error::InvalidInput`] for an
-/// empty name or one over 256 characters.
+/// [`Error::InvalidArgument`] when `uf` is not one of the 27 codes.
 pub fn get_code_by_name(name: &str, uf: &str) -> Result<Option<String>, Error> {
-    const FUNCTION: &str = "municipality.getCodeByName";
-    let uf = uf::canonical(FUNCTION, uf)?;
-    let wanted = bounded(name)
-        .filter(|n| !n.is_empty())
-        .map(fold)
-        .ok_or_else(|| invalid_input(FUNCTION))?;
+    let uf = uf::canonical("municipality.getCodeByName", uf)?;
+    let Some(wanted) = bounded(name).map(fold) else {
+        return Ok(None);
+    };
     Ok(ROWS
         .iter()
         .find(|(_, name, row_uf)| *row_uf == uf && fold(name) == wanted)

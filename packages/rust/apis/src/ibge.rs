@@ -12,17 +12,6 @@ const UFS: [&str; 27] = [
     "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO",
 ];
 
-/// Options for [`list_states_with`].
-pub type ListStatesOptions = ClientOptions;
-/// Options for [`list_regions_with`].
-pub type ListRegionsOptions = ClientOptions;
-/// Options for [`list_municipalities_with`].
-pub type ListMunicipalitiesOptions = ClientOptions;
-/// Options for [`get_municipality_with`].
-pub type GetMunicipalityOptions = ClientOptions;
-/// Options for [`get_cnae_with`].
-pub type GetCnaeOptions = ClientOptions;
-
 /// One of the five regions.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 pub struct Region {
@@ -187,7 +176,7 @@ fn code_of<'a>(function: &'static str, value: &'a str) -> Result<&'a str, ApiErr
 ///
 /// The kinds of C-ERR-2.
 pub fn list_states() -> Result<Vec<State>, ApiError> {
-    list_states_with(ListStatesOptions::default())
+    list_states_with(ClientOptions::default())
 }
 
 /// [`list_states`] with options.
@@ -195,7 +184,7 @@ pub fn list_states() -> Result<Vec<State>, ApiError> {
 /// # Errors
 ///
 /// As [`list_states`], and `InvalidArgument` for a timeout of 0.
-pub fn list_states_with(options: ListStatesOptions) -> Result<Vec<State>, ApiError> {
+pub fn list_states_with(options: ClientOptions) -> Result<Vec<State>, ApiError> {
     let client = Client::new("ibge.listStates", BASE_URL, options)?;
     let body = client.get_body("/api/v1/localidades/estados")?;
     let mut states: Vec<State> = client.read(&body)?;
@@ -209,7 +198,7 @@ pub fn list_states_with(options: ListStatesOptions) -> Result<Vec<State>, ApiErr
 ///
 /// The kinds of C-ERR-2.
 pub fn list_regions() -> Result<Vec<Region>, ApiError> {
-    list_regions_with(ListRegionsOptions::default())
+    list_regions_with(ClientOptions::default())
 }
 
 /// [`list_regions`] with options.
@@ -217,7 +206,7 @@ pub fn list_regions() -> Result<Vec<Region>, ApiError> {
 /// # Errors
 ///
 /// As [`list_regions`], and `InvalidArgument` for a timeout of 0.
-pub fn list_regions_with(options: ListRegionsOptions) -> Result<Vec<Region>, ApiError> {
+pub fn list_regions_with(options: ClientOptions) -> Result<Vec<Region>, ApiError> {
     let client = Client::new("ibge.listRegions", BASE_URL, options)?;
     let body = client.get_body("/api/v1/localidades/regioes")?;
     let mut regions: Vec<Region> = client.read(&body)?;
@@ -231,7 +220,7 @@ pub fn list_regions_with(options: ListRegionsOptions) -> Result<Vec<Region>, Api
 ///
 /// `InvalidArgument` when `uf` is not one of the 27 codes; else the kinds of C-ERR-2.
 pub fn list_municipalities(uf: &str) -> Result<Vec<Municipality>, ApiError> {
-    list_municipalities_with(uf, ListMunicipalitiesOptions::default())
+    list_municipalities_with(uf, ClientOptions::default())
 }
 
 /// [`list_municipalities`] with options.
@@ -241,7 +230,7 @@ pub fn list_municipalities(uf: &str) -> Result<Vec<Municipality>, ApiError> {
 /// As [`list_municipalities`], and `InvalidArgument` for a timeout of 0.
 pub fn list_municipalities_with(
     uf: &str,
-    options: ListMunicipalitiesOptions,
+    options: ClientOptions,
 ) -> Result<Vec<Municipality>, ApiError> {
     const FUNCTION: &str = "ibge.listMunicipalities";
     let client = Client::new(FUNCTION, BASE_URL, options)?;
@@ -272,7 +261,7 @@ fn one<Raw: serde::de::DeserializeOwned, T: From<Raw>>(
 ///
 /// `InvalidArgument` when the code is not 7 digits; else the kinds of C-ERR-2.
 pub fn get_municipality(code: &str) -> Result<Option<Municipality>, ApiError> {
-    get_municipality_with(code, GetMunicipalityOptions::default())
+    get_municipality_with(code, ClientOptions::default())
 }
 
 /// [`get_municipality`] with options.
@@ -282,7 +271,7 @@ pub fn get_municipality(code: &str) -> Result<Option<Municipality>, ApiError> {
 /// As [`get_municipality`], and `InvalidArgument` for a timeout of 0.
 pub fn get_municipality_with(
     code: &str,
-    options: GetMunicipalityOptions,
+    options: ClientOptions,
 ) -> Result<Option<Municipality>, ApiError> {
     const FUNCTION: &str = "ibge.getMunicipality";
     let client = Client::new(FUNCTION, BASE_URL, options)?;
@@ -297,7 +286,7 @@ pub fn get_municipality_with(
 ///
 /// `InvalidArgument` when the code is not 7 digits; else the kinds of C-ERR-2.
 pub fn get_cnae(code: &str) -> Result<Option<CnaeSubclass>, ApiError> {
-    get_cnae_with(code, GetCnaeOptions::default())
+    get_cnae_with(code, ClientOptions::default())
 }
 
 /// [`get_cnae`] with options.
@@ -305,10 +294,7 @@ pub fn get_cnae(code: &str) -> Result<Option<CnaeSubclass>, ApiError> {
 /// # Errors
 ///
 /// As [`get_cnae`], and `InvalidArgument` for a timeout of 0.
-pub fn get_cnae_with(
-    code: &str,
-    options: GetCnaeOptions,
-) -> Result<Option<CnaeSubclass>, ApiError> {
+pub fn get_cnae_with(code: &str, options: ClientOptions) -> Result<Option<CnaeSubclass>, ApiError> {
     const FUNCTION: &str = "ibge.getCnae";
     let client = Client::new(FUNCTION, BASE_URL, options)?;
     let code = code_of(FUNCTION, code)?;

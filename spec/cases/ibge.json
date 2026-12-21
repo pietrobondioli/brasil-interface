@@ -868,6 +868,29 @@
    "tags": [
     "unknown-option"
    ]
+  },
+  {
+   "id": "ibge.listStates.0005",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NET-6"
+   },
+   "fixture": "estados-302-synthetic",
+   "tags": [
+    "network",
+    "synthetic"
+   ]
   }
  ]
 }

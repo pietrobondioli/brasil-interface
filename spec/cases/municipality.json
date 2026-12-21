@@ -206,6 +206,26 @@
    ]
   },
   {
+   "id": "municipality.getByCode.0010",
+   "fn": "municipality.getByCode",
+   "args": [
+    null
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "municipality.R7"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NULL-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
    "id": "municipality.getCodeByName.0001",
    "fn": "municipality.getCodeByName",
    "args": [
@@ -641,16 +661,14 @@
     "SP"
    ],
    "expect": {
-    "error": {
-     "kind": "invalid_input"
-    }
+    "returns": null
    },
    "rules": [
     "municipality.R5"
    ],
    "source": {
     "kind": "convention",
-    "rule": "municipality.R5"
+    "rule": "C-NULL-1"
    },
    "tags": [
     "empty"
@@ -664,16 +682,14 @@
     "SP"
    ],
    "expect": {
-    "error": {
-     "kind": "invalid_input"
-    }
+    "returns": null
    },
    "rules": [
     "municipality.R5"
    ],
    "source": {
     "kind": "convention",
-    "rule": "municipality.R5"
+    "rule": "C-NULL-1"
    },
    "tags": [
     "empty"
@@ -687,16 +703,14 @@
     "SP"
    ],
    "expect": {
-    "error": {
-     "kind": "invalid_input"
-    }
+    "returns": null
    },
    "rules": [
     "municipality.R5"
    ],
    "source": {
     "kind": "convention",
-    "rule": "C-NORM-8"
+    "rule": "C-NULL-1"
    },
    "tags": [
     "too-long"
@@ -744,6 +758,27 @@
     "kind": "convention",
     "rule": "C-SIG-12"
    }
+  },
+  {
+   "id": "municipality.getCodeByName.0025",
+   "fn": "municipality.getCodeByName",
+   "args": [
+    null,
+    "SP"
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "municipality.R5"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NULL-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
   }
  ]
 }

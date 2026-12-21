@@ -46,7 +46,8 @@ def base_url(opts, default):
 
 
 def get(http, url):
-    """GET with C-NET-3 retries. Returns (status, body) for 2xx and 404; raises the C-ERR-2 kind otherwise."""
+    """GET with C-NET-3 retries. Returns (status, body) for 2xx and 404; raises the C-ERR-2 kind otherwise,
+    `upstream` for a 3xx, which is never followed (C-NET-6)."""
     for attempt in range(3):
         status, _, body = http("GET", url)
         if status in RETRY and attempt < 2:

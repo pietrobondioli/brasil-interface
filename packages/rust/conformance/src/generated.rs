@@ -5,7 +5,7 @@ use brasil_interface::{
     Error, boleto, cnh, cnpj, cpf, currency, date, ie, municipality, pis, pix_code, renavam,
     voter_id,
 };
-use brasil_interface_apis::{ApiError, bcb_sgs, ibge};
+use brasil_interface_apis::{ApiError, ClientOptions, bcb_sgs, ibge};
 
 type Called<T> = Result<T, ApiError>;
 
@@ -40,7 +40,7 @@ const _: fn(&str, &str) -> Result<bool, Error> = ie::is_valid;
 const _: fn(&str, &str, ie::IsValidOptions) -> Result<bool, Error> = ie::is_valid_with;
 const _: fn(&str, &str) -> Result<String, Error> = ie::format;
 const _: fn(&str, &str) -> Result<String, Error> = ie::parse;
-const _: fn(&str) -> Option<municipality::Municipality> = municipality::get_by_code;
+const _: fn(&str) -> Option<municipality::MunicipalityInfo> = municipality::get_by_code;
 const _: fn(&str, &str) -> Result<Option<String>, Error> = municipality::get_code_by_name;
 const _: fn(&str) -> Result<String, Error> = currency::format;
 const _: fn(&str) -> Result<String, Error> = currency::convert_to_words;
@@ -60,17 +60,17 @@ const _: fn(&str) -> Result<boleto::BoletoInfo, Error> = boleto::get_info;
 const _: fn(&str, boleto::GetInfoOptions) -> Result<boleto::BoletoInfo, Error> =
     boleto::get_info_with;
 const _: fn(i64, &str, &str) -> Called<Vec<bcb_sgs::SeriesPoint>> = bcb_sgs::get_series;
-const _: fn(i64, &str, &str, bcb_sgs::GetSeriesOptions) -> Called<Vec<bcb_sgs::SeriesPoint>> =
+const _: fn(i64, &str, &str, ClientOptions) -> Called<Vec<bcb_sgs::SeriesPoint>> =
     bcb_sgs::get_series_with;
 const _: fn() -> Called<Vec<ibge::State>> = ibge::list_states;
-const _: fn(ibge::ListStatesOptions) -> Called<Vec<ibge::State>> = ibge::list_states_with;
+const _: fn(ClientOptions) -> Called<Vec<ibge::State>> = ibge::list_states_with;
 const _: fn() -> Called<Vec<ibge::Region>> = ibge::list_regions;
-const _: fn(ibge::ListRegionsOptions) -> Called<Vec<ibge::Region>> = ibge::list_regions_with;
+const _: fn(ClientOptions) -> Called<Vec<ibge::Region>> = ibge::list_regions_with;
 const _: fn(&str) -> Called<Vec<ibge::Municipality>> = ibge::list_municipalities;
-const _: fn(&str, ibge::ListMunicipalitiesOptions) -> Called<Vec<ibge::Municipality>> =
+const _: fn(&str, ClientOptions) -> Called<Vec<ibge::Municipality>> =
     ibge::list_municipalities_with;
 const _: fn(&str) -> Called<Option<ibge::Municipality>> = ibge::get_municipality;
-const _: fn(&str, ibge::GetMunicipalityOptions) -> Called<Option<ibge::Municipality>> =
+const _: fn(&str, ClientOptions) -> Called<Option<ibge::Municipality>> =
     ibge::get_municipality_with;
 const _: fn(&str) -> Called<Option<ibge::CnaeSubclass>> = ibge::get_cnae;
-const _: fn(&str, ibge::GetCnaeOptions) -> Called<Option<ibge::CnaeSubclass>> = ibge::get_cnae_with;
+const _: fn(&str, ClientOptions) -> Called<Option<ibge::CnaeSubclass>> = ibge::get_cnae_with;

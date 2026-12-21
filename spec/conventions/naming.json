@@ -25,6 +25,7 @@
       "enum": "string-literal",
       "optionName": "{option:camel}",
       "optionsType": "{op:pascal}Options",
+      "clientOptionsType": "ClientOptions",
       "errorKind": "string literal \"invalid_input\""
     },
     "python": {
@@ -58,6 +59,7 @@
       "enum": "enum:UPPER_SNAKE",
       "optionName": "{option:camel}",
       "optionsType": "{op:pascal}Options",
+      "clientOptionsType": "ClientOptions",
       "errorKind": "enum INVALID_INPUT",
       "coordinates": "Maven groupId br.com.brasil-interface (hyphen allowed in groupId); artifactIds core and apis. Java packages cannot hold a hyphen, so the package drops it: br.com.brasilinterface (DEC-80)"
     },
@@ -92,6 +94,7 @@
       "enum": "enum:Pascal",
       "optionName": "{option:pascal}",
       "optionsType": "{op:pascal}Options",
+      "clientOptionsType": "ClientOptions",
       "errorKind": "enum InvalidInput",
       "coordinates": "NuGet ids BrasilInterface and BrasilInterface.Apis; .NET namespaces are not reverse-domain, so nothing changes (DEC-80)"
     },
@@ -109,8 +112,13 @@
       "enum": "unexported-struct: type {option:pascal} struct{ name string }; values var {option:pascal}{value:pascal}; the zero value means the option's default, so no bad value can be built (DEC-70)",
       "optionName": "{option:pascal}",
       "optionsType": "{op:pascal}Option",
+      "clientOptionsType": "Option",
       "errorKind": "const KindInvalidInput plus sentinel ErrInvalidInput",
-      "predicateReturn": "bool; (bool, error) only when the function takes a free-form string argument or option (a UF) (DEC-70)"
+      "predicateReturn": "bool; (bool, error) only when the function takes a free-form string argument or option (a UF) (DEC-70)",
+      "notes": {
+        "none": "a function that cannot fail; one that can returns (*T, error), nil for none (C-ERR-5)",
+        "clientOptionsType": "in the root of the apis module, with WithBaseUrl, WithTimeout and WithUserAgent; network functions with no option of their own take ...Option (C-NET-5)"
+      }
     },
     "rust": {
       "package": {
@@ -127,9 +135,11 @@
       "enum": "enum:Pascal",
       "optionName": "{option:snake}",
       "optionsType": "{op:pascal}Options",
+      "clientOptionsType": "ClientOptions",
       "errorKind": "enum variant InvalidInput",
       "predicateReturn": "bool; Result<bool, Error> only when the function takes a free-form string argument or option (a UF) (DEC-70)",
       "notes": {
+        "none": "a function that cannot fail; one that can returns Result<Option<T>, Error> (C-ERR-5)",
         "recordField": "snake_case; a field name that is a Rust keyword is a raw identifier (BoletoInfo.type is r#type)"
       }
     },
@@ -187,7 +197,8 @@
       "optionsType": null,
       "errorKind": "atom :invalid_input",
       "notes": {
-        "raising": "non-predicates only; predicates have no raising twin"
+        "none": "a function that cannot fail; one that can returns {:ok, v | nil} | {:error, e} (C-ERR-5)",
+        "raising": "only functions that can fail (C-ERR-5); predicates have no raising twin"
       }
     },
     "cli": {
@@ -197,7 +208,12 @@
     },
     "mcp": {
       "tool": "by kind: predicate -> validate; format; parse; generate; inspect; lookup, list, calendar -> lookup; convert; build; network -> api_call",
-      "domainArg": "{domain:camel}"
+      "domainArg": "{domain:camel}",
+      "excludedOptions": {
+        "api_call": [
+          "baseUrl"
+        ]
+      }
     }
   },
   "examples": [
@@ -250,7 +266,11 @@
       "ts": "cid10.get"
     }
   ],
-  "parameterNames": "Parameter and option names must not be a reserved word in any of the 10 languages. Use `startDate`/`endDate` for date ranges, never `start`/`end` (`end` is a Ruby and Elixir keyword) or `from`/`to` (`from` is a Python keyword). Reserved here: from, in, is, as, def, class, import, global, lambda, pass, yield, with, not, and, or, del, assert, async, await, type, fn, mod, use, ref, match, impl, self, super, crate, move, func, go, chan, defer, map, range, select, struct, interface, package, var, const, default, case, switch, end, do, when, begin, rescue, unless, until, module, new, final, object, record, enum, extends, implements, function, echo, print",
+  "parameterNames": {
+    "rule": "Parameter and option names (camelCase and snake_case) must not be a reserved word in any of the 10 languages (`reserved`), or the name of a Python builtin such as input, format, list, id or type (`pythonBuiltins`), because a parameter would shadow it. Use `startDate`/`endDate` for date ranges, never `start`/`end` (`end` is a Ruby and Elixir keyword) or `from`/`to` (`from` is a Python keyword). Record fields are not parameters: `BoletoInfo.type` is allowed.",
+    "reserved": "abstract, after, alias, and, array, as, assert, async, await, base, become, begin, bool, boolean, box, break, byte, callable, case, catch, chan, char, checked, class, clone, const, continue, crate, debugger, decimal, declare, def, default, defer, defined, del, delegate, delete, do, double, dyn, echo, elif, else, elseif, empty, end, enddeclare, endfor, endforeach, endif, endswitch, endwhile, ensure, enum, eval, event, except, exit, explicit, export, extends, extern, fallthrough, false, final, finally, fixed, float, fn, for, foreach, from, func, function, gen, global, go, goto, if, impl, implements, implicit, import, in, include, include_once, instanceof, insteadof, int, interface, internal, is, isset, lambda, let, list, lock, long, loop, macro, map, match, mod, module, move, mut, namespace, native, new, next, nil, nonlocal, not, null, object, operator, or, out, override, package, params, pass, print, priv, private, protected, pub, public, raise, range, readonly, record, redo, ref, require, require_once, rescue, rethrow, retry, return, sbyte, sealed, select, self, short, sizeof, stackalloc, static, strictfp, string, struct, super, switch, synchronized, then, this, throw, throws, trait, transient, true, try, type, typeof, uint, ulong, unchecked, undef, unless, unsafe, unset, unsized, until, use, ushort, using, var, virtual, void, volatile, when, where, while, with, xor, yield",
+    "pythonBuiltins": "abs, aiter, all, anext, any, ascii, bin, bool, breakpoint, bytearray, bytes, callable, chr, classmethod, compile, complex, delattr, dict, dir, divmod, enumerate, eval, exec, filter, float, format, frozenset, getattr, globals, hasattr, hash, help, hex, id, input, int, isinstance, issubclass, iter, len, list, locals, map, max, memoryview, min, next, object, oct, open, ord, pow, print, property, range, repr, reversed, round, set, setattr, slice, sorted, staticmethod, str, sum, super, tuple, type, vars, zip"
+  },
   "types": {
     "$comment": "Canonical types from contract-format §5. record<Name>: Name is given by the contract's types section.",
     "string": {
@@ -320,7 +340,7 @@
       "java": "Optional<T>",
       "php": "?T",
       "csharp": "T?",
-      "go": "see C-ERR-5",
+      "go": "function result: C-ERR-5; record field: *T, nil for none",
       "rust": "Option<T>",
       "ruby": "T or nil",
       "dart": "T?",
