@@ -1,0 +1,128 @@
+//! The generated dispatch refuses what the types of the library rule out. The checks come from the
+//! command table, so a new function is covered without a new test.
+
+use std::error::Error;
+
+use brasili::call::{self, Failure, Request};
+use brasili::generated::{self, COMMANDS, CommandSpec, Kind};
+use serde_json::{Map, Value, json};
+
+type TestResult = Result<(), Box<dyn Error>>;
+
+/// A value of a kind. The library may still refuse it, but the dispatch takes it.
+fn right(kind: Kind) -> Value {
+    match kind {
+        Kind::Text => json!("x"),
+        Kind::Int => json!(1),
+        Kind::Record => json!({ "pixKey": "k", "merchantName": "n", "merchantCity": "c" }),
+        Kind::Flag => json!(true),
+    }
+}
+
+fn refusal(id: &str, args: &[Value], options: &Value) -> Result<String, Box<dyn Error>> {
+    let options = options.as_object().ok_or("options")?;
+    match call::run(&Request { id, args, options }) {
+        Err(Failure::Request { function, message }) => {
+            assert_eq!(function, id);
+            Ok(message)
+        }
+        other => Err(format!("{id} {args:?} {options:?}: {other:?}").into()),
+    }
+}
+
+fn right_args(command: &CommandSpec) -> Vec<Value> {
+    command
+        .params
+        .iter()
+        .map(|(_, kind)| right(*kind))
+        .collect()
+}
+
+#[test]
+fn an_argument_of_the_wrong_type_is_refused() -> TestResult {
+    for command in COMMANDS {
+        for i in 0..command.params.len() {
+            let mut args = right_args(command);
+            args[i] = json!([]);
+            let message = refusal(command.id, &args, &json!({}))?;
+            assert!(message.starts_with(&format!("argument {i} is not")));
+        }
+        let mut args = right_args(command);
+        args.push(json!("x"));
+        let message = refusal(command.id, &args, &json!({}))?;
+        assert!(message.starts_with("args must be ["), "{message}");
+    }
+    Ok(())
+}
+
+#[test]
+fn an_option_of_the_wrong_type_is_refused() -> TestResult {
+    for command in COMMANDS {
+        let args = right_args(command);
+        for option in command.options {
+            let name = option.json;
+            let message = refusal(command.id, &args, &json!({ name: [] }))?;
+            assert!(message.starts_with(&format!("option {name} is not")));
+            if !option.choices.is_empty() {
+                let message = refusal(command.id, &args, &json!({ name: "nope" }))?;
+                assert_eq!(message, format!("option {name} cannot be nope"));
+            }
+        }
+        let message = refusal(command.id, &args, &json!({ "nope": 1 }))?;
+        assert_eq!(message, "unknown option nope");
+    }
+    Ok(())
+}
+
+#[test]
+fn a_record_takes_its_own_fields_only() -> TestResult {
+    let good = json!({ "pixKey": "k", "merchantName": "n", "merchantCity": "c" });
+    for (field, value, want) in [
+        ("nope", json!("x"), "unknown field nope"),
+        ("pixKey", json!(null), "missing field pixKey"),
+        (
+            "merchantName",
+            json!(1),
+            "field merchantName is not a string",
+        ),
+        (
+            "merchantCity",
+            json!(1),
+            "field merchantCity is not a string",
+        ),
+        ("amount", json!(1), "field amount is not a string"),
+        ("txid", json!(1), "field txid is not a string"),
+        ("description", json!(1), "field description is not a string"),
+    ] {
+        let mut record = good.as_object().cloned().ok_or("record")?;
+        record.insert(field.to_owned(), value);
+        let message = refusal("pixCode.build", &[json!(record)], &json!({}))?;
+        assert_eq!(message, want);
+    }
+    Ok(())
+}
+
+#[test]
+fn an_unknown_function_is_refused() -> TestResult {
+    for id in ["", "cpf", "nope.isValid", "cpf.nope"] {
+        assert_eq!(
+            refusal(id, &[], &json!({}))?,
+            format!("unknown function {id}")
+        );
+    }
+    // The generated dispatch checks too, domain by domain.
+    let options = &Map::new();
+    let domains = COMMANDS.iter().map(|c| format!("{}.nope", c.domain));
+    for id in domains.chain(["nope".to_owned()]) {
+        let request = Request {
+            id: &id,
+            args: &[],
+            options,
+        };
+        assert!(matches!(
+            generated::call(&request),
+            Err(Failure::Request { .. })
+        ));
+    }
+    Ok(())
+}

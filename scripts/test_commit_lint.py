@@ -12,11 +12,17 @@ from commit_lint import problem
         "spec-draft: contracts and interpreter",
         "spec: build findings batch 7",
         "refactor!: drop the old layout",
-        "Merge branch 'p34-clean-slate' into p34-thin-slice",
     ],
 )
 def test_accepts(subject: str) -> None:
     assert problem(subject) is None
+
+
+def test_only_a_real_merge_may_be_named_merge() -> None:
+    subject = "Merge branch 'p34-clean-slate' into p34-thin-slice"
+    assert problem(subject, merge=True) is None
+    assert (problem(subject) or "").startswith("not 'type(scope): text'")
+    assert (problem("no type", merge=True) or "").startswith("not 'type(scope): text'")
 
 
 @pytest.mark.parametrize(

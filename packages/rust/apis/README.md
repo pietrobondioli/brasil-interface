@@ -1,0 +1,14 @@
+# brasil_interface_apis
+
+Blocking clients for official Brazilian public APIs: Banco Central time series (`bcb_sgs`) and IBGE localities and CNAE (`ibge`).
+
+```rust
+use std::time::Duration;
+use brasil_interface_apis::{ClientOptions, bcb_sgs, ibge};
+
+let states = ibge::list_states()?;
+let options = ClientOptions { timeout: Some(Duration::from_secs(3)), ..ClientOptions::default() };
+let ipca = bcb_sgs::get_series_with(433, "2024-01-01", "2024-03-31", options)?;
+```
+
+Failures are `ApiError` with an `ApiErrorKind`. A GET is tried again after 1 and 2 seconds on network errors, timeouts and HTTP 502, 503 and 504. On HTTP 429, `retry_after` says how long the API asked to wait.

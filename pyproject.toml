@@ -14,10 +14,14 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-# These scripts exist to run git and the packages' eval programs with fixed argv lists, never a shell.
-# They are run as scripts, not imported as packages (INP001).
+# These run git and the packages' eval programs with fixed argv lists, never a shell.
+# scripts/ are standalone files, not a package (INP001); tools/ is a package.
 "scripts/**" = ["S603", "S607", "INP001"]
-"tools/**" = ["S603", "S607", "INP001"]
+"tools/**" = ["S603", "S607"]
+# The fuzzer and the interpreter's generate draw test data from a seeded, reproducible PRNG
+# (same seed, same vectors); nothing here is cryptographic, and `secrets` cannot be seeded. Approved by bob.
+"tools/conformance/fuzz.py" = ["S603", "S607", "S311"]
+"tools/contract/interp.py" = ["S603", "S607", "S311"]
 # Tests check literal values with plain asserts, the pytest way; a test's name is its docstring.
 "**/test_*.py" = ["S101", "D1", "PLR2004"]
 

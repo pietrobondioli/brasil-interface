@@ -204,8 +204,8 @@
     {
       "id": "ibge.R14",
       "text": {
-        "pt-BR": "Opções do cliente (C-NET-2): `baseUrl` (padrão `https://servicodados.ibge.gov.br`), `timeout` (padrão 10 s), `userAgent` (padrão `brasil-interface/<versão>`). Não há chave. Opção desconhecida, `timeout` de 0 ou menos, ou `baseUrl` que não é uma URL `http` ou `https` absoluta, gera `invalid_argument` (C-OPT-1, C-NET-2). Uma `/` no fim de `baseUrl` é retirada (C-NET-2).",
-        "en": "Client options (C-NET-2): `baseUrl` (default `https://servicodados.ibge.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option, a `timeout` of 0 or less, or a `baseUrl` that is not an absolute `http` or `https` URL, raises `invalid_argument` (C-OPT-1, C-NET-2). One final `/` on `baseUrl` is dropped (C-NET-2)."
+        "pt-BR": "Opções do cliente (C-NET-2): `baseUrl` (padrão `https://servicodados.ibge.gov.br`), `timeout` (padrão 10 s), `userAgent` (padrão `brasil-interface/<versão>`). Não há chave. Opção desconhecida, `timeout` de 0 ou menos, `baseUrl` que não é uma URL `http` ou `https` absoluta ou tem um caractere fora de U+0021 a U+007E, um `?`, um `#` ou uma porta fora de 1 a 65535, ou `userAgent` vazio, só com espaços ou fora do ASCII imprimível, gera `invalid_argument` (C-OPT-1, C-NET-2). Uma `/` no fim de `baseUrl` é retirada (C-NET-2).",
+        "en": "Client options (C-NET-2): `baseUrl` (default `https://servicodados.ibge.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option, a `timeout` of 0 or less, a `baseUrl` that is not an absolute `http` or `https` URL or holds a character outside U+0021 to U+007E, a `?`, a `#` or a port outside 1 to 65535, or a `userAgent` that is empty, only spaces or not printable ASCII, raises `invalid_argument` (C-OPT-1, C-NET-2). One final `/` on `baseUrl` is dropped (C-NET-2)."
       },
       "provenance": "convention",
       "sources": []
@@ -940,6 +940,48 @@
       "args": [],
       "options": {
         "baseUrl": "ftp://servicodados.ibge.gov.br"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ibge.R14"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NET-2"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "ibge.listStates.0008",
+      "fn": "ibge.listStates",
+      "args": [],
+      "options": {
+        "userAgent": "a\r\nX-Other: 1"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ibge.R14"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NET-2"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "ibge.listStates.0009",
+      "fn": "ibge.listStates",
+      "args": [],
+      "options": {
+        "baseUrl": "https://servicodados.ibge.gov.br?a=1"
       },
       "expect": {
         "error": {

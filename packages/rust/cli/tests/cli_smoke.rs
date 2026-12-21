@@ -1,0 +1,251 @@
+//! Runs the shared spec cases through the real binary, and checks batch mode and the network
+//! commands, which talk to the replay server.
+
+#[path = "../../conformance/tests/replay/mod.rs"]
+mod replay;
+
+use std::error::Error;
+use std::io::Write;
+use std::process::{Command, Output, Stdio};
+
+use serde_json::{Value, json};
+
+use replay::{NETWORK, Replay, cases, domain, get};
+
+type TestResult = Result<(), Box<dyn Error>>;
+
+fn bin() -> Command {
+    Command::new(env!("CARGO_BIN_EXE_brasili"))
+}
+
+/// `voterId` -> `voter-id`, `isValid` -> `is-valid`.
+fn kebab(ident: &str) -> String {
+    let mut out = String::new();
+    for (i, c) in ident.chars().enumerate() {
+        if c.is_ascii_uppercase() {
+            if i > 0 {
+                out.push('-');
+            }
+            out.push(c.to_ascii_lowercase());
+        } else {
+            out.push(c);
+        }
+    }
+    out
+}
+
+fn run(args: &[&str]) -> std::io::Result<Output> {
+    bin().args(args).output()
+}
+
+/// A JSON argument as the word the command line takes: text as it is, anything else as JSON.
+fn word(value: &Value) -> String {
+    value
+        .as_str()
+        .map_or_else(|| value.to_string(), str::to_owned)
+}
+
+/// The command of a case, and what it must print with which exit code. `None` for a case with a
+/// property or a pattern.
+fn command(case: &Value) -> Option<(Vec<String>, i32, Value)> {
+    let (domain, op) = get(case, "fn").as_str()?.split_once('.')?;
+    let mut argv = vec![kebab(domain), kebab(op), "--json".to_owned()];
+    for (name, value) in get(case, "options").as_object().into_iter().flatten() {
+        if value != false {
+            argv.push(format!("--{}", kebab(name)));
+        }
+        if !value.is_boolean() {
+            argv.push(word(value));
+        }
+    }
+    argv.extend(get(case, "args").as_array()?.iter().map(word));
+    let expect = &get(case, "expect");
+    if let Some(error) = expect.get("error") {
+        return Some((argv, 1, get(error, "kind").clone()));
+    }
+    let returns = expect.get("returns")?;
+    Some((argv, 0, json!({ "returns": returns })))
+}
+
+#[test]
+fn spec_cases_match_the_binary() -> TestResult {
+    let mut ran = 0;
+    let mut failures = Vec::new();
+    for case in cases("spec/cases")? {
+        if NETWORK.contains(&domain(&case)) {
+            continue;
+        }
+        let Some((argv, code, want)) = command(&case) else {
+            continue;
+        };
+        ran += 1;
+        let output = bin().args(&argv).output()?;
+        let mut got: Value = serde_json::from_slice(&output.stdout).unwrap_or_default();
+        if code == 1 {
+            got = got["error"]["kind"].clone();
+        }
+        if output.status.code() != Some(code) || got != want {
+            failures.push(format!("{}: {argv:?} {output:?}", case["id"]));
+        }
+    }
+    assert!(ran > 600, "only {ran} cases ran");
+    let count = failures.len();
+    assert!(count == 0, "{count} failures:\n{}", failures.join("\n"));
+    Ok(())
+}
+
+fn batch(args: &[&str], input: &str) -> std::io::Result<Output> {
+    let mut child = bin()
+        .args(args)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()?;
+    if let Some(mut stdin) = child.stdin.take() {
+        stdin.write_all(input.as_bytes())?;
+    }
+    child.wait_with_output()
+}
+
+#[test]
+fn batch_prints_one_line_per_value() -> TestResult {
+    let output = batch(
+        &["cpf", "is-valid", "-"],
+        "529.982.247-25\n111.444.777-35\n000\n",
+    )?;
+    assert_eq!(output.status.code(), Some(0));
+    assert_eq!(
+        String::from_utf8_lossy(&output.stdout),
+        "true\ntrue\nfalse\n"
+    );
+    Ok(())
+}
+
+#[test]
+fn batch_reports_each_error_on_its_line_and_exits_1() -> TestResult {
+    let output = batch(&["cpf", "parse", "-"], "529.982.247-25\n12\n")?;
+    assert_eq!(output.status.code(), Some(1));
+    assert_eq!(
+        String::from_utf8_lossy(&output.stdout),
+        "52998224725\ncpf.parse: invalid_input: wrong length or characters\n"
+    );
+    Ok(())
+}
+
+#[test]
+fn batch_reads_the_first_argument_and_keeps_the_others() -> TestResult {
+    let output = batch(
+        &["municipality", "get-code-by-name", "-", "SP"],
+        "São Paulo\nNowhere\n",
+    )?;
+    assert_eq!(String::from_utf8_lossy(&output.stdout), "3550308\nnull\n");
+    Ok(())
+}
+
+#[test]
+fn usage_errors_exit_2() -> TestResult {
+    assert_eq!(run(&["cpf", "is-valid"])?.status.code(), Some(2));
+    assert_eq!(run(&["cpf", "generate", "x"])?.status.code(), Some(2));
+    assert_eq!(
+        run(&["voter-id", "is-valid", "1", "--mode", "loose"])?
+            .status
+            .code(),
+        Some(2)
+    );
+    Ok(())
+}
+
+#[test]
+fn generate_help_says_test_data_only() -> TestResult {
+    let output = run(&["cpf", "generate", "--help"])?;
+    let text = String::from_utf8_lossy(&output.stdout).to_lowercase();
+    assert!(text.contains("test data only"), "{text}");
+    assert!(text.contains("provenance: consensus"), "{text}");
+    Ok(())
+}
+
+#[test]
+fn a_failed_call_prints_its_error_on_stderr() -> TestResult {
+    let output = run(&["cpf", "parse", "12"])?;
+    assert_eq!(output.status.code(), Some(1));
+    assert_eq!(output.stdout, Vec::<u8>::new());
+    assert_eq!(
+        String::from_utf8_lossy(&output.stderr),
+        "cpf.parse: invalid_input: wrong length or characters\n"
+    );
+    Ok(())
+}
+
+#[test]
+fn batch_stops_on_unreadable_input() -> TestResult {
+    let output = batch(&["cpf", "is-valid", "-"], "")?;
+    assert_eq!(output.status.code(), Some(0));
+    let output = {
+        let mut child = bin()
+            .args(["cpf", "is-valid", "-"])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()?;
+        if let Some(mut stdin) = child.stdin.take() {
+            stdin.write_all(&[0xff, b'\n'])?;
+        }
+        child.wait_with_output()?
+    };
+    assert_eq!(output.status.code(), Some(1));
+    assert!(String::from_utf8_lossy(&output.stderr).contains("cannot read stdin"));
+    Ok(())
+}
+
+/// The spec case with this fixture.
+fn case(name: &str) -> Result<Value, Box<dyn Error>> {
+    let found = cases("spec/cases")?
+        .into_iter()
+        .find(|c| get(c, "fixture") == name);
+    Ok(found.ok_or("no case has the fixture")?)
+}
+
+#[test]
+fn each_network_domain_runs_as_a_command() -> TestResult {
+    let replay = Replay::start()?;
+    for (fixture, command) in [
+        ("estados", "ibge list-states"),
+        ("sgs-433-2024-q1", "bcb-sgs get-series"),
+    ] {
+        let case = case(fixture)?;
+        let base_url = replay.base_url(&case);
+        let words: Vec<String> = case["args"]
+            .as_array()
+            .ok_or("args")?
+            .iter()
+            .map(|a| a.as_str().map_or_else(|| a.to_string(), str::to_owned))
+            .collect();
+        let mut args: Vec<&str> = command.split(' ').collect();
+        args.extend(words.iter().map(String::as_str));
+        args.extend(["--json", "--timeout", "5", "--base-url", &base_url]);
+        let output = run(&args)?;
+        let got: Value = serde_json::from_slice(&output.stdout)?;
+        assert_eq!(got["returns"], case["expect"]["returns"], "{args:?}");
+        assert_eq!(output.status.code(), Some(0));
+        assert_eq!(replay.unmet(&case)?, "", "{}", domain(&case));
+    }
+    Ok(())
+}
+
+#[test]
+fn text_that_is_not_a_number_is_refused() -> TestResult {
+    let output = run(&["bcb-sgs", "get-series", "selic", "2024-01-01", "2024-01-31"])?;
+    assert_eq!(output.status.code(), Some(1));
+    assert_eq!(
+        String::from_utf8_lossy(&output.stderr),
+        "bcbSgs.getSeries: invalid_argument: argument 0 is not an integer\n"
+    );
+    let output = run(&["ibge", "list-states", "--timeout", "-1", "--json"])?;
+    let got: Value = serde_json::from_slice(&output.stdout)?;
+    let message = "option timeout is not a number of seconds";
+    assert_eq!(
+        got,
+        json!({ "error": { "kind": "invalid_argument", "function": "ibge.listStates", "message": message } })
+    );
+    Ok(())
+}

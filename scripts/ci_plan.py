@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # Units whose directory is not packages/<unit>.
 SPECIAL = {"lean": "proofs", "docs": "docs", "tools": "tools", "go": "packages/go/brasilinterface"}
 # A change under any of these runs every unit: they feed codegen or the CI itself.
-GLOBAL = ("spec/", "spec-draft/", "tools/", "scripts/", ".github/", "flake.nix", "flake.lock", "Makefile")
+GLOBAL = ("spec/", "tools/", "scripts/", ".github/", "flake.nix", "flake.lock", "Makefile")
 
 
 def all_units(root: Path = ROOT) -> dict[str, str]:
@@ -68,11 +68,11 @@ def with_target(target: str, root: Path = ROOT) -> list[Unit]:
     ]
 
 
-def changed(base: str) -> list[str]:
-    """Return the files changed on this branch since it left BASE."""
+def changed(base: str, root: Path = ROOT) -> list[str]:
+    """Return the files changed on this branch since it left BASE. A rename is its old path and its new one."""
     out = subprocess.run(
-        ["git", "diff", "--name-only", f"{base}...HEAD"],
-        cwd=ROOT,
+        ["git", "diff", "--name-only", "--no-renames", f"{base}...HEAD"],
+        cwd=root,
         capture_output=True,
         text=True,
         check=True,
@@ -83,7 +83,15 @@ def changed(base: str) -> list[str]:
 def plan(files: list[str], units: dict[str, str]) -> Plan:
     """Return the units a change touches; a change to a GLOBAL path touches all of them."""
     everything = any(f.startswith(GLOBAL) for f in files)
-    picked = set(units) if everything else {u for u, d in units.items() if any(f.startswith(d + "/") for f in files)}
+    # The Lean oracle judges every package, so a change to it runs each package and its differential.
+    oracle = any(f.startswith("proofs/") for f in files)
+    # The Go module of the network clients is the folder next to its unit; the other languages nest theirs.
+    folders = {u: (f"{d}/", f"{d}-apis/") for u, d in units.items()}
+    picked = {
+        u
+        for u, own in folders.items()
+        if everything or (oracle and units[u].startswith("packages/")) or any(f.startswith(own) for f in files)
+    }
     return {"units": [{"unit": u, "dir": units[u]} for u in sorted(picked)], "spec": everything}
 
 

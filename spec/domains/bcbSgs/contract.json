@@ -132,8 +132,8 @@
     {
       "id": "bcbSgs.R10",
       "text": {
-        "pt-BR": "Opções do cliente (C-NET-2): `baseUrl` (padrão `https://api.bcb.gov.br`), `timeout` (padrão 10 s), `userAgent` (padrão `brasil-interface/<versão>`). Não há chave. Opção desconhecida, `timeout` de 0 ou menos, ou `baseUrl` que não é uma URL `http` ou `https` absoluta, gera `invalid_argument` (C-OPT-1, C-NET-2). Uma `/` no fim de `baseUrl` é retirada (C-NET-2).",
-        "en": "Client options (C-NET-2): `baseUrl` (default `https://api.bcb.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option, a `timeout` of 0 or less, or a `baseUrl` that is not an absolute `http` or `https` URL, raises `invalid_argument` (C-OPT-1, C-NET-2). One final `/` on `baseUrl` is dropped (C-NET-2)."
+        "pt-BR": "Opções do cliente (C-NET-2): `baseUrl` (padrão `https://api.bcb.gov.br`), `timeout` (padrão 10 s), `userAgent` (padrão `brasil-interface/<versão>`). Não há chave. Opção desconhecida, `timeout` de 0 ou menos, `baseUrl` que não é uma URL `http` ou `https` absoluta ou tem um caractere fora de U+0021 a U+007E, um `?`, um `#` ou uma porta fora de 1 a 65535, ou `userAgent` vazio, só com espaços ou fora do ASCII imprimível, gera `invalid_argument` (C-OPT-1, C-NET-2). Uma `/` no fim de `baseUrl` é retirada (C-NET-2).",
+        "en": "Client options (C-NET-2): `baseUrl` (default `https://api.bcb.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option, a `timeout` of 0 or less, a `baseUrl` that is not an absolute `http` or `https` URL or holds a character outside U+0021 to U+007E, a `?`, a `#` or a port outside 1 to 65535, or a `userAgent` that is empty, only spaces or not printable ASCII, raises `invalid_argument` (C-OPT-1, C-NET-2). One final `/` on `baseUrl` is dropped (C-NET-2)."
       },
       "provenance": "convention",
       "sources": []
@@ -1178,6 +1178,31 @@
       ],
       "options": {
         "baseUrl": "api.bcb.gov.br"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbSgs.R10"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NET-2"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "bcbSgs.getSeries.0016",
+      "fn": "bcbSgs.getSeries",
+      "args": [
+        433,
+        "2024-01-01",
+        "2024-01-01"
+      ],
+      "options": {
+        "baseUrl": "https://api.bcb.gov.br/a b"
       },
       "expect": {
         "error": {

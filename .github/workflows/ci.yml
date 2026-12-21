@@ -91,6 +91,19 @@ jobs:
         env:
           UNIT: ${{ matrix.unit }}
         run: nix develop ".#$UNIT" -c make ci UNIT="$UNIT"
+      - name: Lean oracle cache
+        if: startsWith(matrix.dir, 'packages/')
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: proofs/.lake
+          key: lean-oracle-${{ hashFiles('flake.lock', 'proofs/**/*.lean', 'proofs/lakefile.toml', 'proofs/lake-manifest.json') }}
+      - name: Differential fuzz against the Lean oracle
+        if: startsWith(matrix.dir, 'packages/')
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: |
+          nix develop .#lean -c make -C proofs oracle
+          nix develop ".#$UNIT" -c make differential UNIT="$UNIT"
 
   ci-ok:
     name: CI ok

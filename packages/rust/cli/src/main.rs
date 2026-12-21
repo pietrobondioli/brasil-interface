@@ -1,0 +1,216 @@
+//! `brasili`: the brasil-interface command line and its MCP server. The commands are built from
+//! the table in `generated.rs`, so the names and help text come from the spec.
+
+use brasili::{call, generated, mcp};
+
+use std::error::Error as StdError;
+use std::io::{self, BufRead};
+use std::process::ExitCode;
+
+use call::{Failure, Request, value_of};
+use clap::builder::PossibleValuesParser;
+use clap::{Arg, ArgAction, ArgMatches, Command};
+use generated::{COMMANDS, CommandSpec, DOMAINS, Kind};
+use serde_json::{Map, Value, json};
+
+const USAGE: u8 = 2;
+const FAILED: u8 = 1;
+
+fn main() -> ExitCode {
+    let matches = cli().get_matches();
+    let json = matches.get_flag("json");
+    let usage = ExitCode::from(USAGE);
+    matches
+        .subcommand()
+        .map_or(usage, |(name, sub)| match name {
+            "mcp" => run_mcp(sub),
+            domain => run_command(domain, sub, json),
+        })
+}
+
+fn cli() -> Command {
+    let mut root = Command::new("brasili")
+        .about("Brazilian documents, dates, amounts, Pix, boletos and public APIs, from one spec")
+        .subcommand_required(true)
+        .arg_required_else_help(true)
+        .arg(
+            Arg::new("json")
+                .long("json")
+                .global(true)
+                .action(ArgAction::SetTrue)
+                .help("Print the result as JSON"),
+        );
+    for domain in DOMAINS {
+        let mut group = Command::new(domain.cli_domain)
+            .about(domain.summary)
+            .subcommand_required(true);
+        for command in COMMANDS
+            .iter()
+            .filter(|c| c.cli_domain == domain.cli_domain)
+        {
+            group = group.subcommand(operation(command));
+        }
+        root = root.subcommand(group);
+    }
+    root.subcommand(
+        Command::new("mcp")
+            .about("Serve the MCP tools over stdio")
+            .arg(
+                Arg::new("allow-network")
+                    .long("allow-network")
+                    .action(ArgAction::SetTrue)
+                    .help("Also offer the api_call tool, which makes network requests"),
+            ),
+    )
+}
+
+fn operation(command: &CommandSpec) -> Command {
+    let mut cmd = Command::new(command.cli_op)
+        .about(command.summary)
+        .long_about(command.help);
+    for (i, (name, kind)) in command.params.iter().enumerate() {
+        let what = if *kind == Kind::Record {
+            "One JSON object"
+        } else {
+            "The value to use"
+        };
+        let arg = Arg::new(*name).required(true).allow_hyphen_values(true);
+        cmd = cmd.arg(if i == 0 {
+            arg.help(format!("{what}, or - to read one per line from stdin"))
+        } else {
+            arg
+        });
+    }
+    for option in command.options {
+        let arg = Arg::new(option.cli).long(option.cli);
+        cmd = cmd.arg(if option.kind == Kind::Flag {
+            arg.action(ArgAction::SetTrue)
+        } else if option.choices.is_empty() {
+            arg.allow_hyphen_values(true)
+        } else {
+            arg.value_parser(PossibleValuesParser::new(option.choices))
+                .help(format!(
+                    "One of the allowed values; default {}",
+                    option.default
+                ))
+        });
+    }
+    cmd
+}
+
+/// Spec function from a command line: `<domain> <op> [arguments] [options]`.
+fn run_command(domain: &str, sub: &ArgMatches, json: bool) -> ExitCode {
+    let usage = ExitCode::from(USAGE);
+    sub.subcommand().map_or(usage, |(op, args)| {
+        let usage = ExitCode::from(USAGE);
+        COMMANDS
+            .iter()
+            .find(|c| c.cli_domain == domain && c.cli_op == op)
+            .map_or(usage, |command| run_operation(command, args, json))
+    })
+}
+
+fn run_operation(command: &CommandSpec, matches: &ArgMatches, json: bool) -> ExitCode {
+    let mut options = Map::new();
+    for option in command.options {
+        let value = if option.kind == Kind::Flag {
+            matches.get_flag(option.cli).then_some(Value::Bool(true))
+        } else {
+            let text = matches.get_one::<String>(option.cli);
+            text.map(|text| value_of(option.kind, text))
+        };
+        options.extend(value.map(|value| (option.json.to_owned(), value)));
+    }
+    let args: Vec<Value> = command
+        .params
+        .iter()
+        .filter_map(|(name, kind)| {
+            matches
+                .get_one::<String>(name)
+                .map(|text| value_of(*kind, text))
+        })
+        .collect();
+    if let ([(_, kind), ..], [first, rest @ ..]) = (command.params, args.as_slice())
+        && first == "-"
+    {
+        return batch(command, *kind, rest, &options, json);
+    }
+    let outcome = invoke(command, &args, &options);
+    let text = result_line(&outcome, json);
+    if outcome.is_ok() || json {
+        println!("{text}");
+    } else {
+        eprintln!("{text}");
+    }
+    exit_code(outcome.is_err())
+}
+
+fn invoke(
+    command: &CommandSpec,
+    args: &[Value],
+    options: &Map<String, Value>,
+) -> Result<Value, Failure> {
+    let id = command.id;
+    call::run(&Request { id, args, options })
+}
+
+/// `-` as the first argument, which is of this kind: one result line per input line, exit 1 if any
+/// line failed.
+fn batch(
+    command: &CommandSpec,
+    kind: Kind,
+    rest: &[Value],
+    options: &Map<String, Value>,
+    json: bool,
+) -> ExitCode {
+    let mut failed = false;
+    for line in io::stdin().lock().lines() {
+        let line = match line {
+            Ok(line) => line,
+            Err(error) => {
+                eprintln!("brasili: cannot read stdin: {error}");
+                return ExitCode::from(FAILED);
+            }
+        };
+        let mut args = vec![value_of(kind, &line)];
+        args.extend_from_slice(rest);
+        let outcome = invoke(command, &args, options);
+        failed |= outcome.is_err();
+        println!("{}", result_line(&outcome, json));
+    }
+    exit_code(failed)
+}
+
+/// The result of one call as text. Plain: the value, or `function: kind: message`.
+/// JSON: `{"returns": ...}` or `{"error": {"kind", "function", "message"}}`.
+fn result_line(outcome: &Result<Value, Failure>, json: bool) -> String {
+    match (outcome, json) {
+        (Ok(Value::String(text)), false) => text.clone(),
+        (Ok(value), false) => value.to_string(),
+        (Ok(value), true) => json!({ "returns": value }).to_string(),
+        (Err(failure), false) => {
+            let (kind, function, message) = failure.parts();
+            format!("{function}: {kind}: {message}")
+        }
+        (Err(failure), true) => failure.to_json().to_string(),
+    }
+}
+
+/// Serves MCP until the client closes stdin. A runtime or server failure exits 1.
+fn run_mcp(sub: &ArgMatches) -> ExitCode {
+    let allow_network = sub.get_flag("allow-network");
+    let outcome = tokio::runtime::Runtime::new()
+        .map_err(Box::<dyn StdError>::from)
+        .and_then(|runtime| runtime.block_on(mcp::serve(allow_network)));
+    match outcome {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            eprintln!("brasili mcp: {error}");
+            ExitCode::from(FAILED)
+        }
+    }
+}
+
+fn exit_code(failed: bool) -> ExitCode {
+    ExitCode::from(if failed { FAILED } else { 0 })
+}

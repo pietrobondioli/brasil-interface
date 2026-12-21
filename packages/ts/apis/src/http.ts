@@ -1,0 +1,177 @@
+import { BrasilInterfaceApiError, badArgument } from "./errors.js";
+
+/** Options of every client (C-NET-2). */
+export interface ClientOptions {
+  /** Root of the API, to use a proxy or a test server. */
+  baseUrl?: string;
+  /** Milliseconds for each request, body included. Default 10 000. */
+  timeout?: number;
+  /** The `User-Agent` header. */
+  userAgent?: string;
+}
+
+/** Where and how one call sends its requests. `fn` is the spec id its errors carry. */
+export interface Client {
+  readonly fn: string;
+  readonly baseUrl: string;
+  readonly timeout: number;
+  readonly userAgent: string;
+}
+
+/** A 2xx or 404 reply. */
+export interface Reply {
+  readonly status: number;
+  readonly text: string;
+}
+
+export const VERSION = "0.1.0";
+const DECLARED = ["baseUrl", "timeout", "userAgent"];
+const DEFAULT_TIMEOUT = 10_000;
+/** A longer timer fires at once: Node keeps the delay in 32 bits. */
+const LONGEST_TIMER = 2_147_483_647;
+/** Waits before the first and the second retry (C-NET-3). */
+const WAITS = [1000, 2000];
+const RETRY_STATUS = [502, 503, 504];
+/** `URL` alone also takes `https:host`, `https:///host`, spaces and line breaks. The path goes at the end: no `?` or `#`. */
+const WEB_ROOT = /^https?:\/\/(?![/?#])[!"$->@-~]+$/iu;
+/** Printable ASCII and not only spaces: a line break would start another header. */
+const USER_AGENT = /^ *[!-~][ -~]*$/u;
+const FINAL_SLASH = /\/$/u;
+const SECONDS = /^[0-9]+$/u;
+const SPACES_AROUND = /^[ \t]+|[ \t]+$/gu;
+/** The three formats of RFC 9110, section 5.6.7: `Sun, 06 Nov 1994`, `Sunday, 06-Nov-94` and `Sun Nov  6 ... 1994`. */
+const HTTP_DATES = [
+  /^[A-Z][a-z]{2}, (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) (?<year>[0-9]{4}) (?<time>[0-9:]{8}) GMT$/u,
+  /^[A-Z][a-z]{5,8}, (?<day>[0-9]{2})-(?<month>[A-Z][a-z]{2})-(?<year>[0-9]{2}) (?<time>[0-9:]{8}) GMT$/u,
+  /^[A-Z][a-z]{2} (?<month>[A-Z][a-z]{2}) (?<day>[ 0-9][0-9]) (?<time>[0-9:]{8}) (?<year>[0-9]{4})$/u,
+];
+
+/** The client for a call, or `invalid_argument` for an option it does not have or a bad value (C-OPT-1). */
+export function clientOf(fn: string, defaultUrl: string, options: ClientOptions = {}): Client {
+  if (Object.prototype.toString.call(options) !== "[object Object]") {
+    throw badArgument(fn, "options", "options must be an object");
+  }
+  const bad = Object.keys(options).find((key) => !DECLARED.includes(key));
+  if (bad !== undefined) {
+    throw badArgument(fn, bad, `unknown option ${bad}`);
+  }
+  const {
+    baseUrl = defaultUrl,
+    timeout = DEFAULT_TIMEOUT,
+    userAgent = `brasil-interface/${VERSION}`,
+  } = options;
+  if (typeof userAgent !== "string" || !USER_AGENT.test(userAgent)) {
+    throw badArgument(fn, "userAgent", "userAgent must be printable ASCII");
+  }
+  if (
+    typeof baseUrl !== "string" ||
+    !(WEB_ROOT.test(baseUrl) && URL.canParse(baseUrl)) ||
+    new URL(baseUrl).port === "0"
+  ) {
+    throw badArgument(fn, "baseUrl", "baseUrl must be an absolute http or https URL");
+  }
+  if (!Number.isSafeInteger(timeout) || timeout <= 0) {
+    throw badArgument(fn, "timeout", "timeout must be a whole number of milliseconds above 0");
+  }
+  return { fn, baseUrl: baseUrl.replace(FINAL_SLASH, ""), timeout, userAgent };
+}
+
+/** A two-digit year is in this century, or in the last one when that would be over 50 years ahead (C-NET-3). */
+function fullYear(year: string): number {
+  const now = new Date().getUTCFullYear();
+  const near = now - (now % 100) + Number(year);
+  return near > now + 50 ? near - 100 : near;
+}
+
+/** The instant of an HTTP date, or NaN for any other text. */
+function httpDate(text: string): number {
+  const { day, month, year, time } =
+    HTTP_DATES.map((form) => form.exec(text)?.groups).find((found) => found !== undefined) ?? {};
+  return Date.parse(`${day} ${month} ${year?.length === 2 ? fullYear(year) : year} ${time} GMT`);
+}
+
+/** Milliseconds a `Retry-After` header asks for, or null for one in neither of its two forms (C-NET-3). */
+export function retryAfterOf(header: string): number | null {
+  const text = header.replace(SPACES_AROUND, "");
+  if (SECONDS.test(text)) {
+    return Number(text) * 1000;
+  }
+  const wait = httpDate(text) - Date.now();
+  return Number.isNaN(wait) ? null : Math.max(0, wait);
+}
+
+/** One request, with no retry. A 429 raises here; any other status comes back. */
+async function request(client: Client, path: string): Promise<Reply> {
+  const { fn, baseUrl, timeout, userAgent } = client;
+  const signal = AbortSignal.timeout(Math.min(timeout, LONGEST_TIMER));
+  try {
+    const response = await fetch(baseUrl + path, {
+      headers: { accept: "application/json", "user-agent": userAgent },
+      redirect: "manual",
+      signal,
+    });
+    if (response.status === 429) {
+      const retryAfter = retryAfterOf(response.headers.get("retry-after") ?? "");
+      throw new BrasilInterfaceApiError("rate_limited", fn, `${fn}: HTTP 429`, { retryAfter });
+    }
+    return { status: response.status, text: await response.text() };
+  } catch (error) {
+    if (error instanceof BrasilInterfaceApiError) {
+      throw error;
+    }
+    const kind = signal.aborted ? "timeout" : "network";
+    throw new BrasilInterfaceApiError(kind, fn, `${fn}: ${kind}`, { cause: error });
+  }
+}
+
+/** GET with the C-NET-3 retries. Gives a 2xx or 404 reply, and raises for anything else. */
+export async function get(client: Client, path: string, attempt = 0): Promise<Reply> {
+  const wait = WAITS[attempt];
+  let failure: BrasilInterfaceApiError;
+  try {
+    const reply = await request(client, path);
+    if ((reply.status >= 200 && reply.status < 300) || reply.status === 404) {
+      return reply;
+    }
+    const message = `${client.fn}: HTTP ${reply.status}`;
+    failure = new BrasilInterfaceApiError("upstream", client.fn, message);
+    if (!RETRY_STATUS.includes(reply.status)) {
+      throw failure;
+    }
+  } catch (error) {
+    failure = error as BrasilInterfaceApiError;
+    if (failure.kind !== "network" && failure.kind !== "timeout") {
+      throw failure;
+    }
+  }
+  if (wait === undefined) {
+    throw failure;
+  }
+  await new Promise((resolve) => {
+    setTimeout(resolve, wait);
+  });
+  return get(client, path, attempt + 1);
+}
+
+/** The JSON of a reply body, or undefined when it is not JSON: no reply shape accepts undefined. */
+export function jsonOf(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+}
+
+/** The JSON of a 2xx reply. A 404 raises `not_found`. */
+export async function getJson(client: Client, path: string): Promise<unknown> {
+  const reply = await get(client, path);
+  if (reply.status === 404) {
+    throw new BrasilInterfaceApiError("not_found", client.fn, `${client.fn}: HTTP 404`);
+  }
+  return jsonOf(reply.text);
+}
+
+/** A reply body outside the shape the rules give. */
+export function mismatch(fn: string): BrasilInterfaceApiError {
+  return new BrasilInterfaceApiError("upstream", fn, `${fn}: the reply has an unknown shape`);
+}

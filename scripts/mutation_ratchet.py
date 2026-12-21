@@ -2,7 +2,8 @@
 
 Each unit's `make mutation` writes `<unit dir>/mutation.json`: {"killed": int, "total": int}.
 The baseline (.github/mutation-baseline.json) maps unit -> lowest accepted score in percent.
-A score below its baseline is a drop: the report says so and the exit code is 1, so the
+A score below its baseline is a drop, and so are a baseline unit with no result and a run with no mutant:
+the report says so and the exit code is 1, so the
 workflow opens an issue. A score above the baseline is reported as room to raise it.
 
 Usage: python3 -I scripts/mutation_ratchet.py BASELINE RESULTS_DIR
@@ -17,18 +18,19 @@ TOLERANCE = 0.5  # percentage points; tools are not fully deterministic
 
 
 def score(result: dict[str, int]) -> float:
-    """Return the mutation score in percent (100 when there is nothing to mutate)."""
-    return 100.0 if result["total"] == 0 else round(100 * result["killed"] / result["total"], 2)
+    """Return the mutation score in percent (0 when nothing was mutated: such a run measured nothing)."""
+    return 0.0 if result["total"] == 0 else round(100 * result["killed"] / result["total"], 2)
 
 
 def compare(baseline: dict[str, float], results: dict[str, dict[str, int]]) -> tuple[list[str], list[str]]:
     """Return (drops, raises): report lines for scores below and above their baseline."""
     drops: list[str] = []
     raises: list[str] = []
+    drops += [f"{unit}: no result (baseline {baseline[unit]}%)" for unit in sorted(baseline.keys() - results.keys())]
     for unit, result in sorted(results.items()):
         now, floor = score(result), baseline.get(unit, 0.0)
         line = f"{unit}: {now}% (baseline {floor}%, {result['killed']}/{result['total']} killed)"
-        if now < floor - TOLERANCE:
+        if now < floor - TOLERANCE or result["total"] == 0:
             drops.append(line)
         elif now > floor + TOLERANCE:
             raises.append(line)

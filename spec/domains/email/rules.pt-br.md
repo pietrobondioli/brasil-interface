@@ -1,6 +1,6 @@
 # E-mail (`email`)
 
-> Catálogo (gerado, não editar): família `contact` · `email.isValid` (consensus, read)
+> Catálogo (gerado, não editar): família `contact` · `email.isValid` (consensus, read, ainda sem contrato)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

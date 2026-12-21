@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "mutate": [
+    "src/**/*.ts",
+    "apis/src/**/*.ts",
+    "!src/eval.ts",
+    "!apis/src/eval.ts",
+    "!src/generated/**",
+    "!apis/src/generated/**"
+  ],
+  "reporters": ["clear-text", "json"],
+  "jsonReporter": { "fileName": "reports/mutation/mutation.json" },
+  "coverageAnalysis": "perTest",
+  "tempDirName": ".stryker-tmp"
+}

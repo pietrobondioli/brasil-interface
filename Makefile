@@ -1,5 +1,5 @@
 # Root task runner. Every unit (packages/<lang>, packages/go/brasilinterface, proofs, docs, tools)
-# has the same verbs: fmt, lint, test, conformance, ci. Run a unit in its Nix shell:
+# has `ci`, and those of fmt, lint, test and conformance that check something there. Run a unit in its Nix shell:
 #   nix develop .#ts -c make ci UNIT=ts
 # Repo-wide checks (what the CI `repo` job runs): nix develop .#repo -c make repo-check
 .DEFAULT_GOAL := help
@@ -9,7 +9,7 @@ SHELL := bash
 BASE ?= origin/main
 UNIT ?=
 UNIT_DIR = $(shell python3 -I scripts/ci_plan.py --dir $(UNIT))
-PY_DIRS = $(wildcard scripts tools)
+PY_DIRS = scripts
 
 help: ## List targets
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -21,6 +21,9 @@ spec: ## Spec checks (catalog, docs, descriptor format, JSON schemas)
 
 scripts-test: ## Tests for scripts/ (tools/ is its own unit)
 	cd scripts && python3 -m pytest -q -p no:cacheprovider
+
+contracts: ## Contract interpreter over every contract case (gaps = facts the contract JSON lacks)
+	python3 -E -s -m tools.contract.check
 
 py-lint: ## Format check, ruff ALL and pyright strict on the repo's own Python (scripts/, tools/)
 	ruff format --check $(PY_DIRS)
@@ -43,10 +46,10 @@ workflows: ## actionlint and zizmor (offline) on every workflow
 deps-audit: ## OSV-Scanner over every lockfile in the tree
 	osv-scanner scan source --recursive --allow-no-lockfiles .
 
-repo-check: spec py-lint scripts-test arch commit-lint secrets workflows deps-audit check-generated ## Everything the CI repo job runs
+repo-check: spec contracts py-lint scripts-test arch commit-lint secrets workflows deps-audit check-generated ## Everything the CI repo job runs
 
 generate: ## Regenerate every generated file from spec/
-	@if [ -f tools/codegen/main.py ]; then python3 -I tools/codegen/main.py; fi
+	python3 -E -s -m tools.codegen.main
 
 check-generated: generate ## Fail if generated files are out of date
 	@git diff --exit-code --stat -- . || { echo "Generated files are stale: run 'make generate' and commit."; exit 1; }
@@ -55,6 +58,9 @@ check-generated: generate ## Fail if generated files are out of date
 ci: ## Run one unit's CI: make ci UNIT=ts
 	@test -n "$(UNIT)" || { echo "UNIT is required"; exit 2; }
 	$(MAKE) -C $(UNIT_DIR) ci
+
+differential: ## Fuzz UNIT's eval against the Lean oracle on every modelled domain, CNH included (run after make -C proofs oracle and the unit's conformance)
+	python3 -E -s -m tools.conformance.fuzz $(UNIT_DIR) --oracle "proofs/.lake/build/bin/oracle eval" --domains cpf,cnpj,pis,cnh,voterId,renavam --n 10000
 
 plan: ## Show which units a change touches (vs BASE)
 	@python3 -I scripts/ci_plan.py $(BASE)
@@ -70,4 +76,4 @@ setup-hooks: ## Use .githooks (gitleaks on staged files, commit message lint)
 doctor: ## Show tool versions in the default shell
 	@nix develop -c bash -c 'for t in node cargo lean python3 java php dotnet go ruby dart elixir; do printf "%-8s " $$t; $$t --version 2>&1 | head -1; done'
 
-.PHONY: help spec scripts-test py-lint arch commit-lint secrets workflows deps-audit repo-check generate check-generated ci plan pr-ready setup-hooks doctor
+.PHONY: help spec contracts differential scripts-test py-lint arch commit-lint secrets workflows deps-audit repo-check generate check-generated ci plan pr-ready setup-hooks doctor

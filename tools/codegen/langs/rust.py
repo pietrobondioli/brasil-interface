@@ -1,0 +1,194 @@
+"""Rust backend: signature pins, and the contract data tables of the core crate.
+
+Writes packages/rust/conformance/src/generated.rs (pins), packages/rust/core/src/generated_data.rs and one
+generated_<table>.rs per large table. The dispatch is in rust_cli.py: the eval program, the CLI and the MCP
+server call the library through the same one. The rest of packages/rust is hand-written. The output must
+already be rustfmt-clean, because `make fmt` checks it and nothing reformats it here.
+"""
+
+import json
+
+from tools.codegen import names
+from tools.codegen.model import HEADER, Domain, Function, KeyTable, RowTable, inner, record_name
+
+OUT = "packages/rust/conformance/src/generated.rs"
+CORE = "packages/rust/core/src"
+WIDTH = 100
+SCALARS = {"string": "String", "decimal": "String", "date": "String", "uf": "String", "bool": "bool", "int": "i64"}
+CRATES = {"core": "brasil_interface", "apis": "brasil_interface_apis"}
+
+
+def module_of(d: Domain) -> str:
+    """Return the Rust module name of a domain."""
+    return names.snake(d.id)
+
+
+def owned_type(t: str, m: str) -> str:
+    """Return the Rust type of a returned contract type, in the domain's module."""
+    if (item := inner(t, "list")) is not None:
+        return f"Vec<{owned_type(item, m)}>"
+    if (item := inner(t, "optional")) is not None:
+        return f"Option<{owned_type(item, m)}>"
+    return SCALARS.get(t) or f"{m}::{record_name(t)}"
+
+
+def param_type(t: str, m: str) -> str:
+    """Return the Rust type of a parameter: text and records are borrowed."""
+    owned = owned_type(t, m)
+    return {"String": "&str", "i64": "i64"}.get(owned) or f"&{owned}"
+
+
+def ret_type(f: Function, d: Domain) -> str:
+    """Return the Rust return type of a function's public signature."""
+    plain = owned_type(f.returns, module_of(d))
+    if not f.can_fail:
+        return plain
+    return f"Called<{plain}>" if d.package == "apis" else f"Result<{plain}, Error>"
+
+
+def pin(params: list[str], returns: str, target: str) -> list[str]:
+    """Return one pin, broken the way rustfmt breaks it when it is wider than WIDTH."""
+    head = f"const _: fn({', '.join(params)}) -> {returns} ="
+    one = f"{head} {target};"
+    if len(one) <= WIDTH:
+        return [one]
+    if len(head) <= WIDTH:
+        return [head, f"    {target};"]
+    return ["const _: fn(", *(f"    {p}," for p in params), f") -> {returns} = {target};"]
+
+
+def options_type(d: Domain, f: Function) -> str:
+    """Return the options type of a function. All clients share one (C-NET-5)."""
+    return "ClientOptions" if d.package == "apis" else f"{module_of(d)}::{names.pascal(f.op)}Options"
+
+
+def pins(d: Domain) -> list[str]:
+    """Return the signature pins of a domain: one per function, and one per options form."""
+    m = module_of(d)
+    out: list[str] = []
+    for f in d.functions:
+        params = [param_type(p["type"], m) for p in f.params]
+        base = names.snake(f.op)
+        out += pin(params, ret_type(f, d), f"{m}::{base}")
+        if f.options:
+            out += pin([*params, options_type(d, f)], ret_type(f, d), f"{m}::{base}_with")
+    return out
+
+
+def field(name: str) -> str:
+    """Return a record field's Rust name: a keyword becomes a raw identifier (C-NAME-5)."""
+    return f"r#{name}" if name == "type" else names.snake(name)
+
+
+def fit(head: str, items: list[str], tail: str, width: int, pad: str = "") -> list[str]:
+    """Return `head items tail` on one line, or one item per line when the items are wider than `width`."""
+    one = ", ".join(items)
+    return [f"{head}{pad}{one}{pad}{tail}"] if len(one) <= width else [head, *(f"    {x}," for x in items), tail]
+
+
+def imports(domains: list[Domain], *, errors: bool = True) -> list[str]:
+    """Return the use lines of both crates, in rustfmt's order (types, then modules)."""
+    out: list[str] = []
+    for package, crate in CRATES.items():
+        modules = sorted(module_of(d) for d in domains if d.package == package)
+        error = ["ApiError" if package == "apis" else "Error"] if errors else []
+        shared = ["ClientOptions"] if package == "apis" else []
+        out += use(crate, [*error, *shared, *modules])
+    return out
+
+
+def use(crate: str, items: list[str]) -> list[str]:
+    """Return a use line, its items filled into lines when they do not fit on one (rustfmt style)."""
+    one = f"use {crate}::{{{', '.join(items)}}};"
+    if len(one) <= WIDTH:
+        return [one]
+    lines = ["   "]
+    for item in items:
+        if len(lines[-1]) + len(item) + 2 > WIDTH:
+            lines.append("   ")
+        lines[-1] += f" {item},"
+    return [f"use {crate}::{{", *lines, "};"]
+
+
+def key_table(name: str, table: KeyTable) -> list[str]:
+    """Return a table read by key, as a slice of pairs."""
+    is_list = any(isinstance(v, list) for v in table.values.values())
+    ty = "&[(&str, &[&str])]" if is_list else "&[(&str, &str)]"
+    return [
+        f"/// {table.rule}.",
+        f"pub const {name}: {ty} = &[",
+        *(f"    ({json.dumps(k)}, {rs_value(v)})," for k, v in table.values.items()),
+        "];",
+        "",
+    ]
+
+
+def row_table(name: str, stem: str, table: RowTable) -> list[str]:
+    """Return a table of rows: a struct with one field per column, and a slice of them."""
+    nullable = [any(row[i] is None for row in table.rows) for i in range(len(table.columns))]
+    fields = [names.snake(c) for c in table.columns]
+    out = [f"/// One row of [`{name}`] ({table.rule}).", f"pub struct {stem}Row {{"]
+    for field, none in zip(fields, nullable, strict=True):
+        out.append(f"    pub {field}: {"Option<&'static str>" if none else "&'static str"},")
+    out += ["}", "", f"/// {table.rule}.", f"pub const {name}: &[{stem}Row] = &["]
+    for row in table.rows:
+        out.append(f"    {stem}Row {{")
+        for field, none, value in zip(fields, nullable, row, strict=True):
+            text = json.dumps(value, ensure_ascii=False)
+            out.append(f"        {field}: {'None' if value is None else f'Some({text})' if none else text},")
+        out.append("    },")
+    return [*out, "];", ""]
+
+
+def large_table(name: str, table: RowTable) -> str:
+    """Return the module of a large table: a static slice of tuples, used only by the domain that reads it."""
+    types = ", ".join("&str" for _ in table.columns)
+    return "\n".join(
+        [
+            f"// {HEADER}",
+            "",
+            f"/// Each row is ({', '.join(table.columns)}) ({table.rule}).",
+            f"pub static {name}: &[({types})] = &[",
+            *(f"    ({', '.join(json.dumps(v, ensure_ascii=False) for v in row)})," for row in table.rows),
+            "];",
+            "",
+        ]
+    )
+
+
+def rs_value(v: str | list[str]) -> str:
+    """Return one data value as a Rust literal: a string, or a slice of strings."""
+    if isinstance(v, list):
+        return "&[" + ", ".join(json.dumps(x, ensure_ascii=False) for x in v) + "]"
+    return json.dumps(v, ensure_ascii=False)
+
+
+def data_files(domains: list[Domain]) -> dict[str, str]:
+    """Return generated_data.rs with every small table (contract-format section 5), and a module per large one."""
+    files: dict[str, str] = {}
+    out = [f"// {HEADER}", ""]
+    for d in domains:
+        for key, table in d.tables.items():
+            ident = f"{names.camel(d.id)}{names.pascal(key)}"
+            name = names.upper_snake(ident)
+            if isinstance(table, KeyTable):
+                out += key_table(name, table)
+            elif table.large:
+                files[f"{CORE}/generated_{names.snake(ident)}.rs"] = large_table(name, table)
+            else:
+                out += row_table(name, names.pascal(ident), table)
+    return {**files, f"{CORE}/generated_data.rs": "\n".join(out)}
+
+
+def render(domains: list[Domain]) -> dict[str, str]:
+    """Render the pins and the core data tables."""
+    lines = [f"// {HEADER}", "// Signature pins: the public API must match the spec signatures.", ""]
+    lines += [
+        *imports(domains),
+        "",
+        "type Called<T> = Result<T, ApiError>;",
+        "",
+        *(p for d in domains for p in pins(d)),
+        "",
+    ]
+    return {OUT: "\n".join(lines), **data_files(domains)}

@@ -1,0 +1,4 @@
+{
+  "eval": ["target/debug/eval"],
+  "na_tags": ["bad-option-value", "dynamic-only", "unknown-option"]
+}

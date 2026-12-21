@@ -1,0 +1,37 @@
+//! Brazilian documents (CPF, CNPJ, PIS, CNH, voter ID, RENAVAM, state registration),
+//! municipalities, holidays, amounts in words, Pix codes and boletos.
+//!
+//! `is_valid` never fails because of the value: a bad value gives `false`. The other functions
+//! return [`Error`] with a spec kind. `generate` returns test data only.
+//!
+//! ```
+//! use brasil_interface::{cpf, Error};
+//! assert!(cpf::is_valid("529.982.247-25"));
+//! assert_eq!(cpf::parse("529 982 247 25").unwrap(), "52998224725");
+//! let err: Error = cpf::parse("123").unwrap_err();
+//! assert_eq!(err.kind.as_str(), "invalid_input");
+//! ```
+
+pub mod boleto;
+pub mod cnh;
+pub mod cnpj;
+pub mod cpf;
+pub mod currency;
+pub mod date;
+pub mod ie;
+pub mod municipality;
+pub mod pis;
+pub mod pix_code;
+pub mod renavam;
+pub mod voter_id;
+
+mod calendar;
+mod check;
+mod error;
+mod generated_data;
+mod generated_municipality_municipalities;
+mod norm;
+mod random;
+mod uf;
+
+pub use error::{Error, ErrorKind};

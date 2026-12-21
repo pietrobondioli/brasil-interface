@@ -1,0 +1,37 @@
+# Rust unit: packages/rust (core, conformance, apis, cli). Run from the repo root:
+#   nix develop .#rust -c make ci UNIT=rust
+SHELL := bash
+.SHELLFLAGS := -euo pipefail -c
+ROOT := ../..
+EVAL := target/debug/eval
+
+fmt:
+	cargo fmt --all --check
+
+lint:
+	cargo clippy --workspace --all-targets -- -D warnings
+
+test: ## Tests under coverage: 100% lines, regions and functions (conformance cases run in process)
+	LLVM_COV=$$(command -v llvm-cov) LLVM_PROFDATA=$$(command -v llvm-profdata) cargo llvm-cov --workspace --all-targets --fail-under-lines 100 --fail-under-regions 100 --fail-under-functions 100
+
+# The spec cases are in conformance/, so its tests run on every mutant. Those of the network cases take seconds (real
+# retry waits), so only the mutants of apis/ run them.
+MUTANTS := cargo mutants --no-shuffle -j 4 --test-package brasil_interface_conformance
+
+mutation: ## cargo-mutants (nightly); writes mutation.json {"killed", "total"} for the ratchet
+	export BRASIL_REPO_ROOT=$(abspath $(ROOT)); \
+	ok() { "$$@" || case $$? in 2|3) ;; *) return 1 ;; esac; }; \
+	ok $(MUTANTS) -o core -p brasil_interface -p brasil_interface_conformance --test-package brasil_interface -- -- --skip every_network_case_passes; \
+	ok $(MUTANTS) -o apis -p brasil_interface_apis --test-package brasil_interface_apis; \
+	jq -s '{killed: (map(.caught + .timeout) | add), total: (map(.caught + .timeout + .missed) | add)}' {core,apis}/mutants.out/outcomes.json > mutation.json
+	# 2 is a missed mutant and 3 a timeout: the ratchet judges the score
+
+conformance:
+	cargo build --package brasil_interface_conformance --bin eval
+	cd $(ROOT) && python3 -E -s -m tools.conformance.run packages/rust
+	cd $(ROOT) && python3 -E -s -m tools.conformance.run packages/rust/apis
+	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz packages/rust --n 10000
+
+ci: fmt lint test conformance
+
+.PHONY: fmt lint test mutation conformance ci

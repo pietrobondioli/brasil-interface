@@ -1,0 +1,26 @@
+[package]
+name = "brasili"
+publish = false # until the release job exists (docs/ci-security.md)
+description = "brasil-interface CLI and MCP server"
+readme = "README.md"
+keywords = ["brazil", "cpf", "boleto", "mcp", "cli"]
+categories = ["command-line-utilities", "value-formatting"]
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+brasil_interface = { path = "../core" }
+brasil_interface_apis = { path = "../apis" }
+clap = "4.6.10"
+rmcp = { version = "3.16.0", features = ["server", "transport-io"] }
+serde = "1"
+serde_json = "1.0.157"
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "io-std", "io-util"] }
+
+[dev-dependencies]
+ureq = "3"
+
+[lints]
+workspace = true

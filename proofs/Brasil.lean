@@ -1,0 +1,9 @@
+import Brasil.Normalise
+import Brasil.WeightedSum
+import Brasil.Cnh
+import Brasil.Cnpj
+import Brasil.Cpf
+import Brasil.Cpf.Proofs
+import Brasil.Pis
+import Brasil.Renavam
+import Brasil.VoterId

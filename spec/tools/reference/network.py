@@ -5,6 +5,7 @@ harness failure when a request differs, comes past the end of the list, or the l
 An empty list means the call must raise before any request.
 """
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -40,15 +41,21 @@ class Replay:
 
 
 def base_url(opts, default):
-    """C-NET-2: a timeout of 0 or less, or a baseUrl that is not an absolute http(s) URL, is invalid_argument; one final / on baseUrl is dropped."""
+    """C-NET-2: a timeout of 0 or less, a baseUrl that is not an absolute http(s) URL, or a baseUrl or userAgent with a character
+    outside its range, is invalid_argument; one final / on baseUrl is dropped."""
     if opts.get("timeout", 1) <= 0:
         raise Err("invalid_argument")
+    if not re.fullmatch(r" *[!-~][ -~]*", opts.get("userAgent", "brasil-interface")):
+        raise Err("invalid_argument")
     url = opts.get("baseUrl", default)
+    if not re.fullmatch(r"[!\"$->@-~]+", url):  # U+0021 to U+007E without # and ?
+        raise Err("invalid_argument")
     try:
         parts = urlsplit(url)
+        port = parts.port  # ValueError above 65535
     except ValueError:
         raise Err("invalid_argument") from None
-    if parts.scheme not in ("http", "https") or not parts.hostname:
+    if parts.scheme not in ("http", "https") or not parts.hostname or port == 0:
         raise Err("invalid_argument")
     return url.removesuffix("/")
 

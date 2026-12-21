@@ -1,0 +1,166 @@
+//! In-process checks of the eval program. Every spec case goes through the handler the eval
+//! binary uses, and is judged as `tools/conformance/run.py` judges it.
+
+mod replay;
+
+use std::error::Error;
+use std::io::{self, Write};
+use std::sync::Mutex;
+use std::thread;
+
+use regex::Regex;
+use serde_json::{Value, json};
+
+use brasil_interface_conformance::{respond, respond_with, serve};
+use replay::{NETWORK, Replay, cases, domain, get};
+
+type TestResult = Result<(), Box<dyn Error>>;
+
+fn request(case: &Value, options: &Value) -> String {
+    json!({ "fn": get(case, "fn"), "args": get(case, "args"), "options": options }).to_string()
+}
+
+/// Why a reply does not meet a case, or `None` (the rules of `run.py` `check`).
+fn verdict(case: &Value, got: &Value) -> Result<Option<String>, Box<dyn Error>> {
+    let expect = &get(case, "expect");
+    if let Some(error) = expect.get("error") {
+        let want = json!({ "kind": get(error, "kind"), "function": get(case, "fn") });
+        let reply = get(got, "error");
+        let plain = json!({ "kind": get(reply, "kind"), "function": get(reply, "function") });
+        let waited = get(reply, "retryAfter").as_f64();
+        // A Retry-After date is read a moment after the server wrote it.
+        let ok = match (get(error, "retryAfter").as_f64(), waited) {
+            (Some(want), Some(got)) => (want - got).abs() <= 2.0,
+            (want, got) => want.is_none() && got.is_none(),
+        };
+        return Ok((plain != want || !ok).then(|| format!("want {error}, got {got}")));
+    }
+    if let Some(pattern) = expect.get("matches").and_then(Value::as_str) {
+        let full = Regex::new(&format!(r"\A(?:{pattern})\z"))?;
+        let ok = get(got, "returns")
+            .as_str()
+            .is_some_and(|text| full.is_match(text));
+        return Ok((!ok).then(|| format!("{got} !~ /{pattern}/")));
+    }
+    let want = json!({ "returns": get(expect, "returns") });
+    Ok((got != &want).then(|| format!("want {want}, got {got}")))
+}
+
+fn failure(case: &Value, got: &Value) -> Option<String> {
+    let reason = verdict(case, got).unwrap_or_else(|error| Some(error.to_string()))?;
+    Some(format!("{}: {reason}", get(case, "id")))
+}
+
+fn assert_none(failures: &[String]) {
+    let count = failures.len();
+    assert!(count == 0, "{count} failures:\n{}", failures.join("\n"));
+}
+
+#[test]
+fn every_core_case_passes() -> TestResult {
+    let mut core = cases("spec/cases")?;
+    core.retain(|c| !NETWORK.contains(&domain(c)) && c["expect"].get("property").is_none());
+    assert!(core.len() > 600, "only {} cases", core.len());
+    let failures: Vec<String> = core
+        .iter()
+        .filter_map(|c| {
+            let options = c.get("options").cloned().unwrap_or_else(|| json!({}));
+            failure(c, &respond(&request(c, &options)))
+        })
+        .collect();
+    assert_none(&failures);
+    Ok(())
+}
+
+/// One thread per case: a case with retries sleeps 3 seconds.
+#[test]
+fn every_network_case_passes() -> TestResult {
+    let mut network = cases("spec/cases")?;
+    network.retain(|c| NETWORK.contains(&domain(c)));
+    network.extend(cases("tools/replay/cases")?);
+    assert!(network.len() > 80, "only {} cases", network.len());
+    let replay = Replay::start()?;
+    let run = |case: &Value| {
+        let mut options = case.get("options").cloned().unwrap_or_else(|| json!({}));
+        options["baseUrl"] = json!(replay.base_url(case));
+        let got = respond(&request(case, &options));
+        let unmet = replay.unmet(case).unwrap_or_else(|error| error.to_string());
+        let requests = (!unmet.is_empty()).then(|| format!("{}: {unmet}", case["id"]));
+        failure(case, &got).or(requests)
+    };
+    let failures = Mutex::new(Vec::new());
+    thread::scope(|scope| {
+        for case in &network {
+            scope.spawn(|| {
+                let failure = run(case);
+                failures.lock().unwrap().extend(failure);
+            });
+        }
+    });
+    let failures = failures.into_inner().unwrap();
+    assert_none(&failures);
+    Ok(())
+}
+
+#[test]
+fn bad_requests_are_crashes() {
+    for (request, want) in [
+        ("not json", "bad request: not json"),
+        (r#"{"fn":"nope.isValid"}"#, "unknown function nope.isValid"),
+        (r#"{"fn":"cpf"}"#, "unknown function cpf"),
+        (
+            r#"{"fn":"cpf.isValid","args":[1]}"#,
+            "argument 0 is not a string",
+        ),
+    ] {
+        assert_eq!(respond(request), json!({ "crash": want }), "{request}");
+    }
+}
+
+#[test]
+fn a_panic_in_dispatch_is_a_crash_not_an_exit() {
+    let got = respond_with(r#"{"fn":"cpf.isValid","args":["x"]}"#, |_| panic!("boom"));
+    assert_eq!(got, json!({ "crash": "panic" }));
+}
+
+#[test]
+fn serve_writes_one_reply_per_line() -> io::Result<()> {
+    let input = "{\"fn\":\"cpf.isValid\",\"args\":[\"529.982.247-25\"]}\n\n";
+    let mut output = Vec::new();
+    serve(&mut input.as_bytes(), &mut output)?;
+    assert_eq!(
+        String::from_utf8_lossy(&output),
+        "{\"returns\":true}\n{\"crash\":\"bad request: \"}\n"
+    );
+    Ok(())
+}
+
+#[test]
+fn serve_stops_on_bad_input_or_a_failed_write() {
+    assert!(serve(&mut &[0xff, b'\n'][..], &mut Vec::new()).is_err());
+    assert!(serve(&mut &b"{}\n"[..], &mut Broken { write: true }).is_err());
+    assert!(serve(&mut &b"{}\n"[..], &mut Broken { write: false }).is_err());
+}
+
+/// A writer that fails on `write`, or only on `flush`.
+struct Broken {
+    write: bool,
+}
+
+impl Write for Broken {
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
+        if self.write {
+            Err(io::Error::other("write"))
+        } else {
+            Ok(buf.len())
+        }
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        if self.write {
+            Ok(())
+        } else {
+            Err(io::Error::other("flush"))
+        }
+    }
+}
