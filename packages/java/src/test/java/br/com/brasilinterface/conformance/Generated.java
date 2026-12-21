@@ -19,11 +19,53 @@ import br.com.brasilinterface.VoterId;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.jspecify.annotations.Nullable;
 
 /** Function id to native call with JSON adapters (PROTOCOL.md). */
 final class Generated {
   private Generated() {}
+
+  /** The option keys each function declares. The JSON boundary rejects any other (C-OPT-1). */
+  static final Map<String, Set<String>> OPTION_KEYS =
+      Map.ofEntries(
+          Map.entry("boleto.getInfo", Set.of("asOf")),
+          Map.entry("boleto.isValid", Set.of()),
+          Map.entry("boleto.parse", Set.of()),
+          Map.entry("cnh.generate", Set.of()),
+          Map.entry("cnh.isValid", Set.of()),
+          Map.entry("cnh.parse", Set.of()),
+          Map.entry("cnpj.format", Set.of()),
+          Map.entry("cnpj.generate", Set.of("formatted")),
+          Map.entry("cnpj.isValid", Set.of()),
+          Map.entry("cnpj.parse", Set.of()),
+          Map.entry("cpf.format", Set.of("obfuscate")),
+          Map.entry("cpf.generate", Set.of("formatted")),
+          Map.entry("cpf.getInfo", Set.of()),
+          Map.entry("cpf.isValid", Set.of()),
+          Map.entry("cpf.parse", Set.of()),
+          Map.entry("currency.convertToWords", Set.of("fourteen")),
+          Map.entry("currency.format", Set.of()),
+          Map.entry("date.getHolidays", Set.of("uf")),
+          Map.entry("date.isHoliday", Set.of("uf")),
+          Map.entry("ie.format", Set.of()),
+          Map.entry("ie.isValid", Set.of("mode")),
+          Map.entry("ie.parse", Set.of()),
+          Map.entry("municipality.getByCode", Set.of()),
+          Map.entry("municipality.getCodeByName", Set.of()),
+          Map.entry("pis.format", Set.of()),
+          Map.entry("pis.generate", Set.of("formatted")),
+          Map.entry("pis.isValid", Set.of()),
+          Map.entry("pis.parse", Set.of()),
+          Map.entry("pixCode.build", Set.of()),
+          Map.entry("pixCode.getInfo", Set.of()),
+          Map.entry("pixCode.isValid", Set.of()),
+          Map.entry("renavam.generate", Set.of()),
+          Map.entry("renavam.isValid", Set.of()),
+          Map.entry("voterId.generate", Set.of()),
+          Map.entry("voterId.getInfo", Set.of()),
+          Map.entry("voterId.isValid", Set.of("mode")),
+          Map.entry("voterId.parse", Set.of()));
 
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
@@ -252,7 +294,7 @@ final class Generated {
   }
 
   private static @Nullable Object pixCodeBuild(List<?> args) {
-    var fields = pixCodeInput(args, 0);
+    var fields = pixCodeInput("pixCode.build", args, 0);
     return PixCode.build(fields);
   }
 
@@ -326,8 +368,8 @@ final class Generated {
     return json;
   }
 
-  private static PixCode.PixCodeInput pixCodeInput(List<?> args, int index) {
-    var json = Adapter.object(args, index, PixCode.PixCodeInput.class);
+  private static PixCode.PixCodeInput pixCodeInput(String fn, List<?> args, int index) {
+    var json = Adapter.object(fn, args, index, PixCode.PixCodeInput.class);
     return new PixCode.PixCodeInput(
         Adapter.field(json, "pixKey"),
         Adapter.field(json, "merchantName"),

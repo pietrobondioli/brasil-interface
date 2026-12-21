@@ -103,9 +103,19 @@ def test_options_lines_read_a_core_builder_and_an_apis_client_options() -> None:
 
 
 def test_argument_reads_a_record_an_integer_or_text() -> None:
-    assert java.argument("record<Info>", 0) == "info(args, 0)"
-    assert java.argument("int", 1) == "Adapter.number(args, 1)"
-    assert java.argument("string", 2) == "Adapter.text(args, 2)"
+    assert java.argument("record<Info>", 0, "demo.run") == 'info("demo.run", args, 0)'
+    assert java.argument("int", 1, "demo.run") == "Adapter.number(args, 1)"
+    assert java.argument("string", 2, "demo.run") == "Adapter.text(args, 2)"
+
+
+def test_option_keys_table_lists_every_function_with_its_sorted_keys() -> None:
+    opts = [model.Option("uf", "uf", None), model.Option("mode", "enum<permissive,strict>", None)]
+    funcs = [(make_domain(), make_fn(options=opts)), (make_domain(), make_fn(op="other"))]
+    assert java.option_keys(funcs)[:3] == [
+        "  /** The option keys each function declares. The JSON boundary rejects any other (C-OPT-1). */",
+        "  static final Map<String, Set<String>> OPTION_KEYS =",
+        "      Map.ofEntries(",
+    ]
 
 
 def test_to_json_maps_each_shape_of_result() -> None:
@@ -166,8 +176,8 @@ def test_record_json_writes_each_field_with_its_json_form() -> None:
 
 def test_record_input_reads_an_optional_field_as_text_and_the_rest_as_fields() -> None:
     assert java.record_input(make_domain(types={"Info": INFO}), "Info") == [
-        "  private static Demo.Info info(List<?> args, int index) {",
-        "    var json = Adapter.object(args, index, Demo.Info.class);",
+        "  private static Demo.Info info(String fn, List<?> args, int index) {",
+        "    var json = Adapter.object(fn, args, index, Demo.Info.class);",
         "    return new Demo.Info(",
         '        Adapter.field(json, "uf"),',
         '        Adapter.field(json, "codes"),',
@@ -187,7 +197,7 @@ def test_dispatch_file_has_the_switch_and_only_the_records_in_use() -> None:
     assert "import br.com.brasilinterface.Demo;" in out
     assert 'case "demo.check" -> demoCheck(args);' in out
     assert "infoJson(" not in out
-    assert "private static Demo.Info info(List<?> args, int index)" in out
+    assert "private static Demo.Info info(String fn, List<?> args, int index)" in out
     assert "private static Object outJson(Demo.Out i)" in out
     assert "unused" not in out.lower()
     assert 'default -> throw new IllegalArgumentException("unknown function: " + fn);' in out

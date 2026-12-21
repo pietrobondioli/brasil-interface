@@ -1,5 +1,6 @@
 package br.com.brasilinterface.conformance;
 
+import br.com.brasilinterface.Boundary;
 import java.lang.reflect.RecordComponent;
 import java.util.Arrays;
 import java.util.List;
@@ -25,7 +26,7 @@ final class Adapter {
   }
 
   /** A JSON object argument at {@code index}. It may name only the components of {@code record}. */
-  static Map<?, ?> object(List<?> args, int index, Class<?> record) {
+  static Map<?, ?> object(String fn, List<?> args, int index, Class<?> record) {
     Map<?, ?> json = (Map<?, ?>) args.get(index);
     Set<String> names =
         Arrays.stream(record.getRecordComponents())
@@ -33,7 +34,7 @@ final class Adapter {
             .collect(Collectors.toSet());
     for (Object key : json.keySet()) {
       if (!names.contains(key)) {
-        throw new IllegalArgumentException("unknown field: " + key);
+        throw Boundary.invalid(fn, (String) key, "unknown field " + key);
       }
     }
     return json;

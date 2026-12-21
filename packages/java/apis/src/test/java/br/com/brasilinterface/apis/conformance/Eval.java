@@ -1,5 +1,6 @@
 package br.com.brasilinterface.apis.conformance;
 
+import br.com.brasilinterface.apis.Boundary;
 import br.com.brasilinterface.apis.BrasilInterfaceApiException;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -14,6 +15,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * The eval program (tools/conformance/PROTOCOL.md) for the apis package: one JSON request per stdin
@@ -44,7 +46,8 @@ public final class Eval {
     Map<String, Object> reply = new LinkedHashMap<>();
     try {
       Map<?, ?> request = (Map<?, ?>) Objects.requireNonNull(Json.parse(line));
-      Object ret = Generated.dispatch(string(request, "fn"), arguments(request), options(request));
+      String fn = string(request, "fn");
+      Object ret = Generated.dispatch(fn, arguments(request), options(request, fn));
       reply.put("returns", ret);
     } catch (BrasilInterfaceApiException e) {
       Map<String, Object> error = new LinkedHashMap<>();
@@ -72,8 +75,23 @@ public final class Eval {
     return args == null ? new ArrayList<>() : (List<?>) args;
   }
 
-  private static Map<?, ?> options(Map<?, ?> request) {
-    Object options = request.get("options");
-    return options == null ? new LinkedHashMap<>() : (Map<?, ?>) options;
+  /**
+   * The options of a request. Left out means none. Anything else that is not a JSON object, or a
+   * key the function does not declare, is {@code invalid_argument} (C-OPT-1).
+   */
+  private static Map<?, ?> options(Map<?, ?> request, String fn) {
+    if (!request.containsKey("options")) {
+      return new LinkedHashMap<>();
+    }
+    if (!(request.get("options") instanceof Map<?, ?> options)) {
+      throw Boundary.invalid(fn, "options", "options must be a JSON object");
+    }
+    Set<String> declared = Generated.OPTION_KEYS.getOrDefault(fn, Set.of());
+    for (Object key : options.keySet()) {
+      if (!declared.contains(key)) {
+        throw Boundary.invalid(fn, (String) key, "unknown option " + key);
+      }
+    }
+    return options;
   }
 }

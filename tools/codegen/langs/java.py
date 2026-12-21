@@ -93,11 +93,11 @@ def options_lines(d: model.Domain, f: model.Function) -> list[str]:
     return [*lines, "var options = b.build();"]
 
 
-def argument(t: str, i: int) -> str:
-    """Return the expression that reads argument i."""
+def argument(t: str, i: int, fn: str) -> str:
+    """Return the expression that reads argument i, for the function fn that errors name."""
     name = model.record_name(t)
     if name is not None:
-        return f"{names.camel(name)}(args, {i})"
+        return f'{names.camel(name)}("{fn}", args, {i})'
     return f"Adapter.{'number' if t == 'int' else 'text'}(args, {i})"
 
 
@@ -118,7 +118,7 @@ def handler(d: model.Domain, f: model.Function) -> list[str]:
     signature = [*(["List<?> args"] if f.params else []), *(["Map<?, ?> o"] if f.options else [])]
     head = f"private static @Nullable Object {handler_name(d, f)}({', '.join(signature)}) {{"
     args = [names.camel(p["name"]) for p in f.params]
-    body = [f"var {a} = {argument(p['type'], i)};" for i, (a, p) in enumerate(zip(args, f.params, strict=True))]
+    body = [f"var {a} = {argument(p['type'], i, f.id)};" for i, (a, p) in enumerate(zip(args, f.params, strict=True))]
     if f.options:
         body += options_lines(d, f)
         args.append("options")
@@ -160,13 +160,27 @@ def record_input(d: model.Domain, name: str) -> list[str]:
         optional = model.inner(t, "optional") is not None
         args.append(f'Adapter.{"string" if optional else "field"}(json, "{k}")')
     return [
-        f"{IND}private static {cls(d)}.{name} {names.camel(name)}(List<?> args, int index) {{",
-        f"{IND * 2}var json = Adapter.object(args, index, {cls(d)}.{name}.class);",
+        f"{IND}private static {cls(d)}.{name} {names.camel(name)}(String fn, List<?> args, int index) {{",
+        f"{IND * 2}var json = Adapter.object(fn, args, index, {cls(d)}.{name}.class);",
         f"{IND * 2}return new {cls(d)}.{name}(",
         *(f"{IND * 4}{a}{',' if i < len(args) - 1 else ');'}" for i, a in enumerate(args)),
         f"{IND}}}",
         "",
     ]
+
+
+def option_keys(funcs: list[tuple[model.Domain, model.Function]]) -> list[str]:
+    """Return the table of the option keys each function declares, sorted by function id (C-OPT-1)."""
+    entries = sorted(((f.id, sorted(o.name for o in f.options)) for _, f in funcs), key=lambda e: e[0])
+    lines = [
+        f"{IND}/** The option keys each function declares. The JSON boundary rejects any other (C-OPT-1). */",
+        f"{IND}static final Map<String, Set<String>> OPTION_KEYS =",
+        f"{IND * 3}Map.ofEntries(",
+    ]
+    for fn, keys in entries:
+        lines.append(f"{IND * 5}Map.entry({json.dumps(fn)}, Set.of({', '.join(json.dumps(k) for k in keys)})),")
+    lines[-1] = lines[-1][:-1] + ");"
+    return [*lines, ""]
 
 
 def dispatch_file(p: Package, domains: list[model.Domain]) -> str:
@@ -181,7 +195,13 @@ def dispatch_file(p: Package, domains: list[model.Domain]) -> str:
             body += record_json(d, name)
     # The clients' own types are named only by Adapter.
     types = {cls(d) for d in domains} | enums
-    extra = ["java.util.LinkedHashMap", "java.util.List", "java.util.Map", "org.jspecify.annotations.Nullable"]
+    extra = [
+        "java.util.LinkedHashMap",
+        "java.util.List",
+        "java.util.Map",
+        "java.util.Set",
+        "org.jspecify.annotations.Nullable",
+    ]
     lines = [
         f"// {model.HEADER}",
         "",
@@ -193,6 +213,7 @@ def dispatch_file(p: Package, domains: list[model.Domain]) -> str:
         "final class Generated {",
         f"{IND}private Generated() {{}}",
         "",
+        *option_keys(funcs),
         f"{IND}static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {{",
         f"{IND * 2}return switch (fn) {{",
         *(arm(d, f) for d, f in funcs),
