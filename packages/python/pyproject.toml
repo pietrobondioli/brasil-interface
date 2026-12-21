@@ -53,3 +53,4 @@ testpaths = ["tests"]
 [tool.mutmut]
 source_paths = ["src/brasil_interface"]
 pytest_add_cli_args_test_selection = ["tests"]
+also_copy = ["conformance.json"] # tests/test_conformance.py reads its n/a tags
