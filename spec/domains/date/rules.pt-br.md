@@ -43,7 +43,7 @@ Citações erradas, não readicionar:
 | `date.isBusinessDay` | predicate · **pendente** | `(date: date, options?) -> bool` | `uf?: uf` | como `isHoliday` |
 | `date.addBusinessDays` | calendar · **pendente** | `(date: date, n: int, options?) -> date` | `uf?: uf` | `invalid_input` (data ruim); para `uf`, como `isHoliday` |
 | `date.subBusinessDays` | calendar · **pendente** | `(date: date, n: int, options?) -> date` | `uf?: uf` | como `addBusinessDays` |
-| `date.differenceInBusinessDays` | calendar · **pendente** | `(start: date, end: date, options?) -> int` | `uf?: uf` | como `addBusinessDays` |
+| `date.differenceInBusinessDays` | calendar · **pendente** | `(startDate: date, endDate: date, options?) -> int` | `uf?: uf` | como `addBusinessDays` |
 | `date.convertToWords` | convert · **pendente** | não definida aqui | - | Entrada do catálogo parece errada (ponto em aberto 10) |
 
 `date` é uma string ISO `AAAA-MM-DD` em toda linguagem (C-SIG-10, DEC-71). `uf` é opção, não argumento de posição (C-SIG-9, DEC-72). Os tipos de retorno seguem a tabela de tipos de C-SIG (seção 1).
@@ -86,7 +86,7 @@ Com `uf`, `getHolidays` devolve os nacionais (`scope` `BR`) e os da UF (`scope` 
 | `date.R13` | SC: 25/11 é feriado. Se cai de segunda a sexta, passa para o domingo seguinte: esse domingo é o feriado, e 25/11 não é. Se cai no sábado ou no domingo, fica no próprio dia. Em 2026, 25/11 é quarta-feira e o feriado é 29/11. Pendente de decisão (ponto em aberto 3) | isHoliday, getHolidays (SC) | Lei 10.306/1996; Lei 13.408/2005; Lei 18.531/2022 (transferência); `dr-partc` C3 ("transfere automaticamente para o domingo subsequente") | consensus | cited |
 | `date.R14` | Tabela de feriados: cada linha tem `uf` (ou `BR`), `rule`, `validFrom`, `validUntil`, `answer`, `name`, `source` e `status`. Uma data responde pelas linhas em vigor naquela data (limites incluídos; ausente = sem limite). Linha `not_holiday` não muda o resultado (dá `false`, como a ausência de linha). Linha `unsupported` põe a UF em espera (R7). Não há `asOf` (C-SIG-11) | isHoliday, getHolidays | DEC-73; DEC-74; C-SIG-11; `lei-14759-2023` art. 2 (vigência do 20/11) | convention | - |
 | `date.R15` | `getHolidays(ano, { uf })` devolve `list<Holiday>`, um registro por linha `holiday` com data no ano e em vigor naquela data. `Holiday` = `{ date, name, scope }` (ver Funções). Com `uf`, entram os nacionais (`BR`) e os da UF. Ordem: por `date` e depois por `scope` (C-NULL-2) | getHolidays | C-NULL-2; DEC-74 | convention | - |
-| `date.R16` | Ano é inteiro de 1 a 9999. Fora disso, `getHolidays` levanta `invalid_argument`. Não há limite inferior nos dados: linha sem `validFrom` vale em qualquer ano. Pendente de decisão (ponto em aberto 4) | getHolidays | C-SIG-10 (ano de quatro dígitos); DEC-74 | convention | - |
+| `date.R16` | Ano é inteiro de 1 a 9999. Fora disso, `getHolidays` levanta `invalid_argument`, depois de checar as opções: `getHolidays(0, { uf: "ES" })` levanta `unsupported` (R7, C-SIG-12). Não há limite inferior nos dados: linha sem `validFrom` vale em qualquer ano. Pendente de decisão (ponto em aberto 4) | getHolidays | C-SIG-10 (ano de quatro dígitos); DEC-74 | convention | - |
 
 Cada regra acima tem caso de teste em `contract.json`, exceto R1 (`docOnly`, não há entrada que a exercite).
 
@@ -98,9 +98,9 @@ Uma linha por regra de feriado. Cada linha diz em que data (`rule`) e em que UF 
 |---|---|
 | `uf` | Código da UF, ou `BR` para o escopo nacional |
 | `rule` | `MM-DD` para data fixa; `easter+n` / `easter-n` para data móvel (R11, R12); `date.R13` para regra especial (SC); `hold` para UF em espera sem data |
-| `validFrom`, `validUntil` | Primeiro e último dia em vigor (ISO, inclusivos; `-` quer dizer ausente = sem limite). Ex.: 20/11 `BR` desde `2023-12-22` (Lei 14.759/2023 art. 2) |
+| `validFrom`, `validUntil` | Primeiro e último dia em vigor (ISO, inclusivos; `-` aqui e `null` no contrato querem dizer ausente = sem limite). Ex.: 20/11 `BR` desde `2023-12-22` (Lei 14.759/2023 art. 2) |
 | `answer` | `holiday`; `not_holiday` (explícita: ponto facultativo ou data que a lei nega); `unsupported` (linha em espera: a UF inteira levanta `unsupported`, R7) |
-| `name` | Nome do feriado em português (é nome próprio). `-` quando não há nome (linha em espera sem nome) |
+| `name` | Nome do feriado em português (é nome próprio). `-` (`null` no contrato) quando não há nome (linha em espera sem nome) |
 | `source` | Id da fonte de `sources.json` com localização (`lei-662-1949 art. 1`), ou o nome da lei estadual (sem id, ponto em aberto 6), com `dr-partc` C3 quando a compilação a lista |
 | `status` | `read`, `cited` ou `unconfirmed` (C-PROV-2). `read` só para o que está em `spec/evidence` |
 
@@ -243,6 +243,7 @@ Os casos completos, com fonte e regras de cada um, estão em `contract.json` (ca
 | `getHolidays(2023)` | getHolidays | 9 itens (sem 20/11) | R3, R14 | official | `lei-14759-2023` art. 2 |
 | `getHolidays(2026, { uf: "ES" })` | getHolidays | unsupported | R7 | convention | DEC-57 |
 | `getHolidays(0)` | getHolidays | invalid_argument | R16 | convention | C-SIG-10 |
+| `getHolidays(0, { uf: "ES" })` | getHolidays | unsupported | R7, R16 | convention | C-SIG-12 |
 
 Tipos de caso: `official` vem de texto de lei Tier 1 lido em `spec/evidence`. `secondary` vem da compilação `dr-partc` (Tier 2), ou de lei citada por ela. `derived` foi calculado pelas regras (R11, R12, R13). `convention` é escolha desta spec (C-PROV-3). Nenhum caso depende de texto parcial como única fonte.
 

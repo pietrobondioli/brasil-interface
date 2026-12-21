@@ -3,7 +3,7 @@
   "domain": "municipality",
   "status": "draft",
   "specVersion": "0.1.0",
-  "$comment": "Lookups: the key is the argument of a lookup (C-NULL-1). getByCode normalisation (trim, 7 ASCII digits) is in the normalisation block and in R7. The name fold of getCodeByName is C-NORM-10 plus the C-NORM-2 space collapse of R3. The data package spec/data/municipalities.json is the table; the uf argument is C-NORM-9 (trim, case-insensitive) before the match. list and listByAreaCode are pending and have no entry here.",
+  "$comment": "Lookups: the key is the argument of a lookup (C-NULL-1). getByCode normalisation (trim, 7 ASCII digits) is in the normalisation block and in R7. The name fold of getCodeByName is C-NORM-10 plus the C-NORM-2 space collapse of R3. The table is spec/data/municipalities.json; the uf argument is C-NORM-9 (trim, case-insensitive) before the match. list and listByAreaCode are pending and have no entry here.",
   "title": {
     "pt-BR": "Município",
     "en": "Municipality"
@@ -31,7 +31,7 @@
   },
   "data": {
     "municipalities": {
-      "package": "data.municipalities",
+      "table": "data.municipalities",
       "rule": "municipality.R8"
     }
   },
@@ -149,8 +149,8 @@
     {
       "id": "municipality.R8",
       "text": {
-        "pt-BR": "O pacote data.municipalities tem uma linha por município da planilha DTB 2025 (5.571 linhas): code, name e uf, como publicados. Ordem: código ascendente. dataVersion 2025-12-31.",
-        "en": "The package data.municipalities has one row per municipality of the DTB 2025 sheet (5,571 rows): code, name and uf, as published. Order: code ascending. dataVersion 2025-12-31."
+        "pt-BR": "A tabela data.municipalities tem uma linha por município da planilha DTB 2025 (5.571 linhas): code, name e uf, como publicados. Ordem: código ascendente. dataVersion 2025-12-31.",
+        "en": "The table data.municipalities has one row per municipality of the DTB 2025 sheet (5,571 rows): code, name and uf, as published. Order: code ascending. dataVersion 2025-12-31."
       },
       "provenance": "official",
       "sources": [
@@ -988,6 +988,28 @@
       "tags": [
         "cap-edge"
       ]
+    },
+    {
+      "id": "municipality.getCodeByName.0024",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "",
+        "XX"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "municipality.R2",
+        "municipality.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-12"
+      }
     }
   ]
 }

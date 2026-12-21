@@ -4633,7 +4633,7 @@
    "note": ""
   }
  ],
- "dataPackages": [
+ "dataTables": [
   {
    "id": "data.states",
    "table": "States, regions, capitals, time zones",
@@ -4869,7 +4869,7 @@
   {
    "id": "cli.dataExport",
    "command": "brasili data export <table> --format csv|json",
-   "covers": "every data package with provenance",
+   "covers": "every data table with provenance",
    "status": "ship",
    "hold": null,
    "doc": "pending",
@@ -4937,6 +4937,14 @@
   {
    "id": "mcp.convert",
    "covers": "every function of kind convert",
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "mcp.build",
+   "covers": "every function of kind build",
    "status": "ship",
    "hold": null,
    "doc": "pending",

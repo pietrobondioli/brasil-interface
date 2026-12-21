@@ -40,7 +40,7 @@ Citações erradas: nenhuma para esta função. Não use Lei 9.069/1995 como fon
 - **Entrada é texto**, nunca número de ponto flutuante (regra R1).
 - Vale C-NORM-2 (trim, inclui U+00A0) e C-NORM-4 (só dígitos ASCII `0`-`9`).
 - Sem separador de entrada. O ponto `.` é o separador decimal. Vírgula e ponto de milhar não são aceitos na entrada (R1, R2).
-- Em `convertToWords`, a ordem é: opções, limite de 256 caracteres (C-NORM-8), trim, forma (R1, R19), limite de valor (R16).
+- Em `convertToWords`, a ordem é: opções, limite de 256 caracteres (C-NORM-8), trim, forma (R1, R19), limite de valor (R16). Em `format` é a mesma, sem opções e sem limite de valor.
 - Forma de exibição: `R$ ` + inteiro com `.` a cada três dígitos + `,` + sempre dois dígitos (R3, R4).
 - Forma por extenso: minúsculas, sem zeros à esquerda, sem maiúscula inicial, uma palavra separada por um espaço, sem vírgula (R17).
 
@@ -66,7 +66,7 @@ Citações erradas: nenhuma para esta função. Não use Lei 9.069/1995 como fon
 | `currency.R16` | A parte inteira vai até 999 bilhões, 999 milhões, 999 mil e 999 reais (menos de 1.000.000.000.000). Parte inteira igual ou acima disso levanta `out_of_range`. Os centavos não contam para o limite. Não há escala "trilhão" | convertToWords | Convenção. Nenhuma fonte fixa limite. Decisão pendente DEC-87 (ponto em aberto 2) | convention | - |
 | `currency.R17` | Forma: tudo em minúsculas; palavras separadas por um espaço (U+0020); sem vírgula, sem hífen, sem espaço no começo ou no fim. A forma segue o cheque (`res-cmn-5071-2023` art. 10, § 1º, I), sem a vírgula que `lei-15321-2025` art. 2º, § 1º põe entre classes (ponto em aberto 12) | convertToWords | Convenção, com referência ao modelo de cheque | convention | - |
 | `currency.R18` | Não há flexão feminina em valor monetário: "real" e "centavo" são masculinos, e o numeral que conta reais fica no masculino ("dois mil reais", "duzentos mil reais"). Formas femininas ("duas mil", "duzentas") ficam com `number.convertToWords`, pendente (ponto em aberto 6) | convertToWords | Convenção. `dr-a18` cita a flexão feminina em geral, não para moeda | convention | - |
-| `currency.R19` | Para `convertToWords`, a parte inteira precisa de pelo menos um dígito: `.50` é inválido e `0.50` é válido. Zeros à esquerda não mudam o valor: `0100.00` é `100.00` | convertToWords | C-NORM-2, C-NORM-4; convenção | convention | - |
+| `currency.R19` | A parte inteira precisa de pelo menos um dígito: `.50` é inválido e `0.50` é válido. Zeros à esquerda não mudam o valor: `0100.00` é `100.00` | format, convertToWords | C-NORM-2, C-NORM-4; convenção | convention | - |
 
 ### Algoritmo de `convertToWords`
 
@@ -203,6 +203,9 @@ Os casos completos, com ids `currency.<função>.NNNN`, estão em `contract.json
 | 0004 | `1234,56` | format | error `invalid_input` | R1 | convention | Convenção: R1 |
 | 0005 | `1234.567` | format | error `invalid_input` | R2 | convention | Convenção: R2 |
 | 0006 | `""` | format | error `invalid_input` | R2 | convention | Convenção: C-ERR-1 |
+| 0007 | `0100` | format | `R$ 100,00` | R19 | convention | Convenção: R19 |
+| 0008 | `0000` | format | `R$ 0,00` | R19 | convention | Convenção: R19 |
+| 0009 | `.50` | format | error `invalid_input` | R19 | convention | Convenção: R19 |
 
 Tipos de caso (C-PROV-3): `official` vem de texto impresso em fonte Tier 1 (o texto em PT é a fonte). `secondary` vem de fonte Tier 2 ou de exemplo impresso em lei que não foi lido por inteiro. `derived` foi calculado pelo script de conferência a partir da regra citada. `convention` segue a convenção indicada. Nenhum caso é `model`.
 

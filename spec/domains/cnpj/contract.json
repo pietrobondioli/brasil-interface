@@ -394,7 +394,9 @@
       "rules": [
         "cnpj.R11"
       ],
-      "errors": [],
+      "errors": [
+        "invalid_argument"
+      ],
       "options": [
         {
           "name": "formatted",

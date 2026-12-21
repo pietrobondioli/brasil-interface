@@ -3,7 +3,7 @@ import datetime as dt
 import re
 
 from norm import Err
-from network import get
+from network import base_url, get
 
 
 def iso(s):
@@ -25,15 +25,15 @@ def ten_years_later(d):
 def windows(start, end):
     """bcbSgs.R3: consecutive windows of at most 10 years, in date order."""
     out = []
-    while start <= end:
-        last = min(ten_years_later(start) - dt.timedelta(days=1), end)
+    while end.year - start.year >= 10 and ten_years_later(start) <= end:  # never past year 9999
+        last = ten_years_later(start) - dt.timedelta(days=1)
         out.append((start, last))
         start = last + dt.timedelta(days=1)
-    return out
+    return out + [(start, end)]
 
 
 def dmy(d):
-    return d.strftime("%d/%m/%Y")
+    return f"{d.day:02d}/{d.month:02d}/{d.year:04d}"  # strftime does not pad years below 1000
 
 
 def points(body):
@@ -52,13 +52,13 @@ def points(body):
 
 
 def get_series(contract, http, code, start, end, opts):
-    if not isinstance(code, int) or isinstance(code, bool) or code < 1:
+    base = base_url(opts, "https://api.bcb.gov.br")  # options first (C-SIG-12)
+    if not isinstance(code, int) or isinstance(code, bool) or not 1 <= code < 2**53:
         raise Err("invalid_argument")
     a, b = iso(start), iso(end)
     if a > b:
         raise Err("invalid_argument")
     req = contract["functions"]["getSeries"]["request"]
-    base = opts.get("baseUrl", "https://api.bcb.gov.br")
     out = []
     for w0, w1 in windows(a, b):
         query = {"formato": "json", "dataInicial": dmy(w0), "dataFinal": dmy(w1)}

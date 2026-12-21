@@ -48,7 +48,7 @@ Wrong citations, do not re-add: the rural example of Portaria CAT 17/2003 (`P-04
 
 | Id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `ie.R1` | UF (C-NORM-9): two ASCII letters, case-insensitive, edge spaces removed. A code that is not one of the 27: `invalid_argument`. The other 26 codes: `unsupported` (pending, see Open points). | `isValid`, `format`, `parse` | `C-NORM-9`, `C-SIG-9`, `DEC-70` | convention | n/a |
+| `ie.R1` | UF (C-NORM-9): two ASCII letters, case-insensitive, edge spaces removed. A code that is not one of the 27: `invalid_argument`. The other 26 codes: `unsupported` (pending, see Open points). The UF is checked before the value, in every function (C-SIG-12). | `isValid`, `format`, `parse` | `C-NORM-9`, `C-SIG-9`, `DEC-70` | convention | n/a |
 | `ie.R2` | Shape (SP). After normalisation the value has one of two forms: (a) commercial or industrial: 12 digits; (b) rural producer: `P` followed by 12 digits (13 characters). Any other length or character, or a `P` outside position 1, makes the value invalid. | all | `sintegra-roteiros-2023`, SP items I and II (Format field); `dr-partb`, Part B, SP | consensus | read |
 | `ie.R3` | Commercial DV1, position 9 (12 characters only). Weights 1, 3, 4, 5, 6, 7, 8, 10 on positions 1 to 8; s1 = sum; r1 = s1 mod 11; DV1 = r1 mod 10 (r1 = 10 gives 0). | `isValid` | `sintegra-roteiros-2023`, SP item I, step a; `dr-partb`, Part B, SP; `ie-comparison`, section 2 | consensus | read |
 | `ie.R4` | Commercial DV2, position 12 (12 characters only). Weights 3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2 on positions 1 to 11, with DV1 at position 9; s2 = sum; r2 = s2 mod 11; DV2 = r2 mod 10 (r2 = 10 gives 0). | `isValid` | `sintegra-roteiros-2023`, SP item I, step b; `dr-partb`, Part B, SP; `ie-comparison`, section 2 | consensus | read |
@@ -142,6 +142,9 @@ Each row is one case in `contract.json`, with its id. The "Case kind" column fol
 | `ie.isValid.0030` | `110042490115`, `SP`, `mode: strict` | isValid | false | R4, R8 | convention | C-MODE-1 |
 | `ie.isValid.0031` | `110042490114`, `SP`, `mode: loose` | isValid | `invalid_argument` | R8 | convention | C-OPT-2 |
 | `ie.isValid.0032` | `110042490114`, `SP`, `modo: strict` | isValid | `invalid_argument` | R8 | convention | C-OPT-1 |
+| `ie.isValid.0033` | 257 × `1`, `XX` | isValid | `invalid_argument` | R1 | convention | C-SIG-12 |
+| `ie.isValid.0034` | `null`, `MG` | isValid | `unsupported` | R1 | convention | C-SIG-12 |
+| `ie.isValid.0035` | `null`, `XX` | isValid | `invalid_argument` | R1 | convention | C-SIG-12 |
 | `ie.format.0001` | `110042490114`, `SP` | format | `110.042.490.114` | R1, R2, R6, R7 | derived | ie.R7 (cálculo) |
 | `ie.format.0002` | `110.042.490.114`, `SP` | format | `110.042.490.114` | R1, R2, R6, R7 | convention | C-NORM-3 |
 | `ie.format.0003` | `P011004243002`, `SP` | format | `P-01100424.3/002` | R1, R2, R6, R7 | derived | ie.R7 (cálculo) |
@@ -154,6 +157,8 @@ Each row is one case in `contract.json`, with its id. The "Case kind" column fol
 | `ie.format.0010` | `null`, `SP` | format | `invalid_input` | R2 | convention | C-NORM-1 |
 | `ie.format.0011` | `110042490114`, `XX` | format | `invalid_argument` | R1 | convention | C-NORM-9 |
 | `ie.format.0012` | `110042490114`, `MG` | format | `unsupported` | R1 | convention | DEC-70 |
+| `ie.format.0013` | 257 × `1`, `XX` | format | `invalid_argument` | R1 | convention | C-SIG-12 |
+| `ie.format.0014` | `null`, `MG` | format | `unsupported` | R1 | convention | C-SIG-12 |
 | `ie.parse.0001` | `110.042.490.114`, `SP` | parse | `110042490114` | R1, R2, R6 | convention | C-NORM-6 |
 | `ie.parse.0002` | `P-01100424.3/002`, `SP` | parse | `P011004243002` | R1, R2, R6 | convention | C-NORM-6 |
 | `ie.parse.0003` | `p-01100424.3/002`, `SP` | parse | `P011004243002` | R1, R2, R6 | convention | C-NORM-5 |
@@ -162,6 +167,8 @@ Each row is one case in `contract.json`, with its id. The "Case kind" column fol
 | `ie.parse.0006` | `110042490114`, `XX` | parse | `invalid_argument` | R1 | convention | C-NORM-9 |
 | `ie.parse.0007` | `110042490114`, `MG` | parse | `unsupported` | R1 | convention | DEC-70 |
 | `ie.parse.0008` | `P011004243002`, `SP` | parse | `P011004243002` | R2, R6 | convention | C-NORM-6 |
+| `ie.parse.0009` | 257 × `1`, `XX` | parse | `invalid_argument` | R1 | convention | C-SIG-12 |
+| `ie.parse.0010` | `null`, `MG` | parse | `unsupported` | R1 | convention | C-SIG-12 |
 
 Round-trip properties (C-SIG-3), which the cases above already cover for each input: `parse(format(x)) == parse(x)`, and `isValid(x) == isValid(parse(x)) == isValid(format(parse(x)))`. For example, `ie.format.0003` and `ie.parse.0002` together show `format(parse("P-01100424.3/002")) = "P-01100424.3/002"`. The properties as `property` cases (`formatParseRoundTrip`, `generateIsValid`) need `ie.generate`, which is pending.
 

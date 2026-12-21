@@ -24,8 +24,8 @@ What the sources do **not** settle: the reply of the single subclass path, the r
 
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
-| `ibge.listStates` | network (`apis`) | `(options?) -> list<State>`, where `State = { ibgeCode: string, uf: string, name: string, region: Region }` and `Region = { ibgeCode: string, code: string, name: string }` | `baseUrl`, `timeout`, `userAgent` (C-NET-2) | `network`, `timeout`, `rate_limited`, `upstream` |
-| `ibge.listRegions` | network (`apis`) | `(options?) -> list<Region>` | `baseUrl`, `timeout`, `userAgent` (C-NET-2) | `network`, `timeout`, `rate_limited`, `upstream` |
+| `ibge.listStates` | network (`apis`) | `(options?) -> list<State>`, where `State = { ibgeCode: string, uf: string, name: string, region: Region }` and `Region = { ibgeCode: string, code: string, name: string }` | `baseUrl`, `timeout`, `userAgent` (C-NET-2) | `invalid_argument`, `network`, `timeout`, `not_found`, `rate_limited`, `upstream` |
+| `ibge.listRegions` | network (`apis`) | `(options?) -> list<Region>` | `baseUrl`, `timeout`, `userAgent` (C-NET-2) | `invalid_argument`, `network`, `timeout`, `not_found`, `rate_limited`, `upstream` |
 | `ibge.listMunicipalities` | network (`apis`) | `(uf: uf, options?) -> list<Municipality>`, where `Municipality = { ibgeCode: string, name: string, uf: string }` | `baseUrl`, `timeout`, `userAgent` (C-NET-2) | `invalid_argument`, `network`, `timeout`, `not_found`, `rate_limited`, `upstream` |
 | `ibge.getMunicipality` | network (`apis`) | `(code: string, options?) -> optional<Municipality>` | `baseUrl`, `timeout`, `userAgent` (C-NET-2) | `invalid_argument`, `network`, `timeout`, `not_found`, `rate_limited`, `upstream` |
 | `ibge.getCnae` | network (`apis`) | `(code: string, options?) -> optional<CnaeSubclass>`, where `CnaeSubclass = { code: string, description: string, classCode: string, observations: list<string> }` | `baseUrl`, `timeout`, `userAgent` (C-NET-2) | `invalid_argument`, `network`, `timeout`, `not_found`, `rate_limited`, `upstream` |
@@ -48,13 +48,13 @@ What the sources do **not** settle: the reply of the single subclass path, the r
 | `ibge.R5` | `listMunicipalities` makes a GET to `{baseUrl}/api/v1/localidades/estados/{UF}/municipios`, with the UF in upper case. `getMunicipality` makes a GET to `{baseUrl}/api/v1/localidades/municipios/{code}` | listMunicipalities, getMunicipality | `ibge-localidades-api`, municipality paths (not in evidence; live, fixtures `municipios-rr` and `municipio-boa-vista`) | consensus | cited |
 | `ibge.R6` | `getCnae` makes a GET to `{baseUrl}/api/v2/cnae/subclasses/{code}`. The subclass list in evidence has the same shape, but the path with a code was only seen live (fixture `cnae-4929902`) | getCnae | `ibge-cnae-api`, URL `/subclasses` (list in evidence); path with code: live, fixture `cnae-4929902` | consensus | unconfirmed |
 | `ibge.R7` | Region: `{ibgeCode: id as text, code: sigla, name: nome}`. State: `{ibgeCode: id as text, uf: sigla, name: nome, region: the Region from regiao}` | listStates, listRegions | `ibge-localidades-api`, body of `/estados` (`spec/evidence/ibge-localidades-api.json`) | official | read |
-| `ibge.R8` | Municipality: `{ibgeCode: id as text, name: nome, uf: sigla of the UF in microrregiao.mesorregiao.UF}`. The same shape comes from the list and from the code | listMunicipalities, getMunicipality | `ibge-localidades-api`, bodies of `/estados/RR/municipios` and `/municipios/1400100` (live, fixtures; not in evidence) | consensus | cited |
+| `ibge.R8` | Municipality: `{ibgeCode: id as text, name: nome, uf: sigla of the UF in regiao-imediata.regiao-intermediaria.UF}`. The same shape comes from the list and from the code. Do not use `microrregiao`: on 2026-12-20 it was `null` for 1 of the 5,571 municipalities (5101837, Boa Esperança do Norte, MT) | listMunicipalities, getMunicipality | `ibge-localidades-api`, bodies of `/estados/RR/municipios`, `/municipios/1400100` and `/municipios/5101837` (live, fixtures; not in evidence) | consensus | cited |
 | `ibge.R9` | CNAE subclass: `{code: id, description: descricao, classCode: id of the class (classe), observations: observacoes}` | getCnae | `ibge-cnae-api`, item `4929902` of the list (`spec/evidence/ibge-cnae-api.json`), equal to the live reply | official | read |
 | `ibge.R10` | List order (C-NULL-2): `listStates` by `uf`, `listRegions` by `code`, `listMunicipalities` by `ibgeCode`, in text order. This changes the order of the API, which for states is by IBGE code | listStates, listRegions, listMunicipalities | C-NULL-2 | convention | n/a |
 | `ibge.R11` | No result: for a well-formed unknown code, `getMunicipality` and `getCnae` get 200 with `[]` and return none (C-NULL-1). For a valid UF no test saw an empty list; if the API returns one, the result is the empty list (C-NULL-2) | getMunicipality, getCnae, listMunicipalities | live check, fixtures `municipio-inexistente` (`9999999`) and `cnae-inexistente` (`0000000`), 2026-12-20. No source text | convention | unconfirmed |
 | `ibge.R12` | Errors (C-ERR-2): a connection failure raises `network`; a timeout raises `timeout`; 404 raises `not_found`; 429 raises `rate_limited` with `retryAfter` from `Retry-After` (seconds or HTTP date, in seconds); 5xx raises `upstream`; a body outside the shape of R3 to R9 raises `upstream`. `auth` does not apply: the APIs use no key | all network functions | C-ERR-2; C-NET-3 | convention | n/a |
 | `ibge.R13` | GET tries again at most 2 times, only on `network`, `timeout`, 502, 503 and 504, waiting 1 s and then 2 s (C-NET-3) | all network functions | C-NET-3 | convention | n/a |
-| `ibge.R14` | Client options (C-NET-2): `baseUrl` (default `https://servicodados.ibge.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option raises `invalid_argument` (C-OPT-1) | all network functions | C-NET-2; C-OPT-1 | convention | n/a |
+| `ibge.R14` | Client options (C-NET-2): `baseUrl` (default `https://servicodados.ibge.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option, or a `timeout` of 0 or less, raises `invalid_argument` (C-OPT-1, C-NET-2). One final `/` on `baseUrl` is dropped (C-NET-2) | all network functions | C-NET-2; C-OPT-1 | convention | n/a |
 
 Worked example for R2. `getMunicipality("abc")` never reaches the API. Without R2 the API would answer 200 with `[]`, the same answer as for an unknown but well-formed code, so the caller could not tell a typo from "no such municipality".
 
@@ -65,6 +65,7 @@ Worked example for R10. The states reply lists the 27 UFs by IBGE code, which st
 - `uf` `" rr "`: `RR`, the same list as `RR` (R1, C-NORM-9).
 - `uf` `"XX"`: `invalid_argument`, no request (R1).
 - `code` `"1400100"`: Boa Vista (R5, R8). Code `" 1400100 "`: the same record (R2, C-NORM-2).
+- `code` `"5101837"`: Boa Esperança do Norte, `MT`. The reply has `microrregiao` `null`, and the UF comes from `regiao-imediata` (R8).
 - `code` `"9999999"` (7 digits, unknown): none (R11).
 - `code` `"abc"`: `invalid_argument`, no request (R2). The API would answer `[]`.
 - `code` `"140010"` (6 digits): `invalid_argument`, no request (R2).
@@ -84,6 +85,7 @@ Worked example for R10. The states reply lists the 27 UFs by IBGE code, which st
 | `XX` | listMunicipalities | error `invalid_argument`, no request | R1 | convention | fixture `sem-requisicao` (empty list) |
 | `1400100` | getMunicipality | `{ibgeCode "1400100", name "Boa Vista", uf "RR"}` | R5, R8 | derived | fixture `municipio-boa-vista`, recorded 2026-12-20 |
 | ` 1400100 ` | getMunicipality | the same record | R2 | convention | fixture `municipio-boa-vista`, C-NORM-2 |
+| `5101837` | getMunicipality | `{ibgeCode "5101837", name "Boa Esperança do Norte", uf "MT"}` | R5, R8 | derived | fixture `municipio-sem-microrregiao`, recorded 2026-12-20 |
 | `9999999` | getMunicipality | none | R11 | convention | fixture `municipio-inexistente`, recorded 2026-12-20 |
 | `abc` | getMunicipality | error `invalid_argument`, no request | R2 | convention | fixture `sem-requisicao` |
 | `140010` | getMunicipality | error `invalid_argument`, no request | R2 | convention | fixture `sem-requisicao` |
@@ -91,6 +93,9 @@ Worked example for R10. The states reply lists the 27 UFs by IBGE code, which st
 | `0000000` | getCnae | none | R11 | convention | fixture `cnae-inexistente`, recorded 2026-12-20 |
 | `492990` | getCnae | error `invalid_argument`, no request | R2 | convention | fixture `sem-requisicao` |
 | (none) | listStates, three 503 replies | error `upstream` | R12, R13 | convention | fixture `estados-503-synthetic` (synthetic) |
+| `timeout: 0` | listStates | error `invalid_argument`, no request | R14 | convention | C-NET-2 |
+| `mode: strict` | listStates | error `invalid_argument`, no request | R14 | convention | C-OPT-1 |
+| `baseUrl: https://servicodados.ibge.gov.br/` | listRegions | the same 5 regions | R4, R14 | convention | fixture `regioes`, C-NET-2 |
 
 ## Open points
 

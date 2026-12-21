@@ -58,7 +58,7 @@ Os CRCs impressos nos manuais (BR Code p. 12-13; Pix p. 13-14, p. 28-29 e p. 35)
 | `pixCode.R14` | A chave (01) tem de 1 a 77 caracteres. O formato da chave fica com `pixKey` (ainda sem doc). | isValid, getInfo, build | `bcb-manual-iniciacao-pix`, p. 11 (row 01, 01..77; note 22) | official | read |
 | `pixCode.R15` | A informação adicional (02) tem de 1 a 72 caracteres. | isValid, getInfo, build | `bcb-manual-iniciacao-pix`, p. 11 (row 02, 01..72; note 24 on p. 11) | official | read |
 | `pixCode.R16` | O template Pix tem no máximo 99 caracteres: 18 do GUI, mais 4 + tamanho da chave, mais 4 + tamanho da informação. Com chave e informação, a soma dos seus tamanhos é no máximo 73. Só com a chave, ela tem no máximo 77. | isValid, getInfo, build | `bcb-manual-iniciacao-pix`, p. 11 (notes 22 and 24), p. 12 (arithmetic) | official | read |
-| `pixCode.R17` | A URL (25) tem de 1 a 77 caracteres e não tem prefixo de protocolo (`https://` ou `http://`). | isValid, getInfo | `bcb-manual-iniciacao-pix`, p. 10 (no protocol prefix; 77 characters), p. 15 (row 25) | official | read |
+| `pixCode.R17` | A URL (25) tem de 1 a 77 caracteres e não tem prefixo de protocolo: nenhum `esquema://` no começo, seja qual for o esquema (`https://`, `ftp://`), em maiúsculas ou minúsculas. | isValid, getInfo | `bcb-manual-iniciacao-pix`, p. 10 (no protocol prefix; 77 characters), p. 15 (row 25) | official | read |
 | `pixCode.R18` | O txid (62-05) tem de 1 a 25 caracteres. O template 62 tem no máximo 29 caracteres e sempre tem o campo 05. | isValid, getInfo, build | `bcb-manual-brcode`, p. 10 (05 Reference Label 01..25; 62 05..29); `bcb-manual-iniciacao-pix`, p. 12 (25 characters) | official | read |
 | `pixCode.R19` | `***` no txid quer dizer que não há identificador de transação. Quem gera o código põe `***` quando não tem txid. | getInfo, build | `bcb-manual-iniciacao-pix`, p. 12, note 25 (EMV 4.8.1.2) | official | read |
 | `pixCode.R20` | Ao gerar, o txid é `***` ou tem de 1 a 25 letras (A a Z, a a z) e dígitos (0 a 9). Nenhum outro caractere. | build | `bcb-manual-iniciacao-pix`, p. 12 (allowed characters for the txid) | official | read |
@@ -75,7 +75,7 @@ Os CRCs impressos nos manuais (BR Code p. 12-13; Pix p. 13-14, p. 28-29 e p. 35)
 | `pixCode.R31` | Build gera o código estático: campo 00 `01`; campo 26 com GUI `br.gov.bcb.pix`, chave (01) e informação (02) quando há; 52 `0000`; 53 `986`; 54 quando há valor; 58 `BR`; 59 nome; 60 cidade; 62 com o campo 05 (txid); e 63 com o CRC. Não gera 01: o código estático pode ser pago mais de uma vez. | build | `bcb-manual-iniciacao-pix`, p. 11 (static table), p. 13-14 (example) | official | read |
 | `pixCode.R32` | Build põe os campos em ordem crescente de ID, com o 63 por último, e escreve o GUI em minúsculas, como nos exemplos do manual. | build | exemplos do manual (ordem e GUI) | convention | n/a |
 | `pixCode.R33` | Build confere a chave só em tamanho e caracteres: de 1 a 77, ASCII imprimível e sem espaço. O formato (CPF, CNPJ, telefone, e-mail, chave aleatória) fica com `pixKey` (ainda sem doc). | build | `bcb-manual-iniciacao-pix`, p. 9, section 2.5.1 (DICT key formats, no spaces) | convention | n/a |
-| `pixCode.R34` | Build recusa com `invalid_argument` qualquer campo de tipo errado, qualquer campo obrigatório (chave, nome, cidade) com `null`, e qualquer campo fora da regra. Não corta, não tira espaços e não troca o valor. | build | C-ERR-1 | convention | n/a |
+| `pixCode.R34` | Build recusa com `invalid_argument` qualquer campo de tipo errado, qualquer campo obrigatório (chave, nome, cidade) com `null`, qualquer campo fora da regra, e qualquer campo que `PixCodeInput` não tem (`ammount`). Não corta, não tira espaços e não troca o valor. | build | C-ERR-1 | convention | n/a |
 | `pixCode.R35` | Dentro de um template, um ID repetido torna o valor inválido. O manual não diz isso (convenção). | isValid, getInfo | manuais silenciam | convention | n/a |
 
 ## Casos de borda
@@ -140,6 +140,7 @@ Cada linha é um caso de `contract.json`, com o mesmo id. Os payloads de exemplo
 | `pixCode.isValid.0035` | Campo 62 sem o 05 | `isValid` | `false` | R7 | derived | `pixCode.R7` |
 | `pixCode.isValid.0036` | Dinâmico com valor e txid preenchidos (o pagador ignora) | `isValid` | `true` | R28 | derived | `pixCode.R28` |
 | `pixCode.isValid.0037` | Campo 01 repetido dentro do template 26 | `isValid` | `false` | R35 | convention | `pixCode.R35` |
+| `pixCode.isValid.0038` | URL com prefixo FTP:// (outro esquema, em maiúsculas) | `isValid` | `false` | R17 | derived | `pixCode.R17` |
 | `pixCode.getInfo.0001` | Lê o estático do manual | `getInfo` | `{pixKey="123e4567-e12b-12d1-a456-426655440000", txid="***", merchantName="Fulano de Tal", merchantCity="BRASILIA"}` | R3, R9, R11, R14, R19, R24, R25 | official | `bcb-manual-iniciacao-pix`, p. 13-14, 2.6.3 (static example) |
 | `pixCode.getInfo.0002` | Lê o dinâmico do manual: sem chave, com URL | `getInfo` | `{url="pix.example.com/8b3da2f39a4140d1a91abd93113bd441", txid="***", merchantName="Fulano de Tal", merchantCity="BRASILIA"}` | R13, R17, R19, R27, R28 | official | `bcb-manual-iniciacao-pix`, p. 28-29, 2.7.2 (dynamic example) |
 | `pixCode.getInfo.0003` | Lê o exemplo de 270 caracteres (valor 123.45, txid com hífen) | `getInfo` | `{pixKey="123e4567-e12b-12d1-a456-426655440000", amount="123.45", txid="RP12345678-2019", merchantName="NOME DO RECEBEDOR", merchantCity="BRASILIA"}` | R18, R21, R24, R25, R29 | official | `bcb-manual-brcode`, p. 12-13, 2.2 (270-character example) |
@@ -188,6 +189,7 @@ Cada linha é um caso de `contract.json`, com o mesmo id. Os payloads de exemplo
 | `pixCode.build.0026` | Informação com 73 caracteres | `build` | `invalid_argument` | R15 | convention | `pixCode.R15` |
 | `pixCode.build.0027` | Chave 9 + informação 65: 100 caracteres no template, passa de 99 | `build` | `invalid_argument` | R16 | convention | `pixCode.R16` |
 | `pixCode.build.0028` | Chave numérica: tipo errado | `build` | `invalid_argument` | R34 | convention | `C-NORM-1` |
+| `pixCode.build.0029` | Campo `ammount`, que `PixCodeInput` não tem | `build` | `invalid_argument` | R34 | convention | `C-OPT-1` |
 | `pixCode.getInfo.0021` | Ida e volta 1: getInfo(build(x)) devolve x | `getInfo` | `{pixKey="123e4567-e12b-12d1-a456-426655440000", txid="***", merchantName="Fulano de Tal", merchantCity="BRASILIA"}` | R31, R32 | derived | `pixCode.R31` |
 | `pixCode.getInfo.0022` | Ida e volta 2: getInfo(build(x)) devolve x | `getInfo` | `{pixKey="123e4567-e12b-12d1-a456-426655440000", description="Pagamento", amount="10.00", txid="ABC123", merchantName="NOME DO RECEBEDOR", merchantCity="BRASILIA"}` | R31, R32 | derived | `pixCode.R31` |
 | `pixCode.getInfo.0023` | Ida e volta 3: getInfo(build(x)) devolve x | `getInfo` | `{pixKey="123456789", description="iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii", amount="0", txid="***", merchantName="Fulano de Tal", merchantCity="BRASILIA"}` | R31, R32 | derived | `pixCode.R31` |
@@ -195,7 +197,7 @@ Cada linha é um caso de `contract.json`, com o mesmo id. Os payloads de exemplo
 ## Pontos em aberto
 
 1. **Conjunto de caracteres (R2).** Os manuais não dizem quais caracteres o campo aceita. A v2.0.0 tirou só a regra alfanumérica. Escolha desta versão: ASCII imprimível, porque o exemplo do manual é ASCII e todo leitor aceita. Alternativa: UTF-8, com tamanho em caracteres e CRC sobre os bytes UTF-8. Decisão: DEC-91.
-2. **Limite de 512 (R1).** O C-NORM-8 diz 256. O exemplo do manual tem 270 caracteres (p. 13). Proposta: limite de 512 para este domínio, e o integrador ajusta o C-NORM-8 por domínio. Decisão: DEC-91.
+2. **Limite de 512 (R1).** O C-NORM-8 diz 256. O exemplo do manual tem 270 caracteres (p. 13). Proposta: limite de 512 para este domínio. Decisão: DEC-91.
 3. **Geração só estática.** Recomendado. O estático é o caso da loja (sem valor, sem txid, reutilizável). O dinâmico precisa de uma URL e de uma cobrança criada na API, que não está neste domínio. Decisão: DEC-91.
 4. **Chave em `build` (R33).** `build` confere só tamanho e caracteres. O formato (CPF, CNPJ, telefone, e-mail, chave aleatória) é de `pixKey`, ainda sem doc. Decisão: DEC-91.
 5. **txid (R18, R20).** `build` aceita só letras e dígitos, como manda o manual (p. 12). A leitura aceita qualquer caractere ASCII de 1 a 25, porque o exemplo de 270 caracteres (p. 12) tem hífen em `RP12345678-2019`. A v2.11.0 também diz 26 a 35 caracteres para o txid de cobrança da API (p. 21 e p. 51); não aplicamos isso aqui, porque é regra da API. Decisão: DEC-91.

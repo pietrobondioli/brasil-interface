@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "data.schema.json",
- "title": "brasil-interface data package (spec/data/<name>.json)",
+ "title": "brasil-interface data table (spec/data/<name>.json)",
  "type": "object",
  "required": [
   "id",

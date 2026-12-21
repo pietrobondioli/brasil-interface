@@ -3297,8 +3297,8 @@
     {
       "id": "boleto.R19",
       "text": {
-        "pt-BR": "Data do fator (getInfo, com `asOf` opcional). Um fator volta a cada 9000 dias. Com `asOf`: a data com esse fator no intervalo (asOf - 4500 dias, asOf + 4500 dias]. Sem `asOf`: a data com esse fator em [22/02/2025, 22/02/2025 + 9000 dias), o início do último ciclo citado. Decisão pendente DEC-85.",
-        "en": "Date of the factor (getInfo, with optional `asOf`). A factor repeats every 9000 days. With `asOf`: the date with this factor in (asOf - 4500 days, asOf + 4500 days]. Without `asOf`: the date with this factor in [22/02/2025, 22/02/2025 + 9000 days), the start of the last cycle cited. Pending decision DEC-85."
+        "pt-BR": "Data do fator (getInfo, com `asOf` opcional). Um fator volta a cada 9000 dias. Com `asOf`: a data com esse fator no intervalo (asOf - 4500 dias, asOf + 4500 dias]. Sem `asOf`: a data com esse fator em [22/02/2025, 22/02/2025 + 9000 dias), o início do último ciclo citado. Se a data ficar fora dos anos 0001 a 9999, `invalid_argument`. Decisão pendente DEC-85.",
+        "en": "Date of the factor (getInfo, with optional `asOf`). A factor repeats every 9000 days. With `asOf`: the date with this factor in (asOf - 4500 days, asOf + 4500 days]. Without `asOf`: the date with this factor in [22/02/2025, 22/02/2025 + 9000 days), the start of the last cycle cited. If the date falls outside years 0001 to 9999, `invalid_argument`. Pending decision DEC-85."
       },
       "provenance": "convention",
       "sources": [
@@ -3308,7 +3308,7 @@
           "status": "cited"
         }
       ],
-      "docOnly": true
+      "docOnly": false
     },
     {
       "id": "boleto.R20",
@@ -3366,7 +3366,7 @@
       },
       "provenance": "convention",
       "sources": [],
-      "docOnly": true
+      "docOnly": false
     }
   ],
   "functions": {
@@ -5782,6 +5782,74 @@
       "source": {
         "kind": "derived",
         "rule": "boleto.R1"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0032",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00195166600000123450123456789012345678901234"
+      ],
+      "options": {
+        "asOf": "9999-12-31"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "boleto.R19",
+        "boleto.R23"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "boleto.R19"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0033",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00197600000000123450123456789012345678901234"
+      ],
+      "options": {
+        "asOf": "0001-01-01"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "boleto.R19",
+        "boleto.R23"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "boleto.R19"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0034",
+      "fn": "boleto.getInfo",
+      "args": [
+        ""
+      ],
+      "options": {
+        "asOf": "2026-02-30"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "boleto.R23"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-12"
       }
     }
   ]

@@ -24,7 +24,7 @@ O que as fontes **não** resolvem: nenhum texto de fonte que temos dá a forma J
 
 | Id da spec | Tipo | Assinatura (canônica) | Opções | Erros |
 |---|---|---|---|---|
-| `bcbSgs.getSeries` | network (`apis`) | `(code: int, start: date, end: date, options?) -> list<SeriesPoint>`, onde `SeriesPoint = { date: date, value: decimal }` | `baseUrl`, `timeout`, `userAgent` (C-NET-2) | `invalid_argument`, `invalid_input`, `network`, `timeout`, `not_found`, `rate_limited`, `upstream` |
+| `bcbSgs.getSeries` | network (`apis`) | `(code: int, startDate: date, endDate: date, options?) -> list<SeriesPoint>`, onde `SeriesPoint = { date: date, value: decimal }` | `baseUrl`, `timeout`, `userAgent` (C-NET-2) | `invalid_argument`, `invalid_input`, `network`, `timeout`, `not_found`, `rate_limited`, `upstream` |
 | `bcbSgs.selic` | network (`apis`) · **pendente** | ainda não especificada | ainda não especificadas | ainda não especificados |
 | `bcbSgs.ipca` | network (`apis`) · **pendente** | ainda não especificada | ainda não especificadas | ainda não especificados |
 | `bcbSgs.cdi` | network (`apis`) · **pendente** | ainda não especificada | ainda não especificadas | ainda não especificados |
@@ -35,8 +35,8 @@ O que as fontes **não** resolvem: nenhum texto de fonte que temos dá a forma J
 
 Não há normalização de identificador. As entradas são checadas assim, antes de qualquer requisição:
 
-- `code`: um inteiro de 1 ou mais (R1).
-- `start` e `end`: datas ISO `AAAA-MM-DD` (C-SIG-10). Uma data que não é um dia real gera `invalid_input`. `start` depois de `end` gera `invalid_argument` (R2).
+- `code`: um inteiro de 1 a 2^53 - 1 (R1).
+- `startDate` e `endDate`: datas ISO `AAAA-MM-DD` (C-SIG-10). Uma data que não é um dia real gera `invalid_input`. `startDate` depois de `endDate` gera `invalid_argument` (R2).
 - As datas vão para a API como `dd/MM/aaaa`, as duas inclusivas (R4).
 - C-NORM-1 a C-NORM-7 não se aplicam: `code` é um inteiro e as datas são checadas pelo C-SIG-10. O limite de tamanho (C-NORM-8) não muda nenhum resultado aqui.
 
@@ -44,28 +44,30 @@ Não há normalização de identificador. As entradas são checadas assim, antes
 
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `bcbSgs.R1` | O código da série é um inteiro de 1 ou mais. Zero ou negativo gera `invalid_argument` antes de qualquer requisição | getSeries | C-ERR-2 (argumento inválido, checado antes da requisição) | convention | n/a |
-| `bcbSgs.R2` | `start` e `end` são datas ISO (C-SIG-10). Uma data que não existe gera `invalid_input`. `start` depois de `end` gera `invalid_argument`. As duas checagens são feitas antes de qualquer requisição. `start` igual a `end` é válido (uma janela de um dia) | getSeries | C-SIG-10; C-ERR-2 | convention | n/a |
-| `bcbSgs.R3` | O intervalo é cortado em janelas consecutivas de no máximo 10 anos. A primeira janela começa em `start`. Cada janela seguinte começa no dia depois do fim da anterior. Uma janela termina no dia anterior ao mesmo dia dez anos depois (em 29 de fevereiro, o dia anterior a 1 de março), ou em `end`, o que vier primeiro. As janelas são pedidas em ordem de data, uma chamada para cada | getSeries | `dr-parte`, Catálogo Técnico, linha BCB SGS (janela de 10 anos). O corte é escolha nossa (convention) | convention | cited |
+| `bcbSgs.R1` | O código da série é um inteiro de 1 a 2^53 - 1. Fora disso, gera `invalid_argument` antes de qualquer requisição | getSeries | C-ERR-2 (argumento inválido, checado antes da requisição) | convention | n/a |
+| `bcbSgs.R2` | `startDate` e `endDate` são datas ISO (C-SIG-10). Uma data que não existe gera `invalid_input`. `startDate` depois de `endDate` gera `invalid_argument`. As duas checagens são feitas antes de qualquer requisição. `startDate` igual a `endDate` é válido (uma janela de um dia) | getSeries | C-SIG-10; C-ERR-2 | convention | n/a |
+| `bcbSgs.R3` | O intervalo é cortado em janelas consecutivas de no máximo 10 anos. A primeira janela começa em `startDate`. Cada janela seguinte começa no dia depois do fim da anterior. Uma janela termina no dia anterior ao mesmo dia dez anos depois (em 29 de fevereiro, o dia anterior a 1 de março), ou em `endDate`, o que vier primeiro. As janelas são pedidas em ordem de data, uma chamada para cada | getSeries | `dr-parte`, Catálogo Técnico, linha BCB SGS (janela de 10 anos). O corte é escolha nossa (convention) | convention | cited |
 | `bcbSgs.R4` | Cada janela é uma requisição GET a `{baseUrl}/dados/serie/bcdata.sgs.{code}/dados` com `formato=json`, `dataInicial=dd/MM/aaaa` e `dataFinal=dd/MM/aaaa`. As duas datas são enviadas e são inclusivas. As duas são obrigatórias desde 26/03/2025 | getSeries | `dr-parte`, Catálogo Técnico, linha BCB SGS (REST, filtros de data obrigatórios desde 26/03/2025) | consensus | cited |
 | `bcbSgs.R5` | A resposta de sucesso é uma lista JSON de objetos `{"data": "dd/MM/aaaa", "valor": "<decimal>"}`. Cada um vira `{date: <data ISO>, value: <valor sem alteração>}`. O valor continua texto decimal: sem conversão para float, sem arredondamento. Os pontos ficam em ordem de data (C-NULL-2) | getSeries | `dr-parte` (só o endpoint); forma da resposta: checagem ao vivo, fixture `sgs-433-2024-q1` (2026-12-20). Nenhum texto de fonte diz a forma | consensus | unconfirmed |
 | `bcbSgs.R6` | Uma janela sem valores responde 404 com corpo JSON `{"erro": {...}}` (detalhe `Value(s) not found`). Essa janela não dá pontos. Se nenhuma janela der pontos, o resultado é a lista vazia (C-NULL-2) | getSeries | checagem ao vivo, fixture `sgs-433-sem-dados` (2026-12-20). Nenhum texto de fonte | convention | unconfirmed |
 | `bcbSgs.R7` | Uma série que não existe responde 404 com corpo de texto `A serie nao existe!`. Esse 404 gera `not_found`. Qualquer outro 404 também gera `not_found` | getSeries | checagem ao vivo, fixture `sgs-999999999` (2026-12-20). Nenhum texto de fonte | convention | unconfirmed |
 | `bcbSgs.R8` | Erros (C-ERR-2): falha de conexão ou DNS gera `network`; tempo esgotado gera `timeout`; 429 gera `rate_limited`, com `retryAfter` do cabeçalho `Retry-After` (segundos ou data HTTP, dado em segundos); 5xx gera `upstream`; qualquer outro status, e um corpo fora da forma de R5 (inclusive um `valor` que não é decimal), gera `upstream`. `auth` não se aplica: a API não usa chave | getSeries | C-ERR-2; C-NET-3 | convention | n/a |
 | `bcbSgs.R9` | GET tenta de novo no máximo 2 vezes, só em `network`, `timeout`, 502, 503 e 504, esperando 1 s antes da primeira nova tentativa e 2 s antes da segunda. Depois disso o erro é o de R8 | getSeries | C-NET-3 | convention | n/a |
-| `bcbSgs.R10` | Opções do cliente (C-NET-2): `baseUrl` (padrão `https://api.bcb.gov.br`), `timeout` (padrão 10 s), `userAgent` (padrão `brasil-interface/<versão>`). Não há chave. Opção desconhecida gera `invalid_argument` (C-OPT-1) | getSeries | C-NET-2; C-OPT-1 | convention | n/a |
+| `bcbSgs.R10` | Opções do cliente (C-NET-2): `baseUrl` (padrão `https://api.bcb.gov.br`), `timeout` (padrão 10 s), `userAgent` (padrão `brasil-interface/<versão>`). Não há chave. Opção desconhecida, ou `timeout` de 0 ou menos, gera `invalid_argument` (C-OPT-1, C-NET-2). Uma `/` no fim de `baseUrl` é retirada (C-NET-2) | getSeries | C-NET-2; C-OPT-1 | convention | n/a |
 
-Exemplo trabalhado de R3. Para `start` 2012-02-29 e `end` 2030-01-01, as janelas são 2012-02-29 a 2022-02-28, depois 2022-03-01 a 2030-01-01. A primeira janela termina no dia anterior a 1 de março de 2022 (o mesmo dia dez anos depois de 29 de fevereiro de 2012 não existe). Derivado de R3 (convention), não de uma fonte.
+Exemplo trabalhado de R3. Para `startDate` 2012-02-29 e `endDate` 2030-01-01, as janelas são 2012-02-29 a 2022-02-28, depois 2022-03-01 a 2030-01-01. A primeira janela termina no dia anterior a 1 de março de 2022 (o mesmo dia dez anos depois de 29 de fevereiro de 2012 não existe). Derivado de R3 (convention), não de uma fonte.
 
 Exemplo trabalhado de R4. `getSeries(433, 2024-01-01, 2024-03-31)` faz uma chamada: `GET https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024`. A resposta (fixture `sgs-433-2024-q1`) é `[{"data":"01/01/2024","valor":"0.42"},{"data":"01/02/2024","valor":"0.83"},{"data":"01/03/2024","valor":"0.16"}]`, que R5 transforma em três pontos.
 
 ## Casos de borda
 
 - Código `0`: `invalid_argument`, sem requisição (R1).
+- Código `9007199254740992` (2^53): `invalid_argument`, sem requisição (R1).
+- Código `0` com `startDate` `2024-02-30`: `invalid_argument`. O código é checado antes das datas (C-SIG-12).
 - Código `999999999`: `not_found` (R7). O mesmo intervalo com o código `433` devolveria valores.
-- `start` `2024-02-30`: `invalid_input`, sem requisição (R2).
-- `start` `2024-03-31`, `end` `2024-01-01`: `invalid_argument`, sem requisição (R2).
-- `start` igual a `end` (`2024-01-01` nos dois): uma chamada, um ponto `{2024-01-01, "0.42"}` (R2, R4, R5).
+- `startDate` `2024-02-30`: `invalid_input`, sem requisição (R2).
+- `startDate` `2024-03-31`, `endDate` `2024-01-01`: `invalid_argument`, sem requisição (R2).
+- `startDate` igual a `endDate` (`2024-01-01` nos dois): uma chamada, um ponto `{2024-01-01, "0.42"}` (R2, R4, R5).
 - Intervalo sem valores (`1900-01-01` a `1900-12-31`): 404 com o corpo JSON, então o resultado é `[]` (R6). Não é `not_found`.
 - Intervalo de 12 anos (`2010-01-01` a `2021-12-31`): duas chamadas, `2010-01-01` a `2019-12-31` e `2020-01-01` a `2021-12-31`, juntadas nessa ordem (R3). 144 pontos.
 - Intervalo de exatamente 10 anos (`2010-01-01` a `2019-12-31`): uma chamada, sem corte (R3).
@@ -88,6 +90,11 @@ Exemplo trabalhado de R4. `getSeries(433, 2024-01-01, 2024-03-31)` faz uma chama
 | `0`, `2024-01-01`, `2024-03-31` | getSeries | erro `invalid_argument`, sem requisição | R1 | convention | fixture `sem-requisicao` (lista vazia) |
 | `433`, `2024-02-30`, `2024-03-31` | getSeries | erro `invalid_input`, sem requisição | R2 | convention | fixture `sem-requisicao` |
 | `433`, `2024-03-31`, `2024-01-01` | getSeries | erro `invalid_argument`, sem requisição | R2 | convention | fixture `sem-requisicao` |
+| `9007199254740992`, `2024-01-01`, `2024-03-31` | getSeries | erro `invalid_argument`, sem requisição | R1 | convention | fixture `sem-requisicao` |
+| `0`, `2024-02-30`, `2024-03-31` | getSeries | erro `invalid_argument`, sem requisição | R1, R2 | convention | C-SIG-12 |
+| `433`, `9995-01-01`, `9999-12-31` | getSeries | `[]`, uma chamada: a janela não passa do ano 9999 | R3, R6 | convention | fixture `sgs-433-fim-do-calendario`, gravada em 2026-12-20 |
+| `433`, `2024-01-01`, `2024-01-01`, `timeout: 0` | getSeries | erro `invalid_argument`, sem requisição | R10 | convention | C-NET-2 |
+| `433`, `2024-01-01`, `2024-01-01`, `baseUrl: https://api.bcb.gov.br/` | getSeries | `[{2024-01-01, "0.42"}]` | R4, R10 | convention | fixture `sgs-433-um-dia`, C-NET-2 |
 
 O exemplo de 144 pontos é um caso de fixture: a lista esperada são as duas respostas juntadas em ordem, ordenadas por data. O último valor é `"0.73"` em 2021-12-01 (fixture `sgs-433-2010-2021`, segunda resposta).
 

@@ -34,7 +34,7 @@ Wrong or unsupported citations, do not re-add:
 |---|---|---|---|---|
 | `phone.isValid` | predicate | `(value: string) -> bool` | none (see R8: DDD always checked) | none (returns `false`) |
 | `phone.format` | format | `(value: string) -> string` | none | `invalid_input` |
-| `phone.generate` | generate | `(options?) -> string` | `formatted: bool = false` | none |
+| `phone.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (bad option only) |
 | `phone.removeInternationalDialingCode` | convert | `(value: string) -> string` | none | `invalid_input` |
 | `phone.isValidLandline` | predicate (no behaviour doc yet) · **pending** | `(value: string) -> bool` | none | none |
 | `phone.isValidMobile` | predicate (no behaviour doc yet) · **pending** | `(value: string) -> bool` | none | none |

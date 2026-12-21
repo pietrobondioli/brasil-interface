@@ -128,7 +128,10 @@
       "optionName": "{option:snake}",
       "optionsType": "{op:pascal}Options",
       "errorKind": "enum variant InvalidInput",
-      "predicateReturn": "bool; Result<bool, Error> only when the function takes a free-form string argument or option (a UF) (DEC-70)"
+      "predicateReturn": "bool; Result<bool, Error> only when the function takes a free-form string argument or option (a UF) (DEC-70)",
+      "notes": {
+        "recordField": "snake_case; a field name that is a Rust keyword is a raw identifier (BoletoInfo.type is r#type)"
+      }
     },
     "ruby": {
       "package": {
@@ -189,10 +192,11 @@
     },
     "cli": {
       "command": "brasili {domain:kebab} {op:kebab}",
-      "flag": "--{option:kebab}; enum values as written in the spec (lowerCamel); a bool flag takes no value (--formatted); --json prints the C-NAME-5 JSON"
+      "flag": "--{option:kebab}; enum values as written in the spec (lowerCamel); a bool flag takes no value (--formatted); --json prints the C-NAME-5 JSON",
+      "recordArgument": "one JSON object with the spec's field names: brasili pix-code build '{\"pixKey\": \"...\"}'"
     },
     "mcp": {
-      "tool": "by kind: predicate -> validate; format; parse; generate; inspect; lookup, list, calendar -> lookup; convert; network -> api_call",
+      "tool": "by kind: predicate -> validate; format; parse; generate; inspect; lookup, list, calendar -> lookup; convert; build; network -> api_call",
       "domainArg": "{domain:camel}"
     }
   },
@@ -246,7 +250,7 @@
       "ts": "cid10.get"
     }
   ],
-  "parameterNames": "Parameter and option names must not be a reserved word in any of the 10 languages. Use `start`/`end` for ranges, never `from`/`to` (`from` is a Python keyword). Reserved here: from, in, is, as, def, class, import, global, lambda, pass, yield, with, not, and, or, del, assert, async, await, type, fn, mod, use, ref, match, impl, self, super, crate, move, func, go, chan, defer, map, range, select, struct, interface, package, var, const, default, case, switch, end, do, when, begin, rescue, unless, until, module, new, final, object, record, enum, extends, implements, function, echo, print",
+  "parameterNames": "Parameter and option names must not be a reserved word in any of the 10 languages. Use `startDate`/`endDate` for date ranges, never `start`/`end` (`end` is a Ruby and Elixir keyword) or `from`/`to` (`from` is a Python keyword). Reserved here: from, in, is, as, def, class, import, global, lambda, pass, yield, with, not, and, or, del, assert, async, await, type, fn, mod, use, ref, match, impl, self, super, crate, move, func, go, chan, defer, map, range, select, struct, interface, package, var, const, default, case, switch, end, do, when, begin, rescue, unless, until, module, new, final, object, record, enum, extends, implements, function, echo, print",
   "types": {
     "$comment": "Canonical types from contract-format §5. record<Name>: Name is given by the contract's types section.",
     "string": {

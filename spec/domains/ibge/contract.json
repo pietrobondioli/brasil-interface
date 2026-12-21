@@ -132,8 +132,8 @@
     {
       "id": "ibge.R8",
       "text": {
-        "pt-BR": "Município: `{ibgeCode: id como texto, name: nome, uf: sigla da UF em microrregiao.mesorregiao.UF}`. O mesmo formato vale para a lista e para o código.",
-        "en": "Municipality: `{ibgeCode: id as text, name: nome, uf: sigla of the UF in microrregiao.mesorregiao.UF}`. The same shape comes from the list and from the code."
+        "pt-BR": "Município: `{ibgeCode: id como texto, name: nome, uf: sigla da UF em regiao-imediata.regiao-intermediaria.UF}`. Não use `microrregiao`: ela vem `null` no município 5101837. O mesmo formato vale para a lista e para o código.",
+        "en": "Municipality: `{ibgeCode: id as text, name: nome, uf: sigla of the UF in regiao-imediata.regiao-intermediaria.UF}`. Do not use `microrregiao`: it is `null` for municipality 5101837. The same shape comes from the list and from the code."
       },
       "provenance": "consensus",
       "sources": [
@@ -204,12 +204,11 @@
     {
       "id": "ibge.R14",
       "text": {
-        "pt-BR": "Opções do cliente (C-NET-2): `baseUrl` (padrão `https://servicodados.ibge.gov.br`), `timeout` (padrão 10 s), `userAgent` (padrão `brasil-interface/<versão>`). Não há chave. Opção desconhecida gera `invalid_argument` (C-OPT-1).",
-        "en": "Client options (C-NET-2): `baseUrl` (default `https://servicodados.ibge.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option raises `invalid_argument` (C-OPT-1)."
+        "pt-BR": "Opções do cliente (C-NET-2): `baseUrl` (padrão `https://servicodados.ibge.gov.br`), `timeout` (padrão 10 s), `userAgent` (padrão `brasil-interface/<versão>`). Não há chave. Opção desconhecida, ou `timeout` de 0 ou menos, gera `invalid_argument` (C-OPT-1, C-NET-2). Uma `/` no fim de `baseUrl` é retirada (C-NET-2).",
+        "en": "Client options (C-NET-2): `baseUrl` (default `https://servicodados.ibge.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option, or a `timeout` of 0 or less, raises `invalid_argument` (C-OPT-1, C-NET-2). One final `/` on `baseUrl` is dropped (C-NET-2)."
       },
       "provenance": "convention",
-      "sources": [],
-      "docOnly": true
+      "sources": []
     }
   ],
   "functions": {
@@ -252,8 +251,10 @@
         "ibge.R14"
       ],
       "errors": [
+        "invalid_argument",
         "network",
         "timeout",
+        "not_found",
         "rate_limited",
         "upstream"
       ],
@@ -310,8 +311,10 @@
         "ibge.R14"
       ],
       "errors": [
+        "invalid_argument",
         "network",
         "timeout",
+        "not_found",
         "rate_limited",
         "upstream"
       ],
@@ -390,7 +393,7 @@
         "fields": {
           "ibgeCode": "id",
           "name": "nome",
-          "uf": "microrregiao.mesorregiao.UF.sigla"
+          "uf": "regiao-imediata.regiao-intermediaria.UF.sigla"
         }
       }
     },
@@ -455,7 +458,7 @@
         "fields": {
           "ibgeCode": "id",
           "name": "nome",
-          "uf": "microrregiao.mesorregiao.UF.sigla"
+          "uf": "regiao-imediata.regiao-intermediaria.UF.sigla"
         }
       }
     },
@@ -843,6 +846,51 @@
       ]
     },
     {
+      "id": "ibge.listStates.0003",
+      "fn": "ibge.listStates",
+      "args": [],
+      "options": {
+        "timeout": 0
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ibge.R14"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NET-2"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "ibge.listStates.0004",
+      "fn": "ibge.listStates",
+      "args": [],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ibge.R14"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-1"
+      },
+      "fixture": "sem-requisicao",
+      "tags": [
+        "unknown-option"
+      ]
+    },
+    {
       "id": "ibge.listRegions.0001",
       "fn": "ibge.listRegions",
       "args": [],
@@ -884,6 +932,52 @@
       "source": {
         "kind": "derived",
         "rule": "ibge.R4"
+      },
+      "fixture": "regioes"
+    },
+    {
+      "id": "ibge.listRegions.0002",
+      "fn": "ibge.listRegions",
+      "args": [],
+      "options": {
+        "baseUrl": "https://servicodados.ibge.gov.br/"
+      },
+      "expect": {
+        "returns": [
+          {
+            "ibgeCode": "5",
+            "code": "CO",
+            "name": "Centro-Oeste"
+          },
+          {
+            "ibgeCode": "1",
+            "code": "N",
+            "name": "Norte"
+          },
+          {
+            "ibgeCode": "2",
+            "code": "NE",
+            "name": "Nordeste"
+          },
+          {
+            "ibgeCode": "4",
+            "code": "S",
+            "name": "Sul"
+          },
+          {
+            "ibgeCode": "3",
+            "code": "SE",
+            "name": "Sudeste"
+          }
+        ]
+      },
+      "rules": [
+        "ibge.R4",
+        "ibge.R14"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NET-2"
       },
       "fixture": "regioes"
     },
@@ -1208,6 +1302,30 @@
         "rule": "ibge.R2"
       },
       "fixture": "sem-requisicao"
+    },
+    {
+      "id": "ibge.getMunicipality.0006",
+      "fn": "ibge.getMunicipality",
+      "args": [
+        "5101837"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "ibgeCode": "5101837",
+          "name": "Boa Esperança do Norte",
+          "uf": "MT"
+        }
+      },
+      "rules": [
+        "ibge.R5",
+        "ibge.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ibge.R8"
+      },
+      "fixture": "municipio-sem-microrregiao"
     },
     {
       "id": "ibge.getCnae.0001",
