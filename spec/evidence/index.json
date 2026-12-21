@@ -20,29 +20,29 @@
    "id": "anatel-res-749-2022",
    "status": "missing",
    "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1641-resolucao-749",
-   "checked": "2026-12-20",
-   "reason": "Anatel legislation site returned HTTP 520 to every request."
+   "checked": "2026-12-21",
+   "reason": "Saved 2026-12-21 but held back: the page carries a session CSRF token (csrf.token) in its scripts. Waiting for Pietro's decision."
   },
   {
    "id": "anatel-res-755-2022",
    "status": "missing",
-   "url": null,
-   "checked": "2026-12-20",
-   "reason": "No official page found; it may have been revoked by Res. 768/2024."
+   "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1745-resolucao-755",
+   "checked": "2026-12-21",
+   "reason": "Saved 2026-12-21 but held back: the page carries a session CSRF token (csrf.token) in its scripts. Waiting for Pietro's decision."
   },
   {
    "id": "anatel-res-777-2025",
    "status": "missing",
    "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2025/2022-resolucao-777",
-   "checked": "2026-12-20",
-   "reason": "Anatel legislation site returned HTTP 520 to every request."
+   "checked": "2026-12-21",
+   "reason": "Saved 2026-12-21 but held back: the page carries a session CSRF token (csrf.token) in its scripts. Waiting for Pietro's decision."
   },
   {
    "id": "anatel-res-794-2026",
    "status": "missing",
    "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2026/2191-resolucao-794",
-   "checked": "2026-12-20",
-   "reason": "Anatel legislation site returned HTTP 520 to every request."
+   "checked": "2026-12-21",
+   "reason": "Saved 2026-12-21 but held back: the page carries a session CSRF token (csrf.token) in its scripts. Waiting for Pietro's decision."
   },
   {
    "id": "ans-sib-xml-2019",
@@ -835,10 +835,20 @@
   },
   {
    "id": "gs1-gtin",
-   "status": "missing",
-   "url": "https://www.gs1.org/services/how-calculate-check-digit-manually",
-   "checked": "2026-12-20",
-   "reason": "GS1 returned HTTP 403 to automated requests."
+   "status": "present",
+   "fetched": "2026-12-21",
+   "note": "Browser rendering: the page after its scripts ran (the .rendered.html copy), not the bytes the server sent. The GS1 page with its check digit steps and example.",
+   "parts": [
+    {
+     "url": "https://www.gs1.org/services/how-calculate-check-digit-manually",
+     "sha256": "cb205fba27f76d38ccc9e4ef51e029a5e2e9986811a334345a21d848a37fd6fa",
+     "format": "html",
+     "files": [
+      "gs1-gtin.txt"
+     ],
+     "original": "gs1-gtin.html"
+    }
+   ]
   },
   {
    "id": "ibge-cnae-api",
@@ -922,17 +932,37 @@
   },
   {
    "id": "in-rfb-1828-2018",
-   "status": "missing",
-   "url": null,
-   "checked": "2026-12-20",
-   "reason": "No Receita Federal page found; only secondary copies, with conflicting signing dates."
+   "status": "present",
+   "fetched": "2026-12-21",
+   "note": "Browser rendering: the page after its scripts ran (the .rendered.html copy), not the bytes the server sent. Amended by IN RFB 1907/2019 (the page's own history).",
+   "parts": [
+    {
+     "url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/94704",
+     "sha256": "b785450626104311110261a4af1f3efb43b820f39d050b1bd1b4f049eec6e9f1",
+     "format": "html",
+     "files": [
+      "in-rfb-1828-2018.txt"
+     ],
+     "original": "in-rfb-1828-2018.html"
+    }
+   ]
   },
   {
    "id": "in-rfb-1845-2018",
-   "status": "missing",
-   "url": null,
-   "checked": "2026-12-20",
-   "reason": "No Receita Federal page found; only secondary copies."
+   "status": "present",
+   "fetched": "2026-12-21",
+   "note": "Browser rendering: the page after its scripts ran (the .rendered.html copy), not the bytes the server sent. The page says revoked by IN RFB 2061, of 20 December 2021.",
+   "parts": [
+    {
+     "url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/142351",
+     "sha256": "0715e22d8834c1cc3d0f5f9e32e44c668ebb8b12163ae5a0afebd939338c53b4",
+     "format": "html",
+     "files": [
+      "in-rfb-1845-2018.txt"
+     ],
+     "original": "in-rfb-1845-2018.html"
+    }
+   ]
   },
   {
    "id": "in-rfb-2229-2024",
@@ -1206,10 +1236,19 @@
   },
   {
    "id": "mgi-portaria-11460-2025",
-   "status": "missing",
-   "url": "https://legis.sigepe.gov.br/legis/detalhar/24765",
-   "checked": "2026-12-20",
-   "reason": "Sigepe Legis is a JavaScript application; the page has no text without a browser, and the DOU link is dead."
+   "status": "present",
+   "fetched": "2026-12-21",
+   "parts": [
+    {
+     "url": "https://legis.sigepe.gov.br/sigepe-bgp-ws-legis/legis-service/download/?id=0026440285-ALPDF/2025",
+     "sha256": "8b7067975976808a998a8919fddbf08442d8d7b55eaf588604f426ea6a040bf9",
+     "format": "pdf",
+     "files": [
+      "mgi-portaria-11460-2025.txt"
+     ],
+     "original": "mgi-portaria-11460-2025.pdf"
+    }
+   ]
   },
   {
    "id": "mte-cbo",
@@ -1287,10 +1326,19 @@
   },
   {
    "id": "nfse-nt-009-2026",
-   "status": "missing",
-   "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc",
-   "checked": "2026-12-20",
-   "reason": "The PDF is not linked from the NFS-e documentation index; only third-party mirrors found."
+   "status": "present",
+   "fetched": "2026-12-21",
+   "parts": [
+    {
+     "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-009-se-cgnfse-v1-02.pdf/@@download/file",
+     "sha256": "1f68683881d15ec09af01a786ed52861dad0af18d5878665d23d082a5f75a3b0",
+     "format": "pdf",
+     "files": [
+      "nfse-nt-009-2026.txt"
+     ],
+     "original": "nfse-nt-009-2026.pdf"
+    }
+   ]
   },
   {
    "id": "obmep-cpf",

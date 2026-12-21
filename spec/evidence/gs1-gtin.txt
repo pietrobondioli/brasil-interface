@@ -1,0 +1,829 @@
+How to calculate a check digit manually - Services | GS1
+
+Skip to main content
+
+The Global Language of Business
+
+Service Menu
+
+MO Zone login
+
+Contact us
+
+Get your barcodes
+
+The Global Language of Business
+
+About
+
+About us
+About GS1
+What we do
+History
+Public Policy
+
+About GS1
+
+Careers
+Explore opportunities and take your career to the next level
+View open positions
+
+Management Board
+Get to know the industry leaders who are making a difference
+Meet the board
+What we do How we got here Public Policy Contact GS1 Year in review Careers Management Board
+
+Standards
+
+What do you need?
+How GS1 standards work
+GS1 Standards Development
+Recently published standards
+Traceability
+Sustainability
+
+Standards
+
+Identify
+ID Keys
+
+Capture
+Barcodes EPC/RFID
+
+Share
+GS1 Global Data Model GDSN See all
+
+Services
+
+Useful Links
+Check digit calculator
+Who owns this barcode?
+GMN generator
+Other services & tools
+
+Services
+
+Global Data Synchronisation Network (GDSN)
+The world's largest product data network.
+Read more
+
+Verified by GS1
+Get product identity right with Verified by GS1
+Read more
+
+GPC Browser service
+Browse all components of the published GPC schemas.
+Read more
+Check digit calculator Who owns this barcode? GMN generator Other services & tools Global Data Synchronisation Network (GDSN) Verified by GS1 GPC Browser service
+
+Industries
+
+Industries
+
+Retail
+
+Selling Online
+
+Healthcare
+
+Transport & Logistics
+
+Technical industries
+Retail Selling Online Healthcare Transport & Logistics Technical industries
+
+Insights & Events
+
+Insights & Events
+Events & Calendar Latest news Case studies
+
+GS1 Global Forum 2027
+
+15
+- 18 Feb 2027
+
+|
+
+Noordwijk-Amsterdam
+
+View event
+
+GS1 Global Forum 2027
+
+GS1 Standards Week 2027
+
+20
+- 22 Apr 2027
+
+|
+
+Virtual event
+
+View event
+
+GS1 Standards Week 2027
+
+GS1 Global Healthcare Conference
+
+25
+- 27 Oct 2027
+
+|
+
+Sydney
+
+View event
+
+GS1 Global Healthcare Conference
+
+Get your barcodes
+
+About
+
+About us
+About GS1
+What we do
+History
+Public Policy
+
+About GS1
+
+Careers
+Explore opportunities and take your career to the next level
+View open positions
+
+Management Board
+Get to know the industry leaders who are making a difference
+Meet the board
+What we do How we got here Public Policy Contact GS1 Year in review Careers Management Board
+
+Standards
+
+What do you need?
+How GS1 standards work
+GS1 Standards Development
+Recently published standards
+Traceability
+Sustainability
+
+Standards
+
+Identify
+ID Keys
+
+Capture
+Barcodes EPC/RFID
+
+Share
+GS1 Global Data Model GDSN See all
+
+Services
+
+Useful Links
+Check digit calculator
+Who owns this barcode?
+GMN generator
+Other services & tools
+
+Services
+
+Global Data Synchronisation Network (GDSN)
+The world's largest product data network.
+Read more
+
+Verified by GS1
+Get product identity right with Verified by GS1
+Read more
+
+GPC Browser service
+Browse all components of the published GPC schemas.
+Read more
+Check digit calculator Who owns this barcode? GMN generator Other services & tools Global Data Synchronisation Network (GDSN) Verified by GS1 GPC Browser service
+
+Industries
+
+Industries
+
+Retail
+
+Selling Online
+
+Healthcare
+
+Transport & Logistics
+
+Technical industries
+Retail Selling Online Healthcare Transport & Logistics Technical industries
+
+Insights & Events
+
+Insights & Events
+Events & Calendar Latest news Case studies
+
+GS1 Global Forum 2027
+
+15
+- 18 Feb 2027
+
+|
+
+Noordwijk-Amsterdam
+
+View event
+
+GS1 Global Forum 2027
+
+GS1 Standards Week 2027
+
+20
+- 22 Apr 2027
+
+|
+
+Virtual event
+
+View event
+
+GS1 Standards Week 2027
+
+GS1 Global Healthcare Conference
+
+25
+- 27 Oct 2027
+
+|
+
+Sydney
+
+View event
+
+GS1 Global Healthcare Conference
+
+Get your barcodes
+
+MO Zone login
+
+Contact us
+
+The Global Language of Business
+
+Home
+
+Services
+
+https://www.gs1.org/services/how-calculate-check-digit-manually
+
+How to calculate a check digit manually
+
+How to calculate a check digit manually
+
+ID Key Format
+
+Digit positions
+
+GTIN-8
+
+N1
+
+N2
+
+N3
+
+N4
+
+N5
+
+N6
+
+N7
+
+N8
+
+GTIN-12
+
+N1
+
+N2
+
+N3
+
+N4
+
+N5
+
+N6
+
+N7
+
+N8
+
+N9
+
+N10
+
+N11
+
+N12
+
+GTIN-13
+
+N1
+
+N2
+
+N3
+
+N4
+
+N5
+
+N6
+
+N7
+
+N8
+
+N9
+
+N10
+
+N11
+
+N12
+
+N13
+
+GTIN-14
+
+N1
+
+N2
+
+N3
+
+N4
+
+N5
+
+N6
+
+N7
+
+N8
+
+N9
+
+N10
+
+N11
+
+N12
+
+N13
+
+N14
+
+GSIN
+
+N1
+
+N2
+
+N3
+
+N4
+
+N5
+
+N6
+
+N7
+
+N8
+
+N9
+
+N10
+
+N11
+
+N12
+
+N13
+
+N14
+
+N15
+
+N16
+
+N17
+
+SSCC
+
+N1
+
+N2
+
+N3
+
+N4
+
+N5
+
+N6
+
+N7
+
+N8
+
+N9
+
+N10
+
+N11
+
+N12
+
+N13
+
+N14
+
+N15
+
+N16
+
+N17
+
+N18
+
+Step 1: Multiply value of each position by
+
+x3
+
+x1
+
+x3
+
+x1
+
+x3
+
+x1
+
+x3
+
+x1
+
+x3
+
+x1
+
+x3
+
+x1
+
+x3
+
+x1
+
+x3
+
+x1
+
+x3
+
+Step 2: Add results together to create sum
+
+Step 3: Subtract the sum from nearest equal or higher multiple of ten = Check Digit
+
+The following table gives an example to illustrate how a GTIN-13 Check Digit is calculated:
+
+ID Key Format
+
+N1
+
+N2
+
+N3
+
+N4
+
+N5
+
+N6
+
+N7
+
+N8
+
+N9
+
+N10
+
+N11
+
+N12
+
+N13
+
+Number without Check Digit
+
+6
+
+2
+
+9
+
+1
+
+0
+
+4
+
+1
+
+5
+
+0
+
+0
+
+2
+
+1
+
+-
+
+Step 1: Multiply
+
+x
+
+x
+
+x
+
+x
+
+x
+
+x
+
+x
+
+x
+
+x
+
+x
+
+x
+
+x
+
+-
+
+by
+
+1
+
+3
+
+1
+
+3
+
+1
+
+3
+
+1
+
+3
+
+1
+
+3
+
+1
+
+3
+
+-
+
+Step 2: Add results
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+-
+
+to create sum
+
+6
+
+6
+
+9
+
+3
+
+0
+
+12
+
+1
+
+15
+
+0
+
+0
+
+2
+
+3
+
+=57
+
+Step 3: Subtract the sum from nearest equal or higher multiple of ten = 60- 57 = 3 (Check Digit)
+
+Number with Check Digit
+
+6
+
+2
+
+9
+
+1
+
+0
+
+4
+
+1
+
+5
+
+0
+
+0
+
+2
+
+1
+
+3
+
+Go back to Check Digit Calculator
+
+Footer Menu
+
+Standards
+
+Need a barcode
+
+General Specifications
+
+Global Trade Item Number (GTIN)
+
+Next generation barcodes
+
+Services
+
+Verified by GS1
+
+GS1 GDSN
+
+Check digit calculator
+
+EPC encoder/decoder
+
+Industries
+
+Retail
+
+Healthcare
+
+Transport & Logistics
+
+Technical Industries
+
+Insights & Events
+
+Events Calendar
+
+Case studies
+
+About GS1
+
+What we do
+
+Our story
+
+Public Policy
+
+Careers
+
+FAQs
+
+Social Media Menu
+
+Footer Service Menu
+
+Terms of use
+
+Privacy policy
+
+Cookie Policy
+
+GS1 Competition Law Caution
+
+GS1 Intellectual Property Policy
+
+Website feedback
+
+Contact us
+
+Customise
+
+Back to top
+
+Cookies preference
+
+Your privacy
+
+Strictly necessary cookies (always active)
+
+Functional cookies (optional)
+
+Performance cookies (optional)
+
+Targeting cookies
+
+Your privacy
+Welcome the www.gs1.org website, operated and controlled by GS1 AISBL! When you visit any website, it may store or retrieve information on your browser, mostly in the form of cookies. This information might be about you, your preferences or your device and is mostly used to make the site work as you expect it to. Because we respect your right to privacy, you can choose not to allow some types of cookies. Click on the different category headings to find out more and change our default settings. However, blocking some types of cookies may impact your experience of the site and the services we are able to offer.
+
+For more information, please visit the GS1.org Cookie Policy
+
+Strictly necessary cookies (always active)
+
+Always Active
+The necessary cookies are essential for the right functioning of the website and as such cannot be disabled. These cookies help to make the website useful by allowing basic functions such as navigation and page access to protect areas of the website. The website may not function properly without the cookies.
+
+Functional cookies (optional)
+Functional cookies (optional)
+
+These cookies enable the website to provide enhanced functionality and personalisation. They may be set by us or by third party providers whose services we have added to our pages. If you do not allow these cookies then some or all of these services may not function properly.
+
+Performance cookies (optional)
+Performance cookies (optional)
+
+These cookies allow us to count visits and traffic sources so we can measure and improve the performance of our site. They help us to know which pages are the most and least popular and see how visitors move around the site. All information these cookies collect is aggregated and therefore anonymous. If you do not allow these cookies we will not know when you have visited our site, and will not be able to monitor its performance.
+
+Targeting cookies
+Targeting cookies
+
+These cookies may be set through our site by our advertising partners. They may be used by those companies to build a profile of your interests and show you relevant adverts on other sites. They do not store directly personal information, but are based on uniquely identifying your browser and internet device. If you do not allow these cookies, you will experience less targeted advertising.
+
+Back
+
+Consent Leg.Interest
+
+checkbox label label
+checkbox label label
+checkbox label label
+
+Clear
+
+checkbox label label
+Apply Cancel
+
+Confirm my choices
+Reject all optional cookies Accept all optional cookies
+
+GS1 respects your privacy
+Cookies are necessary for us to give you the best experience possible. Some cookies are always active because they are strictly necessary to make this website work. Other cookies are optional and will be activated if you click “Accept All Optional Cookies”. You can click "Cookies Settings" to manage your cookie preferences. Read our GS1.org Cookie Policy for further details.Read more
+
+Reject all optional cookies Accept all optional cookiesCustomise
