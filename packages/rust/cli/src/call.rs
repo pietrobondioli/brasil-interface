@@ -23,8 +23,12 @@ pub enum Failure {
         retry_after: Option<Duration>,
     },
     /// The request never reached the library: an unknown function or option, or a JSON value of
-    /// the wrong type.
-    Request { function: String, message: String },
+    /// the wrong type. `field` is the option or record field at fault, when it is one.
+    Request {
+        function: String,
+        message: String,
+        field: Option<String>,
+    },
 }
 
 impl Failure {
@@ -32,6 +36,16 @@ impl Failure {
         Self::Request {
             function: function.into(),
             message: message.into(),
+            field: None,
+        }
+    }
+
+    /// A bad request that names the option or record field at fault.
+    fn naming(function: &str, field: &str, message: String) -> Self {
+        Self::Request {
+            function: function.to_owned(),
+            message,
+            field: Some(field.to_owned()),
         }
     }
 
@@ -45,7 +59,9 @@ impl Failure {
                 message,
                 ..
             } => (kind, function, message),
-            Self::Request { function, message } => ("invalid_argument", function, message),
+            Self::Request {
+                function, message, ..
+            } => ("invalid_argument", function, message),
         }
     }
 
@@ -100,7 +116,7 @@ pub fn run(request: &Request) -> Result<Value, Failure> {
     let command = command.ok_or_else(|| request.unknown())?;
     let declared = |name: &str| command.options.iter().any(|o| o.json == name);
     if let Some(name) = request.options.keys().find(|name| !declared(name)) {
-        return Err(request.refuse(format!("unknown option {name}")));
+        return Err(request.refuse_option(name, "is unknown"));
     }
     if request.args.len() != command.params.len() {
         let names: Vec<&str> = command.params.iter().map(|(name, _)| *name).collect();
@@ -112,6 +128,10 @@ pub fn run(request: &Request) -> Result<Value, Failure> {
 impl<'a> Request<'a> {
     fn refuse(&self, message: impl Into<String>) -> Failure {
         Failure::request(self.id, message)
+    }
+
+    fn refuse_option(&self, name: &str, why: &str) -> Failure {
+        Failure::naming(self.id, name, format!("option {name} {why}"))
     }
 
     #[must_use]
@@ -150,7 +170,7 @@ impl<'a> Request<'a> {
     pub fn flag(&self, name: &str) -> Result<bool, Failure> {
         self.options.get(name).map_or(Ok(false), |value| {
             let flag = value.as_bool();
-            flag.ok_or_else(|| self.refuse(format!("option {name} is not a boolean")))
+            flag.ok_or_else(|| self.refuse_option(name, "is not a boolean"))
         })
     }
 
@@ -158,7 +178,7 @@ impl<'a> Request<'a> {
     pub fn choice(&self, name: &str, default: &'a str) -> Result<&'a str, Failure> {
         self.options.get(name).map_or(Ok(default), |value| {
             let choice = value.as_str();
-            choice.ok_or_else(|| self.refuse(format!("option {name} is not a string")))
+            choice.ok_or_else(|| self.refuse_option(name, "is not a string"))
         })
     }
 
@@ -166,7 +186,7 @@ impl<'a> Request<'a> {
     pub fn option_text(&self, name: &str) -> Result<Option<String>, Failure> {
         self.options.get(name).map_or(Ok(None), |value| {
             let text = value.as_str().map(|s| Some(s.to_owned()));
-            text.ok_or_else(|| self.refuse(format!("option {name} is not a string")))
+            text.ok_or_else(|| self.refuse_option(name, "is not a string"))
         })
     }
 
@@ -174,7 +194,7 @@ impl<'a> Request<'a> {
     pub fn seconds(&self, name: &str) -> Result<Option<Duration>, Failure> {
         self.options.get(name).map_or(Ok(None), |value| {
             let seconds = value.as_u64().map(|s| Some(Duration::from_secs(s)));
-            seconds.ok_or_else(|| self.refuse(format!("option {name} is not a number of seconds")))
+            seconds.ok_or_else(|| self.refuse_option(name, "is not a number of seconds"))
         })
     }
 }
@@ -190,14 +210,14 @@ impl Fields<'_> {
     pub fn only(&self, names: &[&str]) -> Result<(), Failure> {
         let unknown = self.fields.keys().find(|k| !names.contains(&k.as_str()));
         unknown.map_or(Ok(()), |name| {
-            Err(self.refuse(format!("unknown field {name}")))
+            Err(self.refuse(name, format!("unknown field {name}")))
         })
     }
 
     /// A string field.
     pub fn required(&self, name: &str) -> Result<String, Failure> {
         let text = self.optional(name)?;
-        text.ok_or_else(|| self.refuse(format!("missing field {name}")))
+        text.ok_or_else(|| self.refuse(name, format!("missing field {name}")))
     }
 
     /// A string field, `None` when it is absent or null.
@@ -205,12 +225,12 @@ impl Fields<'_> {
         match self.fields.get(name) {
             None | Some(Value::Null) => Ok(None),
             Some(Value::String(text)) => Ok(Some(text.clone())),
-            Some(_) => Err(self.refuse(format!("field {name} is not a string"))),
+            Some(_) => Err(self.refuse(name, format!("field {name} is not a string"))),
         }
     }
 
-    fn refuse(&self, message: String) -> Failure {
-        Failure::request(self.function, message)
+    fn refuse(&self, name: &str, message: String) -> Failure {
+        Failure::naming(self.function, name, message)
     }
 }
 

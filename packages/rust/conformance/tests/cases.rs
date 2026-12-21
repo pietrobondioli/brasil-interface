@@ -118,6 +118,30 @@ fn bad_requests_are_crashes() {
 }
 
 #[test]
+fn a_bad_option_is_invalid_argument_naming_it() {
+    for (options, field) in [
+        ("null", "options"),
+        ("[]", "options"),
+        (r#"{"mode":1}"#, "mode"),
+        (r#"{"mode":null}"#, "mode"),
+        (r#"{"nope":1}"#, "nope"),
+    ] {
+        let request =
+            format!(r#"{{"fn":"voterId.isValid","args":["102345670388"],"options":{options}}}"#);
+        let got = respond(&request);
+        assert_eq!(got["error"]["kind"], "invalid_argument", "{request}");
+        assert_eq!(got["error"]["field"], field, "{request}");
+    }
+}
+
+#[test]
+fn an_enum_string_is_read_exactly() {
+    let got =
+        respond(r#"{"fn":"voterId.isValid","args":["102345670388"],"options":{"mode":"STRICT"}}"#);
+    assert!(got.get("crash").is_some(), "{got}");
+}
+
+#[test]
 fn a_panic_in_dispatch_is_a_crash_not_an_exit() {
     let got = respond_with(r#"{"fn":"cpf.isValid","args":["x"]}"#, |_| panic!("boom"));
     assert_eq!(got, json!({ "crash": "panic" }));

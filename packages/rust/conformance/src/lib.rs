@@ -11,7 +11,7 @@ use std::panic::{self, AssertUnwindSafe};
 
 use brasili::call::{self, Failure, Request as Call};
 use serde::Deserialize;
-use serde_json::{Map, Value, json};
+use serde_json::{Value, json};
 
 #[derive(Deserialize)]
 struct Request {
@@ -19,12 +19,23 @@ struct Request {
     fn_id: String,
     #[serde(default)]
     args: Vec<Value>,
-    #[serde(default)]
-    options: Map<String, Value>,
+    #[serde(default = "no_options")]
+    options: Value,
+}
+
+fn no_options() -> Value {
+    json!({})
 }
 
 /// The spec dispatch, or a stand-in for it.
 pub type Dispatch = fn(&Call) -> Result<Value, Failure>;
+
+/// The reply to a key or a value that the library has no parameter for (C-OPT-1).
+fn refused(function: &str, field: &str, message: &str) -> Value {
+    json!({ "error": {
+        "kind": "invalid_argument", "function": function, "message": message, "rule": null, "field": field,
+    } })
+}
 
 /// The reply to one request line. A panic, or a request that never reaches the library, is
 /// reported as a crash (C-ERR-6) instead of killing the process. `dispatch` is injected so a test
@@ -34,13 +45,21 @@ pub fn respond_with(line: &str, dispatch: Dispatch) -> Value {
     let Ok(request) = serde_json::from_str::<Request>(line) else {
         return json!({ "crash": format!("bad request: {line}") });
     };
+    let Value::Object(options) = &request.options else {
+        return refused(&request.fn_id, "options", "options is not an object");
+    };
     let call = Call {
         id: &request.fn_id,
         args: &request.args,
-        options: &request.options,
+        options,
     };
     match panic::catch_unwind(AssertUnwindSafe(|| dispatch(&call))) {
         Ok(Ok(value)) => json!({ "returns": value }),
+        Ok(Err(Failure::Request {
+            function,
+            message,
+            field: Some(field),
+        })) => refused(&function, &field, &message),
         Ok(Err(Failure::Request { message, .. })) => json!({ "crash": message }),
         Ok(Err(Failure::Library {
             kind,
