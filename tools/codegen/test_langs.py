@@ -92,6 +92,6 @@ def test_docs_use_the_name_of_a_domain_that_clashes() -> None:
     assert [docs.namespace(lang, "date") for lang in ("java", "ruby", "csharp", "go")] == [
         "BrDate",
         "BrDate",
-        "Date",
+        "BrDate",
         "date",
     ]

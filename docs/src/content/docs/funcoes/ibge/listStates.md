@@ -56,7 +56,7 @@ Os 27 estados, por sigla (uf).
 | `ibge.R10` | Ordem das listas (C-NULL-2): `listStates` por `uf`, `listRegions` por `code`, `listMunicipalities` por `ibgeCode`, em ordem de texto. | — | convention |
 | `ibge.R12` | Erros (C-ERR-2): falha de conexão gera `network`; tempo esgotado gera `timeout`; 404 gera `not_found`; 429 gera `rate_limited` com `retryAfter`; 5xx gera `upstream`; qualquer outro status, 3xx incluído, gera `upstream` (o cliente nunca segue redirecionamento, C-NET-6); um corpo fora da forma das regras R3 a R9 gera `upstream`. `auth` não se aplica: as APIs não usam chave. | — | convention |
 | `ibge.R13` | GET tenta de novo no máximo 2 vezes, só em `network`, `timeout`, 502, 503 e 504, esperando 1 s e depois 2 s (C-NET-3). | — | convention |
-| `ibge.R14` | Opções do cliente (C-NET-2): `baseUrl` (padrão `https://servicodados.ibge.gov.br`), `timeout` (padrão 10 s), `userAgent` (padrão `brasil-interface/<versão>`). Não há chave. Opção desconhecida, `timeout` de 0 ou menos, ou `baseUrl` que não é uma URL `http` ou `https` absoluta, gera `invalid_argument` (C-OPT-1, C-NET-2). Uma `/` no fim de `baseUrl` é retirada (C-NET-2). | — | convention |
+| `ibge.R14` | Opções do cliente (C-NET-2): `baseUrl` (padrão `https://servicodados.ibge.gov.br`), `timeout` (padrão 10 s), `userAgent` (padrão `brasil-interface/<versão>`). Não há chave. Opção desconhecida, `timeout` de 0 ou menos, `baseUrl` que não é uma URL `http` ou `https` absoluta ou tem um caractere fora de U+0021 a U+007E, ou `userAgent` vazio, só com espaços ou fora do ASCII imprimível, gera `invalid_argument` (C-OPT-1, C-NET-2). Uma `/` no fim de `baseUrl` é retirada (C-NET-2). | — | convention |
 
 ## Exemplos
 
@@ -69,3 +69,4 @@ Os 27 estados, por sigla (uf).
 | — | — | erro: `upstream` | convention |
 | — | `{"baseUrl": "servicodados.ibge.gov.br"}` | erro: `invalid_argument` | convention |
 | — | `{"baseUrl": "ftp://servicodados.ibge.gov.br"}` | erro: `invalid_argument` | convention |
+| — | `{"userAgent": "a\r\nX-Other: 1"}` | erro: `invalid_argument` | convention |

@@ -54,7 +54,7 @@ What the sources do **not** settle: the reply of the single subclass path, the r
 | `ibge.R11` | No result: for a well-formed unknown code, `getMunicipality` and `getCnae` get 200 with `[]` and return none (C-NULL-1). For a valid UF no test saw an empty list; if the API returns one, the result is the empty list (C-NULL-2) | getMunicipality, getCnae, listMunicipalities | live check, fixtures `municipio-inexistente` (`9999999`) and `cnae-inexistente` (`0000000`), 2026-12-20. No source text | convention | unconfirmed |
 | `ibge.R12` | Errors (C-ERR-2): a connection failure raises `network`; a timeout raises `timeout`; 404 raises `not_found`; 429 raises `rate_limited` with `retryAfter` from `Retry-After` (seconds or HTTP date, in seconds); 5xx raises `upstream`; any other status, 3xx included, raises `upstream` (the client never follows a redirect, C-NET-6); a body outside the shape of R3 to R9 raises `upstream`. `auth` does not apply: the APIs use no key | all network functions | C-ERR-2; C-NET-3 | convention | n/a |
 | `ibge.R13` | GET tries again at most 2 times, only on `network`, `timeout`, 502, 503 and 504, waiting 1 s and then 2 s (C-NET-3) | all network functions | C-NET-3 | convention | n/a |
-| `ibge.R14` | Client options (C-NET-2): `baseUrl` (default `https://servicodados.ibge.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option, a `timeout` of 0 or less, or a `baseUrl` that is not an absolute `http` or `https` URL, raises `invalid_argument` (C-OPT-1, C-NET-2). One final `/` on `baseUrl` is dropped (C-NET-2) | all network functions | C-NET-2; C-OPT-1 | convention | n/a |
+| `ibge.R14` | Client options (C-NET-2): `baseUrl` (default `https://servicodados.ibge.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option, a `timeout` of 0 or less, a `baseUrl` that is not an absolute `http` or `https` URL or holds a character outside U+0021 to U+007E, or a `userAgent` that is empty, only spaces or not printable ASCII, raises `invalid_argument` (C-OPT-1, C-NET-2). One final `/` on `baseUrl` is dropped (C-NET-2) | all network functions | C-NET-2; C-OPT-1 | convention | n/a |
 
 Worked example for R2. `getMunicipality("abc")` never reaches the API. Without R2 the API would answer 200 with `[]`, the same answer as for an unknown but well-formed code, so the caller could not tell a typo from "no such municipality".
 
@@ -98,6 +98,7 @@ Worked example for R10. The states reply lists the 27 UFs by IBGE code, which st
 | `timeout: 0` | listStates | error `invalid_argument`, no request | R14 | convention | C-NET-2 |
 | `baseUrl: servicodados.ibge.gov.br` | listStates | error `invalid_argument`, no request | R14 | convention | C-NET-2 |
 | `baseUrl: ftp://servicodados.ibge.gov.br` | listStates | error `invalid_argument`, no request | R14 | convention | C-NET-2 |
+| `userAgent: a`, a line break, `X-Other: 1` | listStates | error `invalid_argument`, no request | R14 | convention | C-NET-2 |
 | `mode: strict` | listStates | error `invalid_argument`, no request | R14 | convention | C-OPT-1 |
 | `baseUrl: https://servicodados.ibge.gov.br/` | listRegions | the same 5 regions | R4, R14 | convention | fixture `regioes`, C-NET-2 |
 

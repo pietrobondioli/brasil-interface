@@ -972,6 +972,31 @@
     "rule": "C-NET-2"
    },
    "fixture": "sem-requisicao"
+  },
+  {
+   "id": "bcbSgs.getSeries.0016",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-01-01"
+   ],
+   "options": {
+    "baseUrl": "https://api.bcb.gov.br/a b"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "bcbSgs.R10"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NET-2"
+   },
+   "fixture": "sem-requisicao"
   }
  ]
 }
