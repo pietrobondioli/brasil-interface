@@ -90,7 +90,8 @@ def runtime_deps_python(text: str) -> list[str]:
 
 
 def runtime_deps_java(text: str) -> list[str]:
-    """Return pom dependencies that are not test or provided scope."""
+    """Return pom dependencies that are not test or provided scope (plugin dependencies are build tools)."""
+    text = re.sub(r"<plugins>.*?</plugins>", "", text, flags=re.DOTALL)
     deps = re.findall(r"<dependency>(.*?)</dependency>", text, re.DOTALL)
     return [re.sub(r"\s+", " ", d).strip() for d in deps if not re.search(r"<scope>\s*(test|provided)\s*</scope>", d)]
 
