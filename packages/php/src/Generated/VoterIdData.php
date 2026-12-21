@@ -8,6 +8,7 @@ namespace BrasilInterface\Generated;
 
 final class VoterIdData
 {
+    /** voterId.R3 */
     public const UF_CODES = [
         '01' => 'SP',
         '02' => 'MG',

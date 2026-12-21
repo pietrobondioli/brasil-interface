@@ -4,101 +4,205 @@ defmodule BrasilInterface.Registry do
   @moduledoc false
   # Eval dispatch: function id to call, and the options the JSON adapter converts.
 
+  alias BrasilInterface.Boleto
+  alias BrasilInterface.BrDate
   alias BrasilInterface.Cnh
   alias BrasilInterface.Cnpj
   alias BrasilInterface.Cpf
+  alias BrasilInterface.Currency
+  alias BrasilInterface.Ie
+  alias BrasilInterface.Municipality
   alias BrasilInterface.Pis
+  alias BrasilInterface.PixCode
   alias BrasilInterface.Renavam
   alias BrasilInterface.VoterId
+  alias BrasilInterface.Wire
 
-  @type option :: {atom(), :boolean | [atom()]}
+  @type option :: {atom(), :boolean | :string | :seconds | [atom()]}
   @spec fetch(String.t()) :: {:ok, {(list(), keyword() -> term()), [option()]}} | :error
   def fetch("cpf.isValid") do
-    {:ok, {fn [v], _o -> Cpf.valid?(v) end, []}}
+    call = fn [value], _o -> Cpf.valid?(value) end
+    {:ok, {call, []}}
   end
 
   def fetch("cpf.format") do
-    {:ok, {fn [v], o -> Cpf.format(v, o) end, [obfuscate: :boolean]}}
+    call = fn [value], o -> Cpf.format(value, o) end
+    {:ok, {call, [obfuscate: :boolean]}}
   end
 
   def fetch("cpf.parse") do
-    {:ok, {fn [v], _o -> Cpf.parse(v) end, []}}
+    call = fn [value], _o -> Cpf.parse(value) end
+    {:ok, {call, []}}
   end
 
   def fetch("cpf.generate") do
-    {:ok, {fn [], o -> Cpf.generate(o) end, [formatted: :boolean]}}
+    call = fn [], o -> Cpf.generate(o) end
+    {:ok, {call, [formatted: :boolean]}}
   end
 
   def fetch("cpf.getInfo") do
-    {:ok, {fn [v], _o -> Cpf.get_info(v) end, []}}
+    call = fn [value], _o -> Cpf.get_info(value) end
+    {:ok, {call, []}}
   end
 
   def fetch("cnpj.isValid") do
-    {:ok, {fn [v], _o -> Cnpj.valid?(v) end, []}}
+    call = fn [value], _o -> Cnpj.valid?(value) end
+    {:ok, {call, []}}
   end
 
   def fetch("cnpj.format") do
-    {:ok, {fn [v], _o -> Cnpj.format(v) end, []}}
+    call = fn [value], _o -> Cnpj.format(value) end
+    {:ok, {call, []}}
   end
 
   def fetch("cnpj.parse") do
-    {:ok, {fn [v], _o -> Cnpj.parse(v) end, []}}
+    call = fn [value], _o -> Cnpj.parse(value) end
+    {:ok, {call, []}}
   end
 
   def fetch("cnpj.generate") do
-    {:ok, {fn [], o -> Cnpj.generate(o) end, [formatted: :boolean]}}
+    call = fn [], o -> Cnpj.generate(o) end
+    {:ok, {call, [formatted: :boolean]}}
   end
 
   def fetch("pis.isValid") do
-    {:ok, {fn [v], _o -> Pis.valid?(v) end, []}}
+    call = fn [value], _o -> Pis.valid?(value) end
+    {:ok, {call, []}}
   end
 
   def fetch("pis.format") do
-    {:ok, {fn [v], _o -> Pis.format(v) end, []}}
+    call = fn [value], _o -> Pis.format(value) end
+    {:ok, {call, []}}
   end
 
   def fetch("pis.parse") do
-    {:ok, {fn [v], _o -> Pis.parse(v) end, []}}
+    call = fn [value], _o -> Pis.parse(value) end
+    {:ok, {call, []}}
   end
 
   def fetch("pis.generate") do
-    {:ok, {fn [], o -> Pis.generate(o) end, [formatted: :boolean]}}
+    call = fn [], o -> Pis.generate(o) end
+    {:ok, {call, [formatted: :boolean]}}
   end
 
   def fetch("cnh.isValid") do
-    {:ok, {fn [v], _o -> Cnh.valid?(v) end, []}}
+    call = fn [value], _o -> Cnh.valid?(value) end
+    {:ok, {call, []}}
   end
 
   def fetch("cnh.parse") do
-    {:ok, {fn [v], _o -> Cnh.parse(v) end, []}}
+    call = fn [value], _o -> Cnh.parse(value) end
+    {:ok, {call, []}}
   end
 
   def fetch("cnh.generate") do
-    {:ok, {fn [], _o -> Cnh.generate() end, []}}
+    call = fn [], _o -> Cnh.generate() end
+    {:ok, {call, []}}
   end
 
   def fetch("voterId.isValid") do
-    {:ok, {fn [v], o -> VoterId.valid?(v, o) end, [mode: [:permissive, :strict]]}}
+    call = fn [value], o -> VoterId.valid?(value, o) end
+    {:ok, {call, [mode: [:permissive, :strict]]}}
   end
 
   def fetch("voterId.parse") do
-    {:ok, {fn [v], _o -> VoterId.parse(v) end, []}}
+    call = fn [value], _o -> VoterId.parse(value) end
+    {:ok, {call, []}}
   end
 
   def fetch("voterId.generate") do
-    {:ok, {fn [], _o -> VoterId.generate() end, []}}
+    call = fn [], _o -> VoterId.generate() end
+    {:ok, {call, []}}
   end
 
   def fetch("voterId.getInfo") do
-    {:ok, {fn [v], _o -> VoterId.get_info(v) end, []}}
+    call = fn [value], _o -> VoterId.get_info(value) end
+    {:ok, {call, []}}
   end
 
   def fetch("renavam.isValid") do
-    {:ok, {fn [v], _o -> Renavam.valid?(v) end, []}}
+    call = fn [value], _o -> Renavam.valid?(value) end
+    {:ok, {call, []}}
   end
 
   def fetch("renavam.generate") do
-    {:ok, {fn [], _o -> Renavam.generate() end, []}}
+    call = fn [], _o -> Renavam.generate() end
+    {:ok, {call, []}}
+  end
+
+  def fetch("ie.isValid") do
+    call = fn [value, uf], o -> Ie.valid?(value, uf, o) end
+    {:ok, {call, [mode: [:permissive, :strict]]}}
+  end
+
+  def fetch("ie.format") do
+    call = fn [value, uf], _o -> Ie.format(value, uf) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("ie.parse") do
+    call = fn [value, uf], _o -> Ie.parse(value, uf) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("municipality.getByCode") do
+    call = fn [code], _o -> Municipality.get_by_code(code) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("municipality.getCodeByName") do
+    call = fn [name, uf], _o -> Municipality.get_code_by_name(name, uf) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("currency.format") do
+    call = fn [value], _o -> Currency.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("currency.convertToWords") do
+    call = fn [value], o -> Currency.convert_to_words(value, o) end
+    {:ok, {call, [fourteen: [:quatorze, :catorze]]}}
+  end
+
+  def fetch("date.isHoliday") do
+    call = fn [date], o -> BrDate.holiday?(date, o) end
+    {:ok, {call, [uf: :string]}}
+  end
+
+  def fetch("date.getHolidays") do
+    call = fn [year], o -> BrDate.get_holidays(year, o) end
+    {:ok, {call, [uf: :string]}}
+  end
+
+  def fetch("pixCode.isValid") do
+    call = fn [value], _o -> PixCode.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("pixCode.getInfo") do
+    call = fn [value], _o -> PixCode.get_info(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("pixCode.build") do
+    call = fn [input], _o -> PixCode.build(Wire.record("pixCode.build", PixCode.Input, input)) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("boleto.isValid") do
+    call = fn [value], _o -> Boleto.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("boleto.parse") do
+    call = fn [value], _o -> Boleto.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("boleto.getInfo") do
+    call = fn [value], o -> Boleto.get_info(value, o) end
+    {:ok, {call, [as_of: :string]}}
   end
 
   def fetch(_id), do: :error

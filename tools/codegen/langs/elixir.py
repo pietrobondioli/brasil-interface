@@ -1,23 +1,30 @@
 """Elixir backend: eval dispatch and data tables for packages/elixir (conventions C-NAME-1, C-SIG).
 
-Writes lib/brasil_interface/registry.ex (function id to call, plus the option names and enum atoms
-the eval adapter converts from JSON) and lib/brasil_interface/data.ex (the `data` blocks of the
-contracts, e.g. the voter ID UF table). A call to a function the library lacks, or with the wrong
-arity, is a compile warning, so `--warnings-as-errors` checks the signatures. Hand-written domain
-code and the eval adapter are not generated.
+Writes registry.ex for both Mix projects (function id to call, plus the option names and types the eval
+adapter converts from JSON), and data.ex for the core one (the `data` blocks of the contracts, e.g. the
+voter ID UF table), with one module per large table. A call to a function the library lacks, or with the
+wrong arity, is a compile warning, so `--warnings-as-errors` checks the signatures. Hand-written domain
+code, the eval adapter and wire.ex (a struct from its JSON object) are not generated.
 """
 
 import json
 
 from tools.codegen import model, names
 
-OUT = "packages/elixir/lib/brasil_interface"
+# The folder of each project's files, and the module its registry sits in.
+PACKAGES = {
+    "core": ("packages/elixir/lib/brasil_interface", "BrasilInterface"),
+    "apis": ("packages/elixir/apis/lib/brasil_interface/apis", "BrasilInterface.Apis"),
+}
 COPYRIGHT = "# Copyright 2023-2026 Pietro Bondioli"
+WIDTH = 98  # mix format's line length
+# How the adapter reads an option that is not an enum. A time is written in seconds and passed in milliseconds.
+OPTION_TYPES = {"bool": ":boolean", "int": ":seconds"}
 
 
 def module(d: model.Domain) -> str:
-    """Return the Elixir module name of a domain: PascalCase of its id."""
-    return names.pascal(d.id)
+    """Return the Elixir module name of a domain."""
+    return names.module("elixir", d.id)
 
 
 def fn_name(f: model.Function) -> str:
@@ -27,41 +34,65 @@ def fn_name(f: model.Function) -> str:
     return names.snake(f.op)
 
 
+def fit(head: str, items: list[str], tail: str) -> list[str]:
+    """Return `head items tail` on one line, or one item per line when it is wider than mix format allows."""
+    one = f"{head}{', '.join(items)}{tail}"
+    if len(one) <= WIDTH:
+        return [one]
+    indent = " " * (len(head) - len(head.lstrip()))
+    commas = [","] * (len(items) - 1) + [""]
+    return [head, *(f"{indent}  {x}{c}" for x, c in zip(items, commas, strict=True)), f"{indent}{tail}"]
+
+
 def option_spec(o: model.Option) -> str:
-    """`:boolean`, or the list of allowed atoms for an enum option."""
-    return ":boolean" if o.type == "bool" else "[" + ", ".join(f":{v}" for v in o.enum_values) + "]"
+    """Return how the adapter reads an option: a type, or the list of allowed atoms of an enum."""
+    if o.enum_values:
+        return "[" + ", ".join(f":{v}" for v in o.enum_values) + "]"
+    return OPTION_TYPES.get(o.type, ":string")
 
 
 def clause(d: model.Domain, f: model.Function) -> list[str]:
     """Return the `fetch/1` clause that maps one function id to its library call and options."""
-    arg = "[v]" if f.params else "[]"
+    params = [names.snake(p["name"]) for p in f.params]
+    args: list[str] = []
+    for p in f.params:
+        name, record = names.snake(p["name"]), model.record_name(p["type"])
+        # CpfInfo is Cpf.Info: the domain module already says it.
+        struct = None if record is None else f"{module(d)}.{record.removeprefix(names.pascal(d.id))}"
+        args.append(name if struct is None else f'Wire.record("{f.id}", {struct}, {name})')
     opt = "o" if f.options else "_o"
-    call_args = (["v"] if f.params else []) + (["o"] if f.options else [])
-    call = f"{module(d)}.{fn_name(f)}({', '.join(call_args)})"
-    spec = ", ".join(f"{names.snake(o.name)}: {option_spec(o)}" for o in f.options)
+    call = f"{module(d)}.{fn_name(f)}({', '.join([*args, *(['o'] if f.options else [])])})"
+    head = f"    call = fn [{', '.join(params)}], {opt} ->"
+    lines = [f"{head} {call} end"]
+    if len(lines[0]) > WIDTH:
+        lines = [head, f"      {call}", "    end", ""]
+    spec = [f"{names.snake(o.name)}: {option_spec(o)}" for o in f.options]
     return [
         f'  def fetch("{f.id}") do',
-        f"    {{:ok, {{fn {arg}, {opt} -> {call} end, [{spec}]}}}}",
+        *lines,
+        *fit("    {:ok, {call, [", spec, "]}}"),
         "  end",
         "",
     ]
 
 
-def registry(domains: list[model.Domain]) -> str:
+def registry(namespace: str, domains: list[model.Domain]) -> str:
     """Return registry.ex: the alias of each domain and one `fetch/1` clause per function."""
-    aliases = [f"  alias BrasilInterface.{m}" for m in sorted(module(d) for d in domains)]
     body = [line for d in domains for f in d.functions for line in clause(d, f)]
+    aliases = sorted(f"BrasilInterface.{module(d)}" for d in domains)
+    if any("Wire.record(" in line for line in body):
+        aliases.append(f"{namespace}.Wire")
     return "\n".join(
         [
             COPYRIGHT,
             f"# {model.HEADER}",
-            "defmodule BrasilInterface.Registry do",
+            f"defmodule {namespace}.Registry do",
             "  @moduledoc false",
             "  # Eval dispatch: function id to call, and the options the JSON adapter converts.",
             "",
-            *aliases,
+            *(f"  alias {a}" for a in aliases),
             "",
-            "  @type option :: {atom(), :boolean | [atom()]}",
+            "  @type option :: {atom(), :boolean | :string | :seconds | [atom()]}",
             "  @spec fetch(String.t()) :: {:ok, {(list(), keyword() -> term()), [option()]}} | :error",
             *body,
             "  def fetch(_id), do: :error",
@@ -71,40 +102,33 @@ def registry(domains: list[model.Domain]) -> str:
     )
 
 
-def value_spec(table: str, values: dict[str, str | list[str]]) -> str:
-    """Elixir type of a table's values: all strings, or all lists of strings (keys are strings)."""
-    kinds = {type(v) for v in values.values()}
-    if kinds == {str}:
-        return "String.t()"
-    if kinds == {list}:
-        return "[String.t()]"
-    msg = f"no elixir spec for data table {table}: values must be all strings or all lists"
-    raise SystemExit(msg)
+def literal(v: object) -> str:
+    """Return a table value as Elixir source: a string, a list of strings, or nil."""
+    return "nil" if v is None else json.dumps(v, ensure_ascii=False)
 
 
-def data(domains: list[model.Domain]) -> str:
-    """One function per contract `data` table: `<domain>_<table>`, e.g. voter_id_uf_codes."""
-    body: list[str] = []
-    for d in domains:
-        for table, block in d.contract.get("data", {}).items():
-            values = block["values"]
-            entries = [f"      {json.dumps(k)} => {json.dumps(v)}" for k, v in values.items()]
-            name = f"{names.snake(d.id)}_{names.snake(table)}"
-            body += [
-                "  @doc false",
-                f"  @spec {name}() :: %{{String.t() => {value_spec(table, values)}}}",
-                f"  def {name} do",
-                "    %{",
-                ",\n".join(entries),
-                "    }",
-                "  end",
-                "",
-            ]
+def table_function(name: str, table: model.KeyTable | model.RowTable) -> list[str]:
+    """Return the function that gives one table: a map by key, or a list of rows. An absent cell is nil."""
+    if isinstance(table, model.KeyTable):
+        lists = any(isinstance(v, list) for v in table.values.values())
+        spec = f"%{{String.t() => {'[String.t()]' if lists else 'String.t()'}}}"
+        opening, closing = "%{", "}"
+        rows = [[f"      {literal(k)} => {literal(v)}"] for k, v in table.values.items()]
+    else:
+        spec = "[[String.t() | nil]]" if any(None in r for r in table.rows) else "[[String.t()]]"
+        opening, closing = "[", "]"
+        rows = [fit("      [", [literal(c) for c in r], "]") for r in table.rows]
+    body = [line for row in rows[:-1] for line in [*row[:-1], f"{row[-1]},"]]
+    return ["  @doc false", f"  @spec {name}() :: {spec}", f"  def {name} do", f"    {opening}", *body, *rows[-1], f"    {closing}", "  end", ""]
+
+
+def data_module(namespace: str, body: list[str]) -> str:
+    """Return a module of table functions."""
     return "\n".join(
         [
             COPYRIGHT,
             f"# {model.HEADER}",
-            "defmodule BrasilInterface.Data do",
+            f"defmodule {namespace} do",
             "  @moduledoc false",
             "  # Tables from the contracts' `data` blocks (generated, never typed by hand).",
             "",
@@ -115,9 +139,28 @@ def data(domains: list[model.Domain]) -> str:
     )
 
 
+def data(namespace: str, domains: list[model.Domain]) -> dict[str, str]:
+    """Return data.ex with one function per table (`voter_id_uf_codes`), and a module per large table."""
+    small: list[str] = []
+    out: dict[str, str] = {}
+    for d in domains:
+        for key, table in d.tables.items():
+            name = f"{names.snake(d.id)}_{names.snake(key)}"
+            if isinstance(table, model.RowTable) and table.large:
+                mod = f"{namespace}.Data.{names.pascal(d.id)}{names.pascal(key)}"
+                out[f"data/{name}.ex"] = data_module(mod, table_function("rows", table))
+            else:
+                small += table_function(name, table)
+    return {"data.ex": data_module(f"{namespace}.Data", small), **out}
+
+
 def render(domains: list[model.Domain]) -> dict[str, str]:
-    """Return the generated files: registry.ex and data.ex, keyed by path."""
-    return {
-        f"{OUT}/registry.ex": registry(domains),
-        f"{OUT}/data.ex": data(domains),
-    }
+    """Return the generated files of both projects, keyed by path."""
+    out: dict[str, str] = {}
+    for package, (path, namespace) in PACKAGES.items():
+        own = [d for d in domains if d.package == package]
+        files = {"registry.ex": registry(namespace, own)}
+        if any(d.tables for d in own):
+            files.update(data(namespace, own))
+        out.update({f"{path}/{name}": text for name, text in files.items()})
+    return out

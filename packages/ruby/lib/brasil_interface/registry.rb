@@ -26,7 +26,22 @@ module BrasilInterface
     "voterId.generate" => [->(_args, _opts) { VoterId.public_send(:generate) }, %w[]],
     "voterId.getInfo" => [->(args, _opts) { VoterId.public_send(:get_info, *args) }, %w[]],
     "renavam.isValid" => [->(args, _opts) { Renavam.public_send(:valid?, *args) }, %w[]],
-    "renavam.generate" => [->(_args, _opts) { Renavam.public_send(:generate) }, %w[]]
+    "renavam.generate" => [->(_args, _opts) { Renavam.public_send(:generate) }, %w[]],
+    "ie.isValid" => [->(args, opts) { Ie.public_send(:valid?, *args, **opts) }, %w[mode]],
+    "ie.format" => [->(args, _opts) { Ie.public_send(:format, *args) }, %w[]],
+    "ie.parse" => [->(args, _opts) { Ie.public_send(:parse, *args) }, %w[]],
+    "municipality.getByCode" => [->(args, _opts) { Municipality.public_send(:get_by_code, *args) }, %w[]],
+    "municipality.getCodeByName" => [->(args, _opts) { Municipality.public_send(:get_code_by_name, *args) }, %w[]],
+    "currency.format" => [->(args, _opts) { Currency.public_send(:format, *args) }, %w[]],
+    "currency.convertToWords" => [->(args, opts) { Currency.public_send(:convert_to_words, *args, **opts) }, %w[fourteen]],
+    "date.isHoliday" => [->(args, opts) { BrDate.public_send(:holiday?, *args, **opts) }, %w[uf]],
+    "date.getHolidays" => [->(args, opts) { BrDate.public_send(:get_holidays, *args, **opts) }, %w[uf]],
+    "pixCode.isValid" => [->(args, _opts) { PixCode.public_send(:valid?, *args) }, %w[]],
+    "pixCode.getInfo" => [->(args, _opts) { PixCode.public_send(:get_info, *args) }, %w[]],
+    "pixCode.build" => [->(args, _opts) { PixCode.public_send(:build, Wire.record(PixCode::PixCodeInput, args[0])) }, %w[]],
+    "boleto.isValid" => [->(args, _opts) { Boleto.public_send(:valid?, *args) }, %w[]],
+    "boleto.parse" => [->(args, _opts) { Boleto.public_send(:parse, *args) }, %w[]],
+    "boleto.getInfo" => [->(args, opts) { Boleto.public_send(:get_info, *args, **opts) }, %w[asOf]]
   }
   REGISTRY.freeze
 end

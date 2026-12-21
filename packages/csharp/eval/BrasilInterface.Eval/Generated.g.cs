@@ -31,6 +31,21 @@ internal delegate string PinVoterIdGenerate();
 internal delegate VoterIdInfo PinVoterIdGetInfo(string? value);
 internal delegate bool PinRenavamIsValid(string? value);
 internal delegate string PinRenavamGenerate();
+internal delegate bool PinIeIsValid(string? value, string? uf, Ie.IsValidOptions? options);
+internal delegate string PinIeFormat(string? value, string? uf);
+internal delegate string PinIeParse(string? value, string? uf);
+internal delegate Municipality? PinMunicipalityGetByCode(string? code);
+internal delegate string? PinMunicipalityGetCodeByName(string? name, string? uf);
+internal delegate string PinCurrencyFormat(string? value);
+internal delegate string PinCurrencyConvertToWords(string? value, Currency.ConvertToWordsOptions? options);
+internal delegate bool PinDateIsHoliday(string? date, Date.IsHolidayOptions? options);
+internal delegate IReadOnlyList<Holiday> PinDateGetHolidays(long year, Date.GetHolidaysOptions? options);
+internal delegate bool PinPixCodeIsValid(string? value);
+internal delegate PixCodeInfo PinPixCodeGetInfo(string? value);
+internal delegate string PinPixCodeBuild(PixCodeInput? input);
+internal delegate bool PinBoletoIsValid(string? value);
+internal delegate string PinBoletoParse(string? value);
+internal delegate BoletoInfo PinBoletoGetInfo(string? value, Boleto.GetInfoOptions? options);
 
 internal static class Pins
 {
@@ -56,6 +71,21 @@ internal static class Pins
     internal static readonly PinVoterIdGetInfo VoterIdGetInfo = VoterId.GetInfo;
     internal static readonly PinRenavamIsValid RenavamIsValid = Renavam.IsValid;
     internal static readonly PinRenavamGenerate RenavamGenerate = Renavam.Generate;
+    internal static readonly PinIeIsValid IeIsValid = Ie.IsValid;
+    internal static readonly PinIeFormat IeFormat = Ie.Format;
+    internal static readonly PinIeParse IeParse = Ie.Parse;
+    internal static readonly PinMunicipalityGetByCode MunicipalityGetByCode = Municipality.GetByCode;
+    internal static readonly PinMunicipalityGetCodeByName MunicipalityGetCodeByName = Municipality.GetCodeByName;
+    internal static readonly PinCurrencyFormat CurrencyFormat = Currency.Format;
+    internal static readonly PinCurrencyConvertToWords CurrencyConvertToWords = Currency.ConvertToWords;
+    internal static readonly PinDateIsHoliday DateIsHoliday = Date.IsHoliday;
+    internal static readonly PinDateGetHolidays DateGetHolidays = Date.GetHolidays;
+    internal static readonly PinPixCodeIsValid PixCodeIsValid = PixCode.IsValid;
+    internal static readonly PinPixCodeGetInfo PixCodeGetInfo = PixCode.GetInfo;
+    internal static readonly PinPixCodeBuild PixCodeBuild = PixCode.Build;
+    internal static readonly PinBoletoIsValid BoletoIsValid = Boleto.IsValid;
+    internal static readonly PinBoletoParse BoletoParse = Boleto.Parse;
+    internal static readonly PinBoletoGetInfo BoletoGetInfo = Boleto.GetInfo;
 }
 
 // Request id -> call. Only the library error type becomes `error` (see Program.cs).
@@ -86,5 +116,20 @@ internal static class Registry
             ["voterId.getInfo"] = r => VoterId.GetInfo(Args.Str(r, 0)),
             ["renavam.isValid"] = r => Renavam.IsValid(Args.Str(r, 0)),
             ["renavam.generate"] = r => Renavam.Generate(),
+            ["ie.isValid"] = r => Ie.IsValid(Args.Str(r, 0), Args.Str(r, 1), new Ie.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
+            ["ie.format"] = r => Ie.Format(Args.Str(r, 0), Args.Str(r, 1)),
+            ["ie.parse"] = r => Ie.Parse(Args.Str(r, 0), Args.Str(r, 1)),
+            ["municipality.getByCode"] = r => Municipality.GetByCode(Args.Str(r, 0)),
+            ["municipality.getCodeByName"] = r => Municipality.GetCodeByName(Args.Str(r, 0), Args.Str(r, 1)),
+            ["currency.format"] = r => Currency.Format(Args.Str(r, 0)),
+            ["currency.convertToWords"] = r => Currency.ConvertToWords(Args.Str(r, 0), new Currency.ConvertToWordsOptions { Fourteen = Args.Choice<Fourteen>(r, "fourteen", "quatorze") }),
+            ["date.isHoliday"] = r => Date.IsHoliday(Args.Str(r, 0), new Date.IsHolidayOptions { Uf = Args.Text(r, "uf") }),
+            ["date.getHolidays"] = r => Date.GetHolidays(Args.Whole(r, 0), new Date.GetHolidaysOptions { Uf = Args.Text(r, "uf") }),
+            ["pixCode.isValid"] = r => PixCode.IsValid(Args.Str(r, 0)),
+            ["pixCode.getInfo"] = r => PixCode.GetInfo(Args.Str(r, 0)),
+            ["pixCode.build"] = r => PixCode.Build(Args.Record<PixCodeInput>(r, 0)),
+            ["boleto.isValid"] = r => Boleto.IsValid(Args.Str(r, 0)),
+            ["boleto.parse"] = r => Boleto.Parse(Args.Str(r, 0)),
+            ["boleto.getInfo"] = r => Boleto.GetInfo(Args.Str(r, 0), new Boleto.GetInfoOptions { AsOf = Args.Text(r, "asOf") }),
         };
 }

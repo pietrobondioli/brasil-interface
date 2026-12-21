@@ -8,6 +8,7 @@ namespace BrasilInterface\Generated;
 
 final class CpfData
 {
+    /** cpf.R6 */
     public const REGIONS = [
         '1' => ['DF', 'GO', 'MS', 'MT', 'TO'],
         '2' => ['AC', 'AM', 'AP', 'PA', 'RO', 'RR'],

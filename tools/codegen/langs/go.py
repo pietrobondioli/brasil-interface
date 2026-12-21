@@ -1,24 +1,30 @@
-"""Go backend: eval dispatch and signature pins for packages/go/brasilinterface (conventions C-NAME-1, C-SIG).
+"""Go backend: eval dispatch, signature pins and data tables for both Go modules (conventions C-NAME-1, C-SIG).
 
-Writes packages/go/brasilinterface/internal/eval/generated.go: the function id -> native call registry with JSON
-adapters, and one compile-time pin per public function, so a signature that drifts from the spec does not build.
-Hand-written code (domain packages, internal/check, internal/norm, internal/eval/eval.go and adapt.go, cmd/eval)
-is not generated.
+Writes internal/eval/generated.go in packages/go/brasilinterface and packages/go/brasilinterface-apis: the
+function id -> native call registry with JSON adapters, and one compile-time pin per public function, so a
+signature that drifts from the spec does not build. Each contract table is <domain>/data_generated.go.
+Hand-written code (domain packages, internal/, except that file, and cmd/eval) is not generated.
 """
 
 import json
 
 from tools.codegen import model, names
 
-UNIT = "packages/go/brasilinterface"
-OUT = f"{UNIT}/internal/eval/generated.go"
-SCALARS = {"string": "string", "bool": "bool"}
+UNIT = "packages/go"
+SCALARS = {"string": "string", "bool": "bool", "decimal": "string", "date": "string", "uf": "string", "int": "int64"}
+# The adapter that reads an argument of each Go type.
+READERS = {"string": "argString", "int64": "argInt"}
 
 
-def core_path() -> str:
-    """Return the Go module path of the core package, as spec/conventions/naming.json names it."""
+def module_path(package: str) -> str:
+    """Return the Go module path of a package, as spec/conventions/naming.json names it."""
     spec = json.loads((model.ROOT / "spec/conventions/naming.json").read_text())
-    return spec["languages"]["go"]["package"]["core"]
+    return spec["languages"]["go"]["package"][package]
+
+
+def folder(package: str) -> str:
+    """Return the folder of a package: the last element of its module path."""
+    return f"{UNIT}/{module_path(package).rsplit('/', 1)[1]}"
 
 
 def pkg(d: model.Domain) -> str:
@@ -27,50 +33,43 @@ def pkg(d: model.Domain) -> str:
 
 
 def option_type(d: model.Domain, f: model.Function) -> str:
-    """Return the Go type of a function's functional-option type."""
-    return f"{pkg(d)}.{names.pascal(f.op)}Option"
+    """Return the functional-option type of a function. All clients share one, in the root package (C-NET-5)."""
+    return "apis.Option" if d.package == "apis" else f"{pkg(d)}.{names.pascal(f.op)}Option"
 
 
-def fallible(f: model.Function) -> bool:
-    """Return whether the Go call returns an error.
-
-    A predicate returns plain bool unless it takes a free-form argument or option, such as a UF (C-SIG-1, DEC-70);
-    a closed enum cannot be misspelt in Go.
-    """
-    if f.kind != "predicate":
-        return bool(f.errors)
-    return len(f.params) > 1 or any(o.type != "bool" and not o.enum_values for o in f.options)
-
-
-def result_type(d: model.Domain, f: model.Function) -> str:
-    """Return the Go result type of a function, with an error when the call can fail."""
-    t = f.returns
-    if t.startswith("record<"):
-        # CpfInfo -> Info: the domain prefix is dropped, the package name already says it.
-        go = f"{pkg(d)}.{t[7:-1].removeprefix(names.pascal(d.id))}"
-    elif t in SCALARS:
-        go = SCALARS[t]
-    else:
+def go_type(d: model.Domain, t: str) -> str:
+    """Return the Go type of a contract type, optional ones aside."""
+    if t in SCALARS:
+        return SCALARS[t]
+    item = model.inner(t, "list")
+    if item is not None:
+        return f"[]{go_type(d, item)}"
+    name = model.record_name(t)
+    if name is None:
         msg = f"go backend: no Go type for {t} in {d.id}"
         raise SystemExit(msg)
-    return f"({go}, error)" if fallible(f) else go
+    # CpfInfo -> Info: the domain prefix is dropped, the package name already says it (C-NAME-1).
+    return f"{pkg(d)}.{name.removeprefix(names.pascal(d.id))}"
 
 
-def param_type(p: model.Param) -> str:
-    """Return the Go type of a parameter."""
-    if p["type"] not in SCALARS:
-        msg = f"go backend: no Go type for {p['type']}"
-        raise SystemExit(msg)
-    return SCALARS[p["type"]]
+def result_types(d: model.Domain, f: model.Function) -> list[str]:
+    """Return the Go results: none is a nil pointer when the call can also fail, else a false bool (C-ERR-5)."""
+    item = model.inner(f.returns, "optional")
+    if item is None:
+        return [go_type(d, f.returns), *(["error"] if f.can_fail else [])]
+    go = go_type(d, item)
+    return [f"*{go}", "error"] if f.can_fail else [go, "bool"]
 
 
 def pin(d: model.Domain, f: model.Function) -> tuple[str, str]:
     """Return the pinned signature of a function and the native function it must equal."""
-    params = [param_type(p) for p in f.params]
+    params = ["context.Context"] if d.package == "apis" else []
+    params += [go_type(d, p["type"]) for p in f.params]
     if f.options:
         params.append(f"...{option_type(d, f)}")
-    sig = f"func({', '.join(params)}) {result_type(d, f)}"
-    return sig, f"{pkg(d)}.{names.pascal(f.op)}"
+    results = result_types(d, f)
+    ret = results[0] if len(results) == 1 else f"({', '.join(results)})"
+    return f"func({', '.join(params)}) {ret}", f"{pkg(d)}.{names.pascal(f.op)}"
 
 
 def pin_block(domains: list[model.Domain]) -> list[str]:
@@ -80,56 +79,57 @@ def pin_block(domains: list[model.Domain]) -> list[str]:
     return ["var (", *[f"_ {sig.ljust(width)} = {val}" for sig, val in rows], ")"]
 
 
-def option_call(d: model.Domain, opt: model.Option) -> list[str]:
-    """Return the lines of the call that reads one option; an enum gets one map entry per line."""
-    key = opt.name
-    with_fn = f"{pkg(d)}.With{names.pascal(key)}"
+def with_name(d: model.Domain, f: model.Function, o: model.Option) -> str:
+    """Return the constructor of an option. Two functions that share its name each get their own (naming.json)."""
+    shared = sum(any(x.name == o.name for x in g.options) for g in d.functions) > 1
+    return f"{pkg(d)}.{names.pascal(f.op) if shared else ''}With{names.pascal(o.name)}"
+
+
+def option_lines(d: model.Domain, f: model.Function) -> list[str]:
+    """Return the statements that read the options into opts and return on an error."""
+    fail = ["if err != nil {", "return nil, err", "}"]
+    if d.package == "apis":
+        return ["opts, err := clientOpts(o)", *fail]
+    if len(f.options) > 1:
+        msg = f"go backend: {f.id} has more than one option; the adapter reads one"
+        raise SystemExit(msg)
+    opt = f.options[0]
+    make = with_name(d, f, opt)
     if opt.type == "bool":
-        return [f'boolOpts(o, "{key}", {with_fn})']
-    if opt.enum_values:
-        typ = f"{pkg(d)}.{names.pascal(key)}"
-        keys = [f'"{v}":' for v in opt.enum_values]
-        width = max(len(k) for k in keys)
-        pairs = [f"{k.ljust(width)} {typ}{names.pascal(v)}," for k, v in zip(keys, opt.enum_values, strict=True)]
-        return [f'enumOpts(o, "{key}", map[string]{typ}{{', *pairs, f"}}, {with_fn})"]
-    msg = f"go backend: no option mapping for {opt.type} ({key})"
-    raise SystemExit(msg)
-
-
-def option_lines(d: model.Domain, opt: model.Option) -> list[str]:
-    """Return the statements that read one option into opts and return on its error."""
-    call = option_call(d, opt)
-    return ["opts, err := " + call[0], *call[1:], "if err != nil {", "return nil, err", "}"]
+        return [f'opts, err := boolOpts(o, "{opt.name}", {make})', *fail]
+    if not opt.enum_values:
+        return [f'opts, err := stringOpts(o, "{opt.name}", {make})', *fail]
+    typ = f"{pkg(d)}.{names.pascal(opt.name)}"
+    keys = [f'"{v}":' for v in opt.enum_values]
+    width = max(len(k) for k in keys)
+    pairs = [f"{k.ljust(width)} {typ}{names.pascal(v)}," for k, v in zip(keys, opt.enum_values, strict=True)]
+    return [f'opts, err := enumOpts(o, "{opt.name}", map[string]{typ}{{', *pairs, f"}}, {make})", *fail]
 
 
 def adapter(d: model.Domain, f: model.Function) -> list[str]:
-    """Return one registry entry. argString reads one argument, so a function that needs more fails the build here."""
-    if len(f.params) > 1 or len(f.options) > 1:
-        msg = f"go backend: {f.id} needs more than one argument or option; the adapter takes one of each"
-        raise SystemExit(msg)
-    a = "a" if f.params else "_"
-    o = "o" if f.options else "_"
-    out = [f'"{f.id}": func({a} []any, {o} map[string]any) (any, error) {{']
-    args: list[str] = []
-    if f.params:
-        out += ["v0, err := argString(a)", "if err != nil {", "return nil, err", "}"]
-        args.append("v0")
+    """Return one registry entry: read each argument, read the options, call."""
+    out = [f'"{f.id}": func({"a" if f.params else "_"} []any, {"o" if f.options else "_"} map[string]any) (any, error) {{']
+    args = ["context.Background()"] if d.package == "apis" else []
+    for i, p in enumerate(f.params):
+        go = go_type(d, p["type"])
+        out += [f"v{i}, err := {READERS.get(go, f'argRecord[{go}]')}(a, {i})", "if err != nil {", "return nil, err", "}"]
+        args.append(f"v{i}")
     if f.options:
-        out += option_lines(d, f.options[0])
+        out += option_lines(d, f)
         args.append("opts...")
     call = f"{pkg(d)}.{names.pascal(f.op)}({', '.join(args)})"
-    out.append(f"return {call}" if fallible(f) else f"return {call}, nil")
-    out.append("},")
-    return out
+    results = result_types(d, f)
+    if results[-1] == "bool" and len(results) > 1:
+        out += [f"v, ok := {call}", "if !ok {", "return nil, nil", "}", "return v, nil"]
+    else:
+        out.append(f"return {call}" if f.can_fail else f"return {call}, nil")
+    return [*out, "},"]
 
 
 def registry(domains: list[model.Domain]) -> list[str]:
     """Return the registry var: one adapter per function, in domain order."""
-    body = ["var registry = map[string]entry{"]
-    for d in domains:
-        for f in d.functions:
-            body += adapter(d, f)
-    return [*body, "}"]
+    body = [line for d in domains for f in d.functions for line in adapter(d, f)]
+    return ["var registry = map[string]entry{", *body, "}"]
 
 
 def indent(lines: list[str]) -> list[str]:
@@ -146,41 +146,59 @@ def indent(lines: list[str]) -> list[str]:
     return out
 
 
-def go_value(v: str | list[str]) -> str:
-    """Return a table value as a Go literal: a quoted string, or a brace list of quoted strings."""
-    if isinstance(v, str):
-        return json.dumps(v)
-    return "{" + ", ".join(json.dumps(x) for x in v) + "}"
+def go_value(v: object) -> str:
+    """Return a table value as a Go literal: a quoted string, or a brace list. An absent cell is empty."""
+    if isinstance(v, list):
+        return "{" + ", ".join(go_value(x) for x in v) + "}"
+    return '""' if v is None else json.dumps(v, ensure_ascii=False)
 
 
-def data_file(d: model.Domain, tables: dict[str, model.DataTable]) -> str:
-    """Return <domain>/data_generated.go: each contract data table as an unexported map."""
+def table_lines(key: str, table: model.KeyTable | model.RowTable) -> list[str]:
+    """Return one contract table as an unexported var: a map by key, or a slice of `<key>Row`."""
+    var = names.camel(key)
+    if isinstance(table, model.KeyTable):
+        elem = "[]string" if any(isinstance(v, list) for v in table.values.values()) else "string"
+        width = max(len(json.dumps(k)) for k in table.values) + 1
+        rows = [f"\t{(json.dumps(k) + ':').ljust(width)} {go_value(v)}," for k, v in table.values.items()]
+        return [f"// Data for {table.rule}.", f"var {var} = map[string]{elem}{{", *rows, "}", ""]
+    return [
+        f"// {var}Row is one row of {var}. An absent cell is empty.",
+        f"type {var}Row struct {{",
+        f"\t{', '.join(names.camel(c) for c in table.columns)} string",
+        "}",
+        "",
+        f"// Data for {table.rule}.",
+        f"var {var} = []{var}Row{{",
+        *(f"\t{go_value(r)}," for r in table.rows),
+        "}",
+        "",
+    ]
+
+
+def data_file(d: model.Domain) -> str:
+    """Return <domain>/data_generated.go: each contract data table as an unexported var."""
     lines = [f"// {model.HEADER}", "", f"package {pkg(d)}", ""]
-    for key, block in tables.items():
-        vals = block["values"]
-        elem = "[]string" if any(isinstance(v, list) for v in vals.values()) else "string"
-        width = max(len(json.dumps(k)) for k in vals) + 1
-        lines += [f"// Data for {block['rule']}.", f"var {names.camel(key)} = map[string]{elem}{{"]
-        lines += [f"\t{(json.dumps(k) + ':').ljust(width)} {go_value(v)}," for k, v in vals.items()]
-        lines += ["}", ""]
+    lines += [line for key, table in d.tables.items() for line in table_lines(key, table)]
     return "\n".join(lines[:-1]) + "\n"
 
 
-def render(domains: list[model.Domain]) -> dict[str, str]:
-    """Return the Go files this backend writes, by repo-relative path."""
-    files: dict[str, str] = {}
-    for d in domains:
-        tables = d.contract.get("data")
-        if tables is not None:
-            files[f"{UNIT}/{pkg(d)}/data_generated.go"] = data_file(d, tables)
-    imports = sorted(f'"{core_path()}/{pkg(d)}"' for d in domains)
+def eval_file(package: str, domains: list[model.Domain]) -> str:
+    """Return generated.go: the registry and the pins of one module."""
+    path = module_path(package)
+    own = [f'"{path}/{pkg(d)}"' for d in domains]
+    std: list[str] = []
+    if package == "apis":
+        own.append(f'apis "{path}"')
+        std = ['\t"context"', ""]
+    imports = sorted(own, key=lambda line: line[line.index('"') :])
     lines = [
         f"// {model.HEADER}",
         "",
         "package eval",
         "",
         "import (",
-        *[f"\t{p}" for p in imports],
+        *std,
+        *(f"\t{line}" for line in imports),
         ")",
         "",
         *registry(domains),
@@ -189,4 +207,14 @@ def render(domains: list[model.Domain]) -> dict[str, str]:
         *pin_block(domains),
         "",
     ]
-    return {OUT: "\n".join(indent(lines)), **files}
+    return "\n".join(indent(lines))
+
+
+def render(domains: list[model.Domain]) -> dict[str, str]:
+    """Return the Go files this backend writes, by repo-relative path."""
+    out: dict[str, str] = {}
+    for package in ("core", "apis"):
+        own = [d for d in domains if d.package == package]
+        out[f"{folder(package)}/internal/eval/generated.go"] = eval_file(package, own)
+        out.update({f"{folder(package)}/{pkg(d)}/data_generated.go": data_file(d) for d in own if d.tables})
+    return out

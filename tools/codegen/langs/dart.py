@@ -1,21 +1,31 @@
 """Dart backend: eval dispatch, signature pins and data tables for packages/dart (conventions C-NAME-1, C-SIG).
 
-Writes packages/dart/lib/src/generated/registry.dart (function id -> native call with JSON adapters),
-packages/dart/bin/generated/pins.dart (a typedef per public function, checked by the analyzer) and
-packages/dart/lib/src/generated/<domain>_data.dart (each `data` table of a contract, as a const map).
-Hand-written code (domain libraries, src/, bin/eval.dart) is not generated.
+Writes, for both pub packages, lib/src/generated/registry.dart (function id -> native call with JSON
+adapters) and bin/generated/pins.dart (a typedef per public function, checked by the analyzer), and
+lib/src/generated/<domain>_data.dart for each contract with data tables. Hand-written code (domain
+libraries, src/, bin/eval.dart) is not generated. The output is already in dart format's layout.
 """
 
-import json
+from dataclasses import dataclass
 
 from tools.codegen import model, names
 
-PKG = "brasil_interface"
-BIN = "packages/dart/bin/generated"
-LIB = "packages/dart/lib/src/generated"
-WIDTH = 80  # dart format's default page width
 
-SCALARS = {"string": "String", "bool": "bool"}
+@dataclass(frozen=True)
+class Package:
+    """A pub package: its folder and its name. Clients are async (C-NET-1)."""
+
+    path: str
+    name: str
+    is_async: bool
+
+
+PACKAGES = {
+    "core": Package("packages/dart", "brasil_interface", is_async=False),
+    "apis": Package("packages/dart/apis", "brasil_interface_apis", is_async=True),
+}
+WIDTH = 80  # dart format's default page width
+SCALARS = {"string": "String", "bool": "bool", "decimal": "String", "date": "String", "uf": "String", "int": "int"}
 
 
 def alias(d: model.Domain) -> str:
@@ -23,172 +33,216 @@ def alias(d: model.Domain) -> str:
     return names.snake(d.id)
 
 
-def dart_type(t: str, d: model.Domain) -> str:
-    """Return the Dart type of a contract type: a scalar, or a record of the domain's library."""
+def dart_type(d: model.Domain, t: str) -> str:
+    """Return the Dart type of a contract type."""
     if t in SCALARS:
         return SCALARS[t]
-    if t.startswith("record<"):
-        return f"{alias(d)}.{t[7:-1]}"
-    msg = f"dart backend: no Dart type for {t} in {d.id}"
-    raise SystemExit(msg)
+    item = model.inner(t, "list")
+    if item is not None:
+        return f"List<{dart_type(d, item)}>"
+    item = model.inner(t, "optional")
+    if item is not None:
+        return f"{dart_type(d, item)}?"
+    name = model.record_name(t)
+    if name is None:
+        msg = f"dart backend: no Dart type for {t} in {d.id}"
+        raise SystemExit(msg)
+    return f"{alias(d)}.{name}"
 
 
-def option_type(d: model.Domain, opt: model.Option) -> str:
-    """Return the type of an option: bool, or the enum type named after the option (C-NAME-4)."""
-    if opt.type == "bool":
-        return "bool"
-    if opt.enum_values:
-        return f"{alias(d)}.{names.pascal(opt.name)}"
-    msg = f"dart backend: no option type for {opt.type}"
-    raise SystemExit(msg)
+def option_type(d: model.Domain, o: model.Option) -> str:
+    """Return the type of an option. An enum is named after it (C-NAME-4), and a time is a Duration (C-NET-2)."""
+    if o.enum_values:
+        return f"{alias(d)}.{names.pascal(o.name)}"
+    return {"bool": "bool", "int": "Duration"}.get(o.type, "String?")
 
 
-def option_arg(d: model.Domain, opt: model.Option) -> str:
-    """Return the JSON value of one option, or its default when absent (C-NULL-1, options default)."""
-    if opt.type == "bool":
-        return f"(o['{opt.name}'] ?? {json.dumps(opt.default)}) as bool"
-    enum_type = option_type(d, opt)
-    return f"{enum_type}.values.byName((o['{opt.name}'] ?? '{opt.default}') as String)"
-
-
-def arguments(d: model.Domain, f: model.Function) -> list[str]:
-    """Return the call arguments: the parameters as strings (checked nullable casts), then the options."""
-    args = [f"a[{i}]! as String" for i in range(len(f.params))]
-    args += [f"{names.camel(o.name)}: {option_arg(d, o)}" for o in f.options]
-    return args
-
-
-def fit(lines: list[str]) -> list[str]:
-    """Return the lines, or fail when one is wider than dart format allows: the layout must never need a reflow."""
-    for line in lines:
-        if len(line) > WIDTH:
-            msg = f"dart backend: line over {WIDTH} columns: {line}"
-            raise SystemExit(msg)
-    return lines
-
-
-def record_helper(d: model.Domain, t: str) -> list[str]:
-    """Return the record -> JSON map helper with the spec's field names (C-NAME-5), in dart format's layout."""
-    fields = d.types[t]
-    head = f"Map<String, Object?> _json{t}({alias(d)}.{t} r) => {{"
-    pairs = [f"'{f}': r.{names.camel(f)}" for f in fields]
-    one = f"{head}{', '.join(pairs)}}};"
+def fit(head: str, items: list[str], tail: str) -> list[str]:
+    """Return `head items tail` on one line, or one item per line with trailing commas when it is too wide."""
+    one = f"{head}{', '.join(items)}{tail}"
     if len(one) <= WIDTH:
         return [one]
-    return fit([head, *[f"  {p}," for p in pairs], "};"])
+    indent = " " * (len(head) - len(head.lstrip()))
+    return [head, *(f"{indent}  {x}," for x in items), f"{indent}{tail}"]
 
 
-def call_of(d: model.Domain, f: model.Function) -> tuple[str, list[str]]:
-    """Return the call as (head, args), for the record wrapper or the plain call."""
-    return f"{alias(d)}.{names.camel(f.op)}(", arguments(d, f)
+def option_lines(d: model.Domain, o: model.Option) -> list[str]:
+    """Return the statements that read one option, or its default when absent, into a variable."""
+    name = names.camel(o.name)
+    if o.enum_values:
+        return [
+            f"final {name}Name = (o['{o.name}'] ?? '{o.default}') as String;",
+            f"final {name} = {option_type(d, o)}.values.byName({name}Name);",
+        ]
+    if o.type == "bool":
+        return [f"final {name} = (o['{o.name}'] ?? {str(o.default).lower()}) as bool;"]
+    if o.type == "int":
+        return [f"final {name} = Duration(seconds: (o['{o.name}'] ?? {o.default}) as int);"]
+    return [f"final {name} = o['{o.name}'] as String?;"]
 
 
-def registry_entry(d: model.Domain, f: model.Function) -> list[str]:
-    """Return one map entry, laid out the way dart format lays it out.
+def argument_line(p: model.Param, i: int) -> str:
+    """Return the statement that reads argument i into `arg<i>`: its own name could hide an import, as `date` does."""
+    record = model.record_name(p["type"])
+    if record is not None:
+        return f"final arg{i} = _{names.camel(record)}(a[{i}]! as Map<String, Object?>);"
+    return f"final arg{i} = a[{i}]! as {SCALARS[p['type']]};"
 
-    One line, else the body after `=>`, else one argument per line.
-    """
-    key = f"  '{f.id}': (a, o) =>"
-    head, args = call_of(d, f)
-    if f.returns.startswith("record<"):
-        head = f"_json{f.returns[7:-1]}({head}"
-        close = "))"
+
+def to_json(t: str, expr: str) -> str:
+    """Return the expression that turns a result or a field into JSON."""
+    item = model.inner(t, "list")
+    name = model.record_name(item) if item is not None else None
+    if name is not None:
+        return f"[for (final r in {expr}) _json{name}(r)]"
+    item = model.inner(t, "optional")
+    name = model.record_name(item) if item is not None else None
+    if name is not None:
+        return f"{expr} == null ? null : _json{name}({expr})"
+    name = model.record_name(t)
+    return expr if name is None else f"_json{name}({expr})"
+
+
+def registry_entry(p: Package, d: model.Domain, f: model.Function) -> list[str]:
+    """Return one map entry: a statement per argument and option, then the call."""
+    lines = [argument_line(x, i) for i, x in enumerate(f.params)]
+    lines += [line for o in f.options for line in option_lines(d, o)]
+    args = [f"arg{i}" for i in range(len(f.params))] + [f"{names.camel(o.name)}: {names.camel(o.name)}" for o in f.options]
+    head = f"{'await ' if p.is_async else ''}{alias(d)}.{names.camel(f.op)}("
+    value = to_json(f.returns, "result")
+    if value == "result":
+        lines += fit(f"return {head}", args, ");")
     else:
-        dart_type(f.returns, d)  # checks the type is known
-        close = ")"
-    body = f"{head}{', '.join(args)}{close}"
-    if len(f"{key} {body},") <= WIDTH:
-        return [f"{key} {body},"]
-    if len(f"      {body},") <= WIDTH:
-        return fit([key, f"      {body},"])
-    if f.returns.startswith("record<"):
-        msg = f"dart backend: record call too long to lay out: {f.id}"
-        raise SystemExit(msg)
-    return fit([f"{key} {head}", *[f"    {a}," for a in args], "  ),"])
+        lines += [line.removeprefix("    ") for line in fit(f"    final result = {head}", args, ");")]
+        lines.append(f"return {value};")
+    key = f"  '{f.id}': (a, o)"
+    if len(lines) == 1:
+        return [f"{key} => {lines[0].removeprefix('return ')[:-1]},"]
+    return [f"{key} {'async ' if p.is_async else ''}{{", *(f"    {line}" for line in lines), "  },"]
 
 
-def registry(domains: list[model.Domain]) -> str:
+def json_helper(d: model.Domain, record: str) -> list[str]:
+    """Return the record -> JSON map helper, with the spec's field names (C-NAME-5)."""
+    head = f"Map<String, Object?> _json{record}({alias(d)}.{record} r) => {{"
+    return fit(head, [f"'{k}': {to_json(t, f'r.{names.camel(k)}')}" for k, t in d.types[record].items()], "};")
+
+
+def record_helper(d: model.Domain, record: str) -> list[str]:
+    """Return the JSON map -> record helper of a record argument."""
+    fields = [
+        f"{names.camel(k)}: r['{k}']{'!' if model.inner(t, 'optional') is None else ''} as {dart_type(d, t)}"
+        for k, t in d.types[record].items()
+    ]
+    typ = f"{alias(d)}.{record}"
+    head = f"{typ} _{names.camel(record)}(Map<String, Object?> r) =>"
+    call = fit(f"{typ}(", fields, ");")
+    if len(f"{head} {call[0]}") <= WIDTH:
+        return [f"{head} {call[0]}", *call[1:]]
+    return [head, *(f"    {line}" for line in call)]
+
+
+def imports(p: Package, domains: list[model.Domain]) -> list[str]:
+    """Return the import of each domain library, with its prefix."""
+    return sorted(f"import 'package:{p.name}/{names.snake(d.id)}.dart' as {alias(d)};" for d in domains)
+
+
+def registry(p: Package, domains: list[model.Domain]) -> str:
     """Return registry.dart: the eval dispatch from function id to its call."""
-    imports = sorted(f"import 'package:{PKG}/{names.snake(d.id)}.dart' as {alias(d)};" for d in domains)
-    records = [(d, f.returns[7:-1]) for d in domains for f in d.functions if f.returns.startswith("record<")]
-    helpers = [line for d, t in records for line in record_helper(d, t)]
-    entries = [line for d in domains for f in d.functions for line in registry_entry(d, f)]
+    helpers: list[str] = []
+    for d in domains:
+        for record in model.records_in(d, [f.returns for f in d.functions]):
+            helpers += json_helper(d, record)
+        for record in model.records_in(d, [x["type"] for f in d.functions for x in f.params]):
+            helpers += record_helper(d, record)
+    result = "Future<Object?>" if p.is_async else "Object?"
+    typedef = fit(f"typedef Entry = {result} Function(", ["List<Object?> a", "Map<String, Object?> o"], ");")
     return "\n".join(
         [
             f"// {model.HEADER}",
-            *imports,
+            *imports(p, domains),
             "",
             "/// One eval call: the JSON arguments and options in, the result out.",
-            "typedef Entry = Object? Function(List<Object?> a, Map<String, Object?> o);",
+            *typedef,
             "",
             *helpers,
             "",
             "/// Every public function by id, as the eval program dispatches it.",
             "final Map<String, Entry> registry = {",
-            *entries,
+            *(line for d in domains for f in d.functions for line in registry_entry(p, d, f)),
             "};",
             "",
         ]
     )
 
 
-def pin(d: model.Domain, f: model.Function) -> list[str]:
+def pin(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     """Return the typedef of one public function and a const that the analyzer checks against it."""
     stem = names.pascal(d.id) + names.pascal(f.op)
-    params = [f"String {names.camel(p['name'])}" for p in f.params]
-    if f.options:
-        params.append("{" + ", ".join(f"{option_type(d, o)} {names.camel(o.name)}" for o in f.options) + "}")
-    sig = f"{dart_type(f.returns, d)} Function({', '.join(params)})"
-    return [f"typedef Pin{stem} = {sig};", f"const Pin{stem} pin{stem} = {alias(d)}.{names.camel(f.op)};"]
+    params = [f"{dart_type(d, x['type'])} {names.camel(x['name'])}" for x in f.params]
+    options = [f"{option_type(d, o)} {names.camel(o.name)}" for o in f.options]
+    returns = dart_type(d, f.returns)
+    head = f"{f'Future<{returns}>' if p.is_async else returns} Function("
+    both = [*params, *(["{" + ", ".join(options) + "}"] if options else [])]
+    one = f"typedef Pin{stem} = {head}{', '.join(both)});"
+    if len(one) <= WIDTH:
+        typedef = [one]
+    else:
+        opened = [*params[:-1], f"{params[-1]}, {{"] if params and options else params
+        body = [f"  {x}{'' if x.endswith('{') else ','}" for x in [*opened, *options]]
+        opening = "{" if options and not params else ""
+        typedef = [f"typedef Pin{stem} = {head}{opening}", *body, "});" if options else ");"]
+    const = f"const Pin{stem} pin{stem} = {alias(d)}.{names.camel(f.op)};"
+    if len(const) > WIDTH:
+        const = const.replace(" = ", " =\n    ")
+    return [*typedef, const]
 
 
-def pins(domains: list[model.Domain]) -> str:
+def pins(p: Package, domains: list[model.Domain]) -> str:
     """Return pins.dart: one typed const per public function."""
-    imports = sorted(f"import 'package:{PKG}/{names.snake(d.id)}.dart' as {alias(d)};" for d in domains)
-    body = [line for d in domains for f in d.functions for line in pin(d, f)]
-    return "\n".join([f"// {model.HEADER}", *imports, "", *body, ""])
+    body = [line for d in domains for f in d.functions for line in pin(p, d, f)]
+    return "\n".join([f"// {model.HEADER}", *imports(p, domains), "", *body, ""])
 
 
-def data_literal(v: str | list[str]) -> str:
-    """Return a table value as a Dart const: a string, or a list of strings."""
-    if isinstance(v, str):
-        return f"'{v}'"
-    return "[" + ", ".join(data_literal(x) for x in v) + "]"
+def literal(v: object) -> str:
+    """Return a table value as a Dart const: a string, a list of strings, or null."""
+    if isinstance(v, list):
+        return "[" + ", ".join(literal(x) for x in v) + "]"
+    if v is None:
+        return "null"
+    return f'"{v}"' if "'" in str(v) else f"'{v}'"
 
 
-def data_type(values: dict[str, str | list[str]]) -> str:
-    """Return the map's value type from the values of one table (all strings or all lists)."""
-    if all(isinstance(v, str) for v in values.values()):
-        return "String"
-    if all(isinstance(v, list) for v in values.values()):
-        return "List<String>"
-    msg = "dart backend: a data table mixes strings and lists"
-    raise SystemExit(msg)
-
-
-def data_tables(d: model.Domain) -> str | None:
-    """Return the data file of a domain: each `data` table as a const map (generated, never retyped)."""
-    tables = d.contract.get("data")
-    if not tables:
-        return None
-    out = [f"// {model.HEADER}", ""]
-    for name, table in tables.items():
-        kind = data_type(table["values"])
-        out.append(f"/// {d.id} data `{name}` (rule {table['rule']}), generated from the contract.")
-        out.append(f"const Map<String, {kind}> {names.camel(d.id)}{names.pascal(name)} = {{")
-        out += [f"  {data_literal(k)}: {data_literal(v)}," for k, v in table["values"].items()]
-        out += ["};", ""]
-    return "\n".join(out)
+def table_lines(d: model.Domain, name: str, table: model.KeyTable | model.RowTable) -> list[str]:
+    """Return one table: a const map by key, or a const list of Dart records. An absent cell is null."""
+    var = names.camel(d.id) + names.pascal(name)
+    doc = f"/// {d.id} data `{name}` (rule {table.rule}), generated from the contract."
+    if isinstance(table, model.KeyTable):
+        lists = any(isinstance(v, list) for v in table.values.values())
+        head = f"const Map<String, {'List<String>' if lists else 'String'}> {var} = {{"
+        rows = [f"  {literal(k)}: {literal(v)}," for k, v in table.values.items()]
+        return [doc, head, *rows, "};", ""]
+    cells = ["String?" if any(r[i] is None for r in table.rows) else "String" for i in range(len(table.columns))]
+    rows = [line for r in table.rows for line in fit("  (", [literal(c) for c in r], "),")]
+    return [
+        doc,
+        f"/// Columns: {', '.join(table.columns)}.",
+        f"const List<({', '.join(cells)})> {var} = [",
+        *rows,
+        "];",
+        "",
+    ]
 
 
 def render(domains: list[model.Domain]) -> dict[str, str]:
-    """Return every Dart file the backend writes, by path."""
-    out = {
-        f"{LIB}/registry.dart": registry(domains),
-        f"{BIN}/pins.dart": pins(domains),
-    }
-    for d in domains:
-        text = data_tables(d)
-        if text is not None:
-            out[f"{LIB}/{names.snake(d.id)}_data.dart"] = text
+    """Return every Dart file the backend writes, by path. A data file is loaded by its own domain only."""
+    out: dict[str, str] = {}
+    for package, p in PACKAGES.items():
+        own = [d for d in domains if d.package == package]
+        out[f"{p.path}/lib/src/generated/registry.dart"] = registry(p, own)
+        out[f"{p.path}/bin/generated/pins.dart"] = pins(p, own)
+        for d in own:
+            if d.tables:
+                tables = [line for name, table in d.tables.items() for line in table_lines(d, name, table)]
+                text = "\n".join([f"// {model.HEADER}", "", *tables])
+                out[f"{p.path}/lib/src/generated/{names.snake(d.id)}_data.dart"] = text
     return out

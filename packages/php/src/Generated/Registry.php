@@ -12,6 +12,12 @@ use BrasilInterface\Pis;
 use BrasilInterface\Cnh;
 use BrasilInterface\VoterId;
 use BrasilInterface\Renavam;
+use BrasilInterface\Ie;
+use BrasilInterface\Municipality;
+use BrasilInterface\Currency;
+use BrasilInterface\Date;
+use BrasilInterface\PixCode;
+use BrasilInterface\Boleto;
 
 final class Registry
 {
@@ -44,14 +50,45 @@ final class Registry
             'voterId.getInfo' => VoterId::getInfo($args[0]),
             'renavam.isValid' => Renavam::isValid($args[0]),
             'renavam.generate' => Renavam::generate(),
+            'ie.isValid' => Ie::isValid($args[0], $args[1], mode: self::text('ie.isValid', $options, 'mode', 'permissive')),
+            'ie.format' => Ie::format($args[0], $args[1]),
+            'ie.parse' => Ie::parse($args[0], $args[1]),
+            'municipality.getByCode' => Municipality::getByCode($args[0]),
+            'municipality.getCodeByName' => Municipality::getCodeByName($args[0], $args[1]),
+            'currency.format' => Currency::format($args[0]),
+            'currency.convertToWords' => Currency::convertToWords($args[0], fourteen: self::text('currency.convertToWords', $options, 'fourteen', 'quatorze')),
+            'date.isHoliday' => Date::isHoliday($args[0], uf: self::optionalText('date.isHoliday', $options, 'uf', null)),
+            'date.getHolidays' => Date::getHolidays($args[0], uf: self::optionalText('date.getHolidays', $options, 'uf', null)),
+            'pixCode.isValid' => PixCode::isValid($args[0]),
+            'pixCode.getInfo' => PixCode::getInfo($args[0]),
+            'pixCode.build' => PixCode::build(self::pixCodeInput('pixCode.build', $args[0])),
+            'boleto.isValid' => Boleto::isValid($args[0]),
+            'boleto.parse' => Boleto::parse($args[0]),
+            'boleto.getInfo' => Boleto::getInfo($args[0], asOf: self::optionalText('boleto.getInfo', $options, 'asOf', null)),
             default => throw new \LogicException("unknown function: {$fn}"),
         };
     }
 
-    /** @param array<mixed> $options */
-    private static function flag(string $fn, array $options, string $name, bool $default): bool
+    private static function pixCodeInput(string $fn, mixed $json): \BrasilInterface\PixCodeInput
     {
-        $value = array_key_exists($name, $options) ? $options[$name] : $default;
+        if (!is_array($json)) {
+            throw new \LogicException("{$fn}: the argument is not an object");
+        }
+
+        return new \BrasilInterface\PixCodeInput(
+            pixKey: self::text($fn, $json, 'pixKey', ''),
+            merchantName: self::text($fn, $json, 'merchantName', ''),
+            merchantCity: self::text($fn, $json, 'merchantCity', ''),
+            amount: self::optionalText($fn, $json, 'amount', null),
+            txid: self::optionalText($fn, $json, 'txid', null),
+            description: self::optionalText($fn, $json, 'description', null),
+        );
+    }
+
+    /** @param array<mixed> $given */
+    private static function flag(string $fn, array $given, string $name, bool $default): bool
+    {
+        $value = array_key_exists($name, $given) ? $given[$name] : $default;
 
         if (is_bool($value)) {
             return $value;
@@ -60,12 +97,24 @@ final class Registry
         throw new \BrasilInterface\BrasilInterfaceException(\BrasilInterface\ErrorKind::InvalidArgument, $fn, "{$fn}: {$name} must be true or false");
     }
 
-    /** @param array<mixed> $options */
-    private static function text(string $fn, array $options, string $name, string $default): string
+    /** @param array<mixed> $given */
+    private static function text(string $fn, array $given, string $name, string $default): string
     {
-        $value = array_key_exists($name, $options) ? $options[$name] : $default;
+        $value = array_key_exists($name, $given) ? $given[$name] : $default;
 
         if (is_string($value)) {
+            return $value;
+        }
+
+        throw new \BrasilInterface\BrasilInterfaceException(\BrasilInterface\ErrorKind::InvalidArgument, $fn, "{$fn}: {$name} must be a string");
+    }
+
+    /** @param array<mixed> $given */
+    private static function optionalText(string $fn, array $given, string $name, ?string $default): ?string
+    {
+        $value = array_key_exists($name, $given) ? $given[$name] : $default;
+
+        if ($value === null || is_string($value)) {
             return $value;
         }
 

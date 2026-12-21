@@ -1,22 +1,21 @@
 """Ruby backend: eval registry and data tables for packages/ruby (conventions C-NAME-1, C-NAME-3, C-OPT-1).
 
-Writes lib/brasil_interface/registry.rb (function id to [call taking JSON args and options, option
-names]) and lib/brasil_interface/tables.rb (the data blocks of the contracts, never retyped). The
-domain modules, the eval program and the RBS signatures in packages/ruby/sig are hand-written; Steep
-checks them against the generated files.
+Writes, for both gems, registry.rb (function id to [call taking JSON args and options, option
+names]), and for the core gem tables.rb with the data blocks of the contracts, plus one file per
+large table. The domain modules, the eval program, wire.rb (records from JSON) and the RBS signatures
+are hand-written; Steep checks them against the generated files.
 """
 
 import json
 
 from tools.codegen import model, names
 
-OUT = "packages/ruby/lib/brasil_interface"
+# The folder of each gem's files, and the module its registry sits in.
+PACKAGES = {
+    "core": ("packages/ruby/lib/brasil_interface", ["BrasilInterface"]),
+    "apis": ("packages/ruby/apis/lib/brasil_interface/apis", ["BrasilInterface", "Apis"]),
+}
 MAGIC = "# frozen_string_literal: true"
-
-
-def module(d: model.Domain) -> str:
-    """Return the Ruby module name of a domain."""
-    return names.pascal(d.id)
 
 
 def method(f: model.Function) -> str:
@@ -28,72 +27,96 @@ def method(f: model.Function) -> str:
 
 def entry(d: model.Domain, f: model.Function) -> str:
     """One registry line. Dispatch is public_send: Steep cannot check a splat into a fixed-arity method."""
+    mod = names.module("ruby", d.id)
     args = ["*args"] if f.params else []
+    record = model.record_name(f.params[0]["type"]) if f.params else None
+    if record is not None:
+        args = [f"Wire.record({mod}::{record}, args[0])"]
     if f.options:
         args.append("**opts")
     lam = ", ".join(["args" if f.params else "_args", "opts" if f.options else "_opts"])
-    call = f"{module(d)}.public_send({', '.join([f':{method(f)}', *args])})"
-    opts = " ".join(names.snake(o.name) for o in f.options)
-    return f'    "{f.id}" => [->({lam}) {{ {call} }}, %w[{opts}]]'
+    call = f"{mod}.public_send({', '.join([f':{method(f)}', *args])})"
+    opts = " ".join(o.name for o in f.options)
+    return f'"{f.id}" => [->({lam}) {{ {call} }}, %w[{opts}]]'
 
 
-def registry(domains: list[model.Domain]) -> str:
+def nested(modules: list[str], body: list[str]) -> str:
+    """Return a file with the body inside the given modules."""
+    lines = [MAGIC, "", f"# {model.HEADER}", ""]
+    lines += [f"{'  ' * i}module {m}" for i, m in enumerate(modules)]
+    lines += [f"{'  ' * len(modules)}{line}" if line else "" for line in body]
+    lines += [f"{'  ' * i}end" for i in reversed(range(len(modules)))]
+    return "\n".join([*lines, ""])
+
+
+def registry(modules: list[str], domains: list[model.Domain]) -> str:
     """Return registry.rb: every function of every domain, in spec order."""
-    entries = ",\n".join(entry(d, f) for d in domains for f in d.functions)
-    return "\n".join(
+    entries = [f"  {entry(d, f)}," for d in domains for f in d.functions]
+    entries[-1] = entries[-1][:-1]
+    return nested(
+        modules,
         [
-            MAGIC,
-            "",
-            f"# {model.HEADER}",
-            "",
-            "module BrasilInterface",
-            "  # Eval dispatch: function id to [call, option names] (generated, see tools/codegen/langs/ruby.py).",
-            "  REGISTRY = {",
-            entries,
-            "  }",
-            "  REGISTRY.freeze",
-            "end",
-            "",
-        ]
+            "# Eval dispatch: function id to [call, option names] (generated, see tools/codegen/langs/ruby.py).",
+            "REGISTRY = {",
+            *entries,
+            "}",
+            "REGISTRY.freeze",
+        ],
     )
 
 
-def row(key: str, v: object, *, last: bool) -> str:
-    """Return one table row.
+def literal(v: object) -> str:
+    """Return a table value as Ruby source."""
+    if isinstance(v, list):
+        return f"[{', '.join(json.dumps(x) for x in v)}]"
+    return "nil" if v is None else json.dumps(v, ensure_ascii=False)
+
+
+def key_table(const: str, table: model.KeyTable) -> list[str]:
+    """Return a table read by key as a frozen hash.
 
     An empty list gets a type assertion: Steep cannot type a bare [] with no expected type.
     The comma goes before the comment.
     """
-    sep = "" if last else ","
-    if isinstance(v, list) and not v:
-        return f"      {json.dumps(key)} => []{sep} #: Array[String]"
-    return f"      {json.dumps(key)} => {json.dumps(v, ensure_ascii=False)}{sep}"
+    items = list(table.values.items())
+    rows: list[str] = []
+    for i, (k, v) in enumerate(items):
+        comma = "" if i == len(items) - 1 else ","
+        rows.append(f"  {literal(k)} => {literal(v)}{comma}{' #: Array[String]' if v == [] else ''}")
+    return [f"# {table.rule}", f"{const} = {{", *rows, "}", f"{const}.each_value(&:freeze).freeze"]
 
 
-def tables(domains: list[model.Domain]) -> str:
-    """Return tables.rb: one frozen constant per data block of every domain."""
-    out = [
-        MAGIC,
-        "",
-        f"# {model.HEADER}",
-        "",
-        "module BrasilInterface",
-        "  # Data blocks of the spec contracts (generated).",
-        "  module Tables",
-    ]
+def row_table(const: str, table: model.RowTable) -> list[str]:
+    """Return a table of rows as a frozen array of frozen arrays. An absent cell is nil."""
+    rows = [f"  [{', '.join(literal(c) for c in r)}]," for r in table.rows]
+    rows[-1] = rows[-1][:-1]
+    columns = ", ".join(names.snake(c) for c in table.columns)
+    return [f"# {table.rule}: {columns}", f"{const} = [", *rows, "]", f"{const}.each(&:freeze).freeze"]
+
+
+def tables(modules: list[str], domains: list[model.Domain]) -> dict[str, str]:
+    """Return tables.rb, and one file per large table, which only its own domain requires (C-VER-3)."""
+    small = ["# Data blocks of the spec contracts (generated)."]
+    out: dict[str, str] = {}
     for d in domains:
-        for key, block in d.contract.get("data", {}).items():
+        for key, table in d.tables.items():
             const = f"{names.upper_snake(d.id)}_{names.upper_snake(key)}"
-            items = list(block["values"].items())
-            rows = [row(k, v, last=i == len(items) - 1) for i, (k, v) in enumerate(items)]
-            out += [f"    {const} = {{", *rows, "    }", f"    {const}.each_value(&:freeze).freeze"]
-    out += ["  end", "end", ""]
-    return "\n".join(out)
+            if isinstance(table, model.KeyTable):
+                small += key_table(const, table)
+            elif table.large:
+                out[f"{const.lower()}.rb"] = nested([*modules, "Tables"], row_table(const, table))
+            else:
+                small += row_table(const, table)
+    return {"tables.rb": nested([*modules, "Tables"], small), **out}
 
 
 def render(domains: list[model.Domain]) -> dict[str, str]:
-    """Return the two generated files, keyed by path."""
-    return {
-        f"{OUT}/registry.rb": registry(domains),
-        f"{OUT}/tables.rb": tables(domains),
-    }
+    """Return the generated files of both gems, keyed by path."""
+    out: dict[str, str] = {}
+    for package, (path, modules) in PACKAGES.items():
+        own = [d for d in domains if d.package == package]
+        files = {"registry.rb": registry(modules, own)}
+        if any(d.tables for d in own):
+            files.update(tables(modules, own))
+        out.update({f"{path}/{name}": text for name, text in files.items()})
+    return out

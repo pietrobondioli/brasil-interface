@@ -1,126 +1,194 @@
 """PHP backend: eval dispatch, signature pins and contract data for packages/php (conventions C-NAME-1, C-SIG).
 
-Writes packages/php/src/Generated/Registry.php (function id -> named-argument call with JSON adapters),
-Pins.php (every public signature, checked by PHPStan at level max) and <Domain>Data.php for every
-contract data table. Hand-written domain code is not generated.
+Writes, for both Composer packages, src/Generated/Registry.php (function id -> named-argument call with
+JSON adapters) and Pins.php (every public signature, checked by PHPStan at level max), and <Domain>Data.php
+for the tables of every contract. Hand-written domain code is not generated.
 """
 
+from dataclasses import dataclass
 from typing import cast
 
 from tools.codegen import model, names
 
-OUT = "packages/php/src/Generated"
-NS = "BrasilInterface"
-SCALARS = frozenset({"string", "bool"})
 
-# Registry helpers that read one option: the PHP type, and the end of the invalid_argument message.
-HELPERS = {"flag": ("bool", "must be true or false"), "text": ("string", "must be a string")}
+@dataclass(frozen=True)
+class Package:
+    """Where a package keeps its generated files, its namespace, and its error types."""
 
-# An absent option takes its default; a present one (even null) must have the declared type.
-OPTION_READ = ["        $value = array_key_exists($name, $options) ? $options[$name] : $default;", ""]
+    out: str
+    ns: str
+    error: str
+    kind: str
+
+
+PACKAGES = {
+    "core": Package("packages/php/src/Generated", "BrasilInterface", "BrasilInterfaceException", "ErrorKind"),
+    "apis": Package(
+        "packages/php/apis/src/Generated", "BrasilInterface\\Apis", "BrasilInterfaceApiException", "ApiErrorKind"
+    ),
+}
+SCALARS = {"string": "string", "bool": "bool", "decimal": "string", "date": "string", "uf": "string", "int": "int"}
+
+# Registry helpers that read one option or record field: the PHP type, the test, and the end of the error message.
+HELPERS = {
+    "flag": ("bool", "is_bool($value)", "must be true or false"),
+    "text": ("string", "is_string($value)", "must be a string"),
+    "optionalText": ("?string", "$value === null || is_string($value)", "must be a string"),
+    "seconds": ("int|float", "is_int($value) || is_float($value)", "must be a number of seconds"),
+}
 
 
 def cls(d: model.Domain) -> str:
     """Return the PHP class name of a domain."""
-    return names.pascal(d.id)
+    return names.module("php", d.id)
 
 
 def helper(o: model.Option) -> str:
-    """Return the Registry helper that reads an option: text for an enum, flag for a bool."""
-    return "text" if o.enum_values else "flag"
+    """Return the Registry helper that reads an option."""
+    if o.type == "bool":
+        return "flag"
+    if o.type == "int":
+        return "seconds"
+    return "text" if o.enum_values else "optionalText"
+
+
+def default(o: model.Option) -> object:
+    """Return the default of an option. A text the contract has no value for, or the client fills in, is null."""
+    return None if helper(o) == "optionalText" else o.default
 
 
 def lit(v: object) -> str:
-    """Return the PHP literal of a bool, a string or a list of those (contract data tables)."""
+    """Return the PHP literal of a scalar, or of a list of those (contract data tables)."""
+    if v is None:
+        return "null"
     if isinstance(v, bool):
         return "true" if v else "false"
-    if isinstance(v, str) and "'" not in v and "\\" not in v:
-        return f"'{v}'"
-    if isinstance(v, list):
-        items = cast("list[object]", v)
-        return "[" + ", ".join(lit(x) for x in items) + "]"
-    msg = f"php backend: unsupported value {v!r}"
-    raise SystemExit(msg)
+    if isinstance(v, int):
+        return str(v)
+    if isinstance(v, str):
+        escaped = v.replace("\\", "\\\\").replace("'", "\\'")
+        return f"'{escaped}'"
+    return "[" + ", ".join(lit(x) for x in cast("list[object]", v)) + "]"
 
 
-def ret_type(t: str) -> str:
-    """Return the PHP type of a return type: a scalar, or a record class of the package."""
+def php_type(p: Package, t: str) -> str:
+    """Return the PHP type of a result, as PHPStan reads it."""
     if t in SCALARS:
-        return t
-    if t.startswith("record<"):
-        return f"\\{NS}\\{t[7:-1]}"
-    msg = f"php backend: no PHP type for {t}"
-    raise SystemExit(msg)
+        return SCALARS[t]
+    item = model.inner(t, "list")
+    if item is not None:
+        return f"list<{php_type(p, item)}>"
+    item = model.inner(t, "optional")
+    if item is not None:
+        return f"{php_type(p, item)}|null"
+    name = model.record_name(t)
+    if name is None:
+        msg = f"php backend: no PHP type for {t}"
+        raise SystemExit(msg)
+    return f"\\{p.ns}\\{name}"
 
 
 def call(d: model.Domain, f: model.Function) -> str:
     """Return the call of one match arm: positional arguments, then the options by name."""
-    args = [f"$args[{i}]" for i in range(len(f.params))]
-    args += [f"{o.name}: self::{helper(o)}('{f.id}', $options, '{o.name}', {lit(o.default)})" for o in f.options]
+    args: list[str] = []
+    for i, param in enumerate(f.params):
+        record = model.record_name(param["type"])
+        args.append(f"$args[{i}]" if record is None else f"self::{names.camel(record)}('{f.id}', $args[{i}])")
+    args += [f"{o.name}: self::{helper(o)}('{f.id}', $options, '{o.name}', {lit(default(o))})" for o in f.options]
     return f"{cls(d)}::{f.op}({', '.join(args)})"
 
 
-def helper_lines(name: str) -> list[str]:
-    """Return one Registry helper: the option when it has the type, else invalid_argument."""
-    typ, want = HELPERS[name]
+def helper_lines(p: Package, name: str) -> list[str]:
+    """Return one Registry helper: the value when it has the type, its default when absent, else invalid_argument."""
+    typ, test, want = HELPERS[name]
     return [
-        "    /** @param array<mixed> $options */",
-        f"    private static function {name}(string $fn, array $options, string $name, {typ} $default): {typ}",
+        "    /** @param array<mixed> $given */",
+        f"    private static function {name}(string $fn, array $given, string $name, {typ} $default): {typ}",
         "    {",
-        *OPTION_READ,
-        f"        if (is_{typ}($value)) {{",
+        "        $value = array_key_exists($name, $given) ? $given[$name] : $default;",
+        "",
+        f"        if ({test}) {{",
         "            return $value;",
         "        }",
         "",
         (
-            "        throw new \\BrasilInterface\\BrasilInterfaceException("
-            f'\\BrasilInterface\\ErrorKind::InvalidArgument, $fn, "{{$fn}}: {{$name}} {want}");'
+            f"        throw new \\{p.ns}\\{p.error}("
+            f'\\{p.ns}\\{p.kind}::InvalidArgument, $fn, "{{$fn}}: {{$name}} {want}");'
         ),
         "    }",
         "",
     ]
 
 
-def helpers(domains: list[model.Domain]) -> list[str]:
-    """Return the Registry helpers that the options of these domains use."""
-    used = {helper(o) for d in domains for f in d.functions for o in f.options}
-    return [line for name in HELPERS if name in used for line in helper_lines(name)]
+def field_helper(t: str) -> str:
+    """Return the Registry helper that reads a field of a record argument."""
+    return "text" if model.inner(t, "optional") is None else "optionalText"
 
 
-def registry(domains: list[model.Domain]) -> str:
-    """Return Registry.php: the conformance dispatch, one match arm per function."""
-    uses = [f"use {NS}\\{cls(d)};" for d in domains]
-    arms = [f"            '{f.id}' => {call(d, f)}," for d in domains for f in d.functions]
-    lines = [
-        "<?php",
-        "",
-        f"// {model.HEADER}",
-        "",
-        "declare(strict_types=1);",
-        "",
-        f"namespace {NS}\\Generated;",
-        "",
-        *uses,
-        "",
-        "final class Registry",
-        "{",
-        "    /**",
-        "     * @param array<mixed> $args",
-        "     * @param array<mixed> $options",
-        "     */",
-        "    public static function call(string $fn, array $args, array $options): mixed",
+def record_lines(p: Package, d: model.Domain, record: str) -> list[str]:
+    """Return the Registry function that builds a record argument from its JSON object."""
+    rows: list[str] = []
+    for name, t in d.types[record].items():
+        kind = field_helper(t)
+        rows.append(f"            {name}: self::{kind}($fn, $json, '{name}', {'null' if kind != 'text' else lit('')}),")
+    return [
+        f"    private static function {names.camel(record)}(string $fn, mixed $json): \\{p.ns}\\{record}",
         "    {",
-        "        return match ($fn) {",
-        *arms,
-        '            default => throw new \\LogicException("unknown function: {$fn}"),',
-        "        };",
+        "        if (!is_array($json)) {",
+        '            throw new \\LogicException("{$fn}: the argument is not an object");',
+        "        }",
+        "",
+        f"        return new \\{p.ns}\\{record}(",
+        *rows,
+        "        );",
         "    }",
         "",
-        *helpers(domains),
     ]
-    while lines[-1] == "":
-        lines.pop()
-    return "\n".join([*lines, "}", ""])
+
+
+def helpers(p: Package, domains: list[model.Domain]) -> list[str]:
+    """Return the Registry functions that the arguments and options of these domains use."""
+    used = {helper(o) for d in domains for f in d.functions for o in f.options}
+    out: list[str] = []
+    for d in domains:
+        for record in model.records_in(d, [x["type"] for f in d.functions for x in f.params]):
+            used |= {field_helper(t) for t in d.types[record].values()}
+            out += record_lines(p, d, record)
+    return out + [line for name in HELPERS if name in used for line in helper_lines(p, name)]
+
+
+def file(p: Package, body: list[str]) -> str:
+    """Return a PHP file of the package's Generated namespace."""
+    head = ["<?php", "", f"// {model.HEADER}", "", "declare(strict_types=1);", "", f"namespace {p.ns}\\Generated;", ""]
+    while body[-1] == "":
+        body.pop()
+    return "\n".join([*head, *body, "}", ""])
+
+
+def registry(p: Package, domains: list[model.Domain]) -> str:
+    """Return Registry.php: the conformance dispatch, one match arm per function."""
+    return file(
+        p,
+        [
+            *(f"use {p.ns}\\{cls(d)};" for d in domains),
+            "",
+            "final class Registry",
+            "{",
+            "    /**",
+            "     * @param array<mixed> $args",
+            "     * @param array<mixed> $options",
+            "     */",
+            "    public static function call(string $fn, array $args, array $options): mixed",
+            "    {",
+            "        return match ($fn) {",
+            *(f"            '{f.id}' => {call(d, f)}," for d in domains for f in d.functions),
+            '            default => throw new \\LogicException("unknown function: {$fn}"),',
+            "        };",
+            "    }",
+            "",
+            *helpers(p, domains),
+        ],
+    )
 
 
 def pin_var(d: model.Domain, f: model.Function) -> str:
@@ -128,83 +196,70 @@ def pin_var(d: model.Domain, f: model.Function) -> str:
     return f"{d.id}{names.pascal(f.op)}"
 
 
-def pin(d: model.Domain, f: model.Function) -> list[str]:
-    """Return the typed assignment that pins one public signature."""
-    params = ["mixed"] * len(f.params)
-    params += [f"\\{NS}\\{names.pascal(o.name)}|string=" if o.enum_values else "bool=" for o in f.options]
+def pin(p: Package, d: model.Domain, f: model.Function) -> list[str]:
+    """Return the typed assignment that pins one public signature. Every argument but a record is mixed (C-NORM-1)."""
+    params: list[str] = []
+    for param in f.params:
+        record = model.record_name(param["type"])
+        params.append("mixed" if record is None else f"\\{p.ns}\\{record}")
+    for o in f.options:
+        typ = f"\\{p.ns}\\{names.pascal(o.name)}|string" if o.enum_values else HELPERS[helper(o)][0]
+        params.append(f"{typ}=")
     var = pin_var(d, f)
     return [
-        f"        /** @var \\Closure({', '.join(params)}): {ret_type(f.returns)} ${var} */",
+        f"        /** @var \\Closure({', '.join(params)}): ({php_type(p, f.returns)}) ${var} */",
         f"        ${var} = {cls(d)}::{f.op}(...);",
     ]
 
 
-def pins(domains: list[model.Domain]) -> str:
+def pins(p: Package, domains: list[model.Domain]) -> str:
     """Return Pins.php: one typed closure per public signature, all returned by check()."""
-    uses = [f"use {NS}\\{cls(d)};" for d in domains]
-    body = [line for d in domains for f in d.functions for line in pin(d, f)]
-    returned = [f"            ${pin_var(d, f)}," for d in domains for f in d.functions]
-    lines = [
-        "<?php",
-        "",
-        f"// {model.HEADER}",
-        "",
-        "declare(strict_types=1);",
-        "",
-        f"namespace {NS}\\Generated;",
-        "",
-        *uses,
-        "",
-        "/** Signature pins: PHPStan (level max) checks each closure type against its method. Tests call check(). */",
-        "final class Pins",
-        "{",
-        "    /** @return list<\\Closure> */",
-        "    public static function check(): array",
-        "    {",
-        *body,
-        "        return [",
-        *returned,
-        "        ];",
-        "    }",
-        "}",
-        "",
-    ]
-    return "\n".join(lines)
+    return file(
+        p,
+        [
+            *(f"use {p.ns}\\{cls(d)};" for d in domains),
+            "",
+            "/** Signature pins: PHPStan (level max) checks each closure type against its method. Tests call check(). */",
+            "final class Pins",
+            "{",
+            "    /** @return list<\\Closure> */",
+            "    public static function check(): array",
+            "    {",
+            *(line for d in domains for f in d.functions for line in pin(p, d, f)),
+            "        return [",
+            *(f"            ${pin_var(d, f)}," for d in domains for f in d.functions),
+            "        ];",
+            "    }",
+        ],
+    )
 
 
-def data_file(d: model.Domain, tables: dict[str, model.DataTable]) -> str:
-    """Return <Domain>Data.php: one public constant per contract data table."""
-    consts: list[str] = []
-    for name, table in tables.items():
-        consts += [f"    public const {names.upper_snake(name)} = ["]
-        consts += [f"        {lit(k)} => {lit(v)}," for k, v in table["values"].items()]
-        consts += ["    ];", ""]
-    lines = [
-        "<?php",
-        "",
-        f"// {model.HEADER}",
-        "",
-        "declare(strict_types=1);",
-        "",
-        f"namespace {NS}\\Generated;",
-        "",
-        f"final class {cls(d)}Data",
-        "{",
-        *consts[:-1],
-        "}",
-        "",
-    ]
-    return "\n".join(lines)
+def table_lines(name: str, table: model.KeyTable | model.RowTable) -> list[str]:
+    """Return one contract data table as a public constant. An absent cell of a row is null."""
+    if isinstance(table, model.KeyTable):
+        doc = f"    /** {table.rule} */"
+        rows = [f"        {lit(k)} => {lit(v)}," for k, v in table.values.items()]
+    else:
+        cells = ", ".join(
+            f"{'string|null' if any(r[i] is None for r in table.rows) else 'string'}" for i in range(len(table.columns))
+        )
+        doc = f"    /** {table.rule}: {', '.join(table.columns)}. @var list<array{{{cells}}}> */"
+        rows = [f"        {lit(r)}," for r in table.rows]
+    return [doc, f"    public const {names.upper_snake(name)} = [", *rows, "    ];", ""]
+
+
+def data_file(p: Package, d: model.Domain) -> str:
+    """Return <Domain>Data.php: one public constant per contract data table. Only its own domain loads it."""
+    consts = [line for name, table in d.tables.items() for line in table_lines(name, table)]
+    return file(p, [f"final class {cls(d)}Data", "{", *consts])
 
 
 def render(domains: list[model.Domain]) -> dict[str, str]:
-    """Return every generated PHP file of the package, by repo path."""
-    out = {
-        f"{OUT}/Registry.php": registry(domains),
-        f"{OUT}/Pins.php": pins(domains),
-    }
-    for d in domains:
-        tables = d.contract.get("data", {})
-        if tables:
-            out[f"{OUT}/{cls(d)}Data.php"] = data_file(d, tables)
+    """Return every generated PHP file of both packages, by repo path."""
+    out: dict[str, str] = {}
+    for package, p in PACKAGES.items():
+        own = [d for d in domains if d.package == package]
+        out[f"{p.out}/Registry.php"] = registry(p, own)
+        out[f"{p.out}/Pins.php"] = pins(p, own)
+        out.update({f"{p.out}/{cls(d)}Data.php": data_file(p, d) for d in own if d.tables})
     return out
