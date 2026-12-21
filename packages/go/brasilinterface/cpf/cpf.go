@@ -63,7 +63,9 @@ func IsValid(v string) bool {
 func Format(v string, opts ...FormatOption) (string, error) {
 	var o formatOptions
 	for _, opt := range opts {
-		opt(&o)
+		if opt != nil {
+			opt(&o)
+		}
 	}
 	s, err := norm.Require("cpf.format", v, shape)
 	if err != nil {
@@ -89,7 +91,9 @@ func Generate(opts ...GenerateOption) string {
 func generateWith(r io.Reader, opts ...GenerateOption) string {
 	var o generateOptions
 	for _, opt := range opts {
-		opt(&o)
+		if opt != nil {
+			opt(&o)
+		}
 	}
 	s := build(r)
 	for !valid(s) {

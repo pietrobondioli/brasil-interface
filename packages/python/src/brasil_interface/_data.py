@@ -18,38 +18,6 @@ CPF_REGIONS = {
     "0": ["RS"],
 }
 
-# voterId.R3
-VOTER_ID_UF_CODES = {
-    "01": "SP",
-    "02": "MG",
-    "03": "RJ",
-    "04": "RS",
-    "05": "BA",
-    "06": "PR",
-    "07": "CE",
-    "08": "PE",
-    "09": "SC",
-    "10": "GO",
-    "11": "MA",
-    "12": "PB",
-    "13": "PA",
-    "14": "ES",
-    "15": "PI",
-    "16": "RN",
-    "17": "AL",
-    "18": "MT",
-    "19": "MS",
-    "20": "DF",
-    "21": "SE",
-    "22": "AM",
-    "23": "RO",
-    "24": "AC",
-    "25": "AP",
-    "26": "RR",
-    "27": "TO",
-    "28": "Exterior",
-}
-
 
 class DateHolidaysRow(NamedTuple):
     """One row of DATE_HOLIDAYS."""
@@ -137,3 +105,35 @@ DATE_HOLIDAYS: Final[tuple[DateHolidaysRow, ...]] = (
     DateHolidaysRow("TO", "09-08", None, None, "unsupported", "Nossa Senhora da Natividade"),
     DateHolidaysRow("TO", "03-18", None, None, "unsupported", None),
 )
+
+# voterId.R3
+VOTER_ID_UF_CODES = {
+    "01": "SP",
+    "02": "MG",
+    "03": "RJ",
+    "04": "RS",
+    "05": "BA",
+    "06": "PR",
+    "07": "CE",
+    "08": "PE",
+    "09": "SC",
+    "10": "GO",
+    "11": "MA",
+    "12": "PB",
+    "13": "PA",
+    "14": "ES",
+    "15": "PI",
+    "16": "RN",
+    "17": "AL",
+    "18": "MT",
+    "19": "MS",
+    "20": "DF",
+    "21": "SE",
+    "22": "AM",
+    "23": "RO",
+    "24": "AC",
+    "25": "AP",
+    "26": "RR",
+    "27": "TO",
+    "28": "Exterior",
+}

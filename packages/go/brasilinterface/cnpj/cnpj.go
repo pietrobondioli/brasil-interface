@@ -61,7 +61,9 @@ func Parse(v string) (string, error) {
 func Generate(opts ...GenerateOption) string {
 	var o generateOptions
 	for _, opt := range opts {
-		opt(&o)
+		if opt != nil {
+			opt(&o)
+		}
 	}
 	base := check.Chars(rand.Reader, 12, check.AlnumUpper)
 	s := base + strconv.Itoa(check.Mod11(check.WeightedSum(base, w1)))

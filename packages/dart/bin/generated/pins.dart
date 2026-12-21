@@ -12,6 +12,29 @@ import 'package:brasil_interface/pix_code.dart' as pix_code;
 import 'package:brasil_interface/renavam.dart' as renavam;
 import 'package:brasil_interface/voter_id.dart' as voter_id;
 
+typedef PinBoletoIsValid = bool Function(String value);
+const PinBoletoIsValid pinBoletoIsValid = boleto.isValid;
+typedef PinBoletoParse = String Function(String value);
+const PinBoletoParse pinBoletoParse = boleto.parse;
+typedef PinBoletoGetInfo = boleto.BoletoInfo Function(
+  String value, {
+  String? asOf,
+});
+const PinBoletoGetInfo pinBoletoGetInfo = boleto.getInfo;
+typedef PinCnhIsValid = bool Function(String value);
+const PinCnhIsValid pinCnhIsValid = cnh.isValid;
+typedef PinCnhParse = String Function(String value);
+const PinCnhParse pinCnhParse = cnh.parse;
+typedef PinCnhGenerate = String Function();
+const PinCnhGenerate pinCnhGenerate = cnh.generate;
+typedef PinCnpjIsValid = bool Function(String value);
+const PinCnpjIsValid pinCnpjIsValid = cnpj.isValid;
+typedef PinCnpjFormat = String Function(String value);
+const PinCnpjFormat pinCnpjFormat = cnpj.format;
+typedef PinCnpjParse = String Function(String value);
+const PinCnpjParse pinCnpjParse = cnpj.parse;
+typedef PinCnpjGenerate = String Function({bool formatted});
+const PinCnpjGenerate pinCnpjGenerate = cnpj.generate;
 typedef PinCpfIsValid = bool Function(String value);
 const PinCpfIsValid pinCpfIsValid = cpf.isValid;
 typedef PinCpfFormat = String Function(String value, {bool obfuscate});
@@ -22,54 +45,6 @@ typedef PinCpfGenerate = String Function({bool formatted});
 const PinCpfGenerate pinCpfGenerate = cpf.generate;
 typedef PinCpfGetInfo = cpf.CpfInfo Function(String value);
 const PinCpfGetInfo pinCpfGetInfo = cpf.getInfo;
-typedef PinCnpjIsValid = bool Function(String value);
-const PinCnpjIsValid pinCnpjIsValid = cnpj.isValid;
-typedef PinCnpjFormat = String Function(String value);
-const PinCnpjFormat pinCnpjFormat = cnpj.format;
-typedef PinCnpjParse = String Function(String value);
-const PinCnpjParse pinCnpjParse = cnpj.parse;
-typedef PinCnpjGenerate = String Function({bool formatted});
-const PinCnpjGenerate pinCnpjGenerate = cnpj.generate;
-typedef PinPisIsValid = bool Function(String value);
-const PinPisIsValid pinPisIsValid = pis.isValid;
-typedef PinPisFormat = String Function(String value);
-const PinPisFormat pinPisFormat = pis.format;
-typedef PinPisParse = String Function(String value);
-const PinPisParse pinPisParse = pis.parse;
-typedef PinPisGenerate = String Function({bool formatted});
-const PinPisGenerate pinPisGenerate = pis.generate;
-typedef PinCnhIsValid = bool Function(String value);
-const PinCnhIsValid pinCnhIsValid = cnh.isValid;
-typedef PinCnhParse = String Function(String value);
-const PinCnhParse pinCnhParse = cnh.parse;
-typedef PinCnhGenerate = String Function();
-const PinCnhGenerate pinCnhGenerate = cnh.generate;
-typedef PinVoterIdIsValid = bool Function(String value, {voter_id.Mode mode});
-const PinVoterIdIsValid pinVoterIdIsValid = voter_id.isValid;
-typedef PinVoterIdParse = String Function(String value);
-const PinVoterIdParse pinVoterIdParse = voter_id.parse;
-typedef PinVoterIdGenerate = String Function();
-const PinVoterIdGenerate pinVoterIdGenerate = voter_id.generate;
-typedef PinVoterIdGetInfo = voter_id.VoterIdInfo Function(String value);
-const PinVoterIdGetInfo pinVoterIdGetInfo = voter_id.getInfo;
-typedef PinRenavamIsValid = bool Function(String value);
-const PinRenavamIsValid pinRenavamIsValid = renavam.isValid;
-typedef PinRenavamGenerate = String Function();
-const PinRenavamGenerate pinRenavamGenerate = renavam.generate;
-typedef PinIeIsValid = bool Function(String value, String uf, {ie.Mode mode});
-const PinIeIsValid pinIeIsValid = ie.isValid;
-typedef PinIeFormat = String Function(String value, String uf);
-const PinIeFormat pinIeFormat = ie.format;
-typedef PinIeParse = String Function(String value, String uf);
-const PinIeParse pinIeParse = ie.parse;
-typedef PinMunicipalityGetByCode = municipality.MunicipalityInfo? Function(
-  String code,
-);
-const PinMunicipalityGetByCode pinMunicipalityGetByCode =
-    municipality.getByCode;
-typedef PinMunicipalityGetCodeByName = String? Function(String name, String uf);
-const PinMunicipalityGetCodeByName pinMunicipalityGetCodeByName =
-    municipality.getCodeByName;
 typedef PinCurrencyFormat = String Function(String value);
 const PinCurrencyFormat pinCurrencyFormat = currency.format;
 typedef PinCurrencyConvertToWords = String Function(
@@ -85,18 +60,43 @@ typedef PinDateGetHolidays = List<date.Holiday> Function(
   String? uf,
 });
 const PinDateGetHolidays pinDateGetHolidays = date.getHolidays;
+typedef PinIeIsValid = bool Function(String value, String uf, {ie.Mode mode});
+const PinIeIsValid pinIeIsValid = ie.isValid;
+typedef PinIeFormat = String Function(String value, String uf);
+const PinIeFormat pinIeFormat = ie.format;
+typedef PinIeParse = String Function(String value, String uf);
+const PinIeParse pinIeParse = ie.parse;
+typedef PinMunicipalityGetByCode = municipality.MunicipalityInfo? Function(
+  String code,
+);
+const PinMunicipalityGetByCode pinMunicipalityGetByCode =
+    municipality.getByCode;
+typedef PinMunicipalityGetCodeByName = String? Function(String name, String uf);
+const PinMunicipalityGetCodeByName pinMunicipalityGetCodeByName =
+    municipality.getCodeByName;
+typedef PinPisIsValid = bool Function(String value);
+const PinPisIsValid pinPisIsValid = pis.isValid;
+typedef PinPisFormat = String Function(String value);
+const PinPisFormat pinPisFormat = pis.format;
+typedef PinPisParse = String Function(String value);
+const PinPisParse pinPisParse = pis.parse;
+typedef PinPisGenerate = String Function({bool formatted});
+const PinPisGenerate pinPisGenerate = pis.generate;
 typedef PinPixCodeIsValid = bool Function(String value);
 const PinPixCodeIsValid pinPixCodeIsValid = pix_code.isValid;
 typedef PinPixCodeGetInfo = pix_code.PixCodeInfo Function(String value);
 const PinPixCodeGetInfo pinPixCodeGetInfo = pix_code.getInfo;
 typedef PinPixCodeBuild = String Function(pix_code.PixCodeInput fields);
 const PinPixCodeBuild pinPixCodeBuild = pix_code.build;
-typedef PinBoletoIsValid = bool Function(String value);
-const PinBoletoIsValid pinBoletoIsValid = boleto.isValid;
-typedef PinBoletoParse = String Function(String value);
-const PinBoletoParse pinBoletoParse = boleto.parse;
-typedef PinBoletoGetInfo = boleto.BoletoInfo Function(
-  String value, {
-  String? asOf,
-});
-const PinBoletoGetInfo pinBoletoGetInfo = boleto.getInfo;
+typedef PinRenavamIsValid = bool Function(String value);
+const PinRenavamIsValid pinRenavamIsValid = renavam.isValid;
+typedef PinRenavamGenerate = String Function();
+const PinRenavamGenerate pinRenavamGenerate = renavam.generate;
+typedef PinVoterIdIsValid = bool Function(String value, {voter_id.Mode mode});
+const PinVoterIdIsValid pinVoterIdIsValid = voter_id.isValid;
+typedef PinVoterIdParse = String Function(String value);
+const PinVoterIdParse pinVoterIdParse = voter_id.parse;
+typedef PinVoterIdGenerate = String Function();
+const PinVoterIdGenerate pinVoterIdGenerate = voter_id.generate;
+typedef PinVoterIdGetInfo = voter_id.VoterIdInfo Function(String value);
+const PinVoterIdGetInfo pinVoterIdGetInfo = voter_id.getInfo;

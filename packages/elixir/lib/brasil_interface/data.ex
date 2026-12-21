@@ -22,41 +22,6 @@ defmodule BrasilInterface.Data do
   end
 
   @doc false
-  @spec voter_id_uf_codes() :: %{String.t() => String.t()}
-  def voter_id_uf_codes do
-    %{
-      "01" => "SP",
-      "02" => "MG",
-      "03" => "RJ",
-      "04" => "RS",
-      "05" => "BA",
-      "06" => "PR",
-      "07" => "CE",
-      "08" => "PE",
-      "09" => "SC",
-      "10" => "GO",
-      "11" => "MA",
-      "12" => "PB",
-      "13" => "PA",
-      "14" => "ES",
-      "15" => "PI",
-      "16" => "RN",
-      "17" => "AL",
-      "18" => "MT",
-      "19" => "MS",
-      "20" => "DF",
-      "21" => "SE",
-      "22" => "AM",
-      "23" => "RO",
-      "24" => "AC",
-      "25" => "AP",
-      "26" => "RR",
-      "27" => "TO",
-      "28" => "Exterior"
-    }
-  end
-
-  @doc false
   @spec date_holidays() :: [[String.t() | nil]]
   def date_holidays do
     [
@@ -126,5 +91,40 @@ defmodule BrasilInterface.Data do
       ["TO", "09-08", nil, nil, "unsupported", "Nossa Senhora da Natividade"],
       ["TO", "03-18", nil, nil, "unsupported", nil]
     ]
+  end
+
+  @doc false
+  @spec voter_id_uf_codes() :: %{String.t() => String.t()}
+  def voter_id_uf_codes do
+    %{
+      "01" => "SP",
+      "02" => "MG",
+      "03" => "RJ",
+      "04" => "RS",
+      "05" => "BA",
+      "06" => "PR",
+      "07" => "CE",
+      "08" => "PE",
+      "09" => "SC",
+      "10" => "GO",
+      "11" => "MA",
+      "12" => "PB",
+      "13" => "PA",
+      "14" => "ES",
+      "15" => "PI",
+      "16" => "RN",
+      "17" => "AL",
+      "18" => "MT",
+      "19" => "MS",
+      "20" => "DF",
+      "21" => "SE",
+      "22" => "AM",
+      "23" => "RO",
+      "24" => "AC",
+      "25" => "AP",
+      "26" => "RR",
+      "27" => "TO",
+      "28" => "Exterior"
+    }
   end
 end

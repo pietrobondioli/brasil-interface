@@ -27,45 +27,100 @@ final class Generated {
 
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
+      case "boleto.isValid" -> boletoIsValid(args);
+      case "boleto.parse" -> boletoParse(args);
+      case "boleto.getInfo" -> boletoGetInfo(args, o);
+      case "cnh.isValid" -> cnhIsValid(args);
+      case "cnh.parse" -> cnhParse(args);
+      case "cnh.generate" -> cnhGenerate();
+      case "cnpj.isValid" -> cnpjIsValid(args);
+      case "cnpj.format" -> cnpjFormat(args);
+      case "cnpj.parse" -> cnpjParse(args);
+      case "cnpj.generate" -> cnpjGenerate(o);
       case "cpf.isValid" -> cpfIsValid(args);
       case "cpf.format" -> cpfFormat(args, o);
       case "cpf.parse" -> cpfParse(args);
       case "cpf.generate" -> cpfGenerate(o);
       case "cpf.getInfo" -> cpfGetInfo(args);
-      case "cnpj.isValid" -> cnpjIsValid(args);
-      case "cnpj.format" -> cnpjFormat(args);
-      case "cnpj.parse" -> cnpjParse(args);
-      case "cnpj.generate" -> cnpjGenerate(o);
-      case "pis.isValid" -> pisIsValid(args);
-      case "pis.format" -> pisFormat(args);
-      case "pis.parse" -> pisParse(args);
-      case "pis.generate" -> pisGenerate(o);
-      case "cnh.isValid" -> cnhIsValid(args);
-      case "cnh.parse" -> cnhParse(args);
-      case "cnh.generate" -> cnhGenerate();
-      case "voterId.isValid" -> voterIdIsValid(args, o);
-      case "voterId.parse" -> voterIdParse(args);
-      case "voterId.generate" -> voterIdGenerate();
-      case "voterId.getInfo" -> voterIdGetInfo(args);
-      case "renavam.isValid" -> renavamIsValid(args);
-      case "renavam.generate" -> renavamGenerate();
+      case "currency.format" -> currencyFormat(args);
+      case "currency.convertToWords" -> currencyConvertToWords(args, o);
+      case "date.isHoliday" -> dateIsHoliday(args, o);
+      case "date.getHolidays" -> dateGetHolidays(args, o);
       case "ie.isValid" -> ieIsValid(args, o);
       case "ie.format" -> ieFormat(args);
       case "ie.parse" -> ieParse(args);
       case "municipality.getByCode" -> municipalityGetByCode(args);
       case "municipality.getCodeByName" -> municipalityGetCodeByName(args);
-      case "currency.format" -> currencyFormat(args);
-      case "currency.convertToWords" -> currencyConvertToWords(args, o);
-      case "date.isHoliday" -> dateIsHoliday(args, o);
-      case "date.getHolidays" -> dateGetHolidays(args, o);
+      case "pis.isValid" -> pisIsValid(args);
+      case "pis.format" -> pisFormat(args);
+      case "pis.parse" -> pisParse(args);
+      case "pis.generate" -> pisGenerate(o);
       case "pixCode.isValid" -> pixCodeIsValid(args);
       case "pixCode.getInfo" -> pixCodeGetInfo(args);
       case "pixCode.build" -> pixCodeBuild(args);
-      case "boleto.isValid" -> boletoIsValid(args);
-      case "boleto.parse" -> boletoParse(args);
-      case "boleto.getInfo" -> boletoGetInfo(args, o);
+      case "renavam.isValid" -> renavamIsValid(args);
+      case "renavam.generate" -> renavamGenerate();
+      case "voterId.isValid" -> voterIdIsValid(args, o);
+      case "voterId.parse" -> voterIdParse(args);
+      case "voterId.generate" -> voterIdGenerate();
+      case "voterId.getInfo" -> voterIdGetInfo(args);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
+  }
+
+  private static @Nullable Object boletoIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Boleto.isValid(value);
+  }
+
+  private static @Nullable Object boletoParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Boleto.parse(value);
+  }
+
+  private static @Nullable Object boletoGetInfo(List<?> args, Map<?, ?> o) {
+    var value = Adapter.text(args, 0);
+    var b = Boleto.GetInfoOptions.builder();
+    Adapter.string(o, "asOf").ifPresent(b::asOf);
+    var options = b.build();
+    var result = Boleto.getInfo(value, options);
+    return boletoInfoJson(result);
+  }
+
+  private static @Nullable Object cnhIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cnh.isValid(value);
+  }
+
+  private static @Nullable Object cnhParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cnh.parse(value);
+  }
+
+  private static @Nullable Object cnhGenerate() {
+    return Cnh.generate();
+  }
+
+  private static @Nullable Object cnpjIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cnpj.isValid(value);
+  }
+
+  private static @Nullable Object cnpjFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cnpj.format(value);
+  }
+
+  private static @Nullable Object cnpjParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cnpj.parse(value);
+  }
+
+  private static @Nullable Object cnpjGenerate(Map<?, ?> o) {
+    var b = Cnpj.GenerateOptions.builder();
+    Adapter.flag(o, "formatted").ifPresent(b::formatted);
+    var options = b.build();
+    return Cnpj.generate(options);
   }
 
   private static @Nullable Object cpfIsValid(List<?> args) {
@@ -99,94 +154,34 @@ final class Generated {
     return cpfInfoJson(result);
   }
 
-  private static @Nullable Object cnpjIsValid(List<?> args) {
+  private static @Nullable Object currencyFormat(List<?> args) {
     var value = Adapter.text(args, 0);
-    return Cnpj.isValid(value);
+    return BrCurrency.format(value);
   }
 
-  private static @Nullable Object cnpjFormat(List<?> args) {
+  private static @Nullable Object currencyConvertToWords(List<?> args, Map<?, ?> o) {
     var value = Adapter.text(args, 0);
-    return Cnpj.format(value);
-  }
-
-  private static @Nullable Object cnpjParse(List<?> args) {
-    var value = Adapter.text(args, 0);
-    return Cnpj.parse(value);
-  }
-
-  private static @Nullable Object cnpjGenerate(Map<?, ?> o) {
-    var b = Cnpj.GenerateOptions.builder();
-    Adapter.flag(o, "formatted").ifPresent(b::formatted);
+    var b = BrCurrency.ConvertToWordsOptions.builder();
+    Adapter.choice(o, "fourteen", Fourteen.class).ifPresent(b::fourteen);
     var options = b.build();
-    return Cnpj.generate(options);
+    return BrCurrency.convertToWords(value, options);
   }
 
-  private static @Nullable Object pisIsValid(List<?> args) {
-    var value = Adapter.text(args, 0);
-    return Pis.isValid(value);
-  }
-
-  private static @Nullable Object pisFormat(List<?> args) {
-    var value = Adapter.text(args, 0);
-    return Pis.format(value);
-  }
-
-  private static @Nullable Object pisParse(List<?> args) {
-    var value = Adapter.text(args, 0);
-    return Pis.parse(value);
-  }
-
-  private static @Nullable Object pisGenerate(Map<?, ?> o) {
-    var b = Pis.GenerateOptions.builder();
-    Adapter.flag(o, "formatted").ifPresent(b::formatted);
+  private static @Nullable Object dateIsHoliday(List<?> args, Map<?, ?> o) {
+    var date = Adapter.text(args, 0);
+    var b = BrDate.IsHolidayOptions.builder();
+    Adapter.string(o, "uf").ifPresent(b::uf);
     var options = b.build();
-    return Pis.generate(options);
+    return BrDate.isHoliday(date, options);
   }
 
-  private static @Nullable Object cnhIsValid(List<?> args) {
-    var value = Adapter.text(args, 0);
-    return Cnh.isValid(value);
-  }
-
-  private static @Nullable Object cnhParse(List<?> args) {
-    var value = Adapter.text(args, 0);
-    return Cnh.parse(value);
-  }
-
-  private static @Nullable Object cnhGenerate() {
-    return Cnh.generate();
-  }
-
-  private static @Nullable Object voterIdIsValid(List<?> args, Map<?, ?> o) {
-    var value = Adapter.text(args, 0);
-    var b = VoterId.IsValidOptions.builder();
-    Adapter.choice(o, "mode", Mode.class).ifPresent(b::mode);
+  private static @Nullable Object dateGetHolidays(List<?> args, Map<?, ?> o) {
+    var year = Adapter.number(args, 0);
+    var b = BrDate.GetHolidaysOptions.builder();
+    Adapter.string(o, "uf").ifPresent(b::uf);
     var options = b.build();
-    return VoterId.isValid(value, options);
-  }
-
-  private static @Nullable Object voterIdParse(List<?> args) {
-    var value = Adapter.text(args, 0);
-    return VoterId.parse(value);
-  }
-
-  private static @Nullable Object voterIdGenerate() {
-    return VoterId.generate();
-  }
-
-  private static @Nullable Object voterIdGetInfo(List<?> args) {
-    var value = Adapter.text(args, 0);
-    var result = VoterId.getInfo(value);
-    return voterIdInfoJson(result);
-  }
-
-  private static @Nullable Object renavamIsValid(List<?> args) {
-    var value = Adapter.text(args, 0);
-    return Renavam.isValid(value);
-  }
-
-  private static @Nullable Object renavamGenerate() {
-    return Renavam.generate();
+    var result = BrDate.getHolidays(year, options);
+    return result.stream().map(Generated::holidayJson).toList();
   }
 
   private static @Nullable Object ieIsValid(List<?> args, Map<?, ?> o) {
@@ -223,34 +218,26 @@ final class Generated {
     return Adapter.orNull(result);
   }
 
-  private static @Nullable Object currencyFormat(List<?> args) {
+  private static @Nullable Object pisIsValid(List<?> args) {
     var value = Adapter.text(args, 0);
-    return BrCurrency.format(value);
+    return Pis.isValid(value);
   }
 
-  private static @Nullable Object currencyConvertToWords(List<?> args, Map<?, ?> o) {
+  private static @Nullable Object pisFormat(List<?> args) {
     var value = Adapter.text(args, 0);
-    var b = BrCurrency.ConvertToWordsOptions.builder();
-    Adapter.choice(o, "fourteen", Fourteen.class).ifPresent(b::fourteen);
-    var options = b.build();
-    return BrCurrency.convertToWords(value, options);
+    return Pis.format(value);
   }
 
-  private static @Nullable Object dateIsHoliday(List<?> args, Map<?, ?> o) {
-    var date = Adapter.text(args, 0);
-    var b = BrDate.IsHolidayOptions.builder();
-    Adapter.string(o, "uf").ifPresent(b::uf);
-    var options = b.build();
-    return BrDate.isHoliday(date, options);
+  private static @Nullable Object pisParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Pis.parse(value);
   }
 
-  private static @Nullable Object dateGetHolidays(List<?> args, Map<?, ?> o) {
-    var year = Adapter.number(args, 0);
-    var b = BrDate.GetHolidaysOptions.builder();
-    Adapter.string(o, "uf").ifPresent(b::uf);
+  private static @Nullable Object pisGenerate(Map<?, ?> o) {
+    var b = Pis.GenerateOptions.builder();
+    Adapter.flag(o, "formatted").ifPresent(b::formatted);
     var options = b.build();
-    var result = BrDate.getHolidays(year, options);
-    return result.stream().map(Generated::holidayJson).toList();
+    return Pis.generate(options);
   }
 
   private static @Nullable Object pixCodeIsValid(List<?> args) {
@@ -269,23 +256,51 @@ final class Generated {
     return PixCode.build(fields);
   }
 
-  private static @Nullable Object boletoIsValid(List<?> args) {
+  private static @Nullable Object renavamIsValid(List<?> args) {
     var value = Adapter.text(args, 0);
-    return Boleto.isValid(value);
+    return Renavam.isValid(value);
   }
 
-  private static @Nullable Object boletoParse(List<?> args) {
-    var value = Adapter.text(args, 0);
-    return Boleto.parse(value);
+  private static @Nullable Object renavamGenerate() {
+    return Renavam.generate();
   }
 
-  private static @Nullable Object boletoGetInfo(List<?> args, Map<?, ?> o) {
+  private static @Nullable Object voterIdIsValid(List<?> args, Map<?, ?> o) {
     var value = Adapter.text(args, 0);
-    var b = Boleto.GetInfoOptions.builder();
-    Adapter.string(o, "asOf").ifPresent(b::asOf);
+    var b = VoterId.IsValidOptions.builder();
+    Adapter.choice(o, "mode", Mode.class).ifPresent(b::mode);
     var options = b.build();
-    var result = Boleto.getInfo(value, options);
-    return boletoInfoJson(result);
+    return VoterId.isValid(value, options);
+  }
+
+  private static @Nullable Object voterIdParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return VoterId.parse(value);
+  }
+
+  private static @Nullable Object voterIdGenerate() {
+    return VoterId.generate();
+  }
+
+  private static @Nullable Object voterIdGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = VoterId.getInfo(value);
+    return voterIdInfoJson(result);
+  }
+
+  private static Object boletoInfoJson(Boleto.BoletoInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("type", i.type());
+    json.put("bankCode", Adapter.orNull(i.bankCode()));
+    json.put("currency", Adapter.orNull(i.currency()));
+    json.put("dueDate", Adapter.orNull(i.dueDate()));
+    json.put("amount", Adapter.orNull(i.amount()));
+    json.put("freeField", i.freeField());
+    json.put("segment", Adapter.orNull(i.segment()));
+    json.put("valueType", Adapter.orNull(i.valueType()));
+    json.put("reference", Adapter.orNull(i.reference()));
+    json.put("companyId", Adapter.orNull(i.companyId()));
+    return json;
   }
 
   private static Object cpfInfoJson(Cpf.CpfInfo i) {
@@ -295,9 +310,11 @@ final class Generated {
     return json;
   }
 
-  private static Object voterIdInfoJson(VoterId.VoterIdInfo i) {
+  private static Object holidayJson(BrDate.Holiday i) {
     Map<String, @Nullable Object> json = new LinkedHashMap<>();
-    json.put("uf", i.uf());
+    json.put("date", i.date());
+    json.put("name", i.name());
+    json.put("scope", i.scope());
     return json;
   }
 
@@ -306,14 +323,6 @@ final class Generated {
     json.put("code", i.code());
     json.put("name", i.name());
     json.put("uf", i.uf());
-    return json;
-  }
-
-  private static Object holidayJson(BrDate.Holiday i) {
-    Map<String, @Nullable Object> json = new LinkedHashMap<>();
-    json.put("date", i.date());
-    json.put("name", i.name());
-    json.put("scope", i.scope());
     return json;
   }
 
@@ -340,18 +349,9 @@ final class Generated {
     return json;
   }
 
-  private static Object boletoInfoJson(Boleto.BoletoInfo i) {
+  private static Object voterIdInfoJson(VoterId.VoterIdInfo i) {
     Map<String, @Nullable Object> json = new LinkedHashMap<>();
-    json.put("type", i.type());
-    json.put("bankCode", Adapter.orNull(i.bankCode()));
-    json.put("currency", Adapter.orNull(i.currency()));
-    json.put("dueDate", Adapter.orNull(i.dueDate()));
-    json.put("amount", Adapter.orNull(i.amount()));
-    json.put("freeField", i.freeField());
-    json.put("segment", Adapter.orNull(i.segment()));
-    json.put("valueType", Adapter.orNull(i.valueType()));
-    json.put("reference", Adapter.orNull(i.reference()));
-    json.put("companyId", Adapter.orNull(i.companyId()));
+    json.put("uf", i.uf());
     return json;
   }
 }

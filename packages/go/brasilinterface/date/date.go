@@ -50,7 +50,9 @@ func GetHolidaysWithUf(uf string) GetHolidaysOption {
 func IsHoliday(date string, opts ...IsHolidayOption) (bool, error) {
 	var o isHolidayOptions
 	for _, opt := range opts {
-		opt(&o)
+		if opt != nil {
+			opt(&o)
+		}
 	}
 	rows, err := holidayRows("date.isHoliday", o.uf)
 	if err != nil {
@@ -74,7 +76,9 @@ func IsHoliday(date string, opts ...IsHolidayOption) (bool, error) {
 func GetHolidays(year int64, opts ...GetHolidaysOption) ([]Holiday, error) {
 	var o getHolidaysOptions
 	for _, opt := range opts {
-		opt(&o)
+		if opt != nil {
+			opt(&o)
+		}
 	}
 	const fn = "date.getHolidays"
 	rows, err := holidayRows(fn, o.uf)

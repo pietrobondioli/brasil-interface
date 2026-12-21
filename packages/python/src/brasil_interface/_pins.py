@@ -20,6 +20,116 @@ from brasil_interface import (
 )
 
 
+class PinBoletoIsValid(Protocol):
+    """Signature of boleto.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_boleto_is_valid: PinBoletoIsValid = boleto.is_valid
+
+
+class PinBoletoParse(Protocol):
+    """Signature of boleto.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_boleto_parse: PinBoletoParse = boleto.parse
+
+
+class PinBoletoGetInfo(Protocol):
+    """Signature of boleto.getInfo. pyright checks the library against it."""
+
+    def __call__(self, value: str, /, *, as_of: str | None = None) -> boleto.BoletoInfo:
+        """Call the function."""
+        ...
+
+
+pin_boleto_get_info: PinBoletoGetInfo = boleto.get_info
+
+
+class PinCnhIsValid(Protocol):
+    """Signature of cnh.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_cnh_is_valid: PinCnhIsValid = cnh.is_valid
+
+
+class PinCnhParse(Protocol):
+    """Signature of cnh.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cnh_parse: PinCnhParse = cnh.parse
+
+
+class PinCnhGenerate(Protocol):
+    """Signature of cnh.generate. pyright checks the library against it."""
+
+    def __call__(self) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cnh_generate: PinCnhGenerate = cnh.generate
+
+
+class PinCnpjIsValid(Protocol):
+    """Signature of cnpj.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_cnpj_is_valid: PinCnpjIsValid = cnpj.is_valid
+
+
+class PinCnpjFormat(Protocol):
+    """Signature of cnpj.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cnpj_format: PinCnpjFormat = cnpj.format
+
+
+class PinCnpjParse(Protocol):
+    """Signature of cnpj.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cnpj_parse: PinCnpjParse = cnpj.parse
+
+
+class PinCnpjGenerate(Protocol):
+    """Signature of cnpj.generate. pyright checks the library against it."""
+
+    def __call__(self, *, formatted: bool = False) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cnpj_generate: PinCnpjGenerate = cnpj.generate
+
+
 class PinCpfIsValid(Protocol):
     """Signature of cpf.isValid. pyright checks the library against it."""
 
@@ -75,197 +185,54 @@ class PinCpfGetInfo(Protocol):
 pin_cpf_get_info: PinCpfGetInfo = cpf.get_info
 
 
-class PinCnpjIsValid(Protocol):
-    """Signature of cnpj.isValid. pyright checks the library against it."""
-
-    def __call__(self, value: str, /) -> bool:
-        """Call the function."""
-        ...
-
-
-pin_cnpj_is_valid: PinCnpjIsValid = cnpj.is_valid
-
-
-class PinCnpjFormat(Protocol):
-    """Signature of cnpj.format. pyright checks the library against it."""
+class PinCurrencyFormat(Protocol):
+    """Signature of currency.format. pyright checks the library against it."""
 
     def __call__(self, value: str, /) -> str:
         """Call the function."""
         ...
 
 
-pin_cnpj_format: PinCnpjFormat = cnpj.format
+pin_currency_format: PinCurrencyFormat = currency.format
 
 
-class PinCnpjParse(Protocol):
-    """Signature of cnpj.parse. pyright checks the library against it."""
-
-    def __call__(self, value: str, /) -> str:
-        """Call the function."""
-        ...
-
-
-pin_cnpj_parse: PinCnpjParse = cnpj.parse
-
-
-class PinCnpjGenerate(Protocol):
-    """Signature of cnpj.generate. pyright checks the library against it."""
-
-    def __call__(self, *, formatted: bool = False) -> str:
-        """Call the function."""
-        ...
-
-
-pin_cnpj_generate: PinCnpjGenerate = cnpj.generate
-
-
-class PinPisIsValid(Protocol):
-    """Signature of pis.isValid. pyright checks the library against it."""
-
-    def __call__(self, value: str, /) -> bool:
-        """Call the function."""
-        ...
-
-
-pin_pis_is_valid: PinPisIsValid = pis.is_valid
-
-
-class PinPisFormat(Protocol):
-    """Signature of pis.format. pyright checks the library against it."""
-
-    def __call__(self, value: str, /) -> str:
-        """Call the function."""
-        ...
-
-
-pin_pis_format: PinPisFormat = pis.format
-
-
-class PinPisParse(Protocol):
-    """Signature of pis.parse. pyright checks the library against it."""
-
-    def __call__(self, value: str, /) -> str:
-        """Call the function."""
-        ...
-
-
-pin_pis_parse: PinPisParse = pis.parse
-
-
-class PinPisGenerate(Protocol):
-    """Signature of pis.generate. pyright checks the library against it."""
-
-    def __call__(self, *, formatted: bool = False) -> str:
-        """Call the function."""
-        ...
-
-
-pin_pis_generate: PinPisGenerate = pis.generate
-
-
-class PinCnhIsValid(Protocol):
-    """Signature of cnh.isValid. pyright checks the library against it."""
-
-    def __call__(self, value: str, /) -> bool:
-        """Call the function."""
-        ...
-
-
-pin_cnh_is_valid: PinCnhIsValid = cnh.is_valid
-
-
-class PinCnhParse(Protocol):
-    """Signature of cnh.parse. pyright checks the library against it."""
-
-    def __call__(self, value: str, /) -> str:
-        """Call the function."""
-        ...
-
-
-pin_cnh_parse: PinCnhParse = cnh.parse
-
-
-class PinCnhGenerate(Protocol):
-    """Signature of cnh.generate. pyright checks the library against it."""
-
-    def __call__(self) -> str:
-        """Call the function."""
-        ...
-
-
-pin_cnh_generate: PinCnhGenerate = cnh.generate
-
-
-class PinVoterIdIsValid(Protocol):
-    """Signature of voterId.isValid. pyright checks the library against it."""
+class PinCurrencyConvertToWords(Protocol):
+    """Signature of currency.convertToWords. pyright checks the library against it."""
 
     def __call__(
         self,
         value: str,
         /,
         *,
-        mode: Literal["permissive", "strict"] = "permissive",
-    ) -> bool:
+        fourteen: Literal["quatorze", "catorze"] = "quatorze",
+    ) -> str:
         """Call the function."""
         ...
 
 
-pin_voter_id_is_valid: PinVoterIdIsValid = voter_id.is_valid
+pin_currency_convert_to_words: PinCurrencyConvertToWords = currency.convert_to_words
 
 
-class PinVoterIdParse(Protocol):
-    """Signature of voterId.parse. pyright checks the library against it."""
+class PinDateIsHoliday(Protocol):
+    """Signature of date.isHoliday. pyright checks the library against it."""
 
-    def __call__(self, value: str, /) -> str:
+    def __call__(self, date: str, /, *, uf: str | None = None) -> bool:
         """Call the function."""
         ...
 
 
-pin_voter_id_parse: PinVoterIdParse = voter_id.parse
+pin_date_is_holiday: PinDateIsHoliday = date.is_holiday
 
 
-class PinVoterIdGenerate(Protocol):
-    """Signature of voterId.generate. pyright checks the library against it."""
+class PinDateGetHolidays(Protocol):
+    """Signature of date.getHolidays. pyright checks the library against it."""
 
-    def __call__(self) -> str:
+    def __call__(self, year: int, /, *, uf: str | None = None) -> list[date.Holiday]:
         """Call the function."""
         ...
 
 
-pin_voter_id_generate: PinVoterIdGenerate = voter_id.generate
-
-
-class PinVoterIdGetInfo(Protocol):
-    """Signature of voterId.getInfo. pyright checks the library against it."""
-
-    def __call__(self, value: str, /) -> voter_id.VoterIdInfo:
-        """Call the function."""
-        ...
-
-
-pin_voter_id_get_info: PinVoterIdGetInfo = voter_id.get_info
-
-
-class PinRenavamIsValid(Protocol):
-    """Signature of renavam.isValid. pyright checks the library against it."""
-
-    def __call__(self, value: str, /) -> bool:
-        """Call the function."""
-        ...
-
-
-pin_renavam_is_valid: PinRenavamIsValid = renavam.is_valid
-
-
-class PinRenavamGenerate(Protocol):
-    """Signature of renavam.generate. pyright checks the library against it."""
-
-    def __call__(self) -> str:
-        """Call the function."""
-        ...
-
-
-pin_renavam_generate: PinRenavamGenerate = renavam.generate
+pin_date_get_holidays: PinDateGetHolidays = date.get_holidays
 
 
 class PinIeIsValid(Protocol):
@@ -330,54 +297,48 @@ class PinMunicipalityGetCodeByName(Protocol):
 pin_municipality_get_code_by_name: PinMunicipalityGetCodeByName = municipality.get_code_by_name
 
 
-class PinCurrencyFormat(Protocol):
-    """Signature of currency.format. pyright checks the library against it."""
+class PinPisIsValid(Protocol):
+    """Signature of pis.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_pis_is_valid: PinPisIsValid = pis.is_valid
+
+
+class PinPisFormat(Protocol):
+    """Signature of pis.format. pyright checks the library against it."""
 
     def __call__(self, value: str, /) -> str:
         """Call the function."""
         ...
 
 
-pin_currency_format: PinCurrencyFormat = currency.format
+pin_pis_format: PinPisFormat = pis.format
 
 
-class PinCurrencyConvertToWords(Protocol):
-    """Signature of currency.convertToWords. pyright checks the library against it."""
+class PinPisParse(Protocol):
+    """Signature of pis.parse. pyright checks the library against it."""
 
-    def __call__(
-        self,
-        value: str,
-        /,
-        *,
-        fourteen: Literal["quatorze", "catorze"] = "quatorze",
-    ) -> str:
+    def __call__(self, value: str, /) -> str:
         """Call the function."""
         ...
 
 
-pin_currency_convert_to_words: PinCurrencyConvertToWords = currency.convert_to_words
+pin_pis_parse: PinPisParse = pis.parse
 
 
-class PinDateIsHoliday(Protocol):
-    """Signature of date.isHoliday. pyright checks the library against it."""
+class PinPisGenerate(Protocol):
+    """Signature of pis.generate. pyright checks the library against it."""
 
-    def __call__(self, date: str, /, *, uf: str | None = None) -> bool:
+    def __call__(self, *, formatted: bool = False) -> str:
         """Call the function."""
         ...
 
 
-pin_date_is_holiday: PinDateIsHoliday = date.is_holiday
-
-
-class PinDateGetHolidays(Protocol):
-    """Signature of date.getHolidays. pyright checks the library against it."""
-
-    def __call__(self, year: int, /, *, uf: str | None = None) -> list[date.Holiday]:
-        """Call the function."""
-        ...
-
-
-pin_date_get_holidays: PinDateGetHolidays = date.get_holidays
+pin_pis_generate: PinPisGenerate = pis.generate
 
 
 class PinPixCodeIsValid(Protocol):
@@ -413,34 +374,73 @@ class PinPixCodeBuild(Protocol):
 pin_pix_code_build: PinPixCodeBuild = pix_code.build
 
 
-class PinBoletoIsValid(Protocol):
-    """Signature of boleto.isValid. pyright checks the library against it."""
+class PinRenavamIsValid(Protocol):
+    """Signature of renavam.isValid. pyright checks the library against it."""
 
     def __call__(self, value: str, /) -> bool:
         """Call the function."""
         ...
 
 
-pin_boleto_is_valid: PinBoletoIsValid = boleto.is_valid
+pin_renavam_is_valid: PinRenavamIsValid = renavam.is_valid
 
 
-class PinBoletoParse(Protocol):
-    """Signature of boleto.parse. pyright checks the library against it."""
+class PinRenavamGenerate(Protocol):
+    """Signature of renavam.generate. pyright checks the library against it."""
+
+    def __call__(self) -> str:
+        """Call the function."""
+        ...
+
+
+pin_renavam_generate: PinRenavamGenerate = renavam.generate
+
+
+class PinVoterIdIsValid(Protocol):
+    """Signature of voterId.isValid. pyright checks the library against it."""
+
+    def __call__(
+        self,
+        value: str,
+        /,
+        *,
+        mode: Literal["permissive", "strict"] = "permissive",
+    ) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_voter_id_is_valid: PinVoterIdIsValid = voter_id.is_valid
+
+
+class PinVoterIdParse(Protocol):
+    """Signature of voterId.parse. pyright checks the library against it."""
 
     def __call__(self, value: str, /) -> str:
         """Call the function."""
         ...
 
 
-pin_boleto_parse: PinBoletoParse = boleto.parse
+pin_voter_id_parse: PinVoterIdParse = voter_id.parse
 
 
-class PinBoletoGetInfo(Protocol):
-    """Signature of boleto.getInfo. pyright checks the library against it."""
+class PinVoterIdGenerate(Protocol):
+    """Signature of voterId.generate. pyright checks the library against it."""
 
-    def __call__(self, value: str, /, *, as_of: str | None = None) -> boleto.BoletoInfo:
+    def __call__(self) -> str:
         """Call the function."""
         ...
 
 
-pin_boleto_get_info: PinBoletoGetInfo = boleto.get_info
+pin_voter_id_generate: PinVoterIdGenerate = voter_id.generate
+
+
+class PinVoterIdGetInfo(Protocol):
+    """Signature of voterId.getInfo. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> voter_id.VoterIdInfo:
+        """Call the function."""
+        ...
+
+
+pin_voter_id_get_info: PinVoterIdGetInfo = voter_id.get_info

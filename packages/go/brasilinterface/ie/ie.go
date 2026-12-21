@@ -45,7 +45,9 @@ func WithMode(m Mode) IsValidOption {
 func IsValid(value, uf string, opts ...IsValidOption) (bool, error) {
 	var o isValidOptions
 	for _, opt := range opts {
-		opt(&o)
+		if opt != nil {
+			opt(&o)
+		}
 	}
 	s, err := normalise("ie.isValid", value, uf)
 	if errors.Is(err, brasilinterface.ErrInvalidInput) {

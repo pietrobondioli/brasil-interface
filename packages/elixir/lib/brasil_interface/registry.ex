@@ -9,18 +9,18 @@ defmodule BrasilInterface.Registry do
 
   # Domain id to the module below that holds its calls.
   @names %{
-    "cpf" => "Cpf",
-    "cnpj" => "Cnpj",
-    "pis" => "Pis",
+    "boleto" => "Boleto",
     "cnh" => "Cnh",
-    "voterId" => "VoterId",
-    "renavam" => "Renavam",
-    "ie" => "Ie",
-    "municipality" => "Municipality",
+    "cnpj" => "Cnpj",
+    "cpf" => "Cpf",
     "currency" => "Currency",
     "date" => "BrDate",
+    "ie" => "Ie",
+    "municipality" => "Municipality",
+    "pis" => "Pis",
     "pixCode" => "PixCode",
-    "boleto" => "Boleto"
+    "renavam" => "Renavam",
+    "voterId" => "VoterId"
   }
   @domains Map.new(@names, fn {id, name} -> {id, Module.concat(__MODULE__, name)} end)
 
@@ -33,6 +33,83 @@ defmodule BrasilInterface.Registry do
       _other -> :error
     end
   end
+end
+
+defmodule BrasilInterface.Registry.Boleto do
+  @moduledoc false
+
+  alias BrasilInterface.Boleto
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("boleto.isValid") do
+    call = fn [value], _o -> Boleto.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("boleto.parse") do
+    call = fn [value], _o -> Boleto.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("boleto.getInfo") do
+    call = fn [value], o -> Boleto.get_info(value, o) end
+    {:ok, {call, [as_of: :string]}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Cnh do
+  @moduledoc false
+
+  alias BrasilInterface.Cnh
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("cnh.isValid") do
+    call = fn [value], _o -> Cnh.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cnh.parse") do
+    call = fn [value], _o -> Cnh.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cnh.generate") do
+    call = fn [], _o -> Cnh.generate() end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Cnpj do
+  @moduledoc false
+
+  alias BrasilInterface.Cnpj
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("cnpj.isValid") do
+    call = fn [value], _o -> Cnpj.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cnpj.format") do
+    call = fn [value], _o -> Cnpj.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cnpj.parse") do
+    call = fn [value], _o -> Cnpj.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cnpj.generate") do
+    call = fn [], o -> Cnpj.generate(o) end
+    {:ok, {call, [formatted: :boolean]}}
+  end
+
+  def fetch(_id), do: :error
 end
 
 defmodule BrasilInterface.Registry.Cpf do
@@ -69,131 +146,39 @@ defmodule BrasilInterface.Registry.Cpf do
   def fetch(_id), do: :error
 end
 
-defmodule BrasilInterface.Registry.Cnpj do
+defmodule BrasilInterface.Registry.Currency do
   @moduledoc false
 
-  alias BrasilInterface.Cnpj
+  alias BrasilInterface.Currency
 
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
-  def fetch("cnpj.isValid") do
-    call = fn [value], _o -> Cnpj.valid?(value) end
+  def fetch("currency.format") do
+    call = fn [value], _o -> Currency.format(value) end
     {:ok, {call, []}}
   end
 
-  def fetch("cnpj.format") do
-    call = fn [value], _o -> Cnpj.format(value) end
-    {:ok, {call, []}}
-  end
-
-  def fetch("cnpj.parse") do
-    call = fn [value], _o -> Cnpj.parse(value) end
-    {:ok, {call, []}}
-  end
-
-  def fetch("cnpj.generate") do
-    call = fn [], o -> Cnpj.generate(o) end
-    {:ok, {call, [formatted: :boolean]}}
+  def fetch("currency.convertToWords") do
+    call = fn [value], o -> Currency.convert_to_words(value, o) end
+    {:ok, {call, [fourteen: [:quatorze, :catorze]]}}
   end
 
   def fetch(_id), do: :error
 end
 
-defmodule BrasilInterface.Registry.Pis do
+defmodule BrasilInterface.Registry.BrDate do
   @moduledoc false
 
-  alias BrasilInterface.Pis
+  alias BrasilInterface.BrDate
 
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
-  def fetch("pis.isValid") do
-    call = fn [value], _o -> Pis.valid?(value) end
-    {:ok, {call, []}}
+  def fetch("date.isHoliday") do
+    call = fn [date], o -> BrDate.holiday?(date, o) end
+    {:ok, {call, [uf: :string]}}
   end
 
-  def fetch("pis.format") do
-    call = fn [value], _o -> Pis.format(value) end
-    {:ok, {call, []}}
-  end
-
-  def fetch("pis.parse") do
-    call = fn [value], _o -> Pis.parse(value) end
-    {:ok, {call, []}}
-  end
-
-  def fetch("pis.generate") do
-    call = fn [], o -> Pis.generate(o) end
-    {:ok, {call, [formatted: :boolean]}}
-  end
-
-  def fetch(_id), do: :error
-end
-
-defmodule BrasilInterface.Registry.Cnh do
-  @moduledoc false
-
-  alias BrasilInterface.Cnh
-
-  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
-  def fetch("cnh.isValid") do
-    call = fn [value], _o -> Cnh.valid?(value) end
-    {:ok, {call, []}}
-  end
-
-  def fetch("cnh.parse") do
-    call = fn [value], _o -> Cnh.parse(value) end
-    {:ok, {call, []}}
-  end
-
-  def fetch("cnh.generate") do
-    call = fn [], _o -> Cnh.generate() end
-    {:ok, {call, []}}
-  end
-
-  def fetch(_id), do: :error
-end
-
-defmodule BrasilInterface.Registry.VoterId do
-  @moduledoc false
-
-  alias BrasilInterface.VoterId
-
-  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
-  def fetch("voterId.isValid") do
-    call = fn [value], o -> VoterId.valid?(value, o) end
-    {:ok, {call, [mode: [:permissive, :strict]]}}
-  end
-
-  def fetch("voterId.parse") do
-    call = fn [value], _o -> VoterId.parse(value) end
-    {:ok, {call, []}}
-  end
-
-  def fetch("voterId.generate") do
-    call = fn [], _o -> VoterId.generate() end
-    {:ok, {call, []}}
-  end
-
-  def fetch("voterId.getInfo") do
-    call = fn [value], _o -> VoterId.get_info(value) end
-    {:ok, {call, []}}
-  end
-
-  def fetch(_id), do: :error
-end
-
-defmodule BrasilInterface.Registry.Renavam do
-  @moduledoc false
-
-  alias BrasilInterface.Renavam
-
-  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
-  def fetch("renavam.isValid") do
-    call = fn [value], _o -> Renavam.valid?(value) end
-    {:ok, {call, []}}
-  end
-
-  def fetch("renavam.generate") do
-    call = fn [], _o -> Renavam.generate() end
-    {:ok, {call, []}}
+  def fetch("date.getHolidays") do
+    call = fn [year], o -> BrDate.get_holidays(year, o) end
+    {:ok, {call, [uf: :string]}}
   end
 
   def fetch(_id), do: :error
@@ -242,39 +227,30 @@ defmodule BrasilInterface.Registry.Municipality do
   def fetch(_id), do: :error
 end
 
-defmodule BrasilInterface.Registry.Currency do
+defmodule BrasilInterface.Registry.Pis do
   @moduledoc false
 
-  alias BrasilInterface.Currency
+  alias BrasilInterface.Pis
 
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
-  def fetch("currency.format") do
-    call = fn [value], _o -> Currency.format(value) end
+  def fetch("pis.isValid") do
+    call = fn [value], _o -> Pis.valid?(value) end
     {:ok, {call, []}}
   end
 
-  def fetch("currency.convertToWords") do
-    call = fn [value], o -> Currency.convert_to_words(value, o) end
-    {:ok, {call, [fourteen: [:quatorze, :catorze]]}}
+  def fetch("pis.format") do
+    call = fn [value], _o -> Pis.format(value) end
+    {:ok, {call, []}}
   end
 
-  def fetch(_id), do: :error
-end
-
-defmodule BrasilInterface.Registry.BrDate do
-  @moduledoc false
-
-  alias BrasilInterface.BrDate
-
-  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
-  def fetch("date.isHoliday") do
-    call = fn [date], o -> BrDate.holiday?(date, o) end
-    {:ok, {call, [uf: :string]}}
+  def fetch("pis.parse") do
+    call = fn [value], _o -> Pis.parse(value) end
+    {:ok, {call, []}}
   end
 
-  def fetch("date.getHolidays") do
-    call = fn [year], o -> BrDate.get_holidays(year, o) end
-    {:ok, {call, [uf: :string]}}
+  def fetch("pis.generate") do
+    call = fn [], o -> Pis.generate(o) end
+    {:ok, {call, [formatted: :boolean]}}
   end
 
   def fetch(_id), do: :error
@@ -309,25 +285,49 @@ defmodule BrasilInterface.Registry.PixCode do
   def fetch(_id), do: :error
 end
 
-defmodule BrasilInterface.Registry.Boleto do
+defmodule BrasilInterface.Registry.Renavam do
   @moduledoc false
 
-  alias BrasilInterface.Boleto
+  alias BrasilInterface.Renavam
 
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
-  def fetch("boleto.isValid") do
-    call = fn [value], _o -> Boleto.valid?(value) end
+  def fetch("renavam.isValid") do
+    call = fn [value], _o -> Renavam.valid?(value) end
     {:ok, {call, []}}
   end
 
-  def fetch("boleto.parse") do
-    call = fn [value], _o -> Boleto.parse(value) end
+  def fetch("renavam.generate") do
+    call = fn [], _o -> Renavam.generate() end
     {:ok, {call, []}}
   end
 
-  def fetch("boleto.getInfo") do
-    call = fn [value], o -> Boleto.get_info(value, o) end
-    {:ok, {call, [as_of: :string]}}
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.VoterId do
+  @moduledoc false
+
+  alias BrasilInterface.VoterId
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("voterId.isValid") do
+    call = fn [value], o -> VoterId.valid?(value, o) end
+    {:ok, {call, [mode: [:permissive, :strict]]}}
+  end
+
+  def fetch("voterId.parse") do
+    call = fn [value], _o -> VoterId.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("voterId.generate") do
+    call = fn [], _o -> VoterId.generate() end
+    {:ok, {call, []}}
+  end
+
+  def fetch("voterId.getInfo") do
+    call = fn [value], _o -> VoterId.get_info(value) end
+    {:ok, {call, []}}
   end
 
   def fetch(_id), do: :error

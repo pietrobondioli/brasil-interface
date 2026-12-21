@@ -15,20 +15,31 @@ import 'package:brasil_interface/voter_id.dart' as voter_id;
 /// One eval call: the JSON arguments and options in, the result out.
 typedef Entry = Object? Function(List<Object?> a, Map<String, Object?> o);
 
+Map<String, Object?> _jsonBoletoInfo(boleto.BoletoInfo r) => {
+  'type': r.type,
+  'bankCode': r.bankCode,
+  'currency': r.currency,
+  'dueDate': r.dueDate,
+  'amount': r.amount,
+  'freeField': r.freeField,
+  'segment': r.segment,
+  'valueType': r.valueType,
+  'reference': r.reference,
+  'companyId': r.companyId,
+};
 Map<String, Object?> _jsonCpfInfo(cpf.CpfInfo r) => {
   'fiscalRegion': r.fiscalRegion,
   'states': r.states,
-};
-Map<String, Object?> _jsonVoterIdInfo(voter_id.VoterIdInfo r) => {'uf': r.uf};
-Map<String, Object?> _jsonMunicipalityInfo(municipality.MunicipalityInfo r) => {
-  'code': r.code,
-  'name': r.name,
-  'uf': r.uf,
 };
 Map<String, Object?> _jsonHoliday(date.Holiday r) => {
   'date': r.date,
   'name': r.name,
   'scope': r.scope,
+};
+Map<String, Object?> _jsonMunicipalityInfo(municipality.MunicipalityInfo r) => {
+  'code': r.code,
+  'name': r.name,
+  'uf': r.uf,
 };
 Map<String, Object?> _jsonPixCodeInfo(pix_code.PixCodeInfo r) => {
   'pixKey': r.pixKey,
@@ -48,21 +59,49 @@ pix_code.PixCodeInput _pixCodeInput(Map<String, Object?> r) =>
       txid: r['txid'] as String?,
       description: r['description'] as String?,
     );
-Map<String, Object?> _jsonBoletoInfo(boleto.BoletoInfo r) => {
-  'type': r.type,
-  'bankCode': r.bankCode,
-  'currency': r.currency,
-  'dueDate': r.dueDate,
-  'amount': r.amount,
-  'freeField': r.freeField,
-  'segment': r.segment,
-  'valueType': r.valueType,
-  'reference': r.reference,
-  'companyId': r.companyId,
-};
+Map<String, Object?> _jsonVoterIdInfo(voter_id.VoterIdInfo r) => {'uf': r.uf};
 
 /// Every public function by id, as the eval program dispatches it.
 final Map<String, Entry> registry = {
+  'boleto.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    return boleto.isValid(arg0);
+  },
+  'boleto.parse': (a, o) {
+    final arg0 = a[0]! as String;
+    return boleto.parse(arg0);
+  },
+  'boleto.getInfo': (a, o) {
+    final arg0 = a[0]! as String;
+    final asOf = o['asOf'] as String?;
+    final result = boleto.getInfo(arg0, asOf: asOf);
+    return _jsonBoletoInfo(result);
+  },
+  'cnh.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    return cnh.isValid(arg0);
+  },
+  'cnh.parse': (a, o) {
+    final arg0 = a[0]! as String;
+    return cnh.parse(arg0);
+  },
+  'cnh.generate': (a, o) => cnh.generate(),
+  'cnpj.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    return cnpj.isValid(arg0);
+  },
+  'cnpj.format': (a, o) {
+    final arg0 = a[0]! as String;
+    return cnpj.format(arg0);
+  },
+  'cnpj.parse': (a, o) {
+    final arg0 = a[0]! as String;
+    return cnpj.parse(arg0);
+  },
+  'cnpj.generate': (a, o) {
+    final formatted = (o['formatted'] ?? false) as bool;
+    return cnpj.generate(formatted: formatted);
+  },
   'cpf.isValid': (a, o) {
     final arg0 = a[0]! as String;
     return cpf.isValid(arg0);
@@ -85,68 +124,27 @@ final Map<String, Entry> registry = {
     final result = cpf.getInfo(arg0);
     return _jsonCpfInfo(result);
   },
-  'cnpj.isValid': (a, o) {
+  'currency.format': (a, o) {
     final arg0 = a[0]! as String;
-    return cnpj.isValid(arg0);
+    return currency.format(arg0);
   },
-  'cnpj.format': (a, o) {
+  'currency.convertToWords': (a, o) {
     final arg0 = a[0]! as String;
-    return cnpj.format(arg0);
+    final fourteenName = (o['fourteen'] ?? 'quatorze') as String;
+    final fourteen = currency.Fourteen.values.byName(fourteenName);
+    return currency.convertToWords(arg0, fourteen: fourteen);
   },
-  'cnpj.parse': (a, o) {
+  'date.isHoliday': (a, o) {
     final arg0 = a[0]! as String;
-    return cnpj.parse(arg0);
+    final uf = o['uf'] as String?;
+    return date.isHoliday(arg0, uf: uf);
   },
-  'cnpj.generate': (a, o) {
-    final formatted = (o['formatted'] ?? false) as bool;
-    return cnpj.generate(formatted: formatted);
+  'date.getHolidays': (a, o) {
+    final arg0 = a[0]! as int;
+    final uf = o['uf'] as String?;
+    final result = date.getHolidays(arg0, uf: uf);
+    return [for (final r in result) _jsonHoliday(r)];
   },
-  'pis.isValid': (a, o) {
-    final arg0 = a[0]! as String;
-    return pis.isValid(arg0);
-  },
-  'pis.format': (a, o) {
-    final arg0 = a[0]! as String;
-    return pis.format(arg0);
-  },
-  'pis.parse': (a, o) {
-    final arg0 = a[0]! as String;
-    return pis.parse(arg0);
-  },
-  'pis.generate': (a, o) {
-    final formatted = (o['formatted'] ?? false) as bool;
-    return pis.generate(formatted: formatted);
-  },
-  'cnh.isValid': (a, o) {
-    final arg0 = a[0]! as String;
-    return cnh.isValid(arg0);
-  },
-  'cnh.parse': (a, o) {
-    final arg0 = a[0]! as String;
-    return cnh.parse(arg0);
-  },
-  'cnh.generate': (a, o) => cnh.generate(),
-  'voterId.isValid': (a, o) {
-    final arg0 = a[0]! as String;
-    final modeName = (o['mode'] ?? 'permissive') as String;
-    final mode = voter_id.Mode.values.byName(modeName);
-    return voter_id.isValid(arg0, mode: mode);
-  },
-  'voterId.parse': (a, o) {
-    final arg0 = a[0]! as String;
-    return voter_id.parse(arg0);
-  },
-  'voterId.generate': (a, o) => voter_id.generate(),
-  'voterId.getInfo': (a, o) {
-    final arg0 = a[0]! as String;
-    final result = voter_id.getInfo(arg0);
-    return _jsonVoterIdInfo(result);
-  },
-  'renavam.isValid': (a, o) {
-    final arg0 = a[0]! as String;
-    return renavam.isValid(arg0);
-  },
-  'renavam.generate': (a, o) => renavam.generate(),
   'ie.isValid': (a, o) {
     final arg0 = a[0]! as String;
     final arg1 = a[1]! as String;
@@ -174,26 +172,21 @@ final Map<String, Entry> registry = {
     final arg1 = a[1]! as String;
     return municipality.getCodeByName(arg0, arg1);
   },
-  'currency.format': (a, o) {
+  'pis.isValid': (a, o) {
     final arg0 = a[0]! as String;
-    return currency.format(arg0);
+    return pis.isValid(arg0);
   },
-  'currency.convertToWords': (a, o) {
+  'pis.format': (a, o) {
     final arg0 = a[0]! as String;
-    final fourteenName = (o['fourteen'] ?? 'quatorze') as String;
-    final fourteen = currency.Fourteen.values.byName(fourteenName);
-    return currency.convertToWords(arg0, fourteen: fourteen);
+    return pis.format(arg0);
   },
-  'date.isHoliday': (a, o) {
+  'pis.parse': (a, o) {
     final arg0 = a[0]! as String;
-    final uf = o['uf'] as String?;
-    return date.isHoliday(arg0, uf: uf);
+    return pis.parse(arg0);
   },
-  'date.getHolidays': (a, o) {
-    final arg0 = a[0]! as int;
-    final uf = o['uf'] as String?;
-    final result = date.getHolidays(arg0, uf: uf);
-    return [for (final r in result) _jsonHoliday(r)];
+  'pis.generate': (a, o) {
+    final formatted = (o['formatted'] ?? false) as bool;
+    return pis.generate(formatted: formatted);
   },
   'pixCode.isValid': (a, o) {
     final arg0 = a[0]! as String;
@@ -208,18 +201,25 @@ final Map<String, Entry> registry = {
     final arg0 = _pixCodeInput(a[0]! as Map<String, Object?>);
     return pix_code.build(arg0);
   },
-  'boleto.isValid': (a, o) {
+  'renavam.isValid': (a, o) {
     final arg0 = a[0]! as String;
-    return boleto.isValid(arg0);
+    return renavam.isValid(arg0);
   },
-  'boleto.parse': (a, o) {
+  'renavam.generate': (a, o) => renavam.generate(),
+  'voterId.isValid': (a, o) {
     final arg0 = a[0]! as String;
-    return boleto.parse(arg0);
+    final modeName = (o['mode'] ?? 'permissive') as String;
+    final mode = voter_id.Mode.values.byName(modeName);
+    return voter_id.isValid(arg0, mode: mode);
   },
-  'boleto.getInfo': (a, o) {
+  'voterId.parse': (a, o) {
     final arg0 = a[0]! as String;
-    final asOf = o['asOf'] as String?;
-    final result = boleto.getInfo(arg0, asOf: asOf);
-    return _jsonBoletoInfo(result);
+    return voter_id.parse(arg0);
+  },
+  'voterId.generate': (a, o) => voter_id.generate(),
+  'voterId.getInfo': (a, o) {
+    final arg0 = a[0]! as String;
+    final result = voter_id.getInfo(arg0);
+    return _jsonVoterIdInfo(result);
   },
 };

@@ -107,7 +107,7 @@ func TestUserAgentAndSlash(t *testing.T) {
 		got = r.UserAgent()
 		w.WriteHeader(200)
 	})
-	c = newClient(t, s2.URL)
+	c = newClient(t, s2.URL, nil) // a nil option is an absent one
 	if _, err := c.Get(context.Background(), "/"); err != nil {
 		t.Fatal(err)
 	}

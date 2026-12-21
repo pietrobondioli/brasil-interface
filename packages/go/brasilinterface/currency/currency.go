@@ -74,7 +74,9 @@ func Format(value string) (string, error) {
 func ConvertToWords(value string, opts ...ConvertToWordsOption) (string, error) {
 	var o convertOptions
 	for _, opt := range opts {
-		opt(&o)
+		if opt != nil {
+			opt(&o)
+		}
 	}
 	const fn = "currency.convertToWords"
 	whole, cents, err := amount(fn, value)

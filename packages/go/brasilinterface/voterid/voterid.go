@@ -44,7 +44,9 @@ func WithMode(m Mode) IsValidOption {
 func IsValid(v string, opts ...IsValidOption) bool {
 	var o isValidOptions
 	for _, opt := range opts {
-		opt(&o)
+		if opt != nil {
+			opt(&o)
+		}
 	}
 	s, ok := norm.Canonical(v, shape)
 	return ok && ufOK(ufCode(s)) && checkDigits(s, o.mode)

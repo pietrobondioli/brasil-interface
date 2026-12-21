@@ -58,7 +58,9 @@ func Generate(opts ...GenerateOption) string {
 func generateWith(r io.Reader, opts ...GenerateOption) string {
 	var o generateOptions
 	for _, opt := range opts {
-		opt(&o)
+		if opt != nil {
+			opt(&o)
+		}
 	}
 	s := build(r)
 	for !valid(s) {

@@ -103,7 +103,9 @@ type Reply struct {
 func New(function, defaultBaseURL string, opts []Option) (*Client, error) {
 	var cfg Config
 	for _, opt := range opts {
-		opt(&cfg)
+		if opt != nil {
+			opt(&cfg)
+		}
 	}
 	timeout := valueOr(cfg.Timeout, defaultTimeout)
 	if timeout <= 0 {

@@ -75,7 +75,9 @@ func Parse(value string) (string, error) {
 func GetInfo(value string, opts ...GetInfoOption) (Info, error) {
 	var o getInfoOptions
 	for _, opt := range opts {
-		opt(&o)
+		if opt != nil {
+			opt(&o)
+		}
 	}
 	const fn = "boleto.getInfo"
 	firstDay, err := firstDayOf(o.asOf)
