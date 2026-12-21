@@ -109,10 +109,10 @@ func GetInfo(v string) (Info, error) {
 		return Info{}, err
 	}
 	if check.AllSame(s) {
-		return Info{}, norm.Fail(brasilinterface.KindInvalidInput, "cpf.getInfo", "all digits are the same")
+		return Info{}, norm.Fail(brasilinterface.KindInvalidInput, "cpf.getInfo", "", "all digits are the same")
 	}
 	if !checkDigits(s) {
-		return Info{}, norm.Fail(brasilinterface.KindInvalidCheckDigit, "cpf.getInfo", "check digits do not match")
+		return Info{}, norm.Fail(brasilinterface.KindInvalidCheckDigit, "cpf.getInfo", "", "check digits do not match")
 	}
 	region := s[8:9]
 	return Info{FiscalRegion: region, States: slices.Clone(regions[region])}, nil

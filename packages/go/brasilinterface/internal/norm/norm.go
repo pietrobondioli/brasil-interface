@@ -70,14 +70,15 @@ func digitsAtEnd(c string, n int) bool {
 func Require(fn, v string, s Shape) (string, error) {
 	c, ok := Canonical(v, s)
 	if !ok {
-		return "", Fail(brasilinterface.KindInvalidInput, fn, "value has the wrong shape")
+		return "", Fail(brasilinterface.KindInvalidInput, fn, "", "value has the wrong shape")
 	}
 	return c, nil
 }
 
-// Fail returns the library error of the given kind for function fn.
-func Fail(kind brasilinterface.Kind, fn, msg string) error {
-	return &brasilinterface.Error{Kind: kind, Function: fn, Message: fn + ": " + msg}
+// Fail returns the library error of the given kind for function fn. field names the argument, option or record
+// field that is wrong, and is "" for every kind but invalid_argument.
+func Fail(kind brasilinterface.Kind, fn, field, msg string) error {
+	return &brasilinterface.Error{Kind: kind, Function: fn, Message: fn + ": " + msg, Field: field}
 }
 
 // isWhiteSpace is Unicode White_Space, written out so no platform trim is involved (C-NORM-2).
@@ -121,7 +122,7 @@ func UF(fn, v string) (string, error) {
 		}
 	}
 	if !slices.Contains(ufs, string(upper)) {
-		return "", Fail(brasilinterface.KindInvalidArgument, fn, "uf is not one of the 27 codes")
+		return "", Fail(brasilinterface.KindInvalidArgument, fn, "uf", "uf is not one of the 27 codes")
 	}
 	return string(upper), nil
 }

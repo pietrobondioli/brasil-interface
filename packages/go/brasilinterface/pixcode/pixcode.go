@@ -53,10 +53,10 @@ func GetInfo(value string) (Info, error) {
 	const fn = "pixCode.getInfo"
 	info, crcOK, ok := read(value)
 	if !ok {
-		return Info{}, norm.Fail(brasilinterface.KindInvalidInput, fn, "value is not a Pix code")
+		return Info{}, norm.Fail(brasilinterface.KindInvalidInput, fn, "", "value is not a Pix code")
 	}
 	if !crcOK {
-		return Info{}, norm.Fail(brasilinterface.KindInvalidCheckDigit, fn, "CRC does not match")
+		return Info{}, norm.Fail(brasilinterface.KindInvalidCheckDigit, fn, "", "CRC does not match")
 	}
 	return info, nil
 }
@@ -73,8 +73,8 @@ func Build(input Input) (string, error) {
 	if input.Description != nil {
 		pix += tlv("02", *input.Description)
 	}
-	if msg := buildFault(input, txid, pix); msg != "" {
-		return "", norm.Fail(brasilinterface.KindInvalidArgument, fn, msg)
+	if field, msg := buildFault(input, txid, pix); msg != "" {
+		return "", norm.Fail(brasilinterface.KindInvalidArgument, fn, field, msg)
 	}
 	body := tlv("00", "01") + tlv("26", pix) + tlv("52", "0000") + tlv("53", "986")
 	if input.Amount != nil {
@@ -85,25 +85,25 @@ func Build(input Input) (string, error) {
 	return body + crc16(body), nil
 }
 
-// buildFault is the first field of a build outside its rule, or "" when all of them are inside.
-func buildFault(f Input, txid, pix string) string {
+// buildFault is the first field of a build outside its rule, with its message. Both are "" when none is.
+func buildFault(f Input, txid, pix string) (field, msg string) {
 	switch {
 	case !text(f.PixKey, 77) || strings.Contains(f.PixKey, " "):
-		return "bad pixKey"
+		return "pixKey", "bad pixKey"
 	case !text(f.MerchantName, 25):
-		return "bad merchantName"
+		return "merchantName", "bad merchantName"
 	case !text(f.MerchantCity, 15):
-		return "bad merchantCity"
+		return "merchantCity", "bad merchantCity"
 	case !optionalOK(f.Amount, isAmount):
-		return "bad amount"
+		return "amount", "bad amount"
 	case !isTxid(txid):
-		return "bad txid"
+		return "txid", "bad txid"
 	case !optionalOK(f.Description, textOf(72)):
-		return "bad description"
+		return "description", "bad description"
 	case len(pix) > maxTemplate:
-		return "pixKey and description are too long together"
+		return "description", "pixKey and description are too long together"
 	}
-	return ""
+	return "", ""
 }
 
 // optionalOK is the rule for a field that may be absent.

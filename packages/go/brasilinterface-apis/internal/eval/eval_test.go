@@ -49,9 +49,11 @@ func request(t *testing.T, fn string, args []any, options string) string {
 	return string(line)
 }
 
-// apiError is the error response of kind invalid_argument for fn.
-func apiError(fn string) map[string]any {
-	return map[string]any{"error": map[string]any{"kind": "invalid_argument", "function": fn}}
+// apiError is the error response of kind invalid_argument for fn, with its field and message and no rule.
+func apiError(fn, field, message string) map[string]any {
+	return map[string]any{"error": map[string]any{
+		"kind": "invalid_argument", "function": fn, "message": message, "rule": nil, "field": field,
+	}}
 }
 
 func crash(msg string) map[string]any {
@@ -76,14 +78,21 @@ func TestRequestsAnswer(t *testing.T) {
 		want map[string]any
 	}{
 		"zero timeout": {
-			request(t, listStates, nil, `{"timeout":0}`), apiError(listStates),
+			request(t, listStates, nil, `{"timeout":0}`), apiError(listStates, "timeout", "timeout must be above 0"),
 		},
-		"unknown option": {request(t, listStates, nil, badOption), apiError(listStates)},
+		"unknown option": {request(t, listStates, nil, badOption), apiError(listStates, "retries", "unknown option")},
 		"relative baseUrl": {
-			request(t, listStates, nil, `{"baseUrl":"/x"}`), apiError(listStates),
+			request(t, listStates, nil, `{"baseUrl":"/x"}`),
+			apiError(listStates, "baseUrl", "baseUrl must be an absolute http or https URL"),
 		},
-		"bad code":       {request(t, "ibge.getMunicipality", []any{"123"}, ""), apiError("ibge.getMunicipality")},
-		"bad UF":         {request(t, "ibge.listMunicipalities", []any{"XX"}, ""), apiError("ibge.listMunicipalities")},
+		"bad code": {
+			request(t, "ibge.getMunicipality", []any{"123"}, ""),
+			apiError("ibge.getMunicipality", "code", "code is not 7 digits"),
+		},
+		"bad UF": {
+			request(t, "ibge.listMunicipalities", []any{"XX"}, ""),
+			apiError("ibge.listMunicipalities", "uf", "uf is not one of the 27 codes"),
+		},
 		"UF is a number": {request(t, "ibge.listMunicipalities", []any{1}, ""), crash("argument is not a string")},
 		"fraction code": {
 			request(t, bcbSgs, []any{1.5, "2024-01-01", "2024-01-02"}, ""),
@@ -100,7 +109,9 @@ func TestRequestsAnswer(t *testing.T) {
 		"timeout not a number": {
 			request(t, listStates, nil, `{"timeout":"x"}`), crash("option timeout is not a number"),
 		},
-		"negative timeout": {request(t, listStates, nil, `{"timeout":-1}`), apiError(listStates)},
+		"negative timeout": {
+			request(t, listStates, nil, `{"timeout":-1}`), apiError(listStates, "timeout", "timeout must be above 0"),
+		},
 	}
 	for name, c := range cases {
 		if got := answer(t, c.line); fmt.Sprint(got) != fmt.Sprint(c.want) {
@@ -205,7 +216,10 @@ func TestRateLimitIsGivenRetryAfter(t *testing.T) {
 	}))
 	t.Cleanup(s.Close)
 	got := answer(t, request(t, listStates, nil, fmt.Sprintf(`{"baseUrl":%q}`, s.URL)))
-	want := map[string]any{"kind": "rate_limited", "function": listStates, "retryAfter": float64(30)}
+	want := map[string]any{
+		"kind": "rate_limited", "function": listStates, "message": "HTTP 429", "rule": nil, "field": nil,
+		"retryAfter": float64(30),
+	}
 	if fmt.Sprint(got["error"]) != fmt.Sprint(want) {
 		t.Errorf("429 = %v; want %v", got, want)
 	}

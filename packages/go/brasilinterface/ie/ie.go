@@ -86,7 +86,7 @@ func normalise(fn, value, uf string) (string, error) {
 		return "", err
 	}
 	if code != "SP" {
-		return "", norm.Fail(brasilinterface.KindUnsupported, fn, "only SP has rules")
+		return "", norm.Fail(brasilinterface.KindUnsupported, fn, "", "only SP has rules")
 	}
 	s, err := norm.Require(fn, value, shape)
 	if err != nil {
@@ -94,7 +94,7 @@ func normalise(fn, value, uf string) (string, error) {
 	}
 	number := strings.TrimPrefix(s, "P")
 	if len(number) != 12 || !norm.Digits(number) {
-		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "value has the wrong shape")
+		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", "value has the wrong shape")
 	}
 	return s, nil
 }

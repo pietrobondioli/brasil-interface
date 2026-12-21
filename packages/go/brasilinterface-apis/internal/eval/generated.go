@@ -25,21 +25,21 @@ var registry = map[string]entry{
 		if err != nil {
 			return nil, err
 		}
-		opts, err := clientOpts(o)
+		opts, err := clientOpts("bcbSgs.getSeries", o)
 		if err != nil {
 			return nil, err
 		}
 		return bcbsgs.GetSeries(context.Background(), v0, v1, v2, opts...)
 	},
 	"ibge.listStates": func(_ []any, o map[string]any) (any, error) {
-		opts, err := clientOpts(o)
+		opts, err := clientOpts("ibge.listStates", o)
 		if err != nil {
 			return nil, err
 		}
 		return ibge.ListStates(context.Background(), opts...)
 	},
 	"ibge.listRegions": func(_ []any, o map[string]any) (any, error) {
-		opts, err := clientOpts(o)
+		opts, err := clientOpts("ibge.listRegions", o)
 		if err != nil {
 			return nil, err
 		}
@@ -50,7 +50,7 @@ var registry = map[string]entry{
 		if err != nil {
 			return nil, err
 		}
-		opts, err := clientOpts(o)
+		opts, err := clientOpts("ibge.listMunicipalities", o)
 		if err != nil {
 			return nil, err
 		}
@@ -61,7 +61,7 @@ var registry = map[string]entry{
 		if err != nil {
 			return nil, err
 		}
-		opts, err := clientOpts(o)
+		opts, err := clientOpts("ibge.getMunicipality", o)
 		if err != nil {
 			return nil, err
 		}
@@ -72,7 +72,7 @@ var registry = map[string]entry{
 		if err != nil {
 			return nil, err
 		}
-		opts, err := clientOpts(o)
+		opts, err := clientOpts("ibge.getCnae", o)
 		if err != nil {
 			return nil, err
 		}
