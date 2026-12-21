@@ -1596,17 +1596,27 @@
   },
   {
    "id": "res-tse-20132-1998",
-   "status": "missing",
-   "url": "https://sintse.tse.jus.br/documentos/1998/Abr/22/diario-da-justica-secao-1/resolucao-no-20-132-de-19-de-marco-de-1998-dispoe-sobre-o-alistamento-e-servicos-eleitorais-mediante",
-   "checked": "2026-12-20",
-   "reason": "TSE returned HTTP 403 to automated requests."
+   "status": "present",
+   "fetched": "2026-12-21",
+   "note": "Saved 2026-12-21 from a normal browser, as the server sent it. PDF with a text layer.",
+   "parts": [
+    {
+     "url": "https://sintse.tse.jus.br/documentos/1998/Abr/22/diario-da-justica-secao-1/resolucao-no-20-132-de-19-de-marco-de-1998-dispoe-sobre-o-alistamento-e-servicos-eleitorais-mediante",
+     "sha256": "e9eec7735969f8c0b3c564c32b39454c8c866bb3b94fa904c3a12e54ed90e3ca",
+     "format": "pdf",
+     "files": [
+      "res-tse-20132-1998.txt"
+     ],
+     "original": "res-tse-20132-1998.pdf"
+    }
+   ]
   },
   {
    "id": "res-tse-23659-2021",
    "status": "missing",
    "url": "https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-659-de-26-de-outubro-de-2021",
-   "checked": "2026-12-20",
-   "reason": "TSE returned HTTP 403 to automated requests."
+   "checked": "2026-12-21",
+   "reason": "TSE returned HTTP 403 to automated requests. A browser copy from 2026-12-21 is held back: the page carries three public widget keys (hCaptcha site key, captcha key, analytics id) that gitleaks flags. Waiting for approval of an allowlist."
   },
   {
    "id": "rfb-faq-cnpj-alfa",
@@ -1926,24 +1936,54 @@
   },
   {
    "id": "stf-adi-3940",
-   "status": "missing",
-   "url": "https://noticias.stf.jus.br/postsnoticias/cnc-pede-inconstitucionalidade-de-lei-que-institui-feriado-religioso-em-rondonia/",
-   "checked": "2026-12-20",
-   "reason": "STF returned HTTP 403 to automated requests; no case page found."
+   "status": "present",
+   "fetched": "2026-12-21",
+   "note": "Saved 2026-12-21 from a normal browser: the case page with the full text of the 20/03/2020 decision. The full ruling PDF (downloadPeca id 15343648481) was 0 bytes that day, so it was not saved. The browser password manager extension (ProtonPass) had added an empty protonpass-root element and a data-protonpass-form attribute; both were removed from the saved file and the visible text was checked to be unchanged (sha256 of the unmodified bytes: a43b0fde8c5db5f6a18cdcf5da17440ec5001fd1d7e328744d8ca65eef992f2d). A hidden tanoshi-selection-helper element from another browser extension was left in place.",
+   "parts": [
+    {
+     "url": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=2545186",
+     "sha256": "8b192b29fffb8a9082f93c593fa9f7977f479e785be4646e3e5739daaf6c7ed0",
+     "format": "html",
+     "files": [
+      "stf-adi-3940.txt"
+     ],
+     "original": "stf-adi-3940.html"
+    }
+   ]
   },
   {
    "id": "stf-adi-4820",
-   "status": "missing",
-   "url": null,
-   "checked": "2026-12-20",
-   "reason": "No STF case page found; STF returns HTTP 403 to automated requests."
+   "status": "present",
+   "fetched": "2026-12-21",
+   "note": "Saved 2026-12-21 from a normal browser, as the server sent it. PDF with a text layer.",
+   "parts": [
+    {
+     "url": "https://portal.stf.jus.br/processos/downloadPeca.asp?id=15339155658&ext=.pdf",
+     "sha256": "bdcefebe1d6cd2289440bad398fa8e0941e0822bf5394db8969806b09f2e13f4",
+     "format": "pdf",
+     "files": [
+      "stf-adi-4820.txt"
+     ],
+     "original": "stf-adi-4820.pdf"
+    }
+   ]
   },
   {
    "id": "stf-adi-7898",
-   "status": "missing",
-   "url": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7434201",
-   "checked": "2026-12-20",
-   "reason": "STF returned HTTP 403 to automated requests."
+   "status": "present",
+   "fetched": "2026-12-21",
+   "note": "Saved 2026-12-21 from a normal browser, as the server sent it. PDF with a text layer, 27 pages: the full acordao (inteiro teor) of the decision in the case page, printed 22/06/2026.",
+   "parts": [
+    {
+     "url": "https://portal.stf.jus.br/processos/downloadPeca.asp?id=15388479022&ext=.pdf",
+     "sha256": "013465542d91b3f47a6f6c99b7a12dd90951598f9c4a389987e51889f5b662a4",
+     "format": "pdf",
+     "files": [
+      "stf-adi-7898.txt"
+     ],
+     "original": "stf-adi-7898.pdf"
+    }
+   ]
   },
   {
    "id": "svrs-cclasstrib",
