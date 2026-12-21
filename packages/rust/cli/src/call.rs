@@ -1,167 +1,221 @@
-//! Helpers for the generated dispatch and for the CLI and MCP front ends. Hand-written.
+//! Helpers for the generated dispatch and for everything that calls it: the command line, the MCP
+//! server and the conformance eval program. Hand-written.
+
+use std::time::Duration;
 
 use brasil_interface::Error;
-use brasil_interface_apis::{ApiError, ErrorKind, ibge};
-use serde_json::{Map, Value};
+use brasil_interface_apis::ApiError;
+use serde_json::{Map, Value, json};
 
-use crate::generated::CommandSpec;
+use crate::generated::{self, COMMANDS, Kind};
 
-/// Runs one spec function after checking that every option name is known to it.
-pub fn invoke(
-    command: &CommandSpec,
-    value: &str,
-    options: &Map<String, Value>,
-) -> Result<Value, Error> {
-    if options
-        .keys()
-        .any(|key| command.options.iter().all(|o| o.json != key.as_str()))
-    {
-        return Err(Error::InvalidArgument {
-            function: command.id,
-            message: "unknown option for this function",
-        });
-    }
-    crate::generated::call(command.id, value, options)
+/// Why a call gave no result.
+#[derive(Debug)]
+pub enum Failure {
+    /// The library refused it, with one of its own errors.
+    Library {
+        kind: &'static str,
+        function: &'static str,
+        message: String,
+        /// On `rate_limited`, how long the API asked to wait.
+        retry_after: Option<Duration>,
+    },
+    /// The request never reached the library: an unknown function or option, or a JSON value of
+    /// the wrong type.
+    Request { function: String, message: String },
 }
 
-/// A boolean option, or `default` when it is absent.
-pub fn flag(
-    function: &'static str,
-    options: &Map<String, Value>,
-    name: &str,
-    default: bool,
-) -> Result<bool, Error> {
-    match options.get(name) {
-        None => Ok(default),
-        Some(Value::Bool(value)) => Ok(*value),
-        Some(_) => Err(Error::InvalidArgument {
-            function,
-            message: "option must be true or false",
-        }),
-    }
-}
-
-/// A string option, or `None` when it is absent. The generated code matches the allowed values.
-pub fn choice<'a>(
-    function: &'static str,
-    options: &'a Map<String, Value>,
-    name: &str,
-) -> Result<Option<&'a str>, Error> {
-    match options.get(name) {
-        None => Ok(None),
-        Some(Value::String(value)) => Ok(Some(value.as_str())),
-        Some(_) => Err(bad_choice(function)),
-    }
-}
-
-/// An option value outside the allowed values (C-OPT-2).
-#[must_use]
-pub const fn bad_choice(function: &'static str) -> Error {
-    Error::InvalidArgument {
-        function,
-        message: "option value is not one of the allowed values",
-    }
-}
-
-/// A function id that is not in the table. Only a bug in the table can cause it.
-#[must_use]
-pub const fn unknown() -> Error {
-    Error::InvalidArgument {
-        function: "brasili",
-        message: "unknown function",
-    }
-}
-
-/// An API operation id that is not in the table.
-#[must_use]
-pub fn unknown_api() -> ApiError {
-    ApiError {
-        kind: ErrorKind::InvalidArgument,
-        function: "brasili",
-        message: "unknown API operation".to_owned(),
-        field: None,
-        retry_after: None,
-    }
-}
-
-/// A required string argument of an API operation.
-pub fn api_arg<'a>(
-    function: &'static str,
-    args: &'a Map<String, Value>,
-    name: &'static str,
-) -> Result<&'a str, ApiError> {
-    args.get(name)
-        .and_then(Value::as_str)
-        .ok_or_else(|| ApiError {
-            kind: ErrorKind::InvalidArgument,
-            function,
-            message: format!("missing argument {name}"),
-            field: Some(name),
-            retry_after: None,
-        })
-}
-
-/// Records of the API clients as JSON with the spec's lowerCamel names (C-NAME-5).
-/// The records are plain structs of strings and numbers, so serialising them cannot fail.
-pub fn to_json<T: serde::Serialize>(value: T) -> Value {
-    serde_json::to_value(value).unwrap_or_default()
-}
-
-/// The IBGE client, against `base_url` when one is given.
-#[must_use]
-pub fn ibge_client(base_url: Option<&str>) -> ibge::Client {
-    let mut client = ibge::Client::default();
-    if let Some(url) = base_url {
-        url.clone_into(&mut client.base_url);
-    }
-    client
-}
-
-#[cfg(test)]
-mod tests {
-    use serde_json::json;
-
-    use super::*;
-    use crate::generated::{call, call_api};
-
-    #[test]
-    fn unknown_functions_and_api_operations_are_refused() {
-        let none = Map::new();
-        for id in [
-            "nope.isValid",
-            "cpf.nope",
-            "cnpj.nope",
-            "pis.nope",
-            "cnh.nope",
-            "voterId.nope",
-            "renavam.nope",
-        ] {
-            let error = call(id, "", &none).expect_err(id);
-            assert_eq!(
-                (error.kind(), error.function()),
-                ("invalid_argument", "brasili"),
-                "{id}"
-            );
+impl Failure {
+    pub fn request(function: impl Into<String>, message: impl Into<String>) -> Self {
+        Self::Request {
+            function: function.into(),
+            message: message.into(),
         }
-        let error = call_api("nope", None, &Map::new()).expect_err("unknown API op");
-        assert_eq!(
-            (error.kind, error.function),
-            (ErrorKind::InvalidArgument, "brasili")
-        );
     }
 
-    #[test]
-    fn options_and_arguments_are_checked_before_the_call() {
-        let mut options = Map::new();
-        options.insert("formatted".to_owned(), json!("yes"));
-        assert!(flag("cpf.generate", &options, "formatted", false).is_err());
-        assert!(flag("cpf.generate", &Map::new(), "formatted", true).is_ok_and(|v| v));
-        options.insert("mode".to_owned(), json!(1));
-        assert!(choice("voterId.isValid", &options, "mode").is_err());
-        assert_eq!(
-            choice("voterId.isValid", &Map::new(), "mode").ok(),
-            Some(None)
-        );
-        assert!(api_arg("ibge.getMunicipality", &Map::new(), "code").is_err());
+    /// The spec kind, the function and the message. A bad request is `invalid_argument` (C-OPT-1).
+    #[must_use]
+    pub fn parts(&self) -> (&str, &str, &str) {
+        match self {
+            Self::Library {
+                kind,
+                function,
+                message,
+                ..
+            } => (kind, function, message),
+            Self::Request { function, message } => ("invalid_argument", function, message),
+        }
     }
+
+    /// `{"error": {"kind", "function", "message"}}` (C-NAME-6).
+    #[must_use]
+    pub fn to_json(&self) -> Value {
+        let (kind, function, message) = self.parts();
+        json!({ "error": { "kind": kind, "function": function, "message": message } })
+    }
+}
+
+impl From<Error> for Failure {
+    fn from(error: Error) -> Self {
+        Self::Library {
+            kind: error.kind(),
+            function: error.function(),
+            message: error.message().to_owned(),
+            retry_after: None,
+        }
+    }
+}
+
+impl From<ApiError> for Failure {
+    fn from(error: ApiError) -> Self {
+        Self::Library {
+            kind: error.kind.as_str(),
+            function: error.function,
+            message: error.message,
+            retry_after: error.retry_after,
+        }
+    }
+}
+
+/// One call: the spec id of the function, its arguments and its options, as JSON.
+pub struct Request<'a> {
+    pub id: &'a str,
+    pub args: &'a [Value],
+    pub options: &'a Map<String, Value>,
+}
+
+/// Checks the option names and the number of arguments, then runs the call.
+///
+/// # Errors
+///
+/// The library's own error, or [`Failure::Request`].
+pub fn run(request: &Request) -> Result<Value, Failure> {
+    let command = COMMANDS.iter().find(|c| c.id == request.id);
+    let command = command.ok_or_else(|| request.unknown())?;
+    let declared = |name: &str| command.options.iter().any(|o| o.json == name);
+    if let Some(name) = request.options.keys().find(|name| !declared(name)) {
+        return Err(request.refuse(format!("unknown option {name}")));
+    }
+    if request.args.len() != command.params.len() {
+        let names: Vec<&str> = command.params.iter().map(|(name, _)| *name).collect();
+        return Err(request.refuse(format!("args must be [{}]", names.join(", "))));
+    }
+    generated::call(request)
+}
+
+impl<'a> Request<'a> {
+    fn refuse(&self, message: impl Into<String>) -> Failure {
+        Failure::request(self.id, message)
+    }
+
+    #[must_use]
+    pub fn unknown(&self) -> Failure {
+        self.refuse(format!("unknown function {}", self.id))
+    }
+
+    #[must_use]
+    pub fn bad_choice(&self, name: &str, value: &str) -> Failure {
+        self.refuse(format!("option {name} cannot be {value}"))
+    }
+
+    /// A string argument.
+    pub fn text(&self, i: usize) -> Result<&'a str, Failure> {
+        let text = self.args.get(i).and_then(Value::as_str);
+        text.ok_or_else(|| self.refuse(format!("argument {i} is not a string")))
+    }
+
+    /// An integer argument.
+    pub fn int(&self, i: usize) -> Result<i64, Failure> {
+        let int = self.args.get(i).and_then(Value::as_i64);
+        int.ok_or_else(|| self.refuse(format!("argument {i} is not an integer")))
+    }
+
+    /// The fields of a record argument.
+    pub fn record(&self, i: usize) -> Result<Fields<'a>, Failure> {
+        let fields = self.args.get(i).and_then(Value::as_object);
+        let fields = fields.ok_or_else(|| self.refuse(format!("argument {i} is not an object")))?;
+        Ok(Fields {
+            function: self.id,
+            fields,
+        })
+    }
+
+    /// A boolean option, `false` when absent.
+    pub fn flag(&self, name: &str) -> Result<bool, Failure> {
+        self.options.get(name).map_or(Ok(false), |value| {
+            let flag = value.as_bool();
+            flag.ok_or_else(|| self.refuse(format!("option {name} is not a boolean")))
+        })
+    }
+
+    /// An enum option as its spec string, `default` when absent. The generated code matches it.
+    pub fn choice(&self, name: &str, default: &'a str) -> Result<&'a str, Failure> {
+        self.options.get(name).map_or(Ok(default), |value| {
+            let choice = value.as_str();
+            choice.ok_or_else(|| self.refuse(format!("option {name} is not a string")))
+        })
+    }
+
+    /// A string option, `None` when absent.
+    pub fn option_text(&self, name: &str) -> Result<Option<String>, Failure> {
+        self.options.get(name).map_or(Ok(None), |value| {
+            let text = value.as_str().map(|s| Some(s.to_owned()));
+            text.ok_or_else(|| self.refuse(format!("option {name} is not a string")))
+        })
+    }
+
+    /// A time in whole seconds, `None` when absent.
+    pub fn seconds(&self, name: &str) -> Result<Option<Duration>, Failure> {
+        self.options.get(name).map_or(Ok(None), |value| {
+            let seconds = value.as_u64().map(|s| Some(Duration::from_secs(s)));
+            seconds.ok_or_else(|| self.refuse(format!("option {name} is not a number of seconds")))
+        })
+    }
+}
+
+/// The fields of a record argument.
+pub struct Fields<'a> {
+    function: &'a str,
+    fields: &'a Map<String, Value>,
+}
+
+impl Fields<'_> {
+    /// Refuses a field the record does not have (C-OPT-1).
+    pub fn only(&self, names: &[&str]) -> Result<(), Failure> {
+        let unknown = self.fields.keys().find(|k| !names.contains(&k.as_str()));
+        unknown.map_or(Ok(()), |name| {
+            Err(self.refuse(format!("unknown field {name}")))
+        })
+    }
+
+    /// A string field.
+    pub fn required(&self, name: &str) -> Result<String, Failure> {
+        let text = self.optional(name)?;
+        text.ok_or_else(|| self.refuse(format!("missing field {name}")))
+    }
+
+    /// A string field, `None` when it is absent or null.
+    pub fn optional(&self, name: &str) -> Result<Option<String>, Failure> {
+        match self.fields.get(name) {
+            None | Some(Value::Null) => Ok(None),
+            Some(Value::String(text)) => Ok(Some(text.clone())),
+            Some(_) => Err(self.refuse(format!("field {name} is not a string"))),
+        }
+    }
+
+    fn refuse(&self, message: String) -> Failure {
+        Failure::request(self.function, message)
+    }
+}
+
+/// A command-line word as the JSON value an argument or an option takes. Text that is not of that
+/// kind stays a string, which the call then refuses by name.
+#[must_use]
+pub fn value_of(kind: Kind, text: &str) -> Value {
+    let parsed = match kind {
+        Kind::Text | Kind::Flag => None,
+        Kind::Int => text.parse::<i64>().ok().map(Value::from),
+        Kind::Record => serde_json::from_str(text).ok(),
+    };
+    parsed.unwrap_or_else(|| Value::String(text.to_owned()))
 }

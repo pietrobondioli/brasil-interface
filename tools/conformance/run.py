@@ -68,7 +68,9 @@ def same_error(want: dict[str, JSON], got: JSON, fn: str) -> bool:
 def replayed(ev: EvalProc, case: Case, url: str) -> str | None:
     """Run a network case against the replay server at `url`: None when it passes, else the reason."""
     key = f"{case['id']}/{case['fn'].split('.')[0]}/{case.get('fixture')}"
-    options: dict[str, JSON] = {**case.get("options", {}), "baseUrl": f"{url}/{key}"}
+    given = case.get("options", {})
+    slash = "/" if str(given.get("baseUrl", "")).endswith("/") else ""
+    options: dict[str, JSON] = {**given, "baseUrl": f"{url}/{key}{slash}"}
     reason = check(ev, {**case, "options": options})
     with urllib.request.urlopen(f"{url}/_check/{key}") as reply:
         harness: str = reply.read().decode()

@@ -733,6 +733,34 @@
    ]
   },
   {
+   "id": "pixCode.build.0029",
+   "fn": "pixCode.build",
+   "args": [
+    {
+     "pixKey": "123456789",
+     "merchantName": "Fulano de Tal",
+     "merchantCity": "BRASILIA",
+     "ammount": "10.00"
+    }
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "pixCode.R34"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-1"
+   },
+   "tags": [
+    "unknown-option"
+   ]
+  },
+  {
    "id": "pixCode.getInfo.0001",
    "fn": "pixCode.getInfo",
    "args": [
@@ -1930,6 +1958,24 @@
    "source": {
     "kind": "convention",
     "rule": "pixCode.R35"
+   }
+  },
+  {
+   "id": "pixCode.isValid.0038",
+   "fn": "pixCode.isValid",
+   "args": [
+    "00020126760014br.gov.bcb.pix2554FTP://pix.example.com/8b3da2f39a4140d1a91abd93113bd4415204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041A5E"
+   ],
+   "options": {},
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "pixCode.R17"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "pixCode.R17"
    }
   }
  ]

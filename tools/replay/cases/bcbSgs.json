@@ -883,7 +883,10 @@
    "fixture": "getSeries-x014",
    "options": {
     "timeout": -1
-   }
+   },
+   "tags": [
+    "bad-option-value"
+   ]
   },
   {
    "id": "bcbSgs.getSeries.x015",

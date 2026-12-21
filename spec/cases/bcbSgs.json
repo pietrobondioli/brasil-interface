@@ -824,6 +824,129 @@
     "rule": "bcbSgs.R2"
    },
    "fixture": "sem-requisicao"
+  },
+  {
+   "id": "bcbSgs.getSeries.0010",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    9007199254740992,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "bcbSgs.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "bcbSgs.R1"
+   },
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "bcbSgs.getSeries.0011",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    0,
+    "2024-02-30",
+    "2024-03-31"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "bcbSgs.R1",
+    "bcbSgs.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-12"
+   },
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "bcbSgs.getSeries.0012",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "9995-01-01",
+    "9999-12-31"
+   ],
+   "options": {},
+   "expect": {
+    "returns": []
+   },
+   "rules": [
+    "bcbSgs.R3",
+    "bcbSgs.R6"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "bcbSgs.R3"
+   },
+   "fixture": "sgs-433-fim-do-calendario"
+  },
+  {
+   "id": "bcbSgs.getSeries.0013",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-01-01"
+   ],
+   "options": {
+    "timeout": 0
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "bcbSgs.R10"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NET-2"
+   },
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "bcbSgs.getSeries.0014",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-01-01"
+   ],
+   "options": {
+    "baseUrl": "https://api.bcb.gov.br/"
+   },
+   "expect": {
+    "returns": [
+     {
+      "date": "2024-01-01",
+      "value": "0.42"
+     }
+    ]
+   },
+   "rules": [
+    "bcbSgs.R4",
+    "bcbSgs.R10"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NET-2"
+   },
+   "fixture": "sgs-433-um-dia"
   }
  ]
 }

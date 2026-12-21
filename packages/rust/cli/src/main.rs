@@ -7,11 +7,10 @@ use std::error::Error as StdError;
 use std::io::{self, BufRead};
 use std::process::ExitCode;
 
-use brasil_interface::Error;
-use brasil_interface_apis::ibge;
+use call::{Failure, Request, value_of};
 use clap::builder::PossibleValuesParser;
 use clap::{Arg, ArgAction, ArgMatches, Command};
-use generated::{API_OPS, ApiOp, COMMANDS, CommandSpec, DOMAINS};
+use generated::{COMMANDS, CommandSpec, DOMAINS, Kind};
 use serde_json::{Map, Value, json};
 
 const USAGE: u8 = 2;
@@ -24,7 +23,6 @@ fn main() -> ExitCode {
     matches
         .subcommand()
         .map_or(usage, |(name, sub)| match name {
-            "api" => run_api(sub),
             "mcp" => run_mcp(sub),
             domain => run_command(domain, sub, json),
         })
@@ -32,7 +30,7 @@ fn main() -> ExitCode {
 
 fn cli() -> Command {
     let mut root = Command::new("brasili")
-        .about("Brazilian document checks, formats and test data, from one spec")
+        .about("Brazilian documents, dates, amounts, Pix, boletos and public APIs, from one spec")
         .subcommand_required(true)
         .arg_required_else_help(true)
         .arg(
@@ -54,7 +52,7 @@ fn cli() -> Command {
         }
         root = root.subcommand(group);
     }
-    root.subcommand(api_group()).subcommand(
+    root.subcommand(
         Command::new("mcp")
             .about("Serve the MCP tools over stdio")
             .arg(
@@ -70,19 +68,25 @@ fn operation(command: &CommandSpec) -> Command {
     let mut cmd = Command::new(command.cli_op)
         .about(command.summary)
         .long_about(command.help);
-    if command.takes_value {
-        cmd = cmd.arg(
-            Arg::new("value")
-                .value_name("VALUE")
-                .required(true)
-                .allow_hyphen_values(true)
-                .help("The value to use, or - to read one value per line from stdin"),
-        );
+    for (i, (name, kind)) in command.params.iter().enumerate() {
+        let what = if *kind == Kind::Record {
+            "One JSON object"
+        } else {
+            "The value to use"
+        };
+        let arg = Arg::new(*name).required(true).allow_hyphen_values(true);
+        cmd = cmd.arg(if i == 0 {
+            arg.help(format!("{what}, or - to read one per line from stdin"))
+        } else {
+            arg
+        });
     }
     for option in command.options {
         let arg = Arg::new(option.cli).long(option.cli);
-        cmd = cmd.arg(if option.choices.is_empty() {
+        cmd = cmd.arg(if option.kind == Kind::Flag {
             arg.action(ArgAction::SetTrue)
+        } else if option.choices.is_empty() {
+            arg.allow_hyphen_values(true)
         } else {
             arg.value_parser(PossibleValuesParser::new(option.choices))
                 .help(format!(
@@ -94,40 +98,7 @@ fn operation(command: &CommandSpec) -> Command {
     cmd
 }
 
-fn api_group() -> Command {
-    let mut group = Command::new("api")
-        .about("Call the public Brazilian APIs (network); prints JSON")
-        .subcommand_required(true);
-    let mut apis: Vec<&str> = Vec::new();
-    for op in API_OPS {
-        if !apis.contains(&op.api) {
-            apis.push(op.api);
-        }
-    }
-    for api in apis {
-        let mut sub = Command::new(api).subcommand_required(true);
-        for op in API_OPS.iter().filter(|o| o.api == api) {
-            sub = sub.subcommand(api_operation(op));
-        }
-        group = group.subcommand(sub);
-    }
-    group
-}
-
-fn api_operation(op: &ApiOp) -> Command {
-    let mut cmd = Command::new(op.cli_op).about(op.help).arg(
-        Arg::new("base-url")
-            .long("base-url")
-            .value_name("URL")
-            .help(format!("API base URL; default {}", ibge::BASE_URL)),
-    );
-    for arg in op.args {
-        cmd = cmd.arg(Arg::new(*arg).required(true));
-    }
-    cmd
-}
-
-/// Spec function from a command line: `<domain> <op> [VALUE] [options]`.
+/// Spec function from a command line: `<domain> <op> [arguments] [options]`.
 fn run_command(domain: &str, sub: &ArgMatches, json: bool) -> ExitCode {
     let usage = ExitCode::from(USAGE);
     sub.subcommand().map_or(usage, |(op, args)| {
@@ -139,26 +110,32 @@ fn run_command(domain: &str, sub: &ArgMatches, json: bool) -> ExitCode {
     })
 }
 
-fn run_operation(command: &CommandSpec, args: &ArgMatches, json: bool) -> ExitCode {
+fn run_operation(command: &CommandSpec, matches: &ArgMatches, json: bool) -> ExitCode {
     let mut options = Map::new();
     for option in command.options {
-        if option.choices.is_empty() {
-            if args.get_flag(option.cli) {
-                options.insert(option.json.to_owned(), Value::Bool(true));
-            }
-        } else if let Some(choice) = args.get_one::<String>(option.cli) {
-            options.insert(option.json.to_owned(), Value::String(choice.clone()));
-        }
+        let value = if option.kind == Kind::Flag {
+            matches.get_flag(option.cli).then_some(Value::Bool(true))
+        } else {
+            let text = matches.get_one::<String>(option.cli);
+            text.map(|text| value_of(option.kind, text))
+        };
+        options.extend(value.map(|value| (option.json.to_owned(), value)));
     }
-    let value = if command.takes_value {
-        args.get_one::<String>("value").map_or("", String::as_str)
-    } else {
-        ""
-    };
-    if command.takes_value && value == "-" {
-        return batch(command, &options, json);
+    let args: Vec<Value> = command
+        .params
+        .iter()
+        .filter_map(|(name, kind)| {
+            matches
+                .get_one::<String>(name)
+                .map(|text| value_of(*kind, text))
+        })
+        .collect();
+    if let ([(_, kind), ..], [first, rest @ ..]) = (command.params, args.as_slice())
+        && first == "-"
+    {
+        return batch(command, *kind, rest, &options, json);
     }
-    let outcome = call::invoke(command, value, &options);
+    let outcome = invoke(command, &args, &options);
     let text = result_line(&outcome, json);
     if outcome.is_ok() || json {
         println!("{text}");
@@ -168,18 +145,36 @@ fn run_operation(command: &CommandSpec, args: &ArgMatches, json: bool) -> ExitCo
     exit_code(outcome.is_err())
 }
 
-/// `-` as the value: one result line per input line, exit 1 if any line failed.
-fn batch(command: &CommandSpec, options: &Map<String, Value>, json: bool) -> ExitCode {
+fn invoke(
+    command: &CommandSpec,
+    args: &[Value],
+    options: &Map<String, Value>,
+) -> Result<Value, Failure> {
+    let id = command.id;
+    call::run(&Request { id, args, options })
+}
+
+/// `-` as the first argument, which is of this kind: one result line per input line, exit 1 if any
+/// line failed.
+fn batch(
+    command: &CommandSpec,
+    kind: Kind,
+    rest: &[Value],
+    options: &Map<String, Value>,
+    json: bool,
+) -> ExitCode {
     let mut failed = false;
     for line in io::stdin().lock().lines() {
-        let value = match line {
-            Ok(value) => value,
+        let line = match line {
+            Ok(line) => line,
             Err(error) => {
                 eprintln!("brasili: cannot read stdin: {error}");
                 return ExitCode::from(FAILED);
             }
         };
-        let outcome = call::invoke(command, &value, options);
+        let mut args = vec![value_of(kind, &line)];
+        args.extend_from_slice(rest);
+        let outcome = invoke(command, &args, options);
         failed |= outcome.is_err();
         println!("{}", result_line(&outcome, json));
     }
@@ -188,72 +183,16 @@ fn batch(command: &CommandSpec, options: &Map<String, Value>, json: bool) -> Exi
 
 /// The result of one call as text. Plain: the value, or `function: kind: message`.
 /// JSON: `{"returns": ...}` or `{"error": {"kind", "function", "message"}}`.
-fn result_line(outcome: &Result<Value, Error>, json: bool) -> String {
+fn result_line(outcome: &Result<Value, Failure>, json: bool) -> String {
     match (outcome, json) {
-        (Ok(value), false) => match value {
-            Value::String(text) => text.clone(),
-            other => other.to_string(),
-        },
+        (Ok(Value::String(text)), false) => text.clone(),
+        (Ok(value), false) => value.to_string(),
         (Ok(value), true) => json!({ "returns": value }).to_string(),
-        (Err(error), false) => {
-            format!(
-                "{}: {}: {}",
-                error.function(),
-                error.kind(),
-                error.message()
-            )
+        (Err(failure), false) => {
+            let (kind, function, message) = failure.parts();
+            format!("{function}: {kind}: {message}")
         }
-        (Err(error), true) => json!({
-            "error": {
-                "kind": error.kind(),
-                "function": error.function(),
-                "message": error.message(),
-            }
-        })
-        .to_string(),
-    }
-}
-
-/// `brasili api <api> <op> <ARGS...> [--base-url URL]`. Always prints JSON.
-fn run_api(sub: &ArgMatches) -> ExitCode {
-    let usage = ExitCode::from(USAGE);
-    sub.subcommand()
-        .and_then(|(api, api_sub)| api_sub.subcommand().map(|(op, args)| (api, op, args)))
-        .and_then(|(api, op, args)| {
-            API_OPS
-                .iter()
-                .find(|o| o.api == api && o.cli_op == op)
-                .map(|spec| (spec, args))
-        })
-        .map_or(usage, |(spec, args)| run_api_operation(spec, args))
-}
-
-fn run_api_operation(spec: &ApiOp, args: &ArgMatches) -> ExitCode {
-    let arguments: Map<String, Value> = spec
-        .args
-        .iter()
-        .filter_map(|name| {
-            args.get_one::<String>(name)
-                .map(|value| ((*name).to_owned(), Value::String(value.clone())))
-        })
-        .collect();
-    let base_url = args.get_one::<String>("base-url").map(String::as_str);
-    match generated::call_api(spec.id, base_url, &arguments) {
-        Ok(value) => {
-            println!("{value}");
-            ExitCode::SUCCESS
-        }
-        Err(error) => {
-            let body = json!({
-                "error": {
-                    "kind": error.kind.as_str(),
-                    "function": error.function,
-                    "message": error.message,
-                }
-            });
-            println!("{body}");
-            ExitCode::from(FAILED)
-        }
+        (Err(failure), true) => failure.to_json().to_string(),
     }
 }
 

@@ -4,8 +4,8 @@ import * as ibge from "../domains/ibge.js";
 
 type PinBcbSgsGetSeries = (
   code: number,
-  start: string,
-  end: string,
+  startDate: string,
+  endDate: string,
   options?: bcbSgs.GetSeriesOptions,
 ) => Promise<readonly bcbSgs.SeriesPoint[]>;
 export const pinBcbSgsGetSeries: PinBcbSgsGetSeries = bcbSgs.getSeries;

@@ -800,7 +800,10 @@
    "fixture": "listStates-x014",
    "options": {
     "timeout": -1
-   }
+   },
+   "tags": [
+    "bad-option-value"
+   ]
   },
   {
    "id": "ibge.listStates.x015",

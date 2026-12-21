@@ -2,7 +2,7 @@
 
 Writes src/generated/ of each package (core in packages/ts, apis in packages/ts/apis): registry.ts (function
 id -> native call with JSON adapters), pins.ts (every public signature, and every options literal, checked by
-tsc), and for core data.ts plus one module per data package. Hand-written domain code is not generated.
+tsc), and for core data.ts plus one module per large table. Hand-written domain code is not generated.
 The output must pass `biome format`, so a line over 100 columns is broken the way Biome breaks it.
 """
 
@@ -172,8 +172,8 @@ def row_table(name: str, table: model.RowTable) -> list[str]:
     return [*out, "];", ""]
 
 
-def packaged(name: str, table: model.RowTable) -> str:
-    """Return the module of a data package: one tuple per line, loaded only by the domain that reads it."""
+def large_table(name: str, table: model.RowTable) -> str:
+    """Return the module of a large table: one tuple per line, loaded only by the domain that reads it."""
     types = ", ".join(t for _, t in column_types(table))
     return "\n".join(
         [
@@ -188,7 +188,7 @@ def packaged(name: str, table: model.RowTable) -> str:
 
 
 def data_files(domains: list[model.Domain]) -> dict[str, str]:
-    """Return data.ts with every small table, and one module per data package."""
+    """Return data.ts with every small table, and one module per large table."""
     out = [f"// {model.HEADER}", ""]
     files: dict[str, str] = {}
     for d in domains:
@@ -196,8 +196,8 @@ def data_files(domains: list[model.Domain]) -> dict[str, str]:
             name = f"{names.camel(d.id)}{names.pascal(key)}"
             if isinstance(table, model.KeyTable):
                 out += key_table(name, table)
-            elif table.packaged:
-                files[f"{ROOTS[d.package]}/generated/{name}.ts"] = packaged(name, table)
+            elif table.large:
+                files[f"{ROOTS[d.package]}/generated/{name}.ts"] = large_table(name, table)
             else:
                 out += row_table(name, table)
     return {**files, f"{ROOTS['core']}/generated/data.ts": "\n".join(out)}

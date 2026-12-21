@@ -12,7 +12,12 @@ export const registry: Readonly<Record<string, Entry>> = {
   "bcbSgs.getSeries": {
     options: ["baseUrl", "timeout", "userAgent"],
     call: (a, o) =>
-      bcbSgs.getSeries(a[0] as number, a[1] as string, a[2] as string, o as bcbSgs.GetSeriesOptions),
+      bcbSgs.getSeries(
+        a[0] as number,
+        a[1] as string,
+        a[2] as string,
+        o as bcbSgs.GetSeriesOptions,
+      ),
   },
   "ibge.listStates": {
     options: ["baseUrl", "timeout", "userAgent"],

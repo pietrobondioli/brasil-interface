@@ -4,7 +4,7 @@ use std::error::Error;
 use std::io::{BufRead, BufReader, Write};
 use std::process::{Child, ChildStdout, Command, Stdio};
 
-use serde_json::{Value, json};
+use serde_json::{Map, Value, json};
 
 type TestResult = Result<(), Box<dyn Error>>;
 
@@ -15,18 +15,31 @@ struct Session {
 }
 
 impl Session {
-    fn start() -> Result<Self, Box<dyn Error>> {
+    /// `brasili mcp` with the given flags, initialised and ready for calls.
+    fn start(flags: &[&str]) -> Result<Self, Box<dyn Error>> {
         let mut child = Command::new(env!("CARGO_BIN_EXE_brasili"))
             .arg("mcp")
+            .args(flags)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .spawn()?;
         let stdout = BufReader::new(child.stdout.take().ok_or("stdout")?);
-        Ok(Self {
+        let mut session = Self {
             child,
             stdout,
             next_id: 1,
-        })
+        };
+        let init = session.request(
+            "initialize",
+            &json!({
+                "protocolVersion": "2025-06-18",
+                "capabilities": {},
+                "clientInfo": { "name": "test", "version": "0" }
+            }),
+        )?;
+        assert!(init.pointer("/capabilities/tools").is_some(), "{init}");
+        session.send(&json!({ "jsonrpc": "2.0", "method": "notifications/initialized" }))?;
+        Ok(session)
     }
 
     fn send(&mut self, message: &Value) -> Result<(), Box<dyn Error>> {
@@ -60,6 +73,31 @@ impl Session {
             &json!({ "name": name, "arguments": arguments }),
         )
     }
+
+    /// The tools the server lists, by name.
+    fn tools(&mut self) -> Result<Map<String, Value>, Box<dyn Error>> {
+        let listed = self.request("tools/list", &json!({}))?;
+        let tools = listed.get("tools").and_then(Value::as_array);
+        let tools = tools.ok_or("tools")?;
+        let named = tools
+            .iter()
+            .filter_map(|t| Some((t.get("name")?.as_str()?.to_owned(), t.clone())));
+        Ok(named.collect())
+    }
+
+    /// The JSON text of a call that works.
+    fn value(&mut self, name: &str, arguments: &Value) -> Result<Value, Box<dyn Error>> {
+        let result = self.call(name, arguments)?;
+        assert_eq!(result.get("isError"), Some(&json!(false)), "{result}");
+        text_of(&result)
+    }
+
+    /// The error of a call that does not.
+    fn error(&mut self, name: &str, arguments: &Value) -> Result<Value, Box<dyn Error>> {
+        let result = self.call(name, arguments)?;
+        assert_eq!(result.get("isError"), Some(&json!(true)), "{result}");
+        Ok(text_of(&result)?.get("error").cloned().ok_or("error")?)
+    }
 }
 
 impl Drop for Session {
@@ -70,190 +108,134 @@ impl Drop for Session {
     }
 }
 
+/// The text of a tool result, parsed as JSON.
+fn text_of(result: &Value) -> Result<Value, Box<dyn Error>> {
+    let text = result.pointer("/content/0/text").and_then(Value::as_str);
+    Ok(serde_json::from_str(text.ok_or("text")?)?)
+}
+
 #[test]
-fn lists_five_tools_and_calls_them() -> TestResult {
-    let mut session = Session::start()?;
-    let init = session.request(
-        "initialize",
-        &json!({
-            "protocolVersion": "2025-06-18",
-            "capabilities": {},
-            "clientInfo": { "name": "test", "version": "0" }
-        }),
-    )?;
-    assert!(init["capabilities"]["tools"].is_object(), "{init}");
-    session.send(&json!({ "jsonrpc": "2.0", "method": "notifications/initialized" }))?;
-
-    let listed = session.request("tools/list", &json!({}))?;
-    let names: Vec<&str> = listed["tools"]
-        .as_array()
-        .ok_or("tools")?
-        .iter()
-        .filter_map(|tool| tool["name"].as_str())
+fn offers_one_tool_per_kind_and_the_network_only_when_allowed() -> TestResult {
+    let mut names = vec![
+        "build", "convert", "format", "generate", "inspect", "lookup", "parse", "validate",
+    ];
+    let mut listed: Vec<String> = Session::start(&[])?
+        .tools()?
+        .into_iter()
+        .map(|t| t.0)
         .collect();
-    assert_eq!(
-        names,
-        ["validate", "format", "parse", "generate", "inspect"]
-    );
+    listed.sort();
+    assert_eq!(listed, names);
 
-    let valid = session.call(
-        "validate",
-        &json!({ "domain": "cpf", "op": "isValid", "args": ["529.982.247-25"] }),
+    names.insert(0, "api_call");
+    let tools = Session::start(&["--allow-network"])?.tools()?;
+    let mut listed: Vec<&String> = tools.keys().collect();
+    listed.sort();
+    assert_eq!(listed, names);
+
+    let options = &tools["api_call"]["inputSchema"]["properties"]["options"]["properties"];
+    assert_eq!(options["timeout"], json!({ "type": "integer" }));
+    assert_eq!(options.get("baseUrl"), None);
+    let args = &tools["build"]["inputSchema"]["properties"]["args"];
+    assert_eq!(args["items"], json!({ "type": ["object"] }));
+    let args = &tools["generate"]["inputSchema"]["properties"]["args"];
+    assert_eq!(args["maxItems"], 0);
+    Ok(())
+}
+
+#[test]
+fn calls_reach_the_library() -> TestResult {
+    let mut session = Session::start(&[])?;
+    for (tool, arguments, want) in [
+        (
+            "validate",
+            json!({ "domain": "cpf", "op": "isValid", "args": ["529.982.247-25"] }),
+            json!(true),
+        ),
+        (
+            "validate",
+            json!({ "domain": "date", "op": "isHoliday", "args": ["2024-07-09"], "options": { "uf": "SP" } }),
+            json!(true),
+        ),
+        (
+            "lookup",
+            json!({ "domain": "municipality", "op": "getCodeByName", "args": ["São Paulo", "SP"] }),
+            json!("3550308"),
+        ),
+    ] {
+        assert_eq!(session.value(tool, &arguments)?, want, "{arguments}");
+    }
+    let input =
+        json!({ "pixKey": "+5561912345678", "merchantName": "Ana", "merchantCity": "Brasilia" });
+    let code = session.value(
+        "build",
+        &json!({ "domain": "pixCode", "op": "build", "args": [input] }),
     )?;
-    assert_eq!(valid["isError"], false, "{valid}");
-    assert_eq!(valid["content"][0]["text"], "true");
-
-    let info = session.call(
+    let info = session.value(
         "inspect",
-        &json!({ "domain": "cpf", "op": "getInfo", "args": ["529.982.247-25"] }),
+        &json!({ "domain": "pixCode", "op": "getInfo", "args": [code] }),
     )?;
-    let text = info["content"][0]["text"].as_str().ok_or("text")?;
-    let record: Value = serde_json::from_str(text)?;
-    assert_eq!(record["fiscalRegion"], "7");
-
-    let bad = session.call(
+    assert_eq!(info["merchantName"], "Ana");
+    let error = session.error(
         "format",
         &json!({ "domain": "cpf", "op": "format", "args": ["123"] }),
     )?;
-    assert_eq!(bad["isError"], true);
-    let error: Value = serde_json::from_str(bad["content"][0]["text"].as_str().ok_or("text")?)?;
-    assert_eq!(error["error"]["kind"], "invalid_input");
-
-    // An op of another kind is not in this tool.
-    let wrong = session.call(
-        "format",
-        &json!({ "domain": "cpf", "op": "isValid", "args": ["529.982.247-25"] }),
-    )?;
-    assert_eq!(wrong["isError"], true, "{wrong}");
-
-    let api = session.call(
-        "api_call",
-        &json!({ "api": "ibge", "op": "listStates", "args": {} }),
-    )?;
-    assert_eq!(
-        api["isError"], true,
-        "api_call is off without --allow-network: {api}"
-    );
+    assert_eq!(error["kind"], "invalid_input");
     Ok(())
 }
 
-/// One `brasili mcp` session with the given flags, initialised and ready for calls.
-fn started(flags: &[&str]) -> Result<Session, Box<dyn Error>> {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_brasili"))
-        .arg("mcp")
-        .args(flags)
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .spawn()?;
-    let stdout = BufReader::new(child.stdout.take().ok_or("stdout")?);
-    let mut session = Session {
-        child,
-        stdout,
-        next_id: 1,
-    };
-    session.request(
-        "initialize",
-        &json!({ "protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": { "name": "t", "version": "0" } }),
-    )?;
-    session.send(&json!({ "jsonrpc": "2.0", "method": "notifications/initialized" }))?;
-    Ok(session)
-}
-
-/// The text of a tool result, parsed as JSON.
-fn error_of(result: &Value) -> Result<Value, Box<dyn Error>> {
-    assert_eq!(result["isError"], true, "{result}");
-    let text = result
-        .pointer("/content/0/text")
-        .and_then(Value::as_str)
-        .ok_or("text")?;
-    Ok(serde_json::from_str(text)?)
-}
-
 #[test]
-fn bad_calls_are_error_results_with_spec_kinds() -> TestResult {
-    let mut session = started(&[])?;
-    let cases = [
-        json!({ "domain": "nope", "op": "x", "args": [] }),
-        json!({ "domain": "cpf", "op": "isValid", "args": "x" }),
-        json!({ "domain": "cpf", "op": "isValid", "args": [] }),
-        json!({ "domain": "cpf", "op": "generate", "args": ["x"] }),
-        json!({ "domain": "cpf", "op": "isValid", "args": ["x"], "options": "x" }),
-        json!({ "domain": "cpf", "op": "isValid", "args": ["x"], "options": { "bogus": true } }),
-        json!({ "domain": "cpf", "op": "generate", "args": [], "options": { "formatted": "yes" } }),
-        json!({ "domain": "voterId", "op": "isValid", "args": ["x"], "options": { "mode": "loose" } }),
-        json!({ "domain": "voterId", "op": "isValid", "args": ["x"], "options": { "mode": 1 } }),
-    ];
-    for arguments in cases {
-        let result = session.call("validate", &arguments)?;
-        let error = error_of(&result)?;
-        assert!(error["error"]["kind"].is_string(), "{arguments}: {result}");
-    }
-    // Each option check of the generated dispatch, on the tool that owns the op.
-    let refused = [
+fn bad_calls_are_invalid_argument() -> TestResult {
+    let mut session = Session::start(&["--allow-network"])?;
+    for (tool, arguments) in [
+        (
+            "validate",
+            json!({ "domain": "nope", "op": "x", "args": [] }),
+        ),
+        // An op of another kind is not in this tool.
         (
             "format",
-            json!({ "domain": "cpf", "op": "format", "args": ["x"], "options": { "obfuscate": "x" } }),
+            json!({ "domain": "cpf", "op": "isValid", "args": ["x"] }),
         ),
         (
-            "generate",
-            json!({ "domain": "cpf", "op": "generate", "args": [], "options": { "formatted": "x" } }),
+            "validate",
+            json!({ "domain": "cpf", "op": "isValid", "args": "x" }),
         ),
         (
-            "generate",
-            json!({ "domain": "cnpj", "op": "generate", "args": [], "options": { "formatted": "x" } }),
+            "validate",
+            json!({ "domain": "cpf", "op": "isValid", "args": [] }),
         ),
         (
-            "generate",
-            json!({ "domain": "pis", "op": "generate", "args": [], "options": { "formatted": "x" } }),
+            "validate",
+            json!({ "domain": "cpf", "op": "isValid", "args": ["x"], "options": "x" }),
         ),
-    ];
-    for (tool, arguments) in refused {
-        let result = session.call(tool, &arguments)?;
-        assert_eq!(
-            error_of(&result)?["error"]["kind"],
-            "invalid_argument",
-            "{arguments}"
-        );
+        (
+            "validate",
+            json!({ "domain": "cpf", "op": "isValid", "args": ["x"], "options": { "bogus": true } }),
+        ),
+        (
+            "api_call",
+            json!({ "domain": "ibge", "op": "listMunicipalities", "args": ["XX"] }),
+        ),
+        // A tool call must not choose the host.
+        (
+            "api_call",
+            json!({ "domain": "ibge", "op": "listStates", "args": [], "options": { "baseUrl": "http://127.0.0.1:9" } }),
+        ),
+    ] {
+        let error = session.error(tool, &arguments)?;
+        assert_eq!(error["kind"], "invalid_argument", "{arguments}");
     }
-    // generate takes no value: no args is right, one arg is an error.
-    let made = session.call(
-        "generate",
-        &json!({ "domain": "cpf", "op": "generate", "args": [] }),
-    )?;
-    assert_eq!(made["isError"], false, "{made}");
-    let refused = session.call(
-        "generate",
-        &json!({ "domain": "cpf", "op": "generate", "args": ["x"] }),
-    )?;
-    assert_eq!(error_of(&refused)?["error"]["kind"], "invalid_argument");
     Ok(())
 }
 
 #[test]
-fn api_call_is_listed_and_checked_with_network_allowed() -> TestResult {
-    let mut session = started(&["--allow-network"])?;
-    let listed = session.request("tools/list", &json!({}))?;
-    let names: Vec<&str> = listed["tools"]
-        .as_array()
-        .ok_or("tools")?
-        .iter()
-        .filter_map(|tool| tool["name"].as_str())
-        .collect();
-    assert!(names.contains(&"api_call"), "{names:?}");
-
-    let cases = [
-        json!({ "api": "ibge", "op": "nope", "args": {} }),
-        json!({ "api": "ibge", "op": "listMunicipalities", "args": "x" }),
-        json!({ "api": "ibge", "op": "listMunicipalities", "args": {} }),
-        json!({ "api": "ibge", "op": "getMunicipality", "args": { "code": "abc" } }),
-        json!({ "api": "ibge", "op": "listMunicipalities" }),
-        json!({ "api": "ibge", "op": "getMunicipality", "args": {} }),
-    ];
-    for arguments in cases {
-        let result = session.call("api_call", &arguments)?;
-        let error = error_of(&result)?;
-        assert_eq!(error["error"]["kind"], "invalid_argument", "{arguments}");
-    }
+fn api_call_is_refused_without_the_flag() -> TestResult {
+    let error = Session::start(&[])?.error(
+        "api_call",
+        &json!({ "domain": "ibge", "op": "listStates", "args": [] }),
+    )?;
+    assert_eq!(error["kind"], "invalid_argument");
     Ok(())
 }
 

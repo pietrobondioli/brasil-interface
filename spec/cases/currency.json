@@ -1581,6 +1581,62 @@
     "rule": "C-ERR-1"
    },
    "tags": []
+  },
+  {
+   "id": "currency.format.0007",
+   "fn": "currency.format",
+   "args": [
+    "0100"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "R$ 100,00"
+   },
+   "rules": [
+    "currency.R19"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R19"
+   }
+  },
+  {
+   "id": "currency.format.0008",
+   "fn": "currency.format",
+   "args": [
+    "0000"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "R$ 0,00"
+   },
+   "rules": [
+    "currency.R19"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R19"
+   }
+  },
+  {
+   "id": "currency.format.0009",
+   "fn": "currency.format",
+   "args": [
+    ".50"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R19"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R19"
+   }
   }
  ]
 }

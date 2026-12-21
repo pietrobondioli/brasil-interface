@@ -1,8 +1,8 @@
 [package]
 name = "brasil_interface"
-description = "Brazilian documents (CPF, CNPJ, PIS, CNH, voter ID, RENAVAM) from one cited spec"
+description = "Brazilian documents, municipalities, holidays, amounts in words, Pix codes and boletos from one cited spec"
 readme = "README.md"
-keywords = ["brazil", "cpf", "cnpj", "validation", "check-digit"]
+keywords = ["brazil", "cpf", "cnpj", "validation", "boleto"]
 categories = ["value-formatting", "parser-implementations"]
 version.workspace = true
 edition.workspace = true

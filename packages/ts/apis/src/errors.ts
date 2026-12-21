@@ -16,8 +16,13 @@ export class BrasilInterfaceApiError extends Error {
   /** On `rate_limited`, how many milliseconds the API asked to wait, when it said so. */
   readonly retryAfter: number | null;
 
-  constructor(kind: ApiErrorKind, fn: string, message: string, retryAfter: number | null = null) {
-    super(message);
+  constructor(
+    kind: ApiErrorKind,
+    fn: string,
+    message: string,
+    { retryAfter = null, cause }: { retryAfter?: number | null; cause?: unknown } = {},
+  ) {
+    super(message, { cause });
     this.name = "BrasilInterfaceApiError";
     this.kind = kind;
     this.function = fn;

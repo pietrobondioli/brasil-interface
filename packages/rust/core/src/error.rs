@@ -104,6 +104,16 @@ pub const fn bad_check_digit(function: &'static str) -> Error {
     }
 }
 
+/// An option or an argument other than the value is wrong (C-SIG-12).
+pub const fn invalid_argument(function: &'static str, message: &'static str) -> Error {
+    Error::InvalidArgument { function, message }
+}
+
+/// A rule or a row on hold (C-SIG-1).
+pub const fn unsupported(function: &'static str, message: &'static str) -> Error {
+    Error::Unsupported { function, message }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

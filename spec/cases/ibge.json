@@ -181,6 +181,30 @@
    "fixture": "sem-requisicao"
   },
   {
+   "id": "ibge.getMunicipality.0006",
+   "fn": "ibge.getMunicipality",
+   "args": [
+    "5101837"
+   ],
+   "options": {},
+   "expect": {
+    "returns": {
+     "ibgeCode": "5101837",
+     "name": "Boa Esperança do Norte",
+     "uf": "MT"
+    }
+   },
+   "rules": [
+    "ibge.R5",
+    "ibge.R8"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "ibge.R8"
+   },
+   "fixture": "municipio-sem-microrregiao"
+  },
+  {
    "id": "ibge.listMunicipalities.0001",
    "fn": "ibge.listMunicipalities",
    "args": [
@@ -436,6 +460,52 @@
    "source": {
     "kind": "derived",
     "rule": "ibge.R4"
+   },
+   "fixture": "regioes"
+  },
+  {
+   "id": "ibge.listRegions.0002",
+   "fn": "ibge.listRegions",
+   "args": [],
+   "options": {
+    "baseUrl": "https://servicodados.ibge.gov.br/"
+   },
+   "expect": {
+    "returns": [
+     {
+      "ibgeCode": "5",
+      "code": "CO",
+      "name": "Centro-Oeste"
+     },
+     {
+      "ibgeCode": "1",
+      "code": "N",
+      "name": "Norte"
+     },
+     {
+      "ibgeCode": "2",
+      "code": "NE",
+      "name": "Nordeste"
+     },
+     {
+      "ibgeCode": "4",
+      "code": "S",
+      "name": "Sul"
+     },
+     {
+      "ibgeCode": "3",
+      "code": "SE",
+      "name": "Sudeste"
+     }
+    ]
+   },
+   "rules": [
+    "ibge.R4",
+    "ibge.R14"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NET-2"
    },
    "fixture": "regioes"
   },
@@ -752,6 +822,51 @@
    "tags": [
     "network",
     "synthetic"
+   ]
+  },
+  {
+   "id": "ibge.listStates.0003",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "timeout": 0
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NET-2"
+   },
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "ibge.listStates.0004",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "mode": "strict"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-1"
+   },
+   "fixture": "sem-requisicao",
+   "tags": [
+    "unknown-option"
    ]
   }
  ]

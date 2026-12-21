@@ -1,231 +1,127 @@
 //! In-process checks of the eval program. Every spec case goes through the handler the eval
 //! binary uses, and is judged as `tools/conformance/run.py` judges it.
 
-use std::collections::BTreeSet;
+mod replay;
+
 use std::error::Error;
-use std::fs;
 use std::io::{self, Write};
-use std::path::{Path, PathBuf};
+use std::sync::Mutex;
+use std::thread;
 
 use regex::Regex;
 use serde_json::{Value, json};
 
-use brasil_interface_conformance::{generated, respond_with, serve};
+use brasil_interface_conformance::{respond, respond_with, serve};
+use replay::{NETWORK, Replay, cases, domain, get};
 
 type TestResult = Result<(), Box<dyn Error>>;
 
-fn respond(line: &str) -> Value {
-    respond_with(line, generated::dispatch)
-}
-
-/// The repo root: the first ancestor of this crate that has `spec-draft/cases`.
-fn repo_root() -> Result<PathBuf, Box<dyn Error>> {
-    if let Some(root) = std::env::var_os("BRASIL_REPO_ROOT") {
-        return Ok(PathBuf::from(root));
-    }
-    let root = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .ancestors()
-        .find(|dir| dir.join("spec-draft/cases").is_dir())
-        .ok_or("spec-draft/cases above the crate")?;
-    Ok(root.to_path_buf())
-}
-
-fn read_json(path: &Path) -> Result<Value, Box<dyn Error>> {
-    Ok(serde_json::from_str(&fs::read_to_string(path)?)?)
-}
-
-/// Every case file under `spec-draft/cases`, sorted by name.
-fn case_docs(root: &Path) -> Result<Vec<Value>, Box<dyn Error>> {
-    let mut files: Vec<PathBuf> = Vec::new();
-    for entry in fs::read_dir(root.join("spec-draft/cases"))? {
-        files.push(entry?.path());
-    }
-    files.retain(|path| path.extension().is_some_and(|ext| ext == "json"));
-    files.sort();
-    files.iter().map(|path| read_json(path)).collect()
+fn request(case: &Value, options: &Value) -> String {
+    json!({ "fn": get(case, "fn"), "args": get(case, "args"), "options": options }).to_string()
 }
 
 /// Why a reply does not meet a case, or `None` (the rules of `run.py` `check`).
 fn verdict(case: &Value, got: &Value) -> Result<Option<String>, Box<dyn Error>> {
-    let expect = &case["expect"];
+    let expect = &get(case, "expect");
     if let Some(error) = expect.get("error") {
-        let want = json!({ "error": { "kind": error["kind"], "function": case["fn"] } });
-        return Ok((got != &want).then(|| format!("want {want}, got {got}")));
+        let want = json!({ "kind": get(error, "kind"), "function": get(case, "fn") });
+        let mut plain = get(got, "error").clone();
+        let waited = plain
+            .as_object_mut()
+            .and_then(|e| e.remove("retryAfter"))
+            .and_then(|v| v.as_f64());
+        // A Retry-After date is read a moment after the server wrote it.
+        let ok = match (get(error, "retryAfter").as_f64(), waited) {
+            (Some(want), Some(got)) => (want - got).abs() <= 2.0,
+            (want, got) => want.is_none() && got.is_none(),
+        };
+        return Ok((plain != want || !ok).then(|| format!("want {error}, got {got}")));
     }
     if let Some(pattern) = expect.get("matches").and_then(Value::as_str) {
         let full = Regex::new(&format!(r"\A(?:{pattern})\z"))?;
-        let ok = got["returns"]
+        let ok = get(got, "returns")
             .as_str()
             .is_some_and(|text| full.is_match(text));
         return Ok((!ok).then(|| format!("{got} !~ /{pattern}/")));
     }
-    let want = json!({ "returns": expect["returns"] });
+    let want = json!({ "returns": get(expect, "returns") });
     Ok((got != &want).then(|| format!("want {want}, got {got}")))
 }
 
+fn failure(case: &Value, got: &Value) -> Option<String> {
+    let reason = verdict(case, got).unwrap_or_else(|error| Some(error.to_string()))?;
+    Some(format!("{}: {reason}", get(case, "id")))
+}
+
+fn assert_none(failures: &[String]) {
+    let count = failures.len();
+    assert!(count == 0, "{count} failures:\n{}", failures.join("\n"));
+}
+
 #[test]
-fn every_spec_case_passes() -> TestResult {
-    let root = repo_root()?;
-    let conformance: Value =
-        read_json(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../conformance.json"))?;
-    let na_tags: BTreeSet<String> = conformance["na_tags"]
-        .as_array()
-        .ok_or("na_tags")?
+fn every_core_case_passes() -> TestResult {
+    let mut core = cases("spec/cases")?;
+    core.retain(|c| !NETWORK.contains(&domain(c)) && c["expect"].get("property").is_none());
+    assert!(core.len() > 600, "only {} cases", core.len());
+    let failures: Vec<String> = core
         .iter()
-        .filter_map(|tag| tag.as_str().map(str::to_owned))
+        .filter_map(|c| {
+            let options = c.get("options").cloned().unwrap_or_else(|| json!({}));
+            failure(c, &respond(&request(c, &options)))
+        })
         .collect();
-    let mut ran = 0;
-    let mut failures = Vec::new();
-    for doc in case_docs(&root)? {
-        for case in doc["cases"].as_array().ok_or("cases")? {
-            let tagged_na = case["tags"]
-                .as_array()
-                .into_iter()
-                .flatten()
-                .filter_map(Value::as_str)
-                .any(|tag| na_tags.contains(tag));
-            if tagged_na || case["expect"].get("property").is_some() {
-                continue;
-            }
-            ran += 1;
-            let mut request = json!({ "fn": case["fn"], "args": case["args"] });
-            if let Some(options) = case.get("options") {
-                request["options"] = options.clone();
-            }
-            let got = respond(&request.to_string());
-            if let Some(reason) = verdict(case, &got)? {
-                failures.push(format!("{}: {reason}", case["id"]));
-            }
-        }
-    }
-    assert!(ran > 200, "only {ran} cases ran");
-    assert!(
-        failures.is_empty(),
-        "{} failures:\n{}",
-        failures.len(),
-        failures.join("\n")
-    );
+    assert_none(&failures);
     Ok(())
 }
 
-/// Requests the eval must answer with a crash, and a fragment of each crash message.
-const CRASHES: &[(&str, &str)] = &[
-    ("not json", "bad request: not json"),
-    (r#"{"fn":"nope.isValid"}"#, "unknown function nope.isValid"),
-    (r#"{"fn":"cpf"}"#, "unknown function cpf."),
-    (r#"{"fn":"cpf.nope"}"#, "unknown function cpf.nope"),
-    (r#"{"fn":"cnpj.nope"}"#, "unknown function cnpj.nope"),
-    (r#"{"fn":"pis.nope"}"#, "unknown function pis.nope"),
-    (r#"{"fn":"cnh.nope"}"#, "unknown function cnh.nope"),
-    (r#"{"fn":"voterId.nope"}"#, "unknown function voterId.nope"),
-    (r#"{"fn":"renavam.nope"}"#, "unknown function renavam.nope"),
-    (
-        r#"{"fn":"cpf.isValid","args":[1]}"#,
-        "argument 0 is not a string",
-    ),
-    (
-        r#"{"fn":"cpf.format","args":[1]}"#,
-        "argument 0 is not a string",
-    ),
-    (
-        r#"{"fn":"cpf.parse","args":[]}"#,
-        "argument 0 is not a string",
-    ),
-    (
-        r#"{"fn":"cpf.getInfo","args":[1]}"#,
-        "argument 0 is not a string",
-    ),
-    (
-        r#"{"fn":"cnpj.isValid","args":[1]}"#,
-        "argument 0 is not a string",
-    ),
-    (
-        r#"{"fn":"cnpj.format","args":[1]}"#,
-        "argument 0 is not a string",
-    ),
-    (
-        r#"{"fn":"cnpj.parse","args":[1]}"#,
-        "argument 0 is not a string",
-    ),
-    (
-        r#"{"fn":"pis.isValid","args":[1]}"#,
-        "argument 0 is not a string",
-    ),
-    (
-        r#"{"fn":"pis.format","args":[1]}"#,
-        "argument 0 is not a string",
-    ),
-    (
-        r#"{"fn":"pis.parse","args":[1]}"#,
-        "argument 0 is not a string",
-    ),
-    (
-        r#"{"fn":"cnh.isValid","args":[1]}"#,
-        "argument 0 is not a string",
-    ),
-    (
-        r#"{"fn":"cnh.parse","args":[1]}"#,
-        "argument 0 is not a string",
-    ),
-    (
-        r#"{"fn":"voterId.isValid","args":[1]}"#,
-        "argument 0 is not a string",
-    ),
-    (
-        r#"{"fn":"voterId.parse","args":[1]}"#,
-        "argument 0 is not a string",
-    ),
-    (
-        r#"{"fn":"voterId.getInfo","args":[1]}"#,
-        "argument 0 is not a string",
-    ),
-    (
-        r#"{"fn":"renavam.isValid","args":[1]}"#,
-        "argument 0 is not a string",
-    ),
-    (
-        r#"{"fn":"cpf.format","args":["x"],"options":{"obfuscate":1}}"#,
-        "option obfuscate is not a boolean",
-    ),
-    (
-        r#"{"fn":"cpf.generate","options":{"formatted":"yes"}}"#,
-        "option formatted is not a boolean",
-    ),
-    (
-        r#"{"fn":"cnpj.generate","options":{"formatted":1}}"#,
-        "option formatted is not a boolean",
-    ),
-    (
-        r#"{"fn":"pis.generate","options":{"formatted":1}}"#,
-        "option formatted is not a boolean",
-    ),
-    (
-        r#"{"fn":"voterId.isValid","args":["x"],"options":{"mode":1}}"#,
-        "option mode is not a string",
-    ),
-    (
-        r#"{"fn":"voterId.isValid","args":["x"],"options":{"mode":"loose"}}"#,
-        "option mode=loose has no variant",
-    ),
-];
+/// One thread per case: a case with retries sleeps 3 seconds.
+#[test]
+fn every_network_case_passes() -> TestResult {
+    let mut network = cases("spec/cases")?;
+    network.retain(|c| NETWORK.contains(&domain(c)));
+    network.extend(cases("tools/replay/cases")?);
+    assert!(network.len() > 80, "only {} cases", network.len());
+    let replay = Replay::start()?;
+    let run = |case: &Value| {
+        let mut options = case.get("options").cloned().unwrap_or_else(|| json!({}));
+        options["baseUrl"] = json!(replay.base_url(case));
+        let got = respond(&request(case, &options));
+        let unmet = replay.unmet(case).unwrap_or_else(|error| error.to_string());
+        let requests = (!unmet.is_empty()).then(|| format!("{}: {unmet}", case["id"]));
+        failure(case, &got).or(requests)
+    };
+    let failures = Mutex::new(Vec::new());
+    thread::scope(|scope| {
+        for case in &network {
+            scope.spawn(|| {
+                let failure = run(case);
+                failures.lock().unwrap().extend(failure);
+            });
+        }
+    });
+    let failures = failures.into_inner().unwrap();
+    assert_none(&failures);
+    Ok(())
+}
 
 #[test]
-fn bad_requests_and_arguments_are_crashes() {
-    for &(request, want) in CRASHES {
-        let got = respond(request);
-        let crash = got["crash"].as_str().unwrap_or_default();
-        assert!(
-            crash.contains(want),
-            "{request}: want crash {want:?}, got {got}"
-        );
+fn bad_requests_are_crashes() {
+    for (request, want) in [
+        ("not json", "bad request: not json"),
+        (r#"{"fn":"nope.isValid"}"#, "unknown function nope.isValid"),
+        (r#"{"fn":"cpf"}"#, "unknown function cpf"),
+        (
+            r#"{"fn":"cpf.isValid","args":[1]}"#,
+            "argument 0 is not a string",
+        ),
+    ] {
+        assert_eq!(respond(request), json!({ "crash": want }), "{request}");
     }
 }
 
 #[test]
 fn a_panic_in_dispatch_is_a_crash_not_an_exit() {
-    let got = respond_with(r#"{"fn":"cpf.isValid","args":["x"]}"#, |_, _, _| {
-        panic!("boom")
-    });
+    let got = respond_with(r#"{"fn":"cpf.isValid","args":["x"]}"#, |_| panic!("boom"));
     assert_eq!(got, json!({ "crash": "panic" }));
 }
 

@@ -888,6 +888,74 @@
    }
   },
   {
+   "id": "boleto.getInfo.0032",
+   "fn": "boleto.getInfo",
+   "args": [
+    "00195166600000123450123456789012345678901234"
+   ],
+   "options": {
+    "asOf": "9999-12-31"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "boleto.R19",
+    "boleto.R23"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "boleto.R19"
+   }
+  },
+  {
+   "id": "boleto.getInfo.0033",
+   "fn": "boleto.getInfo",
+   "args": [
+    "00197600000000123450123456789012345678901234"
+   ],
+   "options": {
+    "asOf": "0001-01-01"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "boleto.R19",
+    "boleto.R23"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "boleto.R19"
+   }
+  },
+  {
+   "id": "boleto.getInfo.0034",
+   "fn": "boleto.getInfo",
+   "args": [
+    ""
+   ],
+   "options": {
+    "asOf": "2026-02-30"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "boleto.R23"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-12"
+   }
+  },
+  {
    "id": "boleto.isValid.0001",
    "fn": "boleto.isValid",
    "args": [

@@ -780,6 +780,29 @@
    ]
   },
   {
+   "id": "date.getHolidays.0014",
+   "fn": "date.getHolidays",
+   "args": [
+    0
+   ],
+   "options": {
+    "uf": "ES"
+   },
+   "expect": {
+    "error": {
+     "kind": "unsupported"
+    }
+   },
+   "rules": [
+    "date.R7",
+    "date.R16"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-12"
+   }
+  },
+  {
    "id": "date.isHoliday.0001",
    "fn": "date.isHoliday",
    "args": [

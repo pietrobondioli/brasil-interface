@@ -1,6 +1,6 @@
 # brasil_interface
 
-Check digits, masks and test data for Brazilian documents: CPF, CNPJ, PIS, CNH, voter ID and RENAVAM. Zero runtime dependencies.
+Brazilian documents (CPF, CNPJ, PIS, CNH, voter ID, RENAVAM, state registration), IBGE municipality codes, holidays, amounts in words, Pix codes and boletos. Zero runtime dependencies. The public API clients are in `brasil_interface_apis`.
 
 ```rust
 use brasil_interface::cpf;

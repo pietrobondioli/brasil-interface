@@ -1,6 +1,6 @@
 [package]
 name = "brasil_interface_conformance"
-description = "Eval program that runs the shared conformance cases against brasil_interface"
+description = "Eval program that runs the shared conformance cases against both library crates"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -13,11 +13,14 @@ path = "src/main.rs"
 
 [dependencies]
 brasil_interface = { path = "../core" }
+brasil_interface_apis = { path = "../apis" }
+brasili = { path = "../cli" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
 [dev-dependencies]
 regex = "1"
+ureq = "3"
 
 [lints]
 workspace = true

@@ -92,13 +92,13 @@ class ContractFunction(TypedDict):
 
 
 class DataTable(TypedDict):
-    """A `data` table of a contract: `values` by key, `columns` and `rows`, or the `package` that holds the rows."""
+    """A `data` table of a contract: `values` by key, `columns` and `rows`, or the `table` file that holds the rows."""
 
     rule: str
     values: NotRequired[dict[str, str | list[str]]]
     columns: NotRequired[list[str]]
     rows: NotRequired[list[list[str | None]]]
-    package: NotRequired[str]
+    table: NotRequired[str]
 
 
 @dataclass
@@ -111,12 +111,12 @@ class KeyTable:
 
 @dataclass
 class RowTable:
-    """A table of rows. An absent cell is None. `packaged` marks a data package, too large for a contract."""
+    """A table of rows. An absent cell is None. `large` marks a table with its own file in spec/data."""
 
     rule: str
     columns: list[str]
     rows: list[list[str | None]]
-    packaged: bool
+    large: bool
 
 
 class ErrorRef(TypedDict):
@@ -203,6 +203,17 @@ class Function:
     provenance: str
     mcp_tool: str
 
+    @property
+    def can_fail(self) -> bool:
+        """Return whether a language with typed options can fail here (contract-format section 5, Errors).
+
+        `invalid_argument` alone counts only when an argument or option can hold a bad value of its type.
+        """
+        types = [*(p["type"] for p in self.params), *(o.type for o in self.options)]
+        bad_values = any(t in ("uf", "int", "date") or t.startswith("record<") for t in types)
+        return any(e != "invalid_argument" or bad_values for e in self.errors)
+
+
 @dataclass
 class Domain:
     """A domain in the model: its contract, its functions and its record types."""
@@ -219,25 +230,25 @@ class Domain:
 
     @property
     def tables(self) -> dict[str, KeyTable | RowTable]:
-        """Return the `data` tables, with data packages read from spec/data."""
+        """Return the `data` tables, with large ones read from spec/data."""
         return {key: read_table(raw) for key, raw in self.contract.get("data", {}).items()}
 
 
 def read_table(raw: DataTable) -> KeyTable | RowTable:
-    """Return one `data` table. `-` and null both mean an absent cell; citation columns are dropped."""
+    """Return one `data` table, without its citation columns."""
     if "values" in raw:
         return KeyTable(raw["rule"], raw["values"])
-    package = raw.get("package")
-    if package is not None:
-        path = ROOT / "spec/data" / f"{package.removeprefix('data.')}.json"
+    table = raw.get("table")
+    if table is not None:
+        path = ROOT / "spec/data" / f"{table.removeprefix('data.')}.json"
         raw = cast("DataTable", json.loads(path.read_text()))
     columns, rows = raw.get("columns", []), raw.get("rows", [])
     keep = [i for i, c in enumerate(columns) if c not in CITATION_COLUMNS]
     return RowTable(
         rule=raw["rule"],
         columns=[columns[i] for i in keep],
-        rows=[[None if row[i] == "-" else row[i] for i in keep] for row in rows],
-        packaged=package is not None,
+        rows=[[row[i] for i in keep] for row in rows],
+        large=table is not None,
     )
 
 

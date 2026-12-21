@@ -1,9 +1,7 @@
 // What the spec cases leave out for the pilot domains: TypeScript-only values and rare branches.
 import { describe, expect, it } from "vitest";
-import { boleto, currency, date, ie, municipality, pixCode } from "../src/index.js";
+import { boleto, date, ie, municipality, pixCode } from "../src/index.js";
 import { thrown } from "./helpers.js";
-
-const PIX = { pixKey: "a@b.com", merchantName: "Fulano", merchantCity: "BRASILIA" };
 
 describe("options", () => {
   it("treats a null uf or asOf as absent", () => {
@@ -24,6 +22,15 @@ describe("options", () => {
     // U+017F upper-cases to S, but it is not an ASCII letter.
     expect(thrown(() => municipality.getCodeByName("", "ſp"))).toMatchObject({
       kind: "invalid_argument",
+    });
+  });
+});
+
+describe("pixCode.build", () => {
+  it.each([null, "x", 1])("refuses %o as the input", (input) => {
+    expect(thrown(() => pixCode.build(input as never))).toMatchObject({
+      kind: "invalid_argument",
+      function: "pixCode.build",
     });
   });
 });

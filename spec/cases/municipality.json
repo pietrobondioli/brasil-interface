@@ -722,6 +722,28 @@
    "tags": [
     "cap-edge"
    ]
+  },
+  {
+   "id": "municipality.getCodeByName.0024",
+   "fn": "municipality.getCodeByName",
+   "args": [
+    "",
+    "XX"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "municipality.R2",
+    "municipality.R5"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-12"
+   }
   }
  ]
 }

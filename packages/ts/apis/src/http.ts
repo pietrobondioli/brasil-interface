@@ -32,8 +32,10 @@ const LONGEST_TIMER = 2_147_483_647;
 /** Waits before the first and the second retry (C-NET-3). */
 const WAITS = [1000, 2000];
 const RETRY_STATUS = [502, 503, 504];
+const FINAL_SLASH = /\/$/u;
 const SECONDS = /^[0-9]+$/u;
-const HTTP_DATE = /^[A-Z][a-z]{2}, [0-9]{2} [A-Z][a-z]{2} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT$/u;
+const HTTP_DATE =
+  /^[A-Z][a-z]{2}, [0-9]{2} [A-Z][a-z]{2} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT$/u;
 
 /** The client for a call, or `invalid_argument` for an option it does not have or a bad value. */
 export function clientOf(fn: string, defaultUrl: string, options: ClientOptions = {}): Client {
@@ -60,7 +62,7 @@ export function clientOf(fn: string, defaultUrl: string, options: ClientOptions 
       `${fn}: timeout must be a whole number of milliseconds above 0`,
     );
   }
-  return { fn, baseUrl: baseUrl.replace(/\/$/u, ""), timeout, userAgent };
+  return { fn, baseUrl: baseUrl.replace(FINAL_SLASH, ""), timeout, userAgent };
 }
 
 /** Milliseconds a `Retry-After` header asks for, or null for one in neither of its two forms. */
@@ -82,7 +84,7 @@ async function request(client: Client, path: string): Promise<Reply> {
     });
     if (response.status === 429) {
       const retryAfter = retryAfterOf(response.headers.get("retry-after") ?? "");
-      throw new BrasilInterfaceApiError("rate_limited", fn, `${fn}: HTTP 429`, retryAfter);
+      throw new BrasilInterfaceApiError("rate_limited", fn, `${fn}: HTTP 429`, { retryAfter });
     }
     return { status: response.status, text: await response.text() };
   } catch (error) {
@@ -90,7 +92,7 @@ async function request(client: Client, path: string): Promise<Reply> {
       throw error;
     }
     const kind = signal.aborted ? "timeout" : "network";
-    throw new BrasilInterfaceApiError(kind, fn, `${fn}: ${String(error)}`);
+    throw new BrasilInterfaceApiError(kind, fn, `${fn}: ${kind}`, { cause: error });
   }
 }
 
@@ -123,12 +125,12 @@ export async function get(client: Client, path: string, attempt = 0): Promise<Re
   return get(client, path, attempt + 1);
 }
 
-/** The JSON of a reply body, or `upstream` when it is not JSON. */
-export function jsonOf(fn: string, text: string): unknown {
+/** The JSON of a reply body, or undefined when it is not JSON: no reply shape accepts undefined. */
+export function jsonOf(text: string): unknown {
   try {
     return JSON.parse(text);
   } catch {
-    throw mismatch(fn);
+    return undefined;
   }
 }
 
@@ -138,7 +140,7 @@ export async function getJson(client: Client, path: string): Promise<unknown> {
   if (reply.status === 404) {
     throw new BrasilInterfaceApiError("not_found", client.fn, `${client.fn}: HTTP 404`);
   }
-  return jsonOf(client.fn, reply.text);
+  return jsonOf(reply.text);
 }
 
 /** A reply body outside the shape the rules give. */

@@ -1,8 +1,9 @@
-"""Rust CLI backend: command table, API table, MCP tools and dispatch for packages/rust/cli.
+"""Rust CLI backend: the command table, the MCP tools and the dispatch for packages/rust/cli.
 
 Writes packages/rust/cli/src/generated.rs. Every name, help text and MCP description the user
 sees is computed here from the catalog, the contracts and the source list (C-NAME-6, C-PROV-5,
-C-SIG-5). Argument parsing, output, the MCP server and the helpers in call.rs are hand-written.
+C-SIG-5). The dispatch is the only one in the workspace: the eval program calls it too. Argument
+parsing, output, the MCP server and the helpers in call.rs are hand-written.
 The output must already be rustfmt-clean: `make fmt` checks it and nothing reformats it here.
 """
 
@@ -10,39 +11,42 @@ import json
 from typing import cast
 
 from tools.codegen import names
-from tools.codegen.model import HEADER, ROOT, Catalog, CatalogFunction, Domain, Function, Option
+from tools.codegen.langs import rust
+from tools.codegen.model import (
+    HEADER,
+    ROOT,
+    Catalog,
+    CatalogFunction,
+    Domain,
+    Function,
+    Option,
+    inner,
+    record_name,
+    records_in,
+)
 
 OUT = "packages/rust/cli/src/generated.rs"
+# rustfmt keeps an array, or a struct literal's fields, on one line up to these widths.
+ARRAY_WIDTH = 60
+STRUCT_WIDTH = 18
 
-# API ops that have a client method in packages/rust/apis. Other catalog ops are not in the CLI yet.
-API_METHODS = {
-    "ibge.listStates": "list_states",
-    "ibge.listRegions": "list_regions",
-    "ibge.listMunicipalities": "list_municipalities",
-    "ibge.getMunicipality": "get_municipality",
-}
-# Network functions are `doc: pending`, so the spec gives no arguments yet (spec-draft/apis/ibge proposal).
-API_ARGS = {"ibge.listMunicipalities": ["uf"], "ibge.getMunicipality": ["code"]}
-# The catalog has no summaries for API ops; these are the CLI help texts (spec gap, reported).
-API_HELP = {
-    "ibge.listStates": "List the Brazilian states (UF), with their regions.",
-    "ibge.listRegions": "List the five Brazilian regions.",
-    "ibge.listMunicipalities": "List the municipalities of one UF.",
-    "ibge.getMunicipality": "Look up a municipality by IBGE code. Prints null if the code is unknown.",
-}
 # Intro of each grouped MCP tool. The function lines are added from the spec.
 MCP_INTRO = {
-    "validate": "Checks whether a Brazilian document number is valid, check digits included. "
-    "A bad value gives false, not an error.",
-    "format": "Formats a value with the document's display mask. Checks the shape only, not the check digits.",
+    "validate": "Checks whether a Brazilian document number is valid, check digits included, or whether a date is "
+    "a holiday. A bad value gives false, not an error.",
+    "format": "Formats a value the way it is displayed. Checks the shape only, not the check digits.",
     "parse": "Gives the canonical form of a value. Checks the shape only, not the check digits.",
     "generate": "Generates a random valid value. Test data only: never use the output as a real person's "
     "or company's document.",
     "inspect": "Gives details of a valid value. A value that is not valid gives an error, never partial details.",
+    "lookup": "Finds records in the tables the library ships. A key that is not in the table gives null.",
+    "convert": "Rewrites a value in another form.",
+    "build": "Assembles a payload from its fields, given as one JSON object.",
     "api_call": "Calls a public Brazilian API over the network. "
     "Offered only when brasili mcp runs with --allow-network.",
 }
-GROUPED_TOOLS = ["validate", "format", "parse", "generate", "inspect"]
+# What a parameter or an option takes, by contract type. Every other type is text.
+KINDS = {"bool": "Flag", "int": "Int"}
 
 # (spec function, CLI domain, CLI op, provenance text)
 Row = tuple[Function, str, str, str]
@@ -59,18 +63,32 @@ def provenance(cat: CatalogFunction, titles: dict[str, str]) -> str:
     return f"{cat['provenance']}, sources: {listed}" if listed else cat["provenance"]
 
 
+def kind_of(t: str) -> str:
+    """Return the `Kind` of a parameter or an option."""
+    if t.startswith("record<"):
+        return "Record"
+    return KINDS.get(t, "Text")
+
+
 def option_lines(o: Option) -> list[str]:
     """Return the OptionSpec literal of one option, one field per line."""
-    default = str(o.default).lower() if o.type == "bool" else str(o.default)
+    default = "" if o.default is None else str(o.default).lower() if o.type == "bool" else str(o.default)
     choices = ", ".join(rs(c) for c in o.enum_values)
     return [
         "OptionSpec {",
         f"    cli: {rs(names.kebab(o.name))},",
         f"    json: {rs(names.camel(o.name))},",
+        f"    kind: Kind::{kind_of(o.type)},",
         f"    choices: &[{choices}],",
         f"    default: {rs(default)},",
         "},",
     ]
+
+
+def param_lines(f: Function) -> list[str]:
+    """Return the `params` field of a CommandSpec."""
+    items = [f'("{p["name"]}", Kind::{kind_of(p["type"])})' for p in f.params]
+    return rust.fit("params: &[", items, "],", ARRAY_WIDTH)
 
 
 def command_lines(f: Function, cli_domain: str, cli_op: str, prov: str) -> list[str]:
@@ -87,7 +105,7 @@ def command_lines(f: Function, cli_domain: str, cli_op: str, prov: str) -> list[
         f"    op: {rs(f.op)},",
         f"    cli_domain: {rs(cli_domain)},",
         f"    cli_op: {rs(cli_op)},",
-        f"    takes_value: {'true' if f.params else 'false'},",
+        *("    " + line for line in param_lines(f)),
         f"    summary: {rs(summary)},",
         f"    help: {rs(help_text)},",
         f"    mcp_tool: {rs(f.mcp_tool)},",
@@ -108,89 +126,137 @@ def command_lines(f: Function, cli_domain: str, cli_op: str, prov: str) -> list[
     return ["    " + line for line in lines]
 
 
-def arm_lines(m: str, f: Function) -> list[str]:
-    """Return one match arm of a domain dispatch fn, indented for `match op`."""
-    base = names.snake(f.op)
-    value = ["value"] if f.params else []
-    body: list[str] = []
-    for o in f.options:
-        var = names.snake(o.name)
-        if o.type == "bool":
-            default = str(o.default).lower()
-            body.append(f'let {var} = call::flag("{f.id}", options, "{o.name}", {default})?;')
-        else:
-            body.append(f'let {var} = call::choice("{f.id}", options, "{o.name}")?')
-            body[-1] += f'.unwrap_or("{o.default}");'
-            body.append(f"let {var} = match {var} {{")
-            body.extend(f'    "{v}" => {m}::{names.pascal(o.name)}::{names.pascal(v)},' for v in o.enum_values)
-            body.append(f'    _ => return Err(call::bad_choice("{f.id}")),')
-            body.append("};")
+def option_value(m: str, f: Function, o: Option) -> list[str]:
+    """Return the lines that read one option into a variable of its Rust type."""
+    var = names.snake(o.name)
+    if o.enum_values:
+        enum = f"{m}::{names.pascal(o.name)}"
+        return [
+            f'let {var} = match request.choice("{o.name}", "{o.default}")? {{',
+            *(f'    "{v}" => {enum}::{names.pascal(v)},' for v in o.enum_values),
+            f'    other => return Err(request.bad_choice("{o.name}", other)),',
+            "};",
+        ]
+    if o.type == "bool":
+        return [f'let {var} = request.flag("{o.name}")?;']
+    if o.name == "timeout":
+        return [f'let {var} = request.seconds("{o.name}")?;']
+    if o.default is not None and f.kind != "network":
+        msg = f"{f.id}: option {o.name} has a default the Rust options struct does not carry"
+        raise SystemExit(msg)
+    return [f'let {var} = request.option_text("{o.name}")?;']
+
+
+def json_of(t: str, expr: str, m: str) -> str:
+    """Return the expression that turns an owned Rust value of a contract type into JSON."""
+    name = record_name(t)
+    if name is not None:
+        return f"{m}_{names.snake(name)}(&{expr})"
+    for wrapper, form in (("list", "{0}.iter().map({1}).collect()"), ("optional", "{0}.as_ref().map({1}).into()")):
+        item = inner(t, wrapper)
+        name = record_name(item) if item is not None else None
+        if name is not None:
+            return form.format(expr, f"{m}_{names.snake(name)}")
+    return f"Value::from({expr})"
+
+
+def argument(d: Domain, f: Function, i: int) -> str:
+    """Return the statement that reads argument i in the type its function takes."""
+    t, var = f.params[i]["type"], names.snake(f.params[i]["name"])
+    name = record_name(t)
+    if name is not None:
+        return f"let {var} = &{rust.module_of(d)}_{names.snake(name)}(&request.record({i})?)?;"
+    return f"let {var} = request.{'int' if t == 'int' else 'text'}({i})?;"
+
+
+def arm_lines(d: Domain, f: Function) -> list[str]:
+    """Return one match arm of a domain dispatch fn: one short statement per step, so rustfmt never wraps one."""
+    m = rust.module_of(d)
+    args = [names.snake(p["name"]) for p in f.params]
+    body = [argument(d, f, i) for i in range(len(args))]
+    target = f"{m}::{names.snake(f.op)}"
     if f.options:
-        opts_type = f"{m}::{names.pascal(f.op)}Options"
-        fields = ", ".join(names.snake(o.name) for o in f.options)
-        body.append(f"let settings = {opts_type} {{ {fields} }};")
-        call = f"{m}::{base}_with({', '.join([*value, 'settings'])})"
-    else:
-        call = f"{m}::{base}({', '.join(value)})"
-    if f.kind in ("predicate", "generate"):
-        expr = f"Ok(Value::from({call}))"
-    elif f.returns.startswith("record<"):
-        record = f.returns[len("record<") : -1]
-        expr = f"{call}.map(|info| {names.snake(record)}_json(&info))"
-    else:
-        expr = f"{call}.map(Value::from)"
-    if not body:
-        return [f'        "{f.op}" => {expr},']
-    return [f'        "{f.op}" => {{', *["            " + b for b in body], f"            {expr}", "        }"]
+        fields = [names.snake(o.name) for o in f.options]
+        body += [line for o in f.options for line in option_value(m, f, o)]
+        body += rust.fit(f"let options = {m}::{names.pascal(f.op)}Options {{", fields, "};", STRUCT_WIDTH, " ")
+        target += "_with"
+        args.append("options")
+    body.append(f"let result = {target}({', '.join(args)}){'?' if f.can_fail else ''};")
+    body.append(f"Ok({json_of(f.returns, 'result', m)})")
+    return [f'        "{f.op}" => {{', *["            " + line for line in body], "        }"]
 
 
 def domain_lines(d: Domain) -> list[str]:
     """Return the call fn of one domain: one arm per function."""
-    m = names.snake(d.id)
-    takes_options = any(f.options for f in d.functions)
-    opts = "options" if takes_options else "_options"
     out = [
-        f"fn call_{m}(op: &str, value: &str, {opts}: &Map<String, Value>) -> Result<Value, Error> {{",
+        f"fn call_{rust.module_of(d)}(op: &str, request: &Request) -> Result<Value, Failure> {{",
         "    match op {",
     ]
     for f in d.functions:
-        out += arm_lines(m, f)
-    out += ["        _ => Err(call::unknown()),", "    }", "}", ""]
-    return out
+        out += arm_lines(d, f)
+    return [*out, "        _ => Err(request.unknown()),", "    }", "}", ""]
+
+
+def to_json_fn(d: Domain, record: str) -> list[str]:
+    """Return the fn that writes a returned record as JSON, with the spec's field names (C-NAME-5)."""
+    m = rust.module_of(d)
+    out = [f"fn {m}_{names.snake(record)}(item: &{m}::{record}) -> Value {{", "    json!({"]
+    for name, t in d.types[record].items():
+        field = f"item.{rust.field(name)}"
+        value = json_of(t, field, m)
+        out.append(f'        "{name}": {field if value.startswith("Value::from") else value},')
+    return [*out, "    })", "}", ""]
+
+
+def from_json_fn(d: Domain, record: str) -> list[str]:
+    """Return the fn that reads a record argument. A field the record does not have is refused (C-OPT-1)."""
+    m = rust.module_of(d)
+    fields = d.types[record]
+    out = [
+        f"fn {m}_{names.snake(record)}(fields: &Fields) -> Result<{m}::{record}, Failure> {{",
+        *("    " + line for line in rust.fit("fields.only(&[", [f'"{n}"' for n in fields], "])?;", ARRAY_WIDTH)),
+        f"    Ok({m}::{record} {{",
+    ]
+    for name, t in fields.items():
+        read = "optional" if inner(t, "optional") is not None else "required"
+        out.append(f'        {rust.field(name)}: fields.{read}("{name}")?,')
+    return [*out, "    })", "}", ""]
 
 
 def record_lines(d: Domain) -> list[str]:
-    """Return the JSON adapter of every record type that a function returns."""
+    """Return the JSON adapter of every record a function returns or takes."""
     out: list[str] = []
-    returned = {f.returns[len("record<") : -1] for f in d.functions if f.returns.startswith("record<")}
-    for record, fields in d.types.items():
-        if record not in returned:
-            continue
-        pairs = ", ".join(f"{rs(name)}: info.{names.snake(name)}" for name in fields)
-        out += [
-            f"fn {names.snake(record)}_json(info: &{names.snake(d.id)}::{record}) -> Value {{",
-            f"    json!({{ {pairs} }})",
-            "}",
-            "",
-        ]
+    for record in records_in(d, [f.returns for f in d.functions]):
+        out += to_json_fn(d, record)
+    for record in records_in(d, [p["type"] for f in d.functions for p in f.params]):
+        out += from_json_fn(d, record)
     return out
 
 
-def header_lines() -> list[str]:
+def header_lines(domains: list[Domain]) -> list[str]:
     """Return the imports and the struct declarations of generated.rs."""
     return [
         f"// {HEADER}",
         "",
-        "use brasil_interface::{Error, cnh, cnpj, cpf, pis, renavam, voter_id};",
-        "use brasil_interface_apis::ApiError;",
-        "use serde_json::{Map, Value, json};",
+        *rust.imports(domains, errors=False),
+        "use serde_json::{Value, json};",
         "",
-        "use crate::call;",
+        "use crate::call::{Failure, Fields, Request};",
         "",
-        "/// One option of a command. `json` is the spec name (C-NAME-5). `choices` is empty for a flag.",
+        "/// What an argument or an option takes.",
+        "#[derive(Clone, Copy, PartialEq, Eq)]",
+        "pub enum Kind {",
+        "    Text,",
+        "    Int,",
+        "    Record,",
+        "    Flag,",
+        "}",
+        "",
+        "/// One option of a command. `json` is the spec name (C-NAME-5). `choices` is empty when any value goes.",
         "pub struct OptionSpec {",
         "    pub cli: &'static str,",
         "    pub json: &'static str,",
+        "    pub kind: Kind,",
         "    pub choices: &'static [&'static str],",
         "    pub default: &'static str,",
         "}",
@@ -208,7 +274,7 @@ def header_lines() -> list[str]:
         "    pub op: &'static str,",
         "    pub cli_domain: &'static str,",
         "    pub cli_op: &'static str,",
-        "    pub takes_value: bool,",
+        "    pub params: &'static [(&'static str, Kind)],",
         "    pub summary: &'static str,",
         "    pub help: &'static str,",
         "    pub mcp_tool: &'static str,",
@@ -219,16 +285,6 @@ def header_lines() -> list[str]:
         "pub struct McpTool {",
         "    pub name: &'static str,",
         "    pub description: &'static str,",
-        "}",
-        "",
-        "/// One API operation, run as `brasili api <api> <cli_op>`.",
-        "pub struct ApiOp {",
-        "    pub id: &'static str,",
-        "    pub api: &'static str,",
-        "    pub op: &'static str,",
-        "    pub cli_op: &'static str,",
-        "    pub args: &'static [&'static str],",
-        "    pub help: &'static str,",
         "}",
         "",
     ]
@@ -255,108 +311,52 @@ def commands_table(rows: list[Row]) -> list[str]:
     return [*out, "];", ""]
 
 
-def mcp_tool_lines(tool: str, rows: list[Row], api_ops: list[CatalogFunction]) -> list[str]:
+def mcp_tool_lines(tool: str, rows: list[Row]) -> list[str]:
     """Return the McpTool literal of one tool: its intro, then one line per function it groups."""
-    lines = [MCP_INTRO[tool], "", "Operations:" if tool == "api_call" else "Functions:"]
-    if tool == "api_call":
-        lines += [f"- {op['id']}: {API_HELP[op['id']]} Provenance: {op['provenance']}." for op in api_ops]
-    else:
-        lines += [
-            f"- {f.domain}: {f.summary['en']} Provenance: {prov}." for f, _, _, prov in rows if f.mcp_tool == tool
-        ]
+    members = [(f, prov) for f, _, _, prov in rows if f.mcp_tool == tool]
+    lines = [MCP_INTRO[tool], "", "Functions:"]
+    for f, prov in members:
+        args = ", ".join(p["name"] for p in f.params)
+        lines.append(f"- {f.id}({args}): {f.summary['en']} Provenance: {prov}.")
     description = "\n".join(lines)
     return ["    McpTool {", f"        name: {rs(tool)},", f"        description: {rs(description)},", "    },"]
 
 
-def mcp_tools_table(rows: list[Row], api_ops: list[CatalogFunction]) -> list[str]:
+def mcp_tools_table(rows: list[Row]) -> list[str]:
     """Return the MCP_TOOLS table."""
     out = ["pub const MCP_TOOLS: &[McpTool] = &["]
-    for tool in [*GROUPED_TOOLS, "api_call"]:
-        out += mcp_tool_lines(tool, rows, api_ops)
-    return [*out, "];", ""]
-
-
-def api_ops_table(api_ops: list[CatalogFunction]) -> list[str]:
-    """Return the API_OPS table."""
-    out = ["pub const API_OPS: &[ApiOp] = &["]
-    for op in api_ops:
-        api, name = op["id"].split(".", 1)
-        args = ", ".join(rs(a) for a in API_ARGS.get(op["id"], []))
-        out += [
-            "    ApiOp {",
-            f"        id: {rs(op['id'])},",
-            f"        api: {rs(api)},",
-            f"        op: {rs(name)},",
-            f"        cli_op: {rs(names.kebab(name))},",
-            f"        args: &[{args}],",
-            f"        help: {rs(API_HELP[op['id']])},",
-            "    },",
-        ]
+    for tool in MCP_INTRO:
+        out += mcp_tool_lines(tool, rows)
     return [*out, "];", ""]
 
 
 def call_lines(domains: list[Domain]) -> list[str]:
     """Return the `call` dispatch, which picks the domain fn for a spec function id."""
     out = [
-        "/// Runs one spec function. `value` is ignored by `generate`. The caller checks the option names.",
-        "pub fn call(id: &str, value: &str, options: &Map<String, Value>) -> Result<Value, Error> {",
-        "    let (domain, op) = id.split_once('.').unwrap_or((id, \"\"));",
+        "/// Runs one spec function. The caller checks the option names.",
+        "pub fn call(request: &Request) -> Result<Value, Failure> {",
+        "    let (domain, op) = request.id.split_once('.').unwrap_or((request.id, \"\"));",
         "    match domain {",
     ]
-    out.extend(f'        "{d.id}" => call_{names.snake(d.id)}(op, value, options),' for d in domains)
-    return [*out, "        _ => Err(call::unknown()),", "    }", "}", ""]
-
-
-def api_arm_lines(op: CatalogFunction) -> list[str]:
-    """Return the arm of `call_api` for one API op: it reads its arguments, then calls the client."""
-    method = API_METHODS[op["id"]]
-    needs = API_ARGS.get(op["id"], [])
-    out = [f'        "{op["id"]}" => {{', "            let client = call::ibge_client(base_url);"]
-    out += [f'            let {a} = call::api_arg("{op["id"]}", args, "{a}")?;' for a in needs]
-    out.append(f"            Ok(call::to_json(client.{method}({', '.join(needs)})?))")
-    return [*out, "        }"]
-
-
-def call_api_lines(api_ops: list[CatalogFunction]) -> list[str]:
-    """Return the `call_api` dispatch over the API ops."""
-    out = [
-        "/// Runs one API operation. `base_url` replaces the public host when given.",
-        "pub fn call_api(",
-        "    id: &str,",
-        "    base_url: Option<&str>,",
-        "    args: &Map<String, Value>,",
-        ") -> Result<Value, ApiError> {",
-        "    match id {",
-    ]
-    for op in api_ops:
-        out.extend(api_arm_lines(op))
-    return [*out, "        _ => Err(call::unknown_api()),", "    }", "}", ""]
+    out.extend(f'        "{d.id}" => call_{rust.module_of(d)}(op, request),' for d in domains)
+    return [*out, "        _ => Err(request.unknown()),", "    }", "}", ""]
 
 
 def render(domains: list[Domain]) -> dict[str, str]:
-    """Render generated.rs: the spec tables, the dispatch and the API dispatch."""
+    """Render generated.rs: the spec tables and the dispatch."""
     catalog = cast("Catalog", json.loads((ROOT / "spec/catalog/catalog.json").read_text()))
     cat_by_id = {f["id"]: f for f in catalog["functions"]}
     sources = cast("dict[str, list[dict[str, str]]]", json.loads((ROOT / "spec/catalog/sources.json").read_text()))
     titles = {s["id"]: s["title"] for s in sources["sources"]}
-    api_ops = [
-        f for f in catalog["functions"] if f["kind"] == "network" and f["status"] == "ship" and f["id"] in API_METHODS
-    ]
-
     rows: list[Row] = [
         (f, names.kebab(d.id), names.kebab(f.op), provenance(cat_by_id[f.id], titles))
         for d in domains
         for f in d.functions
     ]
-    out = header_lines()
-    out += domains_table(domains)
-    out += commands_table(rows)
-    out += mcp_tools_table(rows, api_ops)
-    out += api_ops_table(api_ops)
+    out = header_lines(domains) + domains_table(domains) + commands_table(rows) + mcp_tools_table(rows)
     out += call_lines(domains)
     for d in domains:
         out += domain_lines(d)
     for d in domains:
         out += record_lines(d)
-    out += call_api_lines(api_ops)
-    return {OUT: "\n".join(out)}
+    return {OUT: "\n".join(out).rstrip("\n") + "\n"}

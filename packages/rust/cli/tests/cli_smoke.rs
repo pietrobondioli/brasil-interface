@@ -1,12 +1,16 @@
-//! Runs the shared spec cases through the real binary, and checks batch mode.
+//! Runs the shared spec cases through the real binary, and checks batch mode and the network
+//! commands, which talk to the replay server.
+
+#[path = "../../conformance/tests/replay/mod.rs"]
+mod replay;
 
 use std::error::Error;
-use std::fs;
 use std::io::Write;
-use std::path::PathBuf;
 use std::process::{Command, Output, Stdio};
 
 use serde_json::{Value, json};
+
+use replay::{NETWORK, Replay, cases, domain, get};
 
 type TestResult = Result<(), Box<dyn Error>>;
 
@@ -34,95 +38,59 @@ fn run(args: &[&str]) -> std::io::Result<Output> {
     bin().args(args).output()
 }
 
-#[test]
-fn spec_cases_match_the_binary() -> TestResult {
-    let dir = std::env::var_os("BRASIL_REPO_ROOT")
-        .map_or_else(
-            || PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../.."),
-            PathBuf::from,
-        )
-        .join("spec-draft/cases");
-    let mut files: Vec<PathBuf> = fs::read_dir(&dir)?
-        .map(|entry| entry.map(|e| e.path()))
-        .collect::<Result<_, _>>()?;
-    files.retain(|path| path.extension().is_some_and(|ext| ext == "json"));
-    files.sort();
+/// A JSON argument as the word the command line takes: text as it is, anything else as JSON.
+fn word(value: &Value) -> String {
+    value
+        .as_str()
+        .map_or_else(|| value.to_string(), str::to_owned)
+}
 
-    let mut ran = 0;
-    let mut failures = Vec::new();
-    for path in files {
-        let doc: Value = serde_json::from_str(&fs::read_to_string(&path)?)?;
-        for case in doc["cases"].as_array().ok_or("cases")? {
-            let id = case["id"].as_str().ok_or("id")?;
-            let tags: Vec<&str> = case["tags"]
-                .as_array()
-                .map(|tags| tags.iter().filter_map(Value::as_str).collect())
-                .unwrap_or_default();
-            if tags
-                .iter()
-                .any(|t| *t == "dynamic-only" || *t == "bad-option-value" || *t == "unknown-option")
-            {
-                continue;
-            }
-            let expect = &case["expect"];
-            let Some((domain, op)) = case["fn"].as_str().and_then(|f| f.split_once('.')) else {
-                continue;
-            };
-            let inputs: Vec<&str> = case["args"]
-                .as_array()
-                .ok_or("args")?
-                .iter()
-                .map(|a| a.as_str().ok_or("string argument"))
-                .collect::<Result<_, _>>()?;
-            let mut argv = vec![kebab(domain), kebab(op)];
-            argv.extend(inputs.iter().map(|a| (*a).to_owned()));
-            if let Some(options) = case["options"].as_object() {
-                for (name, value) in options {
-                    match value {
-                        Value::Bool(true) => argv.push(format!("--{}", kebab(name))),
-                        Value::Bool(false) => {}
-                        Value::String(choice) => {
-                            argv.push(format!("--{}", kebab(name)));
-                            argv.push(choice.clone());
-                        }
-                        other => {
-                            return Err(format!("{id}: unsupported option value {other}").into());
-                        }
-                    }
-                }
-            }
-            argv.push("--json".to_owned());
-            let output = bin().args(&argv).output()?;
-            let stdout = String::from_utf8_lossy(&output.stdout).into_owned();
-
-            let (want_code, want) = if let Some(returns) = expect.get("returns") {
-                (0, json!({ "returns": returns }))
-            } else if let Some(error) = expect.get("error") {
-                (1, json!({ "error": { "kind": error["kind"] } }))
-            } else {
-                continue;
-            };
-            ran += 1;
-            let got: Value = serde_json::from_str(stdout.trim()).unwrap_or(Value::Null);
-            let matches = want.get("error").map_or_else(
-                || got == want,
-                |error| got["error"]["kind"] == error["kind"],
-            );
-            if output.status.code() != Some(want_code) || !matches {
-                failures.push(format!(
-                    "{id}: {argv:?} exit {:?} got {stdout}",
-                    output.status.code()
-                ));
-            }
+/// The command of a case, and what it must print with which exit code. `None` for a case with a
+/// property or a pattern.
+fn command(case: &Value) -> Option<(Vec<String>, i32, Value)> {
+    let (domain, op) = get(case, "fn").as_str()?.split_once('.')?;
+    let mut argv = vec![kebab(domain), kebab(op), "--json".to_owned()];
+    for (name, value) in get(case, "options").as_object().into_iter().flatten() {
+        if value != false {
+            argv.push(format!("--{}", kebab(name)));
+        }
+        if !value.is_boolean() {
+            argv.push(word(value));
         }
     }
-    assert!(ran > 200, "only {ran} cases ran");
-    assert!(
-        failures.is_empty(),
-        "{} failures:\n{}",
-        failures.len(),
-        failures.join("\n")
-    );
+    argv.extend(get(case, "args").as_array()?.iter().map(word));
+    let expect = &get(case, "expect");
+    if let Some(error) = expect.get("error") {
+        return Some((argv, 1, get(error, "kind").clone()));
+    }
+    let returns = expect.get("returns")?;
+    Some((argv, 0, json!({ "returns": returns })))
+}
+
+#[test]
+fn spec_cases_match_the_binary() -> TestResult {
+    let mut ran = 0;
+    let mut failures = Vec::new();
+    for case in cases("spec/cases")? {
+        if NETWORK.contains(&domain(&case)) {
+            continue;
+        }
+        let Some((argv, code, want)) = command(&case) else {
+            continue;
+        };
+        ran += 1;
+        let output = bin().args(&argv).output()?;
+        let mut got: Value = serde_json::from_slice(&output.stdout).unwrap_or_default();
+        if code == 1 {
+            got = got["error"]["kind"].clone();
+        }
+        if output.status.code() != Some(code) || got != want {
+            failures.push(format!("{}: {argv:?} {output:?}", case["id"]));
+        }
+    }
+    assert!(ran > 600, "only {ran} cases ran");
+    let count = failures.len();
+    assert!(count == 0, "{count} failures:\n{}", failures.join("\n"));
     Ok(())
 }
 
@@ -161,6 +129,16 @@ fn batch_reports_each_error_on_its_line_and_exits_1() -> TestResult {
         String::from_utf8_lossy(&output.stdout),
         "52998224725\ncpf.parse: invalid_input: wrong length or characters\n"
     );
+    Ok(())
+}
+
+#[test]
+fn batch_reads_the_first_argument_and_keeps_the_others() -> TestResult {
+    let output = batch(
+        &["municipality", "get-code-by-name", "-", "SP"],
+        "São Paulo\nNowhere\n",
+    )?;
+    assert_eq!(String::from_utf8_lossy(&output.stdout), "3550308\nnull\n");
     Ok(())
 }
 
@@ -216,5 +194,58 @@ fn batch_stops_on_unreadable_input() -> TestResult {
     };
     assert_eq!(output.status.code(), Some(1));
     assert!(String::from_utf8_lossy(&output.stderr).contains("cannot read stdin"));
+    Ok(())
+}
+
+/// The spec case with this fixture.
+fn case(name: &str) -> Result<Value, Box<dyn Error>> {
+    let found = cases("spec/cases")?
+        .into_iter()
+        .find(|c| get(c, "fixture") == name);
+    Ok(found.ok_or("no case has the fixture")?)
+}
+
+#[test]
+fn each_network_domain_runs_as_a_command() -> TestResult {
+    let replay = Replay::start()?;
+    for (fixture, command) in [
+        ("estados", "ibge list-states"),
+        ("sgs-433-2024-q1", "bcb-sgs get-series"),
+    ] {
+        let case = case(fixture)?;
+        let base_url = replay.base_url(&case);
+        let words: Vec<String> = case["args"]
+            .as_array()
+            .ok_or("args")?
+            .iter()
+            .map(|a| a.as_str().map_or_else(|| a.to_string(), str::to_owned))
+            .collect();
+        let mut args: Vec<&str> = command.split(' ').collect();
+        args.extend(words.iter().map(String::as_str));
+        args.extend(["--json", "--timeout", "5", "--base-url", &base_url]);
+        let output = run(&args)?;
+        let got: Value = serde_json::from_slice(&output.stdout)?;
+        assert_eq!(got["returns"], case["expect"]["returns"], "{args:?}");
+        assert_eq!(output.status.code(), Some(0));
+        assert_eq!(replay.unmet(&case)?, "", "{}", domain(&case));
+    }
+    Ok(())
+}
+
+#[test]
+fn text_that_is_not_a_number_is_refused() -> TestResult {
+    let output = run(&["bcb-sgs", "get-series", "selic", "2024-01-01", "2024-01-31"])?;
+    assert_eq!(output.status.code(), Some(1));
+    assert_eq!(
+        String::from_utf8_lossy(&output.stderr),
+        "bcbSgs.getSeries: invalid_argument: argument 0 is not an integer\n"
+    );
+    let output = run(&["ibge", "list-states", "--timeout", "-1", "--json"])?;
+    let got: Value = serde_json::from_slice(&output.stdout)?;
+    let message = "option timeout is not a number of seconds";
+    assert_eq!(
+        got,
+        json!({ "error": { "kind": "invalid_argument", "function": "ibge.listStates", "message": message } })
+    );
     Ok(())
 }

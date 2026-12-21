@@ -37,6 +37,6 @@ Each package has `conformance.json`:
 
 ## Network cases
 
-A case with a `fixture` replays recorded exchanges, and nothing here ever calls a live service. The runner starts `tools/replay/server.py`, sets the option `baseUrl` to `<server>/<case id>/<domain>/<fixture>`, calls the function, then reads `<server>/_check/<case id>/<domain>/<fixture>`: an empty body means the client made exactly the recorded requests. A package's own tests can do the same by running the server as a script.
+A case with a `fixture` replays recorded exchanges, and nothing here ever calls a live service. The runner starts `tools/replay/server.py`, sets the option `baseUrl` to `<server>/<case id>/<domain>/<fixture>` (with a final `/` when the case's own `baseUrl` has one), calls the function, then reads `<server>/_check/<case id>/<domain>/<fixture>`: an empty body means the client made exactly the recorded requests. A package's own tests can do the same by running the server as a script.
 
 `tools/replay/cases/<domain>.json` has the cases no recording can show: 429 with each `Retry-After` form, dropped connections, timeouts, and bodies of the wrong shape. They run next to the spec cases, in every language.

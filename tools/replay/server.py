@@ -129,6 +129,8 @@ class Server(ThreadingHTTPServer):
     """The replay server: one thread per connection, one Replay per session and fixture."""
 
     daemon_threads = True
+    # Tests run a whole case file at once. The default of 5 waiting connections drops some of them.
+    request_queue_size = 128
 
     def __init__(self) -> None:
         """Listen on a free port of 127.0.0.1."""

@@ -20,5 +20,10 @@
       "default": "./dist/domains/ibge.js"
     }
   },
-  "files": ["dist"]
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "vitest": "5.1.2"
+  }
 }
