@@ -8,7 +8,11 @@ use BrasilInterface\Generated\DateData;
 use BrasilInterface\Internal\Isodate;
 use BrasilInterface\Internal\Uf;
 
-/** Brazilian national and state holidays (date.R1 to date.R14). Dates are ISO text (C-SIG-10). */
+/**
+ * Brazilian national and state holidays (date.R1 to date.R14). Dates are ISO text (C-SIG-10).
+ *
+ * Text arguments are `mixed` on purpose: a value that is not a string is not valid, never a `\TypeError` (C-NORM-1).
+ */
 final class Date
 {
     /** Whether a date is a holiday, nationally or in `uf` (national scope when absent). */

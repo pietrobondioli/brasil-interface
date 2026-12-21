@@ -7,7 +7,11 @@ namespace BrasilInterface;
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
 
-/** RENAVAM, the vehicle registry number (renavam.R1 to renavam.R8). `generate()` returns test data only. */
+/**
+ * RENAVAM, the vehicle registry number (renavam.R1 to renavam.R8). `generate()` returns test data only.
+ *
+ * Text arguments are `mixed` on purpose: a value that is not a string is not valid, never a `\TypeError` (C-NORM-1).
+ */
 final class Renavam
 {
     private const SEPARATORS = ' ';

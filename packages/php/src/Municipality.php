@@ -8,7 +8,11 @@ use BrasilInterface\Generated\MunicipalityData;
 use BrasilInterface\Internal\Normalise;
 use BrasilInterface\Internal\Uf;
 
-/** Brazilian municipalities by IBGE code and by name (municipality.R1 to municipality.R8). Lookups never raise for their key. */
+/**
+ * Brazilian municipalities by IBGE code and by name (municipality.R1 to municipality.R8). Lookups never raise for their key.
+ *
+ * Text arguments are `mixed` on purpose: a value that is not a string is not valid, never a `\TypeError` (C-NORM-1).
+ */
 final class Municipality
 {
     private const CODE = '/\A[0-9]{7}\z/';

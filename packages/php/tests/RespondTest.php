@@ -104,10 +104,28 @@ final class RespondTest extends TestCase
         self::assertSame($malformed, Respond::line('{"fn":5}'));
     }
 
-    public function testAPixArgumentThatIsNotAnObjectIsNotASuccess(): void
+    public function testAPixArgumentThatIsNotAnObjectIsInvalidArgumentNamingFields(): void
     {
-        // php.py raises LogicException here; C-ERR-6 wants invalid_argument. Reported as a backend problem.
-        self::assertArrayHasKey('crash', Respond::line('{"fn":"pixCode.build","args":[42]}'));
+        foreach (['null', '42', '"x"', '[]', '[{}]'] as $record) {
+            self::assertSame(
+                ['error' => [
+                    'kind' => 'invalid_argument',
+                    'function' => 'pixCode.build',
+                    'message' => 'pixCode.build: fields must be an object',
+                    'rule' => null,
+                    'field' => 'fields',
+                ]],
+                Respond::line('{"fn":"pixCode.build","args":[' . $record . ']}'),
+            );
+        }
+    }
+
+    public function testAnEnumOptionReachesTheLibraryAsItsCase(): void
+    {
+        self::assertSame(
+            ['returns' => 'catorze reais'],
+            Respond::line('{"fn":"currency.convertToWords","args":["14"],"options":{"fourteen":"catorze"}}'),
+        );
     }
 
     public function testAPixFieldOfTheWrongTypeIsInvalidArgument(): void

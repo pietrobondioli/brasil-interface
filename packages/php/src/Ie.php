@@ -8,7 +8,11 @@ use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
 use BrasilInterface\Internal\Uf;
 
-/** State registration, inscricao estadual, for SP only (ie.R1 to ie.R8). Other UFs have no rules here yet. */
+/**
+ * State registration, inscricao estadual, for SP only (ie.R1 to ie.R8). Other UFs have no rules here yet.
+ *
+ * Text arguments are `mixed` on purpose: a value that is not a string is not valid, never a `\TypeError` (C-NORM-1).
+ */
 final class Ie
 {
     private const SEPARATORS = '.-/ ';
@@ -18,10 +22,9 @@ final class Ie
     private const W1 = [1, 3, 4, 5, 6, 7, 8, 10];
     private const W2 = [3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2];
 
-    /** @param Mode|string $mode `permissive` (default) or `strict`; `mode` changes nothing for SP (ie.R8) */
-    public static function isValid(mixed $value, mixed $uf, Mode|string $mode = Mode::Permissive): bool
+    /** `mode` changes nothing for SP (ie.R8). */
+    public static function isValid(mixed $value, mixed $uf, Mode $mode = Mode::Permissive): bool
     {
-        Mode::of('ie.isValid', $mode);
         self::requireSupported('ie.isValid', $uf);
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN, upper: true);
 

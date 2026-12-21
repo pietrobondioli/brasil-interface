@@ -33,10 +33,8 @@ final class CurrencyTest extends TestCase
     {
         self::assertSame('quatorze reais', Currency::convertToWords('14'));
         self::assertSame('catorze reais', Currency::convertToWords('14', Fourteen::Catorze));
-        self::assertSame('catorze reais', Currency::convertToWords('14', 'catorze'));
         self::assertSame('duzentos e quatorze reais', Currency::convertToWords('214'));
-        self::assertSame('duzentos e catorze reais', Currency::convertToWords('214', 'catorze'));
-        $this->expectKind(ErrorKind::InvalidArgument, fn() => Currency::convertToWords('14', 'catorce'));
+        self::assertSame('duzentos e catorze reais', Currency::convertToWords('214', Fourteen::Catorze));
     }
 
     public function testHundredsAndThousands(): void

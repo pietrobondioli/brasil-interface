@@ -6,7 +6,11 @@ namespace BrasilInterface;
 
 use BrasilInterface\Internal\Normalise;
 
-/** Money amounts as text: `R$ 1.234,50` and the amount in words (currency.R1 to currency.R19). Amounts are exact, no floats. */
+/**
+ * Money amounts as text: `R$ 1.234,50` and the amount in words (currency.R1 to currency.R19). Amounts are exact, no floats.
+ *
+ * Text arguments are `mixed` on purpose: a value that is not a string is not valid, never a `\TypeError` (C-NORM-1).
+ */
 final class Currency
 {
     private const AMOUNT = '/\A0*(?<whole>[0-9]+)(?:\.(?<cents>[0-9]{1,2}))?\z/';
@@ -36,10 +40,10 @@ final class Currency
     }
 
     /** The amount in Portuguese words. `fourteen` picks the word for 14 (`quatorze` by default). */
-    public static function convertToWords(mixed $value, Fourteen|string $fourteen = Fourteen::Quatorze): string
+    public static function convertToWords(mixed $value, Fourteen $fourteen = Fourteen::Quatorze): string
     {
         $fn = 'currency.convertToWords';
-        $word = self::wordFor($fourteen);
+        $word = $fourteen->value;
         [$whole, $cents] = self::amountOf($fn, $value);
         if (\strlen($whole) > self::MAX_DIGITS) {
             throw new BrasilInterfaceException(ErrorKind::OutOfRange, $fn, "{$fn}: value is one trillion or more");
@@ -55,17 +59,6 @@ final class Currency
         $text = \implode(' e ', $parts);
 
         return $text === '' ? 'zero reais' : $text;
-    }
-
-    private static function wordFor(Fourteen|string $fourteen): string
-    {
-        $word = $fourteen instanceof Fourteen ? $fourteen : Fourteen::tryFrom($fourteen);
-
-        if ($word === null) {
-            throw BrasilInterfaceException::badArgument('currency.convertToWords', 'fourteen', 'fourteen must be "quatorze" or "catorze"');
-        }
-
-        return $word->value;
     }
 
     /**

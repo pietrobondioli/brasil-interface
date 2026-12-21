@@ -9,7 +9,11 @@ use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
 use BrasilInterface\Internal\Random;
 
-/** Voter registration number, titulo de eleitor (voterId.R1 to voterId.R14). `generate()` returns test data only. */
+/**
+ * Voter registration number, titulo de eleitor (voterId.R1 to voterId.R14). `generate()` returns test data only.
+ *
+ * Text arguments are `mixed` on purpose: a value that is not a string is not valid, never a `\TypeError` (C-NORM-1).
+ */
 final class VoterId
 {
     private const SEPARATORS = ' ';
@@ -17,13 +21,11 @@ final class VoterId
     private const W1 = [2, 3, 4, 5, 6, 7, 8, 9];
     private const W2 = [7, 8, 9];
 
-    /** @param Mode|string $mode `permissive` (default) or `strict`; any other string is invalid_argument */
-    public static function isValid(mixed $value, Mode|string $mode = Mode::Permissive): bool
+    public static function isValid(mixed $value, Mode $mode = Mode::Permissive): bool
     {
-        $m = Mode::of('voterId.isValid', $mode);
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN);
 
-        return $s !== null && self::ufOk($s) && self::checkDigitsOk($s, $m);
+        return $s !== null && self::ufOk($s) && self::checkDigitsOk($s, $mode);
     }
 
     public static function parse(mixed $value): string

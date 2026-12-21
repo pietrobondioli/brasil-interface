@@ -44,10 +44,10 @@ final class Registry
             'cpf.generate' => Cpf::generate(formatted: self::flag('cpf.generate', $options, 'formatted', false)),
             'cpf.getInfo' => Cpf::getInfo($args[0]),
             'currency.format' => Currency::format($args[0]),
-            'currency.convertToWords' => Currency::convertToWords($args[0], fourteen: self::text('currency.convertToWords', $options, 'fourteen', 'quatorze')),
+            'currency.convertToWords' => Currency::convertToWords($args[0], fourteen: \BrasilInterface\Fourteen::from(self::text('currency.convertToWords', $options, 'fourteen', 'quatorze'))),
             'date.isHoliday' => Date::isHoliday($args[0], uf: self::optionalText('date.isHoliday', $options, 'uf', null)),
             'date.getHolidays' => Date::getHolidays($args[0], uf: self::optionalText('date.getHolidays', $options, 'uf', null)),
-            'ie.isValid' => Ie::isValid($args[0], $args[1], mode: self::text('ie.isValid', $options, 'mode', 'permissive')),
+            'ie.isValid' => Ie::isValid($args[0], $args[1], mode: \BrasilInterface\Mode::from(self::text('ie.isValid', $options, 'mode', 'permissive'))),
             'ie.format' => Ie::format($args[0], $args[1]),
             'ie.parse' => Ie::parse($args[0], $args[1]),
             'municipality.getByCode' => Municipality::getByCode($args[0]),
@@ -58,10 +58,10 @@ final class Registry
             'pis.generate' => Pis::generate(formatted: self::flag('pis.generate', $options, 'formatted', false)),
             'pixCode.isValid' => PixCode::isValid($args[0]),
             'pixCode.getInfo' => PixCode::getInfo($args[0]),
-            'pixCode.build' => PixCode::build(self::pixCodeInput('pixCode.build', $args[0])),
+            'pixCode.build' => PixCode::build(self::pixCodeInput('pixCode.build', 'fields', $args[0])),
             'renavam.isValid' => Renavam::isValid($args[0]),
             'renavam.generate' => Renavam::generate(),
-            'voterId.isValid' => VoterId::isValid($args[0], mode: self::text('voterId.isValid', $options, 'mode', 'permissive')),
+            'voterId.isValid' => VoterId::isValid($args[0], mode: \BrasilInterface\Mode::from(self::text('voterId.isValid', $options, 'mode', 'permissive'))),
             'voterId.parse' => VoterId::parse($args[0]),
             'voterId.generate' => VoterId::generate(),
             'voterId.getInfo' => VoterId::getInfo($args[0]),
@@ -116,24 +116,25 @@ final class Registry
         return self::OPTIONS[$fn] ?? throw new \LogicException("unknown function: {$fn}");
     }
 
-    private static function pixCodeInput(string $fn, mixed $json): \BrasilInterface\PixCodeInput
+    private static function pixCodeInput(string $fn, string $arg, mixed $json): \BrasilInterface\PixCodeInput
     {
-        if (!is_array($json)) {
-            throw new \LogicException("{$fn}: the argument is not an object");
+        if (!$json instanceof \stdClass) {
+            throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $arg, "{$arg} must be an object");
         }
-        $unknown = array_diff_key($json, array_flip(['amount', 'description', 'merchantCity', 'merchantName', 'pixKey', 'txid']));
+        $given = get_object_vars($json);
+        $unknown = array_diff_key($given, array_flip(['amount', 'description', 'merchantCity', 'merchantName', 'pixKey', 'txid']));
         if ($unknown !== []) {
             $key = (string) array_key_first($unknown);
             throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $key, "unknown field {$key}");
         }
 
         return new \BrasilInterface\PixCodeInput(
-            pixKey: self::text($fn, $json, 'pixKey', ''),
-            merchantName: self::text($fn, $json, 'merchantName', ''),
-            merchantCity: self::text($fn, $json, 'merchantCity', ''),
-            amount: self::optionalText($fn, $json, 'amount', null),
-            txid: self::optionalText($fn, $json, 'txid', null),
-            description: self::optionalText($fn, $json, 'description', null),
+            pixKey: self::text($fn, $given, 'pixKey', ''),
+            merchantName: self::text($fn, $given, 'merchantName', ''),
+            merchantCity: self::text($fn, $given, 'merchantCity', ''),
+            amount: self::optionalText($fn, $given, 'amount', null),
+            txid: self::optionalText($fn, $given, 'txid', null),
+            description: self::optionalText($fn, $given, 'description', null),
         );
     }
 

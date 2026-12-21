@@ -8,7 +8,11 @@ use BrasilInterface\Generated\CpfData;
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
 
-/** CPF, the individual taxpayer number (cpf.R1 to cpf.R11). `generate()` returns test data only. */
+/**
+ * CPF, the individual taxpayer number (cpf.R1 to cpf.R11). `generate()` returns test data only.
+ *
+ * Text arguments are `mixed` on purpose: a value that is not a string is not valid, never a `\TypeError` (C-NORM-1).
+ */
 final class Cpf
 {
     private const SEPARATORS = ' .-';

@@ -7,7 +7,11 @@ namespace BrasilInterface;
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
 
-/** CNH, the driver licence number (cnh.R1 to cnh.R11). `generate()` returns test data only. */
+/**
+ * CNH, the driver licence number (cnh.R1 to cnh.R11). `generate()` returns test data only.
+ *
+ * Text arguments are `mixed` on purpose: a value that is not a string is not valid, never a `\TypeError` (C-NORM-1).
+ */
 final class Cnh
 {
     private const SEPARATORS = ' ';

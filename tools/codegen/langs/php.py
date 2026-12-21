@@ -85,13 +85,21 @@ def php_type(p: Package, t: str) -> str:
     return f"\\{p.ns}\\{name}"
 
 
-def call(d: model.Domain, f: model.Function) -> str:
+def option(p: Package, fn: str, o: model.Option) -> str:
+    """Return one option by name. The text of an enum option becomes its case: PHP takes the typed enum only."""
+    read = f"self::{helper(o)}('{fn}', $options, '{o.name}', {lit(default(o))})"
+    return f"{o.name}: " + (f"\\{p.ns}\\{names.pascal(o.name)}::from({read})" if o.enum_values else read)
+
+
+def call(p: Package, d: model.Domain, f: model.Function) -> str:
     """Return the call of one match arm: positional arguments, then the options by name."""
     args: list[str] = []
     for i, param in enumerate(f.params):
         record = model.record_name(param["type"])
-        args.append(f"$args[{i}]" if record is None else f"self::{names.camel(record)}('{f.id}', $args[{i}])")
-    args += [f"{o.name}: self::{helper(o)}('{f.id}', $options, '{o.name}', {lit(default(o))})" for o in f.options]
+        args.append(
+            f"$args[{i}]" if record is None else f"self::{names.camel(record)}('{f.id}', '{param['name']}', $args[{i}])"
+        )
+    args += [option(p, f.id, o) for o in f.options]
     return f"{cls(d)}::{f.op}({', '.join(args)})"
 
 
@@ -124,14 +132,17 @@ def record_lines(p: Package, d: model.Domain, record: str) -> list[str]:
     rows: list[str] = []
     for name, t in d.types[record].items():
         kind = field_helper(t)
-        rows.append(f"            {name}: self::{kind}($fn, $json, '{name}', {'null' if kind != 'text' else lit('')}),")
+        rows.append(
+            f"            {name}: self::{kind}($fn, $given, '{name}', {'null' if kind != 'text' else lit('')}),"
+        )
     return [
-        f"    private static function {names.camel(record)}(string $fn, mixed $json): \\{p.ns}\\{record}",
+        f"    private static function {names.camel(record)}(string $fn, string $arg, mixed $json): \\{p.ns}\\{record}",
         "    {",
-        "        if (!is_array($json)) {",
-        '            throw new \\LogicException("{$fn}: the argument is not an object");',
+        "        if (!$json instanceof \\stdClass) {",
+        f'            throw \\{p.ns}\\{p.error}::badArgument($fn, $arg, "{{$arg}} must be an object");',
         "        }",
-        f"        $unknown = array_diff_key($json, array_flip({lit(sorted(d.types[record]))}));",
+        "        $given = get_object_vars($json);",
+        f"        $unknown = array_diff_key($given, array_flip({lit(sorted(d.types[record]))}));",
         "        if ($unknown !== []) {",
         "            $key = (string) array_key_first($unknown);",
         f'            throw \\{p.ns}\\{p.error}::badArgument($fn, $key, "unknown field {{$key}}");',
@@ -198,7 +209,7 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
             "    public static function call(string $fn, array $args, array $options): mixed",
             "    {",
             "        return match ($fn) {",
-            *(f"            '{f.id}' => {call(d, f)}," for d in domains for f in d.functions),
+            *(f"            '{f.id}' => {call(p, d, f)}," for d in domains for f in d.functions),
             '            default => throw new \\LogicException("unknown function: {$fn}"),',
             "        };",
             "    }",
@@ -221,7 +232,7 @@ def pin(p: Package, d: model.Domain, f: model.Function) -> list[str]:
         record = model.record_name(param["type"])
         params.append("mixed" if record is None else f"\\{p.ns}\\{record}")
     for o in f.options:
-        typ = f"\\{p.ns}\\{names.pascal(o.name)}|string" if o.enum_values else HELPERS[helper(o)][0]
+        typ = f"\\{p.ns}\\{names.pascal(o.name)}" if o.enum_values else HELPERS[helper(o)][0]
         params.append(f"{typ}=")
     var = pin_var(d, f)
     return [

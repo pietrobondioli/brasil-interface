@@ -57,13 +57,13 @@ final class Pins
         $cpfGetInfo = Cpf::getInfo(...);
         /** @var \Closure(mixed): (string) $currencyFormat */
         $currencyFormat = Currency::format(...);
-        /** @var \Closure(mixed, \BrasilInterface\Fourteen|string=): (string) $currencyConvertToWords */
+        /** @var \Closure(mixed, \BrasilInterface\Fourteen=): (string) $currencyConvertToWords */
         $currencyConvertToWords = Currency::convertToWords(...);
         /** @var \Closure(mixed, ?string=): (bool) $dateIsHoliday */
         $dateIsHoliday = Date::isHoliday(...);
         /** @var \Closure(mixed, ?string=): (list<\BrasilInterface\Holiday>) $dateGetHolidays */
         $dateGetHolidays = Date::getHolidays(...);
-        /** @var \Closure(mixed, mixed, \BrasilInterface\Mode|string=): (bool) $ieIsValid */
+        /** @var \Closure(mixed, mixed, \BrasilInterface\Mode=): (bool) $ieIsValid */
         $ieIsValid = Ie::isValid(...);
         /** @var \Closure(mixed, mixed): (string) $ieFormat */
         $ieFormat = Ie::format(...);
@@ -91,7 +91,7 @@ final class Pins
         $renavamIsValid = Renavam::isValid(...);
         /** @var \Closure(): (string) $renavamGenerate */
         $renavamGenerate = Renavam::generate(...);
-        /** @var \Closure(mixed, \BrasilInterface\Mode|string=): (bool) $voterIdIsValid */
+        /** @var \Closure(mixed, \BrasilInterface\Mode=): (bool) $voterIdIsValid */
         $voterIdIsValid = VoterId::isValid(...);
         /** @var \Closure(mixed): (string) $voterIdParse */
         $voterIdParse = VoterId::parse(...);

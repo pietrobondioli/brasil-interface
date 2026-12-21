@@ -7,7 +7,11 @@ namespace BrasilInterface;
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
 
-/** PIS/PASEP, the worker number (pis.R1 to pis.R9). `generate()` returns test data only. */
+/**
+ * PIS/PASEP, the worker number (pis.R1 to pis.R9). `generate()` returns test data only.
+ *
+ * Text arguments are `mixed` on purpose: a value that is not a string is not valid, never a `\TypeError` (C-NORM-1).
+ */
 final class Pis
 {
     private const SEPARATORS = ' .-';

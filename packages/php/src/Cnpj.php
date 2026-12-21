@@ -10,6 +10,8 @@ use BrasilInterface\Internal\Normalise;
 /**
  * CNPJ, the company number, including the alphanumeric form (cnpj.R1 to cnpj.R13).
  * `generate()` returns test data only.
+ *
+ * Text arguments are `mixed` on purpose: a value that is not a string is not valid, never a `\TypeError` (C-NORM-1).
  */
 final class Cnpj
 {

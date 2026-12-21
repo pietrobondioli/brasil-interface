@@ -18,21 +18,9 @@ final class VoterIdTest extends TestCase
         self::assertFalse(VoterId::isValid('100000010108', mode: Mode::Strict));
     }
 
-    public function testModeAcceptsEnumOrString(): void
+    public function testAStrictModeNumberIsValid(): void
     {
-        self::assertTrue(VoterId::isValid('102345670388', mode: 'strict'));
         self::assertTrue(VoterId::isValid('102345670388', mode: Mode::Strict));
-    }
-
-    public function testUnknownModeIsInvalidArgument(): void
-    {
-        try {
-            VoterId::isValid('102345670388', mode: 'loose');
-            self::fail('expected invalid_argument');
-        } catch (BrasilInterfaceException $e) {
-            self::assertSame(ErrorKind::InvalidArgument, $e->kind);
-            self::assertSame('voterId.isValid', $e->function);
-        }
     }
 
     public function testGenerateIsValidInStrictMode(): void

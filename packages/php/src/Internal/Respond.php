@@ -15,16 +15,15 @@ final class Respond
     public static function line(string $line): array
     {
         try {
-            $req = \json_decode($line, true, 512, JSON_THROW_ON_ERROR);
-            // The same text as objects: an array here is a JSON list, which is not an options object (C-OPT-1).
-            $object = \json_decode($line, false, 512, JSON_THROW_ON_ERROR);
-            $fn = \is_array($req) ? ($req['fn'] ?? null) : null;
-            $args = \is_array($req) ? ($req['args'] ?? []) : [];
-            if (!$object instanceof \stdClass || !\is_string($fn) || !\is_array($args)) {
+            // Objects stay objects: an array here is a JSON list, which is not a record or an options object (C-OPT-1).
+            $req = \json_decode($line, false, 512, JSON_THROW_ON_ERROR);
+            $fn = $req instanceof \stdClass ? ($req->fn ?? null) : null;
+            $args = $req instanceof \stdClass ? ($req->args ?? []) : [];
+            if (!$req instanceof \stdClass || !\is_string($fn) || !\is_array($args)) {
                 throw new \LogicException('malformed request');
             }
 
-            return ['returns' => Registry::call($fn, $args, self::optionsOf($fn, $object))];
+            return ['returns' => Registry::call($fn, $args, self::optionsOf($fn, $req))];
         } catch (BrasilInterfaceException $e) {
             return ['error' => [
                 'kind' => $e->kind->value,
@@ -44,12 +43,12 @@ final class Respond
      *
      * @return array<array-key, mixed>
      */
-    private static function optionsOf(string $fn, \stdClass $object): array
+    private static function optionsOf(string $fn, \stdClass $req): array
     {
-        if (!\property_exists($object, 'options')) {
+        if (!\property_exists($req, 'options')) {
             return [];
         }
-        $options = $object->options;
+        $options = $req->options;
         if (!$options instanceof \stdClass) {
             throw BrasilInterfaceException::badArgument($fn, 'options', 'options must be an object');
         }

@@ -116,11 +116,17 @@ def test_call_passes_the_arguments_then_the_options_by_name() -> None:
         params=[{"name": "info", "type": "record<Info>"}, {"name": "value", "type": "string"}],
         options=options,
     )
-    assert php.call(make_domain(), fn) == (
-        "Demo::check(self::info('demo.check', $args[0]), $args[1], "
+    assert php.call(CORE, make_domain(), fn) == (
+        "Demo::check(self::info('demo.check', 'info', $args[0]), $args[1], "
         "formatted: self::flag('demo.check', $options, 'formatted', false), "
         "base_url: self::optionalText('demo.check', $options, 'base_url', null))"
     )
+
+
+def test_an_enum_option_becomes_a_case_of_its_enum() -> None:
+    mode = model.Option("mode", "enum<strict,loose>", default="strict")
+    want = r"mode: \BrasilInterface\Mode::from(self::text('demo.check', $options, 'mode', 'strict'))"
+    assert php.option(CORE, "demo.check", mode) == want
 
 
 def test_helper_lines_checks_the_type_and_throws_invalid_argument() -> None:
@@ -145,12 +151,16 @@ def test_field_helper_reads_an_optional_field_as_optional_text() -> None:
 
 def test_record_lines_reads_each_field_and_defaults_an_absent_optional_to_null() -> None:
     assert php.record_lines(CORE, make_domain(types={"Info": INFO}), "Info") == [
-        r"    private static function info(string $fn, mixed $json): \BrasilInterface\Info",
+        r"    private static function info(string $fn, string $arg, mixed $json): \BrasilInterface\Info",
         "    {",
-        "        if (!is_array($json)) {",
-        r'            throw new \LogicException("{$fn}: the argument is not an object");',
+        r"        if (!$json instanceof \stdClass) {",
+        (
+            r"            throw \BrasilInterface\BrasilInterfaceException::badArgument("
+            r'$fn, $arg, "{$arg} must be an object");'
+        ),
         "        }",
-        "        $unknown = array_diff_key($json, array_flip(['code', 'note']));",
+        "        $given = get_object_vars($json);",
+        "        $unknown = array_diff_key($given, array_flip(['code', 'note']));",
         "        if ($unknown !== []) {",
         "            $key = (string) array_key_first($unknown);",
         (
@@ -160,8 +170,8 @@ def test_record_lines_reads_each_field_and_defaults_an_absent_optional_to_null()
         "        }",
         "",
         r"        return new \BrasilInterface\Info(",
-        "            code: self::text($fn, $json, 'code', ''),",
-        "            note: self::optionalText($fn, $json, 'note', null),",
+        "            code: self::text($fn, $given, 'code', ''),",
+        "            note: self::optionalText($fn, $given, 'note', null),",
         "        );",
         "    }",
         "",
@@ -207,7 +217,7 @@ def test_pin_gives_a_typed_closure_for_each_argument_option_and_return() -> None
     )
     assert php.pin(CORE, make_domain([fn]), fn) == [
         (
-            r"        /** @var \Closure(mixed, \BrasilInterface\Info, \BrasilInterface\Mode|string=, bool=): "
+            r"        /** @var \Closure(mixed, \BrasilInterface\Info, \BrasilInterface\Mode=, bool=): "
             r"(\BrasilInterface\Info|null) $demoCheck */"
         ),
         "        $demoCheck = Demo::check(...);",

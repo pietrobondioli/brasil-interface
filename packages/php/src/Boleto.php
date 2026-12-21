@@ -8,7 +8,11 @@ use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Isodate;
 use BrasilInterface\Internal\Normalise;
 
-/** Boleto bancario and arrecadacao codes: the 44-digit barcode and the payment line (boleto.R1 to boleto.R22). */
+/**
+ * Boleto bancario and arrecadacao codes: the 44-digit barcode and the payment line (boleto.R1 to boleto.R22).
+ *
+ * Text arguments are `mixed` on purpose: a value that is not a string is not valid, never a `\TypeError` (C-NORM-1).
+ */
 final class Boleto
 {
     // R1, R3, R8: a barcode or a bancario line, or an arrecadacao barcode or line (first digit 8, third 6 to 9).

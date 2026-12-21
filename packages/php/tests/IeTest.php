@@ -19,7 +19,6 @@ final class IeTest extends TestCase
         self::assertTrue(Ie::isValid('P-01100424.3/002', 'SP'));
         self::assertTrue(Ie::isValid('p-01100424.3/002', 'SP'));
         self::assertTrue(Ie::isValid('110.042.490.114', 'sp', Mode::Strict));
-        self::assertTrue(Ie::isValid('110.042.490.114', 'SP', 'strict'));
     }
 
     public function testEachCheckDigitIsChecked(): void
@@ -53,11 +52,6 @@ final class IeTest extends TestCase
         $this->expectKind(ErrorKind::Unsupported, fn() => Ie::format('110042490114', 'MG'));
         $this->expectKind(ErrorKind::Unsupported, fn() => Ie::parse('110042490114', 'MG'));
         $this->expectKind(ErrorKind::InvalidArgument, fn() => Ie::isValid('110042490114', 'XX'));
-    }
-
-    public function testModeMustBeKnown(): void
-    {
-        $this->expectKind(ErrorKind::InvalidArgument, fn() => Ie::isValid('110042490114', 'SP', 'loose'));
     }
 
     public function testFormatAndParse(): void
