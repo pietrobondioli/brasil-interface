@@ -38,6 +38,13 @@ class Replay:
         return None
 
 
+def base_url(opts, default):
+    """C-NET-2: a timeout of 0 or less is invalid_argument; one final / on baseUrl is dropped."""
+    if opts.get("timeout", 1) <= 0:
+        raise Err("invalid_argument")
+    return opts.get("baseUrl", default).removesuffix("/")
+
+
 def get(http, url):
     """GET with C-NET-3 retries. Returns (status, body) for 2xx and 404; raises the C-ERR-2 kind otherwise."""
     for attempt in range(3):

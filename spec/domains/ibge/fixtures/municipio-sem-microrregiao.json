@@ -1,0 +1,37 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/5101837"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "id": 5101837,
+        "nome": "Boa Esperança do Norte",
+        "microrregiao": null,
+        "regiao-imediata": {
+          "id": 510008,
+          "nome": "Sorriso",
+          "regiao-intermediaria": {
+            "id": 5103,
+            "nome": "Sinop",
+            "UF": {
+              "id": 51,
+              "sigla": "MT",
+              "nome": "Mato Grosso",
+              "regiao": {
+                "id": 5,
+                "sigla": "CO",
+                "nome": "Centro-Oeste"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+]

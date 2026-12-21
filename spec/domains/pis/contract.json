@@ -303,7 +303,9 @@
       "rules": [
         "pis.R9"
       ],
-      "errors": [],
+      "errors": [
+        "invalid_argument"
+      ],
       "options": [
         {
           "name": "formatted",

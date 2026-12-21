@@ -26,7 +26,7 @@ Não citada: Res. CONTRAN 780/2019. O link do DOU está morto, e a revogação p
 |---|---|---|---|---|
 | `licensePlate.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
 | `licensePlate.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
-| `licensePlate.generate` | generate | `(options?) -> string` | `formatted: bool = false`; `format: string = "mercosul"` (`"mercosul"` ou `"legacy"`, nomes escolhidos por esta biblioteca, nenhuma fonte os nomeia) | nenhum |
+| `licensePlate.generate` | generate | `(options?) -> string` | `formatted: bool = false`; `format: string = "mercosul"` (`"mercosul"` ou `"legacy"`, nomes escolhidos por esta biblioteca, nenhuma fonte os nomeia) | `invalid_argument` (só opção ruim) |
 | `licensePlate.getFormat` | inspect | `(value: string) -> record<LicensePlateFormat>` where `LicensePlateFormat = { format: string }` (`"mercosul"` or `"legacy"`) | nenhuma | `invalid_input` |
 | `licensePlate.convertToMercosul` | convert | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `licensePlate.parse` | parse · **pendente** | `(value: string) -> string` | nenhuma | `invalid_input` (sem doc de comportamento ainda) |

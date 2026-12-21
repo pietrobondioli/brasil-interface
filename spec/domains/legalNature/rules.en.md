@@ -6,7 +6,7 @@
 
 ## What it is
 
-The CONCLA/IBGE table of legal nature codes (Tabela de Natureza Jurídica 2021). It is a list of codes, each with a description. The catalog puts its data in the package `data.classifications`, which also holds the CNAE and CBO tables. No source we have reproduces the table: the codes and descriptions must come from the CONCLA 2021 PDF.
+The CONCLA/IBGE table of legal nature codes (Tabela de Natureza Jurídica 2021). It is a list of codes, each with a description. The catalog puts its data in the table `data.classifications`, which also holds the CNAE and CBO tables. No source we have reproduces the table: the codes and descriptions must come from the CONCLA 2021 PDF.
 
 ## Sources
 

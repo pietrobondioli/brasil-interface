@@ -27,7 +27,7 @@ Wrong citations, not to be used: Caixa GRRF layout 028 (an FGTS layout; service 
 | `pis.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) |
 | `pis.format` | format | `(value: string) -> string` | none | `invalid_input` |
 | `pis.parse` | parse | `(value: string) -> string` | none | `invalid_input` |
-| `pis.generate` | generate | `(options?) -> string` | `formatted: bool = false` (C-NORM-6) | none |
+| `pis.generate` | generate | `(options?) -> string` | `formatted: bool = false` (C-NORM-6) | `invalid_argument` (bad option only) |
 
 ## Normalisation
 

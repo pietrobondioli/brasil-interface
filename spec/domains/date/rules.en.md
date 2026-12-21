@@ -43,7 +43,7 @@ Wrong citations, do not re-add:
 | `date.isBusinessDay` | predicate · **pending** | `(date: date, options?) -> bool` | `uf?: uf` | as `isHoliday` |
 | `date.addBusinessDays` | calendar · **pending** | `(date: date, n: int, options?) -> date` | `uf?: uf` | `invalid_input` (bad date); for `uf`, as `isHoliday` |
 | `date.subBusinessDays` | calendar · **pending** | `(date: date, n: int, options?) -> date` | `uf?: uf` | as `addBusinessDays` |
-| `date.differenceInBusinessDays` | calendar · **pending** | `(start: date, end: date, options?) -> int` | `uf?: uf` | as `addBusinessDays` |
+| `date.differenceInBusinessDays` | calendar · **pending** | `(startDate: date, endDate: date, options?) -> int` | `uf?: uf` | as `addBusinessDays` |
 | `date.convertToWords` | convert · **pending** | not defined here | - | The catalog entry looks wrong (open point 10) |
 
 `date` is an ISO string `YYYY-MM-DD` in every language (C-SIG-10, DEC-71). `uf` is an option, not a positional argument (C-SIG-9, DEC-72). Return types follow the kind table in section 1 of `conventions.md` (C-SIG).
@@ -86,7 +86,7 @@ With `uf`, `getHolidays` returns the national ones (`scope` `BR`) and the UF's o
 | `date.R13` | SC: 25/11 is a holiday. If it falls Monday to Friday, it moves to the following Sunday: that Sunday is the holiday, and 25/11 is not. If it falls on a Saturday or Sunday, it stays on that day. In 2026, 25/11 is a Wednesday and the holiday is 29/11. Pending decision (open point 3) | isHoliday, getHolidays (SC) | Lei 10.306/1996; Lei 13.408/2005; Lei 18.531/2022 (transfer); `dr-partc` C3 ("transfere automaticamente para o domingo subsequente") | consensus | cited |
 | `date.R14` | Holiday table: each row has `uf` (or `BR`), `rule`, `validFrom`, `validUntil`, `answer`, `name`, `source` and `status`. A date answers from the rows in force on that date (both limits inclusive; absent = no limit). A `not_holiday` row does not change the result (it gives `false`, like no row). An `unsupported` row puts its UF on hold (R7). There is no `asOf` (C-SIG-11) | isHoliday, getHolidays | DEC-73; DEC-74; C-SIG-11; `lei-14759-2023` art. 2 (the 20/11 start) | convention | - |
 | `date.R15` | `getHolidays(year, { uf })` returns `list<Holiday>`, one record per `holiday` row with a date in the year and in force on that date. `Holiday` = `{ date, name, scope }` (see Functions). With `uf`, the national (`BR`) and the UF's own are included. Order: by `date`, then by `scope` (C-NULL-2) | getHolidays | C-NULL-2; DEC-74 | convention | - |
-| `date.R16` | A year is an integer from 1 to 9999. Outside that, `getHolidays` raises `invalid_argument`. The data has no lower limit: a row without `validFrom` applies in any year. Pending decision (open point 4) | getHolidays | C-SIG-10 (four-digit year); DEC-74 | convention | - |
+| `date.R16` | A year is an integer from 1 to 9999. Outside that, `getHolidays` raises `invalid_argument`, after the options are checked: `getHolidays(0, { uf: "ES" })` raises `unsupported` (R7, C-SIG-12). The data has no lower limit: a row without `validFrom` applies in any year. Pending decision (open point 4) | getHolidays | C-SIG-10 (four-digit year); DEC-74 | convention | - |
 
 Each rule above has a case in `contract.json`, except R1 (`docOnly`: no input exercises it).
 
@@ -98,9 +98,9 @@ One row per holiday rule. Each row says on which day (`rule`) and in which UF (`
 |---|---|
 | `uf` | A UF code, or `BR` for the national scope |
 | `rule` | `MM-DD` for a fixed date; `easter+n` / `easter-n` for a movable one (R11, R12); `date.R13` for a special rule (SC); `hold` for a UF on hold with no date |
-| `validFrom`, `validUntil` | First and last day in force (ISO, inclusive; `-` means absent = no limit). Example: 20/11 `BR` from `2023-12-22` (Lei 14.759/2023 art. 2) |
+| `validFrom`, `validUntil` | First and last day in force (ISO, inclusive; `-` here and `null` in the contract mean absent = no limit). Example: 20/11 `BR` from `2023-12-22` (Lei 14.759/2023 art. 2) |
 | `answer` | `holiday`; `not_holiday` (explicit: an optional point, or a date a law denies); `unsupported` (a held row: the whole UF raises `unsupported`, R7) |
-| `name` | The holiday's name in Portuguese (a proper name). `-` where there is no name (a held row with no name) |
+| `name` | The holiday's name in Portuguese (a proper name). `-` (`null` in the contract) where there is no name (a held row with no name) |
 | `source` | A `sources.json` id with a locator (`lei-662-1949 art. 1`), or the name of a state law (no id, open point 6), with `dr-partc` C3 when the compilation lists it |
 | `status` | `read`, `cited` or `unconfirmed` (C-PROV-2). `read` only for text in `spec/evidence` |
 
@@ -243,6 +243,7 @@ The full cases, with source and rules for each, are in `contract.json` (field `c
 | `getHolidays(2023)` | getHolidays | 9 items (no 20/11) | R3, R14 | official | `lei-14759-2023` art. 2 |
 | `getHolidays(2026, { uf: "ES" })` | getHolidays | unsupported | R7 | convention | DEC-57 |
 | `getHolidays(0)` | getHolidays | invalid_argument | R16 | convention | C-SIG-10 |
+| `getHolidays(0, { uf: "ES" })` | getHolidays | unsupported | R7, R16 | convention | C-SIG-12 |
 
 Case source kinds: `official` is a Tier 1 law text read in `spec/evidence`. `secondary` is the `dr-partc` compilation (Tier 2), or a law it cites. `derived` was computed from the rules (R11, R12, R13). `convention` is a choice of this spec (C-PROV-3). No case relies on a partial text as its only source.
 

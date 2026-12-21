@@ -42,7 +42,7 @@ Wrong citations: none for this function. Do not use Lei 9.069/1995 as a source f
 - **The input is text**, never a floating-point number (rule R1).
 - C-NORM-2 (trim, includes U+00A0) and C-NORM-4 (ASCII digits `0`-`9` only) apply.
 - No input separator. `.` is the decimal point. Comma as decimal mark and thousands dots are not accepted in input (R1, R2).
-- In `convertToWords` the order is: options, the 256-character cap (C-NORM-8), trim, shape (R1, R19), value limit (R16).
+- In `convertToWords` the order is: options, the 256-character cap (C-NORM-8), trim, shape (R1, R19), value limit (R16). `format` uses the same order, with no options and no value limit.
 - Display form: `R$ ` + integer with `.` every three digits + `,` + always two digits (R3, R4).
 - Words form: lower case, no leading zeros, no initial capital, words separated by one space, no comma (R17).
 
@@ -68,7 +68,7 @@ Wrong citations: none for this function. Do not use Lei 9.069/1995 as a source f
 | `currency.R16` | The integer part goes up to 999 bilhões, 999 milhões, 999 mil and 999 reais (below 1.000.000.000.000). An integer part equal to or above that raises `out_of_range`. Centavos do not count for the limit. There is no "trilhão" scale | convertToWords | Convention. No source sets a limit. Pending decision DEC-87 (open point 2) | convention | - |
 | `currency.R17` | Form: all lower case; words separated by one space (U+0020); no comma, no hyphen, no space at the start or end. The form follows the cheque (`res-cmn-5071-2023` art. 10, § 1, I), without the comma that `lei-15321-2025` art. 2, § 1 puts between classes (open point 12) | convertToWords | Convention, referring to the cheque model | convention | - |
 | `currency.R18` | No feminine inflection in money: "real" and "centavo" are masculine, and the numeral that counts reais stays masculine ("dois mil reais", "duzentos mil reais"). Feminine forms ("duas mil", "duzentas") belong to `number.convertToWords`, which is pending (open point 6) | convertToWords | Convention. `dr-a18` cites feminine inflection in general, not for money | convention | - |
-| `currency.R19` | For `convertToWords`, the integer part needs at least one digit: `.50` is invalid and `0.50` is valid. Leading zeros do not change the value: `0100.00` is `100.00` | convertToWords | C-NORM-2, C-NORM-4; convention | convention | - |
+| `currency.R19` | The integer part needs at least one digit: `.50` is invalid and `0.50` is valid. Leading zeros do not change the value: `0100.00` is `100.00` | format, convertToWords | C-NORM-2, C-NORM-4; convention | convention | - |
 
 ### Algorithm of `convertToWords`
 
@@ -205,6 +205,9 @@ The full cases, with ids `currency.<function>.NNNN`, are in `contract.json`. Thi
 | 0004 | `1234,56` | format | error `invalid_input` | R1 | convention | Convenção: R1 |
 | 0005 | `1234.567` | format | error `invalid_input` | R2 | convention | Convenção: R2 |
 | 0006 | `""` | format | error `invalid_input` | R2 | convention | Convenção: C-ERR-1 |
+| 0007 | `0100` | format | `R$ 100,00` | R19 | convention | Convenção: R19 |
+| 0008 | `0000` | format | `R$ 0,00` | R19 | convention | Convenção: R19 |
+| 0009 | `.50` | format | error `invalid_input` | R19 | convention | Convenção: R19 |
 
 Case source kinds (C-PROV-3): `official` is printed in a Tier 1 text (the words are the Portuguese printed text). `secondary` comes from a Tier 2 source, or from a printed example in a law we did not read in full. `derived` was computed by our check script from the rule cited. `convention` follows the convention cited. No case is `model`.
 

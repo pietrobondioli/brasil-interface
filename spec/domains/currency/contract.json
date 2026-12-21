@@ -265,8 +265,8 @@
     {
       "id": "currency.R19",
       "text": {
-        "pt-BR": "Para `convertToWords`, a parte inteira precisa de pelo menos um dígito: `.50` é inválido e `0.50` é válido. Zeros à esquerda não mudam o valor: `0100.00` é `100.00`",
-        "en": "For `convertToWords`, the integer part needs at least one digit: `.50` is invalid and `0.50` is valid. Leading zeros do not change the value: `0100.00` is `100.00`"
+        "pt-BR": "A parte inteira precisa de pelo menos um dígito: `.50` é inválido e `0.50` é válido. Zeros à esquerda não mudam o valor: `0100.00` é `100.00`",
+        "en": "The integer part needs at least one digit: `.50` is invalid and `0.50` is valid. Leading zeros do not change the value: `0100.00` is `100.00`"
       },
       "provenance": "convention",
       "sources": []
@@ -292,7 +292,8 @@
         "currency.R1",
         "currency.R2",
         "currency.R3",
-        "currency.R4"
+        "currency.R4",
+        "currency.R19"
       ],
       "errors": [
         "invalid_input"
@@ -1926,6 +1927,62 @@
         "rule": "C-ERR-1"
       },
       "tags": []
+    },
+    {
+      "id": "currency.format.0007",
+      "fn": "currency.format",
+      "args": [
+        "0100"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "R$ 100,00"
+      },
+      "rules": [
+        "currency.R19"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R19"
+      }
+    },
+    {
+      "id": "currency.format.0008",
+      "fn": "currency.format",
+      "args": [
+        "0000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "R$ 0,00"
+      },
+      "rules": [
+        "currency.R19"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R19"
+      }
+    },
+    {
+      "id": "currency.format.0009",
+      "fn": "currency.format",
+      "args": [
+        ".50"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "currency.R19"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R19"
+      }
     }
   ]
 }

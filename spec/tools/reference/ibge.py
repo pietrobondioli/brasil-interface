@@ -1,6 +1,6 @@
 """Reference client for the ibge domain (domains/ibge/rules.pt-br.md), run against recorded fixtures."""
 from norm import Err, is_digits, trim, uf as norm_uf
-from network import get
+from network import base_url, get
 
 
 def code7(raw):
@@ -20,15 +20,15 @@ def state(s):
 
 
 def municipality(m):
-    return {"ibgeCode": str(m["id"]), "name": m["nome"], "uf": m["microrregiao"]["mesorregiao"]["UF"]["sigla"]}
+    return {"ibgeCode": str(m["id"]), "name": m["nome"], "uf": m["regiao-imediata"]["regiao-intermediaria"]["UF"]["sigla"]}
 
 
 def cnae(c):
     return {"code": c["id"], "description": c["descricao"], "classCode": c["classe"]["id"], "observations": c["observacoes"]}
 
 
-def fetch(contract, http, op, opts, **params):
-    url = contract["functions"][op]["request"]["url"].replace("{baseUrl}", opts.get("baseUrl", "https://servicodados.ibge.gov.br"))
+def fetch(contract, http, op, base, **params):
+    url = contract["functions"][op]["request"]["url"].replace("{baseUrl}", base)
     for k, v in params.items():
         url = url.replace("{" + k + "}", v)
     status, body = get(http, url)
@@ -47,18 +47,19 @@ def shaped(fn, body):
 
 def answer(contract, case, http):
     op = case["fn"].split(".")[1]
-    args, opts = case["args"], case.get("options") or {}
+    args = case["args"]
+    base = base_url(case.get("options") or {}, "https://servicodados.ibge.gov.br")  # options first (C-SIG-12)
     if op == "listStates":
-        body = fetch(contract, http, op, opts)
+        body = fetch(contract, http, op, base)
         return {"returns": sorted(shaped(lambda b: [state(s) for s in b], body), key=lambda s: s["uf"])}
     if op == "listRegions":
-        body = fetch(contract, http, op, opts)
+        body = fetch(contract, http, op, base)
         return {"returns": sorted(shaped(lambda b: [region(r) for r in b], body), key=lambda r: r["code"])}
     if op == "listMunicipalities":
-        body = fetch(contract, http, op, opts, uf=norm_uf(args[0]))
+        body = fetch(contract, http, op, base, uf=norm_uf(args[0]))
         return {"returns": sorted(shaped(lambda b: [municipality(m) for m in b], body), key=lambda m: m["ibgeCode"])}
     if op in ("getMunicipality", "getCnae"):
-        body = fetch(contract, http, op, opts, code=code7(args[0]))
+        body = fetch(contract, http, op, base, code=code7(args[0]))
         if body == []:  # ibge.R11: a well-formed unknown code
             return {"returns": None}
         return {"returns": shaped(municipality if op == "getMunicipality" else cnae, body)}

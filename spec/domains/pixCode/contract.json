@@ -274,8 +274,8 @@
   {
    "id": "pixCode.R17",
    "text": {
-    "pt-BR": "A URL (25) tem de 1 a 77 caracteres e não tem prefixo de protocolo (`https://` ou `http://`).",
-    "en": "The URL (25) has 1 to 77 characters and has no protocol prefix (`https://` or `http://`)."
+    "pt-BR": "A URL (25) tem de 1 a 77 caracteres e não tem prefixo de protocolo: nenhum `esquema://` no começo, seja qual for o esquema (`https://`, `ftp://`), em maiúsculas ou minúsculas.",
+    "en": "The URL (25) has 1 to 77 characters and has no protocol prefix: no `scheme://` at the start, whatever the scheme (`https://`, `ftp://`), in upper or lower case."
    },
    "provenance": "official",
    "sources": [
@@ -516,8 +516,8 @@
   {
    "id": "pixCode.R34",
    "text": {
-    "pt-BR": "Build recusa com `invalid_argument` qualquer campo de tipo errado, qualquer campo obrigatório (chave, nome, cidade) com `null`, e qualquer campo fora da regra. Não corta, não tira espaços e não troca o valor.",
-    "en": "Build refuses with `invalid_argument` any field of the wrong type, any required field (key, name, city) that is `null`, and any field outside its rule. It does not truncate, trim or change a value."
+    "pt-BR": "Build recusa com `invalid_argument` qualquer campo de tipo errado, qualquer campo obrigatório (chave, nome, cidade) com `null`, qualquer campo fora da regra, e qualquer campo que `PixCodeInput` não tem (`ammount`). Não corta, não tira espaços e não troca o valor.",
+    "en": "Build refuses with `invalid_argument` any field of the wrong type, any required field (key, name, city) that is `null`, any field outside its rule, and any field `PixCodeInput` does not have (`ammount`). It does not truncate, trim or change a value."
    },
    "provenance": "convention",
    "sources": []
@@ -1342,6 +1342,24 @@
    "source": {
     "kind": "convention",
     "rule": "pixCode.R35"
+   }
+  },
+  {
+   "id": "pixCode.isValid.0038",
+   "fn": "pixCode.isValid",
+   "args": [
+    "00020126760014br.gov.bcb.pix2554FTP://pix.example.com/8b3da2f39a4140d1a91abd93113bd4415204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041A5E"
+   ],
+   "options": {},
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "pixCode.R17"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "pixCode.R17"
    }
   },
   {
@@ -2526,6 +2544,34 @@
    },
    "tags": [
     "dynamic-only"
+   ]
+  },
+  {
+   "id": "pixCode.build.0029",
+   "fn": "pixCode.build",
+   "args": [
+    {
+     "pixKey": "123456789",
+     "merchantName": "Fulano de Tal",
+     "merchantCity": "BRASILIA",
+     "ammount": "10.00"
+    }
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "pixCode.R34"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-1"
+   },
+   "tags": [
+    "unknown-option"
    ]
   },
   {

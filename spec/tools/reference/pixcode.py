@@ -99,7 +99,7 @@ def get_info(value):
 
 
 def build(inp):
-    if not isinstance(inp, dict):
+    if not isinstance(inp, dict) or set(inp) - {"pixKey", "merchantName", "merchantCity", "amount", "txid", "description"}:
         raise Err("invalid_argument")
     if any(not isinstance(inp.get(k), str) for k in ("pixKey", "merchantName", "merchantCity")):
         raise Err("invalid_argument")
