@@ -366,9 +366,10 @@
   },
   "valueParam": "value",
   "clashes": {
-    "$comment": "DEC-78. A domain whose module name clashes with a standard type in a language gets a Br prefix in that language only (java.util.Date, java.lang.Number, java.util.Currency; Ruby and Elixir Date). Every other language keeps the mechanical name.",
+    "$comment": "DEC-78. A domain whose module name clashes with a standard type or a reserved word in a language gets a Br prefix in that language only (java.util.Date, java.lang.Number, java.util.Currency; Ruby and Elixir Date; C# Date, a Visual Basic reserved word that analyzer CA1716 rejects). Every other language keeps the mechanical name.",
     "date": {
       "java": "BrDate",
+      "csharp": "BrDate",
       "ruby": "BrasilInterface::BrDate",
       "elixir": "BrasilInterface.BrDate"
     },
