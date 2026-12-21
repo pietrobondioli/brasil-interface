@@ -196,8 +196,9 @@ String? _dueDate(int factor, int from) {
   final first = from - _base;
   final day = from + (((factor - first) % _cycle) + _cycle) % _cycle;
   if (!inRange(day)) {
-    throw _fail(
-      ErrorKind.invalidArgument,
+    throw badArgument(
+      'boleto.getInfo',
+      'asOf',
       'asOf puts the due date outside years 0001 to 9999',
     );
   }
@@ -210,7 +211,7 @@ int _windowStart(String? asOf) {
   if (asOf == null) return _restart;
   final day = parseDay(asOf);
   if (day == null) {
-    throw _fail(ErrorKind.invalidArgument, 'asOf is not an ISO date');
+    throw badArgument('boleto.getInfo', 'asOf', 'asOf is not an ISO date');
   }
   return day - _cycle ~/ 2 + 1;
 }

@@ -62,7 +62,13 @@ Object _wanted(Map<String, Object?> c) {
   if (exp.containsKey('error')) {
     final err = exp['error']! as Map<String, Object?>;
     return {
-      'error': {'kind': err['kind'], 'function': c['fn']},
+      'error': {
+        'kind': err['kind'],
+        'function': c['fn'],
+        'message': isNotEmpty,
+        'rule': isNull,
+        'field': err['kind'] == 'invalid_argument' ? isNotEmpty : isNull,
+      },
     };
   }
   if (exp.containsKey('matches')) {

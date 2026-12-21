@@ -30,7 +30,14 @@ enum ErrorKind {
 /// The one error type of this package (C-ERR-4).
 class BrasilInterfaceApiException implements Exception {
   /// Creates an error of [kind] raised by [function].
-  const new(this.kind, this.function, this.message, {this.retryAfter});
+  const new(
+    this.kind,
+    this.function,
+    this.message, {
+    this.rule,
+    this.field,
+    this.retryAfter,
+  });
 
   /// The kind, from the closed set (C-ERR-2).
   final ErrorKind kind;
@@ -42,6 +49,13 @@ class BrasilInterfaceApiException implements Exception {
   /// English text for developers. Not tested.
   final String message;
 
+  /// The id of the spec rule that failed, or null when the error does not say.
+  final String? rule;
+
+  /// On `invalidArgument`, the spec name of the argument, option or record
+  /// field that is wrong (C-ERR-3).
+  final String? field;
+
   /// How long the API asked to wait, on `rateLimited` only, when it said so.
   final Duration? retryAfter;
 
@@ -49,3 +63,16 @@ class BrasilInterfaceApiException implements Exception {
   String toString() =>
       'BrasilInterfaceApiException(${kind.name}, $function): $message';
 }
+
+/// The error for a bad argument or option, found before any request (C-ERR-4).
+/// [field] is the spec name of it.
+BrasilInterfaceApiException badArgument(
+  String fn,
+  String field,
+  String message,
+) => BrasilInterfaceApiException(
+  ErrorKind.invalidArgument,
+  fn,
+  '$fn: $message',
+  field: field,
+);

@@ -21,6 +21,27 @@ void main() {
     }
   });
 
+  test('an error carries the five C-ERR-3 fields', () {
+    expect(respond('{"fn": "date.getHolidays", "args": [0]}'), {
+      'error': {
+        'kind': 'invalid_argument',
+        'function': 'date.getHolidays',
+        'message': 'date.getHolidays: year must be 1 to 9999',
+        'rule': null,
+        'field': 'year',
+      },
+    });
+    expect(respond('{"fn": "cpf.format", "args": ["123"]}'), {
+      'error': {
+        'kind': 'invalid_input',
+        'function': 'cpf.format',
+        'message': isNotEmpty,
+        'rule': null,
+        'field': null,
+      },
+    });
+  });
+
   test('reports an unknown function and any other failure as a crash', () {
     expect(respond('{"fn": "nope.fn"}'), {
       'crash': 'unknown function: nope.fn',

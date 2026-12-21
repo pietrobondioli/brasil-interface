@@ -59,6 +59,15 @@ void _expectSame(Map<String, Object?> got, Map<String, Object?> c) {
     final err = got['error']! as Map<String, Object?>;
     expect(err['kind'], want['kind']);
     expect(err['function'], fn);
+    expect(err['message'], isNotEmpty);
+    expect(err, containsPair('rule', isNull));
+    expect(
+      err,
+      containsPair(
+        'field',
+        want['kind'] == 'invalid_argument' ? isNotEmpty : isNull,
+      ),
+    );
     final wait = want['retryAfter'];
     if (wait is num) {
       expect(err['retryAfter']! as num, closeTo(wait, 2));

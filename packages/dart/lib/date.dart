@@ -104,17 +104,14 @@ bool isHoliday(String value, {String? uf}) {
   return rows.any((r) => _dateOf(r.$1, r.$3, r.$4, year) == iso);
 }
 
-/// The holidays of [year] in [uf] (national when null), sorted by date then
-/// scope. Throws `invalid_argument` for a year outside 1 to 9999.
+/// The holidays of [year] in [uf] (national when null), sorted by date, then
+/// scope, then name (R15). Throws `invalid_argument` for a year outside 1 to
+/// 9999.
 List<Holiday> getHolidays(int year, {String? uf}) {
   const fn = 'date.getHolidays';
   final rows = _rowsFor(fn, uf);
   if (year < 1 || year > 9999) {
-    throw const BrasilInterfaceException(
-      ErrorKind.invalidArgument,
-      fn,
-      '$fn: year must be 1 to 9999',
-    );
+    throw badArgument(fn, 'year', 'year must be 1 to 9999');
   }
   final found = <Holiday>[];
   for (final (rule, scope, from, until, name) in rows) {
@@ -123,8 +120,11 @@ List<Holiday> getHolidays(int year, {String? uf}) {
       found.add(Holiday(date: date, name: name!, scope: scope));
     }
   }
-  found.sort(
-    (a, b) => '${a.date} ${a.scope}'.compareTo('${b.date} ${b.scope}'),
-  );
+  found.sort((a, b) {
+    final byDate = a.date.compareTo(b.date);
+    if (byDate != 0) return byDate;
+    final byScope = a.scope.compareTo(b.scope);
+    return byScope != 0 ? byScope : a.name.compareTo(b.name);
+  });
   return found;
 }

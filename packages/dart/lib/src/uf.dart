@@ -14,11 +14,7 @@ String ufOf(String fn, String value) {
   final code = trim(value);
   final uf = code.toUpperCase();
   if (!_twoLetters.hasMatch(code) || !_ufs.contains(uf)) {
-    throw BrasilInterfaceException(
-      ErrorKind.invalidArgument,
-      fn,
-      '$fn: uf is not one of the 27 codes',
-    );
+    throw badArgument(fn, 'uf', 'uf is not one of the 27 codes');
   }
   return uf;
 }

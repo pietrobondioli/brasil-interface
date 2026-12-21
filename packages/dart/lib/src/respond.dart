@@ -26,7 +26,13 @@ Map<String, Object?> respond(String line) {
     return {'returns': call(args, options)};
   } on BrasilInterfaceException catch (e) {
     return {
-      'error': {'kind': _kindName(e.kind), 'function': e.function},
+      'error': {
+        'kind': _kindName(e.kind),
+        'function': e.function,
+        'message': e.message,
+        'rule': e.rule,
+        'field': e.field,
+      },
     };
   } on Object catch (e, st) {
     return {'crash': '$e\n$st'};
