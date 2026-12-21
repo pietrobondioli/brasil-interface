@@ -10,22 +10,22 @@ namespace BrasilInterface.Eval;
 // Signature pins: each delegate matches one public method of the library, so a drift in the
 // library fails to compile here.
 internal delegate bool PinCpfIsValid(string? value);
-internal delegate string PinCpfFormat(string? value, Cpf.FormatOptions options);
+internal delegate string PinCpfFormat(string? value, Cpf.FormatOptions? options);
 internal delegate string PinCpfParse(string? value);
-internal delegate string PinCpfGenerate(Cpf.GenerateOptions options);
+internal delegate string PinCpfGenerate(Cpf.GenerateOptions? options);
 internal delegate CpfInfo PinCpfGetInfo(string? value);
 internal delegate bool PinCnpjIsValid(string? value);
 internal delegate string PinCnpjFormat(string? value);
 internal delegate string PinCnpjParse(string? value);
-internal delegate string PinCnpjGenerate(Cnpj.GenerateOptions options);
+internal delegate string PinCnpjGenerate(Cnpj.GenerateOptions? options);
 internal delegate bool PinPisIsValid(string? value);
 internal delegate string PinPisFormat(string? value);
 internal delegate string PinPisParse(string? value);
-internal delegate string PinPisGenerate(Pis.GenerateOptions options);
+internal delegate string PinPisGenerate(Pis.GenerateOptions? options);
 internal delegate bool PinCnhIsValid(string? value);
 internal delegate string PinCnhParse(string? value);
 internal delegate string PinCnhGenerate();
-internal delegate bool PinVoterIdIsValid(string? value, VoterId.IsValidOptions options);
+internal delegate bool PinVoterIdIsValid(string? value, VoterId.IsValidOptions? options);
 internal delegate string PinVoterIdParse(string? value);
 internal delegate string PinVoterIdGenerate();
 internal delegate VoterIdInfo PinVoterIdGetInfo(string? value);

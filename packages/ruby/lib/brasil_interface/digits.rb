@@ -18,7 +18,7 @@ module BrasilInterface
 
     # Sum of character values times weights, left to right.
     def weighted_sum(chars, weights)
-      chars.each_char.zip(weights).sum { |c, w| char_value(c) * w }
+      chars.each_char.with_index.sum { |c, i| char_value(c) * weights.fetch(i) }
     end
 
     # Check digit of a weighted sum: 0 for remainder 0 or 1, else 11 minus the remainder.

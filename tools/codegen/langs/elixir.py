@@ -16,6 +16,7 @@ COPYRIGHT = "# Copyright 2023-2026 Pietro Bondioli"
 
 
 def module(d: model.Domain) -> str:
+    """Return the Elixir module name of a domain: PascalCase of its id."""
     return names.pascal(d.id)
 
 
@@ -32,6 +33,7 @@ def option_spec(o: model.Option) -> str:
 
 
 def clause(d: model.Domain, f: model.Function) -> list[str]:
+    """Return the `fetch/1` clause that maps one function id to its library call and options."""
     arg = "[v]" if f.params else "[]"
     opt = "o" if f.options else "_o"
     call_args = (["v"] if f.params else []) + (["o"] if f.options else [])
@@ -46,7 +48,8 @@ def clause(d: model.Domain, f: model.Function) -> list[str]:
 
 
 def registry(domains: list[model.Domain]) -> str:
-    aliases = ", ".join(sorted(module(d) for d in domains))
+    """Return registry.ex: the alias of each domain and one `fetch/1` clause per function."""
+    aliases = [f"  alias BrasilInterface.{m}" for m in sorted(module(d) for d in domains)]
     body = [line for d in domains for f in d.functions for line in clause(d, f)]
     return "\n".join(
         [
@@ -56,8 +59,10 @@ def registry(domains: list[model.Domain]) -> str:
             "  @moduledoc false",
             "  # Eval dispatch: function id to call, and the options the JSON adapter converts.",
             "",
-            f"  alias BrasilInterface.{{{aliases}}}",
+            *aliases,
             "",
+            "  @type option :: {atom(), :boolean | [atom()]}",
+            "  @spec fetch(String.t()) :: {:ok, {(list(), keyword() -> term()), [option()]}} | :error",
             *body,
             "  def fetch(_id), do: :error",
             "end",
@@ -66,15 +71,29 @@ def registry(domains: list[model.Domain]) -> str:
     )
 
 
+def value_spec(table: str, values: dict[str, str | list[str]]) -> str:
+    """Elixir type of a table's values: all strings, or all lists of strings (keys are strings)."""
+    kinds = {type(v) for v in values.values()}
+    if kinds == {str}:
+        return "String.t()"
+    if kinds == {list}:
+        return "[String.t()]"
+    msg = f"no elixir spec for data table {table}: values must be all strings or all lists"
+    raise SystemExit(msg)
+
+
 def data(domains: list[model.Domain]) -> str:
     """One function per contract `data` table: `<domain>_<table>`, e.g. voter_id_uf_codes."""
     body: list[str] = []
     for d in domains:
         for table, block in d.contract.get("data", {}).items():
-            entries = [f"      {json.dumps(k)} => {json.dumps(v)}" for k, v in block["values"].items()]
+            values = block["values"]
+            entries = [f"      {json.dumps(k)} => {json.dumps(v)}" for k, v in values.items()]
+            name = f"{names.snake(d.id)}_{names.snake(table)}"
             body += [
                 "  @doc false",
-                f"  def {names.snake(d.id)}_{names.snake(table)} do",
+                f"  @spec {name}() :: %{{String.t() => {value_spec(table, values)}}}",
+                f"  def {name} do",
                 "    %{",
                 ",\n".join(entries),
                 "    }",
@@ -97,6 +116,7 @@ def data(domains: list[model.Domain]) -> str:
 
 
 def render(domains: list[model.Domain]) -> dict[str, str]:
+    """Return the generated files: registry.ex and data.ex, keyed by path."""
     return {
         f"{OUT}/registry.ex": registry(domains),
         f"{OUT}/data.ex": data(domains),

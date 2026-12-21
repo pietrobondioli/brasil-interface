@@ -31,12 +31,15 @@ public static class Cnh
         Normalise.Require("cnh.parse", Normalise.Canonical(value, ShapeOf));
 
     /// <summary>Test data only: a generated CNH can belong to a real person.</summary>
-    public static string Generate()
+    public static string Generate() => Generate(Digits.SystemRandom);
+
+    /// <summary>Generate with an injected random source; a base of one digit only is redrawn (all-same).</summary>
+    internal static string Generate(Func<int, int> random)
     {
         string s;
         do
         {
-            string b = Digits.RandomChars(9, Digits.Decimal);
+            string b = Digits.RandomChars(9, Digits.Decimal, random);
             (int dv1, int dv2) = CheckDigits(b);
             s = b + Digits.Digit(dv1) + Digits.Digit(dv2);
         }

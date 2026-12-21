@@ -1,4 +1,3 @@
 {
-  "eval": ["ruby", "bin/eval"],
-  "na_tags": ["unknown-option"]
+  "eval": ["ruby", "bin/eval"]
 }

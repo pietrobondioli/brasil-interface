@@ -20,6 +20,12 @@ public class CpfTests
     public void IsValidIsFalseForBadValues(string? value) => Assert.False(Cpf.IsValid(value));
 
     [Fact]
+    public void IsValidNeedsTheFirstCheckDigitToo()
+    {
+        Assert.False(Cpf.IsValid("52998224735")); // first check digit wrong
+    }
+
+    [Fact]
     public void FormatObfuscatesPositions1to3And10to11() =>
         Assert.Equal("***.982.247-**", Cpf.Format("52998224725", new Cpf.FormatOptions { Obfuscate = true }));
 
@@ -34,7 +40,7 @@ public class CpfTests
     [Fact]
     public void FormatRejectsNullOptionsWithInvalidArgument()
     {
-        var e = Assert.Throws<BrasilInterfaceException>(() => Cpf.Format("52998224725", null!));
+        var e = Assert.Throws<BrasilInterfaceException>(() => Cpf.Format("52998224725", null));
         Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
         Assert.Equal("cpf.format", e.Function);
     }
@@ -48,6 +54,14 @@ public class CpfTests
         }
 
         Assert.True(Cpf.IsValid(Cpf.Generate(new Cpf.GenerateOptions { Formatted = true })));
+    }
+
+    [Fact]
+    public void GenerateRedrawsAllTheSameDigit()
+    {
+        // Nine zeros give 00000000000, which is all the same digit (cpf.R5), so the next nine draws are used.
+        var draws = TestRandom.Script(0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9);
+        Assert.Equal("12345678909", Cpf.Generate(new Cpf.GenerateOptions(), draws));
     }
 
     [Fact]
@@ -77,6 +91,12 @@ public class CnpjTests
     }
 
     [Fact]
+    public void FirstCheckDigitIsCheckedToo()
+    {
+        Assert.False(Cnpj.IsValid("12ABC34501DE25")); // first check digit wrong
+    }
+
+    [Fact]
     public void Positions13To14MustBeDigits()
     {
         Assert.False(Cnpj.IsValid("12ABC34501DEA5"));
@@ -89,6 +109,22 @@ public class CnpjTests
         {
             Assert.True(Cnpj.IsValid(Cnpj.Generate()));
         }
+    }
+
+    [Fact]
+    public void GenerateFormattedUsesTheMask()
+    {
+        string formatted = Cnpj.Generate(new Cnpj.GenerateOptions { Formatted = true });
+        Assert.Matches(@"\A[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-\d{2}\z", formatted);
+        Assert.True(Cnpj.IsValid(formatted));
+    }
+
+    [Fact]
+    public void GenerateRejectsNullOptionsWithInvalidArgument()
+    {
+        var e = Assert.Throws<BrasilInterfaceException>(() => Cnpj.Generate(null));
+        Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
+        Assert.Equal("cnpj.generate", e.Function);
     }
 }
 
@@ -105,6 +141,22 @@ public class PisTests
     public void FormatUsesTheMask()
     {
         Assert.Equal("100.27230.88-8", Pis.Format("10027230888"));
+    }
+
+    [Fact]
+    public void GenerateFormattedUsesTheMask()
+    {
+        string formatted = Pis.Generate(new Pis.GenerateOptions { Formatted = true });
+        Assert.Matches(@"\A\d{3}\.\d{5}\.\d{2}-\d\z", formatted);
+        Assert.True(Pis.IsValid(formatted));
+    }
+
+    [Fact]
+    public void GenerateRedrawsAllZerosAndKeepsTheDraw()
+    {
+        // Ten zeros give 00000000000, which is not a PIS (R6), so the next ten draws are used.
+        var draws = TestRandom.Script(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0);
+        Assert.Equal("12345678900", Pis.Generate(new Pis.GenerateOptions(), draws));
     }
 
     [Fact]
@@ -136,6 +188,14 @@ public class CnhTests
         {
             Assert.True(Cnh.IsValid(Cnh.Generate()));
         }
+    }
+
+    [Fact]
+    public void GenerateRedrawsAllTheSameDigit()
+    {
+        // Nine zeros give 00000000000, which is all the same digit (R6), so the next nine draws are used.
+        var draws = TestRandom.Script(0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9);
+        Assert.Equal("12345678900", Cnh.Generate(draws));
     }
 }
 

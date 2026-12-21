@@ -27,8 +27,11 @@ final class Cpf
     public static function format(mixed $value, bool $obfuscate = false): string
     {
         $s = Normalise::canonicalOrThrow('cpf.format', $value, self::SEPARATORS, self::PATTERN);
+        if ($obfuscate) {
+            $s = '***' . \substr($s, 3, 6) . '**';
+        }
 
-        return Digits::mask(self::MASK, $obfuscate ? '***' . substr($s, 3, 6) . '**' : $s);
+        return Digits::mask(self::MASK, $s);
     }
 
     public static function parse(mixed $value): string

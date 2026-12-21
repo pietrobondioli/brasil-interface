@@ -3,6 +3,7 @@
 package cnpj
 
 import (
+	"crypto/rand"
 	"strconv"
 
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
@@ -62,7 +63,7 @@ func Generate(opts ...GenerateOption) string {
 	for _, opt := range opts {
 		opt(&o)
 	}
-	base := check.Chars(12, check.AlnumUpper)
+	base := check.Chars(rand.Reader, 12, check.AlnumUpper)
 	s := base + strconv.Itoa(check.Mod11(check.WeightedSum(base, w1)))
 	s += strconv.Itoa(check.Mod11(check.WeightedSum(s, w2)))
 	if o.formatted {

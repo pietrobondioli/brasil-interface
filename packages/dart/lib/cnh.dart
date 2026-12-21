@@ -17,7 +17,8 @@ final Shape _shape = Shape(
 const List<int> _wDv1 = [9, 8, 7, 6, 5, 4, 3, 2, 1];
 const List<int> _wDv2 = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
-/// DV1, then DV2 from it (cnh.R4, R5), for the 9 base digits. Returns `(dv1, dv2)`.
+/// DV1, then DV2 from it (cnh.R4, R5), for the 9 base digits. Returns
+/// `(dv1, dv2)`.
 (int, int) _checkDigits(String base) {
   final r1 = weightedSum(base, _wDv1) % 11;
   final dv1 = r1 == 10 ? 0 : r1;
@@ -32,8 +33,8 @@ bool _valid(String s) {
   return !allSame(s) && dv1 == valueAt(s, 9) && dv2 == valueAt(s, 10);
 }
 
-/// Whether [value] is a valid CNH: 11 digits after normalisation, both check digits right, and not
-/// all the same digit. Never throws for a bad value.
+/// Whether [value] is a valid CNH: 11 digits after normalisation, both check
+/// digits right, and not all the same digit. Never throws for a bad value.
 bool isValid(String value) {
   final s = canonical(value, _shape);
   return s != null && _valid(s);
@@ -42,7 +43,8 @@ bool isValid(String value) {
 /// The canonical form (11 digits) of [value]. Checks the shape only.
 String parse(String value) => canonicalOrThrow('cnh.parse', value, _shape);
 
-/// Generates a valid CNH. Test data only: a generated CNH can belong to a real person.
+/// Generates a valid CNH. Test data only: a generated CNH can belong to a real
+/// person.
 String generate() {
   while (true) {
     final base = randomChars(9, digits);

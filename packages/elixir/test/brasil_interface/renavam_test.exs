@@ -12,7 +12,7 @@ defmodule BrasilInterface.RenavamTest do
   end
 
   test "generate returns valid numbers of 11 digits" do
-    for _ <- 1..50 do
+    for _draw <- 1..50 do
       value = Renavam.generate()
       assert byte_size(value) == 11
       assert Renavam.valid?(value)

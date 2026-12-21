@@ -4,8 +4,15 @@ defmodule BrasilInterface.Registry do
   @moduledoc false
   # Eval dispatch: function id to call, and the options the JSON adapter converts.
 
-  alias BrasilInterface.{Cnh, Cnpj, Cpf, Pis, Renavam, VoterId}
+  alias BrasilInterface.Cnh
+  alias BrasilInterface.Cnpj
+  alias BrasilInterface.Cpf
+  alias BrasilInterface.Pis
+  alias BrasilInterface.Renavam
+  alias BrasilInterface.VoterId
 
+  @type option :: {atom(), :boolean | [atom()]}
+  @spec fetch(String.t()) :: {:ok, {(list(), keyword() -> term()), [option()]}} | :error
   def fetch("cpf.isValid") do
     {:ok, {fn [v], _o -> Cpf.valid?(v) end, []}}
   end

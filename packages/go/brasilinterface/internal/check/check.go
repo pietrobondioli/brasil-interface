@@ -2,7 +2,7 @@
 package check
 
 import (
-	"crypto/rand"
+	"io"
 	"strings"
 )
 
@@ -40,32 +40,35 @@ func AllSame(s string) bool {
 	return strings.Count(s, s[:1]) == len(s)
 }
 
-// Chars returns n characters drawn uniformly from alphabet with crypto/rand. Bytes at or above the
-// largest multiple of len(alphabet) are rejected, so no character is favoured.
-func Chars(n int, alphabet string) string {
+// Chars returns n characters drawn uniformly from alphabet, one byte of r per draw. Bytes at or above the
+// largest multiple of len(alphabet) are rejected, so no character is favoured. r is crypto/rand.Reader in
+// production; a read error means the source is broken, so Chars panics.
+func Chars(r io.Reader, n int, alphabet string) string {
 	limit := 256 - 256%len(alphabet)
-	var b strings.Builder
+	out := make([]byte, 0, n)
 	buf := make([]byte, 1)
-	for b.Len() < n {
-		_, _ = rand.Read(buf) // Go 1.24+: rand.Read never returns an error; it crashes instead
+	for len(out) < n {
+		if _, err := io.ReadFull(r, buf); err != nil {
+			panic(err)
+		}
 		if int(buf[0]) < limit {
-			b.WriteByte(alphabet[int(buf[0])%len(alphabet)])
+			out = append(out, alphabet[int(buf[0])%len(alphabet)])
 		}
 	}
-	return b.String()
+	return string(out)
 }
 
 // Mask writes chars into pattern: each 'd' takes the next character, other pattern bytes stay.
 func Mask(pattern, chars string) string {
-	var b strings.Builder
+	out := make([]byte, 0, len(pattern))
 	next := 0
 	for i := range len(pattern) {
-		if pattern[i] == 'd' {
-			b.WriteByte(chars[next])
+		c := pattern[i]
+		if c == 'd' {
+			c = chars[next]
 			next++
-			continue
 		}
-		b.WriteByte(pattern[i])
+		out = append(out, c)
 	}
-	return b.String()
+	return string(out)
 }

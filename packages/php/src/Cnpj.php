@@ -38,9 +38,7 @@ final class Cnpj
 
     public static function generate(bool $formatted = false): string
     {
-        do {
-            $s = self::build();
-        } while (!self::checkDigitsOk($s));
+        $s = self::build();
 
         return $formatted ? Digits::mask(self::MASK, $s) : $s;
     }

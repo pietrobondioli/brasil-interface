@@ -3,6 +3,7 @@ package br.com.brasilinterface;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.security.SecureRandom;
 import org.junit.jupiter.api.Test;
 
 class CnhTest {
@@ -23,6 +24,16 @@ class CnhTest {
   void generatesValidValues() {
     for (int i = 0; i < 200; i++) {
       assertTrue(Cnh.isValid(Cnh.generate()));
+    }
+  }
+
+  @Test
+  void generateRedrawsAllTheSameDigits() {
+    Digits.source = new ScriptedRandom(0, 0, 0, 0, 0, 0, 0, 0, 0);
+    try {
+      assertTrue(Cnh.isValid(Cnh.generate()));
+    } finally {
+      Digits.source = new SecureRandom();
     }
   }
 }

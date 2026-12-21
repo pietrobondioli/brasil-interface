@@ -1,7 +1,34 @@
+import 'dart:math';
+
 import 'package:brasil_interface/cpf.dart' as cpf;
+import 'package:brasil_interface/src/digits.dart';
 import 'package:test/test.dart';
 
+/// A random source that returns [_values] in turn, then starts again.
+final class _Scripted implements Random {
+  new(this._values);
+
+  final List<int> _values;
+  int _next = 0;
+
+  @override
+  int nextInt(int max) => _values[_next++ % _values.length];
+
+  @override
+  bool nextBool() => throw UnimplementedError();
+
+  @override
+  double nextDouble() => throw UnimplementedError();
+}
+
 void main() {
+  test('draws again when the first base is one repeated digit', () {
+    final saved = random;
+    addTearDown(() => random = saved);
+    random = _Scripted([0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(cpf.generate(), '12345678909');
+  });
+
   test('accepts masked and bare forms and rejects a wrong check digit', () {
     expect(cpf.isValid('529.982.247-25'), isTrue);
     expect(cpf.isValid(' 52998224725 '), isTrue);

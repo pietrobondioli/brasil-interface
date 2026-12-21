@@ -1,0 +1,14 @@
+module BrasilInterface
+  module Cnpj
+    SHAPE: Normalise::Shape
+    MASK: String
+    W1: Array[Integer]
+    W2: Array[Integer]
+
+    def self?.valid?: (value) -> bool
+    def self?.format: (value) -> String
+    def self?.parse: (value) -> String
+    def self?.generate: (?formatted: value) -> String
+    def self?.check_digits_ok?: (String s) -> bool
+  end
+end

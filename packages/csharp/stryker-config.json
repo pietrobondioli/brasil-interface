@@ -1,0 +1,9 @@
+{
+  "stryker-config": {
+    "solution": "BrasilInterface.sln",
+    "project": "BrasilInterface.csproj",
+    "mutate": ["**/*.cs", "!**/*.g.cs"],
+    "reporters": ["Json"],
+    "thresholds": { "break": 0 }
+  }
+}

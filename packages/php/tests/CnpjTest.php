@@ -5,10 +5,8 @@ declare(strict_types=1);
 namespace BrasilInterface\Tests;
 
 use BrasilInterface\Cnpj;
-use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-#[CoversClass(Cnpj::class)]
 final class CnpjTest extends TestCase
 {
     public function testAlphanumericFoldsAsciiCase(): void

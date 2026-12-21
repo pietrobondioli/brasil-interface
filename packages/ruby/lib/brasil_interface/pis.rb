@@ -35,7 +35,7 @@ module BrasilInterface
 
     # The check digit matches (R3 to R5), and the value is not 00000000000 (R6).
     def valid_digits?(s)
-      s != "00000000000" && Digits.mod11(Digits.weighted_sum(s[0, 10], W)) == Digits.char_value(s[10])
+      s != "00000000000" && Digits.mod11(Digits.weighted_sum(s[0, 10].to_s, W)) == Digits.char_value(s[10].to_s)
     end
 
     def build

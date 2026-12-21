@@ -7,6 +7,12 @@ public static class Pis
     private static readonly int[] W = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
     private const string MaskPattern = "ddd.ddddd.dd-d";
     private const string AllZeros = "00000000000";
+    /// <summary>Options of <see cref="Generate(GenerateOptions?)"/>.</summary>
+    public sealed record GenerateOptions
+    {
+        public bool Formatted { get; init; }
+    }
+
 
     /// <summary>The check digit matches (R3-R5), and the value is not 00000000000 (R6).</summary>
     private static bool Valid(string s) =>
@@ -21,23 +27,20 @@ public static class Pis
     public static string Parse(string? value) =>
         Normalise.Require("pis.parse", Normalise.Canonical(value, ShapeOf));
 
-    /// <summary>Options of <see cref="Generate(GenerateOptions)"/>.</summary>
-    public sealed record GenerateOptions
-    {
-        public bool Formatted { get; init; }
-    }
-
     /// <summary>Test data only: a generated PIS can belong to a real person.</summary>
     public static string Generate() => Generate(new GenerateOptions());
 
     /// <summary>Test data only: a generated PIS can belong to a real person.</summary>
-    public static string Generate(GenerateOptions options)
+    public static string Generate(GenerateOptions? options) => Generate(options, Digits.SystemRandom);
+
+    /// <summary>Generate with an injected random source; a base of zeros is redrawn (all-zero value, R6).</summary>
+    internal static string Generate(GenerateOptions? options, Func<int, int> random)
     {
         Options.Require(options, "pis.generate");
         string s;
         do
         {
-            string b = Digits.RandomChars(10, Digits.Decimal);
+            string b = Digits.RandomChars(10, Digits.Decimal, random);
             s = b + Digits.Digit(Digits.Mod11(Digits.WeightedSum(b, W)));
         }
         while (!Valid(s));

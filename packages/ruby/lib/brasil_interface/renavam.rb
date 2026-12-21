@@ -12,7 +12,7 @@ module BrasilInterface
     # Return whether `value` is a valid RENAVAM.
     def valid?(value)
       s = padded(value)
-      !s.nil? && check_digit(s[0, 10]) == Digits.char_value(s[10])
+      !s.nil? && check_digit(s[0, 10].to_s) == Digits.char_value(s[10].to_s)
     end
 
     # Return a random valid RENAVAM. Test data only.

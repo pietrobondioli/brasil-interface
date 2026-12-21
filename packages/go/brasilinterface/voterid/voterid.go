@@ -3,9 +3,11 @@
 package voterid
 
 import (
+	"crypto/rand"
+	"io"
 	"strconv"
 
-	brasilinterface "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
@@ -30,12 +32,12 @@ var (
 type IsValidOption func(*isValidOptions)
 
 type isValidOptions struct {
-	strict bool
+	mode Mode
 }
 
 // WithMode sets the mode. The default is ModePermissive.
 func WithMode(m Mode) IsValidOption {
-	return func(o *isValidOptions) { o.strict = m == ModeStrict }
+	return func(o *isValidOptions) { o.mode = m }
 }
 
 // IsValid reports whether v is a valid voter ID (voterId.R1 to voterId.R8).
@@ -45,7 +47,7 @@ func IsValid(v string, opts ...IsValidOption) bool {
 		opt(&o)
 	}
 	s, ok := norm.Canonical(v, shape)
-	return ok && ufOK(ufCode(s)) && checkDigits(s, o.strict)
+	return ok && ufOK(ufCode(s)) && checkDigits(s, o.mode)
 }
 
 // Info is the result of GetInfo.
@@ -63,7 +65,7 @@ func GetInfo(v string) (Info, error) {
 	if !ufOK(ufCode(s)) {
 		return Info{}, norm.Fail(brasilinterface.KindInvalidInput, "voterId.getInfo", "UF code outside 01-28")
 	}
-	if !checkDigits(s, false) {
+	if !checkDigits(s, ModePermissive) {
 		return Info{}, norm.Fail(brasilinterface.KindInvalidCheckDigit, "voterId.getInfo", "check digits do not match")
 	}
 	return Info{UF: ufCodes[s[8:10]]}, nil
@@ -76,10 +78,15 @@ func Parse(v string) (string, error) {
 
 // Generate returns a random voter ID that is valid in strict mode, with a UF code from 01 to 28. Test data only.
 func Generate() string {
-	base := check.Chars(8, check.Decimal)
-	head := base + check.Chars(2, check.Decimal)
+	return generateWith(rand.Reader)
+}
+
+// generateWith is Generate with the random source injected, so a test can script the draws.
+func generateWith(r io.Reader) string {
+	base := check.Chars(r, 8, check.Decimal)
+	head := base + check.Chars(r, 2, check.Decimal)
 	for !ufOK(ufCode(head)) {
-		head = base + check.Chars(2, check.Decimal)
+		head = base + check.Chars(r, 2, check.Decimal)
 	}
 	uf := ufCode(head)
 	dv1 := strictDigit(check.WeightedSum(head, w1), uf)
@@ -115,8 +122,8 @@ func strictDigit(sum, uf int) int {
 }
 
 // accepts reports whether digit d is accepted for a sum in the mode (voterId.R7).
-func accepts(sum, uf int, strict bool, d int) bool {
-	if !strict && sum%11 == 0 && isSPorMG(uf) {
+func accepts(sum, uf int, m Mode, d int) bool {
+	if m != ModeStrict && sum%11 == 0 && isSPorMG(uf) {
 		return d == 0 || d == 1
 	}
 	return d == strictDigit(sum, uf)
@@ -124,9 +131,9 @@ func accepts(sum, uf int, strict bool, d int) bool {
 
 // checkDigits reports whether DV1 (position 11) and DV2 (position 12) are accepted (voterId.R5, voterId.R6).
 // DV2 uses DV1 as written.
-func checkDigits(s string, strict bool) bool {
+func checkDigits(s string, m Mode) bool {
 	uf := ufCode(s)
 	sum1 := check.WeightedSum(s, w1)
 	sum2 := check.WeightedSum(s[8:], w2)
-	return accepts(sum1, uf, strict, check.Value(s[10])) && accepts(sum2, uf, strict, check.Value(s[11]))
+	return accepts(sum1, uf, m, check.Value(s[10])) && accepts(sum2, uf, m, check.Value(s[11]))
 }

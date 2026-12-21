@@ -3,15 +3,18 @@ import 'dart:math';
 /// ASCII digits.
 const String digits = '0123456789';
 
-/// ASCII digits and upper-case letters: the alphabet of an alphanumeric CNPJ position.
+/// ASCII digits and upper-case letters: the alphabet of an alphanumeric
+/// CNPJ position.
 const String alnumUpper = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
-final Random _random = Random.secure();
+/// The random source of every generator. Tests replace it to force a retry.
+Random random = Random.secure();
 
 /// A uniform random integer in `[0, n)`.
-int randomIndex(int n) => _random.nextInt(n);
+int randomIndex(int n) => random.nextInt(n);
 
-/// Character value: its code minus 48, so `0`-`9` give 0-9 and `A`-`Z` give 17-42 (CNPJ R4).
+/// Character value: its code minus 48, so `0`-`9` give 0-9 and `A`-`Z` give
+/// 17-42 (CNPJ R4).
 int valueAt(String s, int i) => s.codeUnitAt(i) - 48;
 
 /// Sum of the character values times [weights], left to right.
@@ -23,7 +26,8 @@ int weightedSum(String chars, List<int> weights) {
   return sum;
 }
 
-/// Mod-11 check digit (CPF R3, CNPJ R5, PIS R4): 0 for remainder 0 or 1, else 11 minus it.
+/// Mod-11 check digit (CPF R3, CNPJ R5, PIS R4): 0 for remainder 0 or 1, else
+/// 11 minus it.
 int mod11(int sum) {
   final r = sum % 11;
   return r < 2 ? 0 : 11 - r;
@@ -39,7 +43,8 @@ String randomChars(int n, String alphabet) {
   );
 }
 
-/// Writes [chars] into [pattern]: each `d` takes the next character, other pattern characters stay.
+/// Writes [chars] into [pattern]: each `d` takes the next character, other
+/// pattern characters stay.
 String mask(String pattern, String chars) {
   var next = 0;
   final out = StringBuffer();

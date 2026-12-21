@@ -6,6 +6,7 @@ import 'package:brasil_interface/pis.dart' as pis;
 import 'package:brasil_interface/renavam.dart' as renavam;
 import 'package:brasil_interface/voter_id.dart' as voter_id;
 
+/// One eval call: the JSON arguments and options in, the result out.
 typedef Entry = Object? Function(List<Object?> a, Map<String, Object?> o);
 
 Map<String, Object?> _jsonCpfInfo(cpf.CpfInfo r) => {
@@ -14,35 +15,36 @@ Map<String, Object?> _jsonCpfInfo(cpf.CpfInfo r) => {
 };
 Map<String, Object?> _jsonVoterIdInfo(voter_id.VoterIdInfo r) => {'uf': r.uf};
 
+/// Every public function by id, as the eval program dispatches it.
 final Map<String, Entry> registry = {
-  'cpf.isValid': (a, o) => cpf.isValid(a[0] as String),
+  'cpf.isValid': (a, o) => cpf.isValid(a[0]! as String),
   'cpf.format': (a, o) =>
-      cpf.format(a[0] as String, obfuscate: (o['obfuscate'] ?? false) as bool),
-  'cpf.parse': (a, o) => cpf.parse(a[0] as String),
+      cpf.format(a[0]! as String, obfuscate: (o['obfuscate'] ?? false) as bool),
+  'cpf.parse': (a, o) => cpf.parse(a[0]! as String),
   'cpf.generate': (a, o) =>
       cpf.generate(formatted: (o['formatted'] ?? false) as bool),
-  'cpf.getInfo': (a, o) => _jsonCpfInfo(cpf.getInfo(a[0] as String)),
-  'cnpj.isValid': (a, o) => cnpj.isValid(a[0] as String),
-  'cnpj.format': (a, o) => cnpj.format(a[0] as String),
-  'cnpj.parse': (a, o) => cnpj.parse(a[0] as String),
+  'cpf.getInfo': (a, o) => _jsonCpfInfo(cpf.getInfo(a[0]! as String)),
+  'cnpj.isValid': (a, o) => cnpj.isValid(a[0]! as String),
+  'cnpj.format': (a, o) => cnpj.format(a[0]! as String),
+  'cnpj.parse': (a, o) => cnpj.parse(a[0]! as String),
   'cnpj.generate': (a, o) =>
       cnpj.generate(formatted: (o['formatted'] ?? false) as bool),
-  'pis.isValid': (a, o) => pis.isValid(a[0] as String),
-  'pis.format': (a, o) => pis.format(a[0] as String),
-  'pis.parse': (a, o) => pis.parse(a[0] as String),
+  'pis.isValid': (a, o) => pis.isValid(a[0]! as String),
+  'pis.format': (a, o) => pis.format(a[0]! as String),
+  'pis.parse': (a, o) => pis.parse(a[0]! as String),
   'pis.generate': (a, o) =>
       pis.generate(formatted: (o['formatted'] ?? false) as bool),
-  'cnh.isValid': (a, o) => cnh.isValid(a[0] as String),
-  'cnh.parse': (a, o) => cnh.parse(a[0] as String),
+  'cnh.isValid': (a, o) => cnh.isValid(a[0]! as String),
+  'cnh.parse': (a, o) => cnh.parse(a[0]! as String),
   'cnh.generate': (a, o) => cnh.generate(),
   'voterId.isValid': (a, o) => voter_id.isValid(
-    a[0] as String,
+    a[0]! as String,
     mode: voter_id.Mode.values.byName((o['mode'] ?? 'permissive') as String),
   ),
-  'voterId.parse': (a, o) => voter_id.parse(a[0] as String),
+  'voterId.parse': (a, o) => voter_id.parse(a[0]! as String),
   'voterId.generate': (a, o) => voter_id.generate(),
   'voterId.getInfo': (a, o) =>
-      _jsonVoterIdInfo(voter_id.getInfo(a[0] as String)),
-  'renavam.isValid': (a, o) => renavam.isValid(a[0] as String),
+      _jsonVoterIdInfo(voter_id.getInfo(a[0]! as String)),
+  'renavam.isValid': (a, o) => renavam.isValid(a[0]! as String),
   'renavam.generate': (a, o) => renavam.generate(),
 };

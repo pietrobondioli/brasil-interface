@@ -23,16 +23,20 @@ import java.util.Objects;
 public final class Eval {
   private Eval() {}
 
+  /** Answers each request line on stdin with one response line on stdout. */
   public static void main(String[] args) throws IOException {
-    BufferedReader in =
-        new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
     Writer out = new BufferedWriter(new OutputStreamWriter(System.out, StandardCharsets.UTF_8));
-    for (String line = in.readLine(); line != null; line = in.readLine()) {
-      if (!line.isBlank()) {
-        out.write(respond(line));
-        out.write('\n');
-        out.flush();
+    try (BufferedReader in =
+        new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8))) {
+      for (String line = in.readLine(); line != null; line = in.readLine()) {
+        if (!line.isBlank()) {
+          out.write(respond(line));
+          out.write('\n');
+          out.flush();
+        }
       }
+    } finally {
+      out.close();
     }
   }
 

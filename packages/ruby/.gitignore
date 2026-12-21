@@ -1,3 +1,4 @@
 vendor/
 .bundle/
 .rubocop_cache/
+coverage/

@@ -1,0 +1,3 @@
+# Options records nest in their domain class (naming.json optionsType "{op:pascal}Options", conventions.md C# row).
+[*.cs]
+dotnet_diagnostic.CA1034.severity = none

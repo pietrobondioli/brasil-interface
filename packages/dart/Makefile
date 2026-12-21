@@ -16,10 +16,12 @@ fmt: ## dart format check (writes nothing)
 	dart format --output=none --set-exit-if-changed .
 
 lint: ## dart analyze with infos and warnings fatal
-	dart analyze --fatal-infos
+	dart analyze --fatal-infos --fatal-warnings
 
-test: ## dart test
-	dart test
+test: ## dart test, then 100% line coverage of lib/ (generated files included)
+	dart test --coverage=coverage
+	dart run coverage:format_coverage --lcov --in=coverage --out=coverage/lcov.info --report-on=lib --packages=.dart_tool/package_config.json
+	awk -F: '$$1 == "LF" { f += $$2 } $$1 == "LH" { h += $$2 } END { printf "lib line coverage %d/%d\n", h, f; exit (f == 0 || h != f) }' coverage/lcov.info
 
 build: ## Compile the eval program to build/eval
 	mkdir -p $(dir $(EVAL))

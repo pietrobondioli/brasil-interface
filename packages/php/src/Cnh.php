@@ -44,9 +44,7 @@ final class Cnh
         if (Digits::allSame($s)) {
             return false;
         }
-        [$dv1, $dv2] = self::checkDigits(substr($s, 0, 9));
-
-        return $dv1 === Digits::value($s, 9) && $dv2 === Digits::value($s, 10);
+        return self::checkDigits(\substr($s, 0, 9)) === [Digits::value($s, 9), Digits::value($s, 10)];
     }
 
     /**

@@ -1,0 +1,8 @@
+module BrasilInterface
+  class Error < ArgumentError
+    attr_reader kind: Symbol
+    attr_reader function: String
+
+    def initialize: (Symbol kind, String function, String message) -> void
+  end
+end

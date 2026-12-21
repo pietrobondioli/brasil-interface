@@ -45,7 +45,7 @@ module BrasilInterface
       raise Error.new(:invalid_input, "cpf.getInfo", "cpf.getInfo: all digits the same") if Digits.all_same?(s)
       raise Error.new(:invalid_check_digit, "cpf.getInfo", "cpf.getInfo: check digits do not match") unless check_digits_ok?(s)
 
-      region = s[8]
+      region = s[8].to_s
       CpfInfo.new(fiscal_region: region, states: Tables::CPF_REGIONS.fetch(region))
     end
 
@@ -55,9 +55,9 @@ module BrasilInterface
     end
 
     def check_digits_ok?(s)
-      dv1 = Digits.mod11(Digits.weighted_sum(s[0, 9], W1))
-      dv2 = Digits.mod11(Digits.weighted_sum(s[0, 10], W2))
-      dv1 == Digits.char_value(s[9]) && dv2 == Digits.char_value(s[10])
+      dv1 = Digits.mod11(Digits.weighted_sum(s[0, 9].to_s, W1))
+      dv2 = Digits.mod11(Digits.weighted_sum(s[0, 10].to_s, W2))
+      dv1 == Digits.char_value(s[9].to_s) && dv2 == Digits.char_value(s[10].to_s)
     end
 
     def build

@@ -16,6 +16,7 @@ public final class Cpf {
 
   /** Options for {@link #format(String, FormatOptions)}. */
   public record FormatOptions(boolean obfuscate) {
+    /** A builder with every option at its default. */
     public static Builder builder() {
       return new Builder();
     }
@@ -32,6 +33,7 @@ public final class Cpf {
         return this;
       }
 
+      /** Builds the options. */
       public FormatOptions build() {
         return new FormatOptions(obfuscate);
       }
@@ -40,6 +42,7 @@ public final class Cpf {
 
   /** Options for {@link #generate(GenerateOptions)}. */
   public record GenerateOptions(boolean formatted) {
+    /** A builder with every option at its default. */
     public static Builder builder() {
       return new Builder();
     }
@@ -56,6 +59,7 @@ public final class Cpf {
         return this;
       }
 
+      /** Builds the options. */
       public GenerateOptions build() {
         return new GenerateOptions(formatted);
       }
@@ -64,8 +68,10 @@ public final class Cpf {
 
   /** The result of {@link #getInfo(String)}. {@code states} is empty when the region has none. */
   public record CpfInfo(String fiscalRegion, List<String> states) {
-    public CpfInfo {
-      states = List.copyOf(states);
+    /** Copies {@code states}, so the record cannot change after construction. */
+    public CpfInfo(String fiscalRegion, List<String> states) {
+      this.fiscalRegion = fiscalRegion;
+      this.states = List.copyOf(states);
     }
   }
 

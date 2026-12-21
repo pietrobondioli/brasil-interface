@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	brasilinterface "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
 )
 
 // maxRunes is the input cap in code points, checked before any other work (C-NORM-8).
@@ -26,7 +26,16 @@ func Canonical(v string, s Shape) (string, bool) {
 	if utf8.RuneCountInString(v) > maxRunes {
 		return "", false
 	}
-	var b strings.Builder
+	c := fold(v, s)
+	if !slices.Contains(s.Lengths, len(c)) || !inAlphabet(c, s.Alphabet) || !digitsAtEnd(c, s.DigitTail) {
+		return "", false
+	}
+	return c, true
+}
+
+// fold trims white space, drops the separators and folds ASCII lower case to upper case.
+func fold(v string, s Shape) string {
+	var b []byte
 	for _, r := range strings.TrimFunc(v, isWhiteSpace) {
 		if strings.ContainsRune(s.Separators, r) {
 			continue
@@ -34,23 +43,27 @@ func Canonical(v string, s Shape) (string, bool) {
 		if s.Upper && r >= 'a' && r <= 'z' {
 			r -= 'a' - 'A'
 		}
-		b.WriteRune(r)
+		b = utf8.AppendRune(b, r)
 	}
-	c := b.String()
-	if !slices.Contains(s.Lengths, len(c)) {
-		return "", false
-	}
+	return string(b)
+}
+
+func inAlphabet(c, alphabet string) bool {
 	for i := range len(c) {
-		if strings.IndexByte(s.Alphabet, c[i]) < 0 {
-			return "", false
+		if strings.IndexByte(alphabet, c[i]) < 0 {
+			return false
 		}
 	}
-	for i := max(0, len(c)-s.DigitTail); i < len(c); i++ {
+	return true
+}
+
+func digitsAtEnd(c string, n int) bool {
+	for i := max(0, len(c)-n); i < len(c); i++ {
 		if c[i] < '0' || c[i] > '9' {
-			return "", false
+			return false
 		}
 	}
-	return c, true
+	return true
 }
 
 // Require is Canonical for a public function: a value of the wrong shape is invalid_input for fn.

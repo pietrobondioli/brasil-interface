@@ -5,7 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.security.SecureRandom;
 import java.util.List;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 
@@ -59,5 +62,30 @@ class CpfTest {
         assertThrows(BrasilInterfaceException.class, () -> Cpf.getInfo("52998224726"));
     assertEquals(ErrorKind.INVALID_CHECK_DIGIT, e.getKind());
     assertEquals("cpf.getInfo", e.getFunction());
+  }
+
+  @Test
+  void nullOptionsMeanTheDefaults() {
+    BiFunction<String, Cpf.FormatOptions, String> format = Cpf::format;
+    Function<Cpf.GenerateOptions, String> generate = Cpf::generate;
+    assertEquals("529.982.247-25", format.apply("52998224725", null));
+    assertTrue(Cpf.isValid(generate.apply(null)));
+  }
+
+  @Test
+  void rejectsWrongFirstCheckDigit() {
+    assertFalse(Cpf.isValid("52998224735"));
+  }
+
+  @Test
+  void generateRedrawsAllTheSameDigits() {
+    Digits.source = new ScriptedRandom(0, 0, 0, 0, 0, 0, 0, 0, 0);
+    try {
+      String value = Cpf.generate();
+      assertTrue(Cpf.isValid(value));
+      assertTrue(value.chars().distinct().count() > 1);
+    } finally {
+      Digits.source = new SecureRandom();
+    }
   }
 }

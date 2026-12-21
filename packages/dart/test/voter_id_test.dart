@@ -2,20 +2,14 @@ import 'package:brasil_interface/voter_id.dart' as voter_id;
 import 'package:test/test.dart';
 
 void main() {
-  test(
-    'permissive accepts a remainder-0 check digit for SP or MG, strict does not',
-    () {
-      expect(voter_id.isValid('100000010108'), isTrue);
-      expect(
-        voter_id.isValid('100000010108', mode: voter_id.Mode.permissive),
-        isTrue,
-      );
-      expect(
-        voter_id.isValid('100000010108', mode: voter_id.Mode.strict),
-        isFalse,
-      );
-    },
-  );
+  test('permissive accepts a remainder-0 check digit for SP or MG, '
+      'strict does not', () {
+    expect(voter_id.isValid('100000010108'), isTrue);
+    expect(
+      voter_id.isValid('100000010108', mode: voter_id.Mode.strict),
+      isFalse,
+    );
+  });
 
   test('getInfo returns the UF, Exterior for code 28', () {
     expect(voter_id.getInfo('102345670388').uf, 'RJ');

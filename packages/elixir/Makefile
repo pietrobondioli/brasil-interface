@@ -16,12 +16,13 @@ install: ## Fetch exact dependencies from mix.lock (Hex and rebar bootstrap if m
 fmt: ## mix format check (writes nothing)
 	mix format --check-formatted
 
-lint: ## Compile with warnings as errors, then Credo strict
+lint: ## Compile with warnings as errors, then Credo strict, then Dialyzer
 	mix compile --force --warnings-as-errors
 	mix credo --strict
+	mix dialyzer
 
-test: ## ExUnit unit tests
-	mix test
+test: ## ExUnit unit tests, 100% line coverage of lib/ (mix.exs test_coverage)
+	mix test --cover
 
 conformance: ## Shared runner (every case), then fresh-oracle fuzz
 	mix compile

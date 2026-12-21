@@ -3,6 +3,7 @@
 package renavam
 
 import (
+	"crypto/rand"
 	"strconv"
 
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
@@ -28,7 +29,7 @@ func IsValid(v string) bool {
 
 // Generate returns a random valid RENAVAM with 11 digits. Test data only.
 func Generate() string {
-	base := check.Chars(10, check.Decimal)
+	base := check.Chars(rand.Reader, 10, check.Decimal)
 	return base + strconv.Itoa(checkDigit(base))
 }
 

@@ -7,38 +7,59 @@ defmodule BrasilInterface.Pis do
   so this is the same as rejecting that one value.
   """
 
-  alias BrasilInterface.{Digits, Error, Normalise, Options}
+  alias BrasilInterface.Digits
+  alias BrasilInterface.Error
+  alias BrasilInterface.Normalise
+  alias BrasilInterface.Options
 
   @separators " .-"
   @mask "ddd.ddddd.dd-d"
   @w [3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
 
   @doc "Whether `value` is a valid PIS (pis.R1 to pis.R6). A bad value gives `false`."
+  @spec valid?(term()) :: boolean()
   def valid?(value) do
     case canonical("pis.isValid", value) do
       {:ok, s} -> check_digit?(s) and not Digits.all_same?(s)
-      {:error, _} -> false
+      {:error, _error} -> false
     end
   end
 
   @doc "Return the mask `ddd.ddddd.dd-d`."
+  @spec format(term()) :: {:ok, String.t()} | {:error, Error.t()}
   def format(value) do
     with {:ok, s} <- canonical("pis.format", value), do: {:ok, Digits.mask(@mask, s)}
   end
 
   @doc "Like `format/1`, raising on error."
-  def format!(value), do: value |> format() |> Error.unwrap!()
+  @spec format!(term()) :: String.t()
+  def format!(value) do
+    value
+    |> format()
+    |> Error.unwrap!()
+  end
 
   @doc "Return the 11-digit canonical form."
+  @spec parse(term()) :: {:ok, String.t()} | {:error, Error.t()}
   def parse(value), do: canonical("pis.parse", value)
 
   @doc "Like `parse/1`, raising on error."
-  def parse!(value), do: value |> parse() |> Error.unwrap!()
+  @spec parse!(term()) :: String.t()
+  def parse!(value) do
+    value
+    |> parse()
+    |> Error.unwrap!()
+  end
 
   @doc "Return a random valid PIS in canonical form, or masked with `formatted: true`. Test data only."
-  def generate(opts \\ []) do
+  @spec generate(keyword()) :: String.t()
+  def generate(opts \\ []), do: generate(opts, &Enum.random/1)
+
+  @doc false
+  @spec generate(keyword(), ([String.t()] -> String.t())) :: String.t()
+  def generate(opts, pick) do
     %{formatted: formatted} = Options.take!("pis.generate", opts, formatted: {:boolean, false})
-    s = random_valid()
+    s = random_valid(pick)
     if formatted, do: Digits.mask(@mask, s), else: s
   end
 
@@ -47,16 +68,17 @@ defmodule BrasilInterface.Pis do
 
   defp check_digit?(s) do
     <<base::binary-size(10), dv::binary-size(1)>> = s
-    Digits.mod11(Digits.weighted_sum(base, @w)) == Digits.digit_value(dv)
+    Digits.check_digit(base, @w) == Digits.digit_value(dv)
   end
 
-  defp random_valid do
-    s = build()
-    if Digits.all_same?(s), do: random_valid(), else: s
+  defp random_valid(pick) do
+    s = build(pick)
+    if Digits.all_same?(s), do: random_valid(pick), else: s
   end
 
-  defp build do
-    base = Digits.random(10, Digits.digits())
-    base <> Integer.to_string(Digits.mod11(Digits.weighted_sum(base, @w)))
+  defp build(pick) do
+    base = Digits.random(10, Digits.digits(), pick)
+    dv = Digits.check_digit(base, @w)
+    base <> Integer.to_string(dv)
   end
 end

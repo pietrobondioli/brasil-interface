@@ -25,8 +25,13 @@ fmt: ## dotnet format check (writes nothing)
 lint: ## Build every project with warnings as errors (analyzers at latest-recommended)
 	dotnet build $(SLN) -c Release --no-restore -warnaserror
 
-test: ## xUnit tests
-	dotnet test $(TESTS) -c Release --no-restore
+test: ## xUnit and every conformance case in process, 100% line and branch coverage of the library (coverlet, gated in the test project)
+	dotnet test $(TESTS) -c Release --no-restore -p:CollectCoverage=true
+
+mutation: ## Stryker.NET over src/ (nightly); writes mutation.json {"killed", "total"} for the ratchet
+	dotnet tool restore
+	dotnet stryker --config-file stryker-config.json --output reports/mutation
+	python3 -I -c 'import glob, json; r = json.load(open(glob.glob("reports/mutation/**/mutation-report.json", recursive=True)[0])); m = [x for f in r["files"].values() for x in f["mutants"] if x["status"] not in ("Ignored", "CompileError")]; json.dump({"killed": sum(x["status"] in ("Killed", "Timeout") for x in m), "total": len(m)}, open("mutation.json", "w"))'
 
 conformance: ## Shared runner (every case), then fresh-oracle fuzz
 	dotnet build $(EVAL) -c Release --no-restore -warnaserror
@@ -35,4 +40,4 @@ conformance: ## Shared runner (every case), then fresh-oracle fuzz
 
 ci: restore fmt lint test conformance ## Everything CI runs for this unit
 
-.PHONY: help restore fmt lint test conformance ci
+.PHONY: help restore fmt lint test mutation conformance ci

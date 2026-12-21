@@ -42,7 +42,7 @@ internal static class Normalise
         for (int i = start; i < end; i++)
         {
             char c = value[i];
-            if (shape.Separators.Contains(c))
+            if (shape.Separators.AsSpan().Contains(c))
             {
                 continue;
             }

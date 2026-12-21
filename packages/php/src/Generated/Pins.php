@@ -13,10 +13,11 @@ use BrasilInterface\Cnh;
 use BrasilInterface\VoterId;
 use BrasilInterface\Renavam;
 
-/** Signature pins: PHPStan (level max) checks each closure type against its method. Never called. */
+/** Signature pins: PHPStan (level max) checks each closure type against its method. Tests call check(). */
 final class Pins
 {
-    public static function check(): void
+    /** @return list<\Closure> */
+    public static function check(): array
     {
         /** @var \Closure(mixed): bool $cpfIsValid */
         $cpfIsValid = Cpf::isValid(...);
@@ -62,5 +63,29 @@ final class Pins
         $renavamIsValid = Renavam::isValid(...);
         /** @var \Closure(): string $renavamGenerate */
         $renavamGenerate = Renavam::generate(...);
+        return [
+            $cpfIsValid,
+            $cpfFormat,
+            $cpfParse,
+            $cpfGenerate,
+            $cpfGetInfo,
+            $cnpjIsValid,
+            $cnpjFormat,
+            $cnpjParse,
+            $cnpjGenerate,
+            $pisIsValid,
+            $pisFormat,
+            $pisParse,
+            $pisGenerate,
+            $cnhIsValid,
+            $cnhParse,
+            $cnhGenerate,
+            $voterIdIsValid,
+            $voterIdParse,
+            $voterIdGenerate,
+            $voterIdGetInfo,
+            $renavamIsValid,
+            $renavamGenerate,
+        ];
     }
 }

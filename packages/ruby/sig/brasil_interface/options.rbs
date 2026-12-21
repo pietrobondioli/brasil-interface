@@ -1,0 +1,8 @@
+module BrasilInterface
+  module Options
+    MODES: Array[Symbol]
+
+    def self?.check_mode: (String fn, value mode) -> Symbol
+    def self?.check_bool: (String fn, Symbol name, value flag) -> bool
+  end
+end

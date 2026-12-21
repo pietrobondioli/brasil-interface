@@ -1,4 +1,5 @@
-/// PIS (also PASEP, NIT): the worker's social identification number (11 digits, 1 check digit).
+/// PIS (also PASEP, NIT): the worker's social identification number (11
+/// digits, 1 check digit).
 ///
 /// Import with a prefix: `import 'package:brasil_interface/pis.dart' as pis;`
 library;
@@ -23,14 +24,15 @@ bool _valid(String s) {
       mod11(weightedSum(s.substring(0, 10), _w)) == valueAt(s, 10);
 }
 
-/// Whether [value] is a valid PIS: 11 digits after normalisation, the check digit right, and not
-/// all zeros. Never throws for a bad value.
+/// Whether [value] is a valid PIS: 11 digits after normalisation, the check
+/// digit right, and not all zeros. Never throws for a bad value.
 bool isValid(String value) {
   final s = canonical(value, _shape);
   return s != null && _valid(s);
 }
 
-/// Formats [value] as `ddd.ddddd.dd-d`. Checks the shape only, not the check digit.
+/// Formats [value] as `ddd.ddddd.dd-d`. Checks the shape only, not the check
+/// digit.
 String format(String value) =>
     mask(_mask, canonicalOrThrow('pis.format', value, _shape));
 

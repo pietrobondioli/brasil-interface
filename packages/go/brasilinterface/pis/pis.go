@@ -3,6 +3,8 @@
 package pis
 
 import (
+	"crypto/rand"
+	"io"
 	"strconv"
 
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
@@ -49,13 +51,18 @@ func Parse(v string) (string, error) {
 
 // Generate returns a random valid PIS, canonical unless WithFormatted(true). Test data only.
 func Generate(opts ...GenerateOption) string {
+	return generateWith(rand.Reader, opts...)
+}
+
+// generateWith is Generate with the random source injected, so a test can script the draws.
+func generateWith(r io.Reader, opts ...GenerateOption) string {
 	var o generateOptions
 	for _, opt := range opts {
 		opt(&o)
 	}
-	s := build()
+	s := build(r)
 	for !valid(s) {
-		s = build()
+		s = build(r)
 	}
 	if o.formatted {
 		return check.Mask(mask, s)
@@ -67,7 +74,7 @@ func valid(s string) bool {
 	return !check.AllSame(s) && check.Mod11(check.WeightedSum(s, weights)) == check.Value(s[10])
 }
 
-func build() string {
-	base := check.Chars(10, check.Decimal)
+func build(r io.Reader) string {
+	base := check.Chars(r, 10, check.Decimal)
 	return base + strconv.Itoa(check.Mod11(check.WeightedSum(base, weights)))
 }

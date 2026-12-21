@@ -36,9 +36,9 @@ module BrasilInterface
     end
 
     def check_digits_ok?(s)
-      dv1 = Digits.mod11(Digits.weighted_sum(s[0, 12], W1))
-      dv2 = Digits.mod11(Digits.weighted_sum(s[0, 13], W2))
-      dv1 == Digits.char_value(s[12]) && dv2 == Digits.char_value(s[13])
+      dv1 = Digits.mod11(Digits.weighted_sum(s[0, 12].to_s, W1))
+      dv2 = Digits.mod11(Digits.weighted_sum(s[0, 13].to_s, W2))
+      dv1 == Digits.char_value(s[12].to_s) && dv2 == Digits.char_value(s[13].to_s)
     end
   end
 end

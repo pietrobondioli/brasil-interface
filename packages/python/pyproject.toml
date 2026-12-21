@@ -10,7 +10,11 @@ requires-python = ">=3.12"
 dependencies = []
 
 [dependency-groups]
-dev = ["pytest"]
+dev = [
+    "coverage==7.18.0",
+    "mutmut==3.10.0",
+    "pytest==9.2.0",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/brasil_interface"]
@@ -33,3 +37,18 @@ pythonVersion = "3.12"
 venvPath = "."
 venv = ".venv"
 include = ["src", "tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["brasil_interface"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mutmut]
+source_paths = ["src/brasil_interface"]
+pytest_add_cli_args_test_selection = ["tests"]

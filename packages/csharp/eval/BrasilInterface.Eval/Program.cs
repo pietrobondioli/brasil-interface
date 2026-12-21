@@ -20,7 +20,8 @@ internal static class Program
         }
     }
 
-    private static JsonObject Respond(string line)
+    /// <summary>The handler for one request line. Internal so the conformance tests run the same code.</summary>
+    internal static JsonObject Respond(string line)
     {
         try
         {
@@ -45,7 +46,7 @@ internal static class Program
                 },
             };
         }
-        catch (Exception e)
+        catch (Exception e) when (e is not BrasilInterfaceException)
         {
             return Crash(e.ToString());
         }

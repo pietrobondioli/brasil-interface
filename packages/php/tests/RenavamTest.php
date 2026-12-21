@@ -5,10 +5,8 @@ declare(strict_types=1);
 namespace BrasilInterface\Tests;
 
 use BrasilInterface\Renavam;
-use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-#[CoversClass(Renavam::class)]
 final class RenavamTest extends TestCase
 {
     public function testNineDigitCodeIsPaddedToEleven(): void

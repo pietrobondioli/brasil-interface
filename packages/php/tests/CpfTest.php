@@ -7,10 +7,8 @@ namespace BrasilInterface\Tests;
 use BrasilInterface\BrasilInterfaceException;
 use BrasilInterface\Cpf;
 use BrasilInterface\ErrorKind;
-use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-#[CoversClass(Cpf::class)]
 final class CpfTest extends TestCase
 {
     public function testAcceptsMaskedAndPlainValues(): void
@@ -64,5 +62,17 @@ final class CpfTest extends TestCase
         } catch (BrasilInterfaceException $e) {
             self::assertSame(ErrorKind::InvalidCheckDigit, $e->kind);
         }
+    }
+
+    protected function tearDown(): void
+    {
+        RandomScript::reset();
+    }
+
+    public function testGenerateDrawsAgainWhenTheDigitsAreAllZero(): void
+    {
+        // 000000000 gives check digits 00, one digit repeated: generate() draws again.
+        RandomScript::use([0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+        self::assertSame('12345678909', Cpf::generate());
     }
 }

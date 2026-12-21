@@ -1,0 +1,14 @@
+module BrasilInterface
+  module Pis
+    SHAPE: Normalise::Shape
+    MASK: String
+    W: Array[Integer]
+
+    def self?.valid?: (value) -> bool
+    def self?.format: (value) -> String
+    def self?.parse: (value) -> String
+    def self?.generate: (?formatted: value) -> String
+    def self?.valid_digits?: (String s) -> bool
+    def self?.build: () -> String
+  end
+end

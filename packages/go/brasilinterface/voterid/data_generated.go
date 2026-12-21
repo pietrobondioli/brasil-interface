@@ -2,7 +2,7 @@
 
 package voterid
 
-// voterId.R3
+// Data for voterId.R3.
 var ufCodes = map[string]string{
 	"01": "SP",
 	"02": "MG",

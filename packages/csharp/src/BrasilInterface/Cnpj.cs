@@ -7,6 +7,12 @@ public static class Cnpj
     private static readonly int[] W1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
     private static readonly int[] W2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
     private const string MaskPattern = "dd.ddd.ddd/dddd-dd";
+    /// <summary>Options of <see cref="Generate(GenerateOptions?)"/>.</summary>
+    public sealed record GenerateOptions
+    {
+        public bool Formatted { get; init; }
+    }
+
 
     /// <summary>Canonical form, with positions 13-14 digits (cnpj.R1).</summary>
     private static string? Canonical(string? value)
@@ -29,20 +35,14 @@ public static class Cnpj
     public static string Parse(string? value) =>
         Normalise.Require("cnpj.parse", Canonical(value));
 
-    /// <summary>Options of <see cref="Generate(GenerateOptions)"/>.</summary>
-    public sealed record GenerateOptions
-    {
-        public bool Formatted { get; init; }
-    }
-
     /// <summary>Test data only: a generated CNPJ can belong to a real company.</summary>
     public static string Generate() => Generate(new GenerateOptions());
 
     /// <summary>Test data only: a generated CNPJ can belong to a real company.</summary>
-    public static string Generate(GenerateOptions options)
+    public static string Generate(GenerateOptions? options)
     {
         Options.Require(options, "cnpj.generate");
-        string b = Digits.RandomChars(12, Digits.AlnumUpper);
+        string b = Digits.RandomChars(12, Digits.AlnumUpper, Digits.SystemRandom);
         string withDv1 = b + Digits.Digit(Digits.Mod11(Digits.WeightedSum(b, W1)));
         string s = withDv1 + Digits.Digit(Digits.Mod11(Digits.WeightedSum(withDv1, W2)));
         return options.Formatted ? Digits.Mask(MaskPattern, s) : s;

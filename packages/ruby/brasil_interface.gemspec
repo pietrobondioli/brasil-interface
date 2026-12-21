@@ -6,6 +6,6 @@ Gem::Specification.new do |spec|
   spec.summary = "Brazilian document validators: CPF family (CPF, CNPJ, PIS, CNH, voter ID, RENAVAM)."
   spec.authors = ["Pietro Bondioli"]
   spec.required_ruby_version = ">= 3.2"
-  spec.files = Dir["lib/**/*.rb"]
+  spec.files = Dir["lib/**/*.rb", "sig/**/*.rbs"]
   spec.require_paths = ["lib"]
 end

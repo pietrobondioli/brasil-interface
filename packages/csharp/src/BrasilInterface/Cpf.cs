@@ -10,6 +10,18 @@ public static class Cpf
     private static readonly int[] W1 = [10, 9, 8, 7, 6, 5, 4, 3, 2];
     private static readonly int[] W2 = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2];
     private const string MaskPattern = "ddd.ddd.ddd-dd";
+    /// <summary>Options of <see cref="Format(string?, FormatOptions?)"/>.</summary>
+    public sealed record FormatOptions
+    {
+        public bool Obfuscate { get; init; }
+    }
+
+    /// <summary>Options of <see cref="Generate(GenerateOptions?)"/>.</summary>
+    public sealed record GenerateOptions
+    {
+        public bool Formatted { get; init; }
+    }
+
 
     /// <summary>Both check digits match (R3, R4). Does not check the all-same rule.</summary>
     private static bool CheckDigitsOk(string s) =>
@@ -21,16 +33,10 @@ public static class Cpf
     public static bool IsValid(string? value) =>
         Normalise.Canonical(value, ShapeOf) is { } s && Valid(s);
 
-    /// <summary>Options of <see cref="Format(string?, FormatOptions)"/>.</summary>
-    public sealed record FormatOptions
-    {
-        public bool Obfuscate { get; init; }
-    }
-
     public static string Format(string? value) => Format(value, new FormatOptions());
 
     /// <summary>Obfuscate (cpf.R8) keeps digits 4-9 only.</summary>
-    public static string Format(string? value, FormatOptions options)
+    public static string Format(string? value, FormatOptions? options)
     {
         Options.Require(options, "cpf.format");
         string s = Normalise.Require("cpf.format", Normalise.Canonical(value, ShapeOf));
@@ -40,23 +46,20 @@ public static class Cpf
     public static string Parse(string? value) =>
         Normalise.Require("cpf.parse", Normalise.Canonical(value, ShapeOf));
 
-    /// <summary>Options of <see cref="Generate(GenerateOptions)"/>.</summary>
-    public sealed record GenerateOptions
-    {
-        public bool Formatted { get; init; }
-    }
-
     /// <summary>Test data only: a generated CPF can belong to a real person.</summary>
     public static string Generate() => Generate(new GenerateOptions());
 
     /// <summary>Test data only: a generated CPF can belong to a real person.</summary>
-    public static string Generate(GenerateOptions options)
+    public static string Generate(GenerateOptions? options) => Generate(options, Digits.SystemRandom);
+
+    /// <summary>Generate with an injected random source; a base of one digit only is redrawn (all-same).</summary>
+    internal static string Generate(GenerateOptions? options, Func<int, int> random)
     {
         Options.Require(options, "cpf.generate");
         string s;
         do
         {
-            string b = Digits.RandomChars(9, Digits.Decimal);
+            string b = Digits.RandomChars(9, Digits.Decimal, random);
             string withDv1 = b + Digits.Digit(Digits.Mod11(Digits.WeightedSum(b, W1)));
             s = withDv1 + Digits.Digit(Digits.Mod11(Digits.WeightedSum(withDv1, W2)));
         }

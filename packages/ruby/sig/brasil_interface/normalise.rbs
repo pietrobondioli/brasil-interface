@@ -1,0 +1,18 @@
+module BrasilInterface
+  module Normalise
+    class Shape < Data
+      attr_reader separators: String
+      attr_reader pattern: Regexp
+      attr_reader upper: bool
+
+      def self.new: (separators: String, pattern: Regexp, upper: bool) -> instance
+    end
+
+    MAX_CODE_POINTS: Integer
+    WHITE_SPACE: Regexp
+    TRIM: Regexp
+
+    def self?.canonical: (value, Shape shape) -> String?
+    def self?.canonical!: (String fn, value, Shape shape) -> String
+  end
+end

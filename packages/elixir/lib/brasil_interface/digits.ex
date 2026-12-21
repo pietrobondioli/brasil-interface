@@ -7,25 +7,35 @@ defmodule BrasilInterface.Digits do
   @alnum_upper "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
   @doc "Digit alphabet (C-NORM-4)."
+  @spec digits() :: String.t()
   def digits, do: @digits
 
   @doc "Digit and upper-case alphabet, for CNPJ positions 1-12 (DEC-44)."
+  @spec alnum_upper() :: String.t()
   def alnum_upper, do: @alnum_upper
 
   @doc """
   Sum of character values times weights. A character's value is its code point minus 48,
   so digits give 0-9 and CNPJ letters 17-42.
   """
+  @spec weighted_sum(String.t(), [integer()]) :: integer()
   def weighted_sum(chars, weights) do
     chars
     |> String.to_charlist()
     |> Enum.zip(weights)
-    |> Enum.map(fn {c, w} -> (c - 48) * w end)
-    |> Enum.sum()
+    |> Enum.reduce(0, fn {c, w}, acc -> acc + (c - 48) * w end)
   end
 
-  @doc "Check digit of a weighted sum: 0 for remainder 0 or 1, else 11 minus the remainder."
-  def mod11(total) do
+  @doc "Check digit of the weighted sum of `chars` (see `mod11/1`)."
+  @spec check_digit(String.t(), [integer()]) :: 0..9
+  def check_digit(chars, weights) do
+    chars
+    |> weighted_sum(weights)
+    |> mod11()
+  end
+
+  # 0 for remainder 0 or 1, else 11 minus the remainder.
+  defp mod11(total) do
     case rem(total, 11) do
       r when r in [0, 1] -> 0
       r -> 11 - r
@@ -33,18 +43,31 @@ defmodule BrasilInterface.Digits do
   end
 
   @doc "Value of a single digit character (`\"7\"` gives 7)."
+  @spec digit_value(String.t()) :: integer()
   def digit_value(<<c>>), do: c - 48
 
   @doc "True when every character is the same (C-NORM-4 digits, cpf.R5, cnh.R6, pis.R6)."
-  def all_same?(chars), do: chars |> String.to_charlist() |> Enum.uniq() |> length() == 1
+  @spec all_same?(String.t()) :: boolean()
+  def all_same?(chars) do
+    chars
+    |> String.to_charlist()
+    |> Enum.uniq()
+    |> length()
+    |> Kernel.==(1)
+  end
 
-  @doc "`n` characters, each uniform over `alphabet`. Test data only (C-SIG-5)."
-  def random(n, alphabet) do
+  @doc """
+  `n` characters, each uniform over `alphabet`. Test data only (C-SIG-5). `pick` draws one
+  character from the list of alphabet characters; tests pass their own to script the draws.
+  """
+  @spec random(non_neg_integer(), String.t(), ([String.t()] -> String.t())) :: String.t()
+  def random(n, alphabet, pick \\ &Enum.random/1) do
     chars = String.codepoints(alphabet)
-    Stream.repeatedly(fn -> Enum.random(chars) end) |> Enum.take(n) |> Enum.join()
+    Enum.map_join(1..n//1, fn _draw -> pick.(chars) end)
   end
 
   @doc "Write `chars` into `pattern`: each `d` takes the next character, other characters stay."
+  @spec mask(String.t(), String.t()) :: String.t()
   def mask(pattern, chars) do
     {out, _rest} =
       pattern

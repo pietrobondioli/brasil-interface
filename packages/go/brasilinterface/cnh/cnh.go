@@ -3,6 +3,8 @@
 package cnh
 
 import (
+	"crypto/rand"
+	"io"
 	"strconv"
 
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
@@ -29,8 +31,13 @@ func Parse(v string) (string, error) {
 
 // Generate returns a random valid CNH. Test data only.
 func Generate() string {
+	return generateWith(rand.Reader)
+}
+
+// generateWith is Generate with the random source injected, so a test can script the draws.
+func generateWith(r io.Reader) string {
 	for {
-		base := check.Chars(9, check.Decimal)
+		base := check.Chars(r, 9, check.Decimal)
 		dv1, dv2 := checkDigits(base)
 		s := base + strconv.Itoa(dv1) + strconv.Itoa(dv2)
 		if !check.AllSame(s) {
@@ -41,20 +48,21 @@ func Generate() string {
 
 // checkDigits returns DV1 and DV2 for the 9 base digits (cnh.R4, cnh.R5). When the remainder of DV1 is
 // 10, DV1 is 0 and the step dsc is 2, which DV2 subtracts.
-func checkDigits(base string) (int, int) {
+func checkDigits(base string) (dv1, dv2 int) {
 	r1 := check.WeightedSum(base, w1) % 11
-	dv1, dsc := r1, 0
+	dsc := 0
+	dv1 = r1
 	if r1 == 10 {
 		dv1, dsc = 0, 2
 	}
-	x2 := check.WeightedSum(base, w2)%11 - dsc
-	if x2 < 0 {
-		x2 += 11
+	dv2 = check.WeightedSum(base, w2)%11 - dsc
+	if dv2 < 0 {
+		dv2 += 11
 	}
-	if x2 >= 10 {
-		x2 = 0
+	if dv2 >= 10 {
+		dv2 = 0
 	}
-	return dv1, x2
+	return dv1, dv2
 }
 
 func valid(s string) bool {

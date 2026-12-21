@@ -1,0 +1,3 @@
+module BrasilInterface
+  REGISTRY: Hash[String, [^(Array[value], Hash[Symbol, value]) -> value, Array[String]]]
+end

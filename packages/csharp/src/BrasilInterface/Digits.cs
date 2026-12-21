@@ -37,13 +37,16 @@ internal static class Digits
 
     internal static char Digit(int value) => (char)('0' + value);
 
-    /// <summary>Uniform random characters from the alphabet (no modulo bias).</summary>
-    internal static string RandomChars(int n, string alphabet)
+    /// <summary>The system random source, uniform with no modulo bias. Generators take one, so tests can inject theirs.</summary>
+    internal static readonly Func<int, int> SystemRandom = RandomNumberGenerator.GetInt32;
+
+    /// <summary>Random characters from the alphabet, one <paramref name="random"/> draw per character.</summary>
+    internal static string RandomChars(int n, string alphabet, Func<int, int> random)
     {
         var chars = new char[n];
         for (int i = 0; i < n; i++)
         {
-            chars[i] = alphabet[RandomNumberGenerator.GetInt32(alphabet.Length)];
+            chars[i] = alphabet[random(alphabet.Length)];
         }
 
         return new string(chars);

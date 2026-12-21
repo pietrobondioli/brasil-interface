@@ -3,10 +3,12 @@
 package cpf
 
 import (
+	"crypto/rand"
+	"io"
 	"slices"
 	"strconv"
 
-	brasilinterface "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
@@ -80,13 +82,18 @@ func Parse(v string) (string, error) {
 
 // Generate returns a random valid CPF, canonical unless WithFormatted(true). Test data only.
 func Generate(opts ...GenerateOption) string {
+	return generateWith(rand.Reader, opts...)
+}
+
+// generateWith is Generate with the random source injected, so a test can script the draws.
+func generateWith(r io.Reader, opts ...GenerateOption) string {
 	var o generateOptions
 	for _, opt := range opts {
 		opt(&o)
 	}
-	s := build()
+	s := build(r)
 	for !valid(s) {
-		s = build()
+		s = build(r)
 	}
 	if o.formatted {
 		return check.Mask(mask, s)
@@ -122,8 +129,8 @@ func checkDigits(s string) bool {
 	return dv1 == check.Value(s[9]) && dv2 == check.Value(s[10])
 }
 
-func build() string {
-	base := check.Chars(9, check.Decimal)
+func build(r io.Reader) string {
+	base := check.Chars(r, 9, check.Decimal)
 	s := base + strconv.Itoa(check.Mod11(check.WeightedSum(base, w1)))
 	return s + strconv.Itoa(check.Mod11(check.WeightedSum(s, w2)))
 }

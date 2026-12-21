@@ -1,9 +1,10 @@
 import 'package:brasil_interface/src/errors.dart';
 
-/// What normalisation keeps of one identifier, and the canonical form it must match (C-NORM-2..6).
+/// What normalisation keeps of one identifier, and the canonical form it must
+/// match (C-NORM-2..6).
 final class Shape {
   /// Creates the shape of one identifier.
-  const Shape({
+  const new({
     required this.separators,
     required this.upper,
     required this.pattern,
@@ -15,13 +16,15 @@ final class Shape {
   /// Folds ASCII a-z to upper case before the check (C-NORM-5).
   final bool upper;
 
-  /// The canonical form, checked after folding. Uses `[0-9]` for digits (C-NORM-4).
+  /// The canonical form, checked after folding. Uses `[0-9]` for digits
+  /// (C-NORM-4).
   final RegExp pattern;
 }
 
 const int _maxCodePoints = 256; // C-NORM-8
 
-/// Unicode White_Space (C-NORM-2), listed on purpose: Dart's `String.trim` also strips U+FEFF.
+/// Unicode White_Space (C-NORM-2), listed on purpose: Dart's `String.trim`
+/// also strips U+FEFF.
 bool _isWhiteSpace(int c) {
   return (c >= 0x09 && c <= 0x0D) ||
       c == 0x20 ||
@@ -36,8 +39,8 @@ bool _isWhiteSpace(int c) {
       c == 0x3000;
 }
 
-/// The canonical form of [value], or null when it is longer than 256 code points or does not
-/// match [shape]. Never throws.
+/// The canonical form of [value], or null when it is longer than 256 code
+/// points or does not match [shape]. Never throws.
 String? canonical(String value, Shape shape) {
   if (value.runes.length > _maxCodePoints) return null;
   final runes = value.runes.toList();

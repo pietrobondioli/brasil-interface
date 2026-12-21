@@ -2,7 +2,7 @@
 
 package cpf
 
-// cpf.R6
+// Data for cpf.R6.
 var regions = map[string][]string{
 	"1": {"DF", "GO", "MS", "MT", "TO"},
 	"2": {"AC", "AM", "AP", "PA", "RO", "RR"},

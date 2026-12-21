@@ -1,13 +1,15 @@
 package br.com.brasilinterface;
 
 import java.security.SecureRandom;
+import java.util.Random;
 
 /** Digit arithmetic and test-data helpers shared by every domain. */
 final class Digits {
   static final String DIGITS = "0123456789";
   static final String ALNUM_UPPER = DIGITS + "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-  private static final SecureRandom RANDOM = new SecureRandom();
+  /** The random source for generated test data. Tests replace it to make generation repeatable. */
+  static Random source = new SecureRandom();
 
   private Digits() {}
 
@@ -37,7 +39,7 @@ final class Digits {
 
   /** Uniform random integer in [0, n). */
   static int randomIndex(int n) {
-    return RANDOM.nextInt(n);
+    return source.nextInt(n);
   }
 
   /** {@code n} characters drawn uniformly from {@code alphabet}. */
@@ -55,7 +57,12 @@ final class Digits {
     int next = 0;
     for (int i = 0; i < pattern.length(); i++) {
       char c = pattern.charAt(i);
-      out.append(c == 'd' ? chars.charAt(next++) : c);
+      if (c == 'd') {
+        out.append(chars.charAt(next));
+        next++;
+      } else {
+        out.append(c);
+      }
     }
     return out.toString();
   }

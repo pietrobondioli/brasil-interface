@@ -26,7 +26,7 @@ public static class Renavam
     /// <summary>Test data only: a generated RENAVAM can belong to a real vehicle.</summary>
     public static string Generate()
     {
-        string b = Digits.RandomChars(10, Digits.Decimal);
+        string b = Digits.RandomChars(10, Digits.Decimal, Digits.SystemRandom);
         return b + Digits.Digit(CheckDigit(b));
     }
 }

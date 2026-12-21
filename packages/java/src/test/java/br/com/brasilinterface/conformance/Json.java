@@ -37,6 +37,38 @@ final class Json {
     return out.toString();
   }
 
+  private static void write(StringBuilder out, Object value) {
+    if (value == null) {
+      out.append("null");
+    } else if (value instanceof String s) {
+      quote(out, s);
+    } else if (value instanceof Boolean || value instanceof Number) {
+      out.append(value);
+    } else if (value instanceof Map<?, ?> map) {
+      out.append('{');
+      String sep = "";
+      for (Map.Entry<?, ?> e : map.entrySet()) {
+        out.append(sep);
+        quote(out, (String) e.getKey());
+        out.append(':');
+        write(out, e.getValue());
+        sep = ",";
+      }
+      out.append('}');
+    } else if (value instanceof Collection<?> items) {
+      out.append('[');
+      String sep = "";
+      for (Object item : items) {
+        out.append(sep);
+        write(out, item);
+        sep = ",";
+      }
+      out.append(']');
+    } else {
+      throw new IllegalArgumentException("not JSON: " + value.getClass());
+    }
+  }
+
   private @Nullable Object value() {
     skipWhitespace();
     char c = peek();
@@ -117,12 +149,14 @@ final class Json {
       case 'n' -> out.append('\n');
       case 'r' -> out.append('\r');
       case 't' -> out.append('\t');
-      case 'u' -> {
-        out.append((char) Integer.parseInt(src.substring(pos, pos + 4), 16));
-        pos += 4;
-      }
+      case 'u' -> unicode(out);
       default -> throw new IllegalArgumentException("bad escape at " + pos);
     }
+  }
+
+  private void unicode(StringBuilder out) {
+    out.append((char) Integer.parseInt(src.substring(pos, pos + 4), 16));
+    pos += 4;
   }
 
   private Object number() {
@@ -168,38 +202,6 @@ final class Json {
   private void expect(char c) {
     if (next() != c) {
       throw new IllegalArgumentException("expected '" + c + "' at " + (pos - 1));
-    }
-  }
-
-  private static void write(StringBuilder out, Object value) {
-    if (value == null) {
-      out.append("null");
-    } else if (value instanceof String s) {
-      quote(out, s);
-    } else if (value instanceof Boolean || value instanceof Number) {
-      out.append(value);
-    } else if (value instanceof Map<?, ?> map) {
-      out.append('{');
-      String sep = "";
-      for (Map.Entry<?, ?> e : map.entrySet()) {
-        out.append(sep);
-        quote(out, (String) e.getKey());
-        out.append(':');
-        write(out, e.getValue());
-        sep = ",";
-      }
-      out.append('}');
-    } else if (value instanceof Collection<?> items) {
-      out.append('[');
-      String sep = "";
-      for (Object item : items) {
-        out.append(sep);
-        write(out, item);
-        sep = ",";
-      }
-      out.append(']');
-    } else {
-      throw new IllegalArgumentException("not JSON: " + value.getClass());
     }
   }
 

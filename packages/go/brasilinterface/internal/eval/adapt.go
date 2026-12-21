@@ -1,19 +1,19 @@
-package main
+package eval
 
 import (
 	"errors"
 	"fmt"
 )
 
-// argString is the string argument at i. Any other JSON type is a crash: numbers are dynamic-only
-// cases (C-NORM-1), which Go does not run.
-func argString(a []any, i int) (string, error) {
-	if i >= len(a) {
+// argString is the first argument, which must be a string. Any other JSON type is a crash: numbers are
+// dynamic-only cases (C-NORM-1), which Go does not run.
+func argString(a []any) (string, error) {
+	if len(a) == 0 {
 		return "", errors.New("missing argument")
 	}
-	s, ok := a[i].(string)
+	s, ok := a[0].(string)
 	if !ok {
-		return "", fmt.Errorf("argument %d is not a string", i)
+		return "", errors.New("argument is not a string")
 	}
 	return s, nil
 }
@@ -39,9 +39,9 @@ func enumOpts[E comparable, T any](o map[string]any, key string, values map[stri
 	if !ok {
 		return nil, nil
 	}
-	s, _ := v.(string)
-	e, ok := values[s]
-	if !ok {
+	s, isString := v.(string)
+	e, known := values[s]
+	if !isString || !known {
 		return nil, fmt.Errorf("option %s has an unknown value", key)
 	}
 	return []T{with(e)}, nil

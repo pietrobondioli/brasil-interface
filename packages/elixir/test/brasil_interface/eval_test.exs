@@ -3,7 +3,11 @@ defmodule BrasilInterface.EvalTest do
 
   alias BrasilInterface.Eval
 
-  defp respond(map), do: map |> JSON.encode!() |> Eval.respond()
+  defp respond(map) do
+    map
+    |> JSON.encode!()
+    |> Eval.respond()
+  end
 
   test "returns, errors and crashes follow the protocol" do
     assert respond(%{fn: "cpf.isValid", args: ["52998224725"]}) == %{"returns" => true}
@@ -30,8 +34,25 @@ defmodule BrasilInterface.EvalTest do
            }
   end
 
+  test "a non-option key on a function with options is invalid_argument" do
+    assert respond(%{fn: "cpf.format", args: ["52998224725"], options: %{nope: 1}}) == %{
+             "error" => %{"kind" => "invalid_argument", "function" => "cpf.format"}
+           }
+  end
+
   test "numbers are not values: predicates are false" do
     assert respond(%{fn: "cpf.isValid", args: [52_998_224_725]}) == %{"returns" => false}
+  end
+
+  test "a missing args or options key defaults to empty" do
+    assert %{"returns" => generated} = Eval.respond(~s({"fn":"cpf.generate"}))
+    assert is_binary(generated)
+  end
+
+  test "an invalid request is a crash" do
+    assert %{"crash" => crash} = Eval.respond("not json")
+    assert crash =~ "JSON"
+    assert %{"crash" => _crash} = Eval.respond(~s({"args":[]}))
   end
 
   test "records use lowerCamel JSON keys" do

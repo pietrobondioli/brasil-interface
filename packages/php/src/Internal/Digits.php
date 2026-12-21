@@ -50,7 +50,7 @@ final class Digits
     {
         $out = '';
         for ($i = 0; $i < $n; $i++) {
-            $out .= $alphabet[random_int(0, strlen($alphabet) - 1)];
+            $out .= $alphabet[Random::int(0, strlen($alphabet) - 1)];
         }
 
         return $out;

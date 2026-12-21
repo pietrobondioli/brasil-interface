@@ -26,7 +26,7 @@ def _camel(name: str) -> str:
 
 def to_json(value: object) -> object:
     """Turn records into lowerCamel objects (C-NAME-5) and tuples into lists."""
-    if dataclasses.is_dataclass(value) and not isinstance(value, type):
+    if dataclasses.is_dataclass(value):
         return {_camel(f.name): to_json(getattr(value, f.name)) for f in dataclasses.fields(value)}
     if isinstance(value, tuple | list):
         return [to_json(v) for v in cast("Sequence[object]", value)]

@@ -19,8 +19,14 @@ lint: ## Ruff check (strict, no ignores), then pyright strict
 	ruff check .
 	pyright
 
-test: ## Unit tests
-	uv run --locked python -m pytest -q
+test: ## Unit tests and every conformance case in process, 100% line and branch coverage on src/
+	uv run --locked coverage run -m pytest -q
+	uv run --locked coverage report
+
+mutation: ## mutmut over src/ (nightly); writes mutation.json {"killed", "total"} for the ratchet
+	uv run --locked mutmut run
+	uv run --locked mutmut export-cicd-stats
+	jq '{killed: (.killed + .timeout), total: (.total - .skipped)}' mutants/mutmut-cicd-stats.json > mutation.json
 
 conformance: ## Shared runner (every case), then fresh-oracle fuzz
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)
@@ -28,4 +34,4 @@ conformance: ## Shared runner (every case), then fresh-oracle fuzz
 
 ci: install fmt lint test conformance ## Everything CI runs for this unit
 
-.PHONY: help install fmt lint test conformance ci
+.PHONY: help install fmt lint test mutation conformance ci

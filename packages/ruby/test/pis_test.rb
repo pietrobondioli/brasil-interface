@@ -11,4 +11,8 @@ class PisTest < Minitest::Test
   def test_generate_is_valid
     3.times { assert BrasilInterface::Pis.valid?(BrasilInterface::Pis.generate) }
   end
+
+  def test_generate_retries_an_all_zero_candidate
+    with_zero_draws(10) { assert BrasilInterface::Pis.valid?(BrasilInterface::Pis.generate) }
+  end
 end

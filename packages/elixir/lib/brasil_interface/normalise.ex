@@ -17,6 +17,8 @@ defmodule BrasilInterface.Normalise do
 
   `separators` is a string of ASCII characters to drop, `pattern` must match the whole result.
   """
+  @spec canonical(String.t(), term(), String.t(), Regex.t()) ::
+          {:ok, String.t()} | {:error, Error.t()}
   def canonical(function, value, separators, pattern) do
     case shape(value, separators, pattern) do
       {:ok, canonical} ->
@@ -27,8 +29,7 @@ defmodule BrasilInterface.Normalise do
     end
   end
 
-  @doc false
-  def shape(value, separators, pattern) when is_binary(value) do
+  defp shape(value, separators, pattern) when is_binary(value) do
     if String.valid?(value) do
       code_points = String.to_charlist(value)
 
@@ -40,7 +41,7 @@ defmodule BrasilInterface.Normalise do
     end
   end
 
-  def shape(_value, _separators, _pattern), do: :error
+  defp shape(_value, _separators, _pattern), do: :error
 
   defp match(code_points, separators, pattern) do
     dropped = String.to_charlist(separators)

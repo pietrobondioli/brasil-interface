@@ -1,7 +1,9 @@
-/// Voter ID (titulo de eleitor): 12 digits, a UF code at positions 9-10, 2 check digits.
+/// Voter ID (titulo de eleitor): 12 digits, a UF code at positions 9-10, 2
+/// check digits.
 ///
-/// Import with a prefix: `import 'package:brasil_interface/voter_id.dart' as voter_id;`
-/// and `voter_id.Mode.strict` for the strict mode.
+/// Import with a prefix:
+/// `import 'package:brasil_interface/voter_id.dart' as voter_id;` and
+/// `voter_id.Mode.strict` for the strict mode.
 library;
 
 import 'package:brasil_interface/src/digits.dart';
@@ -25,7 +27,7 @@ const List<int> _w2 = [7, 8, 9];
 /// What [getInfo] returns for a valid voter ID.
 final class VoterIdInfo {
   /// Creates the info of one voter ID.
-  const VoterIdInfo({required this.uf});
+  const new({required this.uf});
 
   /// The two-letter UF of issue, or `Exterior` for UF code 28.
   final String uf;
@@ -33,8 +35,9 @@ final class VoterIdInfo {
 
 String _uf(String s) => s.substring(8, 10);
 
-/// Digits accepted for remainder `sum mod 11` (R7). Remainder 10 gives 0. Remainder 0 gives 0 or 1
-/// for SP and MG (strict: 1 only). Other remainders give themselves.
+/// Digits accepted for remainder `sum mod 11` (R7). Remainder 10 gives 0.
+/// Remainder 0 gives 0 or 1 for SP and MG (strict: 1 only). Other remainders
+/// give themselves.
 List<int> _accepted(int sum, String uf, Mode mode) {
   final r = sum % 11;
   if (r == 10) return const [0];
@@ -44,7 +47,8 @@ List<int> _accepted(int sum, String uf, Mode mode) {
   return [r];
 }
 
-/// DV1 (position 11) and DV2 (position 12) match in [mode] (R5, R6). DV2 uses DV1 as written.
+/// DV1 (position 11) and DV2 (position 12) match in [mode] (R5, R6). DV2 uses
+/// DV1 as written.
 bool _checkDigitsOk(String s, Mode mode) {
   final uf = _uf(s);
   final sum1 = weightedSum(s.substring(0, 8), _w1);
@@ -53,8 +57,9 @@ bool _checkDigitsOk(String s, Mode mode) {
       _accepted(sum2, uf, mode).contains(valueAt(s, 11));
 }
 
-/// Whether [value] is a valid voter ID: 12 digits after normalisation, a listed UF code, and both
-/// check digits right in [mode]. Never throws for a bad value.
+/// Whether [value] is a valid voter ID: 12 digits after normalisation, a listed
+/// UF code, and both check digits right in [mode]. Never throws for a bad
+/// value.
 bool isValid(String value, {Mode mode = Mode.permissive}) {
   final s = canonical(value, _shape);
   return s != null &&
@@ -65,7 +70,8 @@ bool isValid(String value, {Mode mode = Mode.permissive}) {
 /// The canonical form (12 digits) of [value]. Checks the shape only.
 String parse(String value) => canonicalOrThrow('voterId.parse', value, _shape);
 
-/// Generates a voter ID that is valid in every mode, with a UF code from 01 to 28. Test data only.
+/// Generates a voter ID that is valid in every mode, with a UF code from 01 to
+/// 28. Test data only.
 String generate() {
   final ufs = voterIdUfCodes.keys.toList();
   final uf = ufs[randomIndex(ufs.length)];
@@ -83,20 +89,21 @@ String generate() {
   return '$head$dv1$dv2';
 }
 
-/// The UF of issue of a valid voter ID. Throws `invalid_input` for a bad shape or a UF code
-/// outside 01-28, and `invalid_check_digit` for wrong check digits (permissive mode).
+/// The UF of issue of a valid voter ID. Throws `invalid_input` for a bad shape
+/// or a UF code outside 01-28, and `invalid_check_digit` for wrong check digits
+/// (permissive mode).
 VoterIdInfo getInfo(String value) {
   final s = canonicalOrThrow('voterId.getInfo', value, _shape);
   final uf = voterIdUfCodes[_uf(s)];
   if (uf == null) {
-    throw BrasilInterfaceException(
+    throw const BrasilInterfaceException(
       ErrorKind.invalidInput,
       'voterId.getInfo',
       'voterId.getInfo: UF code is outside 01-28',
     );
   }
   if (!_checkDigitsOk(s, Mode.permissive)) {
-    throw BrasilInterfaceException(
+    throw const BrasilInterfaceException(
       ErrorKind.invalidCheckDigit,
       'voterId.getInfo',
       'voterId.getInfo: check digits do not match',

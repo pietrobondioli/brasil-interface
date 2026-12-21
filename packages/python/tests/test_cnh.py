@@ -1,6 +1,8 @@
 # Copyright 2023-2026 Pietro Bondioli
 """CNH (cnh.R1 to cnh.R11)."""
 
+from collections.abc import Callable
+
 import pytest
 
 from brasil_interface import BrasilInterfaceError, ErrorKind, cnh
@@ -27,3 +29,9 @@ def test_no_format_function() -> None:
     with pytest.raises(BrasilInterfaceError) as ctx:
         cnh.parse("1234")
     assert ctx.value.kind == ErrorKind.INVALID_INPUT
+
+
+def test_generate_retries_an_all_same_draw(draws: Callable[[str], None]) -> None:
+    """Nine zeros give 00000000000, which R6 rejects; the next draw gives 62472927637."""
+    draws("0" * 9 + "624729276")
+    assert cnh.generate() == "62472927637"

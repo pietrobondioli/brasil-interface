@@ -1,12 +1,15 @@
 /// Closed set of error kinds (conventions C-ERR-1).
 enum ErrorKind {
-  /// The value has the wrong type, is empty, or has the wrong shape after normalisation.
+  /// The value has the wrong type, is empty, or has the wrong shape after
+  /// normalisation.
   invalidInput,
 
-  /// The shape is right and the check digits are wrong. Only inspect functions raise it.
+  /// The shape is right and the check digits are wrong. Only inspect functions
+  /// raise it.
   invalidCheckDigit,
 
-  /// A parameter other than the value (an option) is wrong. A programming error.
+  /// A parameter other than the value (an option) is wrong. A programming
+  /// error.
   invalidArgument,
 
   /// Well-formed input the library has no rule or data for, on purpose.
@@ -19,7 +22,7 @@ enum ErrorKind {
 /// The one error type of this package (C-ERR-4).
 class BrasilInterfaceException implements Exception {
   /// Creates an error of [kind] raised by [function].
-  const BrasilInterfaceException(this.kind, this.function, this.message);
+  const new(this.kind, this.function, this.message);
 
   /// The kind, from the closed set (C-ERR-1).
   final ErrorKind kind;

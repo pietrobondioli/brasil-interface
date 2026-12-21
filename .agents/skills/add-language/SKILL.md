@@ -19,20 +19,26 @@ The exemplars are `packages/ts/` and `packages/rust/`. Read them before writing 
 
 ```
 packages/<unit>/
-  Makefile            fmt, lint, test, conformance, ci   (ci = all four, after installing deps)
+  Makefile            fmt, lint, test, conformance, ci   (ci = all four, after installing deps); mutation where the language has a tool
   conformance.json    {"eval": [argv run from this dir], "na_tags": [...]}
   <manifest>          package name from naming.json; zero runtime dependencies in core
   src/...             error type, normalise, check digits, one module per domain, eval adapter
-  tests/...           native unit tests (the language's usual dir: test/ in Ruby, Elixir, Dart): a few idiomatic tests per domain, not a copy of the cases
+  tests/...           native unit tests (the language's usual dir: test/ in Ruby, Elixir, Dart): a few idiomatic tests per domain, plus one in-process conformance test (below)
 tools/codegen/langs/<unit>.py   render(domains) -> {path: text}: eval dispatch, signature pins, contract data tables
+tools/codegen/test_lang_<unit>.py   its tests: the tools unit gates ruff ALL, pyright strict and 100% line and branch coverage
 ```
 
 The directory is `packages/<unit>`, except where the package id is a path: Go lives in `packages/go/brasilinterface` (its module path) and is mapped to unit `go` in `scripts/ci_plan.py` and the root `Makefile`.
 
-`python3 -I tools/codegen/main.py` runs every backend, so it also rewrites other units' generated files. Commit only your own.
+`python3 -E -s -m tools.codegen.main` (from the repo root) runs every backend, so it also rewrites other units' generated files. Commit only your own; when several people edit units at once, run it on a scratch copy of `spec/` and `tools/`.
 
-`conformance` target, run from the repo root (`cd ../..`): build the eval program, then
-`python3 -I tools/conformance/run.py packages/<unit>` and `python3 -I tools/conformance/fuzz.py packages/<unit> --n 10000`.
+`conformance` target: build the eval program, then from the repo root
+`python3 -E -s -m tools.conformance.run packages/<unit>` and `python3 -E -s -m tools.conformance.fuzz packages/<unit> --n 10000`.
+CI then runs `make differential UNIT=<unit>`: the same fuzz against the Lean oracle on every modelled domain, CNH included.
+
+**Coverage.** `test` fails below 100% lines and branches on the library, generated code included. Count conformance in process: the eval handler lives in the library (the eval program is only the stdin/stdout loop), and one test loads every case from `spec-draft/cases/` (walk up to find it), skips `property` cases and `na_tags`, and judges like `run.py` `check()`. Exemplars: `packages/ts/test/conformance.test.ts`, `packages/rust/conformance/tests/cases.rs`. Delete dead defensive code and unreachable retries instead of testing them; inject the random source to test reachable retries.
+
+**Mutation.** Where the language has a tool (Stryker, cargo-mutants, mutmut, PIT, Infection, Stryker.NET, gremlins), a `mutation` target writes `mutation.json` `{"killed", "total"}` and exits 0 when mutants only survive. Add the unit's score to `.github/mutation-baseline.json`; the nightly ratchet opens an issue on a drop.
 
 ## 3. Build in this order
 
@@ -41,7 +47,7 @@ The directory is `packages/<unit>`, except where the package id is a path: Go li
 3. **Check digits**: one weighted-sum helper (`sum(value(c) * w)`, value = code - 48 so CNPJ letters work), then each domain's map from its doc table. CNH is the custom `dsc` rule (cnh.R4, R5). voterId: remainder map with the SP/MG mode rule; DV2 uses DV1 as written.
 4. **Domains**, in family order: cpf, cnpj, pis, renavam, voterId, cnh. Exactly the functions in the codegen model (catalog `ship` + `doc: written`), 22 in total; nothing more (no public symbol without a spec id).
 5. **Options**: in the language's style from naming.json `options` and `optionsType` (kwargs, named params, Java builder, C# overload + `{Op}Options` record with `init` properties, Go functional options `With{Option}`). Mode is `permissive` (default) or `strict`. Error kind members follow naming.json `errorKind`.
-6. **Eval adapter + codegen backend**: generated dispatch from `tools/codegen/model.py`; only the library error type becomes `{"error": {...}}`; anything else is `{"crash": ...}`. The backend also emits every contract `data` table (key -> `{rule, values}`) as a constant; `getInfo` reads that constant, never a retyped table (a function with a `lookup` entry needs no hand-written logic at all). Generated code must already pass the language formatter. Run `python3 -I tools/codegen/main.py`.
+6. **Eval adapter + codegen backend**: generated dispatch from `tools/codegen/model.py`; only the library error type becomes `{"error": {...}}`; anything else is `{"crash": ...}`. The backend also emits every contract `data` table (key -> `{rule, values}`) as a constant; `getInfo` reads that constant, never a retyped table (a function with a `lookup` entry needs no hand-written logic at all). Generated code must already pass the language formatter. Run `python3 -E -s -m tools.codegen.main`.
 7. **Native tests, Makefile, conformance.json.** Then `nix develop .#<unit> -c make ci UNIT=<unit>` from the repo root until green.
 
 ## 4. Traps (each one was hit or nearly hit)
@@ -69,6 +75,7 @@ The directory is `packages/<unit>`, except where the package id is a path: Go li
 
 ## 5. Done
 
-- `nix develop .#<unit> -c make ci UNIT=<unit>` is green: fmt, lint at the strictest normal level with no suppressions, native tests, 0 failing cases, 0 fuzz differences.
+- `nix develop .#<unit> -c make ci UNIT=<unit>` is green: fmt, lint at the strictest preset the language has (a rule may be off only in config, with a one-line reason, when it contradicts the spec or the language's idiom; never inline), 100% coverage, 0 failing cases, 0 fuzz differences.
+- `make differential UNIT=<unit>` gives 0 differences against the Lean oracle; the tools unit stays at 100%.
 - Files under 500 lines, functions under 60 lines.
 - Report every place the spec was silent, ambiguous or unidiomatic for the language, with the spec change you propose. Add new traps to the table above.

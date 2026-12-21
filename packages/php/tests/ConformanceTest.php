@@ -1,0 +1,137 @@
+<?php
+
+declare(strict_types=1);
+
+namespace BrasilInterface\Tests;
+
+use BrasilInterface\Internal\Respond;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * Every spec case through Respond::line, the handler the eval program uses, compared the way
+ * tools/conformance/run.py compares. Property cases and the not-applicable tags of conformance.json
+ * stay with the shared runner.
+ */
+final class ConformanceTest extends TestCase
+{
+    /** @return iterable<string, array{array<mixed>}> */
+    public static function cases(): iterable
+    {
+        $naTags = self::strings(self::decodeFile(dirname(__DIR__) . '/conformance.json')['na_tags'] ?? []);
+        foreach (self::files(self::casesDir(__DIR__)) as $file) {
+            foreach (self::asArray(self::decodeFile($file)['cases'] ?? []) as $case) {
+                $case = self::asArray($case);
+                $expect = self::asArray($case['expect'] ?? []);
+                $tags = self::strings($case['tags'] ?? []);
+                if (array_key_exists('property', $expect) || array_intersect($tags, $naTags) !== []) {
+                    continue;
+                }
+                yield basename($file) . ' ' . self::str($case['id'] ?? '') => [$case];
+            }
+        }
+    }
+
+    public function testTheSpecCasesAreFound(): void
+    {
+        self::assertNotEmpty(iterator_to_array(self::cases()));
+    }
+
+    /** @param array<mixed> $case */
+    #[DataProvider('cases')]
+    public function testCase(array $case): void
+    {
+        $line = json_encode(
+            ['fn' => $case['fn'], 'args' => $case['args'], 'options' => $case['options'] ?? []],
+            JSON_THROW_ON_ERROR,
+        );
+        $got = self::wire(Respond::line($line));
+        $expect = self::asArray($case['expect'] ?? []);
+
+        if (array_key_exists('error', $expect)) {
+            $want = ['error' => ['kind' => self::asArray($expect['error'])['kind'] ?? null, 'function' => $case['fn']]];
+            self::assertSame(self::canon($want), self::canon($got));
+        } elseif (array_key_exists('matches', $expect)) {
+            self::assertArrayHasKey('returns', $got);
+            self::assertIsString($got['returns']);
+            self::assertMatchesRegularExpression('~\A(?:' . self::str($expect['matches']) . ')\z~u', $got['returns']);
+        } else {
+            self::assertSame(self::canon(['returns' => $expect['returns'] ?? null]), self::canon($got));
+        }
+    }
+
+    /** spec-draft/cases/ in the nearest ancestor of $dir that has it, or '' at the root. */
+    public static function casesDir(string $dir): string
+    {
+        while (!is_dir($dir . '/spec-draft/cases')) {
+            $parent = dirname($dir);
+            if ($parent === $dir) {
+                return '';
+            }
+            $dir = $parent;
+        }
+
+        return $dir . '/spec-draft/cases';
+    }
+
+    /** @return list<string> */
+    private static function files(string $casesDir): array
+    {
+        $found = glob($casesDir . '/*.json');
+
+        return $found === false ? [] : $found;
+    }
+
+    /** @return array<string> */
+    private static function strings(mixed $value): array
+    {
+        return array_map(self::str(...), self::asArray($value));
+    }
+
+    /** @return array<mixed> */
+    private static function decodeFile(string $file): array
+    {
+        return self::asArray(json_decode((string) file_get_contents($file), true, 512, JSON_THROW_ON_ERROR));
+    }
+
+    /** @return array<mixed> */
+    private static function asArray(mixed $value): array
+    {
+        return is_array($value) ? $value : [];
+    }
+
+    private static function str(mixed $value): string
+    {
+        return is_string($value) ? $value : '';
+    }
+
+    /**
+     * The response as the eval program writes it: a decoded JSON value, objects as arrays.
+     *
+     * @param array<string, mixed> $response
+     * @return array<mixed>
+     */
+    private static function wire(array $response): array
+    {
+        return self::asArray(json_decode(json_encode($response, JSON_THROW_ON_ERROR), true, 512, JSON_THROW_ON_ERROR));
+    }
+
+    /** Key order is not part of a value; a string and a number stay different. */
+    private static function canon(mixed $value): string
+    {
+        return json_encode(self::sorted($value), JSON_THROW_ON_ERROR);
+    }
+
+    private static function sorted(mixed $value): mixed
+    {
+        if (!is_array($value)) {
+            return $value;
+        }
+        $value = array_map(self::sorted(...), $value);
+        if (!array_is_list($value)) {
+            ksort($value);
+        }
+
+        return $value;
+    }
+}

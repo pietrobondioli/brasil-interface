@@ -16,10 +16,13 @@ defmodule BrasilInterface.Error do
   defexception [:kind, :function, :message]
 
   @doc false
+  @spec new(kind(), String.t(), String.t()) :: t()
   def new(kind, function, message),
     do: %__MODULE__{kind: kind, function: function, message: message}
 
   @doc false
+  # The error clause raises, so the spec names only the success tuple (dialyzer, underspecs).
+  @spec unwrap!({:ok, value}) :: value when value: term()
   def unwrap!({:ok, value}), do: value
   def unwrap!({:error, %__MODULE__{} = error}), do: raise(error)
 end

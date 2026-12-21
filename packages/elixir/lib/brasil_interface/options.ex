@@ -7,7 +7,10 @@ defmodule BrasilInterface.Options do
 
   alias BrasilInterface.Error
 
+  @type schema :: [{atom(), {:boolean | [atom()], term()}}]
+
   @doc "Return `{:ok, map}` of every option in `schema`, or `{:error, invalid_argument}`."
+  @spec take(String.t(), term(), schema()) :: {:ok, map()} | {:error, Error.t()}
   def take(function, opts, schema) do
     if valid_pairs?(opts, schema) do
       {:ok,
@@ -19,7 +22,12 @@ defmodule BrasilInterface.Options do
   end
 
   @doc "Like `take/3`, raising the error."
-  def take!(function, opts, schema), do: function |> take(opts, schema) |> Error.unwrap!()
+  @spec take!(String.t(), term(), schema()) :: map()
+  def take!(function, opts, schema) do
+    function
+    |> take(opts, schema)
+    |> Error.unwrap!()
+  end
 
   defp valid_pairs?(opts, schema) when is_list(opts),
     do: Enum.all?(opts, &valid_pair?(&1, schema))

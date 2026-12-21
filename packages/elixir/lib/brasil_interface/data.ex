@@ -5,6 +5,7 @@ defmodule BrasilInterface.Data do
   # Tables from the contracts' `data` blocks (generated, never typed by hand).
 
   @doc false
+  @spec cpf_regions() :: %{String.t() => [String.t()]}
   def cpf_regions do
     %{
       "1" => ["DF", "GO", "MS", "MT", "TO"],
@@ -21,6 +22,7 @@ defmodule BrasilInterface.Data do
   end
 
   @doc false
+  @spec voter_id_uf_codes() :: %{String.t() => String.t()}
   def voter_id_uf_codes do
     %{
       "01" => "SP",

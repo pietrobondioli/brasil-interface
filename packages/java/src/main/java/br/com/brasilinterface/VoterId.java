@@ -3,6 +3,7 @@ package br.com.brasilinterface;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.regex.Pattern;
+import java.util.stream.IntStream;
 
 /** Voter registration number, the titulo de eleitor (voterId.R1 to voterId.R14). Test data only. */
 public final class VoterId {
@@ -18,10 +19,12 @@ public final class VoterId {
 
   /** Options for {@link #isValid(String, IsValidOptions)}. */
   public record IsValidOptions(Mode mode) {
-    public IsValidOptions {
-      mode = mode == null ? Mode.PERMISSIVE : mode;
+    /** Replaces a null mode with {@link Mode#PERMISSIVE}. */
+    public IsValidOptions(Mode mode) {
+      this.mode = mode == null ? Mode.PERMISSIVE : mode;
     }
 
+    /** A builder with every option at its default. */
     public static Builder builder() {
       return new Builder();
     }
@@ -38,6 +41,7 @@ public final class VoterId {
         return this;
       }
 
+      /** Builds the options. */
       public IsValidOptions build() {
         return new IsValidOptions(mode);
       }
@@ -133,11 +137,9 @@ public final class VoterId {
 
   /** The first digit that {@link #accepts} in strict mode for this remainder. */
   private static int firstAccepted(int sum, int uf) {
-    for (int digit = 0; digit < 10; digit++) {
-      if (accepts(sum, uf, Mode.STRICT, digit)) {
-        return digit;
-      }
-    }
-    throw new IllegalStateException("no strict check digit");
+    return IntStream.range(0, 10)
+        .filter(digit -> accepts(sum, uf, Mode.STRICT, digit))
+        .findFirst()
+        .orElseThrow();
   }
 }

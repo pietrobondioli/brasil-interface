@@ -29,8 +29,8 @@ module BrasilInterface
 
     # Both check digits match (R4, R5) and the digits are not all the same (R6).
     def valid_digits?(s)
-      dv1, dv2 = check_digits(s[0, 9])
-      !Digits.all_same?(s) && dv1 == Digits.char_value(s[9]) && dv2 == Digits.char_value(s[10])
+      dv1, dv2 = check_digits(s[0, 9].to_s)
+      !Digits.all_same?(s) && dv1 == Digits.char_value(s[9].to_s) && dv2 == Digits.char_value(s[10].to_s)
     end
 
     # DV1, then DV2 from it with the dsc step (cnh.R4, cnh.R5).

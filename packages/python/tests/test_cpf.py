@@ -1,6 +1,9 @@
 # Copyright 2023-2026 Pietro Bondioli
 """CPF (cpf.R1 to cpf.R11)."""
 
+from collections.abc import Callable
+from typing import cast
+
 import pytest
 
 from brasil_interface import BrasilInterfaceError, ErrorKind, cpf
@@ -34,6 +37,12 @@ def test_generate_is_valid_and_formatted_on_request() -> None:
     assert len(cpf.generate(formatted=True)) == FORMATTED_LENGTH
 
 
+def test_generate_retries_an_all_same_draw(draws: Callable[[str], None]) -> None:
+    """Nine zeros give 00000000000, which R5 rejects; the next draw gives 52998224725."""
+    draws("0" * 9 + "529982247")
+    assert cpf.generate() == "52998224725"
+
+
 def test_get_info_returns_region_states() -> None:
     """Position 9 gives the region; region 1 is DF, GO, MS, MT, TO (R6)."""
     info = cpf.get_info("00000000191")
@@ -44,7 +53,7 @@ def test_get_info_returns_region_states() -> None:
 def test_non_bool_option_is_invalid_argument() -> None:
     """A wrong-type option value raises invalid_argument (C-OPT-2), it is not read as true."""
     with pytest.raises(BrasilInterfaceError) as ctx:
-        cpf.format("52998224725", obfuscate="yes")  # type: ignore[arg-type]
+        cpf.format("52998224725", obfuscate=cast("bool", "yes"))
     assert ctx.value.kind == ErrorKind.INVALID_ARGUMENT
 
 

@@ -1,0 +1,35 @@
+# frozen_string_literal: true
+
+require "test_helper"
+require "json"
+require "pathname"
+
+# Every spec case through Eval.respond, the handler bin/eval runs, compared the way
+# tools/conformance/run.py check() compares. Property cases stay with the shared runner.
+class ConformanceTest < Minitest::Test
+  CASES_DIR = Pathname.new(__dir__).ascend.map { |dir| dir.join("spec-draft/cases") }.find(&:directory?)
+  CASES = CASES_DIR.glob("*.json").sort.flat_map { |file| JSON.parse(file.read)["cases"] }
+    .reject { |c| c["expect"].key?("property") }
+
+  def respond(c)
+    line = JSON.generate({fn: c["fn"], args: c["args"], options: c.fetch("options", {})})
+    JSON.parse(JSON.generate(BrasilInterface::Eval.respond(line)))
+  end
+
+  def assert_case(c)
+    expect = c["expect"]
+    got = respond(c)
+    if expect.key?("error")
+      assert_equal({"error" => {"kind" => expect["error"]["kind"], "function" => c["fn"]}}, got)
+    elsif expect.key?("matches")
+      assert_kind_of String, got["returns"]
+      assert_match(/\A(?:#{expect["matches"]})\z/, got["returns"])
+    else
+      assert_equal({"returns" => expect["returns"]}, got)
+    end
+  end
+
+  CASES.each do |c|
+    define_method("test_#{c["id"]}") { assert_case(c) }
+  end
+end

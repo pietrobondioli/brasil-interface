@@ -1,20 +1,41 @@
-package brasilinterface
+package brasilinterface_test
 
 import (
 	"errors"
 	"testing"
+
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
 )
 
+const fn = "cpf.format"
+
 func TestSentinelsMatchByKind(t *testing.T) {
-	var err error = &Error{Kind: KindInvalidInput, Function: "cpf.format", Message: "cpf.format: bad"}
-	if !errors.Is(err, ErrInvalidInput) {
+	t.Parallel()
+	var err error = &brasilinterface.Error{
+		Kind:     brasilinterface.KindInvalidInput,
+		Function: fn,
+		Message:  fn + ": bad",
+	}
+	if !errors.Is(err, brasilinterface.ErrInvalidInput) {
 		t.Fatal("errors.Is(err, ErrInvalidInput) = false, want true")
 	}
-	if errors.Is(err, ErrInvalidCheckDigit) {
+	if errors.Is(err, brasilinterface.ErrInvalidCheckDigit) {
 		t.Fatal("errors.Is(err, ErrInvalidCheckDigit) = true, want false")
 	}
-	var lib *Error
-	if !errors.As(err, &lib) || lib.Function != "cpf.format" {
+	var lib *brasilinterface.Error
+	if !errors.As(err, &lib) || lib.Function != fn {
 		t.Fatalf("errors.As gave %+v", lib)
+	}
+}
+
+func TestErrorReturnsTheMessage(t *testing.T) {
+	t.Parallel()
+	err := &brasilinterface.Error{
+		Kind:     brasilinterface.KindUnsupported,
+		Function: fn,
+		Message:  fn + ": no",
+	}
+	if got := err.Error(); got != fn+": no" {
+		t.Fatalf("Error() = %q, want the message", got)
 	}
 }

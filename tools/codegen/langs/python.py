@@ -12,14 +12,17 @@ from tools.codegen import model, names
 
 OUT = "packages/python/src/brasil_interface"
 COPYRIGHT = "# Copyright 2023-2026 Pietro Bondioli"
+LINE_LENGTH = 100  # ruff line-length in pyproject.toml
 SCALARS = {"string": "str", "bool": "bool", "int": "int", "decimal": "str", "date": "str", "uf": "str"}
 
 
 def module(d: model.Domain) -> str:
+    """Return the Python module name of a domain."""
     return names.snake(d.id)
 
 
 def imports(domains: list[model.Domain]) -> str:
+    """Return the import line for the modules of the given domains."""
     return "from brasil_interface import " + ", ".join(sorted(module(d) for d in domains))
 
 
@@ -29,20 +32,24 @@ def runtime_type(o: model.Option) -> str:
 
 
 def static_type(o: model.Option) -> str:
+    """Return the signature type of an option: bool, or a Literal of its enum values."""
     if o.type == "bool":
         return "bool"
     return "Literal[" + ", ".join(json.dumps(v) for v in o.enum_values) + "]"
 
 
 def returns(d: model.Domain, f: model.Function) -> str:
+    """Return the Python return type of a function."""
     if f.returns in SCALARS:
         return SCALARS[f.returns]
     if f.returns.startswith("record<"):
         return f"{module(d)}.{f.returns[7:-1]}"
-    raise SystemExit(f"python backend: no Python type for {f.returns} in {f.id}")
+    msg = f"python backend: no Python type for {f.returns} in {f.id}"
+    raise SystemExit(msg)
 
 
 def call(d: model.Domain, f: model.Function) -> str:
+    """Return the registry lambda that calls a function with JSON args and options."""
     args = [f"a[{i}]" for i in range(len(f.params))] + (["**o"] if f.options else [])
     a = "a" if f.params else "_a"
     o = "o" if f.options else "_o"
@@ -50,11 +57,13 @@ def call(d: model.Domain, f: model.Function) -> str:
 
 
 def entry(d: model.Domain, f: model.Function) -> str:
+    """Return one registry line."""
     opts = ", ".join(f'"{o.name}": {runtime_type(o)}' for o in f.options)
     return f'    "{f.id}": Entry({call(d, f)}, {{{opts}}}),'
 
 
 def registry(domains: list[model.Domain]) -> str:
+    """Return the text of _registry.py."""
     entries = [entry(d, f) for d in domains for f in d.functions]
     return "\n".join(
         [
@@ -91,6 +100,7 @@ def default(o: model.Option) -> str:
 
 
 def pin(d: model.Domain, f: model.Function) -> list[str]:
+    """Return the Protocol class and the pin assignment for one function."""
     stem = names.pascal(d.id) + names.pascal(f.op)
     head = ["self", *(f"{p['name']}: {SCALARS[p['type']]}" for p in f.params)]
     if f.params:
@@ -100,7 +110,7 @@ def pin(d: model.Domain, f: model.Function) -> list[str]:
         head += [f"{o.name}: {static_type(o)} = {default(o)}" for o in f.options]
     ret = returns(d, f)
     line = f"    def __call__({', '.join(head)}) -> {ret}:"
-    if len(line) > 100:
+    if len(line) > LINE_LENGTH:
         line = "\n".join(["    def __call__(", *(f"        {h}," for h in head), f"    ) -> {ret}:"])
     return [
         f"class Pin{stem}(Protocol):",
@@ -118,6 +128,7 @@ def pin(d: model.Domain, f: model.Function) -> list[str]:
 
 
 def pins(domains: list[model.Domain]) -> str:
+    """Return the text of _pins.py."""
     body = [line for d in domains for f in d.functions for line in pin(d, f)]
     return "\n".join(
         [
@@ -135,13 +146,14 @@ def pins(domains: list[model.Domain]) -> str:
     )
 
 
-def table(d: model.Domain, key: str, block: dict) -> str:
+def table(d: model.Domain, key: str, block: model.DataTable) -> str:
     """One contract `data` table as a module-level dict: VOTER_ID_UF_CODES = {"01": "SP", ...}."""
     rows = [f"    {json.dumps(k)}: {json.dumps(v)}," for k, v in block["values"].items()]
     return "\n".join([f"# {block['rule']}", f"{names.upper_snake(d.id)}_{names.upper_snake(key)} = {{", *rows, "}", ""])
 
 
 def data(domains: list[model.Domain]) -> str:
+    """Return the text of _data.py."""
     tables = [table(d, key, block) for d in domains for key, block in d.contract.get("data", {}).items()]
     return "\n".join(
         [
@@ -155,6 +167,7 @@ def data(domains: list[model.Domain]) -> str:
 
 
 def render(domains: list[model.Domain]) -> dict[str, str]:
+    """Return the text of every generated file, keyed by path."""
     return {
         f"{OUT}/_registry.py": registry(domains),
         f"{OUT}/_pins.py": pins(domains),

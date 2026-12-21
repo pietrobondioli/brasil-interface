@@ -1,0 +1,296 @@
+package eval_test
+
+import (
+	"bytes"
+	"encoding/json"
+	"errors"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"reflect"
+	"regexp"
+	"strings"
+	"testing"
+
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/eval"
+)
+
+const argsKey = "args"
+
+// specCase is one case of spec-draft/cases.
+type specCase struct {
+	ID      string         `json:"id"`
+	Fn      string         `json:"fn"`
+	Args    []any          `json:"args"`
+	Options map[string]any `json:"options"`
+	Tags    []string       `json:"tags"`
+	Expect  expectation    `json:"expect"`
+}
+
+type expectation struct {
+	Returns  any      `json:"returns"`
+	Error    *errKind `json:"error"`
+	Matches  *string  `json:"matches"`
+	Property any      `json:"property"`
+}
+
+type errKind struct {
+	Kind string `json:"kind"`
+}
+
+// loadCases returns every spec case the Go runner checks: the property cases and the tags conformance.json
+// marks n/a for Go are left out, as tools/conformance/run.py leaves them out.
+func loadCases(t *testing.T) []*specCase {
+	t.Helper()
+	na := naTags(t)
+	cases := os.DirFS(specDir(t))
+	files, err := fs.Glob(cases, "*.json")
+	must(t, err)
+	out := make([]*specCase, 0, len(files))
+	for _, f := range files {
+		out = append(out, runnable(t, cases, f, na)...)
+	}
+	if len(out) == 0 {
+		t.Fatal("no spec cases loaded")
+	}
+	return out
+}
+
+// runnable is the cases of one spec file that the Go runner checks.
+func runnable(t *testing.T, fsys fs.FS, name string, na map[string]bool) []*specCase {
+	t.Helper()
+	var doc struct {
+		Cases []*specCase `json:"cases"`
+	}
+	readJSON(t, fsys, name, &doc)
+	var out []*specCase
+	for _, c := range doc.Cases {
+		if c.Expect.Property == nil && !hasAny(c.Tags, na) {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
+// naTags is the set of tags conformance.json marks n/a for Go.
+func naTags(t *testing.T) map[string]bool {
+	t.Helper()
+	var conf struct {
+		NATags []string `json:"na_tags"`
+	}
+	readJSON(t, os.DirFS("../.."), "conformance.json", &conf)
+	na := make(map[string]bool, len(conf.NATags))
+	for _, tag := range conf.NATags {
+		na[tag] = true
+	}
+	return na
+}
+
+// specDir is spec-draft/cases in the nearest ancestor of the working directory that has it.
+func specDir(t *testing.T) string {
+	t.Helper()
+	dir, err := os.Getwd()
+	must(t, err)
+	for {
+		cases := filepath.Join(dir, "spec-draft", "cases")
+		if info, err := os.Stat(cases); err == nil && info.IsDir() {
+			return cases
+		}
+		parent := filepath.Dir(dir)
+		if parent == dir {
+			t.Fatal("spec-draft/cases not found above the working directory")
+		}
+		dir = parent
+	}
+}
+
+func readJSON(t *testing.T, fsys fs.FS, name string, v any) {
+	t.Helper()
+	b, err := fs.ReadFile(fsys, name)
+	must(t, err)
+	if err := json.Unmarshal(b, v); err != nil {
+		t.Fatalf("%s: %v", name, err)
+	}
+}
+
+func must(t *testing.T, err error) {
+	t.Helper()
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+
+func hasAny(tags []string, set map[string]bool) bool {
+	for _, tag := range tags {
+		if set[tag] {
+			return true
+		}
+	}
+	return false
+}
+
+// serve sends one request through eval.Serve and returns the one response line.
+func serve(t *testing.T, req map[string]any) map[string]any {
+	t.Helper()
+	line, err := json.Marshal(req)
+	must(t, err)
+	var out bytes.Buffer
+	must(t, eval.Serve(bytes.NewReader(append(line, '\n')), &out))
+	var resp map[string]any
+	if err := json.Unmarshal(out.Bytes(), &resp); err != nil {
+		t.Fatalf("response %q: %v", out.String(), err)
+	}
+	return resp
+}
+
+// crashed reports whether resp is a crash, the shape a non-library failure takes.
+func crashed(resp map[string]any) bool {
+	_, ok := resp["crash"]
+	return ok && len(resp) == 1
+}
+
+// TestConformance compares every spec case the way tools/conformance/run.py does.
+func TestConformance(t *testing.T) {
+	t.Parallel()
+	for _, c := range loadCases(t) {
+		t.Run(c.ID, func(t *testing.T) {
+			t.Parallel()
+			got := serve(t, map[string]any{"fn": c.Fn, argsKey: c.Args, "options": c.Options})
+			if reason := mismatch(got, c); reason != "" {
+				t.Fatalf("%s: %s (got %v)", c.ID, reason, got)
+			}
+		})
+	}
+}
+
+// mismatch is the run.py check for one case: "" when the response is what the case expects. An error matches
+// on its kind and function, a matches pattern must match the whole returned string, and anything else must
+// equal returns.
+func mismatch(got map[string]any, c *specCase) string {
+	if c.Expect.Error != nil {
+		want := map[string]any{"error": map[string]any{"kind": c.Expect.Error.Kind, "function": c.Fn}}
+		if !reflect.DeepEqual(got, want) {
+			return "want error " + c.Expect.Error.Kind
+		}
+		return ""
+	}
+	if c.Expect.Matches != nil {
+		return matchReason(got, *c.Expect.Matches)
+	}
+	if !reflect.DeepEqual(got, map[string]any{"returns": c.Expect.Returns}) {
+		return "returns differs"
+	}
+	return ""
+}
+
+func matchReason(got map[string]any, pattern string) string {
+	s, ok := got["returns"].(string)
+	if !ok || !regexp.MustCompile("^(?:"+pattern+")$").MatchString(s) {
+		return "returns does not match /" + pattern + "/"
+	}
+	return ""
+}
+
+// TestMissingArgumentIsACrash drops every argument of every spec case that has one. Go reports a missing or
+// non-string argument as a crash, never as a library error.
+func TestMissingArgumentIsACrash(t *testing.T) {
+	t.Parallel()
+	for _, c := range loadCases(t) {
+		if len(c.Args) == 0 {
+			continue
+		}
+		t.Run(c.ID, func(t *testing.T) {
+			t.Parallel()
+			if got := serve(t, map[string]any{"fn": c.Fn}); !crashed(got) {
+				t.Fatalf("no argument gave %v, want a crash", got)
+			}
+		})
+	}
+}
+
+// TestNonStringArgumentIsACrash sends a number where a string is expected. Numbers are dynamic-only cases
+// (C-NORM-1), so Go reports them as a crash.
+func TestNonStringArgumentIsACrash(t *testing.T) {
+	t.Parallel()
+	if got := serve(t, map[string]any{"fn": "cpf.isValid", "args": []any{52998224725}}); !crashed(got) {
+		t.Fatalf("number argument gave %v, want a crash", got)
+	}
+}
+
+// TestBadOptionValueIsACrash gives every option of every spec case a number, which is neither a bool nor an
+// enum string, and expects a crash.
+func TestBadOptionValueIsACrash(t *testing.T) {
+	t.Parallel()
+	for _, c := range loadCases(t) {
+		if len(c.Options) == 0 {
+			continue
+		}
+		bad := numbers(c.Options)
+		t.Run(c.ID, func(t *testing.T) {
+			t.Parallel()
+			if got := serve(t, map[string]any{"fn": c.Fn, argsKey: c.Args, "options": bad}); !crashed(got) {
+				t.Fatalf("options %v gave %v, want a crash", bad, got)
+			}
+		})
+	}
+}
+
+// numbers is opts with every value replaced by 1.
+func numbers(opts map[string]any) map[string]any {
+	out := make(map[string]any, len(opts))
+	for k := range opts {
+		out[k] = 1
+	}
+	return out
+}
+
+func TestServeSkipsBlankLinesAndCrashesOnBadInput(t *testing.T) {
+	t.Parallel()
+	in := "\n" + "not json\n" + `{"fn":"nope.fn"}` + "\n\n" + `{"fn":"cpf.isValid","args":["52998224725"]}` + "\n"
+	var out bytes.Buffer
+	must(t, eval.Serve(strings.NewReader(in), &out))
+	lines := strings.Split(strings.TrimSpace(out.String()), "\n")
+	if len(lines) != 3 {
+		t.Fatalf("got %d response lines, want 3: %q", len(lines), out.String())
+	}
+	if !strings.Contains(lines[0], `"crash"`) || !strings.Contains(lines[1], "unknown function: nope.fn") {
+		t.Fatalf("bad input responses: %q", lines[:2])
+	}
+	if lines[2] != `{"returns":true}` {
+		t.Fatalf("valid request response = %q", lines[2])
+	}
+}
+
+func TestServeReturnsAReadError(t *testing.T) {
+	t.Parallel()
+	// A line over the 16 MiB scanner limit stops the reader with an error.
+	long := strings.Repeat("x", 16*1024*1024+1)
+	if err := eval.Serve(strings.NewReader(long), &bytes.Buffer{}); err == nil {
+		t.Fatal("Serve on an oversized line = nil error, want one")
+	}
+}
+
+type failingWriter struct{}
+
+func (failingWriter) Write([]byte) (int, error) {
+	return 0, errors.New("disk full")
+}
+
+func TestServeReturnsAWriteError(t *testing.T) {
+	t.Parallel()
+	in := strings.NewReader(`{"fn":"cpf.isValid","args":["x"]}` + "\n")
+	if err := eval.Serve(in, failingWriter{}); err == nil {
+		t.Fatal("Serve with a failing writer = nil error, want one")
+	}
+}
+
+func TestRespondReportsAPanicAsACrash(t *testing.T) {
+	t.Parallel()
+	reg := map[string]eval.Entry{
+		"x.panic": func([]any, map[string]any) (any, error) { panic("boom") },
+	}
+	got := eval.RespondWith([]byte(`{"fn":"x.panic"}`), reg)
+	if got["crash"] != "panic: boom" || len(got) != 1 {
+		t.Fatalf("RespondWith = %v, want a crash naming the panic", got)
+	}
+}

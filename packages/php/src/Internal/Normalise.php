@@ -18,7 +18,8 @@ final class Normalise
 
     /**
      * The canonical form, or null when the value is not a UTF-8 string, is longer than 256 code points,
-     * or does not match the shape after the steps above. Never throws.
+     * or does not match the shape after the steps above. Throws LogicException only when PCRE itself fails
+     * (a limit), so that a failure is never read as a wrong answer.
      *
      * @param string $separators characters removed anywhere (C-NORM-3)
      * @param string $pattern    the canonical shape, checked after folding (C-NORM-4, C-NORM-5)
@@ -26,18 +27,23 @@ final class Normalise
      */
     public static function canonical(mixed $value, string $separators, string $pattern, bool $upper = false): ?string
     {
-        if (!is_string($value) || preg_match('//u', $value) !== 1) {
+        if (!is_string($value)) {
+            return null;
+        }
+        if (\preg_match('//u', $value) !== 1) {
             return null;
         }
         if (mb_strlen($value, 'UTF-8') > self::MAX_CODE_POINTS) {
             return null;
         }
-        $bare = str_replace(str_split($separators), '', preg_replace(self::TRIM, '', $value) ?? '');
+        $trimmed = \preg_replace(self::TRIM, '', $value)
+            ?? throw new \LogicException('normalise: PCRE failed to trim a valid value (limit reached)');
+        $bare = str_replace(str_split($separators), '', $trimmed);
         if ($upper) {
             $bare = strtoupper($bare); // ASCII only since PHP 8.2
         }
 
-        return preg_match($pattern, $bare) === 1 ? $bare : null;
+        return \preg_match($pattern, $bare) === 1 ? $bare : null;
     }
 
     /** `canonical`, or invalid_input naming the function. */

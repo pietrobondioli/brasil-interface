@@ -6,23 +6,27 @@ defmodule BrasilInterface.Renavam do
   A 9-digit historical code is padded with `00` on the left (renavam.R3).
   """
 
-  alias BrasilInterface.{Digits, Normalise}
+  alias BrasilInterface.Digits
+  alias BrasilInterface.Normalise
 
   @separators " "
   @w [3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
 
   @doc "Whether `value` is a valid RENAVAM (renavam.R1 to renavam.R6). A bad value gives `false`."
+  @spec valid?(term()) :: boolean()
   def valid?(value) do
     case canonical("renavam.isValid", value) do
       {:ok, s} -> check_digit?(s)
-      {:error, _} -> false
+      {:error, _error} -> false
     end
   end
 
   @doc "Return a random valid RENAVAM as 11 digits. Test data only."
+  @spec generate() :: String.t()
   def generate do
     base = Digits.random(10, Digits.digits())
-    base <> Integer.to_string(check_digit(base))
+    dv = check_digit(base)
+    base <> Integer.to_string(dv)
   end
 
   defp canonical(function, value) do
@@ -38,7 +42,9 @@ defmodule BrasilInterface.Renavam do
 
   # renavam.R6: (s * 10) mod 11, with remainder 10 giving 0.
   defp check_digit(base) do
-    case rem(Digits.weighted_sum(base, @w) * 10, 11) do
+    total = Digits.weighted_sum(base, @w) * 10
+
+    case rem(total, 11) do
       10 -> 0
       r -> r
     end

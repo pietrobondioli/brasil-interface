@@ -7,12 +7,18 @@ defmodule BrasilInterface.Cpf do
   only, except `get_info/1`, which needs a valid value.
   """
 
-  alias BrasilInterface.{Data, Digits, Error, Normalise, Options}
+  alias BrasilInterface.Data
+  alias BrasilInterface.Digits
+  alias BrasilInterface.Error
+  alias BrasilInterface.Normalise
+  alias BrasilInterface.Options
 
   defmodule Info do
     @moduledoc "Fiscal region of a valid CPF (cpf.R6)."
     @enforce_keys [:fiscal_region, :states]
     defstruct [:fiscal_region, :states]
+
+    @type t :: %__MODULE__{fiscal_region: String.t(), states: [String.t()]}
   end
 
   @separators " .-"
@@ -21,16 +27,18 @@ defmodule BrasilInterface.Cpf do
   @w2 [11, 10, 9, 8, 7, 6, 5, 4, 3, 2]
 
   @doc "Whether `value` is a valid CPF (cpf.R1 to cpf.R5). A bad value gives `false`."
+  @spec valid?(term()) :: boolean()
   def valid?(value) do
     case canonical("cpf.isValid", value) do
       {:ok, s} -> check_digits?(s) and not Digits.all_same?(s)
-      {:error, _} -> false
+      {:error, _error} -> false
     end
   end
 
   @doc """
   Return the mask `ddd.ddd.ddd-dd`, or `***.ddd.ddd-**` with `obfuscate: true` (cpf.R8).
   """
+  @spec format(term(), keyword()) :: {:ok, String.t()} | {:error, Error.t()}
   def format(value, opts \\ []) do
     with {:ok, %{obfuscate: obfuscate}} <-
            Options.take("cpf.format", opts, obfuscate: {:boolean, false}),
@@ -41,33 +49,55 @@ defmodule BrasilInterface.Cpf do
   end
 
   @doc "Like `format/2`, raising on error."
-  def format!(value, opts \\ []), do: value |> format(opts) |> Error.unwrap!()
+  @spec format!(term(), keyword()) :: String.t()
+  def format!(value, opts \\ []) do
+    value
+    |> format(opts)
+    |> Error.unwrap!()
+  end
 
   @doc "Return the 11-digit canonical form."
+  @spec parse(term()) :: {:ok, String.t()} | {:error, Error.t()}
   def parse(value), do: canonical("cpf.parse", value)
 
   @doc "Like `parse/1`, raising on error."
-  def parse!(value), do: value |> parse() |> Error.unwrap!()
+  @spec parse!(term()) :: String.t()
+  def parse!(value) do
+    value
+    |> parse()
+    |> Error.unwrap!()
+  end
 
   @doc "Return a random valid CPF in canonical form, or masked with `formatted: true`. Test data only."
-  def generate(opts \\ []) do
+  @spec generate(keyword()) :: String.t()
+  def generate(opts \\ []), do: generate(opts, &Enum.random/1)
+
+  @doc false
+  @spec generate(keyword(), ([String.t()] -> String.t())) :: String.t()
+  def generate(opts, pick) do
     %{formatted: formatted} = Options.take!("cpf.generate", opts, formatted: {:boolean, false})
-    s = random_valid()
+    s = random_valid(pick)
     if formatted, do: Digits.mask(@mask, s), else: s
   end
 
   @doc "Return the fiscal region and its UFs of a valid CPF (cpf.R6)."
+  @spec get_info(term()) :: {:ok, Info.t()} | {:error, Error.t()}
   def get_info(value) do
     with {:ok, s} <- canonical("cpf.getInfo", value),
          :ok <- not_all_same("cpf.getInfo", s),
          :ok <- check_digits("cpf.getInfo", s) do
       region = String.at(s, 8)
-      {:ok, %Info{fiscal_region: region, states: Map.get(Data.cpf_regions(), region, [])}}
+      {:ok, %Info{fiscal_region: region, states: Map.fetch!(Data.cpf_regions(), region)}}
     end
   end
 
   @doc "Like `get_info/1`, raising on error."
-  def get_info!(value), do: value |> get_info() |> Error.unwrap!()
+  @spec get_info!(term()) :: Info.t()
+  def get_info!(value) do
+    value
+    |> get_info()
+    |> Error.unwrap!()
+  end
 
   defp canonical(function, value),
     do: Normalise.canonical(function, value, @separators, ~r/\A[0-9]{11}\z/)
@@ -90,19 +120,19 @@ defmodule BrasilInterface.Cpf do
   defp check_digits?(s) do
     <<base::binary-size(9), dv1::binary-size(1), dv2::binary-size(1)>> = s
 
-    Digits.mod11(Digits.weighted_sum(base, @w1)) == Digits.digit_value(dv1) and
-      Digits.mod11(Digits.weighted_sum(base <> dv1, @w2)) == Digits.digit_value(dv2)
+    Digits.check_digit(base, @w1) == Digits.digit_value(dv1) and
+      Digits.check_digit(base <> dv1, @w2) == Digits.digit_value(dv2)
   end
 
-  defp random_valid do
-    s = build()
-    if Digits.all_same?(s), do: random_valid(), else: s
+  defp random_valid(pick) do
+    s = build(pick)
+    if Digits.all_same?(s), do: random_valid(pick), else: s
   end
 
-  defp build do
-    base = Digits.random(9, Digits.digits())
-    dv1 = Digits.mod11(Digits.weighted_sum(base, @w1))
-    dv2 = Digits.mod11(Digits.weighted_sum(base <> Integer.to_string(dv1), @w2))
+  defp build(pick) do
+    base = Digits.random(9, Digits.digits(), pick)
+    dv1 = Digits.check_digit(base, @w1)
+    dv2 = Digits.check_digit(base <> Integer.to_string(dv1), @w2)
     base <> Integer.to_string(dv1) <> Integer.to_string(dv2)
   end
 end

@@ -7,6 +7,7 @@ namespace BrasilInterface;
 use BrasilInterface\Generated\VoterIdData;
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Random;
 
 /** Voter registration number, titulo de eleitor (voterId.R1 to voterId.R14). `generate()` returns test data only. */
 final class VoterId
@@ -33,10 +34,10 @@ final class VoterId
     /** A strict-mode voter ID with a UF code in 01-28. */
     public static function generate(): string
     {
-        $uf = random_int(1, count(VoterIdData::UF_CODES));
-        $head = Digits::random(8, Digits::DIGITS) . str_pad((string) $uf, 2, '0', STR_PAD_LEFT);
+        $uf = str_pad((string) Random::int(1, count(VoterIdData::UF_CODES)), 2, '0', STR_PAD_LEFT);
+        $head = Digits::random(8, Digits::DIGITS) . $uf;
         $dv1 = self::accepted(Digits::weightedSum($head, self::W1), $uf, Mode::Strict)[0];
-        $dv2 = self::accepted(Digits::weightedSum(substr($head, 8) . $dv1, self::W2), $uf, Mode::Strict)[0];
+        $dv2 = self::accepted(Digits::weightedSum(\substr($head, 8) . $dv1, self::W2), $uf, Mode::Strict)[0];
 
         return $head . $dv1 . $dv2;
     }
@@ -44,7 +45,7 @@ final class VoterId
     public static function getInfo(mixed $value): VoterIdInfo
     {
         $s = Normalise::canonicalOrThrow('voterId.getInfo', $value, self::SEPARATORS, self::PATTERN);
-        $uf = VoterIdData::UF_CODES[sprintf('%02d', self::ufCode($s))] ?? null;
+        $uf = VoterIdData::UF_CODES[self::ufCode($s)] ?? null;
         if ($uf === null) {
             throw new BrasilInterfaceException(
                 ErrorKind::InvalidInput,
@@ -77,48 +78,46 @@ final class VoterId
             );
     }
 
-    /** The UF code at positions 9-10, as a number (00-99). */
-    private static function ufCode(string $s): int
+    /** The UF code at positions 9-10: a key of VoterIdData::UF_CODES when it is 01-28. */
+    private static function ufCode(string $s): string
     {
-        return (int) substr($s, 8, 2);
+        return \substr($s, 8, 2);
     }
 
     /** UF code is 01-28 (voterId.R4). */
     private static function ufOk(string $s): bool
     {
-        return isset(VoterIdData::UF_CODES[sprintf('%02d', self::ufCode($s))]);
+        return isset(VoterIdData::UF_CODES[self::ufCode($s)]);
     }
 
     /**
-     * Digits accepted for remainder `sum mod 11` (voterId.R7). Remainder 10 gives 0. Remainder 0 gives
-     * 0 or 1 for SP and MG (strict: 1 only). Other remainders give themselves.
+     * Lowest and highest digit accepted for remainder `sum mod 11` (voterId.R7). Remainder 10 gives 0.
+     * Remainder 0 gives 0 or 1 for SP and MG (strict: 1 only). Other remainders give themselves.
      *
-     * @return list<int>
+     * @return array{int, int}
      */
-    private static function accepted(int $sum, int $uf, Mode $mode): array
+    private static function accepted(int $sum, string $uf, Mode $mode): array
     {
         $r = $sum % 11;
         if ($r === 10) {
-            return [0];
+            return [0, 0];
         }
-        if ($r === 0 && ($uf === 1 || $uf === 2)) {
-            return $mode === Mode::Strict ? [1] : [0, 1];
+        if ($r === 0 && ($uf === '01' || $uf === '02')) {
+            return $mode === Mode::Strict ? [1, 1] : [0, 1];
         }
 
-        return [$r];
+        return [$r, $r];
     }
 
     /** DV1 (position 11) and DV2 (position 12) match in `mode` (voterId.R5, R6). DV2 uses DV1 as written. */
     private static function checkDigitsOk(string $s, Mode $mode): bool
     {
         $uf = self::ufCode($s);
-        $dv1Ok = in_array(Digits::value($s, 10), self::accepted(Digits::weightedSum($s, self::W1), $uf, $mode), true);
-        $dv2Ok = in_array(
-            Digits::value($s, 11),
-            self::accepted(Digits::weightedSum(substr($s, 8), self::W2), $uf, $mode),
-            true,
-        );
+        $dv1 = self::accepted(Digits::weightedSum($s, self::W1), $uf, $mode);
+        $dv2 = self::accepted(Digits::weightedSum(\substr($s, 8), self::W2), $uf, $mode);
+        $d1 = Digits::value($s, 10);
+        $d2 = Digits::value($s, 11);
 
-        return $dv1Ok && $dv2Ok;
+        return $dv1[0] <= $d1 && $d1 <= $dv1[1] && $dv2[0] <= $d2 && $d2 <= $dv2[1];
     }
 }

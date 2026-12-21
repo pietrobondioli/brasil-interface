@@ -16,6 +16,7 @@ public final class Cnpj {
 
   /** Options for {@link #generate(GenerateOptions)}. */
   public record GenerateOptions(boolean formatted) {
+    /** A builder with every option at its default. */
     public static Builder builder() {
       return new Builder();
     }
@@ -32,6 +33,7 @@ public final class Cnpj {
         return this;
       }
 
+      /** Builds the options. */
       public GenerateOptions build() {
         return new GenerateOptions(formatted);
       }

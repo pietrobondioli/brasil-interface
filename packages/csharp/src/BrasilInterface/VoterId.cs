@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Security.Cryptography;
 
 namespace BrasilInterface;
 
@@ -12,6 +11,12 @@ public static class VoterId
     private static readonly Shape ShapeOf = new(" ", false, Digits.Decimal, [12]);
     private static readonly int[] W1 = [2, 3, 4, 5, 6, 7, 8, 9];
     private static readonly int[] W2 = [7, 8, 9];
+    /// <summary>Options of <see cref="IsValid(string?, IsValidOptions?)"/>.</summary>
+    public sealed record IsValidOptions
+    {
+        public Mode Mode { get; init; } = Mode.Permissive;
+    }
+
 
     private static int UfCode(string s) => ((s[8] - '0') * 10) + (s[9] - '0');
 
@@ -51,15 +56,9 @@ public static class VoterId
             && Accepts(sum2, uf, mode, Digits.Value(s[11]));
     }
 
-    /// <summary>Options of <see cref="IsValid(string?, IsValidOptions)"/>.</summary>
-    public sealed record IsValidOptions
-    {
-        public Mode Mode { get; init; } = Mode.Permissive;
-    }
-
     public static bool IsValid(string? value) => IsValid(value, new IsValidOptions());
 
-    public static bool IsValid(string? value, IsValidOptions options)
+    public static bool IsValid(string? value, IsValidOptions? options)
     {
         Options.Require(options, "voterId.isValid");
         if (!Enum.IsDefined(options.Mode))
@@ -102,8 +101,8 @@ public static class VoterId
     /// <summary>Strict-valid, so valid in every mode. Test data only.</summary>
     public static string Generate()
     {
-        int uf = 1 + RandomNumberGenerator.GetInt32(Data.VoterIdUfCodes.Count);
-        string head = Digits.RandomChars(8, Digits.Decimal) + uf.ToString("00", CultureInfo.InvariantCulture);
+        int uf = 1 + Digits.SystemRandom(Data.VoterIdUfCodes.Count);
+        string head = Digits.RandomChars(8, Digits.Decimal, Digits.SystemRandom) + uf.ToString("00", CultureInfo.InvariantCulture);
         string withDv1 = head + Digits.Digit(Strict(Digits.WeightedSum(head, W1), uf));
         return withDv1 + Digits.Digit(Strict(Digits.WeightedSum(withDv1.Substring(8, 3), W2), uf));
     }

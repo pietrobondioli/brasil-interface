@@ -6,9 +6,11 @@ defmodule BrasilInterface.Eval do
   # One JSON request per line on stdin, one JSON response per line on stdout. Only
   # BrasilInterface.Error becomes `error`; anything else is `crash` (C-ERR-6).
 
-  alias BrasilInterface.{Error, Registry}
+  alias BrasilInterface.Error
+  alias BrasilInterface.Registry
 
   @doc "Answer every request line on stdin until end of input."
+  @spec serve() :: :ok
   def serve do
     :stdio
     |> IO.stream(:line)
@@ -17,6 +19,7 @@ defmodule BrasilInterface.Eval do
   end
 
   @doc "One request line in, one response map out."
+  @spec respond(String.t()) :: map()
   def respond(line) do
     %{"fn" => id} = request = JSON.decode!(line)
 
@@ -34,7 +37,8 @@ defmodule BrasilInterface.Eval do
     opts = options(request, spec)
 
     if Enum.all?(opts, fn {key, _value} -> is_atom(key) end) do
-      reply(call.(Map.get(request, "args", []), opts))
+      args = Map.get(request, "args", [])
+      reply(call.(args, opts))
     else
       error_reply(Error.new(:invalid_argument, id, "#{id}: unknown option"))
     end
@@ -62,14 +66,23 @@ defmodule BrasilInterface.Eval do
     end
   end
 
-  defp to_json(%_{} = struct), do: struct |> Map.from_struct() |> to_json()
+  defp to_json(%_struct{} = struct) do
+    struct
+    |> Map.from_struct()
+    |> to_json()
+  end
+
   defp to_json(map) when is_map(map), do: Map.new(map, fn {k, v} -> {camel(k), to_json(v)} end)
   defp to_json(list) when is_list(list), do: Enum.map(list, &to_json/1)
   defp to_json(value), do: value
 
   # C-NAME-5: JSON keys are the spec's lowerCamel names.
   defp camel(key) do
-    [head | rest] = key |> Atom.to_string() |> String.split("_")
+    [head | rest] =
+      key
+      |> Atom.to_string()
+      |> String.split("_")
+
     Enum.join([head | Enum.map(rest, &String.capitalize/1)])
   end
 end

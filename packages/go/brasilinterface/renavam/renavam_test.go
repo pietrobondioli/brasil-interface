@@ -1,21 +1,25 @@
-package renavam
+package renavam_test
 
 import (
 	"strconv"
 	"testing"
+
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/renavam"
 )
 
 func TestIsValid(t *testing.T) {
-	if !IsValid("63977791104") {
+	t.Parallel()
+	if !renavam.IsValid("63977791104") {
 		t.Error("IsValid(63977791104) = false, want true")
 	}
-	if IsValid("6397779110") {
+	if renavam.IsValid("6397779110") {
 		t.Error("IsValid with 10 digits = true, want false (renavam.R4)")
 	}
 }
 
 // TestPadding checks a 9-digit historical code: it is accepted when its 00-padded form is valid (renavam.R3).
 func TestPadding(t *testing.T) {
+	t.Parallel()
 	const head = "06397779" // 8 digits; the padded base is "00" + head
 	padded := "00" + head
 	sum := 0
@@ -28,14 +32,15 @@ func TestPadding(t *testing.T) {
 		dv = 0
 	}
 	code := head + strconv.Itoa(dv)
-	if !IsValid(code) {
+	if !renavam.IsValid(code) {
 		t.Fatalf("IsValid(%q) = false, want true for the padded form %q", code, "00"+code)
 	}
 }
 
 func TestGenerateIsValid(t *testing.T) {
+	t.Parallel()
 	for range 200 {
-		if v := Generate(); !IsValid(v) {
+		if v := renavam.Generate(); !renavam.IsValid(v) {
 			t.Fatalf("Generate() = %q is not valid", v)
 		}
 	}

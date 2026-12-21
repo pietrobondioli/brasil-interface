@@ -7,12 +7,18 @@ defmodule BrasilInterface.VoterId do
   `mode: :strict` removes the remainder-0 case for UF 01 (SP) and 02 (MG) (DEC-65).
   """
 
-  alias BrasilInterface.{Data, Digits, Error, Normalise, Options}
+  alias BrasilInterface.Data
+  alias BrasilInterface.Digits
+  alias BrasilInterface.Error
+  alias BrasilInterface.Normalise
+  alias BrasilInterface.Options
 
   defmodule Info do
     @moduledoc "UF of issue of a valid voter ID (voterId.R10)."
     @enforce_keys [:uf]
     defstruct [:uf]
+
+    @type t :: %__MODULE__{uf: String.t()}
   end
 
   @separators " "
@@ -23,48 +29,67 @@ defmodule BrasilInterface.VoterId do
   Whether `value` is a valid voter ID. `mode` is `:permissive` (default) or `:strict`.
   Raises `BrasilInterface.Error` for a bad mode.
   """
+  @spec valid?(term(), keyword()) :: boolean()
   def valid?(value, opts \\ []) do
     %{mode: mode} =
       Options.take!("voterId.isValid", opts, mode: {[:permissive, :strict], :permissive})
 
     case canonical("voterId.isValid", value) do
       {:ok, s} -> uf_known?(s) and checks_ok?(s, mode)
-      {:error, _} -> false
+      {:error, _error} -> false
     end
   end
 
   @doc "Return the 12-digit canonical form."
+  @spec parse(term()) :: {:ok, String.t()} | {:error, Error.t()}
   def parse(value), do: canonical("voterId.parse", value)
 
   @doc "Like `parse/1`, raising on error."
-  def parse!(value), do: value |> parse() |> Error.unwrap!()
+  @spec parse!(term()) :: String.t()
+  def parse!(value) do
+    value
+    |> parse()
+    |> Error.unwrap!()
+  end
 
   @doc "Return a random valid voter ID in strict mode, UF 01-28. Test data only."
+  @spec generate() :: String.t()
   def generate do
     base = Digits.random(8, Digits.digits())
     uf = Enum.random(1..map_size(Data.voter_id_uf_codes()))
-    uf_digits = uf |> Integer.to_string() |> String.pad_leading(2, "0")
+
+    uf_digits =
+      uf
+      |> Integer.to_string()
+      |> String.pad_leading(2, "0")
+
     dv1 = hd(accepted(Digits.weighted_sum(base, @w1), uf, :strict))
     dv2 = hd(accepted(Digits.weighted_sum(uf_digits <> Integer.to_string(dv1), @w2), uf, :strict))
     base <> uf_digits <> Integer.to_string(dv1) <> Integer.to_string(dv2)
   end
 
   @doc "Return the UF of issue of a valid voter ID, in permissive mode (voterId.R10, R11)."
+  @spec get_info(term()) :: {:ok, Info.t()} | {:error, Error.t()}
   def get_info(value) do
     with {:ok, s} <- canonical("voterId.getInfo", value),
          :ok <- known_uf("voterId.getInfo", s),
          :ok <- check_valid("voterId.getInfo", s) do
-      {:ok, %Info{uf: Data.voter_id_uf_codes()[uf_code(s)]}}
+      {:ok, %Info{uf: Map.fetch!(Data.voter_id_uf_codes(), uf_code(s))}}
     end
   end
 
   @doc "Like `get_info/1`, raising on error."
-  def get_info!(value), do: value |> get_info() |> Error.unwrap!()
+  @spec get_info!(term()) :: Info.t()
+  def get_info!(value) do
+    value
+    |> get_info()
+    |> Error.unwrap!()
+  end
 
   defp canonical(function, value),
     do: Normalise.canonical(function, value, @separators, ~r/\A[0-9]{12}\z/)
 
-  defp uf_code(<<_::binary-size(8), uf::binary-size(2), _::binary>>), do: uf
+  defp uf_code(<<_base::binary-size(8), uf::binary-size(2), _rest::binary>>), do: uf
 
   defp uf_known?(s), do: Map.has_key?(Data.voter_id_uf_codes(), uf_code(s))
 
@@ -85,9 +110,11 @@ defmodule BrasilInterface.VoterId do
   defp checks_ok?(s, mode) do
     <<base::binary-size(8), uf::binary-size(2), c1::binary-size(1), c2::binary-size(1)>> = s
     uf_n = String.to_integer(uf)
+    sum1 = Digits.weighted_sum(base, @w1)
+    sum2 = Digits.weighted_sum(uf <> c1, @w2)
 
-    Digits.digit_value(c1) in accepted(Digits.weighted_sum(base, @w1), uf_n, mode) and
-      Digits.digit_value(c2) in accepted(Digits.weighted_sum(uf <> c1, @w2), uf_n, mode)
+    Digits.digit_value(c1) in accepted(sum1, uf_n, mode) and
+      Digits.digit_value(c2) in accepted(sum2, uf_n, mode)
   end
 
   # voterId.R5 to R7: remainder 10 gives digit 0; remainder 0 gives 0 or 1 in UF 01 and 02
