@@ -7,11 +7,22 @@ import br.com.brasilinterface.apis.Ibge;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.jspecify.annotations.Nullable;
 
 /** Function id to native call with JSON adapters (PROTOCOL.md). */
 final class Generated {
   private Generated() {}
+
+  /** The option keys each function declares. The JSON boundary rejects any other (C-OPT-1). */
+  static final Map<String, Set<String>> OPTION_KEYS =
+      Map.ofEntries(
+          Map.entry("bcbSgs.getSeries", Set.of("baseUrl", "timeout", "userAgent")),
+          Map.entry("ibge.getCnae", Set.of("baseUrl", "timeout", "userAgent")),
+          Map.entry("ibge.getMunicipality", Set.of("baseUrl", "timeout", "userAgent")),
+          Map.entry("ibge.listMunicipalities", Set.of("baseUrl", "timeout", "userAgent")),
+          Map.entry("ibge.listRegions", Set.of("baseUrl", "timeout", "userAgent")),
+          Map.entry("ibge.listStates", Set.of("baseUrl", "timeout", "userAgent")));
 
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
