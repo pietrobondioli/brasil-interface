@@ -15,6 +15,14 @@ install: ## Install exact dependencies from package-lock.json
 fmt: ## Biome format check (writes nothing)
 	$(BIN)/biome format .
 
+# Biome runs its `all` preset. Off in biome.json, and why:
+#   noMagicNumbers: weights, moduli and digit positions are the spec's own numbers.
+#   noSecrets: flags synthetic document numbers in tests.
+#   useImportExtensions: NodeNext needs .js specifiers, the rule wants .ts.
+#   noNamespaceImport, noReExportAll, noBarrelFile: the public API is `export * as cpf` namespaces.
+#   useExportsLast: exported types come first, and generated pins pair each type with its value.
+#   noTernary: style only.
+#   eval.ts and tests may import Node modules; vitest.config.ts must default-export.
 lint: ## Biome lint, then tsc type check (no emit)
 	$(BIN)/biome lint --error-on-warnings .
 	$(BIN)/tsc --noEmit -p tsconfig.json
