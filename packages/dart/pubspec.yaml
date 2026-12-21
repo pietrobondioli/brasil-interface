@@ -2,6 +2,8 @@ name: brasil_interface
 description: "Brazilian document validators for the CPF family: CPF, CNPJ, PIS, CNH, voter ID and RENAVAM."
 version: 0.1.0
 publish_to: none
+# pub.dev reads the licence from a LICENSE file, not from here. The licence is MIT (LICENSE at the repo root): copy that
+# file next to this one before a release.
 
 environment:
   sdk: ^3.14.0

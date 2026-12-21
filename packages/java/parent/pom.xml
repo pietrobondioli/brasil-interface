@@ -10,6 +10,12 @@
   <version>0.1.0</version>
   <packaging>pom</packaging>
   <name>brasil-interface (Java) build rules</name>
+  <licenses>
+    <license>
+      <name>MIT</name>
+      <url>https://opensource.org/license/mit</url>
+    </license>
+  </licenses>
 
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
@@ -100,6 +106,10 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <version>3.5.2</version>
+        <configuration>
+          <!-- A module with no tests passes otherwise: JaCoCo skips its check when nothing ran. -->
+          <failIfNoTests>true</failIfNoTests>
+        </configuration>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>

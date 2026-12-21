@@ -9,6 +9,10 @@ defmodule BrasilInterface.Apis.MixProject do
       elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
+      # Hex refuses a package with no description and no licences, and both are left out on purpose: nothing is
+      # published before the release job exists (docs/ci-security.md). The licence is MIT (LICENSE at the repo root).
+      # The eval program of the conformance runner is not part of the library.
+      package: [exclude_patterns: [~r"/apis/(eval|registry)\.ex$", ~r"/mix/"]],
       test_coverage: [summary: [threshold: 100]],
       dialyzer: [
         flags: [:unmatched_returns, :error_handling, :extra_return, :missing_return, :underspecs],

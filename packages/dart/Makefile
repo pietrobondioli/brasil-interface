@@ -1,4 +1,5 @@
 # Unit dart: packages brasil_interface (here) and brasil_interface_apis (apis/). From the repo root: nix develop .#dart -c make ci UNIT=dart
+# No mutation target yet: the nightly mutation run does not cover this unit.
 .DEFAULT_GOAL := help
 SHELL := bash
 .SHELLFLAGS := -euo pipefail -c

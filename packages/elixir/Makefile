@@ -1,4 +1,5 @@
 # Unit elixir (brasil_interface, and brasil_interface_apis in apis/). From the repo root: nix develop .#elixir -c make ci UNIT=elixir
+# No mutation target yet: the nightly mutation run does not cover this unit.
 .DEFAULT_GOAL := help
 SHELL := bash
 .SHELLFLAGS := -euo pipefail -c
@@ -22,7 +23,12 @@ lint: ## Compile with warnings as errors, then Credo strict, then Dialyzer
 	for p in $(PROJECTS); do (cd $$p && mix compile --force --warnings-as-errors && mix credo --strict && mix dialyzer) || exit 1; done
 
 test: ## ExUnit unit tests, 100% line coverage of lib/ (mix.exs test_coverage)
-	for p in $(PROJECTS); do (cd $$p && mix test --cover) || exit 1; done
+	@# mix test exits 0 when a project has no test file, so the count it prints must be above 0.
+	mkdir -p cover
+	for p in $(PROJECTS); do \
+	  (cd $$p && mix test --cover) 2>&1 | tee cover/test.log || exit 1; \
+	  grep -qE '(^|[ ,])[1-9][0-9]* tests?, ' cover/test.log || { echo "no test ran in $$p"; exit 1; }; \
+	done
 
 conformance: ## Shared runner (every case of each package), then fresh-oracle fuzz
 	for p in $(PROJECTS); do (cd $$p && mix compile) || exit 1; done

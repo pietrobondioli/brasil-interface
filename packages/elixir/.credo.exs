@@ -170,7 +170,7 @@
           {Credo.Check.Warning.MapGetUnsafePass, []},
           {Credo.Check.Warning.MixEnv, []},
           {Credo.Check.Warning.UnsafeToAtom, []},
-          {Credo.Check.Warning.UnusedOperation, [{MyMagicModule, [:fun1, :fun2]}]},
+          {Credo.Check.Warning.UnusedOperation, []},
           {Credo.Check.Refactor.MapInto, []}
         ],
         disabled: [

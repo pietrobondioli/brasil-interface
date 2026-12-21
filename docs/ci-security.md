@@ -28,6 +28,8 @@ A fork can edit any workflow file in its pull request, so no single line in a wo
 6. **No secrets in pull request workflows.** None of `ci.yml`, `codeql.yml`, `spec.yml` reads a secret. Fork pull requests get no secrets from GitHub anyway; the rule keeps same-repo pull requests the same.
 7. **Release secrets behind a reviewer.** Publishing credentials (npm, crates.io, PyPI, Maven Central, NuGet, Packagist, RubyGems, pub.dev, Hex) will live only in the `release` environment, which requires Pietro's review and deploys only from tags. Prefer OIDC trusted publishing where the registry supports it (npm, PyPI, crates.io, RubyGems, NuGet), so there is no long-lived secret at all.
 
+Until that job exists, every package manifest refuses to publish: `private` (npm), `publish = false` (Cargo), `Private :: Do Not Upload` (PyPI), `maven.deploy.skip`, `IsPackable` false (NuGet), an `allowed_push_host` that is not a URL (RubyGems), `publish_to: none` (pub.dev), and no description or licence (Hex). `composer.json` has no such field, because Packagist reads the public repository: **do not register the PHP packages on Packagist before a release decision.** Go has no manifest field either: a version tag is the release.
+
 ## 3. Supply chain
 
 - Every action is pinned to a full commit SHA with the version in a comment. Renovate (`.github/renovate.json`, `config:best-practices`) opens grouped weekly PRs that update the SHAs, the lockfiles and the Nix flake, after a 3-day minimum release age.

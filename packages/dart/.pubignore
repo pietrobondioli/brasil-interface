@@ -1,0 +1,10 @@
+# pub reads this file instead of .gitignore, so the first three lines repeat it.
+.dart_tool/
+build/
+coverage/
+# The eval program of the conformance runner is not part of the library.
+bin/
+lib/src/respond.dart
+lib/src/generated/registry.dart
+# The network clients are a package of their own.
+apis/
