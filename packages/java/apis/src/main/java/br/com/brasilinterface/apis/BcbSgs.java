@@ -40,12 +40,12 @@ public final class BcbSgs {
       long code, String startDate, String endDate, ClientOptions options) {
     Http.Client client = Http.clientOf(FN, BASE, options);
     if (code < 1 || code > MAX_CODE) {
-      throw Http.invalidArgument(FN, FN + ": code must be 1 to 2^53 - 1");
+      throw Http.invalidArgument(FN, "code", FN + ": code must be 1 to 2^53 - 1");
     }
     LocalDate start = isoDay(startDate);
     LocalDate end = isoDay(endDate);
     if (start.isAfter(end)) {
-      throw Http.invalidArgument(FN, FN + ": startDate is after endDate");
+      throw Http.invalidArgument(FN, "startDate", FN + ": startDate is after endDate");
     }
     List<SeriesPoint> points = new ArrayList<>();
     LocalDate from = start;

@@ -14,6 +14,7 @@ import java.time.Duration;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
@@ -132,10 +133,15 @@ class HttpTest {
   @Test
   void retryAfterTakesTheDeltaSecondsAndTheHttpDateForms() {
     assertEquals(Duration.ofSeconds(30), Http.retryAfterOf("30").orElseThrow());
+    assertEquals(Duration.ofSeconds(30), Http.retryAfterOf(" \t30\t ").orElseThrow());
     assertEquals(Duration.ZERO, Http.retryAfterOf("Wed, 21 Oct 2015 07:28:00 GMT").orElseThrow());
+    assertEquals(
+        Duration.ZERO, Http.retryAfterOf("Wednesday, 21-Oct-15 07:28:00 GMT").orElseThrow());
+    assertEquals(Duration.ZERO, Http.retryAfterOf("Wed Oct  7 07:28:00 2015").orElseThrow());
+    assertTrue(Http.retryAfterOf("Monday, 06-Nov-45 08:49:37 GMT").orElseThrow().isPositive());
     String later =
-        DateTimeFormatter.RFC_1123_DATE_TIME.format(
-            ZonedDateTime.now(ZoneOffset.UTC).plusSeconds(120));
+        DateTimeFormatter.ofPattern("EEE, dd MMM yyyy HH:mm:ss 'GMT'", Locale.US)
+            .format(ZonedDateTime.now(ZoneOffset.UTC).plusSeconds(120));
     long seconds = Http.retryAfterOf(later).orElseThrow().toSeconds();
     assertTrue(seconds > 100 && seconds <= 120, () -> "retry after " + seconds);
   }
@@ -146,8 +152,16 @@ class HttpTest {
     assertFalse(Http.retryAfterOf("soon").isPresent());
     // Digits too big for a long.
     assertFalse(Http.retryAfterOf("99999999999999999999").isPresent());
-    // The right shape with a day that does not exist.
+    // The right shape with a day that does not exist, or a month, time or zone that is not one.
     assertFalse(Http.retryAfterOf("Wed, 31 Feb 2015 07:28:00 GMT").isPresent());
+    assertFalse(Http.retryAfterOf("Sunday, 31-Feb-94 08:49:37 GMT").isPresent());
+    assertFalse(Http.retryAfterOf("Wed Feb 31 07:28:00 2015").isPresent());
+    assertFalse(Http.retryAfterOf("Wed, 21 Foo 2015 07:28:00 GMT").isPresent());
+    assertFalse(Http.retryAfterOf("Wed, 21 Oct 2015 25:28:00 GMT").isPresent());
+    assertFalse(Http.retryAfterOf("Wed, 21 Oct 2015 07:28:00 PST").isPresent());
+    // RFC_1123_DATE_TIME would take these; the header forms do not.
+    assertFalse(Http.retryAfterOf("Wed, 7 Oct 2015 07:28:00 GMT").isPresent());
+    assertFalse(Http.retryAfterOf("Wed, 07 Oct 2015 07:28:00 +0000").isPresent());
   }
 
   @Test

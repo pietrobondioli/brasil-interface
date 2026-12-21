@@ -51,6 +51,9 @@ public final class Eval {
       Map<String, Object> error = new LinkedHashMap<>();
       error.put("kind", e.getKind().name().toLowerCase(Locale.ROOT));
       error.put("function", e.getFunction());
+      error.put("message", e.getMessage());
+      error.put("rule", e.getRule().orElse(null));
+      error.put("field", e.getField().orElse(null));
       reply.put("error", error);
     } catch (RuntimeException | Error e) {
       reply.put("crash", e.toString());

@@ -2,6 +2,7 @@ package br.com.brasilinterface.conformance;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
@@ -13,6 +14,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
@@ -65,8 +67,16 @@ class ConformanceTest {
     String fn = (String) c.get("fn");
     if (expect.containsKey("error")) {
       Map<?, ?> error = asMap(expect.get("error"));
-      Map<String, Object> want = Map.of("kind", error.get("kind"), "function", fn);
-      assertEquals(Map.of("error", want), got);
+      Map<?, ?> seen = asMap(got.get("error"));
+      assertEquals(Set.of("error"), got.keySet());
+      assertEquals(error.get("kind"), seen.get("kind"));
+      assertEquals(fn, seen.get("function"));
+      // The C-ERR-3 fields (run.py misshapen): a message, a rule (null for now), a field for
+      // invalid_argument.
+      assertTrue(seen.keySet().containsAll(Set.of("message", "rule", "field")));
+      assertTrue(String.valueOf(seen.get("message")).length() > 0);
+      assertNull(seen.get("rule"));
+      assertEquals("invalid_argument".equals(seen.get("kind")), seen.get("field") != null);
     } else if (expect.containsKey("matches")) {
       Object returns = got.get("returns");
       String regex = (String) expect.get("matches");

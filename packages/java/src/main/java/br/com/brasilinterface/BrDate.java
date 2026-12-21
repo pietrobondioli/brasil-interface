@@ -108,12 +108,14 @@ public final class BrDate {
     String fn = "date.getHolidays";
     List<HolidayRow> rows = rowsFor(fn, options == null ? Optional.empty() : options.uf());
     if (year < 1 || year > 9999) {
-      throw new BrasilInterfaceException(
-          ErrorKind.INVALID_ARGUMENT, fn, fn + ": year must be 1 to 9999");
+      throw BrasilInterfaceException.badArgument(fn, "year", fn + ": year must be 1 to 9999");
     }
     return rows.stream()
         .flatMap(r -> dateOf(r, (int) year).stream().map(d -> new Holiday(d, r.name(), r.uf())))
-        .sorted(Comparator.comparing((Holiday h) -> h.date() + " " + h.scope()))
+        .sorted(
+            Comparator.comparing(Holiday::date)
+                .thenComparing(Holiday::scope)
+                .thenComparing(Holiday::name))
         .toList();
   }
 
