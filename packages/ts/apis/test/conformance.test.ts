@@ -29,10 +29,11 @@ function wanted(c: Case): unknown {
     return { returns: c.expect.returns };
   }
   const { kind, retryAfter } = c.expect.error;
+  if (retryAfter === undefined) {
+    return { error: expect.objectContaining({ kind, function: c.fn }) as unknown };
+  }
   const wait =
-    typeof retryAfter === "number"
-      ? { retryAfter: expect.closeTo(retryAfter, -Math.log10(4)) as number }
-      : {};
+    retryAfter === null ? {} : { retryAfter: expect.closeTo(retryAfter, -Math.log10(4)) as number };
   return { error: { kind, function: c.fn, ...wait } };
 }
 
