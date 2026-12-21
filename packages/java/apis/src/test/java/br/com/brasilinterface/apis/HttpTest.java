@@ -17,6 +17,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.api.function.Executable;
 
 /** The transport against a loopback server: replies, retries, the deadline and the error kinds. */
@@ -144,6 +145,15 @@ class HttpTest {
             .format(ZonedDateTime.now(ZoneOffset.UTC).plusSeconds(120));
     long seconds = Http.retryAfterOf(later).orElseThrow().toSeconds();
     assertTrue(seconds > 100 && seconds <= 120, () -> "retry after " + seconds);
+  }
+
+  @Test
+  @Timeout(20)
+  void longRunsOfSpacesAreReadInLinearTime() {
+    // Quadratic time would take minutes here.
+    String value = "x" + " ".repeat(200_000) + "x";
+    assertThrows(BrasilInterfaceApiException.class, () -> Ibge.getCnae(value));
+    assertFalse(Http.retryAfterOf(value).isPresent());
   }
 
   @Test

@@ -125,7 +125,7 @@ module BrasilInterface
       # Seconds a Retry-After header asks for: delta-seconds, or an HTTP date (0 once past). Spaces and tabs around
       # the value are not part of it. Other text gives nil.
       def retry_after(header)
-        text = header.to_s.gsub(/\A[ \t]+|[ \t]+\z/, "")
+        text = header.to_s[/[^ \t](?:.*[^ \t])?/m].to_s
         return text.to_i if text.match?(/\A[0-9]+\z/)
 
         instant = http_date(text)

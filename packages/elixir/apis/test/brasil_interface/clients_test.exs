@@ -3,6 +3,7 @@ defmodule BrasilInterface.Apis.ClientsTest do
   use ExUnit.Case, async: true
 
   alias BrasilInterface.Apis.Error
+  alias BrasilInterface.Apis.Http
   alias BrasilInterface.Apis.Registry
   alias BrasilInterface.BcbSgs
   alias BrasilInterface.Ibge
@@ -14,6 +15,14 @@ defmodule BrasilInterface.Apis.ClientsTest do
     assert_raise Error, fn -> Ibge.get_municipality!("1", []) end
     assert_raise Error, fn -> Ibge.get_cnae!("1", []) end
     assert_raise Error, fn -> BcbSgs.get_series!(0, "2020-01-01", "2020-01-02", []) end
+  end
+
+  # Quadratic time would take minutes here.
+  @tag timeout: 20_000
+  test "a long run of spaces inside a value is read in linear time" do
+    value = "x" <> String.duplicate(" ", 200_000) <> "x"
+    assert {:error, %Error{field: "code"}} = Ibge.get_cnae(value)
+    assert Http.retry_after(value) == nil
   end
 
   test "a call without options is checked before any request" do

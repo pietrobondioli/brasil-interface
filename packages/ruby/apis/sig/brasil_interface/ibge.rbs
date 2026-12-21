@@ -47,7 +47,7 @@ module BrasilInterface
 
     BASE_URL: String
     MAX_SAFE: Numeric
-    TRIM: Regexp
+    INNER: Regexp
     UFS: Array[String]
     TWO_LETTERS: Regexp
     SEVEN_DIGITS: Regexp

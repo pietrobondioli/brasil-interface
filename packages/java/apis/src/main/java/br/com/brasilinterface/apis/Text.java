@@ -9,7 +9,10 @@ final class Text {
   // Unicode White_Space (C-NORM-2), listed on purpose: String.trim stops at U+0020.
   private static final String WS =
       "\\t-\\r \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000";
-  private static final Pattern TRIM = Pattern.compile("^[" + WS + "]+|[" + WS + "]+$");
+  // The lookbehind starts a trailing run at its first space only. Without it a long run inside the
+  // text takes quadratic time.
+  private static final Pattern TRIM =
+      Pattern.compile("^[" + WS + "]+|(?<![" + WS + "])[" + WS + "]+$");
   private static final Set<String> UFS =
       Set.of(
           "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO"

@@ -3,6 +3,15 @@ import { describe, expect, it } from "vitest";
 import { boleto, currency, date, ie, municipality, pixCode } from "../src/index.js";
 import { thrown } from "./helpers.js";
 
+describe("a long run of spaces inside a value", () => {
+  // Quadratic time would take minutes here, past the test timeout.
+  it("is read in linear time", () => {
+    const value = `x${" ".repeat(500_000)}x`;
+    expect(pixCode.isValid(value)).toBe(false);
+    expect(thrown(() => municipality.getCodeByName("x", value))).toMatchObject({ field: "uf" });
+  });
+});
+
 describe("options", () => {
   it("refuses a null uf or asOf, and takes undefined as absent", () => {
     const line = "00190500954014481606906809350314337370000000100";

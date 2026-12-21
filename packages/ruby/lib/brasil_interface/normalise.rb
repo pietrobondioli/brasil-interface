@@ -10,9 +10,10 @@ module BrasilInterface
     MAX_CODE_POINTS = 256 # C-NORM-8
 
     # Unicode White_Space (C-NORM-2), spelled out. Ruby strip also removes NUL, and U+FEFF is not in this list.
-    WHITE_SPACE = /[\u0009-\u000D \u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]/
-    TRIM = /\A#{WHITE_SPACE}+|#{WHITE_SPACE}+\z/
-    SPACES = /#{WHITE_SPACE}+/
+    WHITE_SPACE = "\u0009-\u000D \u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000"
+    # From the first character that is not a space to the last one, in linear time.
+    INNER = /[^#{WHITE_SPACE}](?:.*[^#{WHITE_SPACE}])?/m
+    SPACES = /[#{WHITE_SPACE}]+/
 
     UFS = %w[AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO].freeze # C-NORM-9
     TWO_LETTERS = /\A[A-Za-z]{2}\z/
@@ -29,13 +30,14 @@ module BrasilInterface
 
     # `value` without the C-NORM-2 spaces at its ends, or nil when it is not text.
     def trim(value)
-      text(value)&.gsub(TRIM, "")
+      raw = text(value)
+      raw && raw[INNER].to_s
     end
 
     # `trim`, or nil when `value` is over 256 code points, counted before the trim (C-NORM-8).
     def bounded(value)
       raw = text(value)
-      raw.gsub(TRIM, "") unless raw.nil? || raw.length > MAX_CODE_POINTS
+      raw[INNER].to_s unless raw.nil? || raw.length > MAX_CODE_POINTS
     end
 
     # `value` trimmed, with each run of spaces as one ASCII space (C-NORM-2).

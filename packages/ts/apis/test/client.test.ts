@@ -112,6 +112,15 @@ describe("arguments and replies", () => {
   });
 });
 
+describe("a long run of spaces inside a value", () => {
+  // Quadratic time would take minutes here, past the test timeout.
+  it("is read in linear time", async () => {
+    const value = `x${" ".repeat(500_000)}x`;
+    expect(await failure(ibge.listMunicipalities(value))).toMatchObject({ field: "uf" });
+    expect(retryAfterOf(value)).toBeNull();
+  });
+});
+
 describe("Retry-After", () => {
   afterEach(() => {
     vi.useRealTimers();

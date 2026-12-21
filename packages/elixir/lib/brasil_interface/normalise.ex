@@ -15,11 +15,14 @@ defmodule BrasilInterface.Normalise do
 
   # Text that is not valid UTF-8 is not text: it comes back unchanged, and every caller then fails
   # its shape or UF check. (A /u regex would raise on it, which C-ERR-6 forbids.)
+  # The lookbehind starts a trailing run at its first space only. Without it a long run inside the
+  # text takes quadratic time.
   @doc "Trim the C-NORM-2 spaces at both ends."
   @spec trim(String.t()) :: String.t()
   def trim(s) do
     if String.valid?(s),
-      do: Regex.replace(~r/\A[#{@white_space}]+|[#{@white_space}]+\z/u, s, ""),
+      do:
+        Regex.replace(~r/\A[#{@white_space}]+|(?<![#{@white_space}])[#{@white_space}]+\z/u, s, ""),
       else: s
   end
 

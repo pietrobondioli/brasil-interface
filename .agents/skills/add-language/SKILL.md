@@ -59,6 +59,7 @@ CI then runs `make differential UNIT=<unit>`: the same fuzz against the Lean ora
 | Trap | Languages | Do instead |
 |---|---|---|
 | Platform trim strips the wrong set | all: JS `trim` (U+FEFF), Java `strip` (misses U+00A0), Python `strip` (U+001C-001F), PHP/Ruby `trim`/`strip` (NUL), Dart `trim` (U+FEFF), C# `Trim` | Explicit character set |
+| Trim by a regex such as `[ws]+$` takes quadratic time on a long run of spaces inside the value (100,000 spaces: 56 s in Elixir) | Backtracking engines: TS, Java, Elixir, PHP, Python | Loop over characters, or put `(?<![ws])` before the trailing run. Test with 200,000 spaces |
 | Length in UTF-16 units or bytes | Java, C#, Dart, JS (UTF-16); Go, Rust, PHP `strlen` (bytes); Elixir `String.length` (graphemes) | Count code points: `codePointCount`, `EnumerateRunes`, `runes.length`, `utf8.RuneCountInString`, `mb_strlen`, `String.to_charlist |> length` |
 | "Digit" tests accept Unicode digits | Python `str.isdigit` and `re` `\d`, C# `char.IsDigit` and Regex `\d`, Java `Character.isDigit`, Elixir `\d` with `u` | Compare with `'0'..'9'` or `[0-9]` |
 | Upper-case folds non-ASCII (`ç` to `Ç`, `ß` to `SS`, Turkish `i`) | Python `upper`, Ruby `upcase`, Java `toUpperCase()`, C# `ToUpper`, Elixir `String.upcase`, Dart `toUpperCase` | Map `a`-`z` only |

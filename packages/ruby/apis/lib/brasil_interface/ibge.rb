@@ -12,7 +12,7 @@ module BrasilInterface
     BASE_URL = "https://servicodados.ibge.gov.br"
     MAX_SAFE = (2**53) - 1
     # Unicode White_Space (C-NORM-2), as the core gem spells it.
-    TRIM = /\A[\u0009-\u000D \u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]+|[\u0009-\u000D \u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]+\z/
+    INNER = /[^\u0009-\u000D \u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000](?:.*[^\u0009-\u000D \u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000])?/m
     UFS = %w[AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO].freeze
     TWO_LETTERS = /\A[A-Za-z]{2}\z/
     SEVEN_DIGITS = /\A[0-9]{7}\z/
@@ -127,7 +127,7 @@ module BrasilInterface
       return "" unless value.is_a?(String)
 
       text = value.dup.force_encoding(Encoding::UTF_8)
-      text.valid_encoding? ? text.gsub(TRIM, "") : ""
+      text.valid_encoding? ? text[INNER].to_s : ""
     end
 
     def state_of(raw)

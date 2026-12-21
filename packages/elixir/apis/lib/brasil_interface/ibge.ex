@@ -234,12 +234,13 @@ defmodule BrasilInterface.Ibge do
   end
 
   # C-NORM-2: the White_Space set, listed on purpose (String.trim/1 also strips U+FEFF).
-  # Text that is not valid UTF-8 is not text: it comes back unchanged (C-ERR-6).
+  # Text that is not valid UTF-8 is not text: it comes back unchanged (C-ERR-6). The lookbehind starts a
+  # trailing run at its first space only: without it a long run inside the text takes quadratic time.
   defp trim(value) when is_binary(value) do
     if String.valid?(value),
       do:
         Regex.replace(
-          ~r/\A[\t-\r \x{85}\x{A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}]+|[\t-\r \x{85}\x{A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}]+\z/u,
+          ~r/\A[\t-\r \x{85}\x{A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}]+|(?<![\t-\r \x{85}\x{A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}])[\t-\r \x{85}\x{A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}]+\z/u,
           value,
           ""
         ),

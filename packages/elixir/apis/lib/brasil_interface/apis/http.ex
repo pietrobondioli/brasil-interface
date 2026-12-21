@@ -137,7 +137,7 @@ defmodule BrasilInterface.Apis.Http do
   def retry_after(nil), do: nil
 
   def retry_after(header) do
-    text = Regex.replace(~r/\A[ \t]+|[ \t]+\z/, header, "")
+    text = Regex.replace(~r/\A[ \t]+|(?<![ \t])[ \t]+\z/, header, "")
 
     if Regex.match?(~r/\A[0-9]+\z/, text),
       do: String.to_integer(text),

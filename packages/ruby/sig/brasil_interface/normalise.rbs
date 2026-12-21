@@ -9,8 +9,8 @@ module BrasilInterface
     end
 
     MAX_CODE_POINTS: Integer
-    WHITE_SPACE: Regexp
-    TRIM: Regexp
+    WHITE_SPACE: String
+    INNER: Regexp
     SPACES: Regexp
     UFS: Array[String]
     TWO_LETTERS: Regexp

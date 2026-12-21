@@ -39,7 +39,8 @@ final class Http {
   private static final Duration LONGEST = Duration.ofSeconds(Integer.MAX_VALUE);
   private static final int MAX_PORT = 65_535;
   private static final Pattern SECONDS = Pattern.compile("[0-9]+");
-  private static final Pattern SPACES_AROUND = Pattern.compile("^[ \\t]+|[ \\t]+$");
+  // The lookbehind keeps a long run inside the text linear.
+  private static final Pattern SPACES_AROUND = Pattern.compile("^[ \\t]+|(?<![ \\t])[ \\t]+$");
   // The three forms of RFC 9110, section 5.6.7. The weekday is not checked.
   private static final List<Pattern> HTTP_DATES =
       List.of(
