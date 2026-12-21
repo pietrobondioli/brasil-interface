@@ -863,7 +863,7 @@
     }
    },
    "rules": [
-    "bcbSgs.R8"
+    "bcbSgs.R7"
    ],
    "fixture": "getSeries-x009"
   },
@@ -888,6 +888,7 @@
     ]
    },
    "rules": [
+    "bcbSgs.R5",
     "bcbSgs.R9"
    ],
    "fixture": "getSeries-x010"
@@ -950,7 +951,7 @@
     }
    },
    "rules": [
-    "bcbSgs.R8"
+    "bcbSgs.R10"
    ],
    "fixture": "getSeries-x013",
    "options": {
@@ -971,7 +972,7 @@
     }
    },
    "rules": [
-    "bcbSgs.R8"
+    "bcbSgs.R10"
    ],
    "fixture": "getSeries-x014",
    "options": {
@@ -995,7 +996,7 @@
     }
    },
    "rules": [
-    "bcbSgs.R8"
+    "bcbSgs.R10"
    ],
    "fixture": "getSeries-x015",
    "options": {
@@ -1312,6 +1313,7 @@
     "returns": []
    },
    "rules": [
+    "bcbSgs.R2",
     "bcbSgs.R4"
    ],
    "fixture": "getSeries-x032"

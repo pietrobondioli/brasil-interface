@@ -793,7 +793,7 @@
     }
    },
    "rules": [
-    "ibge.R12"
+    "ibge.R14"
    ],
    "fixture": "listStates-x013",
    "options": {
@@ -810,7 +810,7 @@
     }
    },
    "rules": [
-    "ibge.R12"
+    "ibge.R14"
    ],
    "fixture": "listStates-x014",
    "options": {
@@ -830,7 +830,7 @@
     }
    },
    "rules": [
-    "ibge.R12"
+    "ibge.R14"
    ],
    "fixture": "listStates-x015",
    "options": {
@@ -1305,6 +1305,7 @@
    },
    "rules": [
     "ibge.R1",
+    "ibge.R5",
     "ibge.R8",
     "ibge.R10"
    ],
