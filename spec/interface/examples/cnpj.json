@@ -1,0 +1,336 @@
+{
+  "$schema": "../../schema/contract.schema.json",
+  "$comment": "Format example, not an approved contract. Shows the alphanumeric alphabet, ASCII-minus-48 char values and a per-position alphabet.",
+  "domain": "cnpj",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "CNPJ",
+    "en": "CNPJ"
+  },
+  "summary": {
+    "pt-BR": "Valida um CNPJ numérico ou alfanumérico pelos dígitos verificadores.",
+    "en": "Validates a numeric or alphanumeric CNPJ by its check digits."
+  },
+  "normalisation": {
+    "separators": [
+      ".",
+      "/",
+      "-",
+      " "
+    ],
+    "alphabet": "alnum-upper",
+    "positionAlphabet": {
+      "13-14": "digits"
+    },
+    "case": "upper",
+    "length": [
+      14
+    ],
+    "mask": "dd.ddd.ddd/dddd-dd"
+  },
+  "rules": [
+    {
+      "id": "cnpj.R1",
+      "text": {
+        "pt-BR": "Depois da normalização o valor tem 14 caracteres. As posições 1-12 são cada uma `0`-`9` ou `A`-`Z`. As posições 13-14 são `0`-`9`",
+        "en": "After normalisation the value has 14 characters. Positions 1-12 are each `0`-`9` or `A`-`Z`. Positions 13-14 are `0`-`9`"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "rfb-faq-cnpj-alfa",
+          "locator": "`rfb-faq-cnpj-alfa` Q2; DEC-13",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cnpj.R2",
+      "text": {
+        "pt-BR": "Os separadores são `.`, `/`, `-` e espaço, em qualquer posição e quantidade. Qualquer outro caractere torna o valor inválido",
+        "en": "Separators are `.`, `/`, `-` and space, at any position, any number of times. Any other character makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cnpj.R3",
+      "text": {
+        "pt-BR": "Letras minúsculas ASCII são dobradas para maiúsculas antes de qualquer outra conferência (C-NORM-5), então `a`-`z` são aceitas e lidas como `A`-`Z`. Outras letras tornam o valor inválido, em qualquer posição",
+        "en": "Lower-case ASCII letters are folded to upper case before any other check (C-NORM-5), so `a`-`z` are accepted and read as `A`-`Z`. Other letters make the value invalid, in any position"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "rfb-faq-cnpj-alfa",
+          "locator": "`rfb-faq-cnpj-alfa` Q2 (upper-case letters); DEC-13; C-NORM-5",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cnpj.R4",
+      "text": {
+        "pt-BR": "Valor do caractere: um dígito vale o próprio número (0-9). Uma letra vale o código ASCII menos 48 (`A` = 17 … `Z` = 42)",
+        "en": "Character value: a digit has its own value (0-9). A letter has its ASCII code minus 48 (`A` = 17 … `Z` = 42)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "rfb-faq-cnpj-alfa",
+          "locator": "`rfb-faq-cnpj-alfa` Q14",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cnpj.R5",
+      "text": {
+        "pt-BR": "DV1 (posição 13): pesos 5,4,3,2,9,8,7,6,5,4,3,2 nas posições 1-12; s1 = Σ(valor × peso); r1 = s1 mod 11; DV1 = mapa(r1) da tabela de restos abaixo",
+        "en": "DV1 (position 13): weights 5,4,3,2,9,8,7,6,5,4,3,2 on positions 1-12; s1 = Σ(value × weight); r1 = s1 mod 11; DV1 = map(r1) from the remainder table below"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "rfb-faq-cnpj-alfa",
+          "locator": "`rfb-faq-cnpj-alfa` Q14 (weights, `11 − (soma mod 11)`); remainder 0 and 1: Open points 2",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "weighted-sum",
+        "target": 13,
+        "inputs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "charValue": "ascii-minus-48",
+        "weights": [
+          5,
+          4,
+          3,
+          2,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2
+        ],
+        "modulus": 11,
+        "value": "complement",
+        "map": {
+          "10": "0",
+          "11": "0"
+        }
+      }
+    },
+    {
+      "id": "cnpj.R6",
+      "text": {
+        "pt-BR": "DV2 (posição 14): pesos 6,5,4,3,2,9,8,7,6,5,4,3,2 nas posições 1-13 (com o DV1); s2 = Σ; r2 = s2 mod 11; DV2 = mapa(r2) da tabela de restos abaixo",
+        "en": "DV2 (position 14): weights 6,5,4,3,2,9,8,7,6,5,4,3,2 on positions 1-13 (DV1 included); s2 = Σ; r2 = s2 mod 11; DV2 = map(r2) from the remainder table below"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "rfb-faq-cnpj-alfa",
+          "locator": "`rfb-faq-cnpj-alfa` Q14",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "weighted-sum",
+        "target": 14,
+        "inputs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "charValue": "ascii-minus-48",
+        "weights": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2
+        ],
+        "modulus": 11,
+        "value": "complement",
+        "map": {
+          "10": "0",
+          "11": "0"
+        }
+      }
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Valida um CNPJ numérico ou alfanumérico pelos dígitos verificadores.",
+        "en": "Validates a numeric or alphanumeric CNPJ by its check digits."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "cnpj.R1",
+        "cnpj.R2",
+        "cnpj.R3",
+        "cnpj.R4",
+        "cnpj.R5",
+        "cnpj.R6"
+      ],
+      "errors": []
+    }
+  },
+  "cases": [
+    {
+      "id": "cnpj.isValid.ex1",
+      "fn": "cnpj.isValid",
+      "args": [
+        "12.ABC.345/01DE-35"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cnpj.R4",
+        "cnpj.R5",
+        "cnpj.R6"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "rfb-faq-cnpj-alfa",
+        "locator": "Q14"
+      }
+    },
+    {
+      "id": "cnpj.isValid.ex2",
+      "fn": "cnpj.isValid",
+      "args": [
+        "00.000.000/E08G-12"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cnpj.R5",
+        "cnpj.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a1",
+        "locator": "section A1, test vectors"
+      }
+    },
+    {
+      "id": "cnpj.isValid.ex3",
+      "fn": "cnpj.isValid",
+      "args": [
+        "AA.345.678/0003-86"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cnpj.R5",
+        "cnpj.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cnpj.R5"
+      }
+    },
+    {
+      "id": "cnpj.isValid.ex4",
+      "fn": "cnpj.isValid",
+      "args": [
+        "12.abc.345/01de-35"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cnpj.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-5"
+      }
+    },
+    {
+      "id": "cnpj.isValid.ex5",
+      "fn": "cnpj.isValid",
+      "args": [
+        "11.222.333/0001-81"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cnpj.R5",
+        "cnpj.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cnpj.R5"
+      }
+    },
+    {
+      "id": "cnpj.isValid.ex6",
+      "fn": "cnpj.isValid",
+      "args": [
+        "12.ABC.345/01DE-36"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cnpj.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cnpj.R6"
+      }
+    }
+  ]
+}

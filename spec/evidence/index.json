@@ -1,0 +1,1827 @@
+{
+ "sources": [
+  {
+   "id": "anatel-pgcn",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.anatel.gov.br/dadosabertos/paineis_de_dados/areastarifarias/pgcn.zip",
+     "sha256": "b0ba23228b106ba21fab275e4b4cfceb85b24dacacaeaff6e83231af49530d01",
+     "format": "zip",
+     "files": [
+      "anatel-pgcn.zip"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anatel-res-749-2022",
+   "status": "missing",
+   "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1641-resolucao-749",
+   "checked": "2026-12-20",
+   "reason": "Anatel legislation site returned HTTP 520 to every request."
+  },
+  {
+   "id": "anatel-res-755-2022",
+   "status": "missing",
+   "url": null,
+   "checked": "2026-12-20",
+   "reason": "No official page found; it may have been revoked by Res. 768/2024."
+  },
+  {
+   "id": "anatel-res-777-2025",
+   "status": "missing",
+   "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2025/2022-resolucao-777",
+   "checked": "2026-12-20",
+   "reason": "Anatel legislation site returned HTTP 520 to every request."
+  },
+  {
+   "id": "anatel-res-794-2026",
+   "status": "missing",
+   "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2026/2191-resolucao-794",
+   "checked": "2026-12-20",
+   "reason": "Anatel legislation site returned HTTP 520 to every request."
+  },
+  {
+   "id": "ans-sib-xml-2019",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.gov.br/ans/pt-br/arquivos/assuntos/espaco-da-operadora-de-plano-de-saude/aplicativos-ans/sib/sib-algoritmos-xml10-17012019.pdf",
+     "sha256": "b8f1d6d0a2984697fa4be7b5f1a2436723e03cdc6d5b7c07f097e82e00d171d3",
+     "format": "pdf",
+     "files": [
+      "ans-sib-xml-2019.txt",
+      "ans-sib-xml-2019.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bcb-cc-2926-2000",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.bcb.gov.br/pre/normativos/c_circ/2000/pdf/c_circ_2926_v1_O.pdf",
+     "sha256": "2bd983daccbb947b1bb6ddca7ba90eef4eb833bc40afe4eea6158b2b932c0a36",
+     "format": "pdf",
+     "files": [
+      "bcb-cc-2926-2000.txt",
+      "bcb-cc-2926-2000.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bcb-iban-guideline",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/Documents/sistema_pagamentos_brasileiro/IBAN-Guidelines_%20port.pdf",
+     "sha256": "cafe7e97ff2b5fe5e458bddb14f6978ccd24ed92d20e715cb1d6572ca9c98ea4",
+     "format": "pdf",
+     "files": [
+      "bcb-iban-guideline.txt",
+      "bcb-iban-guideline.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bcb-manual-brcode",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/spb_docs/ManualBRCode.pdf",
+     "sha256": "0fa74b6addef1f1f088338bfa1a07d56a23eb29107f64192c4bf059800075533",
+     "format": "pdf",
+     "files": [
+      "bcb-manual-brcode.txt",
+      "bcb-manual-brcode.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bcb-manual-dict",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras/X_ManualOperacionaldoDICT-versao8-5.pdf",
+     "sha256": "b97a2ae8ec2086ccf74c6b23d7caac84c46913c3e153df2509629955983eb713",
+     "format": "pdf",
+     "files": [
+      "bcb-manual-dict.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bcb-manual-iniciacao-pix",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/II_ManualdePadroesparaIniciacaodoPix.pdf",
+     "sha256": "65c5e9beef7c6f2ea94ea2056cdaa7e4a327581948e02744d7e5c7e81b68709d",
+     "format": "pdf",
+     "files": [
+      "bcb-manual-iniciacao-pix.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bcb-participantes-str",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/str1/ParticipantesSTR.csv",
+     "sha256": "ed73b4593286b21448bd5120531b7bb6d458e790a565e4061924db07ea35f563",
+     "format": "csv",
+     "files": [
+      "bcb-participantes-str.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bcb-sgs-rest",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024",
+     "sha256": "045ca74958f1e4ca2816b8b1b07ab2aae51289eed995fb4c9dc48137db84cd2b",
+     "format": "json",
+     "files": [
+      "bcb-sgs-rest.json"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brasilapi",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://brasilapi.com.br/",
+     "sha256": "945798907a0857b3ca8975b2a3ddd4cc6d70dece331d563bf54191b0fe9f63c1",
+     "format": "html",
+     "files": [
+      "brasilapi.txt"
+     ]
+    }
+   ],
+   "note": "Community API home page. Not a rule source."
+  },
+  {
+   "id": "cnj-provimento-certidoes",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://atos.cnj.jus.br/atos/detalhar/5243",
+     "sha256": "29ad6a662d9a88882110016d42dff7802698c4e5231a6878281bfb4a48b07a8a",
+     "format": "html",
+     "files": [
+      "cnj-provimento-certidoes.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cnj-res-477-2022",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://atos.cnj.jus.br/atos/detalhar/4781",
+     "sha256": "11d49938d211d3f69e6215c73b2ddf7102d0fdc0a16f5522040aa7abb2fbab55",
+     "format": "html",
+     "files": [
+      "cnj-res-477-2022.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "concla-natureza-juridica",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://concla.ibge.gov.br/images/concla/documentacao/CONCLA-TNJ2021-EstruturaDetalhada.pdf",
+     "sha256": "91b70dd02a9103f5d83d399b131ff1cede41f490fd035467d451460515960759",
+     "format": "pdf",
+     "files": [
+      "concla-natureza-juridica.txt",
+      "concla-natureza-juridica.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "confaz-cvsn-1970",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.confaz.fazenda.gov.br/legislacao/ajustes/sinief/cvsn_70",
+     "sha256": "6bddd69c537441eceeb15fd16e160e6bcd60124ef251425a559b8f70dab98f27",
+     "format": "html",
+     "files": [
+      "confaz-cvsn-1970.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "conv-icms-142-2018",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2018/CV142_18",
+     "sha256": "ae6540b124d1be3653d8ec46ce98be0de93c07d8cd457f1107d0cafe90f0d23a",
+     "format": "html",
+     "files": [
+      "conv-icms-142-2018.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "correios-busca-cep",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://buscacepinter.correios.com.br/app/faixa_cep_uf_localidade/index.php",
+     "sha256": "09f18fea4ffc612403988779aaeaba7bf77e5fb5d3404b5905428b923230a089",
+     "format": "html",
+     "files": [
+      "correios-busca-cep.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "correios-edne-basica",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.correios.com.br/comprar/loja-online/dne",
+     "sha256": "7b185b58b444a00e53a77ef3f20141322d7bae7e00ace0374fb9cdad4ca131d6",
+     "format": "html",
+     "files": [
+      "correios-edne-basica.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "correios-guia-enderecamento",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.correios.com.br/enviar/precisa-de-ajuda/guia-de-enderecamento/guia-de-enderecamento",
+     "sha256": "2eaa194b916d63bd500ad1b3468b62c42f058e28716c3d4d27305bf1b8a0b3d2",
+     "format": "html",
+     "files": [
+      "correios-guia-enderecamento.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "correios-manual-api-busca-cep",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.correios.com.br/atendimento/developers/manuais/manual-api-busca-cep",
+     "sha256": "f450382af40067303883d947259e685beccf919af49157f6be282c60bba06ecb",
+     "format": "html",
+     "files": [
+      "correios-manual-api-busca-cep.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "correios-tudo-sobre-cep",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.correios.com.br/enviar/precisa-de-ajuda/tudo-sobre-cep",
+     "sha256": "312d80ae720fdb603ef6d04fc4e59659b298851fa31d96618814c64a6942936f",
+     "format": "html",
+     "files": [
+      "correios-tudo-sobre-cep.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "datasus-cid10",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "http://www2.datasus.gov.br/cid10/V2008/principal.htm",
+     "sha256": "aa8c1ea2be4dda3113be4cdd20e92310ea473f0100849fa3147dcb5d66aa2d2d",
+     "format": "html",
+     "files": [
+      "datasus-cid10.txt"
+     ]
+    }
+   ],
+   "note": "Index page of the CID-10 site (the root URL is a frameset)."
+  },
+  {
+   "id": "decreto-10977-2022",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/D10977.htm",
+     "sha256": "fee976f9c9fad62ef91968a08c8495f3e7d7817d294d89d33e6252e5918661cc",
+     "format": "html",
+     "files": [
+      "decreto-10977-2022.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "decreto-12002-2024",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/D12002.htm",
+     "sha256": "1b5e2418be518f3883e31240c0dbaa3a525967f40ae37a751dcb29d4d6413b71",
+     "format": "html",
+     "files": [
+      "decreto-12002-2024.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "decreto-2784-1913",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.planalto.gov.br/ccivil_03/decreto/historicos/dpl/dpl2784-1913.htm",
+     "sha256": "a813574cafaaa6c148cea93395507890f8c14eafaed7d732a90b4009016b89e2",
+     "format": "html",
+     "files": [
+      "decreto-2784-1913.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "df-cqc-manual",
+   "status": "missing",
+   "url": null,
+   "checked": "2026-12-20",
+   "reason": "No such manual found; the citation in the secondary compilation looks wrong."
+  },
+  {
+   "id": "dr-a1",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-a1.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-a10",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-a10.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-a11",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-a11.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-a12",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-a12.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-a13",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-a13.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-a14",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-a14.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-a15",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-a15.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-a16",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-a16.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-a17",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-a17.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-a18",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-a18.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-a19",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-a19.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-a3",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-a3.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-a4",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-a4.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-a5",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-a5.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-a6",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-a6.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-a7",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-a7.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-a8",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-a8.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-a9",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-a9.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-partb",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-partb.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-partc",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-partc.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-partd",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-partd.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr-parte",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "4f1223a4c0454480ab4f839f8ef2f475cbb53d936c4388ad6339ba2d14b92732",
+     "format": "text",
+     "files": [
+      "dr/dr-parte.txt",
+      "dr/references.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "febraban-arrecadacao-v8",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Layout%20-%20C%C3%B3digo%20de%20Barras%20-%20Vers%C3%A3o%208%20-%2011_05_2026.pdf",
+     "sha256": "4f068238e9aae23fe06572c45cd60dd1fc8ea661ce46b33766db04da09cd9c7b",
+     "format": "pdf",
+     "files": [
+      "febraban-arrecadacao-v8.txt",
+      "febraban-arrecadacao-v8.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "febraban-fb-0061-2021",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Conven%C3%A7%C3%A3o%20da%20Cobran%C3%A7a%20-%2005_02_2021_f.pdf",
+     "sha256": "da66c4e37ed636276549bcee8db0d50f10ecf334affb83bf88dd61d955def1c3",
+     "format": "pdf",
+     "files": [
+      "febraban-fb-0061-2021.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gs1-gtin",
+   "status": "missing",
+   "url": "https://www.gs1.org/services/how-calculate-check-digit-manually",
+   "checked": "2026-12-20",
+   "reason": "GS1 returned HTTP 403 to automated requests."
+  },
+  {
+   "id": "ibge-cnae-api",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://servicodados.ibge.gov.br/api/v2/cnae/subclasses",
+     "sha256": "14783b625e6d7b6d3d05908b8b659519cf0a3b74077257741e6d3d251e2d7f71",
+     "format": "json",
+     "files": [
+      "ibge-cnae-api.json"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibge-dtb-2025",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/divisao_territorial/2025/DTB_2025.zip",
+     "sha256": "d077a0e48c36cf18bcc96268b4a436200c014c6b8522c1a62d894acaf39dad27",
+     "format": "zip",
+     "files": [
+      "ibge-dtb-2025.zip"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibge-localidades-api",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados",
+     "sha256": "7ca1368dea3af83cba1af84ae8a7e88f1173c97586831d086cc8b3c1ba9c6596",
+     "format": "json",
+     "files": [
+      "ibge-localidades-api.json"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ie-comparison",
+   "status": "present",
+   "fetched": "2026-12-19",
+   "note": "Internal comparison report, not published at a URL.",
+   "parts": [
+    {
+     "url": null,
+     "sha256": "dc560e43edf354ae386cf8800eb2c41873b2152aa7d4a82e2529e8e905edf44d",
+     "format": "markdown",
+     "files": [
+      "ie-comparison.md"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ietf-rfc5322",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.rfc-editor.org/rfc/rfc5322",
+     "sha256": "86bc57738b355f37bcc73da623aff41f02c3e2edcdfb1b9614f39fc68b997dcb",
+     "format": "html",
+     "files": [
+      "ietf-rfc5322.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in-rfb-1828-2018",
+   "status": "missing",
+   "url": null,
+   "checked": "2026-12-20",
+   "reason": "No Receita Federal page found; only secondary copies, with conflicting signing dates."
+  },
+  {
+   "id": "in-rfb-1845-2018",
+   "status": "missing",
+   "url": null,
+   "checked": "2026-12-20",
+   "reason": "No Receita Federal page found; only secondary copies."
+  },
+  {
+   "id": "in-rfb-2229-2024",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-alfanumerico",
+     "sha256": "ca752e360bd504766141bd6cc4d97f4c82567b17a3d4e7f265f5e3df9dbe98fd",
+     "format": "html",
+     "files": [
+      "in-rfb-2229-2024.txt"
+     ]
+    }
+   ],
+   "note": "Stored page is the Receita Federal programme page for the alphanumeric CNPJ, not the text of the IN. The IN text was not reachable from the Receita norms portal search."
+  },
+  {
+   "id": "isbn-international",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.isbn-international.org/content/isbn-users-manual/29",
+     "sha256": "a190dbc4125543936d9f96230801fa393bf0abcffe7d03888611151bf27b011e",
+     "format": "html",
+     "files": [
+      "isbn-international.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso-iec-7812-1",
+   "status": "missing",
+   "url": "https://www.iso.org/standard/70484.html",
+   "checked": "2026-12-20",
+   "reason": "Paid standard; the ISO page returned HTTP 403 and the text is not public."
+  },
+  {
+   "id": "kmee-fator-2025",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://kmee.com.br/blog/mudanca-fator-vencimento-boletos-2025/",
+     "sha256": "6dac12af7abb9e94ddc80046396dc447f9122d352a0d1726dbf8b87c527735f9",
+     "format": "html",
+     "files": [
+      "kmee-fator-2025.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lc-116-2003",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm",
+     "sha256": "91b32a458abdd582fc6f02ec9e5d81cc2cd30ae3b11531c21df9fb24281ecbca",
+     "format": "html",
+     "files": [
+      "lc-116-2003.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lc-214-2025",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+     "sha256": "e3526cbee448ad868f1c285952886c39cd67e758ff6cee4ec65664faf2e589de",
+     "format": "html",
+     "files": [
+      "lc-214-2025.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lean-cpf-model",
+   "status": "elsewhere",
+   "path": "proofs/",
+   "note": "Lean 4 model of the CPF check digit. Code, so it lives in the top-level proofs/ project, not in evidence."
+  },
+  {
+   "id": "lei-11662-2008",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11662.htm",
+     "sha256": "54bd07825dd7e1843efe44bbc36c827444681152419e35c309bd22013697a2d2",
+     "format": "html",
+     "files": [
+      "lei-11662-2008.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lei-12876-2013",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12876.htm",
+     "sha256": "07e8550dbe45744dbe78d177343b2e5fe2c6e833b83f3cb3b6d69c2d68eb4b09",
+     "format": "html",
+     "files": [
+      "lei-12876-2013.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lei-14534-2023",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/L14534.htm",
+     "sha256": "42d088a0d2ea322d5eadc2107717f0b794acc09acf6d735dd1aa74f338de7e72",
+     "format": "html",
+     "files": [
+      "lei-14534-2023.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lei-14759-2023",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14759.htm",
+     "sha256": "cf30afd6a74bed9e67650a53e1fbe785a2b9e89b48a496efff7dd3a96b62cece",
+     "format": "html",
+     "files": [
+      "lei-14759-2023.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lei-15321-2025",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15321.htm",
+     "sha256": "2475943efb715f19f6b3cadbc4c866121d554e9cc0e5328301bcc31abcc54318",
+     "format": "html",
+     "files": [
+      "lei-15321-2025.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lei-662-1949",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l0662.htm",
+     "sha256": "3197a1171600e862aa7735946037231afde625dbc1d5de5468b3467cc398ac5e",
+     "format": "html",
+     "files": [
+      "lei-662-1949.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lei-6802-1980",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l6802.htm",
+     "sha256": "3beb5f9dcf132f1390ae663515b9b5d1362ecacea024f9b03fc4d379ea58c271",
+     "format": "html",
+     "files": [
+      "lei-6802-1980.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lei-7357-1985",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/L7357.htm",
+     "sha256": "89b474214be1d280f51cc81b02099e2a6eae3c4e604f27dffef3ca2dba03b7e5",
+     "format": "html",
+     "files": [
+      "lei-7357-1985.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lei-9069-1995",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l9069.htm",
+     "sha256": "41ee91aff74d9472b30ca4540fc9bed139f442932fec7cc6028afac86cc034ff",
+     "format": "html",
+     "files": [
+      "lei-9069-1995.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lei-9093-1995",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l9093.htm",
+     "sha256": "945b643a9e57d4761da4126fd91c94a4b72d8c010c35bc9d3c9000c34ceff8d0",
+     "format": "html",
+     "files": [
+      "lei-9093-1995.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mdic-nbs",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos",
+     "sha256": "fd95eb386b39c7309d19e9cc2d54e0af67d05d789ae0eb6d7140b77b3815a0f1",
+     "format": "html",
+     "files": [
+      "mdic-nbs.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mgi-portaria-11460-2025",
+   "status": "missing",
+   "url": "https://legis.sigepe.gov.br/legis/detalhar/24765",
+   "checked": "2026-12-20",
+   "reason": "Sigepe Legis is a JavaScript application; the page has no text without a browser, and the DOU link is dead."
+  },
+  {
+   "id": "mte-cbo",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads",
+     "sha256": "613f671d7b7e6e2d5d9c6bbfab8ea31bbef22fdcd770218e7b4b8e85fe62cb30",
+     "format": "html",
+     "files": [
+      "mte-cbo.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nfe-nt-2025-002",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=AKD/muSmiIY=",
+     "sha256": "a4aaaa181522b43cd90b502f8ccb9e4bdabea30fed838e2d0790be5ba77254a4",
+     "format": "pdf",
+     "files": [
+      "nfe-nt-2025-002.txt"
+     ],
+     "note": "TLS not verified: ICP-Brasil chain not in the host trust store"
+    }
+   ]
+  },
+  {
+   "id": "nfe-nt-2026-002",
+   "status": "missing",
+   "url": null,
+   "checked": "2026-12-20",
+   "reason": "No NF-e technical note 2026.002 on SUFRAMA found; the number belongs to other document types."
+  },
+  {
+   "id": "nfe-ntcj-2025-001",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=5ZkvIZt10mQ%3D",
+     "sha256": "671d546b24ad4682e267fc76a9eeca8f14ad15ead2be20721ee2aec5438cf964",
+     "format": "pdf",
+     "files": [
+      "nfe-ntcj-2025-001.txt",
+      "nfe-ntcj-2025-001.pdf"
+     ],
+     "note": "TLS not verified: ICP-Brasil chain not in the host trust store"
+    }
+   ]
+  },
+  {
+   "id": "nfse-nt-008-2026",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-008-se-cgnfse-danfse-20260714-v1-02.pdf/@@download/file",
+     "sha256": "1265f403aedcdc5f08b3049dcc18a15c2bc155f51afccf3d12690fef2f4fb0ff",
+     "format": "pdf",
+     "files": [
+      "nfse-nt-008-2026.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nfse-nt-009-2026",
+   "status": "missing",
+   "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc",
+   "checked": "2026-12-20",
+   "reason": "The PDF is not linked from the NFS-e documentation index; only third-party mirrors found."
+  },
+  {
+   "id": "obmep-cpf",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://clubes.obmep.org.br/blog/a-matematica-nos-documentos-a-matematica-dos-cpfs/",
+     "sha256": "a0acace38fdc7a0cdf014c810e2c8f546d45581430fae389338a26ba2dde6d50",
+     "format": "html",
+     "files": [
+      "obmep-cpf.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pf-faq-passaporte",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.gov.br/pf/pt-br/assuntos/passaporte/ajuda/duvidas_/caderneta/caderneta-numero-onde-fica-e",
+     "sha256": "de1d0bf905439211d372bcaa275f616039b15fbec2dfddaa02023f9280488492",
+     "format": "html",
+     "files": [
+      "pf-faq-passaporte.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "portaria-denatran-27-2013",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/arquivos-senatran/portarias/2013/portaria0272013.pdf/@@download/file",
+     "sha256": "c89f5aae6c8d0b8e6a38ba5692e86275f09b940adf550da46cf7a1c498c06466",
+     "format": "pdf",
+     "files": [
+      "portaria-denatran-27-2013.txt",
+      "portaria-denatran-27-2013.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "portaria-gm-ms-940-2011",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2011/prt0940_28_04_2011.html",
+     "sha256": "663169a2b524df4972e94a5a3aa86a364abf983d2c99855489fb57c740a76fbf",
+     "format": "html",
+     "files": [
+      "portaria-gm-ms-940-2011.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "res-bcb-443-2024",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20BCB&p2=443",
+     "sha256": "aff0bd5111e5ab2eef2a00fc4a4a6adc78b78f4bf87491760ec3d4f7974e5cbd",
+     "format": "json",
+     "files": [
+      "res-bcb-443-2024.json"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "res-cmn-5071-2023",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20CMN&p2=5071",
+     "sha256": "29b2b34e59b8bb75b054e8955a4da8451704c80f83cbde9f314cfce5d947eed4",
+     "format": "json",
+     "files": [
+      "res-cmn-5071-2023.json"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "res-cnj-65-2008",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://atos.cnj.jus.br/files/resolucao_65_16122008_04032013165912.pdf",
+     "sha256": "c42bf1e23439d67027d46eddea7fd620ec95dea36da3cc896af2d0100bf4508a",
+     "format": "pdf",
+     "files": [
+      "res-cnj-65-2008.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "res-contran-1020-2025",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao10202025.pdf/@@download/file",
+     "sha256": "b2bf0e60ba7e04b15adbc0199ad44cda4c089fec37bfbcf24f8874e61d7c65c0",
+     "format": "pdf",
+     "files": [
+      "res-contran-1020-2025.txt",
+      "res-contran-1020-2025.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "res-contran-192-2006",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao_192_06.doc/@@download/file",
+     "sha256": "33ee92a85fca1684ccc157d44dd582f3d2d48d826f417ccf384bd8e99698e60f",
+     "format": "doc",
+     "files": [
+      "res-contran-192-2006.doc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "res-contran-231-2007",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.gov.br/transportes/pt-br/centrais-de-conteudo/resolucao-231-pdf/@@download/file",
+     "sha256": "9d91289a978092211f514b8b3198233cf4d8ffbb79b261571825cbe266275553",
+     "format": "pdf",
+     "files": [
+      "res-contran-231-2007.txt",
+      "res-contran-231-2007.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "res-contran-886-2021",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao88620212.pdf/@@download/file",
+     "sha256": "d73a824714450b7931e89d0a64ce54cb97b5b8b2209ebd895aaf40431bd08a03",
+     "format": "pdf",
+     "files": [
+      "res-contran-886-2021.txt",
+      "res-contran-886-2021.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "res-contran-968-2022",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9682022.pdf/@@download/file",
+     "sha256": "9202086a67b4d85f9b239a6b0d2a6db10d9207ebbe42b3c6fc9b1031ecb63d0f",
+     "format": "pdf",
+     "files": [
+      "res-contran-968-2022.txt",
+      "res-contran-968-2022.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "res-contran-969-2022",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022.pdf/@@download/file",
+     "sha256": "c0e48ed8cef1cf155df26cfde04a91c9670dd2b773d986b7efcaee387d48d8a8",
+     "format": "pdf",
+     "files": [
+      "res-contran-969-2022.txt",
+      "res-contran-969-2022.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "res-tse-20132-1998",
+   "status": "missing",
+   "url": "https://sintse.tse.jus.br/documentos/1998/Abr/22/diario-da-justica-secao-1/resolucao-no-20-132-de-19-de-marco-de-1998-dispoe-sobre-o-alistamento-e-servicos-eleitorais-mediante",
+   "checked": "2026-12-20",
+   "reason": "TSE returned HTTP 403 to automated requests."
+  },
+  {
+   "id": "res-tse-23659-2021",
+   "status": "missing",
+   "url": "https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-659-de-26-de-outubro-de-2021",
+   "checked": "2026-12-20",
+   "reason": "TSE returned HTTP 403 to automated requests."
+  },
+  {
+   "id": "rfb-faq-cnpj-alfa",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/cnpj/cnpj-alfanumerico.pdf",
+     "sha256": "c59ab587536ca22f634373cd6a0603afc834f286d3f557e60ad488f4e6264835",
+     "format": "pdf",
+     "files": [
+      "rfb-faq-cnpj-alfa.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "serpro-cno",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://bcadastros.serpro.gov.br/documentacao/cadastro_cno/",
+     "sha256": "eaf205e5dffabbeb03fac310d2d4c719baed9abe12f787f8025c06864a6fcf05",
+     "format": "html",
+     "files": [
+      "serpro-cno.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sintegra-roteiros-2023",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_AC.html",
+     "sha256": "0ea391e984b8decac516121b361e33650c2f6fd48f65b0c742a9b9680abfc4df",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-AC.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_AL.html",
+     "sha256": "6c54529267cec8d43d2972f448c34faa71c6474515836ef13980f995552b91e2",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-AL.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_AP.html",
+     "sha256": "f35f8d47382551307e1bae1c9ca0091631fadfb54ba8edf416ecf2bddf951e06",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-AP.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_AM.html",
+     "sha256": "b556f5b8c5586040d68ad3f55131150f22e5c53c486ceb0fc94ecc1aeccc583a",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-AM.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_BA.html",
+     "sha256": "eb7d12841a76c26b95a4357e30fdb967ffeae2aca7fa1753009e0a6a21cb4146",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-BA.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_CE.html",
+     "sha256": "f6584d895aefbb197bd340876f293e42cf95e6929e1feffbb11849922c6e64eb",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-CE.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_DF.html",
+     "sha256": "04ae539a5667c6dfb90dbac9269f8c2d50188103d430aa20b594dc239d25b847",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-DF.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_ES.html",
+     "sha256": "5b110b5c4449326edf721b09b0463d1f780a32241700356b5f27448d6ab05218",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-ES.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_GO.html",
+     "sha256": "07eaa4d17298e148156331e932709ef4d7b2899fcd1f8bde1dfbaa41679710e3",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-GO.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_MA.html",
+     "sha256": "eb1b817c45de3060fae48cdb209e2ac07e5ee516dc3ada2ce29b9d50a09095b1",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-MA.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_MT.html",
+     "sha256": "882817fc1be35a70b90376f0097bd83845ba19c4cececc0ba2b175a24e2e879d",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-MT.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_MS.html",
+     "sha256": "9e20675e22b022eb6e2afdd9e99c35c8800e521655db2c4b77445e65845d33c4",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-MS.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_MG.html",
+     "sha256": "0ce3dc6c979c559ae13ab43b311691c09cc75e42224b6390c407980fa70d7549",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-MG.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_PA.html",
+     "sha256": "199ad9fc70f73f8b71b7ec031d1975ca13a7ace057f3dce70d9a1a66e10ee5ea",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-PA.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_PB.html",
+     "sha256": "ac1c95599bd70ea009e6f3b54e7b45fb533662a92077984926ea42703a39ed54",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-PB.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_PR.html",
+     "sha256": "3a2534644d5d50fc3e773be50c66367b10a9f61fe2932c35ec5a60f216a977d4",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-PR.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_PE.html",
+     "sha256": "e997e917bb68cd77c49ddd50d5e090573ef83fcc0b26514f5aded6647acb7d29",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-PE.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_PI.html",
+     "sha256": "797a983f042dccc86fbc5a59f6f0e64b5101bafcee2b7892f4de07f71aacac6b",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-PI.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_RJ.html",
+     "sha256": "bb556952adc7f8a72d68d54da0b31ac83077ebb12238fc696dda553021d0ab9d",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-RJ.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_RN.html",
+     "sha256": "f6c0606c0bda94f51f70cf86eed1b8e6ddd6c476c23c738872b2e18377cd308b",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-RN.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_RS.html",
+     "sha256": "ed11e97904ebadf9121edbb717bdc3dc4f918cca3734d00abe7f88bfaf0dcf63",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-RS.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_RO.html",
+     "sha256": "34f5b90fd39a1a6ff7d6976270359cef038f851f484bd28aca2fe74139f49b05",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-RO.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_RR.html",
+     "sha256": "1977f4e2301c6bc2bfabc5676700c0ad02e95ea8cbb433571b5dfa382dc176db",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-RR.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_SC.html",
+     "sha256": "31eea8b887e8d5366e3cdb23cfbcacd2bd1b0eff4f1da6ebcab2c56523c022ee",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-SC.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_SP.html",
+     "sha256": "46658ca8673b2819039e85192340bf9df88c2cf89f5615a4b84e5fc163ece438",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-SP.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_SE.html",
+     "sha256": "03c36f7da938bac3020d07648c611a73f23bccb62ba5ccb5725d82d2c222ef81",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-SE.txt"
+     ]
+    },
+    {
+     "url": "https://www.sintegra.gov.br/Cad_Estados/cad_TO.html",
+     "sha256": "3e0451a031691fab1fbdc14b59167be072ffb749ded2d512e4580234d0cab1a6",
+     "format": "html",
+     "files": [
+      "sintegra-roteiros-2023/sintegra-TO.txt"
+     ]
+    }
+   ],
+   "note": "Fetched again on this date. The spec graded these rules from printouts dated 2023-09-13; today's pages may differ from those printouts."
+  },
+  {
+   "id": "siprev-rv03",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://www.gov.br/previdencia/pt-br/outros/imagens/2015/07/rgrva_RegrasValidacao.pdf",
+     "sha256": "49144faa57aa0eaf463d5670e9412ee290ec5078feb2c979497c28111c9af1b3",
+     "format": "pdf",
+     "files": [
+      "siprev-rv03.txt",
+      "siprev-rv03.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "siscomex-ncm",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json",
+     "sha256": "672d5f92fabcae09b1cf8a8b8b6d4b69244ccf4b491957315444ae93825df520",
+     "format": "json",
+     "files": [
+      "siscomex-ncm.json"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stf-adi-3940",
+   "status": "missing",
+   "url": "https://noticias.stf.jus.br/postsnoticias/cnc-pede-inconstitucionalidade-de-lei-que-institui-feriado-religioso-em-rondonia/",
+   "checked": "2026-12-20",
+   "reason": "STF returned HTTP 403 to automated requests; no case page found."
+  },
+  {
+   "id": "stf-adi-4820",
+   "status": "missing",
+   "url": null,
+   "checked": "2026-12-20",
+   "reason": "No STF case page found; STF returns HTTP 403 to automated requests."
+  },
+  {
+   "id": "stf-adi-7898",
+   "status": "missing",
+   "url": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7434201",
+   "checked": "2026-12-20",
+   "reason": "STF returned HTTP 403 to automated requests."
+  },
+  {
+   "id": "svrs-cclasstrib",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://dfe-portal.svrs.rs.gov.br/DFE/TabelaClassificacaoTributaria",
+     "sha256": "ec25840e74f1b220d2b4f5c4a1bcd20a53cca4c225186a07ceba3b91feffbd6e",
+     "format": "html",
+     "files": [
+      "svrs-cclasstrib.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unicode-uax15",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://unicode.org/reports/tr15/",
+     "sha256": "efcf19da85342bd87fb93b590975ca422597243f2e19c6cb46e941d0d2d48d73",
+     "format": "html",
+     "files": [
+      "unicode-uax15.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "viacep",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://viacep.com.br/",
+     "sha256": "b95a080d2dc4de732506347d96cdca15ef01ed84b774fc2128c075bea0c5b62a",
+     "format": "html",
+     "files": [
+      "viacep.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whatwg-html-email",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address",
+     "sha256": "43b1d232d0c340870c932fc0deb389d60569b10e787714c244327cff4f2caea5",
+     "format": "html",
+     "files": [
+      "whatwg-html-email.txt"
+     ]
+    }
+   ]
+  }
+ ]
+}

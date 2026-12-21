@@ -1,0 +1,23 @@
+A15. Pix (Chaves DICT e Payload BR Code)
+No plano normativo (Tier 1), vigoram em dezembro de 2026 o Manual de Padrões para
+Iniciação do Pix v2.10.0 (divulgado pela IN BCB nº 769/2026), o Manual Operacional do
+DICT v8.5 (IN BCB nº 766, de 23/07/2026, substituindo a v8.0), a API DICT v2.9 e o Manual
+BR Code24. Como as expressões regulares literais da v8.5 não constam integralmente nos
+excertos recolhidos, as validações abaixo combinam as regras estruturais oficiais (Tier 1) com
+o consenso DICT/EMV (Tier 2):
+   ●​ CPF: ^\d{11}$ sem pontuação + DV válido24.
+   ●​ CNPJ: ^[0-9A-Z]{12}\d{2}$ sem pontuação + DV válido (ASCII - 48, suportando CNPJ
+      alfanumérico desde 07/2026)1.
+   ●​ Telefone celular: formato E.164 (^\+55[1-9]{2}9\d{8}$ para validação estrita com os 67
+      DDDs da ANATEL; note-se que o vetor de teste +5510998765432 presente no
+      br-validators emprega o DDD sintático 10, justificando separar validação sintática E.164
+      da verificação de DDD ativo)24.
+   ●​ E-mail: minúsculas, comprimento máximo de 77 caracteres (ex.: pix@bcb.gov.br)24.
+   ●​ EVP (chave aleatória): UUID em minúsculas, 36 caracteres
+      (^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$, ex.:
+      123e4567-e89b-12d3-a456-426655440000)24.
+O BR Code (EMVCo TLV) termina obrigatoriamente com 6304 seguido de 4 caracteres
+hexadecimais maiúsculos calculados por CRC-16/CCITT-FALSE (polinómio 0x1021, valor inicial
+0xFFFF, sem reflexão, XOR final 0x0000, sobre todo o payload incluindo 6304)17. Exemplos
+verificados: payload CPF 12345678909 → 630436EC; payload CNPJ alfanumérico
+00000000E08G12 (valor 10.00) → 630407C7; payload EVP → 6304F01217.

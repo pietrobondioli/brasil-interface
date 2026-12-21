@@ -1,0 +1,3116 @@
+{
+  "$schema": "../../schema/contract.schema.json",
+  "domain": "date",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "Datas e feriados",
+    "en": "Dates and holidays"
+  },
+  "summary": {
+    "pt-BR": "Diz se um dia do calendário é feriado no Brasil, no escopo nacional ou numa UF, e lista os feriados de um ano.",
+    "en": "Tells whether a calendar day is a holiday in Brazil, national or for a UF, and lists the holidays of a year."
+  },
+  "types": {
+    "Holiday": {
+      "date": "date",
+      "name": "string",
+      "scope": "string"
+    }
+  },
+  "data": {
+    "holidays": {
+      "rule": "date.R14",
+      "columns": [
+        "uf",
+        "rule",
+        "validFrom",
+        "validUntil",
+        "answer",
+        "name",
+        "source",
+        "status"
+      ],
+      "rows": [
+        [
+          "BR",
+          "01-01",
+          null,
+          null,
+          "holiday",
+          "Confraternização Universal",
+          "lei-662-1949 art. 1",
+          "read"
+        ],
+        [
+          "BR",
+          "easter-2",
+          null,
+          null,
+          "holiday",
+          "Sexta-feira Santa",
+          "dr-partc C1, C2",
+          "cited"
+        ],
+        [
+          "BR",
+          "04-21",
+          null,
+          null,
+          "holiday",
+          "Tiradentes",
+          "lei-662-1949 art. 1",
+          "read"
+        ],
+        [
+          "BR",
+          "05-01",
+          null,
+          null,
+          "holiday",
+          "Dia do Trabalho",
+          "lei-662-1949 art. 1",
+          "read"
+        ],
+        [
+          "BR",
+          "09-07",
+          null,
+          null,
+          "holiday",
+          "Independência do Brasil",
+          "lei-662-1949 art. 1",
+          "read"
+        ],
+        [
+          "BR",
+          "10-12",
+          null,
+          null,
+          "holiday",
+          "Nossa Senhora Aparecida",
+          "lei-6802-1980 art. 1",
+          "read"
+        ],
+        [
+          "BR",
+          "11-02",
+          null,
+          null,
+          "holiday",
+          "Finados",
+          "lei-662-1949 art. 1",
+          "read"
+        ],
+        [
+          "BR",
+          "11-15",
+          null,
+          null,
+          "holiday",
+          "Proclamação da República",
+          "lei-662-1949 art. 1",
+          "read"
+        ],
+        [
+          "BR",
+          "11-20",
+          "2023-12-22",
+          null,
+          "holiday",
+          "Dia Nacional de Zumbi e da Consciência Negra",
+          "lei-14759-2023 art. 1 e art. 2",
+          "read"
+        ],
+        [
+          "BR",
+          "12-25",
+          null,
+          null,
+          "holiday",
+          "Natal",
+          "lei-662-1949 art. 1",
+          "read"
+        ],
+        [
+          "AC",
+          "01-23",
+          null,
+          null,
+          "holiday",
+          "Dia do Evangélico",
+          "lei estadual (número a conferir); dr-partc C3",
+          "cited"
+        ],
+        [
+          "AC",
+          "03-08",
+          null,
+          null,
+          "holiday",
+          "Dia da Mulher",
+          "lei estadual (número a conferir); dr-partc C3",
+          "cited"
+        ],
+        [
+          "AC",
+          "06-15",
+          null,
+          null,
+          "holiday",
+          "Aniversário do Acre",
+          "lei estadual (número a conferir); dr-partc C3",
+          "cited"
+        ],
+        [
+          "AC",
+          "11-17",
+          null,
+          null,
+          "holiday",
+          "Tratado de Petrópolis",
+          "lei estadual (número a conferir); dr-partc C3",
+          "cited"
+        ],
+        [
+          "AC",
+          "09-05",
+          null,
+          null,
+          "holiday",
+          "Dia da Amazônia",
+          "lei estadual (número a conferir); dr-partc C3",
+          "cited"
+        ],
+        [
+          "AL",
+          "09-16",
+          null,
+          null,
+          "holiday",
+          "Emancipação Política",
+          "Norma SAPL 3117; dr-partc C3",
+          "cited"
+        ],
+        [
+          "AL",
+          "06-24",
+          null,
+          null,
+          "holiday",
+          "São João",
+          "Norma SAPL 3363; dr-partc C3",
+          "cited"
+        ],
+        [
+          "AL",
+          "06-29",
+          null,
+          null,
+          "holiday",
+          "São Pedro",
+          "Norma SAPL 3364; dr-partc C3",
+          "cited"
+        ],
+        [
+          "AL",
+          "11-30",
+          null,
+          null,
+          "holiday",
+          "Dia do Evangélico",
+          "Lei 7.530/2013 ou 7.541/2013; dr-partc C3",
+          "unconfirmed"
+        ],
+        [
+          "AL",
+          "12-08",
+          null,
+          null,
+          "not_holiday",
+          "Ponto facultativo estadual",
+          "dr-partc C3",
+          "cited"
+        ],
+        [
+          "AM",
+          "09-05",
+          null,
+          null,
+          "holiday",
+          "Elevação do Amazonas à Província",
+          "Norma SAPL 8919; dr-partc C3",
+          "cited"
+        ],
+        [
+          "AM",
+          "12-08",
+          null,
+          null,
+          "unsupported",
+          "Imaculada Conceição",
+          "dr-partc C3; ato da Câmara de Manaus (municipal, DEC-58)",
+          "unconfirmed"
+        ],
+        [
+          "AP",
+          "03-19",
+          null,
+          null,
+          "holiday",
+          "São José",
+          "lei estadual (número ausente no texto); dr-partc C3",
+          "cited"
+        ],
+        [
+          "AP",
+          "10-05",
+          null,
+          null,
+          "holiday",
+          "Criação do Estado",
+          "dr-partc C3",
+          "unconfirmed"
+        ],
+        [
+          "AP",
+          "07-25",
+          null,
+          null,
+          "not_holiday",
+          "São Tiago (não é feriado)",
+          "STF ADI 4820 (cited); Lei 2.430/2019",
+          "cited"
+        ],
+        [
+          "BA",
+          "07-02",
+          null,
+          null,
+          "holiday",
+          "Independência da Bahia",
+          "Constituição estadual, art. 6 §3; dr-partc C3",
+          "unconfirmed"
+        ],
+        [
+          "BA",
+          "06-23",
+          null,
+          null,
+          "not_holiday",
+          "Ponto facultativo estadual",
+          "dr-partc C3",
+          "cited"
+        ],
+        [
+          "BA",
+          "06-24",
+          null,
+          null,
+          "not_holiday",
+          "Ponto facultativo estadual",
+          "dr-partc C3",
+          "cited"
+        ],
+        [
+          "CE",
+          "03-25",
+          null,
+          null,
+          "unsupported",
+          "Abolição da Escravidão",
+          "EC 73/2011 art. 18; dr-partc C3",
+          "unconfirmed"
+        ],
+        [
+          "CE",
+          "03-19",
+          null,
+          null,
+          "holiday",
+          "São José",
+          "Constituição estadual, art. 18 par. único; dr-partc C3",
+          "unconfirmed"
+        ],
+        [
+          "CE",
+          "08-15",
+          null,
+          null,
+          "not_holiday",
+          "Ponto facultativo estadual",
+          "dr-partc C3",
+          "cited"
+        ],
+        [
+          "DF",
+          "04-21",
+          null,
+          null,
+          "holiday",
+          "Fundação de Brasília",
+          "Lei Distrital 72/1989; dr-partc C3",
+          "cited"
+        ],
+        [
+          "DF",
+          "11-30",
+          null,
+          null,
+          "holiday",
+          "Dia do Evangélico",
+          "Lei Distrital 963/1995; dr-partc C3",
+          "cited"
+        ],
+        [
+          "ES",
+          "hold",
+          null,
+          null,
+          "unsupported",
+          "Nossa Senhora da Penha",
+          "Lei 11.010/2019 (lead, data não confirmada)",
+          "unconfirmed"
+        ],
+        [
+          "MA",
+          "07-28",
+          null,
+          null,
+          "holiday",
+          "Adesão do Maranhão à Independência",
+          "Lei 2.457/1964; dr-partc C3",
+          "cited"
+        ],
+        [
+          "MA",
+          "easter+60",
+          null,
+          null,
+          "holiday",
+          "Corpus Christi",
+          "Lei 11.539/2021; dr-partc C3",
+          "cited"
+        ],
+        [
+          "MG",
+          "04-21",
+          null,
+          null,
+          "holiday",
+          "Data Magna de Minas Gerais",
+          "dr-partc C3 (lei não encontrada)",
+          "unconfirmed"
+        ],
+        [
+          "MS",
+          "10-11",
+          null,
+          null,
+          "unsupported",
+          "Criação do Estado de Mato Grosso do Sul",
+          "dr-partc C3 (número da lei não consta)",
+          "cited"
+        ],
+        [
+          "PA",
+          "08-15",
+          null,
+          null,
+          "holiday",
+          "Adesão do Grão-Pará à Independência",
+          "Lei 5.999/1996; dr-partc C3",
+          "unconfirmed"
+        ],
+        [
+          "PB",
+          "08-05",
+          null,
+          null,
+          "holiday",
+          "Fundação da Paraíba",
+          "Norma SAPL 11988; dr-partc C3",
+          "cited"
+        ],
+        [
+          "PE",
+          "03-06",
+          null,
+          null,
+          "unsupported",
+          "Revolução Pernambucana",
+          "Lei 13.386/2007 e Lei 16.241/2017; dr-partc C3",
+          "unconfirmed"
+        ],
+        [
+          "PI",
+          "10-19",
+          null,
+          null,
+          "holiday",
+          "Dia do Piauí",
+          "Norma SAPL 5849; dr-partc C3",
+          "cited"
+        ],
+        [
+          "PR",
+          "12-19",
+          null,
+          null,
+          "not_holiday",
+          "Dia 19 de dezembro (não é feriado)",
+          "Lei 18.384/2014 art. 1; dr-partc C3",
+          "cited"
+        ],
+        [
+          "RJ",
+          "04-23",
+          null,
+          null,
+          "holiday",
+          "São Jorge",
+          "Lei 5.198/2008; dr-partc C3",
+          "cited"
+        ],
+        [
+          "RJ",
+          "easter-47",
+          null,
+          null,
+          "holiday",
+          "Carnaval (terça-feira)",
+          "Lei 5.243/2008; dr-partc C3",
+          "cited"
+        ],
+        [
+          "RJ",
+          "easter+60",
+          null,
+          null,
+          "holiday",
+          "Corpus Christi",
+          "Lei 11.002/2025 (vigência não lida); STF ADI 7898 (cited); dr-partc C3",
+          "cited"
+        ],
+        [
+          "RN",
+          "10-03",
+          null,
+          null,
+          "unsupported",
+          "Mártires de Cunhaú e Uruaçu",
+          "Lei 8.913/2006 (lead); dr-partc C3",
+          "cited"
+        ],
+        [
+          "RS",
+          "09-20",
+          null,
+          null,
+          "unsupported",
+          "Revolução Farroupilha",
+          "Constituição estadual (lead); dr-partc C3",
+          "cited"
+        ],
+        [
+          "RO",
+          "01-04",
+          null,
+          null,
+          "holiday",
+          "Criação do Estado de Rondônia",
+          "Norma SAPL 4958; dr-partc C3",
+          "cited"
+        ],
+        [
+          "RO",
+          "06-18",
+          null,
+          null,
+          "not_holiday",
+          "Dia do Evangélico (não é feriado)",
+          "STF ADI 3940 (cited); dr-partc C3",
+          "cited"
+        ],
+        [
+          "RR",
+          "10-05",
+          null,
+          null,
+          "unsupported",
+          "Criação do Estado de Roraima",
+          "Constituição estadual (lead, número não recuperado); dr-partc C3",
+          "unconfirmed"
+        ],
+        [
+          "SC",
+          "08-11",
+          null,
+          null,
+          "holiday",
+          "Criação da Capitania de Santa Catarina",
+          "Lei 12.906/2004; dr-partc C3",
+          "cited"
+        ],
+        [
+          "SC",
+          "date.R13",
+          null,
+          null,
+          "holiday",
+          "Dia de Santa Catarina de Alexandria",
+          "Lei 10.306/1996; Lei 13.408/2005; Lei 18.531/2022; dr-partc C3",
+          "cited"
+        ],
+        [
+          "SE",
+          "07-08",
+          null,
+          null,
+          "unsupported",
+          "Emancipação Política de Sergipe",
+          "dr-partc C3 (lei não lida)",
+          "unconfirmed"
+        ],
+        [
+          "SP",
+          "07-09",
+          null,
+          null,
+          "holiday",
+          "Revolução Constitucionalista de 1932",
+          "Lei 9.497/1997; dr-partc C3",
+          "cited"
+        ],
+        [
+          "TO",
+          "05-10",
+          null,
+          null,
+          "unsupported",
+          "Criação do Estado do Tocantins",
+          "Lei 098/1989 (lead); dr-partc C3",
+          "cited"
+        ],
+        [
+          "TO",
+          "09-08",
+          null,
+          null,
+          "unsupported",
+          "Nossa Senhora da Natividade",
+          "Lei 627/1993 (lead); dr-partc C3 (só blog)",
+          "unconfirmed"
+        ],
+        [
+          "TO",
+          "03-18",
+          null,
+          null,
+          "unsupported",
+          null,
+          "Lei 960/1998 (lead, não confirmada)",
+          "unconfirmed"
+        ]
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "date.R1",
+      "text": {
+        "pt-BR": "A função avalia um dia do calendário. Hora e fuso não entram. Quem chama reduz o instante ao dia local antes",
+        "en": "The function checks one calendar day. Time and time zone do not count. The caller reduces the instant to the local day first"
+      },
+      "provenance": "convention",
+      "sources": [],
+      "docOnly": true
+    },
+    {
+      "id": "date.R2",
+      "text": {
+        "pt-BR": "Uma string que não é data real (`2026-02-30`, `2026-2-3`, `2026-12-25T00:00`) é valor ruim: `isHoliday` devolve `false`; as demais funções com data levantam `invalid_input`",
+        "en": "A string that is not a real date (`2026-02-30`, `2026-2-3`, `2026-12-25T00:00`) is a bad value: `isHoliday` returns `false`; the other functions with a date raise `invalid_input`"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "date.R3",
+      "text": {
+        "pt-BR": "Feriados nacionais fixos: 1/1, 21/4, 1/5, 7/9, 12/10, 2/11, 15/11, 20/11 e 25/12. Escopo nacional (sem `uf`), e também com `uf` (R6). O 20/11 vale a partir de 2023-12-22 (R14)",
+        "en": "Fixed national holidays: 1/1, 21/4, 1/5, 7/9, 12/10, 2/11, 15/11, 20/11 and 25/12. National scope (no `uf`), and also with `uf` (R6). 20/11 applies from 2023-12-22 (R14)"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "lei-662-1949",
+          "locator": "lei-662-1949 art. 1 (1/1, 21/4, 1/5, 7/9, 2/11, 15/11, 25/12; redação da Lei 10.607/2002)",
+          "status": "read"
+        },
+        {
+          "id": "lei-6802-1980",
+          "locator": "lei-6802-1980 art. 1 (12/10)",
+          "status": "read"
+        },
+        {
+          "id": "lei-14759-2023",
+          "locator": "lei-14759-2023 art. 1 (20/11) e art. 2 (vigência)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "date.R4",
+      "text": {
+        "pt-BR": "Sexta-feira Santa é feriado nacional: Páscoa menos 2 dias. Base: prática federal (calendário de 2026 da Portaria MGI 11.460/2025 e contagem de dias úteis no CPC), segundo `dr-partc` C1 e C2. Nenhuma lei lida a torna feriado nacional: `lei-9093-1995` art. 2 a trata como feriado religioso municipal. Pendente de decisão (ponto em aberto 1)",
+        "en": "Good Friday is a national holiday: Easter minus 2 days. Basis: federal practice (the 2026 calendar of Portaria MGI 11.460/2025 and day counting in the CPC), per `dr-partc` C1 and C2. No law read makes it a national holiday: `lei-9093-1995` art. 2 treats it as a municipal religious holiday. Pending decision (open point 1)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-partc",
+          "locator": "dr-partc C1 e C2 (03/04/2026)",
+          "status": "cited"
+        },
+        {
+          "id": "lei-9093-1995",
+          "locator": "lei-9093-1995 art. 2 (em sentido contrário)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "date.R5",
+      "text": {
+        "pt-BR": "Não são feriados no escopo nacional: Carnaval (segunda e terça), Quarta-feira de Cinzas, Corpus Christi, Véspera de Tiradentes, 24/12 e 31/12 à tarde, Dia do Servidor e demais pontos facultativos federais. `isHoliday` sem `uf` devolve `false` para eles",
+        "en": "Not holidays at the national scope: Carnival (Monday and Tuesday), Ash Wednesday, Corpus Christi, the eve of Tiradentes, 24/12 and 31/12 afternoons, Dia do Servidor and other federal optional points. `isHoliday` without `uf` returns `false` for them"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-partc",
+          "locator": "dr-partc C1 e C2",
+          "status": "cited"
+        },
+        {
+          "id": "mgi-portaria-11460-2025",
+          "locator": "mgi-portaria-11460-2025 (via dr-partc)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "date.R6",
+      "text": {
+        "pt-BR": "Com `uf`, a resposta é `true` se a data for feriado nacional (R3, R4) ou cair numa linha de feriado da UF em vigor naquela data. Caso contrário, `false`. O escopo da UF inclui o nacional (ponto em aberto 2, pendente de decisão)",
+        "en": "With `uf`, the answer is `true` if the date is a national holiday (R3, R4) or falls on a holiday row of the UF in force on that date. Otherwise `false`. The UF scope includes the national one (open point 2, pending decision)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-partc",
+          "locator": "dr-partc C3 (linhas estaduais)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "date.R7",
+      "text": {
+        "pt-BR": "Uma UF com linha em espera levanta `unsupported` quando passada como `uf`, para qualquer data, feriados nacionais incluídos. A checagem da UF vem antes da data: `isHoliday(\"2026-02-30\", { uf: \"ES\" })` levanta `unsupported`, não `false` (C-SIG-1). UFs em espera: ES, MS, RN, RS, RR, SE, TO (DEC-57) e AM, CE, PE (linhas em conflito, R9). Sem `uf`, o escopo nacional funciona",
+        "en": "A UF on hold raises `unsupported` when passed as `uf`, for every date, national holidays included. The UF check comes before the date: `isHoliday(\"2026-02-30\", { uf: \"ES\" })` raises `unsupported`, not `false` (C-SIG-1). UFs on hold: ES, MS, RN, RS, RR, SE, TO (DEC-57) and AM, CE, PE (conflict rows, R9). Without `uf`, the national scope works"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "date.R8",
+      "text": {
+        "pt-BR": "Sem `uf`, só o escopo nacional. `uf` é opção (C-SIG-9)",
+        "en": "Without `uf`, only the national scope applies. `uf` is an option (C-SIG-9)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "date.R9",
+      "text": {
+        "pt-BR": "Linha que só a compilação secundária sustenta (`dr-partc`) sai como `consensus` e responde `true` (DEC-57). Linha que um texto lido **contradiz** (PE 06/03, CE 25/03, AM 08/12 como feriado estadual) responde `unsupported` até o conflito ser resolvido (DEC-48), e a UF inteira fica em espera (R7). GO e MT não têm linha de feriado estadual: respondem só os nacionais. `false` quer dizer \"não é feriado nas linhas publicadas\"",
+        "en": "A row only the secondary compilation supports (`dr-partc`) ships as `consensus` and answers `true` (DEC-57). A row that a text we read **contradicts** (PE 06/03, CE 25/03, AM 08/12 as a state holiday) answers `unsupported` until the conflict is resolved (DEC-48), and its UF is held as a whole (R7). GO and MT have no state holiday row: they answer national holidays only. `false` means \"not a holiday in the published rows\""
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "date.R10",
+      "text": {
+        "pt-BR": "Feriado municipal fica fora. Ex.: 8/12 em Manaus, 24/06 em Pernambuco. Com `uf` = AM, toda chamada levanta `unsupported` enquanto a linha AM 08/12 em conflito estiver em espera (R7, R9)",
+        "en": "Municipal holidays are out. Examples: 8/12 in Manaus, 24/06 in Pernambuco. With `uf` = AM, every call raises `unsupported` while the AM 08/12 conflict row is on hold (R7, R9)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "date.R11",
+      "text": {
+        "pt-BR": "Páscoa pelo algoritmo anônimo gregoriano (Meeus/Jones/Butcher). Passos: a = ano mod 19; b = ano div 100; c = ano mod 100; d = b div 4; e = b mod 4; f = (b + 8) div 25; g = (b - f + 1) div 3; h = (19a + b - d - g + 15) mod 30; i = c div 4; k = c mod 4; l = (32 + 2e + 2i - h - k) mod 7; m = (a + 11h + 22l) div 451; mês = (h + l - 7m + 114) div 31; dia = ((h + l - 7m + 114) mod 31) + 1",
+        "en": "Easter by the anonymous Gregorian algorithm (Meeus/Jones/Butcher). Steps: a = year mod 19; b = year div 100; c = year mod 100; d = b div 4; e = b mod 4; f = (b + 8) div 25; g = (b - f + 1) div 3; h = (19a + b - d - g + 15) mod 30; i = c div 4; k = c mod 4; l = (32 + 2e + 2i - h - k) mod 7; m = (a + 11h + 22l) div 451; month = (h + l - 7m + 114) div 31; day = ((h + l - 7m + 114) mod 31) + 1"
+      },
+      "provenance": "convention",
+      "sources": [],
+      "descriptor": {
+        "type": "custom",
+        "lean": "Brasil.Date.easterMeeus",
+        "steps": {
+          "pt-BR": [
+            "a = ano mod 19",
+            "b = ano div 100",
+            "c = ano mod 100",
+            "d = b div 4",
+            "e = b mod 4",
+            "f = (b + 8) div 25",
+            "g = (b - f + 1) div 3",
+            "h = (19a + b - d - g + 15) mod 30",
+            "i = c div 4",
+            "k = c mod 4",
+            "l = (32 + 2e + 2i - h - k) mod 7",
+            "m = (a + 11h + 22l) div 451",
+            "mês = (h + l - 7m + 114) div 31",
+            "dia = ((h + l - 7m + 114) mod 31) + 1"
+          ],
+          "en": [
+            "a = year mod 19",
+            "b = year div 100",
+            "c = year mod 100",
+            "d = b div 4",
+            "e = b mod 4",
+            "f = (b + 8) div 25",
+            "g = (b - f + 1) div 3",
+            "h = (19a + b - d - g + 15) mod 30",
+            "i = c div 4",
+            "k = c mod 4",
+            "l = (32 + 2e + 2i - h - k) mod 7",
+            "m = (a + 11h + 22l) div 451",
+            "month = (h + l - 7m + 114) div 31",
+            "day = ((h + l - 7m + 114) mod 31) + 1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "date.R12",
+      "text": {
+        "pt-BR": "Móveis a partir da Páscoa: Carnaval (terça) = Páscoa - 47 dias; Quarta de Cinzas = Páscoa - 46; Corpus Christi = Páscoa + 60. Usados só nas linhas do RJ (Carnaval, Corpus Christi) e do MA (Corpus Christi)",
+        "en": "Movable from Easter: Carnival (Tuesday) = Easter - 47 days; Ash Wednesday = Easter - 46; Corpus Christi = Easter + 60. Used only for the RJ rows (Carnival, Corpus Christi) and the MA row (Corpus Christi)"
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "dr-partc",
+          "locator": "dr-partc C2 (17/02/2026 e 04/06/2026)",
+          "status": "cited"
+        },
+        {
+          "id": "dr-partc",
+          "locator": "dr-partc C3 (RJ, MA)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "date.R13",
+      "text": {
+        "pt-BR": "SC: 25/11 é feriado. Se cai de segunda a sexta, passa para o domingo seguinte: esse domingo é o feriado, e 25/11 não é. Se cai no sábado ou no domingo, fica no próprio dia. Em 2026, 25/11 é quarta-feira e o feriado é 29/11. Pendente de decisão (ponto em aberto 3)",
+        "en": "SC: 25/11 is a holiday. If it falls Monday to Friday, it moves to the following Sunday: that Sunday is the holiday, and 25/11 is not. If it falls on a Saturday or Sunday, it stays on that day. In 2026, 25/11 is a Wednesday and the holiday is 29/11. Pending decision (open point 3)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-partc",
+          "locator": "dr-partc C3 (\"transfere automaticamente para o domingo subsequente\")",
+          "status": "cited"
+        }
+      ],
+      "descriptor": {
+        "type": "custom",
+        "lean": "Brasil.Date.scTransfer",
+        "steps": {
+          "pt-BR": [
+            "dia = 25/11 do ano",
+            "se dia cai no sábado ou no domingo: feriado = dia",
+            "senão: feriado = domingo seguinte a dia"
+          ],
+          "en": [
+            "day = 25/11 of the year",
+            "if day is a Saturday or Sunday: holiday = day",
+            "else: holiday = the Sunday after day"
+          ]
+        }
+      }
+    },
+    {
+      "id": "date.R14",
+      "text": {
+        "pt-BR": "Tabela de feriados: cada linha tem `uf` (ou `BR`), `rule`, `validFrom`, `validUntil`, `answer`, `name`, `source` e `status`. Uma data responde pelas linhas em vigor naquela data (limites incluídos; ausente = sem limite). Linha `not_holiday` não muda o resultado (dá `false`, como a ausência de linha). Linha `unsupported` põe a UF em espera (R7). Não há `asOf` (C-SIG-11)",
+        "en": "Holiday table: each row has `uf` (or `BR`), `rule`, `validFrom`, `validUntil`, `answer`, `name`, `source` and `status`. A date answers from the rows in force on that date (both limits inclusive; absent = no limit). A `not_holiday` row does not change the result (it gives `false`, like no row). An `unsupported` row puts its UF on hold (R7). There is no `asOf` (C-SIG-11)"
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "lei-14759-2023",
+          "locator": "lei-14759-2023 art. 2 (vigência do 20/11)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "date.R15",
+      "text": {
+        "pt-BR": "`getHolidays(ano, { uf })` devolve `list<Holiday>`, um registro por linha `holiday` com data no ano e em vigor naquela data. `Holiday` = `{ date, name, scope }` (ver Funções). Com `uf`, entram os nacionais (`BR`) e os da UF. Ordem: por `date` e depois por `scope` (C-NULL-2)",
+        "en": "`getHolidays(year, { uf })` returns `list<Holiday>`, one record per `holiday` row with a date in the year and in force on that date. `Holiday` = `{ date, name, scope }` (see Functions). With `uf`, the national (`BR`) and the UF's own are included. Order: by `date`, then by `scope` (C-NULL-2)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "date.R16",
+      "text": {
+        "pt-BR": "Ano é inteiro de 1 a 9999. Fora disso, `getHolidays` levanta `invalid_argument`, depois de checar as opções: `getHolidays(0, { uf: \"ES\" })` levanta `unsupported` (R7, C-SIG-12). Não há limite inferior nos dados: linha sem `validFrom` vale em qualquer ano. Pendente de decisão (ponto em aberto 4)",
+        "en": "A year is an integer from 1 to 9999. Outside that, `getHolidays` raises `invalid_argument`, after the options are checked: `getHolidays(0, { uf: \"ES\" })` raises `unsupported` (R7, C-SIG-12). The data has no lower limit: a row without `validFrom` applies in any year. Pending decision (open point 4)"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isHoliday": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o dia é feriado nacional ou, com uf, feriado nacional ou da UF.",
+        "en": "Tells whether the day is a national holiday, or with uf a national or UF holiday."
+      },
+      "params": [
+        {
+          "name": "date",
+          "type": "date"
+        }
+      ],
+      "options": [
+        {
+          "name": "uf",
+          "type": "uf",
+          "default": null,
+          "rule": "date.R8"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "date.R1",
+        "date.R2",
+        "date.R3",
+        "date.R4",
+        "date.R5",
+        "date.R6",
+        "date.R7",
+        "date.R8",
+        "date.R9",
+        "date.R10",
+        "date.R11",
+        "date.R12",
+        "date.R13",
+        "date.R14"
+      ],
+      "errors": [
+        "invalid_argument",
+        "unsupported"
+      ]
+    },
+    "getHolidays": {
+      "kind": "list",
+      "summary": {
+        "pt-BR": "Lista os feriados de um ano: nacionais e, com uf, os da UF.",
+        "en": "Lists the holidays of a year: national ones and, with uf, the UF's."
+      },
+      "params": [
+        {
+          "name": "year",
+          "type": "int"
+        }
+      ],
+      "options": [
+        {
+          "name": "uf",
+          "type": "uf",
+          "default": null,
+          "rule": "date.R8"
+        }
+      ],
+      "returns": {
+        "type": "list<Holiday>"
+      },
+      "rules": [
+        "date.R3",
+        "date.R4",
+        "date.R5",
+        "date.R6",
+        "date.R7",
+        "date.R8",
+        "date.R9",
+        "date.R10",
+        "date.R11",
+        "date.R12",
+        "date.R13",
+        "date.R14",
+        "date.R15",
+        "date.R16"
+      ],
+      "errors": [
+        "invalid_argument",
+        "unsupported"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "date.isHoliday.0001",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-01-01"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R3",
+        "date.R8"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lei-662-1949",
+        "locator": "art. 1 (redação da Lei 10.607/2002)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0002",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-12-25"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R3",
+        "date.R8"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lei-662-1949",
+        "locator": "art. 1 (redação da Lei 10.607/2002)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0003",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-10-12"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R3",
+        "date.R8"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lei-6802-1980",
+        "locator": "art. 1"
+      }
+    },
+    {
+      "id": "date.isHoliday.0004",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-11-20"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R3",
+        "date.R14"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lei-14759-2023",
+        "locator": "art. 1"
+      }
+    },
+    {
+      "id": "date.isHoliday.0005",
+      "fn": "date.isHoliday",
+      "args": [
+        "2023-11-20"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R3",
+        "date.R14"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lei-14759-2023",
+        "locator": "art. 2 (vigência na publicação, DOU 22/12/2023)"
+      },
+      "tags": [
+        "validFrom"
+      ]
+    },
+    {
+      "id": "date.isHoliday.0006",
+      "fn": "date.isHoliday",
+      "args": [
+        "2024-11-20"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R3",
+        "date.R14"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lei-14759-2023",
+        "locator": "art. 2 (vigência na publicação, DOU 22/12/2023)"
+      },
+      "tags": [
+        "validFrom"
+      ]
+    },
+    {
+      "id": "date.isHoliday.0007",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-12-25"
+      ],
+      "options": {
+        "uf": "SP"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R3",
+        "date.R6"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lei-662-1949",
+        "locator": "art. 1 (redação da Lei 10.607/2002)"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.isHoliday.0008",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-12-25"
+      ],
+      "options": {
+        "uf": "sp"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R3",
+        "date.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.isHoliday.0009",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-12-25"
+      ],
+      "options": {
+        "uf": " SP "
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.isHoliday.0010",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-07-09"
+      ],
+      "options": {
+        "uf": "SP"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (SP, Lei 9.497/1997)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0011",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-07-09"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R8"
+      }
+    },
+    {
+      "id": "date.isHoliday.0012",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-04-03"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R4",
+        "date.R11"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C2 (03/04/2026, Feriado Nacional)"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.isHoliday.0013",
+      "fn": "date.isHoliday",
+      "args": [
+        "2025-04-18"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R4",
+        "date.R11"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R11"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.isHoliday.0014",
+      "fn": "date.isHoliday",
+      "args": [
+        "2027-03-26"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R4",
+        "date.R11"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R11"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.isHoliday.0015",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-04-05"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R4",
+        "date.R11"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R11"
+      }
+    },
+    {
+      "id": "date.isHoliday.0016",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-02-17"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R5"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C2 (17/02/2026, ponto facultativo)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0017",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-06-04"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R5"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C2 (04/06/2026, ponto facultativo)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0018",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-10-30"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R5"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C2 (30/10/2026, ponto facultativo transferido)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0019",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-02-30"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-10"
+      }
+    },
+    {
+      "id": "date.isHoliday.0020",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-2-3"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-10"
+      }
+    },
+    {
+      "id": "date.isHoliday.0021",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-12-25T00:00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R1",
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-10"
+      }
+    },
+    {
+      "id": "date.isHoliday.0022",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-02-17"
+      ],
+      "options": {
+        "uf": "RJ"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R6",
+        "date.R12"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (RJ, Lei 5.243/2008)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0023",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-06-04"
+      ],
+      "options": {
+        "uf": "RJ"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R12"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (RJ, Lei 11.002/2025; ADI 7898 cited)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0024",
+      "fn": "date.isHoliday",
+      "args": [
+        "2024-02-13"
+      ],
+      "options": {
+        "uf": "RJ"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R12"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R12"
+      }
+    },
+    {
+      "id": "date.isHoliday.0025",
+      "fn": "date.isHoliday",
+      "args": [
+        "2027-05-27"
+      ],
+      "options": {
+        "uf": "RJ"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R12"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R12"
+      }
+    },
+    {
+      "id": "date.isHoliday.0026",
+      "fn": "date.isHoliday",
+      "args": [
+        "2024-05-30"
+      ],
+      "options": {
+        "uf": "RJ"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R12",
+        "date.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (RJ, Lei 11.002/2025)"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.isHoliday.0027",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-04-23"
+      ],
+      "options": {
+        "uf": "RJ"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (RJ, Lei 5.198/2008)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0028",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-06-04"
+      ],
+      "options": {
+        "uf": "MA"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R6",
+        "date.R12"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (MA, Lei 11.539/2021)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0029",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-07-25"
+      ],
+      "options": {
+        "uf": "AP"
+      },
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (AP, ADI 4820; Lei 2.430/2019)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0030",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-06-18"
+      ],
+      "options": {
+        "uf": "RO"
+      },
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (RO, ADI 3940)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0031",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-12-19"
+      ],
+      "options": {
+        "uf": "PR"
+      },
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (PR, Lei 18.384/2014)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0032",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-12-08"
+      ],
+      "options": {
+        "uf": "AL"
+      },
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (AL, ponto facultativo)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0033",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-06-24"
+      ],
+      "options": {
+        "uf": "AL"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (AL, Norma SAPL 3363)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0034",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-06-23"
+      ],
+      "options": {
+        "uf": "BA"
+      },
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (BA, ponto facultativo)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0035",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-07-02"
+      ],
+      "options": {
+        "uf": "BA"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R9"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (BA, Constituição art. 6 §3)"
+      },
+      "tags": [
+        "unconfirmed"
+      ]
+    },
+    {
+      "id": "date.isHoliday.0036",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-04-21"
+      ],
+      "options": {
+        "uf": "MG"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R3",
+        "date.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (MG, data magna)"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.isHoliday.0037",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-04-21"
+      ],
+      "options": {
+        "uf": "DF"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (DF, Lei Distrital 72/1989)"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.isHoliday.0038",
+      "fn": "date.isHoliday",
+      "args": [
+        "2027-01-04"
+      ],
+      "options": {
+        "uf": "RO"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (RO, Norma SAPL 4958)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0039",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-03-08"
+      ],
+      "options": {
+        "uf": "AC"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (AC, dia da mulher)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0040",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-08-05"
+      ],
+      "options": {
+        "uf": "PB"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (PB, Norma SAPL 11988)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0041",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-10-19"
+      ],
+      "options": {
+        "uf": "PI"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (PI, Norma SAPL 5849)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0042",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-07-28"
+      ],
+      "options": {
+        "uf": "MA"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (MA, Lei 2.457/1964)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0043",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-07-26"
+      ],
+      "options": {
+        "uf": "GO"
+      },
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (GO, Lei 20.756/2020: pontos facultativos)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0044",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-12-25"
+      ],
+      "options": {
+        "uf": "MT"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R8",
+        "date.R9"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lei-662-1949",
+        "locator": "art. 1 (redação da Lei 10.607/2002)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0045",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-06-04"
+      ],
+      "options": {
+        "uf": "MT"
+      },
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R9",
+        "date.R5"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (MT, nenhum feriado confirmado)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0046",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-11-25"
+      ],
+      "options": {
+        "uf": "SC"
+      },
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R13",
+        "date.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (SC, Lei 18.531/2022: transferência)"
+      }
+    },
+    {
+      "id": "date.isHoliday.0047",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-11-29"
+      ],
+      "options": {
+        "uf": "SC"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R13"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.isHoliday.0048",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-11-29"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R8"
+      }
+    },
+    {
+      "id": "date.isHoliday.0049",
+      "fn": "date.isHoliday",
+      "args": [
+        "2028-11-25"
+      ],
+      "options": {
+        "uf": "SC"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R13"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.isHoliday.0050",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-12-08"
+      ],
+      "options": {
+        "uf": "AM"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7",
+        "date.R9",
+        "date.R10"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-58"
+      },
+      "tags": [
+        "unconfirmed"
+      ]
+    },
+    {
+      "id": "date.isHoliday.0051",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-03-19"
+      ],
+      "options": {
+        "uf": "CE"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7",
+        "date.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-48"
+      }
+    },
+    {
+      "id": "date.isHoliday.0052",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-03-06"
+      ],
+      "options": {
+        "uf": "PE"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7",
+        "date.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-48"
+      },
+      "tags": [
+        "unconfirmed"
+      ]
+    },
+    {
+      "id": "date.isHoliday.0053",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-07-08"
+      ],
+      "options": {
+        "uf": "SE"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-57"
+      }
+    },
+    {
+      "id": "date.isHoliday.0054",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-12-25"
+      ],
+      "options": {
+        "uf": "ES"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-70"
+      }
+    },
+    {
+      "id": "date.isHoliday.0055",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-10-11"
+      ],
+      "options": {
+        "uf": "MS"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-57"
+      }
+    },
+    {
+      "id": "date.isHoliday.0056",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-10-05"
+      ],
+      "options": {
+        "uf": "TO"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-57"
+      }
+    },
+    {
+      "id": "date.isHoliday.0057",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-12-25"
+      ],
+      "options": {
+        "uf": "RN"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-57"
+      }
+    },
+    {
+      "id": "date.isHoliday.0058",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-12-25"
+      ],
+      "options": {
+        "uf": "RS"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-57"
+      }
+    },
+    {
+      "id": "date.isHoliday.0059",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-10-05"
+      ],
+      "options": {
+        "uf": "RR"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-57"
+      }
+    },
+    {
+      "id": "date.isHoliday.0060",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-02-30"
+      ],
+      "options": {
+        "uf": "ES"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7",
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-70"
+      }
+    },
+    {
+      "id": "date.isHoliday.0061",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-12-25"
+      ],
+      "options": {
+        "uf": "XX"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "date.isHoliday.0062",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-12-25"
+      ],
+      "options": {
+        "uf": ""
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "date.isHoliday.0063",
+      "fn": "date.isHoliday",
+      "args": [
+        "2026-12-25"
+      ],
+      "options": {
+        "state": "SP"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-1"
+      },
+      "tags": [
+        "unknown-option"
+      ]
+    },
+    {
+      "id": "date.getHolidays.0001",
+      "fn": "date.getHolidays",
+      "args": [
+        2026
+      ],
+      "expect": {
+        "returns": [
+          {
+            "date": "2026-01-01",
+            "name": "Confraternização Universal",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-04-03",
+            "name": "Sexta-feira Santa",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-04-21",
+            "name": "Tiradentes",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-05-01",
+            "name": "Dia do Trabalho",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-09-07",
+            "name": "Independência do Brasil",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-10-12",
+            "name": "Nossa Senhora Aparecida",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-11-02",
+            "name": "Finados",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-11-15",
+            "name": "Proclamação da República",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-11-20",
+            "name": "Dia Nacional de Zumbi e da Consciência Negra",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Natal",
+            "scope": "BR"
+          }
+        ]
+      },
+      "rules": [
+        "date.R3",
+        "date.R4",
+        "date.R5",
+        "date.R14",
+        "date.R15"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C2 (calendário federal de 2026; Sexta-feira Santa, nacional)"
+      }
+    },
+    {
+      "id": "date.getHolidays.0002",
+      "fn": "date.getHolidays",
+      "args": [
+        2026
+      ],
+      "options": {
+        "uf": "SP"
+      },
+      "expect": {
+        "returns": [
+          {
+            "date": "2026-01-01",
+            "name": "Confraternização Universal",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-04-03",
+            "name": "Sexta-feira Santa",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-04-21",
+            "name": "Tiradentes",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-05-01",
+            "name": "Dia do Trabalho",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-07-09",
+            "name": "Revolução Constitucionalista de 1932",
+            "scope": "SP"
+          },
+          {
+            "date": "2026-09-07",
+            "name": "Independência do Brasil",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-10-12",
+            "name": "Nossa Senhora Aparecida",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-11-02",
+            "name": "Finados",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-11-15",
+            "name": "Proclamação da República",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-11-20",
+            "name": "Dia Nacional de Zumbi e da Consciência Negra",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Natal",
+            "scope": "BR"
+          }
+        ]
+      },
+      "rules": [
+        "date.R3",
+        "date.R6",
+        "date.R15"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C2 e C3 (SP, Lei 9.497/1997)"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.getHolidays.0003",
+      "fn": "date.getHolidays",
+      "args": [
+        2026
+      ],
+      "options": {
+        "uf": "RJ"
+      },
+      "expect": {
+        "returns": [
+          {
+            "date": "2026-01-01",
+            "name": "Confraternização Universal",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-02-17",
+            "name": "Carnaval (terça-feira)",
+            "scope": "RJ"
+          },
+          {
+            "date": "2026-04-03",
+            "name": "Sexta-feira Santa",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-04-21",
+            "name": "Tiradentes",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-04-23",
+            "name": "São Jorge",
+            "scope": "RJ"
+          },
+          {
+            "date": "2026-05-01",
+            "name": "Dia do Trabalho",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-06-04",
+            "name": "Corpus Christi",
+            "scope": "RJ"
+          },
+          {
+            "date": "2026-09-07",
+            "name": "Independência do Brasil",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-10-12",
+            "name": "Nossa Senhora Aparecida",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-11-02",
+            "name": "Finados",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-11-15",
+            "name": "Proclamação da República",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-11-20",
+            "name": "Dia Nacional de Zumbi e da Consciência Negra",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Natal",
+            "scope": "BR"
+          }
+        ]
+      },
+      "rules": [
+        "date.R6",
+        "date.R12",
+        "date.R15"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-partc",
+        "locator": "C3 (RJ, Leis 5.198/2008, 5.243/2008, 11.002/2025)"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.getHolidays.0004",
+      "fn": "date.getHolidays",
+      "args": [
+        2026
+      ],
+      "options": {
+        "uf": "SC"
+      },
+      "expect": {
+        "returns": [
+          {
+            "date": "2026-01-01",
+            "name": "Confraternização Universal",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-04-03",
+            "name": "Sexta-feira Santa",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-04-21",
+            "name": "Tiradentes",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-05-01",
+            "name": "Dia do Trabalho",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-08-11",
+            "name": "Criação da Capitania de Santa Catarina",
+            "scope": "SC"
+          },
+          {
+            "date": "2026-09-07",
+            "name": "Independência do Brasil",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-10-12",
+            "name": "Nossa Senhora Aparecida",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-11-02",
+            "name": "Finados",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-11-15",
+            "name": "Proclamação da República",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-11-20",
+            "name": "Dia Nacional de Zumbi e da Consciência Negra",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-11-29",
+            "name": "Dia de Santa Catarina de Alexandria",
+            "scope": "SC"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Natal",
+            "scope": "BR"
+          }
+        ]
+      },
+      "rules": [
+        "date.R13",
+        "date.R15"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R13"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.getHolidays.0005",
+      "fn": "date.getHolidays",
+      "args": [
+        2026
+      ],
+      "options": {
+        "uf": "MT"
+      },
+      "expect": {
+        "returns": [
+          {
+            "date": "2026-01-01",
+            "name": "Confraternização Universal",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-04-03",
+            "name": "Sexta-feira Santa",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-04-21",
+            "name": "Tiradentes",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-05-01",
+            "name": "Dia do Trabalho",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-09-07",
+            "name": "Independência do Brasil",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-10-12",
+            "name": "Nossa Senhora Aparecida",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-11-02",
+            "name": "Finados",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-11-15",
+            "name": "Proclamação da República",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-11-20",
+            "name": "Dia Nacional de Zumbi e da Consciência Negra",
+            "scope": "BR"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Natal",
+            "scope": "BR"
+          }
+        ]
+      },
+      "rules": [
+        "date.R9",
+        "date.R15"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R9"
+      }
+    },
+    {
+      "id": "date.getHolidays.0006",
+      "fn": "date.getHolidays",
+      "args": [
+        2026
+      ],
+      "options": {
+        "uf": "ES"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-57"
+      }
+    },
+    {
+      "id": "date.getHolidays.0007",
+      "fn": "date.getHolidays",
+      "args": [
+        2026
+      ],
+      "options": {
+        "uf": "XX"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "date.getHolidays.0008",
+      "fn": "date.getHolidays",
+      "args": [
+        0
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "date.R16"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R16"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.getHolidays.0009",
+      "fn": "date.getHolidays",
+      "args": [
+        10000
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "date.R16"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R16"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.getHolidays.0010",
+      "fn": "date.getHolidays",
+      "args": [
+        2024
+      ],
+      "expect": {
+        "returns": [
+          {
+            "date": "2024-01-01",
+            "name": "Confraternização Universal",
+            "scope": "BR"
+          },
+          {
+            "date": "2024-03-29",
+            "name": "Sexta-feira Santa",
+            "scope": "BR"
+          },
+          {
+            "date": "2024-04-21",
+            "name": "Tiradentes",
+            "scope": "BR"
+          },
+          {
+            "date": "2024-05-01",
+            "name": "Dia do Trabalho",
+            "scope": "BR"
+          },
+          {
+            "date": "2024-09-07",
+            "name": "Independência do Brasil",
+            "scope": "BR"
+          },
+          {
+            "date": "2024-10-12",
+            "name": "Nossa Senhora Aparecida",
+            "scope": "BR"
+          },
+          {
+            "date": "2024-11-02",
+            "name": "Finados",
+            "scope": "BR"
+          },
+          {
+            "date": "2024-11-15",
+            "name": "Proclamação da República",
+            "scope": "BR"
+          },
+          {
+            "date": "2024-11-20",
+            "name": "Dia Nacional de Zumbi e da Consciência Negra",
+            "scope": "BR"
+          },
+          {
+            "date": "2024-12-25",
+            "name": "Natal",
+            "scope": "BR"
+          }
+        ]
+      },
+      "rules": [
+        "date.R3",
+        "date.R11",
+        "date.R14",
+        "date.R15"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R11"
+      }
+    },
+    {
+      "id": "date.getHolidays.0011",
+      "fn": "date.getHolidays",
+      "args": [
+        2025
+      ],
+      "expect": {
+        "returns": [
+          {
+            "date": "2025-01-01",
+            "name": "Confraternização Universal",
+            "scope": "BR"
+          },
+          {
+            "date": "2025-04-18",
+            "name": "Sexta-feira Santa",
+            "scope": "BR"
+          },
+          {
+            "date": "2025-04-21",
+            "name": "Tiradentes",
+            "scope": "BR"
+          },
+          {
+            "date": "2025-05-01",
+            "name": "Dia do Trabalho",
+            "scope": "BR"
+          },
+          {
+            "date": "2025-09-07",
+            "name": "Independência do Brasil",
+            "scope": "BR"
+          },
+          {
+            "date": "2025-10-12",
+            "name": "Nossa Senhora Aparecida",
+            "scope": "BR"
+          },
+          {
+            "date": "2025-11-02",
+            "name": "Finados",
+            "scope": "BR"
+          },
+          {
+            "date": "2025-11-15",
+            "name": "Proclamação da República",
+            "scope": "BR"
+          },
+          {
+            "date": "2025-11-20",
+            "name": "Dia Nacional de Zumbi e da Consciência Negra",
+            "scope": "BR"
+          },
+          {
+            "date": "2025-12-25",
+            "name": "Natal",
+            "scope": "BR"
+          }
+        ]
+      },
+      "rules": [
+        "date.R4",
+        "date.R11",
+        "date.R15"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R11"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.getHolidays.0012",
+      "fn": "date.getHolidays",
+      "args": [
+        2027
+      ],
+      "expect": {
+        "returns": [
+          {
+            "date": "2027-01-01",
+            "name": "Confraternização Universal",
+            "scope": "BR"
+          },
+          {
+            "date": "2027-03-26",
+            "name": "Sexta-feira Santa",
+            "scope": "BR"
+          },
+          {
+            "date": "2027-04-21",
+            "name": "Tiradentes",
+            "scope": "BR"
+          },
+          {
+            "date": "2027-05-01",
+            "name": "Dia do Trabalho",
+            "scope": "BR"
+          },
+          {
+            "date": "2027-09-07",
+            "name": "Independência do Brasil",
+            "scope": "BR"
+          },
+          {
+            "date": "2027-10-12",
+            "name": "Nossa Senhora Aparecida",
+            "scope": "BR"
+          },
+          {
+            "date": "2027-11-02",
+            "name": "Finados",
+            "scope": "BR"
+          },
+          {
+            "date": "2027-11-15",
+            "name": "Proclamação da República",
+            "scope": "BR"
+          },
+          {
+            "date": "2027-11-20",
+            "name": "Dia Nacional de Zumbi e da Consciência Negra",
+            "scope": "BR"
+          },
+          {
+            "date": "2027-12-25",
+            "name": "Natal",
+            "scope": "BR"
+          }
+        ]
+      },
+      "rules": [
+        "date.R4",
+        "date.R11",
+        "date.R15"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R11"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.getHolidays.0013",
+      "fn": "date.getHolidays",
+      "args": [
+        2023
+      ],
+      "expect": {
+        "returns": [
+          {
+            "date": "2023-01-01",
+            "name": "Confraternização Universal",
+            "scope": "BR"
+          },
+          {
+            "date": "2023-04-07",
+            "name": "Sexta-feira Santa",
+            "scope": "BR"
+          },
+          {
+            "date": "2023-04-21",
+            "name": "Tiradentes",
+            "scope": "BR"
+          },
+          {
+            "date": "2023-05-01",
+            "name": "Dia do Trabalho",
+            "scope": "BR"
+          },
+          {
+            "date": "2023-09-07",
+            "name": "Independência do Brasil",
+            "scope": "BR"
+          },
+          {
+            "date": "2023-10-12",
+            "name": "Nossa Senhora Aparecida",
+            "scope": "BR"
+          },
+          {
+            "date": "2023-11-02",
+            "name": "Finados",
+            "scope": "BR"
+          },
+          {
+            "date": "2023-11-15",
+            "name": "Proclamação da República",
+            "scope": "BR"
+          },
+          {
+            "date": "2023-12-25",
+            "name": "Natal",
+            "scope": "BR"
+          }
+        ]
+      },
+      "rules": [
+        "date.R3",
+        "date.R14",
+        "date.R15"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lei-14759-2023",
+        "locator": "art. 2 (sem 20/11 em 2023)"
+      },
+      "tags": [
+        "validFrom"
+      ]
+    },
+    {
+      "id": "date.getHolidays.0014",
+      "fn": "date.getHolidays",
+      "args": [
+        0
+      ],
+      "options": {
+        "uf": "ES"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7",
+        "date.R16"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-12"
+      }
+    }
+  ]
+}

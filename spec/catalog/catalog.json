@@ -1,0 +1,4962 @@
+{
+ "catalogVersion": "1.0.0-draft.1",
+ "specVersion": "0.1.0",
+ "functions": [
+  {
+   "id": "date.addBusinessDays",
+   "domain": "date",
+   "op": "addBusinessDays",
+   "family": "calendar",
+   "kind": "calendar",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [
+    {
+     "item": "State holidays for 7 UFs",
+     "decision": "DEC-57",
+     "behaviour": "passing one of these UFs as uf raises unsupported for every date (DEC-70); without uf the national scope works"
+    },
+    {
+     "item": "Conflict rows AM 08/12, CE 25/03, PE 06/03",
+     "decision": "DEC-48",
+     "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
+    }
+   ],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "lei-662-1949",
+    "lei-6802-1980",
+    "lei-14759-2023",
+    "lei-9093-1995",
+    "dr-partc"
+   ],
+   "note": "DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+  },
+  {
+   "id": "date.convertToWords",
+   "domain": "date",
+   "op": "convertToWords",
+   "family": "calendar",
+   "kind": "convert",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "lei-662-1949",
+    "lei-6802-1980",
+    "lei-14759-2023",
+    "lei-9093-1995",
+    "dr-partc"
+   ],
+   "note": "DEC-60: our own words spec. DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+  },
+  {
+   "id": "date.differenceInBusinessDays",
+   "domain": "date",
+   "op": "differenceInBusinessDays",
+   "family": "calendar",
+   "kind": "calendar",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [
+    {
+     "item": "State holidays for 7 UFs",
+     "decision": "DEC-57",
+     "behaviour": "passing one of these UFs as uf raises unsupported for every date (DEC-70); without uf the national scope works"
+    },
+    {
+     "item": "Conflict rows AM 08/12, CE 25/03, PE 06/03",
+     "decision": "DEC-48",
+     "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
+    }
+   ],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "lei-662-1949",
+    "lei-6802-1980",
+    "lei-14759-2023",
+    "lei-9093-1995",
+    "dr-partc"
+   ],
+   "note": "DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+  },
+  {
+   "id": "date.getHolidays",
+   "domain": "date",
+   "op": "getHolidays",
+   "family": "calendar",
+   "kind": "list",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [
+    {
+     "item": "State holidays for ES, MS, RN, RS, RR, SE, TO",
+     "decision": "DEC-57",
+     "behaviour": "passing one of these UFs as uf raises unsupported for every date (DEC-70); without uf the national scope works"
+    },
+    {
+     "item": "Conflict rows AM 08/12, CE 25/03, PE 06/03",
+     "decision": "DEC-48",
+     "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
+    }
+   ],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "lei-662-1949",
+    "lei-6802-1980",
+    "lei-14759-2023",
+    "lei-9093-1995",
+    "mgi-portaria-11460-2025",
+    "stf-adi-7898",
+    "stf-adi-4820",
+    "stf-adi-3940",
+    "dr-partc"
+   ],
+   "note": "DEC-57, DEC-58, DEC-73, DEC-88: getHolidays(year, options?) lists the rows in force that year, with names."
+  },
+  {
+   "id": "date.isBusinessDay",
+   "domain": "date",
+   "op": "isBusinessDay",
+   "family": "calendar",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [
+    {
+     "item": "State holidays for ES, MS, RN, RS, RR, SE, TO",
+     "decision": "DEC-57",
+     "behaviour": "passing one of these UFs as uf raises unsupported for every date (DEC-70); without uf the national scope works"
+    },
+    {
+     "item": "Conflict rows AM 08/12, CE 25/03, PE 06/03",
+     "decision": "DEC-48",
+     "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
+    }
+   ],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "lei-662-1949",
+    "lei-6802-1980",
+    "lei-14759-2023",
+    "lei-9093-1995",
+    "dr-partc"
+   ],
+   "note": "DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+  },
+  {
+   "id": "date.isHoliday",
+   "domain": "date",
+   "op": "isHoliday",
+   "family": "calendar",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [
+    {
+     "item": "State holidays for ES, MS, RN, RS, RR, SE, TO",
+     "decision": "DEC-57",
+     "behaviour": "passing one of these UFs as uf raises unsupported for every date (DEC-70); without uf the national scope works"
+    },
+    {
+     "item": "Municipal holidays (e.g. Manaus 8 Dec)",
+     "decision": "DEC-58",
+     "behaviour": "out of v1.0; no municipal scope"
+    },
+    {
+     "item": "Conflict rows AM 08/12, CE 25/03, PE 06/03",
+     "decision": "DEC-48",
+     "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
+    }
+   ],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "lei-662-1949",
+    "lei-6802-1980",
+    "lei-14759-2023",
+    "lei-9093-1995",
+    "mgi-portaria-11460-2025",
+    "stf-adi-7898",
+    "stf-adi-4820",
+    "stf-adi-3940",
+    "dr-partc"
+   ],
+   "note": "DEC-57, DEC-58, DEC-73, DEC-88: answers from the holiday row table in the contract; state rows are cited until their laws are vendored."
+  },
+  {
+   "id": "date.subBusinessDays",
+   "domain": "date",
+   "op": "subBusinessDays",
+   "family": "calendar",
+   "kind": "calendar",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [
+    {
+     "item": "State holidays for 7 UFs",
+     "decision": "DEC-57",
+     "behaviour": "passing one of these UFs as uf raises unsupported for every date (DEC-70); without uf the national scope works"
+    },
+    {
+     "item": "Conflict rows AM 08/12, CE 25/03, PE 06/03",
+     "decision": "DEC-48",
+     "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
+    }
+   ],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "lei-662-1949",
+    "lei-6802-1980",
+    "lei-14759-2023",
+    "lei-9093-1995",
+    "dr-partc"
+   ],
+   "note": "DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+  },
+  {
+   "id": "caepf.format",
+   "domain": "caepf",
+   "op": "format",
+   "family": "check-digit-documents",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "in-rfb-1828-2018",
+    "dr-a8"
+   ],
+   "note": "DEC-60: +12 mod 100 offset."
+  },
+  {
+   "id": "caepf.isValid",
+   "domain": "caepf",
+   "op": "isValid",
+   "family": "check-digit-documents",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "in-rfb-1828-2018",
+    "dr-a8"
+   ],
+   "note": "DEC-60: +12 mod 100 offset."
+  },
+  {
+   "id": "caepf.parse",
+   "domain": "caepf",
+   "op": "parse",
+   "family": "check-digit-documents",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "in-rfb-1828-2018",
+    "dr-a8"
+   ],
+   "note": "DEC-60: +12 mod 100 offset."
+  },
+  {
+   "id": "cei.format",
+   "domain": "cei",
+   "op": "format",
+   "family": "check-digit-documents",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "in-rfb-1828-2018",
+    "dr-a8"
+   ],
+   "note": "DEC-60."
+  },
+  {
+   "id": "cei.isValid",
+   "domain": "cei",
+   "op": "isValid",
+   "family": "check-digit-documents",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "in-rfb-1828-2018",
+    "dr-a8"
+   ],
+   "note": "DEC-60."
+  },
+  {
+   "id": "cei.parse",
+   "domain": "cei",
+   "op": "parse",
+   "family": "check-digit-documents",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "in-rfb-1828-2018",
+    "dr-a8"
+   ],
+   "note": "DEC-60."
+  },
+  {
+   "id": "cnh.format",
+   "domain": "cnh",
+   "op": "format",
+   "family": "check-digit-documents",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-43",
+    "reason": "No source gives a display mask for the CNH."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "res-contran-1020-2025",
+    "res-contran-886-2021",
+    "dr-a3"
+   ],
+   "note": "DEC-63: structure official (Res. 1.020/2025 art. 10, read); check digit with dsc step is consensus. Open: Res. 192/2006 weights; letters in 'caracteres'."
+  },
+  {
+   "id": "cnh.generate",
+   "domain": "cnh",
+   "op": "generate",
+   "family": "check-digit-documents",
+   "kind": "generate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "res-contran-1020-2025",
+    "res-contran-886-2021",
+    "dr-a3"
+   ],
+   "note": "DEC-63: structure official (Res. 1.020/2025 art. 10, read); check digit with dsc step is consensus. Open: Res. 192/2006 weights; letters in 'caracteres'."
+  },
+  {
+   "id": "cnh.isValid",
+   "domain": "cnh",
+   "op": "isValid",
+   "family": "check-digit-documents",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "res-contran-1020-2025",
+    "res-contran-886-2021",
+    "dr-a3"
+   ],
+   "note": "DEC-63: dsc step; reject all-same digits (consensus). DEC-63: structure official (Res. 1.020/2025 art. 10, read); check digit with dsc step is consensus. Open: Res. 192/2006 weights; letters in 'caracteres'."
+  },
+  {
+   "id": "cnh.parse",
+   "domain": "cnh",
+   "op": "parse",
+   "family": "check-digit-documents",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "official",
+   "sourceStatus": "read",
+   "sources": [
+    "res-contran-1020-2025",
+    "res-contran-886-2021",
+    "dr-a3"
+   ],
+   "note": "DEC-63: structure official (Res. 1.020/2025 art. 10, read); check digit with dsc step is consensus. Open: Res. 192/2006 weights; letters in 'caracteres'."
+  },
+  {
+   "id": "cno.format",
+   "domain": "cno",
+   "op": "format",
+   "family": "check-digit-documents",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "in-rfb-1845-2018",
+    "serpro-cno",
+    "dr-a8"
+   ],
+   "note": "DEC-60: CNO keeps the CEI number and its check digit."
+  },
+  {
+   "id": "cno.isValid",
+   "domain": "cno",
+   "op": "isValid",
+   "family": "check-digit-documents",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "in-rfb-1845-2018",
+    "serpro-cno",
+    "dr-a8"
+   ],
+   "note": "DEC-60: CNO keeps the CEI number and its check digit."
+  },
+  {
+   "id": "cno.parse",
+   "domain": "cno",
+   "op": "parse",
+   "family": "check-digit-documents",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "in-rfb-1845-2018",
+    "serpro-cno",
+    "dr-a8"
+   ],
+   "note": "DEC-60: CNO keeps the CEI number and its check digit."
+  },
+  {
+   "id": "cnpj.format",
+   "domain": "cnpj",
+   "op": "format",
+   "family": "check-digit-documents",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
+   "sources": [
+    "rfb-faq-cnpj-alfa",
+    "in-rfb-2229-2024",
+    "dr-a1"
+   ],
+   "note": "Alphanumeric supported; lower-case letters are upper-cased first (DEC-13). Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
+  },
+  {
+   "id": "cnpj.generate",
+   "domain": "cnpj",
+   "op": "generate",
+   "family": "check-digit-documents",
+   "kind": "generate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "rfb-faq-cnpj-alfa",
+    "in-rfb-2229-2024",
+    "dr-a1"
+   ],
+   "note": "Alphanumeric supported; lower-case letters are upper-cased first (DEC-13). Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
+  },
+  {
+   "id": "cnpj.getInfo",
+   "domain": "cnpj",
+   "op": "getInfo",
+   "family": "check-digit-documents",
+   "kind": "inspect",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "rfb-faq-cnpj-alfa",
+    "in-rfb-2229-2024",
+    "dr-a1"
+   ],
+   "note": "Alphanumeric supported; lower-case letters are upper-cased first (DEC-13). Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
+  },
+  {
+   "id": "cnpj.isValid",
+   "domain": "cnpj",
+   "op": "isValid",
+   "family": "check-digit-documents",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "rfb-faq-cnpj-alfa",
+    "in-rfb-2229-2024",
+    "dr-a1"
+   ],
+   "note": "Alphanumeric supported; lower-case letters are upper-cased first (DEC-13). Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
+  },
+  {
+   "id": "cnpj.parse",
+   "domain": "cnpj",
+   "op": "parse",
+   "family": "check-digit-documents",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
+   "sources": [
+    "rfb-faq-cnpj-alfa",
+    "in-rfb-2229-2024",
+    "dr-a1"
+   ],
+   "note": "Alphanumeric supported; lower-case letters are upper-cased first (DEC-13). Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
+  },
+  {
+   "id": "cns.format",
+   "domain": "cns",
+   "op": "format",
+   "family": "check-digit-documents",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "portaria-gm-ms-940-2011",
+    "dr-a7"
+   ],
+   "note": "DEC-60: provisional numbers (7-9) rule from consensus."
+  },
+  {
+   "id": "cns.isValid",
+   "domain": "cns",
+   "op": "isValid",
+   "family": "check-digit-documents",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "portaria-gm-ms-940-2011",
+    "dr-a7"
+   ],
+   "note": "DEC-60: provisional numbers (7-9) rule from consensus."
+  },
+  {
+   "id": "cns.parse",
+   "domain": "cns",
+   "op": "parse",
+   "family": "check-digit-documents",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "portaria-gm-ms-940-2011",
+    "dr-a7"
+   ],
+   "note": "DEC-60: provisional numbers (7-9) rule from consensus."
+  },
+  {
+   "id": "cpf.format",
+   "domain": "cpf",
+   "op": "format",
+   "family": "check-digit-documents",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "lei-14534-2023",
+    "dr-a1",
+    "obmep-cpf",
+    "lei-15321-2025"
+   ],
+   "note": "DEC-61: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean model, `lean-cpf-model`)."
+  },
+  {
+   "id": "cpf.generate",
+   "domain": "cpf",
+   "op": "generate",
+   "family": "check-digit-documents",
+   "kind": "generate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "lei-14534-2023",
+    "dr-a1",
+    "obmep-cpf"
+   ],
+   "note": "DEC-61: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean model, `lean-cpf-model`)."
+  },
+  {
+   "id": "cpf.getInfo",
+   "domain": "cpf",
+   "op": "getInfo",
+   "family": "check-digit-documents",
+   "kind": "inspect",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "lei-14534-2023",
+    "dr-a1",
+    "obmep-cpf"
+   ],
+   "note": "DEC-61: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean model, `lean-cpf-model`)."
+  },
+  {
+   "id": "cpf.isValid",
+   "domain": "cpf",
+   "op": "isValid",
+   "family": "check-digit-documents",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "lei-14534-2023",
+    "dr-a1",
+    "obmep-cpf"
+   ],
+   "note": "DEC-61: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean model, `lean-cpf-model`)."
+  },
+  {
+   "id": "cpf.parse",
+   "domain": "cpf",
+   "op": "parse",
+   "family": "check-digit-documents",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "lei-14534-2023",
+    "dr-a1",
+    "obmep-cpf"
+   ],
+   "note": "DEC-61: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean model, `lean-cpf-model`)."
+  },
+  {
+   "id": "pis.format",
+   "domain": "pis",
+   "op": "format",
+   "family": "check-digit-documents",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "siprev-rv03",
+    "ans-sib-xml-2019",
+    "dr-a6"
+   ],
+   "note": "DEC-62: SIPREV RV_03 algorithm. Checks shape only (C-SIG-2)."
+  },
+  {
+   "id": "pis.generate",
+   "domain": "pis",
+   "op": "generate",
+   "family": "check-digit-documents",
+   "kind": "generate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "siprev-rv03",
+    "ans-sib-xml-2019",
+    "dr-a6"
+   ],
+   "note": "DEC-62: SIPREV RV_03 algorithm; never returns all-zero."
+  },
+  {
+   "id": "pis.isValid",
+   "domain": "pis",
+   "op": "isValid",
+   "family": "check-digit-documents",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "siprev-rv03",
+    "ans-sib-xml-2019",
+    "dr-a6"
+   ],
+   "note": "DEC-62: SIPREV RV_03 algorithm; all-zero rejected (convention; the ANS code accepts it)."
+  },
+  {
+   "id": "pis.parse",
+   "domain": "pis",
+   "op": "parse",
+   "family": "check-digit-documents",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "siprev-rv03",
+    "ans-sib-xml-2019",
+    "dr-a6"
+   ],
+   "note": "DEC-62: SIPREV RV_03 algorithm. Checks shape only (C-SIG-2)."
+  },
+  {
+   "id": "renavam.generate",
+   "domain": "renavam",
+   "op": "generate",
+   "family": "check-digit-documents",
+   "kind": "generate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "portaria-denatran-27-2013",
+    "dr-a9"
+   ],
+   "note": "DEC-60: Portaria says only 'peso 9'; weights from consensus."
+  },
+  {
+   "id": "renavam.isValid",
+   "domain": "renavam",
+   "op": "isValid",
+   "family": "check-digit-documents",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "portaria-denatran-27-2013",
+    "dr-a9"
+   ],
+   "note": "DEC-60: Portaria says only 'peso 9'; weights from consensus."
+  },
+  {
+   "id": "rg.format",
+   "domain": "rg",
+   "op": "format",
+   "family": "check-digit-documents",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "decreto-10977-2022",
+    "dr-a5"
+   ],
+   "note": "DEC-56: SP, RJ, MG check digits as consensus; other UFs format only. No RG vector from a real document yet."
+  },
+  {
+   "id": "rg.generate",
+   "domain": "rg",
+   "op": "generate",
+   "family": "check-digit-documents",
+   "kind": "generate",
+   "package": "core",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "decreto-10977-2022",
+    "dr-a5"
+   ],
+   "note": "SP, RJ, MG only (DEC-56); other UFs raise unsupported. DEC-56: SP, RJ, MG check digits as consensus; other UFs format only. No RG vector from a real document yet."
+  },
+  {
+   "id": "rg.isValid",
+   "domain": "rg",
+   "op": "isValid",
+   "family": "check-digit-documents",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [
+    {
+     "item": "Check digit for UFs other than SP, RJ, MG",
+     "decision": "DEC-56",
+     "behaviour": "format-only check; option checkDigit raises unsupported"
+    }
+   ],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "decreto-10977-2022",
+    "dr-a5"
+   ],
+   "note": "DEC-56: SP, RJ, MG check digits as consensus; other UFs format only. No RG vector from a real document yet."
+  },
+  {
+   "id": "rg.parse",
+   "domain": "rg",
+   "op": "parse",
+   "family": "check-digit-documents",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "decreto-10977-2022",
+    "dr-a5"
+   ],
+   "note": "DEC-56: SP, RJ, MG check digits as consensus; other UFs format only. No RG vector from a real document yet."
+  },
+  {
+   "id": "suframa.format",
+   "domain": "suframa",
+   "op": "format",
+   "family": "check-digit-documents",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "nfe-nt-2026-002",
+    "dr-a12"
+   ],
+   "note": "DEC-60."
+  },
+  {
+   "id": "suframa.generate",
+   "domain": "suframa",
+   "op": "generate",
+   "family": "check-digit-documents",
+   "kind": "generate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "nfe-nt-2026-002",
+    "dr-a12"
+   ],
+   "note": "DEC-60."
+  },
+  {
+   "id": "suframa.isValid",
+   "domain": "suframa",
+   "op": "isValid",
+   "family": "check-digit-documents",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "nfe-nt-2026-002",
+    "dr-a12"
+   ],
+   "note": "DEC-60."
+  },
+  {
+   "id": "suframa.parse",
+   "domain": "suframa",
+   "op": "parse",
+   "family": "check-digit-documents",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "nfe-nt-2026-002",
+    "dr-a12"
+   ],
+   "note": "DEC-60."
+  },
+  {
+   "id": "voterId.format",
+   "domain": "voterId",
+   "op": "format",
+   "family": "check-digit-documents",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-43",
+    "reason": "No source gives a display mask for the voter ID."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "res-tse-23659-2021",
+    "res-tse-20132-1998",
+    "dr-a4"
+   ],
+   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
+  },
+  {
+   "id": "voterId.generate",
+   "domain": "voterId",
+   "op": "generate",
+   "family": "check-digit-documents",
+   "kind": "generate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "res-tse-23659-2021",
+    "res-tse-20132-1998",
+    "dr-a4"
+   ],
+   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
+  },
+  {
+   "id": "voterId.getInfo",
+   "domain": "voterId",
+   "op": "getInfo",
+   "family": "check-digit-documents",
+   "kind": "inspect",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "res-tse-23659-2021",
+    "res-tse-20132-1998",
+    "dr-a4"
+   ],
+   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
+  },
+  {
+   "id": "voterId.isValid",
+   "domain": "voterId",
+   "op": "isValid",
+   "family": "check-digit-documents",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [
+    {
+     "item": "13-digit SP/MG numbers (9 sequential digits)",
+     "decision": "DEC-60",
+     "behaviour": "isValid returns false; weights for the 9th position not found (`dr-a4`)"
+    }
+   ],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "res-tse-23659-2021",
+    "res-tse-20132-1998",
+    "dr-a4"
+   ],
+   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
+  },
+  {
+   "id": "voterId.parse",
+   "domain": "voterId",
+   "op": "parse",
+   "family": "check-digit-documents",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "res-tse-23659-2021",
+    "res-tse-20132-1998",
+    "dr-a4"
+   ],
+   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
+  },
+  {
+   "id": "email.isValid",
+   "domain": "email",
+   "op": "isValid",
+   "family": "contact",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
+   "sources": [
+    "whatwg-html-email"
+   ],
+   "note": "DEC-60: WHATWG valid e-mail address; no government rule."
+  },
+  {
+   "id": "phone.format",
+   "domain": "phone",
+   "op": "format",
+   "family": "contact",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "anatel-res-749-2022",
+    "anatel-res-755-2022",
+    "anatel-res-777-2025",
+    "anatel-res-794-2026",
+    "dr-a11"
+   ],
+   "note": "DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+  },
+  {
+   "id": "phone.generate",
+   "domain": "phone",
+   "op": "generate",
+   "family": "contact",
+   "kind": "generate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "anatel-res-749-2022",
+    "anatel-res-755-2022",
+    "anatel-res-777-2025",
+    "anatel-res-794-2026",
+    "dr-a11"
+   ],
+   "note": "DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+  },
+  {
+   "id": "phone.isValid",
+   "domain": "phone",
+   "op": "isValid",
+   "family": "contact",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "anatel-res-749-2022",
+    "anatel-res-755-2022",
+    "anatel-res-777-2025",
+    "anatel-res-794-2026",
+    "dr-a11"
+   ],
+   "note": "DEC-18: always checks the 67 DDDs (no mode); the DEC-65 strict/permissive DDD split applies to pixKey phone keys. DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+  },
+  {
+   "id": "phone.isValidLandline",
+   "domain": "phone",
+   "op": "isValidLandline",
+   "family": "contact",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "anatel-res-749-2022",
+    "anatel-res-755-2022",
+    "anatel-res-777-2025",
+    "anatel-res-794-2026",
+    "dr-a11"
+   ],
+   "note": "DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+  },
+  {
+   "id": "phone.isValidMobile",
+   "domain": "phone",
+   "op": "isValidMobile",
+   "family": "contact",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "anatel-res-749-2022",
+    "anatel-res-755-2022",
+    "anatel-res-777-2025",
+    "anatel-res-794-2026",
+    "dr-a11"
+   ],
+   "note": "DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+  },
+  {
+   "id": "phone.isValidService",
+   "domain": "phone",
+   "op": "isValidService",
+   "family": "contact",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "anatel-res-749-2022",
+    "anatel-res-755-2022",
+    "anatel-res-777-2025",
+    "anatel-res-794-2026",
+    "dr-a11"
+   ],
+   "note": "Res. 749/2022 arts. 27-28: 3-digit public utility codes and 11-digit CNG (0300, 0303, 0500, 0800, 0900). DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+  },
+  {
+   "id": "phone.parse",
+   "domain": "phone",
+   "op": "parse",
+   "family": "contact",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "anatel-res-749-2022",
+    "anatel-res-755-2022",
+    "anatel-res-777-2025",
+    "anatel-res-794-2026",
+    "dr-a11"
+   ],
+   "note": "DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+  },
+  {
+   "id": "phone.removeInternationalDialingCode",
+   "domain": "phone",
+   "op": "removeInternationalDialingCode",
+   "family": "contact",
+   "kind": "convert",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "anatel-res-749-2022",
+    "anatel-res-755-2022",
+    "anatel-res-777-2025",
+    "anatel-res-794-2026",
+    "dr-a11"
+   ],
+   "note": "DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+  },
+  {
+   "id": "nfeKey.format",
+   "domain": "nfeKey",
+   "op": "format",
+   "family": "fiscal-keys",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "nfe-nt-2025-002",
+    "nfe-ntcj-2025-001",
+    "dr-a16"
+   ],
+   "note": "DEC-60: layout from the NT, cited by the secondary compilation; alphanumeric CNPJ uses ASCII-48."
+  },
+  {
+   "id": "nfeKey.getInfo",
+   "domain": "nfeKey",
+   "op": "getInfo",
+   "family": "fiscal-keys",
+   "kind": "inspect",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "nfe-nt-2025-002",
+    "nfe-ntcj-2025-001",
+    "dr-a16"
+   ],
+   "note": "DEC-60: layout from the NT, cited by the secondary compilation; alphanumeric CNPJ uses ASCII-48."
+  },
+  {
+   "id": "nfeKey.isValid",
+   "domain": "nfeKey",
+   "op": "isValid",
+   "family": "fiscal-keys",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "nfe-nt-2025-002",
+    "nfe-ntcj-2025-001",
+    "dr-a16"
+   ],
+   "note": "DEC-60: layout from the NT, cited by the secondary compilation; alphanumeric CNPJ uses ASCII-48."
+  },
+  {
+   "id": "nfeKey.parse",
+   "domain": "nfeKey",
+   "op": "parse",
+   "family": "fiscal-keys",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "nfe-nt-2025-002",
+    "nfe-ntcj-2025-001",
+    "dr-a16"
+   ],
+   "note": "DEC-60: layout from the NT, cited by the secondary compilation; alphanumeric CNPJ uses ASCII-48."
+  },
+  {
+   "id": "nfseKey.getInfo",
+   "domain": "nfseKey",
+   "op": "getInfo",
+   "family": "fiscal-keys",
+   "kind": "inspect",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "nfse-nt-009-2026",
+    "nfse-nt-008-2026",
+    "dr-a16"
+   ],
+   "note": "DEC-60: positions 41-49 = DPS series (5) + 4-char code since NT 009/2026 v1.02."
+  },
+  {
+   "id": "nfseKey.isValid",
+   "domain": "nfseKey",
+   "op": "isValid",
+   "family": "fiscal-keys",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "nfse-nt-009-2026",
+    "nfse-nt-008-2026",
+    "dr-a16"
+   ],
+   "note": "DEC-60: positions 41-49 = DPS series (5) + 4-char code since NT 009/2026 v1.02."
+  },
+  {
+   "id": "nfseKey.parse",
+   "domain": "nfseKey",
+   "op": "parse",
+   "family": "fiscal-keys",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "nfse-nt-009-2026",
+    "nfse-nt-008-2026",
+    "dr-a16"
+   ],
+   "note": "DEC-60: positions 41-49 = DPS series (5) + 4-char code since NT 009/2026 v1.02."
+  },
+  {
+   "id": "ie.format",
+   "domain": "ie",
+   "op": "format",
+   "family": "ie",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [
+    {
+     "item": "The 26 UFs other than SP",
+     "decision": "DEC-84",
+     "behaviour": "raise unsupported for every value (DEC-70) until each UF is written"
+    }
+   ],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
+   "sources": [
+    "sintegra-roteiros-2023",
+    "dr-partb",
+    "ie-comparison"
+   ],
+   "note": "SP only (DEC-84). The mask depends on the form: commercial 000.000.000.000, rural P-00000000.0/000."
+  },
+  {
+   "id": "ie.generate",
+   "domain": "ie",
+   "op": "generate",
+   "family": "ie",
+   "kind": "generate",
+   "package": "core",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "sintegra-roteiros-2023",
+    "dr-partb",
+    "ie-comparison"
+   ],
+   "note": "Generates the current (strict) format per UF; UFs whose current format is on hold (MT) raise unsupported. DEC-59: the `dr-partb` table is the master; six UF items on hold; no state act read in full for any UF."
+  },
+  {
+   "id": "ie.isValid",
+   "domain": "ie",
+   "op": "isValid",
+   "family": "ie",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [
+    {
+     "item": "The 26 UFs other than SP",
+     "decision": "DEC-84",
+     "behaviour": "raise unsupported for every value (DEC-70) until each UF is written"
+    }
+   ],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
+   "sources": [
+    "sintegra-roteiros-2023",
+    "dr-partb",
+    "ie-comparison"
+   ],
+   "note": "SP only: commercial 12 digits and rural P form, both accepted in strict. Other UFs raise unsupported (DEC-84). DEC-59 still governs the UF items once written."
+  },
+  {
+   "id": "ie.parse",
+   "domain": "ie",
+   "op": "parse",
+   "family": "ie",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [
+    {
+     "item": "The 26 UFs other than SP",
+     "decision": "DEC-84",
+     "behaviour": "raise unsupported for every value (DEC-70) until each UF is written"
+    }
+   ],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
+   "sources": [
+    "sintegra-roteiros-2023",
+    "dr-partb",
+    "ie-comparison"
+   ],
+   "note": "SP only (DEC-84)."
+  },
+  {
+   "id": "certidao.format",
+   "domain": "certidao",
+   "op": "format",
+   "family": "legal-and-registries",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "cnj-provimento-certidoes"
+   ],
+   "note": "CNJ acts define the certificate models and the matrícula fields; the matrícula check-digit text has not been found in any source."
+  },
+  {
+   "id": "certidao.getInfo",
+   "domain": "certidao",
+   "op": "getInfo",
+   "family": "legal-and-registries",
+   "kind": "inspect",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "cnj-provimento-certidoes"
+   ],
+   "note": "CNJ acts define the certificate models and the matrícula fields; the matrícula check-digit text has not been found in any source."
+  },
+  {
+   "id": "certidao.isValid",
+   "domain": "certidao",
+   "op": "isValid",
+   "family": "legal-and-registries",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-60",
+    "reason": "Matrícula check-digit text not found in any source (DEC-2)."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "cnj-provimento-certidoes"
+   ],
+   "note": "CNJ acts define the certificate models and the matrícula fields; the matrícula check-digit text has not been found in any source."
+  },
+  {
+   "id": "certidao.parse",
+   "domain": "certidao",
+   "op": "parse",
+   "family": "legal-and-registries",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "cnj-provimento-certidoes"
+   ],
+   "note": "CNJ acts define the certificate models and the matrícula fields; the matrícula check-digit text has not been found in any source."
+  },
+  {
+   "id": "legalNature.format",
+   "domain": "legalNature",
+   "op": "format",
+   "family": "legal-and-registries",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "concla-natureza-juridica"
+   ],
+   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
+  },
+  {
+   "id": "legalNature.generate",
+   "domain": "legalNature",
+   "op": "generate",
+   "family": "legal-and-registries",
+   "kind": "generate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "concla-natureza-juridica"
+   ],
+   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
+  },
+  {
+   "id": "legalNature.get",
+   "domain": "legalNature",
+   "op": "get",
+   "family": "legal-and-registries",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "concla-natureza-juridica"
+   ],
+   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
+  },
+  {
+   "id": "legalNature.getDescription",
+   "domain": "legalNature",
+   "op": "getDescription",
+   "family": "legal-and-registries",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "concla-natureza-juridica"
+   ],
+   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
+  },
+  {
+   "id": "legalNature.isValid",
+   "domain": "legalNature",
+   "op": "isValid",
+   "family": "legal-and-registries",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "concla-natureza-juridica"
+   ],
+   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
+  },
+  {
+   "id": "legalNature.list",
+   "domain": "legalNature",
+   "op": "list",
+   "family": "legal-and-registries",
+   "kind": "list",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "concla-natureza-juridica"
+   ],
+   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
+  },
+  {
+   "id": "legalNature.listByCategory",
+   "domain": "legalNature",
+   "op": "listByCategory",
+   "family": "legal-and-registries",
+   "kind": "list",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "concla-natureza-juridica"
+   ],
+   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
+  },
+  {
+   "id": "legalNature.parse",
+   "domain": "legalNature",
+   "op": "parse",
+   "family": "legal-and-registries",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "concla-natureza-juridica"
+   ],
+   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
+  },
+  {
+   "id": "legalProcess.format",
+   "domain": "legalProcess",
+   "op": "format",
+   "family": "legal-and-registries",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "res-cnj-65-2008",
+    "dr-a19",
+    "cnj-res-477-2022"
+   ],
+   "note": "DEC-64: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
+  },
+  {
+   "id": "legalProcess.generate",
+   "domain": "legalProcess",
+   "op": "generate",
+   "family": "legal-and-registries",
+   "kind": "generate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "res-cnj-65-2008",
+    "dr-a19",
+    "cnj-res-477-2022"
+   ],
+   "note": "DEC-64: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
+  },
+  {
+   "id": "legalProcess.getInfo",
+   "domain": "legalProcess",
+   "op": "getInfo",
+   "family": "legal-and-registries",
+   "kind": "inspect",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "res-cnj-65-2008",
+    "dr-a19",
+    "cnj-res-477-2022"
+   ],
+   "note": "DEC-64: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
+  },
+  {
+   "id": "legalProcess.isValid",
+   "domain": "legalProcess",
+   "op": "isValid",
+   "family": "legal-and-registries",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "res-cnj-65-2008",
+    "dr-a19",
+    "cnj-res-477-2022"
+   ],
+   "note": "DEC-64: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
+  },
+  {
+   "id": "legalProcess.parse",
+   "domain": "legalProcess",
+   "op": "parse",
+   "family": "legal-and-registries",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "res-cnj-65-2008",
+    "dr-a19",
+    "cnj-res-477-2022"
+   ],
+   "note": "DEC-64: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
+  },
+  {
+   "id": "passport.format",
+   "domain": "passport",
+   "op": "format",
+   "family": "legal-and-registries",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "pf-faq-passaporte",
+    "dr-a13"
+   ],
+   "note": "DEC-60: format only, 2 letters + 6 digits, no check digit."
+  },
+  {
+   "id": "passport.generate",
+   "domain": "passport",
+   "op": "generate",
+   "family": "legal-and-registries",
+   "kind": "generate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "pf-faq-passaporte",
+    "dr-a13"
+   ],
+   "note": "DEC-60: format only, 2 letters + 6 digits, no check digit."
+  },
+  {
+   "id": "passport.isValid",
+   "domain": "passport",
+   "op": "isValid",
+   "family": "legal-and-registries",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "pf-faq-passaporte",
+    "dr-a13"
+   ],
+   "note": "DEC-60: format only, 2 letters + 6 digits, no check digit."
+  },
+  {
+   "id": "passport.parse",
+   "domain": "passport",
+   "op": "parse",
+   "family": "legal-and-registries",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "pf-faq-passaporte",
+    "dr-a13"
+   ],
+   "note": "DEC-60: format only, 2 letters + 6 digits, no check digit."
+  },
+  {
+   "id": "registroProfissional.isValid",
+   "domain": "registroProfissional",
+   "op": "isValid",
+   "family": "legal-and-registries",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-60",
+    "reason": "No federal check digit; council formats (CRC, CRO, CRP, OAB, CRM) not read."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "dr-a12"
+   ],
+   "note": "DEC-60: no federal check digit; council formats not read."
+  },
+  {
+   "id": "bank.getByCode",
+   "domain": "bank",
+   "op": "getByCode",
+   "family": "payments",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "bcb-participantes-str"
+   ],
+   "note": "DEC-66: ParticipantesSTR.csv is ODbL; ship with notice."
+  },
+  {
+   "id": "bank.getByIspb",
+   "domain": "bank",
+   "op": "getByIspb",
+   "family": "payments",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "bcb-participantes-str"
+   ],
+   "note": "DEC-66: ParticipantesSTR.csv is ODbL; ship with notice."
+  },
+  {
+   "id": "bank.list",
+   "domain": "bank",
+   "op": "list",
+   "family": "payments",
+   "kind": "list",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "bcb-participantes-str"
+   ],
+   "note": "DEC-66: ParticipantesSTR.csv is ODbL; ship with notice."
+  },
+  {
+   "id": "bankAccount.isValid",
+   "domain": "bankAccount",
+   "op": "isValid",
+   "family": "payments",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-60",
+    "reason": "No official or consensus check-digit rule found; each bank uses its own (DEC-2)."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": "No official or Tier 2 check-digit rule found (CNAB layouts are per-bank documents, unread)."
+  },
+  {
+   "id": "boleto.format",
+   "domain": "boleto",
+   "op": "format",
+   "family": "payments",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "res-bcb-443-2024",
+    "febraban-fb-0061-2021",
+    "febraban-arrecadacao-v8",
+    "dr-a14"
+   ],
+   "note": "DEC-60: bancário and arrecadação are separate rules; factor restarts at 1000 on 2025-02-22."
+  },
+  {
+   "id": "boleto.generate",
+   "domain": "boleto",
+   "op": "generate",
+   "family": "payments",
+   "kind": "generate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "res-bcb-443-2024",
+    "febraban-fb-0061-2021",
+    "febraban-arrecadacao-v8",
+    "dr-a14"
+   ],
+   "note": "DEC-60: bancário and arrecadação are separate rules; factor restarts at 1000 on 2025-02-22."
+  },
+  {
+   "id": "boleto.getInfo",
+   "domain": "boleto",
+   "op": "getInfo",
+   "family": "payments",
+   "kind": "inspect",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [
+    {
+     "item": "Situação 2 (bank code 988, ISPB in field 5)",
+     "decision": "DEC-85",
+     "behaviour": "getInfo raises unsupported; isValid checks it as any bancário slip"
+    },
+    {
+     "item": "Arrecadação amount decimals",
+     "decision": "DEC-85",
+     "behaviour": "two decimals, rule unconfirmed"
+    }
+   ],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "unconfirmed",
+   "sources": [
+    "febraban-fb-0061-2021",
+    "febraban-arrecadacao-v8",
+    "bcb-cc-2926-2000",
+    "kmee-fator-2025",
+    "dr-a14"
+   ],
+   "note": "DEC-60, DEC-85: due-date factor restarts at 1000 on 2025-02-22 (cycle of 9000 days); with asOf, the date nearest asOf within 4500 days."
+  },
+  {
+   "id": "boleto.isValid",
+   "domain": "boleto",
+   "op": "isValid",
+   "family": "payments",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "unconfirmed",
+   "sources": [
+    "febraban-fb-0061-2021",
+    "febraban-arrecadacao-v8",
+    "bcb-cc-2926-2000",
+    "res-bcb-443-2024",
+    "dr-a14"
+   ],
+   "note": "DEC-47, DEC-60: bancário (mod 10 fields, mod 11 DAC) and arrecadação (mod 10 or mod 11 by identifier) are separate rules. Accepts the barcode or the LD. Segments 0 and 8 are accepted today (DEC-85)."
+  },
+  {
+   "id": "boleto.parse",
+   "domain": "boleto",
+   "op": "parse",
+   "family": "payments",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
+   "sources": [
+    "febraban-fb-0061-2021",
+    "febraban-arrecadacao-v8",
+    "bcb-cc-2926-2000",
+    "dr-a14"
+   ],
+   "note": "DEC-47: barcode only; an LD is invalid_input."
+  },
+  {
+   "id": "creditCard.isValid",
+   "domain": "creditCard",
+   "op": "isValid",
+   "family": "payments",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "iso-iec-7812-1",
+    "dr-a17"
+   ],
+   "note": "DEC-60: Luhn; test-data note in docs. DEC-60: Luhn; ISO/IEC 7812-1 is paid and unread; brand prefixes from acquirer tables; test-data note."
+  },
+  {
+   "id": "iban.format",
+   "domain": "iban",
+   "op": "format",
+   "family": "payments",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "bcb-iban-guideline"
+   ],
+   "note": "BCB guideline is official but unread (shard 4); IBAN check is ISO 13616 / ISO 7064 mod 97-10."
+  },
+  {
+   "id": "iban.getInfo",
+   "domain": "iban",
+   "op": "getInfo",
+   "family": "payments",
+   "kind": "inspect",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "bcb-iban-guideline"
+   ],
+   "note": "BCB guideline is official but unread (shard 4); IBAN check is ISO 13616 / ISO 7064 mod 97-10."
+  },
+  {
+   "id": "iban.isValid",
+   "domain": "iban",
+   "op": "isValid",
+   "family": "payments",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "bcb-iban-guideline"
+   ],
+   "note": "BCB guideline is official but unread (shard 4); IBAN check is ISO 13616 / ISO 7064 mod 97-10."
+  },
+  {
+   "id": "iban.parse",
+   "domain": "iban",
+   "op": "parse",
+   "family": "payments",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "bcb-iban-guideline"
+   ],
+   "note": "BCB guideline is official but unread (shard 4); IBAN check is ISO 13616 / ISO 7064 mod 97-10."
+  },
+  {
+   "id": "pixKey.getInfo",
+   "domain": "pixKey",
+   "op": "getInfo",
+   "family": "payments",
+   "kind": "inspect",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "bcb-manual-iniciacao-pix",
+    "bcb-manual-dict",
+    "dr-a15"
+   ],
+   "note": "DEC-60, DEC-65: formats ship; DICT validity rule on hold; phone DDD check is strict mode."
+  },
+  {
+   "id": "pixKey.isValid",
+   "domain": "pixKey",
+   "op": "isValid",
+   "family": "payments",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [
+    {
+     "item": "DICT validity rule (Manual Operacional DICT v8.5)",
+     "decision": "DEC-60",
+     "behaviour": "format checks only"
+    }
+   ],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "bcb-manual-iniciacao-pix",
+    "bcb-manual-dict",
+    "dr-a15"
+   ],
+   "note": "DEC-60, DEC-65: formats ship; DICT validity rule on hold; phone DDD check is strict mode."
+  },
+  {
+   "id": "pixCode.build",
+   "domain": "pixCode",
+   "op": "build",
+   "family": "payments",
+   "kind": "build",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "official",
+   "sourceStatus": "read",
+   "sources": [
+    "bcb-manual-iniciacao-pix",
+    "bcb-manual-brcode"
+   ],
+   "note": "DEC-83, DEC-91: Pix BR Code (static and dynamic parse, static build). CRC-16/CCITT-FALSE over the payload up to and including 6304; checked against the four payloads printed in the manuals."
+  },
+  {
+   "id": "pixCode.getInfo",
+   "domain": "pixCode",
+   "op": "getInfo",
+   "family": "payments",
+   "kind": "inspect",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
+   "sources": [
+    "bcb-manual-iniciacao-pix",
+    "bcb-manual-brcode",
+    "dr-a15"
+   ],
+   "note": "DEC-83, DEC-91: Pix BR Code (static and dynamic parse, static build). CRC-16/CCITT-FALSE over the payload up to and including 6304; checked against the four payloads printed in the manuals."
+  },
+  {
+   "id": "pixCode.isValid",
+   "domain": "pixCode",
+   "op": "isValid",
+   "family": "payments",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
+   "sources": [
+    "bcb-manual-iniciacao-pix",
+    "bcb-manual-brcode",
+    "dr-a15"
+   ],
+   "note": "DEC-83, DEC-91: Pix BR Code (static and dynamic parse, static build). CRC-16/CCITT-FALSE over the payload up to and including 6304; checked against the four payloads printed in the manuals."
+  },
+  {
+   "id": "gtin.getInfo",
+   "domain": "gtin",
+   "op": "getInfo",
+   "family": "products",
+   "kind": "inspect",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "gs1-gtin"
+   ],
+   "note": "Standards body (GS1), not government."
+  },
+  {
+   "id": "gtin.isValid",
+   "domain": "gtin",
+   "op": "isValid",
+   "family": "products",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "gs1-gtin"
+   ],
+   "note": "Standards body (GS1), not government."
+  },
+  {
+   "id": "isbn.format",
+   "domain": "isbn",
+   "op": "format",
+   "family": "products",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "isbn-international"
+   ],
+   "note": "Standards body (ISBN International, CBL)."
+  },
+  {
+   "id": "isbn.getInfo",
+   "domain": "isbn",
+   "op": "getInfo",
+   "family": "products",
+   "kind": "inspect",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "isbn-international"
+   ],
+   "note": "Standards body (ISBN International, CBL)."
+  },
+  {
+   "id": "isbn.isValid",
+   "domain": "isbn",
+   "op": "isValid",
+   "family": "products",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "isbn-international"
+   ],
+   "note": "Standards body (ISBN International, CBL)."
+  },
+  {
+   "id": "isbn.parse",
+   "domain": "isbn",
+   "op": "parse",
+   "family": "products",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "isbn-international"
+   ],
+   "note": "Standards body (ISBN International, CBL)."
+  },
+  {
+   "id": "cbo.format",
+   "domain": "cbo",
+   "op": "format",
+   "family": "tax-and-classification-tables",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "mte-cbo"
+   ],
+   "note": "Index page only."
+  },
+  {
+   "id": "cbo.get",
+   "domain": "cbo",
+   "op": "get",
+   "family": "tax-and-classification-tables",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "mte-cbo"
+   ],
+   "note": "Index page only."
+  },
+  {
+   "id": "cbo.isValid",
+   "domain": "cbo",
+   "op": "isValid",
+   "family": "tax-and-classification-tables",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "mte-cbo"
+   ],
+   "note": "Index page only."
+  },
+  {
+   "id": "cbo.parse",
+   "domain": "cbo",
+   "op": "parse",
+   "family": "tax-and-classification-tables",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "mte-cbo"
+   ],
+   "note": "Index page only."
+  },
+  {
+   "id": "cest.format",
+   "domain": "cest",
+   "op": "format",
+   "family": "tax-and-classification-tables",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "conv-icms-142-2018"
+   ],
+   "note": "Code list after parsing annexes."
+  },
+  {
+   "id": "cest.get",
+   "domain": "cest",
+   "op": "get",
+   "family": "tax-and-classification-tables",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "conv-icms-142-2018"
+   ],
+   "note": "Code list after parsing annexes."
+  },
+  {
+   "id": "cest.isValid",
+   "domain": "cest",
+   "op": "isValid",
+   "family": "tax-and-classification-tables",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "conv-icms-142-2018"
+   ],
+   "note": "Code list after parsing annexes."
+  },
+  {
+   "id": "cest.parse",
+   "domain": "cest",
+   "op": "parse",
+   "family": "tax-and-classification-tables",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "conv-icms-142-2018"
+   ],
+   "note": "Code list after parsing annexes."
+  },
+  {
+   "id": "cfop.format",
+   "domain": "cfop",
+   "op": "format",
+   "family": "tax-and-classification-tables",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "confaz-cvsn-1970"
+   ],
+   "note": "CONFAZ Convênio s/nº 1970 and Ajustes SINIEF."
+  },
+  {
+   "id": "cfop.get",
+   "domain": "cfop",
+   "op": "get",
+   "family": "tax-and-classification-tables",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "confaz-cvsn-1970"
+   ],
+   "note": "CONFAZ Convênio s/nº 1970 and Ajustes SINIEF."
+  },
+  {
+   "id": "cfop.isValid",
+   "domain": "cfop",
+   "op": "isValid",
+   "family": "tax-and-classification-tables",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "confaz-cvsn-1970"
+   ],
+   "note": "CONFAZ Convênio s/nº 1970 and Ajustes SINIEF."
+  },
+  {
+   "id": "cfop.parse",
+   "domain": "cfop",
+   "op": "parse",
+   "family": "tax-and-classification-tables",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "confaz-cvsn-1970"
+   ],
+   "note": "CONFAZ Convênio s/nº 1970 and Ajustes SINIEF."
+  },
+  {
+   "id": "cid10.format",
+   "domain": "cid10",
+   "op": "format",
+   "family": "tax-and-classification-tables",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "datasus-cid10"
+   ],
+   "note": "DEC-66: CID-10 only; CID-11 not bundled (CC BY-ND)."
+  },
+  {
+   "id": "cid10.get",
+   "domain": "cid10",
+   "op": "get",
+   "family": "tax-and-classification-tables",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "datasus-cid10"
+   ],
+   "note": "DEC-66: CID-10 only; CID-11 not bundled (CC BY-ND)."
+  },
+  {
+   "id": "cid10.isValid",
+   "domain": "cid10",
+   "op": "isValid",
+   "family": "tax-and-classification-tables",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "datasus-cid10"
+   ],
+   "note": "DEC-66: CID-10 only; CID-11 not bundled (CC BY-ND)."
+  },
+  {
+   "id": "cid10.parse",
+   "domain": "cid10",
+   "op": "parse",
+   "family": "tax-and-classification-tables",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "datasus-cid10"
+   ],
+   "note": "DEC-66: CID-10 only; CID-11 not bundled (CC BY-ND)."
+  },
+  {
+   "id": "classTrib.get",
+   "domain": "classTrib",
+   "op": "get",
+   "family": "tax-and-classification-tables",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "svrs-cclasstrib",
+    "lc-214-2025"
+   ],
+   "note": "Summary 16: SVRS (state consortium), pin Informe Técnico version (v1.70/1.71)."
+  },
+  {
+   "id": "classTrib.isValid",
+   "domain": "classTrib",
+   "op": "isValid",
+   "family": "tax-and-classification-tables",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "svrs-cclasstrib",
+    "lc-214-2025"
+   ],
+   "note": "Summary 16: SVRS (state consortium), pin Informe Técnico version (v1.70/1.71)."
+  },
+  {
+   "id": "cnae.format",
+   "domain": "cnae",
+   "op": "format",
+   "family": "tax-and-classification-tables",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-cnae-api"
+   ],
+   "note": "CNAE 2.3 subclasses."
+  },
+  {
+   "id": "cnae.get",
+   "domain": "cnae",
+   "op": "get",
+   "family": "tax-and-classification-tables",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-cnae-api"
+   ],
+   "note": "CNAE 2.3 subclasses."
+  },
+  {
+   "id": "cnae.isValid",
+   "domain": "cnae",
+   "op": "isValid",
+   "family": "tax-and-classification-tables",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-cnae-api"
+   ],
+   "note": "CNAE 2.3 subclasses."
+  },
+  {
+   "id": "cnae.parse",
+   "domain": "cnae",
+   "op": "parse",
+   "family": "tax-and-classification-tables",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-cnae-api"
+   ],
+   "note": "CNAE 2.3 subclasses."
+  },
+  {
+   "id": "csosn.isValid",
+   "domain": "csosn",
+   "op": "isValid",
+   "family": "tax-and-classification-tables",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "confaz-cvsn-1970"
+   ],
+   "note": "Simples Nacional codes."
+  },
+  {
+   "id": "cst.isValid",
+   "domain": "cst",
+   "op": "isValid",
+   "family": "tax-and-classification-tables",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "confaz-cvsn-1970"
+   ],
+   "note": "Tabela A + B of the Convênio annex."
+  },
+  {
+   "id": "cstIbsCbs.get",
+   "domain": "cstIbsCbs",
+   "op": "get",
+   "family": "tax-and-classification-tables",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "svrs-cclasstrib",
+    "lc-214-2025"
+   ],
+   "note": "Same table family as classTrib."
+  },
+  {
+   "id": "cstIbsCbs.isValid",
+   "domain": "cstIbsCbs",
+   "op": "isValid",
+   "family": "tax-and-classification-tables",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "svrs-cclasstrib",
+    "lc-214-2025"
+   ],
+   "note": "Same table family as classTrib."
+  },
+  {
+   "id": "nbs.format",
+   "domain": "nbs",
+   "op": "format",
+   "family": "tax-and-classification-tables",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "mdic-nbs"
+   ],
+   "note": "NBS table file not linked from the MDIC page."
+  },
+  {
+   "id": "nbs.get",
+   "domain": "nbs",
+   "op": "get",
+   "family": "tax-and-classification-tables",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "mdic-nbs"
+   ],
+   "note": "NBS table file not linked from the MDIC page."
+  },
+  {
+   "id": "nbs.isValid",
+   "domain": "nbs",
+   "op": "isValid",
+   "family": "tax-and-classification-tables",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "mdic-nbs"
+   ],
+   "note": "NBS table file not linked from the MDIC page."
+  },
+  {
+   "id": "nbs.parse",
+   "domain": "nbs",
+   "op": "parse",
+   "family": "tax-and-classification-tables",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "mdic-nbs"
+   ],
+   "note": "NBS table file not linked from the MDIC page."
+  },
+  {
+   "id": "ncm.format",
+   "domain": "ncm",
+   "op": "format",
+   "family": "tax-and-classification-tables",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "siscomex-ncm"
+   ],
+   "note": "Siscomex JSON (Gecex 948/2026)."
+  },
+  {
+   "id": "ncm.isValid",
+   "domain": "ncm",
+   "op": "isValid",
+   "family": "tax-and-classification-tables",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "siscomex-ncm"
+   ],
+   "note": "Siscomex JSON (Gecex 948/2026)."
+  },
+  {
+   "id": "ncm.parse",
+   "domain": "ncm",
+   "op": "parse",
+   "family": "tax-and-classification-tables",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "siscomex-ncm"
+   ],
+   "note": "Siscomex JSON (Gecex 948/2026)."
+  },
+  {
+   "id": "serviceItem.get",
+   "domain": "serviceItem",
+   "op": "get",
+   "family": "tax-and-classification-tables",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "lc-116-2003",
+    "lc-214-2025"
+   ],
+   "note": "LC 116 list; LC 214/2025 may change it."
+  },
+  {
+   "id": "serviceItem.isValid",
+   "domain": "serviceItem",
+   "op": "isValid",
+   "family": "tax-and-classification-tables",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "lc-116-2003",
+    "lc-214-2025"
+   ],
+   "note": "LC 116 list; LC 214/2025 may change it."
+  },
+  {
+   "id": "areaCode.getByMunicipalityCode",
+   "domain": "areaCode",
+   "op": "getByMunicipalityCode",
+   "family": "territory",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "anatel-pgcn",
+    "anatel-res-749-2022",
+    "dr-a11"
+   ],
+   "note": "67 DDDs; Anatel acts not read by us (520/challenge)."
+  },
+  {
+   "id": "areaCode.getInfo",
+   "domain": "areaCode",
+   "op": "getInfo",
+   "family": "territory",
+   "kind": "inspect",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "anatel-pgcn",
+    "anatel-res-749-2022",
+    "dr-a11"
+   ],
+   "note": "67 DDDs; Anatel acts not read by us (520/challenge)."
+  },
+  {
+   "id": "areaCode.listByState",
+   "domain": "areaCode",
+   "op": "listByState",
+   "family": "territory",
+   "kind": "list",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "anatel-pgcn",
+    "anatel-res-749-2022",
+    "dr-a11"
+   ],
+   "note": "67 DDDs; Anatel acts not read by us (520/challenge)."
+  },
+  {
+   "id": "cep.format",
+   "domain": "cep",
+   "op": "format",
+   "family": "territory",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "unconfirmed",
+   "sources": [
+    "correios-guia-enderecamento",
+    "dr-parte"
+   ],
+   "note": "Format from Correios guide (title read); CEP ranges per UF not read."
+  },
+  {
+   "id": "cep.generate",
+   "domain": "cep",
+   "op": "generate",
+   "family": "territory",
+   "kind": "generate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "unconfirmed",
+   "sources": [
+    "correios-guia-enderecamento",
+    "dr-parte"
+   ],
+   "note": "Generates a CEP inside a known UF range; ranges source (Correios faixas) unread. Format from Correios guide (title read); CEP ranges per UF not read."
+  },
+  {
+   "id": "cep.getAddressInfo",
+   "domain": "cep",
+   "op": "getAddressInfo",
+   "family": "territory",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "viacep",
+    "brasilapi"
+   ],
+   "note": "DEC-53: ViaCEP/BrasilAPI as optional providers; moved from core to apis (C-NET-4, DEC-3). Format from Correios guide (title read); CEP ranges per UF not read."
+  },
+  {
+   "id": "cep.getInfoByAddress",
+   "domain": "cep",
+   "op": "getInfoByAddress",
+   "family": "territory",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "viacep"
+   ],
+   "note": "DEC-53: ViaCEP search by UF/city/street; moved to apis (DEC-3). Format from Correios guide (title read); CEP ranges per UF not read."
+  },
+  {
+   "id": "cep.getState",
+   "domain": "cep",
+   "op": "getState",
+   "family": "territory",
+   "kind": "inspect",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "correios-guia-enderecamento",
+    "dr-parte"
+   ],
+   "note": "Needs the Correios CEP range table, not read yet. Format from Correios guide (title read); CEP ranges per UF not read."
+  },
+  {
+   "id": "cep.isValid",
+   "domain": "cep",
+   "op": "isValid",
+   "family": "territory",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "unconfirmed",
+   "sources": [
+    "correios-guia-enderecamento",
+    "dr-parte"
+   ],
+   "note": "Format from Correios guide (title read); CEP ranges per UF not read."
+  },
+  {
+   "id": "cep.parse",
+   "domain": "cep",
+   "op": "parse",
+   "family": "territory",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "correios-guia-enderecamento",
+    "dr-parte"
+   ],
+   "note": "Format from Correios guide (title read); CEP ranges per UF not read."
+  },
+  {
+   "id": "municipality.getByCode",
+   "domain": "municipality",
+   "op": "getByCode",
+   "family": "territory",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "official",
+   "sourceStatus": "read",
+   "sources": [
+    "ibge-dtb-2025",
+    "ibge-localidades-api"
+   ],
+   "note": "Table lookup over data.municipalities (DTB 2025, 5,571 rows). The 7th digit is not checked: 9 codes fail the formula."
+  },
+  {
+   "id": "municipality.getCodeByName",
+   "domain": "municipality",
+   "op": "getCodeByName",
+   "family": "territory",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "official",
+   "sourceStatus": "read",
+   "sources": [
+    "ibge-dtb-2025",
+    "ibge-localidades-api"
+   ],
+   "note": "DEC-45, DEC-86: table lookup over data.municipalities; names fold per municipality.R3, the UF per C-NORM-9."
+  },
+  {
+   "id": "municipality.list",
+   "domain": "municipality",
+   "op": "list",
+   "family": "territory",
+   "kind": "list",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-dtb-2025",
+    "anatel-pgcn"
+   ],
+   "note": "Lead: data.municipalities (DTB 2025)."
+  },
+  {
+   "id": "municipality.listByAreaCode",
+   "domain": "municipality",
+   "op": "listByAreaCode",
+   "family": "territory",
+   "kind": "list",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-dtb-2025",
+    "anatel-pgcn"
+   ],
+   "note": "Lead: data.municipalities joined with Anatel pgcn area codes (header verified)."
+  },
+  {
+   "id": "state.getByIbgeCode",
+   "domain": "state",
+   "op": "getByIbgeCode",
+   "family": "territory",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-localidades-api",
+    "decreto-2784-1913",
+    "lei-11662-2008",
+    "lei-12876-2013"
+   ],
+   "note": "UF list, regions, capitals, time zones."
+  },
+  {
+   "id": "state.getCapital",
+   "domain": "state",
+   "op": "getCapital",
+   "family": "territory",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-localidades-api",
+    "decreto-2784-1913",
+    "lei-11662-2008",
+    "lei-12876-2013"
+   ],
+   "note": "UF list, regions, capitals, time zones."
+  },
+  {
+   "id": "state.getCodeByName",
+   "domain": "state",
+   "op": "getCodeByName",
+   "family": "territory",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-localidades-api",
+    "decreto-2784-1913",
+    "lei-11662-2008",
+    "lei-12876-2013"
+   ],
+   "note": "UF list, regions, capitals, time zones."
+  },
+  {
+   "id": "state.getNameByCode",
+   "domain": "state",
+   "op": "getNameByCode",
+   "family": "territory",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-localidades-api",
+    "decreto-2784-1913",
+    "lei-11662-2008",
+    "lei-12876-2013"
+   ],
+   "note": "UF list, regions, capitals, time zones."
+  },
+  {
+   "id": "state.getRegions",
+   "domain": "state",
+   "op": "getRegions",
+   "family": "territory",
+   "kind": "list",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-localidades-api",
+    "decreto-2784-1913",
+    "lei-11662-2008",
+    "lei-12876-2013"
+   ],
+   "note": "UF list, regions, capitals, time zones."
+  },
+  {
+   "id": "state.getTimezone",
+   "domain": "state",
+   "op": "getTimezone",
+   "family": "territory",
+   "kind": "lookup",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-localidades-api",
+    "decreto-2784-1913",
+    "lei-11662-2008",
+    "lei-12876-2013"
+   ],
+   "note": "UF list, regions, capitals, time zones."
+  },
+  {
+   "id": "state.list",
+   "domain": "state",
+   "op": "list",
+   "family": "territory",
+   "kind": "list",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-localidades-api",
+    "decreto-2784-1913",
+    "lei-11662-2008",
+    "lei-12876-2013"
+   ],
+   "note": "UF list, regions, capitals, time zones."
+  },
+  {
+   "id": "state.listByRegion",
+   "domain": "state",
+   "op": "listByRegion",
+   "family": "territory",
+   "kind": "list",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "ibge-localidades-api",
+    "decreto-2784-1913",
+    "lei-11662-2008",
+    "lei-12876-2013"
+   ],
+   "note": "UF list, regions, capitals, time zones."
+  },
+  {
+   "id": "licensePlate.convertToMercosul",
+   "domain": "licensePlate",
+   "op": "convertToMercosul",
+   "family": "vehicles",
+   "kind": "convert",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "res-contran-969-2022",
+    "dr-a10",
+    "res-contran-231-2007"
+   ],
+   "note": "Res. 969/2022 Anexo II not extracted; mapping 0-9 -> A-J on the 5th character is Tier 2 (`dr-a10`). Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
+  },
+  {
+   "id": "licensePlate.format",
+   "domain": "licensePlate",
+   "op": "format",
+   "family": "vehicles",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "official",
+   "sourceStatus": "read",
+   "sources": [
+    "res-contran-969-2022",
+    "dr-a10",
+    "res-contran-231-2007"
+   ],
+   "note": "Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
+  },
+  {
+   "id": "licensePlate.generate",
+   "domain": "licensePlate",
+   "op": "generate",
+   "family": "vehicles",
+   "kind": "generate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "official",
+   "sourceStatus": "read",
+   "sources": [
+    "res-contran-969-2022",
+    "dr-a10",
+    "res-contran-231-2007"
+   ],
+   "note": "Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
+  },
+  {
+   "id": "licensePlate.getFormat",
+   "domain": "licensePlate",
+   "op": "getFormat",
+   "family": "vehicles",
+   "kind": "inspect",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "official",
+   "sourceStatus": "read",
+   "sources": [
+    "res-contran-969-2022",
+    "dr-a10",
+    "res-contran-231-2007"
+   ],
+   "note": "Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
+  },
+  {
+   "id": "licensePlate.isValid",
+   "domain": "licensePlate",
+   "op": "isValid",
+   "family": "vehicles",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "official",
+   "sourceStatus": "read",
+   "sources": [
+    "res-contran-969-2022",
+    "dr-a10",
+    "res-contran-231-2007"
+   ],
+   "note": "Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
+  },
+  {
+   "id": "licensePlate.parse",
+   "domain": "licensePlate",
+   "op": "parse",
+   "family": "vehicles",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "res-contran-969-2022",
+    "dr-a10",
+    "res-contran-231-2007"
+   ],
+   "note": "Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
+  },
+  {
+   "id": "vin.isValid",
+   "domain": "vin",
+   "op": "isValid",
+   "family": "vehicles",
+   "kind": "predicate",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "res-contran-968-2022",
+    "dr-a10"
+   ],
+   "note": "DEC-65: no check digit by default; ISO 3779 check in strict mode."
+  },
+  {
+   "id": "currency.convertToWords",
+   "domain": "currency",
+   "op": "convertToWords",
+   "family": "words-and-text",
+   "kind": "convert",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "lei-9069-1995",
+    "lei-7357-1985",
+    "res-cmn-5071-2023",
+    "lc-214-2025",
+    "lei-15321-2025",
+    "febraban-fb-0061-2021",
+    "decreto-12002-2024",
+    "dr-a18"
+   ],
+   "note": "DEC-60, DEC-87: words grammar is consensus; printed amounts in LC 214/2025 and Lei 15.321/2025 confirm the forms. Masculine only (real, centavo)."
+  },
+  {
+   "id": "currency.format",
+   "domain": "currency",
+   "op": "format",
+   "family": "words-and-text",
+   "kind": "format",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "lei-9069-1995",
+    "lei-7357-1985",
+    "res-cmn-5071-2023",
+    "dr-a18"
+   ],
+   "note": "Display format R$ 1.234,56 is convention backed by Res. CMN 5.071/2023 cheque model. DEC-60: words spec is ours (consensus); Lei 9.069 defines Real and centavo."
+  },
+  {
+   "id": "currency.parse",
+   "domain": "currency",
+   "op": "parse",
+   "family": "words-and-text",
+   "kind": "parse",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "lei-9069-1995",
+    "lei-7357-1985",
+    "res-cmn-5071-2023",
+    "dr-a18"
+   ],
+   "note": "DEC-60: words spec is ours (consensus); Lei 9.069 defines Real and centavo."
+  },
+  {
+   "id": "number.convertToWords",
+   "domain": "number",
+   "op": "convertToWords",
+   "family": "words-and-text",
+   "kind": "convert",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "dr-a18"
+   ],
+   "note": "DEC-60: our own words spec."
+  },
+  {
+   "id": "text.capitalize",
+   "domain": "text",
+   "op": "capitalize",
+   "family": "words-and-text",
+   "kind": "convert",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "unicode-uax15"
+   ],
+   "note": "No normative rule; Unicode normalisation."
+  },
+  {
+   "id": "text.removeAccents",
+   "domain": "text",
+   "op": "removeAccents",
+   "family": "words-and-text",
+   "kind": "convert",
+   "package": "core",
+   "inBrazilianUtils": true,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "unicode-uax15"
+   ],
+   "note": "No normative rule; Unicode normalisation."
+  },
+  {
+   "id": "ibge.listStates",
+   "domain": "ibge",
+   "op": "listStates",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "official",
+   "sourceStatus": "read",
+   "sources": [
+    "ibge-localidades-api"
+   ],
+   "note": "DEC-52, DEC-79. Fixtures recorded 2026-12-20."
+  },
+  {
+   "id": "ibge.listRegions",
+   "domain": "ibge",
+   "op": "listRegions",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "ibge-localidades-api"
+   ],
+   "note": "DEC-52, DEC-79. Fixtures recorded 2026-12-20."
+  },
+  {
+   "id": "ibge.listMunicipalities",
+   "domain": "ibge",
+   "op": "listMunicipalities",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "ibge-localidades-api"
+   ],
+   "note": "DEC-52, DEC-79. IBGE answers 200 [] for an unknown UF, so the client validates the UF first."
+  },
+  {
+   "id": "ibge.getMunicipality",
+   "domain": "ibge",
+   "op": "getMunicipality",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
+   "sources": [
+    "ibge-localidades-api"
+   ],
+   "note": "DEC-52, DEC-79. IBGE answers 200 [] for an unknown or malformed code; the client returns none or raises before the request."
+  },
+  {
+   "id": "ibge.getCnae",
+   "domain": "ibge",
+   "op": "getCnae",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "unconfirmed",
+   "sources": [
+    "ibge-cnae-api"
+   ],
+   "note": "DEC-52, DEC-79, DEC-90. 7-digit subclass code only."
+  },
+  {
+   "id": "bcbSgs.getSeries",
+   "domain": "bcbSgs",
+   "op": "getSeries",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "unconfirmed",
+   "sources": [
+    "bcb-sgs-rest",
+    "dr-parte"
+   ],
+   "note": "DEC-52, DEC-67, DEC-89. REST; ranges split into 10-year windows (BCB answers 406 above 10 years for daily series)."
+  },
+  {
+   "id": "bcbSgs.selic",
+   "domain": "bcbSgs",
+   "op": "selic",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": "DEC-52, DEC-67. Lead: series 11."
+  },
+  {
+   "id": "bcbSgs.ipca",
+   "domain": "bcbSgs",
+   "op": "ipca",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": "DEC-52, DEC-67. Lead: series 433 (live only, no source names it)."
+  },
+  {
+   "id": "bcbSgs.cdi",
+   "domain": "bcbSgs",
+   "op": "cdi",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": "DEC-52, DEC-67."
+  },
+  {
+   "id": "bcbPtax.getRate",
+   "domain": "bcbPtax",
+   "op": "getRate",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": "DEC-52. Olinda OData; parameter names differ by function; host not pinned. Argument lead: date, currency."
+  },
+  {
+   "id": "bcbFocus.getExpectations",
+   "domain": "bcbFocus",
+   "op": "getExpectations",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": "DEC-52. Always sets $orderby. Argument lead: indicator."
+  },
+  {
+   "id": "brasilApi.cnpj",
+   "domain": "brasilApi",
+   "op": "cnpj",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "brasilApi.banks",
+   "domain": "brasilApi",
+   "op": "banks",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "brasilApi.ddd",
+   "domain": "brasilApi",
+   "op": "ddd",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "brasilApi.holidays",
+   "domain": "brasilApi",
+   "op": "holidays",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "brasilApi.fipe",
+   "domain": "brasilApi",
+   "op": "fipe",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "brasilApi.isbn",
+   "domain": "brasilApi",
+   "op": "isbn",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "brasilApi.ncm",
+   "domain": "brasilApi",
+   "op": "ncm",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "brasilApi.pixParticipants",
+   "domain": "brasilApi",
+   "op": "pixParticipants",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "brasilApi.registroBrAvailability",
+   "domain": "brasilApi",
+   "op": "registroBrAvailability",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53. Availability lookup, not RDAP (RDAP terms bar redistribution, DEC-66)."
+  },
+  {
+   "id": "brasilApi.rates",
+   "domain": "brasilApi",
+   "op": "rates",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "brasilApi.cptec",
+   "domain": "brasilApi",
+   "op": "cptec",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "ship",
+   "hold": null,
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "brasilapi"
+   ],
+   "note": "DEC-53."
+  },
+  {
+   "id": "transparencia.sanctions",
+   "domain": "transparencia",
+   "op": "sanctions",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-54",
+    "reason": "v1.1 only, behind a user key; no CPF/NIS lookup until a legal read."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": ""
+  },
+  {
+   "id": "transparencia.spending",
+   "domain": "transparencia",
+   "op": "spending",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-54",
+    "reason": "v1.1 only."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": ""
+  },
+  {
+   "id": "camara.deputies",
+   "domain": "camara",
+   "op": "deputies",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-68",
+    "reason": "v1.1."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": ""
+  },
+  {
+   "id": "camara.bills",
+   "domain": "camara",
+   "op": "bills",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-68",
+    "reason": "v1.1."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": ""
+  },
+  {
+   "id": "senado.senators",
+   "domain": "senado",
+   "op": "senators",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-68",
+    "reason": "v1.1."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": ""
+  },
+  {
+   "id": "pncp.tenders",
+   "domain": "pncp",
+   "op": "tenders",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-68",
+    "reason": "v1.1; host www.pncp.gov.br, pageSize <= 50, handle 204."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": ""
+  },
+  {
+   "id": "cepAberto.cep",
+   "domain": "cepAberto",
+   "op": "cep",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-68",
+    "reason": "v1.1, token."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": ""
+  },
+  {
+   "id": "dataJud.searchProcess",
+   "domain": "dataJud",
+   "op": "searchProcess",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-55",
+    "reason": "Out: Termo v1.2 bars commercial use and redistribution."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": ""
+  },
+  {
+   "id": "registroBrRdap.domain",
+   "domain": "registroBrRdap",
+   "op": "domain",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-66",
+    "reason": "Out: terms bar distribution and commercial use."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [],
+   "note": ""
+  },
+  {
+   "id": "correios.buscaCep",
+   "domain": "correios",
+   "op": "buscaCep",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-68",
+    "reason": "Out: commercial contract required."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "correios-manual-api-busca-cep"
+   ],
+   "note": ""
+  },
+  {
+   "id": "pixDict.lookup",
+   "domain": "pixDict",
+   "op": "lookup",
+   "family": "apis",
+   "kind": "network",
+   "package": "apis",
+   "inBrazilianUtils": false,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-68",
+    "reason": "Out: Pix participants only (mTLS)."
+   },
+   "partialHolds": [],
+   "doc": "pending",
+   "provenance": "unverified",
+   "sourceStatus": null,
+   "sources": [
+    "bcb-manual-dict"
+   ],
+   "note": ""
+  }
+ ],
+ "dataTables": [
+  {
+   "id": "data.states",
+   "table": "States, regions, capitals, time zones",
+   "sources": [
+    "ibge-localidades-api",
+    "decreto-2784-1913",
+    "lei-12876-2013"
+   ],
+   "licence": "IBGE public data (formal licence not stated)",
+   "usedBy": [
+    "state.*"
+   ],
+   "partialHolds": [],
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "data.municipalities",
+   "table": "Municipalities (IBGE 7-digit codes)",
+   "sources": [
+    "ibge-dtb-2025"
+   ],
+   "licence": "IBGE public data",
+   "usedBy": [
+    "municipality.*",
+    "areaCode.*"
+   ],
+   "partialHolds": [],
+   "status": "ship",
+   "hold": null,
+   "doc": "written",
+   "provenance": "official"
+  },
+  {
+   "id": "data.areaCodes",
+   "table": "Area codes (67 DDDs) and municipality to DDD",
+   "sources": [
+    "anatel-pgcn"
+   ],
+   "licence": "Anatel open data",
+   "usedBy": [
+    "areaCode.*",
+    "phone.*",
+    "pixKey (strict)"
+   ],
+   "partialHolds": [],
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "data.cepRanges",
+   "table": "CEP ranges per UF",
+   "sources": [
+    "correios-guia-enderecamento"
+   ],
+   "licence": "unknown",
+   "usedBy": [
+    "cep.getState",
+    "cep.generate"
+   ],
+   "partialHolds": [],
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified",
+   "note": "Range table not read yet; e-DNE Básica is the contracted official source (DEC-53)."
+  },
+  {
+   "id": "data.holidays",
+   "table": "National and state holidays",
+   "sources": [
+    "lei-662-1949",
+    "lei-6802-1980",
+    "lei-14759-2023",
+    "lei-9093-1995",
+    "mgi-portaria-11460-2025",
+    "stf-adi-7898",
+    "stf-adi-4820",
+    "stf-adi-3940",
+    "dr-partc"
+   ],
+   "licence": "Public law",
+   "usedBy": [
+    "date.*"
+   ],
+   "partialHolds": [
+    {
+     "item": "ES, MS, RN, RS, RR, SE, TO state rows",
+     "decision": "DEC-57",
+     "behaviour": "rows absent until the laws are read"
+    },
+    {
+     "item": "Municipal holidays",
+     "decision": "DEC-58",
+     "behaviour": "no municipal rows"
+    }
+   ],
+   "status": "ship",
+   "hold": null,
+   "doc": "written",
+   "provenance": "consensus"
+  },
+  {
+   "id": "data.banks",
+   "table": "Banks (COMPE, ISPB)",
+   "sources": [
+    "bcb-participantes-str"
+   ],
+   "licence": "ODbL 1.0 (share-alike), notice required (DEC-66)",
+   "usedBy": [
+    "bank.*"
+   ],
+   "partialHolds": [],
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "data.fiscal",
+   "table": "NCM, NBS, CEST, CFOP, CST, CSOSN, cClassTrib, CST IBS/CBS, service items",
+   "sources": [
+    "siscomex-ncm",
+    "mdic-nbs",
+    "conv-icms-142-2018",
+    "confaz-cvsn-1970",
+    "svrs-cclasstrib",
+    "lc-116-2003"
+   ],
+   "licence": "Public acts",
+   "usedBy": [
+    "ncm.*",
+    "nbs.*",
+    "cest.*",
+    "cfop.*",
+    "cst.*",
+    "csosn.*",
+    "classTrib.*",
+    "cstIbsCbs.*",
+    "serviceItem.*"
+   ],
+   "partialHolds": [],
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "data.classifications",
+   "table": "CNAE, CBO, legal nature",
+   "sources": [
+    "ibge-cnae-api",
+    "mte-cbo",
+    "concla-natureza-juridica"
+   ],
+   "licence": "Public data",
+   "usedBy": [
+    "cnae.*",
+    "cbo.*",
+    "legalNature.*"
+   ],
+   "partialHolds": [],
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "data.cid10",
+   "table": "CID-10",
+   "sources": [
+    "datasus-cid10"
+   ],
+   "licence": "DATASUS public data; CID-11 excluded (CC BY-ND, DEC-66)",
+   "usedBy": [
+    "cid10.*"
+   ],
+   "partialHolds": [],
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "data.isbnRanges",
+   "table": "ISBN ranges",
+   "sources": [
+    "isbn-international"
+   ],
+   "licence": "ISBN International terms (check)",
+   "usedBy": [
+    "isbn.*"
+   ],
+   "partialHolds": [],
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  }
+ ],
+ "cliCommands": [
+  {
+   "id": "cli.domainOp",
+   "command": "brasili <domain> <op> [args]",
+   "covers": "every core function with status ship",
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "cli.batch",
+   "command": "brasili <domain> <op> -",
+   "covers": "stdin or CSV column batch mode",
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "cli.explain",
+   "command": "brasili explain <domain> <value>",
+   "covers": "step-by-step check-digit calculation with rule ids",
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "cli.dataExport",
+   "command": "brasili data export <table> --format csv|json",
+   "covers": "every data table with provenance",
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "cli.mcp",
+   "command": "brasili mcp",
+   "covers": "MCP server over stdio",
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  }
+ ],
+ "mcpTools": [
+  {
+   "id": "mcp.validate",
+   "covers": "every function of kind predicate",
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "mcp.format",
+   "covers": "every function of kind format",
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "mcp.parse",
+   "covers": "every function of kind parse",
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "mcp.generate",
+   "covers": "every function of kind generate (description states test data only)",
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "mcp.inspect",
+   "covers": "every function of kind inspect",
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "mcp.lookup",
+   "covers": "every function of kind lookup, list and calendar",
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "mcp.convert",
+   "covers": "every function of kind convert",
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "mcp.build",
+   "covers": "every function of kind build",
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  },
+  {
+   "id": "mcp.api_call",
+   "covers": "every function of kind network (opt-in), without the option baseUrl (C-NET-2)",
+   "status": "ship",
+   "hold": null,
+   "doc": "pending",
+   "provenance": "unverified"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+A5. RG Estadual e Carteira de Identidade Nacional (CIN)
+No plano federal (Tier 1), o Decreto nº 10.977, de 23 de fevereiro de 2022 (em vigor desde
+01/03/2022), instituiu a Carteira de Identidade Nacional (CIN), adotando o CPF como
+número único nacional de identificação civil, com emissão física e digital (via aplicação
+gov.br) e validação por QR Code41. Consequentemente, a validação numérica da CIN coincide
+integralmente com a validação do CPF (A1).
+Para os RGs estaduais legados, inexiste padrão ou algoritmo federal único: cada SSP, IGP ou
+IIRGD definiu o seu formato e a quase totalidade dos institutos emissores não publica
+algoritmos oficiais de dígito verificador (Tier 2 — consenso Ghiorzi / br-validators)24. Em São
+Paulo (IIRGD / SSP-SP), o formato compreende 9 caracteres (XX.XXX.XXX-X, com DV 0–9 ou
+'X'), aplicando pesos [2, 3, 4, 5, 6, 7, 8, 9] sobre os 8 primeiros dígitos e v = 11 - (s % 11) (11 → '0',
+10 → 'X'); a formulação alternativa documentada no br-validators — pesos [9, 8, 7, 6, 5, 4, 3, 2]
+tomando diretamente o resto s % 11 (10 → 'X') — é algebricamente equivalente porque 2 + 9
+= 11 ≡ 0 (mod 11) em todas as posições (exemplos verificados: 12.030.001-1, 24.598.973-0 com
+r=0, 24.598.981-X com r=10)16. No Rio de Janeiro (IFP / Detran-RJ) (8 dígitos, X.XXX.XXX-X) e
+em Minas Gerais (MaSP-MG / PCMG) (prefixo opcional M + 8 dígitos), o consenso aplica
+Módulo 10 com pesos alternados 2, 1 da direita para a esquerda e soma dos algarismos
+("noves fora") nos produtos ≥ 10, com dv = (10 - (s % 10)) % 10 (exemplos verificados:
+2.799.811-1 / M27998111, s=39 → dv=1)17. No Rio Grande do Sul (IGP-RS, 10 dígitos), no
+Paraná (IIPAR, 8 dígitos) e nas restantes 22 UFs (BA: 10 dígitos; AC: 6 dígitos; AL/DF: 7 dígitos;
+demais UFs tipicamente até 9 dígitos), a validação é estritamente sintática
+(formato/comprimento) por ausência de fórmula oficial publicada24.

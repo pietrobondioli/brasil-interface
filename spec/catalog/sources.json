@@ -1,0 +1,1021 @@
+{
+ "sources": [
+  {
+   "id": "anatel-pgcn",
+   "title": "Anatel pgcn.zip (municipality to CN)",
+   "issuer": "Anatel",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.anatel.gov.br/dadosabertos/paineis_de_dados/areastarifarias/pgcn.zip",
+   "note": "Header verified; direct URL unconfirmed."
+  },
+  {
+   "id": "anatel-res-749-2022",
+   "title": "Resolução ANATEL 749/2022 (numbering)",
+   "issuer": "Anatel",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1641-resolucao-749",
+   "note": "Anatel blocked (520/challenge)."
+  },
+  {
+   "id": "anatel-res-755-2022",
+   "title": "Resolução ANATEL 755/2022",
+   "issuer": "Anatel",
+   "tier": 1,
+   "status": "cited",
+   "url": null,
+   "note": ""
+  },
+  {
+   "id": "anatel-res-777-2025",
+   "title": "Resolução ANATEL 777/2025 (RGST)",
+   "issuer": "Anatel",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2025/2022-resolucao-777",
+   "note": ""
+  },
+  {
+   "id": "anatel-res-794-2026",
+   "title": "Resolução ANATEL 794/2026",
+   "issuer": "Anatel",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2026/2191-resolucao-794",
+   "note": ""
+  },
+  {
+   "id": "ans-sib-xml-2019",
+   "title": "Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP",
+   "issuer": "ANS",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.gov.br/ans/pt-br/arquivos/assuntos/espaco-da-operadora-de-plano-de-saude/aplicativos-ans/sib/sib-algoritmos-xml10-17012019.pdf",
+   "note": "Accepts 00000000000. Page number not captured."
+  },
+  {
+   "id": "bcb-cc-2926-2000",
+   "title": "Carta-Circular BCB 2.926/2000 (due-date factor origin)",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.bcb.gov.br/pre/normativos/c_circ/2000/pdf/c_circ_2926_v1_O.pdf",
+   "note": "Read pages 1 to 4: factor 0000, LD fields, barcode positions, mod 11 DAC. Date conflict: 24/07/2000 (secondary compilation) vs 25/07/2000 (PDF metadata). Not cited by Res. BCB 443/2024; whether it is in force is unconfirmed."
+  },
+  {
+   "id": "bcb-iban-guideline",
+   "title": "BCB IBAN guideline",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "unconfirmed",
+   "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/Documents/sistema_pagamentos_brasileiro/IBAN-Guidelines_%20port.pdf",
+   "note": "Official, text not read."
+  },
+  {
+   "id": "bcb-manual-brcode",
+   "title": "Manual BR Code",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/spb_docs/ManualBRCode.pdf",
+   "note": "EMV TLV layout, CRC and the printed example payloads read from the evidence text."
+  },
+  {
+   "id": "bcb-manual-dict",
+   "title": "Manual Operacional do DICT v8.5 (IN BCB 766/2026)",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras/X_ManualOperacionaldoDICT-versao8-5.pdf",
+   "note": ""
+  },
+  {
+   "id": "bcb-manual-iniciacao-pix",
+   "title": "Manual de Padrões para Iniciação do Pix",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/II_ManualdePadroesparaIniciacaodoPix.pdf",
+   "note": "Read version 2.11.0 (fetched); the secondary compilation cites 2.10.0."
+  },
+  {
+   "id": "bcb-participantes-str",
+   "title": "ParticipantesSTR.csv",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/str1/ParticipantesSTR.csv",
+   "note": "475 rows, ODbL."
+  },
+  {
+   "id": "bcb-sgs-rest",
+   "title": "BCB SGS REST API (series data)",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "read",
+   "url": "https://api.bcb.gov.br/dados/serie/",
+   "note": "Live service. The archived reply is series 433, 2024-01 to 2024-03; behaviour beyond it comes from replies recorded as fixtures in domains/bcbSgs/fixtures."
+  },
+  {
+   "id": "brasilapi",
+   "title": "BrasilAPI",
+   "issuer": "community",
+   "tier": 2,
+   "status": "read",
+   "url": "https://brasilapi.com.br/",
+   "note": "Bars crawling and exhaustive loops."
+  },
+  {
+   "id": "cnj-provimento-certidoes",
+   "title": "CNJ acts on certidão models and matrícula",
+   "issuer": "CNJ",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://atos.cnj.jus.br/atos/detalhar/5243",
+   "note": "Which act is in force (149/2023 vs 2/2009, 3/2009) unconfirmed."
+  },
+  {
+   "id": "cnj-res-477-2022",
+   "title": "Resolução CNJ 477/2022 (amends Res. 65/2008)",
+   "issuer": "CNJ",
+   "tier": 1,
+   "status": "read",
+   "url": "https://atos.cnj.jus.br/atos/detalhar/4781",
+   "note": "Confirm it is the only amendment in force."
+  },
+  {
+   "id": "concla-natureza-juridica",
+   "title": "Tabela de Natureza Jurídica 2021",
+   "issuer": "IBGE/CONCLA",
+   "tier": 1,
+   "status": "read",
+   "url": "https://concla.ibge.gov.br/images/concla/documentacao/CONCLA-TNJ2021-EstruturaDetalhada.pdf",
+   "note": ""
+  },
+  {
+   "id": "confaz-cvsn-1970",
+   "title": "Convênio s/nº de 15/12/1970 (consolidated)",
+   "issuer": "CONFAZ",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.confaz.fazenda.gov.br/legislacao/ajustes/sinief/cvsn_70",
+   "note": ""
+  },
+  {
+   "id": "conv-icms-142-2018",
+   "title": "Convênio ICMS 142/2018 (CEST)",
+   "issuer": "CONFAZ",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2018/CV142_18",
+   "note": ""
+  },
+  {
+   "id": "correios-busca-cep",
+   "title": "Busca CEP (Correios lookup page)",
+   "issuer": "Correios",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://buscacepinter.correios.com.br/app/faixa_cep_uf_localidade/index.php",
+   "note": "Interactive lookup of ranges by UF and locality; no bulk list."
+  },
+  {
+   "id": "correios-edne-basica",
+   "title": "Correios e-DNE Básica (CEP database)",
+   "issuer": "Correios",
+   "tier": 1,
+   "status": "unconfirmed",
+   "url": "https://www.correios.com.br/comprar/loja-online/dne",
+   "note": "Claim rests on secondary notes."
+  },
+  {
+   "id": "correios-guia-enderecamento",
+   "title": "Guia de Endereçamento",
+   "issuer": "Correios",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.correios.com.br/enviar/precisa-de-ajuda/guia-de-enderecamento/guia-de-enderecamento",
+   "note": "Title read only."
+  },
+  {
+   "id": "correios-manual-api-busca-cep",
+   "title": "Manual API Busca CEP",
+   "issuer": "Correios",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.correios.com.br/atendimento/developers/manuais/manual-api-busca-cep",
+   "note": "Not read. The official API needs contract credentials (per `dr-parte`)."
+  },
+  {
+   "id": "correios-tudo-sobre-cep",
+   "title": "Tudo sobre CEP",
+   "issuer": "Correios",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.correios.com.br/enviar/precisa-de-ajuda/tudo-sobre-cep",
+   "note": "Title only."
+  },
+  {
+   "id": "datasus-cid10",
+   "title": "DATASUS CID-10",
+   "issuer": "DATASUS",
+   "tier": 1,
+   "status": "cited",
+   "url": "http://www2.datasus.gov.br/cid10/V2008/cid10.htm",
+   "note": ""
+  },
+  {
+   "id": "decreto-10977-2022",
+   "title": "Decreto 10.977/2022 (CIN uses CPF)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/D10977.htm",
+   "note": ""
+  },
+  {
+   "id": "decreto-12002-2024",
+   "title": "Decreto 12.002/2024 (amounts in figures and words in federal acts)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/D12002.htm",
+   "note": "Cited by `dr-a18`; does not change the currency algorithm."
+  },
+  {
+   "id": "decreto-2784-1913",
+   "title": "Decreto 2.784/1913 (time zones)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.planalto.gov.br/ccivil_03/decreto/historicos/dpl/dpl2784-1913.htm",
+   "note": ""
+  },
+  {
+   "id": "df-cqc-manual",
+   "title": "DF CQC manual (NIS placeholder 13333333332)",
+   "issuer": "GDF",
+   "tier": 1,
+   "status": "unconfirmed",
+   "url": null,
+   "note": "Report's citation is wrong; not found."
+  },
+  {
+   "id": "dr-a1",
+   "title": "Secondary research compilation (Dec 2026), A1 CPF/CNPJ",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-a10",
+   "title": "Secondary research compilation (Dec 2026), A10 plates and VIN",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-a11",
+   "title": "Secondary research compilation (Dec 2026), A11 phone/DDD",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-a12",
+   "title": "Secondary research compilation (Dec 2026), A12 SUFRAMA and professional registries",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-a13",
+   "title": "Secondary research compilation (Dec 2026), A13 passport",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-a14",
+   "title": "Secondary research compilation (Dec 2026), A14 boleto",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-a15",
+   "title": "Secondary research compilation (Dec 2026), A15 Pix",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-a16",
+   "title": "Secondary research compilation (Dec 2026), A16 NF-e/NFS-e keys",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-a17",
+   "title": "Secondary research compilation (Dec 2026), A17 credit cards",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-a18",
+   "title": "Secondary research compilation (Dec 2026), A18 amounts in words",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-a19",
+   "title": "Secondary research compilation (Dec 2026), A19 CNJ process number",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-a3",
+   "title": "Secondary research compilation (Dec 2026), A3 CNH",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-a4",
+   "title": "Secondary research compilation (Dec 2026), A4 Título de eleitor",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-a5",
+   "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-a6",
+   "title": "Secondary research compilation (Dec 2026), A6 PIS",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-a7",
+   "title": "Secondary research compilation (Dec 2026), A7 CNS",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-a8",
+   "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-a9",
+   "title": "Secondary research compilation (Dec 2026), A9 RENAVAM",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-partb",
+   "title": "Secondary research compilation (Dec 2026), Part B (IE, 27 UFs)",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-partc",
+   "title": "Secondary research compilation (Dec 2026), Part C holidays",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-partd",
+   "title": "Secondary research compilation (Dec 2026), Part D (reference tables)",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "dr-parte",
+   "title": "Secondary research compilation (Dec 2026), Part E public APIs",
+   "issuer": "secondary compilation (unpublished)",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority."
+  },
+  {
+   "id": "febraban-arrecadacao-v8",
+   "title": "Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026)",
+   "issuer": "FEBRABAN",
+   "tier": 2,
+   "status": "read",
+   "url": "https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Layout%20-%20C%C3%B3digo%20de%20Barras%20-%20Vers%C3%A3o%208%20-%2011_05_2026.pdf",
+   "note": "Industry document. Read pages 1 to 17: segments, identifiers, DV weights."
+  },
+  {
+   "id": "febraban-fb-0061-2021",
+   "title": "Convenção da Cobrança FEBRABAN FB-0061/2021",
+   "issuer": "FEBRABAN",
+   "tier": 2,
+   "status": "read",
+   "url": "https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Conven%C3%A7%C3%A3o%20da%20Cobran%C3%A7a%20-%2005_02_2021_f.pdf",
+   "note": "Industry document. Read Annex V item 2.3.4 (pages 35 to 37): LD fields, DVs, Situação 2."
+  },
+  {
+   "id": "gs1-gtin",
+   "title": "GS1 General Specifications (GTIN check digit)",
+   "issuer": "GS1",
+   "tier": 2,
+   "status": "read",
+   "url": "https://www.gs1.org/services/how-calculate-check-digit-manually",
+   "note": ""
+  },
+  {
+   "id": "ibge-cnae-api",
+   "title": "IBGE CNAE API (subclasses)",
+   "issuer": "IBGE",
+   "tier": 1,
+   "status": "read",
+   "url": "https://servicodados.ibge.gov.br/api/v2/cnae/subclasses",
+   "note": ""
+  },
+  {
+   "id": "ibge-dtb-2025",
+   "title": "IBGE DTB 2025",
+   "issuer": "IBGE",
+   "tier": 1,
+   "status": "read",
+   "url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/divisao_territorial/2025/DTB_2025.zip",
+   "note": "Parsed into data.municipalities (5,571 rows; data base 2025-12-31)."
+  },
+  {
+   "id": "ibge-localidades-api",
+   "title": "IBGE API localidades /estados",
+   "issuer": "IBGE",
+   "tier": 1,
+   "status": "read",
+   "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados",
+   "note": ""
+  },
+  {
+   "id": "ie-comparison",
+   "title": "IE rule comparison: SINTEGRA printouts vs the secondary compilation",
+   "issuer": "brasil-interface",
+   "tier": 2,
+   "status": "read",
+   "url": null,
+   "note": "Per-UF comparison; where the two agree, that rule is used."
+  },
+  {
+   "id": "ietf-rfc5322",
+   "title": "IETF RFC 5322, sections 3.2.3 and 3.4.1",
+   "issuer": "IETF",
+   "tier": 2,
+   "status": "read",
+   "url": "https://www.rfc-editor.org/rfc/rfc5322",
+   "note": "Not used by any rule: email follows WHATWG (DEC-46)."
+  },
+  {
+   "id": "in-rfb-1828-2018",
+   "title": "IN RFB 1.828/2018 (CAEPF)",
+   "issuer": "Receita Federal",
+   "tier": 1,
+   "status": "cited",
+   "url": null,
+   "note": "No formula published."
+  },
+  {
+   "id": "in-rfb-1845-2018",
+   "title": "IN RFB 1.845/2018 (CNO)",
+   "issuer": "Receita Federal",
+   "tier": 1,
+   "status": "cited",
+   "url": null,
+   "note": ""
+  },
+  {
+   "id": "in-rfb-2229-2024",
+   "title": "IN RFB 2.229/2024 (alphanumeric CNPJ)",
+   "issuer": "Receita Federal",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-alfanumerico",
+   "note": ""
+  },
+  {
+   "id": "isbn-international",
+   "title": "ISBN International users' manual and ranges",
+   "issuer": "ISBN International / CBL",
+   "tier": 2,
+   "status": "read",
+   "url": "https://www.isbn-international.org/content/isbn-users-manual/29",
+   "note": ""
+  },
+  {
+   "id": "iso-iec-7812-1",
+   "title": "ISO/IEC 7812-1:2017",
+   "issuer": "ISO",
+   "tier": 2,
+   "status": "unconfirmed",
+   "url": "https://www.iso.org/standard/70484.html",
+   "note": "Paid standard, unread."
+  },
+  {
+   "id": "kmee-fator-2025",
+   "title": "Kmee blog: due-date factor change from 22/02/2025",
+   "issuer": "Kmee",
+   "tier": 2,
+   "status": "read",
+   "url": "https://kmee.com.br/blog/mudanca-fator-vencimento-boletos-2025/",
+   "note": "Secondary. Read: factor 9999 on 21/02/2025 and restart at 1000 on 22/02/2025. Only source besides the compilation for the restart."
+  },
+  {
+   "id": "lc-116-2003",
+   "title": "Lei Complementar 116/2003 (service list)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm",
+   "note": ""
+  },
+  {
+   "id": "lc-214-2025",
+   "title": "Lei Complementar 214/2025",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+   "note": ""
+  },
+  {
+   "id": "lean-cpf-model",
+   "title": "Lean model of the CPF check digit",
+   "issuer": "brasil-interface",
+   "tier": null,
+   "status": "read",
+   "url": null,
+   "note": "Machine-checked fact: the single-substitution detection limit. Not a rule source."
+  },
+  {
+   "id": "lei-11662-2008",
+   "title": "Lei 11.662/2008 (time zones)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11662.htm",
+   "note": ""
+  },
+  {
+   "id": "lei-12876-2013",
+   "title": "Lei 12.876/2013 (time zones)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12876.htm",
+   "note": ""
+  },
+  {
+   "id": "lei-14534-2023",
+   "title": "Lei 14.534/2023 (CPF as single identifier)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/L14534.htm",
+   "note": "Scope only; no check-digit rule."
+  },
+  {
+   "id": "lei-14759-2023",
+   "title": "Lei 14.759/2023 (20 Nov)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14759.htm",
+   "note": "Planalto text read; copy in spec/evidence."
+  },
+  {
+   "id": "lei-15321-2025",
+   "title": "Lei 15.321/2025 (LDO 2026) art. 163: CPF masking in published data",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15321.htm",
+   "note": "Display rule only; not a validity source. Annual budget law: re-check each year."
+  },
+  {
+   "id": "lei-662-1949",
+   "title": "Lei 662/1949 as amended by Lei 10.607/2002",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l0662.htm",
+   "note": "Planalto unreachable in the 2026-12-20 run; an earlier read went through a fetch proxy. Planalto text read; copy in spec/evidence."
+  },
+  {
+   "id": "lei-6802-1980",
+   "title": "Lei 6.802/1980 (12 Oct)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l6802.htm",
+   "note": "Planalto text read; copy in spec/evidence."
+  },
+  {
+   "id": "lei-7357-1985",
+   "title": "Lei 7.357/1985 art. 12 (cheque amount in words)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/L7357.htm",
+   "note": ""
+  },
+  {
+   "id": "lei-9069-1995",
+   "title": "Lei 9.069/1995 art. 1 (Real)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9069.htm",
+   "note": ""
+  },
+  {
+   "id": "lei-9093-1995",
+   "title": "Lei 9.093/1995 (civil and religious holidays)",
+   "issuer": "Presidência",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9093.htm",
+   "note": "Use Planalto, not the Senado copy. Planalto text read; copy in spec/evidence."
+  },
+  {
+   "id": "mdic-nbs",
+   "title": "MDIC NBS page",
+   "issuer": "MDIC",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos",
+   "note": ""
+  },
+  {
+   "id": "mgi-portaria-11460-2025",
+   "title": "Portaria MGI 11.460/2025 (federal calendar 2026)",
+   "issuer": "MGI",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://legis.sigepe.gov.br/legis/detalhar/24765",
+   "note": "Text not read: the official gazette link is dead."
+  },
+  {
+   "id": "mte-cbo",
+   "title": "MTE CBO downloads",
+   "issuer": "MTE",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads",
+   "note": ""
+  },
+  {
+   "id": "nfe-nt-2025-002",
+   "title": "NF-e NT 2025.002 v1.61",
+   "issuer": "ENCAT/Receita",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=AKD/muSmiIY=",
+   "note": ""
+  },
+  {
+   "id": "nfe-nt-2026-002",
+   "title": "NF-e NT 2026.002 (Reforma Tributária; SUFRAMA field)",
+   "issuer": "ENCAT/Receita",
+   "tier": 1,
+   "status": "cited",
+   "url": null,
+   "note": ""
+  },
+  {
+   "id": "nfe-ntcj-2025-001",
+   "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+   "issuer": "ENCAT/Receita",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=5ZkvIZt10mQ%3D",
+   "note": "PDF fetched, body not parsed."
+  },
+  {
+   "id": "nfse-nt-008-2026",
+   "title": "NFS-e Nacional NT 008/2026 v1.02",
+   "issuer": "Receita / NFS-e Nacional",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-008-se-cgnfse-danfse-20260714-v1-02.pdf/@@download/file",
+   "note": ""
+  },
+  {
+   "id": "nfse-nt-009-2026",
+   "title": "NFS-e Nacional NT 009/2026 v1.02",
+   "issuer": "Receita / NFS-e Nacional",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc",
+   "note": ""
+  },
+  {
+   "id": "obmep-cpf",
+   "title": "A matemática dos CPFs (OBMEP clubes blog)",
+   "issuer": "OBMEP",
+   "tier": 2,
+   "status": "read",
+   "url": "https://clubes.obmep.org.br/blog/a-matematica-nos-documentos-a-matematica-dos-cpfs/",
+   "note": "Didactic; not an authority."
+  },
+  {
+   "id": "pf-faq-passaporte",
+   "title": "Polícia Federal passport FAQ",
+   "issuer": "Polícia Federal",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.gov.br/pf/pt-br/assuntos/passaporte/ajuda/duvidas_/caderneta/caderneta-numero-onde-fica-e",
+   "note": ""
+  },
+  {
+   "id": "portaria-denatran-27-2013",
+   "title": "Portaria DENATRAN 27/2013 (RENAVAM)",
+   "issuer": "DENATRAN",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/arquivos-senatran/portarias/2013/portaria0272013.pdf/@@download/file",
+   "note": "Says only 'peso 9'."
+  },
+  {
+   "id": "portaria-gm-ms-940-2011",
+   "title": "Portaria GM/MS 940/2011 (Cartão SUS)",
+   "issuer": "Ministério da Saúde",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2011/prt0940_28_04_2011.html",
+   "note": "Algorithm not verbatim in the text."
+  },
+  {
+   "id": "res-bcb-443-2024",
+   "title": "Resolução BCB 443/2024 (revokes Circular 3.598/2012)",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20BCB&p2=443",
+   "note": "Read: revokes Circulares BCB 3.598/2012, 3.656/2013 and 3.956/2019 from 03/02/2025. Does not cover the factor or the DVs."
+  },
+  {
+   "id": "res-cmn-5071-2023",
+   "title": "Resolução CMN 5.071/2023 (cheque model)",
+   "issuer": "CMN",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20CMN&p2=5071",
+   "note": ""
+  },
+  {
+   "id": "res-cnj-65-2008",
+   "title": "Resolução CNJ 65/2008 art. 1 §2, Anexo VIII",
+   "issuer": "CNJ",
+   "tier": 1,
+   "status": "read",
+   "url": "https://atos.cnj.jus.br/files/resolucao_65_16122008_04032013165912.pdf",
+   "note": "Annex examples fail mod 97."
+  },
+  {
+   "id": "res-contran-1020-2025",
+   "title": "Resolução CONTRAN 1.020/2025",
+   "issuer": "CONTRAN",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao10202025.pdf",
+   "note": "Art. 10 structure only; no weights."
+  },
+  {
+   "id": "res-contran-192-2006",
+   "title": "Resolução CONTRAN 192/2006 (old CNH model)",
+   "issuer": "CONTRAN",
+   "tier": 1,
+   "status": "unconfirmed",
+   "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao_192_06.doc/@@download/file",
+   "note": "Revoked per the secondary compilation; may hold the CNH weights. Not read."
+  },
+  {
+   "id": "res-contran-231-2007",
+   "title": "Resolução CONTRAN 231/2007 (legacy plates)",
+   "issuer": "CONTRAN",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.gov.br/transportes/pt-br/centrais-de-conteudo/resolucao-231-pdf/@@download/file",
+   "note": "Art. 1: LLLNNNN."
+  },
+  {
+   "id": "res-contran-886-2021",
+   "title": "Resolução CONTRAN 886/2021",
+   "issuer": "CONTRAN",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao88620212.pdf",
+   "note": "Art. 4 §1: mod 11, remainder 0 or 1 gives 0, for the RENACH form number."
+  },
+  {
+   "id": "res-contran-968-2022",
+   "title": "Resolução CONTRAN 968/2022 (VIN)",
+   "issuer": "CONTRAN",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9682022.pdf/@@download/file",
+   "note": ""
+  },
+  {
+   "id": "res-contran-969-2022",
+   "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+   "issuer": "CONTRAN",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022.pdf/@@download/file",
+   "note": "Anexo I read; Anexo II (conversion) not extracted."
+  },
+  {
+   "id": "res-tse-20132-1998",
+   "title": "Resolução TSE 20.132/1998 art. 10",
+   "issuer": "TSE",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://sintse.tse.jus.br/documentos/1998/Abr/22/diario-da-justica-secao-1/resolucao-no-20-132-de-19-de-marco-de-1998-dispoe-sobre-o-alistamento-e-servicos-eleitorais-mediante",
+   "note": ""
+  },
+  {
+   "id": "res-tse-23659-2021",
+   "title": "Resolução TSE 23.659/2021",
+   "issuer": "TSE",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-659-de-26-de-outubro-de-2021",
+   "note": "TSE returned 403. Weights and SP/MG rule not in the text, per the secondary compilation."
+  },
+  {
+   "id": "rfb-faq-cnpj-alfa",
+   "title": "CNPJ Alfanumérico, Dúvidas e Respostas",
+   "issuer": "Receita Federal",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/cnpj/cnpj-alfanumerico.pdf",
+   "note": "Q2, Q4, Q14, Q15, Q18, Q23, Q24. Remainder 0/1 mapping not stated."
+  },
+  {
+   "id": "serpro-cno",
+   "title": "Serpro CNO documentation",
+   "issuer": "Serpro",
+   "tier": 1,
+   "status": "read",
+   "url": "https://bcadastros.serpro.gov.br/documentacao/cadastro_cno/",
+   "note": "12-digit format."
+  },
+  {
+   "id": "sintegra-roteiros-2023",
+   "title": "SINTEGRA state roteiros (browser printouts dated 2023-09-13)",
+   "issuer": "SINTEGRA / SEFAZs",
+   "tier": 2,
+   "status": "read",
+   "url": "https://www.sintegra.gov.br/Cad_Estados/cad_XX.html",
+   "note": "Printouts, not acts. Graded consensus (DEC-59)."
+  },
+  {
+   "id": "siprev-rv03",
+   "title": "SIPREV Regras de Validação v1.14, RV_03",
+   "issuer": "Dataprev/INSS",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://www.gov.br/previdencia/pt-br/outros/imagens/2015/07/rgrva_RegrasValidacao.pdf",
+   "note": ""
+  },
+  {
+   "id": "siscomex-ncm",
+   "title": "Siscomex NCM JSON (Gecex 948/2026)",
+   "issuer": "Siscomex",
+   "tier": 1,
+   "status": "read",
+   "url": "https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json",
+   "note": ""
+  },
+  {
+   "id": "stf-adi-3940",
+   "title": "STF ADI 3940 (RO, 18/06)",
+   "issuer": "STF",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://noticias.stf.jus.br/postsnoticias/cnc-pede-inconstitucionalidade-de-lei-que-institui-feriado-religioso-em-rondonia/",
+   "note": "STF portal returned 403; decision not read."
+  },
+  {
+   "id": "stf-adi-4820",
+   "title": "STF ADI 4820 (AP, 25/07)",
+   "issuer": "STF",
+   "tier": 1,
+   "status": "cited",
+   "url": null,
+   "note": "STF portal returned 403; decision not read."
+  },
+  {
+   "id": "stf-adi-7898",
+   "title": "STF ADI 7898 (RJ, Corpus Christi)",
+   "issuer": "STF",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7434201",
+   "note": "STF portal returned 403; decision not read."
+  },
+  {
+   "id": "svrs-cclasstrib",
+   "title": "SVRS cClassTrib / CST IBS-CBS tables (Informe Técnico 2025.002)",
+   "issuer": "SVRS (state consortium)",
+   "tier": 1,
+   "status": "cited",
+   "url": "https://dfe-portal.svrs.rs.gov.br/DFE/TabelaClassificacaoTributaria",
+   "note": "Pin version v1.70/v1.71."
+  },
+  {
+   "id": "unicode-uax15",
+   "title": "Unicode UAX #15",
+   "issuer": "Unicode",
+   "tier": 2,
+   "status": "read",
+   "url": "https://unicode.org/reports/tr15/",
+   "note": ""
+  },
+  {
+   "id": "viacep",
+   "title": "ViaCEP",
+   "issuer": "community",
+   "tier": 2,
+   "status": "read",
+   "url": "https://viacep.com.br/",
+   "note": "No SLA."
+  },
+  {
+   "id": "whatwg-html-email",
+   "title": "WHATWG HTML: valid e-mail address",
+   "issuer": "WHATWG",
+   "tier": 2,
+   "status": "read",
+   "url": "https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address",
+   "note": "Fetched 2026-12-20 through a summarising fetch; check the regex character by character before freeze."
+  }
+ ]
+}

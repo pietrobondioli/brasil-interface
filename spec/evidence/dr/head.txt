@@ -1,0 +1,36 @@
+Especificação Técnica e Matriz de
+Proveniência para a Biblioteca
+brasil-interface (Dezembro de 2026)
+Este relatório consolida a especificação técnica e normativa da segunda ronda de investigação
+para a biblioteca multi-linguagem brasil-interface, com data de corte em dezembro de 2026.
+Cada regra, algoritmo, tabela de domínio e interface de dados encontra-se classificado
+segundo o modelo de proveniência em dois níveis: Tier 1 (Oficial) — leis, decretos, resoluções,
+instruções normativas, manuais técnicos governamentais e acórdãos do Supremo Tribunal
+Federal — e Tier 2 (Secundário/Consenso) — registos comunitários de validadores (como
+open-data-brazil/br-validators), documentação de adquirentes, integradores fiscais e
+sondagens técnicas documentadas. O documento resolve as lacunas pendentes nas cinco
+frentes do projeto: identificadores nacionais (Parte A), algoritmos e disputas das 27 Inscrições
+Estaduais (Parte B), feriados federais, calendário de 2026 e jurisprudência estadual (Parte C),
+tabelas de referência (Parte D) e APIs públicas (Parte E).
+A auditoria confirma seis alterações estruturais de 2025–2026 que invalidam
+implementações legadas e devem orientar diretamente a arquitetura da brasil-interface: (1) a
+entrada em produção do CNPJ alfanumérico às 7h de 27/07/2026 (primeiro registo real
+emitido em 31/07/2026: 00.000.000/E08G-12), propagando o mapeamento ASCII - 48 ao Pix e
+às chaves NF-e e NFS-e1; (2) o reinício do fator de vencimento dos boletos bancários para 1000
+em 22/02/2025 e a revogação integral da Circular BCB nº 3.598/2012 pela Resolução BCB nº
+443/20245; (3) a entrada em produção da NT 009/2026 v1.02 da NFS-e Nacional em
+07–08/12/2026, introduzindo caracteres alfanuméricos nas posições 41–49 da chave de 50
+posições4; (4) o acórdão unânime do STF na ADI 7898 (junho/2026), que validou o feriado
+estadual de Corpus Christi no Rio de Janeiro e firmou a competência concorrente dos estados
+para feriados de relevância histórico-cultural9; (5) a conclusão da unificação das 67 áreas locais
+do STFC pela ANATEL em 21/06/2026 e a revogação da obrigatoriedade do prefixo 030311; e (6)
+o lançamento da nova API OData do BCB SGS em 15/12/2026 com desativação definitiva do
+serviço SOAP/WSDL em 15/01/2027, após a limitação de janela a 10 anos introduzida em
+março/202513.
+Sempre que um ato normativo primário omite a fórmula matemática (casos recorrentes na
+CNH, no Título de Eleitor, no RG estadual, no CAEPF/CEI e na maioria das Inscrições Estaduais)
+ou quando um ficheiro específico de referência não apresenta URL oficial direta confirmada
+nos registos analisados (como pgcn.zip da ANATEL ou os ficheiros CSV abertos da CBO), a
+lacuna é declarada de forma explícita como Tier 2 ou não confirmada em fonte primária,
+acompanhada de vetores de teste matematicamente validados e das divergências detetadas
+entre fontes.

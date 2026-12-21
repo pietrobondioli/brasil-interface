@@ -1,0 +1,1988 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "$comment": "Input is a decimal string (type decimal, contract-format §5): the alphabet is the digits and the point, and the shape is R1 and R19. The value limit is R16 and the 256-character cap is C-NORM-8. No mask: format is not a masked identifier. Open points 2, 4 and 10 are pending decisions.",
+  "domain": "currency",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "Moeda",
+    "en": "Currency"
+  },
+  "summary": {
+    "pt-BR": "Valor em reais: forma de exibição (format) e valor por extenso (convertToWords).",
+    "en": "Brazilian real amounts: the display form (format) and the amount in words (convertToWords)."
+  },
+  "normalisation": {
+    "separators": [],
+    "alphabet": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "."
+    ],
+    "case": "none",
+    "mask": null
+  },
+  "rules": [
+    {
+      "id": "currency.R1",
+      "text": {
+        "pt-BR": "A entrada é string decimal: dígitos ASCII, um ponto opcional e uma ou duas casas depois dele (`1234`, `1234.5`, `1234.56`). Vírgula decimal, ponto de milhar e outros caracteres são inválidos",
+        "en": "The input is a decimal string: ASCII digits, an optional point, and one or two digits after it (`1234`, `1234.5`, `1234.56`). Decimal comma, thousands dots and other characters are invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "currency.R2",
+      "text": {
+        "pt-BR": "Entrada vazia, de forma errada ou com mais de duas casas levanta `invalid_input`. Nada é arredondado",
+        "en": "An empty input, a wrong shape or more than two decimal places raises `invalid_input`. Nothing is rounded"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "currency.R3",
+      "text": {
+        "pt-BR": "`format` escreve `R$ ` seguido do valor com vírgula decimal e dois dígitos: `100` vira `R$ 100,00`; `3.41` vira `R$ 3,41`",
+        "en": "`format` writes `R$ ` followed by the value with a decimal comma and two digits: `100` becomes `R$ 100,00`; `3.41` becomes `R$ 3,41`"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "res-cmn-5071-2023",
+          "locator": "art. 6º, caput (exemplo impresso); via dr-a18",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "currency.R4",
+      "text": {
+        "pt-BR": "Milhar com `.` a cada três dígitos (`1.234,56`). Um espaço (U+0020) entre `R$` e o número",
+        "en": "Thousands grouped by `.` every three digits (`1.234,56`). One space (U+0020) between `R$` and the number"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "currency.R5",
+      "text": {
+        "pt-BR": "Um real tem 100 centavos. O centavo é a centésima parte do real",
+        "en": "One real has 100 centavos. The centavo is one hundredth of the real"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "lei-9069-1995",
+          "locator": "art. 1º, § 2º",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "currency.R6",
+      "text": {
+        "pt-BR": "`convertToWords` escreve a parte inteira por extenso, seguida de \"real\" (valor inteiro 1) ou \"reais\" (demais valores). Se houver centavos (1 a 99), junta \" e \" e o número por extenso com \"centavo\" (1) ou \"centavos\" (demais). Sem parte inteira, só os centavos: \"cinquenta centavos\"",
+        "en": "`convertToWords` writes the integer part in words, followed by \"real\" (integer value 1) or \"reais\" (other values). If there are centavos (1 to 99), it adds \" e \" and the centavos in words with \"centavo\" (1) or \"centavos\" (other values). With no integer part, only the centavos: \"cinquenta centavos\""
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "res-cmn-5071-2023",
+          "locator": "art. 10, § 1º, I; art. 18, caput (exemplos impressos)",
+          "status": "cited"
+        },
+        {
+          "id": "lc-214-2025",
+          "locator": "art. 537, § 4º (exemplo impresso)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "currency.R7",
+      "text": {
+        "pt-BR": "Sem centavos, não há parte de centavos: `100` vira \"cem reais\"",
+        "en": "With no centavos there is no centavos part: `100` becomes \"cem reais\""
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "res-cmn-5071-2023",
+          "locator": "art. 6º, caput (exemplo impresso)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "currency.R8",
+      "text": {
+        "pt-BR": "Singular: \"um real\" (valor inteiro 1) e \"um centavo\" (1 centavo). \"um centavo\" é impresso em `lei-9069-1995` art. 25, § 2º, com \"de REAL\", que não copiamos (ponto em aberto 3). Não há fonte lida para \"um real\"",
+        "en": "Singular: \"um real\" (integer value 1) and \"um centavo\" (1 centavo). \"um centavo\" is printed in `lei-9069-1995` art. 25, § 2, with \"de REAL\", which we do not copy (open point 3). No source read gives \"um real\""
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "currency.R9",
+      "text": {
+        "pt-BR": "\"cem\" para exatamente 100 dentro da classe (\"cem reais\", \"cem mil reais\"). \"cento\" antes de dezena ou unidade (\"cento e um\", \"cento e cinquenta e sete\")",
+        "en": "\"cem\" for exactly 100 inside a class (\"cem reais\", \"cem mil reais\"). \"cento\" before a ten or a unit (\"cento e um\", \"cento e cinquenta e sete\")"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a18",
+          "locator": "A18 (gramática, ABL)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "currency.R10",
+      "text": {
+        "pt-BR": "Não se escreve \"um\" antes de \"mil\" (\"mil reais\", \"mil e quinhentos reais\"). \"um\" fica antes de \"milhão\" e \"bilhão\" (\"um milhão de reais\")",
+        "en": "No \"um\" before \"mil\" (\"mil reais\", \"mil e quinhentos reais\"). \"um\" stays before \"milhão\" and \"bilhão\" (\"um milhão de reais\")"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a18",
+          "locator": "A18 (gramática, ABL)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "currency.R11",
+      "text": {
+        "pt-BR": "Dentro de cada classe (unidades, mil, milhão, bilhão), \"e\" entre centenas, dezenas e unidades (\"duzentos e trinta\"). Entre classes, \"e\" só antes da última classe não zero, e só quando ela vale menos de 100 ou é centena redonda (100, 200, … 900). Caso contrário, espaço (\"mil e duzentos\", \"mil duzentos e trinta\", \"mil e um\", \"mil e cem\", \"dois milhões e cem\")",
+        "en": "Inside each class (units, mil, milhão, bilhão), \"e\" between hundreds, tens and units (\"duzentos e trinta\"). Between classes, \"e\" only before the last non-zero class, and only when that class is below 100 or a round hundred (100, 200, … 900). Otherwise a space (\"mil e duzentos\", \"mil duzentos e trinta\", \"mil e um\", \"mil e cem\", \"dois milhões e cem\")"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a18",
+          "locator": "A18 (gramática, ABL)",
+          "status": "cited"
+        },
+        {
+          "id": "lc-214-2025",
+          "locator": "art. 164; art. 484 (exemplos impressos)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "currency.R12",
+      "text": {
+        "pt-BR": "\"de\" depois de escala exata: se a parte inteira termina em \"milhão\"/\"milhões\" ou \"bilhão\"/\"bilhões\" (nenhuma classe menor depois), põe-se \"de\" antes de \"reais\" (\"um milhão de reais\"). Com centavos, o \"de\" fica (\"um milhão de reais e cinquenta centavos\"). Com classe menor depois, não há \"de\" (\"um milhão e quinhentos mil reais\")",
+        "en": "\"de\" after an exact scale: if the integer part ends in \"milhão\"/\"milhões\" or \"bilhão\"/\"bilhões\" (no smaller class after it), \"de\" goes before \"reais\" (\"um milhão de reais\"). With centavos the \"de\" stays (\"um milhão de reais e cinquenta centavos\"). With a smaller class after it, no \"de\" (\"um milhão e quinhentos mil reais\")"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a18",
+          "locator": "A18 (gramática, ABL)",
+          "status": "cited"
+        },
+        {
+          "id": "lei-15321-2025",
+          "locator": "art. 3º; art. 12 (exemplos impressos)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "currency.R13",
+      "text": {
+        "pt-BR": "\"quatorze\" é a grafia padrão, para 14 em qualquer classe (\"quatorze reais\", \"cento e quatorze reais\", \"mil e quatorze reais\", \"quatorze centavos\"). Com `fourteen: \"catorze\"`, a grafia é \"catorze\" nos mesmos lugares",
+        "en": "\"quatorze\" is the default spelling for 14 in any class (\"quatorze reais\", \"cento e quatorze reais\", \"mil e quatorze reais\", \"quatorze centavos\"). With `fourteen: \"catorze\"` the spelling is \"catorze\" in the same places"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a18",
+          "locator": "A18 (quatorze)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "currency.R14",
+      "text": {
+        "pt-BR": "Valor negativo não é aceito: `-` não faz parte da forma (R1). `-12.30` levanta `invalid_input`",
+        "en": "A negative value is not accepted: `-` is not part of the shape (R1). `-12.30` raises `invalid_input`"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "currency.R15",
+      "text": {
+        "pt-BR": "Zero (`0`, `0.00`) vira \"zero reais\"",
+        "en": "Zero (`0`, `0.00`) becomes \"zero reais\""
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "currency.R16",
+      "text": {
+        "pt-BR": "A parte inteira vai até 999 bilhões, 999 milhões, 999 mil e 999 reais (menos de 1.000.000.000.000). Parte inteira igual ou acima disso levanta `out_of_range`. Os centavos não contam para o limite. Não há escala \"trilhão\"",
+        "en": "The integer part goes up to 999 bilhões, 999 milhões, 999 mil and 999 reais (below 1.000.000.000.000). An integer part equal to or above that raises `out_of_range`. Centavos do not count for the limit. There is no \"trilhão\" scale"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "currency.R17",
+      "text": {
+        "pt-BR": "Forma: tudo em minúsculas; palavras separadas por um espaço (U+0020); sem vírgula, sem hífen, sem espaço no começo ou no fim. A forma segue o cheque (`res-cmn-5071-2023` art. 10, § 1º, I), sem a vírgula que `lei-15321-2025` art. 2º, § 1º põe entre classes (ponto em aberto 12)",
+        "en": "Form: all lower case; words separated by one space (U+0020); no comma, no hyphen, no space at the start or end. The form follows the cheque (`res-cmn-5071-2023` art. 10, § 1, I), without the comma that `lei-15321-2025` art. 2, § 1 puts between classes (open point 12)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "currency.R18",
+      "text": {
+        "pt-BR": "Não há flexão feminina em valor monetário: \"real\" e \"centavo\" são masculinos, e o numeral que conta reais fica no masculino (\"dois mil reais\", \"duzentos mil reais\"). Formas femininas (\"duas mil\", \"duzentas\") ficam com `number.convertToWords`, pendente (ponto em aberto 6)",
+        "en": "No feminine inflection in money: \"real\" and \"centavo\" are masculine, and the numeral that counts reais stays masculine (\"dois mil reais\", \"duzentos mil reais\"). Feminine forms (\"duas mil\", \"duzentas\") belong to `number.convertToWords`, which is pending (open point 6)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "currency.R19",
+      "text": {
+        "pt-BR": "A parte inteira precisa de pelo menos um dígito: `.50` é inválido e `0.50` é válido. Zeros à esquerda não mudam o valor: `0100.00` é `100.00`",
+        "en": "The integer part needs at least one digit: `.50` is invalid and `0.50` is valid. Leading zeros do not change the value: `0100.00` is `100.00`"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Exibição do valor: R$ 1.234,56.",
+        "en": "Display form of the amount: R$ 1.234,56."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "decimal"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "currency.R1",
+        "currency.R2",
+        "currency.R3",
+        "currency.R4",
+        "currency.R19"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "convertToWords": {
+      "kind": "convert",
+      "summary": {
+        "pt-BR": "Valor por extenso, em reais e centavos.",
+        "en": "Amount in words, in reais and centavos."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "decimal"
+        }
+      ],
+      "options": [
+        {
+          "name": "fourteen",
+          "type": "enum<quatorze,catorze>",
+          "default": "quatorze",
+          "rule": "currency.R13"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "currency.R1",
+        "currency.R2",
+        "currency.R5",
+        "currency.R6",
+        "currency.R7",
+        "currency.R8",
+        "currency.R9",
+        "currency.R10",
+        "currency.R11",
+        "currency.R12",
+        "currency.R13",
+        "currency.R14",
+        "currency.R15",
+        "currency.R16",
+        "currency.R17",
+        "currency.R18",
+        "currency.R19"
+      ],
+      "errors": [
+        "invalid_input",
+        "out_of_range",
+        "invalid_argument"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "currency.convertToWords.0001",
+      "fn": "currency.convertToWords",
+      "args": [
+        "0"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "zero reais"
+      },
+      "rules": [
+        "currency.R15"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R15"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "currency.convertToWords.0002",
+      "fn": "currency.convertToWords",
+      "args": [
+        "0.00"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "zero reais"
+      },
+      "rules": [
+        "currency.R15"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R15"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "currency.convertToWords.0003",
+      "fn": "currency.convertToWords",
+      "args": [
+        "0.01"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "um centavo"
+      },
+      "rules": [
+        "currency.R5",
+        "currency.R6",
+        "currency.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R8"
+      },
+      "tags": [
+        "unconfirmed"
+      ]
+    },
+    {
+      "id": "currency.convertToWords.0004",
+      "fn": "currency.convertToWords",
+      "args": [
+        "0.10"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "dez centavos"
+      },
+      "rules": [
+        "currency.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R6"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0005",
+      "fn": "currency.convertToWords",
+      "args": [
+        "0.50"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "cinquenta centavos"
+      },
+      "rules": [
+        "currency.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R6"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0006",
+      "fn": "currency.convertToWords",
+      "args": [
+        "0.99"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "noventa e nove centavos"
+      },
+      "rules": [
+        "currency.R6",
+        "currency.R11"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R6"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0007",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "um real"
+      },
+      "rules": [
+        "currency.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R8"
+      },
+      "tags": [
+        "unconfirmed"
+      ]
+    },
+    {
+      "id": "currency.convertToWords.0008",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1.00"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "um real"
+      },
+      "rules": [
+        "currency.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R8"
+      },
+      "tags": [
+        "unconfirmed"
+      ]
+    },
+    {
+      "id": "currency.convertToWords.0009",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1.01"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "um real e um centavo"
+      },
+      "rules": [
+        "currency.R6",
+        "currency.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R6"
+      },
+      "tags": [
+        "unconfirmed"
+      ]
+    },
+    {
+      "id": "currency.convertToWords.0010",
+      "fn": "currency.convertToWords",
+      "args": [
+        "2"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "dois reais"
+      },
+      "rules": [
+        "currency.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R6"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0011",
+      "fn": "currency.convertToWords",
+      "args": [
+        "3.41"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "três reais e quarenta e um centavos"
+      },
+      "rules": [
+        "currency.R6"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "res-cmn-5071-2023",
+        "locator": "art. 10, § 1º, I"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0012",
+      "fn": "currency.convertToWords",
+      "args": [
+        "6.82"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "seis reais e oitenta e dois centavos"
+      },
+      "rules": [
+        "currency.R6"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "res-cmn-5071-2023",
+        "locator": "art. 18, caput"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0013",
+      "fn": "currency.convertToWords",
+      "args": [
+        "34.33"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "trinta e quatro reais e trinta e três centavos"
+      },
+      "rules": [
+        "currency.R6"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lc-214-2025",
+        "locator": "art. 537, § 4º"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0014",
+      "fn": "currency.convertToWords",
+      "args": [
+        "157.87"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "cento e cinquenta e sete reais e oitenta e sete centavos"
+      },
+      "rules": [
+        "currency.R6",
+        "currency.R9"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lc-214-2025",
+        "locator": "art. 537, § 4º"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0015",
+      "fn": "currency.convertToWords",
+      "args": [
+        "100.00"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "cem reais"
+      },
+      "rules": [
+        "currency.R7",
+        "currency.R9"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "res-cmn-5071-2023",
+        "locator": "art. 6º, caput"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0016",
+      "fn": "currency.convertToWords",
+      "args": [
+        "0100.00"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "cem reais"
+      },
+      "rules": [
+        "currency.R19"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R19"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0017",
+      "fn": "currency.convertToWords",
+      "args": [
+        " 100.00 "
+      ],
+      "options": {},
+      "expect": {
+        "returns": "cem reais"
+      },
+      "rules": [
+        "currency.R19"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0018",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1234.5"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "mil duzentos e trinta e quatro reais e cinquenta centavos"
+      },
+      "rules": [
+        "currency.R1",
+        "currency.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R6"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0019",
+      "fn": "currency.convertToWords",
+      "args": [
+        "101"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "cento e um reais"
+      },
+      "rules": [
+        "currency.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R9"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0020",
+      "fn": "currency.convertToWords",
+      "args": [
+        "110"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "cento e dez reais"
+      },
+      "rules": [
+        "currency.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R9"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0021",
+      "fn": "currency.convertToWords",
+      "args": [
+        "180"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "cento e oitenta reais"
+      },
+      "rules": [
+        "currency.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R9"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0022",
+      "fn": "currency.convertToWords",
+      "args": [
+        "200"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "duzentos reais"
+      },
+      "rules": [
+        "currency.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R9"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0023",
+      "fn": "currency.convertToWords",
+      "args": [
+        "999"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "novecentos e noventa e nove reais"
+      },
+      "rules": [
+        "currency.R9",
+        "currency.R11"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R11"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0024",
+      "fn": "currency.convertToWords",
+      "args": [
+        "100000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "cem mil reais"
+      },
+      "rules": [
+        "currency.R9"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lc-214-2025",
+        "locator": "art. 259"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0025",
+      "fn": "currency.convertToWords",
+      "args": [
+        "81000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "oitenta e um mil reais"
+      },
+      "rules": [
+        "currency.R11"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lc-214-2025",
+        "locator": "art. 517, inciso V"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0026",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "mil reais"
+      },
+      "rules": [
+        "currency.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R10"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0027",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1001"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "mil e um reais"
+      },
+      "rules": [
+        "currency.R10",
+        "currency.R11"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R11"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0028",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1100"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "mil e cem reais"
+      },
+      "rules": [
+        "currency.R11"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R11"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0029",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1200"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "mil e duzentos reais"
+      },
+      "rules": [
+        "currency.R11"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a18",
+        "locator": "A18, exemplo \"mil e duzentos\""
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0030",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1230"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "mil duzentos e trinta reais"
+      },
+      "rules": [
+        "currency.R11"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a18",
+        "locator": "A18, exemplo \"mil duzentos e trinta\""
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0031",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1234.56"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "mil duzentos e trinta e quatro reais e cinquenta e seis centavos"
+      },
+      "rules": [
+        "currency.R6",
+        "currency.R11"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R11"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0032",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1500"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "mil e quinhentos reais"
+      },
+      "rules": [
+        "currency.R10",
+        "currency.R11"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a18",
+        "locator": "A18, exemplo \"mil e quinhentos\""
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0033",
+      "fn": "currency.convertToWords",
+      "args": [
+        "2000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "dois mil reais"
+      },
+      "rules": [
+        "currency.R10",
+        "currency.R18"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "febraban-fb-0061-2021",
+        "locator": "art. 21, item II"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0034",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1000230"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "um milhão duzentos e trinta reais"
+      },
+      "rules": [
+        "currency.R11"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R11"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0035",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1230200"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "um milhão duzentos e trinta mil e duzentos reais"
+      },
+      "rules": [
+        "currency.R11"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R11"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0036",
+      "fn": "currency.convertToWords",
+      "args": [
+        "2000100"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "dois milhões e cem reais"
+      },
+      "rules": [
+        "currency.R11"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R11"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0037",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1001000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "um milhão e mil reais"
+      },
+      "rules": [
+        "currency.R10",
+        "currency.R11"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R11"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0038",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1000001"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "um milhão e um reais"
+      },
+      "rules": [
+        "currency.R11"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R11"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0039",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1000000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "um milhão de reais"
+      },
+      "rules": [
+        "currency.R12"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lc-214-2025",
+        "locator": "art. 82, alínea a"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0040",
+      "fn": "currency.convertToWords",
+      "args": [
+        "2000000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "dois milhões de reais"
+      },
+      "rules": [
+        "currency.R12"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lei-15321-2025",
+        "locator": "art. 12"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0041",
+      "fn": "currency.convertToWords",
+      "args": [
+        "10000000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "dez milhões de reais"
+      },
+      "rules": [
+        "currency.R12"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lei-15321-2025",
+        "locator": "art. 12"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0042",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1000000.50"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "um milhão de reais e cinquenta centavos"
+      },
+      "rules": [
+        "currency.R6",
+        "currency.R12"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R12"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0043",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1500000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "um milhão e quinhentos mil reais"
+      },
+      "rules": [
+        "currency.R11",
+        "currency.R12"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a18",
+        "locator": "A18, exemplo \"um milhão e quinhentos mil reais\""
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0044",
+      "fn": "currency.convertToWords",
+      "args": [
+        "3600000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "três milhões e seiscentos mil reais"
+      },
+      "rules": [
+        "currency.R11"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lc-214-2025",
+        "locator": "art. 164"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0045",
+      "fn": "currency.convertToWords",
+      "args": [
+        "5000000000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "cinco bilhões de reais"
+      },
+      "rules": [
+        "currency.R12"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lei-15321-2025",
+        "locator": "art. 3º"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0046",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1200000000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "um bilhão e duzentos milhões de reais"
+      },
+      "rules": [
+        "currency.R11",
+        "currency.R12"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lc-214-2025",
+        "locator": "art. 484"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0047",
+      "fn": "currency.convertToWords",
+      "args": [
+        "3800000000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "três bilhões e oitocentos milhões de reais"
+      },
+      "rules": [
+        "currency.R11",
+        "currency.R12"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lc-214-2025",
+        "locator": "art. 484"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0048",
+      "fn": "currency.convertToWords",
+      "args": [
+        "68529207037"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "sessenta e oito bilhões quinhentos e vinte e nove milhões duzentos e sete mil e trinta e sete reais"
+      },
+      "rules": [
+        "currency.R11",
+        "currency.R17"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lei-15321-2025",
+        "locator": "art. 2º, § 1º"
+      },
+      "tags": [
+        "commas-in-source"
+      ]
+    },
+    {
+      "id": "currency.convertToWords.0049",
+      "fn": "currency.convertToWords",
+      "args": [
+        "999999999999.99"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "novecentos e noventa e nove bilhões novecentos e noventa e nove milhões novecentos e noventa e nove mil novecentos e noventa e nove reais e noventa e nove centavos"
+      },
+      "rules": [
+        "currency.R11",
+        "currency.R16"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R11"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0050",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1000000000000"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "out_of_range"
+        }
+      },
+      "rules": [
+        "currency.R16"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R16"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "currency.convertToWords.0051",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1000000000000.00"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "out_of_range"
+        }
+      },
+      "rules": [
+        "currency.R16"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R16"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "currency.convertToWords.0052",
+      "fn": "currency.convertToWords",
+      "args": [
+        "14"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "quatorze reais"
+      },
+      "rules": [
+        "currency.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R13"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0053",
+      "fn": "currency.convertToWords",
+      "args": [
+        "14"
+      ],
+      "options": {
+        "fourteen": "catorze"
+      },
+      "expect": {
+        "returns": "catorze reais"
+      },
+      "rules": [
+        "currency.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R13"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0054",
+      "fn": "currency.convertToWords",
+      "args": [
+        "114"
+      ],
+      "options": {
+        "fourteen": "catorze"
+      },
+      "expect": {
+        "returns": "cento e catorze reais"
+      },
+      "rules": [
+        "currency.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R13"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0055",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1014"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "mil e quatorze reais"
+      },
+      "rules": [
+        "currency.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R13"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0056",
+      "fn": "currency.convertToWords",
+      "args": [
+        "0.14"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "quatorze centavos"
+      },
+      "rules": [
+        "currency.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R13"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0057",
+      "fn": "currency.convertToWords",
+      "args": [
+        "14.14"
+      ],
+      "options": {
+        "fourteen": "catorze"
+      },
+      "expect": {
+        "returns": "catorze reais e catorze centavos"
+      },
+      "rules": [
+        "currency.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R13"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0058",
+      "fn": "currency.convertToWords",
+      "args": [
+        "14"
+      ],
+      "options": {
+        "fourteen": "quatorse"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "currency.R13"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-2"
+      },
+      "tags": [
+        "bad-option-value"
+      ]
+    },
+    {
+      "id": "currency.convertToWords.0059",
+      "fn": "currency.convertToWords",
+      "args": [
+        "14"
+      ],
+      "options": {
+        "foo": "x"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "currency.R13"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-1"
+      },
+      "tags": [
+        "unknown-option"
+      ]
+    },
+    {
+      "id": "currency.convertToWords.0060",
+      "fn": "currency.convertToWords",
+      "args": [
+        ""
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "currency.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-1"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0061",
+      "fn": "currency.convertToWords",
+      "args": [
+        "   "
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "currency.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-1"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0062",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1234,56"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "currency.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R1"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0063",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1.234,56"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "currency.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R1"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0064",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1234.567"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "currency.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R2"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0065",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1234.560"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "currency.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R2"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0066",
+      "fn": "currency.convertToWords",
+      "args": [
+        "-12.30"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "currency.R14"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R14"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "currency.convertToWords.0067",
+      "fn": "currency.convertToWords",
+      "args": [
+        ".50"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "currency.R19"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R19"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0068",
+      "fn": "currency.convertToWords",
+      "args": [
+        "5."
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "currency.R19"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R19"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0069",
+      "fn": "currency.convertToWords",
+      "args": [
+        "1e3"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "currency.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R1"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0070",
+      "fn": "currency.convertToWords",
+      "args": [
+        "١٢٣"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "currency.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.convertToWords.0071",
+      "fn": "currency.convertToWords",
+      "args": [
+        1234
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "currency.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "currency.format.0001",
+      "fn": "currency.format",
+      "args": [
+        "100"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "R$ 100,00"
+      },
+      "rules": [
+        "currency.R3"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a18",
+        "locator": "A18, modelo de cheque"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.format.0002",
+      "fn": "currency.format",
+      "args": [
+        "3.41"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "R$ 3,41"
+      },
+      "rules": [
+        "currency.R3"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a18",
+        "locator": "A18, modelo de cheque"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.format.0003",
+      "fn": "currency.format",
+      "args": [
+        "1234.56"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "R$ 1.234,56"
+      },
+      "rules": [
+        "currency.R3",
+        "currency.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "currency.R3"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.format.0004",
+      "fn": "currency.format",
+      "args": [
+        "1234,56"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "currency.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R1"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.format.0005",
+      "fn": "currency.format",
+      "args": [
+        "1234.567"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "currency.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R2"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.format.0006",
+      "fn": "currency.format",
+      "args": [
+        ""
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "currency.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-1"
+      },
+      "tags": []
+    },
+    {
+      "id": "currency.format.0007",
+      "fn": "currency.format",
+      "args": [
+        "0100"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "R$ 100,00"
+      },
+      "rules": [
+        "currency.R19"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R19"
+      }
+    },
+    {
+      "id": "currency.format.0008",
+      "fn": "currency.format",
+      "args": [
+        "0000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "R$ 0,00"
+      },
+      "rules": [
+        "currency.R19"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R19"
+      }
+    },
+    {
+      "id": "currency.format.0009",
+      "fn": "currency.format",
+      "args": [
+        ".50"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "currency.R19"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "currency.R19"
+      }
+    }
+  ]
+}

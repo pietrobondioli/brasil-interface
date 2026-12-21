@@ -1,0 +1,205 @@
+{
+  "$schema": "../../schema/contract.schema.json",
+  "$comment": "Format example, not an approved contract. Covers only the bancário barcode DAC (boleto.R4), to show 43 weights and the map {10: 1, 11: 1}. The full contract adds the line forms and arrecadação with a select descriptor.",
+  "domain": "boleto",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "Boleto",
+    "en": "Boleto"
+  },
+  "summary": {
+    "pt-BR": "Valida o DAC do código de barras bancário de 44 dígitos.",
+    "en": "Validates the DAC of a 44-digit bancário barcode."
+  },
+  "normalisation": {
+    "separators": [
+      ".",
+      "-",
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      44
+    ]
+  },
+  "rules": [
+    {
+      "id": "boleto.R4",
+      "text": {
+        "pt-BR": "DAC bancário (posição 5 do código de barras). Ver algoritmo A1 e mapa M11-B",
+        "en": "Bancário DAC (barcode position 5). See algorithm A1 and map M11-B"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a14",
+          "locator": "`dr-a14` (\"Módulo 11 sobre as 43 posições restantes ... dv ∈ {0, 10, 11} → 1\")",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "weighted-sum",
+        "target": 5,
+        "inputs": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "charValue": "digit",
+        "weights": [
+          4,
+          3,
+          2,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2
+        ],
+        "modulus": 11,
+        "value": "complement",
+        "map": {
+          "10": "1",
+          "11": "1"
+        }
+      }
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Valida o DAC do código de barras bancário de 44 dígitos.",
+        "en": "Validates the DAC of a 44-digit bancário barcode."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "boleto.R4"
+      ],
+      "errors": []
+    }
+  },
+  "cases": [
+    {
+      "id": "boleto.isValid.ex1",
+      "fn": "boleto.isValid",
+      "args": [
+        "00196100000000123450000001234567890123456789"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R4"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "section A14, test vectors"
+      }
+    },
+    {
+      "id": "boleto.isValid.ex2",
+      "fn": "boleto.isValid",
+      "args": [
+        "34191999900000000001091234567851234567890000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "boleto.R4"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "section A14, test vectors (r = 0 gives 1)"
+      }
+    }
+  ]
+}

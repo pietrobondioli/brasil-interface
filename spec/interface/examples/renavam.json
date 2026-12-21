@@ -1,0 +1,295 @@
+{
+  "$schema": "../../schema/contract.schema.json",
+  "$comment": "Format example, not an approved contract. Shows the times10-remainder value step and 9-digit padding.",
+  "domain": "renavam",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "RENAVAM",
+    "en": "RENAVAM"
+  },
+  "summary": {
+    "pt-BR": "Valida um RENAVAM pelo dígito verificador.",
+    "en": "Validates a RENAVAM by its check digit."
+  },
+  "normalisation": {
+    "separators": [
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      11
+    ],
+    "padding": {
+      "from": [
+        9
+      ],
+      "to": 11,
+      "rule": "renavam.R3"
+    }
+  },
+  "rules": [
+    {
+      "id": "renavam.R1",
+      "text": {
+        "pt-BR": "A forma canônica tem 11 dígitos ASCII: 10 dígitos de base e 1 dígito verificador (posição 11)",
+        "en": "The canonical form has 11 ASCII digits: 10 base digits and 1 check digit (position 11)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "portaria-denatran-27-2013",
+          "locator": "`portaria-denatran-27-2013` (11 digits, via `dr-a9`); C-NORM-6",
+          "status": "cited"
+        },
+        {
+          "id": "dr-a9",
+          "locator": "`portaria-denatran-27-2013` (11 digits, via `dr-a9`); C-NORM-6",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "renavam.R2",
+      "text": {
+        "pt-BR": "Separadores: só espaço ASCII. Qualquer outro caractere torna o valor inválido",
+        "en": "Separators: ASCII space only. Any other character makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "renavam.R3",
+      "text": {
+        "pt-BR": "Um valor de 9 dígitos é código histórico. Completa-se com dois zeros à esquerda até 11 dígitos (`00` + os 9 dígitos). Aplicam-se R5 a R7 ao valor completado. Não existe outro preenchimento",
+        "en": "A 9-digit value is a historical code. Pad it with two zeros on the left to 11 digits (`00` + the 9 digits). Apply R5 to R7 to the padded value. No other padding exists"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "portaria-denatran-27-2013",
+          "locator": "`portaria-denatran-27-2013` via `dr-a9` (\"preenchidos com dois zeros à esquerda\"); C-NORM-7",
+          "status": "cited"
+        },
+        {
+          "id": "dr-a9",
+          "locator": "`portaria-denatran-27-2013` via `dr-a9` (\"preenchidos com dois zeros à esquerda\"); C-NORM-7",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "renavam.R4",
+      "text": {
+        "pt-BR": "Qualquer outro tamanho (10 dígitos, ou mais de 11) torna o valor inválido",
+        "en": "Any other length (10 digits, or more than 11) makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "renavam.R5",
+      "text": {
+        "pt-BR": "s = Σ dᵢ × wᵢ sobre os dígitos 1 a 10, com pesos w = 3, 2, 9, 8, 7, 6, 5, 4, 3, 2. O dígito 11 não entra na soma",
+        "en": "s = Σ dᵢ × wᵢ over digits 1 to 10, with weights w = 3, 2, 9, 8, 7, 6, 5, 4, 3, 2. Digit 11 is not in the sum"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a9",
+          "locator": "`dr-a9`; `portaria-denatran-27-2013` says only \"peso 9\"",
+          "status": "read"
+        },
+        {
+          "id": "portaria-denatran-27-2013",
+          "locator": "`dr-a9`; `portaria-denatran-27-2013` says only \"peso 9\"",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "renavam.R6",
+      "text": {
+        "pt-BR": "r = (s × 10) mod 11. DV = 0 se r = 10. Senão DV = r. O mapa completo está na tabela abaixo",
+        "en": "r = (s × 10) mod 11. DV = 0 if r = 10. Otherwise DV = r. The full map is in the table below"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a9",
+          "locator": "`dr-a9`",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "weighted-sum",
+        "target": 11,
+        "inputs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "charValue": "digit",
+        "weights": [
+          3,
+          2,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2
+        ],
+        "modulus": 11,
+        "value": "times10-remainder",
+        "map": {
+          "10": "0"
+        }
+      }
+    },
+    {
+      "id": "renavam.R7",
+      "text": {
+        "pt-BR": "O dígito 11 deve ser igual ao DV de R6. Senão o valor é inválido",
+        "en": "Digit 11 must equal DV from R6. Otherwise the value is invalid"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a9",
+          "locator": "`dr-a9`",
+          "status": "read"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Valida um RENAVAM pelo dígito verificador.",
+        "en": "Validates a RENAVAM by its check digit."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "renavam.R1",
+        "renavam.R2",
+        "renavam.R3",
+        "renavam.R4",
+        "renavam.R5",
+        "renavam.R6",
+        "renavam.R7"
+      ],
+      "errors": []
+    }
+  },
+  "cases": [
+    {
+      "id": "renavam.isValid.ex1",
+      "fn": "renavam.isValid",
+      "args": [
+        "63977791104"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "renavam.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a9",
+        "locator": "section A9, examples"
+      }
+    },
+    {
+      "id": "renavam.isValid.ex2",
+      "fn": "renavam.isValid",
+      "args": [
+        "72176426415"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "renavam.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a9",
+        "locator": "section A9, examples"
+      }
+    },
+    {
+      "id": "renavam.isValid.ex3",
+      "fn": "renavam.isValid",
+      "args": [
+        "12345678900"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "renavam.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a9",
+        "locator": "section A9, examples"
+      }
+    },
+    {
+      "id": "renavam.isValid.ex4",
+      "fn": "renavam.isValid",
+      "args": [
+        "123456789"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "renavam.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "renavam.R3"
+      }
+    },
+    {
+      "id": "renavam.isValid.ex5",
+      "fn": "renavam.isValid",
+      "args": [
+        "639777911"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "renavam.R3",
+        "renavam.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "renavam.R3"
+      }
+    }
+  ]
+}

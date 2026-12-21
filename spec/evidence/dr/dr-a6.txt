@@ -1,0 +1,17 @@
+A6. PIS / PASEP / NIT / NIS
+No plano normativo (Tier 1), o manual SIPREV — Regras de Validação v1.14 (RV_03) da
+Dataprev/INSS estabelece o algoritmo de Módulo 11 do padrão NIT/PIS/PASEP
+(XXX.XXXXX.XX-X, 11 dígitos)24. A ANS disponibiliza igualmente o documento
+sib-algoritmos-xml10-17012019.pdf no portal do SIB-XML (complementado pelas instruções
+v1.1.1 de 17/01/2019), mas o texto interno da seção 7 desse PDF não pôde ser extraído nos
+registos analisados46. No eSocial Simplificado, os campos obrigatórios de NIS foram
+suprimidos após a Lei 14.534/2023 em favor do CPF; na consulta CQC online, o manual do DF
+documenta o valor fictício padrão 13333333332 para trabalhadores sem NIS18.
+O algoritmo (Tier 1/2) aplica os pesos [3, 2, 9, 8, 7, 6, 5, 4, 3, 2] sobre os 10 primeiros dígitos,
+calcula r = s % 11 e define dv = 0 se r < 2 (equivalente a 11 - r ≥ 10), ou 11 - r nos restantes
+casos16. A sequência 00000000000 (e dígitos todos iguais) satisfaz s = 0 → dv = 0, pelo que
+deve ser rejeitada explicitamente17. Qualquer inferência de órgão emissor (inss vs. caixa) a
+partir dos dígitos iniciais é meramente heurística, não substituindo consulta ao CNIS24.
+Exemplos verificados: 100.27230.88-8 (vetor de ouro Caixa/PIS); 012.34567.89-7 (vetor de ouro
+INSS NIT); 120.12345.67-2 (s=119, r=9 → 2); 133.33333.33-2 (s=141, r=9 → 2); 170.33259.50-4
+(s=150, r=7 → 4)17.

@@ -1,0 +1,1465 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "ibge",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "IBGE (localidades e CNAE)",
+    "en": "IBGE (localities and CNAE)"
+  },
+  "summary": {
+    "pt-BR": "Estados, regiões e municípios da API de localidades do IBGE, e subclasses da CNAE. Cliente de rede (apis): sem chave.",
+    "en": "States, regions and municipalities from the IBGE localities API, and CNAE subclasses. Network client (apis): no key."
+  },
+  "types": {
+    "Region": {
+      "ibgeCode": "string",
+      "code": "string",
+      "name": "string"
+    },
+    "State": {
+      "ibgeCode": "string",
+      "uf": "string",
+      "name": "string",
+      "region": "record<Region>"
+    },
+    "Municipality": {
+      "ibgeCode": "string",
+      "name": "string",
+      "uf": "string"
+    },
+    "CnaeSubclass": {
+      "code": "string",
+      "description": "string",
+      "classCode": "string",
+      "observations": "list<string>"
+    }
+  },
+  "rules": [
+    {
+      "id": "ibge.R1",
+      "text": {
+        "pt-BR": "O argumento `uf` é aparado, tem duas letras ASCII (sem diferença de caixa) e é uma das 27 siglas. Qualquer outro valor gera `invalid_argument` (campo `uf`) antes de qualquer requisição (C-NORM-9).",
+        "en": "The `uf` argument is trimmed, has two ASCII letters (case-insensitive) and is one of the 27 codes. Any other value raises `invalid_argument` (field `uf`) before any request (C-NORM-9)."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "ibge.R2",
+      "text": {
+        "pt-BR": "O código de município ou de subclasse CNAE é aparado e tem exatamente 7 dígitos ASCII (C-NORM-4). Outro valor gera `invalid_argument` (campo `code`) antes de qualquer requisição. A API respondeu 200 com `[]` para o código malformado `abc`, então a checagem é necessária.",
+        "en": "A municipality or CNAE subclass code is trimmed and has exactly 7 ASCII digits (C-NORM-4). Any other value raises `invalid_argument` (field `code`) before any request. The API answered 200 with `[]` for the malformed code `abc`, so the check is needed."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "ibge.R3",
+      "text": {
+        "pt-BR": "`listStates` faz GET em `{baseUrl}/api/v1/localidades/estados`. A resposta é uma lista de 27 objetos `{id, sigla, nome, regiao}`.",
+        "en": "`listStates` makes a GET to `{baseUrl}/api/v1/localidades/estados`. The reply is a list of 27 objects `{id, sigla, nome, regiao}`."
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "ibge-localidades-api",
+          "locator": "URL /estados; corpo com 27 itens (spec/evidence/ibge-localidades-api.json)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "ibge.R4",
+      "text": {
+        "pt-BR": "`listRegions` faz GET em `{baseUrl}/api/v1/localidades/regioes`. A resposta é uma lista de 5 objetos `{id, sigla, nome}`.",
+        "en": "`listRegions` makes a GET to `{baseUrl}/api/v1/localidades/regioes`. The reply is a list of 5 objects `{id, sigla, nome}`."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "ibge-localidades-api",
+          "locator": "URL /regioes (API de localidades, não arquivada em evidence; live, fixture regioes)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "ibge.R5",
+      "text": {
+        "pt-BR": "`listMunicipalities` faz GET em `{baseUrl}/api/v1/localidades/estados/{UF}/municipios`, com a UF em maiúsculas. `getMunicipality` faz GET em `{baseUrl}/api/v1/localidades/municipios/{código}`.",
+        "en": "`listMunicipalities` makes a GET to `{baseUrl}/api/v1/localidades/estados/{UF}/municipios`, with the UF in upper case. `getMunicipality` makes a GET to `{baseUrl}/api/v1/localidades/municipios/{code}`."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "ibge-localidades-api",
+          "locator": "API de localidades, caminhos de municípios (não arquivados em evidence; live, fixtures municipios-rr e municipio-boa-vista)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "ibge.R6",
+      "text": {
+        "pt-BR": "`getCnae` faz GET em `{baseUrl}/api/v2/cnae/subclasses/{código}`. A lista de subclasses em evidence tem a mesma forma, mas o caminho com código só foi visto ao vivo (fixture cnae-4929902).",
+        "en": "`getCnae` makes a GET to `{baseUrl}/api/v2/cnae/subclasses/{code}`. The subclass list in evidence has the same shape, but the path with a code was only seen live (fixture cnae-4929902)."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "ibge-cnae-api",
+          "locator": "URL /subclasses (lista em evidence); caminho com código: live, fixture cnae-4929902",
+          "status": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "id": "ibge.R7",
+      "text": {
+        "pt-BR": "Região: `{ibgeCode: id como texto, code: sigla, name: nome}`. Estado: `{ibgeCode: id como texto, uf: sigla, name: nome, region: Região de regiao}`.",
+        "en": "Region: `{ibgeCode: id as text, code: sigla, name: nome}`. State: `{ibgeCode: id as text, uf: sigla, name: nome, region: the Region from regiao}`."
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "ibge-localidades-api",
+          "locator": "corpo de /estados (spec/evidence/ibge-localidades-api.json)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "ibge.R8",
+      "text": {
+        "pt-BR": "Município: `{ibgeCode: id como texto, name: nome, uf: sigla da UF em regiao-imediata.regiao-intermediaria.UF}`. Não use `microrregiao`: ela vem `null` no município 5101837. O mesmo formato vale para a lista e para o código.",
+        "en": "Municipality: `{ibgeCode: id as text, name: nome, uf: sigla of the UF in regiao-imediata.regiao-intermediaria.UF}`. Do not use `microrregiao`: it is `null` for municipality 5101837. The same shape comes from the list and from the code."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "ibge-localidades-api",
+          "locator": "corpo de /estados/RR/municipios e /municipios/1400100 (live, fixtures; não arquivado em evidence)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "ibge.R9",
+      "text": {
+        "pt-BR": "Subclasse CNAE: `{code: id, description: descricao, classCode: id da classe, observations: observacoes}`.",
+        "en": "CNAE subclass: `{code: id, description: descricao, classCode: id of the class, observations: observacoes}`."
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "ibge-cnae-api",
+          "locator": "item 4929902 da lista (spec/evidence/ibge-cnae-api.json), igual à resposta ao vivo",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "ibge.R10",
+      "text": {
+        "pt-BR": "Ordem das listas (C-NULL-2): `listStates` por `uf`, `listRegions` por `code`, `listMunicipalities` por `ibgeCode`, em ordem de texto.",
+        "en": "List order (C-NULL-2): `listStates` by `uf`, `listRegions` by `code`, `listMunicipalities` by `ibgeCode`, in text order."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "ibge.R11",
+      "text": {
+        "pt-BR": "Sem resultado: para um código bem formado e desconhecido, `getMunicipality` e `getCnae` recebem 200 com `[]` e devolvem none (C-NULL-1). Para uma UF válida, nenhum teste viu lista vazia; se a API a devolver, o resultado é a lista vazia (C-NULL-2).",
+        "en": "No result: for a well-formed unknown code, `getMunicipality` and `getCnae` get 200 with `[]` and return none (C-NULL-1). For a valid UF no test saw an empty list; if the API returns one, the result is the empty list (C-NULL-2)."
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "ibge-localidades-api",
+          "locator": "live check, fixture municipio-inexistente (2026-12-20); cnae-inexistente para CNAE; sem texto de fonte",
+          "status": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "id": "ibge.R12",
+      "text": {
+        "pt-BR": "Erros (C-ERR-2): falha de conexão gera `network`; tempo esgotado gera `timeout`; 404 gera `not_found`; 429 gera `rate_limited` com `retryAfter`; 5xx gera `upstream`; qualquer outro status, 3xx incluído, gera `upstream` (o cliente nunca segue redirecionamento, C-NET-6); um corpo fora da forma das regras R3 a R9 gera `upstream`. `auth` não se aplica: as APIs não usam chave.",
+        "en": "Errors (C-ERR-2): a connection failure raises `network`; a timeout raises `timeout`; 404 raises `not_found`; 429 raises `rate_limited` with `retryAfter`; 5xx raises `upstream`; any other status, 3xx included, raises `upstream` (the client never follows a redirect, C-NET-6); a body outside the shape of R3 to R9 raises `upstream`. `auth` does not apply: the APIs use no key."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "ibge.R13",
+      "text": {
+        "pt-BR": "GET tenta de novo no máximo 2 vezes, só em `network`, `timeout`, 502, 503 e 504, esperando 1 s e depois 2 s (C-NET-3).",
+        "en": "GET retries at most 2 times, only on `network`, `timeout`, 502, 503 and 504, waiting 1 s and then 2 s (C-NET-3)."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "ibge.R14",
+      "text": {
+        "pt-BR": "Opções do cliente (C-NET-2): `baseUrl` (padrão `https://servicodados.ibge.gov.br`), `timeout` (padrão 10 s), `userAgent` (padrão `brasil-interface/<versão>`). Não há chave. Opção desconhecida, `timeout` de 0 ou menos, ou `baseUrl` que não é uma URL `http` ou `https` absoluta, gera `invalid_argument` (C-OPT-1, C-NET-2). Uma `/` no fim de `baseUrl` é retirada (C-NET-2).",
+        "en": "Client options (C-NET-2): `baseUrl` (default `https://servicodados.ibge.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option, a `timeout` of 0 or less, or a `baseUrl` that is not an absolute `http` or `https` URL, raises `invalid_argument` (C-OPT-1, C-NET-2). One final `/` on `baseUrl` is dropped (C-NET-2)."
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "listStates": {
+      "kind": "network",
+      "summary": {
+        "pt-BR": "Os 27 estados, por sigla (uf).",
+        "en": "The 27 states, by uf code."
+      },
+      "params": [],
+      "options": [
+        {
+          "name": "baseUrl",
+          "type": "string",
+          "default": "https://servicodados.ibge.gov.br",
+          "rule": "ibge.R14"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 10,
+          "rule": "ibge.R14"
+        },
+        {
+          "name": "userAgent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "rule": "ibge.R14"
+        }
+      ],
+      "returns": {
+        "type": "list<State>"
+      },
+      "rules": [
+        "ibge.R3",
+        "ibge.R7",
+        "ibge.R10",
+        "ibge.R12",
+        "ibge.R13",
+        "ibge.R14"
+      ],
+      "errors": [
+        "invalid_argument",
+        "network",
+        "timeout",
+        "not_found",
+        "rate_limited",
+        "upstream"
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{baseUrl}/api/v1/localidades/estados"
+      },
+      "response": {
+        "noResult": "no empty case seen in the tests",
+        "fields": {
+          "ibgeCode": "id",
+          "uf": "sigla",
+          "name": "nome",
+          "region": "regiao"
+        }
+      }
+    },
+    "listRegions": {
+      "kind": "network",
+      "summary": {
+        "pt-BR": "As 5 grandes regiões.",
+        "en": "The 5 macro-regions."
+      },
+      "params": [],
+      "options": [
+        {
+          "name": "baseUrl",
+          "type": "string",
+          "default": "https://servicodados.ibge.gov.br",
+          "rule": "ibge.R14"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 10,
+          "rule": "ibge.R14"
+        },
+        {
+          "name": "userAgent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "rule": "ibge.R14"
+        }
+      ],
+      "returns": {
+        "type": "list<Region>"
+      },
+      "rules": [
+        "ibge.R4",
+        "ibge.R7",
+        "ibge.R10",
+        "ibge.R12",
+        "ibge.R13",
+        "ibge.R14"
+      ],
+      "errors": [
+        "invalid_argument",
+        "network",
+        "timeout",
+        "not_found",
+        "rate_limited",
+        "upstream"
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{baseUrl}/api/v1/localidades/regioes"
+      },
+      "response": {
+        "noResult": "no empty case seen in the tests",
+        "fields": {
+          "ibgeCode": "id",
+          "code": "sigla",
+          "name": "nome"
+        }
+      }
+    },
+    "listMunicipalities": {
+      "kind": "network",
+      "summary": {
+        "pt-BR": "Os municípios de uma UF, por código IBGE.",
+        "en": "The municipalities of a UF, by IBGE code."
+      },
+      "params": [
+        {
+          "name": "uf",
+          "type": "uf"
+        }
+      ],
+      "options": [
+        {
+          "name": "baseUrl",
+          "type": "string",
+          "default": "https://servicodados.ibge.gov.br",
+          "rule": "ibge.R14"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 10,
+          "rule": "ibge.R14"
+        },
+        {
+          "name": "userAgent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "rule": "ibge.R14"
+        }
+      ],
+      "returns": {
+        "type": "list<Municipality>"
+      },
+      "rules": [
+        "ibge.R1",
+        "ibge.R5",
+        "ibge.R8",
+        "ibge.R10",
+        "ibge.R11",
+        "ibge.R12",
+        "ibge.R13",
+        "ibge.R14"
+      ],
+      "errors": [
+        "invalid_argument",
+        "network",
+        "timeout",
+        "not_found",
+        "rate_limited",
+        "upstream"
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{baseUrl}/api/v1/localidades/estados/{uf}/municipios"
+      },
+      "response": {
+        "noResult": "HTTP 200 with [] gives the empty list (C-NULL-2)",
+        "fields": {
+          "ibgeCode": "id",
+          "name": "nome",
+          "uf": "regiao-imediata.regiao-intermediaria.UF.sigla"
+        }
+      }
+    },
+    "getMunicipality": {
+      "kind": "network",
+      "summary": {
+        "pt-BR": "Um município pelo código IBGE de 7 dígitos.",
+        "en": "One municipality by its 7-digit IBGE code."
+      },
+      "params": [
+        {
+          "name": "code",
+          "type": "string"
+        }
+      ],
+      "options": [
+        {
+          "name": "baseUrl",
+          "type": "string",
+          "default": "https://servicodados.ibge.gov.br",
+          "rule": "ibge.R14"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 10,
+          "rule": "ibge.R14"
+        },
+        {
+          "name": "userAgent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "rule": "ibge.R14"
+        }
+      ],
+      "returns": {
+        "type": "optional<record<Municipality>>"
+      },
+      "rules": [
+        "ibge.R2",
+        "ibge.R5",
+        "ibge.R8",
+        "ibge.R11",
+        "ibge.R12",
+        "ibge.R13",
+        "ibge.R14"
+      ],
+      "errors": [
+        "invalid_argument",
+        "network",
+        "timeout",
+        "not_found",
+        "rate_limited",
+        "upstream"
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{baseUrl}/api/v1/localidades/municipios/{code}"
+      },
+      "response": {
+        "noResult": "HTTP 200 with [] gives none (C-NULL-1)",
+        "fields": {
+          "ibgeCode": "id",
+          "name": "nome",
+          "uf": "regiao-imediata.regiao-intermediaria.UF.sigla"
+        }
+      }
+    },
+    "getCnae": {
+      "kind": "network",
+      "summary": {
+        "pt-BR": "Uma subclasse CNAE pelo código de 7 dígitos.",
+        "en": "One CNAE subclass by its 7-digit code."
+      },
+      "params": [
+        {
+          "name": "code",
+          "type": "string"
+        }
+      ],
+      "options": [
+        {
+          "name": "baseUrl",
+          "type": "string",
+          "default": "https://servicodados.ibge.gov.br",
+          "rule": "ibge.R14"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 10,
+          "rule": "ibge.R14"
+        },
+        {
+          "name": "userAgent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "rule": "ibge.R14"
+        }
+      ],
+      "returns": {
+        "type": "optional<record<CnaeSubclass>>"
+      },
+      "rules": [
+        "ibge.R2",
+        "ibge.R6",
+        "ibge.R9",
+        "ibge.R11",
+        "ibge.R12",
+        "ibge.R13",
+        "ibge.R14"
+      ],
+      "errors": [
+        "invalid_argument",
+        "network",
+        "timeout",
+        "not_found",
+        "rate_limited",
+        "upstream"
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{baseUrl}/api/v2/cnae/subclasses/{code}"
+      },
+      "response": {
+        "noResult": "HTTP 200 with [] gives none (C-NULL-1)",
+        "fields": {
+          "code": "id",
+          "description": "descricao",
+          "classCode": "classe.id",
+          "observations": "observacoes"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "ibge.listStates.0001",
+      "fn": "ibge.listStates",
+      "args": [],
+      "options": {},
+      "expect": {
+        "returns": [
+          {
+            "ibgeCode": "12",
+            "uf": "AC",
+            "name": "Acre",
+            "region": {
+              "ibgeCode": "1",
+              "code": "N",
+              "name": "Norte"
+            }
+          },
+          {
+            "ibgeCode": "27",
+            "uf": "AL",
+            "name": "Alagoas",
+            "region": {
+              "ibgeCode": "2",
+              "code": "NE",
+              "name": "Nordeste"
+            }
+          },
+          {
+            "ibgeCode": "13",
+            "uf": "AM",
+            "name": "Amazonas",
+            "region": {
+              "ibgeCode": "1",
+              "code": "N",
+              "name": "Norte"
+            }
+          },
+          {
+            "ibgeCode": "16",
+            "uf": "AP",
+            "name": "Amapá",
+            "region": {
+              "ibgeCode": "1",
+              "code": "N",
+              "name": "Norte"
+            }
+          },
+          {
+            "ibgeCode": "29",
+            "uf": "BA",
+            "name": "Bahia",
+            "region": {
+              "ibgeCode": "2",
+              "code": "NE",
+              "name": "Nordeste"
+            }
+          },
+          {
+            "ibgeCode": "23",
+            "uf": "CE",
+            "name": "Ceará",
+            "region": {
+              "ibgeCode": "2",
+              "code": "NE",
+              "name": "Nordeste"
+            }
+          },
+          {
+            "ibgeCode": "53",
+            "uf": "DF",
+            "name": "Distrito Federal",
+            "region": {
+              "ibgeCode": "5",
+              "code": "CO",
+              "name": "Centro-Oeste"
+            }
+          },
+          {
+            "ibgeCode": "32",
+            "uf": "ES",
+            "name": "Espírito Santo",
+            "region": {
+              "ibgeCode": "3",
+              "code": "SE",
+              "name": "Sudeste"
+            }
+          },
+          {
+            "ibgeCode": "52",
+            "uf": "GO",
+            "name": "Goiás",
+            "region": {
+              "ibgeCode": "5",
+              "code": "CO",
+              "name": "Centro-Oeste"
+            }
+          },
+          {
+            "ibgeCode": "21",
+            "uf": "MA",
+            "name": "Maranhão",
+            "region": {
+              "ibgeCode": "2",
+              "code": "NE",
+              "name": "Nordeste"
+            }
+          },
+          {
+            "ibgeCode": "31",
+            "uf": "MG",
+            "name": "Minas Gerais",
+            "region": {
+              "ibgeCode": "3",
+              "code": "SE",
+              "name": "Sudeste"
+            }
+          },
+          {
+            "ibgeCode": "50",
+            "uf": "MS",
+            "name": "Mato Grosso do Sul",
+            "region": {
+              "ibgeCode": "5",
+              "code": "CO",
+              "name": "Centro-Oeste"
+            }
+          },
+          {
+            "ibgeCode": "51",
+            "uf": "MT",
+            "name": "Mato Grosso",
+            "region": {
+              "ibgeCode": "5",
+              "code": "CO",
+              "name": "Centro-Oeste"
+            }
+          },
+          {
+            "ibgeCode": "15",
+            "uf": "PA",
+            "name": "Pará",
+            "region": {
+              "ibgeCode": "1",
+              "code": "N",
+              "name": "Norte"
+            }
+          },
+          {
+            "ibgeCode": "25",
+            "uf": "PB",
+            "name": "Paraíba",
+            "region": {
+              "ibgeCode": "2",
+              "code": "NE",
+              "name": "Nordeste"
+            }
+          },
+          {
+            "ibgeCode": "26",
+            "uf": "PE",
+            "name": "Pernambuco",
+            "region": {
+              "ibgeCode": "2",
+              "code": "NE",
+              "name": "Nordeste"
+            }
+          },
+          {
+            "ibgeCode": "22",
+            "uf": "PI",
+            "name": "Piauí",
+            "region": {
+              "ibgeCode": "2",
+              "code": "NE",
+              "name": "Nordeste"
+            }
+          },
+          {
+            "ibgeCode": "41",
+            "uf": "PR",
+            "name": "Paraná",
+            "region": {
+              "ibgeCode": "4",
+              "code": "S",
+              "name": "Sul"
+            }
+          },
+          {
+            "ibgeCode": "33",
+            "uf": "RJ",
+            "name": "Rio de Janeiro",
+            "region": {
+              "ibgeCode": "3",
+              "code": "SE",
+              "name": "Sudeste"
+            }
+          },
+          {
+            "ibgeCode": "24",
+            "uf": "RN",
+            "name": "Rio Grande do Norte",
+            "region": {
+              "ibgeCode": "2",
+              "code": "NE",
+              "name": "Nordeste"
+            }
+          },
+          {
+            "ibgeCode": "11",
+            "uf": "RO",
+            "name": "Rondônia",
+            "region": {
+              "ibgeCode": "1",
+              "code": "N",
+              "name": "Norte"
+            }
+          },
+          {
+            "ibgeCode": "14",
+            "uf": "RR",
+            "name": "Roraima",
+            "region": {
+              "ibgeCode": "1",
+              "code": "N",
+              "name": "Norte"
+            }
+          },
+          {
+            "ibgeCode": "43",
+            "uf": "RS",
+            "name": "Rio Grande do Sul",
+            "region": {
+              "ibgeCode": "4",
+              "code": "S",
+              "name": "Sul"
+            }
+          },
+          {
+            "ibgeCode": "42",
+            "uf": "SC",
+            "name": "Santa Catarina",
+            "region": {
+              "ibgeCode": "4",
+              "code": "S",
+              "name": "Sul"
+            }
+          },
+          {
+            "ibgeCode": "28",
+            "uf": "SE",
+            "name": "Sergipe",
+            "region": {
+              "ibgeCode": "2",
+              "code": "NE",
+              "name": "Nordeste"
+            }
+          },
+          {
+            "ibgeCode": "35",
+            "uf": "SP",
+            "name": "São Paulo",
+            "region": {
+              "ibgeCode": "3",
+              "code": "SE",
+              "name": "Sudeste"
+            }
+          },
+          {
+            "ibgeCode": "17",
+            "uf": "TO",
+            "name": "Tocantins",
+            "region": {
+              "ibgeCode": "1",
+              "code": "N",
+              "name": "Norte"
+            }
+          }
+        ]
+      },
+      "rules": [
+        "ibge.R3",
+        "ibge.R7",
+        "ibge.R10"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "ibge-localidades-api",
+        "locator": "estados, 27 itens (spec/evidence/ibge-localidades-api.json)"
+      },
+      "fixture": "estados"
+    },
+    {
+      "id": "ibge.listStates.0002",
+      "fn": "ibge.listStates",
+      "args": [],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "upstream"
+        }
+      },
+      "rules": [
+        "ibge.R12",
+        "ibge.R13"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NET-3"
+      },
+      "fixture": "estados-503-synthetic",
+      "tags": [
+        "network",
+        "synthetic"
+      ]
+    },
+    {
+      "id": "ibge.listStates.0003",
+      "fn": "ibge.listStates",
+      "args": [],
+      "options": {
+        "timeout": 0
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ibge.R14"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NET-2"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "ibge.listStates.0004",
+      "fn": "ibge.listStates",
+      "args": [],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ibge.R14"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-1"
+      },
+      "fixture": "sem-requisicao",
+      "tags": [
+        "unknown-option"
+      ]
+    },
+    {
+      "id": "ibge.listStates.0005",
+      "fn": "ibge.listStates",
+      "args": [],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "upstream"
+        }
+      },
+      "rules": [
+        "ibge.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NET-6"
+      },
+      "fixture": "estados-302-synthetic",
+      "tags": [
+        "network",
+        "synthetic"
+      ]
+    },
+    {
+      "id": "ibge.listStates.0006",
+      "fn": "ibge.listStates",
+      "args": [],
+      "options": {
+        "baseUrl": "servicodados.ibge.gov.br"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ibge.R14"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NET-2"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "ibge.listStates.0007",
+      "fn": "ibge.listStates",
+      "args": [],
+      "options": {
+        "baseUrl": "ftp://servicodados.ibge.gov.br"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ibge.R14"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NET-2"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "ibge.listRegions.0001",
+      "fn": "ibge.listRegions",
+      "args": [],
+      "options": {},
+      "expect": {
+        "returns": [
+          {
+            "ibgeCode": "5",
+            "code": "CO",
+            "name": "Centro-Oeste"
+          },
+          {
+            "ibgeCode": "1",
+            "code": "N",
+            "name": "Norte"
+          },
+          {
+            "ibgeCode": "2",
+            "code": "NE",
+            "name": "Nordeste"
+          },
+          {
+            "ibgeCode": "4",
+            "code": "S",
+            "name": "Sul"
+          },
+          {
+            "ibgeCode": "3",
+            "code": "SE",
+            "name": "Sudeste"
+          }
+        ]
+      },
+      "rules": [
+        "ibge.R4",
+        "ibge.R7",
+        "ibge.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ibge.R4"
+      },
+      "fixture": "regioes"
+    },
+    {
+      "id": "ibge.listRegions.0002",
+      "fn": "ibge.listRegions",
+      "args": [],
+      "options": {
+        "baseUrl": "https://servicodados.ibge.gov.br/"
+      },
+      "expect": {
+        "returns": [
+          {
+            "ibgeCode": "5",
+            "code": "CO",
+            "name": "Centro-Oeste"
+          },
+          {
+            "ibgeCode": "1",
+            "code": "N",
+            "name": "Norte"
+          },
+          {
+            "ibgeCode": "2",
+            "code": "NE",
+            "name": "Nordeste"
+          },
+          {
+            "ibgeCode": "4",
+            "code": "S",
+            "name": "Sul"
+          },
+          {
+            "ibgeCode": "3",
+            "code": "SE",
+            "name": "Sudeste"
+          }
+        ]
+      },
+      "rules": [
+        "ibge.R4",
+        "ibge.R14"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NET-2"
+      },
+      "fixture": "regioes"
+    },
+    {
+      "id": "ibge.listMunicipalities.0001",
+      "fn": "ibge.listMunicipalities",
+      "args": [
+        "RR"
+      ],
+      "options": {},
+      "expect": {
+        "returns": [
+          {
+            "ibgeCode": "1400027",
+            "name": "Amajari",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400050",
+            "name": "Alto Alegre",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400100",
+            "name": "Boa Vista",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400159",
+            "name": "Bonfim",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400175",
+            "name": "Cantá",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400209",
+            "name": "Caracaraí",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400233",
+            "name": "Caroebe",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400282",
+            "name": "Iracema",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400308",
+            "name": "Mucajaí",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400407",
+            "name": "Normandia",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400456",
+            "name": "Pacaraima",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400472",
+            "name": "Rorainópolis",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400506",
+            "name": "São João da Baliza",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400605",
+            "name": "São Luiz do Anauá",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400704",
+            "name": "Uiramutã",
+            "uf": "RR"
+          }
+        ]
+      },
+      "rules": [
+        "ibge.R5",
+        "ibge.R8",
+        "ibge.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ibge.R8"
+      },
+      "fixture": "municipios-rr"
+    },
+    {
+      "id": "ibge.listMunicipalities.0002",
+      "fn": "ibge.listMunicipalities",
+      "args": [
+        " rr "
+      ],
+      "options": {},
+      "expect": {
+        "returns": [
+          {
+            "ibgeCode": "1400027",
+            "name": "Amajari",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400050",
+            "name": "Alto Alegre",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400100",
+            "name": "Boa Vista",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400159",
+            "name": "Bonfim",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400175",
+            "name": "Cantá",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400209",
+            "name": "Caracaraí",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400233",
+            "name": "Caroebe",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400282",
+            "name": "Iracema",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400308",
+            "name": "Mucajaí",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400407",
+            "name": "Normandia",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400456",
+            "name": "Pacaraima",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400472",
+            "name": "Rorainópolis",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400506",
+            "name": "São João da Baliza",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400605",
+            "name": "São Luiz do Anauá",
+            "uf": "RR"
+          },
+          {
+            "ibgeCode": "1400704",
+            "name": "Uiramutã",
+            "uf": "RR"
+          }
+        ]
+      },
+      "rules": [
+        "ibge.R1",
+        "ibge.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      },
+      "fixture": "municipios-rr"
+    },
+    {
+      "id": "ibge.listMunicipalities.0003",
+      "fn": "ibge.listMunicipalities",
+      "args": [
+        "XX"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ibge.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "ibge.getMunicipality.0001",
+      "fn": "ibge.getMunicipality",
+      "args": [
+        "1400100"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "ibgeCode": "1400100",
+          "name": "Boa Vista",
+          "uf": "RR"
+        }
+      },
+      "rules": [
+        "ibge.R5",
+        "ibge.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ibge.R8"
+      },
+      "fixture": "municipio-boa-vista"
+    },
+    {
+      "id": "ibge.getMunicipality.0002",
+      "fn": "ibge.getMunicipality",
+      "args": [
+        " 1400100 "
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "ibgeCode": "1400100",
+          "name": "Boa Vista",
+          "uf": "RR"
+        }
+      },
+      "rules": [
+        "ibge.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "fixture": "municipio-boa-vista"
+    },
+    {
+      "id": "ibge.getMunicipality.0003",
+      "fn": "ibge.getMunicipality",
+      "args": [
+        "9999999"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "options": {},
+      "rules": [
+        "ibge.R11"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "ibge.R11"
+      },
+      "fixture": "municipio-inexistente"
+    },
+    {
+      "id": "ibge.getMunicipality.0004",
+      "fn": "ibge.getMunicipality",
+      "args": [
+        "abc"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ibge.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "ibge.R2"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "ibge.getMunicipality.0005",
+      "fn": "ibge.getMunicipality",
+      "args": [
+        "140010"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ibge.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "ibge.R2"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "ibge.getMunicipality.0006",
+      "fn": "ibge.getMunicipality",
+      "args": [
+        "5101837"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "ibgeCode": "5101837",
+          "name": "Boa Esperança do Norte",
+          "uf": "MT"
+        }
+      },
+      "rules": [
+        "ibge.R5",
+        "ibge.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "ibge.R8"
+      },
+      "fixture": "municipio-sem-microrregiao"
+    },
+    {
+      "id": "ibge.getCnae.0001",
+      "fn": "ibge.getCnae",
+      "args": [
+        "4929902"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "code": "4929902",
+          "description": "TRANSPORTE RODOVIÁRIO COLETIVO DE PASSAGEIROS, SOB REGIME DE FRETAMENTO, INTERMUNICIPAL, INTERESTADUAL E INTERNACIONAL",
+          "classCode": "49299",
+          "observations": [
+            "Esta subclasse compreende - o transporte rodoviário coletivo de passageiros, sob regime de fretamento no âmbito intermunicipal, fora da região metropolitana, interestadual e internacional",
+            "Esta subclasse NÃO compreende - a locação de automóveis com motorista ou condutor (4923-0/02)\r\n- o transporte especializado na locomoção de estudantes da rede pública ou privada (4924-8/00)\r\n- a locação de automóveis sem motorista ou condutor (7711-0/00)"
+          ]
+        }
+      },
+      "rules": [
+        "ibge.R6",
+        "ibge.R9"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "ibge-cnae-api",
+        "locator": "subclasses, id 4929902 (spec/evidence/ibge-cnae-api.json)"
+      },
+      "fixture": "cnae-4929902"
+    },
+    {
+      "id": "ibge.getCnae.0002",
+      "fn": "ibge.getCnae",
+      "args": [
+        "0000000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "ibge.R11"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "ibge.R11"
+      },
+      "fixture": "cnae-inexistente"
+    },
+    {
+      "id": "ibge.getCnae.0003",
+      "fn": "ibge.getCnae",
+      "args": [
+        "492990"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ibge.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "ibge.R2"
+      },
+      "fixture": "sem-requisicao"
+    }
+  ]
+}

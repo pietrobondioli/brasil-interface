@@ -1,0 +1,15 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v2/cnae/subclasses/0000000"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": []
+    }
+  }
+]

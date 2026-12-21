@@ -1,0 +1,59 @@
+A19. Número Único de Processos Judiciais (CNJ)
+No plano normativo (Tier 1), a Resolução CNJ nº 65, de 16 de dezembro de 2008 (publicada
+também com cabeçalho de 19/12/2008 nos Anexos; implantação obrigatória até 31/12/2009;
+alterada pela Res. CNJ nº 223/2016), instituiu a numeração única de 20 dígitos
+NNNNNNN-DD.AAAA.J.TR.OOOO24. Conforme o Art. 1.º, § 2.º, e o Anexo VIII, os dois dígitos
+verificadores (DD) são calculados pelo algoritmo Módulo 97 Base 10 (ISO 7064:2003):
+concatena-se NNNNNNN + AAAA + J + TR + OOOO + "00" e obtém-se DD = 98 - (N mod 97)
+(com zero à esquerda se < 10); na validação, exige-se int(NNNNNNN + AAAA + J + TR + OOOO
++ DD) % 97 == 117. Armadilha documentada: os exemplos impressos nos Anexos I–VII da
+própria Resolução 65/2008 (como 0000100-15.2008.4.03.0000) utilizam DVs fictícios
+ilustrativos que falham no Módulo 97 (o DV matemático real desse número é 52)17.
+ Segmento (J)            Órgão / Ramo do         Códigos TR              Unidade de
+                         Poder Judiciário        Válidos                 Origem (OOOO)
+
+
+ 1                       Supremo Tribunal        00126                   0000 (processos
+                         Federal (STF)123                                originários)126
+
+ 2                       Conselho Nacional       00126                   0000126
+                         de Justiça (CNJ)123
+
+ 3                       Superior Tribunal de    00126                   0000126
+                         Justiça (STJ)123
+
+ 4                       Justiça Federal122      00 (CJF), 01–06         Subseções
+                                                 (TRF1 a TRF6)128        judiciárias (0000 no
+                                                                         TRF)123
+
+ 5                       Justiça do              00 (TST/CSJT),          Varas do Trabalho
+                         Trabalho123             01–24 (TRT1 a           (0000 no
+                                                 TRT24)122               TRT/TST)123
+
+ 6                       Justiça Eleitoral123    00 (TSE), 01–27         Zonas Eleitorais
+                                                 (TREs, ordem            (0000 no
+                                                 alfabética UF)*128      TRE/TSE)123
+
+ 7                       Justiça Militar da      00 (STM) e códigos      Auditorias Militares
+                         União123                das Circunscrições      (0000 no STM)123
+                                                 Judiciárias Militares
+                                                 (Anexo V não
+                                                 extraído
+                                                 integralmente)122
+
+ 8                       Justiça Estadual e      01–27 (TJs, ordem       Foros de
+                         do DF e                 alfabética UF)*128      tramitação (0000
+                         Territórios128                                  no TJ)123
+
+ 9                       Justiça Militar         Código alfabético       Auditorias Militares
+                         Estadual128             do estado com TJM       Estaduais123
+                                                 (ex.: 21 TJM-RS;
+                                                 mesma ordenação
+                                                 alfabética)*24
+
+*Ordenação alfabética de TR (01–27) nos segmentos J=6, J=8 e J=924: 01 AC, 02 AL, 03 AP, 04
+AM, 05 BA, 06 CE, 07 DF, 08 ES, 09 GO, 10 MA, 11 MT, 12 MS, 13 MG, 14 PA, 15 PB, 16 PR, 17 PE,
+18 PI, 19 RJ, 20 RN, 21 RS, 22 RO, 23 RR, 24 SC, 25 SE, 26 SP, 27 TO.
+Exemplos reais e verificados (CNJ): 0122386-69.2025.1.00.0000 (ADI 7898 real no STF);
+5001972-51.2026.4.03.6316 (processo real no TRF3); 0000100-34.2008.9.21.0000 (vetor de
+ouro br-validators, TJM-RS)17.

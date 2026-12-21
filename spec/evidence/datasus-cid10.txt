@@ -1,0 +1,60 @@
+CID-10
+
+Apresentação
+
+Conteúdo do Volume I
+
+Conteúdo do Volume II
+
+Conteúdo do Volume III
+
+Como usar a CID-10
+
+Informações
+de Copyright
+
+Consulta
+à CID-10
+
+São possíveis 3 formas de consultas à
+CID-10: em formato Help para Windows, em formato HTML (pelo navegador
+da Internet) e por um programa de pesquisa por termos - PESQCID. Os
+dois primeiros têm conteúdo idêntico, variando apenas
+o software de apresentação. O terceiro apresenta
+recursos mais sofisticados de pesquisa.
+
+Consulta
+no navegador Internet
+
+Para utilizar esta forma de consulta, o seu navegador
+deve ter disponível recursos de Java e Javascript. Eventualmente,
+pode acontecer alguma incompatibilidade entre as versões
+e alguns recursos ficarão indisponíveis.
+
+Observação: se apenas o painel esquerdo de consulta,
+contendo a estrutura da CID-10, não abrir corretamente, aperte
+o botão de volta (back) do seu browser.
+
+Consulta
+em formato Help para Windows
+
+Esta forma de consulta utiliza os recursos de ajuda
+do Windows. Para utilizá-la, é necessário instalá-la
+em seu microcomputador.
+
+Pesquisa
+por termos da CID-10
+
+Permite, a partir da especificação
+de alguns termos, procurar quais os códigos que satisfazem
+ao critério especificado, sem buscar nos termos de exclusão.
+É necessário instalá-lo em seu microcomputador.
+
+Tabelas
+da CID-10
+
+Histórico
+das versões
+
+Perguntas
+freqüentes

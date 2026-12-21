@@ -1,0 +1,267 @@
+Parte B: Inscrição Estadual — Resolução das 27 UFs e
+Disputas Prioritárias
+O próprio portal nacional do SINTEGRA (sintegra.gov.br/insc_est.html) emite um aviso Tier 1
+incontornável: a DLL do Validador SINTEGRA está obsoleta e descontinuada, podendo falhar
+na consistência de inscrições recentes, cabendo aos sistemas desenvolver rotinas próprias
+com base nas fórmulas de cada Fisco Estadual131. Excetuando os estados cujos atos
+normativos ou rotinas oficiais constam diretamente nos materiais recolhidos (RO e SP com
+fórmula oficial Tier 1; AL, GO, MS, MT, PA e PE com atos/prefixos oficiais Tier 1 combinados a
+algoritmos de consenso Tier 2), os restantes estados assentam em Tier 2 (Consenso
+SINTEGRA/ERP), encontrando-se todas as 27 rotinas validadas com vetores verificados17.
+Na decomposição estrutural das 27 UFs, 12 estados adotam o núcleo de 9 dígitos em Módulo
+11 com pesos [9..2] (AM, CE, ES, GO, MA, MS, PA, PB, PI, SC, SE, TO-9d), embora vários
+incorporem ramos próprios (como s < 11 no AM ou a faixa 10103105 em GO); 7 estados
+aplicam Módulo 11 padrão noutros comprimentos (AC, DF, MT, PE-9d, PR, RJ, RS); 2 usam
+Módulo 11 multiplicado por 10 (AL, RN); 3 aplicam tabelas ou regras especiais de resto no
+Módulo 11 (AP, RO, SP); 2 combinam Módulo 10 e Módulo 11 (BA, MG); e 1 utiliza exclusivamente
+Módulo 9 (RR)17.
+Resolução das Disputas Prioritárias
+Disputas algorítmicas e de seletor (DF, BA, RO, SP, RR, AM, MA, SE). No Distrito Federal (13
+dígitos, prefixo 07, Tier 2), confirma-se o mesmo par de vetores de pesos do Acre: DV1 com
+[4,3,2,9,8,7,6,5,4,3,2] sobre 11 dígitos e DV2 com [5,4,3,2,9,8,7,6,5,4,3,2] sobre 12 dígitos (base
++ DV1), em Módulo 11 (r < 2 → 0, senão 11 - r)17. Na Bahia (Tier 2), o 2.º DV (mais à direita) é
+calculado primeiro e integrado no cálculo do 1.º DV (penúltimo); a seleção do módulo
+depende do 1.º dígito nas inscrições de 8 dígitos e do 2.º dígito nas inscrições de 9 dígitos:
+valores em {0, 1, 2, 3, 4, 5, 8} acionam Módulo 10 (r == 0 → 0, senão 10 - r), enquanto {6, 7, 9}
+acionam Módulo 11 (r ∈ {0, 1} → 0, senão 11 - r)17. Em Rondônia (Tier 1 Oficial), a IN GAB/CRE
+nº 008, de 05/10/2000 (Anexo I) fixa expressamente para os 14 dígitos (pesos
+[6,5,4,3,2,9,8,7,6,5,4,3,2]): r == 0 → dv = 1, r == 1 → dv = 0, e 11 - r nos demais casos
+(equivalente a dv = 11 - r, subtraindo 10 se dv ≥ 10)17. Em São Paulo (Tier 1 —
+SEFAZ-SP/CADESP), o formato comercial (12 dígitos) posiciona o DV1 na 9.ª posição
+([1,3,4,5,6,7,8,10], (s1 % 11) % 10) e o DV2 na 12.ª posição ([3,2,10,9,8,7,6,5,4,3,2], (s2 % 11) % 10),
+enquanto o produtor rural (13 caracteres, P-0MMMSSSSD/000) coloca o DV único na 10.ª
+posição com os mesmos pesos do DV1 comercial17. Para Roraima (Tier 2), confirma-se o
+prefixo 24 e o cálculo exclusivo em Módulo 9 (s % 9 com pesos [1,2,3,4,5,6,7,8]); no Amazonas
+(Tier 2), a máscara 00.000.000-0 e a regra s < 11 → 11 - s (e r ≤ 1 → 0 caso s ≥ 11); no
+Maranhão (Tier 2), o prefixo 12 em 9 dígitos Mod 11; e em Sergipe (Tier 2), 9 dígitos Mod 11
+[9..2], não tendo sido localizada a íntegra da Portaria 818/2002 nos registos recolhidos17.
+Expansões de prefixo e reformas cadastrais recentes (GO, PA, MS, MT, AL). Em Goiás, a IN
+nº 1.535/2022-GSE (DOE 26/10/2022, alterando a IN 946/2009-GSF, Tier 1) expandiu os
+prefixos de novos cadastros de 10/11/15 para a faixa 20 a 29135; no algoritmo (Tier 2, pesos
+[9..2], Mod 11), quando r == 1, o DV vale 1 apenas no intervalo base [10103105, 10119997] (e 0
+fora dele), admitindo a inscrição histórica 11094402 tanto 0 quanto 117. No Pará, a SEFA/PA
+iniciou em outubro de 2024 a emissão do prefixo 75 (e faixa 75 a 79 no roteiro SINTEGRA),
+coexistindo com 15 (Tier 1/2; exemplos oficiais 15999999-5 e 75000002-3)137. Em Mato
+Grosso do Sul, as relações oficiais de contribuintes da SEFAZ/MS até 2026 apresentam
+exclusivamente o prefixo 28 (28.XXX.XXX-X, ex.: 28.474.605-3), não existindo evidência de novo
+prefixo pós-2023139. Em Mato Grosso, o ato normativo estruturante do CCE/MT em 2025 é a
+Portaria nº 059/2025-SEFAZ (que revogou a Portaria 05/2014 sob o Decreto 1.365/2025), não
+tendo sido confirmada qualquer "Portaria 93/2025" nos repositórios oficiais pesquisados141;
+vigora o formato de 11 dígitos (0000000000-0, pesos [3,2,9,8,7,6,5,4,3,2], Mod 11 r < 2 → 0),
+devendo entradas legadas de 9 dígitos receber preenchimento com zeros à esquerda para 11
+posições17. Em Alagoas, a IN SEF nº 17, de 04/07/2007 (atualizada até 2023/2024, Tier 1)
+disciplina o CACEAL sem reproduzir a fórmula matemática nos excertos recolhidos144; pelo
+consenso (Tier 2), o formato de 9 dígitos combina prefixo 24 + dígito de tipo + 5 sequenciais + 1
+DV calculado por ((Σ d_i × w_i) × 10) % 11 (pesos [9..2], 10 → 0)17.
+Formatos duais coexistentes (PE e TO). Em Pernambuco, a Portaria SF nº 087, de
+03/07/2007 (Tier 1), promoveu a migração da antiga inscrição CACEPE de 14 dígitos (1 DV,
+pesos [5,4,3,2,1,9,8,7,6,5,4,3,2], dv = 11 - r, subtraindo 10 se > 9) para o padrão e-Fisco de 9
+dígitos (2 DVs: [8..2] e [9..2], Mod 11 r < 2 → 0)17. No Tocantins (Tier 2; texto da Portaria
+676/2002 não localizado nos excertos), as inscrições antigas de 11 dígitos incluem nas
+posições 3–4 o código de categoria (01, 02, 03, 99), que é ignorado no cálculo do DV,
+enquanto o formato moderno de 9 dígitos suprime essas duas posições — ambos aplicam
+Mod 11 com pesos [9..2] sobre os mesmos 8 dígitos efetivos17.
+Tabela Mestre das 27 Inscrições Estaduais
+
+ UF               Dígitos         Máscara /       Algoritmo,       Proveniênc       Exemplos
+                                  Prefixo         Pesos e          ia               Verificados
+                                                  Regra de
+                                                  Resto
+
+
+ AC               13              01.000.000      2 DVs Mod        Tier 2           010048230
+                                  /000-00         11 (r<2→0);                       0112,
+                                  (01)            W1                                01000000
+                                                  [4,3,2,9..2],                     00163
+                                                  W2
+                                                  [5,4,3,2,9..2]
+
+
+ AL               9               24TNNNNN        1 DV Mod         Tier 1 (ato) /   240000048
+                                  D (24)          11×10:           Tier 2 (DV)      ,
+                                                  (s×10)%11                         248000012
+                                                  (10→0); W
+                                                  [9..2]
+
+
+ AP               9               03NNNNNN        1 DV Mod 11      Tier 2           030123459,
+                                  D (03)          W [9..2] +                        030175005
+                                                  deslocame
+                                                  nto (p,d)
+                                                  por faixa
+                                                  (5,0; 9,1;
+                                                  0,0)
+
+
+ AM               9               00.000.00       1 DV W           Tier 2           041234561,
+              0-0            [9..2]; se                        04000001
+                             s<11 → 11-s,                      0
+                             senão Mod
+                             11 (r≤1→0)
+
+
+BA   8 ou 9   000000-0       2 DVs            Tier 2           12345663,
+              0/             ordem                             61234557,
+              0000000-       inversa                           100000306
+              00             (DV2→DV1)
+                             ; seletor
+                             1.º(8d)/2.º(9
+                             d): {0-5,8}
+                             Mod 10,
+                             {6,7,9} Mod
+                             11
+
+
+CE   9        00000000       1 DV Mod 11      Tier 2           060000015
+              -0             (r<2→0); W                        ,
+                             [9..2]                            068645090
+
+
+DF   13       07.000000.     2 DVs Mod        Tier 2           073000010
+              000-00         11 (r<2→0);                       0109,
+              (07)           W1                                074567890
+                             [4,3,2,9..2],                     0196
+                             W2
+                             [5,4,3,2,9..2]
+
+
+ES   9        00000000       1 DV Mod 11      Tier 2           999999990,
+              -0             (r<2→0); W                        082223335
+                             [9..2]
+
+
+GO   9        00.000.00      1 DV Mod 11      Tier 1 (pref.)   109876547,
+              0-0            W [9..2]; r=1    / Tier 2 (DV)    101031051,
+              (10,11,15,20   → 1 em                            200000012
+              -29)           [10103105..
+                             10119997];
+                             11094402
+                             aceita 0/1
+
+
+MA   9        12NNNNNN       1 DV Mod 11      Tier 2           120000385,
+              D (12)       (r<2→0); W                        121234568
+                           [9..2]
+
+
+MT   11       00000000     1 DV Mod 11      Tier 1 (Port.    00130000
+              00-0 (pad    (r<2→0); W       59/25) / Tier    019,
+              9→11)        [3,2,9,8,7,6,5   2 (DV)           0013123456
+                           ,4,3,2]                           0
+
+
+MS   9        28.000.000   1 DV Mod 11      Tier 1 (pref.)   284389986,
+              -0 (28)      (r<2→0); W       / Tier 2 (DV)    284746053
+                           [9..2]
+
+
+MG   13       000.000.0    DV1: insere      Tier 2           062307904
+              00/0000      0 após 3.º                        0081,
+                           díg., W                           001000001
+                           [1,2...],                         0073
+                           soma
+                           algarismos
+                           → dezena
+                           seg.; DV2:
+                           Mod 11 W
+                           [3,2,11..2]
+
+
+PA   9        15-000000    1 DV Mod 11      Tier 1 (SEFA)    159999995,
+              -0 (15,      (r<2→0); W       / Tier 2 (DV)    750000023
+              75–79)       [9..2]
+
+
+PB   9        16000000-    1 DV Mod 11      Tier 2           160000017,
+              0            (r<2→0); W                        161234569
+                           [9..2]
+
+
+PR   10       00000000     2 DVs Mod        Tier 2           1234567850
+              -00          11 (r<2→0);                       ,
+                           W1 [3,2,7..2],                    901234566
+                           W2                                3
+                           [4,3,2,7..2]
+
+
+PE   9 / 14   0000000-     9d: 2 DVs        Tier 1 (Port.    032141840
+              00           Mod 11           87/07) / Tier    (9d),
+              (e-Fisco)    ([8..2] /        2 (DV)           181001000
+                            [9..2],                       00049
+                            r<2→0);                       (14d)
+                            14d legado:
+                            W [5..1,9..2],
+                            11-r (>9 →
+                            -10)
+
+
+PI   9         19000000-    1 DV Mod 11      Tier 2       193016567,
+               0            (r<2→0); W                    012345679
+                            [9..2]
+
+
+RJ   8         00.000.00-   1 DV Mod 11      Tier 2       99999993,
+               0            (r<2→0); W                    78045302
+                            [2,7,6,5,4,3,2
+                            ]
+
+
+RN   9 ou 10   20.000.00    1 DV Mod         Tier 2       200400401
+               0-0 (20)     11×10:                        ,
+                            (s×10)%11                     20004004
+                            (10→0); W                     00
+                            [9..2] (9d)
+                            ou [10..2]
+                            (10d)
+
+
+RS   10        000/00000    1 DV Mod 11      Tier 2       2243658792
+               00           (r<2→0); W                    ,
+                            [2,9,8,7,6,5,4                0961234563
+                            ,3,2]
+
+
+RO   14        00000000     1 DV Mod 11      Tier 1 (IN   00000000
+               00000-0      W                8/2000)      625213,
+                            [6,5,4,3,2,9..                00001000
+                            2]; r=0→1,                    000131
+                            r=1→0,
+                            senão 11-r
+
+
+RR   9         24000000-    1 DV             Tier 2       240066281,
+               0 (24)       Módulo 9: s                   240017556
+                            % 9; W
+                            [1,2,3,4,5,6,7
+                                                  ,8]
+
+
+ SC               9               000.000.0       1 DV Mod 11      Tier 2         251040852,
+                                  00              (r<2→0); W                      250000016
+                                                  [9..2]
+
+
+ SP               12 / 13         000.000.0       Com.: DV1        Tier 1         1100424901
+                                  00.000 /        pos 9            (SEFAZ-SP)     14,
+                                  P-...           [1,3,4,5,6,7,8                  P01100424
+                                                  ,10], DV2                       3002
+                                                  pos 12
+                                                  [3,2,10..2],
+                                                  (s%11)%10;
+                                                  Rural: P+DV
+                                                  pos 10
+
+
+ SE               9               00000000        1 DV Mod 11      Tier 2         271234563,
+                                  -0              (r<2→0); W                      270000011
+                                                  [9..2]
+
+
+ TO               9 / 11          29NNNNNN        9d: Mod 11       Tier 2         290227836,
+                                  D (29)          (r<2→0) W                       2901022783
+                                                  [9..2]; 11d:                    6
+                                                  ignora pos
+                                                  3–4
+                                                  (01,02,03,9
+                                                  9), mesmo
+                                                  cálculo

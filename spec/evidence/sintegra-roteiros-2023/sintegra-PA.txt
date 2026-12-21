@@ -1,0 +1,99 @@
+GOVERNO DO ESTADO DO PARÁ
+
+ROTEIRO DE CRÍTICA DA INSCRIÇÃO ESTADUAL
+
+| CÁLCULO DA INSCRIÇÃO ESTADUAL - SEFA - PARÁ
+
+Tamanho: 9 (8 dígitos + 1 dígito verificador)
+
+Formato: Numérico
+
+Composição: 15NNNNNN-D; 75NNNNNN-D; 76NNNNNN-D; 77NNNNNN-D; 78NNNNNN-D; 79 NNNNNN-D.
+
+15: Número Padrão Pará
+
+75: Número Padrão Pará
+
+76: Número Padrão Pará
+
+77: Número Padrão Pará
+
+78: Número Padrão Pará
+
+79: Número Padrão Pará
+
+NNNNNN: Sequência numérica
+
+D: Dígito Verificador (Cálculo pelo Módulo 11)
+
+Cálculo do dígito verificador - Módulo 11:
+
+PASSO 1- Multiplica-se os números, da direita para a esquerda, pelos seguintes valores: 2, 3, 4, 5, 6, 7, 8, 9;
+
+PASSO 2- Soma-se os resultados intermediários e divide-se por 11;
+
+PASSO 3- Se o resto da divisão é 0 ou 1, o dígito é 0; se o resto da divisão não é 0 nem 1, o dígito é = 11 menos o resto da divisão.
+
+Exemplo 1 Cálculo para a Inscrição 15999999-D
+
+PASSO 1:
+
+9 x 1 = 9
+
+8 x 5 = 40
+
+7 x 9 = 63
+
+6 x 9 = 54
+
+5 x 9 = 45
+
+4 x 9 = 36
+
+3 x 9 = 27
+
+2 x 9 = 18
+
+PASSO 2:
+
+Somatório = 292 ÷ 11 = 26, com Resto = 6
+
+PASSO 3:
+
+D = 11 - 6 = 5.
+
+Assim, o dígito verificador é o 5.
+
+Exemplo 2 Cálculo para a Inscrição 75000002-D
+
+PASSO 1:
+
+9 x 7 = 63
+
+8 x 5 = 40
+
+7 x 0 = 0
+
+6 x 0 = 0
+
+5 x 0 = 0
+
+4 x 0 = 0
+
+3 x 0 = 0
+
+2 x 2 = 4
+
+PASSO 2:
+
+Somatório = 107 ÷ 11 = 9, com Resto = 8
+
+PASSO 3:
+
+D = 11 - 8 = 3.
+
+Assim, o dígito verificador é o 3.
+
+|
+
+Voltar

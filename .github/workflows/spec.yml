@@ -1,0 +1,27 @@
+name: Spec checks
+
+on:
+  pull_request:
+    paths:
+      - "spec/**"
+      - ".github/workflows/spec.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  spec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Catalog, generated table and behaviour docs
+        run: python3 -I spec/tools/catalog.py --check
+      - name: Contract descriptors and cases
+        run: python3 -I spec/tools/descriptor.py
+      - name: JSON files against the schemas
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet jsonschema==4.23.0
+          "$RUNNER_TEMP/venv/bin/python" -I spec/tools/schemas.py

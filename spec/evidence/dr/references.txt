@@ -1,0 +1,605 @@
+Referências citadas
+
+  1.​ CNPJ alfanumérico: o que muda desde julho de 2026,
+       https://www.barbieriadvogados.com/cnpj-alfanumerico-2026-mudancas-regula
+       mentares-e-impactos-empresariais/
+  2.​ CNPJ alfanumérico: o que muda em contratos, atas e cadastros,
+       https://legalbr.com.br/cnpj-alfanumerico-atos-societarios/
+  3.​ Cálculo dos dígitos verificadores de CNPJ alfanumérico - Serpro,
+       https://www.serpro.gov.br/menu/noticias/videos/calculodvcnpjalfanaumerico.pdf
+  4.​ Chave de acesso: validar e ler os dígitos - NFSe Downloader,
+       https://www.nfsedownloader.com.br/chave-de-acesso
+  5.​ Mudança no fator de vencimento dos boletos a partir de 22/02/2025,
+       https://kmee.com.br/blog/mudanca-fator-vencimento-boletos-2025/
+  6.​ circular nº 3.598, de 6 de junho de 2012 - Banco Central do Brasil,
+       https://normativos.bcb.gov.br/Lists/Normativos/Attachments/49169/Circ_3598_v4_
+       L.pdf
+  7.​ Circular n° 3.598 de 6/6/2012 (REVOGADO ) - Exibe Normativo,
+       https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Circular&nu
+       mero=3598
+  8.​ Informe Técnico 2025.002 v.1.70 atualiza tabelas de classificação,
+       https://www.totvs.com/blog/fiscal-clientes/informe-tecnico-2025-002-v-1-70-at
+       ualiza-tabelas-de-classificacao-tributaria-e-credito-presumido/
+  9.​ ADI 7.898/RJ - STF - Informativos Trilhante,
+       https://informativos.trilhante.com.br/julgados/stf-adi-7898-rj
+  10.​ADI - Pesquisa de jurisprudência - STF,
+       https://jurisprudencia.stf.jus.br/pages/search/sjur567154/false
+  11.​ DDD por estado: lista dos 67 códigos de área do Brasil,
+       https://cep.app.br/ddd-por-estado/
+  12.​Anatel revoga obrigatoriedade do prefixo 0303 em ligações - YouTube,
+       https://www.youtube.com/watch?v=q0ev5kxgRfw
+  13.​Bem vindo - Portal de Dados Abertos do Banco Central do Brasil,
+       https://dadosabertos.bcb.gov.br/
+  14.​BC moderniza Sistema de Séries Temporais e disponibiliza nova,
+       https://www.letsmoney.com.br/banco-central/bc-sgs-series-temporais-odata-so
+       ap/
+  15.​Taxa de juros - Selic - json_serie-sgs-11 - Dados abertos BCB,
+       https://dadosabertos.bcb.gov.br/dataset/11-taxa-de-juros---selic/resource/b73ed
+       c07-bbac-430c-a2cb-b1639e605fa8
+  16.​Módulo 11: como funciona o dígito verificador de CPF, CNPJ e,
+       https://batecarimbo.com.br/guias/modulo-11-digito-verificador
+  17.​unknown_url
+18.​Qualificação cadastral do eSocial: CPF, NIS, nome e data de,
+    https://blog.dynadok.com/departamento-pessoal/qualificacao-cadastral-esocial/
+19.​Validação de CPF e titularidade em documentos com IA,
+    https://blog.dynadok.com/validacao-de-cpf-em-documentos-com-ia/
+20.​Povos originários: o terceiro incluído nos sistemas de gestão,
+    https://repositorio.ufsc.br/xmlui/bitstream/handle/123456789/271971/PTRA0164-D.
+    pdf?sequence=-1&isAllowed=y
+21.​Quais dados pedir no cadastro de cliente: obrigatórios x opcionais,
+    https://blog.dynadok.com/administracao/dados-cadastro-cliente-obrigatorios-op
+    cionais/
+22.​Consulta CPF na Receita Federal: o que cada situação significa,
+    https://arenadodinheiro.com.br/noticias/consulta-cpf-receita-federal-situacao-ca
+    dastral/
+23.​Versao 101 - 20160204 - e-Financeira - Manual de Preenchim,
+    http://sped.rfb.gov.br/estatico/72/CAC1D30F2064C82F941CE598D9599D0D17CD
+    4A/Manual_de_Preenchimento_Versao_1_0_1.pdf
+24.​br-validators/docs/OFFICIAL-SOURCES.md at main - GitHub,
+    https://github.com/open-data-brazil/br-validators/blob/main/docs/OFFICIAL-SOU
+    RCES.md
+25.​Dígito verificador de CPF e CNPJ: como funciona e por que não,
+    https://blog.dynadok.com/antifraude/digito-verificador-cpf-cnpj/
+26.​O cálculo do dígito verificador do CPF e do CNPJ - Campus Code,
+    https://www.campuscode.com.br/conteudos/o-calculo-do-digito-verificador-do-
+    cpf-e-do-cnpj
+27.​A Matemática nos Documentos: A Matemática dos CPF´s,
+    https://clubes.obmep.org.br/blog/a-matematica-nos-documentos-a-matematica
+    -dos-cpfs/
+28.​javascript/docs/utilities.md at main · brazilian-utils/javascript - GitHub,
+    https://github.com/brazilian-utils/javascript/blob/main/docs/utilities.md
+29.​Manual de Cálculo do DV do CNPJ — Receita Federal - Portal Gov.br,
+    https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/docu
+    mentos-tecnicos/cnpj/manual-dv-cnpj.pdf/view
+30.​CNPJ Alfanumérico — validador, algoritmo do DV e migração,
+    https://code.com.br/guia/cnpj-alfanumerico/
+31.​Resoluções Contran - Portal Gov.br,
+    https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/resolu
+    coes-contran
+32.​RESOLUÇÃO CONTRAN Nº 1.020, DE 1º DE DEZEMBRO DE 2025,
+    http://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resoluc
+    oes/Resolucao10202025.pdf/@@display-file/file
+33.​RESOLUÇÃO CONTRAN Nº 1.020, DE 1º DE DEZEMBRO DE 2025,
+    https://www.lex.com.br/resolucao-contran-no-1-020-de-1o-de-dezembro-de-20
+    25/
+34.​Gerador de CNH válida para testes, em lote,
+    https://massadeteste.com.br/gerador-de-cnh/
+35.​CNH — Validador de Dígito Verificador 2026 - Calculadoras Gratuitas,
+    https://toolsgratis.com.br/cnh.html
+36.​Como Validar CPF, CNPJ, CNH, PIS, RENAVAM, RG e Título de,
+    https://amigododev.com/blog/como-validar-cpf-cnpj-cnh-pis-renavam-rg-titulo-
+    eleitor-modulo-11
+37.​Validador de CNH: confira os dígitos verificadores - Código ao Ponto,
+    https://codigoaoponto.com/ferramentas/validador-de-cnh
+38.​Gerador de Título de Eleitor válido para testes - 4DevTools,
+    https://www.4devtools.com/gerar-titulo-eleitor
+39.​RESOLUÇÃO Nº 23.659, DE 26 DE OUTUBRO DE 2021,
+    https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-659-de-26
+    -de-outubro-de-2021
+40.​RESOLUÇÃO Nº 21.538, DE 14 DE OUTUBRO DE 2003,
+    https://www.tse.jus.br/legislacao/compilada/res/2003/resolucao-no-21-538-de-14
+    -de-outubro-de-2003
+41.​Carteira de Identidade Nacional (CIN): como validar a nova,
+    https://blog.dynadok.com/juridico/carteira-identidade-nacional-cin-validar/
+42.​Legislação — Governo Digital - Portal Gov.br,
+    https://www.gov.br/governodigital/pt-br/identidade/cin/cefic/legislacao
+43.​Carteira de Identidade Nacional - Portal Gov.br,
+    https://www.gov.br/iti/pt-br/assuntos/noticias/indice-de-noticias/carteira-de-ident
+    idade-nacional
+44.​Emissão de Carteira de Identidade Nacional - CIN - SSP-SP,
+    https://www.ssp.sp.gov.br/servicos/emissao-cin
+45.​Gerador de RG Fake por UF Online — Grátis | 1001Ferramentas,
+    https://1001ferramentas.com/ferramentas/gerador-fake-rg-uf
+46.​sib-algoritmos-xml10-17012019.pdf - GOV.BR,
+    https://www.gov.br/ans/pt-br/arquivos/assuntos/espaco-da-operadora-de-plano-
+    de-saude/aplicativos-ans/sib/sib-algoritmos-xml10-17012019.pdf/view
+47.​SIB — Agência Nacional de Saúde Suplementar - Portal Gov.br,
+    https://www.gov.br/ans/pt-br/arquivos/assuntos/espaco-da-operadora-de-plano-
+    de-saude/aplicativos-ans/sib
+48.​17012019-sib-instrucoes-xml.pdf - Portal Gov.br,
+    https://www.gov.br/ans/pt-br/arquivos/assuntos/espaco-da-operadora-de-plano-
+    de-saude/aplicativos-ans/sib/17012019-sib-instrucoes-xml.pdf
+49.​Cartão Nacional de Saúde (CNS): como validar o número,
+    https://blog.dynadok.com/saude/cartao-nacional-de-saude-validar-numero/
+50.​Diário Oficial,
+    https://saude.rr.gov.br/transparencia/index.php/component/phocadownload/cate
+    gory/1-downloads-geral/16-portarias-do-sus?download=1:portaria-de-consolida
+    cao-sus-001&Itemid=426
+51.​PRONTUÁRIO DO PACIENTE - Teses USP,
+    https://teses.usp.br/teses/disponiveis/livredocencia/17/tde-28112024-181817/public
+    o/PRONTUARIOGALVAO2024USP.pdf
+52.​Gerador de CNS Cartão SUS Válido Grátis - GeraValida,
+    https://www.geravalida.com.br/gerador-de-cns
+53.​Identificadores | Guia RNDS para Desenvolvedores,
+    https://rnds.josevbrito.com/integracao/identificadores/
+54.​ESPECIFICAÇÃO TÉCNICA PARA INTEGRAÇÃO PIX-PDQ COM O,
+    https://datasus.saude.gov.br/wp-content/uploads/2019/12/Especificac%CC%A7a
+    %CC%83o-Te%CC%81cnica-para-Integrac%CC%A7a%CC%83o-PIX-PDQ-com-
+    o-Carta%CC%83o-Nacional-de-Sa%C3%BAde.pdf
+55.​Instrução Normativa RFB Nº 1828 DE 10/09/2018 - LegisWeb,
+    https://www.legisweb.com.br/legislacao/?legislacao=367313
+56.​Cadastro de Atividade Econômica da Pessoa Física - Sindicatos,
+    https://www.sistemafaemg.org.br/sindicatos/documentos-e-comunicados/cadast
+    ro-de-atividade-economica-da-pessoa-fisica
+57.​Cadastro de atividade econômica da pessoa física - AMEOSC,
+    https://ameosc.org.br/uploads/sites/576/2023/08/1487429_Cadastro_de_atividade
+    _economica_da_pessoa_fisica___CAEPF.pdf
+58.​Legislação — Receita Federal - Portal Gov.br,
+    https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/cadastros/
+    caepf/legislacao
+59.​Cadastro Específico do INSS - CEI — Receita Federal - Portal Gov.br,
+    https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/cadastros/
+    cei
+60.​Documento comprobatório · Processo 5001972-51.2026.4.03.6316,
+    https://ju1.com.br/processos/5001972-51.2026.4.03.6316/pecas/d1325769-57c2-5
+    b4f-82a3-e64278301a39
+61.​Validador de RENAVAM Veicular Online e Grátis | utylize,
+    https://utylize.com.br/validadores/validador-renavam
+62.​Resolução Contran nº 969/2022 - DIÁRIO OFICIAL DA UNIÃO,
+    https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resoluc
+    oes/resolucao9692022.pdf/@@display-file/file
+63.​A Resolução CONTRAN nº 968/2022 estabelece os critérios de,
+    https://questoes.grancursosonline.com.br/questoes-de-concursos/legislacao-de-
+    transito-e-ctb-421855/4268183
+64.​Art. 3º da Resolução CONTRAN 968 /2022,
+    https://jurishand.com/resolucao-contran-968-de-20-junho-2022/artigo-3
+65.​Como ler o chassi do carro: os 17 caracteres do VIN - Giramundo,
+    https://giramundoremarcacaochassi.com.br/blog/como-ler-o-chassi-do-carro/
+66.​Validar chassi (VIN) em JavaScript, Go e mais - Brazilian Utils,
+    https://brazilian-utils.com.br/pt-br/utils/vin/
+67.​Decifrar o número do chassi: o que cada parte do VIN diz,
+    https://www.consultarplacas.com/blog/consulta-veicular/como-decifrar-numero-
+    do-chassi-vin
+68.​Decodificador de Chassi (VIN): país, fabricante e ano - Preguiçoso,
+    https://preguicoso.com.br/validadores/decodificador-de-chassi
+69.​Chassi de VW nacional: como ler o número posição por ... - vaghaus,
+    https://vaghaus.com.br/chassi-vw/
+70.​Resolução Anatel nº 777, de 28 de abril de 2025,
+    https://informacoes.anatel.gov.br/legislacao/resolucoes/2025/2022-resolucao-77
+    7
+71.​Resolução Anatel nº 749, de 15 de março de 2022,
+    https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1641-resolucao-749
+72.​Regulamentação - Portal Gov.br,
+    https://www.gov.br/anatel/pt-br/regulado/numeracao/regulamentacao
+73.​Resolução ANATEL/CD Nº 749 DE 15/03/2022 - Federal - LegisWeb,
+    https://www.legisweb.com.br/legislacao/?legislacao=428952
+74.​Resolução ANATEL 777/2025 para Serviços Telecom | Yes,
+    https://yescert.com.br/blog/anatel/resolucao-anatel-777-2025-regulamento-geral
+    -servicos-telecomunicacoes/
+75.​Anatel aprova novo regulamento de numeração dos serviços de,
+    https://www.mattosfilho.com.br/unico/regulamento-servicos-telecomunicacoes/
+76.​Resolução Anatel nº 794, de 06 de novembro de 2026,
+    https://informacoes.anatel.gov.br/legislacao/resolucoes/2026/2191-resolucao-794
+77.​Perguntas Frequentes - Portal Gov.br,
+    https://www.gov.br/anatel/pt-br/regulado/numeracao/perguntas-frequentes
+78.​DDD 67: de onde é, cidades e como ligar - Vono, https://falevono.com.br/ddd/67
+79.​DDD 67 (MS): Qual Estado, Cidades e Prefixos? [2026] - DDI DDD,
+    https://www.ddi-ddd.com.br/Codigos-Telefone-Brasil/DDD67/
+80.​Lista de DDD do Brasil: os 67 códigos de área por estado e cidade,
+    https://certocrm.com.br/ddd
+81.​Validar, formatar e gerar inscrição SUFRAMA em JavaScript,
+    https://brazilian-utils.com.br/pt-br/utils/suframa/
+82.​Validação Inscrição SUFRAMA · Issue #8 · martinusso/docsbr.net,
+    https://github.com/martinusso/docsbr.net/issues/8
+83.​Dicionário de Dados - NFCom - Atendimento Tecnospeed,
+    https://atendimento.tecnospeed.com.br/hc/pt-br/articles/23036039594519-Dicion
+    %C3%A1rio-de-Dados-NFCom
+84.​Reforma Tributária do Consumo – Adequações NF-e / NFC-e,
+    https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=t%20PfSKHC
+    1jQ=
+85.​Tabela de formação para arquivos de ENVIO - Versão 4.00 - NDD,
+    https://manuais.nddigital.com.br/e-Forms/4.8.5.0/tabela-de-formacao-arq-envio-
+    400.html
+86.​CRC: como ler um número de registro de contador em 5 partes,
+    https://angelameneghetti.com.br/registro/crc/
+87.​Conselho Regional de Contabilidade do Paraná - CRCPR,
+    https://www4.crcpr.org.br/new/content/onLine/login.php?path=curriculo/editarCu
+    rriculo.php
+88.​Gerador de Registro Profissional - CRM, OAB, CRO e CREA,
+    https://geradorbrasil.com/gerador-de-registro-profissional
+89.​Gerador de Passaporte Brasileiro Online Grátis - GeraValida,
+    https://www.geravalida.com.br/gerador-de-passaporte
+90.​CARTA-CIRCULAR 2926 , de 25/07/2000,
+    https://www.bcb.gov.br/pre/normativos/c_circ/2000/pdf/c_circ_2926_v1_o.pdf
+91.​Carta Circular n° 2.926 de 24/7/2000 - Exibe Normativo,
+    https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Carta%20Cir
+    cular&numero=2926
+92.​Convenção da Cobrança - Febraban,
+    https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Conven%C3%A7
+    %C3%A3o%20da%20Cobran%C3%A7a%20-%2005_02_2021_f.pdf
+93.​“Layout” Padrão de Arrecadação/Recebimento com Utilização do,
+    https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Layout%20-%20
+    C%C3%B3digo%20de%20Barras%20-%20Vers%C3%A3o%208%20-%2011_05_2
+    026.pdf
+94.​Layouts - FEBRABAN,
+    https://portal.febraban.org.br/pagina/3425/33/pt-br/layout-febraban
+95.​Linha digitável e código de barras do boleto: como um vira o outro,
+    https://appletlab.com.br/guias/linha-digitavel-codigo-de-barras-boleto/
+96.​Anatomia do código de barras Febraban - TTrix,
+    https://www.ttrix.com/apple/iphone/boletoscan/boletoanatomia.html
+97.​BCB atualiza Manual de Padrões para Iniciação do Pix com IN nº,
+    https://eutrop.io/blog/bcb-atualiza-manual-de-padroes-para-iniciacao-do-pix
+98.​Instrução Normativa BCB n° 766 – Manual operacional do DICT,
+    https://abbc.org.br/instrucao-normativa-bcb-n-766-manual-operacional-do-dict
+    -1021/
+99.​Instrução Normativa BCB Nº 655 DE 28/08/2025 - Federal - LegisWeb,
+    https://www.legisweb.com.br/legislacao/?id=482893
+100.​ Manual de Padrões para Iniciação do Pix - Banco Central,
+    https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/II_Ma
+    nualdePadroesparaIniciacaodoPix.pdf
+101.​ Manual DICT: Operações e Fluxos PIX | PDF - Scribd,
+    https://pt.scribd.com/document/914492800/X-ManualOperacionaldoDICT
+102.​ Sistema Nota Fiscal Eletrônica,
+    https://oobj.com.br/wp-content/uploads/2024/07/NF-e.pdf
+103.​ Manual de Orientação do Contribuinte Visão Geral - NF-e ABI,
+    https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=UhFK521Fdfs
+    =
+104.​ Nota Técnica 2025.002 - Portal da Nota Fiscal Eletrônica,
+    https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=04BIflQ
+    t1aY=
+105.​ Emitir Nota Fiscal de Serviço Eletrônica (NFS-e) - Padrão Nacional,
+    https://www.gov.br/pt-br/servicos/emitir-nota-fiscal-de-servico-eletronica
+106.​ Chave de acesso da NFS-e: os 50 dígitos, campo a ... - FiscalAPI,
+    https://fiscalapi.com.br/blog/chave-de-acesso-nfse-50-digitos/
+107.​ Consulta NFS-e Nacional: link, chave de acesso e QR Code,
+    https://notafiscalafiliados.com.br/guia/consulta-nfse-nacional
+108.​ Chave de Acesso da NFS-e Nacional: Estrutura e Funcionamento,
+   https://espiaonfe.com.br/blog/chave-de-acesso-da-nfs-e-nacional-estrutura-e-f
+   uncionamento
+109.​ Tratar chave de acesso NFS-e nacional com 50 dígitos na entrada,
+   https://portaldoconhecimento.microuniverso.com.br/index.php/Tratar_chave_de_
+   acesso_NFS-e_nacional_com_50_d%C3%ADgitos_na_entrada
+110.​ Bandeiras de cartão: lista e como identificar pelo número,
+   https://nacao.digital/blog/bandeiras-de-cartao/
+111.​ Validador de Cartão de Crédito: bandeira e conta de Luhn - Quorify,
+   https://quorifyapp.com.br/tools/cc-validator
+112.​ Free BIN Lookup & Checker: Card Issuer, Bank & Country,
+   https://www.chargeflow.io/pt-br/bin-lookup
+113.​ BIN de 8 dígitos e as recomendações do PCI - Sucesso,
+   https://sucessosi.com.br/bin-de-8-digitos-e-as-recomendacoes-do-pci/
+114.​ Bin de cartões de crédito para validação - GitHub Gist,
+   https://gist.github.com/frekele/8b23266eeee3c1048dc6968bb68b5d48
+115.​ BIN para validação de cartões de crédito ELO e Hipercard,
+   https://pt.stackoverflow.com/questions/239702/bin-para-valida%C3%A7%C3%A3
+   o-de-cart%C3%B5es-de-cr%C3%A9dito-elo-e-hipercard
+116.​ Consultor de BIN Online Grátis - Código ao Ponto,
+   https://codigoaoponto.com/ferramentas/consultor-de-bin
+117.​ L9069 - Planalto, https://www.planalto.gov.br/ccivil_03/leis/l9069.htm
+118.​ Como preencher cheque: valor por extenso e cruzamento,
+   https://gerador.net.br/guias/como-preencher-cheque/
+119.​ Como escrever valores por extenso em cheques e contratos,
+   https://ferramentabr.com.br/noticias/como-escrever-valores-por-extenso-em-ch
+   eques-e-contratos
+120.​ Resolução CMN n° 5.071, 26/4/2023 - Exibe Normativo,
+   https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%
+   A7%C3%A3o%20CMN&numero=5071
+121.​ Número por extenso: valores em reais para cheque e recibo - O Estojo,
+   https://oestojo.com.br/numero-por-extenso
+122.​ Resolução nº 65/2008 - Atos do CNJ,
+   https://atos.cnj.jus.br/files/resolucao_65_16122008_04032013165912.pdf
+123.​ Resolução CNJ nº 65/2008 - Atos do CNJ,
+   https://atos.cnj.jus.br/atos/detalhar/119
+124.​ Conselho Nacional de Justiça VOTO Conforme relatado, trata-se de,
+   https://www.cnj.jus.br/wp-content/uploads/2026/11/voto-ato-9589-35.pdf
+125.​ Planilha de controle de processos judiciais: Excel grátis - AdvoGestão,
+   https://advogestao.com.br/planilha-de-controle-de-processos-judiciais
+126.​ Validador de número CNJ: confira o dígito de um processo - Juranza,
+   https://juranza.com/numero-cnj
+127.​ ADI 7898 - Supremo Tribunal Federal,
+   https://portal.stf.jus.br/processos/detalhe.asp?incidente=7434201
+128.​ Como interpretar número do processo judicial - BuscaJudicial,
+   https://www.buscajudicial.com.br/guia/como-interpretar-numero-processo
+129.​  Perguntas Frequentes - Portal CNJ,
+   https://www.cnj.jus.br/programas-e-acoes/numeracao-unica/perguntas-frequent
+   es/
+130.​ Numeração dos processos - Resolução-CNJ nº 65,
+   https://www.tse.jus.br/servicos-eleitorais/cartorios-e-zonas-eleitorais/numeracao
+   -da-resolucao-cnj-no-65
+131.​ http://www.sintegra.gov.br/insc_est.html
+132.​ Consulta inscrição estadual por estado (IE) · Sintegra CNPJ,
+   https://www.sintegracnpj.com.br/inscricao-estadual/
+133.​ INSTRUÇÃO NORMATIVA Nº 008/2000/GAB/CRE - SEFIN,
+   https://www.sefin.ro.gov.br/portalsefin/anexos/867.2715927577382IN00-008-DAR
+   E-CAMPO%203.PDF
+134.​ Como consultar a Inscrição Estadual (IE) de uma empresa ... - Nomus,
+   https://www.nomus.com.br/blog-industrial/como-consultar-a-inscricao-estadual-
+   sintegra/
+135.​ INSTRUÇÃO NORMATIVA Nº /00-GSF, DE DE SETEMBRO DE 2000,
+   https://appasp.economia.go.gov.br/Legislacao/arquivos/secretario/in/IN_1535_202
+   2.htm
+136.​ Governo de Goiás altera número de Inscrição Estadual para novos,
+   http://noticias.crcgo.org.br/empreendedorismo-governo-de-goias-altera-numer
+   o-de-inscricao-estadual-para-novos-cadastros/
+137.​ PA - Inscrições estaduais podem iniciar com numeração 75,
+   https://www.oam.adv.br/2024/10/pa-inscricoes-estaduais-podem-iniciar-com-nu
+   meracao-75/
+138.​ Consulta inscrição estadual PA: grátis e sem cadastro,
+   https://www.masteryb2b.tech/consultar-inscricao-estadual-cnpj/pa
+139.​ Qual o formato da Inscrição Estadual por Estado? - CIGAM WIKI,
+   https://www.cigam.com.br/wiki/index.php/Qual_o_formato_da_Inscri%C3%A7%C
+   3%A3o_Estadual_por_Estado%3F
+140.​ Consulta de Contribuintes - Sefaz MS,
+   https://www.sefaz.ms.gov.br/informativo/consulta-de-contribuintes/
+141.​ Portaria SEFAZ Nº 59 DE 14/04/2025 - Estadual - Mato Grosso,
+   https://www.legisweb.com.br/legislacao/?legislacao=476620
+142.​ ICMS/MT - Legislação Estadual - Marley Lima,
+   https://marleylima.com.br/leg-estadual/6121
+143.​ Endereço fiscal em Mato Grosso: incentivos, Inscrição Estadual e,
+   https://guruwork.com.br/endereco-fiscal/mt/
+144.​ Instrução Normativa Nº 17 DE 01/04/2024 - Estadual - Alagoas,
+   https://www.legisweb.com.br/legislacao/?legislacao=457316
+145.​ Instrução Normativa SEF Nº 17 DE 04/07/2007 - Estadual - Alagoas,
+   https://www.legisweb.com.br/legislacao/?legislacao=117715
+146.​ Art. 114, II CF/88 - Sescap/AL,
+   http://sescapal.org.br/downloads/170215_InstrucoesNormativas.pdf
+147.​ Portaria SF nº 87 de 03/07/2007 - Estadual - Pernambuco - LegisWeb,
+   https://www.legisweb.com.br/legislacao/?id=149851
+148.​  Fazenda altera a composição do número de inscrição dos,
+   https://www.contabeis.com.br/legislacao/195736/portaria-sf-87-2007/
+149.​ Portaria SF nº 22 de 01/02/2008 - Estadual - Pernambuco - LegisWeb,
+   https://www.legisweb.com.br/legislacao/?id=150108
+150.​ L0662 - Planalto, https://www.planalto.gov.br/ccivil_03/leis/l0662.htm
+151.​ LEI No 662, DE 6 DE ABRIL DE 1949. - Sinduscon-RIO,
+   https://www.sinduscon-rio.com.br/feriados/6-%20LEI%20FEDERAL%20662.pdf
+152.​ Feriados Nacionais - SINCODIVES,
+   https://sincodives.com.br/pagina/feriados-nacionais
+153.​ Lei nº 662 de 06/04/1949 - Senado Federal,
+   https://legis.senado.leg.br/norma/542212
+154.​ Feriados no Brasil – Wikipédia, a enciclopédia livre,
+   https://pt.wikipedia.org/wiki/Feriados_no_Brasil
+155.​ Feriados nacionais do Brasil — leis federais 2024–2030 - RuleX,
+   https://rulex.org/brasil/feriados
+156.​ Portaria MGI Nº 8821 DE 26/10/2026 - Federal - LegisWeb,
+   https://www.legisweb.com.br/legislacao/?id=503486
+157.​ L9093 - Planalto, https://www.planalto.gov.br/ccivil_03/leis/l9093.htm
+158.​ Lei nº 9.093 de 12/09/1995 - Senado Federal,
+   https://legis.senado.leg.br/norma/550969
+159.​ Feriados e pontos facultativos — Ministério das Relações Exteriores,
+   https://www.gov.br/mre/pt-br/eresp/feriados-e-pontos-facultativos
+160.​ Feriados estaduais 2027: lista por estado, com a lei - Benway,
+   https://benway.com.br/blog/feriados-estaduais-2027
+161.​ Feriados 2027: calendário com datas, feriadões e dias úteis,
+   https://flye.com.br/blog/calendario-de-feriados/
+162.​ 11.460-2025 - Sigepe Legis, https://legis.sigepe.gov.br/legis/detalhar/24765
+163.​ Portaria define feriados e pontos facultativos de 2026 - Sollicita,
+   https://app.sollicita.com.br/Noticia/?p_idNoticia=22591&n=undefined
+164.​ Portaria do MGI estabelece ponto facultativo no dia 5 de junho para,
+   https://www.gov.br/servidor/pt-br/assuntos/noticias/2026/junho/portaria-do-mgi-
+   estabelece-ponto-facultativo-no-dia-5-de-junho-para-os-orgaos-da-administra
+   cao-publica-federal
+165.​ 8.821-2026 - Sigepe Legis, https://legis.sigepe.gov.br/legis/detalhar/25014
+166.​ Portaria do MGI estabelece ponto facultativo no dia 5 de junho para,
+   https://wagner.adv.br/portaria-do-mgi-estabelece-ponto-facultativo-no-dia-5-d
+   e-junho-para-os-orgaos-da-administracao-publica-federal/
+167.​ STF valida criação de feriado de Corpus Christi no Estado do Rio de,
+   https://noticias.stf.jus.br/postsnoticias/stf-valida-criacao-de-feriado-de-corpus-c
+   hristi-no-estado-do-rio-de-janeiro/
+168.​ Corpus Christi no Rio: STF consolida a competência dos estados,
+   https://www.jurisprudenciaia.com.br/informativos/stf/1223/stf-1223-feriado-estad
+   ual-corpus-christi-competencia
+169.​ É constitucional lei estadual ou municipal que institui feriado que,
+   https://buscadordizerodireito.com.br/jurisprudencia/14845/e-constitucional-lei-es
+   tadual-ou-municipal-que-institui-feriado-que-tenha-um-significado-historico-c
+   ultural-e-religioso-para-a-comunidade-local
+170.​ STF declara inconstitucional lei do Amapá que torna feriado o dia,
+   https://www.diariodoamapa.com.br/cadernos/politica/stf-declara-inconstitucional
+   -lei-do-amapa-que-torna-feriado-o-dia-de-sao-tiago/
+171.​ Plenário julga ações diretas de inconstitucionalidade de relatoria do,
+   https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=390301
+172.​ ADI - Pesquisa de jurisprudência - STF,
+   https://jurisprudencia.stf.jus.br/pages/search/sjur395691/false
+173.​ Lei Estadual do Amapá nº 2430, de 23 de julho de 2019 - Jurisnauta,
+   https://jurisnauta.com/vade-mecum/amapa/lei-estadual-amapa-2430-de-23-de-j
+   ulho-de-2019
+174.​ CNC pede inconstitucionalidade de lei que institui feriado religioso,
+   https://noticias.stf.jus.br/postsnoticias/cnc-pede-inconstitucionalidade-de-lei-que
+   -institui-feriado-religioso-em-rondonia/
+175.​ POR UNANIMIDADE, STF JULGA INCONSTITUCIONAL FERIADO,
+   https://newsrondonia.com.br/noticias/2020/03/31/por-unanimidade-stf-julga-inco
+   nstitucional-feriado-do-dia-do-evangelico-em-rondonia/
+176.​ Exibir Ato - Sistema Legislação,
+   https://www.legislacao.pr.gov.br/legislacao/exibirAto.do?action=localizarAto&codT
+   ipoAto=1&nroAto=18384&dataAto=17%2F12%2F2014&dataPublicacao=17%2F12%
+   2F2014&tipoVisualizacao=compilado
+177.​ Lei Nº 18384 DE 17/12/2014 - Estadual - Paraná - LegisWeb,
+   https://www.legisweb.com.br/legislacao/?id=278845
+178.​ Projeto que define que o dia 19 de dezembro não é feriado civil já,
+   https://www.assembleia.pr.leg.br/comunicacao/noticias/atualizando-projeto-que-
+   define-que-o-dia-19-de-dezembro-nao-e-feriado-civil-ja-foi-convertido-em-lei
+179.​ Governador sanciona lei que revoga feriado em 19 de dezembro,
+   https://sindusconpr.com.br/governador-sanciona-lei-que-revoga-feriado-em-19-
+   de-dezembro/
+180.​ Feriados Estaduais: Calendário Completo por Estado,
+   https://blog.feriados.com.br/feriados-estaduais/
+181.​ Emancipação Política do Paraná (19 de Dezembro),
+   https://feriadosapi.com/historia-feriados/emancipacao-do-parana
+182.​ Feriados 2027: nacionais, estaduais e feriadões - Ensino Social,
+   https://ensinosocial.com.br/ferramentas-gratis/feriados-nacionais
+183.​ DTB - Divisão Territorial Brasileira - IBGE,
+   https://www.ibge.gov.br/geociencias/organizacao-do-territorio/divisao-regional/2
+   3701-divisao-territorial-brasileira.html
+184.​ Informe Técnico 2024.001 - Portal da Nota Fiscal Eletrônica,
+   https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=hXzem
+   uyNHW4=
+185.​ Panorama da implementação da CID-11 no Brasil,
+   https://iris.paho.org/bitstreams/ed8df7f5-a8b6-4741-9ff6-6cbe86205736/downlo
+   ad
+186.​  CID-11 Adiada para 2027 no Brasil: Entenda o Impacto e o Motivo,
+   https://www.rsdata.com.br/cid-11-adiada-para-2027-no-brasil-entenda-o-impact
+   o-e-o-motivo-da-decisao/
+187.​ 0 Guia de Referência da CID-11 - World Health Organization (WHO),
+   https://icdcdn.who.int/static/releasefiles/2024-01/ICD-11-Reference-Guide-2024-
+   01-pt.pdf
+188.​ Dataset - Banco Central do Brasil Open Data Portal,
+   https://opendata.bcb.gov.br/fa_IR/dataset/?sort=views_recent+desc&_organizatio
+   n_limit=0&license_id=odc-odbl&res_format=CSV&tags=Participants
+189.​ Lista de Participantes do STR - Documentação - BCB - Dados Abertos,
+   https://dadosabertos.bcb.gov.br/dataset/lista-de-participantes-do-str/resource/2
+   98ee430-9193-4fd7-8215-8e1028ec79d3
+190.​ Registro de Referência de Municípios — Catálogo de APIs,
+   https://www.gov.br/conecta/catalogo/apis/registro-referencia-municipios
+191.​ Tabela de Natureza Juridica: codigos e tipos (CONCLA/IBGE),
+   https://www.atlastributariobrasil.com.br/natureza-juridica/
+192.​ IBGE lança publicação com subclasses atualizadas da CNAE,
+   https://www.portalcontnews.com.br/ibge-lanca-publicacao-com-subclasses-atu
+   alizadas-da-cnae/
+193.​ IBGE | Concla | Classificações | Por tema | Tabela de natureza Jurídica,
+   https://concla.ibge.gov.br/classificacoes/por-tema/organizacao-juridica/tabela-de
+   -natureza-juridica.html
+194.​ Classificações | Download - Concla - IBGE,
+   https://concla.ibge.gov.br/classificacoes/download-concla.html
+195.​ IBGE - API de serviço de dados, https://servicodados.ibge.gov.br/api/docs/
+196.​ STR Participants List - Banco Central do Brasil Open Data Portal,
+   https://opendata.bcb.gov.br/dataset/str-participants-list/resource/af90a7c9-6430
+   -45f9-a206-88ac469d0386
+197.​ Lista de Participantes do STR - Dados abertos BCB - Banco Central,
+   https://dadosabertos.bcb.gov.br/dataset/lista-de-participantes-do-str
+198.​ CSV de participantes do STR - Banco Central,
+   https://www.bcb.gov.br/content/estabilidadefinanceira/str1/ParticipantesSTR.csv
+199.​ Lista de Bancos do Brasil – JSON (ISPB) - GitHub,
+   https://github.com/marcosantdm/bancos-br-ispb
+200.​ Resolução GECEX Nº 948 DE 04/08/2026 - Federal - LegisWeb,
+   https://www.legisweb.com.br/legislacao/?id=498953
+201.​ Gecex cria a lista Letec+ de exceções à Tarifa Externa Comum e,
+   https://cntdrs.com.br/menu/boletim/noticias_nova/not.php?id=46774202&id_client
+   e=1482
+202.​ CFOP, CST e CSOSN: qual código usar na NF-e - Buscador NCM,
+   https://buscadorncm.com.br/blog/cfop-cst-csosn-guia-codigos-nfe
+203.​ CONVÊNIO ICMS 142, DE 14 DE DEZEMBRO DE 2018 - Infoconsult,
+   http://www.infoconsult.com.br/legislacao/convenio_icms/2018/c_icms_142_2018.h
+   tm
+204.​ Convênio ICMS Nº 142 DE 14/12/2018 - Federal - LegisWeb,
+   https://www.legisweb.com.br/legislacao/?legislacao=372495
+205.​ Tabela CST ICMS: o que é e como consultar os códigos - Focus NFe,
+   https://focusnfe.com.br/blog/cst/
+206.​ Tabela CST e CSOSN do ICMS: todos os códigos e quando usar,
+   https://forecastfiscal.com.br/guias/tabela-cst-csosn
+207.​ CFOP, CST e CRT – Prorrogada utilização dos referidos códigos,
+   https://blog.contmatic.com.br/cfop/
+208.​ Tabela cClassTrib v1.70: o que mudou e o prazo de 16/10 | Migrate,
+   https://migrate.info/blog/brasil/tabela-classificacao-tributaria-ibs-cbs-v1-70
+209.​ Tabela CST atualizada: códigos e uso correto - e-Auditoria,
+   https://www.e-auditoria.com.br/blog/tabela-cst-guia-completo-de-codigos/
+210.​ Lei Complementar nº 214, de 16 de janeiro de 2025,
+   https://portaldalegislacao.presidencia.gov.br/ccivil_03/leis/lcp/lcp214.htm
+211.​ CSOSN: Código de Situação da Operação no Simples Nacional,
+   https://pegaxml.com.br/tabelas/csosn/
+212.​ Downloads — Ministério do Trabalho e Emprego - CBO - Portal Gov.br,
+   https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads
+213.​ CID 11 será implementada no Brasil até 2027, diz Ministério da Saúde,
+   https://prodoctor.net/blog/cid-11-no-brasil/
+214.​ CID-11 para Estatísticas de Mortalidade e de Morbidade,
+   https://icd.who.int/browse/latest-release/mms/pt
+215.​ CID-10 - DataSUS, http://www2.datasus.gov.br/cid10/V2008/cid10.htm
+216.​ CID-11, https://icd.who.int/pt/
+217.​ DPL2784-1913 - Planalto,
+   https://www.planalto.gov.br/ccivil_03/decreto/historicos/dpl/DPL2784-1913.htm
+218.​ L11662 - Planalto,
+   https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11662.htm
+219.​ Lei nº 12.876, de 30 de outubro de 2013 — Presidência da República,
+   https://portaldalegislacao.presidencia.gov.br/ccivil_03/_ato2011-2014/2013/lei/l128
+   76.htm
+220.​ Lei n° 2.784 de 18 de junho de 1913 - Portal Gov.br,
+   https://www.gov.br/observatorio/pt-br/assuntos/areas-de-atuacao/tempo-e-freq
+   uencia/lei-ndeg-2-784-de-18-de-junho-de-1913
+221.​ A Hora Legal Brasileira e o sistema de fusos horários - MAST,
+   http://site.mast.br/territorio_ciencia_e_nacao/index.php?n=fusos_horarios
+222.​ Decreto nº 2.784 de 18 de junho de 1913 - Pesquisar Legislação,
+   https://legislacao.presidencia.gov.br/ficha/?/legisla/legislacao.nsf/Viw_Identificaca
+   o/DPL%202.784-1913&OpenDocument
+223.​ Termo de Uso | Datajud-Wiki - CNJ,
+   https://datajud-wiki.cnj.jus.br/api-publica/termo-uso/
+224.​ API do Registro.br: whois, RDAP e disponibilidade - Liberados,
+   https://liberados.com.br/api-registrobr/
+225.​ API do PNCP: guia prático para consultar licitações,
+   https://publictenderdata.com/br/guias/api-pncp-licitacoes/
+226.​ API de localidades - API IBGE,
+   https://servicodados.ibge.gov.br/api/docs/localidades
+227.​ Expectativas de Mercado - API - Endpoint OData - Dados abertos BCB,
+   https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado/resource/53b9ec
+   d6-f148-488f-b884-4757542ad9f3
+228.​ BacenData | API e Wrapper Python para dados do Banco Central,
+   https://bacendata.com/docs
+229.​ Banco Central do Brasil (BCB) — SGS MCP - Smithery,
+   https://www.smithery.ai/servers/sidneybissoli/bcb-br-mcp
+230.​ API de dados - Cadastro,
+   https://portaldatransparencia.gov.br/api-de-dados/cadastrar-email
+231.​ Swagger UI - Portal da Transparência do Governo Federal,
+   https://api.portaldatransparencia.gov.br/
+232.​ API - Dados Abertos da Câmara dos Deputados,
+   https://dadosabertos.camara.leg.br/swagger/api.html
+233.​ Perguntas e Respostas - Dados Abertos da Câmara dos Deputados,
+   https://dadosabertos.camara.leg.br/faq/faq-home.html
+234.​ Swagger UI - Senado Federal,
+   https://legis.senado.leg.br/dadosabertos/api-docs/swagger-ui/index.html
+235.​ Dados Abertos - Senado Federal, https://www12.senado.leg.br/dados-abertos
+236.​ api pncp consulta 1.0 oas 3.1,
+   https://pncp.gov.br/api/consulta/swagger-ui/index.html
+237.​ Manual das APIs de Consultas PNCP Portal Nacional de,
+   http://www.gov.br/pncp/pt-br/pncp/copy_of_manuais/ManualPNCPAPIConsultasV
+   erso1.0.pdf/@@display-file/file
+238.​ Swagger UI - Portal Nacional de Contratações Públicas - PNCP,
+   https://pncp.gov.br/api/pncp/swagger-ui/index.html?configUrl=/pncp-api/v3/api-d
+   ocs/swagger-config
+239.​ RDAP - Registro.br, https://registro.br/rdap/
+240.​ gter40-rdap resumida - Registro.br,
+   https://ftp.registro.br/pub/gter/gter40/05-RDAP-br.pdf
+241.​ O WHOIS foi aposentado: conheça o RDAP, o novo protocolo de,
+   https://www.homehost.com.br/blog/dominio/whois-rdap-protocolo-de-dominios/
+242.​ WHOIS / RDAP — Consulta de domínio grátis (com .br) - Rollin Host,
+   https://www.rollinhost.com.br/whois
+243.​ Brasil API, https://brasilapi.com.br/
+244.​ ViaCEP - Webservice CEP e IBGE gratuito, https://viacep.com.br/
+245.​ Manual - API Busca CEP - Correios,
+   https://www.correios.com.br/atendimento/developers/manuais/manual-api-busca
+   -cep
+246.​ Melhores APIs de CEP gratuitas em 2026: comparativo técnico,
+   https://blog.hubdodesenvolvedor.com.br/melhores-apis-cep-comparativo-2026/
+247.​ Fiz uma API de CEP gratuita e compatível com o ViaCEP (é ... - Reddit,
+   https://www.reddit.com/r/InternetBrasil/comments/1tuwv73/fiz_uma_api_de_cep_
+   gratuita_e_compat%C3%ADvel_com_o/
+248.​ Consulta de CEP - API Gratuita de CEP dos Correios | Sem Cadastro,
+   https://consultadecep.com/
+249.​ CEP Aberto — consulta de CEP e API gratuita, https://www.cepaberto.com/
+250.​ Repositório de Dados Abertos da RFB — Receita Federal,
+   https://www.gov.br/receitafederal/dados
+251.​ Dados Abertos — Receita Federal - Portal Gov.br,
+   https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/dados-abertos
+252.​ Plataforma de Inteligência de Negócios - Loja Serpro,
+   https://www.loja.serpro.gov.br/plataforma-de-intelig%C3%AAncia-de-neg%C3%
+   B3cios/product/pin
+253.​ Receita Federal publica nova documentação técnica das APIs de,
+   https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/setembro/receita-feder
+   al-publica-nova-documentacao-tecnica-das-apis-de-apuracao-de-cbs
+254.​ APIs gratuitas da CBS: Guia de integração fiscal | Blog Simplifique,
+   https://simplifique.contmatic.com.br/blogs/apis-gratuitas-da-cbs
+255.​ Serpro oferece serviço para grandes consultas a dados,
+   https://www.serpro.gov.br/menu/noticias/noticias-2017/serpro-oferece-servico-p
+   ara-grandes-consultas-a-dados-governamentais
+256.​ API de CNPJ gratuita ou paga: limites, riscos e quando pagar,
+   https://www.directd.com.br/guias/api-cnpj-gratuita-ou-paga
+257.​ Termo de uso da API pública do datajud Versão 1.2 - CNJ,
+   https://formularios.cnj.jus.br/wp-content/uploads/2023/11/Termos-de-uso-api-pu
+   blica-V1.2.pdf
+258.​ Acesso | Datajud-Wiki - CNJ, https://datajud-wiki.cnj.jus.br/api-publica/acesso/
+

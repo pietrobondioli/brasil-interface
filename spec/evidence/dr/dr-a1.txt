@@ -1,0 +1,54 @@
+Parte A: Identificadores Brasileiros — Algoritmos,
+Proveniência e Casos de Fronteira
+Os identificadores brasileiros apoiam-se maioritariamente em variações do Módulo 11, mas a
+interoperabilidade entre validadores raramente falha na soma ponderada; as
+incompatibilidades concentram-se no tratamento do resto, na direção dos vetores de pesos
+e nas regras de exceção — nomeadamente o fator de desconto da CNH, a regra de resto zero
+em SP/MG no Título de Eleitor, o deslocamento +12 mod 100 do CAEPF, o mapeamento 0/10/11
+→ 1 no boleto bancário e a conversão ASCII - 48 no CNPJ alfanumérico16. A matriz comparativa
+seguinte sintetiza as famílias algorítmicas, a proveniência e os pontos de rutura antes da
+especificação individual de cada documento.
+A1. CPF e Integração Transversal com A2 (CNPJ Alfanumérico)
+No plano normativo (Tier 1), a Lei nº 14.534, de 11 de janeiro de 2023, consolidou o CPF como
+número único e suficiente de identificação do cidadão nos bancos de dados de serviços
+públicos, estabelecendo que "O número de inscrição no CPF é único e definitivo para cada
+pessoa física" e determinando a sua inserção em certidões, NIT e PIS/PASEP18. O regime
+cadastral e o modelo do Comprovante de Situação Cadastral são regidos pela IN RFB nº 2.172,
+de 9 de janeiro de 2024, alterada pela IN RFB nº 2.236/2024 (que atribui à pessoa física o
+dever de manter os dados cadastrais atualizados)18. Embora os manuais do SPED e o portal da
+RFB confirmem que o DV do CPF utiliza o Módulo 11, nem a URL direta no sistema
+normas.receita.fazenda.gov.br para a IN RFB nº 2.172/2024 nem o ato ministerial histórico
+que originou a fórmula do DV foram localizados nos registos oficiais analisados (o texto da IN
+2.172/2024 encontra-se referenciado apenas via base jurídica secundária)18.
+No plano algorítmico (Tier 2 — Consenso), o CPF possui 11 dígitos (XXX.XXX.XXX-DD). Para o
+1.º DV multiplicam-se os 9 dígitos-base pelos pesos [10, 9, 8, 7, 6, 5, 4, 3, 2], obtendo r1 = s1 % 11
+e dv1 = 0 se r1 < 2, ou 11 - r1 caso contrário; para o 2.º DV repete-se sobre os 10 dígitos (base +
+dv1) com pesos [11, 10, 9, 8, 7, 6, 5, 4, 3, 2]16. A apresentação didática da OBMEP, que usa
+apenas os últimos 9 dígitos com pesos [10..2], produz exatamente o mesmo resultado porque
+11 × d0 ≡ 0 (mod 11)27. Sequências de 11 algarismos idênticos (000.000.000-00 a
+999.999.999-99) satisfazem a aritmética do Módulo 11 mas devem ser rejeitadas por
+inexistirem na base da RFB17. O 9.º dígito assinala a Região Fiscal emissora (ex.: 1
+DF/GO/MS/MT/TO; 2 AC/AM/AP/PA/RO/RR; 3 CE/MA/PI; 4 AL/PB/PE/RN; 9 PR/SC; 0 RS, além das
+regiões 5–8), mas a Receita Federal adverte contra o seu uso isolado para recusa cadastral25.
+Para ofuscação em publicações públicas, a LDO 2026 (Lei nº 15.321/2025, art. 163, mantendo
+a regra iniciada na Lei 12.309/2010) exige ocultar os 3 primeiros dígitos e os 2 DVs
+(***.XXX.XXX-**)28. Embora o registo comunitário open-data-brazil/br-validators mencione um
+eventual "CPF alfanumérico planeado para 2026", não existe qualquer norma da RFB nesse
+sentido24; a transição alfanumérica vigente em 2026 diz respeito exclusivamente ao CNPJ.
+Exemplos verificados (CPF): 111.444.777-35 (s1=162, r1=8 → 3; s2=204, r2=6 → 5);
+280.012.389-38 (s1=162 → 3; s2=201, r2=3 → 8); 145.382.206-20 (s1=185, r1=9 → 2; s2=220,
+r2=0 → 0); 123.456.789-09 (s1=210, r1=1 → 0; s2=255, r2=2 → 9)16.
+Como ponto de acoplamento direto para o Pix e os documentos fiscais eletrónicos, o CNPJ
+alfanumérico (A2 — Tier 1) foi instituído pela IN RFB nº 2.229, de 15/10/2024 (DOU
+16/10/2024, retificada em 25/10/2024, alterando a IN RFB 2.119/2022) e especificado no manual
+oficial SERPRO/RFB (calculodvcnpjalfanaumerico.pdf) e na NT Conjunta 2025.0011. Os
+sistemas da Receita entraram em produção às 7h de 27/07/2026, tendo o primeiro CNPJ
+alfanumérico real sido emitido em 31/07/2026 (00.000.000/E08G-12, filial do Banco do Brasil
+S.A.)1. A estrutura mantém 14 posições (AA.AAA.AAA/AAAA-DV) com [0-9A-Z] nas 12 primeiras
+posições e DVs estritamente numéricos. Cada caractere entra na soma pelo valor ord(c) - 48
+('0'=0..'9'=9, 'A'=17..'Z'=42), aplicando os mesmos pesos do CNPJ numérico
+([5,4,3,2,9,8,7,6,5,4,3,2] e [6,5,4,3,2,9,8,7,6,5,4,3,2]) e regra r < 2 → 0, senão 11 - r, permitindo uma
+única rotina retrocompatível3. Como ord('A') - 48 = 17 difere de '6' em exatamente 11, a
+substituição de '6' por 'A' na mesma posição preserva ambos os DVs16. Exemplos verificados:
+12.ABC.345/01DE-35 (s1=459, r1=8 → 3; s2=424, r2=6 → 5); 00.000.000/E08G-12 (s1=175,
+r1=10 → 1; s2=229, r2=9 → 2); AA.345.678/0003-86 (s1=366 → 8; s2=412 → 6)3.

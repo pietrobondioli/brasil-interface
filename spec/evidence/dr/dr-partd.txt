@@ -1,0 +1,192 @@
+Parte D: Tabelas de Referência Oficiais (Estado em
+Dezembro de 2026)
+Para garantir rastreabilidade e segurança jurídica ao embutir ou sincronizar tabelas na
+brasil-interface, o quadro abaixo regista publicador, versão vigente em dezembro de 2026,
+endereço oficial, formato, canal de atualização e termos de licenciamento. Merecem atenção
+especial a divulgação da DTB 2025 em março de 2026183, a cadência acelerada das tabelas
+cClassTrib / CST IBS-CBS do Informe Técnico 2025.002 até à v1.71 (30/10/2026)8, o adiamento
+da CID-11 para janeiro de 2027 sob licença restritiva CC BY-ND da OMS185 e a licença aberta
+ODbL explícita do Banco Central188.
+
+
+ Tabela de         Publicador &        URL de               Formato &           Licença /
+ Referência        Versão              Download /           Canal de            Termos &
+                   (Dez/2026)          Consulta             Atualização         Proveniência
+
+
+ IBGE UFs &        IBGE (Coord.        ibge.gov.br/ge       .ods, .xls (.zip:   Dados
+ DTB 2025          Estruturas          ociencias/orga       RELATORIO_DT        públicos
+                   Territoriais);      nizacao-do-ter       B_BRASIL_202        oficiais IBGE
+                   DTB 2025            ritorio/divisao-r    5_MUNICIPIOS        (licença formal
+                   publicada em        egional/23701-       , DISTRITOS,        não consta nos
+                   30/03/2026183       divisao-territor     SUBDISTRITOS,       excertos). Tier
+                                       ial-brasileira.ht    deltas).            1
+                                       ml e FTP             Atualização
+                                       (.../divisao_terri   anual;
+                                       torial/)183          sincronizável
+                                                            via API
+                                                            Localidades
+                                                            (Res.
+                                                            CCGD/ME
+                                                            6/2021)183
+CONCLA          IBGE /             concla.ibge.go     Excel (.xls/.xlsx)   Dados
+Natureza        CONCLA; Nat.       v.br/classificac   e PDF; API           públicos
+Jurídica &      Jurídica (92       oes/download-      CNAE v2              oficiais
+CNAE            códigos            concla.html e      (servicodados.i      CONCLA/IBGE
+                vigentes em 5      .../tabela-de-n    bge.gov.br/api/      (licença formal
+                grupos             atureza-juridic    docs/)194.           não consta nos
+                segundo            a.html193          Atualização          excertos). Tier
+                agregador                             por                  1 (contagem
+                tributário, base                      Resoluções           de 92 códigos:
+                Res. 01/2002);                        CONCLA               Tier 2)
+                CNAE-Subcla
+                sses 2.3 (Res.
+                02/2018, desde
+                01/01/2019)191
+
+ANATEL          ANATEL; 67         informacoes.a      Painel               Tier 1
+Município-par   DDDs               natel.gov.br/pai   interativo / atos    (portal/resoluç
+a-DDD           unificados com     neis/areas-tarif   de numeração.        ões); link bulk
+(pgcn.zip)      áreas locais       arias/codigos-     Lacuna: URL          pgcn.zip não
+                em                 nacionais e        direta de            confirmado
+                21/06/2026         gov.br/anatel/p    download de
+                (anexo PGCN        t-br/regulado/n    pgcn.zip e
+                da Res. 749/22     umeracao/plan      licença formal
+                revogado pela      o-de-numerac       não constam
+                Res. 755/22)11     ao-brasileiro24    nos excertos
+
+
+BCB             Banco Central      bcb.gov.br/con     CSV (7               Open Data
+Participantes   do Brasil          tent/estabilida    colunas: ISPB,       Commons
+STR.csv &       (DEBAN);           definanceira/st    Nome_Reduzid         Open
+ISPB            atualização        r1/Participante    o,                   Database
+                diária             sSTR.csv (PT) e    Número_Códig         License
+                (metadados         .../pom/spb/ing    o,                   (ODbL)188. Tier
+                20/01/2026)196     /ParticipantesS    Participa_da_C       1
+                                   TRIng.csv          ompe,
+                                   (EN)196            Acesso_Princip
+                                                      al,
+                                                      Nome_Extenso
+                                                      ,
+                                                      Início_da_Oper
+                                                      ação) e PDF198
+
+Siscomex        GECEX/CAME         DOU / Portal       Resoluções           Tier 1 (normas
+NCM            X (MDIC) &        NF-e              GECEX no           GECEX); URL
+               RFB; base Res.    (nfe.fazenda.g    DOU e tabelas      bulk e
+               GECEX             ov.br, NTs de     NF-e. Lacuna:      contagem
+               272/2021          tabela NCM)104    URL direta do      10.516 são Tier
+               alterada até                        dump bulk          2 / não
+               Res. GECEX                          JSON/CSV do        confirmadas
+               948/2026 (vig.                      Siscomex não
+               01/11/2026) e                       consta nos
+               978/2026                            excertos
+               (DOU
+               09/11/2026);
+               10.516 códigos
+               segundo o
+               portal
+               buscadorncm.
+               com.br200
+
+CONFAZ CEST    CONFAZ;           Portal CONFAZ     Texto              Tier 1
+               Convênio          / LegisWeb        normativo e        (Convênio
+               ICMS              (Convênio         anexos             ICMS
+               142/2018          ICMS 142/2018     tabulares          142/2018)
+               (revogou Conv.    e                 atualizados por
+               52/2017;          alterações)204    Convênios
+               código                              ICMS no DOU
+               SS.III.EE, 7                        (sem URL
+               dígitos, Anexos                     oficial
+               II–XXVI)203                         CSV/JSON
+                                                   confirmada
+                                                   nos excertos)
+
+
+CFOP / CST /   CONFAZ/SINIE      Portal NF-e       PDF, planilhas e   Tier 1
+CSOSN +        F & RFB/CGIBS;    (nfe.fazenda.g    JSON (via          (Convênio
+cClassTrib     Convênio          ov.br, Informes   SVRS /             1970, Ajustes
+(IBS/CBS)      SINIEF s/nº       Técnicos e        Plataforma da      SINIEF, IT
+               1970 (620         NTs) e Portais    Reforma            2025.002
+               CFOPs             Nacionais         Tributária com     v1.70/v1.71)
+               segundo           SVRS /            certificado
+               buscadorncm.      Reforma           digital)8.
+               com.br, Anexo     Tributária8       Vigência: CST
+               II-A desde                          PIS/COFINS até
+               01/04/2024;                         31/12/2026;
+               CST/CSOSN                           CST ICMS até
+              Ajuste SINIEF                        31/12/2032209
+              39/2023;
+              unificação
+              revogada pelo
+              Aj. 34/2023);
+              IT 2025.002
+              v1.71
+              (30/10/2026)184
+
+LC 116/2003   Congresso         portaldalegisla    Texto legal;         Tier 1 (LC
+após LC       Nacional / RFB    cao.presidenci     convivência          214/2025 e LC
+214/2025      / CGSN; LC        a.gov.br/ccivil_   transitória de       227/2026)
+              214, de           03/leis/lcp/lcp2   LC 116/2003
+              16/01/2025        14.htm e           com NBS e
+              (alterada pela    gov.br/nfse105     cClassTrib até
+              LC 227/2026);                        2032209.
+              ME/EPP na                            Lacuna: URL
+              NFS-e Nacional                       oficial da
+              desde                                tabela de
+              01/11/2026                           correlação LC
+              (Res. CGSN                           116×NBS não
+              189 e                                consta nos
+              191/2026)107                         excertos
+
+MTE CBO       Ministério do     gov.br/trabalho    Livros 1–3 em        Tier 1 (portal
+              Trabalho e        -e-emprego/pt      PDF, Tábuas de       MTE)
+              Emprego           -br/assuntos/c     Conversão em
+              (MTE)212          bo/servicos/do     .zip e
+                                wnloads212         aplicativos
+                                                   offline .exe/.jar.
+                                                   Lacuna: URL
+                                                   direta de
+                                                   ficheiros .csv
+                                                   abertos e
+                                                   licença formal
+                                                   não constam
+                                                   nos excertos
+
+
+DATASUS       MS / DATASUS      CID-10:            HTML/Help/PE         Atenção: o
+CID-10 &      / OMS (CBCD /     www2.datasus.      SQCID (CID-10        Guia de
+Transição     CC BR-FIC);       gov.br/cid10/V     legado) e            Referência
+              CID-10 v2019      2008/cid10.ht      API/Navegador        CID-11 OMS
+ CID-11             vigente em         m; CID-11 PT:      Web OMS              utiliza licença
+                    2025–2026          icd.who.int/bro    (CID-11, ~55         CC BY-ND
+                    (TISS/ANS          wse/latest-rele    mil códigos          (NoDerivative
+                    mantém             ase/mms/pt e       segundo              s)187 — rever
+                    CID-10);           API OMS214         comunicado           antes de
+                    CID-11                                da OMS)186           redistribuir/tra
+                    prevista para                                              nsformar na
+                    janeiro/2027                                               biblioteca! Tier
+                    (NT 91/2024                                                1
+                    SVSA/MS,
+                    integração
+                    plena
+                    2027–2028);
+                    OMS 2026-01
+                    em PT185
+
+ Fusos              Presidência da     planalto.gov.br/   4 fusos              Domínio
+ Horários           República /        ccivil_03/decre    permanentes:         público legal
+ Brasileiros        Observatório       to/historicos/d    UTC-2                (lei federal).
+                    Nacional;          pl/DPL2784-191     (Fernando de         Tier 1
+                    Decreto            3.htm e            Noronha/Trind
+                    2.784, de          gov.br/observa     ade), UTC-3
+                    18/06/1913 +       torio/...217       (Brasília/litoral/
+                    Lei 12.876, de                        maioria),
+                    30/10/2013                            UTC-4 (MT,
+                    (revogou Lei                          MS, RO, RR,
+                    11.662/2008)217                       leste AM),
+                                                          UTC-5 (AC e
+                                                          oeste AM).
+                                                          Sem alteração
+                                                          legal posterior
+                                                          a 2013217

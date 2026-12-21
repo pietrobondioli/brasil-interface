@@ -1,0 +1,383 @@
+{
+  "$comment": "Naming map read by codegen, docs, CLI and MCP (conventions C-NAME-*). Names are derived mechanically from the spec id domain.op: split lowerCamel into words (acronyms are words), then apply the case below. 'predicate' applies to ops matching ^is[A-Z]. errorKind: the member name of each C-ERR kind, shown for invalid_input; other kinds follow the same case. Template fields ({...}) hold the template only; notes on a field go in the language's 'notes' object. valueParam: the identifier parameter is named `value` in every language and in contracts; `v` in conventions examples is shorthand.",
+  "project": {
+    "$comment": "DEC-80. Owned domain; Pietro can still flip this before merge.",
+    "homepage": "https://brasil-interface.com.br",
+    "reverseDomain": "br.com.brasil-interface"
+  },
+  "words": "split on lowerCamel boundaries only; a digit run stays with the word before it and never starts a word (cid10 -> [cid10], nfse2 -> [nfse2]); acronyms are ordinary words",
+  "exceptions": {
+    "$comment": "Not used: names are mechanical. Clashes with a language's standard types go in 'clashes'."
+  },
+  "languages": {
+    "ts": {
+      "package": {
+        "core": "@brasil-interface/core",
+        "apis": "@brasil-interface/apis"
+      },
+      "module": "{package}/{domain:kebab}",
+      "namespace": "{domain:camel}",
+      "function": "{op:camel}",
+      "predicate": "{op:camel}",
+      "none": "null",
+      "error": "BrasilInterfaceError",
+      "options": "object",
+      "enum": "string-literal",
+      "optionName": "{option:camel}",
+      "optionsType": "{op:pascal}Options",
+      "clientOptionsType": "ClientOptions",
+      "errorKind": "string literal \"invalid_input\""
+    },
+    "python": {
+      "package": {
+        "core": "brasil_interface",
+        "apis": "brasil_interface_apis"
+      },
+      "module": "{package}.{domain:snake}",
+      "function": "{op:snake}",
+      "predicate": "{op:snake}",
+      "none": "None",
+      "error": "BrasilInterfaceError",
+      "options": "keyword-only",
+      "enum": "string-literal",
+      "optionName": "{option:snake}",
+      "optionsType": null,
+      "errorKind": "StrEnum member INVALID_INPUT = \"invalid_input\"",
+      "shadowing": "module functions named format, list, parse may shadow builtins inside their own module; accepted (lint exception A001 is sanctioned)"
+    },
+    "java": {
+      "package": {
+        "core": "br.com.brasilinterface",
+        "apis": "br.com.brasilinterface.apis"
+      },
+      "module": "{package}.{domain:pascal}",
+      "function": "{op:camel}",
+      "predicate": "{op:camel}",
+      "none": "Optional<T>",
+      "error": "BrasilInterfaceException",
+      "options": "record-builder",
+      "enum": "enum:UPPER_SNAKE",
+      "optionName": "{option:camel}",
+      "optionsType": "{op:pascal}Options",
+      "clientOptionsType": "ClientOptions",
+      "errorKind": "enum INVALID_INPUT",
+      "coordinates": "Maven groupId br.com.brasil-interface (hyphen allowed in groupId); artifactIds core and apis. Java packages cannot hold a hyphen, so the package drops it: br.com.brasilinterface (DEC-80)"
+    },
+    "php": {
+      "package": {
+        "core": "BrasilInterface",
+        "apis": "BrasilInterface\\Apis"
+      },
+      "module": "{package}\\{domain:pascal}",
+      "function": "{op:camel}",
+      "predicate": "{op:camel}",
+      "none": "null",
+      "error": "BrasilInterfaceException",
+      "options": "named-args",
+      "enum": "backed-enum:Pascal",
+      "optionName": "{option:camel}",
+      "optionsType": null,
+      "errorKind": "backed enum case InvalidInput = 'invalid_input'"
+    },
+    "csharp": {
+      "package": {
+        "core": "BrasilInterface",
+        "apis": "BrasilInterface.Apis"
+      },
+      "module": "{package}.{domain:pascal}",
+      "function": "{op:pascal}",
+      "predicate": "{op:pascal}",
+      "asyncSuffix": "Async",
+      "none": "T?",
+      "error": "BrasilInterfaceException",
+      "options": "options-record: overload without options + {op:pascal}Options record with init properties",
+      "enum": "enum:Pascal",
+      "optionName": "{option:pascal}",
+      "optionsType": "{op:pascal}Options",
+      "clientOptionsType": "ClientOptions",
+      "errorKind": "enum InvalidInput",
+      "coordinates": "NuGet ids BrasilInterface and BrasilInterface.Apis; .NET namespaces are not reverse-domain, so nothing changes (DEC-80)",
+      "notes": {
+        "clientOptionsType": "BaseUrl is a System.Uri; a relative Uri, or a scheme other than http and https, raises InvalidArgument (C-NET-2)",
+        "recordField": "a string field stays string even when its name ends in Url: PixCodeInfo.Url is payload text without a scheme"
+      }
+    },
+    "go": {
+      "package": {
+        "core": "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface",
+        "apis": "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
+      },
+      "module": "{package}/{domain:lower}",
+      "function": "{op:pascal}",
+      "predicate": "{op:pascal}",
+      "none": "(T, bool)",
+      "error": "*Error (errors.Is sentinels)",
+      "options": "functional-options: type {op:pascal}Option; constructor With{option:pascal}, or {op:pascal}With{option:pascal} when two functions of the domain share the option name",
+      "enum": "unexported-struct: type {option:pascal} struct{ name string }; values var {option:pascal}{value:pascal}; the zero value means the option's default, so no bad value can be built (DEC-70)",
+      "optionName": "{option:pascal}",
+      "optionsType": "{op:pascal}Option",
+      "clientOptionsType": "Option",
+      "errorKind": "const KindInvalidInput plus sentinel ErrInvalidInput",
+      "predicateReturn": "bool; (bool, error) only when the function takes a free-form string argument or option (a UF) (DEC-70)",
+      "notes": {
+        "none": "a function that cannot fail; one that can returns (*T, error), nil for none (C-ERR-5)",
+        "clientOptionsType": "in the root of the apis module, with WithBaseUrl, WithTimeout and WithUserAgent; network functions with no option of their own take ...Option (C-NET-5)"
+      }
+    },
+    "rust": {
+      "package": {
+        "core": "brasil_interface",
+        "apis": "brasil_interface_apis"
+      },
+      "module": "{package}::{domain:snake}",
+      "function": "{op:snake}",
+      "predicate": "{op:snake}",
+      "withOptions": "{op:snake}_with",
+      "none": "Option<T>",
+      "error": "Error (struct with kind: ErrorKind)",
+      "options": "struct-default",
+      "enum": "enum:Pascal",
+      "optionName": "{option:snake}",
+      "optionsType": "{op:pascal}Options",
+      "clientOptionsType": "ClientOptions",
+      "errorKind": "enum variant InvalidInput",
+      "predicateReturn": "bool; Result<bool, Error> only when the function takes a free-form string argument or option (a UF) (DEC-70)",
+      "notes": {
+        "none": "a function that cannot fail; one that can returns Result<Option<T>, Error> (C-ERR-5)",
+        "recordField": "snake_case; a field name that is a Rust keyword is a raw identifier (BoletoInfo.type is r#type)"
+      }
+    },
+    "ruby": {
+      "package": {
+        "core": "brasil_interface",
+        "apis": "brasil_interface-apis"
+      },
+      "module": "BrasilInterface::{domain:pascal}",
+      "function": "{op:snake}",
+      "predicate": "{op:strip-is:snake}?",
+      "none": "nil",
+      "error": "BrasilInterface::Error",
+      "options": "kwargs",
+      "enum": "symbol",
+      "optionName": "{option:snake}",
+      "optionsType": null,
+      "errorKind": "symbol :invalid_input"
+    },
+    "dart": {
+      "package": {
+        "core": "brasil_interface",
+        "apis": "brasil_interface_apis"
+      },
+      "module": "package:{package}/{domain:snake}.dart",
+      "importPrefix": "{domain:snake}",
+      "function": "{op:camel}",
+      "predicate": "{op:camel}",
+      "none": "null",
+      "error": "BrasilInterfaceException",
+      "options": "named-params",
+      "enum": "enum:camel",
+      "optionName": "{option:camel}",
+      "optionsType": null,
+      "errorKind": "enum invalidInput",
+      "publisher": "verified publisher brasil-interface.com.br on pub.dev (DEC-80)",
+      "notes": {
+        "importPrefix": "snake_case because the library_prefixes lint rejects camelCase prefixes"
+      }
+    },
+    "elixir": {
+      "package": {
+        "core": "brasil_interface",
+        "apis": "brasil_interface_apis"
+      },
+      "module": "BrasilInterface.{domain:pascal}",
+      "function": "{op:snake}",
+      "predicate": "{op:strip-is:snake}?",
+      "raising": "{op:snake}!",
+      "none": "nil",
+      "error": "{:error, %BrasilInterface.Error{}}",
+      "options": "keyword-list",
+      "enum": "atom",
+      "optionName": "{option:snake}",
+      "optionsType": null,
+      "errorKind": "atom :invalid_input",
+      "notes": {
+        "none": "a function that cannot fail; one that can returns {:ok, v | nil} | {:error, e} (C-ERR-5)",
+        "raising": "only functions that can fail (C-ERR-5); predicates have no raising twin"
+      }
+    },
+    "cli": {
+      "command": "brasili {domain:kebab} {op:kebab}",
+      "flag": "--{option:kebab}; enum values as written in the spec (lowerCamel); a bool flag takes no value (--formatted); --json prints the C-NAME-5 JSON",
+      "recordArgument": "one JSON object with the spec's field names: brasili pix-code build '{\"pixKey\": \"...\"}'"
+    },
+    "mcp": {
+      "tool": "by kind: predicate -> validate; format; parse; generate; inspect; lookup, list, calendar -> lookup; convert; build; network -> api_call",
+      "domainArg": "{domain:camel}",
+      "excludedOptions": {
+        "api_call": [
+          "baseUrl"
+        ]
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "cpf.isValid",
+      "ts": "cpf.isValid",
+      "python": "cpf.is_valid",
+      "java": "Cpf.isValid",
+      "php": "Cpf::isValid",
+      "csharp": "Cpf.IsValid",
+      "go": "cpf.IsValid",
+      "rust": "cpf::is_valid",
+      "ruby": "Cpf.valid?",
+      "dart": "cpf.isValid",
+      "elixir": "Cpf.valid?",
+      "cli": "brasili cpf is-valid"
+    },
+    {
+      "id": "licensePlate.convertToMercosul",
+      "ts": "licensePlate.convertToMercosul",
+      "python": "license_plate.convert_to_mercosul",
+      "java": "LicensePlate.convertToMercosul",
+      "php": "LicensePlate::convertToMercosul",
+      "csharp": "LicensePlate.ConvertToMercosul",
+      "go": "licenseplate.ConvertToMercosul",
+      "rust": "license_plate::convert_to_mercosul",
+      "ruby": "LicensePlate.convert_to_mercosul",
+      "dart": "license_plate.convertToMercosul",
+      "elixir": "LicensePlate.convert_to_mercosul",
+      "cli": "brasili license-plate convert-to-mercosul"
+    },
+    {
+      "id": "phone.isValidMobile",
+      "ruby": "Phone.valid_mobile?",
+      "elixir": "Phone.valid_mobile?",
+      "python": "phone.is_valid_mobile",
+      "go": "phone.IsValidMobile"
+    },
+    {
+      "id": "nfeKey.getInfo",
+      "java": "NfeKey.getInfo",
+      "go": "nfekey.GetInfo",
+      "rust": "nfe_key::get_info",
+      "python": "nfe_key.get_info"
+    },
+    {
+      "id": "cid10.get",
+      "java": "Cid10.get",
+      "python": "cid10.get",
+      "ts": "cid10.get"
+    }
+  ],
+  "parameterNames": {
+    "rule": "Parameter and option names (camelCase and snake_case) must not be a reserved word in any of the 10 languages (`reserved`), or the name of a Python builtin such as input, format, list, id or type (`pythonBuiltins`), because a parameter would shadow it. Use `startDate`/`endDate` for date ranges, never `start`/`end` (`end` is a Ruby and Elixir keyword) or `from`/`to` (`from` is a Python keyword). Record fields are not parameters: `BoletoInfo.type` is allowed.",
+    "reserved": "abstract, after, alias, and, array, as, assert, async, await, base, become, begin, bool, boolean, box, break, byte, callable, case, catch, chan, char, checked, class, clone, const, continue, crate, debugger, decimal, declare, def, default, defer, defined, del, delegate, delete, do, double, dyn, echo, elif, else, elseif, empty, end, enddeclare, endfor, endforeach, endif, endswitch, endwhile, ensure, enum, eval, event, except, exit, explicit, export, extends, extern, fallthrough, false, final, finally, fixed, float, fn, for, foreach, from, func, function, gen, global, go, goto, if, impl, implements, implicit, import, in, include, include_once, instanceof, insteadof, int, interface, internal, is, isset, lambda, let, list, lock, long, loop, macro, map, match, mod, module, move, mut, namespace, native, new, next, nil, nonlocal, not, null, object, operator, or, out, override, package, params, pass, print, priv, private, protected, pub, public, raise, range, readonly, record, redo, ref, require, require_once, rescue, rethrow, retry, return, sbyte, sealed, select, self, short, sizeof, stackalloc, static, strictfp, string, struct, super, switch, synchronized, then, this, throw, throws, trait, transient, true, try, type, typeof, uint, ulong, unchecked, undef, unless, unsafe, unset, unsized, until, use, ushort, using, var, virtual, void, volatile, when, where, while, with, xor, yield",
+    "pythonBuiltins": "abs, aiter, all, anext, any, ascii, bin, bool, breakpoint, bytearray, bytes, callable, chr, classmethod, compile, complex, delattr, dict, dir, divmod, enumerate, eval, exec, filter, float, format, frozenset, getattr, globals, hasattr, hash, help, hex, id, input, int, isinstance, issubclass, iter, len, list, locals, map, max, memoryview, min, next, object, oct, open, ord, pow, print, property, range, repr, reversed, round, set, setattr, slice, sorted, staticmethod, str, sum, super, tuple, type, vars, zip"
+  },
+  "types": {
+    "$comment": "Canonical types from contract-format §5. record<Name>: Name is given by the contract's types section.",
+    "string": {
+      "ts": "string",
+      "python": "str",
+      "java": "String",
+      "php": "string",
+      "csharp": "string",
+      "go": "string",
+      "rust": "String (params &str)",
+      "ruby": "String",
+      "dart": "String",
+      "elixir": "String.t()"
+    },
+    "bool": {
+      "ts": "boolean",
+      "python": "bool",
+      "java": "boolean",
+      "php": "bool",
+      "csharp": "bool",
+      "go": "bool",
+      "rust": "bool",
+      "ruby": "true | false",
+      "dart": "bool",
+      "elixir": "boolean()"
+    },
+    "int": {
+      "$comment": "safe integer: -(2^53-1) to 2^53-1; outside raises out_of_range",
+      "ts": "number",
+      "python": "int",
+      "java": "long",
+      "php": "int",
+      "csharp": "long",
+      "go": "int64",
+      "rust": "i64",
+      "ruby": "Integer",
+      "dart": "int",
+      "elixir": "integer()"
+    },
+    "record<Name>": {
+      "ts": "interface Name (readonly fields)",
+      "python": "@dataclass(frozen=True) class Name",
+      "java": "record Name",
+      "php": "final class Name (readonly properties)",
+      "csharp": "sealed record Name",
+      "go": "struct Name",
+      "rust": "struct Name",
+      "ruby": "Name = Data.define(...)",
+      "dart": "final class Name",
+      "elixir": "%Name{} (defstruct)"
+    },
+    "list<T>": {
+      "ts": "readonly T[]",
+      "python": "list[T]",
+      "java": "List<T> (unmodifiable)",
+      "php": "list<T> (array)",
+      "csharp": "IReadOnlyList<T>",
+      "go": "[]T",
+      "rust": "Vec<T>",
+      "ruby": "Array",
+      "dart": "List<T> (unmodifiable)",
+      "elixir": "[T]"
+    },
+    "optional<T>": {
+      "ts": "T | null",
+      "python": "T | None",
+      "java": "Optional<T>",
+      "php": "?T",
+      "csharp": "T?",
+      "go": "function result: C-ERR-5; record field: *T, nil for none",
+      "rust": "Option<T>",
+      "ruby": "T or nil",
+      "dart": "T?",
+      "elixir": "T | nil"
+    }
+  },
+  "runtimeFloors": {
+    "$comment": "Lowest runtime forced by a feature the conventions use. Languages marked 'at first release' have no forcing feature yet.",
+    "python": "3.11 (enum.StrEnum)",
+    "java": "17 (records; first LTS with them)",
+    "php": "8.1 (backed enums, readonly properties)",
+    "ruby": "3.2 (Data)",
+    "dart": "3.0 (final class)",
+    "ts": "at first release",
+    "csharp": "at first release",
+    "go": "at first release",
+    "rust": "at first release",
+    "elixir": "at first release"
+  },
+  "valueParam": "value",
+  "clashes": {
+    "$comment": "DEC-78. A domain whose module name clashes with a standard type or a reserved word in a language gets a Br prefix in that language only (java.util.Date, java.lang.Number, java.util.Currency; Ruby and Elixir Date; C# Date, a Visual Basic reserved word that analyzer CA1716 rejects). Every other language keeps the mechanical name.",
+    "date": {
+      "java": "BrDate",
+      "csharp": "BrDate",
+      "ruby": "BrasilInterface::BrDate",
+      "elixir": "BrasilInterface.BrDate"
+    },
+    "number": {
+      "java": "BrNumber"
+    },
+    "currency": {
+      "java": "BrCurrency"
+    }
+  }
+}

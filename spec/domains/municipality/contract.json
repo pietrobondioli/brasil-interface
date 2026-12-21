@@ -1,0 +1,1049 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "municipality",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "$comment": "Lookups: the key is the argument of a lookup (C-NULL-1). getByCode normalisation (trim, 7 ASCII digits) is in the normalisation block and in R7. The name fold of getCodeByName is C-NORM-10 plus the C-NORM-2 space collapse of R3. The table is spec/data/municipalities.json; the uf argument is C-NORM-9 (trim, case-insensitive) before the match. list and listByAreaCode are pending and have no entry here.",
+  "title": {
+    "pt-BR": "Município",
+    "en": "Municipality"
+  },
+  "summary": {
+    "pt-BR": "Código IBGE de 7 dígitos e nome de município, da DTB 2025 (5.571 municípios).",
+    "en": "IBGE 7-digit code and name of municipalities, from the DTB 2025 (5,571 municipalities)."
+  },
+  "normalisation": {
+    "separators": [],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      7
+    ],
+    "padding": null,
+    "mask": null
+  },
+  "types": {
+    "MunicipalityInfo": {
+      "code": "string",
+      "name": "string",
+      "uf": "string"
+    }
+  },
+  "data": {
+    "municipalities": {
+      "table": "data.municipalities",
+      "rule": "municipality.R8"
+    }
+  },
+  "rules": [
+    {
+      "id": "municipality.R1",
+      "text": {
+        "pt-BR": "O código do IBGE tem 7 dígitos ASCII. Os 5.571 códigos da DTB 2025 têm 7 dígitos, e os dois primeiros são o código da UF.",
+        "en": "The IBGE code has 7 ASCII digits. The 5,571 DTB 2025 codes have 7 digits, and the first two are the UF code."
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "ibge-dtb-2025",
+          "locator": "planilha DTB_Municípios, coluna H, linhas 8 a 5578",
+          "status": "read"
+        },
+        {
+          "id": "dr-a16",
+          "locator": "seção A16 (cMun com 7 posições)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "municipality.R2",
+      "text": {
+        "pt-BR": "getCodeByName exige a UF. UF que não atende C-NORM-9, ou que não é uma das 27 siglas, dá invalid_argument. DEC-45.",
+        "en": "getCodeByName requires the UF. A UF that fails C-NORM-9, or is not one of the 27 siglas, gives invalid_argument. DEC-45."
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "ibge-localidades-api",
+          "locator": "/estados (siglas)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "municipality.R3",
+      "text": {
+        "pt-BR": "Antes de comparar, o nome passa por: (1) trim (C-NORM-2); (2) cada sequência de espaço de C-NORM-2 dentro do nome vira um U+0020; (3) letras acentuadas da tabela de C-NORM-10 viram a letra sem acento, e ASCII A-Z vira minúscula, junto com as letras da tabela. Mesmo passo para a entrada e para os dados. Sem NFD.",
+        "en": "Before comparing, the name goes through: (1) trim (C-NORM-2); (2) each run of C-NORM-2 space characters inside the name becomes one U+0020; (3) accented letters of the C-NORM-10 table become the unaccented letter, and ASCII A-Z become lower case, together with the table letters. Same steps for input and data. No NFD."
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "C-NORM-10",
+          "locator": "C-NORM-10; DEC-45; DEC-77",
+          "status": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "id": "municipality.R4",
+      "text": {
+        "pt-BR": "Dentro de uma UF, o nome normalizado (R3) casa com no máximo um município. Conferido na DTB 2025: nenhuma colisão.",
+        "en": "Inside one UF, the normalised name (R3) matches at most one municipality. Checked on the DTB 2025: no collision."
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "ibge-dtb-2025",
+          "locator": "conferido na planilha (sem fonte que defina a regra)",
+          "status": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "id": "municipality.R5",
+      "text": {
+        "pt-BR": "Chave bem formada sem casamento dá none (C-NULL-1). Também dão none: nome vazio depois do trim, nome que não é texto, nome com mais de 256 pontos de código no texto cru (C-NORM-8) e nome com caracteres que não existem em município. O nome nunca gera erro.",
+        "en": "A well-formed key with no match gives none (C-NULL-1). Also none: an empty name after trim, a name that is not text, a name with more than 256 code points in the raw text (C-NORM-8), and a name with characters that appear in no municipality. The name never raises an error."
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "C-NULL-1",
+          "locator": "C-NULL-1; C-NORM-8; C-ERR-1",
+          "status": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "id": "municipality.R6",
+      "text": {
+        "pt-BR": "O resultado de getCodeByName é o código de 7 dígitos como texto, ou none. DEC-45.",
+        "en": "The result of getCodeByName is the 7-digit code as text, or none. DEC-45."
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "DEC-45",
+          "locator": "DEC-45 (decisão, sem fonte)",
+          "status": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "id": "municipality.R7",
+      "text": {
+        "pt-BR": "getByCode: trim (C-NORM-2) na chave. Se o resultado não são exatamente 7 dígitos ASCII (C-NORM-4), a chave é malformada e o resultado é none. Separadores não são removidos. Nunca dá erro (C-NULL-1).",
+        "en": "getByCode: trim (C-NORM-2) on the key. If the result is not exactly 7 ASCII digits (C-NORM-4), the key is malformed and the result is none. Separators are not removed. It never raises an error (C-NULL-1)."
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "C-NULL-1",
+          "locator": "C-NULL-1; C-NORM-2; C-NORM-4",
+          "status": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "id": "municipality.R8",
+      "text": {
+        "pt-BR": "A tabela data.municipalities tem uma linha por município da planilha DTB 2025 (5.571 linhas): code, name e uf, como publicados. Ordem: código ascendente. dataVersion 2025-12-31.",
+        "en": "The table data.municipalities has one row per municipality of the DTB 2025 sheet (5,571 rows): code, name and uf, as published. Order: code ascending. dataVersion 2025-12-31."
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "ibge-dtb-2025",
+          "locator": "planilha DTB_Municípios, linhas 8 a 5578, colunas H e I",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "municipality.R9",
+      "text": {
+        "pt-BR": "A coluna uf é a sigla da UF cujo id em /estados é igual aos dois primeiros dígitos do código. Os nomes de UF da planilha conferem com /estados nas 27 UFs.",
+        "en": "The uf column is the sigla of the UF whose id in /estados equals the first two digits of the code. The UF names in the sheet match /estados for all 27 UFs."
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "ibge-localidades-api",
+          "locator": "/estados: campos id e sigla",
+          "status": "read"
+        },
+        {
+          "id": "ibge-dtb-2025",
+          "locator": "planilha DTB_Municípios, colunas A e B",
+          "status": "read"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "getByCode": {
+      "kind": "lookup",
+      "summary": {
+        "pt-BR": "Município pelo código IBGE de 7 dígitos. none se a chave não existe ou é malformada.",
+        "en": "Municipality by its 7-digit IBGE code. none if the key is absent or malformed."
+      },
+      "params": [
+        {
+          "name": "code",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "optional<record<MunicipalityInfo>>"
+      },
+      "rules": [
+        "municipality.R1",
+        "municipality.R7",
+        "municipality.R8",
+        "municipality.R9"
+      ],
+      "errors": [],
+      "tableLookup": {
+        "table": "municipalities",
+        "match": [
+          {
+            "param": "code",
+            "column": "code",
+            "fold": null
+          }
+        ],
+        "returns": "record<MunicipalityInfo>"
+      }
+    },
+    "getCodeByName": {
+      "kind": "lookup",
+      "summary": {
+        "pt-BR": "Código IBGE de 7 dígitos de um município, pelo nome dentro de uma UF. none se não casa.",
+        "en": "IBGE 7-digit code of a municipality, by name inside a UF. none if no match."
+      },
+      "params": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "uf",
+          "type": "uf"
+        }
+      ],
+      "returns": {
+        "type": "optional<string>"
+      },
+      "rules": [
+        "municipality.R1",
+        "municipality.R2",
+        "municipality.R3",
+        "municipality.R4",
+        "municipality.R5",
+        "municipality.R6",
+        "municipality.R8",
+        "municipality.R9"
+      ],
+      "errors": [
+        "invalid_argument"
+      ],
+      "tableLookup": {
+        "table": "municipalities",
+        "match": [
+          {
+            "param": "uf",
+            "column": "uf",
+            "fold": "C-NORM-9"
+          },
+          {
+            "param": "name",
+            "column": "name",
+            "fold": "municipality.R3"
+          }
+        ],
+        "returns": "code"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "municipality.getByCode.0001",
+      "fn": "municipality.getByCode",
+      "args": [
+        "3550308"
+      ],
+      "expect": {
+        "returns": {
+          "code": "3550308",
+          "name": "São Paulo",
+          "uf": "SP"
+        }
+      },
+      "rules": [
+        "municipality.R1",
+        "municipality.R7",
+        "municipality.R8",
+        "municipality.R9"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "ibge-dtb-2025",
+        "locator": "planilha DTB_Municípios, linha 3839 (código 3550308)"
+      },
+      "tags": [
+        "real-row"
+      ]
+    },
+    {
+      "id": "municipality.getByCode.0002",
+      "fn": "municipality.getByCode",
+      "args": [
+        "5300108"
+      ],
+      "expect": {
+        "returns": {
+          "code": "5300108",
+          "name": "Brasília",
+          "uf": "DF"
+        }
+      },
+      "rules": [
+        "municipality.R8",
+        "municipality.R9"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "ibge-dtb-2025",
+        "locator": "planilha DTB_Municípios, linha 5578 (código 5300108)"
+      },
+      "tags": [
+        "real-row"
+      ]
+    },
+    {
+      "id": "municipality.getByCode.0003",
+      "fn": "municipality.getByCode",
+      "args": [
+        " 3550308 "
+      ],
+      "expect": {
+        "returns": {
+          "code": "3550308",
+          "name": "São Paulo",
+          "uf": "SP"
+        }
+      },
+      "rules": [
+        "municipality.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "municipality.R7"
+      },
+      "tags": [
+        "trim"
+      ]
+    },
+    {
+      "id": "municipality.getByCode.0004",
+      "fn": "municipality.getByCode",
+      "args": [
+        "9999999"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R7",
+        "municipality.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "municipality.R8"
+      },
+      "tags": [
+        "absent"
+      ]
+    },
+    {
+      "id": "municipality.getByCode.0005",
+      "fn": "municipality.getByCode",
+      "args": [
+        "355030"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      },
+      "tags": [
+        "malformed"
+      ]
+    },
+    {
+      "id": "municipality.getByCode.0006",
+      "fn": "municipality.getByCode",
+      "args": [
+        "35503080"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      },
+      "tags": [
+        "malformed"
+      ]
+    },
+    {
+      "id": "municipality.getByCode.0007",
+      "fn": "municipality.getByCode",
+      "args": [
+        "355030A"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      },
+      "tags": [
+        "malformed",
+        "letters"
+      ]
+    },
+    {
+      "id": "municipality.getByCode.0008",
+      "fn": "municipality.getByCode",
+      "args": [
+        "３５５０３０８"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      },
+      "tags": [
+        "malformed",
+        "unicode-digits"
+      ]
+    },
+    {
+      "id": "municipality.getByCode.0009",
+      "fn": "municipality.getByCode",
+      "args": [
+        "3550.308"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      },
+      "tags": [
+        "malformed",
+        "separators"
+      ]
+    },
+    {
+      "id": "municipality.getByCode.0010",
+      "fn": "municipality.getByCode",
+      "args": [
+        null
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0001",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "São Paulo",
+        "SP"
+      ],
+      "expect": {
+        "returns": "3550308"
+      },
+      "rules": [
+        "municipality.R1",
+        "municipality.R4",
+        "municipality.R6",
+        "municipality.R8",
+        "municipality.R9"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "ibge-dtb-2025",
+        "locator": "planilha DTB_Municípios, linha 3839 (código 3550308)"
+      },
+      "tags": [
+        "real-row"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0002",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "Sao Paulo",
+        "SP"
+      ],
+      "expect": {
+        "returns": "3550308"
+      },
+      "rules": [
+        "municipality.R3",
+        "municipality.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "municipality.R3"
+      },
+      "tags": [
+        "accent-folded"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0003",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "  sao   PAULO ",
+        "sp"
+      ],
+      "expect": {
+        "returns": "3550308"
+      },
+      "rules": [
+        "municipality.R2",
+        "municipality.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "municipality.R3"
+      },
+      "tags": [
+        "case",
+        "space",
+        "uf-lower"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0004",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "São  Paulo",
+        "SP"
+      ],
+      "expect": {
+        "returns": "3550308"
+      },
+      "rules": [
+        "municipality.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "municipality.R3"
+      },
+      "tags": [
+        "inner-space"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0005",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "Brasília",
+        "DF"
+      ],
+      "expect": {
+        "returns": "5300108"
+      },
+      "rules": [
+        "municipality.R8"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "ibge-dtb-2025",
+        "locator": "planilha DTB_Municípios, linha 5578 (código 5300108)"
+      },
+      "tags": [
+        "real-row"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0006",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "Goiânia",
+        "GO"
+      ],
+      "expect": {
+        "returns": "5208707"
+      },
+      "rules": [
+        "municipality.R8"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "ibge-dtb-2025",
+        "locator": "planilha DTB_Municípios, linha 5426 (código 5208707)"
+      },
+      "tags": [
+        "real-row"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0007",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "Goiania",
+        "GO"
+      ],
+      "expect": {
+        "returns": "5208707"
+      },
+      "rules": [
+        "municipality.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "municipality.R3"
+      },
+      "tags": [
+        "accent-folded"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0008",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "Goiãnia",
+        "GO"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "municipality.R3"
+      },
+      "tags": [
+        "decomposed"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0009",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "Ji-Paraná",
+        "RO"
+      ],
+      "expect": {
+        "returns": "1100122"
+      },
+      "rules": [
+        "municipality.R8"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "ibge-dtb-2025",
+        "locator": "planilha DTB_Municípios, linha 31 (código 1100122)"
+      },
+      "tags": [
+        "real-row",
+        "hyphen"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0010",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "Ji Paraná",
+        "RO"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "municipality.R3"
+      },
+      "tags": [
+        "hyphen",
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0011",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "Pau D'Arco",
+        "PA"
+      ],
+      "expect": {
+        "returns": "1505551"
+      },
+      "rules": [
+        "municipality.R4",
+        "municipality.R8"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "ibge-dtb-2025",
+        "locator": "planilha DTB_Municípios, linha 249 (código 1505551)"
+      },
+      "tags": [
+        "real-row",
+        "apostrophe"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0012",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "Pau d'Arco",
+        "PA"
+      ],
+      "expect": {
+        "returns": "1505551"
+      },
+      "rules": [
+        "municipality.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "municipality.R3"
+      },
+      "tags": [
+        "apostrophe",
+        "case"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0013",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "Pau D'Arco",
+        "TO"
+      ],
+      "expect": {
+        "returns": "1716307"
+      },
+      "rules": [
+        "municipality.R4",
+        "municipality.R8"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "ibge-dtb-2025",
+        "locator": "planilha DTB_Municípios, linha 412 (código 1716307)"
+      },
+      "tags": [
+        "real-row",
+        "same-name-other-uf"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0014",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "Sant'Ana do Livramento",
+        "RS"
+      ],
+      "expect": {
+        "returns": "4317103"
+      },
+      "rules": [
+        "municipality.R8"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "ibge-dtb-2025",
+        "locator": "planilha DTB_Municípios, linha 4985 (código 4317103)"
+      },
+      "tags": [
+        "real-row",
+        "apostrophe"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0015",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "Sant’Ana do Livramento",
+        "RS"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "municipality.R3"
+      },
+      "tags": [
+        "apostrophe",
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0016",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "São Paulo",
+        "RJ"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R4",
+        "municipality.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "municipality.R5"
+      },
+      "tags": [
+        "other-uf"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0017",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "Cidade Inexistente",
+        "SP"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "municipality.R5"
+      },
+      "tags": [
+        "absent"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0018",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "São Paulo",
+        "XX"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "municipality.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      },
+      "tags": [
+        "bad-uf"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0019",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "São Paulo",
+        "sp1"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "municipality.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      },
+      "tags": [
+        "bad-uf"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0020",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "",
+        "SP"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      },
+      "tags": [
+        "empty"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0021",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "   ",
+        "SP"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      },
+      "tags": [
+        "empty"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0022",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "SP"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      },
+      "tags": [
+        "too-long"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0023",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "SP"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "municipality.R5"
+      },
+      "tags": [
+        "cap-edge"
+      ]
+    },
+    {
+      "id": "municipality.getCodeByName.0024",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        "",
+        "XX"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "municipality.R2",
+        "municipality.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-12"
+      }
+    },
+    {
+      "id": "municipality.getCodeByName.0025",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        null,
+        "SP"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    }
+  ]
+}

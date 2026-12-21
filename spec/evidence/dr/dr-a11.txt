@@ -1,0 +1,126 @@
+A11. Telefones (ANATEL) e Tabela Completa dos 67 DDDs
+No plano normativo (Tier 1), o Regulamento de Numeração dos Serviços de
+Telecomunicações foi aprovado pela Resolução ANATEL nº 749, de 15 de março de 2022
+(DOU 18/03/2022), alterada pela Resolução nº 755/2022 (que revogou o anexo fixo do PGCN
+com efeitos a partir de 31/12/2022) e pela Resolução ANATEL nº 777, de 28 de abril de 2025
+(DOU 30/04/2025), que aprovou o RGST consolidando 34 resoluções, alterou os arts. 11, 12 e 21
+da Res. 749/2022, previu numeração para o SCM e remeteu o faseamento das áreas locais ao
+Acórdão nº 202/2025 (com vigência plena de dispositivos conexos em 01/03/2027), sendo
+posteriormente alterada pela Resolução nº 794/2026 quanto a usuários visitantes70. As
+antigas Resoluções 553/2010 e 709/2019, o Ato 43151 e o texto literal do inciso I do art. 11 da
+Res. 749/2022 não constaram nos excertos analisados, apoiando-se as faixas de primeiro dígito
+no portal oficial da ANATEL e no registo br-validators24.
+Em dezembro de 2026 vigoram as seguintes regras técnicas (Tier 1/2):
+  ●​ Áreas Locais e 67 DDDs: Existem exatamente 67 DDDs ativos entre 11 e 99 (nenhum
+      termina em 0, ficando também de fora 23, 25, 26, 29, 36, 39, 52, 56, 57, 58, 59, 72, 76, 78)11.
+      Concluída a última etapa de unificação em São Paulo em 21 de junho de 2026, as antigas
+      ~4.000 áreas locais do STFC foram fundidas e correspondem exatamente aos 67
+      DDDs11.
+  ●​ Fixo (STFC) e Móvel (SMP): O número fixo tem 8 dígitos após o DDD e começa por 2 a 5
+      (ex.: 11 3333-3333); o número móvel tem 9 dígitos após o DDD e começa
+      obrigatoriamente por 9 em todo o país desde 06/11/2016 (ex.: 11 99999-9999)11.
+  ●​ Serviços Não Geográficos (CNG) e Utilidade Pública: A Res. 749/2022 define códigos
+      de utilidade pública em 3 dígitos ([N3N2N1], art. 27, com eventuais dígitos de extensão) e
+      CNG em 11 dígitos (["0"N10...N1], art. 28, englobando 0300, 0303, 0500, 0800 e 0900),
+      exigindo às redes processamento mínimo de 19 dígitos (art. 30)71. Destaca-se que a
+      ANATEL revogou a obrigatoriedade do prefixo 0303 para ligações de telemarketing,
+      mantendo-o como CNG opcional reservável12.
+
+
+Região                 UF                    DDDs Ativos               Exceções
+                                             (Total: 67)               Inter-estaduais
+                                                                       Documentadas
+
+
+Sudeste                SP                    11, 12, 13, 14, 15, 16,   —
+                                             17, 18, 19 (9)
+
+
+Sudeste                RJ                    21, 22, 24 (3)            —
+
+
+Sudeste                ES                    27, 28 (2)                —
+
+
+Sudeste                MG                    31, 32, 33, 34, 35, 37,   —
+                                             38 (7)
+
+
+Sul                    PR                    41, 42, 43, 44, 45,       DDD 42 inclui Porto
+                                             46 (6)                    União (SC); 1 mun.
+                                                                       PR usa 47 (Rio
+                                                                       Negro) e 1 mun. PR
+                                                                       usa 4911
+
+Sul                    SC                    47, 48, 49 (3)            DDD 47 inclui Rio
+                                                                       Negro (PR); Porto
+                                                                       União (SC) usa 4211
+
+Sul                    RS                    51, 53, 54, 55 (4)        —
+
+
+Centro-Oeste           DF                    61 (1)                    DDD 61 abrange
+                                                                       também 12
+                                                                       municípios goianos
+                                                                       do Entorno11
+
+Centro-Oeste           GO                    62, 64 (2) (+ 61 no       12 municípios de
+                                             Entorno)                  GO usam 61 (Águas
+                                                                       Lindas, Luziânia,
+                                                                       Valparaíso,
+                                                                       Formosa, etc.)11
+
+Centro-Oeste           MT                    65, 66 (2)                —
+ Centro-Oeste           MS                     67 (1)                   Cobre todos os 79
+                                                                        municípios de MS78
+
+ Norte                  TO                     63 (1)                   —
+
+
+ Norte                  AC                     68 (1)                   —
+
+
+ Norte                  RO                     69 (1)                   —
+
+
+ Norte                  PA                     91, 93, 94 (3)           —
+
+
+ Norte                  AM                     92, 97 (2)               —
+
+
+ Norte                  RR                     95 (1)                   —
+
+
+ Norte                  AP                     96 (1)                   —
+
+
+ Nordeste               BA                     71, 73, 74, 75, 77 (5)   —
+
+
+ Nordeste               SE                     79 (1)                   —
+
+
+ Nordeste               PE                     81, 87 (2)               —
+
+
+ Nordeste               AL                     82 (1)                   —
+
+
+ Nordeste               PB                     83 (1)                   —
+
+
+ Nordeste               RN                     84 (1)                   —
+
+
+ Nordeste               CE                     85, 88 (2)               —
+
+
+ Nordeste               PI                     86, 89 (2)               —
+
+
+ Nordeste               MA                     98, 99 (2)               —
+
+(Nota de depuração: o portal secundário certocrm.com.br atribui incorretamente o DDD 42 a
+SC na sua tabela-resumo apesar de listar Ponta Grossa/PR como cidade principal80; a tabela
+acima corrige esse erro conforme cep.app.br / ANATEL11.)

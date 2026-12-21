@@ -1,0 +1,66 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "data.schema.json",
+ "title": "brasil-interface data table (spec/data/<name>.json)",
+ "type": "object",
+ "required": [
+  "id",
+  "dataVersion",
+  "sources",
+  "licence",
+  "rule",
+  "columns",
+  "rows"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^data\\.[a-z][A-Za-z0-9]*$"
+  },
+  "dataVersion": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+  },
+  "sources": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "locator"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "locator": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "licence": {
+   "type": "string"
+  },
+  "rule": {
+   "type": "string",
+   "pattern": "^[a-z][A-Za-z0-9]*\\.R[0-9]+$"
+  },
+  "columns": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "minItems": 1
+  },
+  "rows": {
+   "type": "array",
+   "items": {
+    "type": "array"
+   }
+  }
+ }
+}

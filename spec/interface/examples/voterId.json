@@ -1,0 +1,370 @@
+{
+  "$schema": "../../schema/contract.schema.json",
+  "$comment": "Format example, not an approved contract. Shows strict and permissive map entries chosen by mapWhen. The UF range check (voterId.R3, R4) is left out of this example.",
+  "domain": "voterId",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "Título de eleitor",
+    "en": "Voter ID"
+  },
+  "summary": {
+    "pt-BR": "Valida um título de eleitor pelos dígitos verificadores.",
+    "en": "Validates a voter ID by its check digits."
+  },
+  "normalisation": {
+    "separators": [
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      12
+    ]
+  },
+  "rules": [
+    {
+      "id": "voterId.R1",
+      "text": {
+        "pt-BR": "A forma canônica tem 12 dígitos: posições 1-8 são a sequência, 9-10 são o código da UF, 11-12 são os dígitos verificadores DV1 e DV2. Qualquer outro tamanho é inválido (exceto a espera de R9)",
+        "en": "The canonical form is 12 digits: positions 1-8 are the sequence, 9-10 are the UF code, 11-12 are the check digits DV1 and DV2. Any other length is invalid (except the hold in R9)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a4",
+          "locator": "`dr-a4` (layout); `res-tse-20132-1998` art. 10 (snippet)",
+          "status": "read"
+        },
+        {
+          "id": "res-tse-20132-1998",
+          "locator": "`dr-a4` (layout); `res-tse-20132-1998` art. 10 (snippet)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "voterId.R2",
+      "text": {
+        "pt-BR": "O alfabeto são dígitos ASCII. Só o espaço ASCII é removido como separador (C-NORM-3). Qualquer outro caractere torna o valor inválido",
+        "en": "The alphabet is ASCII digits. Only the ASCII space is removed as a separator (C-NORM-3). Any other character makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "voterId.R5",
+      "text": {
+        "pt-BR": "DV1 (posição 11): s1 = Σ d[i] × (i + 2) para i = 1..8 (pesos 2, 3, …, 9 nos dígitos sequenciais). r1 = s1 mod 11. dv1 = mapa(r1, UF) da R7",
+        "en": "DV1 (position 11): s1 = Σ d[i] × (i + 2) for i = 1..8 (weights 2, 3, …, 9 on the sequence digits). r1 = s1 mod 11. dv1 = map(r1, UF) from R7"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a4",
+          "locator": "`dr-a4` item 1; `res-tse-20132-1998` snippet (first DV on the sequence)",
+          "status": "read"
+        },
+        {
+          "id": "res-tse-20132-1998",
+          "locator": "`dr-a4` item 1; `res-tse-20132-1998` snippet (first DV on the sequence)",
+          "status": "cited"
+        }
+      ],
+      "descriptor": {
+        "type": "weighted-sum",
+        "target": 11,
+        "inputs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "charValue": "digit",
+        "weights": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "modulus": 11,
+        "value": "remainder",
+        "map": {
+          "10": "0"
+        },
+        "mapWhen": [
+          {
+            "if": {
+              "positions": [
+                9,
+                10
+              ],
+              "in": [
+                "01",
+                "02"
+              ]
+            },
+            "map": {
+              "0": {
+                "strict": "1",
+                "permissive": [
+                  "0",
+                  "1"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "voterId.R6",
+      "text": {
+        "pt-BR": "DV2 (posição 12): s2 = 7 × d9 + 8 × d10 + 9 × dv1, em que d9 e d10 são os dígitos da UF e dv1 é o dígito DV1 como está escrito. r2 = s2 mod 11. dv2 = mapa(r2, UF) da R7. Este documento lê o dv1 como escrito, também no modo permissivo (ponto em aberto 5)",
+        "en": "DV2 (position 12): s2 = 7 × d9 + 8 × d10 + 9 × dv1, where d9 and d10 are the UF digits and dv1 is the DV1 digit as written. r2 = s2 mod 11. dv2 = map(r2, UF) from R7. This doc reads dv1 as written, also in permissive mode (open point 5)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a4",
+          "locator": "`dr-a4` item 2; snippet (second DV on UF plus first DV)",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "weighted-sum",
+        "target": 12,
+        "inputs": [
+          9,
+          10,
+          11
+        ],
+        "charValue": "digit",
+        "weights": [
+          7,
+          8,
+          9
+        ],
+        "modulus": 11,
+        "value": "remainder",
+        "map": {
+          "10": "0"
+        },
+        "mapWhen": [
+          {
+            "if": {
+              "positions": [
+                9,
+                10
+              ],
+              "in": [
+                "01",
+                "02"
+              ]
+            },
+            "map": {
+              "0": {
+                "strict": "1",
+                "permissive": [
+                  "0",
+                  "1"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "voterId.R7",
+      "text": {
+        "pt-BR": "Mapa de restos, usado para DV1 e DV2 (tabela abaixo). O resto 10 dá 0. O resto 0 dá 0, exceto para UF 01 e 02 (SP e MG): o estrito aceita só 1, o permissivo aceita 0 ou 1. Os outros restos dão o próprio resto",
+        "en": "Remainder map, used for DV1 and DV2 (table below). Remainder 10 gives 0. Remainder 0 gives 0, except for UF 01 and 02 (SP and MG): strict gives 1 only, permissive accepts 0 or 1. Other remainders give the remainder itself"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a4",
+          "locator": "`dr-a4` item 1 and item 2 (SP/MG rule, consensus); C-MODE-1, DEC-65",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "voterId.R8",
+      "text": {
+        "pt-BR": "`isValid` é `true` só se R1 a R4 valerem e dv1 e dv2 estiverem no mapa R7 do modo escolhido. O estrito aceita um subconjunto do permissivo (C-MODE-2)",
+        "en": "`isValid` is true only if R1 to R4 hold and dv1 and dv2 are in their R7 map for the chosen mode. Strict accepts a subset of permissive (C-MODE-2)"
+      },
+      "provenance": "consensus",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Valida um título de eleitor pelos dígitos verificadores.",
+        "en": "Validates a voter ID by its check digits."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": [
+        {
+          "name": "mode",
+          "type": "enum<permissive,strict>",
+          "default": "permissive",
+          "rule": "voterId.R8"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "voterId.R1",
+        "voterId.R2",
+        "voterId.R5",
+        "voterId.R6",
+        "voterId.R7",
+        "voterId.R8"
+      ],
+      "errors": [
+        "invalid_argument"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "voterId.isValid.ex1",
+      "fn": "voterId.isValid",
+      "args": [
+        "102345670388"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R5",
+        "voterId.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a4",
+        "locator": "section A4, item 1"
+      }
+    },
+    {
+      "id": "voterId.isValid.ex2",
+      "fn": "voterId.isValid",
+      "args": [
+        "004356870906"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R5",
+        "voterId.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a4",
+        "locator": "section A4, item 1"
+      }
+    },
+    {
+      "id": "voterId.isValid.ex3",
+      "fn": "voterId.isValid",
+      "args": [
+        "100000010116"
+      ],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R7"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a4",
+        "locator": "section A4, item 1"
+      }
+    },
+    {
+      "id": "voterId.isValid.ex4",
+      "fn": "voterId.isValid",
+      "args": [
+        "100000080281"
+      ],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R7"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a4",
+        "locator": "section A4, item 2"
+      }
+    },
+    {
+      "id": "voterId.isValid.ex5",
+      "fn": "voterId.isValid",
+      "args": [
+        "100000010108"
+      ],
+      "options": {
+        "mode": "permissive"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "voterId.R7"
+      }
+    },
+    {
+      "id": "voterId.isValid.ex6",
+      "fn": "voterId.isValid",
+      "args": [
+        "100000010108"
+      ],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "voterId.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "voterId.R7"
+      }
+    }
+  ]
+}

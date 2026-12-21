@@ -1,0 +1,22 @@
+A8. CAEPF e CEI (e Migração para CNO)
+No plano normativo (Tier 1), a IN RFB nº 1.828, de 10 de setembro de 2018 (DOU 11/09/2018,
+alterada pela IN RFB nº 1.907/2019), instituiu o CAEPF (facultativo entre 01/10/2018 e
+14/01/2019; obrigatório desde 15/01/2019) em substituição ao CEI para pessoas físicas que
+exercem atividade económica dispensadas de CNPJ55. As obras de construção civil migraram
+do CEI para o CNO (IN RFB nº 1.845/2018), conservando o mesmo número de 12 dígitos da
+antiga matrícula CEI59. Como os textos normativos recolhidos não publicam as fórmulas
+matemáticas (e o registo open-data-brazil/br-validators não cobre CAEPF/CEI), os algoritmos
+abaixo são Tier 2 (Consenso eSocial/RFB)24:
+   ●​ CEI / CNO migrado (12 dígitos, XX.XXX.XXXXX/XX): multiplicam-se os 11 primeiros
+      dígitos pelos pesos [7, 4, 1, 8, 5, 2, 1, 6, 3, 7, 4], somando os produtos (s). Somam-se o
+      algarismo das dezenas e o das unidades de s: t = ((s // 10) % 10) + (s % 10). O DV é dv =
+      (10 - (t % 10)) % 1017. Exemplos verificados: 212345678916 (s=213 → 1+3=4 → dv=6);
+      110000000014 (s=15 → 1+5=6 → dv=4); 512345678907 (s=230 → 3+0=3 → dv=7)17.
+   ●​ CAEPF (14 dígitos, XXX.XXX.XXX/XXX-XX): formado pelos 9 dígitos-base do CPF + 3
+      dígitos sequenciais + 2 DVs. Para o 1.º DV intermediário, aplicam-se os pesos [6, 7, 8, 9,
+      2, 3, 4, 5, 6, 7, 8, 9] sobre os 12 dígitos, r1 = s1 % 11, dv1 = 0 se r1 == 10, senão r1. Para o 2.º
+      DV intermediário, aplicam-se os pesos [5, 6, 7, 8, 9, 2, 3, 4, 5, 6, 7, 8, 9] sobre os 13 dígitos
+      (base12 + dv1), r2 = s2 % 11, dv2 = 0 se r2 == 10, senão r2. Por fim, aplica-se o
+      deslocamento obrigatório: DV_final = (dv1 × 10 + dv2 + 12) % 100, formatado com dois
+      dígitos17. Exemplos verificados: 12345678900100 (dv1=8, dv2=8 → 88 + 12 = 100 → 00);
+      11144477700154 (42 + 12 = 54); 28001238900236 (24 + 12 = 36)17.

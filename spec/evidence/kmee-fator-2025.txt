@@ -1,0 +1,437 @@
+Pular para o conteúdo
+
+Soluções
+Produtos
+
+KMEE AI Agentes de IA conectados ao seu Odoo
+
+K-Shop Loja virtual integrada ao Odoo
+
+K-OMS Mercado Livre, iFood e outros canais no Odoo
+
+KMEE KDS Tela de pedidos para a cozinha
+
+KMEE Order Display Painel na TV com o status do pedido para o cliente
+
+A KMEE
+
+A KMEE
+
+Clientes
+
+Carreiras
+
+Ecossistema
+
+Aprenda
+
+Blog
+
+Materiais
+
+Cursos
+
+Documentação
+
+Glossário fiscal
+
+MRP em Odoo: 6 níveis
+
+Comparativos
+
+PT
+
+Português PT
+
+Diagnóstico grátis
+
+Diagnóstico grátis
+
+Soluções
+
+Serviços
+
+Consultoria e Implantação
+
+Módulos Customizados
+
+Squads de Alta Performance
+
+Suporte Odoo
+
+Inteligência Artificial
+
+White Label
+
+Cloud KMEE & Infra
+
+Transformação Digital
+
+Migração de Odoo
+
+Soluções para o Brasil
+
+Localização Fiscal Brasileira
+
+Folha de Pagamento
+
+Integração Bancária
+
+DDMRP
+
+Reforma Tributária 2026
+
+Por Segmento
+
+Varejo
+
+Restaurantes
+
+Serviços
+
+Distribuição
+
+Indústria
+
+Governo
+
+Multinacional
+
+Odoo ERP
+
+CRM e Vendas
+
+Contabilidade
+
+Ponto de Venda
+
+Estoque e WMS
+
+Fabricação
+
+E-commerce
+
+Recursos Humanos
+
+Produtos
+
+KMEE AI Agentes de IA conectados ao seu Odoo
+
+K-Shop Loja virtual integrada ao Odoo
+
+K-OMS Mercado Livre, iFood e outros canais no Odoo
+
+KMEE KDS Tela de pedidos para a cozinha
+
+KMEE Order Display Painel na TV com o status do pedido para o cliente
+
+Ver todos os produtos
+
+A KMEE
+
+A KMEE
+
+Clientes
+
+Carreiras
+
+Ecossistema
+
+Aprenda
+
+Blog
+
+Materiais
+
+Cursos
+
+Documentação
+
+Glossário fiscal
+
+MRP em Odoo: 6 níveis
+
+Comparativos
+
+PT
+Diagnóstico grátis
+
+Serviços
+Ver todos
+
+Consultoria e Implantação
+
+Módulos Customizados
+
+Squads de Alta Performance
+
+Suporte Odoo
+
+Inteligência Artificial
+
+White Label
+
+Cloud KMEE & Infra
+
+Transformação Digital
+
+Migração de Odoo
+
+Soluções para o Brasil
+
+Localização Fiscal Brasileira
+
+Folha de Pagamento
+
+Integração Bancária
+
+DDMRP
+
+Reforma Tributária 2026
+
+Por Segmento
+Ver todos
+
+Varejo
+
+Restaurantes
+
+Serviços
+
+Distribuição
+
+Indústria
+
+Governo
+
+Multinacional
+
+Odoo ERP
+Ver todos
+
+CRM e Vendas
+
+Contabilidade
+
+Ponto de Venda
+
+Estoque e WMS
+
+Fabricação
+
+E-commerce
+
+Recursos Humanos
+
+Voltar ao Blog
+Mudança no fator de vencimento dos boletos a partir de 22/02/2025
+
+A FEBRABAN anunciou que o fator de vencimento dos boletos atingirá o limite máximo 9999 em 21/02/2025 e será reiniciado para 1000. Entenda o impacto e o que fazer no Odoo.
+
+Gustavo Ferraz 18 de fevereiro de 2025 Gestão Empresarial 3 min de leitura
+
+A FEBRABAN comunicou uma mudança importante que afeta todos os sistemas de emissão de boletos bancários no Brasil: em 21 de fevereiro de 2025, o fator de vencimento dos boletos atingirá seu limite máximo de 9999. A partir de 22 de fevereiro de 2025, este fator será reiniciado para 1000, continuando sua contagem normalmente com incremento de +1 a cada dia.
+
+O que é o Fator de Vencimento?
+
+O fator de vencimento é um número de 4 dígitos presente na linha digitável e no código de barras dos boletos. Ele representa a quantidade de dias decorridos entre a Data Base (07/10/1997) e a data de vencimento do boleto, sendo essencial para o processo de compensação bancária.
+
+Exemplo da Nova Contagem
+
+| Data | Fator de Vencimento
+
+| 21/02/2025 | 9999 (limite máximo)
+
+| 22/02/2025 | 1000 (reinício)
+
+| 23/02/2025 | 1001
+
+| 24/02/2025 | 1002
+
+Impacto no Odoo
+
+Se você já utiliza o Odoo com as atualizações em dia, nenhuma ação será necessária. O cálculo do fator de vencimento será ajustado automaticamente pelo sistema.
+
+Sistemas não preparados para essa mudança podem gerar boletos inválidos, comprometendo pagamentos e a conciliação bancária, o que pode resultar em atrasos nos recebimentos e problemas operacionais.
+
+Integrações Bancárias disponíveis no Odoo
+
+O Odoo oferece um conjunto completo de integrações financeiras para o mercado brasileiro:
+
+Importação de extrato bancário (OFX, CNAB)
+
+Geração e envio de remessa de boletos (CNAB 240/400)
+
+Geração e envio de remessa de pagamentos
+
+Cobrança via cartão de crédito (Mercado Pago, PagSeguro, Cielo, PayPal)
+
+Cobrança identificada via PIX (API do BACEN)
+
+Recomendações
+
+Verifique a versão do seu Odoo: certifique-se de que está atualizado com as últimas correções da l10n-brazil
+
+Teste a geração de boletos com datas de vencimento posteriores a 22/02/2025 antes da data limite
+
+Acompanhe as diretrizes da FEBRABAN e dos bancos emissores para orientações adicionais
+
+Entre em contato com a KMEE caso precise de suporte para a atualização ou testes
+
+Conclusão
+
+Mudanças como essa mostram por que vale manter o ERP sempre atualizado e contar com um parceiro especializado na localização fiscal brasileira do Odoo. A KMEE é mantenedora ativa do l10n-brazil na OCA (ao lado de outras consultorias da comunidade) e garante que seus clientes estejam sempre em conformidade com as regulamentações do mercado brasileiro.
+
+Em caso de dúvida, entre em contato com nossa equipe de suporte.
+
+Passo a passo na tela, na documentação da KMEE: Emitir boletos e acompanhar remessa e retorno CNAB.
+
+#Boleto
+
+#FEBRABAN
+
+#Odoo
+
+#Financeiro
+
+#Gestão Empresarial
+
+Compartilhar
+
+WhatsApp
+
+LinkedIn
+Copiar link
+
+Sobre o autor
+
+Gustavo Ferraz
+
+Especialista Odoo · KMEE
+
+Especialista Odoo com experiência em integrações fiscais, eSocial e automação de processos para empresas brasileiras.
+Ver perfil no LinkedIn
+
+Artigos relacionados
+
+Gestão Empresarial 13 de out. de 2026
+Reforma tributária e o ERP: o que muda no sistema até 2027
+
+Gestão Empresarial 7 de jul. de 2026
+Fluxo: a ideia mais simples que quase ninguém gerencia
+
+Gestão Empresarial 7 de jul. de 2026
+Open Finance regulado vs APIs proprietárias: qual usar para cada caso
+
+Neste artigo
+
+O que é o Fator de Vencimento?
+
+Exemplo da Nova Contagem
+
+Impacto no Odoo
+
+Integrações Bancárias disponíveis no Odoo
+
+Recomendações
+
+Conclusão
+
+Comece por um diagnóstico gratuito
+
+Trinta minutos para entender a sua operação e dizer o que resolver primeiro, na ordem certa. Sem compromisso.
+
+Agendar diagnóstico grátis
+
+Consultoria Odoo no Brasil desde 2012.
+
+Diagnóstico grátis
+(11) 3090-9303 · contato@kmee.com.br
+
+Serviços
+
+Consultoria e Implantação
+
+Módulos Customizados
+
+Squads de Alta Performance
+
+Suporte Odoo
+
+Inteligência Artificial
+
+Migração de Odoo
+
+Ver todos
+
+Soluções para o Brasil
+
+Localização Fiscal Brasileira
+
+Folha de Pagamento
+
+Integração Bancária
+
+DDMRP
+
+Reforma Tributária 2026
+
+Odoo ERP
+
+Todos os módulos Odoo
+
+Por Segmento
+
+Varejo
+
+Restaurantes
+
+Serviços
+
+Distribuição
+
+Indústria
+
+Ver todos
+
+Produtos
+
+KMEE AI
+
+K-Shop
+
+K-OMS
+
+KMEE KDS
+
+KMEE Order Display
+
+A KMEE
+
+A KMEE
+
+Clientes
+
+Carreiras
+
+Ecossistema
+
+Cadastre sua empresa
+
+Aprenda
+
+Blog
+
+Cursos
+
+Documentação
+
+Comparativos
+
+© 2026 KMEE TECNOLOGIA LTDA · CNPJ: 53.041.714/0001-04 · Itajubá, MG
+
+Política de Privacidade Área do Cliente GitHub LinkedIn Instagram Links das redes
+
+Usamos cookies para medir o uso do site e nossas campanhas, com base no legítimo interesse (LGPD). Saiba mais na nossa Política de Privacidade.
+
+Entendi

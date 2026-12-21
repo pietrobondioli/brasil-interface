@@ -1,0 +1,23 @@
+A12. Inscrição SUFRAMA e Registos Profissionais (OAB, CRM, CRO,
+CRC, CREA, CRP)
+A Inscrição SUFRAMA figura em Tier 1 nos leiautes da NF-e, NFCom, CT-e e BP-e — incluindo
+a NT 2026.002 (Reforma Tributária) para benefícios dos arts. 451 e 466 da LC 214/2025
+(Rejeição 1186 para DV inválido) — como campo numérico de 8 ou 9 posições (AANNNNNND,
+sendo os valores de 8 dígitos preenchidos com 0 à esquerda e vedado o prefixo "00")81. O
+algoritmo de DV (Tier 2 — Consenso NF-e) aplica Módulo 11 com pesos [9, 8, 7, 6, 5, 4, 3, 2]
+sobre os 8 primeiros dígitos (após preenchimento para 9), com dv = 0 se r < 2, ou 11 - r caso
+contrário17. Exemplos verificados: 200123459 (s=68, r=2 → 9); 010234560 (s=78, r=1 → 0);
+600100235 (s=72, r=6 → 5)17.
+Quanto aos registos profissionais (Tier 2 — Consenso), não existe dígito verificador
+algorítmico público unificado a nível federal para OAB, CRM, CRO, CREA ou CRP, devendo a
+biblioteca restringir-se à normalização e validação sintática de sigla/UF/comprimento. O CRC
+(Contabilidade) adota o formato 1UF999999/C-D (ou CRC-UF 999999/C-D, ex.: CRC-SC
+021098/O-5), onde 1 identifica pessoa física, UF o conselho regional, 999999 o sequencial com
+zeros à esquerda, C ∈ {O, T, S, P, F} a categoria (Originário, Transferido, Secundário, Provisório,
+Filial) e D o dígito verificador — todavia, a fórmula oficial do DV do CFC não consta nos
+documentos recolhidos e não deve ser implementada sem especificação primária86. Os
+demais conselhos seguem formatos regionais sem DV: OAB (OAB/UF NNNNN, 5–6 dígitos, ex.:
+OAB-SC 57284, OAB/MG 98765), CRM (CRM/UF NNNNNN, 5–6 dígitos), CRO (CRO/UF NNNNN,
+5–6 dígitos) e CREA (CREA/UF NNNNNNN, 6–7 dígitos)86. Para o CRP (Psicologia), não foi
+localizada especificação oficial ou secundária de formato/DV nos materiais recolhidos, ficando
+registada a lacuna.
