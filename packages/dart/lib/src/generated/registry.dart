@@ -20,7 +20,7 @@ Map<String, Object?> _jsonCpfInfo(cpf.CpfInfo r) => {
   'states': r.states,
 };
 Map<String, Object?> _jsonVoterIdInfo(voter_id.VoterIdInfo r) => {'uf': r.uf};
-Map<String, Object?> _jsonMunicipality(municipality.Municipality r) => {
+Map<String, Object?> _jsonMunicipalityInfo(municipality.MunicipalityInfo r) => {
   'code': r.code,
   'name': r.name,
   'uf': r.uf,
@@ -167,7 +167,7 @@ final Map<String, Entry> registry = {
   'municipality.getByCode': (a, o) {
     final arg0 = a[0]! as String;
     final result = municipality.getByCode(arg0);
-    return result == null ? null : _jsonMunicipality(result);
+    return result == null ? null : _jsonMunicipalityInfo(result);
   },
   'municipality.getCodeByName': (a, o) {
     final arg0 = a[0]! as String;

@@ -351,7 +351,7 @@ var (
 	_ func(string, string, ...ie.IsValidOption) (bool, error)        = ie.IsValid
 	_ func(string, string) (string, error)                           = ie.Format
 	_ func(string, string) (string, error)                           = ie.Parse
-	_ func(string) (municipality., bool)                             = municipality.GetByCode
+	_ func(string) (municipality.Info, bool)                         = municipality.GetByCode
 	_ func(string, string) (*string, error)                          = municipality.GetCodeByName
 	_ func(string) (string, error)                                   = currency.Format
 	_ func(string, ...currency.ConvertToWordsOption) (string, error) = currency.ConvertToWords

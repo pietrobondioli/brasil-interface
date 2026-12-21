@@ -1,126 +1,210 @@
-"""Java backend: the conformance dispatch and the signature pins for packages/java.
+"""Java backend: the conformance dispatch, the signature pins and the data tables of both Maven modules.
 
-Writes two files in the test sources of the package, so the library stays hand-written and the
-eval program can see both:
-- Generated.java: function id -> native call with JSON adapters (PROTOCOL.md), option builders
-  from JSON, and record-to-JSON converters for result types.
-- Pins.java: one package-private field per public overload, typed by its spec signature. A method
+Writes, for core (packages/java) and apis (packages/java/apis):
+- Generated.java, in the test sources: function id -> native call with JSON adapters (PROTOCOL.md). The
+  readers (Adapter.java) are hand-written.
+- Pins.java, in the test sources: one field per public overload, typed by its spec signature. A method
   reference to the wrong overload or return type fails to compile.
+- Data.java, in the library, and one <Table>Data.java per large table.
 
-Java names come from naming.json: class = pascal(domain), method = camel(op), options record =
-pascal(op) + "Options" nested in the class (F7), enum constants = UPPER_SNAKE. The output follows
-google-java-format layout (100 columns, 2-space indent, continuation +4), so spotless passes.
+Java names come from naming.json. The output follows google-java-format (100 columns, 2-space indent,
+continuation +4), so spotless passes: a call that could need a break is split into short statements.
 """
 
 import json
+from collections.abc import Iterator
+from dataclasses import dataclass
 
 from tools.codegen import model, names
 
-PKG = "br.com.brasilinterface"
-OUT = "packages/java/src/test/java/br/com/brasilinterface/conformance"
-DATA_OUT = "packages/java/src/main/java/br/com/brasilinterface/Data.java"
+
+@dataclass(frozen=True)
+class Package:
+    """The Java package of a Maven module, and its folder."""
+
+    name: str
+    root: str
+
+    def path(self, sources: str) -> str:
+        """Return the folder of the package under src/main or src/test."""
+        return f"{self.root}/src/{sources}/java/{self.name.replace('.', '/')}"
+
+
+PACKAGES = {
+    "core": Package("br.com.brasilinterface", "packages/java"),
+    "apis": Package("br.com.brasilinterface.apis", "packages/java/apis"),
+}
 WIDTH = 100
 IND = "  "
+SCALARS = {"string": "String", "bool": "boolean", "decimal": "String", "date": "String", "uf": "String", "int": "long"}
+BOXED = {"boolean": "Boolean", "long": "Long"}
+JAVA_FUNCTIONS = {0: "Supplier", 1: "Function", 2: "BiFunction"}
+# One constant holds at most 65,535 bytes of UTF-8 (JVMS 4.4.7).
+CHUNK = 60_000
 
 
 def cls(d: model.Domain) -> str:
     """Return the Java class of a domain."""
-    return names.pascal(d.id)
+    return names.module("java", d.id)
 
 
 def options_cls(d: model.Domain, f: model.Function) -> str:
-    """Return the options record of a function, nested in its domain class."""
-    return f"{cls(d)}.{names.pascal(f.op)}Options"
+    """Return the options type of a function: nested in its domain class, or the one all clients share (C-NET-5)."""
+    return "ClientOptions" if d.package == "apis" else f"{cls(d)}.{names.pascal(f.op)}Options"
 
 
-def record_name(f: model.Function) -> str:
-    """Return the record a `record<Name>` return type names."""
-    return f.returns[len("record<") : -1]
+def java_type(d: model.Domain, t: str) -> str:
+    """Return the Java type of a contract type, boxed."""
+    if t in SCALARS:
+        return BOXED.get(SCALARS[t], SCALARS[t])
+    if (item := model.inner(t, "list")) is not None:
+        return f"List<{java_type(d, item)}>"
+    if (item := model.inner(t, "optional")) is not None:
+        return f"Optional<{java_type(d, item)}>"
+    if (name := model.record_name(t)) is not None:
+        return f"{cls(d)}.{name}"
+    msg = f"java backend: no Java type for {t} in {d.id}"
+    raise SystemExit(msg)
 
 
-def result_type(d: model.Domain, f: model.Function) -> str:
-    """Return the Java type of a function's result."""
-    if f.kind == "predicate":
-        return "Boolean"
-    if f.returns.startswith("record<"):
-        return f"{cls(d)}.{record_name(f)}"
-    return "String"
+def imports(p: Package, types: set[str], extra: list[str]) -> list[str]:
+    """Return the import lines, sorted as google-java-format sorts them."""
+    return [f"import {i};" for i in sorted([*(f"{p.name}.{t}" for t in types), *extra])]
 
 
-def option_value(o: model.Option) -> str:
-    """Return the Java expression that reads one option from the request."""
+def shared_types(domains: list[model.Domain]) -> set[str]:
+    """Return the classes of the library the two test files name."""
+    out = {cls(d) for d in domains}
+    return out | {"ClientOptions"} if any(d.package == "apis" for d in domains) else out
+
+
+def option_line(o: model.Option) -> str:
+    """Return the statement that sets one option. An option the request leaves out keeps the library default."""
+    name = names.camel(o.name)
     if o.enum_values:
-        enum = names.pascal(o.name)
-        return f'Adapter.choice(o, "{o.name}", {enum}.class, {enum}.{names.upper_snake(str(o.default))})'
-    return f'Adapter.flag(o, "{o.name}", {str(o.default).lower()})'
+        return f'Adapter.choice(o, "{o.name}", {names.pascal(o.name)}.class).ifPresent(b::{name});'
+    return f'Adapter.{"flag" if o.type == "bool" else "string"}(o, "{o.name}").ifPresent(b::{name});'
 
 
-def options_helper(d: model.Domain, f: model.Function) -> list[str]:
-    """Return the private method that builds a function's options from the request."""
-    typ = options_cls(d, f)
-    setters = [f".{names.camel(o.name)}({option_value(o)})" for o in f.options]
-    one = f"{IND * 2}return {typ}.builder(){''.join(setters)}.build();"
-    if len(one) <= WIDTH:
-        lines = [one]
-    else:
-        lines = [f"{IND * 2}return {typ}.builder()", *[f"{IND * 4}{s}" for s in setters]]
-        lines.append(f"{IND * 4}.build();")
-    head = f"{IND}private static {typ} {names.camel(d.id)}{names.pascal(f.op)}Options(Map<?, ?> o) {{"
-    return [head, *lines, f"{IND}}}", ""]
+def options_lines(d: model.Domain, f: model.Function) -> list[str]:
+    """Return the statements that read the options into `options`."""
+    if d.package == "apis":
+        return ["var options = Adapter.clientOptions(o);"]
+    lines = [f"var b = {options_cls(d, f)}.builder();", *(option_line(o) for o in f.options)]
+    return [*lines, "var options = b.build();"]
 
 
-def dispatch_arm(d: model.Domain, f: model.Function) -> str:
-    """Return the switch arm that calls one function."""
-    args = [f"Adapter.text(args, {i})" for i in range(len(f.params))]
+def argument(t: str, i: int) -> str:
+    """Return the expression that reads argument i."""
+    name = model.record_name(t)
+    if name is not None:
+        return f"{names.camel(name)}(args, {i})"
+    return f"Adapter.{'number' if t == 'int' else 'text'}(args, {i})"
+
+
+def to_json(t: str, value: str) -> str:
+    """Return the expression that turns a result into JSON values."""
+    if (item := model.inner(t, "optional")) is not None:
+        name = model.record_name(item)
+        mapped = value if name is None else f"{value}.map(Generated::{names.camel(name)}Json)"
+        return f"Adapter.orNull({mapped})"
+    if (item := model.inner(t, "list")) is not None and (name := model.record_name(item)) is not None:
+        return f"{value}.stream().map(Generated::{names.camel(name)}Json).toList()"
+    name = model.record_name(t)
+    return value if name is None else f"{names.camel(name)}Json({value})"
+
+
+def handler(d: model.Domain, f: model.Function) -> list[str]:
+    """Return the private method that answers one function."""
+    signature = [*(["List<?> args"] if f.params else []), *(["Map<?, ?> o"] if f.options else [])]
+    head = f"private static @Nullable Object {handler_name(d, f)}({', '.join(signature)}) {{"
+    args = [names.camel(p["name"]) for p in f.params]
+    body = [f"var {a} = {argument(p['type'], i)};" for i, (a, p) in enumerate(zip(args, f.params, strict=True))]
     if f.options:
-        args.append(f"{names.camel(d.id)}{names.pascal(f.op)}Options(o)")
+        body += options_lines(d, f)
+        args.append("options")
     call = f"{cls(d)}.{names.camel(f.op)}({', '.join(args)})"
-    if f.returns.startswith("record<"):
-        call = f"{names.camel(record_name(f))}Json({call})"
-    return f'{IND * 3}case "{f.id}" -> {call};'
+    result = to_json(f.returns, "result")
+    body += [f"return {call};"] if result == "result" else [f"var result = {call};", f"return {result};"]
+    return [f"{IND}{head}", *(f"{IND * 2}{line}" for line in body), f"{IND}}}", ""]
 
 
-def record_json(d: model.Domain, name: str, fields: dict[str, str]) -> list[str]:
-    """Return the method that turns one record into the JSON map the protocol expects."""
-    pairs = ", ".join(f'"{k}", i.{names.camel(k)}()' for k in fields)
+def handler_name(d: model.Domain, f: model.Function) -> str:
+    """Return the name of the method that answers one function."""
+    return names.camel(d.id) + names.pascal(f.op)
+
+
+def arm(d: model.Domain, f: model.Function) -> str:
+    """Return the switch arm of one function."""
+    args = [*(["args"] if f.params else []), *(["o"] if f.options else [])]
+    return f'{IND * 3}case "{f.id}" -> {handler_name(d, f)}({", ".join(args)});'
+
+
+def used_records(d: model.Domain, types: list[str]) -> Iterator[str]:
+    """Return the records of the domain that a list of contract types names, the fields of a record included."""
+    for name, fields in d.types.items():
+        if any(f"record<{name}>" in t for t in types):
+            yield name
+            yield from used_records(d, list(fields.values()))
+
+
+def record_json(d: model.Domain, name: str) -> list[str]:
+    """Return the method that turns one record into the JSON object the protocol expects."""
+    puts = [f'json.put("{k}", {to_json(t, f"i.{names.camel(k)}()")});' for k, t in d.types[name].items()]
     return [
-        f"{IND}private static Map<String, Object> {names.camel(name)}Json({cls(d)}.{name} i) {{",
-        f"{IND * 2}return Map.of({pairs});",
+        f"{IND}private static Object {names.camel(name)}Json({cls(d)}.{name} i) {{",
+        f"{IND * 2}Map<String, @Nullable Object> json = new LinkedHashMap<>();",
+        *(f"{IND * 2}{line}" for line in puts),
+        f"{IND * 2}return json;",
         f"{IND}}}",
         "",
     ]
 
 
-def dispatch_file(domains: list[model.Domain]) -> str:
+def record_input(d: model.Domain, name: str) -> list[str]:
+    """Return the method that builds one record from the JSON object of an argument."""
+    fields = d.types[name]
+    args: list[str] = []
+    for k, t in fields.items():
+        optional = model.inner(t, "optional") is not None
+        args.append(f'Adapter.{"string" if optional else "field"}(json, "{k}")')
+    return [
+        f"{IND}private static {cls(d)}.{name} {names.camel(name)}(List<?> args, int index) {{",
+        f"{IND * 2}var json = Adapter.object(args, index, {cls(d)}.{name}.class);",
+        f"{IND * 2}return new {cls(d)}.{name}(",
+        *(f"{IND * 4}{a}{',' if i < len(args) - 1 else ');'}" for i, a in enumerate(args)),
+        f"{IND}}}",
+        "",
+    ]
+
+
+def dispatch_file(p: Package, domains: list[model.Domain]) -> str:
     """Return Generated.java: the switch over every function, with its helpers."""
     funcs = [(d, f) for d in domains for f in d.functions]
     enums = {names.pascal(o.name) for _, f in funcs for o in f.options if o.enum_values}
-    imports = sorted({f"{PKG}.{cls(d)}" for d in domains} | {f"{PKG}.{e}" for e in enums})
-    body: list[str] = []
-    for d, f in funcs:
-        if f.options:
-            body += options_helper(d, f)
+    body = [line for d, f in funcs for line in handler(d, f)]
     for d in domains:
-        returned = {record_name(f) for f in d.functions if f.returns.startswith("record<")}
-        for name, fields in d.types.items():
-            if name in returned:
-                body += record_json(d, name, fields)
+        for name in dict.fromkeys(used_records(d, [x["type"] for f in d.functions for x in f.params])):
+            body += record_input(d, name)
+        for name in dict.fromkeys(used_records(d, [f.returns for f in d.functions])):
+            body += record_json(d, name)
+    # The clients' own types are named only by Adapter.
+    types = {cls(d) for d in domains} | enums
+    extra = ["java.util.LinkedHashMap", "java.util.List", "java.util.Map", "org.jspecify.annotations.Nullable"]
     lines = [
         f"// {model.HEADER}",
         "",
-        f"package {PKG}.conformance;",
+        f"package {p.name}.conformance;",
         "",
-        *[f"import {i};" for i in imports],
-        "import java.util.List;",
-        "import java.util.Map;",
+        *imports(p, types, extra),
         "",
         "/** Function id to native call with JSON adapters (PROTOCOL.md). */",
         "final class Generated {",
         f"{IND}private Generated() {{}}",
         "",
-        f"{IND}static Object dispatch(String fn, List<?> args, Map<?, ?> o) {{",
+        f"{IND}static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {{",
         f"{IND * 2}return switch (fn) {{",
-        *[dispatch_arm(d, f) for d, f in funcs],
+        *(arm(d, f) for d, f in funcs),
         f'{IND * 3}default -> throw new IllegalArgumentException("unknown function: " + fn);',
         f"{IND * 2}}};",
         f"{IND}}}",
@@ -133,68 +217,68 @@ def dispatch_file(domains: list[model.Domain]) -> str:
 
 
 def pin_field(name: str, typ: str, target: str) -> list[str]:
-    """Return one pin field, wrapped after `=` when it is too long for one line."""
-    one = f"{IND}static final {typ} {name} = {target};"
-    if len(one) <= WIDTH:
-        return [one]
-    return [f"{IND}static final {typ} {name} =", f"{IND * 3}{target};"]
+    """Return one pin field, broken where google-java-format breaks one that is too long for a line."""
+    head = f"{IND}static final {typ} {name} ="
+    if len(f"{head} {target};") <= WIDTH:
+        return [f"{head} {target};"]
+    if len(head) <= WIDTH:
+        return [head, f"{IND * 3}{target};"]
+    return [f"{IND}static final {typ}", f"{IND * 3}{name} = {target};"]
 
 
-def pin_fields(d: model.Domain, f: model.Function) -> list[list[str]]:
+def pin(d: model.Domain, f: model.Function, name: str, params: list[str]) -> tuple[list[str], str]:
+    """Return the pin of one overload, and the functional interface it uses."""
+    kind = JAVA_FUNCTIONS.get(len(params), f"Function{len(params)}")
+    typ = f"{kind}<{', '.join([*params, java_type(d, f.returns)])}>"
+    return pin_field(name, typ, f"{cls(d)}::{names.camel(f.op)}"), kind
+
+
+def pins(d: model.Domain, f: model.Function) -> list[tuple[list[str], str]]:
     """Return one pin per overload: the one without options, and the one with options if any."""
     base = names.upper_snake(d.id + names.pascal(f.op))
-    ret = result_type(d, f)
-    target = f"{cls(d)}::{names.camel(f.op)}"
-    if not f.params:
-        head = f"Supplier<{ret}>"
-    elif len(f.params) == 1:
-        head = f"Function<String, {ret}>"
-    else:
-        head = f"BiFunction<String, String, {ret}>"
-    pins = [pin_field(base, head, target)]
+    params = [java_type(d, p["type"]) for p in f.params]
+    out = [pin(d, f, base, params)]
     if f.options:
-        opt = options_cls(d, f)
-        typ = f"Function<{opt}, {ret}>" if not f.params else f"BiFunction<String, {opt}, {ret}>"
-        pins.append(pin_field(f"{base}_WITH_OPTIONS", typ, target))
-    return pins
+        out.append(pin(d, f, f"{base}_WITH_OPTIONS", [*params, options_cls(d, f)]))
+    return out
 
 
-def pin_file(domains: list[model.Domain]) -> str:
+def wider(arity: int) -> list[str]:
+    """Return a functional interface for more arguments than java.util.function has."""
+    letters = [chr(ord("A") + i) for i in range(arity)]
+    params = ", ".join(f"{x} {x.lower()}" for x in letters)
+    return [
+        f"{IND}interface Function{arity}<{', '.join(letters)}, R> {{",
+        f"{IND * 2}R apply({params});",
+        f"{IND}}}",
+        "",
+    ]
+
+
+def pin_file(p: Package, domains: list[model.Domain]) -> str:
     """Return Pins.java: one typed field per public overload."""
-    imports = sorted({f"{PKG}.{cls(d)}" for d in domains})
-    body: list[str] = []
-    for d in domains:
-        for f in d.functions:
-            for pin in pin_fields(d, f):
-                body += pin
+    found = [x for d in domains for f in d.functions for x in pins(d, f)]
+    body = [line for lines, _ in found for line in lines]
+    kinds = {kind for _, kind in found}
+    extra = [f"java.util.function.{k}" for k in JAVA_FUNCTIONS.values() if k in kinds]
+    extra += [f"java.util.{t}" for t in ("List", "Optional") if any(f"{t}<" in line for line in body)]
     lines = [
         f"// {model.HEADER}",
         "",
-        f"package {PKG}.conformance;",
+        f"package {p.name}.conformance;",
         "",
-        *[f"import {i};" for i in imports],
-        "import java.util.function.BiFunction;",
-        "import java.util.function.Function;",
-        "import java.util.function.Supplier;",
+        *imports(p, shared_types(domains), extra),
         "",
         "/** Signature pins: each public overload must match its spec signature. */",
         "final class Pins {",
         f"{IND}private Pins() {{}}",
         "",
+        *(line for n in range(3, 6) if f"Function{n}" in kinds for line in wider(n)),
         *body,
         "}",
         "",
     ]
     return "\n".join(lines)
-
-
-def is_list_table(block: model.DataTable) -> bool:
-    """Return whether a data table's values are lists. Refuses a table that mixes both."""
-    kinds = {isinstance(v, list) for v in block["values"].values()}
-    if len(kinds) > 1:
-        msg = "java backend: a data table mixes scalar and list values"
-        raise SystemExit(msg)
-    return kinds == {True}
 
 
 def java_value(v: str | list[str]) -> str:
@@ -204,17 +288,13 @@ def java_value(v: str | list[str]) -> str:
     return json.dumps(v)
 
 
-def data_field(d: model.Domain, key: str, block: model.DataTable) -> list[str]:
-    """Return one data table as a Map field, with its rule above it.
-
-    A table of lists (cpfRegions) is `Map<String, List<String>>`.
-    """
-    name = f"{names.upper_snake(d.id)}_{names.upper_snake(key)}"
-    typ = "List<String>" if is_list_table(block) else "String"
-    entries = [f"{IND * 5}Map.entry({json.dumps(k)}, {java_value(v)})," for k, v in block["values"].items()]
+def key_table(name: str, table: model.KeyTable) -> list[str]:
+    """Return a table read by key as a Map field."""
+    typ = "List<String>" if any(isinstance(v, list) for v in table.values.values()) else "String"
+    entries = [f"{IND * 5}Map.entry({json.dumps(k)}, {java_value(v)})," for k, v in table.values.items()]
     entries[-1] = entries[-1][:-1] + ");"
     return [
-        f"{IND}// {block['rule']}",
+        f"{IND}// {table.rule}",
         f"{IND}static final Map<String, {typ}> {name} =",
         f"{IND * 3}Map.ofEntries(",
         *entries,
@@ -222,27 +302,47 @@ def data_field(d: model.Domain, key: str, block: model.DataTable) -> list[str]:
     ]
 
 
-def domain_tables(d: model.Domain) -> dict[str, model.DataTable]:
-    """Return the `data` tables of a domain's contract, empty when it has none."""
-    return d.contract.get("data", {})
+def chunks(rows: list[str]) -> list[list[str]]:
+    """Return the rows in groups that each fit in one string constant."""
+    out: list[list[str]] = [[]]
+    size = 0
+    for row in rows:
+        length = len(row.encode()) + 1
+        if size + length > CHUNK:
+            out.append([])
+            size = 0
+        out[-1].append(row)
+        size += length
+    return out
 
 
-def data_file(domains: list[model.Domain]) -> str:
-    """Return Data.java: the contract `data` tables, in the library so hand-written code can read them."""
-    tables = [block for d in domains for block in domain_tables(d).values()]
-    body = [line for d in domains for key, block in domain_tables(d).items() for line in data_field(d, key, block)]
-    imports = ["import java.util.List;"] if any(is_list_table(t) for t in tables) else []
+def row_table(name: str, table: model.RowTable) -> list[str]:
+    """Return a table of rows as text: one row per line, `|` between cells, nothing for an absent cell."""
+    lines = [
+        f"{IND}// {table.rule}: {', '.join(table.columns)}",
+        f"{IND}static final List<String> {name} =",
+        f"{IND * 3}List.of(",
+    ]
+    for chunk in chunks(["|".join(c or "" for c in r) for r in table.rows]):
+        lines += [f'{IND * 5}"""', *(f"{IND * 5}{row}" for row in chunk), f'{IND * 5}""",']
+    lines[-1] = lines[-1][:-1] + ");"
+    return [*lines, ""]
+
+
+def data_file(p: Package, name: str, body: list[str]) -> str:
+    """Return a file with one class of tables."""
+    text = "\n".join(body)
+    extra = [f"java.util.{t}" for t in ("List", "Map") if f"{t}<" in text]
     lines = [
         f"// {model.HEADER}",
         "",
-        f"package {PKG};",
+        f"package {p.name};",
         "",
-        *imports,
-        "import java.util.Map;",
+        *imports(p, set(), extra),
         "",
         "/** Data tables from the contracts `data` blocks (generated, see tools/codegen/langs/java.py). */",
-        "final class Data {",
-        f"{IND}private Data() {{}}",
+        f"final class {name} {{",
+        f"{IND}private {name}() {{}}",
         "",
         *body[:-1],
         "}",
@@ -251,10 +351,29 @@ def data_file(domains: list[model.Domain]) -> str:
     return "\n".join(lines)
 
 
+def data(p: Package, domains: list[model.Domain]) -> dict[str, str]:
+    """Return Data.java, and one class per large table, so its text loads only when it is used."""
+    small: list[str] = []
+    out: dict[str, str] = {}
+    for d in domains:
+        for key, table in d.tables.items():
+            if isinstance(table, model.KeyTable):
+                small += key_table(f"{names.upper_snake(d.id)}_{names.upper_snake(key)}", table)
+            elif table.large:
+                name = f"{names.pascal(d.id)}{names.pascal(key)}Data"
+                out[f"{name}.java"] = data_file(p, name, row_table("ROWS", table))
+            else:
+                small += row_table(f"{names.upper_snake(d.id)}_{names.upper_snake(key)}", table)
+    return {"Data.java": data_file(p, "Data", small), **out}
+
+
 def render(domains: list[model.Domain]) -> dict[str, str]:
-    """Return the three Java files, keyed by path relative to the repo root."""
-    return {
-        f"{OUT}/Generated.java": dispatch_file(domains),
-        f"{OUT}/Pins.java": pin_file(domains),
-        DATA_OUT: data_file(domains),
-    }
+    """Return the Java files of both modules, keyed by path relative to the repo root."""
+    out: dict[str, str] = {}
+    for package, p in PACKAGES.items():
+        own = [d for d in domains if d.package == package]
+        out[f"{p.path('test')}/conformance/Generated.java"] = dispatch_file(p, own)
+        out[f"{p.path('test')}/conformance/Pins.java"] = pin_file(p, own)
+        if any(d.tables for d in own):
+            out.update({f"{p.path('main')}/{name}": text for name, text in data(p, own).items()})
+    return out

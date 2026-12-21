@@ -62,7 +62,7 @@ typedef PinIeFormat = String Function(String value, String uf);
 const PinIeFormat pinIeFormat = ie.format;
 typedef PinIeParse = String Function(String value, String uf);
 const PinIeParse pinIeParse = ie.parse;
-typedef PinMunicipalityGetByCode = municipality.Municipality? Function(
+typedef PinMunicipalityGetByCode = municipality.MunicipalityInfo? Function(
   String code,
 );
 const PinMunicipalityGetByCode pinMunicipalityGetByCode =
@@ -89,7 +89,7 @@ typedef PinPixCodeIsValid = bool Function(String value);
 const PinPixCodeIsValid pinPixCodeIsValid = pix_code.isValid;
 typedef PinPixCodeGetInfo = pix_code.PixCodeInfo Function(String value);
 const PinPixCodeGetInfo pinPixCodeGetInfo = pix_code.getInfo;
-typedef PinPixCodeBuild = String Function(pix_code.PixCodeInput input);
+typedef PinPixCodeBuild = String Function(pix_code.PixCodeInput fields);
 const PinPixCodeBuild pinPixCodeBuild = pix_code.build;
 typedef PinBoletoIsValid = bool Function(String value);
 const PinBoletoIsValid pinBoletoIsValid = boleto.isValid;

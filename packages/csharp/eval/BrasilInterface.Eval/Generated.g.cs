@@ -34,7 +34,7 @@ internal delegate string PinRenavamGenerate();
 internal delegate bool PinIeIsValid(string? value, string? uf, Ie.IsValidOptions? options);
 internal delegate string PinIeFormat(string? value, string? uf);
 internal delegate string PinIeParse(string? value, string? uf);
-internal delegate Municipality? PinMunicipalityGetByCode(string? code);
+internal delegate MunicipalityInfo? PinMunicipalityGetByCode(string? code);
 internal delegate string? PinMunicipalityGetCodeByName(string? name, string? uf);
 internal delegate string PinCurrencyFormat(string? value);
 internal delegate string PinCurrencyConvertToWords(string? value, Currency.ConvertToWordsOptions? options);
@@ -42,7 +42,7 @@ internal delegate bool PinDateIsHoliday(string? date, Date.IsHolidayOptions? opt
 internal delegate IReadOnlyList<Holiday> PinDateGetHolidays(long year, Date.GetHolidaysOptions? options);
 internal delegate bool PinPixCodeIsValid(string? value);
 internal delegate PixCodeInfo PinPixCodeGetInfo(string? value);
-internal delegate string PinPixCodeBuild(PixCodeInput? input);
+internal delegate string PinPixCodeBuild(PixCodeInput? fields);
 internal delegate bool PinBoletoIsValid(string? value);
 internal delegate string PinBoletoParse(string? value);
 internal delegate BoletoInfo PinBoletoGetInfo(string? value, Boleto.GetInfoOptions? options);

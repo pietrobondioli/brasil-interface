@@ -311,7 +311,7 @@ pin_ie_parse: PinIeParse = ie.parse
 class PinMunicipalityGetByCode(Protocol):
     """Signature of municipality.getByCode. pyright checks the library against it."""
 
-    def __call__(self, code: str, /) -> municipality.Municipality | None:
+    def __call__(self, code: str, /) -> municipality.MunicipalityInfo | None:
         """Call the function."""
         ...
 
@@ -405,7 +405,7 @@ pin_pix_code_get_info: PinPixCodeGetInfo = pix_code.get_info
 class PinPixCodeBuild(Protocol):
     """Signature of pixCode.build. pyright checks the library against it."""
 
-    def __call__(self, input: pix_code.PixCodeInput, /) -> str:
+    def __call__(self, fields: pix_code.PixCodeInput, /) -> str:
         """Call the function."""
         ...
 

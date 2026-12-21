@@ -75,7 +75,7 @@ final class Pins
         $ieFormat = Ie::format(...);
         /** @var \Closure(mixed, mixed): (string) $ieParse */
         $ieParse = Ie::parse(...);
-        /** @var \Closure(mixed): (\BrasilInterface\Municipality|null) $municipalityGetByCode */
+        /** @var \Closure(mixed): (\BrasilInterface\MunicipalityInfo|null) $municipalityGetByCode */
         $municipalityGetByCode = Municipality::getByCode(...);
         /** @var \Closure(mixed, mixed): (string|null) $municipalityGetCodeByName */
         $municipalityGetCodeByName = Municipality::getCodeByName(...);
