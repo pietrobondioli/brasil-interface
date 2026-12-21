@@ -43,6 +43,9 @@ internal static class Program
                 {
                     ["kind"] = JsonValue.Create(KindName(e.Kind)),
                     ["function"] = JsonValue.Create(e.Function),
+                    ["message"] = JsonValue.Create(e.Message),
+                    ["rule"] = JsonValue.Create(e.Rule),
+                    ["field"] = JsonValue.Create(e.Field),
                 },
             };
         }

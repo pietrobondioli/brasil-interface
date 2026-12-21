@@ -24,7 +24,7 @@ internal static class Text
         string uf = code.ToUpperInvariant();
         if (code.Length != 2 || !char.IsAsciiLetter(code[0]) || !char.IsAsciiLetter(code[1]) || Array.IndexOf(Ufs, uf) < 0)
         {
-            throw new BrasilInterfaceApiException(ApiErrorKind.InvalidArgument, fn, $"{fn}: uf is not one of the 27 codes");
+            throw BrasilInterfaceApiException.BadArgument(fn, "uf", "uf is not one of the 27 codes");
         }
 
         return uf;
@@ -36,7 +36,7 @@ internal static class Text
         string code = Trimmed(value);
         if (code.Length != 7 || code.AsSpan().IndexOfAnyExceptInRange('0', '9') >= 0)
         {
-            throw new BrasilInterfaceApiException(ApiErrorKind.InvalidArgument, fn, $"{fn}: code is not 7 digits");
+            throw BrasilInterfaceApiException.BadArgument(fn, "code", "code is not 7 digits");
         }
 
         return code;

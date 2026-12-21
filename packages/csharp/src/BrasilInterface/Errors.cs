@@ -22,7 +22,7 @@ public sealed class BrasilInterfaceException : Exception
 {
     /// <summary>Standard forms (CA1032): the kind is InvalidInput and the function is empty.</summary>
     public BrasilInterfaceException()
-        : this(ErrorKind.InvalidInput, string.Empty, string.Empty)
+        : this(ErrorKind.InvalidInput, string.Empty, "invalid input")
     {
     }
 
@@ -39,19 +39,30 @@ public sealed class BrasilInterfaceException : Exception
         Function = string.Empty;
     }
 
-    /// <summary>The full form: the kind, the spec id of the function, and the message.</summary>
-    public BrasilInterfaceException(ErrorKind kind, string function, string message)
+    /// <summary>The full form: the kind, the spec id of the function, the message, and the field an invalid_argument names.</summary>
+    public BrasilInterfaceException(ErrorKind kind, string function, string message, string? field = null)
         : base(message)
     {
         Kind = kind;
         Function = function;
+        Field = field;
     }
+
+    /// <summary>The error for a bad argument, option or record field. The field is always named (C-ERR-3).</summary>
+    internal static BrasilInterfaceException BadArgument(string function, string field, string message) =>
+        new(ErrorKind.InvalidArgument, function, $"{function}: {message}", field);
 
     /// <summary>The kind of the error.</summary>
     public ErrorKind Kind { get; }
 
     /// <summary>The spec id of the function that raised it, e.g. cpf.format; empty for the standard forms.</summary>
     public string Function { get; }
+
+    /// <summary>The argument, option or record field that is wrong, or null when the error does not say.</summary>
+    public string? Field { get; }
+
+    /// <summary>The rule id that failed. No rule fills it yet, so it is always null (C-ERR-3).</summary>
+    public string? Rule { get; }
 }
 
 /// <summary>A null options argument is a bad option (C-ERR-3): invalid_argument.</summary>
@@ -61,10 +72,7 @@ internal static class Options
     {
         if (options is null)
         {
-            throw new BrasilInterfaceException(
-                ErrorKind.InvalidArgument,
-                function,
-                $"{function}: options must not be null");
+            throw BrasilInterfaceException.BadArgument(function, "options", "options must not be null");
         }
     }
 }

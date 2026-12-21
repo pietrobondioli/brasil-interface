@@ -149,7 +149,7 @@ public static class Boleto
         long day = from + (((factor - first) % Cycle) + Cycle) % Cycle;
         if (!IsoDate.InRange(day))
         {
-            throw Fail(ErrorKind.InvalidArgument, "asOf puts the due date outside years 0001 to 9999");
+            throw BrasilInterfaceException.BadArgument("boleto.getInfo", "asOf", "asOf puts the due date outside years 0001 to 9999");
         }
 
         return IsoDate.Of(day);
@@ -165,7 +165,7 @@ public static class Boleto
 
         return IsoDate.ParseDay(asOf) is { } day
             ? day - Cycle / 2 + 1
-            : throw Fail(ErrorKind.InvalidArgument, "asOf is not an ISO date");
+            : throw BrasilInterfaceException.BadArgument("boleto.getInfo", "asOf", "asOf is not an ISO date");
     }
 
     /// <summary>Fields of an arrecadacao barcode (R21, R22).</summary>

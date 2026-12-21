@@ -159,6 +159,47 @@ public class ClientTests
         Assert.Null(error.RetryAfter);
     }
 
+    [Theory]
+    [InlineData("7", 7)]
+    [InlineData(" \t7\t ", 7)]
+    [InlineData("Sun, 06 Nov 1994 08:49:37 GMT", 0)]
+    [InlineData("\tSunday, 06-Nov-94 08:49:37 GMT ", 0)]
+    [InlineData("Sun Nov  6 08:49:37 1994", 0)]
+    public void ARetryAfterInAnyFormIsItsWait(string header, int seconds)
+    {
+        Assert.Equal(TimeSpan.FromSeconds(seconds), Http.RetryAfterOf(header));
+    }
+
+    [Theory]
+    [InlineData("soon")]
+    [InlineData("")]
+    [InlineData("Sun, 31 Feb 2027 08:49:37 GMT")]
+    [InlineData("Sun, 06 Mai 1994 08:49:37 GMT")]
+    [InlineData("Sun, 06 Nov 1994 25:00:00 GMT")]
+    [InlineData("Sun, 06 Nov 1994 08:49:37")]
+    public void TextInNoFormOfRetryAfterGivesNoWait(string header)
+    {
+        Assert.Null(Http.RetryAfterOf(header));
+    }
+
+    [Fact]
+    public void ALongDelaySecondsIsClampedToTheLargestSpan()
+    {
+        Assert.Equal(TimeSpan.MaxValue, Http.RetryAfterOf("99999999999999999999"));
+    }
+
+    [Fact]
+    public void ATwoDigitYearIsThisCenturyUnlessThatIsOver50YearsAhead()
+    {
+        DateTime now = DateTime.UtcNow;
+        string twoDaysOn = now.AddDays(2).ToString("dddd, dd-MMM-yy HH:mm:ss 'GMT'", CultureInfo.InvariantCulture);
+        Assert.True(Http.RetryAfterOf(twoDaysOn) is { } wait && wait > TimeSpan.FromDays(1.9) && wait <= TimeSpan.FromDays(2));
+
+        // Sixty years on reads as forty years back, which is in the past: the limit is 50 years ahead (C-NET-3).
+        string sixtyYearsOn = now.AddYears(60).ToString("dddd, dd-MMM-yy HH:mm:ss 'GMT'", CultureInfo.InvariantCulture);
+        Assert.Equal(TimeSpan.Zero, Http.RetryAfterOf(sixtyYearsOn));
+    }
+
     [Fact]
     public async Task ReplyShapesThatAreNotTheDocumentedOnesAreUpstream()
     {

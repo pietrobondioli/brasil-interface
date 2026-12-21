@@ -22,7 +22,15 @@ internal static class Http
     private static readonly Regex AgentForm = new(@"\A *[!-~][ -~]*\z", RegexOptions.CultureInvariant);
     private static readonly Regex UrlForm = new(@"\A[!-~]+\z", RegexOptions.CultureInvariant);
     private static readonly Regex SecondsForm = new(@"\A[0-9]+\z", RegexOptions.CultureInvariant);
-    private static readonly Regex DateForm = new(@"\A[A-Z][a-z]{2}, [0-9]{2} [A-Z][a-z]{2} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT\z", RegexOptions.CultureInvariant);
+
+    // The three forms of an HTTP date (RFC 9110, section 5.6.7). Names are read as English text, never by culture.
+    private static readonly Regex[] DateForms =
+    [
+        new(@"\A[A-Z][a-z]{2}, (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) (?<year>[0-9]{4}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT\z", RegexOptions.CultureInvariant),
+        new(@"\A[A-Z][a-z]{5,8}, (?<day>[0-9]{2})-(?<month>[A-Z][a-z]{2})-(?<year>[0-9]{2}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT\z", RegexOptions.CultureInvariant),
+        new(@"\A[A-Z][a-z]{2} (?<month>[A-Z][a-z]{2}) (?<day>[ 0-9][0-9]) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) (?<year>[0-9]{4})\z", RegexOptions.CultureInvariant),
+    ];
+    private static readonly string[] Months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
     /// <summary>The shared transport. Its own deadline is off: each request sets its own (C-NET-2). Tests replace it to see the default hosts without a live call.</summary>
     internal static HttpClient Shared { get; set; } = new(new OneTryHandler())
@@ -30,48 +38,91 @@ internal static class Http
         Timeout = System.Threading.Timeout.InfiniteTimeSpan,
     };
 
-    /// <summary>The client for a call, or invalid_argument for a timeout of 0 or less.</summary>
+    /// <summary>The client for a call, or invalid_argument for a bad timeout, baseUrl or userAgent, before any request (C-NET-2).</summary>
     internal static Client ClientOf(string fn, string defaultRoot, ClientOptions? options)
     {
         ClientOptions given = options ?? new ClientOptions();
         if (given.Timeout <= TimeSpan.Zero)
         {
-            throw new BrasilInterfaceApiException(ApiErrorKind.InvalidArgument, fn, $"{fn}: timeout must be above 0");
+            throw BrasilInterfaceApiException.BadArgument(fn, "timeout", "timeout must be above 0");
         }
 
+        // OriginalString, not Query: a bare ? or # leaves no query or fragment to read, and the path would be swallowed.
         Uri? baseUrl = given.BaseUrl;
-        if (baseUrl is not null && (!baseUrl.IsAbsoluteUri || baseUrl.Scheme is not ("http" or "https") || baseUrl.Host.Length == 0 || baseUrl.Port == 0 || !UrlForm.IsMatch(baseUrl.OriginalString)))
+        if (baseUrl is not null && (!baseUrl.IsAbsoluteUri || baseUrl.Scheme is not ("http" or "https") || baseUrl.Host.Length == 0 || baseUrl.Port == 0 || !UrlForm.IsMatch(baseUrl.OriginalString) || baseUrl.OriginalString.IndexOfAny(['?', '#']) >= 0))
         {
-            throw new BrasilInterfaceApiException(ApiErrorKind.InvalidArgument, fn, $"{fn}: baseUrl must be an absolute http or https URL with a host");
+            throw BrasilInterfaceApiException.BadArgument(fn, "baseUrl", "baseUrl must be an absolute http or https URL with a host and no ? or #");
         }
 
         string agent = given.UserAgent ?? $"brasil-interface/{Version}";
         if (!AgentForm.IsMatch(agent))
         {
-            throw new BrasilInterfaceApiException(ApiErrorKind.InvalidArgument, fn, $"{fn}: userAgent must be printable ASCII");
+            throw BrasilInterfaceApiException.BadArgument(fn, "userAgent", "userAgent must be printable ASCII");
         }
 
         string root = baseUrl?.AbsoluteUri ?? defaultRoot;
         return new Client(fn, root.EndsWith('/') ? root[..^1] : root, given.Timeout, agent);
     }
 
-    /// <summary>Seconds or an HTTP date give the wait; a date in the past gives none; any other text gives null.</summary>
+    /// <summary>Seconds or an HTTP date give the wait, 0 for a date in the past; text in neither form gives null (C-NET-3).</summary>
     internal static TimeSpan? RetryAfterOf(string header)
     {
-        if (SecondsForm.IsMatch(header))
+        string text = header.Trim(' ', '\t');
+        if (SecondsForm.IsMatch(text))
         {
-            double seconds = double.Parse(header, CultureInfo.InvariantCulture);
+            double seconds = double.Parse(text, CultureInfo.InvariantCulture);
             return seconds >= TimeSpan.MaxValue.TotalSeconds ? TimeSpan.MaxValue : TimeSpan.FromSeconds(seconds);
         }
 
-        if (DateForm.IsMatch(header)
-            && DateTimeOffset.TryParseExact(header, "ddd, dd MMM yyyy HH:mm:ss 'GMT'", CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out DateTimeOffset when))
+        if (HttpDateOf(text) is not { } when)
         {
-            TimeSpan wait = when - DateTimeOffset.UtcNow;
-            return wait > TimeSpan.Zero ? wait : TimeSpan.Zero;
+            return null;
         }
 
-        return null;
+        TimeSpan wait = when - DateTimeOffset.UtcNow;
+        return wait > TimeSpan.Zero ? wait : TimeSpan.Zero;
+    }
+
+    /// <summary>The instant of an HTTP date in one of its three forms, or null for other text or a date that does not exist.</summary>
+    private static DateTimeOffset? HttpDateOf(string text)
+    {
+        Match? match = DateForms.Select(form => form.Match(text)).FirstOrDefault(found => found.Success);
+        if (match is null)
+        {
+            return null;
+        }
+
+        int year = int.Parse(match.Groups["year"].Value, CultureInfo.InvariantCulture);
+        if (match.Groups["year"].Length == 2)
+        {
+            year = FullYear(year);
+        }
+
+        string[] clock = match.Groups["time"].Value.Split(':');
+        try
+        {
+            // A month of 0 (an unknown name) or a day or hour out of range throws: the date gives none.
+            return new DateTimeOffset(
+                year,
+                Array.IndexOf(Months, match.Groups["month"].Value) + 1,
+                int.Parse(match.Groups["day"].Value, CultureInfo.InvariantCulture),
+                int.Parse(clock[0], CultureInfo.InvariantCulture),
+                int.Parse(clock[1], CultureInfo.InvariantCulture),
+                int.Parse(clock[2], CultureInfo.InvariantCulture),
+                TimeSpan.Zero);
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>A two-digit year is in this century, or in the last one when that would be over 50 years ahead (C-NET-3). DateTime.Year is always Gregorian.</summary>
+    private static int FullYear(int year)
+    {
+        int now = DateTime.UtcNow.Year;
+        int near = now - now % 100 + year;
+        return near > now + 50 ? near - 100 : near;
     }
 
     /// <summary>One request, with no retry. A 429 raises here; any other status comes back.</summary>
@@ -87,7 +138,8 @@ internal static class Http
             using HttpResponseMessage response = await http.SendAsync(request, cancel.Token).ConfigureAwait(false);
             if (response.StatusCode == System.Net.HttpStatusCode.TooManyRequests)
             {
-                string header = response.Headers.TryGetValues("Retry-After", out IEnumerable<string>? values) ? values.First() : "";
+                // NonValidated gives the header as the server sent it; the typed RetryAfter would reformat some forms.
+                string header = response.Headers.NonValidated.TryGetValues("Retry-After", out var values) ? values.First() : "";
                 throw new BrasilInterfaceApiException(ApiErrorKind.RateLimited, client.Fn, $"{client.Fn}: HTTP 429", RetryAfterOf(header));
             }
 

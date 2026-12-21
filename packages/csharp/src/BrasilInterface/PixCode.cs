@@ -199,7 +199,7 @@ public static class PixCode
 
     /// <summary>The field of build is wrong (R34).</summary>
     private static BrasilInterfaceException BadField(string field) =>
-        new(ErrorKind.InvalidArgument, "pixCode.build", $"pixCode.build: bad {field}");
+        BrasilInterfaceException.BadArgument("pixCode.build", field, $"bad {field}");
 
     /// <summary>True when the value is a valid static Pix code with its CRC right.</summary>
     public static bool IsValid(string? value) => Read(value)?.CrcOk == true;

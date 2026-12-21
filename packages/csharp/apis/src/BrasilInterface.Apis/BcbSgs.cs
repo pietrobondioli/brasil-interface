@@ -35,14 +35,14 @@ public static class BcbSgs
         Client client = Http.ClientOf(fn, DefaultRoot, options);
         if (code is < 1 or > MaxSafeInteger)
         {
-            throw new BrasilInterfaceApiException(ApiErrorKind.InvalidArgument, fn, $"{fn}: code must be a safe integer of 1 or more");
+            throw BrasilInterfaceApiException.BadArgument(fn, "code", "code must be a safe integer of 1 or more");
         }
 
         int start = DayOf(fn, startDate);
         int end = DayOf(fn, endDate);
         if (start > end)
         {
-            throw new BrasilInterfaceApiException(ApiErrorKind.InvalidArgument, fn, $"{fn}: startDate is after endDate");
+            throw BrasilInterfaceApiException.BadArgument(fn, "startDate", "startDate is after endDate");
         }
 
         var points = new List<SeriesPoint>();

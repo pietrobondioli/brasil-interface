@@ -46,13 +46,16 @@ internal static class Program
         }
     }
 
-    /// <summary>The kind, the function, and retryAfter in whole seconds (rounded half up, as the protocol counts them).</summary>
+    /// <summary>The five C-ERR-3 fields, and retryAfter in whole seconds (rounded half up, as the protocol counts them).</summary>
     private static JsonObject ErrorReply(BrasilInterfaceApiException e)
     {
         var reply = new JsonObject
         {
             ["kind"] = KindName(e.Kind),
             ["function"] = e.Function,
+            ["message"] = e.Message,
+            ["rule"] = JsonValue.Create(e.Rule),
+            ["field"] = JsonValue.Create(e.Field),
         };
         if (e.RetryAfter is { } wait)
         {

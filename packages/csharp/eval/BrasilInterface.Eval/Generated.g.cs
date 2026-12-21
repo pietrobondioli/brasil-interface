@@ -9,6 +9,18 @@ namespace BrasilInterface.Eval;
 
 // Signature pins: each delegate matches one public method of the library, so a drift in the
 // library fails to compile here.
+internal delegate bool PinBoletoIsValid(string? value);
+internal delegate string PinBoletoParse(string? value);
+internal delegate BoletoInfo PinBoletoGetInfo(string? value);
+internal delegate BoletoInfo PinBoletoGetInfoWithOptions(string? value, Boleto.GetInfoOptions? options);
+internal delegate bool PinCnhIsValid(string? value);
+internal delegate string PinCnhParse(string? value);
+internal delegate string PinCnhGenerate();
+internal delegate bool PinCnpjIsValid(string? value);
+internal delegate string PinCnpjFormat(string? value);
+internal delegate string PinCnpjParse(string? value);
+internal delegate string PinCnpjGenerate();
+internal delegate string PinCnpjGenerateWithOptions(Cnpj.GenerateOptions? options);
 internal delegate bool PinCpfIsValid(string? value);
 internal delegate string PinCpfFormat(string? value);
 internal delegate string PinCpfFormatWithOptions(string? value, Cpf.FormatOptions? options);
@@ -16,32 +28,6 @@ internal delegate string PinCpfParse(string? value);
 internal delegate string PinCpfGenerate();
 internal delegate string PinCpfGenerateWithOptions(Cpf.GenerateOptions? options);
 internal delegate CpfInfo PinCpfGetInfo(string? value);
-internal delegate bool PinCnpjIsValid(string? value);
-internal delegate string PinCnpjFormat(string? value);
-internal delegate string PinCnpjParse(string? value);
-internal delegate string PinCnpjGenerate();
-internal delegate string PinCnpjGenerateWithOptions(Cnpj.GenerateOptions? options);
-internal delegate bool PinPisIsValid(string? value);
-internal delegate string PinPisFormat(string? value);
-internal delegate string PinPisParse(string? value);
-internal delegate string PinPisGenerate();
-internal delegate string PinPisGenerateWithOptions(Pis.GenerateOptions? options);
-internal delegate bool PinCnhIsValid(string? value);
-internal delegate string PinCnhParse(string? value);
-internal delegate string PinCnhGenerate();
-internal delegate bool PinVoterIdIsValid(string? value);
-internal delegate bool PinVoterIdIsValidWithOptions(string? value, VoterId.IsValidOptions? options);
-internal delegate string PinVoterIdParse(string? value);
-internal delegate string PinVoterIdGenerate();
-internal delegate VoterIdInfo PinVoterIdGetInfo(string? value);
-internal delegate bool PinRenavamIsValid(string? value);
-internal delegate string PinRenavamGenerate();
-internal delegate bool PinIeIsValid(string? value, string? uf);
-internal delegate bool PinIeIsValidWithOptions(string? value, string? uf, Ie.IsValidOptions? options);
-internal delegate string PinIeFormat(string? value, string? uf);
-internal delegate string PinIeParse(string? value, string? uf);
-internal delegate MunicipalityInfo? PinMunicipalityGetByCode(string? code);
-internal delegate string? PinMunicipalityGetCodeByName(string? name, string? uf);
 internal delegate string PinCurrencyFormat(string? value);
 internal delegate string PinCurrencyConvertToWords(string? value);
 internal delegate string PinCurrencyConvertToWordsWithOptions(string? value, Currency.ConvertToWordsOptions? options);
@@ -49,16 +35,42 @@ internal delegate bool PinBrDateIsHoliday(string? date);
 internal delegate bool PinBrDateIsHolidayWithOptions(string? date, BrDate.IsHolidayOptions? options);
 internal delegate IReadOnlyList<Holiday> PinBrDateGetHolidays(long year);
 internal delegate IReadOnlyList<Holiday> PinBrDateGetHolidaysWithOptions(long year, BrDate.GetHolidaysOptions? options);
+internal delegate bool PinIeIsValid(string? value, string? uf);
+internal delegate bool PinIeIsValidWithOptions(string? value, string? uf, Ie.IsValidOptions? options);
+internal delegate string PinIeFormat(string? value, string? uf);
+internal delegate string PinIeParse(string? value, string? uf);
+internal delegate MunicipalityInfo? PinMunicipalityGetByCode(string? code);
+internal delegate string? PinMunicipalityGetCodeByName(string? name, string? uf);
+internal delegate bool PinPisIsValid(string? value);
+internal delegate string PinPisFormat(string? value);
+internal delegate string PinPisParse(string? value);
+internal delegate string PinPisGenerate();
+internal delegate string PinPisGenerateWithOptions(Pis.GenerateOptions? options);
 internal delegate bool PinPixCodeIsValid(string? value);
 internal delegate PixCodeInfo PinPixCodeGetInfo(string? value);
 internal delegate string PinPixCodeBuild(PixCodeInput? fields);
-internal delegate bool PinBoletoIsValid(string? value);
-internal delegate string PinBoletoParse(string? value);
-internal delegate BoletoInfo PinBoletoGetInfo(string? value);
-internal delegate BoletoInfo PinBoletoGetInfoWithOptions(string? value, Boleto.GetInfoOptions? options);
+internal delegate bool PinRenavamIsValid(string? value);
+internal delegate string PinRenavamGenerate();
+internal delegate bool PinVoterIdIsValid(string? value);
+internal delegate bool PinVoterIdIsValidWithOptions(string? value, VoterId.IsValidOptions? options);
+internal delegate string PinVoterIdParse(string? value);
+internal delegate string PinVoterIdGenerate();
+internal delegate VoterIdInfo PinVoterIdGetInfo(string? value);
 
 internal static class Pins
 {
+    internal static readonly PinBoletoIsValid BoletoIsValid = Boleto.IsValid;
+    internal static readonly PinBoletoParse BoletoParse = Boleto.Parse;
+    internal static readonly PinBoletoGetInfo BoletoGetInfo = Boleto.GetInfo;
+    internal static readonly PinBoletoGetInfoWithOptions BoletoGetInfoWithOptions = Boleto.GetInfo;
+    internal static readonly PinCnhIsValid CnhIsValid = Cnh.IsValid;
+    internal static readonly PinCnhParse CnhParse = Cnh.Parse;
+    internal static readonly PinCnhGenerate CnhGenerate = Cnh.Generate;
+    internal static readonly PinCnpjIsValid CnpjIsValid = Cnpj.IsValid;
+    internal static readonly PinCnpjFormat CnpjFormat = Cnpj.Format;
+    internal static readonly PinCnpjParse CnpjParse = Cnpj.Parse;
+    internal static readonly PinCnpjGenerate CnpjGenerate = Cnpj.Generate;
+    internal static readonly PinCnpjGenerateWithOptions CnpjGenerateWithOptions = Cnpj.Generate;
     internal static readonly PinCpfIsValid CpfIsValid = Cpf.IsValid;
     internal static readonly PinCpfFormat CpfFormat = Cpf.Format;
     internal static readonly PinCpfFormatWithOptions CpfFormatWithOptions = Cpf.Format;
@@ -66,32 +78,6 @@ internal static class Pins
     internal static readonly PinCpfGenerate CpfGenerate = Cpf.Generate;
     internal static readonly PinCpfGenerateWithOptions CpfGenerateWithOptions = Cpf.Generate;
     internal static readonly PinCpfGetInfo CpfGetInfo = Cpf.GetInfo;
-    internal static readonly PinCnpjIsValid CnpjIsValid = Cnpj.IsValid;
-    internal static readonly PinCnpjFormat CnpjFormat = Cnpj.Format;
-    internal static readonly PinCnpjParse CnpjParse = Cnpj.Parse;
-    internal static readonly PinCnpjGenerate CnpjGenerate = Cnpj.Generate;
-    internal static readonly PinCnpjGenerateWithOptions CnpjGenerateWithOptions = Cnpj.Generate;
-    internal static readonly PinPisIsValid PisIsValid = Pis.IsValid;
-    internal static readonly PinPisFormat PisFormat = Pis.Format;
-    internal static readonly PinPisParse PisParse = Pis.Parse;
-    internal static readonly PinPisGenerate PisGenerate = Pis.Generate;
-    internal static readonly PinPisGenerateWithOptions PisGenerateWithOptions = Pis.Generate;
-    internal static readonly PinCnhIsValid CnhIsValid = Cnh.IsValid;
-    internal static readonly PinCnhParse CnhParse = Cnh.Parse;
-    internal static readonly PinCnhGenerate CnhGenerate = Cnh.Generate;
-    internal static readonly PinVoterIdIsValid VoterIdIsValid = VoterId.IsValid;
-    internal static readonly PinVoterIdIsValidWithOptions VoterIdIsValidWithOptions = VoterId.IsValid;
-    internal static readonly PinVoterIdParse VoterIdParse = VoterId.Parse;
-    internal static readonly PinVoterIdGenerate VoterIdGenerate = VoterId.Generate;
-    internal static readonly PinVoterIdGetInfo VoterIdGetInfo = VoterId.GetInfo;
-    internal static readonly PinRenavamIsValid RenavamIsValid = Renavam.IsValid;
-    internal static readonly PinRenavamGenerate RenavamGenerate = Renavam.Generate;
-    internal static readonly PinIeIsValid IeIsValid = Ie.IsValid;
-    internal static readonly PinIeIsValidWithOptions IeIsValidWithOptions = Ie.IsValid;
-    internal static readonly PinIeFormat IeFormat = Ie.Format;
-    internal static readonly PinIeParse IeParse = Ie.Parse;
-    internal static readonly PinMunicipalityGetByCode MunicipalityGetByCode = Municipality.GetByCode;
-    internal static readonly PinMunicipalityGetCodeByName MunicipalityGetCodeByName = Municipality.GetCodeByName;
     internal static readonly PinCurrencyFormat CurrencyFormat = Currency.Format;
     internal static readonly PinCurrencyConvertToWords CurrencyConvertToWords = Currency.ConvertToWords;
     internal static readonly PinCurrencyConvertToWordsWithOptions CurrencyConvertToWordsWithOptions = Currency.ConvertToWords;
@@ -99,13 +85,27 @@ internal static class Pins
     internal static readonly PinBrDateIsHolidayWithOptions BrDateIsHolidayWithOptions = BrDate.IsHoliday;
     internal static readonly PinBrDateGetHolidays BrDateGetHolidays = BrDate.GetHolidays;
     internal static readonly PinBrDateGetHolidaysWithOptions BrDateGetHolidaysWithOptions = BrDate.GetHolidays;
+    internal static readonly PinIeIsValid IeIsValid = Ie.IsValid;
+    internal static readonly PinIeIsValidWithOptions IeIsValidWithOptions = Ie.IsValid;
+    internal static readonly PinIeFormat IeFormat = Ie.Format;
+    internal static readonly PinIeParse IeParse = Ie.Parse;
+    internal static readonly PinMunicipalityGetByCode MunicipalityGetByCode = Municipality.GetByCode;
+    internal static readonly PinMunicipalityGetCodeByName MunicipalityGetCodeByName = Municipality.GetCodeByName;
+    internal static readonly PinPisIsValid PisIsValid = Pis.IsValid;
+    internal static readonly PinPisFormat PisFormat = Pis.Format;
+    internal static readonly PinPisParse PisParse = Pis.Parse;
+    internal static readonly PinPisGenerate PisGenerate = Pis.Generate;
+    internal static readonly PinPisGenerateWithOptions PisGenerateWithOptions = Pis.Generate;
     internal static readonly PinPixCodeIsValid PixCodeIsValid = PixCode.IsValid;
     internal static readonly PinPixCodeGetInfo PixCodeGetInfo = PixCode.GetInfo;
     internal static readonly PinPixCodeBuild PixCodeBuild = PixCode.Build;
-    internal static readonly PinBoletoIsValid BoletoIsValid = Boleto.IsValid;
-    internal static readonly PinBoletoParse BoletoParse = Boleto.Parse;
-    internal static readonly PinBoletoGetInfo BoletoGetInfo = Boleto.GetInfo;
-    internal static readonly PinBoletoGetInfoWithOptions BoletoGetInfoWithOptions = Boleto.GetInfo;
+    internal static readonly PinRenavamIsValid RenavamIsValid = Renavam.IsValid;
+    internal static readonly PinRenavamGenerate RenavamGenerate = Renavam.Generate;
+    internal static readonly PinVoterIdIsValid VoterIdIsValid = VoterId.IsValid;
+    internal static readonly PinVoterIdIsValidWithOptions VoterIdIsValidWithOptions = VoterId.IsValid;
+    internal static readonly PinVoterIdParse VoterIdParse = VoterId.Parse;
+    internal static readonly PinVoterIdGenerate VoterIdGenerate = VoterId.Generate;
+    internal static readonly PinVoterIdGetInfo VoterIdGetInfo = VoterId.GetInfo;
 }
 
 // Request id -> call. Only the library error type becomes `error` (see Program.cs).
@@ -114,42 +114,42 @@ internal static class Registry
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {
+            ["boleto.isValid"] = r => Boleto.IsValid(Args.Str(r, 0)),
+            ["boleto.parse"] = r => Boleto.Parse(Args.Str(r, 0)),
+            ["boleto.getInfo"] = r => Boleto.GetInfo(Args.Str(r, 0), new Boleto.GetInfoOptions { AsOf = Args.Text(r, "asOf") }),
+            ["cnh.isValid"] = r => Cnh.IsValid(Args.Str(r, 0)),
+            ["cnh.parse"] = r => Cnh.Parse(Args.Str(r, 0)),
+            ["cnh.generate"] = r => Cnh.Generate(),
+            ["cnpj.isValid"] = r => Cnpj.IsValid(Args.Str(r, 0)),
+            ["cnpj.format"] = r => Cnpj.Format(Args.Str(r, 0)),
+            ["cnpj.parse"] = r => Cnpj.Parse(Args.Str(r, 0)),
+            ["cnpj.generate"] = r => Cnpj.Generate(new Cnpj.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
             ["cpf.isValid"] = r => Cpf.IsValid(Args.Str(r, 0)),
             ["cpf.format"] = r => Cpf.Format(Args.Str(r, 0), new Cpf.FormatOptions { Obfuscate = Args.Flag(r, "obfuscate", false) }),
             ["cpf.parse"] = r => Cpf.Parse(Args.Str(r, 0)),
             ["cpf.generate"] = r => Cpf.Generate(new Cpf.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
             ["cpf.getInfo"] = r => Cpf.GetInfo(Args.Str(r, 0)),
-            ["cnpj.isValid"] = r => Cnpj.IsValid(Args.Str(r, 0)),
-            ["cnpj.format"] = r => Cnpj.Format(Args.Str(r, 0)),
-            ["cnpj.parse"] = r => Cnpj.Parse(Args.Str(r, 0)),
-            ["cnpj.generate"] = r => Cnpj.Generate(new Cnpj.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
-            ["pis.isValid"] = r => Pis.IsValid(Args.Str(r, 0)),
-            ["pis.format"] = r => Pis.Format(Args.Str(r, 0)),
-            ["pis.parse"] = r => Pis.Parse(Args.Str(r, 0)),
-            ["pis.generate"] = r => Pis.Generate(new Pis.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
-            ["cnh.isValid"] = r => Cnh.IsValid(Args.Str(r, 0)),
-            ["cnh.parse"] = r => Cnh.Parse(Args.Str(r, 0)),
-            ["cnh.generate"] = r => Cnh.Generate(),
-            ["voterId.isValid"] = r => VoterId.IsValid(Args.Str(r, 0), new VoterId.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
-            ["voterId.parse"] = r => VoterId.Parse(Args.Str(r, 0)),
-            ["voterId.generate"] = r => VoterId.Generate(),
-            ["voterId.getInfo"] = r => VoterId.GetInfo(Args.Str(r, 0)),
-            ["renavam.isValid"] = r => Renavam.IsValid(Args.Str(r, 0)),
-            ["renavam.generate"] = r => Renavam.Generate(),
+            ["currency.format"] = r => Currency.Format(Args.Str(r, 0)),
+            ["currency.convertToWords"] = r => Currency.ConvertToWords(Args.Str(r, 0), new Currency.ConvertToWordsOptions { Fourteen = Args.Choice<Fourteen>(r, "fourteen", "quatorze") }),
+            ["date.isHoliday"] = r => BrDate.IsHoliday(Args.Str(r, 0), new BrDate.IsHolidayOptions { Uf = Args.Text(r, "uf") }),
+            ["date.getHolidays"] = r => BrDate.GetHolidays(Args.Whole(r, 0), new BrDate.GetHolidaysOptions { Uf = Args.Text(r, "uf") }),
             ["ie.isValid"] = r => Ie.IsValid(Args.Str(r, 0), Args.Str(r, 1), new Ie.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
             ["ie.format"] = r => Ie.Format(Args.Str(r, 0), Args.Str(r, 1)),
             ["ie.parse"] = r => Ie.Parse(Args.Str(r, 0), Args.Str(r, 1)),
             ["municipality.getByCode"] = r => Municipality.GetByCode(Args.Str(r, 0)),
             ["municipality.getCodeByName"] = r => Municipality.GetCodeByName(Args.Str(r, 0), Args.Str(r, 1)),
-            ["currency.format"] = r => Currency.Format(Args.Str(r, 0)),
-            ["currency.convertToWords"] = r => Currency.ConvertToWords(Args.Str(r, 0), new Currency.ConvertToWordsOptions { Fourteen = Args.Choice<Fourteen>(r, "fourteen", "quatorze") }),
-            ["date.isHoliday"] = r => BrDate.IsHoliday(Args.Str(r, 0), new BrDate.IsHolidayOptions { Uf = Args.Text(r, "uf") }),
-            ["date.getHolidays"] = r => BrDate.GetHolidays(Args.Whole(r, 0), new BrDate.GetHolidaysOptions { Uf = Args.Text(r, "uf") }),
+            ["pis.isValid"] = r => Pis.IsValid(Args.Str(r, 0)),
+            ["pis.format"] = r => Pis.Format(Args.Str(r, 0)),
+            ["pis.parse"] = r => Pis.Parse(Args.Str(r, 0)),
+            ["pis.generate"] = r => Pis.Generate(new Pis.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
             ["pixCode.isValid"] = r => PixCode.IsValid(Args.Str(r, 0)),
             ["pixCode.getInfo"] = r => PixCode.GetInfo(Args.Str(r, 0)),
             ["pixCode.build"] = r => PixCode.Build(Args.Record<PixCodeInput>(r, 0)),
-            ["boleto.isValid"] = r => Boleto.IsValid(Args.Str(r, 0)),
-            ["boleto.parse"] = r => Boleto.Parse(Args.Str(r, 0)),
-            ["boleto.getInfo"] = r => Boleto.GetInfo(Args.Str(r, 0), new Boleto.GetInfoOptions { AsOf = Args.Text(r, "asOf") }),
+            ["renavam.isValid"] = r => Renavam.IsValid(Args.Str(r, 0)),
+            ["renavam.generate"] = r => Renavam.Generate(),
+            ["voterId.isValid"] = r => VoterId.IsValid(Args.Str(r, 0), new VoterId.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
+            ["voterId.parse"] = r => VoterId.Parse(Args.Str(r, 0)),
+            ["voterId.generate"] = r => VoterId.Generate(),
+            ["voterId.getInfo"] = r => VoterId.GetInfo(Args.Str(r, 0)),
         };
 }

@@ -14,7 +14,10 @@ internal static class Args
     internal static string? Text(JsonElement request, string name) =>
         Option(request, name) is { } value ? value.GetString() : null;
 
-    /// <summary>The URL, relative or not, so the client can refuse a relative one. Text no Uri accepts is invalid_argument.</summary>
+    /// <summary>
+    /// The URL as the client gets it. Text no Uri accepts becomes a relative one, which the client refuses as invalid_argument
+    /// for baseUrl, so the error the reply carries is the library's own.
+    /// </summary>
     internal static Uri? Url(JsonElement request, string name)
     {
         if (Text(request, name) is not { } text)
@@ -22,13 +25,7 @@ internal static class Args
             return null;
         }
 
-        if (Uri.TryCreate(text, UriKind.RelativeOrAbsolute, out Uri? url))
-        {
-            return url;
-        }
-
-        string fn = request.GetProperty("fn").GetString() ?? "";
-        throw new BrasilInterfaceApiException(ApiErrorKind.InvalidArgument, fn, $"{fn}: baseUrl is not a URL");
+        return Uri.TryCreate(text, UriKind.RelativeOrAbsolute, out Uri? url) ? url : new Uri("/", UriKind.Relative);
     }
 
     internal static TimeSpan Seconds(JsonElement request, string name, int fallback) =>

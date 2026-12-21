@@ -16,7 +16,7 @@ internal static class Uf
         string upper = code.ToUpperInvariant();
         if (code.Length != 2 || !char.IsAsciiLetter(code[0]) || !char.IsAsciiLetter(code[1]) || !Codes.Contains(upper))
         {
-            throw new BrasilInterfaceException(ErrorKind.InvalidArgument, function, $"{function}: uf is not one of the 27 codes");
+            throw BrasilInterfaceException.BadArgument(function, "uf", "uf is not one of the 27 codes");
         }
 
         return upper;
