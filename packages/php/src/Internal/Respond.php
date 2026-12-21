@@ -19,13 +19,22 @@ final class Respond
             $fn = \is_array($req) ? ($req['fn'] ?? null) : null;
             $args = \is_array($req) ? ($req['args'] ?? []) : [];
             $options = \is_array($req) ? ($req['options'] ?? []) : [];
-            if (!\is_string($fn) || !\is_array($args) || !\is_array($options)) {
+            if (!\is_string($fn) || !\is_array($args)) {
                 throw new \LogicException('malformed request');
+            }
+            if (!\is_array($options)) {
+                throw BrasilInterfaceException::badArgument($fn, 'options', 'options must be an object');
             }
 
             return ['returns' => Registry::call($fn, $args, $options)];
         } catch (BrasilInterfaceException $e) {
-            return ['error' => ['kind' => $e->kind->value, 'function' => $e->function]];
+            return ['error' => [
+                'kind' => $e->kind->value,
+                'function' => $e->function,
+                'message' => $e->getMessage(),
+                'rule' => $e->rule,
+                'field' => $e->field,
+            ]];
         } catch (Throwable $e) {
             return ['crash' => $e::class . ': ' . $e->getMessage()];
         }

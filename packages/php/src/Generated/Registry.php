@@ -94,7 +94,7 @@ final class Registry
             return $value;
         }
 
-        throw new \BrasilInterface\BrasilInterfaceException(\BrasilInterface\ErrorKind::InvalidArgument, $fn, "{$fn}: {$name} must be true or false");
+        throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, "{$name} must be true or false");
     }
 
     /** @param array<mixed> $given */
@@ -106,7 +106,7 @@ final class Registry
             return $value;
         }
 
-        throw new \BrasilInterface\BrasilInterfaceException(\BrasilInterface\ErrorKind::InvalidArgument, $fn, "{$fn}: {$name} must be a string");
+        throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, "{$name} must be a string");
     }
 
     /** @param array<mixed> $given */
@@ -118,6 +118,6 @@ final class Registry
             return $value;
         }
 
-        throw new \BrasilInterface\BrasilInterfaceException(\BrasilInterface\ErrorKind::InvalidArgument, $fn, "{$fn}: {$name} must be a string");
+        throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, "{$name} must be a string");
     }
 }

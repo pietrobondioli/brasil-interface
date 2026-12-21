@@ -18,14 +18,11 @@ class Package:
     out: str
     ns: str
     error: str
-    kind: str
 
 
 PACKAGES = {
-    "core": Package("packages/php/src/Generated", "BrasilInterface", "BrasilInterfaceException", "ErrorKind"),
-    "apis": Package(
-        "packages/php/apis/src/Generated", "BrasilInterface\\Apis", "BrasilInterfaceApiException", "ApiErrorKind"
-    ),
+    "core": Package("packages/php/src/Generated", "BrasilInterface", "BrasilInterfaceException"),
+    "apis": Package("packages/php/apis/src/Generated", "BrasilInterface\\Apis", "BrasilInterfaceApiException"),
 }
 SCALARS = {"string": "string", "bool": "bool", "decimal": "string", "date": "string", "uf": "string", "int": "int"}
 
@@ -111,10 +108,7 @@ def helper_lines(p: Package, name: str) -> list[str]:
         "            return $value;",
         "        }",
         "",
-        (
-            f"        throw new \\{p.ns}\\{p.error}("
-            f'\\{p.ns}\\{p.kind}::InvalidArgument, $fn, "{{$fn}}: {{$name}} {want}");'
-        ),
+        f'        throw \\{p.ns}\\{p.error}::badArgument($fn, $name, "{{$name}} {want}");',
         "    }",
         "",
     ]

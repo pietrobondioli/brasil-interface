@@ -43,6 +43,10 @@ final class HttpTest extends TestCase
         yield 'unparsable' => ['https://exa mple'];
         yield 'a port of 0' => ['https://api.example:0'];
         yield 'another scheme that parses' => ['mailto:x@example.com'];
+        yield 'an empty query' => ['http://h?'];
+        yield 'a query' => ['https://api.example/a?b=1'];
+        yield 'an empty fragment' => ['http://h#'];
+        yield 'a fragment' => ['https://api.example/a#x'];
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('badBaseUrls')]
@@ -57,6 +61,7 @@ final class HttpTest extends TestCase
         } catch (BrasilInterfaceApiException $e) {
             self::assertSame(ApiErrorKind::InvalidArgument, $e->kind);
             self::assertSame('ibge.listStates', $e->function);
+            self::assertSame('baseUrl', $e->field);
         }
     }
 
@@ -69,6 +74,7 @@ final class HttpTest extends TestCase
                 self::fail('expected invalid_argument');
             } catch (BrasilInterfaceApiException $e) {
                 self::assertSame(ApiErrorKind::InvalidArgument, $e->kind);
+                self::assertSame('userAgent', $e->field);
             }
         }
     }
@@ -118,15 +124,17 @@ final class HttpTest extends TestCase
 
     public function testATimeoutMustBeAboveZeroAndIsClamped(): void
     {
-        foreach ([0, -1, 0.0] as $timeout) {
+        foreach ([0, -1, 0.0, NAN] as $timeout) {
             try {
                 Http::client('x.y', 'https://d', null, $timeout, null);
                 self::fail('expected invalid_argument');
             } catch (BrasilInterfaceApiException $e) {
                 self::assertSame(ApiErrorKind::InvalidArgument, $e->kind);
+                self::assertSame('timeout', $e->field);
             }
         }
         self::assertSame(2147483647, Http::client('x.y', 'https://d', null, 1.0e12, null)->timeoutMs);
+        self::assertSame(2147483647, Http::client('x.y', 'https://d', null, INF, null)->timeoutMs);
         self::assertSame(1500, Http::client('x.y', 'https://d', null, 1.5, null)->timeoutMs);
         self::assertSame('brasil-interface/' . Http::VERSION, Http::client('x.y', 'https://d', null, 1, null)->userAgent);
     }
@@ -141,6 +149,18 @@ final class HttpTest extends TestCase
         yield 'date without padding' => ['Mon, 1 Jan 2020 00:00:00 GMT', null];
         yield 'past date' => ['-3600', 0];
         yield 'future date' => ['+3600', 3600];
+        yield 'rfc 850 form, past' => ['Sunday, 06-Nov-94 08:49:37 GMT', 0];
+        yield 'asctime form, past' => ['Sun Nov  6 08:49:37 1994', 0];
+        yield 'asctime form with a zero-padded day' => ['Sun Nov 06 08:49:37 1994', 0];
+        yield 'a leap second' => ['Sun, 06 Nov 1994 08:49:60 GMT', 0];
+        yield 'spaces and tabs around the value' => ["\t Sun, 06 Nov 1994 08:49:37 GMT \t", 0];
+        yield 'lower-case month' => ['Sun, 06 nov 1994 08:49:37 GMT', null];
+        yield 'no GMT' => ['Sun, 06 Nov 1994 08:49:37', null];
+        yield 'year 0000' => ['Sun, 06 Nov 0000 08:49:37 GMT', null];
+        yield 'impossible day' => ['Sun, 31 Feb 2027 08:49:37 GMT', null];
+        yield 'impossible hour' => ['Sun, 06 Nov 1994 24:00:00 GMT', null];
+        yield 'unknown month' => ['Sun, 06 Foo 1994 08:49:37 GMT', null];
+        yield 'unknown day name' => ['Xyz, 06 Nov 1994 08:49:37 GMT', null];
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('retryAfterForms')]
@@ -161,6 +181,31 @@ final class HttpTest extends TestCase
             } else {
                 self::assertLessThanOrEqual(2, abs($seconds - (int) $e->retryAfter));
             }
+        }
+    }
+
+    /** A two-digit year is this century, or the last one when this one is more than 50 years ahead (C-NET-3). */
+    public function testATwoDigitYearIsThisCenturyOrTheLastOne(): void
+    {
+        $now = (int) gmdate('Y');
+        $header = static fn(int $years): string => sprintf('Sunday, 06-Nov-%02d 08:49:37 GMT', ($now + $years) % 100);
+        $fiftyAhead = new \DateTimeImmutable(sprintf('%d-11-06 08:49:37 UTC', $now + 50));
+        self::assertEqualsWithDelta($fiftyAhead->getTimestamp() - time(), $this->rateLimitedWith($header(50)), 2);
+        self::assertSame(0, $this->rateLimitedWith($header(51)));
+    }
+
+    /** Only the fields of the date count, never the default time zone (C-NET-3). */
+    public function testTheDefaultTimeZoneDoesNotChangeARetryAfterDate(): void
+    {
+        $header = gmdate('D, d M Y H:i:s \G\M\T', time() + 3600);
+        $zone = date_default_timezone_get();
+        try {
+            foreach (['Pacific/Kiritimati', 'America/Sao_Paulo'] as $tz) {
+                date_default_timezone_set($tz);
+                self::assertEqualsWithDelta(3600, $this->rateLimitedWith($header), 2);
+            }
+        } finally {
+            date_default_timezone_set($zone);
         }
     }
 
@@ -216,6 +261,18 @@ final class HttpTest extends TestCase
     {
         self::assertArrayHasKey('crash', Respond::line('{"fn":"nope.nope"}'));
         self::assertArrayHasKey('crash', Respond::line('{"fn":5}'));
+    }
+
+    /** The retryAfter of a 429 whose Retry-After header is `$header`. */
+    private function rateLimitedWith(string $header): ?int
+    {
+        Http::$transport = static fn(): Reply => new Reply(429, '', $header);
+        try {
+            Ibge::listStates(baseUrl: 'https://api.example');
+        } catch (BrasilInterfaceApiException $e) {
+            return $e->retryAfter;
+        }
+        self::fail('expected rate_limited');
     }
 
     private function expectRejectionOf(ApiErrorKind $kind, \Closure $call): void

@@ -67,6 +67,13 @@ final class NormaliseTest extends TestCase
         self::assertNull(Normalise::canonical(str_repeat('a', 257), '', '/\\Aa+\\z/'));
     }
 
+    public function testTrimmedIsEmptyForAnyValueThatIsNotValidUtf8(): void
+    {
+        self::assertSame('a', Normalise::trimmed("\u{3000}a\u{2028}"));
+        self::assertSame('', Normalise::trimmed("\xff"));
+        self::assertSame('', Normalise::trimmed(42));
+    }
+
     public function testTrimAndCollapseKeepTheValueSpacesOnly(): void
     {
         self::assertSame('a b', Normalise::collapse("  a \u{3000}\t b  "));

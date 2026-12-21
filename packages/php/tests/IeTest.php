@@ -36,6 +36,17 @@ final class IeTest extends TestCase
         self::assertFalse(Ie::isValid(110042490114, 'SP'));
     }
 
+    public function testAUfThatIsNotValidUtf8IsInvalidArgumentNamingUf(): void
+    {
+        try {
+            Ie::isValid('1', "\xff");
+            self::fail('expected invalid_argument');
+        } catch (BrasilInterfaceException $e) {
+            self::assertSame(ErrorKind::InvalidArgument, $e->kind);
+            self::assertSame('uf', $e->field);
+        }
+    }
+
     public function testOnlySaoPauloHasRules(): void
     {
         $this->expectKind(ErrorKind::Unsupported, fn() => Ie::isValid('110042490114', 'RJ'));

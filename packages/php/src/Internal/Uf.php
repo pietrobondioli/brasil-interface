@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace BrasilInterface\Internal;
 
 use BrasilInterface\BrasilInterfaceException;
-use BrasilInterface\ErrorKind;
 
 /** The UF argument and option (C-NORM-9): two ASCII letters, any case, one of the 27 codes. */
 final class Uf
@@ -18,11 +17,11 @@ final class Uf
     /** The canonical UF, or invalid_argument naming the function. */
     public static function of(string $fn, mixed $value): string
     {
-        $code = \is_string($value) ? Normalise::trim($value) : '';
+        $code = Normalise::trimmed($value);
         // The letters are checked before folding: strtoupper is ASCII only, so U+017F never folds to S.
         $uf = \strtoupper($code);
         if (\preg_match('/\A[A-Za-z]{2}\z/', $code) !== 1 || !\in_array($uf, self::CODES, true)) {
-            throw new BrasilInterfaceException(ErrorKind::InvalidArgument, $fn, "{$fn}: uf is not one of the 27 codes");
+            throw BrasilInterfaceException::badArgument($fn, 'uf', 'uf is not one of the 27 codes');
         }
 
         return $uf;

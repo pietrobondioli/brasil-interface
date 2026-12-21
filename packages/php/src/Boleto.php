@@ -194,7 +194,7 @@ final class Boleto
         }
         $day = Isodate::parseDay($asOf);
         if ($day === null) {
-            throw self::fail(ErrorKind::InvalidArgument, 'asOf is not an ISO date');
+            throw BrasilInterfaceException::badArgument('boleto.getInfo', 'asOf', 'asOf is not an ISO date');
         }
 
         return $day - \intdiv(self::CYCLE, 2) + 1;
@@ -212,7 +212,7 @@ final class Boleto
         $first = $from - Isodate::fromCivil(1997, 10, 7); // factor 0 (R13)
         $day = $from + ((($factor - $first) % self::CYCLE) + self::CYCLE) % self::CYCLE;
         if (!Isodate::inRange($day)) {
-            throw self::fail(ErrorKind::InvalidArgument, 'asOf puts the due date outside years 0001 to 9999');
+            throw BrasilInterfaceException::badArgument('boleto.getInfo', 'asOf', 'asOf puts the due date outside years 0001 to 9999');
         }
 
         return Isodate::toIso($day);

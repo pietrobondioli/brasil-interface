@@ -18,10 +18,6 @@ enum Mode: string
         }
 
         return self::tryFrom($mode)
-            ?? throw new BrasilInterfaceException(
-                ErrorKind::InvalidArgument,
-                $fn,
-                "{$fn}: mode must be \"permissive\" or \"strict\"",
-            );
+            ?? throw BrasilInterfaceException::badArgument($fn, 'mode', 'mode must be "permissive" or "strict"');
     }
 }

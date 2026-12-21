@@ -32,12 +32,12 @@ final class BcbSgs
         $fn = 'bcbSgs.getSeries';
         $client = Http::client($fn, self::BASE_URL, $baseUrl, $timeout, $userAgent);
         if (!\is_int($code) || $code < 1 || $code > self::MAX_CODE) {
-            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidArgument, $fn, "{$fn}: code must be 1 to 2^53 - 1");
+            throw BrasilInterfaceApiException::badArgument($fn, 'code', 'code must be 1 to 2^53 - 1');
         }
         $start = self::dayOf($fn, $startDate);
         $end = self::dayOf($fn, $endDate);
         if ($start > $end) {
-            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidArgument, $fn, "{$fn}: startDate is after endDate");
+            throw BrasilInterfaceApiException::badArgument($fn, 'startDate', 'startDate is after endDate');
         }
         $points = [];
         foreach (self::windows($start, $end) as [$from, $to]) {

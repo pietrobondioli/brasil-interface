@@ -17,10 +17,16 @@ final class Normalise
     private const TRIM = '/\A[' . self::WHITE_SPACE . ']+|[' . self::WHITE_SPACE . ']+\z/u';
     private const SPACES = '/[' . self::WHITE_SPACE . ']+/u';
 
-    /** The C-NORM-2 trim of a string. */
+    /** The C-NORM-2 trim of a string of valid UTF-8. Callers with any value use `trimmed`. */
     public static function trim(string $value): string
     {
         return self::pcre(\preg_replace(self::TRIM, '', $value));
+    }
+
+    /** The C-NORM-2 trim of any value, or '' when it is not a string of valid UTF-8 (C-NORM-1): PCRE with /u refuses it. */
+    public static function trimmed(mixed $value): string
+    {
+        return \is_string($value) && \preg_match('//u', $value) === 1 ? self::trim($value) : '';
     }
 
     /** A PCRE result, or a LogicException when PCRE failed (a limit is not bad input). */
