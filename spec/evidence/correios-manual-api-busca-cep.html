@@ -1,0 +1,2720 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-br" xml:lang="pt-br">
+    
+<head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<!-- In&#237;cio das informa&#231;&#245;es dos Correios -->
+    <title>Manual - API Busca CEP — Correios</title>
+    <link rel="icon" type="image/png" href="/++theme++tema-do-portal-correios/static/imagens/favicon-32x32.png" sizes="32x32" />
+
+    <!-- Global site tag (gtag.js) - Google Analytics - Nova Vers&#227;o-->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-J59GSF3WW5"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    
+        gtag('config', 'G-J59GSF3WW5');
+    </script>
+
+    <!-- Fim do Google Analytics - Nova Vers&#227;o--> 
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WNPMDD2');</script>
+    <!-- End Google Tag Manager -->
+  
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WNPMDD2" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <!-- Carol -->
+    <script src="https://cdn.boteria.com.br/webchat.js"></script>
+    <!-- Fim da Carol -->
+
+    <meta name="description" content="Os Correios conectam você ao Brasil e ao mundo! Acesse nosso portal para rastrear encomendas, calcular fretes, conhecer serviços logísticos, postais e digitais. Simples, rápido e seguro!" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Correios" />
+
+    <!-- Fimd das informa&#231;&#245;es dos Correios -->
+
+<meta content="summary" name="twitter:card" /><meta content="Correios" property="og:site_name" /><meta content="Manual - API Busca CEP" property="og:title" /><meta content="website" property="og:type" /><meta content="" property="og:description" /><meta content="https://www.correios.com.br/atendimento/developers/manuais/manual-api-busca-cep" property="og:url" /><meta content="https://www.correios.com.br/@@site-logo/correios.svg" property="og:image" /><meta content="image/png" property="og:image:type" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Plone - http://plone.com" /><link rel="canonical" href="https://www.correios.com.br/atendimento/developers/manuais/manual-api-busca-cep" /><link rel="search" href="https://www.correios.com.br/@@search" title="Buscar neste site" /><link rel="stylesheet" type="text/css" href="https://www.correios.com.br/++plone++static/++unique++2020-11-27%2016%3A03%3A47/plone-compiled.css" data-bundle="plone" /><link rel="stylesheet" type="text/css" href="https://www.correios.com.br/++plone++static/++unique++2020-11-27%2017%3A35%3A08.860502/plone-legacy-compiled.css" data-bundle="plone-legacy" /><link rel="stylesheet" type="text/css" href="https://www.correios.com.br//++theme++tema-do-portal-correios/less/theme-compiled.css" data-bundle="diazo" /><script type="text/javascript">PORTAL_URL = 'https://www.correios.com.br';</script><script type="text/javascript" src="https://www.correios.com.br/++plone++static/components/jquery/dist/jquery.min.js" data-bundle="basic"></script><script type="text/javascript" src="https://www.correios.com.br/++plone++static/components/requirejs/require.js" data-bundle="basic"></script><script type="text/javascript" src="https://www.correios.com.br/config.js" data-bundle="basic"></script><script type="text/javascript" src="https://www.correios.com.br/++plone++static/++unique++2020-11-27%2016%3A03%3A47/plone-compiled.min.js" data-bundle="plone"></script><script type="text/javascript" src="https://www.correios.com.br/++plone++static/++unique++2020-11-27%2017%3A35%3A08.860502/plone-legacy-compiled.js" data-bundle="plone-legacy"></script></head>
+
+<body id="visual-portal-wrapper" class="frontend icons-on pat-markspeciallinks portaltype-document section-atendimento site-Plone subsection-developers subsection-developers-manuais subsection-developers-manuais-manual-api-busca-cep template-document_view thumbs-on userrole-anonymous viewpermission-view" dir="ltr" data-i18ncatalogurl="https://www.correios.com.br/plonejsi18n" data-pat-plone-modal="{&quot;actionOptions&quot;: {&quot;displayInModal&quot;: false}}" data-pat-markspeciallinks="{&quot;external_links_open_new_window&quot;: false, &quot;mark_special_links&quot;: true}" data-view-url="https://www.correios.com.br/atendimento/developers/manuais/manual-api-busca-cep" data-portal-url="https://www.correios.com.br" data-pat-pickadate="{&quot;date&quot;: {&quot;selectYears&quot;: 200}, &quot;time&quot;: {&quot;interval&quot;: 5 } }" data-base-url="https://www.correios.com.br/atendimento/developers/manuais/manual-api-busca-cep"><section id="portal-toolbar"></section><!-- No header teremos duas classes iniciais o cabecalho e o menu,
+            as duas classes est&#227;o no topo.css --><div class="outer-wrapper">
+        <header>
+            <!-- Cabe&#231;alho -->
+            <div id="mainnavigation">
+
+  <p class="hiddenStructure">Navegação</p>
+  <nav class="plone-navbar" id="portal-globalnav-wrapper">
+    <div class="container">
+      <div class="plone-navbar-header">
+        <button type="button" class="plone-navbar-toggle" data-toggle="collapse" data-target="#portal-globalnav-collapse">
+          <span class="sr-only">Toggle navigation</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+      </div>
+
+      <div class="plone-collapse plone-navbar-collapse" id="portal-globalnav-collapse">
+        <ul class="plone-nav plone-navbar-nav" id="portal-globalnav">
+            
+              <li id="portaltab-index_html">
+                  <a href="https://www.correios.com.br" title="">Página Inicial</a>
+              </li>
+            
+              <li id="portaltab-enviar">
+                  <a href="https://www.correios.com.br/enviar" title="">Enviar</a>
+              </li>
+            
+              <li id="portaltab-receber">
+                  <a href="https://www.correios.com.br/receber" title="">Receber</a>
+              </li>
+            
+              <li id="portaltab-comprar">
+                  <a href="https://www.correios.com.br/comprar" title="">Comprar</a>
+              </li>
+            
+              <li id="portaltab-logistica">
+                  <a href="https://www.correios.com.br/logistica" title="">Logística</a>
+              </li>
+            
+              <li id="portaltab-atendimento" class="selected">
+                  <a href="https://www.correios.com.br/atendimento" title="">Atendimento</a>
+              </li>
+            
+              <li id="portaltab-acesso-a-informacao">
+                  <a href="https://www.correios.com.br/acesso-a-informacao" title="">Acesso à Informação</a>
+              </li>
+            
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+
+<!-- Inicio da Acessibilidade e Idioma -->
+<div class="cabecalho">
+    <div class="largura-maxima flex">
+        <div class="acessibilidade">
+            <button id="botao-acessibilidade" class="bt-link-ic bt-acessibilidade">
+                <span>Acessibilidade</span>
+                <i class="ic-marcador-out rotacao-90"></i>
+            </button>
+            <ul id="lista-itens-acessibilidade" class="lista-acessibilidade oculta-item-cabecalho">
+                <li>
+                    <a id="link-contraste" href="#" accesskey="c">
+                        <i class="ic-alto-contraste-out"></i>
+                        Alto Contraste
+                    </a>
+                </li>
+                <li>
+                    <!-- Código do Vlibras do governo Federal-->
+                    <div vw="" class="enabled">
+                        <div vw-access-button="" class="active"></div>
+                        <!-- <div vw-plugin-wrapper>
+                            <div class="vw-plugin-top-wrapper"></div>
+                        </div> -->
+                    </div>
+                    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+                    <script>
+                        new window.VLibras.Widget('https://vlibras.gov.br/app');
+                    </script>
+                </li>
+                <li>
+                    <a class="saiba-mais-sobre-acessibilidade" href="https://www.correios.com.br/acessibilidade">
+                        <img class="acessibilidade-imagem" src="https://www.correios.com.br/estrutura-da-pagina/acessibilidade/saiba-mais-sobre-acessibilidade/@@images/imagem_para_link/icon" alt="Acessibilidade do portal Correios" />
+                        Saiba mais sobre Acessibilidade
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <!-- <div class="idioma">
+            <button class="bt-link-ic bt-idioma">
+                <img src="static/imagens/bandeira-brasil.svg" />
+                <span>Português</span>
+                <i class="ic-marcador-out rotacao-90"></i>
+            </button> 
+        </div> -->
+    </div>
+    <!-- Duplicação do Código do Vlibras do governo Federal para poder fazer o item acionado flutuar-->
+    <div vw="" class="enabled">
+        <!-- <div vw-access-button class="active"></div> -->
+        <div vw-plugin-wrapper="">
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Fim da Acessibilidade e Idioma -->
+
+<!-- Inicio do tratamento para Menu -->
+<div id="menu-content" class="menu">
+    <div class="largura-maxima">
+        <div class="flex">
+            <button class="bt-link-ic bt-menu-hamburguer" id="botaohamburguer">
+                <i class="ic-menu-hamburguer-out"></i>
+            </button>
+            
+            <div class="logo-correios">
+                
+                    <a href="https://www.correios.com.br">
+                        <h1><img src="++theme++tema-do-portal-correios/static/imagens/correios.svg" alt="Imagem com o logo dos Correios" /></h1>
+                    </a>
+                 
+            </div>
+
+            <!-- Inicio dos itens de Menus -->
+
+            <!-- Nao trocar a ordem das classes,
+            se precisar adicionar uma nova, coloque-a no fim da lista -->
+            <ul class="links-menu-superior">
+                <li id="itemMenu_enviar" class="itemMenu_enviar links-menu-superior">
+                    <a href="#">
+                        Enviar
+                    </a>
+                    <ul class="flex lista-menu oculta-menu">
+                        <!-- Propaganda -->
+                        <li class="lista-propaganda">
+                            <ul class="propaganda-menu">
+                                <li>
+                                    <img class="propaganda-imagem" src="https://www.correios.com.br/enviar/novo-sedex-hoje/@@images/imagem_para_link/preview" alt="Sedex. Mandou, chegou!" />
+                                    <span class="titulo-detalhe propaganda-titulo">
+                                        Sedex Hoje
+                                    </span>
+                                    <p class="propaganda-paragrafo">
+                                        Sua entrega em poucas horas!
+                                    </p>
+                                    <a class="propaganda-link" href="https://www.correios.com.br/enviar/encomendas/nacional/nacional">
+                                        Conheça mais sobre o Sedex
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <!-- Fim da Propagana -->
+                        <!-- Início dos itens de Menu -->
+                        <li class="lista-itens-menu">
+                            <ul class="menu-itens">
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/enviar/encomendas">
+                                                Encomendas
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/encomendas/nacional">
+                                                            Nacional
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/encomendas/internacional">
+                                                            Internacional
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/enviar/correspondencia">
+                                                Correspondência
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/correspondencia/correspondencias">
+                                                            Envio Nacional e Internacional de Correspondências - Carta, Telegrama e Serviços Postais
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/correspondencia/tarifas">
+                                                            Tarifas
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/enviar/dinheiro">
+                                                Dinheiro
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/dinheiro/dinheiro">
+                                                            Envio de Dinheiro Seguro e Prático | Vale Postal Correios
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/enviar/marketing-direto">
+                                                Marketing Direto
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/marketing-direto/marketing">
+                                                            Soluções de Marketing Direto Impresso dos Correios
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/enviar/precisa-de-ajuda">
+                                                Precisa de Ajuda?
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/precisa-de-ajuda/contrate-os-correios/contrate-os-correios">
+                                                            Como contratar os Correios
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/precisa-de-ajuda/guia-de-enderecamento/guia-de-enderecamento">
+                                                            Como endereçar suas encomendas
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/correspondencia/arquivos/nacional/guia-tecnico-de-enderecamento-de-correspondencias.pdf">
+                                                            Como endereçar suas correspondências
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/encomendas/arquivo/nacional/guia-tecnico-embalagens-rpc_v1-1.pdf">
+                                                            Como embalar corretamente suas encomendas
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/precisa-de-ajuda/correios-de-a-a-z">
+                                                            Correios de A a Z
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/precisa-de-ajuda/tudo-sobre-cep">
+                                                            Tudo sobre CEP
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/proibicoes-e-restricoes/proibicoes-e-restricoes">
+                                                            Proibições e Restrições
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                    
+                            </ul>
+                        </li>
+                        <!-- Fim dos itens de menu -->
+                    </ul>
+                </li>
+                <li id="itemMenu_receber" class="itemMenu_receber links-menu-superior">
+                    <a href="#">
+                        Receber
+                    </a>
+                    <ul class="flex lista-menu oculta-menu">
+                        <!-- Propaganda -->
+                        <li class="lista-propaganda">
+                            <ul class="propaganda-menu">
+                                <li>
+                                    <img class="propaganda-imagem" src="https://www.correios.com.br/receber/locker-dos-correios/@@images/imagem_para_link/preview" alt="Sua entrega em poucas horas" />
+                                    <span class="titulo-detalhe propaganda-titulo">
+                                        Sedex 10
+                                    </span>
+                                    <p class="propaganda-paragrafo">
+                                        Entrega até as 10h do útil seguinte
+                                    </p>
+                                    <a class="propaganda-link" href="https://www.correios.com.br/enviar/encomendas/saiba-mais-nacional">
+                                        Conheça mais sobre o Sedex
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <!-- Fim da Propagana -->
+                        <!-- Início dos itens de Menu -->
+                        <li class="lista-itens-menu">
+                            <ul class="menu-itens">
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/receber/encomenda">
+                                                Encomendas
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/receber/encomenda/nacional">
+                                                            Nacional
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/receber/encomenda/internacional">
+                                                            Internacional
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/receber/dinheiro">
+                                                Dinheiro
+                                            </a>
+                                            
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/receber/precisa-de-ajuda">
+                                                Precisa de Ajuda?
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/precisa-de-ajuda/contrate-os-correios/contrate-os-correios">
+                                                            Como contratar os Correios
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/precisa-de-ajuda/guia-de-enderecamento/guia-de-enderecamento">
+                                                            Como endereçar suas encomendas
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/correspondencia/arquivos/nacional/guia-tecnico-de-enderecamento-de-correspondencias.pdf">
+                                                            Como endereçar suas correspondências
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/encomendas/arquivo/nacional/guia-tecnico-embalagens-rpc_v1-1.pdf">
+                                                            Como embalar corretamente suas encomendas
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/precisa-de-ajuda/correios-de-a-a-z">
+                                                            Correios de A a Z
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/precisa-de-ajuda/tudo-sobre-cep">
+                                                            Tudo sobre CEP
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/proibicoes-e-restricoes/proibicoes-e-restricoes">
+                                                            Proibições e Restrições
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                    
+                            </ul>
+                        </li>
+                        <!-- Fim dos itens de menu -->
+                    </ul>
+                </li>
+                <li id="itemMenu_comprar" class="itemMenu_comprar links-menu-superior">
+                    <a href="#">
+                        Comprar
+                    </a>
+                    <ul class="flex lista-menu oculta-menu">
+                        <!-- Propaganda -->
+                        <li class="lista-propaganda">
+                            <ul class="propaganda-menu">
+                                <li>
+                                    <img class="propaganda-imagem" src="https://www.correios.com.br/comprar/mais-correios/@@images/imagem_para_link/preview" alt="Mais Correios" />
+                                    <span class="titulo-detalhe propaganda-titulo">
+                                        Mais Correios
+                                    </span>
+                                    <p class="propaganda-paragrafo">
+                                        Lista de natal pronta?
+                                    </p>
+                                    <a class="propaganda-link" href="https://www.maiscorreios.com.br/?utm_source=portal+home&amp;amp;utm_medium=correios&amp;amp;utm_campaign=menu+comprar&amp;amp;utm_term=dezembro+chegou+garanta+suas+compras">
+                                        Clique e compre
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <!-- Fim da Propagana -->
+                        <!-- Início dos itens de Menu -->
+                        <li class="lista-itens-menu">
+                            <ul class="menu-itens">
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/comprar/loja-online">
+                                                Loja online
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://loja.correios.com.br/">
+                                                            E-Carta Fácil / Telegrama / Cupom Resposta
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/marketing-direto/marketing">
+                                                            E-DNE
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://loja.correios.com.br/">
+                                                            Comprar Selos e Embalagens
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/comprar/correios-celular">
+                                                Correios Celular
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correioscelular.com.br/recarga-online/">
+                                                            Recarga Correios Celular
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correioscelular.com.br/e-sim/">
+                                                            Chip Virtual Correios Celular (eSIM)
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correioscelular.com.br/planos-pre">
+                                                            Conheça os nossos Planos
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/comprar/certificado-digital">
+                                                Correios Certifica
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://parceiro.gestaoar.shop/correios/certificados">
+                                                            Certificado Digital
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/comprar/mais-correios-1">
+                                                Mais Correios
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.maiscorreios.com.br/eletrodomesticos?utm_source=portal+correios&amp;amp;utm_medium=menu+comprar+mais+correios&amp;amp;utm_campaign=eletrodomesticos">
+                                                            Eletrodomésticos
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.maiscorreios.com.br/celulares-e-smartphones?utm_source=portal+correios&amp;amp;utm_medium=menu+comprar+mais+correios&amp;amp;utm_campaign=celulares+e+smartphones">
+                                                            Celulares e Smartphones
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.maiscorreios.com.br/eletronicos-audio---video/tv-e-video?utm_source=portal+correios&amp;amp;utm_medium=menu+comprar+mais+correios&amp;amp;utm_campaign=tv+e+video">
+                                                            Tv e Vídeo
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.maiscorreios.com.br/informatica?utm_source=portal+correios&amp;amp;utm_medium=menu+comprar+mais+correios&amp;amp;utm_campaign=informatica">
+                                                            Informática
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.maiscorreios.com.br/casa-moveis-e-decoracao?utm_source=portal+correios&amp;amp;utm_medium=menu+comprar+mais+correios&amp;amp;utm_campaign=casa+moveis+e+decoracao">
+                                                            Casa, Móveis e Decorações
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/comprar/seguros">
+                                                Seguros
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/balcao-do-cidadao/seguros">
+                                                            Seguros
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                    
+                            </ul>
+                        </li>
+                        <!-- Fim dos itens de menu -->
+                    </ul>
+                </li>
+                <li id="itemMenu_logistica" class="itemMenu_logistica links-menu-superior">
+                    <a href="#">
+                        Logística
+                    </a>
+                    <ul class="flex lista-menu oculta-menu">
+                        <!-- Propaganda -->
+                        <li class="lista-propaganda">
+                            <ul class="propaganda-menu">
+                                <li>
+                                    <img class="propaganda-imagem" src="https://www.correios.com.br/logistica/logi-supri/@@images/imagem_para_link/preview" alt="Logística completa e personalizada" />
+                                    <span class="titulo-detalhe propaganda-titulo">
+                                        Log Saúde
+                                    </span>
+                                    <p class="propaganda-paragrafo">
+                                        Logística completa e personalizada
+                                    </p>
+                                    <a class="propaganda-link" href="https://www.correios.com.br/logistica/log-saude/log-saude">
+                                        Conheça mais sobre o Log Saúde.
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <!-- Fim da Propagana -->
+                        <!-- Início dos itens de Menu -->
+                        <li class="lista-itens-menu">
+                            <ul class="menu-itens">
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/logistica/logistica">
+                                                Logística
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/logistica/logistica/logistica">
+                                                            Logística para e-Commerce / Suprimentos / Customizada
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/logistica/precisa-de-ajuda">
+                                                Precisa de Ajuda?
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/precisa-de-ajuda/contrate-os-correios/contrate-os-correios">
+                                                            Como contratar os Correios
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/precisa-de-ajuda/guia-de-enderecamento/guia-de-enderecamento">
+                                                            Como endereçar suas encomendas
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/correspondencia/arquivos/nacional/guia-tecnico-de-enderecamento-de-correspondencias.pdf">
+                                                            Como endereçar suas correspondências
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/encomendas/arquivo/nacional/guia-tecnico-embalagens-rpc_v1-1.pdf">
+                                                            Como embalar corretamente suas encomendas
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/precisa-de-ajuda/correios-de-a-a-z">
+                                                            Correios de A a Z
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/enviar/precisa-de-ajuda/tudo-sobre-cep">
+                                                            Tudo sobre CEP
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                    
+                            </ul>
+                        </li>
+                        <!-- Fim dos itens de menu -->
+                    </ul>
+                </li>
+                <li id="itemMenu_atendimento" class="itemMenu_atendimento links-menu-superior">
+                    <a href="#">
+                        Atendimento
+                    </a>
+                    <ul class="flex lista-menu oculta-menu">
+                        <!-- Propaganda -->
+                        <li class="lista-propaganda">
+                            <ul class="propaganda-menu">
+                                <li>
+                                    <img class="propaganda-imagem" src="https://www.correios.com.br/atendimento/seguros/@@images/imagem_para_link/preview" alt="Agora, você conta com a união de duas empresas centenárias para tornar a sua vida mais tranquila." />
+                                    <span class="titulo-detalhe propaganda-titulo">
+                                        Seguros
+                                    </span>
+                                    <p class="propaganda-paragrafo">
+                                        Você Mais Seguro! Para tornar sua vida mais tranquila.
+                                    </p>
+                                    <a class="propaganda-link" href="https://www.correios.com.br/atendimento/balcao-do-cidadao/seguros">
+                                        Acesse aqui e conheça mais sobre o Você Mais Seguro
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <!-- Fim da Propagana -->
+                        <!-- Início dos itens de Menu -->
+                        <li class="lista-itens-menu">
+                            <ul class="menu-itens">
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/atendimento/balcao-do-cidadao">
+                                                Balcão do Cidadão
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/balcao-do-cidadao/emita-seu-cpf">
+                                                            Emita seu CPF
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/balcao-do-cidadao/consulte-restricao-cpf-ou-cnpj">
+                                                            Consulte Restrição CPF ou CNPJ
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/balcao-do-cidadao/acesse-serasa-limpa-nome">
+                                                            Acesse Serasa Limpa Nome
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/balcao-do-cidadao/adquira-certificado-digital">
+                                                            Certificado Digital
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/balcao-do-cidadao/achados-e-perdidos">
+                                                            Achados e Perdidos
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/balcao-do-cidadao/titulo-de-capitalizacao">
+                                                            Título de Capitalização
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/balcao-do-cidadao/atendimento-presencial-telefonicas">
+                                                            Atendimento Presencial Telefônicas
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/balcao-do-cidadao/transacoes-financeiras">
+                                                            Soluções Financeiras
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/balcao-do-cidadao/cursos">
+                                                            Inscreva-se em Diversos Cursos
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/balcao-do-cidadao/contrate-seu-plano-odontologico">
+                                                            Contrate seu Plano Odontológico
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/balcao-do-cidadao/protocolo-orgaos-judiciais">
+                                                            Protocolo - Órgãos Judiciais
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/balcao-do-cidadao/mais-servicos-por-estado-ou-regiao">
+                                                            Mais Serviços Por Estado ou Região
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/balcao-do-cidadao/seguros">
+                                                            Seguros
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/atendimento/ferramentas">
+                                                Ferramentas
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/ferramentas/sistemas">
+                                                            Sistemas dos Correios
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/ferramentas/aplicativos-dos-correios">
+                                                            Aplicativos dos Correios
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/ferramentas/meu-correios-1">
+                                                            Meu Correios
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/atendimento/correiosempresas">
+                                                Correios Empresas
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/estrutura-da-pagina/meu-correios/pessoa-juridica">
+                                                            Acompanhe seu contrato
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/correios-empresas">
+                                                            Faça seu contrato on-line
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/atendimento/developers">
+                                                Desenvolvedores
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/developers/correios-developers">
+                                                            Desenvolvedores
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/testers">
+                                                            Testers
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/atendimento/correios-aqui">
+                                                Correios Aqui
+                                            </a>
+                                            <ul>
+                                                
+                                                    <li class="itens-do-menu link-menu filho">
+                                                        <a href="https://www.correios.com.br/atendimento/correios-aqui/ponto-de-coleta-locker-correios-modular">
+                                                            Ponto de Coleta / Correios Modular
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        </li>
+                                     
+                                    
+                            </ul>
+                        </li>
+                        <!-- Fim dos itens de menu -->
+                    </ul>
+                </li>
+                <li id="itemMenu_acesso-a-informacao" class="itemMenu_acesso-a-informacao links-menu-superior">
+                    <a href="#">
+                        Acesso à Informação
+                    </a>
+                    <ul class="flex lista-menu oculta-menu">
+                        <!-- Propaganda -->
+                        <li class="lista-propaganda">
+                            <ul class="propaganda-menu">
+                                <li>
+                                    <img class="propaganda-imagem" src="https://www.correios.com.br/estrutura-da-pagina/propaganda-menu/imovel-correios/@@images/imagem_para_link/preview" alt="Imóvel Correios" />
+                                    <span class="titulo-detalhe propaganda-titulo">
+                                        Carteira Imobiliária dos Correios
+                                    </span>
+                                    <p class="propaganda-paragrafo">
+                                        Conheça os imóveis dos Correios disponíveis em todo território nacional nas modalidades Licitação/Leilão, Venda Direta e Outorga/Cessão.
+                                    </p>
+                                    <a class="propaganda-link" href="https://www.correios.com.br/acesso-a-informacao/imovel-correios/imovel-correios-1">
+                                        Clique e saiba mais
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <!-- Fim da Propagana -->
+                        <!-- Início dos itens de Menu -->
+                        <li class="lista-itens-menu">
+                            <ul class="menu-itens">
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/acesso-a-informacao/institucional">
+                                                Institucional
+                                            </a>
+                                            
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/acesso-a-informacao/acoes-e-programas">
+                                                Ações e Programas
+                                            </a>
+                                            
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/acesso-a-informacao/participacao-social">
+                                                Participação Social
+                                            </a>
+                                            
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/acesso-a-informacao/auditorias">
+                                                Auditorias
+                                            </a>
+                                            
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/acesso-a-informacao/convenios-e-transferencias">
+                                                Convênios e Transferências
+                                            </a>
+                                            
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/acesso-a-informacao/receitas-e-despesas">
+                                                Receitas e Despesas
+                                            </a>
+                                            
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/acesso-a-informacao/licitacoes-e-contratos">
+                                                Licitações e Contratos
+                                            </a>
+                                            
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/acesso-a-informacao/servidores">
+                                                Servidores
+                                            </a>
+                                            
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/acesso-a-informacao/informacoes-classificadas">
+                                                Informações Classificadas
+                                            </a>
+                                            
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/acesso-a-informacao/servico-de-informacao-ao-cidadao-sic">
+                                                Serviço de Informação ao Cidadão - SIC
+                                            </a>
+                                            
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/acesso-a-informacao/perguntas-frequentes">
+                                                Perguntas Frequentes
+                                            </a>
+                                            
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/acesso-a-informacao/dados-abertos">
+                                                Dados Abertos
+                                            </a>
+                                            
+                                        </li>
+                                     
+                                
+                                    
+                                        
+                                        <li class="itens-do-menu folder-menu pai">
+                                            <a href="https://www.correios.com.br/acesso-a-informacao/transparencia-e-governanca">
+                                                Transparência e Governança
+                                            </a>
+                                            
+                                        </li>
+                                     
+                                    
+                            </ul>
+                        </li>
+                        <!-- Fim dos itens de menu -->
+                    </ul>
+                </li>
+            </ul>
+            <!-- Fim dos itens de Menus -->
+
+            <div class="divisor divisor-login">
+
+            </div>
+
+
+            <!-- <ul title="Faça login ou cadastre-se" class="bt-link-ic bt-login link-btn-meu-correios"> -->
+            <ul title="Faça login ou cadastre-se" class="links-menu-meu-correios">
+                <li class="lista-menu-meu-correios">
+                    <a href="#">
+                        <span class="login-meu-correios">Faça Login</span>
+                       
+                        <img src="++theme++tema-do-portal-correios/static/imagens/ic-personalizados/entrar-cor.svg" alt="Imagem de uma porta para indicar o acesso ao Meu Correios" />
+                        <span class="login-txt">
+                            ou Cadastre-se
+                        </span>
+                    </a>
+
+                    <!-- TENHO QUE CRIAR UMA CONDIÇÃO PARA NÃO DAR ERRO QUANDO FICAR EM BRANCO 
+                    DEFINIR AS CLASSES PARA MONTAR A HIERARQUIA SEMELHANTE PARA DO MENU EM TOPO.CSS LINHA 303 
+                    Manter o menu abrindo mesmo no mobile -->
+                    <ul class="itens-menu-meu-correios oculta-menu">
+                        <li class="item-meu-correios flex">
+                            <a href="https://c.correios.com.br/LoginMeuCorreiosPeloPortal">
+                                Meu Correios
+                            </a>
+                        </li>
+                        <li class="item-meu-correios flex">
+                            <a href="https://empresas.correios.com.br/#/login">
+                                Correios Empresas
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+  
+<!-- 
+            <a title="Faça login ou cadastre-se" class="bt-link-ic bt-login link-btn-meu-correios" href="https://cas.correios.com.br/login?service=https%3A%2F%2Fmeucorreios.correios.com.br%2Fcore%2Fseguranca%2Fservice.php">
+                <img src="++theme++tema-do-portal-correios/static/imagens/ic-personalizados/entrar-cor.svg" alt="Imagem de uma porta para indicar o acesso ao Meu Correios"/>
+                <span class="login-txt">Meu Correios</span>
+            </a> -->
+
+
+
+            <div class="divisor divisor-busca"></div>
+
+            <div id="busca-portal">
+                <button class="bt-link-ic bt-busca">
+                    <img src="++theme++tema-do-portal-correios/static/imagens/ic-personalizados/busca-cor.svg" alt="Imagem de uma lupa para indicar o item de busca" />
+                    <span class="busca-txt">Busca</span>
+                </button>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+<!-- Fim do tratamento para Menu -->
+</div>
+            <!-- In&#237;cio do Menu -->
+            <div id="campo-busca-correios" class="esconde-busca">
+                <div class="largura-maxima"><div id="portal-searchbox">
+
+    <form id="searchGadget_form" action="https://www.correios.com.br/@@search" role="search" data-pat-livesearch="ajaxUrl:https://www.correios.com.br/@@ajax-search" class="pat-livesearch">
+
+        <div class="LSBox">
+        <label class="hiddenStructure" for="searchGadget">Busca</label>
+             
+        <div class="searchSection">
+            <input id="searchbox_currentfolder_only" class="noborder" type="checkbox" name="path" value="/Plone/atendimento/developers/manuais" />
+            <label for="searchbox_currentfolder_only" style="cursor: pointer">apenas nesta seção</label>
+        </div>
+             
+        <input name="SearchableText" type="text" size="18" id="searchGadget" title="Buscar no Site" placeholder="Buscar no Site" class="searchField" />
+
+        <input class="searchButton" type="submit" value="Buscar" />
+
+         </div>
+    </form>
+
+    <div id="portal-advanced-search" class="hiddenStructure">
+        <a href="https://www.correios.com.br/@@search">Busca Avançada…</a>
+    </div>
+
+</div></div>
+            </div>
+            <!-- <div id="above-content"></div> -->
+        </header>
+
+        <!-- Main da p&#225;gina. Em raz&#227;o de compatibilidade com o IE 11 n&#227;o utilizamos a tag main -->
+        <div class="conteudo-inicial">
+            <!-- <div class="largura-maxima"> -->
+                <div id="main-container" class="row row-offcanvas row-offcanvas-right" role="main">
+                    <div id="sidebar" class="col-xs-6 col-sm-3 sidebar-offcanvas">
+          <aside id="portal-column-one">
+              <div class="portletWrapper" id="portletwrapper-706c6f6e652e6c656674636f6c756d6e0a636f6e746578740a2f506c6f6e650a6e617669676174696f6e" data-portlethash="706c6f6e652e6c656674636f6c756d6e0a636f6e746578740a2f506c6f6e650a6e617669676174696f6e">
+<aside class="portlet portletNavigationTree" role="navigation">
+
+    <header class="portletHeader hiddenStructure">
+        <a href="https://www.correios.com.br/atendimento/developers/manuais" class="tile">Navegação</a>
+    </header>
+
+    <nav class="portletContent lastItem">
+        <ul class="navTree navTreeLevel0">
+            
+            
+
+
+
+<li class="navTreeItem visualNoMarker navTreeCurrentNode section-manual-api-busca-cep">
+
+    
+
+        <a href="https://www.correios.com.br/atendimento/developers/manuais/manual-api-busca-cep" title="" class="state-published navTreeCurrentItem navTreeCurrentNode contenttype-document">
+
+             
+
+            
+
+            Manual - API Busca CEP
+        </a>
+        
+
+    
+</li>
+
+
+
+
+        </ul>
+    </nav>
+</aside>
+
+
+</div>
+          </aside>
+        </div>
+                    <div id="viewlet-above-content"><nav id="portal-breadcrumbs" class="plone-breadcrumb">
+  <div class="container">
+    <span id="breadcrumbs-you-are-here" class="hiddenStructure">Você está aqui:</span>
+    <ol aria-labelledby="breadcrumbs-you-are-here">
+      <li id="breadcrumbs-home">
+        <a href="https://www.correios.com.br">Página Inicial</a>
+      </li>
+      <li id="breadcrumbs-1">
+        
+          <a href="https://www.correios.com.br/atendimento">Atendimento</a>
+          
+        
+      </li>
+      <li id="breadcrumbs-2">
+        
+          <a href="https://www.correios.com.br/atendimento/developers">Desenvolvedores</a>
+          
+        
+      </li>
+      <li id="breadcrumbs-3">
+        
+          <a href="https://www.correios.com.br/atendimento/developers/manuais">Manuais</a>
+          
+        
+      </li>
+      <li id="breadcrumbs-4">
+        
+          
+          <span id="breadcrumbs-current">Manual - API Busca CEP</span>
+        
+      </li>
+    </ol>
+  </div>
+</nav>
+</div>
+                    <!-- <replace css:theme="#content-container" method="raw"> --><div class="col-xs-12 col-sm-9">
+      <!-- <p class="pull-right visible-xs">
+        <button type="button" class="btn btn-primary btn-xs" data-toggle="offcanvas">Toggle nav</button>
+      </p> -->
+      <div class="row">
+        <div class="col-xs-12 col-sm-12">
+          <article id="content">
+
+          
+
+          <header>
+            <div id="viewlet-above-content-title"><span id="social-tags-body" style="display: none" itemscope="" itemtype="http://schema.org/WebPage">
+  <span itemprop="name">Manual - API Busca CEP</span>
+  <span itemprop="description"></span>
+  <span itemprop="url">https://www.correios.com.br/atendimento/developers/manuais/manual-api-busca-cep</span>
+  <span itemprop="image">https://www.correios.com.br/@@site-logo/correios.svg</span>
+</span>
+</div>
+            
+              <h2 class="documentFirstHeading">Manual - API Busca CEP</h2>
+            
+            <div id="viewlet-below-content-title">
+
+</div>
+
+            
+              
+
+            
+          </header>
+
+          <div id="viewlet-above-content-body">
+</div>
+          <div id="content-core">
+            
+
+  <div id="parent-fieldname-text" class=""><div class="manual-api-busca-cep">
+<h1>Manual de uso da API Busca CEP</h1>
+<div id="sumario">
+<h2>Sumário</h2>
+<ul>
+<li><a href="#secao-1" rel="noopener">1. Apresentação</a>
+<ul>
+<li><a href="#secao-1-1" rel="noopener">1.1 Objetivo do Manual</a></li>
+<li><a href="#secao-1-2" rel="noopener">1.2 Escopo da API</a></li>
+<li><a href="#secao-1-3" rel="noopener">1.3 Público-Alvo</a></li>
+</ul>
+</li>
+<li><a href="#secao-2" rel="noopener">2. Visão Geral da API</a>
+<ul>
+<li><a href="#secao-2-1" rel="noopener">2.1 Finalidade da API</a></li>
+<li><a href="#secao-2-2" rel="noopener">2.2 Funcionalidades Principais</a></li>
+<li><a href="#secao-2-3" rel="noopener">2.3 Arquitetura e Tecnologias Utilizadas</a></li>
+<li><a href="#secao-2-4" rel="noopener">2.4 Fluxo Geral de Integração</a></li>
+</ul>
+</li>
+<li><a href="#secao-3" rel="noopener">3. Autenticação e Autorização</a>
+<ul>
+<li><a href="#secao-3-1" rel="noopener">3.1 Métodos de Autenticação Suportados</a></li>
+<li><a href="#secao-3-2" rel="noopener">3.2 Obtenção de Credenciais</a></li>
+<li><a href="#secao-3-3" rel="noopener">3.3 Escopos e Permissões</a></li>
+<li><a href="#secao-3-4" rel="noopener">3.4 Exemplo de Requisição Autenticada</a></li>
+</ul>
+</li>
+<li><a href="#secao-4" rel="noopener">4. Padrões Técnicos utilizados</a>
+<ul>
+<li><a href="#secao-4-1" rel="noopener">4.1 Formato das Requisições e Respostas</a></li>
+<li><a href="#secao-4-2" rel="noopener">4.2 Endpoints (REST, etc.)</a></li>
+<li><a href="#secao-4-3" rel="noopener">4.3 Códigos de Status HTTP e Tratamento de Erros</a></li>
+</ul>
+</li>
+<li><a href="#secao-5" rel="noopener">5. Documentação dos Endpoints</a>
+<ul>
+<li><a href="#secao-5-1" rel="noopener">5.1 Estrutura de Documentação (método, URL, parâmetros, exemplo)</a></li>
+<li><a href="#secao-5-2" rel="noopener">5.2 Endpoints por Domínio Funcional ou por categoria</a></li>
+</ul>
+</li>
+<li><a href="#secao-6" rel="noopener">6. Exemplos de Integração</a>
+<ul>
+<li><a href="#secao-6-1" rel="noopener">6.1 Exemplos requisições (ex: em Linguagens Populares)</a></li>
+<li><a href="#secao-6-2" rel="noopener">6.2 Casos de Uso Comuns</a></li>
+</ul>
+</li>
+<li><a href="#secao-7" rel="noopener">7. Ambientes Disponíveis</a>
+<ul>
+<li><a href="#secao-7-1" rel="noopener">7.1 Ambiente de Homologação</a></li>
+<li><a href="#secao-7-2" rel="noopener">7.2 Ambiente de Produção</a></li>
+</ul>
+</li>
+<li><a href="#secao-8" rel="noopener">8. Boas Práticas</a>
+<ul>
+<li><a href="#secao-8-1" rel="noopener">8.1 Segurança na Integração</a></li>
+<li><a href="#secao-8-2" rel="noopener">8.2 Validação de Dados</a></li>
+</ul>
+</li>
+<li><a href="#secao-9" rel="noopener">9. Suporte e Contato</a>
+<ul>
+<li><a href="#secao-9-1" rel="noopener">9.1 Canais de Suporte Técnico</a></li>
+<li><a href="#secao-9-2" rel="noopener">9.2 Processo de Abertura de Chamados</a></li>
+</ul>
+</li>
+<li><a href="#secao-10" rel="noopener">10. Anexos</a>
+<ul>
+<li><a href="#secao-10-1" rel="noopener">10.1 Glossário de Termos Técnicos</a></li>
+<li><a href="#secao-10-2" rel="noopener">10.2 Referências e links úteis</a></li>
+<li><a href="#secao-10-3" rel="noopener">10.3 Histórico de Alterações da API e da respectiva documentação</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<h2 id="secao-1">1. Apresentação</h2>
+<h3 id="secao-1-1">1.1 Objetivo do Manual</h3>
+<p>Este material foi desenvolvido para contribuir no planejamento e integração com a <strong>API Busca CEP</strong> dos Correios do Brasil em qualquer plataforma desejada pelo cliente.</p>
+<h3 id="secao-1-2">1.2 Escopo da API</h3>
+<p>A <strong>API Busca CEP</strong> tem o escopo exclusivo de <strong>consulta</strong> aos dados de endereçamento pelos clientes detentores de contratos comerciais.</p>
+<h3 id="secao-1-3">1.3 Público-Alvo</h3>
+<p>Esta API é indicada a todos os clientes dos Correios, posto que o CEP é informação obrigatória e imprescindível para entrega de objetos postais a seus destinatários. Além disso, essa API permite:</p>
+<ul>
+<li>Localizar unidades dos Correios que prestam o serviço Clique e Retire;</li>
+<li>Localizar Lockers (armários inteligentes dos Correios);</li>
+<li>Verificar se existe unidade próxima que presta o serviço Clique e Retire;</li>
+<li>Listar unidades por tipo de unidade em um bairro, Cidade ou Estado, entre outros.</li>
+</ul>
+<h2 id="secao-2">2. Visão Geral da API</h2>
+<h3 id="secao-2-1">2.1 Finalidade da API</h3>
+<p>A <strong>API Busca CEP</strong> permite retornar dados de endereço, utilizando diversos parâmetros de pesquisa como CEP, logradouro, bairro, município, entre outros.</p>
+<h3 id="secao-2-2">2.2 Funcionalidades Principais</h3>
+<ul>
+<li>Consultar endereços por CEP;</li>
+<li>Listar endereços com diversos filtros;</li>
+<li>Consultar parâmetros adicionais para filtrar a listagem de endereços, como localidades, faixa de CEP e bairros.</li>
+</ul>
+<h3 id="secao-2-3">2.3 Arquitetura e Tecnologias Utilizadas</h3>
+<p>As APIs dos Correios foram desenvolvidas com a tecnologia <strong>REST</strong>. Este padrão de mercado permite a escolha de diversas linguagens de programação para integração, tais como: ASP, .Net, Java, PHP, Ruby, Python, entre outras.</p>
+<p>Entre outras características, os atributos que mais se destacam na API são:</p>
+<ul>
+<li><strong>Ausência de aplicativos proprietários:</strong> Para utilizar a API não há necessidade de instalação de um ambiente específico.</li>
+<li><strong>Simplicidade:</strong> O protocolo utilizado é puramente o <strong>HTTPS</strong>.</li>
+<li><strong>Credenciais:</strong> O tratamento das credenciais do cliente trafega em ambiente seguro.</li>
+</ul>
+<p>Tanto o corpo da requisição feita à API quanto a resposta recebida são em formato <strong>JSON</strong>, quando aplicável – visto que algumas requisições e respostas podem não possuir corpo.</p>
+<h3 id="secao-2-4">2.4 Fluxo Geral de Integração</h3>
+<p><img src="https://www.correios.com.br/atendimento/developers/imagens/manual-api-busca-cep/sumario-do-manual-de-uso-da-api-busca-cep-diagrama.png" title="Fluxo Geral da Integração" alt="Sumário do Manual de uso da API Busca CEP-DIAGRAMA.png" class="image-inline" /></p>
+<h2 id="secao-3">3. Autenticação e Autorização</h2>
+<h3 id="secao-3-1">3.1 Métodos de Autenticação Suportados</h3>
+<p>Esta API utiliza exclusivamente o método de autenticação <strong>Bearer Token</strong>. O token deve ser obtido através da integração com a <strong><a href="https://www.correios.com.br/atendimento/developers/manuais/manual-uso-da-api-token">API Token</a></strong>. É fundamental observar a validade do token para que um novo seja gerado pelo mesmo processo quando o atual expirar.</p>
+<p>Alternativamente, para facilitar o acesso de terceiros às APIs e sistemas dos Correios em nome de um cliente com contrato ativo, existe a opção de subdelegar acesso. A chave de acesso gerada será usada como token, conforme referência neste manual.</p>
+<h3 id="secao-3-2">3.2 Obtenção de Credenciais</h3>
+<p>Para que seja possível acessar a <strong>API Busca CEP</strong> com o nível adequado de credenciais é necessário:</p>
+<ul>
+<li>Conta de <strong>Pessoa Jurídica no Meu Correios</strong>;</li>
+<li>Contrato comercial firmado junto aos Correios, exceto Clube Correios;</li>
+<li>No contrato comercial deve conter o serviço <strong>API BUSCA CEP</strong>, código <strong>86738</strong>. Para confirmar se o serviço em questão está no contrato, é possível verificar na ficha técnica do contrato ou solicitar apoio comercial ao representante dos Correios que atende seu contrato;</li>
+<li>Deve ser criado código de acesso às APIs no <strong>CWS – Correios Web Services</strong> para geração do token.</li>
+<li>O token utilizado deve ser gerado com o endpoint <code>/v1/autentica/contrato</code> – a documentação de uso desse recurso está no manual de uso da API Token.</li>
+</ul>
+<h3 id="secao-3-3">3.3 Escopos e Permissões</h3>
+<p>O escopo da <strong>API Busca CEP</strong> é apenas de <strong>consulta</strong> e suas permissões refletem o escopo em questão, sendo uma API simples, com poucos endpoints.</p>
+<h3 id="secao-3-4">3.4 Exemplo de Requisição Autenticada</h3>
+<p>A requisição de exemplo para o endpoint <code>/v1/ufs/AC</code> e sua respectiva resposta em <strong>JSON</strong> estão detalhadas abaixo:</p>
+<h4>Requisição</h4>
+<pre><code>curl -X 'GET' \
+  'https://api.correios.com.br/cep/v1/ufs/AC' \
+  -H 'accept: application/json' \
+  -H 'Authorization: Bearer [TOKEN_DE_EXEMPLO]'</code></pre>
+<h4>Resposta</h4>
+<pre><code>{
+  "uf": "AC",
+  "nome": "Acre",
+  "faixas": [
+    {
+      "cepInicial": "69900000",
+      "cepFinal": "69999999"
+    }
+  ]
+}</code></pre>
+<h2 id="secao-4">4. Padrões Técnicos utilizados</h2>
+<h3 id="secao-4-1">4.1 Formato das Requisições e Respostas</h3>
+<p>Tanto o corpo da requisição feita à API quanto a resposta recebida são em formato <strong>JSON</strong>, quando aplicável – visto que algumas requisições e respostas podem não possuir corpo.</p>
+<h3 id="secao-4-2">4.2 Endpoints (REST, etc.)</h3>
+<p>A <strong>API Busca CEP</strong> possui arquitetura <strong>REST</strong> e utiliza o protocolo <strong>HTTPS</strong>. É fornecida uma URL base e os <strong>verbos HTTP</strong> (como GET, POST, PUT, DELETE) indicam a ação requisitada pelo cliente.</p>
+<h3 id="secao-4-3">4.3 Códigos de Status HTTP e Tratamento de Erros</h3>
+<p>Toda requisição enviada ao servidor retorna um código de status, dividido em cinco famílias:</p>
+<ul>
+<li><strong>1xx – Informacionais</strong></li>
+<li><strong>2xx – Códigos de sucesso</strong></li>
+<li><strong>3xx – Códigos de redirecionamento</strong></li>
+<li><strong>4xx – Erros causados pelo cliente</strong></li>
+<li><strong>5xx – Erros originados no servidor</strong></li>
+</ul>
+<p>Alguns dos códigos mais importantes e utilizados são:</p>
+<h4>2xx (Sucesso)</h4>
+<dl>
+<dt><strong>200 – OK</strong></dt>
+<dd>Indica que a operação teve sucesso.</dd>
+<dt><strong>201 – Created</strong></dt>
+<dd>Indica que o recurso desejado foi criado com sucesso. Deve retornar um cabeçalho <code>Location</code>, contendo a URL do recurso recém-criado.</dd>
+<dt><strong>202 – Accepted</strong></dt>
+<dd>Indica que a solicitação foi recebida e será processada em outro momento (requisições assíncronas). Pode retornar um cabeçalho <code>Location</code> para consulta do status do recurso.</dd>
+<dt><strong>204 – No Content</strong></dt>
+<dd>Usualmente enviado em resposta a uma requisição PUT, POST ou DELETE, onde o servidor pode recusar-se a enviar conteúdo.</dd>
+</dl>
+<h4>3xx (Redirecionamento)</h4>
+<dl>
+<dt><strong>301 – Moved Permanently</strong></dt>
+<dd>O recurso solicitado foi realocado permanentemente. A resposta deve conter um cabeçalho <code>Location</code> com a URL completa do novo local.</dd>
+<dt><strong>303 – See Other</strong></dt>
+<dd>Utilizado quando a requisição foi processada, mas o servidor não deseja enviar o resultado. O servidor envia a resposta com este código e o cabeçalho <code>Location</code>, informando onde a resposta do processamento está.</dd>
+<dt><strong>304 – Not Modified</strong></dt>
+<dd>Utilizado principalmente em requisições GET condicionais, quando o cliente deseja a resposta apenas se ela tiver sido alterada em relação a uma requisição anterior.</dd>
+<dt><strong>307 – Temporary Redirect</strong></dt>
+<dd>Similar ao 301, mas indica que o redirecionamento é <strong>temporário</strong>.</dd>
+</dl>
+<h4>4xx (Erro do Cliente)</h4>
+<dl>
+<dt><strong>400 – Bad Request</strong></dt>
+<dd>Resposta genérica para qualquer tipo de erro de processamento cuja responsabilidade é do cliente do serviço.</dd>
+<dt><strong>401 – Unauthorized</strong></dt>
+<dd>Utilizado quando o cliente está tentando realizar uma operação sem ter fornecido dados de autenticação ou com autenticação inválida.</dd>
+<dt><strong>403 – Forbidden</strong></dt>
+<dd>Utilizado quando o cliente está tentando realizar uma operação sem ter a devida <strong>autorização</strong>.</dd>
+<dt><strong>404 – Not Found</strong></dt>
+<dd>Utilizado quando o recurso solicitado não existe.</dd>
+<dt><strong>405 – Method Not Allowed</strong></dt>
+<dd>Utilizado quando o método HTTP não é suportado pela URL. Deve incluir um cabeçalho <code>Allow</code> na resposta, listando os métodos suportados.</dd>
+<dt><strong>409 – Conflict</strong></dt>
+<dd>Utilizado quando há conflitos entre dois recursos (ex: criação de um usuário com login já existente). Se causado pela existência de outro recurso, a resposta deve conter um cabeçalho <code>Location</code> explicitando a localização do recurso que é a fonte do conflito.</dd>
+<dt><strong>410 – Gone</strong></dt>
+<dd>Semelhante ao 404, mas indica que um recurso <strong>já existiu</strong> neste local.</dd>
+<dt><strong>415 – Unsupported Media Type</strong></dt>
+<dd>Utilizado em resposta a clientes que solicitam um tipo de dados que não é suportado (ex: solicitar JSON quando o único formato suportado é XML).</dd>
+</dl>
+<h4>5xx (Erro do Servidor)</h4>
+<dl>
+<dt><strong>500 – Internal Server Error</strong></dt>
+<dd>Resposta de erro genérica, utilizada quando nenhuma outra se aplica.</dd>
+<dt><strong>503 – Service Unavailable</strong></dt>
+<dd>Indica que o servidor está atendendo requisições, mas o serviço em questão não está funcionando corretamente. Pode incluir um cabeçalho <code>Retry-After</code>, dizendo ao cliente quando ele deveria tentar submeter a requisição novamente.</dd>
+</dl>
+<h2 id="secao-5">5. Documentação dos Endpoints</h2>
+<h3 id="secao-5-1">5.1 Estrutura de Documentação (método, URL, parâmetros, exemplo)</h3>
+<p>Para acesso à documentação completa da API, após todas as permissões devidamente recebidas, deve ser acessado o <strong><a href="https://www.correios.com.br/atendimento/developers/manuais/correioswebservice">CWS - Correios Web Services</a></strong>. As instruções de acesso estão no <strong><a href="https://www.correios.com.br/atendimento/developers/manuais/correioswebservice">Manual Correios Web Services</a></strong>.</p>
+<p>Após preenchimento das credenciais e geração do token adequado, conforme item 7.2 do manual referenciado – lembrando que a <strong>API Busca CEP</strong> utiliza autorização por contrato, será possível encontrar no campo de pesquisa a API CEP v3 (41):</p>
+<p><img src="https://www.correios.com.br/atendimento/developers/imagens/manual-api-busca-cep/sumario-do-manual-de-uso-da-api-busca-cep-img1.png" title="Credenciais" alt="Sumário do Manual de uso da API Busca CEP-img1.png" class="image-inline" /></p>
+<p>A estrutura das requisições consiste na URL base e o endpoint, além do verbo (GET, POST, PUT, PATCH ou DELETE). Esses dados são conseguidos no próprio Swagger:</p>
+<p><img src="https://www.correios.com.br/atendimento/developers/imagens/manual-api-busca-cep/sumario-do-manual-de-uso-da-api-busca-cep-img2.png" title="estrutura de requisições" height="420" width="499" alt="Sumário do Manual de uso da API Busca CEP-img2.png" class="image-inline" /></p>
+<p>Nesse exemplo, para invocar o endpoint, utilizamos o endereço <code>https://api.correios.com.br/cp/v2/enderecos</code> utilizando o verbo <strong>GET</strong>.</p>
+<p>Recomendamos estudo intensivo dos dados disponibilizados nas páginas demonstradas acima, pois as atualizações são disponibilizadas primeiro no <strong>Swagger da API no CWS</strong>, que será sempre a documentação mais completa e atualizada.</p>
+<p>Adicionalmente, o primeiro link, logo abaixo do nome da API, se trata da documentação em <strong>JSON</strong>, que pode ser baixada e importada em aplicativos de teste de APIs <strong>REST</strong>, como Postman, SoapUI, Katalon Studio, Swagger UI, Apidog, IntelliJ IDEA, P`yCharm, API Fortress, entre outros. Recomendamos se referir aos manuais desses aplicativos para aproveitar essa funcionalidade.</p>
+<h3 id="secao-5-2">5.2 Endpoints por Domínio Funcional ou por categoria</h3>
+<h4>Endereços</h4>
+<p><strong>Finalidade:</strong> Identificar endereços, logradouros e CEPs.</p>
+<h5>Endpoints</h5>
+<dl>
+<dt><strong>GET /v2/enderecos</strong> – Lista endereços de forma paginada</dt>
+<dd>
+<p><strong>Parâmetros obrigatórios:</strong> Nenhum. Cada parâmetro utilizado irá filtrar melhor os resultados.</p>
+<p><strong>Parâmetros opcionais:</strong></p>
+<ul>
+<li><strong>cep:</strong> CEP a ser pesquisado. Aceita uma lista de CEPs;</li>
+<li><strong>uf:</strong> sigla do Estado, ex: SP;</li>
+<li><strong>localidade:</strong> cidade, ex: BRASILIA. <strong>Importante:</strong> utilize o mesmo padrão obtido no endpoint <code>GET /v1/localidades</code> ou <code>/v1/localidades/{uf}</code>;</li>
+<li><strong>bairro:</strong> ex: CENTRO. <strong>Importante:</strong> utilize o mesmo padrão obtido no endpoint <code>GET /v1/bairros/{uf}/localidades/{localidade}</code>;</li>
+<li><strong>siglaUnidade:</strong> sigla para identificar tipos específicos de unidades dos Correios. As siglas possíveis podem ser pesquisadas na API Busca Agências;</li>
+<li><strong>tipoCEP:</strong> Filtro para tipos específicos de CEP. Valores possíveis:
+<table>
+<tbody>
+<tr>
+<th style="color: white;">Valor</th>
+<th style="color: white;">Descrição</th>
+</tr>
+<tr>
+<td>1</td>
+<td>Localidade (município)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Logradouro (rua, avenida...)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CEP Promocional</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Caixa Postal Comunitária</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Grande Usuário (CEP dedicado)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Unidade Operacional</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><strong>logradouro:</strong> nome da rua, avenida, travessa, etc;</li>
+<li><strong>tipoLogradouro:</strong> ao contrário do anterior, informa-se Rua, Avenida, Travessa, Viela, Passarela, etc. <strong>Importante:</strong> primeira letra é maiúscula, as outras, minúsculas;</li>
+<li><strong>clique:</strong> se preenchido com “S”, só retornará dados de endereço das agências dos Correios que possuem o serviço Clique e Retire;</li>
+<li><strong>caixaPostal:</strong> se preenchido com “S”, só retornará dados de endereço das agências dos Correios que possuem o serviço Caixa Postal;</li>
+<li><strong>locker:</strong> se preenchido com “S”, só retornará dados de endereço dos Lockers (armários inteligentes dos Correios);</li>
+<li><strong>agenciaModular:</strong> se preenchido com “S”, só retornará dados de endereço das Agências Modulares dos Correios;</li>
+<li><strong>cepInicial e cepFinal:</strong> faixa de CEP (CEP inicial, CEP final) onde será limitada a consulta. O formato utilizado são 8 dígitos, sem hífen, ex: 01001010 e 11099999;</li>
+<li><strong>numeroBairro:</strong> número identificador de um bairro. Os números podem ser obtidos no endpoint <code>GET /v1/bairros/{uf}/localidades/{localidade}</code>;</li>
+<li><strong>numeroCaixaPostal:</strong> número da caixa Postal. Ao informar esse valor, haverá filtro para endereços dos Correios que possuem caixas postais;</li>
+<li><strong>page, size e sort:</strong> parâmetros que definem a paginação de resultados, tornando a consulta mais rápida;</li>
+</ul>
+</dd>
+<dt><strong>GET /v2/endereços/{cep}</strong> – Consulta um CEP específico</dt>
+<dd>
+<p><strong>Parâmetros obrigatórios:</strong></p>
+<ul>
+<li><strong>cep:</strong> CEP a ser pesquisado.</li>
+</ul>
+<p><strong>Parâmetros opcionais:</strong> Nenhum.</p>
+</dd>
+</dl>
+<h4>Localidades</h4>
+<p><strong>Finalidade:</strong> Recupera as localidades com bairros e suas faixas de CEP.</p>
+<h5>Endpoints</h5>
+<dl>
+<dt><strong>GET /v1/localidades</strong> – Lista todas as localidades.</dt>
+<dd>
+<p><strong>Parâmetros obrigatórios:</strong> Nenhum.</p>
+<p><strong>Parâmetros opcionais:</strong></p>
+<ul>
+<li><strong>numero:</strong> número da localidade no cadastro interno dos Correios. Os números podem ser obtidos neste mesmo endpoint, utilizando outros filtros;</li>
+<li><strong>uf:</strong> sigla do Estado a ser pesquisado, ex: SP;</li>
+<li><strong>tipo:</strong> tipo de localidade. Valores possíveis:
+<table>
+<tbody>
+<tr>
+<th style="color: white;">Valor</th>
+<th style="color: white;">Descrição</th>
+</tr>
+<tr>
+<td>M</td>
+<td>Município</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Distrito</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Povoado</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><strong>codificada:</strong> indica o status da localidade em relação à codificação por CEP. Valores possíveis:
+<table>
+<tbody>
+<tr>
+<th style="color: white;">Valor</th>
+<th style="color: white;">Descrição</th>
+</tr>
+<tr>
+<td>T</td>
+<td>Todas</td>
+</tr>
+<tr>
+<td>S</td>
+<td>Codificada por logradouro (cada rua tem seu CEP)</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Não codificada (CEP único para a cidade)</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Em fase de codificação</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Inserida na codificação da localidade superior* (* Essa condição é válida para distritos e povoados)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><strong>localidade:</strong> cidade, ex: BRASILIA. <strong>Importante:</strong> utilize o mesmo padrão obtido neste endpoint ou <code>GET /v1/localidades/{uf}</code>;</li>
+<li><strong>cepNaFaixa:</strong> ao ser informado, trará apenas a localidade que abrange o CEP informado, ex 69990000;</li>
+<li><strong>page, size e sort:</strong> parâmetros que definem a paginação de resultados, tornando a consulta mais rápida.</li>
+</ul>
+</dd>
+<dt><strong>GET /v1/localidades/{uf}</strong> – Consulta localidades numa UF específica</dt>
+<dd>
+<p><strong>Parâmetros obrigatórios:</strong></p>
+<ul>
+<li><strong>uf:</strong> sigla do Estado a ser pesquisado, ex: SP.</li>
+</ul>
+<p><strong>Parâmetros opcionais:</strong></p>
+<ul>
+<li><strong>numero:</strong> número da localidade no cadastro interno dos Correios. Os números podem ser obtidos neste mesmo endpoint, utilizando outros filtros;</li>
+<li><strong>tipo:</strong> tipo de localidade. Valores possíveis:
+<table>
+<tbody>
+<tr>
+<th style="color: white;">Valor</th>
+<th style="color: white;">Descrição</th>
+</tr>
+<tr>
+<td>M</td>
+<td>Município</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Distrito</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Povoado</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><strong>codificada:</strong> indica o status da localidade em relação à codificação por CEP. Valores possíveis:
+<table>
+<tbody>
+<tr>
+<th style="color: white;">Valor</th>
+<th style="color: white;">Descrição</th>
+</tr>
+<tr>
+<td>T</td>
+<td>Todas</td>
+</tr>
+<tr>
+<td>S</td>
+<td>Codificada por logradouro (cada rua tem seu CEP)</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Não codificada (CEP único para a cidade)</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Em fase de codificação</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Inserida na codificação da localidade superior* (* Essa condição é válida para distritos e povoados)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><strong>localidade:</strong> cidade, ex: BRASILIA. <strong>Importante:</strong> utilize o mesmo padrão obtido neste endpoint ou <code>GET /v1/localidades/{uf}</code>;</li>
+<li><strong>cepNaFaixa:</strong> ao ser informado, trará apenas a localidade que abrange o CEP informado, ex 69990000;</li>
+<li><strong>page, size e sort:</strong> parâmetros que definem a paginação de resultados, tornando a consulta mais rápida.</li>
+</ul>
+</dd>
+</dl>
+<h4>Bairros</h4>
+<p><strong>Finalidade:</strong> Lista os bairros de uma localidade.</p>
+<h5>Endpoints</h5>
+<dl>
+<dt><strong>GET /v1/bairros/{uf}/localidades/{localidade}</strong> – Lista os bairros de uma localidade.</dt>
+<dd>
+<p><strong>Parâmetros obrigatórios:</strong></p>
+<ul>
+<li><strong>uf:</strong> sigla do Estado a ser pesquisado, ex: SP;</li>
+<li><strong>localidade:</strong> cidade, ex: BRASILIA. <strong>Importante:</strong> utilize o mesmo padrão obtido nos endpoints <code>GET /v1/localidades</code> ou <code>GET /v1/localidades/{uf}</code>;</li>
+</ul>
+<p><strong>Parâmetros opcionais:</strong></p>
+<ul>
+<li><strong>bairro:</strong> ex: CENTRO. <strong>Importante:</strong> utilize o mesmo padrão obtido neste mesmo endpoint;</li>
+</ul>
+</dd>
+</dl>
+<h4>UF</h4>
+<p><strong>Finalidade:</strong> Lista Estados (UFs) e suas faixas de CEP.</p>
+<h5>Endpoints</h5>
+<dl>
+<dt><strong>GET /v1/ufs</strong> – Lista todas as UFs e suas respectivas faixas de CEP.</dt>
+<dd>
+<p><strong>Parâmetros obrigatórios:</strong> Nenhum.</p>
+<p><strong>Parâmetros opcionais:</strong> Nenhum.</p>
+</dd>
+<dt><strong>GET /v1/ufs/{uf}</strong> – Consulta uma UFs e suas respectivas faixas de CEP.</dt>
+<dd>
+<p><strong>Parâmetros obrigatórios:</strong></p>
+<ul>
+<li><strong>uf:</strong> sigla do Estado a ser pesquisado, ex: SP;</li>
+</ul>
+<p><strong>Parâmetros opcionais:</strong> Nenhum.</p>
+</dd>
+</dl>
+<h4>Clique e Retire</h4>
+<p><strong>Finalidade:</strong> Recupera as localidades onde existem agências que prestam o serviço Clique e Retire.</p>
+<h5>Endpoints</h5>
+<dl>
+<dt><strong>GET /v1/localidades/cliques</strong> – Lista todas as localidades onde existem agências que prestam o serviço Clique e Retire.</dt>
+<dd>
+<p><strong>Parâmetros obrigatórios:</strong> Nenhum.</p>
+<p><strong>Parâmetros opcionais:</strong></p>
+<ul>
+<li><strong>numero:</strong> número da localidade no cadastro interno dos Correios. Os números podem ser obtidos neste mesmo endpoint, utilizando outros filtros;</li>
+<li><strong>uf:</strong> sigla do Estado a ser pesquisado, ex: SP;</li>
+<li><strong>tipo:</strong> tipo de localidade. Valores possíveis:
+<table>
+<tbody>
+<tr>
+<th style="color: white;">Valor</th>
+<th style="color: white;">Descrição</th>
+</tr>
+<tr>
+<td>M</td>
+<td>Município</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Distrito</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Povoado</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><strong>codificada:</strong> indica o status da localidade em relação à codificação por CEP. Valores possíveis:
+<table>
+<tbody>
+<tr>
+<th style="color: white;">Valor</th>
+<th style="color: white;">Descrição</th>
+</tr>
+<tr>
+<td>T</td>
+<td>Todas</td>
+</tr>
+<tr>
+<td>S</td>
+<td>Codificada por logradouro (cada rua tem seu CEP)</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Não codificada (CEP único para a cidade)</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Em fase de codificação</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Inserida na codificação da localidade superior* (* Essa condição é válida para distritos e povoados)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><strong>localidade:</strong> cidade, ex: BRASILIA. <strong>Importante:</strong> utilize o mesmo padrão obtido neste endpoint ou <code>GET /v1/localidades/{uf}</code>;</li>
+<li><strong>cepNaFaixa:</strong> ao ser informado, trará apenas a localidade que abrange o CEP informado, ex 69990000;</li>
+<li><strong>page, size e sort:</strong> parâmetros que definem a paginação de resultados, tornando a consulta mais rápida.</li>
+</ul>
+</dd>
+</dl>
+<h4>Caixas Postais</h4>
+<p><strong>Finalidade:</strong> Recupera as localidades onde existem agências que possuem caixas postais.</p>
+<h5>Endpoints</h5>
+<dl>
+<dt><strong>GET /v1/localidades/caixas-postais</strong> – Lista todas as localidades onde existem agências que possuem caixas postais.</dt>
+<dd>
+<p><strong>Parâmetros obrigatórios:</strong> Nenhum.</p>
+<p><strong>Parâmetros opcionais:</strong></p>
+<ul>
+<li><strong>numero:</strong> número da localidade no cadastro interno dos Correios. Os números podem ser obtidos neste mesmo endpoint, utilizando outros filtros;</li>
+<li><strong>uf:</strong> sigla do Estado a ser pesquisado, ex: SP;</li>
+<li><strong>tipo:</strong> tipo de localidade. Valores possíveis:
+<table>
+<tbody>
+<tr>
+<th style="color: white;">Valor</th>
+<th style="color: white;">Descrição</th>
+</tr>
+<tr>
+<td>M</td>
+<td>Município</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Distrito</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Povoado</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><strong>codificada:</strong> indica o status da localidade em relação à codificação por CEP. Valores possíveis:
+<table>
+<tbody>
+<tr>
+<th style="color: white;">Valor</th>
+<th style="color: white;">Descrição</th>
+</tr>
+<tr>
+<td>T</td>
+<td>Todas</td>
+</tr>
+<tr>
+<td>S</td>
+<td>Codificada por logradouro (cada rua tem seu CEP)</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Não codificada (CEP único para a cidade)</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Em fase de codificação</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Inserida na codificação da localidade superior* (* Essa condição é válida para distritos e povoados)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><strong>localidade:</strong> cidade, ex: BRASILIA. <strong>Importante:</strong> utilize o mesmo padrão obtido neste endpoint ou <code>GET /v1/localidades/{uf}</code>;</li>
+<li><strong>cepNaFaixa:</strong> ao ser informado, trará apenas a localidade que abrange o CEP informado, ex 69990000;</li>
+<li><strong>page, size e sort:</strong> parâmetros que definem a paginação de resultados, tornando a consulta mais rápida.</li>
+</ul>
+</dd>
+</dl>
+<h4>Agência Modular</h4>
+<p><strong>Finalidade:</strong> Recupera as localidades onde existem agências modulares.</p>
+<h5>Endpoints</h5>
+<dl>
+<dt><strong>GET /v1/localidades/agencias-modulares</strong> – Lista todas as localidades onde existem agências modulares.</dt>
+<dd>
+<p><strong>Parâmetros obrigatórios:</strong> Nenhum.</p>
+<p><strong>Parâmetros opcionais:</strong></p>
+<ul>
+<li><strong>numero:</strong> número da localidade no cadastro interno dos Correios. Os números podem ser obtidos neste mesmo endpoint, utilizando outros filtros;</li>
+<li><strong>uf:</strong> sigla do Estado a ser pesquisado, ex: SP;</li>
+<li><strong>tipo:</strong> tipo de localidade. Valores possíveis:
+<table>
+<tbody>
+<tr>
+<th style="color: white;">Valor</th>
+<th style="color: white;">Descrição</th>
+</tr>
+<tr>
+<td>M</td>
+<td>Município</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Distrito</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Povoado</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><strong>codificada:</strong> indica o status da localidade em relação à codificação por CEP. Valores possíveis:
+<table>
+<tbody>
+<tr>
+<th style="color: white;">Valor</th>
+<th style="color: white;">Descrição</th>
+</tr>
+<tr>
+<td>T</td>
+<td>Todas</td>
+</tr>
+<tr>
+<td>S</td>
+<td>Codificada por logradouro (cada rua tem seu CEP)</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Não codificada (CEP único para a cidade)</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Em fase de codificação</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Inserida na codificação da localidade superior* (* Essa condição é válida para distritos e povoados)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><strong>localidade:</strong> cidade, ex: BRASILIA. <strong>Importante:</strong> utilize o mesmo padrão obtido neste endpoint ou <code>GET /v1/localidades/{uf}</code>;</li>
+<li><strong>cepNaFaixa:</strong> ao ser informado, trará apenas a localidade que abrange o CEP informado, ex 69990000;</li>
+<li><strong>page, size e sort:</strong> parâmetros que definem a paginação de resultados, tornando a consulta mais rápida.</li>
+</ul>
+</dd>
+</dl>
+<h4>Publicação do DNEC</h4>
+<p><strong>Finalidade:</strong> informa data e hora última atualização do DNE Corporativo dos Correios.</p>
+<h5>Endpoints</h5>
+<dl>
+<dt><strong>GET /v1/atualizacao</strong> – Retorna data e hora da última atualização do DNEC.</dt>
+<dd>
+<p><strong>Parâmetros obrigatórios:</strong> Nenhum.</p>
+<p><strong>Parâmetros opcionais:</strong> Nenhum.</p>
+</dd>
+</dl>
+<h2 id="secao-6">6. Exemplos de Integração</h2>
+<h3 id="secao-6-1">6.1 Exemplos requisições (ex: em Linguagens Populares)</h3>
+<ul>
+<li><strong>Pesquisar o CEP 01001-001:</strong></li>
+</ul>
+<h4>Requisição</h4>
+<pre><code>curl -X 'GET' \
+  'https://api.correios.com.br/cep/v2/endereços/01001001' \
+  -H 'accept: application/json' \
+  -H 'Authorization: Bearer [TOKEN_DE_EXEMPLO]'</code></pre>
+<h4>Resposta</h4>
+<pre><code>{
+  "cep": "01001001",
+  "uf": "SP",
+  "numeroLocalidade": 96681,
+  "localidade": "São Paulo",
+  "logradouro": "Praça da Sé",
+  "complemento": "- lado par",
+  "abreviatura": "Pç da Sé",
+  "bairro": "Sé",
+  "tipoCEP": 2,
+  "cepUnidadeOperacional": "01032970",
+  "lado": "P",
+  "numeroInicial": 0,
+  "numeroFinal": 998
+}</code></pre>
+<ul>
+<li><strong>Verificar os Lockers existentes no bairro da Alcântara, em São Gonçalo/RJ:</strong></li>
+</ul>
+<h4>Requisição</h4>
+<pre><code>curl -X 'GET' \
+ 'https://api.correios.com.br/cep/v2/enderecos?uf=RJ&amp;localidade=S%C3%A3o%20Gon%C3%A7alo&amp;bairro=Alc%C3%A2ntara&amp;locker=S' \
+  -H 'accept: application/json' \
+  -H 'Authorization: Bearer [TOKEN_DE_EXEMPLO]'</code></pre>
+<h4>Resposta</h4>
+<pre><code>{
+  "itens": [
+    {
+      "cep": "24710989",
+      "uf": "RJ",
+      "numeroLocalidade": 70671,
+      "localidade": "São Gonçalo",
+      "logradouro": "Praça Carlos Gianelli, s/n",
+      "tipoLogradouro": "Praça",
+      "nomeLogradouro": "Carlos Gianelli",
+      "numeroLogradouro": "s/n",
+      "bairro": "Alcântara",
+      "nome": "LCK Locker Pátio Alcântara",
+      "siglaUnidade": "LCK",
+      "tipoCEP": 6,
+      "lado": " ",
+      "locker": "S"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://api.correios.com.br/cep/v2/enderecos?uf=RJ&amp;localidade=S%C3%A3o%20Gon%C3%A7alo&amp;bairro=Alc%C3%A2ntara&amp;locker=S&amp;page=0&amp;size=50&amp;sort=cep,asc"
+    }
+  ],
+  "page": {
+    "size": 50,
+    "totalElements": 1,
+    "totalPages": 1,
+    "number": 0
+  }
+}</code></pre>
+<ul>
+<li><strong>Consultar o CEP da Avenida Paulista em Juiz de Fora/MG:</strong></li>
+</ul>
+<h4>Requisição</h4>
+<pre><code>curl -X 'GET' \
+  'https://api.correios.com.br/cep/v2/enderecos?uf=MG&amp;localidade=Juiz%20de%20Fora&amp;logradouro=Avenida%20Paulista' \
+  -H 'accept: application/json' \
+  -H 'Authorization: Bearer [TOKEN_DE_EXEMPLO]'</code></pre>
+<h4>Resposta</h4>
+<pre><code>{
+  "itens": [
+    {
+      "cep": "36072050",
+      "uf": "MG",
+      "numeroLocalidade": 33151,
+      "localidade": "Juiz de Fora",
+      "logradouro": "Avenida Paulista",
+      "tipoLogradouro": "Avenida",
+      "nomeLogradouro": "Paulista",
+      "abreviatura": "Av Paul",
+      "bairro": "Floresta",
+      "tipoCEP": 2
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://api.correios.com.br/cep/v2/enderecos?uf=MG&amp;localidade=Juiz%20de%20Fora&amp;logradouro=Avenida%20Paulista&amp;page=0&amp;size=50&amp;sort=cep,asc"
+    }
+  ],
+  "page": {
+    "size": 50,
+    "totalElements": 1,
+    "totalPages": 1,
+    "number": 0
+  }
+}</code></pre>
+<h3 id="secao-6-2">6.2 Casos de Uso Comuns</h3>
+<ul>
+<li>Validar CEP informado pelo usuário.</li>
+<li>Pesquisar CEP para os usuários.</li>
+<li>Listar lockers dos Correios.</li>
+<li>Listar Unidades que prestam o serviço Clique e Retire.</li>
+<li>Garantir que postagens não sejam recusadas por CEP inválido.</li>
+</ul>
+<h2 id="secao-7">7. Ambientes Disponíveis</h2>
+<h3 id="secao-7-1">7.1 Ambiente de Homologação</h3>
+<p>Para acesso ao ambiente de homologação do <strong>Correios Web Services (CWS)</strong>, é necessário primeiro obter o acesso em produção, com o serviço devidamente habilitado no contrato, conforme item 3.2 deste manual.</p>
+<p>Após o acesso ser completado em produção, o cliente deve entrar em contato com o representante comercial de seu contrato para pedir a replicação dos dados do contrato em homologação.</p>
+<p>Por fim, o cliente deve criar uma conta no Meu Correios de homologação, vinculada aos mesmos dados do CNPJ já existente em produção. Isso é feito no endereço do Meu Correios de homologação, a saber: <a href="https://meucorreioshom.correios.com.br/" target="_blank" rel="noopener">https://meucorreioshom.correios.com.br/</a></p>
+<p>A documentação Swagger da API está disponível no endereço de homologação do CWS, ou seja: <a href="http://cwshom.correios.com.br/" target="_blank" rel="noopener">http://cwshom.correios.com.br/</a></p>
+<h3 id="secao-7-2">7.2 Ambiente de Produção</h3>
+<p>Após os passos definidos neste manual, no item 3.2, o acesso do cliente em produção já está disponível.</p>
+<p>A documentação Swagger da API está disponível no endereço de produção do CWS, ou seja: <a href="https://cws.correios.com.br/" target="_blank" rel="noopener">https://cws.correios.com.br/</a></p>
+<h2 id="secao-8">8. Boas Práticas</h2>
+<h3 id="secao-8-1">8.1 Segurança na Integração</h3>
+<p>Os Correios recomendam os procedimentos de segurança padrão do mercado: não expor os códigos de acesso, mantê-los seguros em suas aplicações e não repassá-los indiscriminadamente, utilizar sempre protocolo <strong>HTTPS</strong> e manter atualizada a aplicação.</p>
+<p>Caso use uma empresa contratada para desenvolver sua aplicação, recomendamos fazer uso da subdelegação por chave de acesso, já citada neste manual. Tal chave precisa ser revogada ao término do desenvolvimento/contrato.</p>
+<h3 id="secao-8-2">8.2 Validação de Dados</h3>
+<p>É importante validar todos os dados ao enviar à API. Os formatos de validação constam no <strong>CWS</strong>, conforme já citado neste manual.</p>
+<h2 id="secao-9">9. Suporte e Contato</h2>
+<h3 id="secao-9-1">9.1 Canais de Suporte Técnico</h3>
+<ul>
+<li>Contato direto com gestor comercial do contrato.</li>
+<li>Fale Conosco → Suporte ao cliente com contrato: <a href="https://faleconosco.correios.com.br/faleconosco/app/cadastro/suporte/index.php" target="_blank" rel="noopener">https://faleconosco.correios.com.br/faleconosco/app/cadastro/suporte/index.php</a></li>
+<li>Central de Atendimento: <a href="https://www.correios.com.br/../falecomoscorreios/central-de-atendimento" target="_blank" rel="noopener">https://www.correios.com.br/falecomoscorreios/central-de-atendimento</a></li>
+</ul>
+<h3 id="secao-9-2">9.2 Processo de Abertura de Chamados</h3>
+<p>O processo geral de abertura de chamados consiste em:</p>
+<ol>
+<li>Acessar a página dos Correios;</li>
+<li>Ir até o final da página e localizar Suporte ao cliente com contrato:
+<p><img src="https://www.correios.com.br/atendimento/developers/imagens/manual-api-busca-cep/sumario-do-manual-de-uso-da-api-busca-cep-img3.png" title="Abertura de chamados" alt="Sumário do Manual de uso da API Busca CEP-img3.png" class="image-inline" /></p>
+</li>
+<li>Na tela seguinte, clicar em Sistemas Comerciais:
+<p><img src="https://www.correios.com.br/atendimento/developers/imagens/manual-api-busca-cep/sumario-do-manual-de-uso-da-api-busca-cep-img4.png" title="sistemas comerciais" height="399" width="718" alt="Sumário do Manual de uso da API Busca CEP-img4.png" class="image-inline" /></p>
+</li>
+<li>Na próxima tela, selecionar <strong>Correios Web Services / APIs</strong> e depois <strong>Problemas com a integração</strong>:
+<p><img src="https://www.correios.com.br/atendimento/developers/imagens/manual-api-busca-cep/sumario-do-manual-de-uso-da-api-busca-cep-img5.png" title="abertura de chamados - sistemas comerciais" height="313" width="658" alt="Sumário do Manual de uso da API Busca CEP-img5.png" class="image-inline" /></p>
+</li>
+<li>Preencher os dados do formulário e clicar em Enviar. É extremamente importante se valer do campo Arquivo até 10MB para anexar as evidências dos problemas encontrados, como imagens, arquivos <strong>JSON</strong> de requisição e resposta, entre outros. Se necessário, compacte os arquivos num único arquivo <strong>ZIP</strong>.
+<p><img src="https://www.correios.com.br/atendimento/developers/imagens/manual-api-busca-cep/sumario-do-manual-de-uso-da-api-busca-cep-img6.png" title="abertura de chamados - sistemas comerciais" height="611" width="646" alt="Sumário do Manual de uso da API Busca CEP-img6.png" class="image-inline" /></p>
+</li>
+<li>O chamado foi aberto. Será recebido um e-mail de confirmação e a resposta será recebida também por e-mail.</li>
+</ol>
+<p>Além da abertura de chamado, também é possível utilizar o contato telefônico com a Central de Atendimento dos Correios, informando o problema enfrentado.</p>
+<p>Para os clientes com contato comercial junto aos Correios, não é necessário abertura de chamado. Basta contatar o gestor comercial do contrato e enviar as evidências dos problemas encontrados, nos mesmos moldes do processo de abertura de chamados.</p>
+<p>Para clientes que contrataram outras empresas, como TMS, ERP, plataformas de e-commerce, entre outros, e são essas empresas que desenvolveram a integração, o chamado deve ser aberto na empresa contratada. Caso a empresa afirme que o problema é nos Correios, será necessário que a empresa forneça os dados necessários para abertura do chamado, conforme descrito no processo de abertura de chamados, ou essa empresa deve tratar diretamente com os Correios.</p>
+<p>É fundamental que sempre sejam enviadas anexar as evidências dos problemas encontrados, como imagens, arquivos <strong>JSON</strong> de requisição e resposta, entre outros. Essa informação é essencial para a análise do problema por parte dos Correios.</p>
+<h2 id="secao-10">10. Anexos</h2>
+<h3 id="secao-10-1">10.1 Glossário de Termos Técnicos</h3>
+<table>
+<tbody>
+<tr>
+<th style="color: white;">Termo</th>
+<th style="color: white;">Descrição</th>
+</tr>
+<tr>
+<td><strong>API</strong></td>
+<td>Application Programming Interfaces (Interface de Programação de Aplicações): conjunto de regras e protocolos que permite a comunicação entre diferentes softwares, funcionando como uma ponte que facilita a troca de informações e funcionalidades entre eles.</td>
+</tr>
+<tr>
+<td><strong>API Manager</strong></td>
+<td>Sistema gerador de tokens para acesso de APIs. Gera uma string codificada com a finalidade de garantir a segurança de quem está usando a API e evitar fraudes.</td>
+</tr>
+<tr>
+<td><strong>Autenticação</strong></td>
+<td>Processo de verificação de uma identidade digital do usuário, ou seja, para assegurar que o usuário é realmente aquele quem diz ser.</td>
+</tr>
+<tr>
+<td><strong>Autorização</strong></td>
+<td>Processo para verificar quais são os privilégios concedidos, para utilizar uma aplicação.</td>
+</tr>
+<tr>
+<td><strong>Cartão de postagem</strong></td>
+<td>Cartão que identifica um usuário como cliente de contrato dos Correios.</td>
+</tr>
+<tr>
+<td><strong>CEP</strong></td>
+<td>Código de Endereçamento Postal - código numérico de oito dígitos usado pelos Correios no Brasil para agilizar e organizar a entrega de correspondências e encomendas. Cada um dos oito dígitos do CEP tem um significado específico, começando pela divisão das regiões do país, que se subdividem até identificar um logradouro, um edifício, um grande usuário ou uma unidade dos Correios.</td>
+</tr>
+<tr>
+<td><strong>Código de acesso a APIs</strong></td>
+<td>Código de acesso criado pelo usuário no site Correios Web Services que permite esse usuário utilizar os componentes disponibilizados pelos Correios.</td>
+</tr>
+<tr>
+<td><strong>Contrato comercial</strong></td>
+<td>Instrumento que o cliente firma com os Correios para a prestação de serviços de encomendas, mensagens, marketing direto e outros.</td>
+</tr>
+<tr>
+<td><strong>CWS</strong></td>
+<td>Correios Web Services – site principal para conhecimento e testes das integrações dos Correios: <a href="https://cws.correios.com.br/" target="_blank" rel="noopener">https://cws.correios.com.br</a></td>
+</tr>
+<tr>
+<td><strong>DNE</strong></td>
+<td>Diretório Nacional de Endereços – base completa de CEPs de todo o Brasil.</td>
+</tr>
+<tr>
+<td><strong>DNEC</strong></td>
+<td>Versão corporativa do DNE, de uso interno. Traz os mesmos dados do DNE mas é acessível apenas pelos próprios Correios.</td>
+</tr>
+<tr>
+<td><strong>HTTPS</strong></td>
+<td>Hypertext Transfer Protocol Secure: é a versão segura do protocolo HTTP, que utiliza a criptografia SSL/TLS para proteger os dados trocados entre o navegador de um usuário e um site. Ao contrário do HTTP, o HTTPS garante a confidencialidade, a integridade e a autenticidade da comunicação, impedindo que terceiros interceptem ou alterem informações sensíveis.</td>
+</tr>
+<tr>
+<td><strong>Localidade</strong></td>
+<td>Engloba Município/Cidade, Distrito e/ou Povoado.</td>
+</tr>
+<tr>
+<td><strong>Locker</strong></td>
+<td>Armário inteligente dos Correios. É um terminal de autoatendimento que oferece ao cliente dos Correios mais uma opção para devolver e retirar encomendas: <a href="https://www.correios.com.br/../locker" target="_blank" rel="noopener">https://www.correios.com.br/locker</a></td>
+</tr>
+<tr>
+<td><strong>Meu Correios</strong></td>
+<td>Mecanismo de autenticação e autorização para acesso aos serviços que os Correios disponibilizam via internet.</td>
+</tr>
+<tr>
+<td><strong>REST</strong></td>
+<td>Representational State Transfer - estilo de arquitetura de software que define princípios para a comunicação entre sistemas na web, tornando-os mais confiáveis, escaláveis e fáceis de modificar.</td>
+</tr>
+<tr>
+<td><strong>Token (ou bearer token)</strong></td>
+<td>Credencial de segurança que concede acesso a recursos protegidos, funcionando com base na premissa "quem o possui, tem acesso", sem necessidade de identificação adicional. Ele é tipicamente usado na autenticação de APIs através do protocolo OAuth 2.0, onde é incluído no cabeçalho da requisição HTTP para verificar a identidade do cliente e autorizá-lo a acessar determinados recursos.</td>
+</tr>
+<tr>
+<td><strong>UF</strong></td>
+<td>Unidade da Federação, também conhecida como Estado.</td>
+</tr>
+<tr>
+<td><strong>Unidade</strong></td>
+<td>Denominação comum aos endereços dos Correios, se referindo tanto a agências de Correios (próprias ou franqueadas), pontos de coleta, centros de distribuição, postos de venda de produtos, entre outros.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="secao-10-2">10.2 Referências e links úteis</h3>
+<ul>
+<li>Correios Web Services – CWS: <a href="https://cws.correios.com.br/" target="_blank" rel="noopener">https://cws.correios.com.br/</a></li>
+<li>Manual – Correios Web Service: <a target="_blank" href="https://www.correios.com.br/atendimento/developers/manuais/correioswebservice" rel="noopener">https://www.correios.com.br/atendimento/developers/manuais/correioswebservice</a></li>
+<li>Correios – desenvolvedores: <a target="_blank" href="https://www.correios.com.br/atendimento/developers" rel="noopener">https://www.correios.com.br/atendimento/developers</a></li>
+<li>Contrate os Correios: <a target="_blank" href="https://www.correios.com.br/enviar/precisa-de-ajuda/como-contratar-os-correios-1" rel="noopener">https://www.correios.com.br/enviar/precisa-de-ajuda/contrate-os-correios/</a></li>
+<li>Suporte ao cliente com contrato: <a href="https://faleconosco.correios.com.br/faleconosco/app/cadastro/suporte/index.php" target="_blank" rel="noopener">https://faleconosco.correios.com.br/faleconosco/app/cadastro/suporte/index.php</a></li>
+<li>Central de Atendimento: <a target="_blank" href="https://www.correios.com.br/falecomoscorreios/central-de-atendimento" rel="noopener">https://www.correios.com.br/falecomoscorreios/central-de-atendimento</a></li>
+</ul>
+<h3 id="secao-10-3">10.3 Histórico de Alterações da API e da respectiva documentação</h3>
+<table>
+<tbody>
+<tr>
+<th style="color: white;">Data</th>
+<th style="color: white;">Evento</th>
+<th style="color: white;">Versão</th>
+<th style="color: white;">Responsável</th>
+<th style="color: white;">Observações</th>
+</tr>
+<tr>
+<td>01/10/2025</td>
+<td>Criação</td>
+<td>1.0</td>
+<td>Correios</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+
+
+          </div>
+          <div id="viewlet-below-content-body">
+
+
+
+    <div class="visualClear"><!-- --></div>
+
+    <div class="documentActions">
+        
+
+        
+
+    </div>
+
+</div>
+
+          
+        </article>
+        </div>
+      </div>
+      <footer class="row">
+        <div class="col-xs-12 col-sm-12">
+          <div id="viewlet-below-content">
+
+
+
+
+</div>
+        </div>
+      </footer>
+    </div>
+
+                    <div id="column2-container">
+                    </div>
+                
+	<div class="col-xs-12">
+		
+
+	</div>
+</div>
+            <!-- </div> -->
+        </div>
+    <!-- Fim Main -->
+    
+    </div><!-- In&#237;cio do rodap&#233; --><footer>
+        <!-- Div repons&#225;vel pelo portlet de rodap&#233; -->
+        <div id="portal-footer-wrapper"></div>
+        <div id="portal-footer">
+      
+
+
+<div id="rodape-content">
+	
+		<div class="rodape">
+			<div class="largura-maxima">
+				<div class="flex">
+					<div class="rodape-links" data-container-link-rodape="links-rodape">
+						<h2>Fale Conosco</h2>
+             <img class="imagem-habilita" data-imagem-evento="Habilita" src="++theme++tema-do-portal-correios/static/imagens/sinal_adicao.png" alt="sinal de adição para mostrar todas as opções do item" />
+            <img class="imagem-oculta oculta-elemento" data-imagem-evento="Oculta" src="++theme++tema-do-portal-correios/static/imagens/sinal_subtracao.png" alt="sinal de subtração para ocultar todas as opções do item" />
+						<ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://faleconosco.correios.com.br/app/index.php">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/fale-conosco/registro-de-manifestacoes/@@images/imagem_para_link/icon" alt="Tela de computador azul escuro" />
+									<span>Registro de manifestações</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.correios.com.br/falecomoscorreios/central-de-atendimento">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/fale-conosco/central-de-atendimento/@@images/imagem_para_link/icon" alt="Balão de conversa com interrogação no meio, ambos na cor azul escuro" />
+									<span>Central de atendimento</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://faleconosco.correios.com.br/app/cadastro/contrate/index.php">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/fale-conosco/solucoes-para-o-seu-negocio/@@images/imagem_para_link/icon" alt="Mala de ferramenta azul escuro" />
+									<span>Soluções para o seu negócio</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://faleconosco.correios.com.br/app/cadastro/suporte/index.php">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/fale-conosco/suporte-ao-cliente-com-contrato/@@images/imagem_para_link/icon" alt="Headset azul escuro" />
+									<span>Suporte ao cliente com contrato</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.correios.com.br/falecomoscorreios/ouvidoria">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/fale-conosco/ouvidoria/@@images/imagem_para_link/icon" alt="Balão de conversa com três pontos, tudo na cor azul escuro" />
+									<span>Ouvidoria</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.correios.com.br/falecomoscorreios/canais-de-denuncia">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/fale-conosco/denuncia/@@images/imagem_para_link/icon" alt="busto de um boneco e uma lupa, ambos na cor azul escuro" />
+									<span>Denúncia</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.correios.com.br/falecomoscorreios/seguranca/seguranca">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/fale-conosco/seguranca/@@images/imagem_para_link/icon" alt="Segurança" />
+									<span>Segurança</span>
+								</a>
+							</li>
+						</ul>
+					</div>
+     <div class="rodape-links" data-container-link-rodape="links-rodape">
+						<h2>Sobre os Correios</h2>
+             <img class="imagem-habilita" data-imagem-evento="Habilita" src="++theme++tema-do-portal-correios/static/imagens/sinal_adicao.png" alt="sinal de adição para mostrar todas as opções do item" />
+            <img class="imagem-oculta oculta-elemento" data-imagem-evento="Oculta" src="++theme++tema-do-portal-correios/static/imagens/sinal_subtracao.png" alt="sinal de subtração para ocultar todas as opções do item" />
+						<ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.correios.com.br/acesso-a-informacao/institucional/identidade-corporativa">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/sobre-os-correios/identidade-corporativa/@@images/imagem_para_link/icon" alt="documento azul com busto de um boneco e duas linhas à direita, tudo na cor azul escuro" />
+									<span>Identidade corporativa</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.correios.com.br/educacao-e-cultura">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/sobre-os-correios/educacao-e-cultura/@@images/imagem_para_link/icon" alt="cabeça redonda sem rosto, com um capelo em cima, tudo na cor azul escuro" />
+									<span>Educação e cultura</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.correios.com.br/acesso-a-informacao/servidores/arquivos/codigo-de-conduta-etica-integridade">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/sobre-os-correios/codigo-de-etica/@@images/imagem_para_link/icon" alt="livro aberto com linhas tracejadas nas folhas, tudo na cor azul escuro" />
+									<span>Código de Conduta Ética e Integridade</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.correios.com.br/acesso-a-informacao/transparencia-e-governanca/transparencia-e-prestacao-de-contas/transparencia-e-prestacao-de-contas">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/sobre-os-correios/transparencia-e-prestacao-de-contas/@@images/imagem_para_link/icon" alt="Lupa azul escuro" />
+									<span>Transparência e prestação de contas</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.correios.com.br/acesso-a-informacao/transparencia-e-governanca/sustentabilidade/sustentabilidade">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/sobre-os-correios/sustentabilidade/@@images/imagem_para_link/icon" alt="Planta" />
+									<span>Sustentabilidade</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.correios.com.br/falecomoscorreios/minha-privacidade-nos-correios">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/sobre-os-correios/politica-de-privacidade-e-cookies/@@images/imagem_para_link/icon" alt="cadeado azul escuro" />
+									<span>Minha Privacidade nos Correios</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.correios.com.br/sitemap">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/sobre-os-correios/filatelia/@@images/imagem_para_link/icon" alt="Mapa do Site" />
+									<span>Mapa do Site</span>
+								</a>
+							</li>
+						</ul>
+					</div>
+     <div class="rodape-links" data-container-link-rodape="links-rodape">
+						<h2>Informações</h2>
+             <img class="imagem-habilita" data-imagem-evento="Habilita" src="++theme++tema-do-portal-correios/static/imagens/sinal_adicao.png" alt="sinal de adição para mostrar todas as opções do item" />
+            <img class="imagem-oculta oculta-elemento" data-imagem-evento="Oculta" src="++theme++tema-do-portal-correios/static/imagens/sinal_subtracao.png" alt="sinal de subtração para ocultar todas as opções do item" />
+						<ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="http://www.postalis.org.br/">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/outros-sites/postalis/@@images/imagem_para_link/icon" alt="Logotipo Postalis" />
+									<span>Postalis</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.postalsaude.com.br/">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/outros-sites/postal-saude/@@images/imagem_para_link/icon" alt="Logotipo Postal Saúde" />
+									<span>Postal Saúde</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.gov.br/mcom/pt-br">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/outros-sites/ministerio-das-comunicacoes/@@images/imagem_para_link/icon" alt="logo do Governo Federal na cor azul escuro" />
+									<span>Ministério das Comunicações</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.correios.com.br/acesso-a-informacao/acoes-e-programas/carta-de-servicos-aos-usuarios">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/outros-sites/carta-de-servico-ao-usuario/@@images/imagem_para_link/icon" alt="Carta de Serviço ao Usuário" />
+									<span>Carta de Serviço ao Usuário</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.correios.com.br/falecomoscorreios/sei-protocolo-eletronico">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/outros-sites/sei-protocolo-eletronico/@@images/imagem_para_link/icon" alt="SEI - Protocolo Eletrônico" />
+									<span>SEI - Protocolo Eletrônico</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.correios.com.br/acesso-a-informacao/">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/outros-sites/acesso-a-informacao/@@images/imagem_para_link/icon" alt="Acesso à Informação" />
+									<span>Acesso à Informação</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://loja.correios.com.br/">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/outros-sites/loja-on-line/@@images/imagem_para_link/icon" alt="Loja on Line" />
+									<span>Loja on Line</span>
+								</a>
+							</li>
+						</ul>
+					</div>
+     <div class="rodape-links" data-container-link-rodape="links-rodape">
+						<h2>Siga os Correios</h2>
+             <img class="imagem-habilita" data-imagem-evento="Habilita" src="++theme++tema-do-portal-correios/static/imagens/sinal_adicao.png" alt="sinal de adição para mostrar todas as opções do item" />
+            <img class="imagem-oculta oculta-elemento" data-imagem-evento="Oculta" src="++theme++tema-do-portal-correios/static/imagens/sinal_subtracao.png" alt="sinal de subtração para ocultar todas as opções do item" />
+						<ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.youtube.com/@correiosoficial">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/siga-os-correios/youtube/@@images/imagem_para_link/icon" alt="Youtube - Correios" />
+									<span>Youtube</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.instagram.com/correiosoficial/">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/siga-os-correios/instagram/@@images/imagem_para_link/icon" alt="Instagram Correios" />
+									<span>Instagram</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.facebook.com/correios/?locale=pt_BR">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/siga-os-correios/facebook/@@images/imagem_para_link/icon" alt="Facebook Correios" />
+									<span>Facebook</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://br.linkedin.com/company/correios">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/siga-os-correios/linkedin/@@images/imagem_para_link/icon" alt="Linkedin Correios" />
+									<span>Linkedin</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.tiktok.com/@correiosoficialbr">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/siga-os-correios/tik-tok/@@images/imagem_para_link/icon" alt="Tik Tok Correios" />
+									<span>Tik Tok</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://www.flickr.com/photos/correiosoficial/">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/siga-os-correios/flickr-correios/@@images/imagem_para_link/icon" alt="Flickr - Correios" />
+									<span>Flickr - Correios</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://twitter.com/correiosBR?ref_src=twsrc%5Egoogle%7Ctwcamp%5Eserp%7Ctwgr%5Eauthor">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/siga-os-correios/twitter-correios/@@images/imagem_para_link/icon" alt="Twitter - Correios" />
+									<span>Twitter Correios</span>
+								</a>
+							</li>
+						</ul>
+					</div>
+     <div class="rodape-links" data-container-link-rodape="links-rodape">
+						<h2>Aplicativos Correios</h2>
+             <img class="imagem-habilita" data-imagem-evento="Habilita" src="++theme++tema-do-portal-correios/static/imagens/sinal_adicao.png" alt="sinal de adição para mostrar todas as opções do item" />
+            <img class="imagem-oculta oculta-elemento" data-imagem-evento="Oculta" src="++theme++tema-do-portal-correios/static/imagens/sinal_subtracao.png" alt="sinal de subtração para ocultar todas as opções do item" />
+						<ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://apps.apple.com/br/developer/ect-empresa-brasileira-de-correios-e-telegrafos/id866480129">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/aplicativo-os-correios/aplicativo-correios-apple/@@images/imagem_para_link/icon" alt="Aplicativo Apple" />
+									<span>Aplicativo Correios - Apple</span>
+								</a>
+							</li>
+						</ul>
+      <ul class="lista-icone oculta-elemento">
+							<li>
+								<a href="https://play.google.com/store/apps/developer?id=Empresa+Brasileira+de+Correios+e+Telegrafos&amp;amp;amp;hl=pt">
+									<img class="proporcao-link-rodape" src="https://www.correios.com.br/estrutura-da-pagina/rodape/aplicativo-os-correios/aplicativo-correios-android/@@images/imagem_para_link/icon" alt="Aplicativo Correios - Android" />
+									<span>Aplicativo Correios - Android</span>
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+    <div class="fim-pagina">
+      <div class="largura-maxima">
+        <div class="marca-gov">
+          <img src="https://www.correios.com.br/estrutura-da-pagina/logo-correios/marca-gov.png/@@images/image" alt="Imagem com a logo dos Correios e do Governo Federal" />
+        </div>
+        <div class="copyright">
+          <span>© Copyright 2026 Correios</span>
+        </div>
+        <div class="cnpj-rodape">
+          <span>CNPJ 34.028.316/0001-03</span>
+        </div>
+      </div>
+    </div>
+	
+
+  <!-- Codigo do VLibras -->
+  <div vw="" class="enabled">
+    <div vw-plugin-wrapper="">
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <!-- Fim do codigo do VLibras -->
+  <!-- Código da black friday -->
+  
+  <!-- Fim do código da blackfriday -->
+
+
+    <!-- Código Pop-up -->
+    <!-- <div tal:define="popUp view/get_popup" class="oculta-elemento"> -->
+    <div class="pop-up-geral oculta-elemento" data-set-pop-up-geral="pop-up-geral">
+      <div data-pop-up="pop-up-portal" class="pop-up-portal">
+        <img src="https://www.correios.com.br/estrutura-da-pagina/pop-up-portal/pop-up/@@images/imagem_que_sera_apresentada_no_topo_do_pop_up/thumb" alt="Pop Up" />
+        <p class="texto-pop-up">Você está sendo redirecionado para um site externo. Verifique os termos e condições do novo site.</p>
+        <p class="pergunta-pop-up">O que deseja fazer?</p>
+        <div class="lista-botoes-pop-up">
+          <button data-pop-up-discorda="pop-up-concorda">Cancelar</button>
+          <button data-pop-up-concorda="pop-up-concorda">Ir para o site externo</button>
+        </div>
+        <input type="hidden" nome="dominio" data-dominios="data-dominios" value="c.correios.com.br;correios.com.br;forms.office.com" />
+      </div>
+    </div>
+    <!-- Fim do código Pop-up -->
+
+    <!-- Código do Chatbot -->
+    <div id="chat-correios" class="" tabindex="-1">
+      <div id="carol-inicio" class="oculta-chat-correios">
+        <div id="header-balao">
+          <div class="carol-balao">
+            <div class="carol-texto">Olá, eu sou a Carol! Em que posso ajudar?</div>
+            <div class="carol-seta"></div>
+          </div>
+          <div id="carol-fecha">X</div>
+        </div>
+        <div id="carol-corpo">
+          <img id="carol-corpo-img" src="https://www.correios.com.br/estrutura-da-pagina/carol/corpo/carol-nova-1.png/@@images/image" alt="Carol Nova (1).png" />
+        </div>
+      </div>
+      <div id="carol-icone" class="oculta-chat-correios">
+        <img id="carol-corpo-img" src="https://www.correios.com.br/estrutura-da-pagina/carol/rosto/carol-portal-v2.png/@@images/image" alt="Carol Portal v2.png" />
+      </div>
+    
+      <div id="chatbot-correios" class="oculta-chat-correios" tabindex="-1">
+        <div class="top-bar" id="topo-chat-correios">
+            <span id="habilita-audio" class="habilitar-audio">
+              <img src="++theme++tema-do-portal-correios/static/imagens/som-baixo.svg" alt="Imagem com ícone indicando o local para habilitar o áudio" />
+            </span>
+            <span id="desabilita-audio" class="habilitar-audio oculta-chat-correios">
+              <img src="++theme++tema-do-portal-correios/static/imagens/som-mudo.svg" alt="Imagem com ícone indicando o local para desabilitar o áudio" />
+            </span>
+            <span id="control-minimizar" class="tob-bar-control minimizar">
+              <img src="++theme++tema-do-portal-correios/static/imagens/minimizar.svg" alt="Imagem com ícone indicando o local para minimizar a caixa de diálogo com a assitente virtual dos Correios" />
+            </span>
+            <span id="control-fechar" class="tob-bar-control fechar">
+              <img src="++theme++tema-do-portal-correios/static/imagens/fechar.svg" alt="Imagem com ícone indicando o local para fechar a caixa de diálogo com a assitente virtual dos Correios" />
+            </span>
+        </div>
+        <div class="conteudo-chatbot">
+          <div class="middle" id="middle">
+            <div id="messagesList">
+            </div>
+          </div>
+          <div id="typing" class="typing hide">
+            <div class="bubble">
+              <div class="ellipsis one"></div>
+              <div class="ellipsis two"></div>
+              <div class="ellipsis three"></div>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-bar">
+          <div class="chat">
+            <input type="text" id="messageInput" placeholder="Faça uma pergunta" />
+            <button type="submit" id="sendButton" class="def">
+            </button>
+          </div>
+        </div>
+        <div id="survey" class="survey hide oculta-chat-correios"></div>
+      </div>
+    </div>
+    <!-- Fim do Código do Chatbot -->
+
+    <!-- Início do Código de aceitação de cookies-->
+    <div id="cookiesId" class="cookiesCorreios">
+        <div class="cookiesConteudo">
+            <div class="cookiesCorreiosDescricao">
+                <p>Coletamos cookies exclusivamente com a finalidade de manter estatísticas de experiência dos clientes. 
+                  As informações coletadas são anonimizadas, de forma que não identificam os usuários que efetuam o acesso. 
+                  Ao utilizar este site, você concorda com a nossa política de monitoramento de cookies. 
+                  Para maiores informações, consulte nossa  
+                  <a class="linkPrivacidade" href="https://www.correios.com.br/fale-com-os-correios/politica-de-privacidade-e-notas-legais/">
+                  <strong>Política de Privacidade e Notas Legais</strong></a>.
+                </p>
+            </div>
+            <div class="cookiesBotaoAceitar">
+                <a id="btnCookie" class="botaoAceitarCookie">Aceito</a>
+            </div>
+        </div>
+    </div>
+    <!-- Fim do Código de aceitação de cookies-->
+</div>
+
+<!-- fim do código do Vlibras do governo Federal-->
+
+<script src="++theme++tema-do-portal-correios/static/js/main.js"></script>
+
+    </div>
+    </footer><!-- Fim do rodap&#233; --></body>
+</html>

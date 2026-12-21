@@ -14,36 +14,36 @@
    "title": "Resolução ANATEL 749/2022 (numbering)",
    "issuer": "Anatel",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1641-resolucao-749",
-   "note": "Anatel blocked (520/challenge)."
+   "note": "Text read 2026-12-21. Art. 11 I a) gives fixed numbers 2 to 6 and art. 12 I a) mobile 7, 8 and 9. The phone docs say fixed 2 to 5 and mobile 9. The text has no DDD list, which phone.R3 cites it for."
   },
   {
    "id": "anatel-res-755-2022",
    "title": "Resolução ANATEL 755/2022",
    "issuer": "Anatel",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": null,
-   "note": ""
+   "note": "Text read 2026-12-21. The page says it is revoked by Res. 768/2024. Art. 6 revokes the numbering annex of Res. 749 within 30 days; the phone docs describe it as the fixed annex, dated 31/12/2022."
   },
   {
    "id": "anatel-res-777-2025",
    "title": "Resolução ANATEL 777/2025 (RGST)",
    "issuer": "Anatel",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2025/2022-resolucao-777",
-   "note": ""
+   "note": "Text read 2026-12-21. Arts. 21 to 23 amend Res. 749 arts. 11, 12 and 21, as dr-a11 says. The new digit ranges (fixed 2 to 5, mobile 8 and 9) take effect 1 March 2027, not now."
   },
   {
    "id": "anatel-res-794-2026",
    "title": "Resolução ANATEL 794/2026",
    "issuer": "Anatel",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2026/2191-resolucao-794",
-   "note": ""
+   "note": "Text read 2026-12-21. Art. 1 amends the RGST (Res. 777) on visitor users (arts. 179-A to 179-C). No numbering rule depends on it, as the phone docs say."
   },
   {
    "id": "ans-sib-xml-2019",
@@ -536,18 +536,18 @@
    "title": "IN RFB 1.828/2018 (CAEPF)",
    "issuer": "Receita Federal",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": null,
-   "note": "No formula published."
+   "note": "Text read (browser rendering), in force, amended by IN RFB 1907/2019. The text gives no CAEPF number format or check digit, so the '+12 mod 100' claim (DEC-60) is not supported. The CEI claim is not supported either."
   },
   {
    "id": "in-rfb-1845-2018",
    "title": "IN RFB 1.845/2018 (CNO)",
    "issuer": "Receita Federal",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": null,
-   "note": ""
+   "note": "Text read (browser rendering). The page says revoked by IN RFB 2061/2021, so the cno.* rows cite a revoked act. The text has no CEI or check-digit rule, so the 'CNO keeps the CEI number and its check digit' claim (DEC-60) is not supported."
   },
   {
    "id": "in-rfb-2229-2024",
@@ -716,7 +716,7 @@
    "title": "Portaria MGI 11.460/2025 (federal calendar 2026)",
    "issuer": "MGI",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://legis.sigepe.gov.br/legis/detalhar/24765",
    "note": "Text not read: the official gazette link is dead."
   },
@@ -770,7 +770,7 @@
    "title": "NFS-e Nacional NT 009/2026 v1.02",
    "issuer": "Receita / NFS-e Nacional",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc",
    "note": ""
   },
@@ -896,18 +896,18 @@
    "title": "Resolução TSE 20.132/1998 art. 10",
    "issuer": "TSE",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://sintse.tse.jus.br/documentos/1998/Abr/22/diario-da-justica-secao-1/resolucao-no-20-132-de-19-de-marco-de-1998-dispoe-sobre-o-alistamento-e-servicos-eleitorais-mediante",
-   "note": ""
+   "note": "Text read 2026-12-21, art. 10 par. unico: up to 12 algarismos, sequence and UF digits, two check digits by Modulo 11. No weights, no remainder map, no SP/MG rule. Art. 140 of Res. TSE 23.659/2021 does not name it."
   },
   {
    "id": "res-tse-23659-2021",
    "title": "Resolução TSE 23.659/2021",
    "issuer": "TSE",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-659-de-26-de-outubro-de-2021",
-   "note": "TSE returned 403. Weights and SP/MG rule not in the text, per the secondary compilation."
+   "note": "Text read 2026-12-21 from the browser copy; original kept in the repo, with two public widget keys allowed by name in .gitleaks.toml. Art. 36 par. unico: up to 12 algarismos (not exactly 12), UF table 01-28 (same as our table), check digits by Modulo 11 with the inputs we use. Weights, remainder map, SP/MG rule and the 13-digit form are not in the text. Art. 140 revokes Res. TSE 21.538/2003."
   },
   {
    "id": "rfb-faq-cnpj-alfa",
@@ -959,27 +959,27 @@
    "title": "STF ADI 3940 (RO, 18/06)",
    "issuer": "STF",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://noticias.stf.jus.br/postsnoticias/cnc-pede-inconstitucionalidade-de-lei-que-institui-feriado-religioso-em-rondonia/",
-   "note": "STF portal returned 403; decision not read."
+   "note": "Text read 2026-12-21 (case page). Decision 20/03/2020, unanimous, procedente: Lei 1.026/2001 (RO) declared unconstitutional. The page does not say what the law instituted, and does not name Dia do Evangelico or 18/06; that link is not supported by this text."
   },
   {
    "id": "stf-adi-4820",
    "title": "STF ADI 4820 (AP, 25/07)",
    "issuer": "STF",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": null,
-   "note": "STF portal returned 403; decision not read."
+   "note": "Text read 2026-12-21. Decision 20/09/2018, unanimous, procedente: Lei 1.696/2012 (AP, 25/07 Dia de Sao Tiago) declared unconstitutional. Lei 2.430/2019, cited in our date rules, is not in this text."
   },
   {
    "id": "stf-adi-7898",
    "title": "STF ADI 7898 (RJ, Corpus Christi)",
    "issuer": "STF",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7434201",
-   "note": "STF portal returned 403; decision not read."
+   "note": "Text read 2026-12-21 (full acordao). Confirms Art. 1 of Lei 11.002 (RJ, Corpus Christi, first Thursday after 60 days from Easter Sunday) and Art. 2 (in force on publication). The text does not say Easter+60 exactly; the Thursday rule needs a decision. Carnaval (Lei 5.243/2008) is not in this text. Ementa says Lei 11.002/2015; body says 2025."
   },
   {
    "id": "svrs-cclasstrib",

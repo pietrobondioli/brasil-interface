@@ -1,0 +1,5 @@
+# Saved third-party pages carry their own scripts. spec/evidence/*.html are sources we keep as
+# fetched, not code we run or ship, so CodeQL skips them. Nothing else is excluded.
+name: brasil-interface
+paths-ignore:
+  - spec/evidence/**/*.html

@@ -1,0 +1,23 @@
+# gitleaks config. Extends the default rules; the only exception is narrow and says why.
+
+[extend]
+useDefault = true
+
+# The RFC Editor page (spec/evidence/ietf-rfc5322.html, saved as fetched) ships a Typesense
+# search key in its own HTML for its browser search. That key is public by design, so it is
+# allowed here: this file and this one value only. Any other hit still fails.
+[[allowlists]]
+description = "RFC Editor public Typesense search key, shipped in its own page"
+condition = "AND"
+paths = ['''^spec/evidence/ietf-rfc5322\.html$''']
+regexes = ['''^0C8Exv9grP2li1fwQeg34nPtKfccC3Qa$''']
+
+# The TSE page for Res. 23.659/2021 (spec/evidence/res-tse-23659-2021.html, saved as served) ships
+# two public widget keys in its own HTML: the hCaptcha site key (it appears twice) and the Google
+# Analytics property id. Both are public by design and are sent to every visitor's browser. Allowed
+# here: this file and these two exact values only. Any other hit still fails.
+[[allowlists]]
+description = "TSE public widget keys: hCaptcha site key and Google Analytics id, shipped in the page"
+condition = "AND"
+paths = ['''^spec/evidence/res-tse-23659-2021\.html$''']
+regexes = ['''^8f504396-9818-4f7c-b43a-54ea2ab49da0$''', '''^UA-16748902-3$''']

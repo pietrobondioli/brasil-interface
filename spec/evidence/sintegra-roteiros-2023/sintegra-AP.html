@@ -1,0 +1,67 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="Microsoft Border" content="none">
+<meta name="GENERATOR" content="Microsoft FrontPage 4.0">
+<title>Estado do Acre</title>
+<style type="text/css" class="teste">
+A:link { color: #800000; text-decoration: none; }
+A:visited { color: #800000; text-decoration: none; }
+A:active { color: red;}
+A:hover {  text-decoration: underline; }
+</style>
+<script type="text/javascript">
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-2819151-1']);
+  _gaq.push(['_trackPageview']);
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+</head>
+
+<body background="../figuras/backgdo.gif" bgcolor="#FFFFFF">
+
+<p><font face="Arial"><b>GOVERNO DO ESTADO DO AMAPÁ<br>
+</b><strong><b><u>ROTEIRO DE CRÍTICA DA INSCRIÇÃO ESTADUAL</u></b></strong></font></p>
+<p class="MsoNormal"><span lang="PT-BR" style="font-size:10.0pt;font-family:Verdana;mso-ansi-language:PT-BR">Formato: 2 dígitos constantes (03) + 6 dígitos (empresa) +1 dígito verificador</span><span lang="PT-BR" style="mso-ansi-language:PT-BR"><br>
+<br>
+</span><span lang="PT-BR" style="font-size:10.0pt;font-family:Verdana;mso-ansi-language:PT-BR">Exemplo: Inscrição Estadual número <b>030123459</b></span><span lang="PT-BR" style="mso-ansi-language:PT-BR"><br>
+<br>
+</span><span lang="PT-BR" style="font-size:10.0pt;font-family:Verdana;mso-ansi-language:PT-BR">· Verifica-se se os dois primeiros dígitos são de fato <b>03</b></span><span lang="PT-BR" style="mso-ansi-language:PT-BR"><br>
+<br>
+</span><span lang="PT-BR" style="font-size:10.0pt;font-family:Verdana;mso-ansi-language:PT-BR">· Despreza-se o dígito verificador, trabalhando-se somente com os demais 8 dígitos: <b><span style="color:blue">03012345</span></b></span><span lang="PT-BR" style="mso-ansi-language:PT-BR"><br>
+<br>
+</span><span lang="PT-BR" style="font-size:10.0pt;font-family:Verdana;mso-ansi-language:PT-BR">· Define-se dois valores, <b>p</b> e <b>d</b>, de acordo com as seguintes faixas de Inscrição Estadual:<br>
+De 03000001 a 03017000 =&gt; <b>p</b> = 5 e <b>d</b> = 0<br>
+De 03017001 a 03019022 =&gt; <b>p</b> = 9 e <b>d</b> = 1<br>
+De 03019023 em diante ===&gt;<b>p</b> = 0 e <b>d</b> = 0</span><span lang="PT-BR" style="mso-ansi-language:PT-BR"><br>
+<br>
+</span><span lang="PT-BR" style="font-size:10.0pt;font-family:Verdana;mso-ansi-language:PT-BR">No exemplo acima, temos <b>p </b>= 5 e <b>d</b> = 0</span><span lang="PT-BR" style="mso-ansi-language:PT-BR"><br>
+<br>
+</span><span lang="PT-BR" style="font-size:10.0pt;font-family:Verdana;mso-ansi-language:PT-BR">· Atribui-se um peso a cada um dos oito dígitos da empresa seguindo a ordem abaixo:<br>
+<b><span style="color:blue">0 3 0 1 2 3 4 5</span></b><br>
+<b><span style="color:red">9 8 7 6 5 4 3 2</span></b> pesos</span><span lang="PT-BR" style="mso-ansi-language:PT-BR"><br>
+<br>
+</span><span lang="PT-BR" style="font-size:10.0pt;font-family:Verdana;mso-ansi-language:PT-BR">· Cálculo:<br>
+<b>p + (<span style="color:red">9</span> x <span style="color:blue">0</span>) + (<span style="color:red">8</span> x <span style="color:blue">3</span>) + (<span style="color:red">7 </span>x <span style="color:blue">0</span>) + (<span style="color:red">6</span>
+x <span style="color:blue">1</span>) + (<span style="color:red">5</span> x <span style="color:blue">2</span>) + (<span style="color:red">4</span> x <span style="color:blue">3</span>) + (<span style="color:red">3</span>
+x <span style="color:blue">4</span>) + (<span style="color:red">2</span> x <span style="color:blue">5</span>) = 79</b></span><span lang="PT-BR" style="mso-ansi-language:PT-BR"><br>
+<br>
+</span><span lang="PT-BR" style="font-size:10.0pt;font-family:Verdana;mso-ansi-language:PT-BR">· O resto da divisão entre o resultado da operação acima <b>79</b> e o módulo <b>11</b> é igual a <b>2</b></span><span lang="PT-BR" style="mso-ansi-language:PT-BR"><br>
+<br>
+</span><span lang="PT-BR" style="font-size:10.0pt;font-family:Verdana;mso-ansi-language:PT-BR">· Calculamos <b>11</b>, que é o módulo, menos <b>2</b>, resultado obtido acima, e obtemos <b>9 </b>que é o dígito verificador da Inscrição, que será <b>030123459</b>, e nesse exemplo estará correta.</span><span lang="PT-BR" style="mso-ansi-language:PT-BR"><br>
+<br>
+</span><span lang="PT-BR" style="font-size:10.0pt;font-family:Verdana;mso-ansi-language:PT-BR">· No caso da diferença calculada no item anterior fornecer como resultado <b>10</b>, o dígito verificador será<b> 0</b>, e se o resultado for <b>11</b>, ele será <b>d.<o:p>
+</o:p>
+</b></span></p>
+<p class="MsoNormal"><span lang="PT-BR" style="mso-ansi-language:PT-BR"><o:p>
+</o:p>
+</span></p>
+
+<p align="center"><a href="../insc_est.html"><font face="Verdana"><strong>Voltar</strong></font></a></p>
+</body>
+</html>
+

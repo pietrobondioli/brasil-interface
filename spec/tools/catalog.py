@@ -337,6 +337,22 @@ def contract_errors(cat: Row) -> list[str]:
     return errs
 
 
+ORIGINAL_FORMATS = {"html", "pdf", "json", "csv", "zip", "doc"}
+
+
+def original_errors(sid: str, part: Row) -> list[str]:
+    """Check that a part fetched as a file has an original, present, whose bytes hash to the part's sha256."""
+    original = part.get("original")
+    if not original:
+        return [f"evidence: {sid} {part['format']} part has no original"]
+    path = EVIDENCE / original
+    if not path.is_file():
+        return [f"evidence: {sid} original {original} is missing"]
+    if hashlib.sha256(path.read_bytes()).hexdigest() != part["sha256"]:
+        return [f"evidence: {sid} original {original} does not match its sha256"]
+    return []
+
+
 def entry_errors(e: Row) -> list[str]:
     """Check one evidence entry: present (files on disk), missing (with a reason) or elsewhere (a repository path)."""
     if e["status"] == "elsewhere":
@@ -351,19 +367,14 @@ def entry_errors(e: Row) -> list[str]:
     for part in e["parts"]:
         if not re.fullmatch(r"[0-9a-f]{64}", part.get("sha256", "")):
             errs.append(f"evidence: {e['id']} part has no sha256")
-        for f in part["files"]:
-            path = EVIDENCE / f
-            if not path.is_file():
-                errs.append(f"evidence: {e['id']} file {f} does not exist")
-            elif path.suffix in (".pdf", ".json", ".csv", ".zip", ".doc") and (
-                hashlib.sha256(path.read_bytes()).hexdigest() != part["sha256"]
-            ):
-                errs.append(f"evidence: {e['id']} file {f} does not match its sha256")
+        errs += [f"evidence: {e['id']} file {f} does not exist" for f in part["files"] if not (EVIDENCE / f).is_file()]
+        if part["format"] in ORIGINAL_FORMATS:
+            errs += original_errors(e["id"], part)
     return errs
 
 
 def evidence_errors(sources: list[Row]) -> list[str]:
-    """Check that every source has one evidence entry, and that each entry's files exist and match."""
+    """Check that every source has one evidence entry, and that each entry's files exist and each original matches."""
     entries = json.loads((EVIDENCE / "index.json").read_text())["sources"]
     seen = Counter(e["id"] for e in entries)
     ids = {s["id"] for s in sources}

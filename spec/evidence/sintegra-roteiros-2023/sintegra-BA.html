@@ -1,0 +1,338 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns:dt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 9">
+<meta name=Originator content="Microsoft Word 9">
+<link rel=File-List href="./BA_DígitoVerificador_arquivos/filelist.xml">
+<link rel=Edit-Time-Data href="./BA_DígitoVerificador_arquivos/editdata.mso">
+
+<title>Manual de Sistemas</title>
+
+<style>
+
+</style>
+
+<script type="text/javascript">
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-2819151-1']);
+  _gaq.push(['_trackPageview']);
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+</head>
+
+<body lang=PT-BR link=blue vlink=purple style='tab-interval:36.0pt' bgcolor="#FFFFFF" background="../figuras/originais/backgdo.gif">
+<p><font face="Arial"><b>GOVERNO DO ESTADO DA BAHIA<br>
+<u><strong>ROTEIRO DE CRÍTICA DA INSCRIÇÃO ESTADUAL</strong></u></b></font></p>
+<div>
+
+<div class=Section1>
+
+<h1 style='text-align:justify'><a name="_Toc269323908"><![if !supportLists]><span
+style='font-family:"Times New \(W1\)";mso-bidi-font-family:"Times New Roman"'>1<span
+style='font:5.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><![endif]><span style='font-family:"Times New \(W1\)";mso-bidi-font-family:
+"Times New Roman"'>Cálculo do Dígito Verificador para inscrições estaduais com
+8 dígitos:</span></a><span style='font-family:"Times New \(W1\)";mso-bidi-font-family:
+"Times New Roman"'> <o:p></o:p></span></h1>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><span
+style='font-family:Verdana'><br>
+<b>1. </b>Para Inscrições cujo primeiro dígito da I.E. é 0,1,2,3,4,5,8 cálculo
+pelo módulo 10.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><span
+style='font-family:Verdana'><br>
+Exemplo: I.E. número <b><span style='color:blue'>1 2 3 4 5 6 - 6 3<o:p></o:p></span></b></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><span
+style='font-family:Verdana'><br>
+<b>1.1 </b><i style='mso-bidi-font-style:normal'>Cálculo do 2º dígito: </i>Módulo
+10 com peso de 2 a 7, aplicados da direita para esquerda, atribuindo um peso a
+cada dígito da I.E. seguindo a ordem abaixo:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><b><span
+style='font-family:Verdana;color:blue'>1 2 3 4 5 6<o:p></o:p></span></b></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><b><span
+style='font-family:Verdana;color:red'>7 6 5 4 3 2</span></b><span
+style='font-family:Verdana'> pesos<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><span
+style='font-family:Verdana'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt'><span style='font-family:Verdana'>Cálculo:<br>
+<b>(<span style='color:red'>7 </span>x <span style='color:blue'>1</span>) + (<span
+style='color:red'>6 </span>x <span style='color:blue'>2</span>) + (<span
+style='color:red'>5</span>&nbsp;x <span style='color:blue'>3</span>) + (<span
+style='color:red'>4 </span>x <span style='color:blue'>4</span>) + (<span
+style='color:red'>3</span>&nbsp;x <span style='color:blue'>5</span>) + (<span
+style='color:red'>2</span>&nbsp;x <span style='color:blue'>6</span>) = 77</b></span><br>
+<br>
+<span style='font-family:Verdana'>O resto da divisão entre o resultado da
+operação acima <b>77 </b>e o módulo <b>10</b> é igual a <b>7.<o:p></o:p></b></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><span
+style='font-family:Verdana'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><span
+style='font-family:Verdana'>Assim <b>10</b> (módulo) - <b>7</b> (resto da
+divisão)= <b>3</b> (2º dígito verificador da Inscrição Estadual: <b><span
+style='color:blue'>123456-63</span></b>).<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt'><span style='font-family:Verdana'><br>
+obs.: quando o resto for igual a 0 (zero), o segundo dígito é igual a 0 (zero).<br>
+</span><br>
+<br>
+<span style='font-family:Verdana'><br>
+<b>1.2 </b><i style='mso-bidi-font-style:normal'>Cálculo do 1º dígito:</i>
+Módulo 10 com peso de 2 a 8 aplicados da direita para esquerda, repete-se o
+processo anterior atribuindo um peso a cada dígito da I.E. incluindo o 2º
+dígito, seguindo a ordem abaixo:<br>
+<b><span style='color:blue'>1 2 3 4 5 6 3<o:p></o:p></span></b></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><b><span
+style='font-family:Verdana;color:red'>8 7 6 5 4 3 2</span></b><span
+style='font-family:Verdana'> pesos<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt'><span style='font-family:Verdana'><br>
+Cálculo:<br>
+<b>(<span style='color:red'>8</span> x <span style='color:blue'>1</span>)+(<span
+style='color:red'>7 </span>x <span style='color:blue'>2</span>)+(<span
+style='color:red'>6 </span>x <span style='color:blue'>3</span>)+(<span
+style='color:red'>5</span>&nbsp;x <span style='color:blue'>4</span>)+(<span
+style='color:red'>4</span>&nbsp;x <span style='color:blue'>5</span>)+(<span
+style='color:red'>3</span>&nbsp;x <span style='color:blue'>6</span>)+(<span
+style='color:red'>2</span>&nbsp;x <span style='color:blue'>3</span>)= 104</b></span><br>
+<br>
+<span style='font-family:Verdana'>O resto da divisão entre o resultado da
+operação acima <b>104</b> e o módulo <b>10</b> é igual a <b>4.<o:p></o:p></b></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><span
+style='font-family:Verdana'><br>
+Assim <b>10</b> (módulo) - <b>4</b> (resto da divisão)= <b>6</b> (1º dígito
+verificador da Inscrição Estadual: <b><span style='color:blue'>123456-63</span></b>).<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><br>
+<span style='font-family:Verdana'><br>
+<b>2.</b>Para Inscrições cujo primeiro dígito da I.E. é 6, 7 ou 9 cálculo pelo
+módulo 11.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><span
+style='font-family:Verdana'><br>
+Exemplo: I.E. número <b><span style='color:blue'>6 1 2 3 4 5 - 5 7&nbsp;<o:p></o:p></span></b></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><span
+style='font-family:Verdana'><br>
+<br>
+<b>2.1</b><i style='mso-bidi-font-style:normal'>Cálculo do 2º dígito:</i>
+Módulo 11 com peso de 2 a 7, aplicados da direita para esquerda, atribuindo um
+peso a cada dígito da I.E. seguindo a ordem abaixo:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><b><span
+style='font-family:Verdana;color:blue'>6 1 2 3 4 5<o:p></o:p></span></b></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><b><span
+style='font-family:Verdana;color:red'>7 6 5 4 3 2</span></b><span
+style='font-family:Verdana'> pesos<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt'><span style='font-family:Verdana'><br>
+Cálculo:<br>
+<b>(<span style='color:red'>7</span>&nbsp;x <span style='color:blue'>6</span>)+(<span
+style='color:red'>6</span>&nbsp;x <span style='color:blue'>1</span>)+(<span
+style='color:red'>5</span>&nbsp;x <span style='color:blue'>2</span>)+(<span
+style='color:red'>4</span>&nbsp;x <span style='color:blue'>3</span>)+(<span
+style='color:red'>3</span>&nbsp;x <span style='color:blue'>4</span>)+(<span
+style='color:red'>2</span>&nbsp;x <span style='color:blue'>5</span>)= 92</b></span><br>
+<span style='font-family:Verdana'><br>
+O resto da divisão entre o resultado da operação acima <b>92</b> e o módulo <b>11</b>
+é igual a <b>4.<o:p></o:p></b></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><span
+style='font-family:Verdana'><br>
+Assim <b>11</b> (módulo) - <b>4</b> (resto da divisão)= <b>7</b> (2º dígito
+verificador da Inscrição Estadual: <span style="mso-spacerun: yes"> </span><b><span
+style='color:blue'>612345-57</span></b>).<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><span
+style='font-family:Verdana'><br>
+obs.: quando o resto for igual a 0 (zero) ou 1 (um), o segundo dígito é igual a
+0 (zero).<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt'><span style='font-family:Verdana'><br>
+</span><br>
+<br>
+<b><span style='font-family:Verdana'>2.2</span></b><i style='mso-bidi-font-style:
+normal'><span style='font-family:Verdana'>Cálculo do 1º dígito:</span></i><span
+style='font-family:Verdana'> Módulo 11 com peso de 2 a 8 aplicados da direita
+para esquerda, repete-se o processo anterior atribuindo um peso a cada dígito
+da I.E. incluindo o 2º dígito, seguindo a ordem abaixo:<br>
+<b><span style='color:blue'>6 1 2 3 4 5 7<o:p></o:p></span></b></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><b><span
+style='font-family:Verdana;color:red'>8 7 6 5 4 3 2</span></b><span
+style='font-family:Verdana'> pesos<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt'><span style='font-family:Verdana'><br>
+Cálculo:<br>
+<b>(<span style='color:red'>8</span>&nbsp;x <span style='color:blue'>6</span>)+(<span
+style='color:red'>7</span>&nbsp;x <span style='color:blue'>1</span>)+(<span
+style='color:red'>6</span>&nbsp;x <span style='color:blue'>2</span>)+(<span
+style='color:red'>5</span>&nbsp;x <span style='color:blue'>3</span>)+(<span
+style='color:red'>4</span>&nbsp;x <span style='color:blue'>4</span>)+(<span
+style='color:red'>3</span>&nbsp;x <span style='color:blue'>5</span>)+(<span
+style='color:red'>2</span>&nbsp;x <span style='color:blue'>7</span>)= 127</b></span><br>
+<br>
+<span style='font-family:Verdana'>O resto da divisão entre o resultado da
+operação acima <b>127</b> e o módulo <b>11</b> é igual a <b>6.<o:p></o:p></b></span></p>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><span
+style='font-family:Verdana'><br>
+Assim <b>11</b> (módulo) - <b>6</b> (resto da divisão)= <b>5</b> (1º dígito
+verificador da I.E. <b><span style='color:blue'>612345-57</span></b>).</span><span
+style='font-size:11.0pt;mso-bidi-font-size:12.0pt'><o:p></o:p></span></p>
+
+<span style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:"Times New Roman";
+mso-fareast-font-family:"Times New Roman";mso-ansi-language:PT-BR;mso-fareast-language:
+PT-BR;mso-bidi-language:AR-SA'><br clear=all style='mso-special-character:line-break;
+page-break-before:always'>
+</span>
+
+<p class=MsoNormal style='margin-top:3.0pt;margin-right:2.3pt;margin-bottom:
+0cm;margin-left:0cm;margin-bottom:.0001pt;text-align:justify'><![if !supportEmptyParas]>&nbsp;<![endif]><span
+style='font-size:11.0pt;mso-bidi-font-size:12.0pt'><o:p></o:p></span></p>
+
+<h1 style='text-align:justify'><a name="_Toc269323909"><![if !supportLists]><span
+style='font-family:"Times New \(W1\)";mso-bidi-font-family:"Times New Roman"'>2<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><![endif]><span style='font-family:"Times New \(W1\)";mso-bidi-font-family:
+"Times New Roman"'>Cálculo do Dígito Verificador para inscrições estaduais com
+9 dígitos:</span></a><span style='font-family:"Times New \(W1\)";mso-bidi-font-family:
+"Times New Roman"'> <o:p></o:p></span></h1>
+
+<p class=MsoNormal style='text-align:justify'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+
+<p class=MsoNormal style='text-align:justify'><b><span style='font-family:Verdana'>1.</span></b><span
+style='font-family:Verdana'>Para Inscrições cujo <b>segundo</b> dígito da I.E.
+é 0,1,2,3,4,5,8 cálculo pelo módulo 10.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Verdana'><br>
+Exemplo: I.E. número <b><span style='color:blue'>1 0 0 0 0 0 3 - 0 6<o:p></o:p></span></b></span></p>
+
+<p class=MsoNormal style='text-align:justify'><b><span style='font-family:Verdana;
+color:blue'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></b></p>
+
+<p class=MsoNormal style='text-align:justify'><b><span style='font-family:Verdana'>1.1</span></b><i
+style='mso-bidi-font-style:normal'><span style='font-family:Verdana'>Cálculo do
+2º dígito:</span></i><span style='font-family:Verdana'> Módulo 10 com peso de 2
+a <b style='mso-bidi-font-weight:normal'>8</b>, aplicados da direita para
+esquerda, atribuindo um peso a cada dígito da I.E. seguindo a ordem abaixo:<br>
+<b><span style='color:blue'>1 0 0 0 0 0 3<o:p></o:p></span></b></span></p>
+
+<p class=MsoNormal style='text-align:justify'><b><span style='font-family:Verdana;
+color:red'>8</span></b><span style='font-family:Verdana'> <b><span
+style='color:red'>7 6 5 4 3 2</span></b> pesos<o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-family:Verdana'><br>
+Cálculo:<br>
+<b>(<span style='color:red'>8 </span>x <span style='color:blue'>1</span>)+(<span
+style='color:red'>7</span>&nbsp;x <span style='color:blue'>0</span>)+ (<span
+style='color:red'>6</span>&nbsp;x <span style='color:blue'>0</span>)+ (<span
+style='color:red'>5</span>&nbsp;x <span style='color:blue'>0</span>)+(<span
+style='color:red'>4</span>&nbsp;x <span style='color:blue'>0</span>)+(<span
+style='color:red'>3</span>&nbsp;x <span style='color:blue'>0</span>)+(<span
+style='color:red'>2</span>&nbsp;x <span style='color:blue'>3</span>)= 14</b></span><br>
+<br>
+<span style='font-family:Verdana'>O resto da divisão entre o resultado da
+operação acima <b>14 </b>e o módulo <b>10</b> é igual a <b>4.<o:p></o:p></b></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Verdana'><br>
+Assim <b>10</b> (módulo) - <b>4</b> (resto da divisão)= <b>6</b> (2º dígito
+verificador da Inscrição Estadual: <b><span style='color:blue'>1000003-06</span></b>).<o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-family:Verdana'><br>
+obs.: quando o resto for igual a 0 (zero), o segundo dígito é igual a 0 (zero)<br>
+</span><br>
+<span style='font-family:Verdana'><br>
+<b>1.2 </b><i style='mso-bidi-font-style:normal'>Cálculo do 1º dígito:</i>
+Módulo 10 com peso de 2 a <b style='mso-bidi-font-weight:normal'>9</b>
+aplicados da direita para esquerda, repete-se o processo anterior atribuindo um
+peso a cada dígito da I.E. incluindo o 2º dígito, seguindo a ordem abaixo<br>
+<b><span style='color:blue'>1 0 0 0 0 0 3 6<o:p></o:p></span></b></span></p>
+
+<p class=MsoNormal style='text-align:justify'><b><span style='font-family:Verdana;
+color:red'>9</span></b><span style='font-family:Verdana'> <b><span
+style='color:red'>8 7 6 5 4 3 2</span></b> pesos<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Verdana'><br>
+Cálculo:<br>
+<b>(<span style='color:red'>9</span>x<span style='color:blue'>1</span>)+(<span
+style='color:red'>8</span>x<span style='color:blue'>0</span>)+(<span
+style='color:red'>7</span>x<span style='color:blue'>0</span>)+(<span
+style='color:red'>6</span>x<span style='color:blue'>0</span>)+(<span
+style='color:red'>5</span>x<span style='color:blue'>0</span>)+(<span
+style='color:red'>4</span>x<span style='color:blue'>0</span>)+(<span
+style='color:red'>3</span>x<span style='color:blue'>3</span>)+(<span
+style='color:red'>2</span>x<span style='color:blue'>6</span>) = 30<o:p></o:p></b></span></p>
+
+<p class=MsoNormal style='text-align:justify'><br>
+<br>
+<span style='font-family:Verdana'>O resto da divisão entre o resultado da
+operação acima <b>30</b> e o módulo <b>10</b> é igual a <b>0</b> (1º dígito
+verificador da I.E. <b><span style='color:blue'>1000003-06</span></b>).<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Verdana'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><b><span style='font-family:Verdana'>2.</span></b><span
+style='font-family:Verdana'>Para Inscrições cujo <b style='mso-bidi-font-weight:
+normal'><span style='color:black'>segundo</span></b> dígito da I.E. é 6, 7 ou
+9, o cálculo é realizado da mesma forma, entretanto utilizando módulo 11.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Verdana'><br>
+<br>
+obs.: quando o resto for igual a 0 (zero) ou 1 (um), o digito é igual a 0
+(zero).<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+
+</div>
+<p align="center"><strong><font face="Verdana"><a href="../insc_est.html">Voltar</a></font></strong></p>
+
+</body>
+
+</html>
+

@@ -1,0 +1,346 @@
+Anatel - Resolução Anatel nº 794, de 06 de novembro de 2026
+Agência Nacional de Telecomunicações
+
+Anatel - Resolução Anatel nº 794, de 06 de novembro de 2026
+
+Ir direto para menu de acessibilidade.
+
+Ministério das Comunicações
+
+Opções de acessibilidade
+
+Órgãos do Governo
+Acesso à Informação
+Legislação
+Acessibilidade
+⠀
+⠀
+
+Seleção de Idioma
+
+Selecione o seu idioma
+
+PT
+
+EN
+
+ES
+
+Agência Nacional de Telecomunicações
+
+Pesquisa! module
+
+Busca
+
+O que você procura?
+
+Busca:
+
+Buscar
+
+>Legislação > Resoluções > 2026 > Resolução Anatel nº 794, de 06 de novembro de 2026
+
+Atos da Anatel
+
+Atos de Certificação de Produtos
+Atos de Requisitos Técnicos de Gestão do Espectro
+Atos de Numeração
+Atos Complementares de Regulação
+Atos de Requisitos Operacionais de Outorga e Licenciamento
+
+Legislação da Anatel
+
+Resoluções
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+2015
+2014
+2013
+2012
+2011
+2010
+2009
+2008
+2007
+2006
+2005
+2004
+2003
+2002
+2001
+2000
+1999
+1998
+1997
+Resoluções Conjuntas
+Súmulas
+Portarias de Delegação
+Portarias Normativas
+Resoluções Internas
+Metodologias de Cálculo de Multa
+
+Glossário
+
+Termos de Telecomunicações
+
+Fiscalização
+
+Procedimentos de Fiscalização
+Instruções de Fiscalização
+
+Demais Normas
+
+Leis
+Decretos
+Normas do MC
+Instruções do Dentel
+
+Fim do menu principal
+
+Resolução Anatel nº 794, de 06 de novembro de 2026
+
+Publicado: Segunda-feira, 09 de novembro de 2026 10:10
+|
+
+Atualização mais recente: Terça-feira, 08 de dezembro de 2026 12:46
+|
+
+Acessos: 6889
+
+Altera o Regulamento Geral dos Serviços de Telecomunicações para dispor sobre obrigações de atendimento a Usuários visitantes.
+
+Observação: Este texto não substitui o publicado no DOU de 9/11/2026.
+
+O CONSELHO DIRETOR DA AGÊNCIA NACIONAL DE TELECOMUNICAÇÕES, no uso das atribuições que lhe foram conferidas pelo art. 22 da Lei nº 9.472, de 16 de julho de 1997, e pelo art. 35 do Regulamento da Agência Nacional de Telecomunicações, aprovado pelo Decreto nº 2.338, de 7 de outubro de 1997, tendo em vista a deliberação tomada em sua Reunião nº 959, de 4 de novembro de 2026, e o constante dos autos do Processo nº 53500.072943/2023-64 e da Portaria nº 24.674/2026, do Ministério das Comunicações, de 14 de outubro de 2026, que institui a Política Nacional de conectividade em rodovias,
+
+RESOLVE:
+
+Art. 1º O Regulamento Geral dos Serviços de Telecomunicações, aprovado pela Resolução nº 777, de 28 de abril de 2025, publicada no Diário Oficial da União - DOU de 30 de abril de 2025, passa a vigorar com as seguintes alterações:
+
+“Art. 179-A É obrigatório o atendimento a Usuários Visitantes de todas as prestadoras de SMP nas redes do SMP instaladas para cumprimento de compromissos de cobertura e expansão fixados pela Anatel ou com financiamento, total ou parcial, do setor público federal.
+
+§ 1º A obrigação estabelecida no caput aplica-se exclusivamente:
+
+I - aos municípios com menos de 30 (trinta) mil habitantes; ou,
+
+II - às localidades que não sejam sede municipal.
+
+§ 2º Os municípios atendidos por força do § 1º que venham a superar o limiar de 30 (trinta) mil habitantes devem permanecer com atendimento obrigatório a Usuários Visitantes.” (NR)
+
+"179-B. É obrigatório o atendimento a Usuários Visitantes de todas as prestadoras do SMP em rodovias federais e em rodovias estaduais.
+
+Parágrafo único. A obrigação prevista no caput não se aplica às áreas urbanas da sede dos municípios com mais de 30 (trinta) mil habitantes.” (NR)
+
+“Art. 179-C. É obrigatória a celebração de acordo que viabilize o atendimento previsto nos arts. 179-A e 179-B onde a prestadora do Usuário Visitante possuir autorização, mas não ofertar o serviço por meios próprios, nem por intermédio de terceiros.
+
+§ 1º O atendimento a Usuários Visitantes previsto nos arts. 179-A e 179-B também deverá:
+
+I - incluir em seu escopo todas as tecnologias e radiofrequências disponíveis naquela área; e,
+
+II - ocorrer de maneira automática, para todos os Usuários, inclusive na mesma Área de Registro do Usuário Visitante.
+
+§ 2º Para o atendimento previsto nos arts. 179-A e 179-B, a cobrança do Usuário Visitante observará as condições da Oferta de SMP por ele contratada como se o atendimento ocorresse na rede de sua própria prestadora.
+
+§ 3º As hipóteses de dispensa por inviabilidade técnica do cumprimento das obrigações previstas nos arts. 179-A e 179-B serão analisadas pela Superintendência da Anatel responsável pela universalização e ampliação do acesso.
+
+§ 4º A dispensa de que trata o § 3º terá caráter estritamente transitório e vigência por prazo determinado, sujeitando-se a reavaliações periódicas face à evolução tecnológica das redes e da infraestrutura local.
+
+§ 5º Não constituem hipóteses de dispensa do cumprimento das obrigações previstas nos arts. 179-A e 179-B, motivações de ordem puramente econômica, financeira, conveniência operacional ou dificuldades de negociação contratual entre as prestadoras envolvidas.
+
+§ 6º As disposições previstas no art. 66, § 6º, do Plano Geral de Metas de Competição - PGMC, aprovado pela Resolução nº 783, de 3 de setembro de 2025, não se aplicam aos casos previstos nos arts. 179-A e 179-B.
+
+§ 7º O disposto nos arts. 179-A e 179-B aplica-se às Credenciadas de Rede Virtual por meio dos acordos firmados pela sua Prestadora Origem. " (NR)
+
+"Art. 184. ..................................................................................................
+
+..................................................................................................................
+
+§ 2º A aplicação das regras e condições previstas no caput não afasta a aplicação do disposto nos arts. 178, 179, 179-A e 179-B deste Regulamento, relativos ao atendimento de Usuário Visitante." (NR)
+
+Art. 2º Esta Resolução entra em vigor em 30 (trinta) dias, contados da data de sua publicação.
+
+§ 1º A obrigação prevista no art. 179-A do Regulamento Geral dos Serviços de Telecomunicações é exigível:
+
+I - em 90 (noventa) dias do início da vigência desta Resolução, para os municípios com menos de 30 (trinta) mil habitantes; e,
+
+II - em 150 (cento e cinquenta) dias do início da vigência desta Resolução, para as localidades que não sejam sede municipal.
+
+§ 2º A obrigação prevista no art. 179-B do Regulamento Geral dos Serviços de Telecomunicações é exigível em 210 (duzentos e dez) dias do início da vigência desta Resolução.
+
+ALEXANDRE REIS SIQUEIRA FREIRE
+Presidente do Conselho
+
+registrado em:
+Resoluções da Anatel,2026
+
+Assunto(s):
+
+Alteração
+,
+
+Regulamento Geral dos Serviços de Telecomunicações
+,
+
+Atendimento a Usuários
+,
+
+Atendimento a Visitantes
+,
+
+PrestacaoServicosTelecom
+,
+
+ResolucaoVigente
+
+Voltar ao topo
+
+Início da navegação de rodapé
+
+Assuntos
+
+5G
+Acessibilidade
+Adaptação
+Agenda 2030
+Atuação Internacional
+Celular Legal
+Coronavírus
+Dicas contra Fraudes
+Notícias
+Processo Sancionador
+Segurança Cibernética
+Segurança Pública
+
+Acesso à Informação
+
+Institucional
+Ações e Programas
+Participação Social
+Auditorias
+Convênios e Transferências
+Receitas e Despesas
+Licitações e Contratos
+Servidores
+Informações Classificadas
+Serviço de Informação ao Cidadão (SIC)
+Perguntas Frequentes
+Dados Abertos
+Governança
+Tratamento de Dados Pessoais
+Transparência e Prestação de Contas
+Pesquisa Pública do SEI
+
+Canais de Atendimento
+
+Aplicativo
+Internet
+Presencial
+Telefone
+Ouvidoria
+Imprensa
+Sistemas
+Apoio Institucional
+
+Centrais de Conteúdo
+
+Publicações
+Imagens
+Vídeos
+Processo Eletrônico (SEI)
+Repositório de Jurisprudência
+Solicitação de Vistas de Processo e Documento
+Legislação
+
+Composição
+
+Estrutura Organizacional
+Conselho Diretor
+Conselho Consultivo
+Ceadi
+Comissão de Ética
+Comitês
+Grupos de Trabalho
+
+Consumidor
+
+Quer Reclamar?
+Conheça Seus Direitos
+Participe dos Debates
+Compare as Prestadoras
+Habilidades Digitais
+Oi Móvel
+Projetos pró Consumidor
+Telemarketing
+Perguntas Frequentes
+
+Legislação
+
+Resoluções
+Súmulas
+Portarias de Delegação
+Portarias Normativas
+Resoluções Internas
+Metodologias de Cálculo de Multa
+Glossário
+Atos
+Fiscalização
+Demais Normas
+
+Dados
+
+Painéis
+Coleta de Dados Setoriais
+Infraestrutura
+Qualidade
+Relatórios de Acompanhamento
+Utilidade Pública
+Dados Abertos
+
+Regulado
+
+Acompanhamento e Controle
+Agenda Regulatória
+Arrecadação
+Certificação de Produtos
+Competição
+Espectro
+Fiscalização
+Numeração
+Outorga
+Prestadoras de Pequeno Porte
+Radiodifusão
+Radiofrequência
+Satélite
+Universalização e Ampliação do Acesso
+Perguntas Frequentes
+
+Fim da navegação de rodapé
+
+Redes Sociais
+
+Twitter
+
+YouTube
+
+Facebook
+
+Flickr
+
+Instagram
+
+Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada.
+
+Nós protegemos seus dados
+Para melhorar a sua experiência na plataforma e prover serviços personalizados, utilizamos cookies. Saiba como usamos seus dados em nosso Aviso de Privacidade. Ao clicar em “Aceitar cookies”, você concorda com os Termos de Serviço e a Política de Privacidade da Anatel e terá acesso a todas as funcionalidades do site.
+
+Saiba mais
+Aceitar cookies

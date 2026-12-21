@@ -36,7 +36,7 @@ Until that job exists, every package manifest refuses to publish: `private` (npm
 - `make workflows` runs actionlint and zizmor (offline, all severities) on every workflow in CI.
 - `make deps-audit` runs OSV-Scanner over every lockfile in CI.
 - `make secrets` runs gitleaks over the branch's commits in CI; `.githooks/pre-commit` runs it on staged files locally and refuses to commit without it.
-- CodeQL (`codeql.yml`) scans every supported language in the tree with `security-extended`, on pull requests, on `main` and weekly.
+- CodeQL (`codeql.yml`) scans every supported language in the tree with `security-extended`, on pull requests, on `main` and weekly. It skips the saved pages in `spec/evidence/*.html` (`.github/codeql/codeql-config.yml`): third-party sources, not our code.
 - harden-runner runs first in every job with `egress-policy: audit`. After two weeks of clean runs, read the StepSecurity insights for each job, write the allowed endpoints into `allowed-endpoints`, and switch to `egress-policy: block`.
 
 ## 4. What Pietro sets up on the runner host
