@@ -3,7 +3,7 @@
 import pytest
 
 from tools.codegen import model
-from tools.codegen.langs import docs, rust, rust_cli, ts
+from tools.codegen.langs import _docs_snippets, docs, rust, rust_cli, ts
 
 
 def make_fn(
@@ -95,3 +95,19 @@ def test_docs_use_the_name_of_a_domain_that_clashes() -> None:
         "BrDate",
         "date",
     ]
+
+
+def test_docs_snippet_helpers_cover_fallback_branches() -> None:
+    cpf_fn = make_fn(op="custom")
+    cpf_fn.id = "cpf.custom"
+    cpf_fn.domain = "cpf"
+    fallback_case: model.Case = {
+        "id": "cpf.custom.0001",
+        "fn": "cpf.custom",
+        "args": ["00000000191"],
+        "expect": {"returns": True},
+        "source": {"kind": "derived"},
+    }
+    assert _docs_snippets.pick_sample_case(cpf_fn, [fallback_case]) == fallback_case
+    assert _docs_snippets.fmt_scalar(None, "python") == "None"
+    assert _docs_snippets.fmt_scalar("x" * 60, "ts").endswith('..."')

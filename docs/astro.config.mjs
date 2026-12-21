@@ -3,6 +3,7 @@ import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 
 export default defineConfig({
+  site: 'https://brasil-interface.com.br',
   integrations: [
     starlight({
       title: 'brasil-interface',
@@ -11,10 +12,41 @@ export default defineConfig({
         root: { label: 'Português (Brasil)', lang: 'pt-BR' },
         en: { label: 'English', lang: 'en' },
       },
-      // Starlight prefixes sidebar directories with the locale, so one sidebar cannot
-      // list funcoes/ for PT-BR and en/functions/ for EN. The index pages are the nav.
+      logo: {
+        light: './src/assets/mark-light.svg',
+        dark: './src/assets/mark-dark.svg',
+        alt: 'brasil-interface',
+      },
+      favicon: '/favicon.svg',
+      social: [
+        {
+          icon: 'github',
+          label: 'GitHub',
+          href: 'https://github.com/pietrobondioli/brasil-interface',
+        },
+      ],
+      credits: false,
+      customCss: [
+        '@fontsource/ibm-plex-sans/400.css',
+        '@fontsource/ibm-plex-sans/500.css',
+        '@fontsource/ibm-plex-sans/600.css',
+        '@fontsource/ibm-plex-sans/700.css',
+        '@fontsource/ibm-plex-mono/400.css',
+        '@fontsource/ibm-plex-mono/500.css',
+        '@fontsource/ibm-plex-mono/600.css',
+        './src/styles/custom.css',
+      ],
+      expressiveCode: {
+        themes: ['github-light', 'github-dark-default'],
+        useStarlightDarkModeSwitch: true,
+        styleOverrides: {
+          borderRadius: '0.375rem',
+          borderWidth: '1px',
+          codeFontFamily: "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+        },
+      },
+      routeMiddleware: ['./src/middleware/sidebar.ts'],
       sidebar: [],
-      // Every internal link and anchor must resolve, or the build fails.
       plugins: [starlightLinksValidator()],
     }),
   ],

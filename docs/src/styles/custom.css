@@ -1,0 +1,379 @@
+/* Normative Modernism — visual identity tokens for brasil-interface.com.br */
+
+:root {
+  --sl-font: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --sl-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Custom semantic tokens (dark defaults follow Starlight's root convention) */
+  --bi-bg: #0B1110;
+  --bi-surface: #121B19;
+  --bi-surface-elevated: #172220;
+  --bi-border: #21312D;
+  --bi-border-strong: #2E443F;
+  --bi-ink: #EDF3F1;
+  --bi-ink-muted: #94ACA5;
+  --bi-emerald: #34D399;
+  --bi-emerald-hover: #6EE7B7;
+  --bi-emerald-soft: rgba(52, 211, 153, 0.12);
+  --bi-emerald-border: rgba(52, 211, 153, 0.3);
+  --bi-emerald-ink: #6EE7B7;
+  --bi-amber: #F59E0B;
+  --bi-amber-soft: rgba(245, 158, 11, 0.13);
+  --bi-amber-border: rgba(245, 158, 11, 0.34);
+  --bi-amber-ink: #FCD34D;
+  --bi-rose: #FB7185;
+  --bi-rose-soft: rgba(251, 113, 133, 0.12);
+  --bi-rose-border: rgba(251, 113, 133, 0.32);
+  --bi-rose-ink: #FDA4AF;
+  --bi-slate-soft: rgba(148, 172, 165, 0.12);
+  --bi-slate-border: rgba(148, 172, 165, 0.28);
+  --bi-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --bi-shadow-md: 0 10px 30px -16px rgba(0, 0, 0, 0.6);
+
+  /* Starlight token overrides (dark mode) */
+  --sl-color-white: #EDF3F1;
+  --sl-color-gray-1: #D4E0DC;
+  --sl-color-gray-2: #94ACA5;
+  --sl-color-gray-3: #6C867F;
+  --sl-color-gray-4: #384E48;
+  --sl-color-gray-5: #21312D;
+  --sl-color-gray-6: #121B19;
+  --sl-color-black: #0B1110;
+  --sl-color-accent-low: #0A2E23;
+  --sl-color-accent: #34D399;
+  --sl-color-accent-high: #A7F3D0;
+  --sl-color-bg-nav: #0E1615;
+  --sl-color-bg-sidebar: #0E1615;
+  --sl-color-bg-inline-code: #172220;
+  --sl-color-hairline: #21312D;
+  --sl-color-hairline-light: #1A2724;
+  --sl-color-hairline-shade: #080D0C;
+  --sl-color-text-accent: #34D399;
+  --sl-nav-height: 3.75rem;
+}
+
+:root[data-theme='light'] {
+  --bi-bg: #F7F9F8;
+  --bi-surface: #FFFFFF;
+  --bi-surface-elevated: #F1F5F3;
+  --bi-border: #DCE4E0;
+  --bi-border-strong: #BAC9C2;
+  --bi-ink: #0C1513;
+  --bi-ink-muted: #445752;
+  --bi-emerald: #0B6E4F;
+  --bi-emerald-hover: #08553D;
+  --bi-emerald-soft: #E6F4EF;
+  --bi-emerald-border: #B2DFCE;
+  --bi-emerald-ink: #07533B;
+  --bi-amber: #B45309;
+  --bi-amber-soft: #FEF3C7;
+  --bi-amber-border: #F5CE75;
+  --bi-amber-ink: #8A3E05;
+  --bi-rose: #BE123C;
+  --bi-rose-soft: #FFE4E6;
+  --bi-rose-border: #F7B3BC;
+  --bi-rose-ink: #9F1239;
+  --bi-slate-soft: #EEF2F0;
+  --bi-slate-border: #CBD6D1;
+  --bi-shadow-sm: 0 1px 2px rgba(12, 21, 19, 0.05);
+  --bi-shadow-md: 0 12px 32px -18px rgba(12, 21, 19, 0.14);
+
+  /* Starlight token overrides (light mode) */
+  --sl-color-white: #0C1513;
+  --sl-color-gray-1: #1F2E2A;
+  --sl-color-gray-2: #445752;
+  --sl-color-gray-3: #5C726C;
+  --sl-color-gray-4: #9FB0AA;
+  --sl-color-gray-5: #DCE4E0;
+  --sl-color-gray-6: #EEF2F0;
+  --sl-color-gray-7: #F7F9F8;
+  --sl-color-black: #FFFFFF;
+  --sl-color-accent-low: #E6F4EF;
+  --sl-color-accent: #0B6E4F;
+  --sl-color-accent-high: #07533B;
+  --sl-color-bg: #F7F9F8;
+  --sl-color-bg-nav: #FFFFFF;
+  --sl-color-bg-sidebar: #F7F9F8;
+  --sl-color-bg-inline-code: #EEF2F0;
+  --sl-color-hairline: #DCE4E0;
+  --sl-color-hairline-light: #E8EEEC;
+  --sl-color-hairline-shade: #CFD9D4;
+  --sl-color-text-accent: #0B6E4F;
+}
+
+/* Browser surfaces & typographic discipline */
+html {
+  background-color: var(--bi-bg);
+  color: var(--bi-ink);
+  scroll-behavior: smooth;
+  scrollbar-color: var(--bi-border-strong) transparent;
+}
+
+::selection {
+  background-color: var(--bi-emerald-soft);
+  color: var(--bi-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--bi-emerald);
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+code, pre, kbd, samp, .mono, .tabular-nums {
+  font-family: var(--sl-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Header & brand mark */
+.site-title {
+  font-family: var(--sl-font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--bi-ink);
+  gap: 0.55rem;
+}
+
+.site-title img {
+  height: 1.35rem;
+  width: 1.35rem;
+}
+
+header.header {
+  border-bottom: 1px solid var(--bi-border);
+  backdrop-filter: none;
+  background-color: var(--sl-color-bg-nav);
+}
+
+/* Sidebar precision */
+nav.sidebar {
+  border-inline-end: 1px solid var(--bi-border);
+}
+
+.sidebar-content a {
+  border-radius: 0.25rem;
+  font-size: 0.845rem;
+}
+
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover {
+  background-color: var(--bi-emerald-soft);
+  color: var(--bi-emerald-ink);
+  font-weight: 600;
+}
+
+.sidebar-content summary .large {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Splash landing page breathing room */
+[data-has-sidebar='false'] .main-pane {
+  max-width: 100%;
+}
+
+[data-has-sidebar='false'] .content-panel {
+  padding-top: 0;
+  padding-bottom: 0;
+  border-top: none;
+}
+
+[data-has-sidebar='false'] .content-panel:has(> .sl-container > h1#_top) {
+  display: none;
+}
+
+[data-has-sidebar='false'] .sl-container {
+  max-width: 78rem;
+  margin-inline: auto;
+}
+
+/* Inline badge system (shared across function pages & landing) */
+.bi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 0.25rem;
+  border: 1px solid var(--bi-slate-border);
+  background-color: var(--bi-slate-soft);
+  color: var(--bi-ink-muted);
+  font-family: var(--sl-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.bi-badge--emerald {
+  border-color: var(--bi-emerald-border);
+  background-color: var(--bi-emerald-soft);
+  color: var(--bi-emerald-ink);
+}
+
+.bi-badge--amber {
+  border-color: var(--bi-amber-border);
+  background-color: var(--bi-amber-soft);
+  color: var(--bi-amber-ink);
+}
+
+.bi-badge--rose {
+  border-color: var(--bi-rose-border);
+  background-color: var(--bi-rose-soft);
+  color: var(--bi-rose-ink);
+}
+
+a.bi-badge:hover {
+  border-color: var(--bi-emerald);
+  color: var(--bi-ink);
+}
+
+/* Compact Starlight Tabs refinement for 10+ language bars */
+starlight-tabs [role='tablist'] {
+  border-bottom: 1px solid var(--bi-border);
+  gap: 0;
+}
+
+starlight-tabs .tab > [role='tab'] {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--bi-ink-muted);
+  box-shadow: 0 2px 0 transparent;
+  transition: color 120ms ease, box-shadow 120ms ease;
+}
+
+starlight-tabs .tab > [role='tab']:hover {
+  color: var(--bi-ink);
+}
+
+starlight-tabs .tab [role='tab'][aria-selected='true'] {
+  --sl-tab-color-border: var(--bi-emerald);
+  color: var(--bi-emerald-ink);
+  font-weight: 600;
+}
+
+starlight-tabs .tablist-wrapper ~ [role='tabpanel'] {
+  margin-top: 0.65rem;
+}
+
+/* Dense reference tables */
+.bi-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--bi-border);
+  border-radius: 0.375rem;
+  background-color: var(--bi-surface);
+}
+
+.bi-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  display: table;
+  margin: 0;
+}
+
+.bi-table thead th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bi-ink-muted);
+  background-color: var(--bi-surface-elevated);
+  border-bottom: 1px solid var(--bi-border);
+  padding: 0.6rem 0.85rem;
+  white-space: nowrap;
+}
+
+.bi-table tbody td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--bi-border);
+  vertical-align: top;
+}
+
+.bi-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.bi-table tbody tr:target {
+  background-color: var(--bi-emerald-soft);
+}
+
+/* Smooth details disclosures */
+.bi-details {
+  border: 1px solid var(--bi-border);
+  border-radius: 0.375rem;
+  background-color: var(--bi-surface);
+  margin-top: 0.9rem;
+}
+
+.bi-details > summary {
+  cursor: pointer;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--bi-ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.bi-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.bi-details > summary::after {
+  content: '+';
+  font-family: var(--sl-font-mono);
+  color: var(--bi-ink-muted);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.bi-details[open] > summary::after {
+  content: '−';
+}
+
+.bi-details[open] > summary {
+  border-bottom: 1px solid var(--bi-border);
+}
+
+.bi-details-body {
+  padding: 0.75rem 0.9rem;
+}
+
+.bi-details-body .bi-table-wrap {
+  border: none;
+  border-radius: 0;
+}
+
+/* Expressive Code crisp hairline frame */
+.expressive-code .frame {
+  border: 1px solid var(--bi-border);
+  border-radius: 0.375rem;
+  box-shadow: none;
+}
+
+@media (max-width: 768px) {
+  starlight-tabs .tab > [role='tab'] {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.76rem;
+  }
+}

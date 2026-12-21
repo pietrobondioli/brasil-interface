@@ -1,0 +1,671 @@
+---
+import { catalog, fnHref, stats, type Locale } from '../lib/catalog';
+import LandingHeroPreview from './LandingHeroPreview.astro';
+import LandingMatrix from './LandingMatrix.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const REPO = 'https://github.com/pietrobondioli/brasil-interface';
+
+const installCmds = [
+  { label: 'npm', cmd: 'npm install @brasil-interface/core' },
+  { label: 'pip', cmd: 'pip install brasil-interface' },
+  { label: 'cargo', cmd: 'cargo add brasil-interface' },
+  { label: 'go', cmd: 'go get github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface' },
+  { label: 'composer', cmd: 'composer require brasil-interface/core' },
+  { label: 'gem', cmd: 'gem install brasil_interface' },
+  { label: 'dotnet', cmd: 'dotnet add package BrasilInterface' },
+  { label: 'maven', cmd: 'br.com.brasil-interface:core' },
+  { label: 'pub', cmd: 'dart pub add brasil_interface' },
+  { label: 'mix', cmd: '{:brasil_interface, "~> 0.1"}' },
+  { label: 'brasili', cmd: 'cargo install --git ' + REPO + ' brasili' },
+];
+
+const copy = isEn
+  ? {
+      headline: 'Brazilian documents, payments and public data. One spec, 10 languages, proven in Lean 4.',
+      sub: 'Shared normative contracts, differential oracle fuzzing, zero runtime dependencies in core, and an offline-by-default CLI and MCP server.',
+      ctaPrimary: `Browse ${stats.functions} Functions`,
+      ctaSecondary: 'Inspect Repository',
+      trustItems: [
+        { num: `${stats.languages} + CLI`, label: 'Languages + MCP server' },
+        { num: `${stats.domains} · ${stats.functions}`, label: `Domains · functions (${stats.cases} cases)` },
+        { num: `${stats.leanDomains} / ${stats.leanFiles}`, label: 'Lean 4 domain proofs / files' },
+        { num: `${stats.sourcesTotal}`, label: `Sources (${stats.sourcesTier1} Tier 1 · ${stats.evidenceFiles} archived)` },
+        { num: `${stats.coreRuntimeDeps}`, label: 'Runtime deps & network in core' },
+      ],
+      cmpTitle: 'Honest comparison',
+      cmpSub: 'Direct technical tradeoffs without marketing spin.',
+      cmpHead: ['Criterion', 'brasil-interface', 'brazilian-utils'],
+      cmpRows: [
+        [
+          'Language parity',
+          '10 languages + CLI + MCP generated from one normative spec',
+          'TypeScript / JavaScript only',
+        ],
+        [
+          'Formal verification',
+          'Lean 4 executable oracle & formal proofs (CPF, CNPJ, PIS, CNH, Voter ID, RENAVAM)',
+          'Unit tests only',
+        ],
+        [
+          'Statutory provenance',
+          `Every rule carries a stable ID, official vs consensus tier, and ${stats.evidenceFiles} archived source files`,
+          'Community rules without archived primary sources',
+        ],
+        [
+          'Alphanumeric CNPJ (Jul 2026)',
+          'Implemented against IN RFB 2.229/2024 across all 10 languages',
+          'Varies by package release',
+        ],
+        [
+          'Core isolation',
+          'CI-enforced 0 runtime deps and 0 network imports in core; separate apis package',
+          'Single package scope',
+        ],
+        [
+          'Domain breadth today',
+          `${stats.domains} shipped domains (${stats.pendingDomains} specs in progress: CEP, phone, plate, email, etc.)`,
+          'Broader domain count today (CEP, phone, license plates, 27-state IE)',
+        ],
+      ],
+      deepTitle: 'Built for audits, terminals and AI agents',
+      deepCards: [
+        {
+          title: 'CLI & MCP Server',
+          body: 'brasili ships JSON output, stdin batch mode (-), and an offline-by-default stdio MCP server (8 core tools; api_call requires --allow-network and rejects baseUrl).',
+          href: `${REPO}/tree/main/packages/rust/cli`,
+          link: 'packages/rust/cli',
+        },
+        {
+          title: 'Lean 4 Oracle & Proofs',
+          body: 'Executable differential oracle tested against all 10 packages, plus machine-checked counterexamples showing CPF check digits miss some single-digit typos.',
+          href: `${REPO}/tree/main/proofs`,
+          link: 'proofs/',
+        },
+        {
+          title: 'Archived Official Sources',
+          body: `${stats.sourcesTotal} cataloged laws, decrees, BCB manuals, STF rulings and RFB instructions with ${stats.evidenceFiles} preserved originals under spec/evidence/.`,
+          href: `${REPO}/blob/main/spec/catalog/sources.json`,
+          link: 'spec/catalog/sources.json',
+        },
+      ],
+      dirTitle: 'Function directory',
+      dirSub: `All ${stats.functions} shipped functions across ${stats.domains} domains.`,
+    }
+  : {
+      headline: 'Documentos, pagamentos e dados do Brasil. Uma especificação, 10 linguagens, provada em Lean 4.',
+      sub: 'Contratos normativos compartilhados, fuzzing diferencial contra oráculo, zero dependências de runtime no core e CLI/MCP offline por padrão.',
+      ctaPrimary: `Referência das ${stats.functions} Funções`,
+      ctaSecondary: 'Ver Repositório',
+      trustItems: [
+        { num: `${stats.languages} + CLI`, label: 'Linguagens + servidor MCP' },
+        { num: `${stats.domains} · ${stats.functions}`, label: `Domínios · funções (${stats.cases} casos)` },
+        { num: `${stats.leanDomains} / ${stats.leanFiles}`, label: 'Provas de domínio / arquivos Lean 4' },
+        { num: `${stats.sourcesTotal}`, label: `Fontes (${stats.sourcesTier1} nível 1 · ${stats.evidenceFiles} arquivados)` },
+        { num: `${stats.coreRuntimeDeps}`, label: 'Deps de runtime e rede no core' },
+      ],
+      cmpTitle: 'Comparação honesta',
+      cmpSub: 'Trocas técnicas diretas, sem marketing.',
+      cmpHead: ['Critério', 'brasil-interface', 'brazilian-utils'],
+      cmpRows: [
+        [
+          'Paridade multi-linguagem',
+          '10 linguagens + CLI + MCP a partir de uma única especificação normativa',
+          'Apenas TypeScript / JavaScript',
+        ],
+        [
+          'Verificação formal',
+          'Oráculo executável e provas em Lean 4 (CPF, CNPJ, PIS, CNH, Título, RENAVAM)',
+          'Apenas testes unitários',
+        ],
+        [
+          'Proveniência legal',
+          `Cada regra tem ID estável, selo official vs consensus e ${stats.evidenceFiles} arquivos arquivados`,
+          'Regras comunitárias sem arquivo de fontes primárias',
+        ],
+        [
+          'CNPJ Alfanumérico (jul/2026)',
+          'Implementado segundo a IN RFB 2.229/2024 nas 10 linguagens',
+          'Depende da versão do pacote',
+        ],
+        [
+          'Isolamento do core',
+          '0 deps de runtime e 0 rede garantidos em CI; pacote apis separado',
+          'Escopo em pacote único',
+        ],
+        [
+          'Cobertura de domínios hoje',
+          `${stats.domains} domínios prontos (${stats.pendingDomains} specs em andamento: CEP, telefone, placa, etc.)`,
+          'Mais domínios hoje (CEP, telefone, placas, IE dos 27 estados)',
+        ],
+      ],
+      deepTitle: 'Feito para auditoria, terminal e agentes de IA',
+      deepCards: [
+        {
+          title: 'CLI & Servidor MCP',
+          body: 'brasili oferece saída --json, lote via stdin (-) e servidor MCP stdio offline por padrão (8 ferramentas core; api_call exige --allow-network e rejeita baseUrl).',
+          href: `${REPO}/tree/main/packages/rust/cli`,
+          link: 'packages/rust/cli',
+        },
+        {
+          title: 'Oráculo & Provas Lean 4',
+          body: 'Oráculo diferencial executado contra os 10 pacotes, além de contraexemplos verificados provando que o DV do CPF não pega toda troca de um dígito.',
+          href: `${REPO}/tree/main/proofs`,
+          link: 'proofs/',
+        },
+        {
+          title: 'Arquivo de Fontes Oficiais',
+          body: `${stats.sourcesTotal} leis, decretos, manuais do BCB, decisões do STF e INs da RFB catalogadas com ${stats.evidenceFiles} originais preservados em spec/evidence/.`,
+          href: `${REPO}/blob/main/spec/catalog/sources.json`,
+          link: 'spec/catalog/sources.json',
+        },
+      ],
+      dirTitle: 'Catálogo de funções',
+      dirSub: `Todas as ${stats.functions} funções publicadas nos ${stats.domains} domínios.`,
+    };
+
+const firstFnHref = fnHref(locale, 'cpf/isvalid');
+---
+
+<div class="bi-landing">
+  <section class="bi-hero">
+    <div class="bi-hero-copy">
+      <h1 class="bi-hero-title">{copy.headline}</h1>
+      <p class="bi-hero-sub">{copy.sub}</p>
+
+      <div class="bi-hero-actions not-content">
+        <a class="bi-btn bi-btn--primary" href={firstFnHref}>
+          {copy.ctaPrimary} →
+        </a>
+        <a class="bi-btn bi-btn--ghost" href={REPO} target="_blank" rel="noopener">
+          {copy.ctaSecondary} ↗
+        </a>
+      </div>
+
+      <div class="bi-install not-content" data-install-switcher>
+        <div class="bi-install-tabs" role="tablist" aria-label={isEn ? 'Install package' : 'Instalar pacote'}>
+          {installCmds.map((item, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-install-tab={item.label}
+              class="bi-install-tab"
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+        <div class="bi-install-bar">
+          {installCmds.map((item, idx) => (
+            <code class="bi-install-cmd" hidden={idx !== 0} data-install-cmd={item.label}>
+              {item.cmd}
+            </code>
+          ))}
+          <button
+            type="button"
+            class="bi-copy-btn"
+            data-install-copy
+            data-label-default={isEn ? 'Copy' : 'Copiar'}
+            data-label-copied={isEn ? 'Copied' : 'Copiado'}
+          >
+            {isEn ? 'Copy' : 'Copiar'}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bi-hero-preview">
+      <LandingHeroPreview locale={locale} />
+    </div>
+  </section>
+
+  <section class="bi-trust not-content" aria-label={isEn ? 'Project metrics' : 'Métricas verificáveis'}>
+    {copy.trustItems.map((item) => (
+      <div class="bi-trust-item">
+        <strong class="bi-trust-num tabular-nums">{item.num}</strong>
+        <span class="bi-trust-label">{item.label}</span>
+      </div>
+    ))}
+  </section>
+
+  <LandingMatrix locale={locale} />
+
+  <section class="bi-section" id="comparison">
+    <div class="bi-section-head">
+      <h2>{copy.cmpTitle}</h2>
+      <p>{copy.cmpSub}</p>
+    </div>
+    <div class="bi-table-wrap not-content">
+      <table class="bi-table bi-cmp-table">
+        <thead>
+          <tr>
+            {copy.cmpHead.map((h) => <th>{h}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {copy.cmpRows.map((row) => (
+            <tr>
+              <td><strong>{row[0]}</strong></td>
+              <td class="bi-cmp-ours">{row[1]}</td>
+              <td class="bi-muted">{row[2]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bi-section">
+    <div class="bi-section-head">
+      <h2>{copy.deepTitle}</h2>
+    </div>
+    <div class="bi-deep-grid not-content">
+      {copy.deepCards.map((card) => (
+        <a class="bi-deep-card" href={card.href} target="_blank" rel="noopener">
+          <h3>{card.title}</h3>
+          <p>{card.body}</p>
+          <span class="bi-deep-link"><code>{card.link}</code> ↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="bi-section" id="directory">
+    <div class="bi-section-head">
+      <h2>{copy.dirTitle}</h2>
+      <p>{copy.dirSub}</p>
+    </div>
+    <div class="bi-dir-grid not-content">
+      {catalog.map((domain) => (
+        <div class="bi-dir-domain">
+          <div class="bi-dir-head">
+            <strong>{domain.title[locale]}</strong>
+            <span class={`bi-badge ${domain.package === 'core' ? 'bi-badge--emerald' : ''}`}>
+              {domain.package}
+            </span>
+          </div>
+          <ul class="bi-dir-list">
+            {domain.functions.map((fn) => (
+              <li>
+                <a href={fnHref(locale, fn.slug)}>
+                  <code>{fn.op}</code>
+                </a>
+                <span class="bi-dir-prov">{fn.provenance}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-install-switcher]').forEach((box) => {
+    const tabs = [...box.querySelectorAll<HTMLButtonElement>('[data-install-tab]')];
+    const cmds = [...box.querySelectorAll<HTMLElement>('[data-install-cmd]')];
+    const copyBtn = box.querySelector<HTMLButtonElement>('[data-install-copy]');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.installTab;
+        tabs.forEach((t) => t.setAttribute('aria-selected', t.dataset.installTab === key ? 'true' : 'false'));
+        cmds.forEach((c) => {
+          c.hidden = c.dataset.installCmd !== key;
+        });
+      });
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      const visible = cmds.find((c) => !c.hidden);
+      if (!visible) return;
+      const text = visible.textContent?.trim() ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+        const copied = copyBtn.dataset.labelCopied ?? 'Copied';
+        const fallback = copyBtn.dataset.labelDefault ?? 'Copy';
+        copyBtn.textContent = copied;
+        window.setTimeout(() => {
+          copyBtn.textContent = fallback;
+        }, 1400);
+      } catch {
+        // Clipboard unavailable.
+      }
+    });
+  });
+</script>
+
+<style>
+  .bi-landing {
+    padding: 2.75rem 1.25rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.75rem;
+  }
+
+  .bi-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .bi-hero-title {
+    margin: 0;
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--bi-ink);
+  }
+
+  .bi-hero-sub {
+    margin: 1.15rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--bi-ink-muted);
+    max-width: 58ch;
+  }
+
+  .bi-hero-actions {
+    margin-top: 1.65rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .bi-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.65rem 1.15rem;
+    border-radius: 0.375rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+
+  .bi-btn--primary {
+    background-color: var(--bi-emerald);
+    color: #FFFFFF;
+  }
+
+  :root:not([data-theme='light']) .bi-btn--primary {
+    color: #062118;
+  }
+
+  .bi-btn--primary:hover {
+    background-color: var(--bi-emerald-hover);
+  }
+
+  .bi-btn--ghost {
+    border-color: var(--bi-border-strong);
+    color: var(--bi-ink);
+    background-color: var(--bi-surface);
+  }
+
+  .bi-btn--ghost:hover {
+    border-color: var(--bi-emerald);
+    color: var(--bi-emerald-ink);
+  }
+
+  .bi-install {
+    margin-top: 1.75rem;
+    border: 1px solid var(--bi-border);
+    border-radius: 0.375rem;
+    background-color: var(--bi-surface);
+    overflow: hidden;
+  }
+
+  .bi-install-tabs {
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--bi-border);
+    background-color: var(--bi-surface-elevated);
+  }
+
+  .bi-install-tab {
+    appearance: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--bi-ink-muted);
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    padding: 0.45rem 0.65rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .bi-install-tab[aria-selected='true'] {
+    color: var(--bi-emerald-ink);
+    border-bottom-color: var(--bi-emerald);
+    background-color: var(--bi-surface);
+    font-weight: 600;
+  }
+
+  .bi-install-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .bi-install-cmd {
+    font-size: 0.8rem;
+    color: var(--bi-ink);
+    background: transparent;
+    padding: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .bi-copy-btn {
+    flex-shrink: 0;
+    appearance: none;
+    border: 1px solid var(--bi-border-strong);
+    border-radius: 0.25rem;
+    background-color: var(--bi-surface-elevated);
+    color: var(--bi-ink);
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    padding: 0.25rem 0.55rem;
+    cursor: pointer;
+  }
+
+  .bi-copy-btn:hover {
+    border-color: var(--bi-emerald);
+    color: var(--bi-emerald-ink);
+  }
+
+  .bi-trust {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-top: 1px solid var(--bi-border);
+    border-bottom: 1px solid var(--bi-border);
+    padding: 1.4rem 0;
+    gap: 1.25rem;
+  }
+
+  .bi-trust-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .bi-trust-num {
+    font-family: var(--sl-font-mono);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--bi-ink);
+    line-height: 1.15;
+  }
+
+  .bi-trust-label {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--bi-ink-muted);
+  }
+
+  .bi-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .bi-section-head h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--bi-ink);
+  }
+
+  .bi-section-head p {
+    margin: 0.4rem 0 0;
+    color: var(--bi-ink-muted);
+    font-size: 0.95rem;
+    max-width: 66ch;
+  }
+
+  .bi-cmp-ours {
+    color: var(--bi-ink);
+    font-weight: 500;
+  }
+
+  .bi-muted {
+    color: var(--bi-ink-muted);
+  }
+
+  .bi-deep-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .bi-deep-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.2rem 1.25rem;
+    border: 1px solid var(--bi-border);
+    border-radius: 0.5rem;
+    background-color: var(--bi-surface);
+    text-decoration: none;
+    color: var(--bi-ink);
+    transition: border-color 120ms ease;
+  }
+
+  .bi-deep-card:hover {
+    border-color: var(--bi-emerald);
+  }
+
+  .bi-deep-card h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .bi-deep-card p {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.55;
+    color: var(--bi-ink-muted);
+    flex: 1;
+  }
+
+  .bi-deep-link {
+    font-size: 0.78rem;
+    color: var(--bi-emerald-ink);
+    margin-top: 0.25rem;
+  }
+
+  .bi-deep-link code {
+    background: transparent;
+    padding: 0;
+    color: var(--bi-emerald-ink);
+  }
+
+  .bi-dir-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+    gap: 1rem;
+  }
+
+  .bi-dir-domain {
+    border: 1px solid var(--bi-border);
+    border-radius: 0.375rem;
+    background-color: var(--bi-surface);
+    padding: 0.9rem 1rem;
+  }
+
+  .bi-dir-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--bi-border);
+    margin-bottom: 0.5rem;
+    font-size: 0.88rem;
+  }
+
+  .bi-dir-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .bi-dir-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .bi-dir-list a {
+    text-decoration: none;
+    color: var(--bi-emerald-ink);
+  }
+
+  .bi-dir-list a:hover {
+    text-decoration: underline;
+  }
+
+  .bi-dir-list code {
+    background: transparent;
+    padding: 0;
+    font-size: 0.78rem;
+  }
+
+  .bi-dir-prov {
+    font-family: var(--sl-font-mono);
+    font-size: 0.68rem;
+    color: var(--bi-ink-muted);
+  }
+
+  @media (max-width: 960px) {
+    .bi-hero {
+      grid-template-columns: 1fr;
+    }
+
+    .bi-trust {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bi-deep-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

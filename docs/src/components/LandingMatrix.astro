@@ -1,0 +1,257 @@
+---
+import type { Locale } from '../lib/catalog';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+
+interface LangCard {
+  label: string;
+  call: string;
+  pkgCore: string;
+  pkgApis: string;
+  errorStyle: string;
+  floor: string;
+}
+
+const langs: LangCard[] = [
+  {
+    label: 'TypeScript',
+    call: 'cpf.isValid',
+    pkgCore: '@brasil-interface/core',
+    pkgApis: '@brasil-interface/apis',
+    errorStyle: 'BrasilInterfaceError',
+    floor: 'ESM / Web standard',
+  },
+  {
+    label: 'Python',
+    call: 'cpf.is_valid',
+    pkgCore: 'brasil_interface',
+    pkgApis: 'brasil_interface_apis',
+    errorStyle: 'BrasilInterfaceError (StrEnum)',
+    floor: 'Python 3.11+',
+  },
+  {
+    label: 'Java',
+    call: 'Cpf.isValid',
+    pkgCore: 'br.com.brasil-interface:core',
+    pkgApis: 'br.com.brasil-interface:apis',
+    errorStyle: 'BrasilInterfaceException',
+    floor: 'Java 17+ (records)',
+  },
+  {
+    label: 'PHP',
+    call: 'Cpf::isValid',
+    pkgCore: 'BrasilInterface',
+    pkgApis: 'BrasilInterface\\Apis',
+    errorStyle: 'BrasilInterfaceException',
+    floor: 'PHP 8.1+ (backed enums)',
+  },
+  {
+    label: 'C#',
+    call: 'Cpf.IsValid',
+    pkgCore: 'BrasilInterface',
+    pkgApis: 'BrasilInterface.Apis',
+    errorStyle: 'BrasilInterfaceException',
+    floor: '.NET / C# records',
+  },
+  {
+    label: 'Go',
+    call: 'cpf.IsValid',
+    pkgCore: 'brasilinterface/cpf',
+    pkgApis: 'brasilinterface-apis',
+    errorStyle: '*Error (errors.Is)',
+    floor: 'Go stdlib only',
+  },
+  {
+    label: 'Rust',
+    call: 'cpf::is_valid',
+    pkgCore: 'brasil_interface',
+    pkgApis: 'brasil_interface_apis',
+    errorStyle: 'Result<T, Error>',
+    floor: 'Rust stable, 0 net deps',
+  },
+  {
+    label: 'Ruby',
+    call: 'Cpf.valid?',
+    pkgCore: 'brasil_interface',
+    pkgApis: 'brasil_interface-apis',
+    errorStyle: 'BrasilInterface::Error',
+    floor: 'Ruby 3.2+ (Data)',
+  },
+  {
+    label: 'Dart',
+    call: 'cpf.isValid',
+    pkgCore: 'brasil_interface',
+    pkgApis: 'brasil_interface_apis',
+    errorStyle: 'BrasilInterfaceException',
+    floor: 'Dart 3.0+ (final class)',
+  },
+  {
+    label: 'Elixir',
+    call: 'Cpf.valid?',
+    pkgCore: 'brasil_interface',
+    pkgApis: 'brasil_interface_apis',
+    errorStyle: '{:error, %Error{}}',
+    floor: 'Elixir / OTP',
+  },
+  {
+    label: 'CLI',
+    call: 'brasili cpf is-valid',
+    pkgCore: 'brasili (--json / stdin -)',
+    pkgApis: 'brasili mcp --allow-network',
+    errorStyle: 'Exit codes 0 / 1 / 2',
+    floor: 'Rust binary + MCP stdio',
+  },
+];
+---
+
+<section class="bi-section" id="languages">
+  <div class="bi-section-head">
+    <h2>{isEn ? '10 languages + CLI from one contract' : '10 linguagens + CLI a partir de um contrato'}</h2>
+    <p>
+      {isEn
+        ? 'Select a language to sync code examples across every reference page (stored in localStorage).'
+        : 'Selecione uma linguagem para sincronizar os exemplos de código em todas as páginas de referência (salvo em localStorage).'}
+    </p>
+  </div>
+
+  <div class="bi-matrix-grid not-content" data-lang-matrix>
+    {langs.map((item, idx) => (
+      <button
+        type="button"
+        class={`bi-matrix-cell ${idx === 0 ? 'is-selected' : ''}`}
+        data-matrix-lang={item.label}
+        aria-pressed={idx === 0 ? 'true' : 'false'}
+      >
+        <div class="bi-matrix-top">
+          <strong>{item.label}</strong>
+          <span class="bi-matrix-floor">{item.floor}</span>
+        </div>
+        <code class="bi-matrix-call">{item.call}</code>
+        <div class="bi-matrix-meta">
+          <span>core: <code>{item.pkgCore}</code></span>
+          <span>err: <code>{item.errorStyle}</code></span>
+        </div>
+      </button>
+    ))}
+  </div>
+</section>
+
+<script>
+  const STORAGE_KEY = 'starlight-synced-tabs__lang';
+
+  function syncMatrix(selected: string) {
+    document.querySelectorAll<HTMLButtonElement>('[data-matrix-lang]').forEach((btn) => {
+      const active = btn.dataset.matrixLang === selected;
+      btn.classList.toggle('is-selected', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-lang-matrix]').forEach((grid) => {
+    grid.querySelectorAll<HTMLButtonElement>('[data-matrix-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.matrixLang;
+        if (!lang) return;
+        syncMatrix(lang);
+        try {
+          localStorage.setItem(STORAGE_KEY, lang);
+        } catch {
+          // Storage disabled.
+        }
+        document.querySelectorAll<HTMLButtonElement>(`[data-lang-pill="${lang}"]`).forEach((pill) => {
+          pill.click();
+        });
+      });
+    });
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && grid.querySelector(`[data-matrix-lang="${saved}"]`)) {
+        syncMatrix(saved);
+      }
+    } catch {
+      // Storage disabled.
+    }
+  });
+</script>
+
+<style>
+  .bi-matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+    gap: 1px;
+    background-color: var(--bi-border);
+    border: 1px solid var(--bi-border);
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .bi-matrix-cell {
+    appearance: none;
+    border: none;
+    text-align: left;
+    background-color: var(--bi-surface);
+    padding: 0.95rem 1rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    color: var(--bi-ink);
+    transition: background-color 120ms ease;
+  }
+
+  .bi-matrix-cell:hover {
+    background-color: var(--bi-surface-elevated);
+  }
+
+  .bi-matrix-cell.is-selected {
+    background-color: var(--bi-emerald-soft);
+    box-shadow: inset 0 -2px 0 var(--bi-emerald);
+  }
+
+  .bi-matrix-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .bi-matrix-top strong {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .bi-matrix-floor {
+    font-size: 0.7rem;
+    color: var(--bi-ink-muted);
+    white-space: nowrap;
+  }
+
+  .bi-matrix-call {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--bi-emerald-ink);
+    background: transparent;
+    padding: 0;
+  }
+
+  .bi-matrix-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 0.72rem;
+    color: var(--bi-ink-muted);
+  }
+
+  .bi-matrix-meta code {
+    font-size: 0.7rem;
+    background: transparent;
+    padding: 0;
+    color: var(--bi-ink-muted);
+  }
+</style>

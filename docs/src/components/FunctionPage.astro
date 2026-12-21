@@ -1,0 +1,501 @@
+---
+import { Aside, Code, TabItem, Tabs } from '@astrojs/starlight/components';
+import { getFunction, type Locale } from '../lib/catalog';
+
+interface Props {
+  locale: Locale;
+  domain: string;
+  op: string;
+}
+
+const { locale, domain: domainId, op } = Astro.props;
+const { domain, fn } = getFunction(domainId, op);
+const isEn = locale === 'en';
+
+const labels = isEn
+  ? {
+      coreBadge: 'core · 0 deps · offline',
+      apisBadge: 'apis · network',
+      officialBadge: 'official',
+      consensusBadge: 'consensus',
+      proofPill: 'Lean 4 proof',
+      specLink: 'Normative spec (PT-BR)',
+      citedSources: (n: number) => `${n} cited source${n === 1 ? '' : 's'}`,
+      officialDesc:
+        'Every normative rule of this function rests on a Tier 1 source (law, decree, resolution, official manual or STF ruling).',
+      consensusDesc:
+        'At least one rule rests only on Tier 2 sources (open-data validators, acquirer/ERP docs, secondary guides).',
+      testOnly: 'Test data only. A generated value can match a real person or record.',
+      usage: 'Usage',
+      allSignatures: 'All 11 signatures at a glance',
+      language: 'Language',
+      signature: 'Signature',
+      options: 'Options',
+      optHead: ['Name', 'Type', 'Default', 'Rule'],
+      timeoutNote:
+        'timeout is in seconds in the contract. Each language uses its own duration type; TypeScript and Elixir use milliseconds (C-NET-2).',
+      errors: 'Errors',
+      noErrors: 'None. Returns false on invalid input.',
+      rules: 'Rules',
+      ruleHead: ['Id', 'Statement', 'Sources', 'Provenance'],
+      examples: 'Examples',
+      exHead: ['Input', 'Options', 'Result', 'Source'],
+      noExamples: 'No fixed-result examples. Verified by property-based tests in the conformance suite.',
+      showMore: (n: number, total: number) => `Show remaining ${n} conformance cases (${total} total)`,
+      casesLink: 'View spec/cases JSON',
+    }
+  : {
+      coreBadge: 'core · 0 deps · offline',
+      apisBadge: 'apis · rede',
+      officialBadge: 'official',
+      consensusBadge: 'consensus',
+      proofPill: 'Prova em Lean 4',
+      specLink: 'Spec normativa (PT-BR)',
+      citedSources: (n: number) => `${n} fonte${n === 1 ? '' : 's'} citada${n === 1 ? '' : 's'}`,
+      officialDesc:
+        'Toda regra normativa desta função se apoia em fonte de nível 1 (lei, decreto, resolução, manual oficial ou decisão do STF).',
+      consensusDesc:
+        'Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes/ERPs, guias secundários).',
+      testOnly: 'Apenas para dados de teste. Um valor gerado pode pertencer a uma pessoa ou registro real.',
+      usage: 'Uso',
+      allSignatures: 'Todas as 11 assinaturas lado a lado',
+      language: 'Linguagem',
+      signature: 'Assinatura',
+      options: 'Opções',
+      optHead: ['Nome', 'Tipo', 'Padrão', 'Regra'],
+      timeoutNote:
+        'timeout está em segundos no contrato. Cada linguagem usa o seu tipo de duração; TypeScript e Elixir usam milissegundos (C-NET-2).',
+      errors: 'Erros',
+      noErrors: 'Nenhum. Retorna false para entrada inválida.',
+      rules: 'Regras',
+      ruleHead: ['Id', 'Enunciado', 'Fontes', 'Proveniência'],
+      examples: 'Exemplos',
+      exHead: ['Entrada', 'Opções', 'Resultado', 'Origem'],
+      noExamples: 'Sem exemplos de resultado fixo. Verificado por testes baseados em propriedade.',
+      showMore: (n: number, total: number) => `Ver os outros ${n} casos de conformidade (${total} no total)`,
+      casesLink: 'Abrir spec/cases JSON',
+    };
+
+const curated = fn.examples.filter((e) => e.curated);
+const extra = fn.examples.filter((e) => !e.curated);
+const provClass = fn.provenance === 'official' ? 'bi-badge--emerald' : 'bi-badge--amber';
+const provSummary = fn.provenance === 'official' ? labels.officialDesc : labels.consensusDesc;
+---
+
+<div class="bi-fn">
+  <p class="bi-fn-summary">{fn.summary[locale]}</p>
+
+  <div class="bi-fn-meta not-content">
+    <span class={`bi-badge ${fn.package === 'core' ? 'bi-badge--emerald' : ''}`}>
+      {fn.package === 'core' ? labels.coreBadge : labels.apisBadge}
+    </span>
+
+    <details class="bi-prov-pop">
+      <summary class={`bi-badge ${provClass}`}>
+        <span>{fn.provenance === 'official' ? labels.officialBadge : labels.consensusBadge}</span>
+        {fn.provenanceSources.length > 0 && (
+          <span class="bi-prov-count">({fn.provenanceSources.length})</span>
+        )}
+      </summary>
+      <div class="bi-prov-panel">
+        <p>{provSummary}</p>
+        {fn.provenanceSources.length > 0 && (
+          <ul>
+            {fn.provenanceSources.map((src) => (
+              <li>
+                <code>{src.id}</code>
+                {src.tier !== null && <span class="bi-prov-tier">T{src.tier}</span>}
+                <span>{src.title}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </details>
+
+    {domain.proofUrl && (
+      <a class="bi-badge bi-badge--emerald" href={domain.proofUrl} target="_blank" rel="noopener">
+        {labels.proofPill} ↗
+      </a>
+    )}
+
+    <a class="bi-badge" href={domain.behaviourUrl} target="_blank" rel="noopener">
+      {labels.specLink} ↗
+    </a>
+  </div>
+
+  {fn.kind === 'generate' && (
+    <Aside type="caution">{labels.testOnly}</Aside>
+  )}
+
+  <h2 id="usage">{labels.usage}</h2>
+  <div class="not-content">
+    <Tabs syncKey="lang">
+      {fn.snippets.map((snippet) => (
+        <TabItem label={snippet.label}>
+          <Code code={snippet.code} lang={snippet.codeLang} />
+        </TabItem>
+      ))}
+    </Tabs>
+  </div>
+
+  <details class="bi-details not-content">
+    <summary>{labels.allSignatures}</summary>
+    <div class="bi-details-body">
+      <div class="bi-table-wrap">
+        <table class="bi-table">
+          <thead>
+            <tr>
+              <th>{labels.language}</th>
+              <th>{labels.signature}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {fn.signatures.map((row) => (
+              <tr>
+                <td><strong>{row.label}</strong></td>
+                <td><code>{row.signature}</code></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  {fn.options.length > 0 && (
+    <>
+      <h2 id="options">{labels.options}</h2>
+      <div class="bi-table-wrap not-content">
+        <table class="bi-table">
+          <thead>
+            <tr>
+              {labels.optHead.map((h) => <th>{h}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {fn.options.map((opt) => (
+              <tr>
+                <td><code>{opt.name}</code></td>
+                <td><code>{opt.type}</code></td>
+                <td>{opt.default === null ? '—' : <code>{JSON.stringify(opt.default)}</code>}</td>
+                <td>{opt.rule ?? '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {fn.package === 'apis' && <p class="bi-note">{labels.timeoutNote}</p>}
+    </>
+  )}
+
+  <h2 id="errors">{labels.errors}</h2>
+  {fn.errors.length === 0 ? (
+    <p class="bi-muted">{labels.noErrors}</p>
+  ) : (
+    <ul class="bi-errors not-content">
+      {fn.errors.map((err) => (
+        <li>
+          <span class="bi-badge bi-badge--rose">{err.kind}</span>
+          <span>{err.description[locale]}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+
+  <h2 id="rules">{labels.rules}</h2>
+  <div class="bi-table-wrap not-content">
+    <table class="bi-table">
+      <thead>
+        <tr>
+          {labels.ruleHead.map((h) => <th>{h}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {fn.rules.map((rule) => (
+          <tr id={rule.anchor}>
+            <td class="bi-rule-id">
+              <a href={`#${rule.anchor}`}><code>{rule.id}</code></a>
+            </td>
+            <td>{rule.text[locale]}</td>
+            <td class="bi-sources-cell">
+              {rule.sources.length === 0 ? (
+                <span class="bi-muted">—</span>
+              ) : (
+                rule.sources.map((src) => (
+                  <div class="bi-src-line">
+                    <code>{src.id}</code>
+                    {src.tier !== null && <span class="bi-prov-tier">T{src.tier}</span>}
+                    <span class="bi-muted">{src.status}</span>
+                  </div>
+                ))
+              )}
+            </td>
+            <td>
+              <span
+                class={`bi-badge ${
+                  rule.provenance === 'official'
+                    ? 'bi-badge--emerald'
+                    : rule.provenance === 'consensus'
+                      ? 'bi-badge--amber'
+                      : ''
+                }`}
+              >
+                {rule.provenance}
+              </span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="examples">{labels.examples}</h2>
+  {fn.examples.length === 0 ? (
+    <p class="bi-muted">{labels.noExamples}</p>
+  ) : (
+    <>
+      <div class="bi-table-wrap not-content">
+        <table class="bi-table bi-examples-table">
+          <thead>
+            <tr>
+              {labels.exHead.map((h) => <th>{h}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {curated.map((row) => (
+              <tr>
+                <td>
+                  {row.args.length === 0 ? (
+                    '—'
+                  ) : (
+                    row.args.map((arg, idx) => (
+                      <>
+                        {idx > 0 && <span class="bi-muted">, </span>}
+                        <code class="bi-arg">{arg}</code>
+                      </>
+                    ))
+                  )}
+                </td>
+                <td>{row.options ? <code>{row.options}</code> : '—'}</td>
+                <td>
+                  {row.isError ? (
+                    <span class="bi-badge bi-badge--rose">{row.result}</span>
+                  ) : (
+                    <code class={row.result === 'true' ? 'bi-ok' : row.result === 'false' ? 'bi-bad' : ''}>
+                      {row.result}
+                    </code>
+                  )}
+                </td>
+                <td class="bi-muted">{row.sourceKind}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {extra.length > 0 && (
+        <details class="bi-details not-content">
+          <summary>
+            <span>{labels.showMore(extra.length, fn.examples.length)}</span>
+          </summary>
+          <div class="bi-details-body">
+            <div class="bi-table-wrap">
+              <table class="bi-table bi-examples-table">
+                <thead>
+                  <tr>
+                    {labels.exHead.map((h) => <th>{h}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {extra.map((row) => (
+                    <tr>
+                      <td>
+                        {row.args.length === 0 ? (
+                          '—'
+                        ) : (
+                          row.args.map((arg, idx) => (
+                            <>
+                              {idx > 0 && <span class="bi-muted">, </span>}
+                              <code class="bi-arg">{arg}</code>
+                            </>
+                          ))
+                        )}
+                      </td>
+                      <td>{row.options ? <code>{row.options}</code> : '—'}</td>
+                      <td>
+                        {row.isError ? (
+                          <span class="bi-badge bi-badge--rose">{row.result}</span>
+                        ) : (
+                          <code>{row.result}</code>
+                        )}
+                      </td>
+                      <td class="bi-muted">{row.sourceKind}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="bi-cases-link">
+              <a href={domain.casesUrl} target="_blank" rel="noopener">{labels.casesLink} ↗</a>
+            </p>
+          </div>
+        </details>
+      )}
+    </>
+  )}
+</div>
+
+<style>
+  .bi-fn-summary {
+    font-size: 1.08rem;
+    line-height: 1.55;
+    color: var(--bi-ink-muted);
+    margin: 0 0 1rem;
+    max-width: 68ch;
+  }
+
+  .bi-fn-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .bi-prov-pop {
+    position: relative;
+  }
+
+  .bi-prov-pop > summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .bi-prov-pop > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .bi-prov-count {
+    opacity: 0.75;
+    font-size: 0.7rem;
+  }
+
+  .bi-prov-panel {
+    position: absolute;
+    top: calc(100% + 0.45rem);
+    left: 0;
+    z-index: 20;
+    width: min(24rem, calc(100vw - 2rem));
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--bi-border-strong);
+    border-radius: 0.375rem;
+    background-color: var(--bi-surface);
+    box-shadow: var(--bi-shadow-md);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--bi-ink);
+  }
+
+  .bi-prov-panel p {
+    margin: 0 0 0.6rem;
+    color: var(--bi-ink-muted);
+  }
+
+  .bi-prov-panel ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .bi-prov-panel li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+
+  .bi-prov-tier {
+    font-family: var(--sl-font-mono);
+    font-size: 0.68rem;
+    padding: 0.05rem 0.3rem;
+    border: 1px solid var(--bi-border);
+    border-radius: 0.2rem;
+    color: var(--bi-ink-muted);
+  }
+
+  .bi-note {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--bi-ink-muted);
+  }
+
+  .bi-muted {
+    color: var(--bi-ink-muted);
+  }
+
+  .bi-errors {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .bi-errors li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.65rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .bi-rule-id {
+    white-space: nowrap;
+  }
+
+  .bi-rule-id a {
+    text-decoration: none;
+    color: var(--bi-emerald-ink);
+    font-weight: 600;
+  }
+
+  .bi-rule-id a:hover {
+    text-decoration: underline;
+  }
+
+  .bi-sources-cell {
+    min-width: 10rem;
+    font-size: 0.8rem;
+  }
+
+  .bi-src-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .bi-arg {
+    word-break: break-word;
+  }
+
+  .bi-ok {
+    color: var(--bi-emerald-ink);
+    font-weight: 600;
+  }
+
+  .bi-bad {
+    color: var(--bi-rose-ink);
+    font-weight: 600;
+  }
+
+  .bi-cases-link {
+    margin: 0.7rem 0 0;
+    font-size: 0.82rem;
+  }
+</style>

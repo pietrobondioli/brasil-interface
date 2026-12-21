@@ -1,0 +1,499 @@
+---
+import type { Locale } from '../lib/catalog';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+
+interface Specimen {
+  id: string;
+  label: string;
+  input: string;
+  badge: string;
+  badgeTone: 'emerald' | 'amber';
+  rules: string[];
+  fnHref: string;
+  fields: { k: string; v: string }[];
+  calls: Record<string, string>;
+}
+
+const specimens: Specimen[] = [
+  {
+    id: 'cpf',
+    label: 'CPF',
+    input: '529.982.247-25',
+    badge: isEn ? 'valid · consensus' : 'válido · consensus',
+    badgeTone: 'emerald',
+    rules: ['cpf.R3', 'cpf.R4', 'cpf.R6'],
+    fnHref: isEn ? '/en/functions/cpf/isvalid/' : '/funcoes/cpf/isvalid/',
+    fields: [
+      { k: 'isValid', v: 'true' },
+      { k: 'parse', v: '"52998224725"' },
+      { k: 'format (obfuscate)', v: '"***.982.247-**"' },
+      { k: 'getInfo.fiscalRegion', v: '"7" (states: [])' },
+    ],
+    calls: {
+      TypeScript: 'cpf.isValid("529.982.247-25") // true',
+      Python: 'cpf.is_valid("529.982.247-25")  # true',
+      Rust: 'cpf::is_valid("529.982.247-25")  // true',
+      Go: 'cpf.IsValid("529.982.247-25")  // true',
+      CLI: 'brasili cpf is-valid 529.982.247-25 --json',
+    },
+  },
+  {
+    id: 'cnpj',
+    label: 'CNPJ Alfa',
+    input: '12.ABC.345/01DE-35',
+    badge: isEn ? 'Jul 2026 spec' : 'spec jul/2026',
+    badgeTone: 'emerald',
+    rules: ['cnpj.R1', 'cnpj.R4', 'cnpj.R5', 'cnpj.R6'],
+    fnHref: isEn ? '/en/functions/cnpj/isvalid/' : '/funcoes/cnpj/isvalid/',
+    fields: [
+      { k: 'isValid', v: 'true' },
+      { k: 'parse', v: '"12ABC34501DE35"' },
+      { k: 'format', v: '"12.ABC.345/01DE-35"' },
+      { k: 'source', v: 'rfb-faq-cnpj-alfa · Q14' },
+    ],
+    calls: {
+      TypeScript: 'cnpj.isValid("12.ABC.345/01DE-35") // true',
+      Python: 'cnpj.is_valid("12.ABC.345/01DE-35")  # true',
+      Rust: 'cnpj::is_valid("12.ABC.345/01DE-35")  // true',
+      Go: 'cnpj.IsValid("12.ABC.345/01DE-35")  // true',
+      CLI: 'brasili cnpj is-valid 12.ABC.345/01DE-35 --json',
+    },
+  },
+  {
+    id: 'pix',
+    label: 'Pix BR Code',
+    input: '00020126580014br.gov.bcb.pix0136123e4567...63041D3D',
+    badge: isEn ? 'official · BCB' : 'official · BCB',
+    badgeTone: 'emerald',
+    rules: ['pixCode.R3', 'pixCode.R14', 'pixCode.R24'],
+    fnHref: isEn ? '/en/functions/pixcode/getinfo/' : '/funcoes/pixcode/getinfo/',
+    fields: [
+      { k: 'pixKey', v: '"123e4567-e12b-12d1-a456-426655440000"' },
+      { k: 'merchantName', v: '"Fulano de Tal"' },
+      { k: 'merchantCity', v: '"BRASILIA"' },
+      { k: 'txid', v: '"***"' },
+    ],
+    calls: {
+      TypeScript: 'pixCode.getInfo(payload) // { pixKey, merchantName, ... }',
+      Python: 'pix_code.get_info(payload)  # {"pixKey": ...}',
+      Rust: 'pix_code::get_info(payload)  // Ok(PixCodeInfo { ... })',
+      Go: 'pixcode.GetInfo(payload)  // (*PixCodeInfo, error)',
+      CLI: 'brasili pix-code get-info "$PAYLOAD" --json',
+    },
+  },
+  {
+    id: 'boleto',
+    label: 'Boleto 47',
+    input: '00190000090123456789701234567897610000000012345',
+    badge: 'bancario',
+    badgeTone: 'amber',
+    rules: ['boleto.R6', 'boleto.R19'],
+    fnHref: isEn ? '/en/functions/boleto/getinfo/' : '/funcoes/boleto/getinfo/',
+    fields: [
+      { k: 'bankCode', v: '"001" · currency "9"' },
+      { k: 'dueDate', v: '"2025-02-22"' },
+      { k: 'amount', v: '"123.45"' },
+      { k: 'freeField', v: '"0000001234567890123456789"' },
+    ],
+    calls: {
+      TypeScript: 'boleto.getInfo(line, { asOf: "2025-02-22" })',
+      Python: 'boleto.get_info(line, as_of="2025-02-22")',
+      Rust: 'boleto::get_info_with(line, GetInfoOptions { .. })',
+      Go: 'boleto.GetInfo(line, boleto.WithAsOf("2025-02-22"))',
+      CLI: 'brasili boleto get-info "$LINE" --as-of 2025-02-22 --json',
+    },
+  },
+  {
+    id: 'currency',
+    label: isEn ? 'Words' : 'Por extenso',
+    input: '1234.56',
+    badge: 'BRL',
+    badgeTone: 'emerald',
+    rules: ['currency.R6', 'currency.R11'],
+    fnHref: isEn ? '/en/functions/currency/converttowords/' : '/funcoes/currency/converttowords/',
+    fields: [
+      {
+        k: 'convertToWords',
+        v: '"mil duzentos e trinta e quatro reais e cinquenta e seis centavos"',
+      },
+      { k: 'format', v: '"R$ 1.234,56"' },
+    ],
+    calls: {
+      TypeScript: 'currency.convertToWords("1234.56")',
+      Python: 'currency.convert_to_words("1234.56")',
+      Rust: 'currency::convert_to_words("1234.56")',
+      Go: 'currency.ConvertToWords("1234.56")',
+      CLI: 'brasili currency convert-to-words 1234.56 --json',
+    },
+  },
+  {
+    id: 'holiday',
+    label: isEn ? 'SP 2026' : 'Feriados SP',
+    input: '2026-07-09 · uf: SP',
+    badge: 'Lei 9.497/1997',
+    badgeTone: 'amber',
+    rules: ['date.R6', 'date.R8'],
+    fnHref: isEn ? '/en/functions/date/isholiday/' : '/funcoes/date/isholiday/',
+    fields: [
+      { k: 'isHoliday (uf: SP)', v: 'true' },
+      { k: 'isHoliday (no uf)', v: 'false' },
+      { k: 'name', v: '"Revolução Constitucionalista de 1932"' },
+    ],
+    calls: {
+      TypeScript: 'date.isHoliday("2026-07-09", { uf: "SP" }) // true',
+      Python: 'date.is_holiday("2026-07-09", uf="SP")  # true',
+      Rust: 'date::is_holiday_with("2026-07-09", opts)  // true',
+      Go: 'date.IsHoliday("2026-07-09", date.WithUf("SP"))',
+      CLI: 'brasili date is-holiday 2026-07-09 --uf SP --json',
+    },
+  },
+];
+
+const previewLangs = ['TypeScript', 'Python', 'Rust', 'Go', 'CLI'];
+---
+
+<div class="bi-specimen not-content" data-specimen-widget>
+  <div class="bi-specimen-tabs" role="tablist" aria-label={isEn ? 'Specimens' : 'Amostras'}>
+    {specimens.map((s, idx) => (
+      <button
+        type="button"
+        role="tab"
+        class="bi-specimen-tab"
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        data-specimen-tab={s.id}
+      >
+        {s.label}
+      </button>
+    ))}
+  </div>
+
+  {specimens.map((s, idx) => (
+    <div
+      role="tabpanel"
+      class="bi-specimen-panel"
+      hidden={idx !== 0}
+      data-specimen-panel={s.id}
+    >
+      <div class="bi-specimen-input-row">
+        <div>
+          <div class="bi-specimen-key">{isEn ? 'INPUT' : 'ENTRADA'}</div>
+          <code class="bi-specimen-input">{s.input}</code>
+        </div>
+        <span class={`bi-badge ${s.badgeTone === 'emerald' ? 'bi-badge--emerald' : 'bi-badge--amber'}`}>
+          {s.badge}
+        </span>
+      </div>
+
+      <dl class="bi-specimen-fields">
+        {s.fields.map((f) => (
+          <div class="bi-specimen-field">
+            <dt>{f.k}</dt>
+            <dd><code>{f.v}</code></dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="bi-specimen-code">
+        <div class="bi-specimen-lang-bar" role="group" aria-label={isEn ? 'Language preview' : 'Linguagem'}>
+          {previewLangs.map((lang, li) => (
+            <button
+              type="button"
+              class={`bi-lang-pill ${li === 0 ? 'is-active' : ''}`}
+              data-lang-pill={lang}
+            >
+              {lang}
+            </button>
+          ))}
+        </div>
+        {previewLangs.map((lang, li) => (
+          <pre
+            class="bi-specimen-pre"
+            hidden={li !== 0}
+            data-lang-code={lang}
+          ><code>{s.calls[lang]}</code></pre>
+        ))}
+      </div>
+
+      <div class="bi-specimen-footer">
+        <div class="bi-specimen-rules">
+          {s.rules.map((rid) => (
+            <a href={`${s.fnHref}#${rid.toLowerCase().replace('.', '-')}`} class="bi-rule-chip">
+              {rid}
+            </a>
+          ))}
+        </div>
+        <a href={s.fnHref} class="bi-specimen-ref">
+          {isEn ? 'Reference' : 'Referência'} →
+        </a>
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  const STORAGE_KEY = 'starlight-synced-tabs__lang';
+
+  function applyLang(lang: string) {
+    document.querySelectorAll<HTMLButtonElement>('[data-lang-pill]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.langPill === lang);
+    });
+    document.querySelectorAll<HTMLElement>('[data-lang-code]').forEach((pre) => {
+      pre.hidden = pre.dataset.langCode !== lang;
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-specimen-widget]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-specimen-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-specimen-panel]')];
+
+    const selectSpecimen = (id: string) => {
+      tabs.forEach((t) => t.setAttribute('aria-selected', t.dataset.specimenTab === id ? 'true' : 'false'));
+      panels.forEach((p) => {
+        p.hidden = p.dataset.specimenPanel !== id;
+      });
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        if (tab.dataset.specimenTab) selectSpecimen(tab.dataset.specimenTab);
+      });
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        if (next && next.dataset.specimenTab) {
+          selectSpecimen(next.dataset.specimenTab);
+          next.focus();
+        }
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-lang-pill]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.langPill;
+        if (!lang) return;
+        applyLang(lang);
+        try {
+          localStorage.setItem(STORAGE_KEY, lang);
+        } catch {
+          // Storage disabled.
+        }
+      });
+    });
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && root.querySelector(`[data-lang-pill="${saved}"]`)) {
+        applyLang(saved);
+      }
+    } catch {
+      // Storage disabled.
+    }
+  });
+</script>
+
+<style>
+  .bi-specimen {
+    border: 1px solid var(--bi-border-strong);
+    border-radius: 0.5rem;
+    background-color: var(--bi-surface);
+    box-shadow: var(--bi-shadow-md);
+    overflow: hidden;
+  }
+
+  .bi-specimen-tabs {
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--bi-border);
+    background-color: var(--bi-surface-elevated);
+  }
+
+  .bi-specimen-tab {
+    flex: 0 0 auto;
+    appearance: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--bi-ink-muted);
+    font-family: var(--sl-font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    padding: 0.65rem 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .bi-specimen-tab:hover {
+    color: var(--bi-ink);
+  }
+
+  .bi-specimen-tab[aria-selected='true'] {
+    color: var(--bi-emerald-ink);
+    border-bottom-color: var(--bi-emerald);
+    background-color: var(--bi-surface);
+    font-weight: 600;
+  }
+
+  .bi-specimen-panel {
+    padding: 1.15rem 1.25rem;
+  }
+
+  .bi-specimen-input-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--bi-border);
+  }
+
+  .bi-specimen-key {
+    font-family: var(--sl-font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    color: var(--bi-ink-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .bi-specimen-input {
+    display: block;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--bi-ink);
+    background: transparent;
+    padding: 0;
+    word-break: break-all;
+  }
+
+  .bi-specimen-fields {
+    margin: 0.9rem 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .bi-specimen-field {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-size: 0.82rem;
+    padding: 0.25rem 0;
+    border-bottom: 1px dashed var(--bi-border);
+  }
+
+  .bi-specimen-field:last-child {
+    border-bottom: none;
+  }
+
+  .bi-specimen-field dt {
+    font-family: var(--sl-font-mono);
+    color: var(--bi-ink-muted);
+    font-size: 0.76rem;
+    flex-shrink: 0;
+  }
+
+  .bi-specimen-field dd {
+    margin: 0;
+    text-align: right;
+    color: var(--bi-ink);
+    word-break: break-word;
+  }
+
+  .bi-specimen-field code {
+    background: transparent;
+    padding: 0;
+    font-size: 0.78rem;
+  }
+
+  .bi-specimen-code {
+    border: 1px solid var(--bi-border);
+    border-radius: 0.375rem;
+    background-color: var(--bi-surface-elevated);
+    overflow: hidden;
+  }
+
+  .bi-specimen-lang-bar {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--bi-border);
+    padding: 0.3rem;
+    gap: 0.25rem;
+  }
+
+  .bi-lang-pill {
+    appearance: none;
+    border: 1px solid transparent;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: var(--bi-ink-muted);
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    cursor: pointer;
+  }
+
+  .bi-lang-pill.is-active {
+    background-color: var(--bi-surface);
+    border-color: var(--bi-border-strong);
+    color: var(--bi-emerald-ink);
+    font-weight: 600;
+  }
+
+  .bi-specimen-pre {
+    margin: 0;
+    padding: 0.7rem 0.85rem;
+    border: none;
+    background: transparent;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    color: var(--bi-ink);
+  }
+
+  .bi-specimen-footer {
+    margin-top: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .bi-specimen-rules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .bi-rule-chip {
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    color: var(--bi-ink-muted);
+    border: 1px solid var(--bi-border);
+    border-radius: 0.25rem;
+    padding: 0.1rem 0.4rem;
+    text-decoration: none;
+  }
+
+  .bi-rule-chip:hover {
+    border-color: var(--bi-emerald);
+    color: var(--bi-emerald-ink);
+  }
+
+  .bi-specimen-ref {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--bi-emerald-ink);
+    text-decoration: none;
+  }
+
+  .bi-specimen-ref:hover {
+    text-decoration: underline;
+  }
+</style>
