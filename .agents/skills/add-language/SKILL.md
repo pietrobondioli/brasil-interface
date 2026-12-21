@@ -11,7 +11,7 @@ The exemplars are `packages/ts/` and `packages/rust/`. Read them before writing 
 
 1. `spec/conventions/conventions.md` (kinds, names, errors, null and options, normalisation, modes, network) and your column of `spec/conventions/naming.json`.
 2. `tools/conformance/PROTOCOL.md` (the eval protocol, `conformance.json`, `na_tags`).
-3. The behaviour docs `spec/domains/<d>/rules.en.md` and the contracts `spec/domains/<d>/contract.json` of every domain in `DOMAINS` of `tools/codegen/model.py`.
+3. The behaviour docs `spec/domains/<d>/rules.en.md` and the contracts `spec/domains/<d>/contract.json` of every domain that has a contract.
 4. `tools/contract/interp.py` (normalisation and the weighted-sum descriptor of the document numbers) and `spec/tools/descriptor.py` (the other core domains): the exact semantics.
 5. One exemplar end to end: `packages/ts/src/normalise.ts`, `digits.ts`, `domains/cpf.ts`, `eval.ts`, and its backend `tools/codegen/langs/ts.py`.
 
@@ -80,6 +80,13 @@ CI then runs `make differential UNIT=<unit>`: the same fuzz against the Lean ora
 | A line break in `userAgent` starts another header, and a port above 65535 is read as no port | PHP, C# (header); Rust (port) | Check both options first (C-NET-2); cases `ibge.listStates.x027` to `x038` |
 | The HTTP library sends a GET again by itself | C# `SocketsHttpHandler`, Java `HttpClient` | Turn it off; where there is no switch (Java), tag `library-resend` in `na_tags` (C-NET-3) |
 | A hand-written JSON reader overflows the stack on a deeply nested reply | Java | A depth limit; a deeper reply is `upstream` |
+| The platform's HTTP date parser refuses two of the three forms, takes others, picks its own century, reads the locale or rolls 31 February over | all but Go refuse or misread one; Go's pivot year is 69 | One regular expression per form, a fixed list of month names, and a real-date check (C-NET-3) |
+| A bare `?` or `#` at the end of `baseUrl` leaves an empty query, or none, in the parsed URL | Go, Java, C#, Ruby, PHP | Check the text, not the parsed parts (C-NET-2) |
+| `invalid_argument` without its `field` | all | One helper that raises it, with `field` as a required parameter; the shared runner fails an error without it (C-ERR-4) |
+| A regex with the Unicode flag gives null on text that is not UTF-8 | PHP | Check `preg_match('//u', $text)` first, on every path |
+| A nil functional option panics | Go | One helper applies the options and skips nil (C-OPT-2) |
+| `Optional` is not serializable, so an exception field of that type is null after a round trip | Java | Keep a plain value and wrap it in the getter |
+| The mutation tool counts coverage per package and reports `NOT COVERED` | Go (gremlins) | `--coverpkg ./...` |
 | `$` in a regex matches before a final newline | Python, PHP, Ruby, Elixir, C# | `\Z`, `\z` or the `D` flag |
 | Native gems link the host libm | Ruby, any native build | The flake shells unset `NIX_CFLAGS_LINK` and `LD_LIBRARY_PATH`; never add host `-L` paths |
 
