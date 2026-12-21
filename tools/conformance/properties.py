@@ -1,7 +1,8 @@
 """Named properties (contract-format.md §7) as checks over an eval-protocol `call`.
 
 A property case names one function; the property uses that function's domain.
-Inputs: the case args when given, plus values drawn from the domain's own `generate`.
+Inputs: the case args when given, plus values drawn from the domain's own `generate`. A property that had no
+input to check (every `parse` failed, say) does not hold: it would prove nothing.
 """
 
 from collections.abc import Callable
@@ -9,6 +10,7 @@ from collections.abc import Callable
 from tools.conformance.evalproc import JSON, Call
 
 DRAWS = 100
+NOTHING = "nothing to check"  # what a check returns for an input it says nothing about
 
 type Fn = Callable[[str], str]
 type Check = Callable[[Call, Fn, JSON], str | None]
@@ -28,11 +30,15 @@ def check(call: Call, name: str, fn_id: str, args: list[JSON], opts: dict[str, J
         return all_same_rejected(call, fn)
     if name not in CHECKS:
         return f"unknown property {name}"
+    checked = 0
     for x in inputs:
-        reason = CHECKS[name](call, fn, x)
+        reason = NOTHING if x is None else CHECKS[name](call, fn, x)
+        if reason == NOTHING:
+            continue
         if reason is not None:
             return reason
-    return None
+        checked += 1
+    return None if checked else f"{name}: {NOTHING} in {len(inputs)} inputs"
 
 
 def generate_is_valid(call: Call, fn: Fn, gen_id: str, opts: dict[str, JSON]) -> str | None:
@@ -51,7 +57,7 @@ def format_parse_round_trip(call: Call, fn: Fn, x: JSON) -> str | None:
     """Check that parse(format(parse(x))) equals parse(x)."""
     p = call(fn("parse"), [x], {})
     if "returns" not in p:
-        return None
+        return NOTHING
     f = call(fn("format"), [p["returns"]], {})
     back = call(fn("parse"), [f.get("returns")], {}) if "returns" in f else f
     if back != p:
@@ -62,7 +68,9 @@ def format_parse_round_trip(call: Call, fn: Fn, x: JSON) -> str | None:
 def valid_iff_valid_formatted(call: Call, fn: Fn, x: JSON) -> str | None:
     """Check that isValid agrees on x and on its formatted form."""
     f = call(fn("format"), [x], {})
-    if "returns" in f and call(fn("isValid"), [x], {}) != call(fn("isValid"), [f["returns"]], {}):
+    if "returns" not in f:
+        return NOTHING
+    if call(fn("isValid"), [x], {}) != call(fn("isValid"), [f["returns"]], {}):
         return f"isValid differs for {x!r} and {f['returns']!r}"
     return None
 
@@ -70,7 +78,9 @@ def valid_iff_valid_formatted(call: Call, fn: Fn, x: JSON) -> str | None:
 def normalisation_idempotent(call: Call, fn: Fn, x: JSON) -> str | None:
     """Check that parse of its own result changes nothing."""
     p = call(fn("parse"), [x], {})
-    if "returns" in p and call(fn("parse"), [p["returns"]], {}) != p:
+    if "returns" not in p:
+        return NOTHING
+    if call(fn("parse"), [p["returns"]], {}) != p:
         return f"parse not idempotent on {x!r}"
     return None
 
@@ -78,7 +88,9 @@ def normalisation_idempotent(call: Call, fn: Fn, x: JSON) -> str | None:
 def strict_implies_permissive(call: Call, fn: Fn, x: JSON) -> str | None:
     """Check that a value valid in strict mode is valid in permissive mode."""
     s = call(fn("isValid"), [x], {"mode": "strict"})
-    if s == {"returns": True} and call(fn("isValid"), [x], {"mode": "permissive"}) != s:
+    if s != {"returns": True}:
+        return NOTHING
+    if call(fn("isValid"), [x], {"mode": "permissive"}) != s:
         return f"{x!r} valid in strict but not permissive"
     return None
 

@@ -31,12 +31,16 @@ def contract(program: Callable[[str, str], list[str]]) -> list[str]:
 
 @pytest.fixture
 def package(tmp_path: Path) -> Callable[..., Path]:
-    """Write a package directory whose conformance.json names the eval argv, the na tags and the package."""
+    """Write a package directory whose conformance.json names the eval argv, the na tags and the package.
 
-    def make(name: str, argv: list[str], na_tags: list[str], ships: str = "core") -> Path:
+    It is marked as an oracle, whose errors carry no message, rule or field: the contract interpreter is one.
+    """
+
+    def make(name: str, argv: list[str], na_tags: list[str], ships: str = "core", *, oracle: bool = True) -> Path:
         pkg = tmp_path / name
         pkg.mkdir()
-        (pkg / "conformance.json").write_text(json.dumps({"eval": argv, "na_tags": na_tags, "package": ships}))
+        conf = {"eval": argv, "na_tags": na_tags, "package": ships, "oracle": oracle}
+        (pkg / "conformance.json").write_text(json.dumps(conf))
         return pkg
 
     return make

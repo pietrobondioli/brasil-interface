@@ -1,1 +1,1 @@
-{"eval": [".lake/build/bin/oracle", "eval"], "na_tags": []}
+{"eval": [".lake/build/bin/oracle", "eval"], "na_tags": [], "oracle": true}

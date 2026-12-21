@@ -26,22 +26,6 @@ MCP_TOOL = {
     "network": "api_call",
     "build": "build",
 }
-DOMAINS = [
-    "cpf",
-    "cnpj",
-    "pis",
-    "cnh",
-    "voterId",
-    "renavam",
-    "ie",
-    "municipality",
-    "currency",
-    "date",
-    "pixCode",
-    "boleto",
-    "bcbSgs",
-    "ibge",
-]
 # Row-table columns that cite the source of a row: docs show them, no library needs them.
 CITATION_COLUMNS = {"source", "status"}
 
@@ -286,12 +270,17 @@ def load_contract(domain: str) -> Contract:
     return cast("Contract", json.loads((ROOT / "spec/domains" / domain / "contract.json").read_text()))
 
 
+def domains() -> list[str]:
+    """Return every domain that has a contract."""
+    return sorted(p.parent.name for p in (ROOT / "spec/domains").glob("*/contract.json"))
+
+
 def load() -> list[Domain]:
-    """Build the model: every shipped, documented function of every domain in DOMAINS."""
+    """Build the model: every shipped, documented function of every domain with a contract."""
     catalog = cast("Catalog", json.loads((ROOT / "spec/catalog/catalog.json").read_text()))
     by_id = {f["id"]: f for f in catalog["functions"]}
     out: list[Domain] = []
-    for d in DOMAINS:
+    for d in domains():
         c = load_contract(d)
         dom = Domain(d, c, functions=[], types=c.get("types", {}))
         for op, f in c["functions"].items():
@@ -318,6 +307,10 @@ def load() -> list[Domain]:
                 )
             )
         out.append(dom)
+    ready = {f["id"] for f in catalog["functions"] if f["status"] == "ship" and f["doc"] == "written"}
+    if missing := sorted(ready - {f.id for dom in out for f in dom.functions}):
+        msg = f"written in the catalog, but in no contract: {', '.join(missing)}"
+        raise SystemExit(msg)
     return out
 
 

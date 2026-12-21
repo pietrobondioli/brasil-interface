@@ -2,4 +2,6 @@
 # Conventional Commits subject, same rule as CI (scripts/commit_lint.py).
 set -euo pipefail
 subject=$(head -n1 "$1")
-python3 -I -c 'import sys; sys.path.insert(0, "scripts"); from commit_lint import problem; p = problem(sys.argv[1]); p and sys.exit(f"commit-msg: {p}")' "$subject"
+merge=False
+[ -f "$(git rev-parse --git-path MERGE_HEAD)" ] && merge=True
+python3 -I -c 'import sys; sys.path.insert(0, "scripts"); from commit_lint import problem; p = problem(sys.argv[1], merge=sys.argv[2] == "True"); p and sys.exit(f"commit-msg: {p}")' "$subject" "$merge"

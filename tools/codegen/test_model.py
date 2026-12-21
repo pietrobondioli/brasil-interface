@@ -39,9 +39,8 @@ def fake_spec(root: Path, catalog_fns: list[dict[str, object]], contract_fns: di
 
 
 def point_model_at(monkeypatch: pytest.MonkeyPatch, root: Path) -> None:
-    """Read the spec from root, with one domain."""
+    """Read the spec from root."""
     monkeypatch.setattr(model, "ROOT", root)
-    monkeypatch.setattr(model, "DOMAINS", ["demo"])
 
 
 def test_load_keeps_only_shipped_documented_functions(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -70,6 +69,14 @@ def test_load_rejects_a_contract_and_catalog_kind_mismatch(tmp_path: Path, monke
     )
     point_model_at(monkeypatch, tmp_path)
     with pytest.raises(SystemExit, match="contract kind predicate != catalog kind format"):
+        model.load()
+
+
+def test_load_rejects_a_written_function_without_a_contract(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    row = {"kind": "predicate", "status": "ship", "doc": "written", "provenance": "official"}
+    fake_spec(tmp_path, [{"id": "demo.check", **row}, {"id": "other.isValid", **row}], {"check": CONTRACT_FN})
+    point_model_at(monkeypatch, tmp_path)
+    with pytest.raises(SystemExit, match=r"in no contract: other\.isValid"):
         model.load()
 
 

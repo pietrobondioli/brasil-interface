@@ -1,5 +1,5 @@
 # Root task runner. Every unit (packages/<lang>, packages/go/brasilinterface, proofs, docs, tools)
-# has the same verbs: fmt, lint, test, conformance, ci. Run a unit in its Nix shell:
+# has `ci`, and those of fmt, lint, test and conformance that check something there. Run a unit in its Nix shell:
 #   nix develop .#ts -c make ci UNIT=ts
 # Repo-wide checks (what the CI `repo` job runs): nix develop .#repo -c make repo-check
 .DEFAULT_GOAL := help

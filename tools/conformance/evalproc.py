@@ -2,17 +2,23 @@
 
 import json
 import subprocess
+import threading
 from collections.abc import Callable
 from typing import IO, NotRequired, TypedDict, cast
+
+ANSWER_LIMIT = 120.0  # seconds: the longest a case takes is a few retries of a replayed request
 
 type JSON = str | int | float | bool | list[JSON] | dict[str, JSON] | None
 
 
 class ErrorBody(TypedDict):
-    """The library's own error: its kind and the function it came from."""
+    """The library's own error, with the fields of C-ERR-3. An oracle gives only the kind and the function."""
 
     kind: str
     function: str
+    message: NotRequired[str]
+    rule: NotRequired[str | None]
+    field: NotRequired[str | None]
     retryAfter: NotRequired[int]
 
 
@@ -25,6 +31,12 @@ class Response(TypedDict, total=False):
     unknown: str
 
 
+def core_of(response: Response) -> JSON:
+    """Return a response as it is compared: an error is its kind and function, whatever its other fields."""
+    error = response.get("error")
+    return cast("JSON", response) if error is None else {"error": [error.get("kind"), error.get("function")]}
+
+
 type Call = Callable[[str, list[JSON], dict[str, JSON] | None], Response]
 
 
@@ -34,6 +46,7 @@ class Conformance(TypedDict):
     eval: list[str]
     package: NotRequired[str]
     na_tags: NotRequired[list[str]]
+    oracle: NotRequired[bool]
 
 
 class EvalProc:
@@ -51,9 +64,12 @@ class EvalProc:
         """Send one request and return the parsed response line."""
         self.stdin.write(json.dumps({"fn": fn, "args": args, "options": options or {}}, ensure_ascii=False) + "\n")
         self.stdin.flush()
+        watchdog = threading.Timer(ANSWER_LIMIT, self.p.kill)
+        watchdog.start()
         line = self.stdout.readline()
+        watchdog.cancel()
         if not line:
-            msg = f"eval program exited (code {self.p.poll()}) on {fn} {args!r}"
+            msg = f"eval program exited, or gave no answer in {ANSWER_LIMIT:g} s, on {fn} {args!r}"
             raise RuntimeError(msg)
         return cast("Response", json.loads(line))
 

@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any, cast
 
 from tools.conformance import pilots
-from tools.conformance.evalproc import JSON, Conformance, EvalProc, Response
+from tools.conformance.evalproc import JSON, Conformance, EvalProc, core_of
 from tools.contract import interp
 
 type Contract = dict[str, Any]
@@ -106,12 +106,6 @@ def requests(rng: random.Random, c: Contract) -> Iterator[Request]:
             yield f"{c['domain']}.{op}", [value], {}
 
 
-def difference(lib: EvalProc, oracle: EvalProc, request: Request) -> tuple[Response, Response] | None:
-    """Return the oracle's answer and the library's when they differ, else None."""
-    want, got = oracle.call(*request), lib.call(*request)
-    return None if "unknown" in want or got == want else (want, got)
-
-
 def main() -> None:
     """Compare one package with an oracle on fresh random inputs; exit 1 on any difference."""
     ap = argparse.ArgumentParser()
@@ -128,18 +122,21 @@ def main() -> None:
     conf = cast("Conformance", json.loads((pkg / "conformance.json").read_text()))
     lib, oracle = EvalProc(conf["eval"], cwd=str(pkg)), EvalProc(shlex.split(a.oracle), cwd=str(ROOT))
     domains: list[Contract] = [interp.load(d) for d in a.domains.split(",") if d]
-    diffs = 0
+    diffs = unknown = 0
     for i in range(a.n):
         for request in requests(rng, domains[i % len(domains)]):
-            found = difference(lib, oracle, request)
-            if found is None:
-                continue
-            diffs += 1
-            if diffs <= MAX_PRINTED:
-                sys.stdout.write(f"DIFF {request}: oracle {found[0]}, {pkg.name} {found[1]}\n")
+            want, got = oracle.call(*request), lib.call(*request)
+            if "unknown" in want:
+                unknown += 1
+            elif core_of(got) != core_of(want):
+                diffs += 1
+                if diffs <= MAX_PRINTED:
+                    sys.stdout.write(f"DIFF {request}: oracle {want}, {pkg.name} {got}\n")
     lib.close()
     oracle.close()
-    sys.stdout.write(f"fuzz seed={seed} n={a.n} domains={a.domains}: {diffs} differences\n")
+    sys.stdout.write(
+        f"fuzz seed={seed} n={a.n} domains={a.domains}: {diffs} differences, {unknown} the oracle has no answer for\n"
+    )
     sys.exit(1 if diffs else 0)
 
 

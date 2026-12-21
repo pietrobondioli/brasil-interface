@@ -327,6 +327,7 @@
   "doc": {
    "enum": [
     "written",
+    "uncontracted",
     "pending"
    ]
   },

@@ -13,3 +13,4 @@ reports/
 mutation.json
 coverage/
 mutants.out*
+*.profraw

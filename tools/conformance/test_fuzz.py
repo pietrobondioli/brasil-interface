@@ -10,6 +10,12 @@ import pytest
 
 from tools.conformance import fuzz, pilots
 
+SILENT = """
+import json
+for line in sys.stdin:
+    sys.stdout.write(json.dumps({"unknown": "not modelled"}) + "\\n")
+    sys.stdout.flush()
+"""
 BOGUS = """
 import json
 for line in sys.stdin:
@@ -62,6 +68,22 @@ def test_main_prints_the_first_20_differences_and_exits_1(
     out = capsys.readouterr().out
     assert out.count("DIFF ") == fuzz.MAX_PRINTED
     assert "30 differences" in out
+
+
+def test_main_counts_what_the_oracle_cannot_answer(
+    contract: list[str],
+    program: Callable[[str, str], list[str]],
+    package: Callable[[str, list[str], list[str]], Path],
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """A skipped comparison is not silent."""
+    oracle = shlex.join(program("silent.py", SILENT))
+    pkg = package("pkg", contract, [])
+    monkeypatch.setattr(sys, "argv", ["fuzz", str(pkg), "--oracle", oracle, "--domains", "cpf", "--n", "2"])
+    with pytest.raises(SystemExit):
+        fuzz.main()
+    assert "0 differences, 6 the oracle has no answer for" in capsys.readouterr().out
 
 
 def test_main_without_seed_prints_the_seed_it_used(
