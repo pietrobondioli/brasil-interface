@@ -1948,7 +1948,7 @@
    "id": "stf-adi-3940",
    "status": "present",
    "fetched": "2026-12-21",
-   "note": "Saved 2026-12-21 from a normal browser: the case page with the full text of the 20/03/2020 decision. The full ruling PDF (downloadPeca id 15343648481) was 0 bytes that day, so it was not saved. Elements added by browser extensions were removed: an empty protonpass-root element, a data-protonpass-form attribute (ProtonPass), and a hidden tanoshi-selection-helper element. The visible text was checked to be unchanged. sha256 of the unmodified server bytes: a43b0fde8c5db5f6a18cdcf5da17440ec5001fd1d7e328744d8ca65eef992f2d.",
+   "note": "Saved 2026-12-21 from a normal browser: the case page with the full text of the 20/03/2020 decision. The full ruling PDF (downloadPeca id 15343648481) was 0 bytes that day, so it was not saved. Elements added by browser extensions were removed; the visible text did not change.",
    "parts": [
     {
      "url": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=2545186",
