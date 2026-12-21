@@ -8,14 +8,16 @@ defmodule BrasilInterface.Eval do
 
   alias BrasilInterface.Error
   alias BrasilInterface.Registry
+  alias BrasilInterface.Wire
 
   @doc "Answer every request line on stdin until end of input."
   @spec serve() :: :ok
   def serve do
     :stdio
     |> IO.stream(:line)
-    |> Stream.reject(&(String.trim(&1) == ""))
-    |> Enum.each(fn line -> IO.write(JSON.encode!(respond(line)) <> "\n") end)
+    |> Enum.each(fn line ->
+      if String.trim(line) != "", do: IO.write(JSON.encode!(respond(line)) <> "\n")
+    end)
   end
 
   @doc "One request line in, one response map out."
@@ -53,15 +55,15 @@ defmodule BrasilInterface.Eval do
   end
 
   # JSON option names and enum strings become the atoms the library takes. An unknown name or
-  # value stays a string, and the library rejects it as invalid_argument (C-OPT-1, C-OPT-2).
+  # value stays as sent, and the library rejects it as invalid_argument (C-OPT-1, C-OPT-2).
   defp options(request, spec) do
     for {key, value} <- Map.get(request, "options", %{}), do: option(key, value, spec)
   end
 
   defp option(key, value, spec) do
-    case Enum.find(spec, fn {atom, _type} -> camel(atom) == key end) do
+    case Enum.find(spec, fn {atom, _type} -> Wire.camel(atom) == key end) do
       nil -> {key, value}
-      {atom, :boolean} -> {atom, value}
+      {atom, type} when type in [:boolean, :string] -> {atom, value}
       {atom, allowed} -> {atom, Enum.find(allowed, value, &(Atom.to_string(&1) == value))}
     end
   end
@@ -72,17 +74,9 @@ defmodule BrasilInterface.Eval do
     |> to_json()
   end
 
-  defp to_json(map) when is_map(map), do: Map.new(map, fn {k, v} -> {camel(k), to_json(v)} end)
+  defp to_json(map) when is_map(map),
+    do: Map.new(map, fn {k, v} -> {Wire.camel(k), to_json(v)} end)
+
   defp to_json(list) when is_list(list), do: Enum.map(list, &to_json/1)
   defp to_json(value), do: value
-
-  # C-NAME-5: JSON keys are the spec's lowerCamel names.
-  defp camel(key) do
-    [head | rest] =
-      key
-      |> Atom.to_string()
-      |> String.split("_")
-
-    Enum.join([head | Enum.map(rest, &String.capitalize/1)])
-  end
 end

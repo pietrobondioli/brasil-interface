@@ -54,18 +54,19 @@ def option_spec(o: model.Option) -> str:
 def clause(d: model.Domain, f: model.Function) -> list[str]:
     """Return the `fetch/1` clause that maps one function id to its library call and options."""
     params = [names.snake(p["name"]) for p in f.params]
-    args: list[str] = []
+    records: list[str] = []
     for p in f.params:
         name, record = names.snake(p["name"]), model.record_name(p["type"])
-        # CpfInfo is Cpf.Info: the domain module already says it.
-        struct = None if record is None else f"{module(d)}.{record.removeprefix(names.pascal(d.id))}"
-        args.append(name if struct is None else f'Wire.record("{f.id}", {struct}, {name})')
+        if record is not None:
+            # CpfInfo is Cpf.Info: the domain module already says it.
+            struct = f"{module(d)}.{record.removeprefix(names.pascal(d.id))}"
+            records.append(f'      {name} = Wire.record("{f.id}", {struct}, {name})')
     opt = "o" if f.options else "_o"
-    call = f"{module(d)}.{fn_name(f)}({', '.join([*args, *(['o'] if f.options else [])])})"
+    call = f"{module(d)}.{fn_name(f)}({', '.join([*params, *(['o'] if f.options else [])])})"
     head = f"    call = fn [{', '.join(params)}], {opt} ->"
     lines = [f"{head} {call} end"]
-    if len(lines[0]) > WIDTH:
-        lines = [head, f"      {call}", "    end", ""]
+    if records or len(lines[0]) > WIDTH:
+        lines = [head, *records, f"      {call}", "    end", ""]
     spec = [f"{names.snake(o.name)}: {option_spec(o)}" for o in f.options]
     return [
         f'  def fetch("{f.id}") do',
@@ -76,12 +77,27 @@ def clause(d: model.Domain, f: model.Function) -> list[str]:
     ]
 
 
+def domain_registry(namespace: str, d: model.Domain) -> list[str]:
+    """Return the module with one `fetch/1` clause per function of a domain."""
+    body = [line for f in d.functions for line in clause(d, f)]
+    wire = [f"  alias {namespace}.Wire"] if any("Wire.record(" in line for line in body) else []
+    return [
+        "",
+        f"defmodule {namespace}.Registry.{module(d)} do",
+        "  @moduledoc false",
+        "",
+        f"  alias BrasilInterface.{module(d)}",
+        *wire,
+        "",
+        f"  @spec fetch(String.t()) :: {namespace}.Registry.entry()",
+        *body,
+        "  def fetch(_id), do: :error",
+        "end",
+    ]
+
+
 def registry(namespace: str, domains: list[model.Domain]) -> str:
-    """Return registry.ex: the alias of each domain and one `fetch/1` clause per function."""
-    body = [line for d in domains for f in d.functions for line in clause(d, f)]
-    aliases = sorted(f"BrasilInterface.{module(d)}" for d in domains)
-    if any("Wire.record(" in line for line in body):
-        aliases.append(f"{namespace}.Wire")
+    """Return registry.ex: the lookup by function id, and one module per domain with its calls."""
     return "\n".join(
         [
             COPYRIGHT,
@@ -90,13 +106,26 @@ def registry(namespace: str, domains: list[model.Domain]) -> str:
             "  @moduledoc false",
             "  # Eval dispatch: function id to call, and the options the JSON adapter converts.",
             "",
-            *(f"  alias {a}" for a in aliases),
-            "",
             "  @type option :: {atom(), :boolean | :string | :seconds | [atom()]}",
-            "  @spec fetch(String.t()) :: {:ok, {(list(), keyword() -> term()), [option()]}} | :error",
-            *body,
-            "  def fetch(_id), do: :error",
+            "  @type entry :: {:ok, {(list(), keyword() -> term()), [option()]}} | :error",
+            "",
+            "  # Domain id to the module below that holds its calls.",
+            "  @names %{",
+            *(f'    "{d.id}" => "{module(d)}"{"," if d is not domains[-1] else ""}' for d in domains),
+            "  }",
+            "  @domains Map.new(@names, fn {id, name} -> {id, Module.concat(__MODULE__, name)} end)",
+            "",
+            "  @spec fetch(String.t()) :: entry()",
+            "  def fetch(id) do",
+            '    [domain | _op] = String.split(id, ".")',
+            "",
+            "    case @domains do",
+            "      %{^domain => registry} -> registry.fetch(id)",
+            "      _other -> :error",
+            "    end",
+            "  end",
             "end",
+            *(line for d in domains for line in domain_registry(namespace, d)),
             "",
         ]
     )
@@ -119,7 +148,17 @@ def table_function(name: str, table: model.KeyTable | model.RowTable) -> list[st
         opening, closing = "[", "]"
         rows = [fit("      [", [literal(c) for c in r], "]") for r in table.rows]
     body = [line for row in rows[:-1] for line in [*row[:-1], f"{row[-1]},"]]
-    return ["  @doc false", f"  @spec {name}() :: {spec}", f"  def {name} do", f"    {opening}", *body, *rows[-1], f"    {closing}", "  end", ""]
+    return [
+        "  @doc false",
+        f"  @spec {name}() :: {spec}",
+        f"  def {name} do",
+        f"    {opening}",
+        *body,
+        *rows[-1],
+        f"    {closing}",
+        "  end",
+        "",
+    ]
 
 
 def data_module(namespace: str, body: list[str]) -> str:

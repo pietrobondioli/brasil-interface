@@ -1,0 +1,65 @@
+# Copyright 2023-2026 Pietro Bondioli
+defmodule BrasilInterface.Apis.Shape do
+  @moduledoc false
+  # Reads a reply body in the shape the rules give. A value of another shape raises `upstream`
+  # (C-ERR-2), and `BrasilInterface.Apis.Http.shaped/2` turns the raise into the result.
+
+  alias BrasilInterface.Apis.Error
+
+  @max_safe 9_007_199_254_740_991
+
+  @doc "The error of a reply body outside the shape the rules give (ibge.R12, bcbSgs.R5)."
+  @spec mismatch(String.t()) :: Error.t()
+  def mismatch(function),
+    do: Error.new(:upstream, function, "#{function}: the reply has an unknown shape")
+
+  @doc "Each item of a list, read by `read` (a 1-arity function over one object). Pipes into it."
+  @spec list(term(), String.t(), (map() -> term())) :: [term()]
+  def list(body, function, read) when is_list(body),
+    do: Enum.map(body, &read.(object(function, &1)))
+
+  def list(_body, function, _read), do: raise(mismatch(function))
+
+  @doc "The value when it is an object."
+  @spec object(String.t(), term()) :: map()
+  def object(_function, value) when is_map(value), do: value
+  def object(function, _value), do: raise(mismatch(function))
+
+  @doc "The object under `key`, or a shape error."
+  @spec nested(String.t(), map(), String.t()) :: map()
+  def nested(function, map, key), do: object(function, Map.get(map, key))
+
+  @doc "The text under `key`, or a shape error."
+  @spec text(String.t(), map(), String.t()) :: String.t()
+  def text(function, map, key) do
+    case Map.get(map, key) do
+      value when is_binary(value) -> value
+      _other -> raise mismatch(function)
+    end
+  end
+
+  @doc "The `id` under `key`, as text: the API writes it as a number or as text."
+  @spec id(String.t(), map(), String.t()) :: String.t()
+  def id(function, map, key) do
+    case Map.get(map, key) do
+      value when is_integer(value) and abs(value) <= @max_safe -> Integer.to_string(value)
+      value when is_binary(value) -> value
+      _other -> raise mismatch(function)
+    end
+  end
+
+  @doc "The texts of the list under `key`."
+  @spec texts(String.t(), map(), String.t()) :: [String.t()]
+  def texts(function, map, key) do
+    case Map.get(map, key) do
+      values when is_list(values) ->
+        Enum.map(values, fn
+          value when is_binary(value) -> value
+          _other -> raise mismatch(function)
+        end)
+
+      _other ->
+        raise mismatch(function)
+    end
+  end
+end

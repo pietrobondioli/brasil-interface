@@ -4,11 +4,33 @@ defmodule BrasilInterface.Apis.Registry do
   @moduledoc false
   # Eval dispatch: function id to call, and the options the JSON adapter converts.
 
-  alias BrasilInterface.BcbSgs
-  alias BrasilInterface.Ibge
-
   @type option :: {atom(), :boolean | :string | :seconds | [atom()]}
-  @spec fetch(String.t()) :: {:ok, {(list(), keyword() -> term()), [option()]}} | :error
+  @type entry :: {:ok, {(list(), keyword() -> term()), [option()]}} | :error
+
+  # Domain id to the module below that holds its calls.
+  @names %{
+    "bcbSgs" => "BcbSgs",
+    "ibge" => "Ibge"
+  }
+  @domains Map.new(@names, fn {id, name} -> {id, Module.concat(__MODULE__, name)} end)
+
+  @spec fetch(String.t()) :: entry()
+  def fetch(id) do
+    [domain | _op] = String.split(id, ".")
+
+    case @domains do
+      %{^domain => registry} -> registry.fetch(id)
+      _other -> :error
+    end
+  end
+end
+
+defmodule BrasilInterface.Apis.Registry.BcbSgs do
+  @moduledoc false
+
+  alias BrasilInterface.BcbSgs
+
+  @spec fetch(String.t()) :: BrasilInterface.Apis.Registry.entry()
   def fetch("bcbSgs.getSeries") do
     call = fn [code, start_date, end_date], o ->
       BcbSgs.get_series(code, start_date, end_date, o)
@@ -17,6 +39,15 @@ defmodule BrasilInterface.Apis.Registry do
     {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
   end
 
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Apis.Registry.Ibge do
+  @moduledoc false
+
+  alias BrasilInterface.Ibge
+
+  @spec fetch(String.t()) :: BrasilInterface.Apis.Registry.entry()
   def fetch("ibge.listStates") do
     call = fn [], o -> Ibge.list_states(o) end
     {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}

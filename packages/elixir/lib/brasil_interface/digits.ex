@@ -27,20 +27,25 @@ defmodule BrasilInterface.Digits do
   end
 
   @doc "Check digit of the weighted sum of `chars` (see `mod11/1`)."
-  @spec check_digit(String.t(), [integer()]) :: 0..9
+  @spec check_digit(String.t(), [integer()]) :: 0..10
   def check_digit(chars, weights) do
     chars
     |> weighted_sum(weights)
     |> mod11()
   end
 
-  # 0 for remainder 0 or 1, else 11 minus the remainder.
-  defp mod11(total) do
+  @doc "0 for remainder 0 or 1, else 11 minus the remainder (CPF R3, CNPJ R5, PIS R4, boleto R4)."
+  @spec mod11(integer()) :: 0..10
+  def mod11(total) do
     case rem(total, 11) do
       r when r in [0, 1] -> 0
       r -> 11 - r
     end
   end
+
+  @doc "Value of the character at byte `i` of an ASCII string (`\"7\"` gives 7)."
+  @spec value_at(String.t(), non_neg_integer()) :: integer()
+  def value_at(s, i), do: :binary.at(s, i) - 48
 
   @doc "Value of a single digit character (`\"7\"` gives 7)."
   @spec digit_value(String.t()) :: integer()

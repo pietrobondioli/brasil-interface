@@ -5,14 +5,11 @@ defmodule BrasilInterface.ConformanceTest do
 
   alias BrasilInterface.Eval
 
-  test "every spec case passes" do
+  test "every core spec case passes" do
     cases =
       case_files()
-      |> Enum.flat_map(fn file ->
-        file
-        |> read_json()
-        |> Map.fetch!("cases")
-      end)
+      |> Enum.filter(&(read_json(&1)["package"] == "core"))
+      |> Enum.flat_map(&read_json(&1)["cases"])
       |> Enum.reject(&Map.has_key?(&1["expect"], "property"))
 
     assert cases != []
@@ -65,25 +62,14 @@ defmodule BrasilInterface.ConformanceTest do
     |> JSON.decode!()
   end
 
-  # Every case file under spec-draft/cases, sorted by name.
+  # Every case file under spec/cases, sorted by name. The repo root is four levels above this file.
   defp case_files do
-    dir = cases_dir(__DIR__)
+    dir = Path.expand("../../../../spec/cases", __DIR__)
 
     dir
     |> File.ls!()
     |> Enum.filter(&String.ends_with?(&1, ".json"))
     |> Enum.sort()
     |> Enum.map(&Path.join(dir, &1))
-  end
-
-  # The nearest ancestor of this file that has spec-draft/cases.
-  defp cases_dir(dir) do
-    candidate = Path.join(dir, "spec-draft/cases")
-
-    cond do
-      File.dir?(candidate) -> candidate
-      Path.dirname(dir) == dir -> raise "spec-draft/cases not found above #{__DIR__}"
-      true -> cases_dir(Path.dirname(dir))
-    end
   end
 end

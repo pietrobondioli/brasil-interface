@@ -2,12 +2,12 @@
 defmodule BrasilInterface.Options do
   @moduledoc false
   # Keyword options (C-OPT-1, C-OPT-2). A schema lists each option as `{type, default}`, where
-  # type is `:boolean` or the list of allowed atoms. Unknown keys and wrong values are
+  # type is `:boolean`, `:any` (checked by the caller) or the list of allowed atoms. Unknown keys and wrong values are
   # invalid_argument, and a missing option takes its default.
 
   alias BrasilInterface.Error
 
-  @type schema :: [{atom(), {:boolean | [atom()], term()}}]
+  @type schema :: [{atom(), {:boolean | :any | [atom()], term()}}]
 
   @doc "Return `{:ok, map}` of every option in `schema`, or `{:error, invalid_argument}`."
   @spec take(String.t(), term(), schema()) :: {:ok, map()} | {:error, Error.t()}
@@ -37,6 +37,7 @@ defmodule BrasilInterface.Options do
   defp valid_pair?({key, value}, schema) when is_atom(key) do
     case Keyword.fetch(schema, key) do
       {:ok, {:boolean, _default}} -> is_boolean(value)
+      {:ok, {:any, _default}} -> true
       {:ok, {allowed, _default}} -> value in allowed
       :error -> false
     end
