@@ -16,7 +16,7 @@ Diz se um dia do calendário é feriado no Brasil. Há dois escopos. O nacional 
 | `lei-6802-1980` | Lei 6.802/1980 | 1 | art. 1 | read | 12/10 (Nossa Senhora Aparecida). Texto em `spec/evidence` |
 | `lei-14759-2023` | Lei 14.759/2023 | 1 | art. 1; art. 2 | read | 20/11 (Consciência Negra) como feriado nacional (art. 1). Vigora na publicação (art. 2), DOU de 22/12/2023. O primeiro 20/11 nacional é em 2024 |
 | `lei-9093-1995` | Lei 9.093/1995, art. 1 (I a III) e art. 2 | 1 | art. 1 I-III; art. 2 | read | Art. 1: feriados civis. Art. 2: até quatro feriados religiosos municipais, incluída a Sexta-feira da Paixão. Não é base de feriado nacional (ponto em aberto 1) |
-| `mgi-portaria-11460-2025` | Portaria MGI 11.460/2025 | 1 | arts. 1, 5 e 6 | read | Calendário federal de 2026, lido em `spec/evidence/mgi-portaria-11460-2025.txt`. Confere R3, R4 e R5. Não é lei: vale para a administração pública federal (art. 1) |
+| `mgi-portaria-11460-2025` | Portaria MGI 11.460/2025 | 1 | via `dr-partc` C2 | cited | Calendário federal de 2026. Texto não lido: o DOU está morto e o Sigepe é script (`spec/evidence/index.json`: missing) |
 | `dr-partc` | Compilação secundária de pesquisa (dez. 2026), Parte C | 2 | C1, C2, C3 | read | Cita as leis estaduais, as decisões do STF e a tabela de 2026. Tier 2: é indício, não prova de lei |
 | `stf-adi-7898`, `stf-adi-4820`, `stf-adi-3940` | ADI 7898 (RJ), ADI 4820 (AP), ADI 3940 (RO) | 1 | via `dr-partc` C3 | cited | O portal do STF deu 403 ao nosso cliente (`spec/evidence/index.json`: missing). Nenhuma decisão foi lida no texto integral |
 

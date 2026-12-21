@@ -16,7 +16,7 @@ Says whether a calendar day is a holiday in Brazil. There are two scopes. The na
 | `lei-6802-1980` | Lei 6.802/1980 | 1 | art. 1 | read | 12/10 (Nossa Senhora Aparecida). Text in `spec/evidence` |
 | `lei-14759-2023` | Lei 14.759/2023 | 1 | art. 1; art. 2 | read | 20/11 (Consciência Negra) as a national holiday (art. 1). In force on publication (art. 2), DOU 22/12/2023. The first national 20/11 is in 2024 |
 | `lei-9093-1995` | Lei 9.093/1995, art. 1 (I to III) and art. 2 | 1 | art. 1 I-III; art. 2 | read | Art. 1: civil holidays. Art. 2: up to four municipal religious holidays, Good Friday included. Not a basis for a national holiday (open point 1) |
-| `mgi-portaria-11460-2025` | Portaria MGI 11.460/2025 | 1 | arts. 1, 5 and 6 | read | Federal calendar for 2026, read in `spec/evidence/mgi-portaria-11460-2025.txt`. Matches R3, R4 and R5. Not a law: it binds federal public administration (art. 1) |
+| `mgi-portaria-11460-2025` | Portaria MGI 11.460/2025 | 1 | via `dr-partc` C2 | cited | Federal calendar for 2026. Text not read: the DOU link is dead and Sigepe is script-only (`spec/evidence/index.json`: missing) |
 | `dr-partc` | Secondary research compilation (Dec 2026), Part C | 2 | C1, C2, C3 | read | Cites the state laws, the STF rulings and the 2026 table. Tier 2: a pointer, not proof of a law |
 | `stf-adi-7898`, `stf-adi-4820`, `stf-adi-3940` | ADI 7898 (RJ), ADI 4820 (AP), ADI 3940 (RO) | 1 | via `dr-partc` C3 | cited | The STF portal returned 403 to our client (`spec/evidence/index.json`: missing). No decision was read in full |
 

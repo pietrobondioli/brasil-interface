@@ -18,31 +18,71 @@
   },
   {
    "id": "anatel-res-749-2022",
-   "status": "missing",
-   "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1641-resolucao-749",
-   "checked": "2026-12-21",
-   "reason": "Saved 2026-12-21 but held back: the page carries a session CSRF token (csrf.token) in its scripts. Waiting for Pietro's decision."
+   "status": "present",
+   "fetched": "2026-12-21",
+   "note": "Saved 2026-12-21 as the server sent it. The page carries a one-visit Joomla csrf.token in its scripts, useless without that visit's cookie, not a credential.",
+   "parts": [
+    {
+     "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1641-resolucao-749",
+     "sha256": "de3ed99b250fc96b978a36ffbcfe107f5609a5c4a25cca483fae19f6969e9ffc",
+     "format": "html",
+     "files": [
+      "anatel-res-749-2022.txt"
+     ],
+     "original": "anatel-res-749-2022.html"
+    }
+   ]
   },
   {
    "id": "anatel-res-755-2022",
-   "status": "missing",
-   "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1745-resolucao-755",
-   "checked": "2026-12-21",
-   "reason": "Saved 2026-12-21 but held back: the page carries a session CSRF token (csrf.token) in its scripts. Waiting for Pietro's decision."
+   "status": "present",
+   "fetched": "2026-12-21",
+   "note": "Saved 2026-12-21 as the server sent it. The page carries a one-visit Joomla csrf.token in its scripts, useless without that visit's cookie, not a credential.",
+   "parts": [
+    {
+     "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1745-resolucao-755",
+     "sha256": "71d1cbdd475022d7bebe4caa84d8892edf2eb4b7f482456d3686efb9dd73213b",
+     "format": "html",
+     "files": [
+      "anatel-res-755-2022.txt"
+     ],
+     "original": "anatel-res-755-2022.html"
+    }
+   ]
   },
   {
    "id": "anatel-res-777-2025",
-   "status": "missing",
-   "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2025/2022-resolucao-777",
-   "checked": "2026-12-21",
-   "reason": "Saved 2026-12-21 but held back: the page carries a session CSRF token (csrf.token) in its scripts. Waiting for Pietro's decision."
+   "status": "present",
+   "fetched": "2026-12-21",
+   "note": "Saved 2026-12-21 as the server sent it. The page carries a one-visit Joomla csrf.token in its scripts, useless without that visit's cookie, not a credential.",
+   "parts": [
+    {
+     "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2025/2022-resolucao-777",
+     "sha256": "9fc00afa480b90c8eabfe2b2eb6dcdc279a6d7cd98a66afb0e0b13d2dc748e97",
+     "format": "html",
+     "files": [
+      "anatel-res-777-2025.txt"
+     ],
+     "original": "anatel-res-777-2025.html"
+    }
+   ]
   },
   {
    "id": "anatel-res-794-2026",
-   "status": "missing",
-   "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2026/2191-resolucao-794",
-   "checked": "2026-12-21",
-   "reason": "Saved 2026-12-21 but held back: the page carries a session CSRF token (csrf.token) in its scripts. Waiting for Pietro's decision."
+   "status": "present",
+   "fetched": "2026-12-21",
+   "note": "Saved 2026-12-21 as the server sent it. The page carries a one-visit Joomla csrf.token in its scripts, useless without that visit's cookie, not a credential.",
+   "parts": [
+    {
+     "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2026/2191-resolucao-794",
+     "sha256": "ab336a1e36c94ebe15a3a13daed1f4d980b4dce7954d61a6f28588bb4de1c2c7",
+     "format": "html",
+     "files": [
+      "anatel-res-794-2026.txt"
+     ],
+     "original": "anatel-res-794-2026.html"
+    }
+   ]
   },
   {
    "id": "ans-sib-xml-2019",

@@ -14,36 +14,36 @@
    "title": "Resolução ANATEL 749/2022 (numbering)",
    "issuer": "Anatel",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1641-resolucao-749",
-   "note": "Anatel blocked (520/challenge)."
+   "note": "Text read 2026-12-21. Art. 11 I a) gives fixed numbers 2 to 6 and art. 12 I a) mobile 7, 8 and 9. The phone docs say fixed 2 to 5 and mobile 9. The text has no DDD list, which phone.R3 cites it for."
   },
   {
    "id": "anatel-res-755-2022",
    "title": "Resolução ANATEL 755/2022",
    "issuer": "Anatel",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": null,
-   "note": ""
+   "note": "Text read 2026-12-21. The page says it is revoked by Res. 768/2024. Art. 6 revokes the numbering annex of Res. 749 within 30 days; the phone docs describe it as the fixed annex, dated 31/12/2022."
   },
   {
    "id": "anatel-res-777-2025",
    "title": "Resolução ANATEL 777/2025 (RGST)",
    "issuer": "Anatel",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2025/2022-resolucao-777",
-   "note": ""
+   "note": "Text read 2026-12-21. Arts. 21 to 23 amend Res. 749 arts. 11, 12 and 21, as dr-a11 says. The new digit ranges (fixed 2 to 5, mobile 8 and 9) take effect 1 March 2027, not now."
   },
   {
    "id": "anatel-res-794-2026",
    "title": "Resolução ANATEL 794/2026",
    "issuer": "Anatel",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2026/2191-resolucao-794",
-   "note": ""
+   "note": "Text read 2026-12-21. Art. 1 amends the RGST (Res. 777) on visitor users (arts. 179-A to 179-C). No numbering rule depends on it, as the phone docs say."
   },
   {
    "id": "ans-sib-xml-2019",
@@ -536,18 +536,18 @@
    "title": "IN RFB 1.828/2018 (CAEPF)",
    "issuer": "Receita Federal",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": null,
-   "note": "No formula published."
+   "note": "Text read (browser rendering), in force, amended by IN RFB 1907/2019. The text gives no CAEPF number format or check digit, so the '+12 mod 100' claim (DEC-60) is not supported. The CEI claim is not supported either."
   },
   {
    "id": "in-rfb-1845-2018",
    "title": "IN RFB 1.845/2018 (CNO)",
    "issuer": "Receita Federal",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": null,
-   "note": ""
+   "note": "Text read (browser rendering). The page says revoked by IN RFB 2061/2021, so the cno.* rows cite a revoked act. The text has no CEI or check-digit rule, so the 'CNO keeps the CEI number and its check digit' claim (DEC-60) is not supported."
   },
   {
    "id": "in-rfb-2229-2024",
