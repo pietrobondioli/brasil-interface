@@ -25,9 +25,9 @@ test: ## Native unit tests with the race detector; fails below 100% statement co
 	@total=$$(go tool cover -func=coverage/go.out | awk '/^total:/ {print $$NF}' | tr -d '%'); \
 	awk -v t="$$total" 'BEGIN { exit (t + 0 >= 100.0) ? 0 : 1 }' || { echo "statement coverage $$total% is below 100.0%"; exit 1; }
 
-mutation: ## gremlins mutation score, run once: writes mutation.json as {killed, total}; exits 0 when mutants survive
+mutation: ## gremlins mutation score, run once, over the coverage of every package's tests: writes mutation.json as {killed, total}; exits 0 when mutants survive
 	mkdir -p coverage
-	go run github.com/go-gremlins/gremlins/cmd/gremlins@v0.9.2 unleash --silent --cross-package -o coverage/gremlins.json
+	go run github.com/go-gremlins/gremlins/cmd/gremlins@v0.9.2 unleash --silent --cross-package --coverpkg ./... -o coverage/gremlins.json
 	jq '{killed: (.mutants_killed + .mutants_timed_out + .mutants_run_timed_out), total: (.mutants_total - .mutants_not_viable)}' coverage/gremlins.json > mutation.json
 	@cat mutation.json
 
