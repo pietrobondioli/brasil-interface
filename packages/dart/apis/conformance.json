@@ -1,5 +1,5 @@
 {
   "eval": ["build/eval"],
   "package": "apis",
-  "na_tags": ["dynamic-only", "unknown-option", "bad-option-value"]
+  "na_tags": ["dynamic-only", "bad-option-value"]
 }

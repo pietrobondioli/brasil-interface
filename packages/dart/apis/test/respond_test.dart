@@ -21,6 +21,30 @@ void main() {
     });
   });
 
+  test('rejects an undeclared option before any request', () async {
+    expect(
+      await respond('{"fn": "ibge.listStates", "options": {"mode": "strict"}}'),
+      {
+        'error': {
+          'kind': 'invalid_argument',
+          'function': 'ibge.listStates',
+          'message': 'ibge.listStates: unknown option mode',
+          'rule': null,
+          'field': 'mode',
+        },
+      },
+    );
+    expect(await respond('{"fn": "ibge.listStates", "options": "x"}'), {
+      'error': {
+        'kind': 'invalid_argument',
+        'function': 'ibge.listStates',
+        'message': 'ibge.listStates: options must be a JSON object',
+        'rule': null,
+        'field': 'options',
+      },
+    });
+  });
+
   test('a request that is not JSON is a crash', () async {
     expect(await respond('not json'), {'crash': startsWith('FormatException')});
   });

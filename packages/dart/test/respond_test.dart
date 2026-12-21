@@ -42,6 +42,50 @@ void main() {
     });
   });
 
+  test('rejects a key the function does not declare, at the boundary', () {
+    const req =
+        '{"fn": "cpf.parse", "args": ["52998224725"], '
+        '"options": {"mode": "strict"}}';
+    expect(respond(req), {
+      'error': {
+        'kind': 'invalid_argument',
+        'function': 'cpf.parse',
+        'message': 'cpf.parse: unknown option mode',
+        'rule': null,
+        'field': 'mode',
+      },
+    });
+    const build = '{"fn": "pixCode.build", "args": [{"ammount": "1"}]}';
+    expect(respond(build), {
+      'error': {
+        'kind': 'invalid_argument',
+        'function': 'pixCode.build',
+        'message': 'pixCode.build: unknown field ammount',
+        'rule': null,
+        'field': 'ammount',
+      },
+    });
+  });
+
+  test('options that are not a JSON object are invalid_argument', () {
+    for (final options in ['"x"', '1', '[1]', 'null']) {
+      expect(
+        respond(
+          '{"fn": "cpf.format", "args": ["52998224725"], "options": $options}',
+        ),
+        {
+          'error': {
+            'kind': 'invalid_argument',
+            'function': 'cpf.format',
+            'message': 'cpf.format: options must be a JSON object',
+            'rule': null,
+            'field': 'options',
+          },
+        },
+      );
+    }
+  });
+
   test('reports an unknown function and any other failure as a crash', () {
     expect(respond('{"fn": "nope.fn"}'), {
       'crash': 'unknown function: nope.fn',
