@@ -108,9 +108,13 @@ def test_case(index: int, results: list[tuple[dict[str, object], str]]) -> None:
         assert got == {"returns": expect["returns"]}
     else:
         assert "error" in got, got
-        found = dict(cast("dict[str, Any]", got["error"]))
-        wait = found.pop("retryAfter", None)
-        assert found == {"kind": expect["error"]["kind"], "function": CASES[index]["fn"]}, got
+        error = dict(cast("dict[str, Any]", got["error"]))
+        wait = error.pop("retryAfter", None)
+        message, field = error.pop("message"), error.pop("field")
+        want = {"kind": expect["error"]["kind"], "function": CASES[index]["fn"], "rule": None}
+        assert error == want, got
+        assert message, got
+        assert field is not None or error["kind"] != "invalid_argument", got
         want = expect["error"].get("retryAfter")
         if isinstance(want, int):
             assert wait is not None
@@ -130,5 +134,6 @@ def test_a_sem_requisicao_case_keeps_its_own_base_url(replay: str) -> None:
         "options": {"baseUrl": "https:host"},
     }
     got, unmet = run(case, replay)
-    assert got == {"error": {"kind": "invalid_argument", "function": "ibge.listStates"}}
+    error = cast("dict[str, Any]", got["error"])
+    assert (error["kind"], error["field"]) == ("invalid_argument", "baseUrl"), got
     assert unmet == ""

@@ -27,9 +27,22 @@ class BrasilInterfaceApiError(ValueError):
         message: str,
         *,
         retry_after: int | None = None,
+        field: str | None = None,
     ) -> None:
         """Build the error. `retry_after` is in seconds, set on `rate_limited` only."""
         super().__init__(message)
         self.kind = kind
         self.function = function
+        self.rule: str | None = None  # no rule id is named yet (C-ERR-3)
+        self.field = field
         self.retry_after = retry_after
+
+
+def bad_argument(fn: str, field: str, message: str) -> BrasilInterfaceApiError:
+    """Return the invalid_argument error for a bad argument or option, found before any request."""
+    return BrasilInterfaceApiError(
+        ApiErrorKind.INVALID_ARGUMENT,
+        fn,
+        f"{fn}: {message}",
+        field=field,
+    )

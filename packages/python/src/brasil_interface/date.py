@@ -8,7 +8,7 @@ from typing import Final
 from brasil_interface._data import DATE_HOLIDAYS, DateHolidaysRow
 from brasil_interface._isodate import iso_date, parse_day, weekday
 from brasil_interface._uf import uf_of
-from brasil_interface.errors import BrasilInterfaceError, ErrorKind
+from brasil_interface.errors import BrasilInterfaceError, ErrorKind, bad_argument
 
 LAST_YEAR: Final = 9999
 
@@ -90,10 +90,9 @@ def get_holidays(year: int, *, uf: str | None = None) -> list[Holiday]:
     fn = "date.getHolidays"
     rows = _rows_for(fn, uf)
     if type(year) is not int or not 1 <= year <= LAST_YEAR:
-        msg = f"{fn}: year must be 1 to 9999"
-        raise BrasilInterfaceError(ErrorKind.INVALID_ARGUMENT, fn, msg)
+        raise bad_argument(fn, "year", "year must be 1 to 9999")
     found = (_holiday(row, year) for row in rows)
     return sorted(
         (h for h in found if h is not None),
-        key=lambda h: (h.date, h.scope),
+        key=lambda h: (h.date, h.scope, h.name),
     )

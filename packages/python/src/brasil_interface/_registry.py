@@ -32,6 +32,46 @@ class Entry:
 
 
 REGISTRY: Final[Mapping[str, Entry]] = {
+    "boleto.isValid": Entry(
+        lambda a, _o: boleto.is_valid(a[0]),
+        (),
+    ),
+    "boleto.parse": Entry(
+        lambda a, _o: boleto.parse(a[0]),
+        (),
+    ),
+    "boleto.getInfo": Entry(
+        lambda a, o: boleto.get_info(a[0], **o),
+        ("asOf",),
+    ),
+    "cnh.isValid": Entry(
+        lambda a, _o: cnh.is_valid(a[0]),
+        (),
+    ),
+    "cnh.parse": Entry(
+        lambda a, _o: cnh.parse(a[0]),
+        (),
+    ),
+    "cnh.generate": Entry(
+        lambda _a, _o: cnh.generate(),
+        (),
+    ),
+    "cnpj.isValid": Entry(
+        lambda a, _o: cnpj.is_valid(a[0]),
+        (),
+    ),
+    "cnpj.format": Entry(
+        lambda a, _o: cnpj.format(a[0]),
+        (),
+    ),
+    "cnpj.parse": Entry(
+        lambda a, _o: cnpj.parse(a[0]),
+        (),
+    ),
+    "cnpj.generate": Entry(
+        lambda _a, o: cnpj.generate(**o),
+        ("formatted",),
+    ),
     "cpf.isValid": Entry(
         lambda a, _o: cpf.is_valid(a[0]),
         (),
@@ -52,73 +92,21 @@ REGISTRY: Final[Mapping[str, Entry]] = {
         lambda a, _o: cpf.get_info(a[0]),
         (),
     ),
-    "cnpj.isValid": Entry(
-        lambda a, _o: cnpj.is_valid(a[0]),
+    "currency.format": Entry(
+        lambda a, _o: currency.format(a[0]),
         (),
     ),
-    "cnpj.format": Entry(
-        lambda a, _o: cnpj.format(a[0]),
-        (),
+    "currency.convertToWords": Entry(
+        lambda a, o: currency.convert_to_words(a[0], **o),
+        ("fourteen",),
     ),
-    "cnpj.parse": Entry(
-        lambda a, _o: cnpj.parse(a[0]),
-        (),
+    "date.isHoliday": Entry(
+        lambda a, o: date.is_holiday(a[0], **o),
+        ("uf",),
     ),
-    "cnpj.generate": Entry(
-        lambda _a, o: cnpj.generate(**o),
-        ("formatted",),
-    ),
-    "pis.isValid": Entry(
-        lambda a, _o: pis.is_valid(a[0]),
-        (),
-    ),
-    "pis.format": Entry(
-        lambda a, _o: pis.format(a[0]),
-        (),
-    ),
-    "pis.parse": Entry(
-        lambda a, _o: pis.parse(a[0]),
-        (),
-    ),
-    "pis.generate": Entry(
-        lambda _a, o: pis.generate(**o),
-        ("formatted",),
-    ),
-    "cnh.isValid": Entry(
-        lambda a, _o: cnh.is_valid(a[0]),
-        (),
-    ),
-    "cnh.parse": Entry(
-        lambda a, _o: cnh.parse(a[0]),
-        (),
-    ),
-    "cnh.generate": Entry(
-        lambda _a, _o: cnh.generate(),
-        (),
-    ),
-    "voterId.isValid": Entry(
-        lambda a, o: voter_id.is_valid(a[0], **o),
-        ("mode",),
-    ),
-    "voterId.parse": Entry(
-        lambda a, _o: voter_id.parse(a[0]),
-        (),
-    ),
-    "voterId.generate": Entry(
-        lambda _a, _o: voter_id.generate(),
-        (),
-    ),
-    "voterId.getInfo": Entry(
-        lambda a, _o: voter_id.get_info(a[0]),
-        (),
-    ),
-    "renavam.isValid": Entry(
-        lambda a, _o: renavam.is_valid(a[0]),
-        (),
-    ),
-    "renavam.generate": Entry(
-        lambda _a, _o: renavam.generate(),
-        (),
+    "date.getHolidays": Entry(
+        lambda a, o: date.get_holidays(a[0], **o),
+        ("uf",),
     ),
     "ie.isValid": Entry(
         lambda a, o: ie.is_valid(a[0], a[1], **o),
@@ -140,21 +128,21 @@ REGISTRY: Final[Mapping[str, Entry]] = {
         lambda a, _o: municipality.get_code_by_name(a[0], a[1]),
         (),
     ),
-    "currency.format": Entry(
-        lambda a, _o: currency.format(a[0]),
+    "pis.isValid": Entry(
+        lambda a, _o: pis.is_valid(a[0]),
         (),
     ),
-    "currency.convertToWords": Entry(
-        lambda a, o: currency.convert_to_words(a[0], **o),
-        ("fourteen",),
+    "pis.format": Entry(
+        lambda a, _o: pis.format(a[0]),
+        (),
     ),
-    "date.isHoliday": Entry(
-        lambda a, o: date.is_holiday(a[0], **o),
-        ("uf",),
+    "pis.parse": Entry(
+        lambda a, _o: pis.parse(a[0]),
+        (),
     ),
-    "date.getHolidays": Entry(
-        lambda a, o: date.get_holidays(a[0], **o),
-        ("uf",),
+    "pis.generate": Entry(
+        lambda _a, o: pis.generate(**o),
+        ("formatted",),
     ),
     "pixCode.isValid": Entry(
         lambda a, _o: pix_code.is_valid(a[0]),
@@ -168,16 +156,28 @@ REGISTRY: Final[Mapping[str, Entry]] = {
         lambda a, _o: pix_code.build(record(pix_code.PixCodeInput, a[0])),
         (),
     ),
-    "boleto.isValid": Entry(
-        lambda a, _o: boleto.is_valid(a[0]),
+    "renavam.isValid": Entry(
+        lambda a, _o: renavam.is_valid(a[0]),
         (),
     ),
-    "boleto.parse": Entry(
-        lambda a, _o: boleto.parse(a[0]),
+    "renavam.generate": Entry(
+        lambda _a, _o: renavam.generate(),
         (),
     ),
-    "boleto.getInfo": Entry(
-        lambda a, o: boleto.get_info(a[0], **o),
-        ("asOf",),
+    "voterId.isValid": Entry(
+        lambda a, o: voter_id.is_valid(a[0], **o),
+        ("mode",),
+    ),
+    "voterId.parse": Entry(
+        lambda a, _o: voter_id.parse(a[0]),
+        (),
+    ),
+    "voterId.generate": Entry(
+        lambda _a, _o: voter_id.generate(),
+        (),
+    ),
+    "voterId.getInfo": Entry(
+        lambda a, _o: voter_id.get_info(a[0]),
+        (),
     ),
 }

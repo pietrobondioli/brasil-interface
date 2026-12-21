@@ -2,6 +2,7 @@
 """The eval adapter: protocol replies for the conformance runner (tools/conformance/PROTOCOL.md)."""
 
 import io
+import json
 import runpy
 import sys
 
@@ -17,15 +18,33 @@ def test_unknown_function_is_crash() -> None:
 
 
 def test_library_error_becomes_error_object() -> None:
-    """A bad argument is invalid_argument, raised before any request."""
+    """A bad argument is invalid_argument, raised before any request, with its C-ERR-3 fields."""
     got = respond(b'{"fn": "bcbSgs.getSeries", "args": [0, "2024-01-01", "2024-01-02"]}')
-    assert got == {"error": {"kind": "invalid_argument", "function": "bcbSgs.getSeries"}}
+    assert got == {
+        "error": {
+            "kind": "invalid_argument",
+            "function": "bcbSgs.getSeries",
+            "message": "bcbSgs.getSeries: code must be 1 or more",
+            "rule": None,
+            "field": "code",
+        },
+    }
 
 
 def test_unknown_option_is_invalid_argument() -> None:
-    """An option the function does not declare is invalid_argument (C-OPT-1)."""
+    """An option the function does not declare is invalid_argument naming it (C-OPT-1)."""
     got = respond(b'{"fn": "ibge.listStates", "options": {"nope": 1}}')
-    assert got == {"error": {"kind": "invalid_argument", "function": "ibge.listStates"}}
+    error = got["error"]
+    assert isinstance(error, dict)
+    assert (error["kind"], error["field"]) == ("invalid_argument", "nope")
+
+
+def test_options_that_are_not_an_object_are_invalid_argument() -> None:
+    """An options value that is not a JSON object names `options` (C-OPT-1)."""
+    got = respond(b'{"fn": "ibge.listStates", "options": "baseUrl"}')
+    error = got["error"]
+    assert isinstance(error, dict)
+    assert (error["kind"], error["field"]) == ("invalid_argument", "options")
 
 
 def test_a_crash_inside_the_call_is_crash() -> None:
@@ -52,5 +71,5 @@ def test_program_answers_each_line_and_skips_blank_ones(
     replies = capsys.readouterr().out.splitlines()
     assert replies == [
         '{"crash": "unknown function: ibge.nope"}',
-        '{"error": {"kind": "invalid_argument", "function": "bcbSgs.getSeries"}}',
+        json.dumps(respond(b'{"fn": "bcbSgs.getSeries", "args": [0, "2024-01-01", "2024-01-02"]}')),
     ]

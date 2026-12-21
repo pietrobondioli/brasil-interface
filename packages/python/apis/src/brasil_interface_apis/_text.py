@@ -4,7 +4,7 @@
 import re
 from typing import Final
 
-from brasil_interface_apis.errors import ApiErrorKind, BrasilInterfaceApiError
+from brasil_interface_apis.errors import bad_argument
 
 # Unicode White_Space (C-NORM-2), spelled out. Plain str.strip() also removes U+001C to U+001F.
 WHITE_SPACE: Final = "".join(
@@ -71,8 +71,7 @@ def uf_of(fn: str, value: object) -> str:
     code = trim(value)
     uf = code.upper()
     if TWO_LETTERS.fullmatch(code) is None or uf not in UFS:
-        msg = f"{fn}: uf is not one of the 27 codes"
-        raise BrasilInterfaceApiError(ApiErrorKind.INVALID_ARGUMENT, fn, msg)
+        raise bad_argument(fn, "uf", "uf is not one of the 27 codes")
     return uf
 
 
@@ -80,6 +79,5 @@ def code_of(fn: str, value: object) -> str:
     """Return a code of seven ASCII digits, or raise invalid_argument (ibge.R2)."""
     code = trim(value)
     if SEVEN_DIGITS.fullmatch(code) is None:
-        msg = f"{fn}: code is not 7 digits"
-        raise BrasilInterfaceApiError(ApiErrorKind.INVALID_ARGUMENT, fn, msg)
+        raise bad_argument(fn, "code", "code is not 7 digits")
     return code
