@@ -13,7 +13,7 @@ Response, exactly one key besides nothing else:
 | Key | When |
 |---|---|
 | `{"returns": <json>}` | The function returned. Records use the spec's lowerCamel field names; "no result" is `null`; Go `(T, false)` and Rust `None` become `null` |
-| `{"error": {"kind": "invalid_input", "function": "cpf.format"}}` | The library raised **its own** error type (C-ERR-4). `kind` and `function` come from the error object, not from the adapter. A `rate_limited` error also has `retryAfter`, in seconds, when the reply gave one |
+| `{"error": {"kind": "invalid_input", "function": "cpf.format", "message": "...", "rule": null, "field": null}}` | The library raised **its own** error type (C-ERR-4). All five are read from the public fields of the error object, never made up by the adapter. `rule` and `field` are `null` when the error does not say; an `invalid_argument` always names its `field`. A `rate_limited` error also has `retryAfter`, in seconds, when the reply gave one |
 | `{"crash": "<text>"}` | Anything else escaped: another exception type, a panic, an unknown `fn`. Always a failure (C-ERR-6) |
 
 Rules for the adapter (the only per-language code besides the library):
@@ -34,7 +34,7 @@ Each package has `conformance.json`:
 
 `package` is `core` (the default) or `apis`. The runner sends each package its own domains.
 
-`eval` is the argv run from the package directory. `na_tags` lists case tags the language cannot express; those cases count as `n/a`, never as skips of a function. A function passes only when all its applicable cases pass.
+`eval` is the argv run from the package directory. `"oracle": true` marks a program that is not a library (Lean): its errors have only `kind` and `function`. `na_tags` lists case tags the language cannot express; those cases count as `n/a`, never as skips of a function. A function passes only when all its applicable cases pass.
 
 ## Network cases
 

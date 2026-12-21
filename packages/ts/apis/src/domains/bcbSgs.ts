@@ -1,4 +1,4 @@
-import { BrasilInterfaceApiError } from "../errors.js";
+import { BrasilInterfaceApiError, badArgument } from "../errors.js";
 import { type Client, type ClientOptions, clientOf, get, jsonOf, mismatch } from "../http.js";
 import { DAY, isoDate, parseDay, tenYearsLater } from "../isoDate.js";
 
@@ -12,10 +12,12 @@ const REPLY_DATE = /^(?<day>[0-9]{2})\/(?<month>[0-9]{2})\/(?<year>[0-9]{4})$/u;
 const DECIMAL = /^-?[0-9]+(?:\.[0-9]+)?$/u;
 
 /** The day of a date argument, or `invalid_input` (R2). */
-function dateOf(fn: string, value: unknown): number {
+function dateOf(fn: string, field: string, value: unknown): number {
   const day = parseDay(value);
   if (day === undefined) {
-    throw new BrasilInterfaceApiError("invalid_input", fn, `${fn}: not an ISO date: ${value}`);
+    throw new BrasilInterfaceApiError("invalid_input", fn, `${fn}: ${field} is not an ISO date`, {
+      field,
+    });
   }
   return day;
 }
@@ -70,12 +72,12 @@ export async function getSeries(
   const fn = "bcbSgs.getSeries";
   const client = clientOf(fn, BASE_URL, options);
   if (!Number.isSafeInteger(code) || code < 1) {
-    throw new BrasilInterfaceApiError("invalid_argument", fn, `${fn}: code must be 1 or more`);
+    throw badArgument(fn, "code", "code must be 1 or more");
   }
-  const start = dateOf(fn, startDate);
-  const end = dateOf(fn, endDate);
+  const start = dateOf(fn, "startDate", startDate);
+  const end = dateOf(fn, "endDate", endDate);
   if (start > end) {
-    throw new BrasilInterfaceApiError("invalid_argument", fn, `${fn}: startDate is after endDate`);
+    throw badArgument(fn, "startDate", "startDate is after endDate");
   }
   const points: SeriesPoint[] = [];
   for (const [from, to] of windows(start, end)) {

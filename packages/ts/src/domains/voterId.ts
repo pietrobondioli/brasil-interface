@@ -2,7 +2,7 @@ import { DIGITS, randomChars, randomIndex, valueAt, weightedSum } from "../digit
 import { BrasilInterfaceError } from "../errors.js";
 import { voterIdUfCodes } from "../generated/data.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { type Mode, modeOf, rejectUndeclared } from "../options.js";
+import { type Mode, modeOf, rejectExtra, rejectUndeclared } from "../options.js";
 
 export interface IsValidOptions {
   mode?: Mode;
@@ -78,7 +78,9 @@ export function isValid(value: string, options?: IsValidOptions): boolean {
   return s !== undefined && ufOk(s) && checkDigitsOk(s, mode);
 }
 
-export function parse(value: string): string {
+export function parse(value: string): string;
+export function parse(value: string, extra?: unknown): string {
+  rejectExtra("voterId.parse", extra);
   return canonicalOrThrow("voterId.parse", value, SHAPE);
 }
 
@@ -90,7 +92,9 @@ export function generate(): string {
  * UF of issue (R10). The value must be valid in permissive mode (R11): a bad shape or an unknown
  * UF code is invalid_input, wrong check digits are invalid_check_digit.
  */
-export function getInfo(value: string): VoterIdInfo {
+export function getInfo(value: string): VoterIdInfo;
+export function getInfo(value: string, extra?: unknown): VoterIdInfo {
+  rejectExtra("voterId.getInfo", extra);
   const s = canonicalOrThrow("voterId.getInfo", value, SHAPE);
   const codes: Readonly<Record<string, string>> = voterIdUfCodes;
   const uf = codes[s.slice(8, 10)];

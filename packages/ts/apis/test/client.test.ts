@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { createServer, type IncomingMessage } from "node:http";
 import type { AddressInfo } from "node:net";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import * as pins from "../src/generated/pins.js";
-import { VERSION } from "../src/http.js";
+import { retryAfterOf, VERSION } from "../src/http.js";
 import { bcbSgs, BrasilInterfaceApiError, ibge } from "../src/index.js";
 
 /** The error of a call that must fail. */
@@ -43,6 +43,12 @@ describe("client options", () => {
     { baseUrl: "https:///host" },
     { baseUrl: "https://host:x" },
     { baseUrl: "see https://host" },
+    { baseUrl: "https://host/a?b=1" },
+    { baseUrl: "https://?host" },
+    { baseUrl: "https://host#a" },
+    "https://host",
+    null,
+    ["https://host"],
     { userAgent: null },
     { timeout: 1.5 },
     { timeout: "10" },
@@ -73,12 +79,50 @@ describe("client options", () => {
   });
 });
 
+describe("Retry-After", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("reads the three HTTP date formats, with a two-digit year at most 50 years ahead", () => {
+    vi.useFakeTimers({ now: Date.parse("2026-11-06T08:49:07Z") });
+    for (const header of [
+      "30",
+      "\t 30 ",
+      "Fri, 06 Nov 2026 08:49:37 GMT",
+      "Friday, 06-Nov-26 08:49:37 GMT",
+      "Fri Nov  6 08:49:37 2026",
+    ]) {
+      expect(retryAfterOf(header), header).toBe(30_000);
+    }
+    expect(retryAfterOf("Friday, 06-Nov-76 08:49:37 GMT")).toBeGreaterThan(0);
+    expect(retryAfterOf("Sunday, 06-Nov-77 08:49:37 GMT")).toBe(0);
+    expect(retryAfterOf("Mon Nov 16 08:49:37 1994")).toBe(0);
+  });
+
+  it.each([
+    "",
+    "soon",
+    "-1",
+    "1.5",
+    "Wed, 21 Out 2015 07:28:00 GMT",
+    "Wed, 21 Oct 2015 99:99:99 GMT",
+    "Wed, 21 Oct 2015 07:28:00 UTC",
+    "x Wed, 21 Oct 2015 07:28:00 GMT",
+    "Sunday, 06-Nov-1994 08:49:37 GMT",
+  ])("gives nothing for %o", (header) => {
+    expect(retryAfterOf(header)).toBeNull();
+  });
+});
+
 describe("package", () => {
   it("exports the clients, the error type and the version of package.json", () => {
     const manifest = readFileSync(new URL("../package.json", import.meta.url), "utf8");
     expect(JSON.parse(manifest)).toMatchObject({ version: VERSION });
     expect(pins.pinBcbSgsGetSeries).toBe(bcbSgs.getSeries);
     expect(pins.pinIbgeGetCnae).toBe(ibge.getCnae);
-    expect(new BrasilInterfaceApiError("auth", "f", "m")).toBeInstanceOf(Error);
+    const error = new BrasilInterfaceApiError("auth", "f", "m", { rule: "ibge.R1" });
+    expect(error).toBeInstanceOf(Error);
+    expect(error).toMatchObject({ rule: "ibge.R1", field: null, retryAfter: null });
   });
 });

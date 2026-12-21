@@ -1,5 +1,6 @@
-import { BrasilInterfaceError } from "../errors.js";
+import { BrasilInterfaceError, badArgument } from "../errors.js";
 import { trim } from "../normalise.js";
+import { rejectExtra } from "../options.js";
 
 export interface PixCodeInput {
   readonly pixKey: string;
@@ -160,15 +161,18 @@ function read(value: unknown): Reading | undefined {
 
 /** `field` of `build` is wrong (R34). */
 function badField(field: string): BrasilInterfaceError {
-  const fn = "pixCode.build";
-  return new BrasilInterfaceError("invalid_argument", fn, `${fn}: bad ${field}`);
+  return badArgument("pixCode.build", field, `bad ${field}`);
 }
 
-export function isValid(value: string): boolean {
+export function isValid(value: string): boolean;
+export function isValid(value: string, extra?: unknown): boolean {
+  rejectExtra("pixCode.isValid", extra);
   return read(value)?.crcOk === true;
 }
 
-export function getInfo(value: string): PixCodeInfo {
+export function getInfo(value: string): PixCodeInfo;
+export function getInfo(value: string, extra?: unknown): PixCodeInfo {
+  rejectExtra("pixCode.getInfo", extra);
   const fn = "pixCode.getInfo";
   const reading = read(value);
   if (reading === undefined) {
@@ -187,7 +191,7 @@ function checkFields(fields: unknown): void {
   }
   const unknown = Object.keys(fields).find((key) => !Object.hasOwn(INPUT, key));
   if (unknown !== undefined) {
-    throw badField(`field ${unknown}`);
+    throw badField(unknown);
   }
   for (const [name, rule] of Object.entries(INPUT)) {
     const value: unknown = (fields as Partial<PixCodeInput>)[name as keyof PixCodeInput] ?? null;
@@ -199,7 +203,9 @@ function checkFields(fields: unknown): void {
 }
 
 /** A static code (R31, R32). Nothing is trimmed, cut or changed (R34). */
-export function build(fields: PixCodeInput): string {
+export function build(fields: PixCodeInput): string;
+export function build(fields: PixCodeInput, extra?: unknown): string {
+  rejectExtra("pixCode.build", extra);
   checkFields(fields);
   const { pixKey, merchantName, merchantCity } = fields;
   const amount = fields.amount ?? null;

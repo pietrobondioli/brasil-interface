@@ -1,8 +1,9 @@
 """Tests for ci_plan."""
 
+import subprocess
 from pathlib import Path
 
-from ci_plan import all_units, plan, unit_dir, with_target
+from ci_plan import all_units, changed, plan, unit_dir, with_target
 
 UNITS = {"ts": "packages/ts", "rust": "packages/rust", "lean": "proofs", "go": "packages/go/brasilinterface"}
 
@@ -21,8 +22,35 @@ def test_prefix_is_a_directory() -> None:
     assert plan(["packages/tsx/a"], UNITS)["units"] == []
 
 
-def test_lean_and_go_dirs() -> None:
-    assert plan(["proofs/Brasil/Cpf.lean"], UNITS)["units"] == [{"unit": "lean", "dir": "proofs"}]
+def test_a_lean_change_runs_every_package_too() -> None:
+    assert [u["unit"] for u in plan(["proofs/Brasil/Cpf.lean"], {**UNITS, "docs": "docs"})["units"]] == [
+        "go",
+        "lean",
+        "rust",
+        "ts",
+    ]
+
+
+def test_a_file_moved_out_of_the_spec_still_runs_everything(tmp_path: Path) -> None:
+    def git(*args: str) -> None:
+        identity = ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
+        subprocess.run(["git", *identity, *args], cwd=tmp_path, check=True, capture_output=True)
+
+    git("init", "-b", "main")
+    (tmp_path / "spec").mkdir()
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "spec/rules.md").write_text("one rule\n" * 20)
+    git("add", ".")
+    git("commit", "-m", "spec: a rule")
+    git("switch", "-c", "work")
+    git("mv", "spec/rules.md", "docs/rules.md")
+    git("commit", "-m", "docs: move it")
+    files = changed("main", tmp_path)
+    assert files == ["docs/rules.md", "spec/rules.md"]
+    assert plan(files, UNITS)["spec"] is True
+
+
+def test_go_dir() -> None:
     assert plan(["packages/go/brasilinterface/cpf/cpf.go"], UNITS)["units"] == [
         {"unit": "go", "dir": "packages/go/brasilinterface"},
     ]

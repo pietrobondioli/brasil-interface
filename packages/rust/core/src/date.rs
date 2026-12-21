@@ -1,7 +1,7 @@
 //! National and state holidays (`date.R1`-`date.R17`).
 //!
 //! Dates are ISO strings. With the option `uf`, the holidays of that state count too; a state with
-//! a row on hold gives [`Error::Unsupported`] for every date.
+//! a row on hold gives [`ErrorKind::Unsupported`](crate::ErrorKind::Unsupported) for every date.
 //!
 //! ```
 //! use brasil_interface::date::{self, IsHolidayOptions};
@@ -106,7 +106,7 @@ pub fn is_holiday(date: &str) -> Result<bool, Error> {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidArgument`] when `uf` is not one of the 27 codes; [`Error::Unsupported`] when its
+/// [`ErrorKind::InvalidArgument`](crate::ErrorKind::InvalidArgument) when `uf` is not one of the 27 codes; [`ErrorKind::Unsupported`](crate::ErrorKind::Unsupported) when its
 /// holidays are on hold.
 pub fn is_holiday_with(date: &str, options: IsHolidayOptions) -> Result<bool, Error> {
     let IsHolidayOptions { uf } = options;
@@ -121,7 +121,7 @@ pub fn is_holiday_with(date: &str, options: IsHolidayOptions) -> Result<bool, Er
 ///
 /// # Errors
 ///
-/// [`Error::InvalidArgument`] when the year is not 1 to 9999.
+/// [`ErrorKind::InvalidArgument`](crate::ErrorKind::InvalidArgument) when the year is not 1 to 9999.
 pub fn get_holidays(year: i64) -> Result<Vec<Holiday>, Error> {
     get_holidays_with(year, GetHolidaysOptions::default())
 }
@@ -136,7 +136,7 @@ pub fn get_holidays_with(year: i64, options: GetHolidaysOptions) -> Result<Vec<H
     let GetHolidaysOptions { uf } = options;
     let rows = rows(FUNCTION, uf.as_deref())?;
     if !(1..=9999).contains(&year) {
-        return Err(invalid_argument(FUNCTION, "year must be 1 to 9999"));
+        return Err(invalid_argument(FUNCTION, "year", "year must be 1 to 9999"));
     }
     let mut holidays: Vec<Holiday> = rows
         .filter_map(|row| {
@@ -147,7 +147,7 @@ pub fn get_holidays_with(year: i64, options: GetHolidaysOptions) -> Result<Vec<H
             })
         })
         .collect();
-    holidays.sort_by(|a, b| (&a.date, &a.scope).cmp(&(&b.date, &b.scope)));
+    holidays.sort_by(|a, b| (&a.date, &a.scope, &a.name).cmp(&(&b.date, &b.scope, &b.name)));
     Ok(holidays)
 }
 

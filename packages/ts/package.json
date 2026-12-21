@@ -1,6 +1,7 @@
 {
   "name": "@brasil-interface/core",
   "version": "0.1.0",
+  "private": true,
   "description": "Brazilian documents, municipalities, holidays, amounts in words, Pix codes and boletos. Test data only for generate().",
   "type": "module",
   "sideEffects": false,

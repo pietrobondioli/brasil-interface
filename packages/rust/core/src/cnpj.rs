@@ -72,7 +72,7 @@ pub fn is_valid(value: &str) -> bool {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidInput`] when the value is not 14 characters after normalisation.
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not 14 characters after normalisation.
 pub fn format(value: &str) -> Result<String, Error> {
     Ok(mask(MASK, &canonical("cnpj.format", value)?))
 }
@@ -81,7 +81,7 @@ pub fn format(value: &str) -> Result<String, Error> {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidInput`] when the value is not 14 characters after normalisation.
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not 14 characters after normalisation.
 pub fn parse(value: &str) -> Result<String, Error> {
     canonical("cnpj.parse", value)
 }

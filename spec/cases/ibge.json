@@ -954,6 +954,27 @@
     "rule": "C-NET-2"
    },
    "fixture": "sem-requisicao"
+  },
+  {
+   "id": "ibge.listStates.0009",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "baseUrl": "https://servicodados.ibge.gov.br?a=1"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NET-2"
+   },
+   "fixture": "sem-requisicao"
   }
  ]
 }

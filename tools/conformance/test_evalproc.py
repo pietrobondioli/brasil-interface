@@ -4,7 +4,8 @@ from collections.abc import Callable
 
 import pytest
 
-from tools.conformance.evalproc import EvalProc
+from tools.conformance import evalproc
+from tools.conformance.evalproc import EvalProc, core_of
 
 
 def test_call_returns_each_parsed_response(contract: list[str]) -> None:
@@ -22,3 +23,22 @@ def test_call_raises_when_the_program_exits(program: Callable[[str, str], list[s
     with pytest.raises(RuntimeError, match="exited"):
         ev.call("cpf.isValid", ["1"])
     ev.close()
+
+
+def test_call_kills_a_program_that_does_not_answer(
+    program: Callable[[str, str], list[str]], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A hung program is an error after ANSWER_LIMIT, not a job that never ends."""
+    monkeypatch.setattr(evalproc, "ANSWER_LIMIT", 0.2)
+    ev = EvalProc(program("hang.py", "import time\ntime.sleep(60)\n"))
+    with pytest.raises(RuntimeError, match=r"no answer in 0\.2 s"):
+        ev.call("cpf.isValid", ["1"])
+    assert ev.p.wait(timeout=5) != 0
+
+
+def test_core_of_keeps_only_the_kind_and_the_function_of_an_error() -> None:
+    """A message, a rule and a field are the library's own; a value is compared whole."""
+    bare = core_of({"error": {"kind": "invalid_input", "function": "f"}})
+    assert core_of({"error": {"kind": "invalid_input", "function": "f", "message": "m", "field": "value"}}) == bare
+    assert core_of({"error": {"kind": "invalid_input", "function": "g"}}) != bare
+    assert core_of({"returns": "x"}) == {"returns": "x"}

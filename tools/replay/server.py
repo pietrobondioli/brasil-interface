@@ -10,7 +10,8 @@ made, in order and nothing else, or with what went wrong (contract-format, netwo
 Fixtures are spec/domains/<domain>/fixtures/<name>.json, and the `fixtures` of tools/replay/cases/<domain>.json:
 error replies no recording shows. Those also use two forms the spec fixtures do not have:
 - response {"close": true} drops the connection with no reply; {"delay": 2, ...} replies after 2 seconds;
-- the header value "http-date+30" becomes the HTTP date 30 seconds from now.
+- the header value "http-date+30" becomes the HTTP date 30 seconds from now, "rfc850-date+30" and "asctime-date+30"
+  the same date in the two old formats of RFC 9110.
 
 Stdlib only and no `tools.` import: other languages' tests run this file as a script.
 """
@@ -19,14 +20,17 @@ import json
 import sys
 import threading
 import time
-from email.utils import formatdate
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import NotRequired, TypedDict, cast
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
-HTTP_DATE = "http-date+"
+DATE_FORMATS = {
+    "http-date": "%a, %d %b %Y %H:%M:%S GMT",
+    "rfc850-date": "%A, %d-%b-%y %H:%M:%S GMT",
+    "asctime-date": "%a %b %e %H:%M:%S %Y",
+}
 
 
 class Response(TypedDict):
@@ -53,6 +57,14 @@ def load(domain: str, name: str) -> list[Exchange]:
         return json.loads(path.read_text(encoding="utf-8"))
     extra = json.loads((ROOT / "tools/replay/cases" / f"{domain}.json").read_text(encoding="utf-8"))
     return extra["fixtures"][name]
+
+
+def header_value(value: str) -> str:
+    """Return a recorded header value, with `<format>+<seconds>` made a date that long from now."""
+    name, plus, seconds = value.partition("+")
+    if not plus or name not in DATE_FORMATS:
+        return value
+    return time.strftime(DATE_FORMATS[name], time.gmtime(time.time() + int(seconds)))
 
 
 def target(url: str) -> str:
@@ -114,9 +126,7 @@ class Handler(BaseHTTPRequestHandler):
         payload = text.encode("utf-8")
         self.send_response(response.get("status", 200))
         for name, value in response.get("headers", {}).items():
-            seconds = value.removeprefix(HTTP_DATE)
-            sent = formatdate(time.time() + int(seconds), usegmt=True) if seconds != value else value
-            self.send_header(name, sent)
+            self.send_header(name, header_value(value))
         self.send_header("content-length", str(len(payload)))
         self.end_headers()
         self.wfile.write(payload)

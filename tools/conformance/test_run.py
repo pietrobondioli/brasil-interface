@@ -56,6 +56,13 @@ for line in sys.stdin:
     sys.stdout.write(json.dumps({"returns": size}) + "\\n")
     sys.stdout.flush()
 """
+BARE = """
+import json
+for line in sys.stdin:
+    error = {"kind": "invalid_input", "function": json.loads(line)["fn"]}
+    sys.stdout.write(json.dumps({"error": error}) + "\\n")
+    sys.stdout.flush()
+"""
 NOFN = """
 import json
 for line in sys.stdin:
@@ -132,6 +139,72 @@ def test_run_marks_crashing_functions_missing(
     assert exc.value.code == 1
     results = json.loads((root / "results" / "pkg.json").read_text())
     assert results["functions"]["cpf.isValid"] == "missing"
+
+
+def test_run_fails_a_library_whose_error_lacks_the_fields(
+    root: Path,
+    program: Callable[[str, str], list[str]],
+    package: Callable[..., Path],
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The right kind is not enough for a library. A function whose every case is n/a is n/a, not pass."""
+    contract = root / "spec/domains/cpf/contract.json"
+    contract.parent.mkdir(parents=True)
+    contract.write_text(json.dumps({"functions": {"parse": {"params": [{"name": "value", "type": "string"}]}}}))
+    parse = {"id": "cpf.parse.0001", "fn": "cpf.parse", "args": [""], "expect": {"error": {"kind": "invalid_input"}}}
+    skipped = {
+        "id": "cpf.format.0001",
+        "fn": "cpf.format",
+        "args": [1],
+        "expect": {"returns": 1},
+        "tags": ["dynamic-only"],
+    }
+    cases = {"domain": "cpf", "package": "core", "cases": [skipped, parse]}
+    (root / "spec/cases/cpf.json").write_text(json.dumps(cases))
+    pkg = package("pkg", program("bare.py", BARE), ["dynamic-only"], oracle=False)
+    monkeypatch.setattr(sys, "argv", ["run", str(pkg), "--domains", "cpf"])
+    with pytest.raises(SystemExit) as exc:
+        run.main()
+    assert exc.value.code == 1
+    assert 'FAIL cpf.parse.0001 [""] {}: the error has no message' in capsys.readouterr().out
+    results = json.loads((root / "results/pkg.json").read_text())
+    assert results["functions"] == {"cpf.format": "n/a", "cpf.parse": "fail"}
+
+
+ERROR: dict[str, JSON] = {"kind": "invalid_argument", "message": "bad", "rule": None, "field": "uf"}
+
+
+@pytest.mark.parametrize(
+    ("change", "reason"),
+    [
+        ({}, None),
+        ({"rule": "date.R4"}, None),
+        ({"rule": "C-NORM-9"}, None),
+        ({"kind": "invalid_input", "field": None}, None),
+        ({"message": ""}, "the error has no message"),
+        ({"message": None}, "the error has no message"),
+        ({"rule": "R4"}, "'R4' is not a rule id"),
+        ({"field": None}, "an invalid_argument names its field"),
+        ({"field": "state"}, "'state' is not an argument of the function"),
+    ],
+)
+def test_misshapen_names_what_an_error_lacks(change: dict[str, JSON], reason: str | None) -> None:
+    """Every field of C-ERR-4 is there and holds something a caller can use."""
+    assert run.misshapen({**ERROR, **change}, {"uf"}) == reason
+
+
+@pytest.mark.parametrize("missing", ["rule", "field"])
+def test_misshapen_reports_a_missing_rule_or_field(missing: str) -> None:
+    """Null is an answer for `rule`; leaving it out is not."""
+    error = {k: v for k, v in ERROR.items() if k != missing}
+    assert run.misshapen(error, {"uf"}) == "the error has no rule or no field"
+
+
+def test_field_names_are_the_parameters_the_options_and_the_record_fields() -> None:
+    """An unknown option or record field that the case passes is a name too."""
+    case: run.Case = {"id": "x", "fn": "pixCode.build", "args": [{"ammount": "1"}], "options": {"mod": 1}, "expect": {}}
+    assert {"ammount", "mod", "options", "pixKey"} <= run.field_names(case)
 
 
 def test_run_replays_the_network_cases_of_an_apis_package(

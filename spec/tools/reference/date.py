@@ -95,7 +95,7 @@ def get_holidays(contract, year, opts):
         d = rule_date(r["rule"], year)
         if d and d.year == year and in_force(r, d):
             out.append({"date": d.isoformat(), "name": r["name"], "scope": r["uf"]})
-    return sorted(out, key=lambda h: (h["date"], h["scope"]))
+    return sorted(out, key=lambda h: (h["date"], h["scope"], h["name"]))
 
 
 def answer(contract, case):

@@ -1,5 +1,6 @@
 [package]
 name = "brasil_interface"
+publish = false # until the release job exists (docs/ci-security.md)
 description = "Brazilian documents, municipalities, holidays, amounts in words, Pix codes and boletos from one cited spec"
 readme = "README.md"
 keywords = ["brazil", "cpf", "cnpj", "validation", "boleto"]

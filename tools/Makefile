@@ -24,9 +24,6 @@ test: ## pytest, codegen and the contract check, under branch coverage
 	$(COV) combine -q
 	$(COV) report --show-missing --skip-covered --fail-under=$(COVER_MIN)
 
-conformance: ## Every unit's conformance run exercises the runner and the fuzzer
-	@echo "tools: exercised by every unit's conformance"
+ci: fmt lint test
 
-ci: fmt lint test conformance
-
-.PHONY: fmt lint test conformance ci
+.PHONY: fmt lint test ci

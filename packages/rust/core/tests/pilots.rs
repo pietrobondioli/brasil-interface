@@ -5,7 +5,11 @@ use brasil_interface::date;
 
 #[test]
 fn a_line_as_long_as_the_other_type_has_the_wrong_shape() {
-    let kind = |value: String| boleto::get_info(&value).err().map(|error| error.kind());
+    let kind = |value: String| {
+        boleto::get_info(&value)
+            .err()
+            .map(|error| error.kind.as_str())
+    };
     assert_eq!(
         kind(format!("836{}", "0".repeat(44))),
         Some("invalid_input")

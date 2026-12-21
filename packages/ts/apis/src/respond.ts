@@ -15,9 +15,9 @@ function nativeOptions({ timeout, ...rest }: Record<string, unknown>): Record<st
 }
 
 function errorReply(e: BrasilInterfaceApiError): unknown {
-  const { kind, function: fn, retryAfter } = e;
+  const { kind, function: fn, message, rule, field, retryAfter } = e;
   const wait = retryAfter === null ? {} : { retryAfter: Math.round(retryAfter / 1000) };
-  return { error: { kind, function: fn, ...wait } };
+  return { error: { kind, function: fn, message, rule, field, ...wait } };
 }
 
 export async function respond(line: string): Promise<unknown> {

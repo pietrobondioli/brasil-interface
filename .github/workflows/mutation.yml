@@ -70,7 +70,7 @@ jobs:
   ratchet:
     name: Mutation ratchet
     needs: mutation
-    if: always() && needs.mutation.result != 'skipped'
+    if: always() # also when no unit has the target: a baseline unit without a result is a drop
     runs-on: ubuntu-latest
     permissions:
       contents: read

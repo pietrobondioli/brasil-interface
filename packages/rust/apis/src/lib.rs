@@ -33,8 +33,10 @@ pub struct ClientOptions {
     pub user_agent: Option<String>,
 }
 
-/// Error kinds of the API clients (C-ERR-2, C-ERR-4).
+/// Error kinds of the API clients (C-ERR-2, C-ERR-4). A new kind can come in a later version, so a
+/// `match` needs a `_` arm.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum ApiErrorKind {
     /// Connection failed before a reply.
     Network,
@@ -73,6 +75,7 @@ impl ApiErrorKind {
 
 /// Error from an API client (C-ERR-3 fields).
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct ApiError {
     /// The kind, as in C-ERR-2.
     pub kind: ApiErrorKind,
@@ -80,6 +83,8 @@ pub struct ApiError {
     pub function: &'static str,
     /// English message for humans.
     pub message: String,
+    /// Id of the spec rule that failed, when the error says it.
+    pub rule: Option<&'static str>,
     /// The argument name, for `InvalidArgument` and `InvalidInput`.
     pub field: Option<&'static str>,
     /// How long the API asked to wait, on `RateLimited`, when it said so.
@@ -92,6 +97,7 @@ impl ApiError {
             kind,
             function,
             message: message.into(),
+            rule: None,
             field: None,
             retry_after: None,
         }

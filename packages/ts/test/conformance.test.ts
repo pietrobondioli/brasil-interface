@@ -38,7 +38,8 @@ const cases: Case[] = readdirSync(DIR)
 /** The response run.py accepts for a case. */
 function wanted(c: Case): unknown {
   if (c.expect.error !== undefined) {
-    return { error: { kind: c.expect.error.kind, function: c.fn } };
+    const { kind } = c.expect.error;
+    return { error: expect.objectContaining({ kind, function: c.fn }) as unknown };
   }
   if (c.expect.matches !== undefined) {
     return { returns: expect.stringMatching(new RegExp(`^(?:${c.expect.matches})$`, "u")) };

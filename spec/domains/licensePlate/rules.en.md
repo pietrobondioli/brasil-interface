@@ -1,6 +1,6 @@
 # Vehicle plate (`licensePlate`)
 
-> Catalog (generated, do not edit): family `vehicles` · `licensePlate.convertToMercosul` (consensus, cited), `licensePlate.format` (official, read), `licensePlate.generate` (official, read), `licensePlate.getFormat` (official, read), `licensePlate.isValid` (official, read), `licensePlate.parse` (pending)
+> Catalog (generated, do not edit): family `vehicles` · `licensePlate.convertToMercosul` (consensus, cited, no contract yet), `licensePlate.format` (official, read, no contract yet), `licensePlate.generate` (official, read, no contract yet), `licensePlate.getFormat` (official, read, no contract yet), `licensePlate.isValid` (official, read, no contract yet), `licensePlate.parse` (pending)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 

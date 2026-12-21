@@ -1,7 +1,7 @@
 import { mask, valueAt, weightedSum } from "../digits.js";
 import { BrasilInterfaceError } from "../errors.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { type Mode, modeOf, rejectUndeclared } from "../options.js";
+import { type Mode, modeOf, rejectExtra, rejectUndeclared } from "../options.js";
 import { ufOf } from "../uf.js";
 
 export interface IsValidOptions {
@@ -44,13 +44,17 @@ export function isValid(value: string, uf: string, options?: IsValidOptions): bo
   return s !== undefined && checkDigitsOk(s);
 }
 
-export function format(value: string, uf: string): string {
+export function format(value: string, uf: string): string;
+export function format(value: string, uf: string, extra?: unknown): string {
+  rejectExtra("ie.format", extra);
   requireSupported("ie.format", uf);
   const s = canonicalOrThrow("ie.format", value, SHAPE);
   return mask(s.length === COMMERCIAL_LENGTH ? COMMERCIAL_MASK : RURAL_MASK, s);
 }
 
-export function parse(value: string, uf: string): string {
+export function parse(value: string, uf: string): string;
+export function parse(value: string, uf: string, extra?: unknown): string {
+  rejectExtra("ie.parse", extra);
   requireSupported("ie.parse", uf);
   return canonicalOrThrow("ie.parse", value, SHAPE);
 }

@@ -209,7 +209,7 @@ pub fn is_valid(value: &str) -> bool {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidInput`] when the value is not a Pix code; [`Error::InvalidCheckDigit`] when only
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not a Pix code; [`ErrorKind::InvalidCheckDigit`](crate::ErrorKind::InvalidCheckDigit) when only
 /// the CRC is wrong.
 pub fn get_info(value: &str) -> Result<PixCodeInfo, Error> {
     const FUNCTION: &str = "pixCode.getInfo";
@@ -225,7 +225,7 @@ pub fn get_info(value: &str) -> Result<PixCodeInfo, Error> {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidArgument`] when a field is outside its rule (`pixCode.R34`).
+/// [`ErrorKind::InvalidArgument`](crate::ErrorKind::InvalidArgument) when a field is outside its rule (`pixCode.R34`).
 pub fn build(fields: &PixCodeInput) -> Result<String, Error> {
     const FUNCTION: &str = "pixCode.build";
     let (key, name, city) = (
@@ -242,22 +242,28 @@ pub fn build(fields: &PixCodeInput) -> Result<String, Error> {
         pix += &tlv("02", description);
     }
     let checks = [
-        (text(key, 77) && !key.contains(' '), "bad pixKey"),
-        (text(name, 25), "bad merchantName"),
-        (text(city, 15), "bad merchantCity"),
-        (fields.amount.as_deref().is_none_or(is_amount), "bad amount"),
-        (is_txid(txid), "bad txid"),
+        (text(key, 77) && !key.contains(' '), "pixKey", "bad pixKey"),
+        (text(name, 25), "merchantName", "bad merchantName"),
+        (text(city, 15), "merchantCity", "bad merchantCity"),
+        (
+            fields.amount.as_deref().is_none_or(is_amount),
+            "amount",
+            "bad amount",
+        ),
+        (is_txid(txid), "txid", "bad txid"),
         (
             fields.description.as_deref().is_none_or(|d| text(d, 72)),
+            "description",
             "bad description",
         ),
         (
             pix.len() <= MAX_TEMPLATE,
+            "description",
             "pixKey and description are too long together",
         ),
     ];
-    if let Some((_, message)) = checks.into_iter().find(|(ok, _)| !ok) {
-        return Err(invalid_argument(FUNCTION, message));
+    if let Some((_, field, message)) = checks.into_iter().find(|(ok, ..)| !ok) {
+        return Err(invalid_argument(FUNCTION, field, message));
     }
     let amount = fields.amount.as_deref().map(|a| tlv("54", a));
     let body = [

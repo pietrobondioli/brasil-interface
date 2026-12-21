@@ -25,7 +25,7 @@ KINDS = {"predicate", "format", "parse", "generate", "inspect", "lookup", "list"
 PROVENANCE = {"official", "consensus", "none", "unverified"}
 SOURCE_STATUS = {"read", "cited", "unconfirmed"}
 STATUS = {"ship", "hold"}
-DOC = {"written", "pending"}
+DOC = {"written", "uncontracted", "pending"}
 RANK = {"read": 0, "cited": 1, "unconfirmed": 2}
 DEC = re.compile(r"^DEC-\d+$")
 RULE_ID = re.compile(r"`([a-zA-Z0-9]+\.R\d+)`")
@@ -99,7 +99,8 @@ def header(domain, fs, lang):
             return f"`{f['id']}` ({'hold' if lang == 'en' else 'em espera'}, {f['hold']['decision']})"
         if f["doc"] == "pending":
             return f"`{f['id']}` ({'pending' if lang == 'en' else 'pendente'})"
-        return f"`{f['id']}` ({f['provenance']}, {f['sourceStatus']})"
+        gap = "" if f["doc"] == "written" else ", no contract yet" if lang == "en" else ", ainda sem contrato"
+        return f"`{f['id']}` ({f['provenance']}, {f['sourceStatus']}{gap})"
     items = ", ".join(item(f) for f in fs)
     if lang == "en":
         return f"> Catalog (generated, do not edit): family `{fam}` · {items}"
@@ -139,8 +140,8 @@ def errors(cat, sources, write):
                 errs.append(f"{fid}: pending or held, so provenance must be unverified and sourceStatus null")
         elif f["sourceStatus"] not in SOURCE_STATUS | {None}:
             errs.append(f"{fid}: unknown sourceStatus")
-        if f["doc"] == "written" and f["status"] == "hold":
-            errs.append(f"{fid}: a held function cannot have doc written")
+        if f["doc"] != "pending" and f["status"] == "hold":
+            errs.append(f"{fid}: a held function has its doc pending")
     for group in ("dataTables", "cliCommands", "mcpTools"):
         for x in cat[group]:
             if x["status"] not in STATUS or x.get("doc") not in DOC:
@@ -157,7 +158,7 @@ def errors(cat, sources, write):
 
     for d, dfs in sorted(by_domain.items()):
         has_doc = [doc_path(d, l).exists() for l in LANGS]
-        written = [f for f in dfs if f["doc"] == "written"]
+        written = [f for f in dfs if f["doc"] != "pending"]  # specified, with or without a contract
         if written and not all(has_doc):
             errs.append(f"{d}: functions marked written but rules.pt-br.md and rules.en.md are not both present")
             continue
@@ -189,14 +190,14 @@ def errors(cat, sources, write):
             for f in dfs:
                 row = fn_rows.get(f["op"])
                 if row is None:
-                    if f["doc"] == "written":
+                    if f["doc"] != "pending":
                         errs.append(f"{f['id']}: written, but no row in the Functions table of rules.{lang}.md")
                     continue
                 if f["status"] == "hold" and HOLD_WORD[lang] not in row:
                     errs.append(f"{f['id']}: held, so its row in rules.{lang}.md must say {HOLD_WORD[lang]}")
                 elif f["status"] == "ship" and f["doc"] == "pending" and PENDING_WORD[lang] not in row:
                     errs.append(f"{f['id']}: pending, so its row in rules.{lang}.md must say {PENDING_WORD[lang]}")
-                elif f["doc"] == "written" and (PENDING_WORD[lang] in row or HOLD_WORD[lang] in row):
+                elif f["doc"] != "pending" and (PENDING_WORD[lang] in row or HOLD_WORD[lang] in row):
                     errs.append(f"{f['id']}: written, but its row in rules.{lang}.md is marked pending or hold")
             want = header(d, dfs, lang)
             if len(lines) < 3 or lines[2] != want:
@@ -208,6 +209,24 @@ def errors(cat, sources, write):
             for sid in set(SOURCE_LIKE.findall(texts[lang])):
                 if sid not in src:
                     errs.append(f"{d}: rules.{lang}.md cites `{sid}`, which is not in sources.json")
+    return errs
+
+
+def contract_errors(cat):
+    """A written function has a contract entry, no other function has one, and every rule that a contract function follows has a case."""
+    contracts = {c["domain"]: c for c in (json.loads(p.read_text()) for p in sorted(SPEC.glob("domains/*/contract.json")))}
+    have = {f"{d}.{op}" for d, c in contracts.items() for op in c["functions"]}
+    written = {f["id"] for f in cat["functions"] if f["doc"] == "written"}
+    errs = [f"{i}: written, but no contract has it: mark it uncontracted, or write the contract" for i in sorted(written - have)]
+    errs += [f"{i}: in a contract, so its doc status must be written" for i in sorted(have - written)]
+    for d, c in contracts.items():
+        cased = {r for k in c["cases"] for r in k["rules"]}
+        # A rule that only a held or pending function follows cannot have a case yet.
+        follows = {f"{d}.{n}": ops for n, ops, _, _ in rule_rows(d, [f["op"] for f in cat["functions"] if f["domain"] == d])}
+        for r in c["rules"]:
+            waits = follows.get(r["id"]) and not follows[r["id"]] & set(c["functions"])
+            if not (r["id"] in cased or r.get("docOnly") or waits):
+                errs.append(f"{r['id']}: no case cites it (contract-format.md, traceability check)")
     return errs
 
 
@@ -277,13 +296,15 @@ def render(cat):
         "Generated by `spec/tools/catalog.py` from `catalog.json`. Do not edit by hand.",
         "",
         f"Catalog {cat['catalogVersion']}, spec {cat['specVersion']}. {len(fs)} functions: "
-        f"{count[('ship', 'written')]} ship with a written behaviour doc, {count[('ship', 'pending')]} ship with the doc pending, "
+        f"{count[('ship', 'written')]} ship with a written behaviour doc, {count[('ship', 'uncontracted')]} ship with a doc and no contract yet, "
+        f"{count[('ship', 'pending')]} ship with the doc pending, "
         f"{sum(f['status'] == 'hold' for f in fs)} on hold. {sum(f['inBrazilianUtils'] for f in fs)} share an id with brazilian-utils. "
         f"{len(cat['dataTables'])} data tables, "
         f"{len(cat['cliCommands'])} CLI commands, {len(cat['mcpTools'])} MCP tools.",
         "",
         "A **pending** doc means the behaviour is not specified yet: no signature, output shape or provenance is claimed, "
         "and the provenance reads `unverified`. Sources listed for pending items are leads, not evidence. "
+        "An **uncontracted** doc specifies the function, but no contract has it yet. "
         "Only functions with a written doc may be implemented.",
         "",
         "Provenance: " + ", ".join(f"{k} {v}" for k, v in sorted(Counter(f["provenance"] for f in fs).items())) + ".",
@@ -323,7 +344,7 @@ def main():
     check = "--check" in sys.argv
     cat = json.loads(CATALOG.read_text())
     sources = json.loads(SOURCES.read_text())["sources"]
-    errs = errors(cat, sources, write=not check) + version_errors(cat) + evidence_errors(sources) + parameter_name_errors()
+    errs = errors(cat, sources, write=not check) + contract_errors(cat) + version_errors(cat) + evidence_errors(sources) + parameter_name_errors()
     md = render(cat)
     if check:
         if not OUT.exists() or OUT.read_text() != md:

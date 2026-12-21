@@ -7,7 +7,7 @@ import runpy
 import sys
 import time
 from collections.abc import Iterator
-from email.utils import parsedate_to_datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -35,7 +35,10 @@ def running(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[server.
     (spec / "two.json").write_text(json.dumps(two), encoding="utf-8")
     fixtures = {
         "closed": [exchange("/a", {"close": True})],
-        "later": [exchange("/a", {"status": 429, "headers": {"retry-after": "http-date+30"}})],
+        "later": [
+            exchange("/a", {"status": 429, "headers": {"retry-after": f"{form}+30"}}) for form in server.DATE_FORMATS
+        ],
+        "plus": [exchange("/a", {"status": 429, "headers": {"retry-after": "+30"}})],
     }
     (extra / "demo.json").write_text(json.dumps({"fixtures": fixtures}), encoding="utf-8")
     monkeypatch.setattr(server, "ROOT", tmp_path)
@@ -84,9 +87,11 @@ def test_an_extra_fixture_can_drop_the_connection_or_send_a_date_from_now(runnin
     """The two reply forms the spec fixtures do not have."""
     with pytest.raises(http.client.RemoteDisconnected):
         get(running, "/s1/demo/closed/a")
-    status, headers, _ = get(running, "/s1/demo/later/a")
-    seconds = parsedate_to_datetime(headers["retry-after"]).timestamp() - time.time()
-    assert (status, 27 < seconds <= 30) == (429, True)
+    for form in server.DATE_FORMATS.values():
+        status, headers, _ = get(running, "/s1/demo/later/a")
+        sent = datetime.strptime(headers["retry-after"], form).replace(tzinfo=UTC)
+        assert (status, 27 < sent.timestamp() - time.time() <= 30) == (429, True)
+    assert get(running, "/s1/demo/plus/a")[1]["retry-after"] == "+30"
 
 
 def test_a_request_the_handler_cannot_route_prints_no_traceback(

@@ -4,10 +4,17 @@ import { boleto, currency, date, ie, municipality, pixCode } from "../src/index.
 import { thrown } from "./helpers.js";
 
 describe("options", () => {
-  it("treats a null uf or asOf as absent", () => {
-    expect(date.isHoliday("2026-12-25", { uf: null as never })).toBe(true);
+  it("refuses a null uf or asOf, and takes undefined as absent", () => {
     const line = "00190500954014481606906809350314337370000000100";
-    expect(boleto.getInfo(line, { asOf: null as never })).toEqual(boleto.getInfo(line));
+    const calls = {
+      uf: () => date.isHoliday("2026-12-25", { uf: null as never }),
+      asOf: () => boleto.getInfo(line, { asOf: null as never }),
+    };
+    for (const [field, call] of Object.entries(calls)) {
+      expect(thrown(call)).toMatchObject({ kind: "invalid_argument", field });
+    }
+    expect(date.isHoliday("2026-12-25", {})).toBe(true);
+    expect(boleto.getInfo(line, {})).toEqual(boleto.getInfo(line));
   });
 
   it("checks the UF before the value", () => {

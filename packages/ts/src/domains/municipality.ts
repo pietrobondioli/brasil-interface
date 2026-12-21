@@ -1,6 +1,7 @@
 import { municipalityMunicipalities as rows } from "../generated/municipalityMunicipalities.js";
 import { bounded, canonical, collapse, type Shape } from "../normalise.js";
 import { ufOf } from "../uf.js";
+import { rejectExtra } from "../options.js";
 
 export interface MunicipalityInfo {
   readonly code: string;
@@ -23,13 +24,17 @@ function fold(name: string): string {
     .join("");
 }
 
-export function getByCode(code: string): MunicipalityInfo | null {
+export function getByCode(code: string): MunicipalityInfo | null;
+export function getByCode(code: string, extra?: unknown): MunicipalityInfo | null {
+  rejectExtra("municipality.getByCode", extra);
   const s = canonical(code, CODE);
   const row = rows.find(([known]) => known === s);
   return row === undefined ? null : { code: row[0], name: row[1], uf: row[2] };
 }
 
-export function getCodeByName(name: string, uf: string): string | null {
+export function getCodeByName(name: string, uf: string): string | null;
+export function getCodeByName(name: string, uf: string, extra?: unknown): string | null {
+  rejectExtra("municipality.getCodeByName", extra);
   const state = ufOf("municipality.getCodeByName", uf);
   const wanted = bounded(name);
   if (wanted === undefined || wanted === "") {

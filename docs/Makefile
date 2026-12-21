@@ -2,9 +2,6 @@
 SHELL := bash
 .SHELLFLAGS := -euo pipefail -c
 
-fmt:
-	@echo ok
-
 lint: ## astro check (types and content schema, strictest tsconfig)
 	npx astro check
 
@@ -16,6 +13,6 @@ conformance: ## Build the site; starlight-links-validator fails it on any broken
 
 ci:
 	npm ci
-	$(MAKE) fmt lint test conformance
+	$(MAKE) lint test conformance
 
-.PHONY: fmt lint test conformance ci
+.PHONY: lint test conformance ci

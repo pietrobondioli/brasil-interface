@@ -25,11 +25,9 @@ fn verdict(case: &Value, got: &Value) -> Result<Option<String>, Box<dyn Error>> 
     let expect = &get(case, "expect");
     if let Some(error) = expect.get("error") {
         let want = json!({ "kind": get(error, "kind"), "function": get(case, "fn") });
-        let mut plain = get(got, "error").clone();
-        let waited = plain
-            .as_object_mut()
-            .and_then(|e| e.remove("retryAfter"))
-            .and_then(|v| v.as_f64());
+        let reply = get(got, "error");
+        let plain = json!({ "kind": get(reply, "kind"), "function": get(reply, "function") });
+        let waited = get(reply, "retryAfter").as_f64();
         // A Retry-After date is read a moment after the server wrote it.
         let ok = match (get(error, "retryAfter").as_f64(), waited) {
             (Some(want), Some(got)) => (want - got).abs() <= 2.0,

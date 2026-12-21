@@ -29,12 +29,20 @@ function wanted(c: Case): unknown {
     return { returns: c.expect.returns };
   }
   const { kind, retryAfter } = c.expect.error;
-  if (retryAfter === undefined) {
-    return { error: expect.objectContaining({ kind, function: c.fn }) as unknown };
-  }
   const wait =
-    retryAfter === null ? {} : { retryAfter: expect.closeTo(retryAfter, -Math.log10(4)) as number };
-  return { error: { kind, function: c.fn, ...wait } };
+    typeof retryAfter === "number" ? expect.closeTo(retryAfter, -Math.log10(4)) : undefined;
+  return { error: { kind, function: c.fn, retryAfter: wait as unknown } };
+}
+
+/** The part of a response run.py compares. `retryAfter` counts only when the case names it. */
+function compared(c: Case, response: unknown): unknown {
+  const { error } = response as { error?: Record<string, unknown> };
+  if (error === undefined) {
+    return response;
+  }
+  const { kind, function: fn, retryAfter } = error;
+  const named = c.expect.error?.retryAfter !== undefined;
+  return { error: { kind, function: fn, retryAfter: named ? retryAfter : undefined } };
 }
 
 let replay: Replay;
@@ -57,7 +65,7 @@ describe.concurrent("conformance cases", () => {
       const options = { ...c.options, baseUrl, ...own };
       const got = await respond(JSON.stringify({ fn: c.fn, args: c.args, options }));
       const unmet = await fetch(`${replay.url}/_check/${key}`);
-      expect(got).toEqual(wanted(c));
+      expect(compared(c, got)).toEqual(wanted(c));
       expect(await unmet.text()).toBe("");
     },
     SLOWEST,
@@ -74,7 +82,13 @@ describe("respond", () => {
 
   it("defaults missing args and options", async () => {
     expect(await respond(JSON.stringify({ fn: "bcbSgs.getSeries" }))).toEqual({
-      error: { kind: "invalid_argument", function: "bcbSgs.getSeries" },
+      error: {
+        kind: "invalid_argument",
+        function: "bcbSgs.getSeries",
+        message: "bcbSgs.getSeries: code must be 1 or more",
+        rule: null,
+        field: "code",
+      },
     });
   });
 });

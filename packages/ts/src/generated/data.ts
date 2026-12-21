@@ -15,39 +15,6 @@ export const cpfRegions = {
 } as const satisfies Readonly<Record<string, readonly string[]>>;
 export type CpfRegionsKey = keyof typeof cpfRegions;
 
-// voterId.R3
-export const voterIdUfCodes = {
-  "01": "SP",
-  "02": "MG",
-  "03": "RJ",
-  "04": "RS",
-  "05": "BA",
-  "06": "PR",
-  "07": "CE",
-  "08": "PE",
-  "09": "SC",
-  "10": "GO",
-  "11": "MA",
-  "12": "PB",
-  "13": "PA",
-  "14": "ES",
-  "15": "PI",
-  "16": "RN",
-  "17": "AL",
-  "18": "MT",
-  "19": "MS",
-  "20": "DF",
-  "21": "SE",
-  "22": "AM",
-  "23": "RO",
-  "24": "AC",
-  "25": "AP",
-  "26": "RR",
-  "27": "TO",
-  "28": "Exterior",
-} as const satisfies Readonly<Record<string, string>>;
-export type VoterIdUfCodesKey = keyof typeof voterIdUfCodes;
-
 /** One row of `dateHolidays` (date.R14). */
 export interface DateHolidaysRow {
   readonly uf: string;
@@ -523,3 +490,36 @@ export const dateHolidays: readonly DateHolidaysRow[] = [
     name: null,
   },
 ];
+
+// voterId.R3
+export const voterIdUfCodes = {
+  "01": "SP",
+  "02": "MG",
+  "03": "RJ",
+  "04": "RS",
+  "05": "BA",
+  "06": "PR",
+  "07": "CE",
+  "08": "PE",
+  "09": "SC",
+  "10": "GO",
+  "11": "MA",
+  "12": "PB",
+  "13": "PA",
+  "14": "ES",
+  "15": "PI",
+  "16": "RN",
+  "17": "AL",
+  "18": "MT",
+  "19": "MS",
+  "20": "DF",
+  "21": "SE",
+  "22": "AM",
+  "23": "RO",
+  "24": "AC",
+  "25": "AP",
+  "26": "RR",
+  "27": "TO",
+  "28": "Exterior",
+} as const satisfies Readonly<Record<string, string>>;
+export type VoterIdUfCodesKey = keyof typeof voterIdUfCodes;

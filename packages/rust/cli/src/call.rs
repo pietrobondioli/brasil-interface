@@ -17,6 +17,8 @@ pub enum Failure {
         kind: &'static str,
         function: &'static str,
         message: String,
+        rule: Option<&'static str>,
+        field: Option<&'static str>,
         /// On `rate_limited`, how long the API asked to wait.
         retry_after: Option<Duration>,
     },
@@ -58,9 +60,11 @@ impl Failure {
 impl From<Error> for Failure {
     fn from(error: Error) -> Self {
         Self::Library {
-            kind: error.kind(),
-            function: error.function(),
-            message: error.message().to_owned(),
+            kind: error.kind.as_str(),
+            function: error.function,
+            message: error.message.to_owned(),
+            rule: error.rule,
+            field: error.field,
             retry_after: None,
         }
     }
@@ -72,6 +76,8 @@ impl From<ApiError> for Failure {
             kind: error.kind.as_str(),
             function: error.function,
             message: error.message,
+            rule: error.rule,
+            field: error.field,
             retry_after: error.retry_after,
         }
     }

@@ -2,7 +2,7 @@ import { BrasilInterfaceError } from "../errors.js";
 import { allSame, DIGITS, mask, mod11, randomChars, valueAt, weightedSum } from "../digits.js";
 import { type CpfRegionsKey, cpfRegions } from "../generated/data.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { flagOf, rejectUndeclared } from "../options.js";
+import { flagOf, rejectExtra, rejectUndeclared } from "../options.js";
 
 export interface FormatOptions {
   obfuscate?: boolean;
@@ -39,25 +39,29 @@ function build(): string {
   return `${base}${dv1}${mod11(weightedSum(`${base}${dv1}`, W2))}`;
 }
 
-export function isValid(value: string): boolean {
+export function isValid(value: string): boolean;
+export function isValid(value: string, extra?: unknown): boolean {
+  rejectExtra("cpf.isValid", extra);
   const s = canonical(value, SHAPE);
   return s !== undefined && valid(s);
 }
 
 export function format(value: string, options?: FormatOptions): string {
   rejectUndeclared("cpf.format", ["obfuscate"], options);
-  const obfuscate = flagOf("cpf.format", options?.obfuscate);
+  const obfuscate = flagOf("cpf.format", "obfuscate", options?.obfuscate);
   const s = canonicalOrThrow("cpf.format", value, SHAPE);
   return mask(MASK, obfuscate ? `***${s.slice(3, 9)}**` : s);
 }
 
-export function parse(value: string): string {
+export function parse(value: string): string;
+export function parse(value: string, extra?: unknown): string {
+  rejectExtra("cpf.parse", extra);
   return canonicalOrThrow("cpf.parse", value, SHAPE);
 }
 
 export function generate(options?: GenerateOptions): string {
   rejectUndeclared("cpf.generate", ["formatted"], options);
-  const formatted = flagOf("cpf.generate", options?.formatted);
+  const formatted = flagOf("cpf.generate", "formatted", options?.formatted);
   let s = build();
   while (!valid(s)) {
     s = build();
@@ -65,7 +69,9 @@ export function generate(options?: GenerateOptions): string {
   return formatted ? mask(MASK, s) : s;
 }
 
-export function getInfo(value: string): CpfInfo {
+export function getInfo(value: string): CpfInfo;
+export function getInfo(value: string, extra?: unknown): CpfInfo {
+  rejectExtra("cpf.getInfo", extra);
   const s = canonicalOrThrow("cpf.getInfo", value, SHAPE);
   if (allSame(s)) {
     throw new BrasilInterfaceError(

@@ -1,7 +1,9 @@
 """Named properties: they hold on good answers and report the first violation."""
 
+import pytest
+
 from tools.conformance.evalproc import JSON, Call, Response
-from tools.conformance.properties import check
+from tools.conformance.properties import CHECKS, check
 
 
 def responder(answers: dict[str, Response]) -> Call:
@@ -68,10 +70,9 @@ def test_format_parse_round_trip_reports_a_failed_format() -> None:
 
 
 def test_valid_iff_valid_formatted_holds_when_both_agree() -> None:
-    """Both forms get the same answer; a format that does not return is skipped."""
+    """Both forms get the same answer."""
     call = responder({"cpf.format": {"returns": "F"}, "cpf.isValid": {"returns": True}})
     assert check(call, "validIffValidFormatted", "cpf.format", ["g"], {}) is None
-    assert check(responder({"cpf.format": {"crash": "no"}}), "validIffValidFormatted", "cpf.format", ["g"], {}) is None
 
 
 def test_valid_iff_valid_formatted_reports_a_disagreement() -> None:
@@ -96,7 +97,16 @@ def test_normalisation_idempotent_reports_a_second_parse_that_changes() -> None:
         return {"crash": "no"}
 
     assert check(call, "normalisationIdempotent", "cpf.parse", ["g", "x"], {}) == "parse not idempotent on 'g'"
-    assert check(responder({}), "normalisationIdempotent", "cpf.parse", ["x"], {}) is None
+    echo = responder({"cpf.generate": {"returns": "p"}, "cpf.parse": {"returns": "p"}})
+    assert check(echo, "normalisationIdempotent", "cpf.parse", [], {}) is None
+
+
+@pytest.mark.parametrize("name", sorted(CHECKS))
+def test_a_property_with_nothing_to_check_fails(name: str) -> None:
+    """A library whose parse, format and isValid give no value, or whose generate fails, proves nothing."""
+    broken = responder({"cpf.generate": {"returns": "g"}})
+    assert check(broken, name, "cpf.parse", ["x"], {}) == f"{name}: nothing to check in 101 inputs"
+    assert check(responder({}), name, "cpf.parse", [], {}) == f"{name}: nothing to check in 100 inputs"
 
 
 def test_strict_implies_permissive_reports_a_strict_only_value() -> None:

@@ -1,20 +1,20 @@
 //! State registration (inscrição estadual), SP only so far (`ie.R1`-`ie.R9`).
 //!
-//! Every function takes the UF. A UF with no written rules gives [`Error::Unsupported`], whatever
+//! Every function takes the UF. A UF with no written rules gives [`ErrorKind::Unsupported`](crate::ErrorKind::Unsupported), whatever
 //! the value.
 //!
 //! ```
 //! use brasil_interface::ie;
 //! assert_eq!(ie::is_valid("110.042.490.114", "SP"), Ok(true));
 //! assert_eq!(ie::format("P011004243002", "sp").unwrap(), "P-01100424.3/002");
-//! assert_eq!(ie::is_valid("110.042.490.114", "MG").unwrap_err().kind(), "unsupported");
+//! assert_eq!(ie::is_valid("110.042.490.114", "MG").unwrap_err().kind.as_str(), "unsupported");
 //! ```
 
-use crate::Error;
 use crate::check::{digits, weighted};
 use crate::error::{invalid_input, unsupported};
 use crate::norm::{all_digits, canonical, mask};
 use crate::uf;
+use crate::{Error, ErrorKind};
 
 const SEPARATORS: [char; 4] = ['.', '-', '/', ' '];
 const LENGTHS: [usize; 2] = [12, 13];
@@ -60,7 +60,7 @@ fn digit_ok(d: &[u32], weights: &[u32], target: usize) -> bool {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidArgument`] when `uf` is not one of the 27 codes; [`Error::Unsupported`] when its
+/// [`ErrorKind::InvalidArgument`](crate::ErrorKind::InvalidArgument) when `uf` is not one of the 27 codes; [`ErrorKind::Unsupported`](crate::ErrorKind::Unsupported) when its
 /// rules are not written yet. A bad value is not an error: it gives `false`.
 pub fn is_valid(value: &str, uf: &str) -> Result<bool, Error> {
     is_valid_with(value, uf, IsValidOptions::default())
@@ -76,7 +76,7 @@ pub fn is_valid_with(value: &str, uf: &str, options: IsValidOptions) -> Result<b
     let IsValidOptions { mode: _ } = options;
     let s = match normalise("ie.isValid", value, uf) {
         Ok(s) => s,
-        Err(Error::InvalidInput { .. }) => return Ok(false),
+        Err(error) if error.kind == ErrorKind::InvalidInput => return Ok(false),
         Err(error) => return Err(error),
     };
     // `digits` drops the `P`, so both forms have their first check digit at position 9.
@@ -90,8 +90,8 @@ pub fn is_valid_with(value: &str, uf: &str, options: IsValidOptions) -> Result<b
 ///
 /// # Errors
 ///
-/// [`Error::InvalidArgument`] and [`Error::Unsupported`] for the UF, as [`is_valid`];
-/// [`Error::InvalidInput`] when the value has another shape.
+/// [`ErrorKind::InvalidArgument`](crate::ErrorKind::InvalidArgument) and [`ErrorKind::Unsupported`](crate::ErrorKind::Unsupported) for the UF, as [`is_valid`];
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value has another shape.
 pub fn format(value: &str, uf: &str) -> Result<String, Error> {
     let s = normalise("ie.format", value, uf)?;
     let pattern = if s.starts_with('P') {
@@ -126,8 +126,11 @@ mod tests {
 
     #[test]
     fn the_uf_is_checked_before_the_value() {
-        assert_eq!(is_valid("", "XX").unwrap_err().kind(), "invalid_argument");
-        assert_eq!(parse("", "MG").unwrap_err().kind(), "unsupported");
+        assert_eq!(
+            is_valid("", "XX").unwrap_err().kind.as_str(),
+            "invalid_argument"
+        );
+        assert_eq!(parse("", "MG").unwrap_err().kind.as_str(), "unsupported");
         assert_eq!(is_valid("", "SP"), Ok(false));
         assert_eq!(parse("PP1004243002", "SP"), Err(invalid_input("ie.parse")));
     }

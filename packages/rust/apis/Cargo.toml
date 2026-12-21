@@ -1,5 +1,6 @@
 [package]
 name = "brasil_interface_apis"
+publish = false # until the release job exists (docs/ci-security.md)
 description = "Clients for official Brazilian public APIs (Banco Central SGS, IBGE)"
 readme = "README.md"
 keywords = ["brazil", "ibge", "bcb", "selic", "api"]

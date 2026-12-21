@@ -190,7 +190,6 @@ A value with no `cases` entry gets none of the selected rules (the other rules s
   "returns": { "type": "bool" },
   "rules":   ["voterId.R1", "voterId.R2", "voterId.R3", "voterId.R4", "voterId.R5", "voterId.R6", "voterId.R7", "voterId.R8", "voterId.R9"],
   "errors":  ["invalid_argument"],       // kinds this function may raise (C-ERR-1/2), in any language; see "Errors" below
-  "proofs":  ["Brasil.VoterId.isValid_iff_rules"],
   "oracle":  {
     "lean": "Brasil.VoterId.isValid",
     "fuzz": { "lengths": [0, 20], "classes": ["digits", "separators", "letters", "lowercase", "whitespace", "unicode-digits", "near-valid"] }
@@ -282,7 +281,7 @@ The Lean project exposes one executable, `oracle`, with four commands. All speak
 | `oracle eval` | JSON lines on stdin: `{"fn":"cpf.isValid","args":["…"],"options":{}}` | JSON lines: `{"returns": true}` or `{"error":"invalid_input"}` | harness `--fuzz`, fresh-oracle gate (10k inputs, new seed per CI run), nightly cross-language differential |
 | `oracle describe <domain>` | n/a | the descriptors of the Lean instances, as JSON | **descriptor parity**: CI diffs it with `contract.json` `rules[].descriptor`. The Lean code and the JSON cannot drift |
 
-Named properties for `expect.property` (each is also a Lean theorem): `formatParseRoundTrip`, `validIffValidFormatted`, `generateIsValid`, `strictImpliesPermissive`, `normalisationIdempotent`, `allSameRejected` (where the domain has `rejectAllSame`).
+Named properties for `expect.property` (checked by the runner on every language; for CPF, `validIffValidFormatted` and `allSameRejected` are also Lean theorems): `formatParseRoundTrip`, `validIffValidFormatted`, `generateIsValid`, `strictImpliesPermissive`, `normalisationIdempotent`, `allSameRejected` (where the domain has `rejectAllSame`).
 
 ## 8. How each consumer reads it
 
@@ -296,8 +295,7 @@ Named properties for `expect.property` (each is also a Lean theorem): `formatPar
 **Lean model** (`proofs/`):
 1. Hand-written per domain, using the generic `WeightedSum` structure that mirrors §4.1 (one generic mod-11 library).
 2. `oracle describe` must equal the contract descriptors (parity).
-3. Every name in `proofs[]` must exist (`lake build` + name check).
-4. R5-style rules (all-same rejection) are separate predicates, so the model says exactly what the rule says.
+3. R5-style rules (all-same rejection) are separate predicates, so the model says exactly what the rule says.
 
 **Conformance harness**: one shared runner and one shared fuzzer for all languages, over the `oracle eval` protocol.
 1. Every package ships an eval program that speaks the `oracle eval` JSON-lines protocol: it resolves `fn` in the generated registry, converts JSON args with the canonical-type adapters, calls, and prints `{"returns": …}`. Only the library's own error type becomes `{"error": kind}`; any other exception is a crash, so C-ERR-6 is tested.

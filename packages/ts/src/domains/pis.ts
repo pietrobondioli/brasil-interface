@@ -1,6 +1,6 @@
 import { DIGITS, mask, mod11, randomChars, valueAt, weightedSum } from "../digits.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { flagOf, rejectUndeclared } from "../options.js";
+import { flagOf, rejectExtra, rejectUndeclared } from "../options.js";
 
 export interface GenerateOptions {
   formatted?: boolean;
@@ -15,22 +15,28 @@ function valid(s: string): boolean {
   return s !== "00000000000" && mod11(weightedSum(s.slice(0, 10), W)) === valueAt(s, 10);
 }
 
-export function isValid(value: string): boolean {
+export function isValid(value: string): boolean;
+export function isValid(value: string, extra?: unknown): boolean {
+  rejectExtra("pis.isValid", extra);
   const s = canonical(value, SHAPE);
   return s !== undefined && valid(s);
 }
 
-export function format(value: string): string {
+export function format(value: string): string;
+export function format(value: string, extra?: unknown): string {
+  rejectExtra("pis.format", extra);
   return mask(MASK, canonicalOrThrow("pis.format", value, SHAPE));
 }
 
-export function parse(value: string): string {
+export function parse(value: string): string;
+export function parse(value: string, extra?: unknown): string {
+  rejectExtra("pis.parse", extra);
   return canonicalOrThrow("pis.parse", value, SHAPE);
 }
 
 export function generate(options?: GenerateOptions): string {
   rejectUndeclared("pis.generate", ["formatted"], options);
-  const formatted = flagOf("pis.generate", options?.formatted);
+  const formatted = flagOf("pis.generate", "formatted", options?.formatted);
   let s = "";
   do {
     const base = randomChars(10, DIGITS);

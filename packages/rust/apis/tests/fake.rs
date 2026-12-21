@@ -94,6 +94,22 @@ fn a_timeout_of_0_is_refused_by_every_function() {
     }
 }
 
+#[test]
+fn an_error_displays_its_function_kind_and_message() {
+    let options = ClientOptions {
+        timeout: Some(Duration::ZERO),
+        ..ClientOptions::default()
+    };
+    let shown = ibge::list_regions_with(options)
+        .err()
+        .map(|e| (e.to_string(), e.message));
+    let want = shown
+        .as_ref()
+        .map(|(_, message)| format!("ibge.listRegions (invalid_argument): {message}"));
+    assert!(want.is_some());
+    assert_eq!(shown.map(|(text, _)| text), want);
+}
+
 /// Each function that takes no options calls the public host. A child process runs them behind a
 /// proxy that refuses to connect, and the proxy sees which host they asked for.
 #[test]
@@ -140,7 +156,7 @@ fn calls_without_options() {
 }
 
 #[test]
-fn error_kinds_have_their_spec_names_and_errors_display_them() {
+fn error_kinds_have_their_spec_names() {
     use ApiErrorKind::{
         Auth, InvalidArgument, InvalidInput, Network, NotFound, RateLimited, Timeout, Upstream,
     };
@@ -156,12 +172,4 @@ fn error_kinds_have_their_spec_names_and_errors_display_them() {
     ] {
         assert_eq!(kind.as_str(), name);
     }
-    let error = ApiError {
-        kind: Upstream,
-        function: "ibge.listStates",
-        message: "HTTP 500".to_owned(),
-        field: None,
-        retry_after: None,
-    };
-    assert_eq!(error.to_string(), "ibge.listStates (upstream): HTTP 500");
 }

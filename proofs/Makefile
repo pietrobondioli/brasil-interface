@@ -8,6 +8,8 @@ SHELL := bash
 unexport LD_LIBRARY_PATH
 export NIX_CFLAGS_LINK :=
 
+# Words that let a proof hold without being proved, or compiled code differ from the model.
+FORBIDDEN := sorry|admit|native_decide|axiom|opaque|implemented_by|extern|unsafe
 ORACLE := .lake/build/bin/oracle
 comma := ,
 # Domains this model covers (comma list, as the runner takes them): descriptor parity, runner, fuzz.
@@ -16,11 +18,8 @@ comma := ,
 DOMAINS := cpf,cnh,pis,renavam,cnpj,voterId
 FUZZ_DOMAINS := cpf,pis,renavam,cnpj,voterId
 
-fmt: ## Formatting: Lean has no formatter in this unit (no-op)
-	@echo "fmt: no Lean formatter configured"
-
-lint: ## No sorry, admit or native_decide (the Lean linters run in every build: lakefile.toml)
-	@if grep -rnwE 'sorry|admit|native_decide' Brasil Brasil.lean Evidence Evidence.lean Oracle.lean; then echo "lint: sorry, admit or native_decide found"; exit 1; fi
+lint: ## No sorry, added axiom or way around the kernel (the Lean linters run in every build: lakefile.toml)
+	@if grep -rnwE '$(FORBIDDEN)' Brasil Brasil.lean Evidence Evidence.lean Oracle.lean; then echo "lint: found one of $(FORBIDDEN)"; exit 1; fi
 
 test: ## Build the model, the proofs and the oracle
 	lake build
@@ -38,6 +37,6 @@ conformance: ## Descriptor parity, runner and fuzz against the contract interpre
 	cd .. && python3 -E -s -m tools.conformance.run proofs --domains $(DOMAINS)
 	cd .. && python3 -E -s -m tools.conformance.fuzz proofs --domains $(FUZZ_DOMAINS) --n 10000
 
-ci: fmt lint test conformance ## All of the above, in order
+ci: lint test conformance ## All of the above, in order
 
-.PHONY: fmt lint test oracle conformance ci
+.PHONY: lint test oracle conformance ci

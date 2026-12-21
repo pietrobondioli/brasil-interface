@@ -803,6 +803,71 @@
    }
   },
   {
+   "id": "date.getHolidays.0015",
+   "fn": "date.getHolidays",
+   "args": [
+    2000
+   ],
+   "options": {},
+   "expect": {
+    "returns": [
+     {
+      "date": "2000-01-01",
+      "name": "Confraternização Universal",
+      "scope": "BR"
+     },
+     {
+      "date": "2000-04-21",
+      "name": "Sexta-feira Santa",
+      "scope": "BR"
+     },
+     {
+      "date": "2000-04-21",
+      "name": "Tiradentes",
+      "scope": "BR"
+     },
+     {
+      "date": "2000-05-01",
+      "name": "Dia do Trabalho",
+      "scope": "BR"
+     },
+     {
+      "date": "2000-09-07",
+      "name": "Independência do Brasil",
+      "scope": "BR"
+     },
+     {
+      "date": "2000-10-12",
+      "name": "Nossa Senhora Aparecida",
+      "scope": "BR"
+     },
+     {
+      "date": "2000-11-02",
+      "name": "Finados",
+      "scope": "BR"
+     },
+     {
+      "date": "2000-11-15",
+      "name": "Proclamação da República",
+      "scope": "BR"
+     },
+     {
+      "date": "2000-12-25",
+      "name": "Natal",
+      "scope": "BR"
+     }
+    ]
+   },
+   "rules": [
+    "date.R11",
+    "date.R15"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "date.R15"
+   }
+  },
+  {
    "id": "date.isHoliday.0001",
    "fn": "date.isHoliday",
    "args": [

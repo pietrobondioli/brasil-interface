@@ -1,6 +1,6 @@
 import { BrasilInterfaceError } from "../errors.js";
 import { bounded } from "../normalise.js";
-import { choiceOf, rejectUndeclared } from "../options.js";
+import { choiceOf, rejectExtra, rejectUndeclared } from "../options.js";
 
 export interface ConvertToWordsOptions {
   fourteen?: "quatorze" | "catorze";
@@ -80,7 +80,9 @@ function wholeWords(whole: string, fourteen: string): string {
   return padded.endsWith("000000") ? `${words} de` : words;
 }
 
-export function format(value: string): string {
+export function format(value: string): string;
+export function format(value: string, extra?: unknown): string {
+  rejectExtra("currency.format", extra);
   const { whole, cents } = amountOf("currency.format", value);
   return `R$ ${whole.replace(THOUSANDS, ".")},${cents}`;
 }

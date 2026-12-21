@@ -867,8 +867,8 @@
     {
       "id": "date.R15",
       "text": {
-        "pt-BR": "`getHolidays(ano, { uf })` devolve `list<Holiday>`, um registro por linha `holiday` com data no ano e em vigor naquela data. `Holiday` = `{ date, name, scope }` (ver Funções). Com `uf`, entram os nacionais (`BR`) e os da UF. Ordem: por `date` e depois por `scope` (C-NULL-2)",
-        "en": "`getHolidays(year, { uf })` returns `list<Holiday>`, one record per `holiday` row with a date in the year and in force on that date. `Holiday` = `{ date, name, scope }` (see Functions). With `uf`, the national (`BR`) and the UF's own are included. Order: by `date`, then by `scope` (C-NULL-2)"
+        "pt-BR": "`getHolidays(ano, { uf })` devolve `list<Holiday>`, um registro por linha `holiday` com data no ano e em vigor naquela data. `Holiday` = `{ date, name, scope }` (ver Funções). Com `uf`, entram os nacionais (`BR`) e os da UF. Ordem: por `date`, depois por `scope`, depois por `name` na ordem dos caracteres (C-NULL-2)",
+        "en": "`getHolidays(year, { uf })` returns `list<Holiday>`, one record per `holiday` row with a date in the year and in force on that date. `Holiday` = `{ date, name, scope }` (see Functions). With `uf`, the national (`BR`) and the UF's own are included. Order: by `date`, then by `scope`, then by `name` in string order (C-NULL-2)"
       },
       "provenance": "convention",
       "sources": []
@@ -3110,6 +3110,71 @@
       "source": {
         "kind": "convention",
         "rule": "C-SIG-12"
+      }
+    },
+    {
+      "id": "date.getHolidays.0015",
+      "fn": "date.getHolidays",
+      "args": [
+        2000
+      ],
+      "options": {},
+      "expect": {
+        "returns": [
+          {
+            "date": "2000-01-01",
+            "name": "Confraternização Universal",
+            "scope": "BR"
+          },
+          {
+            "date": "2000-04-21",
+            "name": "Sexta-feira Santa",
+            "scope": "BR"
+          },
+          {
+            "date": "2000-04-21",
+            "name": "Tiradentes",
+            "scope": "BR"
+          },
+          {
+            "date": "2000-05-01",
+            "name": "Dia do Trabalho",
+            "scope": "BR"
+          },
+          {
+            "date": "2000-09-07",
+            "name": "Independência do Brasil",
+            "scope": "BR"
+          },
+          {
+            "date": "2000-10-12",
+            "name": "Nossa Senhora Aparecida",
+            "scope": "BR"
+          },
+          {
+            "date": "2000-11-02",
+            "name": "Finados",
+            "scope": "BR"
+          },
+          {
+            "date": "2000-11-15",
+            "name": "Proclamação da República",
+            "scope": "BR"
+          },
+          {
+            "date": "2000-12-25",
+            "name": "Natal",
+            "scope": "BR"
+          }
+        ]
+      },
+      "rules": [
+        "date.R11",
+        "date.R15"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R15"
       }
     }
   ]
