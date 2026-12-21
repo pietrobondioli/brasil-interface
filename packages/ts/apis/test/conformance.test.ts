@@ -1,7 +1,7 @@
 // Every case of the network domains through respond(), the same handler the eval program uses, against
 // the replay server and compared the way tools/conformance/run.py compares.
 import { readFileSync } from "node:fs";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { respond } from "../src/respond.js";
 import { Replay, repoRoot } from "./replay.js";
 
@@ -102,10 +102,16 @@ describe("respond", () => {
     [null, "options"],
     [[], "options"],
     ["x", "options"],
+    [1, "options"],
+    [true, "options"],
+    [false, "options"],
     [{ timeout: "1" }, "timeout"],
     [{ timeout: null }, "timeout"],
-  ])("refuses the options %o, naming %s", async (options, field) => {
+  ])("refuses the options %o, naming %s, with no request", async (options, field) => {
+    const request = vi.spyOn(globalThis, "fetch");
     const line = JSON.stringify({ fn: "ibge.listStates", options });
     expect(await respond(line)).toMatchObject({ error: { kind: "invalid_argument", field } });
+    expect(request).not.toHaveBeenCalled();
+    request.mockRestore();
   });
 });
