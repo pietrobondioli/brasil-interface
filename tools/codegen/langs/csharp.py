@@ -129,6 +129,22 @@ def pins(p: Package, d: model.Domain, f: model.Function) -> list[tuple[str, str]
     return out
 
 
+def declared_options(functions: list[tuple[model.Domain, model.Function]]) -> list[str]:
+    """Return the option names each function declares, sorted by id. The eval refuses any other key (C-OPT-1)."""
+    return [
+        "    // The option names each function declares: any other key is invalid_argument (C-OPT-1).",
+        "    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DeclaredOptions =",
+        "        new Dictionary<string, IReadOnlyList<string>>",
+        "        {",
+        *(
+            f"            [{cs_value(f.id)}] = {cs_value(sorted(o.name for o in f.options))},"
+            for _, f in sorted(functions, key=lambda pair: pair[1].id)
+        ),
+        "        };",
+        "",
+    ]
+
+
 def render_file(p: Package, domains: list[model.Domain]) -> str:
     """Return Generated.g.cs: the signature pins, then the request registry."""
     functions = [(d, f) for d in domains for f in d.functions]
@@ -157,6 +173,7 @@ def render_file(p: Package, domains: list[model.Domain]) -> str:
         "// Request id -> call. Only the library error type becomes `error` (see Program.cs).",
         "internal static class Registry",
         "{",
+        *declared_options(functions),
         f"    internal static readonly IReadOnlyDictionary<string, Func<JsonElement, {result}>> Calls =",
         f"        new Dictionary<string, Func<JsonElement, {result}>>",
         "        {",

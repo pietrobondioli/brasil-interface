@@ -1,5 +1,5 @@
 {
   "eval": ["dotnet", "eval/BrasilInterface.Apis.Eval/bin/Release/net10.0/BrasilInterface.Apis.Eval.dll"],
   "package": "apis",
-  "na_tags": ["bad-option-value", "dynamic-only", "unknown-option"]
+  "na_tags": ["bad-option-value", "dynamic-only"]
 }

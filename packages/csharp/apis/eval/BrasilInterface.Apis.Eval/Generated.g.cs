@@ -42,6 +42,18 @@ internal static class Pins
 // Request id -> call. Only the library error type becomes `error` (see Program.cs).
 internal static class Registry
 {
+    // The option names each function declares: any other key is invalid_argument (C-OPT-1).
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DeclaredOptions =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["bcbSgs.getSeries"] = ["baseUrl", "timeout", "userAgent"],
+            ["ibge.getCnae"] = ["baseUrl", "timeout", "userAgent"],
+            ["ibge.getMunicipality"] = ["baseUrl", "timeout", "userAgent"],
+            ["ibge.listMunicipalities"] = ["baseUrl", "timeout", "userAgent"],
+            ["ibge.listRegions"] = ["baseUrl", "timeout", "userAgent"],
+            ["ibge.listStates"] = ["baseUrl", "timeout", "userAgent"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, Task<object?>>> Calls =
         new Dictionary<string, Func<JsonElement, Task<object?>>>
         {

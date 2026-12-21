@@ -33,6 +33,7 @@ internal static class Program
                 return Crash($"unknown function: {fn}");
             }
 
+            Args.CheckOptions(request, fn);
             return new JsonObject { ["returns"] = JsonSerializer.SerializeToNode(call(request), Json) };
         }
         catch (BrasilInterfaceException e)
