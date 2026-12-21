@@ -120,7 +120,7 @@ module BrasilInterface
       raise failure(:invalid_input, "the due-date factor is not 0000 or 1000 to 9999") if factor < 1000
 
       day = from + (factor - (from - BASE)) % CYCLE
-      raise failure(:invalid_argument, "asOf puts the due date outside years 0001 to 9999") unless IsoDate.in_range?(day)
+      raise Error.bad_argument("boleto.getInfo", "asOf", "asOf puts the due date outside years 0001 to 9999") unless IsoDate.in_range?(day)
 
       IsoDate.iso_date(day)
     end
@@ -130,7 +130,7 @@ module BrasilInterface
       return RESTART if as_of.nil?
 
       day = IsoDate.parse_day(as_of)
-      raise failure(:invalid_argument, "asOf is not an ISO date") if day.nil?
+      raise Error.bad_argument("boleto.getInfo", "asOf", "asOf is not an ISO date") if day.nil?
 
       day - CYCLE / 2 + 1
     end

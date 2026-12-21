@@ -40,6 +40,9 @@ class ApisConformanceTest < Minitest::Test
 
     assert_equal want["kind"], got.dig("error", "kind")
     assert_equal c["fn"], got.dig("error", "function")
+    assert_equal %w[field function kind message rule], got["error"].keys.reject { |k| k == "retryAfter" }.sort
+    refute_empty got.dig("error", "message")
+    assert got.dig("error", "field"), "invalid_argument names its field" if want["kind"] == "invalid_argument"
     return unless want.key?("retryAfter")
 
     seen = got.dig("error", "retryAfter")

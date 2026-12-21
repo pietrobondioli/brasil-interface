@@ -35,15 +35,23 @@ module BrasilInterface
       opts = options(fn, req.fetch("options", NO_OPTIONS), names)
       {returns: to_wire(callable.call(req.fetch("args", NO_ARGS), opts))}
     rescue Error => e
-      {error: {kind: e.kind.to_s, function: e.function}}
+      {error: error_body(e)}
     rescue => e
       {crash: "#{e.class}: #{e.message}"}
     end
 
-    # Unknown option keys are invalid_argument (C-OPT-1). Option names become snake_case keywords.
+    # The five fields of C-ERR-3, read from the error. A rate limit reply also has retryAfter in the apis.
+    def error_body(error)
+      {kind: error.kind.to_s, function: error.function, message: error.message, rule: error.rule, field: error.field}
+    end
+
+    # Options must be an object, and unknown keys are invalid_argument naming the key (C-OPT-1).
+    # Option names become snake_case keywords.
     def options(fn, given, names)
+      raise Error.bad_argument(fn, "options", "options must be an object") unless given.is_a?(Hash)
+
       unknown = given.keys - names
-      raise Error.new(:invalid_argument, fn, "#{fn}: bad option #{unknown.first.inspect}") unless unknown.empty?
+      raise Error.bad_argument(fn, unknown.first, "unknown option #{unknown.first}") unless unknown.empty?
 
       given.to_h { |k, v| [Wire.snake(k), (ENUM_OPTIONS.include?(k) && v.is_a?(String)) ? v.to_sym : v] }
     end

@@ -22,7 +22,13 @@ class ConformanceTest < Minitest::Test
     expect = c["expect"]
     got = respond(c)
     if expect.key?("error")
-      assert_equal({"error" => {"kind" => expect["error"]["kind"], "function" => c["fn"]}}, got)
+      assert_equal ["error"], got.keys
+      error = got["error"]
+
+      assert_equal({"kind" => expect["error"]["kind"], "function" => c["fn"]}, error.slice("kind", "function"))
+      assert_equal %w[field function kind message rule], error.keys.sort
+      refute_empty error["message"]
+      assert error["field"], "invalid_argument names its field" if error["kind"] == "invalid_argument"
     elsif expect.key?("matches")
       assert_kind_of String, got["returns"]
       assert_match(/\A(?:#{expect["matches"]})\z/, got["returns"])

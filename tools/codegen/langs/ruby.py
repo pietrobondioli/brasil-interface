@@ -31,7 +31,7 @@ def entry(d: model.Domain, f: model.Function) -> str:
     args = ["*args"] if f.params else []
     record = model.record_name(f.params[0]["type"]) if f.params else None
     if record is not None:
-        args = [f"Wire.record({mod}::{record}, args[0])"]
+        args = [f'Wire.record("{f.id}", {mod}::{record}, args[0])']
     if f.options:
         args.append("**opts")
     lam = ", ".join(["args" if f.params else "_args", "opts" if f.options else "_opts"])

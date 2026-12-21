@@ -28,7 +28,7 @@ module BrasilInterface
 
     # Return a random valid CNPJ. Test data only.
     def generate(formatted: false)
-      Options.check_bool("cnpj.generate", :formatted, formatted)
+      Options.check_bool("cnpj.generate", "formatted", formatted)
       base = Digits.random_chars(12, Digits::ALNUM_UPPER)
       dv1 = Digits.mod11(Digits.weighted_sum(base, W1))
       s = "#{base}#{dv1}#{Digits.mod11(Digits.weighted_sum("#{base}#{dv1}", W2))}"

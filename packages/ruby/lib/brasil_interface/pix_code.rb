@@ -142,13 +142,12 @@ module BrasilInterface
         value = fields.public_send(name)
         absent = value.nil? && OPTIONAL.include?(name)
         valid = absent || (value.is_a?(String) && rule.match?(value))
-        raise bad_field(name) unless valid
+        raise bad_field(Wire.camel(name)) unless valid
       end
     end
 
     def bad_field(field)
-      fn = "pixCode.build"
-      Error.new(:invalid_argument, fn, "#{fn}: bad #{field}")
+      Error.bad_argument("pixCode.build", field, "bad #{field}")
     end
 
     # One field: ID, two-digit length, value (R3).

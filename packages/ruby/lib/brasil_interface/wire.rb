@@ -5,12 +5,15 @@ module BrasilInterface
   module Wire
     module_function
 
-    # An instance of the record `klass` from a JSON object, with absent and null fields nil. Anything else is
-    # returned as it is, so the library refuses it: a value that is not an object, or an object with a key
-    # the record does not have.
-    def record(klass, json)
+    # An instance of the record `klass` from a JSON object, with absent and null fields nil. A field the record does
+    # not have is invalid_argument naming it. Anything that is not an object is returned as it is, so the record's
+    # own check refuses it.
+    def record(fn, klass, json)
       fields = klass.members.to_h { |member| [camel(member), member] }
-      return json unless json.is_a?(Hash) && (json.keys - fields.keys).empty?
+      return json unless json.is_a?(Hash)
+
+      unknown = json.keys - fields.keys
+      raise Error.bad_argument(fn, unknown.first, "unknown field #{unknown.first}") unless unknown.empty?
 
       values = fields.to_h { |name, member| [member, json[name]] } #: Hash[Symbol, untyped]
       klass.new(**values)

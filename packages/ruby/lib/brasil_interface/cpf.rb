@@ -21,7 +21,7 @@ module BrasilInterface
 
     # Return the mask `ddd.ddd.ddd-dd`, or `***.ddd.ddd-**` when obfuscate is true (cpf.R8).
     def format(value, obfuscate: false)
-      Options.check_bool("cpf.format", :obfuscate, obfuscate)
+      Options.check_bool("cpf.format", "obfuscate", obfuscate)
       s = Normalise.canonical!("cpf.format", value, SHAPE)
       Digits.mask(MASK, obfuscate ? "***#{s[3, 6]}**" : s)
     end
@@ -33,7 +33,7 @@ module BrasilInterface
 
     # Return a random valid CPF. Test data only.
     def generate(formatted: false)
-      Options.check_bool("cpf.generate", :formatted, formatted)
+      Options.check_bool("cpf.generate", "formatted", formatted)
       s = build
       s = build until valid_digits?(s)
       formatted ? Digits.mask(MASK, s) : s

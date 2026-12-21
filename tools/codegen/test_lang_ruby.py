@@ -71,7 +71,8 @@ def test_entry_without_parameters_or_options_takes_no_arguments() -> None:
 def test_entry_passes_a_record_parameter_through_wire() -> None:
     fn = make_fn(params=[{"name": "input", "type": "record<PixInput>"}])
     assert ruby.entry(make_domain([]), fn) == (
-        '"demo.check" => [->(args, _opts) { Demo.public_send(:check?, Wire.record(Demo::PixInput, args[0])) }, %w[]]'
+        '"demo.check" => [->(args, _opts) { Demo.public_send(:check?, '
+        'Wire.record("demo.check", Demo::PixInput, args[0])) }, %w[]]'
     )
 
 

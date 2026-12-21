@@ -8,7 +8,8 @@ module BrasilInterface
       WAITS: Array[Integer]
       RETRY_STATUS: Array[Integer]
       AGENT: Regexp
-      HTTP_DATE: Regexp
+      CLOCK: String
+      HTTP_DATES: Array[Regexp]
 
       class Reply < Data
         attr_reader status: Integer
@@ -36,6 +37,8 @@ module BrasilInterface
       def self?.fetch: (Client client, String path) -> Reply
       def self?.send_request: (Client client, String path) -> Reply
       def self?.retry_after: (untyped header) -> Integer?
+      def self?.http_date: (String text) -> Time?
+      def self?.full_year: (Integer year) -> Integer
     end
   end
 end

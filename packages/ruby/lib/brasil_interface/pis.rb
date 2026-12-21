@@ -27,7 +27,7 @@ module BrasilInterface
 
     # Return a random valid PIS. Test data only.
     def generate(formatted: false)
-      Options.check_bool("pis.generate", :formatted, formatted)
+      Options.check_bool("pis.generate", "formatted", formatted)
       s = build
       s = build until valid_digits?(s)
       formatted ? Digits.mask(MASK, s) : s
