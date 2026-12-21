@@ -36,8 +36,9 @@ arch: ## Architecture rules: no runtime deps or network in core, no adapter impo
 commit-lint: ## Conventional Commits on every commit since BASE
 	python3 -I scripts/commit_lint.py $(BASE)
 
-secrets: ## gitleaks over the commits since BASE
+secrets: ## gitleaks over the commits since BASE, and over the saved originals (binary to git, so the commit scan skips them)
 	gitleaks git --log-opts="$(BASE)..HEAD" --no-banner --redact
+	gitleaks dir spec/evidence --config .gitleaks.toml --no-banner --redact
 
 workflows: ## actionlint and zizmor (offline) on every workflow
 	actionlint
