@@ -28,11 +28,12 @@ module BrasilInterface
         def self.new: (fn: String, base_url: String, timeout: Numeric, user_agent: String) -> instance
       end
 
-      def self?.absolute_http?: (String text) -> bool
+      def self?.text: (untyped value) -> String?
+      def self?.absolute_http?: (untyped value) -> bool
       def self?.client: (String fn, String default_url, ?base_url: untyped, ?timeout: untyped, ?user_agent: untyped) -> Client
       def self?.get: (Client client, String path, ?Integer attempt) -> Reply
       def self?.get_json: (Client client, String path) -> untyped
-      def self?.json_of: (String text) -> untyped
+      def self?.json_of: (String body) -> untyped
       def self?.mismatch: (String fn) -> ApiError
       def self?.fetch: (Client client, String path) -> Reply
       def self?.send_request: (Client client, String path) -> Reply

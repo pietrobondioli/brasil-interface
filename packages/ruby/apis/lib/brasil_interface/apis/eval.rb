@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "json"
+require_relative "registry"
 
 module BrasilInterface
   module Apis
@@ -9,6 +10,7 @@ module BrasilInterface
     module Eval
       NO_ARGS = [] #: Array[value]
       NO_OPTIONS = {} #: Hash[String, value]
+      [NO_ARGS, NO_OPTIONS].each(&:freeze)
 
       module_function
 

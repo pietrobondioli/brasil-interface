@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "json"
+require_relative "registry"
 
 module BrasilInterface
   # Eval program for the shared conformance runner (tools/conformance/PROTOCOL.md).
@@ -10,6 +11,7 @@ module BrasilInterface
     # Defaults for a request with no args or options. Typed constants: Steep cannot type a bare empty literal in a call.
     NO_ARGS = [] #: Array[value]
     NO_OPTIONS = {} #: Hash[String, value]
+    [NO_ARGS, NO_OPTIONS].each(&:freeze)
     # The options with a closed set of values: their strings reach the library as symbols (C-OPT-2).
     ENUM_OPTIONS = %w[mode fourteen].freeze
 

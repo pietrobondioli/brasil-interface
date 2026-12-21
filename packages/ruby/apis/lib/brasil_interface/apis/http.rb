@@ -38,17 +38,26 @@ module BrasilInterface
       def client(fn, default_url, base_url: default_url, timeout: DEFAULT_TIMEOUT, user_agent: USER_AGENT)
         raise ApiError.bad_argument(fn, "baseUrl", "baseUrl must be an absolute http or https URL") unless absolute_http?(base_url)
         raise ApiError.bad_argument(fn, "timeout", "timeout must be above 0") unless timeout.is_a?(Numeric) && timeout.positive?
-        raise ApiError.bad_argument(fn, "userAgent", "userAgent must be printable ASCII") unless user_agent.is_a?(String) && AGENT.match?(user_agent)
+        raise ApiError.bad_argument(fn, "userAgent", "userAgent must be printable ASCII") unless AGENT.match?(text(user_agent).to_s)
 
         Client.new(fn:, base_url: base_url.delete_suffix("/"), timeout: [timeout, LONGEST_TIMEOUT].min, user_agent:)
       end
 
-      # Whether `text` is an absolute http or https URL with a host, and no query or fragment (C-NET-2).
-      # Text the parser refuses is not. The path is added at the end, so a `?` or a `#` would swallow it.
-      def absolute_http?(text)
-        return false unless text.is_a?(String) && /\A[!-~]+\z/.match?(text) && !/[?#]/.match?(text)
+      # `value` as valid UTF-8 text, or nil when it is not a string of valid UTF-8 (C-NORM-1).
+      def text(value)
+        return nil unless value.is_a?(String)
 
-        uri = URI.parse(text)
+        utf8 = value.dup.force_encoding(Encoding::UTF_8)
+        utf8 if utf8.valid_encoding?
+      end
+
+      # Whether `value` is an absolute http or https URL with a host, and no query or fragment (C-NET-2).
+      # Text the parser refuses is not. The path is added at the end, so a `?` or a `#` would swallow it.
+      def absolute_http?(value)
+        url = text(value)
+        return false unless url && /\A[!-~]+\z/.match?(url) && !/[?#]/.match?(url)
+
+        uri = URI.parse(url)
         uri.is_a?(URI::HTTP) && !uri.host.to_s.empty? && (1..65_535).cover?(uri.port)
       rescue URI::InvalidURIError
         false
@@ -82,9 +91,9 @@ module BrasilInterface
         json_of(reply.text)
       end
 
-      # The JSON of a reply body, or nil when it is not JSON.
-      def json_of(text)
-        JSON.parse(text)
+      # The JSON of a reply body, or nil when it is not JSON. The parser lets invalid UTF-8 through.
+      def json_of(body)
+        JSON.parse(text(body).to_s)
       rescue JSON::ParserError
         nil
       end

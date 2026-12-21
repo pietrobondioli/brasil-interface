@@ -1,5 +1,6 @@
 # Unit ruby (brasil_interface gem, Bundler). From the repo root:
 #   nix develop .#ruby -c make ci UNIT=ruby
+# No mutation target yet: the nightly mutation run does not cover this unit.
 .DEFAULT_GOAL := help
 SHELL := bash
 .SHELLFLAGS := -euo pipefail -c

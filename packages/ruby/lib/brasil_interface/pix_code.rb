@@ -141,7 +141,8 @@ module BrasilInterface
       INPUT.each do |name, rule|
         value = fields.public_send(name)
         absent = value.nil? && OPTIONAL.include?(name)
-        valid = absent || (value.is_a?(String) && rule.match?(value))
+        text = Normalise.text(value)
+        valid = absent || (text && rule.match?(text))
         raise bad_field(Wire.camel(name)) unless valid
       end
     end

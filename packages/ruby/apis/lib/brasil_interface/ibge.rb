@@ -124,10 +124,7 @@ module BrasilInterface
 
     # The text of an argument, trimmed; "" when it is not valid UTF-8 text, so it fails the check after.
     def trimmed(value)
-      return "" unless value.is_a?(String)
-
-      text = value.dup.force_encoding(Encoding::UTF_8)
-      text.valid_encoding? ? text[INNER].to_s : ""
+      Apis::Http.text(value).to_s[INNER].to_s
     end
 
     def state_of(raw)

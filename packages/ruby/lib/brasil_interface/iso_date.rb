@@ -13,9 +13,10 @@ module BrasilInterface
 
     # The day of an ISO date that names a real day in years 0001 to 9999, or nil.
     def parse_day(value)
-      return nil unless value.is_a?(String) && ISO.match?(value)
+      text = Normalise.text(value)
+      return nil unless text && ISO.match?(text)
 
-      jd = Date.iso8601(value, Date::GREGORIAN).jd
+      jd = Date.iso8601(text, Date::GREGORIAN).jd
       jd if in_range?(jd)
     rescue Date::Error
       nil
