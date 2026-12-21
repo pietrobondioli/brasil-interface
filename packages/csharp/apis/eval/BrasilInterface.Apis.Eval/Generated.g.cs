@@ -10,21 +10,33 @@ namespace BrasilInterface.Apis.Eval;
 
 // Signature pins: each delegate matches one public method of the library, so a drift in the
 // library fails to compile here.
-internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsGetSeries(long code, string? startDate, string? endDate, ClientOptions? options);
-internal delegate Task<IReadOnlyList<State>> PinIbgeListStates(ClientOptions? options);
-internal delegate Task<IReadOnlyList<Region>> PinIbgeListRegions(ClientOptions? options);
-internal delegate Task<IReadOnlyList<Municipality>> PinIbgeListMunicipalities(string? uf, ClientOptions? options);
-internal delegate Task<Municipality?> PinIbgeGetMunicipality(string? code, ClientOptions? options);
-internal delegate Task<CnaeSubclass?> PinIbgeGetCnae(string? code, ClientOptions? options);
+internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsGetSeries(long code, string? startDate, string? endDate);
+internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsGetSeriesWithOptions(long code, string? startDate, string? endDate, ClientOptions? options);
+internal delegate Task<IReadOnlyList<State>> PinIbgeListStates();
+internal delegate Task<IReadOnlyList<State>> PinIbgeListStatesWithOptions(ClientOptions? options);
+internal delegate Task<IReadOnlyList<Region>> PinIbgeListRegions();
+internal delegate Task<IReadOnlyList<Region>> PinIbgeListRegionsWithOptions(ClientOptions? options);
+internal delegate Task<IReadOnlyList<Municipality>> PinIbgeListMunicipalities(string? uf);
+internal delegate Task<IReadOnlyList<Municipality>> PinIbgeListMunicipalitiesWithOptions(string? uf, ClientOptions? options);
+internal delegate Task<Municipality?> PinIbgeGetMunicipality(string? code);
+internal delegate Task<Municipality?> PinIbgeGetMunicipalityWithOptions(string? code, ClientOptions? options);
+internal delegate Task<CnaeSubclass?> PinIbgeGetCnae(string? code);
+internal delegate Task<CnaeSubclass?> PinIbgeGetCnaeWithOptions(string? code, ClientOptions? options);
 
 internal static class Pins
 {
     internal static readonly PinBcbSgsGetSeries BcbSgsGetSeries = BcbSgs.GetSeriesAsync;
+    internal static readonly PinBcbSgsGetSeriesWithOptions BcbSgsGetSeriesWithOptions = BcbSgs.GetSeriesAsync;
     internal static readonly PinIbgeListStates IbgeListStates = Ibge.ListStatesAsync;
+    internal static readonly PinIbgeListStatesWithOptions IbgeListStatesWithOptions = Ibge.ListStatesAsync;
     internal static readonly PinIbgeListRegions IbgeListRegions = Ibge.ListRegionsAsync;
+    internal static readonly PinIbgeListRegionsWithOptions IbgeListRegionsWithOptions = Ibge.ListRegionsAsync;
     internal static readonly PinIbgeListMunicipalities IbgeListMunicipalities = Ibge.ListMunicipalitiesAsync;
+    internal static readonly PinIbgeListMunicipalitiesWithOptions IbgeListMunicipalitiesWithOptions = Ibge.ListMunicipalitiesAsync;
     internal static readonly PinIbgeGetMunicipality IbgeGetMunicipality = Ibge.GetMunicipalityAsync;
+    internal static readonly PinIbgeGetMunicipalityWithOptions IbgeGetMunicipalityWithOptions = Ibge.GetMunicipalityAsync;
     internal static readonly PinIbgeGetCnae IbgeGetCnae = Ibge.GetCnaeAsync;
+    internal static readonly PinIbgeGetCnaeWithOptions IbgeGetCnaeWithOptions = Ibge.GetCnaeAsync;
 }
 
 // Request id -> call. Only the library error type becomes `error` (see Program.cs).

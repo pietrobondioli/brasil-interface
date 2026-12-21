@@ -10,6 +10,7 @@ public static class Cnpj
     /// <summary>Options of <see cref="Generate(GenerateOptions?)"/>.</summary>
     public sealed record GenerateOptions
     {
+        /// <summary>Mask the generated number.</summary>
         public bool Formatted { get; init; }
     }
 
@@ -26,12 +27,15 @@ public static class Cnpj
         Digits.Mod11(Digits.WeightedSum(s, W1)) == Digits.Value(s[12])
         && Digits.Mod11(Digits.WeightedSum(s, W2)) == Digits.Value(s[13]);
 
+    /// <summary>True when the value is a valid CNPJ with its check digits right.</summary>
     public static bool IsValid(string? value) =>
         Canonical(value) is { } s && Valid(s);
 
+    /// <summary>The CNPJ with the usual mask.</summary>
     public static string Format(string? value) =>
         Digits.Mask(MaskPattern, Normalise.Require("cnpj.format", Canonical(value)));
 
+    /// <summary>The CNPJ without the punctuation; raises invalid_argument for a value that is not one.</summary>
     public static string Parse(string? value) =>
         Normalise.Require("cnpj.parse", Canonical(value));
 

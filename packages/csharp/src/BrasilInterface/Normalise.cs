@@ -16,38 +16,18 @@ internal static class Normalise
     /// </summary>
     internal static string? Canonical(string? value, Shape shape)
     {
-        if (value is null)
+        if (Bounded(value) is not { } trimmed)
         {
             return null;
         }
 
-        if (value.Length > MaxCodePoints && value.EnumerateRunes().Count() > MaxCodePoints)
+        var sb = new StringBuilder(trimmed.Length);
+        foreach (char c in trimmed)
         {
-            return null;
-        }
-
-        int start = 0;
-        int end = value.Length;
-        while (start < end && IsWhiteSpace(value[start]))
-        {
-            start++;
-        }
-
-        while (end > start && IsWhiteSpace(value[end - 1]))
-        {
-            end--;
-        }
-
-        var sb = new StringBuilder(end - start);
-        for (int i = start; i < end; i++)
-        {
-            char c = value[i];
-            if (shape.Separators.AsSpan().Contains(c))
+            if (!shape.Separators.AsSpan().Contains(c))
             {
-                continue;
+                sb.Append(shape.Upper ? FoldAscii(c) : c);
             }
-
-            sb.Append(shape.Upper ? FoldAscii(c) : c);
         }
 
         string s = sb.ToString();
@@ -65,6 +45,59 @@ internal static class Normalise
             ErrorKind.InvalidInput,
             function,
             $"{function}: value has the wrong shape");
+
+    /// <summary>The value without its C-NORM-2 spaces, or null when it is null or over 256 code points (C-NORM-8).</summary>
+    internal static string? Bounded(string? value)
+    {
+        if (value is null)
+        {
+            return null;
+        }
+
+        if (value.Length > MaxCodePoints && value.EnumerateRunes().Count() > MaxCodePoints)
+        {
+            return null;
+        }
+
+        return Trim(value);
+    }
+
+    /// <summary>Without the C-NORM-2 spaces at its ends.</summary>
+    internal static string Trim(string s)
+    {
+        int start = 0;
+        int end = s.Length;
+        while (start < end && IsWhiteSpace(s[start]))
+        {
+            start++;
+        }
+
+        while (end > start && IsWhiteSpace(s[end - 1]))
+        {
+            end--;
+        }
+
+        return s[start..end];
+    }
+
+    /// <summary>Trimmed, then each run of spaces becomes one U+0020.</summary>
+    internal static string Collapse(string s)
+    {
+        var sb = new StringBuilder();
+        foreach (char c in Trim(s))
+        {
+            if (!IsWhiteSpace(c))
+            {
+                sb.Append(c);
+            }
+            else if (sb[^1] != ' ')
+            {
+                sb.Append(' ');
+            }
+        }
+
+        return sb.ToString();
+    }
 
     /// <summary>Unicode White_Space (C-NORM-2), written out so no platform trim is used.</summary>
     private static bool IsWhiteSpace(char c) =>

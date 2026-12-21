@@ -10,6 +10,7 @@ public static class Pis
     /// <summary>Options of <see cref="Generate(GenerateOptions?)"/>.</summary>
     public sealed record GenerateOptions
     {
+        /// <summary>Mask the generated number.</summary>
         public bool Formatted { get; init; }
     }
 
@@ -18,12 +19,15 @@ public static class Pis
     private static bool Valid(string s) =>
         s != AllZeros && Digits.Mod11(Digits.WeightedSum(s, W)) == Digits.Value(s[10]);
 
+    /// <summary>True when the value is a valid PIS with its check digit right.</summary>
     public static bool IsValid(string? value) =>
         Normalise.Canonical(value, ShapeOf) is { } s && Valid(s);
 
+    /// <summary>The PIS with the usual mask.</summary>
     public static string Format(string? value) =>
         Digits.Mask(MaskPattern, Normalise.Require("pis.format", Normalise.Canonical(value, ShapeOf)));
 
+    /// <summary>The PIS digits without the punctuation; raises invalid_argument for a value that is not one.</summary>
     public static string Parse(string? value) =>
         Normalise.Require("pis.parse", Normalise.Canonical(value, ShapeOf));
 

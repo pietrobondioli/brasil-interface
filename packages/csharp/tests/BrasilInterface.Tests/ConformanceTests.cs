@@ -13,13 +13,18 @@ namespace BrasilInterface.Tests;
 /// </summary>
 public class ConformanceTests
 {
-    /// <summary>(case id, the case as JSON) for every case in spec-draft/cases that the shared runner does not skip.</summary>
+    /// <summary>(case id, the case as JSON) for every core case in spec/cases that the shared runner does not skip.</summary>
     public static IEnumerable<object[]> Cases()
     {
         HashSet<string> naTags = NaTags();
-        foreach (string file in Directory.EnumerateFiles(Ancestor("spec-draft/cases"), "*.json").Order(StringComparer.Ordinal))
+        foreach (string file in Directory.EnumerateFiles(Ancestor("spec/cases"), "*.json").Order(StringComparer.Ordinal))
         {
             using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(file));
+            if (doc.RootElement.GetProperty("package").GetString() != "core")
+            {
+                continue;
+            }
+
             foreach (JsonElement c in doc.RootElement.GetProperty("cases").EnumerateArray())
             {
                 bool naTagged = c.TryGetProperty("tags", out JsonElement tags)

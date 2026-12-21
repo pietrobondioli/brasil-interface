@@ -1,9 +1,16 @@
-"""Tests for the C# backend: signature pins, the request registry, the data tables and their error exits."""
+"""Tests for the C# backend: signature pins, the request registry and the data tables."""
+
+import json
+from pathlib import Path
+from typing import cast
 
 import pytest
 
 from tools.codegen import model
 from tools.codegen.langs import csharp
+
+CORE = csharp.PACKAGES["core"]
+APIS = csharp.PACKAGES["apis"]
 
 
 def make_fn(
@@ -31,21 +38,28 @@ def make_fn(
 
 def make_domain(
     functions: list[model.Function] | None = None,
+    data: dict[str, object] | None = None,
+    *,
+    network: bool = False,
 ) -> model.Domain:
-    """Return a domain named demo with the given functions."""
-    contract: model.Contract = {
+    """Return a domain named demo. Its one function is a network call when `network` is set (apis package)."""
+    contract: dict[str, object] = {
         "title": {"en": "Demo"},
         "summary": {"en": "Demo."},
         "rules": [],
-        "functions": {},
+        "functions": {"demo.check": {"kind": "network" if network else "predicate"}},
         "cases": [],
     }
-    return model.Domain("demo", contract, functions or [], {})
+    if data is not None:
+        contract["data"] = data
+    return model.Domain("demo", cast("model.Contract", contract), functions or [], {})
 
 
-def test_cs_type_maps_the_contract_types() -> None:
+def test_cs_type_maps_scalars_lists_optionals_and_records() -> None:
     assert csharp.cs_type("string") == "string"
-    assert csharp.cs_type("bool") == "bool"
+    assert csharp.cs_type("int") == "long"
+    assert csharp.cs_type("list<string>") == "IReadOnlyList<string>"
+    assert csharp.cs_type("optional<record<CpfInfo>>") == "CpfInfo?"
     assert csharp.cs_type("record<CpfInfo>") == "CpfInfo"
 
 
@@ -54,111 +68,228 @@ def test_cs_type_rejects_a_type_with_no_csharp_form() -> None:
         csharp.cs_type("blob")
 
 
-def test_param_type_makes_a_string_nullable_and_nothing_else() -> None:
+def test_param_type_makes_references_nullable_and_scalars_plain() -> None:
     assert csharp.param_type("string") == "string?"
+    assert csharp.param_type("record<CpfInfo>") == "CpfInfo?"
+    assert csharp.param_type("int") == "long"
     assert csharp.param_type("bool") == "bool"
 
 
-def test_option_type_is_bool_or_a_named_enum() -> None:
-    assert csharp.option_type(model.Option(name="strict", type="bool", default=False)) == "bool"
-    assert csharp.option_type(model.Option(name="format", type="enum<a,b>", default="a")) == "Format"
+def test_method_ends_in_async_only_for_a_client() -> None:
+    fn = make_fn(op="isValid")
+    assert csharp.method(CORE, fn) == "IsValid"
+    assert csharp.method(APIS, fn) == "IsValidAsync"
 
 
-def test_option_type_rejects_a_type_with_no_csharp_form() -> None:
-    with pytest.raises(SystemExit, match="option type int has no C# form"):
-        csharp.option_type(model.Option(name="count", type="int", default=1))
+def test_options_type_is_nested_for_core_and_shared_for_a_client() -> None:
+    fn = make_fn(op="isValid")
+    assert csharp.options_type(CORE, make_domain(), fn) == "Demo.IsValidOptions"
+    assert csharp.options_type(APIS, make_domain(), fn) == "ClientOptions"
 
 
-def test_options_type_is_nested_in_the_domain_class() -> None:
-    assert csharp.options_type(make_domain(), make_fn(op="isValid")) == "Demo.IsValidOptions"
-
-
-def test_option_init_reads_a_flag_or_a_choice_from_the_request() -> None:
-    flag = model.Option(name="obfuscate", type="bool", default=False)
-    assert csharp.option_init(flag) == 'Obfuscate = Args.Flag(r, "obfuscate", false)'
+def test_option_init_reads_each_option_type_from_the_request() -> None:
+    assert csharp.option_init(model.Option(name="obfuscate", type="bool", default=False)) == (
+        'Obfuscate = Args.Flag(r, "obfuscate", false)'
+    )
     assert csharp.option_init(model.Option(name="format", type="enum<a,b>", default="a")) == (
         'Format = Args.Choice<Format>(r, "format", "a")'
     )
+    assert csharp.option_init(model.Option(name="maxAge", type="int", default=30)) == (
+        'MaxAge = Args.Seconds(r, "maxAge", 30)'
+    )
+    assert csharp.option_init(model.Option(name="baseUrl", type="string", default="https://x")) == (
+        'BaseUrl = Args.Url(r, "baseUrl")'
+    )
+    assert csharp.option_init(model.Option(name="label", type="string", default="")) == (
+        'Label = Args.Text(r, "label")'
+    )
 
 
-def test_call_passes_every_string_argument_and_the_options() -> None:
+def test_argument_reads_a_record_an_int_or_a_string_by_position() -> None:
+    assert csharp.argument("record<CpfInfo>", 0) == "Args.Record<CpfInfo>(r, 0)"
+    assert csharp.argument("int", 1) == "Args.Whole(r, 1)"
+    assert csharp.argument("string", 2) == "Args.Str(r, 2)"
+
+
+def test_call_passes_each_argument_and_the_options_record() -> None:
     fn = make_fn(
-        params=[{"name": "value", "type": "string"}, {"name": "other", "type": "string"}],
+        params=[{"name": "value", "type": "string"}, {"name": "count", "type": "int"}],
         options=[model.Option(name="obfuscate", type="bool", default=False)],
     )
-    assert csharp.call(make_domain(), fn) == (
-        "Demo.Check(Args.Str(r, 0), Args.Str(r, 1), "
+    assert csharp.call(CORE, make_domain(), fn) == (
+        "Demo.Check(Args.Str(r, 0), Args.Whole(r, 1), "
         'new Demo.CheckOptions { Obfuscate = Args.Flag(r, "obfuscate", false) })'
     )
 
 
-def test_call_rejects_a_parameter_that_is_not_a_string() -> None:
-    fn = make_fn(params=[{"name": "count", "type": "int"}])
-    with pytest.raises(SystemExit, match="parameter type int has no C# form"):
-        csharp.call(make_domain(), fn)
+def test_call_of_a_client_takes_client_options_and_no_await() -> None:
+    fn = make_fn(options=[model.Option(name="baseUrl", type="string", default="")])
+    assert csharp.call(APIS, make_domain(), fn) == (
+        'Demo.CheckAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl") })'
+    )
+    assert csharp.call(APIS, make_domain(), make_fn()) == "Demo.CheckAsync(Args.Str(r, 0))"
 
 
-def test_pin_declares_a_delegate_with_the_contract_signature() -> None:
-    fn = make_fn(options=[model.Option(name="obfuscate", type="bool", default=False)], returns="record<DemoInfo>")
-    assert csharp.pin(make_domain(), fn) == [
-        "internal delegate DemoInfo PinDemoCheck(string? value, Demo.CheckOptions? options);",
-    ]
-
-
-def test_pin_without_options_has_no_options_parameter() -> None:
-    assert csharp.pin(make_domain(), make_fn()) == ["internal delegate bool PinDemoCheck(string? value);"]
-
-
-def test_pin_field_converts_the_method_group_to_its_delegate() -> None:
-    assert csharp.pin_field(make_domain(), make_fn()) == (
-        "    internal static readonly PinDemoCheck DemoCheck = Demo.Check;"
+def test_entry_registers_a_core_call_and_an_awaited_client_call() -> None:
+    assert csharp.entry(CORE, make_domain(), make_fn()) == (
+        '            ["demo.check"] = r => Demo.Check(Args.Str(r, 0)),'
+    )
+    assert csharp.entry(APIS, make_domain(), make_fn()) == (
+        '            ["demo.check"] = async r => await Demo.CheckAsync(Args.Str(r, 0)).ConfigureAwait(false),'
     )
 
 
-def test_render_file_registers_every_function_by_its_request_id() -> None:
-    out = csharp.render_file([make_domain([make_fn()])])
+def test_pins_give_a_delegate_and_field_for_each_overload() -> None:
+    fn = make_fn(options=[model.Option(name="obfuscate", type="bool", default=False)], returns="record<DemoInfo>")
+    assert csharp.pins(CORE, make_domain(), fn) == [
+        (
+            "internal delegate DemoInfo PinDemoCheck(string? value);",
+            "    internal static readonly PinDemoCheck DemoCheck = Demo.Check;",
+        ),
+        (
+            "internal delegate DemoInfo PinDemoCheckWithOptions(string? value, Demo.CheckOptions? options);",
+            "    internal static readonly PinDemoCheckWithOptions DemoCheckWithOptions = Demo.Check;",
+        ),
+    ]
+
+
+def test_pins_of_a_client_return_tasks_and_take_client_options() -> None:
+    fn = make_fn(options=[model.Option(name="baseUrl", type="string", default="")], returns="list<record<DemoInfo>>")
+    assert csharp.pins(APIS, make_domain(), fn) == [
+        (
+            "internal delegate Task<IReadOnlyList<DemoInfo>> PinDemoCheck(string? value);",
+            "    internal static readonly PinDemoCheck DemoCheck = Demo.CheckAsync;",
+        ),
+        (
+            (
+                "internal delegate Task<IReadOnlyList<DemoInfo>> PinDemoCheckWithOptions("
+                "string? value, ClientOptions? options);"
+            ),
+            "    internal static readonly PinDemoCheckWithOptions DemoCheckWithOptions = Demo.CheckAsync;",
+        ),
+    ]
+
+
+def test_pins_of_a_function_without_options_are_one_pair() -> None:
+    assert csharp.pins(CORE, make_domain(), make_fn()) == [
+        (
+            "internal delegate bool PinDemoCheck(string? value);",
+            "    internal static readonly PinDemoCheck DemoCheck = Demo.Check;",
+        ),
+    ]
+
+
+def test_render_file_of_core_has_no_tasks_and_registers_by_request_id() -> None:
+    out = csharp.render_file(CORE, [make_domain([make_fn()])])
     assert out.startswith(f"// {model.HEADER}\n")
+    assert "using System.Threading.Tasks;" not in out
+    assert "Func<JsonElement, object?>" in out
     assert "internal delegate bool PinDemoCheck(string? value);" in out
     assert '            ["demo.check"] = r => Demo.Check(Args.Str(r, 0)),' in out
 
 
-def test_is_list_table_is_true_only_for_a_table_of_lists() -> None:
-    assert csharp.is_list_table({"rule": "r", "values": {"1": ["A"]}}) is True
-    assert csharp.is_list_table({"rule": "r", "values": {"1": "A"}}) is False
-    assert csharp.is_list_table({"rule": "r", "values": {}}) is False
+def test_render_file_of_a_client_package_uses_tasks() -> None:
+    out = csharp.render_file(APIS, [make_domain([make_fn()], network=True)])
+    assert "using System.Threading.Tasks;" in out
+    assert "Func<JsonElement, Task<object?>>" in out
+    assert '["demo.check"] = async r => await Demo.CheckAsync(Args.Str(r, 0)).ConfigureAwait(false),' in out
 
 
-def test_is_list_table_rejects_a_table_that_mixes_scalars_and_lists() -> None:
-    with pytest.raises(SystemExit, match="mixes scalar and list values"):
-        csharp.is_list_table({"rule": "r", "values": {"1": ["A"], "2": "B"}})
-
-
-def test_cs_value_writes_a_list_or_a_scalar_as_a_csharp_literal() -> None:
+def test_cs_value_writes_text_lists_and_null_as_csharp_literals() -> None:
     assert csharp.cs_value(["DF", "GO"]) == '["DF", "GO"]'
     assert csharp.cs_value([]) == "[]"
     assert csharp.cs_value("SP") == '"SP"'
+    assert csharp.cs_value('a"b') == '"a\\"b"'
+    assert csharp.cs_value("Ç") == '"Ç"'
+    assert csharp.cs_value(None) == "null"
 
 
-def test_data_table_names_the_table_and_quotes_its_rule() -> None:
-    lines = csharp.data_table(make_domain(), "ufCodes", {"rule": "demo.R1", "values": {"01": "SP"}})
-    assert lines[0] == "    // demo.R1"
-    assert lines[1] == "    internal static readonly IReadOnlyDictionary<string, string> DemoUfCodes ="
-    assert lines[4] == '            ["01"] = "SP",'
+def test_key_table_is_a_dictionary_of_text_or_of_lists() -> None:
+    assert csharp.key_table("DemoUf", model.KeyTable("demo.R1", {"01": "SP"})) == [
+        "    // demo.R1",
+        "    internal static readonly IReadOnlyDictionary<string, string> DemoUf =",
+        "        new Dictionary<string, string>",
+        "        {",
+        '            ["01"] = "SP",',
+        "        };",
+        "",
+    ]
+    lists = csharp.key_table("DemoRegions", model.KeyTable("demo.R2", {"1": ["DF"]}))
+    assert "    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DemoRegions =" in lists
+    assert '            ["1"] = ["DF"],' in lists
 
 
-def test_data_table_of_lists_is_typed_as_a_list_of_strings() -> None:
-    lines = csharp.data_table(make_domain(), "regions", {"rule": "demo.R2", "values": {"1": ["DF"]}})
-    assert "    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DemoRegions =" in lines
-    assert '            ["1"] = ["DF"],' in lines
+def test_row_table_is_a_list_of_row_records_with_null_for_an_absent_cell() -> None:
+    rows = model.RowTable(rule="demo.R3", columns=["code", "name"], rows=[["1", None], ["2", "B"]], large=False)
+    assert csharp.row_table("DemoCodes", rows) == [
+        "    // demo.R3",
+        "    internal static readonly IReadOnlyList<DemoCodesRow> DemoCodes =",
+        "    [",
+        '        new("1", null),',
+        '        new("2", "B"),',
+        "    ];",
+        "",
+    ]
 
 
-def test_data_file_without_tables_is_an_empty_class() -> None:
-    assert csharp.data_file([make_domain()]).endswith("internal static class Data\n{\n}\n")
+def test_row_record_makes_a_column_nullable_only_when_a_row_lacks_it() -> None:
+    rows = model.RowTable(rule="demo.R3", columns=["code", "name"], rows=[["1", None], ["2", "B"]], large=False)
+    assert csharp.row_record("DemoCodes", rows) == "internal sealed record DemoCodesRow(string Code, string? Name);"
 
 
-def test_render_returns_the_library_and_eval_files() -> None:
-    out = csharp.render([make_domain([make_fn()])])
-    assert set(out) == {csharp.OUT, csharp.DATA_OUT}
+def test_large_table_is_one_raw_line_per_row_with_bars_between_cells() -> None:
+    rows = model.RowTable(rule="demo.R9", columns=["code", "name"], rows=[["1", None], ["2", "B"]], large=True)
+    assert csharp.large_table("Rows", rows) == [
+        "    // demo.R9: code, name",
+        '    internal const string Rows = """',
+        "        1|",
+        "        2|B",
+        '        """;',
+        "",
+    ]
+
+
+def test_data_file_wraps_records_and_body_in_one_static_class() -> None:
+    text = csharp.data_file(CORE, "Data", ["    x", ""], ["internal sealed record R();"])
+    assert text.startswith(f"// {model.HEADER}\n#nullable enable\n\nnamespace BrasilInterface;\n\n")
+    assert "internal sealed record R();\n\n/// <summary>" in text
+    assert text.endswith("internal static class Data\n{\n    x\n}\n")
+
+
+def test_data_writes_small_tables_to_one_file_and_each_large_one_to_its_own(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    data_dir = tmp_path / "spec" / "data"
+    data_dir.mkdir(parents=True)
+    big = {"rule": "demo.R9", "columns": ["code", "source"], "rows": [["1", "src"]]}
+    (data_dir / "big.json").write_text(json.dumps(big))
+    monkeypatch.setattr(model, "ROOT", tmp_path)
+    domain = make_domain(
+        data={
+            "uf": {"rule": "demo.R1", "values": {"01": "SP"}},
+            "codes": {"rule": "demo.R2", "columns": ["code"], "rows": [["1"]]},
+            "big": {"rule": "demo.R9", "table": "data.big"},
+        },
+    )
+    out = csharp.data(CORE, [domain])
+    assert sorted(out) == ["Data.g.cs", "DemoBigData.g.cs"]
+    small = out["Data.g.cs"]
+    assert "IReadOnlyDictionary<string, string> DemoUf =" in small
+    assert "internal sealed record DemoCodesRow(string Code);" in small
+    assert "internal static readonly IReadOnlyList<DemoCodesRow> DemoCodes =" in small
+    assert 'internal const string Rows = """' in out["DemoBigData.g.cs"]
+    assert "src" not in out["DemoBigData.g.cs"]
+
+
+def test_render_writes_each_package_and_its_tables_only_where_it_has_some() -> None:
+    core = make_domain([make_fn()], data={"uf": {"rule": "demo.R1", "values": {"01": "SP"}}})
+    apis = make_domain([make_fn()], network=True)
+    assert sorted(csharp.render([core, apis])) == [
+        "packages/csharp/apis/eval/BrasilInterface.Apis.Eval/Generated.g.cs",
+        "packages/csharp/eval/BrasilInterface.Eval/Generated.g.cs",
+        "packages/csharp/src/BrasilInterface/Data.g.cs",
+    ]
 
 
 def test_render_of_the_real_spec_matches_the_committed_csharp_files() -> None:

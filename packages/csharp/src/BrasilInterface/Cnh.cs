@@ -24,9 +24,11 @@ public static class Cnh
         return !Digits.AllSame(s) && dv1 == Digits.Value(s[9]) && dv2 == Digits.Value(s[10]);
     }
 
+    /// <summary>True when the value is a valid CNH with its check digits right.</summary>
     public static bool IsValid(string? value) =>
         Normalise.Canonical(value, ShapeOf) is { } s && Valid(s);
 
+    /// <summary>The CNH digits without the punctuation; raises invalid_argument for a value that is not one.</summary>
     public static string Parse(string? value) =>
         Normalise.Require("cnh.parse", Normalise.Canonical(value, ShapeOf));
 

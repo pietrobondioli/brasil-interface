@@ -1,0 +1,44 @@
+using System.Text.RegularExpressions;
+
+namespace BrasilInterface.Apis;
+
+/// <summary>Argument checks shared by the clients: the UF (C-NORM-9) and the seven-digit IBGE code (ibge.R2).</summary>
+internal static class Text
+{
+    private static readonly string[] Ufs =
+        ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI",
+            "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"];
+
+    /// <summary>Unicode White_Space (C-NORM-2), written out so no platform trim is used.</summary>
+    private static readonly char[] WhiteSpace =
+        ['\t', '\n', '\v', '\f', '\r', ' ', '\u0085', '\u00A0', '\u1680', '\u2000', '\u2001', '\u2002', '\u2003',
+            '\u2004', '\u2005', '\u2006', '\u2007', '\u2008', '\u2009', '\u200A', '\u2028', '\u2029', '\u202F', '\u205F', '\u3000'];
+
+    /// <summary>The argument without its C-NORM-2 spaces. Not a string is empty.</summary>
+    internal static string Trimmed(string? value) => value is null ? "" : value.Trim(WhiteSpace);
+
+    /// <summary>The canonical UF, or invalid_argument (C-NORM-9). Two ASCII letters are checked before folding.</summary>
+    internal static string UfOf(string fn, string? value)
+    {
+        string code = Trimmed(value);
+        string uf = code.ToUpperInvariant();
+        if (code.Length != 2 || !char.IsAsciiLetter(code[0]) || !char.IsAsciiLetter(code[1]) || Array.IndexOf(Ufs, uf) < 0)
+        {
+            throw new BrasilInterfaceApiException(ApiErrorKind.InvalidArgument, fn, $"{fn}: uf is not one of the 27 codes");
+        }
+
+        return uf;
+    }
+
+    /// <summary>A code of seven ASCII digits, or invalid_argument (ibge.R2).</summary>
+    internal static string CodeOf(string fn, string? value)
+    {
+        string code = Trimmed(value);
+        if (code.Length != 7 || code.AsSpan().IndexOfAnyExceptInRange('0', '9') >= 0)
+        {
+            throw new BrasilInterfaceApiException(ApiErrorKind.InvalidArgument, fn, $"{fn}: code is not 7 digits");
+        }
+
+        return code;
+    }
+}

@@ -1,3 +1,8 @@
 # Options records nest in their domain class (naming.json optionsType "{op:pascal}Options", conventions.md C# row).
 [*.cs]
 dotnet_diagnostic.CA1034.severity = none
+
+# PixCodeInfo.Url is payload text with no scheme, so a Uri cannot hold it (contract.json types.PixCodeInfo.url).
+[PixCode.cs]
+dotnet_diagnostic.CA1054.severity = none
+dotnet_diagnostic.CA1056.severity = none

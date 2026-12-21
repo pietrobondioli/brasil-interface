@@ -24,13 +24,16 @@ class Package:
 
 PACKAGES = {
     "core": Package(
-        "BrasilInterface", "packages/csharp/src/BrasilInterface", "packages/csharp/eval/BrasilInterface.Eval", False
+        "BrasilInterface",
+        "packages/csharp/src/BrasilInterface",
+        "packages/csharp/eval/BrasilInterface.Eval",
+        is_async=False,
     ),
     "apis": Package(
         "BrasilInterface.Apis",
         "packages/csharp/apis/src/BrasilInterface.Apis",
         "packages/csharp/apis/eval/BrasilInterface.Apis.Eval",
-        True,
+        is_async=True,
     ),
 }
 SCALARS = {"string": "string", "bool": "bool", "decimal": "string", "date": "string", "uf": "string", "int": "long"}
@@ -61,7 +64,7 @@ def cs_type(t: str) -> str:
 
 def param_type(t: str) -> str:
     """Return the parameter type. References are nullable: null is a value the library must answer (C-NORM-1)."""
-    return "long" if t == "int" else f"{cs_type(t)}?"
+    return cs_type(t) if t in {"int", "bool"} else f"{cs_type(t)}?"
 
 
 def method(p: Package, f: model.Function) -> str:
@@ -111,24 +114,25 @@ def entry(p: Package, d: model.Domain, f: model.Function) -> str:
     return f'            ["{f.id}"] = {lam},'
 
 
-def pin(p: Package, d: model.Domain, f: model.Function) -> str:
-    """Return a delegate type with the contract signature."""
+def pins(p: Package, d: model.Domain, f: model.Function) -> list[tuple[str, str]]:
+    """Return a delegate and its field for each overload: the one without options, and the one with them if any."""
     params = [f"{param_type(x['type'])} {names.camel(x['name'])}" for x in f.params]
-    if f.options:
-        params.append(f"{options_type(p, d, f)}? options")
     returns = f"Task<{cs_type(f.returns)}>" if p.is_async else cs_type(f.returns)
-    return f"internal delegate {returns} Pin{owner(d)}{names.pascal(f.op)}({', '.join(params)});"
-
-
-def pin_field(p: Package, d: model.Domain, f: model.Function) -> str:
-    """Return the field that converts the method group of the library method to its delegate."""
-    stem = owner(d) + names.pascal(f.op)
-    return f"    internal static readonly Pin{stem} {stem} = {owner(d)}.{method(p, f)};"
+    overloads = {"": params}
+    if f.options:
+        overloads["WithOptions"] = [*params, f"{options_type(p, d, f)}? options"]
+    out: list[tuple[str, str]] = []
+    for suffix, signature in overloads.items():
+        name = owner(d) + names.pascal(f.op) + suffix
+        field = f"    internal static readonly Pin{name} {name} = {owner(d)}.{method(p, f)};"
+        out.append((f"internal delegate {returns} Pin{name}({', '.join(signature)});", field))
+    return out
 
 
 def render_file(p: Package, domains: list[model.Domain]) -> str:
     """Return Generated.g.cs: the signature pins, then the request registry."""
     functions = [(d, f) for d in domains for f in d.functions]
+    pinned = [pin for d, f in functions for pin in pins(p, d, f)]
     result = "Task<object?>" if p.is_async else "object?"
     lines = [
         f"// {model.HEADER}",
@@ -143,11 +147,11 @@ def render_file(p: Package, domains: list[model.Domain]) -> str:
         "",
         "// Signature pins: each delegate matches one public method of the library, so a drift in the",
         "// library fails to compile here.",
-        *(pin(p, d, f) for d, f in functions),
+        *(delegate for delegate, _ in pinned),
         "",
         "internal static class Pins",
         "{",
-        *(pin_field(p, d, f) for d, f in functions),
+        *(field for _, field in pinned),
         "}",
         "",
         "// Request id -> call. Only the library error type becomes `error` (see Program.cs).",
@@ -164,7 +168,7 @@ def render_file(p: Package, domains: list[model.Domain]) -> str:
     return "\n".join(lines)
 
 
-def cs_value(v: object) -> str:
+def cs_value(v: str | list[str] | None) -> str:
     """Return a table value as a C# literal: a string, an array of strings, or null."""
     if isinstance(v, list):
         return f"[{', '.join(cs_value(x) for x in v)}]"

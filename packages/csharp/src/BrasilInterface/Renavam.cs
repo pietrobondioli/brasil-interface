@@ -20,6 +20,7 @@ public static class Renavam
         return r == 10 ? 0 : r;
     }
 
+    /// <summary>True when the value is a valid RENAVAM with its check digit right.</summary>
     public static bool IsValid(string? value) =>
         Padded(value) is { } s && CheckDigit(s) == Digits.Value(s[10]);
 

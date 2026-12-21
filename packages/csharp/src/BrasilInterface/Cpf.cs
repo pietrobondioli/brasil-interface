@@ -13,12 +13,14 @@ public static class Cpf
     /// <summary>Options of <see cref="Format(string?, FormatOptions?)"/>.</summary>
     public sealed record FormatOptions
     {
+        /// <summary>Hides every digit but 4 to 9 (cpf.R8).</summary>
         public bool Obfuscate { get; init; }
     }
 
     /// <summary>Options of <see cref="Generate(GenerateOptions?)"/>.</summary>
     public sealed record GenerateOptions
     {
+        /// <summary>Mask the generated number.</summary>
         public bool Formatted { get; init; }
     }
 
@@ -30,9 +32,11 @@ public static class Cpf
 
     private static bool Valid(string s) => !Digits.AllSame(s) && CheckDigitsOk(s);
 
+    /// <summary>True when the value is a valid CPF.</summary>
     public static bool IsValid(string? value) =>
         Normalise.Canonical(value, ShapeOf) is { } s && Valid(s);
 
+    /// <summary>The CPF with the usual mask.</summary>
     public static string Format(string? value) => Format(value, new FormatOptions());
 
     /// <summary>Obfuscate (cpf.R8) keeps digits 4-9 only.</summary>
@@ -43,6 +47,7 @@ public static class Cpf
         return Digits.Mask(MaskPattern, options.Obfuscate ? $"***{s.Substring(3, 6)}**" : s);
     }
 
+    /// <summary>The CPF digits without the punctuation; raises invalid_argument for a value that is not a CPF.</summary>
     public static string Parse(string? value) =>
         Normalise.Require("cpf.parse", Normalise.Canonical(value, ShapeOf));
 
@@ -68,6 +73,7 @@ public static class Cpf
         return options.Formatted ? Digits.Mask(MaskPattern, s) : s;
     }
 
+    /// <summary>The fiscal region and the states of a CPF.</summary>
     public static CpfInfo GetInfo(string? value)
     {
         string s = Normalise.Require("cpf.getInfo", Normalise.Canonical(value, ShapeOf));

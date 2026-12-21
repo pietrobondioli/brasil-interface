@@ -12,6 +12,8 @@ ROOT := $(abspath ../..)
 SLN := BrasilInterface.sln
 TESTS := tests/BrasilInterface.Tests
 EVAL := eval/BrasilInterface.Eval
+APIS_TESTS := apis/tests/BrasilInterface.Apis.Tests
+APIS_EVAL := apis/eval/BrasilInterface.Apis.Eval
 
 help: ## List targets
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -27,15 +29,18 @@ lint: ## Build every project with warnings as errors (analyzers at latest-recomm
 
 test: ## xUnit and every conformance case in process, 100% line and branch coverage of the library (coverlet, gated in the test project)
 	dotnet test $(TESTS) -c Release --no-restore -p:CollectCoverage=true
+	dotnet test $(APIS_TESTS) -c Release --no-restore -p:CollectCoverage=true
 
 mutation: ## Stryker.NET over src/ (nightly); writes mutation.json {"killed", "total"} for the ratchet
 	dotnet tool restore
 	dotnet stryker --config-file stryker-config.json --output reports/mutation
 	python3 -I -c 'import glob, json; r = json.load(open(glob.glob("reports/mutation/**/mutation-report.json", recursive=True)[0])); m = [x for f in r["files"].values() for x in f["mutants"] if x["status"] not in ("Ignored", "CompileError")]; json.dump({"killed": sum(x["status"] in ("Killed", "Timeout") for x in m), "total": len(m)}, open("mutation.json", "w"))'
 
-conformance: ## Shared runner (every case), then fresh-oracle fuzz
+conformance: ## Shared runner (every case) for core and apis, then fresh-oracle fuzz
 	dotnet build $(EVAL) -c Release --no-restore -warnaserror
+	dotnet build $(APIS_EVAL) -c Release --no-restore -warnaserror
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)
+	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz $(CURDIR) --n 10000
 
 ci: restore fmt lint test conformance ## Everything CI runs for this unit

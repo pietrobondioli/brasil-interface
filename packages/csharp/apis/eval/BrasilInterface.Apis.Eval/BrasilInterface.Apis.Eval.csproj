@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>BrasilInterface.Apis.Eval</AssemblyName>
+    <RootNamespace>BrasilInterface.Apis.Eval</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BrasilInterface.Apis.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/BrasilInterface.Apis/BrasilInterface.Apis.csproj" />
+  </ItemGroup>
+
+</Project>

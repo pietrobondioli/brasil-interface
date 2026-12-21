@@ -14,6 +14,7 @@ public static class VoterId
     /// <summary>Options of <see cref="IsValid(string?, IsValidOptions?)"/>.</summary>
     public sealed record IsValidOptions
     {
+        /// <summary>Permissive also accepts the SP and MG check-digit exception; strict does not.</summary>
         public Mode Mode { get; init; } = Mode.Permissive;
     }
 
@@ -56,8 +57,10 @@ public static class VoterId
             && Accepts(sum2, uf, mode, Digits.Value(s[11]));
     }
 
+    /// <summary>True when the value is a valid voter registration with its check digits right.</summary>
     public static bool IsValid(string? value) => IsValid(value, new IsValidOptions());
 
+    /// <summary>True when the value is a valid voter registration under the options.</summary>
     public static bool IsValid(string? value, IsValidOptions? options)
     {
         Options.Require(options, "voterId.isValid");
@@ -95,6 +98,7 @@ public static class VoterId
         return new VoterIdInfo(Data.VoterIdUfCodes[s.Substring(8, 2)]);
     }
 
+    /// <summary>The voter registration digits without the punctuation; raises invalid_argument for a value that is not one.</summary>
     public static string Parse(string? value) =>
         Normalise.Require("voterId.parse", Normalise.Canonical(value, ShapeOf));
 
