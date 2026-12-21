@@ -120,9 +120,10 @@ func strictDigit(sum, uf int) int {
 	}
 }
 
-// accepts reports whether digit d is accepted for a sum in the mode (voterId.R7).
+// accepts reports whether digit d is accepted for a sum in the mode (voterId.R7). It reads the name of the mode, not
+// ModeStrict, which a program can assign to.
 func accepts(sum, uf int, m Mode, d int) bool {
-	if m != ModeStrict && sum%11 == 0 && isSPorMG(uf) {
+	if m.name != "strict" && sum%11 == 0 && isSPorMG(uf) {
 		return d == 0 || d == 1
 	}
 	return d == strictDigit(sum, uf)

@@ -11,7 +11,8 @@ import (
 )
 
 // The argument readers return a plain error, never a library error: a bad argument type is a crash, because
-// Go has no such case in conformance (C-NORM-1, C-ERR-6).
+// Go has no such case in conformance (C-NORM-1, C-ERR-6). An option of the wrong JSON type is invalid_argument
+// naming the option, like an undeclared key.
 
 // argString is argument i, which must be a string.
 func argString(a []any, i int) (string, error) {
@@ -75,7 +76,7 @@ func boolOpts[T any](o map[string]any, key string, with func(bool) T) ([]T, erro
 	}
 	b, ok := v.(bool)
 	if !ok {
-		return nil, fmt.Errorf("option %s is not a bool", key)
+		return nil, invalidArgError{field: key, message: "option is not a bool"}
 	}
 	return []T{with(b)}, nil
 }
@@ -88,21 +89,24 @@ func stringOpts[T any](o map[string]any, key string, with func(string) T) ([]T, 
 	}
 	s, ok := v.(string)
 	if !ok {
-		return nil, fmt.Errorf("option %s is not a string", key)
+		return nil, invalidArgError{field: key, message: "option is not a string"}
 	}
 	return []T{with(s)}, nil
 }
 
 // enumOpts is the enum option at key, mapped through values to its typed constant. A string outside
-// values cannot be a typed constant: those cases are bad-option-value and n/a for Go.
+// values cannot be a typed constant: those cases are bad-option-value and n/a for Go, so it is a crash.
 func enumOpts[E comparable, T any](o map[string]any, key string, values map[string]E, with func(E) T) ([]T, error) {
 	v, ok := o[key]
 	if !ok {
 		return nil, nil
 	}
-	s, isString := v.(string)
-	e, known := values[s]
-	if !isString || !known {
+	s, ok := v.(string)
+	if !ok {
+		return nil, invalidArgError{field: key, message: "option is not a string"}
+	}
+	e, ok := values[s]
+	if !ok {
 		return nil, fmt.Errorf("option %s has an unknown value", key)
 	}
 	return []T{with(e)}, nil

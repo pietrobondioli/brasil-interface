@@ -2,7 +2,6 @@ package eval
 
 import (
 	"errors"
-	"fmt"
 	"math"
 	"time"
 
@@ -10,7 +9,8 @@ import (
 )
 
 // The argument readers return a plain error, never an apis error: a bad argument type is a crash, because Go
-// has no such case in conformance (C-NORM-1, C-ERR-6).
+// has no such case in conformance (C-NORM-1, C-ERR-6). An option of the wrong JSON type is invalid_argument
+// naming the option, like an undeclared key.
 
 // argString is argument i, which must be a string.
 func argString(a []any, i int) (string, error) {
@@ -60,7 +60,7 @@ func clientOpt(key string, v any) (apis.Option, error) {
 	default:
 		secs, ok := v.(float64)
 		if !ok {
-			return nil, errors.New("option timeout is not a number")
+			return nil, invalidArgError{field: key, message: "option is not a number"}
 		}
 		return apis.WithTimeout(seconds(secs)), nil
 	}
@@ -70,7 +70,7 @@ func clientOpt(key string, v any) (apis.Option, error) {
 func stringOpt(key string, v any, with func(string) apis.Option) (apis.Option, error) {
 	s, ok := v.(string)
 	if !ok {
-		return nil, fmt.Errorf("option %s is not a string", key)
+		return nil, invalidArgError{field: key, message: "option is not a string"}
 	}
 	return with(s), nil
 }

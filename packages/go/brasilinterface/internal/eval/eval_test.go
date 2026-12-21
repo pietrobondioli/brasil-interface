@@ -18,9 +18,11 @@ import (
 )
 
 const (
-	argsKey    = "args"
-	optionsKey = "options"
-	cpfParse   = "cpf.parse"
+	argsKey         = "args"
+	optionsKey      = "options"
+	modeKey         = "mode"
+	invalidArgument = "invalid_argument"
+	cpfParse        = "cpf.parse"
 )
 
 // specCase is one case of spec/cases.
@@ -213,7 +215,7 @@ func errorShape(e map[string]any) string {
 		return "rule is not null or missing"
 	case !hasField:
 		return "error has no field key"
-	case e["kind"] == "invalid_argument" && (!isField || field == ""):
+	case e["kind"] == invalidArgument && (!isField || field == ""):
 		return "invalid_argument has no field"
 	}
 	return ""
@@ -270,19 +272,35 @@ func optionCases(t *testing.T) []*specCase {
 	return out
 }
 
-// TestBadOptionValueIsACrash gives every option of every spec case a number, which is neither a bool nor an
-// enum string, and expects a crash.
-func TestBadOptionValueIsACrash(t *testing.T) {
+// TestOptionOfTheWrongTypeIsRefused gives every option of every spec case a number, which is neither a bool nor a
+// string, and expects invalid_argument naming the option.
+func TestOptionOfTheWrongTypeIsRefused(t *testing.T) {
 	t.Parallel()
 	for _, c := range optionCases(t) {
 		bad := numbers(c.Options)
 		t.Run(c.ID, func(t *testing.T) {
 			t.Parallel()
-			if got := serve(t, map[string]any{"fn": c.Fn, argsKey: c.Args, optionsKey: bad}); !crashed(got) {
-				t.Fatalf("options %v gave %v, want a crash", bad, got)
+			got := serve(t, map[string]any{"fn": c.Fn, argsKey: c.Args, optionsKey: bad})
+			e, ok := got["error"].(map[string]any)
+			if !ok || e["kind"] != invalidArgument || !hasKey(bad, e["field"]) {
+				t.Fatalf("options %v gave %v, want invalid_argument naming the option", bad, got)
 			}
 		})
 	}
+}
+
+func hasKey(m map[string]any, key any) bool {
+	s, ok := key.(string)
+	_, in := m[s]
+	return ok && in
+}
+
+// TestEnumOptionIsReadExactly sends an enum value in another case, which no typed constant has.
+func TestEnumOptionIsReadExactly(t *testing.T) {
+	t.Parallel()
+	requireCrash(t, map[string]any{
+		"fn": "voterId.isValid", argsKey: []any{"102345670388"}, optionsKey: map[string]any{modeKey: "STRICT"},
+	})
 }
 
 // numbers is opts with every value replaced by 1.
@@ -369,7 +387,7 @@ func TestUndeclaredKeysAreRefused(t *testing.T) {
 		req   map[string]any
 		field string
 	}{
-		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: map[string]any{"mode": "strict"}}, "mode"},
+		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: map[string]any{modeKey: "strict"}}, modeKey},
 		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: "strict"}, optionsKey},
 		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: []any{1}}, optionsKey},
 		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: nil}, optionsKey},
@@ -378,7 +396,7 @@ func TestUndeclaredKeysAreRefused(t *testing.T) {
 		got := serve(t, c.req)
 		e, ok := got["error"].(map[string]any)
 		fn := c.req["fn"]
-		if !ok || e["kind"] != "invalid_argument" || e["function"] != fn || e["field"] != c.field ||
+		if !ok || e["kind"] != invalidArgument || e["function"] != fn || e["field"] != c.field ||
 			errorShape(e) != "" {
 			t.Errorf("%v gave %v, want invalid_argument on %s", c.req, got, c.field)
 		}

@@ -21,7 +21,7 @@ One CNAE subclass by its 7-digit code.
 | Java | `Ibge.getCnae(code, ClientOptions.builder().baseUrl(…).timeout(…).userAgent(…).build())` |
 | PHP | `Ibge::getCnae($code, baseUrl: …, timeout: …, userAgent: …)` |
 | C# | `Ibge.GetCnaeAsync(code, new ClientOptions { BaseUrl = …, Timeout = …, UserAgent = … })` |
-| Go | `ibge.GetCnae(ctx, code, apis.WithBaseUrl(…), apis.WithTimeout(…), apis.WithUserAgent(…))` |
+| Go | `ibge.GetCnae(ctx, code, brasilinterfaceapis.WithBaseUrl(…), brasilinterfaceapis.WithTimeout(…), brasilinterfaceapis.WithUserAgent(…))` |
 | Rust | `ibge::get_cnae_with(code, ClientOptions { base_url: …, timeout: …, user_agent: …, ..Default::default() })` |
 | Ruby | `Ibge.get_cnae(code, base_url: …, timeout: …, user_agent: …)` |
 | Dart | `ibge.getCnae(code, baseUrl: …, timeout: …, userAgent: …)` |

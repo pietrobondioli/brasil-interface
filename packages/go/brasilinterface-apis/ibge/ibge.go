@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
+	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/client"
 )
 
@@ -111,7 +111,7 @@ type (
 
 // ListStates returns the 27 states, by UF.
 func ListStates(ctx context.Context, opts ...apis.Option) ([]State, error) {
-	c, err := client.New("ibge.listStates", baseURL, opts)
+	c, err := client.New(ctx, "ibge.listStates", baseURL, opts)
 	if err != nil {
 		return nil, err
 	}
@@ -129,7 +129,7 @@ func ListStates(ctx context.Context, opts ...apis.Option) ([]State, error) {
 
 // ListRegions returns the five regions, by code.
 func ListRegions(ctx context.Context, opts ...apis.Option) ([]Region, error) {
-	c, err := client.New("ibge.listRegions", baseURL, opts)
+	c, err := client.New(ctx, "ibge.listRegions", baseURL, opts)
 	if err != nil {
 		return nil, err
 	}
@@ -151,7 +151,7 @@ func ListRegions(ctx context.Context, opts ...apis.Option) ([]Region, error) {
 // Errors: invalid_argument for an unknown uf; the kinds of C-ERR-2 otherwise.
 func ListMunicipalities(ctx context.Context, uf string, opts ...apis.Option) ([]Municipality, error) {
 	const function = "ibge.listMunicipalities"
-	c, err := client.New(function, baseURL, opts)
+	c, err := client.New(ctx, function, baseURL, opts)
 	if err != nil {
 		return nil, err
 	}
@@ -178,7 +178,7 @@ func ListMunicipalities(ctx context.Context, uf string, opts ...apis.Option) ([]
 // Errors: invalid_argument for a code that is not 7 digits; the kinds of C-ERR-2 otherwise.
 func GetMunicipality(ctx context.Context, code string, opts ...apis.Option) (*Municipality, error) {
 	const function = "ibge.getMunicipality"
-	c, err := client.New(function, baseURL, opts)
+	c, err := client.New(ctx, function, baseURL, opts)
 	if err != nil {
 		return nil, err
 	}
@@ -202,7 +202,7 @@ func GetMunicipality(ctx context.Context, code string, opts ...apis.Option) (*Mu
 // Errors: invalid_argument for a code that is not 7 digits; the kinds of C-ERR-2 otherwise.
 func GetCnae(ctx context.Context, code string, opts ...apis.Option) (*CnaeSubclass, error) {
 	const function = "ibge.getCnae"
-	c, err := client.New(function, baseURL, opts)
+	c, err := client.New(ctx, function, baseURL, opts)
 	if err != nil {
 		return nil, err
 	}

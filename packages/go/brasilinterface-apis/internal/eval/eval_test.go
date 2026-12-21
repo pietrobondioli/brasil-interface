@@ -81,7 +81,8 @@ func TestEveryFunctionRefusesABadOption(t *testing.T) {
 		"ibge.getMunicipality":    {"3550308"},
 		"ibge.getCnae":            {"6201501"},
 	} {
-		if got := answer(t, request(t, fn, args, `{"baseUrl":1}`)); got["crash"] != "option baseUrl is not a string" {
+		got := answer(t, request(t, fn, args, `{"baseUrl":1}`))
+		if fmt.Sprint(got) != fmt.Sprint(apiError(fn, "baseUrl", "option is not a string")) {
 			t.Errorf("%s: %v", fn, got)
 		}
 	}
@@ -125,12 +126,14 @@ func TestRequestsAnswer(t *testing.T) {
 			request(t, bcbSgs, []any{9007199254740994.0, "a", "b"}, ""),
 			crash("argument is not a whole number"),
 		},
-		"baseUrl not a string": {request(t, listStates, nil, `{"baseUrl":1}`), crash("option baseUrl is not a string")},
+		"baseUrl null": {
+			request(t, listStates, nil, `{"baseUrl":null}`), apiError(listStates, "baseUrl", "option is not a string"),
+		},
 		"userAgent not a string": {
-			request(t, listStates, nil, `{"userAgent":1}`), crash("option userAgent is not a string"),
+			request(t, listStates, nil, `{"userAgent":1}`), apiError(listStates, "userAgent", "option is not a string"),
 		},
 		"timeout not a number": {
-			request(t, listStates, nil, `{"timeout":"x"}`), crash("option timeout is not a number"),
+			request(t, listStates, nil, `{"timeout":"x"}`), apiError(listStates, "timeout", "option is not a number"),
 		},
 		"negative timeout": {
 			request(t, listStates, nil, `{"timeout":-1}`), apiError(listStates, "timeout", "timeout must be above 0"),

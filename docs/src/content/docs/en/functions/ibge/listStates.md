@@ -21,7 +21,7 @@ The 27 states, by uf code.
 | Java | `Ibge.listStates(ClientOptions.builder().baseUrl(…).timeout(…).userAgent(…).build())` |
 | PHP | `Ibge::listStates(baseUrl: …, timeout: …, userAgent: …)` |
 | C# | `Ibge.ListStatesAsync(new ClientOptions { BaseUrl = …, Timeout = …, UserAgent = … })` |
-| Go | `ibge.ListStates(ctx, apis.WithBaseUrl(…), apis.WithTimeout(…), apis.WithUserAgent(…))` |
+| Go | `ibge.ListStates(ctx, brasilinterfaceapis.WithBaseUrl(…), brasilinterfaceapis.WithTimeout(…), brasilinterfaceapis.WithUserAgent(…))` |
 | Rust | `ibge::list_states_with(ClientOptions { base_url: …, timeout: …, user_agent: …, ..Default::default() })` |
 | Ruby | `Ibge.list_states(base_url: …, timeout: …, user_agent: …)` |
 | Dart | `ibge.listStates(baseUrl: …, timeout: …, userAgent: …)` |

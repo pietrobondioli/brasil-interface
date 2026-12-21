@@ -41,10 +41,13 @@ var classes = [4]struct{ one, many string }{
 // Fourteen is how 14 is spelled (currency.R13). The zero value is the default, quatorze.
 type Fourteen struct{ name string }
 
+// catorze is the name of FourteenCatorze, and the word it stands for.
+const catorze = "catorze"
+
 // The values of Fourteen.
 var (
 	FourteenQuatorze = Fourteen{"quatorze"}
-	FourteenCatorze  = Fourteen{"catorze"}
+	FourteenCatorze  = Fourteen{catorze}
 )
 
 // ConvertToWordsOption configures ConvertToWords.
@@ -143,7 +146,8 @@ func group(whole string) string {
 	return string(out)
 }
 
-// smallWords is 1 to 999 in words (currency.R9, R11, R13).
+// smallWords is 1 to 999 in words (currency.R9, R11, R13). It reads the name of f, not FourteenCatorze, which a
+// program can assign to.
 func smallWords(n int, f Fourteen) string {
 	if n == 100 {
 		return "cem"
@@ -151,8 +155,8 @@ func smallWords(n int, f Fourteen) string {
 	rest := n % 100
 	var tens, units string
 	switch {
-	case rest == 14 && f == FourteenCatorze:
-		units = "catorze"
+	case rest == 14 && f.name == catorze:
+		units = catorze
 	case rest < 20:
 		units = unitNames[rest]
 	default:

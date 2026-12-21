@@ -54,3 +54,18 @@ func TestGenerateRedrawsAnOutOfRangeUF(t *testing.T) {
 		t.Fatalf("GenerateFrom = %q, want a strict-valid number with UF 01", got)
 	}
 }
+
+// TestAssignedValueChangesNothing assigns to voterid.ModeStrict, as any program can. The library reads
+// the name the value was built with, so both values keep their meaning.
+func TestAssignedValueChangesNothing(t *testing.T) {
+	t.Setenv("BRASIL_INTERFACE_SERIAL", "1") // the package variable is shared, so this test is not parallel
+	strict := voterid.ModeStrict
+	t.Cleanup(func() { voterid.ModeStrict = strict })
+	voterid.ModeStrict = voterid.ModePermissive
+	if voterid.IsValid("100000010108", voterid.WithMode(strict)) {
+		t.Error("strict accepts check digit 0 for SP")
+	}
+	if !voterid.IsValid("100000010108") {
+		t.Error("the default refuses check digit 0 for SP")
+	}
+}

@@ -21,7 +21,7 @@ As 5 grandes regiões.
 | Java | `Ibge.listRegions(ClientOptions.builder().baseUrl(…).timeout(…).userAgent(…).build())` |
 | PHP | `Ibge::listRegions(baseUrl: …, timeout: …, userAgent: …)` |
 | C# | `Ibge.ListRegionsAsync(new ClientOptions { BaseUrl = …, Timeout = …, UserAgent = … })` |
-| Go | `ibge.ListRegions(ctx, apis.WithBaseUrl(…), apis.WithTimeout(…), apis.WithUserAgent(…))` |
+| Go | `ibge.ListRegions(ctx, brasilinterfaceapis.WithBaseUrl(…), brasilinterfaceapis.WithTimeout(…), brasilinterfaceapis.WithUserAgent(…))` |
 | Rust | `ibge::list_regions_with(ClientOptions { base_url: …, timeout: …, user_agent: …, ..Default::default() })` |
 | Ruby | `Ibge.list_regions(base_url: …, timeout: …, user_agent: …)` |
 | Dart | `ibge.listRegions(baseUrl: …, timeout: …, userAgent: …)` |

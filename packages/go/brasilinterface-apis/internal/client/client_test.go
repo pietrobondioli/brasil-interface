@@ -43,7 +43,7 @@ func status(code int, headers map[string]string, body string) http.HandlerFunc {
 
 func newClient(t *testing.T, base string, opts ...client.Option) *client.Client {
 	t.Helper()
-	c, err := client.New(fn, base, opts)
+	c, err := client.New(t.Context(), fn, base, opts)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -119,7 +119,9 @@ func TestUserAgentAndSlash(t *testing.T) {
 func TestTimeoutOption(t *testing.T) {
 	t.Parallel()
 	for _, d := range []time.Duration{0, -time.Second} {
-		_, err := client.New(fn, "http://x", []client.Option{func(cfg *client.Config) { cfg.Timeout = &d }})
+		_, err := client.New(t.Context(), fn, "http://x", []client.Option{
+			func(cfg *client.Config) { cfg.Timeout = &d },
+		})
 		var e *client.Error
 		if !errors.As(err, &e) || e.Kind != client.KindInvalidArgument || e.Field != "timeout" {
 			t.Errorf("timeout %v: %v", d, err)
@@ -137,7 +139,9 @@ func TestTimeoutOption(t *testing.T) {
 
 // newWithBase is a client whose baseUrl option is base.
 func newWithBase(base string) (*client.Client, error) {
-	return client.New(fn, "http://x", []client.Option{func(cfg *client.Config) { cfg.BaseURL = &base }})
+	return client.New(context.Background(), fn, "http://x", []client.Option{
+		func(cfg *client.Config) { cfg.BaseURL = &base },
+	})
 }
 
 func TestBaseURLMustBeAbsoluteHTTP(t *testing.T) {
@@ -296,8 +300,10 @@ func TestCancelledContext(t *testing.T) {
 	if _, err := newClient(t, s.URL).Get(ctx, "/"); kindOf(err) != client.KindNetwork {
 		t.Errorf("cancelled = %v; want network, not retried", err)
 	}
-	if _, err := newClient(t, s.URL).Get(ctx, "/%zz"); kindOf(err) != client.KindNetwork {
-		t.Errorf("bad path = %v; want network", err)
+	start := time.Now()
+	if _, err := newClient(t, s.URL).Get(context.Background(), "/%zz"); kindOf(err) != client.KindNetwork ||
+		time.Since(start) > time.Second/2 {
+		t.Errorf("bad path = %v after %v; want network, not retried", err, time.Since(start))
 	}
 	if hits.Load() != 0 {
 		t.Errorf("%d requests after cancel", hits.Load())
@@ -424,5 +430,39 @@ func TestTrim(t *testing.T) {
 	t.Parallel()
 	if got := client.Trim(" \t 　\u0085ab\u200b\ufeff\u001c"); got != "ab\u200b\ufeff\u001c" {
 		t.Errorf("Trim = %q", got)
+	}
+}
+
+// TestDroppedConnectionIsNotSentAgain answers once, then drops every connection. net/http sends a GET again by
+// itself when a kept connection drops, so a client that keeps them makes more than three requests.
+func TestDroppedConnectionIsNotSentAgain(t *testing.T) {
+	t.Parallel()
+	var n atomic.Int32
+	s, hits := server(t, func(w http.ResponseWriter, _ *http.Request) {
+		if n.Add(1) > 1 {
+			panic(http.ErrAbortHandler)
+		}
+		_, _ = io.WriteString(w, "ok")
+	})
+	c := newClient(t, s.URL)
+	if _, err := c.Get(context.Background(), "/"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Get(context.Background(), "/"); kindOf(err) != client.KindNetwork || hits.Load() != 1+3 {
+		t.Errorf("dropped connection = %v after %d requests; want network after 3 more", err, hits.Load()-1)
+	}
+}
+
+// TestTransportIsItsOwn checks the transport every client uses: the proxy of the environment, no kept connection,
+// and not the default one, which a program may replace with any http.RoundTripper.
+func TestTransportIsItsOwn(t *testing.T) {
+	t.Parallel()
+	got := client.TransportOf(newClient(t, "http://x"))
+	own, ok := got.(*http.Transport)
+	if !ok || got == http.DefaultTransport || !own.DisableKeepAlives || own.Proxy == nil {
+		t.Errorf("transport = %#v", got)
+	}
+	if got != client.TransportOf(newClient(t, "http://y")) {
+		t.Error("two clients have two transports")
 	}
 }

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
+	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/bcbsgs"
 )
 
@@ -200,5 +200,18 @@ func TestGetSeriesTimeout(t *testing.T) {
 		apis.WithBaseUrl(s.URL), apis.WithTimeout(20*time.Millisecond), apis.WithUserAgent("tester"))
 	if !errors.Is(err, apis.ErrTimeout) {
 		t.Errorf("slow server: %v; want timeout", err)
+	}
+}
+
+// TestNilContextIsRefused gives GetSeries a nil context. It is invalid_argument on ctx, before any request.
+func TestNilContextIsRefused(t *testing.T) {
+	t.Parallel()
+	opt := serve(t, nil)
+	var none context.Context
+	_, err := bcbsgs.GetSeries(none, 433, from, to, opt)
+	var e *apis.Error
+	if !errors.As(err, &e) || e.Kind != apis.KindInvalidArgument || e.Field != "ctx" ||
+		e.Function != "bcbSgs.getSeries" {
+		t.Errorf("nil context = %v; want invalid_argument on ctx", err)
 	}
 }

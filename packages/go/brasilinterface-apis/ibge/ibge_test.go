@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
+	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/ibge"
 )
 
@@ -245,4 +245,25 @@ func getCnae(ctx context.Context, o ...apis.Option) error {
 // wrap keeps the error's kind for errors.As and adds the call's name.
 func wrap(err error) error {
 	return errors.Join(err)
+}
+
+// TestNilContextIsRefused gives each function a nil context. It is invalid_argument on ctx, before any request.
+func TestNilContextIsRefused(t *testing.T) {
+	t.Parallel()
+	opt := serve(t, nil)
+	var none context.Context
+	_, states := ibge.ListStates(none, opt)
+	_, regions := ibge.ListRegions(none, opt)
+	_, municipalities := ibge.ListMunicipalities(none, "SP", opt)
+	_, municipality := ibge.GetMunicipality(none, "1302603", opt)
+	_, subclass := ibge.GetCnae(none, "4929902", opt)
+	for fn, err := range map[string]error{
+		"ibge.listStates": states, "ibge.listRegions": regions, "ibge.listMunicipalities": municipalities,
+		"ibge.getMunicipality": municipality, "ibge.getCnae": subclass,
+	} {
+		var e *apis.Error
+		if !errors.As(err, &e) || e.Kind != apis.KindInvalidArgument || e.Field != "ctx" || e.Function != fn {
+			t.Errorf("%s with a nil context = %v; want invalid_argument on ctx", fn, err)
+		}
+	}
 }

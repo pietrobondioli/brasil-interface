@@ -9,7 +9,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
+	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/calendar"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/client"
 )
@@ -40,7 +40,7 @@ type rawPoint struct {
 // Errors: invalid_argument for a code outside 1 to 2^53 - 1 or a start after the end; invalid_input for a date
 // that does not exist; not_found for a series that does not exist; the kinds of C-ERR-2 otherwise.
 func GetSeries(ctx context.Context, code int64, startDate, endDate string, opts ...apis.Option) ([]SeriesPoint, error) {
-	c, err := client.New(function, baseURL, opts)
+	c, err := client.New(ctx, function, baseURL, opts)
 	if err != nil {
 		return nil, err
 	}

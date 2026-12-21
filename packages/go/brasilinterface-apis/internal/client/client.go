@@ -23,6 +23,10 @@ const (
 	userAgent      = "brasil-interface/0.1.0"
 )
 
+// transport opens one connection for each request: a request on a kept one can be sent again by net/http itself,
+// which breaks the retry count of C-NET-3. It is not http.DefaultTransport, which a program may replace.
+var transport = &http.Transport{Proxy: http.ProxyFromEnvironment, DisableKeepAlives: true}
+
 // waits are the pauses before the first and the second retry (C-NET-3).
 var waits = [...]time.Duration{time.Second, 2 * time.Second}
 
@@ -98,15 +102,23 @@ type Reply struct {
 	Body     []byte
 }
 
-// New is the client of one call, with the options applied. A timeout of 0 or less is invalid_argument; a longer
-// one is cut to a year.
-func New(function, defaultBaseURL string, opts []Option) (*Client, error) {
+// New is the client of one call, with the options applied. A nil ctx and a timeout of 0 or less are
+// invalid_argument; a timeout longer than a year is cut to a year.
+func New(ctx context.Context, function, defaultBaseURL string, opts []Option) (*Client, error) {
+	if ctx == nil {
+		return nil, Refuse(function, KindInvalidArgument, "ctx", "ctx is nil")
+	}
 	var cfg Config
 	for _, opt := range opts {
 		if opt != nil {
 			opt(&cfg)
 		}
 	}
+	return cfg.client(function, defaultBaseURL)
+}
+
+// client is the client the options describe. Each option is checked here.
+func (cfg *Config) client(function, defaultBaseURL string) (*Client, error) {
 	timeout := valueOr(cfg.Timeout, defaultTimeout)
 	if timeout <= 0 {
 		return nil, Refuse(function, KindInvalidArgument, "timeout", "timeout must be above 0")
@@ -124,6 +136,7 @@ func New(function, defaultBaseURL string, opts []Option) (*Client, error) {
 		baseURL:   strings.TrimSuffix(base, "/"),
 		userAgent: agent,
 		http: &http.Client{
+			Transport:     transport,
 			Timeout:       min(timeout, longestTimeout),
 			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 		},
@@ -204,12 +217,12 @@ func pause(ctx context.Context, d time.Duration) bool {
 func (c *Client) request(ctx context.Context, path string) (Reply, bool, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, c.baseURL+path, http.NoBody)
 	if err != nil {
-		return Reply{}, true, c.transport(err)
+		return Reply{}, false, c.noReply(err)
 	}
 	req.Header.Set("User-Agent", c.userAgent)
 	resp, err := c.http.Do(req)
 	if err != nil {
-		return Reply{}, true, c.transport(err)
+		return Reply{}, true, c.noReply(err)
 	}
 	defer func() { _ = resp.Body.Close() }()
 	return c.reply(resp)
@@ -227,7 +240,7 @@ func (c *Client) reply(resp *http.Response) (Reply, bool, error) {
 	case status == http.StatusNotFound || (status >= 200 && status < 300):
 		body, err := io.ReadAll(resp.Body)
 		if err != nil {
-			return Reply{}, true, c.transport(err)
+			return Reply{}, true, c.noReply(err)
 		}
 		return Reply{NotFound: status == http.StatusNotFound, Body: body}, false, nil
 	default:
@@ -237,8 +250,8 @@ func (c *Client) reply(resp *http.Response) (Reply, bool, error) {
 	}
 }
 
-// transport is the error of a request that got no reply: timeout when the time ran out, else network.
-func (c *Client) transport(err error) *Error {
+// noReply is the error of a request that got no reply: timeout when the time ran out, else network.
+func (c *Client) noReply(err error) *Error {
 	var netErr net.Error
 	if errors.As(err, &netErr) && netErr.Timeout() {
 		return c.Error(KindTimeout, err.Error())
