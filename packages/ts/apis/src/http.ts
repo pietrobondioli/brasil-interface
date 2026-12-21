@@ -32,8 +32,10 @@ const LONGEST_TIMER = 2_147_483_647;
 /** Waits before the first and the second retry (C-NET-3). */
 const WAITS = [1000, 2000];
 const RETRY_STATUS = [502, 503, 504];
-/** `URL` alone also takes `https:host` and `https:///host`. */
-const WEB_ROOT = /^https?:\/\/[^/]/iu;
+/** `URL` alone also takes `https:host`, `https:///host`, and spaces and line breaks. */
+const WEB_ROOT = /^https?:\/\/[!-.0-~][!-~]*$/iu;
+/** Printable ASCII and not only spaces: a line break would start another header. */
+const USER_AGENT = /^ *[!-~][ -~]*$/u;
 const FINAL_SLASH = /\/$/u;
 const SECONDS = /^[0-9]+$/u;
 const HTTP_DATE =
@@ -55,6 +57,13 @@ export function clientOf(fn: string, defaultUrl: string, options: ClientOptions 
       "invalid_argument",
       fn,
       `${fn}: baseUrl and userAgent must be strings`,
+    );
+  }
+  if (!USER_AGENT.test(userAgent)) {
+    throw new BrasilInterfaceApiError(
+      "invalid_argument",
+      fn,
+      `${fn}: userAgent must be printable ASCII`,
     );
   }
   if (!(WEB_ROOT.test(baseUrl) && URL.canParse(baseUrl))) {

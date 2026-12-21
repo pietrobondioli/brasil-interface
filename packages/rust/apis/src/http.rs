@@ -68,6 +68,17 @@ impl Client {
         }
         let user_agent = user_agent
             .unwrap_or_else(|| concat!("brasil-interface/", env!("CARGO_PKG_VERSION")).to_owned());
+        // Anything else could start another header.
+        if user_agent.trim_matches(' ').is_empty()
+            || !user_agent.bytes().all(|b| matches!(b, b' '..=b'~'))
+        {
+            return Err(ApiError::refused(
+                ApiErrorKind::InvalidArgument,
+                function,
+                "userAgent",
+                "userAgent must be printable ASCII",
+            ));
+        }
         let agent = ureq::Agent::config_builder()
             .timeout_global(Some(timeout.min(LONGEST)))
             .user_agent(user_agent)
