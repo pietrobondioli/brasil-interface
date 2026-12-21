@@ -1,0 +1,104 @@
+import { BrasilInterfaceError } from "../errors.js";
+import { dateHolidays, type DateHolidaysRow } from "../generated/data.js";
+import { dayOf, isoDate, parseDay, weekday } from "../isoDate.js";
+import { rejectUndeclared } from "../options.js";
+import { ufOf } from "../uf.js";
+
+export interface IsHolidayOptions {
+  uf?: string;
+}
+
+export interface GetHolidaysOptions {
+  uf?: string;
+}
+
+export interface Holiday {
+  readonly date: string;
+  readonly name: string;
+  readonly scope: string;
+}
+
+/** A row that says a day is a holiday. Only rows that say something else can lack a name. */
+interface HolidayRow extends DateHolidaysRow {
+  readonly name: string;
+}
+
+/** Easter Sunday of a year, as a day (date.R11: Meeus, Jones and Butcher). */
+function easter(year: number): number {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const g = Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3);
+  const h = (19 * a + b - Math.floor(b / 4) - g + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const n = h + l - 7 * m + 114;
+  return dayIn(year, Math.floor(n / 31), (n % 31) + 1);
+}
+
+function dayIn(year: number, month: number, day: number): number {
+  const [y, m, d] = [String(year).padStart(4, "0"), month, day].map((n) =>
+    String(n).padStart(2, "0"),
+  );
+  return dayOf(`${y}-${m}-${d}`);
+}
+
+/** The day a row's rule gives in a year: `MM-DD`, `easter+n`, `easter-n` or `date.R13`. */
+function dayOfRule(rule: string, year: number): number {
+  if (rule.startsWith("easter")) {
+    return easter(year) + Number(rule.slice("easter".length));
+  }
+  if (rule === "date.R13") {
+    // SC, 25 November: a weekday moves to the next Sunday.
+    const day = dayIn(year, 11, 25);
+    const w = weekday(day);
+    return w === 0 || w === 6 ? day : day + 7 - w;
+  }
+  return dayIn(year, Number(rule.slice(0, 2)), Number(rule.slice(3)));
+}
+
+/** The date a row gives in a year, or undefined when its law is not in force on that date (R5). */
+function dateOf(row: HolidayRow, year: number): string | undefined {
+  const date = isoDate(dayOfRule(row.rule, year));
+  const from = row.validFrom ?? date;
+  const until = row.validUntil ?? date;
+  return from <= date && date <= until ? date : undefined;
+}
+
+/** National rows, plus the UF's. A UF with a row on hold is `unsupported` for every date (R7). */
+function rowsFor(fn: string, options: { uf?: string } | undefined): HolidayRow[] {
+  rejectUndeclared(fn, ["uf"], options);
+  const uf = options?.uf ?? null;
+  const scope = uf === null ? "BR" : ufOf(fn, uf);
+  const rows = dateHolidays.filter((row) => row.uf === "BR" || row.uf === scope);
+  if (rows.some((row) => row.answer === "unsupported")) {
+    throw new BrasilInterfaceError(
+      "unsupported",
+      fn,
+      `${fn}: the holidays of ${scope} are on hold`,
+    );
+  }
+  return rows.filter((row): row is HolidayRow => row.answer === "holiday");
+}
+
+export function isHoliday(date: string, options?: IsHolidayOptions): boolean {
+  const rows = rowsFor("date.isHoliday", options);
+  const day = parseDay(date);
+  return (
+    day !== undefined && rows.some((row) => dateOf(row, Number(date.slice(0, 4))) === isoDate(day))
+  );
+}
+
+export function getHolidays(year: number, options?: GetHolidaysOptions): readonly Holiday[] {
+  const fn = "date.getHolidays";
+  const rows = rowsFor(fn, options);
+  if (!Number.isInteger(year) || year < 1 || year > 9999) {
+    throw new BrasilInterfaceError("invalid_argument", fn, `${fn}: year must be 1 to 9999`);
+  }
+  return rows
+    .flatMap((row) => {
+      const date = dateOf(row, year);
+      return date === undefined ? [] : [{ date, name: row.name, scope: row.uf }];
+    })
+    .sort((a, b) => (`${a.date} ${a.scope}` < `${b.date} ${b.scope}` ? -1 : 1));
+}

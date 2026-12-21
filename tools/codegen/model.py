@@ -24,8 +24,26 @@ MCP_TOOL = {
     "calendar": "lookup",
     "convert": "convert",
     "network": "api_call",
+    "build": "build",
 }
-DOMAINS = ["cpf", "cnpj", "pis", "cnh", "voterId", "renavam"]
+DOMAINS = [
+    "cpf",
+    "cnpj",
+    "pis",
+    "cnh",
+    "voterId",
+    "renavam",
+    "ie",
+    "municipality",
+    "currency",
+    "date",
+    "pixCode",
+    "boleto",
+    "bcbSgs",
+    "ibge",
+]
+# Row-table columns that cite the source of a row: docs show them, no library needs them.
+CITATION_COLUMNS = {"source", "status"}
 
 
 class Param(TypedDict):
@@ -74,10 +92,31 @@ class ContractFunction(TypedDict):
 
 
 class DataTable(TypedDict):
-    """A `data` table of a contract: a rule and its key-to-value pairs."""
+    """A `data` table of a contract: `values` by key, `columns` and `rows`, or the `package` that holds the rows."""
+
+    rule: str
+    values: NotRequired[dict[str, str | list[str]]]
+    columns: NotRequired[list[str]]
+    rows: NotRequired[list[list[str | None]]]
+    package: NotRequired[str]
+
+
+@dataclass
+class KeyTable:
+    """A table read by key."""
 
     rule: str
     values: dict[str, str | list[str]]
+
+
+@dataclass
+class RowTable:
+    """A table of rows. An absent cell is None. `packaged` marks a data package, too large for a contract."""
+
+    rule: str
+    columns: list[str]
+    rows: list[list[str | None]]
+    packaged: bool
 
 
 class ErrorRef(TypedDict):
@@ -164,7 +203,6 @@ class Function:
     provenance: str
     mcp_tool: str
 
-
 @dataclass
 class Domain:
     """A domain in the model: its contract, its functions and its record types."""
@@ -173,6 +211,61 @@ class Domain:
     contract: Contract
     functions: list[Function]
     types: dict[str, dict[str, str]]
+
+    @property
+    def package(self) -> str:
+        """Return the package that ships the domain: `apis` for network clients, else `core` (C-NET-4)."""
+        return "apis" if any(f["kind"] == "network" for f in self.contract["functions"].values()) else "core"
+
+    @property
+    def tables(self) -> dict[str, KeyTable | RowTable]:
+        """Return the `data` tables, with data packages read from spec/data."""
+        return {key: read_table(raw) for key, raw in self.contract.get("data", {}).items()}
+
+
+def read_table(raw: DataTable) -> KeyTable | RowTable:
+    """Return one `data` table. `-` and null both mean an absent cell; citation columns are dropped."""
+    if "values" in raw:
+        return KeyTable(raw["rule"], raw["values"])
+    package = raw.get("package")
+    if package is not None:
+        path = ROOT / "spec/data" / f"{package.removeprefix('data.')}.json"
+        raw = cast("DataTable", json.loads(path.read_text()))
+    columns, rows = raw.get("columns", []), raw.get("rows", [])
+    keep = [i for i, c in enumerate(columns) if c not in CITATION_COLUMNS]
+    return RowTable(
+        rule=raw["rule"],
+        columns=[columns[i] for i in keep],
+        rows=[[None if row[i] == "-" else row[i] for i in keep] for row in rows],
+        packaged=package is not None,
+    )
+
+
+def inner(t: str, wrapper: str) -> str | None:
+    """Return the T of `wrapper<T>`, or None when `t` is not that wrapper."""
+    return t[len(wrapper) + 1 : -1] if t.startswith(f"{wrapper}<") else None
+
+
+def record_name(t: str) -> str | None:
+    """Return the record a type names, as `record<Name>` or as the bare name in `list<Name>`; None for the rest."""
+    name = inner(t, "record") or t
+    return name if name[0].isupper() else None
+
+
+def records_in(d: "Domain", roots: list[str]) -> list[str]:
+    """Return the record types reachable from the given types, in contract order."""
+    seen: set[str] = set()
+    todo = list(roots)
+    while todo:
+        t = todo.pop()
+        core = inner(t, "optional") or inner(t, "list") or t
+        name = record_name(core)
+        if core != t:
+            todo.append(core)
+        elif name is not None and name not in seen:
+            seen.add(name)
+            todo += d.types[name].values()
+    return [n for n in d.types if n in seen]
 
 
 def load_contract(domain: str) -> Contract:

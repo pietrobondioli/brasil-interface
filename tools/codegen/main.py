@@ -1,6 +1,6 @@
 """Regenerate every generated file from the spec.
 
-Writes spec-draft/cases/<domain>.json and runs each backend in langs/ that
+Writes spec/cases/<domain>.json and runs each backend in langs/ that
 exists. A backend is a module with `render(domains) -> dict[path, text]`; paths
 are relative to the repo root. Generated text starts with a GENERATED header.
 
@@ -48,8 +48,8 @@ def main() -> None:
     """Write the cases, run every backend, then delete the generated files no backend wrote."""
     domains = model.load()
     for d in domains:
-        doc = {"$comment": HEADER, "domain": d.id, "cases": model.cases(d.id)}
-        write(model.ROOT / "spec-draft/cases" / f"{d.id}.json", json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+        doc = {"$comment": HEADER, "domain": d.id, "package": d.package, "cases": model.cases(d.id)}
+        write(model.ROOT / "spec/cases" / f"{d.id}.json", json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
     failed: list[str] = []
     for backend in sorted((HERE / "langs").glob("*.py")):
         if backend.name.startswith("_"):

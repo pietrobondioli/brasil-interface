@@ -13,6 +13,7 @@ class ErrorBody(TypedDict):
 
     kind: str
     function: str
+    retryAfter: NotRequired[int]
 
 
 class Response(TypedDict, total=False):
@@ -31,6 +32,7 @@ class Conformance(TypedDict):
     """A package's conformance.json."""
 
     eval: list[str]
+    package: NotRequired[str]
     na_tags: NotRequired[list[str]]
 
 

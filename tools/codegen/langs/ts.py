@@ -1,15 +1,17 @@
-"""TypeScript backend: eval dispatch and signature pins for packages/ts (conventions C-NAME-1, C-SIG).
+"""TypeScript backend: eval dispatch, signature pins and data tables for packages/ts (C-NAME-1, C-SIG).
 
-Writes packages/ts/src/generated/registry.ts (function id -> native call with JSON adapters) and
-pins.ts (every public signature, and every options literal, checked by tsc). Hand-written domain
-code is not generated. The output must pass `biome format`, so lines stay under 100 columns.
+Writes src/generated/ of each package (core in packages/ts, apis in packages/ts/apis): registry.ts (function
+id -> native call with JSON adapters), pins.ts (every public signature, and every options literal, checked by
+tsc), and for core data.ts plus one module per data package. Hand-written domain code is not generated.
+The output must pass `biome format`, so a line over 100 columns is broken the way Biome breaks it.
 """
 
 import json
 
 from tools.codegen import model, names
 
-OUT = "packages/ts/src/generated"
+ROOTS = {"core": "packages/ts/src", "apis": "packages/ts/apis/src"}
+WIDTH = 100
 SCALARS = {
     "string": "string",
     "bool": "boolean",
@@ -24,10 +26,20 @@ def ts_type(t: str, d: model.Domain) -> str:
     """Return the TypeScript type of a contract type, in the domain's namespace."""
     if t in SCALARS:
         return SCALARS[t]
-    if t.startswith("record<"):
-        return f"{names.camel(d.id)}.{t[7:-1]}"
+    if (item := model.inner(t, "list")) is not None:
+        return f"readonly {ts_type(item, d)}[]"
+    if (item := model.inner(t, "optional")) is not None:
+        return f"{ts_type(item, d)} | null"
+    if (name := model.record_name(t)) is not None:
+        return f"{ns(d)}.{name}"
     msg = f"ts backend: no TypeScript type for {t} in {d.id}"
     raise SystemExit(msg)
+
+
+def return_type(d: model.Domain, f: model.Function) -> str:
+    """Return the TypeScript return type: a Promise for a network function (C-NET-1)."""
+    plain = ts_type(f.returns, d)
+    return f"Promise<{plain}>" if f.kind == "network" else plain
 
 
 def ns(d: model.Domain) -> str:
@@ -38,6 +50,18 @@ def ns(d: model.Domain) -> str:
 def options_type(d: model.Domain, f: model.Function) -> str:
     """Return the TypeScript type of a function's options."""
     return f"{ns(d)}.{names.pascal(f.op)}Options"
+
+
+def fit(head: str, items: list[str], tail: str, pad: str = "") -> list[str]:
+    """Return `head items tail` on one line, or one item per line when it is wider than WIDTH."""
+    one = f"{head}{pad}{', '.join(items)}{pad}{tail}"
+    return [one] if len(one) <= WIDTH else [head, *(f"  {x}," for x in items), tail]
+
+
+def wrap(head: str, value: str, pad: str = "") -> list[str]:
+    """Return `head value` on one line, or the value on its own line when they are wider than WIDTH."""
+    one = f"{head} {value}"
+    return [one] if len(one) <= WIDTH else [head, f"{pad}  {value}"]
 
 
 def arrow_params(f: model.Function) -> str:
@@ -55,7 +79,7 @@ def registry_entry(d: model.Domain, f: model.Function) -> list[str]:
     return [
         f'  "{f.id}": {{',
         f"    options: [{', '.join(json.dumps(o.name) for o in f.options)}],",
-        f"    call: {arrow_params(f)} => {ns(d)}.{f.op}({', '.join(args)}),",
+        *wrap(f"    call: {arrow_params(f)} =>", f"{ns(d)}.{f.op}({', '.join(args)}),", pad="    "),
         "  },",
     ]
 
@@ -83,6 +107,15 @@ def registry(domains: list[model.Domain]) -> str:
     )
 
 
+def option_literal(o: model.Option) -> str | None:
+    """Return one field of the options literal, or None for an option whose default is absence."""
+    if o.default is None:
+        return None
+    # C-NET-2: the contract counts a timeout in seconds, TypeScript in milliseconds.
+    value = o.default * 1000 if o.name == "timeout" and isinstance(o.default, int) else o.default
+    return f"{o.name}: {f'{value:_}' if isinstance(value, int) and value > 1 else json.dumps(value)}"
+
+
 def pins(d: model.Domain, f: model.Function) -> list[str]:
     """Return the signature pin of one function, and its options literal when it has options."""
     stem = names.pascal(d.id) + names.pascal(f.op)
@@ -91,12 +124,13 @@ def pins(d: model.Domain, f: model.Function) -> list[str]:
         params.append(f"options?: {options_type(d, f)}")
     alias = f"Pin{stem}"
     out = [
-        f"type {alias} = ({', '.join(params)}) => {ts_type(f.returns, d)};",
-        f"export const pin{stem}: {alias} = {ns(d)}.{f.op};",
+        *fit(f"type {alias} = (", params, f") => {return_type(d, f)};"),
+        *wrap(f"export const pin{stem}: {alias} =", f"{ns(d)}.{f.op};"),
     ]
     if f.options:
-        lit = ", ".join(f"{o.name}: {json.dumps(o.default)}" for o in f.options)
-        out.append(f"export const opts{stem}: {options_type(d, f)} = {{ {lit} }};")
+        fields = [x for o in f.options if (x := option_literal(o)) is not None]
+        head = f"export const opts{stem}: {options_type(d, f)} = {{"
+        out += fit(head, fields, "};", pad=" ") if fields else [f"{head}}};"]
     return out
 
 
@@ -107,26 +141,73 @@ def pin_file(domains: list[model.Domain]) -> str:
     return "\n".join([f"// {model.HEADER}", *imports, "", *body, ""])
 
 
-def data_file(domains: list[model.Domain]) -> str:
-    """Return data.ts: every `data` table of every contract, one exported constant each."""
+def key_table(name: str, table: model.KeyTable) -> list[str]:
+    """Return a table read by key, as an object, and the type of its keys."""
+    kind = "readonly string[]" if any(isinstance(v, list) for v in table.values.values()) else "string"
+    return [
+        f"// {table.rule}",
+        f"export const {name} = {{",
+        *(f"  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}," for k, v in table.values.items()),
+        f"}} as const satisfies Readonly<Record<string, {kind}>>;",
+        f"export type {names.pascal(name)}Key = keyof typeof {name};",
+        "",
+    ]
+
+
+def column_types(table: model.RowTable) -> list[tuple[str, str]]:
+    """Return each column with its type: a column with an absent cell can be null."""
+    nullable = [any(row[i] is None for row in table.rows) for i in range(len(table.columns))]
+    return [(c, "string | null" if n else "string") for c, n in zip(table.columns, nullable, strict=True)]
+
+
+def row_table(name: str, table: model.RowTable) -> list[str]:
+    """Return a table of rows, one object per row, and the type of a row."""
+    row = f"{names.pascal(name)}Row"
+    out = [f"/** One row of `{name}` ({table.rule}). */", f"export interface {row} {{"]
+    out += [f"  readonly {c}: {t};" for c, t in column_types(table)]
+    out += ["}", f"export const {name}: readonly {row}[] = ["]
+    for cells in table.rows:
+        fields = zip(table.columns, cells, strict=True)
+        out += ["  {", *(f"    {c}: {json.dumps(v, ensure_ascii=False)}," for c, v in fields), "  },"]
+    return [*out, "];", ""]
+
+
+def packaged(name: str, table: model.RowTable) -> str:
+    """Return the module of a data package: one tuple per line, loaded only by the domain that reads it."""
+    types = ", ".join(t for _, t in column_types(table))
+    return "\n".join(
+        [
+            f"// {model.HEADER}",
+            f"/** Each row is [{', '.join(table.columns)}] ({table.rule}). */",
+            f"export const {name}: readonly (readonly [{types}])[] = [",
+            *(f"  {json.dumps(row, ensure_ascii=False)}," for row in table.rows),
+            "];",
+            "",
+        ]
+    )
+
+
+def data_files(domains: list[model.Domain]) -> dict[str, str]:
+    """Return data.ts with every small table, and one module per data package."""
     out = [f"// {model.HEADER}", ""]
+    files: dict[str, str] = {}
     for d in domains:
-        for key, table in d.contract.get("data", {}).items():
-            values = table["values"]
-            kind = "readonly string[]" if any(isinstance(v, list) for v in values.values()) else "string"
+        for key, table in d.tables.items():
             name = f"{names.camel(d.id)}{names.pascal(key)}"
-            out.append(f"// {table['rule']}")
-            out.append(f"export const {name} = {{")
-            out += [f"  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}," for k, v in values.items()]
-            out.append(f"}} as const satisfies Readonly<Record<string, {kind}>>;")
-            out += [f"export type {names.pascal(name)}Key = keyof typeof {name};", ""]
-    return "\n".join(out)
+            if isinstance(table, model.KeyTable):
+                out += key_table(name, table)
+            elif table.packaged:
+                files[f"{ROOTS[d.package]}/generated/{name}.ts"] = packaged(name, table)
+            else:
+                out += row_table(name, table)
+    return {**files, f"{ROOTS['core']}/generated/data.ts": "\n".join(out)}
 
 
 def render(domains: list[model.Domain]) -> dict[str, str]:
-    """Render the three generated TypeScript files."""
-    return {
-        f"{OUT}/registry.ts": registry(domains),
-        f"{OUT}/pins.ts": pin_file(domains),
-        f"{OUT}/data.ts": data_file(domains),
-    }
+    """Render the generated files of both TypeScript packages."""
+    files = data_files(domains)
+    for package, root in ROOTS.items():
+        own = [d for d in domains if d.package == package]
+        files[f"{root}/generated/registry.ts"] = registry(own)
+        files[f"{root}/generated/pins.ts"] = pin_file(own)
+    return files

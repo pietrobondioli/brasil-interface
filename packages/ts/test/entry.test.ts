@@ -7,9 +7,21 @@ import { thrown } from "./helpers.js";
 describe("package entry", () => {
   it("exposes one namespace per domain and the error class at the root", () => {
     expect(Object.keys(core).sort((a, b) => a.localeCompare(b))).toEqual(
-      ["BrasilInterfaceError", "cnh", "cnpj", "cpf", "pis", "renavam", "voterId"].sort((a, b) =>
-        a.localeCompare(b),
-      ),
+      [
+        "BrasilInterfaceError",
+        "boleto",
+        "cnh",
+        "cnpj",
+        "cpf",
+        "currency",
+        "date",
+        "ie",
+        "municipality",
+        "pis",
+        "pixCode",
+        "renavam",
+        "voterId",
+      ].sort((a, b) => a.localeCompare(b)),
     );
     expect(typeof cpf.isValid).toBe("function");
   });

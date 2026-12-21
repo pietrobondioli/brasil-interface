@@ -4,6 +4,11 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { respond } from "../src/respond.js";
 
+interface CaseFile {
+  package: string;
+  cases: Case[];
+}
+
 interface Case {
   id: string;
   fn: string;
@@ -12,21 +17,22 @@ interface Case {
   expect: { returns?: unknown; error?: { kind: string }; matches?: string; property?: unknown };
 }
 
-/** spec-draft/cases/ in the nearest ancestor that has it (Stryker runs tests from a sandbox copy). */
+/** spec/cases/ in the nearest ancestor that has it (Stryker runs tests from a sandbox copy). */
 function casesDir(): URL {
   for (let dir = new URL("./", import.meta.url); dir.pathname !== "/"; dir = new URL("../", dir)) {
-    const cases = new URL("spec-draft/cases/", dir);
+    const cases = new URL("spec/cases/", dir);
     if (existsSync(cases)) {
       return cases;
     }
   }
-  throw new Error("spec-draft/cases/ not found above the test file");
+  throw new Error("spec/cases/ not found above the test file");
 }
 
 const DIR = casesDir();
 const cases: Case[] = readdirSync(DIR)
   .filter((f) => f.endsWith(".json"))
-  .flatMap((f) => (JSON.parse(readFileSync(new URL(f, DIR), "utf8")) as { cases: Case[] }).cases)
+  .map((f) => JSON.parse(readFileSync(new URL(f, DIR), "utf8")) as CaseFile)
+  .flatMap((f) => (f.package === "core" ? f.cases : []))
   .filter((c) => c.expect.property === undefined);
 
 /** The response run.py accepts for a case. */

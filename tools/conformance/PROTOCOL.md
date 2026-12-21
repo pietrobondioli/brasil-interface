@@ -13,7 +13,7 @@ Response, exactly one key besides nothing else:
 | Key | When |
 |---|---|
 | `{"returns": <json>}` | The function returned. Records use the spec's lowerCamel field names; "no result" is `null`; Go `(T, false)` and Rust `None` become `null` |
-| `{"error": {"kind": "invalid_input", "function": "cpf.format"}}` | The library raised **its own** error type (C-ERR-4). `kind` and `function` come from the error object, not from the adapter |
+| `{"error": {"kind": "invalid_input", "function": "cpf.format"}}` | The library raised **its own** error type (C-ERR-4). `kind` and `function` come from the error object, not from the adapter. A `rate_limited` error also has `retryAfter`, in seconds, when the reply gave one |
 | `{"crash": "<text>"}` | Anything else escaped: another exception type, a panic, an unknown `fn`. Always a failure (C-ERR-6) |
 
 Rules for the adapter (the only per-language code besides the library):
@@ -23,10 +23,20 @@ Rules for the adapter (the only per-language code besides the library):
 - An option value the type system cannot represent (an unknown enum string in a typed-enum language) cannot be sent. Such cases carry the tag `bad-option-value`; a language lists it in `na_tags` (below) instead of faking it.
 - Numbers as identifier args (tag `dynamic-only`, C-NORM-1) are sent only to dynamic languages.
 
+- An `apis` adapter gets `timeout` in seconds and converts it to the language's own type (C-NET-2).
+
 Each package has `conformance.json`:
 
 ```json
-{"eval": ["node", "dist/eval.js"], "na_tags": ["bad-option-value"]}
+{"eval": ["node", "dist/eval.js"], "package": "core", "na_tags": ["bad-option-value"]}
 ```
 
+`package` is `core` (the default) or `apis`. The runner sends each package its own domains.
+
 `eval` is the argv run from the package directory. `na_tags` lists case tags the language cannot express; those cases count as `n/a`, never as skips of a function. A function passes only when all its applicable cases pass.
+
+## Network cases
+
+A case with a `fixture` replays recorded exchanges, and nothing here ever calls a live service. The runner starts `tools/replay/server.py`, sets the option `baseUrl` to `<server>/<case id>/<domain>/<fixture>`, calls the function, then reads `<server>/_check/<case id>/<domain>/<fixture>`: an empty body means the client made exactly the recorded requests. A package's own tests can do the same by running the server as a script.
+
+`tools/replay/cases/<domain>.json` has the cases no recording can show: 429 with each `Retry-After` form, dropped connections, timeouts, and bodies of the wrong shape. They run next to the spec cases, in every language.

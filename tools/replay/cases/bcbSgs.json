@@ -1,0 +1,1377 @@
+{
+ "$comment": "Error replies and odd bodies that no recorded fixture shows, with the answer the cited rules give. Read by tools/conformance/run.py and by each language's tests; served by tools/replay/server.py.",
+ "domain": "bcbSgs",
+ "package": "apis",
+ "fixtures": {
+  "getSeries-x001": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 429,
+     "headers": {
+      "retry-after": "30"
+     },
+     "body": ""
+    }
+   }
+  ],
+  "getSeries-x002": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 429,
+     "headers": {
+      "retry-after": "http-date+30"
+     },
+     "body": ""
+    }
+   }
+  ],
+  "getSeries-x003": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 429,
+     "headers": {
+      "retry-after": "Wed, 21 Oct 2015 07:28:00 GMT"
+     },
+     "body": ""
+    }
+   }
+  ],
+  "getSeries-x004": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 429,
+     "headers": {
+      "retry-after": "soon"
+     },
+     "body": ""
+    }
+   }
+  ],
+  "getSeries-x005": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 429,
+     "headers": {},
+     "body": ""
+    }
+   }
+  ],
+  "getSeries-x006": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 500,
+     "body": ""
+    }
+   }
+  ],
+  "getSeries-x007": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 403,
+     "body": ""
+    }
+   }
+  ],
+  "getSeries-x008": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": "[{"
+    }
+   }
+  ],
+  "getSeries-x009": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 404,
+     "body": ""
+    }
+   }
+  ],
+  "getSeries-x010": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 502,
+     "body": ""
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 504,
+     "body": ""
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "data": "01/02/2024",
+       "valor": "-0.83"
+      },
+      {
+       "data": "01/01/2024",
+       "valor": "0.42"
+      }
+     ]
+    }
+   }
+  ],
+  "getSeries-x011": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "close": true
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "close": true
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "close": true
+    }
+   }
+  ],
+  "getSeries-x012": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "delay": 2,
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "data": "01/02/2024",
+       "valor": "-0.83"
+      },
+      {
+       "data": "01/01/2024",
+       "valor": "0.42"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "delay": 2,
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "data": "01/02/2024",
+       "valor": "-0.83"
+      },
+      {
+       "data": "01/01/2024",
+       "valor": "0.42"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "delay": 2,
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "data": "01/02/2024",
+       "valor": "-0.83"
+      },
+      {
+       "data": "01/01/2024",
+       "valor": "0.42"
+      }
+     ]
+    }
+   }
+  ],
+  "getSeries-x013": [],
+  "getSeries-x014": [],
+  "getSeries-x015": [],
+  "getSeries-x016": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": {
+      "a": 1
+     }
+    }
+   }
+  ],
+  "getSeries-x017": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      "x"
+     ]
+    }
+   }
+  ],
+  "getSeries-x018": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "data": "01/01/2024"
+      }
+     ]
+    }
+   }
+  ],
+  "getSeries-x019": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "valor": "1"
+      }
+     ]
+    }
+   }
+  ],
+  "getSeries-x020": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "data": "01/01/2024",
+       "valor": 0.42
+      }
+     ]
+    }
+   }
+  ],
+  "getSeries-x021": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "data": "01/01/2024",
+       "valor": "n/d"
+      }
+     ]
+    }
+   }
+  ],
+  "getSeries-x022": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "data": "01/01/2024",
+       "valor": ""
+      }
+     ]
+    }
+   }
+  ],
+  "getSeries-x023": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "data": "31/02/2024",
+       "valor": "1"
+      }
+     ]
+    }
+   }
+  ],
+  "getSeries-x024": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "data": "2024-01-01",
+       "valor": "1"
+      }
+     ]
+    }
+   }
+  ],
+  "getSeries-x025": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": null
+    }
+   }
+  ],
+  "getSeries-x026": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 404,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": {
+      "detail": "x"
+     }
+    }
+   }
+  ],
+  "getSeries-x027": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 404,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": {
+      "erro": "x"
+     }
+    }
+   }
+  ],
+  "getSeries-x028": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"
+    },
+    "response": {
+     "status": 404,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      1
+     ]
+    }
+   }
+  ],
+  "getSeries-x029": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=29/02/2012&dataFinal=28/02/2022"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": []
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/03/2022&dataFinal=01/01/2030"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": []
+    }
+   }
+  ],
+  "getSeries-x030": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2010&dataFinal=31/12/2019"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": []
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2020&dataFinal=01/01/2020"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": []
+    }
+   }
+  ],
+  "getSeries-x031": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/06/9995&dataFinal=31/12/9999"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": []
+    }
+   }
+  ],
+  "getSeries-x032": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/0001&dataFinal=01/01/0001"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": []
+    }
+   }
+  ],
+  "getSeries-x033": [],
+  "getSeries-x034": [],
+  "getSeries-x035": [],
+  "getSeries-x036": [],
+  "getSeries-x037": [],
+  "getSeries-x038": [],
+  "getSeries-x039": [],
+  "getSeries-x040": []
+ },
+ "cases": [
+  {
+   "id": "bcbSgs.getSeries.x001",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "rate_limited",
+     "retryAfter": 30
+    }
+   },
+   "rules": [
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x001"
+  },
+  {
+   "id": "bcbSgs.getSeries.x002",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "rate_limited",
+     "retryAfter": 30
+    }
+   },
+   "rules": [
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x002"
+  },
+  {
+   "id": "bcbSgs.getSeries.x003",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "rate_limited",
+     "retryAfter": 0
+    }
+   },
+   "rules": [
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x003"
+  },
+  {
+   "id": "bcbSgs.getSeries.x004",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "rate_limited",
+     "retryAfter": null
+    }
+   },
+   "rules": [
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x004"
+  },
+  {
+   "id": "bcbSgs.getSeries.x005",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "rate_limited",
+     "retryAfter": null
+    }
+   },
+   "rules": [
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x005"
+  },
+  {
+   "id": "bcbSgs.getSeries.x006",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbSgs.R8",
+    "bcbSgs.R9"
+   ],
+   "fixture": "getSeries-x006"
+  },
+  {
+   "id": "bcbSgs.getSeries.x007",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbSgs.R8",
+    "bcbSgs.R9"
+   ],
+   "fixture": "getSeries-x007"
+  },
+  {
+   "id": "bcbSgs.getSeries.x008",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x008"
+  },
+  {
+   "id": "bcbSgs.getSeries.x009",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "not_found"
+    }
+   },
+   "rules": [
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x009"
+  },
+  {
+   "id": "bcbSgs.getSeries.x010",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "returns": [
+     {
+      "date": "2024-01-01",
+      "value": "0.42"
+     },
+     {
+      "date": "2024-02-01",
+      "value": "-0.83"
+     }
+    ]
+   },
+   "rules": [
+    "bcbSgs.R9"
+   ],
+   "fixture": "getSeries-x010"
+  },
+  {
+   "id": "bcbSgs.getSeries.x011",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "network"
+    }
+   },
+   "rules": [
+    "bcbSgs.R8",
+    "bcbSgs.R9"
+   ],
+   "fixture": "getSeries-x011"
+  },
+  {
+   "id": "bcbSgs.getSeries.x012",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "timeout"
+    }
+   },
+   "rules": [
+    "bcbSgs.R8",
+    "bcbSgs.R9"
+   ],
+   "fixture": "getSeries-x012",
+   "options": {
+    "timeout": 1
+   }
+  },
+  {
+   "id": "bcbSgs.getSeries.x013",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x013",
+   "options": {
+    "timeout": 0
+   }
+  },
+  {
+   "id": "bcbSgs.getSeries.x014",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x014",
+   "options": {
+    "timeout": -1
+   }
+  },
+  {
+   "id": "bcbSgs.getSeries.x015",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x015",
+   "options": {
+    "retries": 1
+   },
+   "tags": [
+    "unknown-option"
+   ]
+  },
+  {
+   "id": "bcbSgs.getSeries.x016",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbSgs.R5",
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x016"
+  },
+  {
+   "id": "bcbSgs.getSeries.x017",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbSgs.R5",
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x017"
+  },
+  {
+   "id": "bcbSgs.getSeries.x018",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbSgs.R5",
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x018"
+  },
+  {
+   "id": "bcbSgs.getSeries.x019",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbSgs.R5",
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x019"
+  },
+  {
+   "id": "bcbSgs.getSeries.x020",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbSgs.R5",
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x020"
+  },
+  {
+   "id": "bcbSgs.getSeries.x021",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbSgs.R5",
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x021"
+  },
+  {
+   "id": "bcbSgs.getSeries.x022",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbSgs.R5",
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x022"
+  },
+  {
+   "id": "bcbSgs.getSeries.x023",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbSgs.R5",
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x023"
+  },
+  {
+   "id": "bcbSgs.getSeries.x024",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbSgs.R5",
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x024"
+  },
+  {
+   "id": "bcbSgs.getSeries.x025",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbSgs.R5",
+    "bcbSgs.R8"
+   ],
+   "fixture": "getSeries-x025"
+  },
+  {
+   "id": "bcbSgs.getSeries.x026",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "not_found"
+    }
+   },
+   "rules": [
+    "bcbSgs.R6",
+    "bcbSgs.R7"
+   ],
+   "fixture": "getSeries-x026"
+  },
+  {
+   "id": "bcbSgs.getSeries.x027",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "not_found"
+    }
+   },
+   "rules": [
+    "bcbSgs.R6",
+    "bcbSgs.R7"
+   ],
+   "fixture": "getSeries-x027"
+  },
+  {
+   "id": "bcbSgs.getSeries.x028",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "not_found"
+    }
+   },
+   "rules": [
+    "bcbSgs.R6",
+    "bcbSgs.R7"
+   ],
+   "fixture": "getSeries-x028"
+  },
+  {
+   "id": "bcbSgs.getSeries.x029",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2012-02-29",
+    "2030-01-01"
+   ],
+   "expect": {
+    "returns": []
+   },
+   "rules": [
+    "bcbSgs.R3"
+   ],
+   "fixture": "getSeries-x029"
+  },
+  {
+   "id": "bcbSgs.getSeries.x030",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2010-01-01",
+    "2020-01-01"
+   ],
+   "expect": {
+    "returns": []
+   },
+   "rules": [
+    "bcbSgs.R3"
+   ],
+   "fixture": "getSeries-x030"
+  },
+  {
+   "id": "bcbSgs.getSeries.x031",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "9995-06-01",
+    "9999-12-31"
+   ],
+   "expect": {
+    "returns": []
+   },
+   "rules": [
+    "bcbSgs.R3"
+   ],
+   "fixture": "getSeries-x031"
+  },
+  {
+   "id": "bcbSgs.getSeries.x032",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "0001-01-01",
+    "0001-01-01"
+   ],
+   "expect": {
+    "returns": []
+   },
+   "rules": [
+    "bcbSgs.R4"
+   ],
+   "fixture": "getSeries-x032"
+  },
+  {
+   "id": "bcbSgs.getSeries.x033",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    -1,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "bcbSgs.R1"
+   ],
+   "fixture": "getSeries-x033"
+  },
+  {
+   "id": "bcbSgs.getSeries.x034",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    9007199254740992,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "bcbSgs.R1"
+   ],
+   "fixture": "getSeries-x034"
+  },
+  {
+   "id": "bcbSgs.getSeries.x035",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-1-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "bcbSgs.R2"
+   ],
+   "fixture": "getSeries-x035"
+  },
+  {
+   "id": "bcbSgs.getSeries.x036",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "0000-01-01",
+    "2024-01-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "bcbSgs.R2"
+   ],
+   "fixture": "getSeries-x036"
+  },
+  {
+   "id": "bcbSgs.getSeries.x037",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2023-02-29"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "bcbSgs.R2"
+   ],
+   "fixture": "getSeries-x037"
+  },
+  {
+   "id": "bcbSgs.getSeries.x038",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    null,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "bcbSgs.R1"
+   ],
+   "fixture": "getSeries-x038",
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "bcbSgs.getSeries.x039",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    1.5,
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "bcbSgs.R1"
+   ],
+   "fixture": "getSeries-x039",
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "bcbSgs.getSeries.x040",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    null,
+    "2024-03-31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "bcbSgs.R2"
+   ],
+   "fixture": "getSeries-x040",
+   "tags": [
+    "dynamic-only"
+   ]
+  }
+ ]
+}

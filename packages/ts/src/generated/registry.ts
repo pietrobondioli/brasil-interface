@@ -5,6 +5,12 @@ import * as pis from "../domains/pis.js";
 import * as cnh from "../domains/cnh.js";
 import * as voterId from "../domains/voterId.js";
 import * as renavam from "../domains/renavam.js";
+import * as ie from "../domains/ie.js";
+import * as municipality from "../domains/municipality.js";
+import * as currency from "../domains/currency.js";
+import * as date from "../domains/date.js";
+import * as pixCode from "../domains/pixCode.js";
+import * as boleto from "../domains/boleto.js";
 
 /** One function: the option names it declares (any other key is invalid_argument) and its call. */
 interface Entry {
@@ -100,5 +106,65 @@ export const registry: Readonly<Record<string, Entry>> = {
   "renavam.generate": {
     options: [],
     call: () => renavam.generate(),
+  },
+  "ie.isValid": {
+    options: ["mode"],
+    call: (a, o) => ie.isValid(a[0] as string, a[1] as string, o as ie.IsValidOptions),
+  },
+  "ie.format": {
+    options: [],
+    call: (a) => ie.format(a[0] as string, a[1] as string),
+  },
+  "ie.parse": {
+    options: [],
+    call: (a) => ie.parse(a[0] as string, a[1] as string),
+  },
+  "municipality.getByCode": {
+    options: [],
+    call: (a) => municipality.getByCode(a[0] as string),
+  },
+  "municipality.getCodeByName": {
+    options: [],
+    call: (a) => municipality.getCodeByName(a[0] as string, a[1] as string),
+  },
+  "currency.format": {
+    options: [],
+    call: (a) => currency.format(a[0] as string),
+  },
+  "currency.convertToWords": {
+    options: ["fourteen"],
+    call: (a, o) => currency.convertToWords(a[0] as string, o as currency.ConvertToWordsOptions),
+  },
+  "date.isHoliday": {
+    options: ["uf"],
+    call: (a, o) => date.isHoliday(a[0] as string, o as date.IsHolidayOptions),
+  },
+  "date.getHolidays": {
+    options: ["uf"],
+    call: (a, o) => date.getHolidays(a[0] as number, o as date.GetHolidaysOptions),
+  },
+  "pixCode.isValid": {
+    options: [],
+    call: (a) => pixCode.isValid(a[0] as string),
+  },
+  "pixCode.getInfo": {
+    options: [],
+    call: (a) => pixCode.getInfo(a[0] as string),
+  },
+  "pixCode.build": {
+    options: [],
+    call: (a) => pixCode.build(a[0] as pixCode.PixCodeInput),
+  },
+  "boleto.isValid": {
+    options: [],
+    call: (a) => boleto.isValid(a[0] as string),
+  },
+  "boleto.parse": {
+    options: [],
+    call: (a) => boleto.parse(a[0] as string),
+  },
+  "boleto.getInfo": {
+    options: ["asOf"],
+    call: (a, o) => boleto.getInfo(a[0] as string, o as boleto.GetInfoOptions),
   },
 };

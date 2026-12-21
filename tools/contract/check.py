@@ -9,7 +9,7 @@ from typing import Any, cast
 
 from tools.conformance import properties
 from tools.conformance.evalproc import JSON, Response
-from tools.contract import interp
+from tools.contract import interp, reference
 
 
 def answer(fn: str, args: list[JSON], opts: dict[str, JSON] | None) -> Response:
@@ -59,4 +59,4 @@ def main(domains: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["cpf", "cnpj", "pis", "cnh", "voterId", "renavam"])
+    main(sys.argv[1:] or ["cpf", "cnpj", "pis", "cnh", "voterId", "renavam", *reference.DOMAINS])
