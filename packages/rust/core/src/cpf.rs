@@ -74,7 +74,7 @@ pub fn format(value: &str) -> Result<String, Error> {
     format_with(value, FormatOptions::default())
 }
 
-/// [`format`] with options.
+/// [`format()`] with options.
 ///
 /// # Errors
 ///

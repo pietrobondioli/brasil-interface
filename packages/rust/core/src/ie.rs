@@ -1,6 +1,6 @@
 //! State registration (inscrição estadual), SP only so far (`ie.R1`-`ie.R9`).
 //!
-//! Every function takes the UF. A UF with no written rules gives [`ErrorKind::Unsupported`](crate::ErrorKind::Unsupported), whatever
+//! Every function takes the UF. A UF with no written rules gives [`ErrorKind::Unsupported`], whatever
 //! the value.
 //!
 //! ```
@@ -60,7 +60,7 @@ fn digit_ok(d: &[u32], weights: &[u32], target: usize) -> bool {
 ///
 /// # Errors
 ///
-/// [`ErrorKind::InvalidArgument`](crate::ErrorKind::InvalidArgument) when `uf` is not one of the 27 codes; [`ErrorKind::Unsupported`](crate::ErrorKind::Unsupported) when its
+/// [`ErrorKind::InvalidArgument`] when `uf` is not one of the 27 codes; [`ErrorKind::Unsupported`] when its
 /// rules are not written yet. A bad value is not an error: it gives `false`.
 pub fn is_valid(value: &str, uf: &str) -> Result<bool, Error> {
     is_valid_with(value, uf, IsValidOptions::default())
@@ -90,8 +90,8 @@ pub fn is_valid_with(value: &str, uf: &str, options: IsValidOptions) -> Result<b
 ///
 /// # Errors
 ///
-/// [`ErrorKind::InvalidArgument`](crate::ErrorKind::InvalidArgument) and [`ErrorKind::Unsupported`](crate::ErrorKind::Unsupported) for the UF, as [`is_valid`];
-/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value has another shape.
+/// [`ErrorKind::InvalidArgument`] and [`ErrorKind::Unsupported`] for the UF, as [`is_valid`];
+/// [`ErrorKind::InvalidInput`] when the value has another shape.
 pub fn format(value: &str, uf: &str) -> Result<String, Error> {
     let s = normalise("ie.format", value, uf)?;
     let pattern = if s.starts_with('P') {
@@ -106,7 +106,7 @@ pub fn format(value: &str, uf: &str) -> Result<String, Error> {
 ///
 /// # Errors
 ///
-/// As [`format`].
+/// As [`format()`].
 pub fn parse(value: &str, uf: &str) -> Result<String, Error> {
     normalise("ie.parse", value, uf)
 }

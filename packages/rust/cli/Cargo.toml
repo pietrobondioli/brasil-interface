@@ -7,8 +7,15 @@ keywords = ["brazil", "cpf", "boleto", "mcp", "cli"]
 categories = ["command-line-utilities", "value-formatting"]
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
+homepage.workspace = true
 repository.workspace = true
+documentation = "https://docs.rs/brasili"
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--generate-link-to-definition"]
 
 [dependencies]
 brasil_interface = { path = "../core" }

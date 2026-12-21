@@ -14,6 +14,7 @@ TESTS := tests/BrasilInterface.Tests
 EVAL := eval/BrasilInterface.Eval
 APIS_TESTS := apis/tests/BrasilInterface.Apis.Tests
 APIS_EVAL := apis/eval/BrasilInterface.Apis.Eval
+GENERATED_CS := eval/BrasilInterface.Eval/Generated.g.cs apis/eval/BrasilInterface.Apis.Eval/Generated.g.cs src/BrasilInterface/Data.g.cs src/BrasilInterface/MunicipalityMunicipalitiesData.g.cs
 
 help: ## List targets
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -21,10 +22,11 @@ help: ## List targets
 restore: ## Restore exact NuGet packages from the committed lock files
 	dotnet restore $(SLN) --locked-mode
 
-fmt: ## dotnet format check (writes nothing)
+fmt: ## dotnet format check (writes nothing); verifies *.g.cs whitespace explicitly
 	dotnet format $(SLN) --verify-no-changes
+	dotnet format whitespace $(SLN) --verify-no-changes --include-generated --include $(GENERATED_CS)
 
-lint: ## Build every project with warnings as errors (analyzers at latest-recommended)
+lint: ## Build every project with warnings as errors (analyzers at latest-all)
 	dotnet build $(SLN) -c Release --no-restore -warnaserror
 
 test: ## xUnit and every conformance case in process, 100% line and branch coverage of the library (coverlet, gated in the test project)

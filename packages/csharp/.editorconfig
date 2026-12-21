@@ -6,3 +6,6 @@ dotnet_diagnostic.CA1034.severity = none
 [PixCode.cs]
 dotnet_diagnostic.CA1054.severity = none
 dotnet_diagnostic.CA1056.severity = none
+
+# Roslyn skips *.g.cs for analyzers and default `dotnet format` runs (generated code convention).
+# Whitespace on repo *.g.cs files is still enforced by `make fmt` via `--include-generated --include`.
