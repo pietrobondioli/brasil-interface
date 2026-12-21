@@ -31,18 +31,21 @@ function wanted(c: Case): unknown {
   const { kind, retryAfter } = c.expect.error;
   const wait =
     typeof retryAfter === "number" ? expect.closeTo(retryAfter, -Math.log10(4)) : undefined;
-  return { error: { kind, function: c.fn, retryAfter: wait as unknown } };
+  const field: unknown = kind.startsWith("invalid_") ? expect.stringMatching(/./u) : null;
+  const message: unknown = expect.stringMatching(new RegExp(`^${c.fn}: .`, "u"));
+  return {
+    error: { kind, function: c.fn, message, rule: null, field, retryAfter: wait as unknown },
+  };
 }
 
-/** The part of a response run.py compares. `retryAfter` counts only when the case names it. */
+/** A response as it is compared: `retryAfter` counts only when the case names it. */
 function compared(c: Case, response: unknown): unknown {
   const { error } = response as { error?: Record<string, unknown> };
   if (error === undefined) {
     return response;
   }
-  const { kind, function: fn, retryAfter } = error;
   const named = c.expect.error?.retryAfter !== undefined;
-  return { error: { kind, function: fn, retryAfter: named ? retryAfter : undefined } };
+  return { error: { ...error, retryAfter: named ? error["retryAfter"] : undefined } };
 }
 
 let replay: Replay;

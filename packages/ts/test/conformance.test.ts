@@ -39,7 +39,9 @@ const cases: Case[] = readdirSync(DIR)
 function wanted(c: Case): unknown {
   if (c.expect.error !== undefined) {
     const { kind } = c.expect.error;
-    return { error: expect.objectContaining({ kind, function: c.fn }) as unknown };
+    const field: unknown = kind === "invalid_argument" ? expect.stringMatching(/./u) : null;
+    const message: unknown = expect.stringMatching(new RegExp(`^${c.fn}: .`, "u"));
+    return { error: { kind, function: c.fn, message, rule: null, field } };
   }
   if (c.expect.matches !== undefined) {
     return { returns: expect.stringMatching(new RegExp(`^(?:${c.expect.matches})$`, "u")) };
