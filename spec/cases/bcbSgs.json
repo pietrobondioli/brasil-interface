@@ -947,6 +947,31 @@
     "rule": "C-NET-2"
    },
    "fixture": "sgs-433-um-dia"
+  },
+  {
+   "id": "bcbSgs.getSeries.0015",
+   "fn": "bcbSgs.getSeries",
+   "args": [
+    433,
+    "2024-01-01",
+    "2024-01-01"
+   ],
+   "options": {
+    "baseUrl": "api.bcb.gov.br"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "bcbSgs.R10"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NET-2"
+   },
+   "fixture": "sem-requisicao"
   }
  ]
 }

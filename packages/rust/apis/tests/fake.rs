@@ -64,6 +64,18 @@ fn a_refused_connection_is_a_network_error() -> TestResult {
 }
 
 #[test]
+fn a_base_url_with_no_host_is_refused() {
+    for url in ["https://", "https:host", "https:///host", "http://:80"] {
+        let options = ClientOptions {
+            base_url: Some(url.to_owned()),
+            ..ClientOptions::default()
+        };
+        let kind = ibge::list_states_with(options).err().map(|e| e.kind);
+        assert_eq!(kind, Some(ApiErrorKind::InvalidArgument), "{url}");
+    }
+}
+
+#[test]
 fn a_timeout_of_0_is_refused_by_every_function() {
     let zero = || ClientOptions {
         timeout: Some(Duration::ZERO),

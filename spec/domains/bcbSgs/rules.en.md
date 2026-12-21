@@ -53,7 +53,7 @@ No identifier normalisation applies. The inputs are checked as follows, before a
 | `bcbSgs.R7` | A series that does not exist answers 404 with the text body `A serie nao existe!`. That 404 raises `not_found`. Any other 404 also raises `not_found` | getSeries | live check, fixture `sgs-999999999` (2026-12-20). No source text | convention | unconfirmed |
 | `bcbSgs.R8` | Errors (C-ERR-2): a connection or DNS failure raises `network`; a timeout raises `timeout`; 429 raises `rate_limited` with `retryAfter` from the `Retry-After` header (seconds or HTTP date, given in seconds); 5xx raises `upstream`; any other status, 3xx included (the client never follows a redirect, C-NET-6), and a body outside the R5 shape (a `valor` that is not a decimal included), raises `upstream`. `auth` does not apply: the API uses no key | getSeries | C-ERR-2; C-NET-3 | convention | n/a |
 | `bcbSgs.R9` | GET retries at most 2 times, only on `network`, `timeout`, 502, 503 and 504, waiting 1 s before the first retry and 2 s before the second. After that the error is the one from R8 | getSeries | C-NET-3 | convention | n/a |
-| `bcbSgs.R10` | Client options (C-NET-2): `baseUrl` (default `https://api.bcb.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option, or a `timeout` of 0 or less, raises `invalid_argument` (C-OPT-1, C-NET-2). One final `/` on `baseUrl` is dropped (C-NET-2) | getSeries | C-NET-2; C-OPT-1 | convention | n/a |
+| `bcbSgs.R10` | Client options (C-NET-2): `baseUrl` (default `https://api.bcb.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option, a `timeout` of 0 or less, or a `baseUrl` that is not an absolute `http` or `https` URL, raises `invalid_argument` (C-OPT-1, C-NET-2). One final `/` on `baseUrl` is dropped (C-NET-2) | getSeries | C-NET-2; C-OPT-1 | convention | n/a |
 
 Worked example for R3. For `startDate` 2012-02-29 and `endDate` 2030-01-01 the windows are 2012-02-29 to 2022-02-28, then 2022-03-01 to 2030-01-01. The first window ends the day before 1 March 2022 (the same day ten years after 29 February 2012 does not exist). Derived from R3 (convention), not from a source.
 
@@ -94,6 +94,7 @@ Worked example for R4. `getSeries(433, 2024-01-01, 2024-03-31)` makes one call: 
 | `0`, `2024-02-30`, `2024-03-31` | getSeries | error `invalid_argument`, no request | R1, R2 | convention | C-SIG-12 |
 | `433`, `9995-01-01`, `9999-12-31` | getSeries | `[]`, one call: the window does not pass year 9999 | R3, R6 | convention | fixture `sgs-433-fim-do-calendario`, recorded 2026-12-20 |
 | `433`, `2024-01-01`, `2024-01-01`, `timeout: 0` | getSeries | error `invalid_argument`, no request | R10 | convention | C-NET-2 |
+| `433`, `2024-01-01`, `2024-01-01`, `baseUrl: api.bcb.gov.br` | getSeries | error `invalid_argument`, no request | R10 | convention | C-NET-2 |
 | `433`, `2024-01-01`, `2024-01-01`, `baseUrl: https://api.bcb.gov.br/` | getSeries | `[{2024-01-01, "0.42"}]` | R4, R10 | convention | fixture `sgs-433-um-dia`, C-NET-2 |
 
 The 144-point example is a fixture case: its expected list is the two replies joined in order, sorted by date. Its last value is `"0.73"` on 2021-12-01 (fixture `sgs-433-2010-2021`, second reply).
