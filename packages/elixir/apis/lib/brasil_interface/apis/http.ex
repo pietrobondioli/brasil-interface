@@ -58,6 +58,10 @@ defmodule BrasilInterface.Apis.Http do
       not absolute_url?(base_url) ->
         "baseUrl must be an absolute http or https URL"
 
+      # Printable ASCII and not only spaces: a line break could start another header.
+      not Regex.match?(~r/\A *[!-~][ -~]*\z/, user_agent) ->
+        "userAgent must be printable ASCII"
+
       not (is_integer(timeout) and timeout > 0) ->
         "timeout must be a whole number of milliseconds above 0"
 
@@ -69,7 +73,9 @@ defmodule BrasilInterface.Apis.Http do
   # C-NET-2 (DEC-97): an absolute http or https URL with a host, read by the platform's URI parser.
   defp absolute_url?(url) do
     %URI{scheme: scheme, host: host} = URI.parse(url)
-    scheme in ["http", "https"] and is_binary(host) and host != ""
+
+    Regex.match?(~r/\A[!-~]+\z/, url) and scheme in ["http", "https"] and is_binary(host) and
+      host != ""
   end
 
   @doc "Runs `parse`, whose shape errors are raised, and gives its value or the error."

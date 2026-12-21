@@ -93,7 +93,7 @@ class ApisHttpTest < Minitest::Test
   end
 
   def test_a_base_url_that_is_not_an_absolute_http_url_is_invalid_before_any_request
-    ["", "relative/path", "ftp://example.invalid/", "https://", "https:host", "https:///host", "http:/d", "https://a b"].each do |base|
+    ["", "relative/path", "ftp://example.invalid/", "https://", "https:host", "https:///host", "http:/d", "https://a b", "https://["].each do |base|
       error = failure_of { BrasilInterface::Ibge.list_regions(base_url: base) }
 
       assert_equal :invalid_argument, error.kind, base

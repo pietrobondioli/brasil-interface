@@ -7,6 +7,7 @@ module BrasilInterface
       LONGEST_TIMEOUT: Integer
       WAITS: Array[Integer]
       RETRY_STATUS: Array[Integer]
+      AGENT: Regexp
       HTTP_DATE: Regexp
 
       class Reply < Data

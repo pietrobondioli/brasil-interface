@@ -13,6 +13,9 @@ const Duration _longest = Duration(milliseconds: 2147483647);
 
 /// Waits before the first and the second retry (C-NET-3).
 const List<Duration> _waits = [Duration(seconds: 1), Duration(seconds: 2)];
+final RegExp _urlText = RegExp(r'^[!-~]+$');
+// Not only spaces, and no line break, which would start another header.
+final RegExp _agentText = RegExp(r'^ *[!-~][ -~]*$');
 const List<String> _schemes = ['http', 'https'];
 const List<int> _retryStatus = [502, 503, 504];
 // A longer number does not fit a Duration, and no server means it.
@@ -77,18 +80,29 @@ Client clientOf(
   }
   final url = baseUrl ?? defaultUrl;
   final root = Uri.tryParse(url);
-  if (root == null || !_schemes.contains(root.scheme) || root.host.isEmpty) {
+  if (root == null ||
+      !_urlText.hasMatch(url) ||
+      !_schemes.contains(root.scheme) ||
+      root.host.isEmpty) {
     throw BrasilInterfaceApiException(
       ErrorKind.invalidArgument,
       fn,
       '$fn: baseUrl must be an absolute http or https URL',
     );
   }
+  final agent = userAgent ?? 'brasil-interface/$version';
+  if (!_agentText.hasMatch(agent)) {
+    throw BrasilInterfaceApiException(
+      ErrorKind.invalidArgument,
+      fn,
+      '$fn: userAgent must be printable ASCII',
+    );
+  }
   return Client(
     fn: fn,
     baseUrl: url.endsWith('/') ? url.substring(0, url.length - 1) : url,
     timeout: timeout > _longest ? _longest : timeout,
-    userAgent: userAgent ?? 'brasil-interface/$version',
+    userAgent: agent,
   );
 }
 

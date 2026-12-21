@@ -25,6 +25,9 @@ RETRY_STATUS: Final = (502, 503, 504)
 SUCCESS: Final = range(200, 300)
 NOT_FOUND_STATUS: Final = 404
 RATE_LIMIT_STATUS: Final = 429
+# Printable ASCII and not only spaces: a line break would start another header (C-NET-2).
+USER_AGENT: Final = re.compile(r" *[!-~][ -~]*")
+URL_CHARACTERS: Final = re.compile(r"[!-~]+")
 SECONDS: Final = re.compile(r"[0-9]{1,18}")  # longer counts are no wait at all
 HTTP_DATE: Final = re.compile(
     r"[A-Z][a-z]{2}, [0-9]{2} [A-Z][a-z]{2} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT",
@@ -62,6 +65,8 @@ def _option(fn: str, name: str, value: object, default: str) -> str:
 
 def _absolute_http(url: str) -> bool:
     """Return whether a URL is absolute http or https, with a host and a valid port (C-NET-2)."""
+    if URL_CHARACTERS.fullmatch(url) is None:
+        return False
     try:
         parts = urllib.parse.urlsplit(url)
         _ = parts.port  # ValueError for a port that is no number, or is out of range
@@ -85,6 +90,9 @@ def client_of(
         raise BrasilInterfaceApiError(ApiErrorKind.INVALID_ARGUMENT, fn, msg)
     if not _absolute_http(url):
         msg = f"{fn}: base_url must be an absolute http or https URL with a host"
+        raise BrasilInterfaceApiError(ApiErrorKind.INVALID_ARGUMENT, fn, msg)
+    if USER_AGENT.fullmatch(agent) is None:
+        msg = f"{fn}: user_agent must be printable ASCII"
         raise BrasilInterfaceApiError(ApiErrorKind.INVALID_ARGUMENT, fn, msg)
     return Client(fn, url.removesuffix("/"), min(float(timeout), MAX_TIMEOUT), agent)
 

@@ -16,6 +16,8 @@ module BrasilInterface
       LONGEST_TIMEOUT = 1_000_000_000 # seconds; a longer timeout is clamped (C-NET-2)
       WAITS = [1, 2].freeze # seconds before the first and the second retry (C-NET-3)
       RETRY_STATUS = [502, 503, 504].freeze
+      # Printable ASCII and not only spaces: a line break would start another header (C-NET-2).
+      AGENT = /\A *[!-~][ -~]*\z/
       HTTP_DATE = /\A[A-Z][a-z]{2}, [0-9]{2} [A-Z][a-z]{2} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT\z/
 
       # A reply: its status, its Retry-After header as sent (nil when absent) and its body.
@@ -33,11 +35,15 @@ module BrasilInterface
         raise ApiError.new(:invalid_argument, fn, "#{fn}: timeout must be above 0") unless timeout.is_a?(Numeric) && timeout.positive?
         raise ApiError.new(:invalid_argument, fn, "#{fn}: baseUrl must be an absolute http or https URL") unless absolute_http?(base_url)
 
+        raise ApiError.new(:invalid_argument, fn, "#{fn}: userAgent must be printable ASCII") unless AGENT.match?(user_agent)
+
         Client.new(fn:, base_url: base_url.delete_suffix("/"), timeout: [timeout, LONGEST_TIMEOUT].min, user_agent:)
       end
 
       # Whether `text` is an absolute http or https URL with a host (C-NET-2). Text the parser refuses is not.
       def absolute_http?(text)
+        return false unless /\A[!-~]+\z/.match?(text)
+
         uri = URI.parse(text)
         uri.is_a?(URI::HTTP) && !uri.host.to_s.empty?
       rescue URI::InvalidURIError

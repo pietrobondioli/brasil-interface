@@ -103,23 +103,17 @@ func New(function, defaultBaseURL string, opts []Option) (*Client, error) {
 	for _, opt := range opts {
 		opt(&cfg)
 	}
-	timeout := defaultTimeout
-	if cfg.Timeout != nil {
-		timeout = *cfg.Timeout
-	}
+	timeout := valueOr(cfg.Timeout, defaultTimeout)
 	if timeout <= 0 {
 		return nil, Refuse(function, KindInvalidArgument, "timeout", "timeout must be above 0")
 	}
-	base := defaultBaseURL
-	if cfg.BaseURL != nil {
-		base = *cfg.BaseURL
-	}
+	base := valueOr(cfg.BaseURL, defaultBaseURL)
 	if !absoluteHTTP(base) {
 		return nil, Refuse(function, KindInvalidArgument, "baseUrl", "baseUrl must be an absolute http or https URL")
 	}
-	agent := userAgent
-	if cfg.UserAgent != nil {
-		agent = *cfg.UserAgent
+	agent := valueOr(cfg.UserAgent, userAgent)
+	if strings.Trim(agent, " ") == "" || !asciiFrom(' ', agent) {
+		return nil, Refuse(function, KindInvalidArgument, "userAgent", "userAgent must be printable ASCII")
 	}
 	return &Client{
 		function:  function,
@@ -132,10 +126,28 @@ func New(function, defaultBaseURL string, opts []Option) (*Client, error) {
 	}, nil
 }
 
+// valueOr is the value v points to, or def for nil.
+func valueOr[T any](v *T, def T) T {
+	if v == nil {
+		return def
+	}
+	return *v
+}
+
 // absoluteHTTP reports whether v is an absolute http or https URL with a host (C-NET-2).
 func absoluteHTTP(v string) bool {
 	u, err := url.Parse(v)
-	return err == nil && (u.Scheme == "http" || u.Scheme == "https") && u.Hostname() != ""
+	return err == nil && asciiFrom('!', v) && (u.Scheme == "http" || u.Scheme == "https") && u.Hostname() != ""
+}
+
+// asciiFrom reports whether every byte of v is from first to "~". A line break could start another header.
+func asciiFrom(first byte, v string) bool {
+	for i := range len(v) {
+		if v[i] < first || v[i] > '~' {
+			return false
+		}
+	}
+	return true
 }
 
 // Refuse is the error of a bad argument or option, found before any request.

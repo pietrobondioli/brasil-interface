@@ -17,6 +17,10 @@ internal static class Http
     private static readonly TimeSpan[] Waits = [TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(2)];
     private static readonly int[] RetryStatus = [502, 503, 504];
     private static readonly TimeSpan LongestTimer = TimeSpan.FromMilliseconds(int.MaxValue);
+
+    // Printable ASCII and not only spaces: .NET sends a line break as it is, which starts another header (C-NET-2).
+    private static readonly Regex AgentForm = new(@"\A *[!-~][ -~]*\z", RegexOptions.CultureInvariant);
+    private static readonly Regex UrlForm = new(@"\A[!-~]+\z", RegexOptions.CultureInvariant);
     private static readonly Regex SecondsForm = new(@"\A[0-9]+\z", RegexOptions.CultureInvariant);
     private static readonly Regex DateForm = new(@"\A[A-Z][a-z]{2}, [0-9]{2} [A-Z][a-z]{2} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT\z", RegexOptions.CultureInvariant);
 
@@ -36,13 +40,19 @@ internal static class Http
         }
 
         Uri? baseUrl = given.BaseUrl;
-        if (baseUrl is not null && (!baseUrl.IsAbsoluteUri || baseUrl.Scheme is not ("http" or "https") || baseUrl.Host.Length == 0))
+        if (baseUrl is not null && (!baseUrl.IsAbsoluteUri || baseUrl.Scheme is not ("http" or "https") || baseUrl.Host.Length == 0 || !UrlForm.IsMatch(baseUrl.OriginalString)))
         {
             throw new BrasilInterfaceApiException(ApiErrorKind.InvalidArgument, fn, $"{fn}: baseUrl must be an absolute http or https URL with a host");
         }
 
+        string agent = given.UserAgent ?? $"brasil-interface/{Version}";
+        if (!AgentForm.IsMatch(agent))
+        {
+            throw new BrasilInterfaceApiException(ApiErrorKind.InvalidArgument, fn, $"{fn}: userAgent must be printable ASCII");
+        }
+
         string root = baseUrl?.AbsoluteUri ?? defaultRoot;
-        return new Client(fn, root.EndsWith('/') ? root[..^1] : root, given.Timeout, given.UserAgent ?? $"brasil-interface/{Version}");
+        return new Client(fn, root.EndsWith('/') ? root[..^1] : root, given.Timeout, agent);
     }
 
     /// <summary>Seconds or an HTTP date give the wait; a date in the past gives none; any other text gives null.</summary>
