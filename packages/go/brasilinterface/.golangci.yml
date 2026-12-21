@@ -45,8 +45,6 @@ linters:
         # Names are mechanical (spec C-NAME-2, DEC-7): an acronym is a word, so Url and Id, not URL and ID.
         - name: var-naming
           arguments: [["URL", "ID"]]
-        - name: file-header
-          disabled: true
         # Numbers here are spec constants (digit positions, check-digit moduli, weights). Naming each one hides
         # the rule it is in, so add-constant (and mnd, which flags the same literals) stay off.
         - name: add-constant

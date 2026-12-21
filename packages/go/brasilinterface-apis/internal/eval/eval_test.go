@@ -70,6 +70,23 @@ func TestUnknownAndBadLines(t *testing.T) {
 	}
 }
 
+// TestEveryFunctionRefusesABadOption covers the options of each function, not only of listStates.
+func TestEveryFunctionRefusesABadOption(t *testing.T) {
+	t.Parallel()
+	for fn, args := range map[string][]any{
+		bcbSgs:                    {433, day, day},
+		listStates:                nil,
+		"ibge.listRegions":        nil,
+		"ibge.listMunicipalities": {"SP"},
+		"ibge.getMunicipality":    {"3550308"},
+		"ibge.getCnae":            {"6201501"},
+	} {
+		if got := answer(t, request(t, fn, args, `{"baseUrl":1}`)); got["crash"] != "option baseUrl is not a string" {
+			t.Errorf("%s: %v", fn, got)
+		}
+	}
+}
+
 // TestRequestsAnswer covers the protocol's answers for bad arguments and options. None of these reaches the network.
 func TestRequestsAnswer(t *testing.T) {
 	t.Parallel()

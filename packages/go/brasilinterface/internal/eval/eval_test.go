@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -226,20 +227,24 @@ func matchReason(got map[string]any, pattern string) string {
 	return ""
 }
 
-// TestMissingArgumentIsACrash drops every argument of every spec case that has one. Go reports a missing or
-// non-string argument as a crash, never as a library error.
+// TestMissingArgumentIsACrash sends every spec case that has arguments with none of them, then with all but the
+// last, and so on. Go reports a missing or non-string argument as a crash, never as a library error.
 func TestMissingArgumentIsACrash(t *testing.T) {
 	t.Parallel()
 	for _, c := range loadCases(t) {
-		if len(c.Args) == 0 {
-			continue
+		for n := range c.Args {
+			t.Run(fmt.Sprintf("%s/%d", c.ID, n), func(t *testing.T) {
+				t.Parallel()
+				requireCrash(t, map[string]any{"fn": c.Fn, argsKey: c.Args[:n]})
+			})
 		}
-		t.Run(c.ID, func(t *testing.T) {
-			t.Parallel()
-			if got := serve(t, map[string]any{"fn": c.Fn}); !crashed(got) {
-				t.Fatalf("no argument gave %v, want a crash", got)
-			}
-		})
+	}
+}
+
+func requireCrash(t *testing.T, req map[string]any) {
+	t.Helper()
+	if got := serve(t, req); !crashed(got) {
+		t.Fatalf("%v gave %v, want a crash", req, got)
 	}
 }
 
