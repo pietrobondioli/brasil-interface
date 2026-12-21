@@ -13,7 +13,9 @@ from referencing import Registry, Resource
 
 SPEC = Path(__file__).resolve().parents[2] / "spec"
 TARGETS = [("catalog.schema.json", [SPEC / "catalog/catalog.json"]),
-           ("contract.schema.json", sorted(SPEC.glob("interface/examples/*.json")) + sorted(SPEC.glob("domains/*/contract.json")))]
+           ("contract.schema.json", sorted(SPEC.glob("interface/examples/*.json")) + sorted(SPEC.glob("domains/*/contract.json"))),
+           ("data.schema.json", sorted(SPEC.glob("data/*.json"))),
+           ("fixture.schema.json", sorted(SPEC.glob("domains/*/fixtures/*.json")))]
 
 
 def main():

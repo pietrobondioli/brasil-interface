@@ -1,0 +1,54 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/1400100"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "id": 1400100,
+        "nome": "Boa Vista",
+        "microrregiao": {
+          "id": 14001,
+          "nome": "Boa Vista",
+          "mesorregiao": {
+            "id": 1401,
+            "nome": "Norte de Roraima",
+            "UF": {
+              "id": 14,
+              "sigla": "RR",
+              "nome": "Roraima",
+              "regiao": {
+                "id": 1,
+                "sigla": "N",
+                "nome": "Norte"
+              }
+            }
+          }
+        },
+        "regiao-imediata": {
+          "id": 140001,
+          "nome": "Boa Vista",
+          "regiao-intermediaria": {
+            "id": 1401,
+            "nome": "Boa Vista",
+            "UF": {
+              "id": 14,
+              "sigla": "RR",
+              "nome": "Roraima",
+              "regiao": {
+                "id": 1,
+                "sigla": "N",
+                "nome": "Norte"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+]

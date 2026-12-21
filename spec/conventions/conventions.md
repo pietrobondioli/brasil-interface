@@ -21,6 +21,7 @@ Every catalog function has exactly one `kind`. The kind fixes the shape of the s
 | `list` | `list`, `listBy*`, `getRegions`, `getHolidays` | `(options?) -> list<T>`; `listBy*` take their key as the first argument | Bad option or key -> `invalid_argument`. Empty result -> empty list. Order: C-NULL-2. No generic `filter` parameter: `listBy*` covers filtering (DEC-72) |
 | `convert` | `convertTo*`, `removeInternationalDialingCode`, `removeAccents`, `capitalize` | `(value, options?) -> value` | Raises `invalid_input` |
 | `calendar` | `addBusinessDays`, `subBusinessDays`, `differenceInBusinessDays` | `(date, n \| date, options?) -> date \| int` (dates are ISO strings, C-SIG-10) | Raises `invalid_input` for a bad date, `invalid_argument` / `unsupported` for options |
+| `build` | `build` | `(record<T>) -> string`: assembles a payload from a record (`pixCode.build`) | Raises `invalid_argument` for a bad field (C-ERR-3 `field` names it) |
 | `network` | Functions of upstream domains (`ibge.getMunicipality`, `bcbSgs.getSeries`, …), `cep.getAddressInfo`, `cep.getInfoByAddress` | `(args..., options?) -> Record \| none` for single results, `Record[]` (possibly empty, C-NULL-2) for searches; async where the platform is async (C-NET-1) | Raises a network error kind (C-ERR-2) |
 
 Rules:
@@ -52,7 +53,7 @@ The machine-readable map is [`naming.json`](naming.json). Codegen, docs, CLI and
 | Java | `br.com.brasilinterface.LicensePlate` (final class, static methods; Maven groupId `br.com.brasil-interface`, DEC-80) | `Cpf.isValid(v)` | `LicensePlate.convertToMercosul(v)` | overload without options + a `{Op}Options` final class with a builder (one per function, `naming.json` `optionsType`; records have no builders) |
 | PHP | `BrasilInterface\LicensePlate` (final class, static methods) | `Cpf::isValid($v)` | `LicensePlate::convertToMercosul($v)` | named args |
 | C# | `BrasilInterface.LicensePlate` (static class) | `Cpf.IsValid(v)` | `LicensePlate.ConvertToMercosul(v)` | overload without options + a `{Op}Options` record with `init` properties (no optional positional params, so `Cpf.Format(v, true)` does not compile) |
-| Go | package `licenseplate` under module `…/packages/brasilinterface` (DEC-78) | `cpf.IsValid(v)` | `licenseplate.ConvertToMercosul(v)` | variadic functional options `cpf.WithMode(...)` (DEC-8) |
+| Go | package `licenseplate` under module `…/packages/go/brasilinterface` (package `brasilinterface`; apis `…/packages/go/brasilinterface-apis`, package `brasilinterfaceapis`) (DEC-78) | `cpf.IsValid(v)` | `licenseplate.ConvertToMercosul(v)` | variadic functional options `cpf.WithMode(...)` (DEC-8) |
 | Rust | `brasil_interface::license_plate` | `cpf::is_valid(v)` | `license_plate::convert_to_mercosul(v)` | `Options` struct + `Default`, `_with(v, opts)` variant |
 | Ruby | `BrasilInterface::LicensePlate` (module functions) | `Cpf.valid?(v)` | `LicensePlate.convert_to_mercosul(v)` | kwargs |
 | Dart | `package:brasil_interface/license_plate.dart` (top-level functions, import with a snake_case prefix, as the `library_prefixes` lint requires) | `cpf.isValid(v)` | `license_plate.convertToMercosul(v)` | named params |

@@ -153,6 +153,21 @@
    ]
   },
   {
+   "id": "bcb-sgs-rest",
+   "status": "present",
+   "fetched": "2026-12-20",
+   "parts": [
+    {
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024",
+     "sha256": "045ca74958f1e4ca2816b8b1b07ab2aae51289eed995fb4c9dc48137db84cd2b",
+     "format": "json",
+     "files": [
+      "bcb-sgs-rest.json"
+     ]
+    }
+   ]
+  },
+  {
    "id": "brasilapi",
    "status": "present",
    "fetched": "2026-12-20",
@@ -974,22 +989,9 @@
   },
   {
    "id": "lean-cpf-model",
-   "status": "present",
-   "fetched": "2026-12-19",
-   "note": "Lean 4 model, not a document. Check with `lake build && lake env lean Proofs.lean`. The sha256 is of Proofs.lean.",
-   "parts": [
-    {
-     "url": null,
-     "sha256": "3f61016b9c2b3c1e03705d4fc3edb91ae68d8a9f82354f50b916b6deb952c5d5",
-     "format": "lean",
-     "files": [
-      "lean-cpf-model/Cpf.lean",
-      "lean-cpf-model/Proofs.lean",
-      "lean-cpf-model/lakefile.lean",
-      "lean-cpf-model/lean-toolchain"
-     ]
-    }
-   ]
+   "status": "elsewhere",
+   "path": "proofs/",
+   "note": "Lean 4 model of the CPF check digit. Code, so it lives in the top-level proofs/ project, not in evidence."
   },
   {
    "id": "lei-11662-2008",
