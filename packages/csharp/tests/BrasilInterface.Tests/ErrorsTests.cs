@@ -19,6 +19,13 @@ public class ErrorsTests
     }
 
     [Fact]
+    public void TheStandardFormsHaveAMessageAndNoFunction()
+    {
+        Assert.False(string.IsNullOrEmpty(new BrasilInterfaceException().Message));
+        Assert.Equal(string.Empty, new BrasilInterfaceException("boom").Function);
+    }
+
+    [Fact]
     public void AnInvalidArgumentNamesItsFieldAndHasNoRule()
     {
         BrasilInterfaceException error = BrasilInterfaceException.BadArgument("cpf.format", "options", "bad");
