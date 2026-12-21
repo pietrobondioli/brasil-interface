@@ -2,6 +2,7 @@ package br.com.brasilinterface;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -194,8 +195,9 @@ class DomainEdgesTest {
 
   @Test
   void optionsReachTheFunction() {
-    assertTrue(
-        Ie.isValid("110.042.490.114", "SP", Ie.IsValidOptions.builder().mode(Mode.STRICT).build()));
+    Ie.IsValidOptions strict = Ie.IsValidOptions.builder().mode(Mode.STRICT).build();
+    assertNotNull(strict);
+    assertTrue(Ie.isValid("110.042.490.114", "SP", strict));
     assertEquals(14, Pis.generate(Pis.GenerateOptions.builder().formatted(true).build()).length());
     assertEquals(
         18, Cnpj.generate(Cnpj.GenerateOptions.builder().formatted(true).build()).length());
