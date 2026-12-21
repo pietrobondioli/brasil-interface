@@ -221,7 +221,7 @@ defmodule BrasilInterface.Ibge do
        do: {:ok, uf},
        else:
          {:error,
-          Error.new(:invalid_argument, function, "#{function}: uf is not one of the 27 codes")}
+          Error.bad_argument(function, "uf", "#{function}: uf is not one of the 27 codes")}
   end
 
   # A code of seven ASCII digits, or invalid_argument (ibge.R2).
@@ -230,7 +230,7 @@ defmodule BrasilInterface.Ibge do
 
     if Regex.match?(~r/\A[0-9]{7}\z/, code),
       do: {:ok, code},
-      else: {:error, Error.new(:invalid_argument, function, "#{function}: code is not 7 digits")}
+      else: {:error, Error.bad_argument(function, "code", "#{function}: code is not 7 digits")}
   end
 
   # C-NORM-2: the White_Space set, listed on purpose (String.trim/1 also strips U+FEFF).

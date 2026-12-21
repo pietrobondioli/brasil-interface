@@ -114,9 +114,11 @@ defmodule BrasilInterface.DomainsTest do
   end
 
   test "wire: a record is built from an object only" do
-    assert %PixCode.Input{pix_key: "k"} = Wire.record("f", PixCode.Input, %{"pixKey" => "k"})
-    assert_raise Error, fn -> Wire.record("f", PixCode.Input, "x") end
-    assert_raise Error, fn -> Wire.record("f", PixCode.Input, %{"nope" => 1}) end
+    assert %PixCode.Input{pix_key: "k"} =
+             Wire.record("f", PixCode.Input, %{"pixKey" => "k"}, "fields")
+
+    assert_raise Error, fn -> Wire.record("f", PixCode.Input, "x", "fields") end
+    assert_raise Error, fn -> Wire.record("f", PixCode.Input, %{"nope" => 1}, "fields") end
   end
 
   test "registry: an unknown domain or function is :error" do

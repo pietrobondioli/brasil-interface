@@ -35,8 +35,9 @@ defmodule BrasilInterface.ConformanceTest do
 
     cond do
       Map.has_key?(expect, "error") ->
-        want = %{"error" => %{"kind" => expect["error"]["kind"], "function" => c["fn"]}}
-        if got == want, do: nil, else: "want #{inspect(want)}, got #{inspect(got)}"
+        if error?(got, expect["error"]["kind"], c["fn"]),
+          do: nil,
+          else: "want error #{expect["error"]["kind"]}, got #{inspect(got)}"
 
       Map.has_key?(expect, "matches") ->
         if matches?(got, expect["matches"]),
@@ -48,6 +49,15 @@ defmodule BrasilInterface.ConformanceTest do
         if got == want, do: nil, else: "want #{inspect(want)}, got #{inspect(got)}"
     end
   end
+
+  # C-ERR-3: the kind and function are the case's, every field is there, and the message is not empty.
+  defp error?(%{"error" => error}, kind, function) do
+    error["kind"] == kind and error["function"] == function and error["message"] not in [nil, ""] and
+      Map.has_key?(error, "rule") and Map.has_key?(error, "field") and
+      (kind != "invalid_argument" or is_binary(error["field"]))
+  end
+
+  defp error?(_got, _kind, _function), do: false
 
   defp matches?(%{"returns" => text}, pattern) when is_binary(text) do
     full = Regex.compile!("\\A(?:" <> pattern <> ")\\z")

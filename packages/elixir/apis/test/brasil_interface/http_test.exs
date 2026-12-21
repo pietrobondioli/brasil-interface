@@ -24,7 +24,20 @@ defmodule BrasilInterface.Apis.HttpTest do
     assert Http.retry_after("soon") == nil
     assert Http.retry_after("Sun, 06 Xyz 1994 08:49:37 GMT") == nil
     assert Http.retry_after("Sun, 31 Feb 2024 08:49:37 GMT") == nil
+    assert Http.retry_after("Sun, 06 Nov 1994 25:49:37 GMT") == nil
     assert Http.retry_after(nil) == nil
+  end
+
+  test "Retry-After takes the three HTTP date forms, and spaces and tabs around it" do
+    assert Http.retry_after("Sunday, 06-Nov-94 08:49:37 GMT") == 0
+    assert Http.retry_after("Sun Nov  6 08:49:37 1994") == 0
+    assert Http.retry_after(" \t120\t ") == 120
+    assert Http.retry_after(" Sun, 06 Nov 1994 08:49:37 GMT\t") == 0
+  end
+
+  test "a two-digit year is in this century, or the last one when that is over 50 years ahead" do
+    assert Http.retry_after("Sunday, 06-Nov-50 08:49:37 GMT") > 0
+    assert Http.retry_after("Sunday, 06-Nov-99 08:49:37 GMT") == 0
   end
 
   test "the default client has the default base URL, timeout and User-Agent, without a final slash" do
@@ -50,6 +63,8 @@ defmodule BrasilInterface.Apis.HttpTest do
           [timeout: -1],
           [timeout: 1.5],
           [base_url: 3],
+          [base_url: nil],
+          [timeout: nil],
           [user_agent: nil]
         ] do
       assert {:error, %Error{kind: :invalid_argument, function: "ibge.listStates"}} =
@@ -65,7 +80,11 @@ defmodule BrasilInterface.Apis.HttpTest do
           "ftp://api.example.test",
           "https://",
           "https:host",
-          "https:///host"
+          "https:///host",
+          "https://api.example.test?",
+          "https://api.example.test#",
+          "https://api.example.test/v1?x=1",
+          "https://api.example.test:0"
         ] do
       assert {:error, %Error{kind: :invalid_argument}} =
                Http.client("ibge.listStates", @default, base_url: url)

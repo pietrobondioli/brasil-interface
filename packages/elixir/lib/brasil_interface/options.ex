@@ -2,22 +2,25 @@
 defmodule BrasilInterface.Options do
   @moduledoc false
   # Keyword options (C-OPT-1, C-OPT-2). A schema lists each option as `{type, default}`, where
-  # type is `:boolean`, `:any` (checked by the caller) or the list of allowed atoms. Unknown keys and wrong values are
-  # invalid_argument, and a missing option takes its default.
+  # type is `:boolean`, `:any` (checked by the caller) or the list of allowed atoms. Unknown keys
+  # and wrong values are invalid_argument. nil is absent only where the default is nil (C-OPT-2).
 
   alias BrasilInterface.Error
+  alias BrasilInterface.Wire
 
   @type schema :: [{atom(), {:boolean | :any | [atom()], term()}}]
 
   @doc "Return `{:ok, map}` of every option in `schema`, or `{:error, invalid_argument}`."
   @spec take(String.t(), term(), schema()) :: {:ok, map()} | {:error, Error.t()}
   def take(function, opts, schema) do
-    if valid_pairs?(opts, schema) do
-      {:ok,
-       Map.new(schema, fn {key, {_type, default}} -> {key, Keyword.get(opts, key, default)} end)}
-    else
-      message = "#{function}: options must be known keys with valid values"
-      {:error, Error.new(:invalid_argument, function, message)}
+    case problem(opts, schema) do
+      nil ->
+        {:ok,
+         Map.new(schema, fn {key, {_type, default}} -> {key, Keyword.get(opts, key, default)} end)}
+
+      field ->
+        message = "#{function}: options must be known keys with valid values"
+        {:error, Error.bad_argument(function, field, message)}
     end
   end
 
@@ -29,19 +32,23 @@ defmodule BrasilInterface.Options do
     |> Error.unwrap!()
   end
 
-  defp valid_pairs?(opts, schema) when is_list(opts),
-    do: Enum.all?(opts, &valid_pair?(&1, schema))
+  # The field that is wrong in `opts`, or nil when it is a keyword list of known keys with valid
+  # values. Anything that is not a keyword list is `options` (a map, a string, an improper list).
+  defp problem(opts, schema) do
+    if Keyword.keyword?(opts),
+      do: Enum.find_value(opts, &bad_pair(&1, schema)),
+      else: "options"
+  end
 
-  defp valid_pairs?(_opts, _schema), do: false
-
-  defp valid_pair?({key, value}, schema) when is_atom(key) do
+  defp bad_pair({key, value}, schema) do
     case Keyword.fetch(schema, key) do
-      {:ok, {:boolean, _default}} -> is_boolean(value)
-      {:ok, {:any, _default}} -> true
-      {:ok, {allowed, _default}} -> value in allowed
-      :error -> false
+      {:ok, {type, default}} -> if valid?(value, type, default), do: nil, else: Wire.camel(key)
+      :error -> Atom.to_string(key)
     end
   end
 
-  defp valid_pair?(_pair, _schema), do: false
+  defp valid?(nil, _type, default), do: is_nil(default)
+  defp valid?(_value, :any, _default), do: true
+  defp valid?(value, :boolean, _default), do: is_boolean(value)
+  defp valid?(value, allowed, _default), do: value in allowed
 end

@@ -85,9 +85,9 @@ defmodule BrasilInterface.PixCode do
 
   def build(_other) do
     {:error,
-     Error.new(
-       :invalid_argument,
+     Error.bad_argument(
        "pixCode.build",
+       "fields",
        "pixCode.build: fields must be a PixCode.Input"
      )}
   end
@@ -250,12 +250,12 @@ defmodule BrasilInterface.PixCode do
   # What each field of `build` must match (R20 to R22, R24, R25, R33, R34), in the order they are checked.
   defp input_rules do
     [
-      {:pix_key, ~r/\A[!-~]{1,77}\z/, false},
-      {:merchant_name, ~r/\A[ -~]{1,25}\z/, false},
-      {:merchant_city, ~r/\A[ -~]{1,15}\z/, false},
-      {:amount, amount_rule(), true},
-      {:txid, ~r/\A(?:\*\*\*|[A-Za-z0-9]{1,25})\z/, true},
-      {:description, ~r/\A[ -~]{1,72}\z/, true}
+      {:pix_key, "pixKey", ~r/\A[!-~]{1,77}\z/, false},
+      {:merchant_name, "merchantName", ~r/\A[ -~]{1,25}\z/, false},
+      {:merchant_city, "merchantCity", ~r/\A[ -~]{1,15}\z/, false},
+      {:amount, "amount", amount_rule(), true},
+      {:txid, "txid", ~r/\A(?:\*\*\*|[A-Za-z0-9]{1,25})\z/, true},
+      {:description, "description", ~r/\A[ -~]{1,72}\z/, true}
     ]
   end
 
@@ -263,17 +263,17 @@ defmodule BrasilInterface.PixCode do
   defp amount_rule, do: ~r/\A(?=.{1,13}\z)(?:0|[1-9][0-9]{0,9})(?:\.[0-9]{1,2})?\z/u
 
   defp check_fields(fields) do
-    Enum.find_value(input_rules(), :ok, fn {name, rule, optional?} ->
+    Enum.find_value(input_rules(), :ok, fn {name, field, rule, optional?} ->
       value = Map.get(fields, name)
 
       if (value == nil and optional?) or (is_binary(value) and Regex.match?(rule, value)),
         do: nil,
-        else: {:error, bad_field(name)}
+        else: {:error, bad_field(field)}
     end)
   end
 
-  defp bad_field(name) do
-    Error.new(:invalid_argument, "pixCode.build", "pixCode.build: bad #{name}")
+  defp bad_field(field) do
+    Error.bad_argument("pixCode.build", field, "pixCode.build: bad #{field}")
   end
 
   defp optional_tlv(_id, nil), do: ""
