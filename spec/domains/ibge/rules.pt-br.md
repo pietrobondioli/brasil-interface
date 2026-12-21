@@ -16,7 +16,7 @@ O IBGE (Instituto Brasileiro de Geografia e Estatística) publica a lista territ
 | `ibge-cnae-api` | API CNAE do IBGE, subclasses (`servicodados.ibge.gov.br/api/v2/cnae`) | 1 | Lista `/subclasses`: `spec/evidence/ibge-cnae-api.json` (1332 itens). `/subclasses/{código}`: só ao vivo | read (lista); unconfirmed (caminho único) | O registro de `4929902` na lista é igual à resposta ao vivo do caminho único (2026-12-20). Todos os 1332 ids têm 7 dígitos. |
 | `dr-parte` | Compilação secundária de pesquisa (dez. 2026), Parte E APIs públicas | 2 | Catálogo Técnico, linha IBGE Localidades | cited | Traz a URL base da API de localidades e diz que o serviço é estável e versionado. Não traz a forma das respostas, nem os termos de CORS ou de cache. |
 
-Todas as fixtures em `fixtures/` foram gravadas ao vivo com curl em 2026-12-20, exceto `estados-503-synthetic`, que é sintética.
+Todas as fixtures em `fixtures/` foram gravadas ao vivo com curl em 2026-12-20, exceto `estados-503-synthetic` e `estados-302-synthetic`, que são sintéticas.
 
 O que as fontes **não** resolvem: a resposta do caminho de uma subclasse, a resposta dos caminhos de regiões e de municípios (vistas só ao vivo), e o que a API responde para um código malformado ou desconhecido (visto ao vivo em dois casos). Essas regras estão marcadas como `cited` ou `unconfirmed`. Os arquivos DTB 2025 do IBGE (`ibge-dtb-2025`) listam os códigos dos municípios, mas não foram lidos, então não são usados aqui.
 
@@ -52,7 +52,7 @@ O que as fontes **não** resolvem: a resposta do caminho de uma subclasse, a res
 | `ibge.R9` | Subclasse CNAE: `{code: id, description: descricao, classCode: id da classe (classe), observations: observacoes}` | getCnae | `ibge-cnae-api`, item `4929902` da lista (`spec/evidence/ibge-cnae-api.json`), igual à resposta ao vivo | official | read |
 | `ibge.R10` | Ordem das listas (C-NULL-2): `listStates` por `uf`, `listRegions` por `code`, `listMunicipalities` por `ibgeCode`, em ordem de texto. Isso muda a ordem da API, que para os estados é por código do IBGE | listStates, listRegions, listMunicipalities | C-NULL-2 | convention | n/a |
 | `ibge.R11` | Sem resultado: para um código bem formado e desconhecido, `getMunicipality` e `getCnae` recebem 200 com `[]` e devolvem none (C-NULL-1). Para uma UF válida, nenhum teste viu lista vazia; se a API devolver uma, o resultado é a lista vazia (C-NULL-2) | getMunicipality, getCnae, listMunicipalities | checagem ao vivo, fixtures `municipio-inexistente` (`9999999`) e `cnae-inexistente` (`0000000`), 2026-12-20. Nenhum texto de fonte | convention | unconfirmed |
-| `ibge.R12` | Erros (C-ERR-2): falha de conexão gera `network`; tempo esgotado gera `timeout`; 404 gera `not_found`; 429 gera `rate_limited` com `retryAfter` do `Retry-After` (segundos ou data HTTP, em segundos); 5xx gera `upstream`; um corpo fora da forma de R3 a R9 gera `upstream`. `auth` não se aplica: as APIs não usam chave | todas as funções de rede | C-ERR-2; C-NET-3 | convention | n/a |
+| `ibge.R12` | Erros (C-ERR-2): falha de conexão gera `network`; tempo esgotado gera `timeout`; 404 gera `not_found`; 429 gera `rate_limited` com `retryAfter` do `Retry-After` (segundos ou data HTTP, em segundos); 5xx gera `upstream`; qualquer outro status, 3xx incluído, gera `upstream` (o cliente nunca segue redirecionamento, C-NET-6); um corpo fora da forma de R3 a R9 gera `upstream`. `auth` não se aplica: as APIs não usam chave | todas as funções de rede | C-ERR-2; C-NET-3 | convention | n/a |
 | `ibge.R13` | GET tenta de novo no máximo 2 vezes, só em `network`, `timeout`, 502, 503 e 504, esperando 1 s e depois 2 s (C-NET-3) | todas as funções de rede | C-NET-3 | convention | n/a |
 | `ibge.R14` | Opções do cliente (C-NET-2): `baseUrl` (padrão `https://servicodados.ibge.gov.br`), `timeout` (padrão 10 s), `userAgent` (padrão `brasil-interface/<versão>`). Não há chave. Opção desconhecida, ou `timeout` de 0 ou menos, gera `invalid_argument` (C-OPT-1, C-NET-2). Uma `/` no fim de `baseUrl` é retirada (C-NET-2) | todas as funções de rede | C-NET-2; C-OPT-1 | convention | n/a |
 
@@ -71,6 +71,7 @@ Exemplo trabalhado de R10. A resposta dos estados lista as 27 UFs pelo código d
 - `code` `"140010"` (6 dígitos): `invalid_argument`, sem requisição (R2).
 - CNAE `"4929902"`: o registro da subclasse (R6, R9). CNAE `"0000000"`: none (R11). CNAE `"492990"`: `invalid_argument`, sem requisição (R2).
 - 503 em todas as tentativas: três chamadas (a primeira e duas novas tentativas), depois `upstream` (R12, R13). A fixture `estados-503-synthetic` é sintética: o status e o corpo foram escritos à mão.
+- 302 para outro host: uma chamada, depois `upstream`. O cliente não segue o `Location` e não tenta de novo (R12, R13). A fixture `estados-302-synthetic` é sintética.
 - 404 nesses caminhos: não visto ao vivo (os caminhos usados são fixos, então quem chama não consegue montar um caminho ruim). R12 mesmo assim mapeia qualquer 404 para `not_found`. Sem fixture.
 - 429 com `Retry-After: 30`: `rate_limited` com `retryAfter` 30 (R12). Sem fixture.
 
@@ -93,6 +94,7 @@ Exemplo trabalhado de R10. A resposta dos estados lista as 27 UFs pelo código d
 | `0000000` | getCnae | none | R11 | convention | fixture `cnae-inexistente`, gravada em 2026-12-20 |
 | `492990` | getCnae | erro `invalid_argument`, sem requisição | R2 | convention | fixture `sem-requisicao` |
 | (nenhuma) | listStates, três respostas 503 | erro `upstream` | R12, R13 | convention | fixture `estados-503-synthetic` (sintética) |
+| (nenhuma) | listStates, uma resposta 302 para `http://127.0.0.1` | erro `upstream`, uma requisição | R12 | convention | fixture `estados-302-synthetic` (sintética), C-NET-6 |
 | `timeout: 0` | listStates | erro `invalid_argument`, sem requisição | R14 | convention | C-NET-2 |
 | `mode: strict` | listStates | erro `invalid_argument`, sem requisição | R14 | convention | C-OPT-1 |
 | `baseUrl: https://servicodados.ibge.gov.br/` | listRegions | as mesmas 5 regiões | R4, R14 | convention | fixture `regioes`, C-NET-2 |

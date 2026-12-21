@@ -250,8 +250,6 @@ def table_lookup(c, fn, args):
             keys[m["column"]] = norm_uf(v)
             continue
         if not isinstance(v, str) or len(v) > 256 or (m["fold"] and not trim(v)):  # C-NORM-1, C-NORM-8
-            if "invalid_input" in fn["errors"]:
-                raise Err("invalid_input")
             return None
         if m["fold"] is None:  # the key itself: the domain normalisation decides its shape
             s, bad = check(c, v, "permissive", full=False)
@@ -364,6 +362,8 @@ def data_errors(c, path):
                     errs.append(f"{op}: tableLookup column {m['column']} is not in {tl['table']}")
         if (fn["kind"] == "network") != ("request" in fn):
             errs.append(f"{op}: a network function needs `request`, and only a network function has one")
+        if fn["kind"] == "lookup" and set(fn["errors"]) - {"invalid_argument", "unsupported"}:
+            errs.append(f"{op}: a lookup never raises for its key, so errors may hold only invalid_argument and unsupported (C-NULL-1)")
         if fn.get("options") and "invalid_argument" not in fn["errors"]:
             errs.append(f"{op}: has options, so errors must list invalid_argument (C-OPT-1, C-OPT-2)")
     kinds = {f"{c['domain']}.{op}": fn["kind"] for op, fn in c["functions"].items()}
@@ -378,6 +378,24 @@ def data_errors(c, path):
             errs.append(f"{k['id']}: fixture {fx} does not exist")
         if kinds.get(k["fn"]) == "network" and "fixture" not in k and "error" not in k["expect"]:
             errs.append(f"{k['id']}: a network case that returns needs a fixture")
+    return errs
+
+
+def type_name_errors(files, catalog):
+    """C-NAME-7: a record type must not share a name with a domain class or another record of its package.
+    Compared without case, because PHP class names ignore it."""
+    classes = {(f["package"], f["domain"].lower()): f"the class of domain {f['domain']}" for f in catalog}
+    package = {f["id"]: f["package"] for f in catalog}
+    errs = []
+    for f in files:
+        c = json.loads(f.read_text())
+        if f.name != "contract.json":
+            continue
+        for p in sorted({package[f"{c['domain']}.{op}"] for op in c["functions"] if f"{c['domain']}.{op}" in package}):
+            for t in c.get("types", {}):
+                other = classes.setdefault((p, t.lower()), f"a record of domain {c['domain']}")
+                if other != f"a record of domain {c['domain']}":
+                    errs.append(f"{f.relative_to(SPEC)}: type {t} has the name of {other} in package {p} (C-NAME-7)")
     return errs
 
 
@@ -436,6 +454,7 @@ def main():
             answered[c["domain"]] += 1
             if got != case["expect"]:
                 errs.append(f"{name}: {case['id']} {repr(case['args'])[:80]} expected {case['expect']} got {got}")
+    errs += type_name_errors(files, catalog)
     errs += date.self_check() + pixcode.self_check()
     for e in errs:
         print(f"error: {e}", file=sys.stderr)

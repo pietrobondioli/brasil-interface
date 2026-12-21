@@ -28,7 +28,7 @@ Os CRCs impressos nos manuais (BR Code p. 12-13; Pix p. 13-14, p. 28-29 e p. 35)
 |---|---|---|---|---|
 | `pixCode.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (devolve `false`) |
 | `pixCode.getInfo` | inspect | `(value: string) -> record<PixCodeInfo>`, com `PixCodeInfo = { pixKey: optional<string>, url: optional<string>, description: optional<string>, amount: optional<decimal>, txid: string, merchantName: string, merchantCity: string }` | nenhuma | `invalid_input`, `invalid_check_digit` |
-| `pixCode.build` | build | `(input: record<PixCodeInput>) -> string`, com `PixCodeInput = { pixKey: string, merchantName: string, merchantCity: string, amount: optional<decimal>, txid: optional<string>, description: optional<string> }` | nenhuma (ponto em aberto 3) | `invalid_argument` |
+| `pixCode.build` | build | `(fields: record<PixCodeInput>) -> string`, com `PixCodeInput = { pixKey: string, merchantName: string, merchantCity: string, amount: optional<decimal>, txid: optional<string>, description: optional<string> }` | nenhuma (ponto em aberto 3) | `invalid_argument` |
 
 ## Normalização
 

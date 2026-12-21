@@ -26,7 +26,7 @@ Não citada: Res. CONTRAN 780/2019. O link do DOU está morto, e a revogação p
 |---|---|---|---|---|
 | `licensePlate.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
 | `licensePlate.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
-| `licensePlate.generate` | generate | `(options?) -> string` | `formatted: bool = false`; `format: string = "mercosul"` (`"mercosul"` ou `"legacy"`, nomes escolhidos por esta biblioteca, nenhuma fonte os nomeia) | `invalid_argument` (só opção ruim) |
+| `licensePlate.generate` | generate | `(options?) -> string` | `formatted: bool = false`; `plateFormat: enum<mercosul,legacy> = "mercosul"` (`"mercosul"` ou `"legacy"`, nomes escolhidos por esta biblioteca, nenhuma fonte os nomeia) | `invalid_argument` (só opção ruim) |
 | `licensePlate.getFormat` | inspect | `(value: string) -> record<LicensePlateFormat>` where `LicensePlateFormat = { format: string }` (`"mercosul"` or `"legacy"`) | nenhuma | `invalid_input` |
 | `licensePlate.convertToMercosul` | convert | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `licensePlate.parse` | parse · **pendente** | `(value: string) -> string` | nenhuma | `invalid_input` (sem doc de comportamento ainda) |
@@ -64,7 +64,7 @@ Posições por formato:
 | `licensePlate.R10` | `convertToMercosul` de placa antiga (R5 depois de R1 a R3) devolve a forma Mercosul: a posição 5 (o 2.º dígito) vira letra pelo mapa abaixo; as outras posições ficam | convertToMercosul | `dr-a10` A10 (Tier 2); `res-contran-969-2022` Art. 2 §4 (troca do 2.º dígito, "conforme Anexo II") | consensus | cited |
 | `licensePlate.R11` | `convertToMercosul` de placa Mercosul devolve a forma canônica, sem mudar a placa (idempotente) | convertToMercosul | convenção | convention | - |
 | `licensePlate.R12` | `convertToMercosul` de valor fora de R4 e R5: `invalid_input` | convertToMercosul | C-SIG (tipo `convert`) | convention | - |
-| `licensePlate.R13` | `generate` devolve uma placa que cumpre R4 (`format` padrão `"mercosul"`) ou R5 (`format: "legacy"`). Cada caractere é sorteado uniformemente na sua classe (letra ou dígito). Forma canônica, salvo `formatted: true` (máscara de R8) | generate | `res-contran-969-2022` Anexo I ("combinação aleatória") para o sorteio; padrão por omissão e uniformidade: convenção | convention | - |
+| `licensePlate.R13` | `generate` devolve uma placa que cumpre R4 (`plateFormat` padrão `"mercosul"`) ou R5 (`plateFormat: "legacy"`). Cada caractere é sorteado uniformemente na sua classe (letra ou dígito). Forma canônica, salvo `formatted: true` (máscara de R8) | generate | `res-contran-969-2022` Anexo I ("combinação aleatória") para o sorteio; padrão por omissão e uniformidade: convenção | convention | - |
 
 Mapa de conversão de R10 (posição 5, completo; sem mapa padrão):
 
@@ -111,7 +111,7 @@ Exemplo calculado: `ABC1234`. Posição 5 é `2`, que vira `C`. Resultado: `ABC1
 | `ABC1D23` | convertToMercosul | `ABC1D23` | R11 | convention | idempotente |
 | `ABC123` | convertToMercosul | erro `invalid_input` | R12 | convention | C-SIG (tipo convert) |
 | - | generate | 7 caracteres, `isValid` true, casa com R4 | R13 | model | propriedade (oráculo) |
-| `{format: "legacy"}` | generate | casa com R5, `isValid` true | R13 | model | propriedade |
+| `{plateFormat: "legacy"}` | generate | casa com R5, `isValid` true | R13 | model | propriedade |
 
 Propriedades (conformidade, C-SIG-3): para todo `x` válido, `isValid(format(x))` é verdadeiro e `format(x)` normaliza para a mesma forma canônica. Para todo `x` no padrão antigo, `convertToMercosul(x)` casa com R4 e `isValid` é verdadeiro.
 

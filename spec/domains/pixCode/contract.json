@@ -640,7 +640,7 @@
    },
    "params": [
     {
-     "name": "input",
+     "name": "fields",
      "type": "record<PixCodeInput>"
     }
    ],

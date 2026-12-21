@@ -16,7 +16,7 @@ The IBGE (Instituto Brasileiro de Geografia e Estatística) publishes the territ
 | `ibge-cnae-api` | IBGE API CNAE, subclasses (`servicodados.ibge.gov.br/api/v2/cnae`) | 1 | `/subclasses` list: `spec/evidence/ibge-cnae-api.json` (1332 items). `/subclasses/{código}`: live only | read (list); unconfirmed (single path) | The record of `4929902` in the list is equal to the live single reply (2026-12-20). All 1332 ids have 7 digits. |
 | `dr-parte` | Secondary research compilation (Dec 2026), Part E public APIs | 2 | Catálogo Técnico, row IBGE Localidades | cited | Gives the base URL of the localities API and says the service is stable and versioned. It does not give the reply shapes, CORS or caching terms. |
 
-Every fixture in `fixtures/` was recorded live with curl on 2026-12-20, except `estados-503-synthetic`, which is synthetic.
+Every fixture in `fixtures/` was recorded live with curl on 2026-12-20, except `estados-503-synthetic` and `estados-302-synthetic`, which are synthetic.
 
 What the sources do **not** settle: the reply of the single subclass path, the reply of the regions and municipality paths (only seen live), and what the API answers for a malformed or unknown code (seen live for two cases). Those rules are marked `cited` or `unconfirmed`. The IBGE DTB 2025 files (`ibge-dtb-2025`) list the municipal codes, but they are not parsed, so they are not used here.
 
@@ -52,7 +52,7 @@ What the sources do **not** settle: the reply of the single subclass path, the r
 | `ibge.R9` | CNAE subclass: `{code: id, description: descricao, classCode: id of the class (classe), observations: observacoes}` | getCnae | `ibge-cnae-api`, item `4929902` of the list (`spec/evidence/ibge-cnae-api.json`), equal to the live reply | official | read |
 | `ibge.R10` | List order (C-NULL-2): `listStates` by `uf`, `listRegions` by `code`, `listMunicipalities` by `ibgeCode`, in text order. This changes the order of the API, which for states is by IBGE code | listStates, listRegions, listMunicipalities | C-NULL-2 | convention | n/a |
 | `ibge.R11` | No result: for a well-formed unknown code, `getMunicipality` and `getCnae` get 200 with `[]` and return none (C-NULL-1). For a valid UF no test saw an empty list; if the API returns one, the result is the empty list (C-NULL-2) | getMunicipality, getCnae, listMunicipalities | live check, fixtures `municipio-inexistente` (`9999999`) and `cnae-inexistente` (`0000000`), 2026-12-20. No source text | convention | unconfirmed |
-| `ibge.R12` | Errors (C-ERR-2): a connection failure raises `network`; a timeout raises `timeout`; 404 raises `not_found`; 429 raises `rate_limited` with `retryAfter` from `Retry-After` (seconds or HTTP date, in seconds); 5xx raises `upstream`; a body outside the shape of R3 to R9 raises `upstream`. `auth` does not apply: the APIs use no key | all network functions | C-ERR-2; C-NET-3 | convention | n/a |
+| `ibge.R12` | Errors (C-ERR-2): a connection failure raises `network`; a timeout raises `timeout`; 404 raises `not_found`; 429 raises `rate_limited` with `retryAfter` from `Retry-After` (seconds or HTTP date, in seconds); 5xx raises `upstream`; any other status, 3xx included, raises `upstream` (the client never follows a redirect, C-NET-6); a body outside the shape of R3 to R9 raises `upstream`. `auth` does not apply: the APIs use no key | all network functions | C-ERR-2; C-NET-3 | convention | n/a |
 | `ibge.R13` | GET tries again at most 2 times, only on `network`, `timeout`, 502, 503 and 504, waiting 1 s and then 2 s (C-NET-3) | all network functions | C-NET-3 | convention | n/a |
 | `ibge.R14` | Client options (C-NET-2): `baseUrl` (default `https://servicodados.ibge.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option, or a `timeout` of 0 or less, raises `invalid_argument` (C-OPT-1, C-NET-2). One final `/` on `baseUrl` is dropped (C-NET-2) | all network functions | C-NET-2; C-OPT-1 | convention | n/a |
 
@@ -71,6 +71,7 @@ Worked example for R10. The states reply lists the 27 UFs by IBGE code, which st
 - `code` `"140010"` (6 digits): `invalid_argument`, no request (R2).
 - CNAE `"4929902"`: the subclass record (R6, R9). CNAE `"0000000"`: none (R11). CNAE `"492990"`: `invalid_argument`, no request (R2).
 - 503 on every attempt: three calls (the first and two retries), then `upstream` (R12, R13). Fixture `estados-503-synthetic` is synthetic: the status and body were written by hand.
+- 302 to another host: one call, then `upstream`. The client does not follow the `Location` and does not retry (R12, R13). The fixture `estados-302-synthetic` is synthetic.
 - 404 on these paths: not seen live (the paths used are fixed, so the caller cannot make a bad path). R12 still maps any 404 to `not_found`. Not fixtured.
 - 429 with `Retry-After: 30`: `rate_limited` with `retryAfter` 30 (R12). Not fixtured.
 
@@ -93,6 +94,7 @@ Worked example for R10. The states reply lists the 27 UFs by IBGE code, which st
 | `0000000` | getCnae | none | R11 | convention | fixture `cnae-inexistente`, recorded 2026-12-20 |
 | `492990` | getCnae | error `invalid_argument`, no request | R2 | convention | fixture `sem-requisicao` |
 | (none) | listStates, three 503 replies | error `upstream` | R12, R13 | convention | fixture `estados-503-synthetic` (synthetic) |
+| (none) | listStates, one 302 reply to `http://127.0.0.1` | error `upstream`, one request | R12 | convention | fixture `estados-302-synthetic` (synthetic), C-NET-6 |
 | `timeout: 0` | listStates | error `invalid_argument`, no request | R14 | convention | C-NET-2 |
 | `mode: strict` | listStates | error `invalid_argument`, no request | R14 | convention | C-OPT-1 |
 | `baseUrl: https://servicodados.ibge.gov.br/` | listRegions | the same 5 regions | R4, R14 | convention | fixture `regioes`, C-NET-2 |

@@ -360,4 +360,4 @@ Provenance: consensus 50, official 9, unverified 163.
 | `mcp.lookup` | every function of kind lookup, list and calendar | ship (doc pending) |
 | `mcp.convert` | every function of kind convert | ship (doc pending) |
 | `mcp.build` | every function of kind build | ship (doc pending) |
-| `mcp.api_call` | every function of kind network (opt-in) | ship (doc pending) |
+| `mcp.api_call` | every function of kind network (opt-in), without the option baseUrl (C-NET-2) | ship (doc pending) |

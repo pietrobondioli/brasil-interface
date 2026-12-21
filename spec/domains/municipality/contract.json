@@ -23,7 +23,7 @@
     "mask": null
   },
   "types": {
-    "Municipality": {
+    "MunicipalityInfo": {
       "code": "string",
       "name": "string",
       "uf": "string"
@@ -104,8 +104,8 @@
     {
       "id": "municipality.R5",
       "text": {
-        "pt-BR": "Chave bem formada sem casamento dá none (C-NULL-1). Nome vazio depois do trim, nome que não é texto, ou nome com mais de 256 pontos de código no texto cru dá invalid_input (C-NORM-8). Caracteres que não existem em município não são erro: dão none.",
-        "en": "A well-formed key with no match gives none (C-NULL-1). An empty name after trim, a name that is not text, or a name with more than 256 code points in the raw text gives invalid_input (C-NORM-8). Characters that appear in no municipality are not an error: they give none."
+        "pt-BR": "Chave bem formada sem casamento dá none (C-NULL-1). Também dão none: nome vazio depois do trim, nome que não é texto, nome com mais de 256 pontos de código no texto cru (C-NORM-8) e nome com caracteres que não existem em município. O nome nunca gera erro.",
+        "en": "A well-formed key with no match gives none (C-NULL-1). Also none: an empty name after trim, a name that is not text, a name with more than 256 code points in the raw text (C-NORM-8), and a name with characters that appear in no municipality. The name never raises an error."
       },
       "provenance": "convention",
       "sources": [
@@ -196,7 +196,7 @@
         }
       ],
       "returns": {
-        "type": "optional<record<Municipality>>"
+        "type": "optional<record<MunicipalityInfo>>"
       },
       "rules": [
         "municipality.R1",
@@ -214,7 +214,7 @@
             "fold": null
           }
         ],
-        "returns": "record<Municipality>"
+        "returns": "record<MunicipalityInfo>"
       }
     },
     "getCodeByName": {
@@ -247,8 +247,7 @@
         "municipality.R9"
       ],
       "errors": [
-        "invalid_argument",
-        "invalid_input"
+        "invalid_argument"
       ],
       "tableLookup": {
         "table": "municipalities",
@@ -469,6 +468,26 @@
       "tags": [
         "malformed",
         "separators"
+      ]
+    },
+    {
+      "id": "municipality.getByCode.0010",
+      "fn": "municipality.getByCode",
+      "args": [
+        null
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      },
+      "tags": [
+        "dynamic-only"
       ]
     },
     {
@@ -907,16 +926,14 @@
         "SP"
       ],
       "expect": {
-        "error": {
-          "kind": "invalid_input"
-        }
+        "returns": null
       },
       "rules": [
         "municipality.R5"
       ],
       "source": {
         "kind": "convention",
-        "rule": "municipality.R5"
+        "rule": "C-NULL-1"
       },
       "tags": [
         "empty"
@@ -930,16 +947,14 @@
         "SP"
       ],
       "expect": {
-        "error": {
-          "kind": "invalid_input"
-        }
+        "returns": null
       },
       "rules": [
         "municipality.R5"
       ],
       "source": {
         "kind": "convention",
-        "rule": "municipality.R5"
+        "rule": "C-NULL-1"
       },
       "tags": [
         "empty"
@@ -953,16 +968,14 @@
         "SP"
       ],
       "expect": {
-        "error": {
-          "kind": "invalid_input"
-        }
+        "returns": null
       },
       "rules": [
         "municipality.R5"
       ],
       "source": {
         "kind": "convention",
-        "rule": "C-NORM-8"
+        "rule": "C-NULL-1"
       },
       "tags": [
         "too-long"
@@ -1010,6 +1023,27 @@
         "kind": "convention",
         "rule": "C-SIG-12"
       }
+    },
+    {
+      "id": "municipality.getCodeByName.0025",
+      "fn": "municipality.getCodeByName",
+      "args": [
+        null,
+        "SP"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "municipality.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
     }
   ]
 }
