@@ -26,12 +26,12 @@ Licença: o arquivo da DTB não diz. `dr-partd` diz "dados públicos oficiais IB
 
 | Id | Tipo | Assinatura (canônica) | Opções | Erros |
 |---|---|---|---|---|
-| `municipality.getByCode` | lookup | `(code: string) -> optional<record<Municipality>>` | nenhuma | nenhum: a chave nunca gera erro (C-NULL-1) |
+| `municipality.getByCode` | lookup | `(code: string) -> optional<record<MunicipalityInfo>>` | nenhuma | nenhum: a chave nunca gera erro (C-NULL-1) |
 | `municipality.getCodeByName` | lookup | `(name: string, uf: string) -> optional<string>` | nenhuma | `invalid_argument` (UF); `invalid_input` (nome vazio, não texto ou longo demais, R5) |
 | `municipality.list` | list · **pendente** | sem doc de comportamento ainda (Pontos em aberto, item 9) | | |
 | `municipality.listByAreaCode` | list · **pendente** | sem doc de comportamento ainda (Pontos em aberto, item 6) | | |
 
-Registro `Municipality`: `code` (texto, 7 dígitos), `name` (nome como publicado), `uf` (sigla, 2 letras).
+Registro `MunicipalityInfo`: `code` (texto, 7 dígitos), `name` (nome como publicado), `uf` (sigla, 2 letras).
 
 A UF é argumento obrigatório (C-SIG-9). Sem ela, o nome não tem sentido: 240 nomes (sem acento e sem caixa) aparecem em mais de uma UF, como `Pau D'Arco`, que existe no Pará e no Tocantins.
 

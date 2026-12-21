@@ -381,6 +381,24 @@ def data_errors(c, path):
     return errs
 
 
+def type_name_errors(files, catalog):
+    """C-NAME-7: a record type must not share a name with a domain class or another record of its package.
+    Compared without case, because PHP class names ignore it."""
+    classes = {(f["package"], f["domain"].lower()): f"the class of domain {f['domain']}" for f in catalog}
+    package = {f["id"]: f["package"] for f in catalog}
+    errs = []
+    for f in files:
+        c = json.loads(f.read_text())
+        if f.name != "contract.json":
+            continue
+        for p in sorted({package[f"{c['domain']}.{op}"] for op in c["functions"] if f"{c['domain']}.{op}" in package}):
+            for t in c.get("types", {}):
+                other = classes.setdefault((p, t.lower()), f"a record of domain {c['domain']}")
+                if other != f"a record of domain {c['domain']}":
+                    errs.append(f"{f.relative_to(SPEC)}: type {t} has the name of {other} in package {p} (C-NAME-7)")
+    return errs
+
+
 def norm_variants(norm):
     """The normalisation once per argument value it is keyed by (all keyed fields share one argument)."""
     keyed = {k: v for k, v in norm.items() if isinstance(v, dict) and "argument" in v}
@@ -436,6 +454,7 @@ def main():
             answered[c["domain"]] += 1
             if got != case["expect"]:
                 errs.append(f"{name}: {case['id']} {repr(case['args'])[:80]} expected {case['expect']} got {got}")
+    errs += type_name_errors(files, catalog)
     errs += date.self_check() + pixcode.self_check()
     for e in errs:
         print(f"error: {e}", file=sys.stderr)

@@ -25,6 +25,7 @@
       "enum": "string-literal",
       "optionName": "{option:camel}",
       "optionsType": "{op:pascal}Options",
+      "clientOptionsType": "ClientOptions",
       "errorKind": "string literal \"invalid_input\""
     },
     "python": {
@@ -58,6 +59,7 @@
       "enum": "enum:UPPER_SNAKE",
       "optionName": "{option:camel}",
       "optionsType": "{op:pascal}Options",
+      "clientOptionsType": "ClientOptions",
       "errorKind": "enum INVALID_INPUT",
       "coordinates": "Maven groupId br.com.brasil-interface (hyphen allowed in groupId); artifactIds core and apis. Java packages cannot hold a hyphen, so the package drops it: br.com.brasilinterface (DEC-80)"
     },
@@ -92,6 +94,7 @@
       "enum": "enum:Pascal",
       "optionName": "{option:pascal}",
       "optionsType": "{op:pascal}Options",
+      "clientOptionsType": "ClientOptions",
       "errorKind": "enum InvalidInput",
       "coordinates": "NuGet ids BrasilInterface and BrasilInterface.Apis; .NET namespaces are not reverse-domain, so nothing changes (DEC-80)"
     },
@@ -109,8 +112,13 @@
       "enum": "unexported-struct: type {option:pascal} struct{ name string }; values var {option:pascal}{value:pascal}; the zero value means the option's default, so no bad value can be built (DEC-70)",
       "optionName": "{option:pascal}",
       "optionsType": "{op:pascal}Option",
+      "clientOptionsType": "Option",
       "errorKind": "const KindInvalidInput plus sentinel ErrInvalidInput",
-      "predicateReturn": "bool; (bool, error) only when the function takes a free-form string argument or option (a UF) (DEC-70)"
+      "predicateReturn": "bool; (bool, error) only when the function takes a free-form string argument or option (a UF) (DEC-70)",
+      "notes": {
+        "none": "a function that cannot fail; one that can returns (*T, error), nil for none (C-ERR-5)",
+        "clientOptionsType": "in the root of the apis module, with WithBaseUrl, WithTimeout and WithUserAgent; network functions with no option of their own take ...Option (C-NET-5)"
+      }
     },
     "rust": {
       "package": {
@@ -127,9 +135,11 @@
       "enum": "enum:Pascal",
       "optionName": "{option:snake}",
       "optionsType": "{op:pascal}Options",
+      "clientOptionsType": "ClientOptions",
       "errorKind": "enum variant InvalidInput",
       "predicateReturn": "bool; Result<bool, Error> only when the function takes a free-form string argument or option (a UF) (DEC-70)",
       "notes": {
+        "none": "a function that cannot fail; one that can returns Result<Option<T>, Error> (C-ERR-5)",
         "recordField": "snake_case; a field name that is a Rust keyword is a raw identifier (BoletoInfo.type is r#type)"
       }
     },
@@ -187,7 +197,8 @@
       "optionsType": null,
       "errorKind": "atom :invalid_input",
       "notes": {
-        "raising": "non-predicates only; predicates have no raising twin"
+        "none": "a function that cannot fail; one that can returns {:ok, v | nil} | {:error, e} (C-ERR-5)",
+        "raising": "only functions that can fail (C-ERR-5); predicates have no raising twin"
       }
     },
     "cli": {
@@ -325,7 +336,7 @@
       "java": "Optional<T>",
       "php": "?T",
       "csharp": "T?",
-      "go": "see C-ERR-5",
+      "go": "function result: C-ERR-5; record field: *T, nil for none",
       "rust": "Option<T>",
       "ruby": "T or nil",
       "dart": "T?",

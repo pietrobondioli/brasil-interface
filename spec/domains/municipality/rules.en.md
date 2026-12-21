@@ -26,12 +26,12 @@ Licence: the DTB file does not say. `dr-partd` says "dados públicos oficiais IB
 
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
-| `municipality.getByCode` | lookup | `(code: string) -> optional<record<Municipality>>` | none | none: the key never raises an error (C-NULL-1) |
+| `municipality.getByCode` | lookup | `(code: string) -> optional<record<MunicipalityInfo>>` | none | none: the key never raises an error (C-NULL-1) |
 | `municipality.getCodeByName` | lookup | `(name: string, uf: string) -> optional<string>` | none | `invalid_argument` (UF); `invalid_input` (empty name, not text, or too long, R5) |
 | `municipality.list` | list · **pending** | no behaviour doc yet (Open points, item 9) | | |
 | `municipality.listByAreaCode` | list · **pending** | no behaviour doc yet (Open points, item 6) | | |
 
-Record `Municipality`: `code` (text, 7 digits), `name` (name as published), `uf` (sigla, 2 letters).
+Record `MunicipalityInfo`: `code` (text, 7 digits), `name` (name as published), `uf` (sigla, 2 letters).
 
 The UF is a required argument (C-SIG-9). Without it the name has no meaning: 240 names (with no accents and no case) appear in more than one UF, such as `Pau D'Arco`, which exists in Pará and in Tocantins.
 
