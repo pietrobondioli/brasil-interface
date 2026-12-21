@@ -144,7 +144,7 @@ func TestBaseURLMustBeAbsoluteHTTP(t *testing.T) {
 	t.Parallel()
 	bad := []string{
 		"", "api.example", "/relative", "ftp://x", "https://", "https:host", "https:///host", "https://:443",
-		"//host/x",
+		"//host/x", "http://h?", "http://h#", "http://h/a?b=1", "http://h/a#x",
 	}
 	for _, base := range bad {
 		_, err := newWithBase(base)
@@ -367,14 +367,56 @@ func TestErrorValues(t *testing.T) {
 
 func TestRetryAfterForms(t *testing.T) {
 	t.Parallel()
-	bad := []string{"", "-1", "1.5", "soon", "Wed, 21 Oct 2015 07:28:00 UTC", "Wed, 31 Dec 1969 07:28:00 GMT"}
-	for _, header := range bad {
-		if got := client.RetryAfter(header); got != nil {
-			t.Errorf("RetryAfter(%q) = %v; want none", header, *got)
-		}
+	bad := []string{
+		"", "-1", "1.5", "soon", "Wed, 21 Oct 2015 07:28:00 UTC", "Sun, 31 Feb 2027 08:49:37 GMT",
+		"Sun, 06 Nov 1994 8:49:37 GMT", "Sun, 06 Nov 1994 24:00:00 GMT", "sun, 06 Nov 1994 08:49:37 GMT",
+		"Sun Nov 6 08:49:37 1994",
 	}
-	if got := client.RetryAfter("Wed, 21 Oct 2015 07:28:00 GMT"); got == nil || *got != 0 {
-		t.Errorf("past date = %v; want 0", got)
+	for _, header := range bad {
+		expectNoRetryAfter(t, header)
+	}
+	past := []string{
+		"Wed, 21 Oct 2015 07:28:00 GMT", "Wed, 31 Dec 1969 07:28:00 GMT", "Sunday, 06-Nov-94 08:49:37 GMT",
+		"Sun Nov  6 08:49:37 1994", " \t Sun Nov  6 08:49:37 1994\t",
+	}
+	for _, header := range past {
+		expectRetryAfter(t, header, 0)
+	}
+	expectRetryAfter(t, " \t120\t ", 120*time.Second)
+}
+
+// expectRetryAfter checks that RetryAfter(header) is want.
+func expectRetryAfter(t *testing.T, header string, want time.Duration) {
+	t.Helper()
+	if got := client.RetryAfter(header); got == nil || *got != want {
+		t.Errorf("RetryAfter(%q) = %v; want %v", header, got, want)
+	}
+}
+
+// expectNoRetryAfter checks that RetryAfter(header) gives none.
+func expectNoRetryAfter(t *testing.T, header string) {
+	t.Helper()
+	if got := client.RetryAfter(header); got != nil {
+		t.Errorf("RetryAfter(%q) = %v; want none", header, *got)
+	}
+}
+
+// TestRetryAfterDateIsRelativeToNow checks the two-digit year rule: a year up to 50 years ahead is in this
+// century, and a later one is the century before.
+func TestRetryAfterDateIsRelativeToNow(t *testing.T) {
+	t.Parallel()
+	now := time.Now().UTC()
+	soon := now.AddDate(10, 0, 0).Format("Monday, 02-Jan-06 15:04:05 GMT")
+	if got := client.RetryAfter(soon); got == nil || *got < 9*time.Hour*24*365 {
+		t.Errorf("RetryAfter(%q) = %v; want about 10 years", soon, got)
+	}
+	far := now.AddDate(60, 0, 0).Format("Monday, 02-Jan-06 15:04:05 GMT")
+	if got := client.RetryAfter(far); got == nil || *got != 0 {
+		t.Errorf("RetryAfter(%q) = %v; want 0, the year is 40 years back", far, got)
+	}
+	later := now.AddDate(20, 0, 0).Format("Mon, 02 Jan 2006 15:04:05 GMT")
+	if got := client.RetryAfter(later); got == nil || *got < 19*time.Hour*24*365 {
+		t.Errorf("RetryAfter(%q) = %v; want about 20 years", later, got)
 	}
 }
 

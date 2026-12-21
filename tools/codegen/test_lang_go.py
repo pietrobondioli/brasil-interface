@@ -187,7 +187,7 @@ def test_option_lines_for_an_enum_maps_one_entry_per_line_and_aligns_them() -> N
 def test_option_lines_of_a_network_call_are_the_client_options() -> None:
     f = fn(options=[model.Option("timeout", "int", default=10)], kind="network")
     assert go.option_lines(make_domain([f], "apis"), f) == [
-        "opts, err := clientOpts(o)",
+        'opts, err := clientOpts("demo.check", o)',
         "if err != nil {",
         "return nil, err",
         "}",
@@ -248,7 +248,7 @@ def test_adapter_of_an_optional_bool_reports_absence_as_nil() -> None:
 def test_adapter_of_a_network_call_passes_the_context_and_the_options() -> None:
     f = fn(options=[model.Option("timeout", "int", default=10)], kind="network", returns="bool")
     lines = go.adapter(make_domain([f], "apis"), f)
-    assert "opts, err := clientOpts(o)" in lines
+    assert 'opts, err := clientOpts("demo.check", o)' in lines
     assert lines[-2] == "return demo.Check(context.Background(), v0, opts...), nil"
 
 

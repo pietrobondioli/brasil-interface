@@ -15,11 +15,15 @@ const (
 	KindOutOfRange        Kind = "out_of_range"
 )
 
-// Error is the error returned by every domain function. Function is the spec id, for example "cpf.format".
+// Error is the error returned by every domain function. Function is the spec id, for example "cpf.format". Field
+// names the argument, option or record field that is wrong on invalid_argument. Rule and Field are "" when the
+// error does not say (C-ERR-3, C-ERR-4).
 type Error struct {
 	Kind     Kind
 	Function string
 	Message  string
+	Rule     string
+	Field    string
 }
 
 // Error returns the message in English.

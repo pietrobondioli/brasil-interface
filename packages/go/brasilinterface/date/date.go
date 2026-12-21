@@ -82,7 +82,7 @@ func GetHolidays(year int64, opts ...GetHolidaysOption) ([]Holiday, error) {
 		return nil, err
 	}
 	if year < 1 || year > 9999 {
-		return nil, norm.Fail(brasilinterface.KindInvalidArgument, fn, "year must be 1 to 9999")
+		return nil, norm.Fail(brasilinterface.KindInvalidArgument, fn, "year", "year must be 1 to 9999")
 	}
 	out := []Holiday{}
 	for _, r := range rows {
@@ -91,7 +91,9 @@ func GetHolidays(year int64, opts ...GetHolidaysOption) ([]Holiday, error) {
 		}
 	}
 	slices.SortFunc(out, func(a, b Holiday) int {
-		return cmp.Or(strings.Compare(a.Date, b.Date), strings.Compare(a.Scope, b.Scope))
+		return cmp.Or(
+			strings.Compare(a.Date, b.Date), strings.Compare(a.Scope, b.Scope), strings.Compare(a.Name, b.Name),
+		)
 	})
 	return out, nil
 }
@@ -107,7 +109,7 @@ func holidayRows(fn string, uf *string) ([]*holidaysRow, error) {
 	for _, r := range rowsIn(scope) {
 		switch r.answer {
 		case answerUnsupported:
-			return nil, norm.Fail(brasilinterface.KindUnsupported, fn, "the holidays of this UF are on hold")
+			return nil, norm.Fail(brasilinterface.KindUnsupported, fn, "", "the holidays of this UF are on hold")
 		case answerHoliday:
 			out = append(out, r)
 		default: // not_holiday rows change nothing (R14)

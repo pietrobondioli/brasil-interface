@@ -19,6 +19,76 @@ import (
 )
 
 var registry = map[string]entry{
+	"boleto.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return boleto.IsValid(v0), nil
+	},
+	"boleto.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return boleto.Parse(v0)
+	},
+	"boleto.getInfo": func(a []any, o map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		opts, err := stringOpts(o, "asOf", boleto.WithAsOf)
+		if err != nil {
+			return nil, err
+		}
+		return boleto.GetInfo(v0, opts...)
+	},
+	"cnh.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cnh.IsValid(v0), nil
+	},
+	"cnh.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cnh.Parse(v0)
+	},
+	"cnh.generate": func(_ []any, _ map[string]any) (any, error) {
+		return cnh.Generate(), nil
+	},
+	"cnpj.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cnpj.IsValid(v0), nil
+	},
+	"cnpj.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cnpj.Format(v0)
+	},
+	"cnpj.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cnpj.Parse(v0)
+	},
+	"cnpj.generate": func(_ []any, o map[string]any) (any, error) {
+		opts, err := boolOpts(o, "formatted", cnpj.WithFormatted)
+		if err != nil {
+			return nil, err
+		}
+		return cnpj.Generate(opts...), nil
+	},
 	"cpf.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
@@ -58,119 +128,48 @@ var registry = map[string]entry{
 		}
 		return cpf.GetInfo(v0)
 	},
-	"cnpj.isValid": func(a []any, _ map[string]any) (any, error) {
+	"currency.format": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
 			return nil, err
 		}
-		return cnpj.IsValid(v0), nil
+		return currency.Format(v0)
 	},
-	"cnpj.format": func(a []any, _ map[string]any) (any, error) {
+	"currency.convertToWords": func(a []any, o map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
 			return nil, err
 		}
-		return cnpj.Format(v0)
+		opts, err := enumOpts(o, "fourteen", map[string]currency.Fourteen{
+			"quatorze": currency.FourteenQuatorze,
+			"catorze":  currency.FourteenCatorze,
+		}, currency.WithFourteen)
+		if err != nil {
+			return nil, err
+		}
+		return currency.ConvertToWords(v0, opts...)
 	},
-	"cnpj.parse": func(a []any, _ map[string]any) (any, error) {
+	"date.isHoliday": func(a []any, o map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
 			return nil, err
 		}
-		return cnpj.Parse(v0)
-	},
-	"cnpj.generate": func(_ []any, o map[string]any) (any, error) {
-		opts, err := boolOpts(o, "formatted", cnpj.WithFormatted)
+		opts, err := stringOpts(o, "uf", date.IsHolidayWithUf)
 		if err != nil {
 			return nil, err
 		}
-		return cnpj.Generate(opts...), nil
+		return date.IsHoliday(v0, opts...)
 	},
-	"pis.isValid": func(a []any, _ map[string]any) (any, error) {
-		v0, err := argString(a, 0)
+	"date.getHolidays": func(a []any, o map[string]any) (any, error) {
+		v0, err := argInt(a, 0)
 		if err != nil {
 			return nil, err
 		}
-		return pis.IsValid(v0), nil
-	},
-	"pis.format": func(a []any, _ map[string]any) (any, error) {
-		v0, err := argString(a, 0)
+		opts, err := stringOpts(o, "uf", date.GetHolidaysWithUf)
 		if err != nil {
 			return nil, err
 		}
-		return pis.Format(v0)
-	},
-	"pis.parse": func(a []any, _ map[string]any) (any, error) {
-		v0, err := argString(a, 0)
-		if err != nil {
-			return nil, err
-		}
-		return pis.Parse(v0)
-	},
-	"pis.generate": func(_ []any, o map[string]any) (any, error) {
-		opts, err := boolOpts(o, "formatted", pis.WithFormatted)
-		if err != nil {
-			return nil, err
-		}
-		return pis.Generate(opts...), nil
-	},
-	"cnh.isValid": func(a []any, _ map[string]any) (any, error) {
-		v0, err := argString(a, 0)
-		if err != nil {
-			return nil, err
-		}
-		return cnh.IsValid(v0), nil
-	},
-	"cnh.parse": func(a []any, _ map[string]any) (any, error) {
-		v0, err := argString(a, 0)
-		if err != nil {
-			return nil, err
-		}
-		return cnh.Parse(v0)
-	},
-	"cnh.generate": func(_ []any, _ map[string]any) (any, error) {
-		return cnh.Generate(), nil
-	},
-	"voterId.isValid": func(a []any, o map[string]any) (any, error) {
-		v0, err := argString(a, 0)
-		if err != nil {
-			return nil, err
-		}
-		opts, err := enumOpts(o, "mode", map[string]voterid.Mode{
-			"permissive": voterid.ModePermissive,
-			"strict":     voterid.ModeStrict,
-		}, voterid.WithMode)
-		if err != nil {
-			return nil, err
-		}
-		return voterid.IsValid(v0, opts...), nil
-	},
-	"voterId.parse": func(a []any, _ map[string]any) (any, error) {
-		v0, err := argString(a, 0)
-		if err != nil {
-			return nil, err
-		}
-		return voterid.Parse(v0)
-	},
-	"voterId.generate": func(_ []any, _ map[string]any) (any, error) {
-		return voterid.Generate(), nil
-	},
-	"voterId.getInfo": func(a []any, _ map[string]any) (any, error) {
-		v0, err := argString(a, 0)
-		if err != nil {
-			return nil, err
-		}
-		return voterid.GetInfo(v0)
-	},
-	"renavam.isValid": func(a []any, _ map[string]any) (any, error) {
-		v0, err := argString(a, 0)
-		if err != nil {
-			return nil, err
-		}
-		return renavam.IsValid(v0), nil
-	},
-	"renavam.generate": func(_ []any, _ map[string]any) (any, error) {
-		return renavam.Generate(), nil
+		return date.GetHolidays(v0, opts...)
 	},
 	"ie.isValid": func(a []any, o map[string]any) (any, error) {
 		v0, err := argString(a, 0)
@@ -234,48 +233,33 @@ var registry = map[string]entry{
 		}
 		return municipality.GetCodeByName(v0, v1)
 	},
-	"currency.format": func(a []any, _ map[string]any) (any, error) {
+	"pis.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
 			return nil, err
 		}
-		return currency.Format(v0)
+		return pis.IsValid(v0), nil
 	},
-	"currency.convertToWords": func(a []any, o map[string]any) (any, error) {
+	"pis.format": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
 			return nil, err
 		}
-		opts, err := enumOpts(o, "fourteen", map[string]currency.Fourteen{
-			"quatorze": currency.FourteenQuatorze,
-			"catorze":  currency.FourteenCatorze,
-		}, currency.WithFourteen)
-		if err != nil {
-			return nil, err
-		}
-		return currency.ConvertToWords(v0, opts...)
+		return pis.Format(v0)
 	},
-	"date.isHoliday": func(a []any, o map[string]any) (any, error) {
+	"pis.parse": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
 			return nil, err
 		}
-		opts, err := stringOpts(o, "uf", date.IsHolidayWithUf)
-		if err != nil {
-			return nil, err
-		}
-		return date.IsHoliday(v0, opts...)
+		return pis.Parse(v0)
 	},
-	"date.getHolidays": func(a []any, o map[string]any) (any, error) {
-		v0, err := argInt(a, 0)
+	"pis.generate": func(_ []any, o map[string]any) (any, error) {
+		opts, err := boolOpts(o, "formatted", pis.WithFormatted)
 		if err != nil {
 			return nil, err
 		}
-		opts, err := stringOpts(o, "uf", date.GetHolidaysWithUf)
-		if err != nil {
-			return nil, err
-		}
-		return date.GetHolidays(v0, opts...)
+		return pis.Generate(opts...), nil
 	},
 	"pixCode.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
@@ -298,70 +282,86 @@ var registry = map[string]entry{
 		}
 		return pixcode.Build(v0)
 	},
-	"boleto.isValid": func(a []any, _ map[string]any) (any, error) {
+	"renavam.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
 			return nil, err
 		}
-		return boleto.IsValid(v0), nil
+		return renavam.IsValid(v0), nil
 	},
-	"boleto.parse": func(a []any, _ map[string]any) (any, error) {
-		v0, err := argString(a, 0)
-		if err != nil {
-			return nil, err
-		}
-		return boleto.Parse(v0)
+	"renavam.generate": func(_ []any, _ map[string]any) (any, error) {
+		return renavam.Generate(), nil
 	},
-	"boleto.getInfo": func(a []any, o map[string]any) (any, error) {
+	"voterId.isValid": func(a []any, o map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
 			return nil, err
 		}
-		opts, err := stringOpts(o, "asOf", boleto.WithAsOf)
+		opts, err := enumOpts(o, "mode", map[string]voterid.Mode{
+			"permissive": voterid.ModePermissive,
+			"strict":     voterid.ModeStrict,
+		}, voterid.WithMode)
 		if err != nil {
 			return nil, err
 		}
-		return boleto.GetInfo(v0, opts...)
+		return voterid.IsValid(v0, opts...), nil
+	},
+	"voterId.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return voterid.Parse(v0)
+	},
+	"voterId.generate": func(_ []any, _ map[string]any) (any, error) {
+		return voterid.Generate(), nil
+	},
+	"voterId.getInfo": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return voterid.GetInfo(v0)
 	},
 }
 
 // Signature pins: each fails to build when a public function drifts from the spec.
 var (
+	_ func(string) bool                                              = boleto.IsValid
+	_ func(string) (string, error)                                   = boleto.Parse
+	_ func(string, ...boleto.GetInfoOption) (boleto.Info, error)     = boleto.GetInfo
+	_ func(string) bool                                              = cnh.IsValid
+	_ func(string) (string, error)                                   = cnh.Parse
+	_ func() string                                                  = cnh.Generate
+	_ func(string) bool                                              = cnpj.IsValid
+	_ func(string) (string, error)                                   = cnpj.Format
+	_ func(string) (string, error)                                   = cnpj.Parse
+	_ func(...cnpj.GenerateOption) string                            = cnpj.Generate
 	_ func(string) bool                                              = cpf.IsValid
 	_ func(string, ...cpf.FormatOption) (string, error)              = cpf.Format
 	_ func(string) (string, error)                                   = cpf.Parse
 	_ func(...cpf.GenerateOption) string                             = cpf.Generate
 	_ func(string) (cpf.Info, error)                                 = cpf.GetInfo
-	_ func(string) bool                                              = cnpj.IsValid
-	_ func(string) (string, error)                                   = cnpj.Format
-	_ func(string) (string, error)                                   = cnpj.Parse
-	_ func(...cnpj.GenerateOption) string                            = cnpj.Generate
-	_ func(string) bool                                              = pis.IsValid
-	_ func(string) (string, error)                                   = pis.Format
-	_ func(string) (string, error)                                   = pis.Parse
-	_ func(...pis.GenerateOption) string                             = pis.Generate
-	_ func(string) bool                                              = cnh.IsValid
-	_ func(string) (string, error)                                   = cnh.Parse
-	_ func() string                                                  = cnh.Generate
-	_ func(string, ...voterid.IsValidOption) bool                    = voterid.IsValid
-	_ func(string) (string, error)                                   = voterid.Parse
-	_ func() string                                                  = voterid.Generate
-	_ func(string) (voterid.Info, error)                             = voterid.GetInfo
-	_ func(string) bool                                              = renavam.IsValid
-	_ func() string                                                  = renavam.Generate
+	_ func(string) (string, error)                                   = currency.Format
+	_ func(string, ...currency.ConvertToWordsOption) (string, error) = currency.ConvertToWords
+	_ func(string, ...date.IsHolidayOption) (bool, error)            = date.IsHoliday
+	_ func(int64, ...date.GetHolidaysOption) ([]date.Holiday, error) = date.GetHolidays
 	_ func(string, string, ...ie.IsValidOption) (bool, error)        = ie.IsValid
 	_ func(string, string) (string, error)                           = ie.Format
 	_ func(string, string) (string, error)                           = ie.Parse
 	_ func(string) (municipality.Info, bool)                         = municipality.GetByCode
 	_ func(string, string) (*string, error)                          = municipality.GetCodeByName
-	_ func(string) (string, error)                                   = currency.Format
-	_ func(string, ...currency.ConvertToWordsOption) (string, error) = currency.ConvertToWords
-	_ func(string, ...date.IsHolidayOption) (bool, error)            = date.IsHoliday
-	_ func(int64, ...date.GetHolidaysOption) ([]date.Holiday, error) = date.GetHolidays
+	_ func(string) bool                                              = pis.IsValid
+	_ func(string) (string, error)                                   = pis.Format
+	_ func(string) (string, error)                                   = pis.Parse
+	_ func(...pis.GenerateOption) string                             = pis.Generate
 	_ func(string) bool                                              = pixcode.IsValid
 	_ func(string) (pixcode.Info, error)                             = pixcode.GetInfo
 	_ func(pixcode.Input) (string, error)                            = pixcode.Build
-	_ func(string) bool                                              = boleto.IsValid
-	_ func(string) (string, error)                                   = boleto.Parse
-	_ func(string, ...boleto.GetInfoOption) (boleto.Info, error)     = boleto.GetInfo
+	_ func(string) bool                                              = renavam.IsValid
+	_ func() string                                                  = renavam.Generate
+	_ func(string, ...voterid.IsValidOption) bool                    = voterid.IsValid
+	_ func(string) (string, error)                                   = voterid.Parse
+	_ func() string                                                  = voterid.Generate
+	_ func(string) (voterid.Info, error)                             = voterid.GetInfo
 )

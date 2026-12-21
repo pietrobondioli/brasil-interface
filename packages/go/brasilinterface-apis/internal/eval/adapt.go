@@ -37,11 +37,11 @@ func argInt(a []any, i int) (int64, error) {
 	return int64(f), nil
 }
 
-// clientOpts are the client options of a call.
-func clientOpts(o map[string]any) ([]apis.Option, error) {
+// clientOpts are the client options of call fn.
+func clientOpts(fn string, o map[string]any) ([]apis.Option, error) {
 	var opts []apis.Option
 	for key, v := range o {
-		opt, err := clientOpt(key, v)
+		opt, err := clientOpt(fn, key, v)
 		if err != nil {
 			return nil, err
 		}
@@ -52,7 +52,7 @@ func clientOpts(o map[string]any) ([]apis.Option, error) {
 
 // clientOpt is one client option as an apis option: baseUrl and userAgent are strings, timeout a number of
 // seconds (C-NET-2). A key that is none of the three is invalid_argument, raised before any request.
-func clientOpt(key string, v any) (apis.Option, error) {
+func clientOpt(fn, key string, v any) (apis.Option, error) {
 	switch key {
 	case "baseUrl":
 		return stringOpt(key, v, apis.WithBaseUrl)
@@ -65,7 +65,7 @@ func clientOpt(key string, v any) (apis.Option, error) {
 		}
 		return apis.WithTimeout(seconds(secs)), nil
 	default:
-		return nil, client.Refuse("", client.KindInvalidArgument, key, "unknown option")
+		return nil, client.Refuse(fn, client.KindInvalidArgument, key, "unknown option")
 	}
 }
 

@@ -61,11 +61,23 @@ func respond(line []byte, reg map[string]entry) (resp map[string]any) {
 	var lib *brasilinterface.Error
 	switch {
 	case errors.As(err, &lib):
-		return map[string]any{"error": map[string]any{"kind": string(lib.Kind), "function": lib.Function}}
+		e := map[string]any{
+			"kind": string(lib.Kind), "function": lib.Function, "message": lib.Message,
+			"rule": orNull(lib.Rule), "field": orNull(lib.Field),
+		}
+		return map[string]any{"error": e}
 	case err != nil:
 		return crash(err.Error())
 	}
 	return map[string]any{"returns": v}
+}
+
+// orNull is s, or nil (JSON null) when s is "", the Go value of an absent rule or field.
+func orNull(s string) any {
+	if s == "" {
+		return nil
+	}
+	return s
 }
 
 func crash(msg string) map[string]any {

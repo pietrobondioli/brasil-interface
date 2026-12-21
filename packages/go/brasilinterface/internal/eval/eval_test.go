@@ -170,21 +170,41 @@ func TestConformance(t *testing.T) {
 }
 
 // mismatch is the run.py check for one case: "" when the response is what the case expects. An error matches
-// on its kind and function, a matches pattern must match the whole returned string, and anything else must
-// equal returns.
+// on its kind and function and has the five C-ERR-3 fields; a matches pattern must match the whole returned
+// string, and anything else must equal returns.
 func mismatch(got map[string]any, c *specCase) string {
 	if c.Expect.Error != nil {
-		want := map[string]any{"error": map[string]any{"kind": c.Expect.Error.Kind, "function": c.Fn}}
-		if !reflect.DeepEqual(got, want) {
+		e, ok := got["error"].(map[string]any)
+		if !ok || e["kind"] != c.Expect.Error.Kind || e["function"] != c.Fn {
 			return "want error " + c.Expect.Error.Kind
 		}
-		return ""
+		return errorShape(e)
 	}
 	if c.Expect.Matches != nil {
 		return matchReason(got, *c.Expect.Matches)
 	}
 	if !reflect.DeepEqual(got, map[string]any{"returns": c.Expect.Returns}) {
 		return "returns differs"
+	}
+	return ""
+}
+
+// errorShape is the C-ERR-3 check of an error object: a message, a rule and a field keys, the rule null (nothing
+// fills it yet), and a field for every invalid_argument.
+func errorShape(e map[string]any) string {
+	msg, isMsg := e["message"].(string)
+	field, isField := e["field"].(string)
+	_, hasRule := e["rule"]
+	_, hasField := e["field"]
+	switch {
+	case !isMsg || msg == "":
+		return "error has no message"
+	case !hasRule || e["rule"] != nil:
+		return "rule is not null or missing"
+	case !hasField:
+		return "error has no field key"
+	case e["kind"] == "invalid_argument" && (!isField || field == ""):
+		return "invalid_argument has no field"
 	}
 	return ""
 }

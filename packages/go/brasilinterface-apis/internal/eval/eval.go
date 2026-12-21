@@ -62,20 +62,31 @@ func respond(line []byte, reg map[string]entry) (resp map[string]any) {
 	var lib *apis.Error
 	switch {
 	case errors.As(err, &lib):
-		return map[string]any{"error": errorObject(lib, req.Fn)}
+		return map[string]any{"error": errorObject(lib)}
 	case err != nil:
 		return crash(err.Error())
 	}
 	return map[string]any{"returns": v}
 }
 
-// errorObject is the error of a reply: its kind and function, and retryAfter in whole seconds when the API gave one.
-func errorObject(lib *apis.Error, fn string) map[string]any {
-	e := map[string]any{"kind": string(lib.Kind), "function": fn}
+// errorObject is the error of a reply: the five C-ERR-3 fields, and retryAfter in whole seconds when the API gave one.
+func errorObject(lib *apis.Error) map[string]any {
+	e := map[string]any{
+		"kind": string(lib.Kind), "function": lib.Function, "message": lib.Message,
+		"rule": orNull(lib.Rule), "field": orNull(lib.Field),
+	}
 	if lib.RetryAfter != nil {
 		e["retryAfter"] = int64(math.Round(lib.RetryAfter.Seconds()))
 	}
 	return e
+}
+
+// orNull is s, or nil (JSON null) when s is "", the Go value of an absent rule or field.
+func orNull(s string) any {
+	if s == "" {
+		return nil
+	}
+	return s
 }
 
 func crash(msg string) map[string]any {

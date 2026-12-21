@@ -92,7 +92,7 @@ def option_lines(d: model.Domain, f: model.Function) -> list[str]:
     """Return the statements that read the options into opts and return on an error."""
     fail = ["if err != nil {", "return nil, err", "}"]
     if d.package == "apis":
-        return ["opts, err := clientOpts(o)", *fail]
+        return [f'opts, err := clientOpts("{f.id}", o)', *fail]
     if len(f.options) > 1:
         msg = f"go backend: {f.id} has more than one option; the adapter reads one"
         raise SystemExit(msg)
