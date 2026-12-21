@@ -6,6 +6,7 @@ An empty list means the call must raise before any request.
 """
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from norm import Err
 
@@ -39,10 +40,17 @@ class Replay:
 
 
 def base_url(opts, default):
-    """C-NET-2: a timeout of 0 or less is invalid_argument; one final / on baseUrl is dropped."""
+    """C-NET-2: a timeout of 0 or less, or a baseUrl that is not an absolute http(s) URL, is invalid_argument; one final / on baseUrl is dropped."""
     if opts.get("timeout", 1) <= 0:
         raise Err("invalid_argument")
-    return opts.get("baseUrl", default).removesuffix("/")
+    url = opts.get("baseUrl", default)
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        raise Err("invalid_argument") from None
+    if parts.scheme not in ("http", "https") or not parts.hostname:
+        raise Err("invalid_argument")
+    return url.removesuffix("/")
 
 
 def get(http, url):

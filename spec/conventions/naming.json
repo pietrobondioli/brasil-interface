@@ -96,7 +96,11 @@
       "optionsType": "{op:pascal}Options",
       "clientOptionsType": "ClientOptions",
       "errorKind": "enum InvalidInput",
-      "coordinates": "NuGet ids BrasilInterface and BrasilInterface.Apis; .NET namespaces are not reverse-domain, so nothing changes (DEC-80)"
+      "coordinates": "NuGet ids BrasilInterface and BrasilInterface.Apis; .NET namespaces are not reverse-domain, so nothing changes (DEC-80)",
+      "notes": {
+        "clientOptionsType": "BaseUrl is a System.Uri; a relative Uri, or a scheme other than http and https, raises InvalidArgument (C-NET-2)",
+        "recordField": "a string field stays string even when its name ends in Url: PixCodeInfo.Url is payload text without a scheme"
+      }
     },
     "go": {
       "package": {
