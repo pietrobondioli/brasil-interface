@@ -1613,10 +1613,20 @@
   },
   {
    "id": "res-tse-23659-2021",
-   "status": "missing",
-   "url": "https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-659-de-26-de-outubro-de-2021",
-   "checked": "2026-12-21",
-   "reason": "TSE returned HTTP 403 to automated requests. A browser copy from 2026-12-21 is held back: the page carries three public widget keys (hCaptcha site key, captcha key, analytics id) that gitleaks flags. Waiting for approval of an allowlist."
+   "status": "present",
+   "fetched": "2026-12-21",
+   "note": "Saved 2026-12-21 from a normal browser, as the server sent it. The page carries two public widget keys (hCaptcha site key, Google Analytics id) that the site serves to every visitor; they are allowed by name in .gitleaks.toml.",
+   "parts": [
+    {
+     "url": "https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-659-de-26-de-outubro-de-2021",
+     "sha256": "71bfdd0fd57071f8c3cafce4d7904a66821ba93f576f66fbd563fd99100a75be",
+     "format": "html",
+     "files": [
+      "res-tse-23659-2021.txt"
+     ],
+     "original": "res-tse-23659-2021.html"
+    }
+   ]
   },
   {
    "id": "rfb-faq-cnpj-alfa",
@@ -1938,11 +1948,11 @@
    "id": "stf-adi-3940",
    "status": "present",
    "fetched": "2026-12-21",
-   "note": "Saved 2026-12-21 from a normal browser: the case page with the full text of the 20/03/2020 decision. The full ruling PDF (downloadPeca id 15343648481) was 0 bytes that day, so it was not saved. The browser password manager extension (ProtonPass) had added an empty protonpass-root element and a data-protonpass-form attribute; both were removed from the saved file and the visible text was checked to be unchanged (sha256 of the unmodified bytes: a43b0fde8c5db5f6a18cdcf5da17440ec5001fd1d7e328744d8ca65eef992f2d). A hidden tanoshi-selection-helper element from another browser extension was left in place.",
+   "note": "Saved 2026-12-21 from a normal browser: the case page with the full text of the 20/03/2020 decision. The full ruling PDF (downloadPeca id 15343648481) was 0 bytes that day, so it was not saved. Elements added by browser extensions were removed: an empty protonpass-root element, a data-protonpass-form attribute (ProtonPass), and a hidden tanoshi-selection-helper element. The visible text was checked to be unchanged. sha256 of the unmodified server bytes: a43b0fde8c5db5f6a18cdcf5da17440ec5001fd1d7e328744d8ca65eef992f2d.",
    "parts": [
     {
      "url": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=2545186",
-     "sha256": "8b192b29fffb8a9082f93c593fa9f7977f479e785be4646e3e5739daaf6c7ed0",
+     "sha256": "2fd8c61fe2c434aa6fdfb3f1bf0e4dd927f866a47af96b5f270aab49762335f8",
      "format": "html",
      "files": [
       "stf-adi-3940.txt"

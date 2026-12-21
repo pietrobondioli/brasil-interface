@@ -907,7 +907,7 @@
    "tier": 1,
    "status": "read",
    "url": "https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-659-de-26-de-outubro-de-2021",
-   "note": "Text read 2026-12-21 from the browser copy, original held back from the repo (gitleaks flags three public widget keys; see index). Art. 36 par. unico: up to 12 algarismos (not exactly 12), UF table 01-28 (same as our table), check digits by Modulo 11 with the inputs we use. Weights, remainder map, SP/MG rule and the 13-digit form are not in the text. Art. 140 revokes Res. TSE 21.538/2003."
+   "note": "Text read 2026-12-21 from the browser copy; original kept in the repo, with two public widget keys allowed by name in .gitleaks.toml. Art. 36 par. unico: up to 12 algarismos (not exactly 12), UF table 01-28 (same as our table), check digits by Modulo 11 with the inputs we use. Weights, remainder map, SP/MG rule and the 13-digit form are not in the text. Art. 140 revokes Res. TSE 21.538/2003."
   },
   {
    "id": "rfb-faq-cnpj-alfa",
