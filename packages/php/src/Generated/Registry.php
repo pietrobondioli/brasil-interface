@@ -6,18 +6,18 @@ declare(strict_types=1);
 
 namespace BrasilInterface\Generated;
 
-use BrasilInterface\Cpf;
-use BrasilInterface\Cnpj;
-use BrasilInterface\Pis;
+use BrasilInterface\Boleto;
 use BrasilInterface\Cnh;
-use BrasilInterface\VoterId;
-use BrasilInterface\Renavam;
-use BrasilInterface\Ie;
-use BrasilInterface\Municipality;
+use BrasilInterface\Cnpj;
+use BrasilInterface\Cpf;
 use BrasilInterface\Currency;
 use BrasilInterface\Date;
+use BrasilInterface\Ie;
+use BrasilInterface\Municipality;
+use BrasilInterface\Pis;
 use BrasilInterface\PixCode;
-use BrasilInterface\Boleto;
+use BrasilInterface\Renavam;
+use BrasilInterface\VoterId;
 
 final class Registry
 {
@@ -28,43 +28,43 @@ final class Registry
     public static function call(string $fn, array $args, array $options): mixed
     {
         return match ($fn) {
+            'boleto.isValid' => Boleto::isValid($args[0]),
+            'boleto.parse' => Boleto::parse($args[0]),
+            'boleto.getInfo' => Boleto::getInfo($args[0], asOf: self::optionalText('boleto.getInfo', $options, 'asOf', null)),
+            'cnh.isValid' => Cnh::isValid($args[0]),
+            'cnh.parse' => Cnh::parse($args[0]),
+            'cnh.generate' => Cnh::generate(),
+            'cnpj.isValid' => Cnpj::isValid($args[0]),
+            'cnpj.format' => Cnpj::format($args[0]),
+            'cnpj.parse' => Cnpj::parse($args[0]),
+            'cnpj.generate' => Cnpj::generate(formatted: self::flag('cnpj.generate', $options, 'formatted', false)),
             'cpf.isValid' => Cpf::isValid($args[0]),
             'cpf.format' => Cpf::format($args[0], obfuscate: self::flag('cpf.format', $options, 'obfuscate', false)),
             'cpf.parse' => Cpf::parse($args[0]),
             'cpf.generate' => Cpf::generate(formatted: self::flag('cpf.generate', $options, 'formatted', false)),
             'cpf.getInfo' => Cpf::getInfo($args[0]),
-            'cnpj.isValid' => Cnpj::isValid($args[0]),
-            'cnpj.format' => Cnpj::format($args[0]),
-            'cnpj.parse' => Cnpj::parse($args[0]),
-            'cnpj.generate' => Cnpj::generate(formatted: self::flag('cnpj.generate', $options, 'formatted', false)),
-            'pis.isValid' => Pis::isValid($args[0]),
-            'pis.format' => Pis::format($args[0]),
-            'pis.parse' => Pis::parse($args[0]),
-            'pis.generate' => Pis::generate(formatted: self::flag('pis.generate', $options, 'formatted', false)),
-            'cnh.isValid' => Cnh::isValid($args[0]),
-            'cnh.parse' => Cnh::parse($args[0]),
-            'cnh.generate' => Cnh::generate(),
-            'voterId.isValid' => VoterId::isValid($args[0], mode: self::text('voterId.isValid', $options, 'mode', 'permissive')),
-            'voterId.parse' => VoterId::parse($args[0]),
-            'voterId.generate' => VoterId::generate(),
-            'voterId.getInfo' => VoterId::getInfo($args[0]),
-            'renavam.isValid' => Renavam::isValid($args[0]),
-            'renavam.generate' => Renavam::generate(),
+            'currency.format' => Currency::format($args[0]),
+            'currency.convertToWords' => Currency::convertToWords($args[0], fourteen: self::text('currency.convertToWords', $options, 'fourteen', 'quatorze')),
+            'date.isHoliday' => Date::isHoliday($args[0], uf: self::optionalText('date.isHoliday', $options, 'uf', null)),
+            'date.getHolidays' => Date::getHolidays($args[0], uf: self::optionalText('date.getHolidays', $options, 'uf', null)),
             'ie.isValid' => Ie::isValid($args[0], $args[1], mode: self::text('ie.isValid', $options, 'mode', 'permissive')),
             'ie.format' => Ie::format($args[0], $args[1]),
             'ie.parse' => Ie::parse($args[0], $args[1]),
             'municipality.getByCode' => Municipality::getByCode($args[0]),
             'municipality.getCodeByName' => Municipality::getCodeByName($args[0], $args[1]),
-            'currency.format' => Currency::format($args[0]),
-            'currency.convertToWords' => Currency::convertToWords($args[0], fourteen: self::text('currency.convertToWords', $options, 'fourteen', 'quatorze')),
-            'date.isHoliday' => Date::isHoliday($args[0], uf: self::optionalText('date.isHoliday', $options, 'uf', null)),
-            'date.getHolidays' => Date::getHolidays($args[0], uf: self::optionalText('date.getHolidays', $options, 'uf', null)),
+            'pis.isValid' => Pis::isValid($args[0]),
+            'pis.format' => Pis::format($args[0]),
+            'pis.parse' => Pis::parse($args[0]),
+            'pis.generate' => Pis::generate(formatted: self::flag('pis.generate', $options, 'formatted', false)),
             'pixCode.isValid' => PixCode::isValid($args[0]),
             'pixCode.getInfo' => PixCode::getInfo($args[0]),
             'pixCode.build' => PixCode::build(self::pixCodeInput('pixCode.build', $args[0])),
-            'boleto.isValid' => Boleto::isValid($args[0]),
-            'boleto.parse' => Boleto::parse($args[0]),
-            'boleto.getInfo' => Boleto::getInfo($args[0], asOf: self::optionalText('boleto.getInfo', $options, 'asOf', null)),
+            'renavam.isValid' => Renavam::isValid($args[0]),
+            'renavam.generate' => Renavam::generate(),
+            'voterId.isValid' => VoterId::isValid($args[0], mode: self::text('voterId.isValid', $options, 'mode', 'permissive')),
+            'voterId.parse' => VoterId::parse($args[0]),
+            'voterId.generate' => VoterId::generate(),
+            'voterId.getInfo' => VoterId::getInfo($args[0]),
             default => throw new \LogicException("unknown function: {$fn}"),
         };
     }
@@ -94,7 +94,7 @@ final class Registry
             return $value;
         }
 
-        throw new \BrasilInterface\BrasilInterfaceException(\BrasilInterface\ErrorKind::InvalidArgument, $fn, "{$fn}: {$name} must be true or false");
+        throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, "{$name} must be true or false");
     }
 
     /** @param array<mixed> $given */
@@ -106,7 +106,7 @@ final class Registry
             return $value;
         }
 
-        throw new \BrasilInterface\BrasilInterfaceException(\BrasilInterface\ErrorKind::InvalidArgument, $fn, "{$fn}: {$name} must be a string");
+        throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, "{$name} must be a string");
     }
 
     /** @param array<mixed> $given */
@@ -118,6 +118,6 @@ final class Registry
             return $value;
         }
 
-        throw new \BrasilInterface\BrasilInterfaceException(\BrasilInterface\ErrorKind::InvalidArgument, $fn, "{$fn}: {$name} must be a string");
+        throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, "{$name} must be a string");
     }
 }

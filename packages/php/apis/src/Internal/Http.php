@@ -18,7 +18,17 @@ final class Http
     /** Printable ASCII and not only spaces: curl sends a line break as it is, which starts another header (C-NET-2). */
     private const USER_AGENT = '/\A *[!-~][ -~]*\z/';
     private const SECONDS = '/\A[0-9]+\z/';
-    private const HTTP_DATE = '/\A[A-Z][a-z]{2}, [0-9]{2} [A-Z][a-z]{2} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT\z/';
+    private const DAY = 'Mon|Tue|Wed|Thu|Fri|Sat|Sun';
+    private const DAY_LONG = 'Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday';
+    private const MONTH = 'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec';
+    /** hh:mm:ss, with a leap second (RFC 9110, section 5.6.7). */
+    private const TIME = '(?<time>(?:[01][0-9]|2[0-3]):[0-5][0-9]:(?:[0-5][0-9]|60))';
+    /** The three forms of an HTTP date: `Sun, 06 Nov 1994`, `Sunday, 06-Nov-94` and `Sun Nov  6 1994`, each with GMT or without. */
+    private const HTTP_DATES = [
+        '/\A(?:' . self::DAY . '), (?<day>[0-9]{2}) (?<month>' . self::MONTH . ') (?<year>[0-9]{4}) ' . self::TIME . ' GMT\z/',
+        '/\A(?:' . self::DAY_LONG . '), (?<day>[0-9]{2})-(?<month>' . self::MONTH . ')-(?<year>[0-9]{2}) ' . self::TIME . ' GMT\z/',
+        '/\A(?:' . self::DAY . ') (?<month>' . self::MONTH . ') (?<day>[ 0-9][0-9]) ' . self::TIME . ' (?<year>[0-9]{4})\z/',
+    ];
 
     /**
      * Test seam: answers a call without the network. Null in production.
@@ -38,18 +48,19 @@ final class Http
         int|float $timeout,
         ?string $userAgent,
     ): Client {
-        if ($timeout <= 0) {
-            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidArgument, $fn, "{$fn}: timeout must be above 0 seconds");
+        // NAN passes `<= 0` and would reach curl as 0, which means no limit.
+        if (\is_nan($timeout) || $timeout <= 0) {
+            throw BrasilInterfaceApiException::badArgument($fn, 'timeout', 'timeout must be above 0 seconds');
         }
         $url = $baseUrl ?? $defaultUrl;
         $url = \str_ends_with($url, '/') ? \substr($url, 0, -1) : $url;
         if (!self::isAbsoluteHttp($url)) {
-            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidArgument, $fn, "{$fn}: baseUrl must be an absolute http or https URL");
+            throw BrasilInterfaceApiException::badArgument($fn, 'baseUrl', 'baseUrl must be an absolute http or https URL');
         }
 
         $agent = $userAgent ?? 'brasil-interface/' . self::VERSION;
         if ($agent === '' || \preg_match(self::USER_AGENT, $agent) !== 1) {
-            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidArgument, $fn, "{$fn}: userAgent must be printable ASCII");
+            throw BrasilInterfaceApiException::badArgument($fn, 'userAgent', 'userAgent must be printable ASCII');
         }
 
         return new Client(
@@ -62,11 +73,16 @@ final class Http
 
     /**
      * An absolute http or https URL with a host, well formed (C-NET-2). FILTER_VALIDATE_URL refuses a URL with no host
-     * (`https:host`, `https:///host`, `https://`) and a space in a host, so only the scheme and the port are checked here.
+     * (`https:host`, `https:///host`, `https://`) and a space in a host, but takes `http://h?` and `http://h#`, whose
+     * query or fragment would swallow the path. So the characters are checked here too, with the scheme and the port.
      */
     private static function isAbsoluteHttp(string $url): bool
     {
-        if (\preg_match('/\A[!-~]+\z/', $url) !== 1 || \filter_var($url, FILTER_VALIDATE_URL) === false) {
+        if (
+            \preg_match('/\A[!-~]+\z/', $url) !== 1
+            || \strpbrk($url, '?#') !== false
+            || \filter_var($url, FILTER_VALIDATE_URL) === false
+        ) {
             return false;
         }
 
@@ -124,7 +140,7 @@ final class Http
                 ApiErrorKind::RateLimited,
                 $client->fn,
                 "{$client->fn}: HTTP 429",
-                self::retryAfterOf($reply->retryAfter),
+                retryAfter: self::retryAfterOf($reply->retryAfter),
             );
         }
         if (($reply->status >= 200 && $reply->status < 300) || $reply->status === 404) {
@@ -162,7 +178,7 @@ final class Http
             CURLOPT_TIMEOUT_MS => $client->timeoutMs,
             CURLOPT_HEADERFUNCTION => static function (\CurlHandle $handle, string $line) use (&$retryAfter): int {
                 if (\stripos($line, 'retry-after:') === 0) {
-                    $retryAfter = \trim(\substr($line, 12));
+                    $retryAfter = \rtrim(\substr($line, 12), "\r\n");
                 }
 
                 return \strlen($line);
@@ -177,19 +193,54 @@ final class Http
         return new Reply(\curl_getinfo($curl, CURLINFO_RESPONSE_CODE), $body, $retryAfter);
     }
 
-    /** Seconds a Retry-After header asks for, in either form (C-NET-3); null for text in neither form. A past date gives 0. */
+    /** Seconds a Retry-After header asks for, as seconds or as a date (C-NET-3); null for text in neither. A date in the past gives 0. */
     private static function retryAfterOf(?string $header): ?int
     {
         if ($header === null) {
             return null;
         }
-        if (\preg_match(self::SECONDS, $header) === 1) {
-            return (int) $header;
+        $text = \trim($header, " \t");
+        if (\preg_match(self::SECONDS, $text) === 1) {
+            return (int) $text;
         }
-        if (\preg_match(self::HTTP_DATE, $header) !== 1) {
-            return null;
+        $at = self::httpDate($text);
+
+        return $at === null ? null : \max(0, $at - \time());
+    }
+
+    /**
+     * The instant of an HTTP date in one of its three forms, read in UTC from its fields: no locale, no default time zone.
+     * An impossible date (`Sun, 31 Feb 2027`) is null, not a rolled-over day.
+     */
+    private static function httpDate(string $text): ?int
+    {
+        foreach (self::HTTP_DATES as $form) {
+            if (\preg_match($form, $text, $m) !== 1) {
+                continue;
+            }
+            $year = (int) $m['year'];
+            if (\strlen($m['year']) === 2) {
+                $year = self::fullYear($year);
+            }
+            $month = (int) \array_search($m['month'], \explode('|', self::MONTH), true) + 1;
+            $day = (int) $m['day'];
+            if (!\checkdate($month, $day, $year)) {
+                return null;
+            }
+            [$hour, $minute, $second] = \array_map('intval', \explode(':', $m['time']));
+
+            return (int) \gmmktime($hour, $minute, $second, $month, $day, $year);
         }
 
-        return \max(0, (int) \strtotime($header) - \time());
+        return null;
+    }
+
+    /** A two-digit year is in this century, or in the last one when that would be over 50 years ahead (C-NET-3). */
+    private static function fullYear(int $year): int
+    {
+        $now = (int) \gmdate('Y');
+        $near = $now - $now % 100 + $year;
+
+        return $near > $now + 50 ? $near - 100 : $near;
     }
 }

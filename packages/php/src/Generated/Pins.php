@@ -6,18 +6,18 @@ declare(strict_types=1);
 
 namespace BrasilInterface\Generated;
 
-use BrasilInterface\Cpf;
-use BrasilInterface\Cnpj;
-use BrasilInterface\Pis;
+use BrasilInterface\Boleto;
 use BrasilInterface\Cnh;
-use BrasilInterface\VoterId;
-use BrasilInterface\Renavam;
-use BrasilInterface\Ie;
-use BrasilInterface\Municipality;
+use BrasilInterface\Cnpj;
+use BrasilInterface\Cpf;
 use BrasilInterface\Currency;
 use BrasilInterface\Date;
+use BrasilInterface\Ie;
+use BrasilInterface\Municipality;
+use BrasilInterface\Pis;
 use BrasilInterface\PixCode;
-use BrasilInterface\Boleto;
+use BrasilInterface\Renavam;
+use BrasilInterface\VoterId;
 
 /** Signature pins: PHPStan (level max) checks each closure against its method. Tests call check(). */
 final class Pins
@@ -25,6 +25,26 @@ final class Pins
     /** @return list<\Closure> */
     public static function check(): array
     {
+        /** @var \Closure(mixed): (bool) $boletoIsValid */
+        $boletoIsValid = Boleto::isValid(...);
+        /** @var \Closure(mixed): (string) $boletoParse */
+        $boletoParse = Boleto::parse(...);
+        /** @var \Closure(mixed, ?string=): (\BrasilInterface\BoletoInfo) $boletoGetInfo */
+        $boletoGetInfo = Boleto::getInfo(...);
+        /** @var \Closure(mixed): (bool) $cnhIsValid */
+        $cnhIsValid = Cnh::isValid(...);
+        /** @var \Closure(mixed): (string) $cnhParse */
+        $cnhParse = Cnh::parse(...);
+        /** @var \Closure(): (string) $cnhGenerate */
+        $cnhGenerate = Cnh::generate(...);
+        /** @var \Closure(mixed): (bool) $cnpjIsValid */
+        $cnpjIsValid = Cnpj::isValid(...);
+        /** @var \Closure(mixed): (string) $cnpjFormat */
+        $cnpjFormat = Cnpj::format(...);
+        /** @var \Closure(mixed): (string) $cnpjParse */
+        $cnpjParse = Cnpj::parse(...);
+        /** @var \Closure(bool=): (string) $cnpjGenerate */
+        $cnpjGenerate = Cnpj::generate(...);
         /** @var \Closure(mixed): (bool) $cpfIsValid */
         $cpfIsValid = Cpf::isValid(...);
         /** @var \Closure(mixed, bool=): (string) $cpfFormat */
@@ -35,40 +55,14 @@ final class Pins
         $cpfGenerate = Cpf::generate(...);
         /** @var \Closure(mixed): (\BrasilInterface\CpfInfo) $cpfGetInfo */
         $cpfGetInfo = Cpf::getInfo(...);
-        /** @var \Closure(mixed): (bool) $cnpjIsValid */
-        $cnpjIsValid = Cnpj::isValid(...);
-        /** @var \Closure(mixed): (string) $cnpjFormat */
-        $cnpjFormat = Cnpj::format(...);
-        /** @var \Closure(mixed): (string) $cnpjParse */
-        $cnpjParse = Cnpj::parse(...);
-        /** @var \Closure(bool=): (string) $cnpjGenerate */
-        $cnpjGenerate = Cnpj::generate(...);
-        /** @var \Closure(mixed): (bool) $pisIsValid */
-        $pisIsValid = Pis::isValid(...);
-        /** @var \Closure(mixed): (string) $pisFormat */
-        $pisFormat = Pis::format(...);
-        /** @var \Closure(mixed): (string) $pisParse */
-        $pisParse = Pis::parse(...);
-        /** @var \Closure(bool=): (string) $pisGenerate */
-        $pisGenerate = Pis::generate(...);
-        /** @var \Closure(mixed): (bool) $cnhIsValid */
-        $cnhIsValid = Cnh::isValid(...);
-        /** @var \Closure(mixed): (string) $cnhParse */
-        $cnhParse = Cnh::parse(...);
-        /** @var \Closure(): (string) $cnhGenerate */
-        $cnhGenerate = Cnh::generate(...);
-        /** @var \Closure(mixed, \BrasilInterface\Mode|string=): (bool) $voterIdIsValid */
-        $voterIdIsValid = VoterId::isValid(...);
-        /** @var \Closure(mixed): (string) $voterIdParse */
-        $voterIdParse = VoterId::parse(...);
-        /** @var \Closure(): (string) $voterIdGenerate */
-        $voterIdGenerate = VoterId::generate(...);
-        /** @var \Closure(mixed): (\BrasilInterface\VoterIdInfo) $voterIdGetInfo */
-        $voterIdGetInfo = VoterId::getInfo(...);
-        /** @var \Closure(mixed): (bool) $renavamIsValid */
-        $renavamIsValid = Renavam::isValid(...);
-        /** @var \Closure(): (string) $renavamGenerate */
-        $renavamGenerate = Renavam::generate(...);
+        /** @var \Closure(mixed): (string) $currencyFormat */
+        $currencyFormat = Currency::format(...);
+        /** @var \Closure(mixed, \BrasilInterface\Fourteen|string=): (string) $currencyConvertToWords */
+        $currencyConvertToWords = Currency::convertToWords(...);
+        /** @var \Closure(mixed, ?string=): (bool) $dateIsHoliday */
+        $dateIsHoliday = Date::isHoliday(...);
+        /** @var \Closure(mixed, ?string=): (list<\BrasilInterface\Holiday>) $dateGetHolidays */
+        $dateGetHolidays = Date::getHolidays(...);
         /** @var \Closure(mixed, mixed, \BrasilInterface\Mode|string=): (bool) $ieIsValid */
         $ieIsValid = Ie::isValid(...);
         /** @var \Closure(mixed, mixed): (string) $ieFormat */
@@ -79,64 +73,70 @@ final class Pins
         $municipalityGetByCode = Municipality::getByCode(...);
         /** @var \Closure(mixed, mixed): (string|null) $municipalityGetCodeByName */
         $municipalityGetCodeByName = Municipality::getCodeByName(...);
-        /** @var \Closure(mixed): (string) $currencyFormat */
-        $currencyFormat = Currency::format(...);
-        /** @var \Closure(mixed, \BrasilInterface\Fourteen|string=): (string) $currencyConvertToWords */
-        $currencyConvertToWords = Currency::convertToWords(...);
-        /** @var \Closure(mixed, ?string=): (bool) $dateIsHoliday */
-        $dateIsHoliday = Date::isHoliday(...);
-        /** @var \Closure(mixed, ?string=): (list<\BrasilInterface\Holiday>) $dateGetHolidays */
-        $dateGetHolidays = Date::getHolidays(...);
+        /** @var \Closure(mixed): (bool) $pisIsValid */
+        $pisIsValid = Pis::isValid(...);
+        /** @var \Closure(mixed): (string) $pisFormat */
+        $pisFormat = Pis::format(...);
+        /** @var \Closure(mixed): (string) $pisParse */
+        $pisParse = Pis::parse(...);
+        /** @var \Closure(bool=): (string) $pisGenerate */
+        $pisGenerate = Pis::generate(...);
         /** @var \Closure(mixed): (bool) $pixCodeIsValid */
         $pixCodeIsValid = PixCode::isValid(...);
         /** @var \Closure(mixed): (\BrasilInterface\PixCodeInfo) $pixCodeGetInfo */
         $pixCodeGetInfo = PixCode::getInfo(...);
         /** @var \Closure(\BrasilInterface\PixCodeInput): (string) $pixCodeBuild */
         $pixCodeBuild = PixCode::build(...);
-        /** @var \Closure(mixed): (bool) $boletoIsValid */
-        $boletoIsValid = Boleto::isValid(...);
-        /** @var \Closure(mixed): (string) $boletoParse */
-        $boletoParse = Boleto::parse(...);
-        /** @var \Closure(mixed, ?string=): (\BrasilInterface\BoletoInfo) $boletoGetInfo */
-        $boletoGetInfo = Boleto::getInfo(...);
+        /** @var \Closure(mixed): (bool) $renavamIsValid */
+        $renavamIsValid = Renavam::isValid(...);
+        /** @var \Closure(): (string) $renavamGenerate */
+        $renavamGenerate = Renavam::generate(...);
+        /** @var \Closure(mixed, \BrasilInterface\Mode|string=): (bool) $voterIdIsValid */
+        $voterIdIsValid = VoterId::isValid(...);
+        /** @var \Closure(mixed): (string) $voterIdParse */
+        $voterIdParse = VoterId::parse(...);
+        /** @var \Closure(): (string) $voterIdGenerate */
+        $voterIdGenerate = VoterId::generate(...);
+        /** @var \Closure(mixed): (\BrasilInterface\VoterIdInfo) $voterIdGetInfo */
+        $voterIdGetInfo = VoterId::getInfo(...);
         return [
+            $boletoIsValid,
+            $boletoParse,
+            $boletoGetInfo,
+            $cnhIsValid,
+            $cnhParse,
+            $cnhGenerate,
+            $cnpjIsValid,
+            $cnpjFormat,
+            $cnpjParse,
+            $cnpjGenerate,
             $cpfIsValid,
             $cpfFormat,
             $cpfParse,
             $cpfGenerate,
             $cpfGetInfo,
-            $cnpjIsValid,
-            $cnpjFormat,
-            $cnpjParse,
-            $cnpjGenerate,
-            $pisIsValid,
-            $pisFormat,
-            $pisParse,
-            $pisGenerate,
-            $cnhIsValid,
-            $cnhParse,
-            $cnhGenerate,
-            $voterIdIsValid,
-            $voterIdParse,
-            $voterIdGenerate,
-            $voterIdGetInfo,
-            $renavamIsValid,
-            $renavamGenerate,
+            $currencyFormat,
+            $currencyConvertToWords,
+            $dateIsHoliday,
+            $dateGetHolidays,
             $ieIsValid,
             $ieFormat,
             $ieParse,
             $municipalityGetByCode,
             $municipalityGetCodeByName,
-            $currencyFormat,
-            $currencyConvertToWords,
-            $dateIsHoliday,
-            $dateGetHolidays,
+            $pisIsValid,
+            $pisFormat,
+            $pisParse,
+            $pisGenerate,
             $pixCodeIsValid,
             $pixCodeGetInfo,
             $pixCodeBuild,
-            $boletoIsValid,
-            $boletoParse,
-            $boletoGetInfo,
+            $renavamIsValid,
+            $renavamGenerate,
+            $voterIdIsValid,
+            $voterIdParse,
+            $voterIdGenerate,
+            $voterIdGetInfo,
         ];
     }
 }

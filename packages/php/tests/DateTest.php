@@ -86,6 +86,18 @@ final class DateTest extends TestCase
         self::assertTrue(Date::isHoliday('2025-11-30', 'SC'));
     }
 
+    /** A UF that is not valid UTF-8 is a bad UF, not a PCRE failure (C-NORM-1). */
+    public function testAUfThatIsNotValidUtf8IsInvalidArgumentNamingUf(): void
+    {
+        try {
+            Date::isHoliday('2024-01-01', "\xff");
+            self::fail('expected invalid_argument');
+        } catch (BrasilInterfaceException $e) {
+            self::assertSame(ErrorKind::InvalidArgument, $e->kind);
+            self::assertSame('uf', $e->field);
+        }
+    }
+
     public function testErrors(): void
     {
         $this->expectKind(ErrorKind::InvalidArgument, fn() => Date::getHolidays(0));

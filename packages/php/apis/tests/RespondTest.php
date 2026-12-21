@@ -16,17 +16,42 @@ final class RespondTest extends TestCase
         self::assertSame($malformed, Respond::line('5'));
         self::assertSame($malformed, Respond::line('null'));
         self::assertSame($malformed, Respond::line('{"fn":"ibge.listStates","args":"x"}'));
-        self::assertSame($malformed, Respond::line('{"fn":"ibge.listStates","options":"x"}'));
+    }
+
+    public function testOptionsThatAreNotAnObjectAreInvalidArgumentNamingOptions(): void
+    {
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'ibge.listStates',
+                'message' => 'ibge.listStates: options must be an object',
+                'rule' => null,
+                'field' => 'options',
+            ]],
+            Respond::line('{"fn":"ibge.listStates","options":"x"}'),
+        );
     }
 
     public function testAnOptionOfTheWrongTypeIsInvalidArgument(): void
     {
         self::assertSame(
-            ['error' => ['kind' => 'invalid_argument', 'function' => 'ibge.listStates']],
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'ibge.listStates',
+                'message' => 'ibge.listStates: baseUrl must be a string',
+                'rule' => null,
+                'field' => 'baseUrl',
+            ]],
             Respond::line('{"fn":"ibge.listStates","options":{"baseUrl":5}}'),
         );
         self::assertSame(
-            ['error' => ['kind' => 'invalid_argument', 'function' => 'ibge.listStates']],
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'ibge.listStates',
+                'message' => 'ibge.listStates: timeout must be a number of seconds',
+                'rule' => null,
+                'field' => 'timeout',
+            ]],
             Respond::line('{"fn":"ibge.listStates","options":{"timeout":"x"}}'),
         );
     }
@@ -37,7 +62,14 @@ final class RespondTest extends TestCase
         \BrasilInterface\Apis\Internal\Http::$transport = static fn(): \BrasilInterface\Apis\Internal\Reply => new \BrasilInterface\Apis\Internal\Reply(429, '', '7');
         try {
             self::assertSame(
-                ['error' => ['kind' => 'rate_limited', 'function' => 'ibge.listStates', 'retryAfter' => 7]],
+                ['error' => [
+                    'kind' => 'rate_limited',
+                    'function' => 'ibge.listStates',
+                    'message' => 'ibge.listStates: HTTP 429',
+                    'rule' => null,
+                    'field' => null,
+                    'retryAfter' => 7,
+                ]],
                 Respond::line('{"fn":"ibge.listStates","options":{"baseUrl":"https://api.example"}}'),
             );
         } finally {

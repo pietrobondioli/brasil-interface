@@ -62,11 +62,7 @@ final class Currency
         $word = $fourteen instanceof Fourteen ? $fourteen : Fourteen::tryFrom($fourteen);
 
         if ($word === null) {
-            throw new BrasilInterfaceException(
-                ErrorKind::InvalidArgument,
-                'currency.convertToWords',
-                'currency.convertToWords: fourteen must be "quatorze" or "catorze"',
-            );
+            throw BrasilInterfaceException::badArgument('currency.convertToWords', 'fourteen', 'fourteen must be "quatorze" or "catorze"');
         }
 
         return $word->value;

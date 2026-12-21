@@ -84,7 +84,7 @@ final class PixCode
         $pix = self::tlv('00', self::GUI) . self::tlv('01', $fields->pixKey)
             . ($fields->description === null ? '' : self::tlv('02', $fields->description));
         if (\strlen($pix) > self::MAX_TEMPLATE) {
-            throw new BrasilInterfaceException(ErrorKind::InvalidArgument, 'pixCode.build', 'pixCode.build: bad description');
+            throw BrasilInterfaceException::badArgument('pixCode.build', 'description', 'bad description');
         }
         $body = \implode('', [
             self::tlv('00', '01'),
@@ -109,7 +109,7 @@ final class PixCode
      */
     private static function read(mixed $value): ?array
     {
-        $text = \is_string($value) ? Normalise::trim($value) : '';
+        $text = Normalise::trimmed($value);
         if (\strlen($text) > self::MAX_CHARS || \preg_match(self::PRINTABLE, $text) !== 1) {
             return null;
         }
@@ -224,7 +224,7 @@ final class PixCode
         foreach (self::INPUT as $name => $rule) {
             $value = $values[$name];
             if ($value !== null && \preg_match($rule, $value) !== 1) {
-                throw new BrasilInterfaceException(ErrorKind::InvalidArgument, 'pixCode.build', "pixCode.build: bad {$name}");
+                throw BrasilInterfaceException::badArgument('pixCode.build', $name, "bad {$name}");
             }
         }
     }

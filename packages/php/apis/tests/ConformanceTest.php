@@ -85,6 +85,10 @@ final class ConformanceTest extends TestCase
             self::assertSame(['error'], array_keys($got));
             $seen = self::asArray($got['error']);
             self::assertSame([$want['kind'] ?? null, $fn], [$seen['kind'] ?? null, $seen['function'] ?? null]);
+            self::assertTrue(is_string($seen['message'] ?? null) && $seen['message'] !== '');
+            self::assertArrayHasKey('rule', $seen);
+            self::assertNull($seen['rule']);
+            self::assertSame(($want['kind'] ?? null) === 'invalid_argument', is_string($seen['field'] ?? null));
             self::assertRetryAfter($want, $seen);
         } elseif (array_key_exists('matches', $expect)) {
             self::assertArrayHasKey('returns', $got);

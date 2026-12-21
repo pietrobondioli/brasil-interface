@@ -40,7 +40,7 @@ final class Date
         $fn = 'date.getHolidays';
         $rows = self::rowsFor($fn, $uf);
         if (!\is_int($year) || $year < 1 || $year > 9999) {
-            throw new BrasilInterfaceException(ErrorKind::InvalidArgument, $fn, "{$fn}: year must be 1 to 9999");
+            throw BrasilInterfaceException::badArgument($fn, 'year', 'year must be 1 to 9999');
         }
         $found = [];
         foreach ($rows as $row) {
@@ -49,7 +49,7 @@ final class Date
                 $found[] = new Holiday($date, (string) $row[5], $row[0]);
             }
         }
-        \usort($found, static fn(Holiday $a, Holiday $b): int => \strcmp("{$a->date} {$a->scope}", "{$b->date} {$b->scope}"));
+        \usort($found, static fn(Holiday $a, Holiday $b): int => \strcmp("{$a->date} {$a->scope} {$a->name}", "{$b->date} {$b->scope} {$b->name}"));
 
         return $found;
     }

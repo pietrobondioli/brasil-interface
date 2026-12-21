@@ -59,7 +59,13 @@ final class PixCodeTest extends TestCase
     public function testBuildRejectsATemplateOverTheLengthLimit(): void
     {
         $fields = new PixCodeInput(pixKey: str_repeat('k', 77), merchantName: 'Fulano', merchantCity: 'BRASILIA', description: str_repeat('d', 72));
-        $this->expectKind(ErrorKind::InvalidArgument, fn() => PixCode::build($fields));
+        try {
+            PixCode::build($fields);
+            self::fail('expected invalid_argument');
+        } catch (BrasilInterfaceException $e) {
+            self::assertSame(ErrorKind::InvalidArgument, $e->kind);
+            self::assertSame('description', $e->field);
+        }
     }
 
     public function testReadsTheSpecPayloads(): void
@@ -82,6 +88,8 @@ final class PixCodeTest extends TestCase
     public function testNonStringsAndBadPrintableAreShapeErrors(): void
     {
         self::assertFalse(PixCode::isValid(42));
+        self::assertFalse(PixCode::isValid("\xff"));
+        $this->expectKind(ErrorKind::InvalidInput, fn() => PixCode::getInfo("\xff"));
         $this->expectKind(ErrorKind::InvalidInput, fn() => PixCode::getInfo(42));
         $this->expectKind(ErrorKind::InvalidInput, fn() => PixCode::getInfo(self::STATIC . "\x01"));
         $this->expectKind(ErrorKind::InvalidInput, fn() => PixCode::getInfo(str_repeat('A', 513)));

@@ -130,13 +130,12 @@ def test_helper_lines_checks_the_type_and_throws_invalid_argument() -> None:
         assert signature in text
         assert f"        if ({test}) {{" in text
         assert f'{want}");' in text
-        assert r"\BrasilInterface\BrasilInterfaceException(" in text
+        assert r"\BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, " in text
 
 
 def test_helper_lines_uses_the_apis_exception_in_the_apis_package() -> None:
     text = "\n".join(php.helper_lines(APIS, "flag"))
-    assert r"\BrasilInterface\Apis\BrasilInterfaceApiException(" in text
-    assert r"\BrasilInterface\Apis\ApiErrorKind::InvalidArgument" in text
+    assert r"\BrasilInterface\Apis\BrasilInterfaceApiException::badArgument($fn, $name, " in text
 
 
 def test_field_helper_reads_an_optional_field_as_optional_text() -> None:

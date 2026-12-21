@@ -37,7 +37,7 @@ final class Registry
             return $value;
         }
 
-        throw new \BrasilInterface\Apis\BrasilInterfaceApiException(\BrasilInterface\Apis\ApiErrorKind::InvalidArgument, $fn, "{$fn}: {$name} must be a string");
+        throw \BrasilInterface\Apis\BrasilInterfaceApiException::badArgument($fn, $name, "{$name} must be a string");
     }
 
     /** @param array<mixed> $given */
@@ -49,6 +49,6 @@ final class Registry
             return $value;
         }
 
-        throw new \BrasilInterface\Apis\BrasilInterfaceApiException(\BrasilInterface\Apis\ApiErrorKind::InvalidArgument, $fn, "{$fn}: {$name} must be a number of seconds");
+        throw \BrasilInterface\Apis\BrasilInterfaceApiException::badArgument($fn, $name, "{$name} must be a number of seconds");
     }
 }

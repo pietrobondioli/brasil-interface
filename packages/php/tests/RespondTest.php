@@ -32,29 +32,66 @@ final class RespondTest extends TestCase
         self::assertSame($malformed, Respond::line('"cpf.isValid"'));
         self::assertSame($malformed, Respond::line('[]'));
         self::assertSame($malformed, Respond::line('{"fn":"cpf.isValid","args":"52998224725"}'));
-        self::assertSame($malformed, Respond::line('{"fn":"cpf.isValid","options":"strict"}'));
+    }
+
+    public function testOptionsThatAreNotAnObjectAreInvalidArgumentNamingOptions(): void
+    {
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'cpf.isValid',
+                'message' => 'cpf.isValid: options must be an object',
+                'rule' => null,
+                'field' => 'options',
+            ]],
+            Respond::line('{"fn":"cpf.isValid","options":"strict"}'),
+        );
     }
 
     public function testAnOptionOfTheWrongTypeIsInvalidArgument(): void
     {
         self::assertSame(
-            ['error' => ['kind' => 'invalid_argument', 'function' => 'cpf.format']],
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'cpf.format',
+                'message' => 'cpf.format: obfuscate must be true or false',
+                'rule' => null,
+                'field' => 'obfuscate',
+            ]],
             Respond::line('{"fn":"cpf.format","args":["52998224725"],"options":{"obfuscate":"yes"}}'),
         );
         self::assertSame(
-            ['error' => ['kind' => 'invalid_argument', 'function' => 'voterId.isValid']],
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'voterId.isValid',
+                'message' => 'voterId.isValid: mode must be a string',
+                'rule' => null,
+                'field' => 'mode',
+            ]],
             Respond::line('{"fn":"voterId.isValid","args":["102345670388"],"options":{"mode":true}}'),
         );
         self::assertSame(
-            ['error' => ['kind' => 'invalid_argument', 'function' => 'date.isHoliday']],
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'date.isHoliday',
+                'message' => 'date.isHoliday: uf must be a string',
+                'rule' => null,
+                'field' => 'uf',
+            ]],
             Respond::line('{"fn":"date.isHoliday","args":["2026-01-01"],"options":{"uf":5}}'),
         );
     }
 
-    public function testBrasilInterfaceErrorsCarryOnlyKindAndFunction(): void
+    public function testBrasilInterfaceErrorsCarryTheFiveFields(): void
     {
         self::assertSame(
-            ['error' => ['kind' => 'invalid_check_digit', 'function' => 'cpf.getInfo']],
+            ['error' => [
+                'kind' => 'invalid_check_digit',
+                'function' => 'cpf.getInfo',
+                'message' => 'cpf.getInfo: check digits do not match',
+                'rule' => null,
+                'field' => null,
+            ]],
             Respond::line('{"fn":"cpf.getInfo","args":["52998224726"]}'),
         );
     }
@@ -76,7 +113,13 @@ final class RespondTest extends TestCase
     public function testAPixFieldOfTheWrongTypeIsInvalidArgument(): void
     {
         self::assertSame(
-            ['error' => ['kind' => 'invalid_argument', 'function' => 'pixCode.build']],
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'pixCode.build',
+                'message' => 'pixCode.build: pixKey must be a string',
+                'rule' => null,
+                'field' => 'pixKey',
+            ]],
             Respond::line('{"fn":"pixCode.build","args":[{"pixKey":5,"merchantName":"A","merchantCity":"B"}]}'),
         );
     }

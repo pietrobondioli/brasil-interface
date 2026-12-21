@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace BrasilInterface\Apis\Internal;
 
-use BrasilInterface\Apis\ApiErrorKind;
 use BrasilInterface\Apis\BrasilInterfaceApiException;
 
 /** The UF and IBGE code arguments (C-NORM-2, C-NORM-9, ibge.R2). This package does not import the core. */
@@ -25,7 +24,7 @@ final class Text
         $code = self::trimmed($value);
         $uf = \strtoupper($code);
         if (\preg_match('/\A[A-Za-z]{2}\z/', $code) !== 1 || !\in_array($uf, self::UFS, true)) {
-            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidArgument, $fn, "{$fn}: uf is not one of the 27 codes");
+            throw BrasilInterfaceApiException::badArgument($fn, 'uf', 'uf is not one of the 27 codes');
         }
 
         return $uf;
@@ -36,7 +35,7 @@ final class Text
     {
         $code = self::trimmed($value);
         if (\preg_match('/\A[0-9]{7}\z/', $code) !== 1) {
-            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidArgument, $fn, "{$fn}: code is not 7 digits");
+            throw BrasilInterfaceApiException::badArgument($fn, 'code', 'code is not 7 digits');
         }
 
         return $code;

@@ -11,7 +11,17 @@ final class BrasilInterfaceException extends \UnexpectedValueException
         public readonly ErrorKind $kind,
         public readonly string $function,
         string $message,
+        /** The id of the spec rule that failed. Nothing fills it yet, so it is null (C-ERR-3). */
+        public readonly ?string $rule = null,
+        /** On invalid_argument, the argument, option or record field that is wrong (C-ERR-3). */
+        public readonly ?string $field = null,
     ) {
         parent::__construct($message);
+    }
+
+    /** invalid_argument for a bad argument, option or record field. The field is required, so no call forgets it (C-ERR-3). */
+    public static function badArgument(string $function, string $field, string $message): self
+    {
+        return new self(ErrorKind::InvalidArgument, $function, "{$function}: {$message}", field: $field);
     }
 }

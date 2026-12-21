@@ -53,8 +53,13 @@ final class ConformanceTest extends TestCase
         $expect = self::asArray($case['expect'] ?? []);
 
         if (array_key_exists('error', $expect)) {
-            $want = ['error' => ['kind' => self::asArray($expect['error'])['kind'] ?? null, 'function' => $case['fn']]];
-            self::assertSame(self::canon($want), self::canon($got));
+            $kind = self::asArray($expect['error'])['kind'] ?? null;
+            $seen = self::asArray($got['error'] ?? null);
+            self::assertSame([$kind, $case['fn']], [$seen['kind'] ?? null, $seen['function'] ?? null]);
+            self::assertTrue(is_string($seen['message'] ?? null) && $seen['message'] !== '');
+            self::assertArrayHasKey('rule', $seen);
+            self::assertNull($seen['rule']);
+            self::assertSame($kind === 'invalid_argument', is_string($seen['field'] ?? null));
         } elseif (array_key_exists('matches', $expect)) {
             self::assertArrayHasKey('returns', $got);
             self::assertIsString($got['returns']);
