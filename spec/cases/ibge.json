@@ -933,6 +933,27 @@
     "rule": "C-NET-2"
    },
    "fixture": "sem-requisicao"
+  },
+  {
+   "id": "ibge.listStates.0008",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "userAgent": "a\r\nX-Other: 1"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NET-2"
+   },
+   "fixture": "sem-requisicao"
   }
  ]
 }
