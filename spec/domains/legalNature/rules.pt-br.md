@@ -33,7 +33,7 @@ O que as fontes **não** resolvem: os códigos, o formato deles, as descrições
 | `legalNature.format` | format · **pendente** | `(value: string) -> string` | nenhuma informada | Sem doc de comportamento ainda |
 | `legalNature.generate` | generate · **pendente** | `(options?) -> string` | nenhuma informada | Sem doc de comportamento ainda |
 | `legalNature.get` | lookup · **pendente** | `(key: string) -> Record \| none` | nenhuma informada | Sem doc de comportamento ainda |
-| `legalNature.listByCategory` | list · **pendente** | `(filter, options?) -> Record[]` | nenhuma informada | Sem doc de comportamento ainda |
+| `legalNature.listByCategory` | list · **pendente** | `(category, options?) -> Record[]` | nenhuma informada | Sem doc de comportamento ainda |
 | `legalNature.parse` | parse · **pendente** | `(value: string) -> string` | nenhuma informada | Sem doc de comportamento ainda |
 
 As assinaturas das funções sem doc de comportamento vêm só do tipo do catálogo. As regras delas ainda não estão escritas aqui.

@@ -33,7 +33,7 @@ What the sources do **not** settle: the codes, their format, the descriptions, t
 | `legalNature.format` | format · **pending** | `(value: string) -> string` | none stated | No behaviour doc yet |
 | `legalNature.generate` | generate · **pending** | `(options?) -> string` | none stated | No behaviour doc yet |
 | `legalNature.get` | lookup · **pending** | `(key: string) -> Record \| none` | none stated | No behaviour doc yet |
-| `legalNature.listByCategory` | list · **pending** | `(filter, options?) -> Record[]` | none stated | No behaviour doc yet |
+| `legalNature.listByCategory` | list · **pending** | `(category, options?) -> Record[]` | none stated | No behaviour doc yet |
 | `legalNature.parse` | parse · **pending** | `(value: string) -> string` | none stated | No behaviour doc yet |
 
 Signatures of the functions without a behaviour doc come from the catalog kinds only. Their rules are not written here yet.
