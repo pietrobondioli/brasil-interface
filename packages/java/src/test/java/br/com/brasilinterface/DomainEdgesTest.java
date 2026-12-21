@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.OptionalLong;
@@ -149,6 +151,170 @@ class DomainEdgesTest {
                 + "62070503***"
                 + "2605xxxxx"
                 + "6304ABCD"));
+  }
+
+  @Test
+  void goodFridaysOverSeveralCenturies() {
+    // Good Friday is two days before Easter, which moves with the lunar year (date.R11).
+    for (String day :
+        List.of(
+            "1818-03-20",
+            "1886-04-23",
+            "1943-04-23",
+            "1954-04-16",
+            "1981-04-17",
+            "2008-03-21",
+            "2016-03-25",
+            "2038-04-23",
+            "2049-04-16",
+            "2076-04-17",
+            "2100-03-26",
+            "2285-03-20",
+            "1605-04-08",
+            "1612-04-20",
+            "1615-04-17",
+            "1653-04-11")) {
+      assertTrue(BrDate.isHoliday(day), day);
+    }
+  }
+
+  @Test
+  void holidayYearsRunFrom1To9999() {
+    assertFalse(BrDate.getHolidays(1).isEmpty());
+    assertFalse(BrDate.getHolidays(9999).isEmpty());
+    for (long year : new long[] {0, 10_000}) {
+      assertEquals(
+          ErrorKind.INVALID_ARGUMENT,
+          assertThrows(BrasilInterfaceException.class, () -> BrDate.getHolidays(year)).getKind());
+    }
+  }
+
+  @Test
+  void optionBuildersKeepWhatTheyAreGiven() {
+    assertEquals(Mode.STRICT, Ie.IsValidOptions.builder().mode(Mode.STRICT).build().mode());
+    assertTrue(Pis.GenerateOptions.builder().formatted(true).build().formatted());
+    assertTrue(Cnpj.GenerateOptions.builder().formatted(true).build().formatted());
+    assertEquals(Optional.of("SP"), BrDate.IsHolidayOptions.builder().uf("SP").build().uf());
+    assertEquals(
+        Fourteen.CATORZE,
+        BrCurrency.ConvertToWordsOptions.builder().fourteen(Fourteen.CATORZE).build().fourteen());
+    assertEquals(
+        Optional.of("2026-06-15"),
+        Boleto.GetInfoOptions.builder().asOf("2026-06-15").build().asOf());
+  }
+
+  @Test
+  void ieAndVoterIdCheckTheirDigits() {
+    assertFalse(Ie.isValid("123", "SP"));
+    // Remainder 10 takes check digit 0 only: 3 is refused, 0 is taken.
+    assertFalse(VoterId.isValid("788762321031"));
+    assertTrue(VoterId.isValid("788762321007"));
+  }
+
+  @Test
+  void municipalityNamesFoldAccentsAndCaseLetterByLetter() {
+    assertEquals(Optional.of("5100201"), Municipality.getCodeByName("água boa", "MT"));
+    assertEquals(Optional.of("5100201"), Municipality.getCodeByName("ÁGUA BOA", "MT"));
+    assertEquals(Optional.of("1100015"), Municipality.getCodeByName("alta floresta d'oeste", "RO"));
+    assertEquals(Optional.of("1600402"), Municipality.getCodeByName("mazagao", "AP"));
+    assertEquals(Optional.of("1600402"), Municipality.getCodeByName("MAZAGÃO", "AP"));
+    assertEquals(Optional.of("2933307"), Municipality.getCodeByName("VITÓRIA DA CONQUISTA", "BA"));
+    assertEquals(Optional.of("4205407"), Municipality.getCodeByName("florianopolis", "SC"));
+    assertEquals(Optional.of("3530706"), Municipality.getCodeByName("mogi guacu", "SP"));
+    assertEquals(Optional.of("5208707"), Municipality.getCodeByName("GOIÂNIA", "GO"));
+  }
+
+  @Test
+  void spacesCollapseAndAsciiLettersFoldUpper() {
+    assertEquals("a b c", Normalise.collapse("  a   b\u00a0c\t"));
+    assertEquals("a b", Normalise.collapse("a b"));
+    assertEquals("AAAAAAAAAAAA35", Cnpj.parse("aaaaaaaaaaaa35"));
+    assertEquals("ZZZZZZZZZZZZ35", Cnpj.parse("zzzzzzzzzzzz35"));
+  }
+
+  @Test
+  void rowsKeepEveryNonBlankLine() {
+    assertEquals(
+        List.of(List.of("a", "b"), List.of("c", "d")),
+        Rows.of(List.of("a|b\n\nc|d\n")).stream().map(Arrays::asList).toList());
+  }
+
+  @Test
+  void isoDatesKeepTheWholeRangeFrom0001To9999() {
+    assertTrue(IsoDate.parseDay("0001-01-01").isPresent());
+    assertTrue(IsoDate.parseDay("9999-12-31").isPresent());
+    assertTrue(IsoDate.parseDay("0000-12-31").isEmpty());
+    long first = LocalDate.of(1, 1, 1).toEpochDay();
+    long last = LocalDate.of(9999, 12, 31).toEpochDay();
+    assertTrue(IsoDate.inRange(first) && IsoDate.inRange(last));
+    assertFalse(IsoDate.inRange(first - 1) || IsoDate.inRange(last + 1));
+  }
+
+  @Test
+  void twentyAndFourteenInWordsFollowTheirRules() {
+    assertEquals("vinte reais", BrCurrency.convertToWords("20.00"));
+    assertEquals("quatorze reais", BrCurrency.convertToWords("14.00"));
+    assertEquals(
+        "catorze reais",
+        BrCurrency.convertToWords(
+            "14.00",
+            BrCurrency.ConvertToWordsOptions.builder().fourteen(Fourteen.CATORZE).build()));
+  }
+
+  @Test
+  void bankDueDateOnTheLastTwoDaysOfItsWindowIsKept() {
+    Boleto.GetInfoOptions asOf2026 = Boleto.GetInfoOptions.builder().asOf("2026-06-15").build();
+    Boleto.GetInfoOptions asOf1999 = Boleto.GetInfoOptions.builder().asOf("1999-03-01").build();
+    assertEquals(
+        Optional.of("2038-10-10"),
+        Boleto.getInfo("00195597800000123450000001234567890123456789", asOf2026).dueDate());
+    assertEquals(
+        Optional.of("2038-10-09"),
+        Boleto.getInfo("00191597700000123450000001234567890123456789", asOf2026).dueDate());
+    assertEquals(
+        Optional.of("2011-06-26"),
+        Boleto.getInfo("00191501000000123450000001234567890123456789", asOf1999).dueDate());
+    assertEquals(
+        Optional.of("2011-06-25"),
+        Boleto.getInfo("00196500900000123450000001234567890123456789", asOf1999).dueDate());
+  }
+
+  @Test
+  void pixTemplatesFrom26To51AndTheCrc() {
+    // Template 26 and template 51 are both read.
+    assertTrue(
+        PixCode.isValid(
+            "00020126330014br.gov.bcb.pix0111123456789015204000053039865802BR5910LOJA TESTE"
+                + "6009SAO PAULO62070503***630414D5"));
+    assertTrue(
+        PixCode.isValid(
+            "00020151330014br.gov.bcb.pix0111123456789015204000053039865802BR5910LOJA TESTE"
+                + "6009SAO PAULO62070503***6304EC14"));
+    // A second template with no GUI field makes the payload invalid.
+    assertFalse(
+        PixCode.isValid(
+            "00020126330014br.gov.bcb.pix01111234567890127150111123456789015204000053039865802BR"
+                + "5910LOJA TESTE6009SAO PAULO62070503***6304951A"));
+    // The CRC of this name passes through the state 0x8000.
+    assertTrue(
+        PixCode.isValid(
+            "00020126330014br.gov.bcb.pix0111123456789015204000053039865802BR5910YZLUGMXMGA"
+                + "6009SAO PAULO62070503***6304EF7D"));
+  }
+
+  @Test
+  void pixDescriptionIsChecked() {
+    PixCode.PixCodeInput bad =
+        new PixCode.PixCodeInput(
+            "12345678901",
+            "LOJA",
+            "SAO PAULO",
+            Optional.empty(),
+            Optional.empty(),
+            Optional.of("é"));
+    assertEquals(
+        ErrorKind.INVALID_ARGUMENT,
+        assertThrows(BrasilInterfaceException.class, () -> PixCode.build(bad)).getKind());
   }
 
   /** A PixCodeInput with the given components, null ones included, which NullAway would refuse. */
