@@ -1,4 +1,4 @@
-# Lint and type settings for the repo's own Python: scripts/ and tools/ (packages/python has its own).
+# Lint and type settings for the repo's own Python: scripts/, tools/ and spec/tools/ (packages/python has its own).
 [tool.ruff]
 line-length = 120
 target-version = "py313"
@@ -28,5 +28,7 @@ ignore = [
 [tool.pyright]
 typeCheckingMode = "strict"
 pythonVersion = "3.13"
-include = ["scripts", "tools"]
+include = ["scripts", "tools", "spec/tools"]
+# spec/tools/descriptor.py puts this folder on sys.path (-I leaves the script dir out), so its imports resolve here too.
+extraPaths = ["spec/tools/reference"]
 exclude = ["**/node_modules", "**/__pycache__"]

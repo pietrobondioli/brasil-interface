@@ -9,7 +9,7 @@ SHELL := bash
 BASE ?= origin/main
 UNIT ?=
 UNIT_DIR = $(shell python3 -I scripts/ci_plan.py --dir $(UNIT))
-PY_DIRS = scripts
+PY_DIRS = scripts spec/tools
 
 help: ## List targets
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -25,7 +25,7 @@ scripts-test: ## Tests for scripts/ (tools/ is its own unit)
 contracts: ## Contract interpreter over every contract case (gaps = facts the contract JSON lacks)
 	python3 -E -s -m tools.contract.check
 
-py-lint: ## Format check, ruff ALL and pyright strict on the repo's own Python (scripts/, tools/)
+py-lint: ## Format check, ruff ALL and pyright strict on the repo's own Python (scripts/, spec/tools/)
 	ruff format --check $(PY_DIRS)
 	ruff check $(PY_DIRS)
 	pyright $(PY_DIRS)

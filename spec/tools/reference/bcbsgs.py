@@ -1,78 +1,94 @@
 """Reference client for bcbSgs.getSeries (domains/bcbSgs/rules.pt-br.md), run against recorded fixtures."""
+
 import datetime as dt
 import re
+from typing import Any
 
-from norm import Err
-from network import base_url, get
+from network import NOT_FOUND, Http, base_url, get
+from norm import JSON, RefError
+
+WINDOW_YEARS = 10  # bcbSgs.R3
+MAX_CODE = 2**53  # bcbSgs.R1: codes are below 2^53
+VALOR = r"-?[0-9]+(\.[0-9]+)?"  # bcbSgs.R5: a decimal string, no exponent
 
 
-def iso(s):
+def iso(s: object) -> dt.date:
+    """bcbSgs.R2: an ISO date that exists, else invalid_input."""
     if not isinstance(s, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", s):
-        raise Err("invalid_input")
+        raise RefError(kind="invalid_input")
     try:
         return dt.date.fromisoformat(s)
     except ValueError:
-        raise Err("invalid_input") from None
+        raise RefError(kind="invalid_input") from None
 
 
-def ten_years_later(d):
+def ten_years_later(d: dt.date) -> dt.date:
+    """Return the same day ten years later, or 1 March on a 29 February."""
     try:
-        return d.replace(year=d.year + 10)
+        return d.replace(year=d.year + WINDOW_YEARS)
     except ValueError:  # 29 February: the window ends the day before 1 March
-        return dt.date(d.year + 10, 3, 1)
+        return dt.date(d.year + WINDOW_YEARS, 3, 1)
 
 
-def windows(start, end):
+def windows(start: dt.date, end: dt.date) -> list[tuple[dt.date, dt.date]]:
     """bcbSgs.R3: consecutive windows of at most 10 years, in date order."""
-    out = []
-    while end.year - start.year >= 10 and ten_years_later(start) <= end:  # never past year 9999
+    out: list[tuple[dt.date, dt.date]] = []
+    while end.year - start.year >= WINDOW_YEARS and ten_years_later(start) <= end:  # never past year 9999
         last = ten_years_later(start) - dt.timedelta(days=1)
         out.append((start, last))
         start = last + dt.timedelta(days=1)
-    return out + [(start, end)]
+    return [*out, (start, end)]
 
 
-def dmy(d):
+def dmy(d: dt.date) -> str:
+    """Format a date as dd/MM/yyyy, with the year always four digits."""
     return f"{d.day:02d}/{d.month:02d}/{d.year:04d}"  # strftime does not pad years below 1000
 
 
-def points(body):
+def points(body: JSON) -> list[dict[str, str]]:
     """bcbSgs.R5: [{data, valor}] -> [{date, value}]; any other shape is upstream."""
     if not isinstance(body, list):
-        raise Err("upstream")
-    out = []
+        raise RefError(kind="upstream")
+    out: list[dict[str, str]] = []
     for p in body:
-        if not isinstance(p, dict) or not isinstance(p.get("data"), str) or not isinstance(p.get("valor"), str):
-            raise Err("upstream")
-        if not re.fullmatch(r"-?[0-9]+(\.[0-9]+)?", p["valor"]):
-            raise Err("upstream")
-        d, m, y = p["data"].split("/")
-        out.append({"date": f"{y}-{m}-{d}", "value": p["valor"]})
+        if not isinstance(p, dict):
+            raise RefError(kind="upstream")
+        data, valor = p.get("data"), p.get("valor")
+        if not isinstance(data, str) or not isinstance(valor, str) or not re.fullmatch(VALOR, valor):
+            raise RefError(kind="upstream")
+        d, m, y = data.split("/")
+        out.append({"date": f"{y}-{m}-{d}", "value": valor})
     return out
 
 
-def get_series(contract, http, code, start, end, opts):
+def get_series(
+    contract: dict[str, Any], http: Http, code: object, dates: tuple[object, object], opts: dict[str, Any]
+) -> list[dict[str, str]]:
+    """Return the points of series `code` between two dates, window by window."""
     base = base_url(opts, "https://api.bcb.gov.br")  # options first (C-SIG-12)
-    if not isinstance(code, int) or isinstance(code, bool) or not 1 <= code < 2**53:
-        raise Err("invalid_argument")
+    start, end = dates
+    if not isinstance(code, int) or isinstance(code, bool) or not 1 <= code < MAX_CODE:
+        raise RefError(kind="invalid_argument")
     a, b = iso(start), iso(end)
     if a > b:
-        raise Err("invalid_argument")
+        raise RefError(kind="invalid_argument")
     req = contract["functions"]["getSeries"]["request"]
-    out = []
+    out: list[dict[str, str]] = []
     for w0, w1 in windows(a, b):
         query = {"formato": "json", "dataInicial": dmy(w0), "dataFinal": dmy(w1)}
-        url = req["url"].replace("{baseUrl}", base).replace("{code}", str(code))
+        url: str = req["url"].replace("{baseUrl}", base).replace("{code}", str(code))
         url += "?" + "&".join(f"{k}={query[k]}" for k in req["query"])
         status, body = get(http, url)
-        if status == 404:
+        if status == NOT_FOUND:
             if isinstance(body, dict) and "erro" in body:  # R6: this window has no values
                 continue
-            raise Err("not_found")  # R7
+            raise RefError(kind="not_found")  # R7
         out += points(body)
     return sorted(out, key=lambda p: p["date"])
 
 
-def answer(contract, case, http):
+def answer(contract: dict[str, Any], case: dict[str, Any], http: Http) -> dict[str, object]:
+    """Answer one bcbSgs.getSeries case with `returns`, or raise the error kind."""
     a = case["args"]
-    return {"returns": get_series(contract, http, a[0], a[1], a[2], case.get("options") or {})}
+    opts: dict[str, Any] = case.get("options") or {}
+    return {"returns": get_series(contract, http, a[0], (a[1], a[2]), opts)}
