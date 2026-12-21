@@ -32,7 +32,7 @@ Map<String, Object?> respond(String line) {
         throw badArgument(fn, key, 'unknown option $key');
       }
     }
-    return {'returns': registry[fn]!(args, options)};
+    return {'returns': registry[fn]!(args, Options(fn, options))};
   } on BrasilInterfaceException catch (e) {
     return {
       'error': {

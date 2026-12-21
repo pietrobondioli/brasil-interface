@@ -71,14 +71,40 @@ def option_lines(d: model.Domain, o: model.Option) -> list[str]:
     name = names.camel(o.name)
     if o.enum_values:
         return [
-            f"final {name}Name = (o['{o.name}'] ?? '{o.default}') as String;",
+            f"final {name}Name = o.read('{o.name}', '{o.default}');",
             f"final {name} = {option_type(d, o)}.values.byName({name}Name);",
         ]
     if o.type == "bool":
-        return [f"final {name} = (o['{o.name}'] ?? {str(o.default).lower()}) as bool;"]
+        return [f"final {name} = o.read('{o.name}', {str(o.default).lower()});"]
     if o.type == "int":
-        return [f"final {name} = Duration(seconds: (o['{o.name}'] ?? {o.default}) as int);"]
-    return [f"final {name} = o['{o.name}'] as String?;"]
+        return [f"final {name} = Duration(seconds: o.read('{o.name}', {o.default}));"]
+    return [f"final {name} = o.read<String?>('{o.name}', null);"]
+
+
+def options_class() -> list[str]:
+    """Return the class the adapters read options from. A null passes only where the type is nullable (C-OPT-2)."""
+    return [
+        "/// The options of one request, for the function [fn].",
+        "final class Options {",
+        "  /// Creates the options of a request.",
+        "  const new(this.fn, this.values);",
+        "",
+        "  /// The function id.",
+        "  final String fn;",
+        "",
+        "  /// The JSON object of the request.",
+        "  final Map<String, Object?> values;",
+        "",
+        "  /// The option [key], or [fallback] when the request leaves it out. A value",
+        "  /// of another type is `invalid_argument`.",
+        "  T read<T>(String key, T fallback) {",
+        "    final value = values.containsKey(key) ? values[key] : fallback;",
+        "    if (value is T) return value;",
+        "    throw badArgument(fn, key, 'option $key has the wrong type');",
+        "  }",
+        "}",
+        "",
+    ]
 
 
 def argument_line(fn: str, p: model.Param, i: int) -> str:
@@ -179,12 +205,9 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
             helpers += [*json_helper(d, record), ""]
         for record in model.records_in(d, [x["type"] for f in d.functions for x in f.params]):
             helpers += record_helper(d, record)
-    reads_records = any(model.record_name(x["type"]) for d in domains for f in d.functions for x in f.params)
-    head = imports(p, domains)
-    if reads_records:
-        head = sorted([*head, f"import 'package:{p.name}/src/errors.dart';"])
+    head = sorted([*imports(p, domains), f"import 'package:{p.name}/src/errors.dart';"])
     result = "Future<Object?>" if p.is_async else "Object?"
-    typedef = fit(f"typedef Entry = {result} Function(", ["List<Object?> a", "Map<String, Object?> o"], ");")
+    typedef = fit(f"typedef Entry = {result} Function(", ["List<Object?> a", "Options o"], ");")
     return "\n".join(
         [
             f"// {model.HEADER}",
@@ -193,6 +216,7 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
             "/// One eval call: the JSON arguments and options in, the result out.",
             *typedef,
             "",
+            *options_class(),
             *declared(domains),
             *helpers,
             "/// Every public function by id, as the eval program dispatches it.",

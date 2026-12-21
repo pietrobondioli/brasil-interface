@@ -122,7 +122,7 @@ def test_option_lines_read_an_enum_by_name() -> None:
     d = make_domain([])
     opt = model.Option("mode", "enum<permissive,strict>", "permissive")
     assert dart.option_lines(d, opt) == [
-        "final modeName = (o['mode'] ?? 'permissive') as String;",
+        "final modeName = o.read('mode', 'permissive');",
         "final mode = demo.Mode.values.byName(modeName);",
     ]
 
@@ -130,21 +130,21 @@ def test_option_lines_read_an_enum_by_name() -> None:
 def test_option_lines_read_a_bool_with_its_default() -> None:
     opt = model.Option("obfuscate", "bool", default=False)
     assert dart.option_lines(make_domain([]), opt) == [
-        "final obfuscate = (o['obfuscate'] ?? false) as bool;",
+        "final obfuscate = o.read('obfuscate', false);",
     ]
 
 
 def test_option_lines_read_a_time_in_seconds_as_a_duration() -> None:
     opt = model.Option("timeout", "int", default=10)
     assert dart.option_lines(make_domain([]), opt) == [
-        "final timeout = Duration(seconds: (o['timeout'] ?? 10) as int);",
+        "final timeout = Duration(seconds: o.read('timeout', 10));",
     ]
 
 
 def test_option_lines_read_any_other_option_as_a_nullable_string() -> None:
     opt = model.Option("baseUrl", "string", "https://x")
     assert dart.option_lines(make_domain([]), opt) == [
-        "final baseUrl = o['baseUrl'] as String?;",
+        "final baseUrl = o.read<String?>('baseUrl', null);",
     ]
 
 
@@ -209,7 +209,7 @@ def test_registry_entry_reads_an_option_before_the_call() -> None:
     fn = make_fn(params=[], options=[model.Option("obfuscate", "bool", default=False)])
     assert dart.registry_entry(CORE, make_domain([]), fn) == [
         "  'demo.check': (a, o) {",
-        "    final obfuscate = (o['obfuscate'] ?? false) as bool;",
+        "    final obfuscate = o.read('obfuscate', false);",
         "    return demo.check(obfuscate: obfuscate);",
         "  },",
     ]
@@ -296,7 +296,8 @@ def test_registry_lists_the_record_helpers_and_every_entry() -> None:
     text = dart.registry(CORE, [domain])
     assert text.startswith(f"// {model.HEADER}\n")
     assert "import 'package:brasil_interface/demo.dart' as demo;" in text
-    assert "src/errors.dart" not in text
+    assert "import 'package:brasil_interface/src/errors.dart';" in text
+    assert "  T read<T>(String key, T fallback) {" in text
     assert "Map<String, Object?> _jsonInfo(demo.Info r) => {'uf': r.uf};" in text
     assert "typedef Entry = Object? Function(" in text
     assert "  'demo.check': (a, o) {" in text
@@ -305,7 +306,6 @@ def test_registry_lists_the_record_helpers_and_every_entry() -> None:
 def test_registry_adds_an_argument_record_helper_when_one_is_read() -> None:
     fn = make_fn(params=[{"name": "fields", "type": "record<Info>"}])
     text = dart.registry(CORE, [make_domain([fn], {"Info": {"uf": "string"}})])
-    assert "import 'package:brasil_interface/src/errors.dart';" in text
     assert "final arg0 = _info(a[0]! as Map<String, Object?>, 'demo.check');" in text
 
 

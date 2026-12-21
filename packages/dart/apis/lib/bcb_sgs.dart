@@ -29,14 +29,15 @@ const int _maxSafe = 9007199254740991; // R1: 2^53 - 1
 final RegExp _replyDate = RegExp(r'^([0-9]{2})/([0-9]{2})/([0-9]{4})$');
 final RegExp _decimal = RegExp(r'^-?[0-9]+(?:\.[0-9]+)?$');
 
-/// The day of [value], or `invalid_input` (bcbSgs.R2).
-int _dayOf(String fn, String value) {
+/// The day of [value], or `invalid_input` naming [field] (bcbSgs.R2).
+int _dayOf(String fn, String field, String value) {
   final day = parseDay(value);
   if (day == null) {
     throw BrasilInterfaceApiException(
       ErrorKind.invalidInput,
       fn,
       '$fn: not an ISO date: $value',
+      field: field,
     );
   }
   return day;
@@ -111,8 +112,8 @@ Future<List<SeriesPoint>> getSeries(
   if (code < 1 || code > _maxSafe) {
     throw badArgument(fn, 'code', 'code must be 1 or more');
   }
-  final start = _dayOf(fn, startDate);
-  final end = _dayOf(fn, endDate);
+  final start = _dayOf(fn, 'startDate', startDate);
+  final end = _dayOf(fn, 'endDate', endDate);
   if (start > end) {
     throw badArgument(fn, 'startDate', 'startDate is after endDate');
   }

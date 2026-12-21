@@ -61,12 +61,14 @@ void _expectSame(Map<String, Object?> got, Map<String, Object?> c) {
     expect(err['function'], fn);
     expect(err['message'], isNotEmpty);
     expect(err, containsPair('rule', isNull));
+    // invalid_input may name its argument (C-ERR-3).
     expect(
       err,
-      containsPair(
-        'field',
-        want['kind'] == 'invalid_argument' ? isNotEmpty : isNull,
-      ),
+      containsPair('field', switch (want['kind']) {
+        'invalid_argument' => isNotEmpty,
+        'invalid_input' => anyOf(isNull, isNotEmpty),
+        _ => isNull,
+      }),
     );
     final wait = want['retryAfter'];
     if (wait is num) {

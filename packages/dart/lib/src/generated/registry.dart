@@ -14,7 +14,27 @@ import 'package:brasil_interface/src/errors.dart';
 import 'package:brasil_interface/voter_id.dart' as voter_id;
 
 /// One eval call: the JSON arguments and options in, the result out.
-typedef Entry = Object? Function(List<Object?> a, Map<String, Object?> o);
+typedef Entry = Object? Function(List<Object?> a, Options o);
+
+/// The options of one request, for the function [fn].
+final class Options {
+  /// Creates the options of a request.
+  const new(this.fn, this.values);
+
+  /// The function id.
+  final String fn;
+
+  /// The JSON object of the request.
+  final Map<String, Object?> values;
+
+  /// The option [key], or [fallback] when the request leaves it out. A value
+  /// of another type is `invalid_argument`.
+  T read<T>(String key, T fallback) {
+    final value = values.containsKey(key) ? values[key] : fallback;
+    if (value is T) return value;
+    throw badArgument(fn, key, 'option $key has the wrong type');
+  }
+}
 
 /// The option names each function declares (C-OPT-1). The JSON boundary
 /// rejects any other key.
@@ -136,7 +156,7 @@ final Map<String, Entry> registry = {
   },
   'boleto.getInfo': (a, o) {
     final arg0 = a[0]! as String;
-    final asOf = o['asOf'] as String?;
+    final asOf = o.read<String?>('asOf', null);
     final result = boleto.getInfo(arg0, asOf: asOf);
     return _jsonBoletoInfo(result);
   },
@@ -162,7 +182,7 @@ final Map<String, Entry> registry = {
     return cnpj.parse(arg0);
   },
   'cnpj.generate': (a, o) {
-    final formatted = (o['formatted'] ?? false) as bool;
+    final formatted = o.read('formatted', false);
     return cnpj.generate(formatted: formatted);
   },
   'cpf.isValid': (a, o) {
@@ -171,7 +191,7 @@ final Map<String, Entry> registry = {
   },
   'cpf.format': (a, o) {
     final arg0 = a[0]! as String;
-    final obfuscate = (o['obfuscate'] ?? false) as bool;
+    final obfuscate = o.read('obfuscate', false);
     return cpf.format(arg0, obfuscate: obfuscate);
   },
   'cpf.parse': (a, o) {
@@ -179,7 +199,7 @@ final Map<String, Entry> registry = {
     return cpf.parse(arg0);
   },
   'cpf.generate': (a, o) {
-    final formatted = (o['formatted'] ?? false) as bool;
+    final formatted = o.read('formatted', false);
     return cpf.generate(formatted: formatted);
   },
   'cpf.getInfo': (a, o) {
@@ -193,25 +213,25 @@ final Map<String, Entry> registry = {
   },
   'currency.convertToWords': (a, o) {
     final arg0 = a[0]! as String;
-    final fourteenName = (o['fourteen'] ?? 'quatorze') as String;
+    final fourteenName = o.read('fourteen', 'quatorze');
     final fourteen = currency.Fourteen.values.byName(fourteenName);
     return currency.convertToWords(arg0, fourteen: fourteen);
   },
   'date.isHoliday': (a, o) {
     final arg0 = a[0]! as String;
-    final uf = o['uf'] as String?;
+    final uf = o.read<String?>('uf', null);
     return date.isHoliday(arg0, uf: uf);
   },
   'date.getHolidays': (a, o) {
     final arg0 = a[0]! as int;
-    final uf = o['uf'] as String?;
+    final uf = o.read<String?>('uf', null);
     final result = date.getHolidays(arg0, uf: uf);
     return [for (final r in result) _jsonHoliday(r)];
   },
   'ie.isValid': (a, o) {
     final arg0 = a[0]! as String;
     final arg1 = a[1]! as String;
-    final modeName = (o['mode'] ?? 'permissive') as String;
+    final modeName = o.read('mode', 'permissive');
     final mode = ie.Mode.values.byName(modeName);
     return ie.isValid(arg0, arg1, mode: mode);
   },
@@ -248,7 +268,7 @@ final Map<String, Entry> registry = {
     return pis.parse(arg0);
   },
   'pis.generate': (a, o) {
-    final formatted = (o['formatted'] ?? false) as bool;
+    final formatted = o.read('formatted', false);
     return pis.generate(formatted: formatted);
   },
   'pixCode.isValid': (a, o) {
@@ -271,7 +291,7 @@ final Map<String, Entry> registry = {
   'renavam.generate': (a, o) => renavam.generate(),
   'voterId.isValid': (a, o) {
     final arg0 = a[0]! as String;
-    final modeName = (o['mode'] ?? 'permissive') as String;
+    final modeName = o.read('mode', 'permissive');
     final mode = voter_id.Mode.values.byName(modeName);
     return voter_id.isValid(arg0, mode: mode);
   },

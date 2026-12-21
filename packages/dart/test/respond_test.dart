@@ -86,6 +86,48 @@ void main() {
     }
   });
 
+  test('an option of the wrong type is invalid_argument naming it', () {
+    for (final (fn, arg, key, value) in [
+      ('cpf.format', '"52998224725"', 'obfuscate', 'null'),
+      ('cpf.format', '"52998224725"', 'obfuscate', '1'),
+      ('voterId.isValid', '"102345670388"', 'mode', 'null'),
+      ('date.getHolidays', '2026', 'uf', '1'),
+    ]) {
+      expect(
+        respond('{"fn": "$fn", "args": [$arg], "options": {"$key": $value}}'),
+        {
+          'error': {
+            'kind': 'invalid_argument',
+            'function': fn,
+            'message': isNotEmpty,
+            'rule': null,
+            'field': key,
+          },
+        },
+      );
+    }
+  });
+
+  test('null means absent for an option whose type is nullable', () {
+    expect(
+      respond(
+        '{"fn": "date.isHoliday", "args": ["2026-01-01"], '
+        '"options": {"uf": null}}',
+      ),
+      {'returns': true},
+    );
+  });
+
+  test('an enum string is read exactly', () {
+    expect(
+      respond(
+        '{"fn": "voterId.isValid", "args": ["102345670388"], '
+        '"options": {"mode": "STRICT"}}',
+      ),
+      {'crash': isA<String>()},
+    );
+  });
+
   test('reports an unknown function and any other failure as a crash', () {
     expect(respond('{"fn": "nope.fn"}'), {
       'crash': 'unknown function: nope.fn',

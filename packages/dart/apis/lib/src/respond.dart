@@ -32,7 +32,7 @@ Future<Map<String, Object?>> respond(String line) async {
         throw badArgument(fn, key, 'unknown option $key');
       }
     }
-    return {'returns': await registry[fn]!(args, options)};
+    return {'returns': await registry[fn]!(args, Options(fn, options))};
   } on BrasilInterfaceApiException catch (e) {
     final wait = e.retryAfter;
     return {
