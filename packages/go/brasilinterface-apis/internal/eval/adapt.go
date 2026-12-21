@@ -7,7 +7,6 @@ import (
 	"time"
 
 	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/client"
 )
 
 // The argument readers return a plain error, never an apis error: a bad argument type is a crash, because Go
@@ -37,11 +36,11 @@ func argInt(a []any, i int) (int64, error) {
 	return int64(f), nil
 }
 
-// clientOpts are the client options of call fn.
-func clientOpts(fn string, o map[string]any) ([]apis.Option, error) {
+// clientOpts are the client options of a call. The keys were checked against optionKeys before the call.
+func clientOpts(o map[string]any) ([]apis.Option, error) {
 	var opts []apis.Option
 	for key, v := range o {
-		opt, err := clientOpt(fn, key, v)
+		opt, err := clientOpt(key, v)
 		if err != nil {
 			return nil, err
 		}
@@ -51,21 +50,19 @@ func clientOpts(fn string, o map[string]any) ([]apis.Option, error) {
 }
 
 // clientOpt is one client option as an apis option: baseUrl and userAgent are strings, timeout a number of
-// seconds (C-NET-2). A key that is none of the three is invalid_argument, raised before any request.
-func clientOpt(fn, key string, v any) (apis.Option, error) {
+// seconds (C-NET-2). The default is timeout, the only other client option (C-NET-5).
+func clientOpt(key string, v any) (apis.Option, error) {
 	switch key {
 	case "baseUrl":
 		return stringOpt(key, v, apis.WithBaseUrl)
 	case "userAgent":
 		return stringOpt(key, v, apis.WithUserAgent)
-	case "timeout":
+	default:
 		secs, ok := v.(float64)
 		if !ok {
 			return nil, errors.New("option timeout is not a number")
 		}
 		return apis.WithTimeout(seconds(secs)), nil
-	default:
-		return nil, client.Refuse(fn, client.KindInvalidArgument, key, "unknown option")
 	}
 }
 

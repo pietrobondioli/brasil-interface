@@ -9,13 +9,18 @@ import (
 	"path/filepath"
 	"reflect"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/eval"
 )
 
-const argsKey = "args"
+const (
+	argsKey    = "args"
+	optionsKey = "options"
+	cpfParse   = "cpf.parse"
+)
 
 // specCase is one case of spec/cases.
 type specCase struct {
@@ -159,9 +164,13 @@ func crashed(resp map[string]any) bool {
 func TestConformance(t *testing.T) {
 	t.Parallel()
 	for _, c := range loadCases(t) {
+		opts := c.Options
+		if opts == nil {
+			opts = map[string]any{}
+		}
 		t.Run(c.ID, func(t *testing.T) {
 			t.Parallel()
-			got := serve(t, map[string]any{"fn": c.Fn, argsKey: c.Args, "options": c.Options})
+			got := serve(t, map[string]any{"fn": c.Fn, argsKey: c.Args, optionsKey: opts})
 			if reason := mismatch(got, c); reason != "" {
 				t.Fatalf("%s: %s (got %v)", c.ID, reason, got)
 			}
@@ -243,18 +252,28 @@ func TestNonStringArgumentIsACrash(t *testing.T) {
 	}
 }
 
+// optionCases are the spec cases with options. A case tagged unknown-option is left out: its key is refused
+// before any value is read.
+func optionCases(t *testing.T) []*specCase {
+	t.Helper()
+	var out []*specCase
+	for _, c := range loadCases(t) {
+		if len(c.Options) > 0 && !slices.Contains(c.Tags, "unknown-option") {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
 // TestBadOptionValueIsACrash gives every option of every spec case a number, which is neither a bool nor an
 // enum string, and expects a crash.
 func TestBadOptionValueIsACrash(t *testing.T) {
 	t.Parallel()
-	for _, c := range loadCases(t) {
-		if len(c.Options) == 0 {
-			continue
-		}
+	for _, c := range optionCases(t) {
 		bad := numbers(c.Options)
 		t.Run(c.ID, func(t *testing.T) {
 			t.Parallel()
-			if got := serve(t, map[string]any{"fn": c.Fn, argsKey: c.Args, "options": bad}); !crashed(got) {
+			if got := serve(t, map[string]any{"fn": c.Fn, argsKey: c.Args, optionsKey: bad}); !crashed(got) {
 				t.Fatalf("options %v gave %v, want a crash", bad, got)
 			}
 		})
@@ -321,16 +340,42 @@ func TestRespondReportsAPanicAsACrash(t *testing.T) {
 	}
 }
 
-// TestWrongArgumentShapeIsACrash sends a fraction where a whole number is expected, and a record with a key the
-// record does not have. Both are crashes, not library errors.
+// TestWrongArgumentShapeIsACrash sends a fraction where a whole number is expected, and a record whose field has
+// the wrong type. Both are crashes, not library errors.
 func TestWrongArgumentShapeIsACrash(t *testing.T) {
 	t.Parallel()
 	for _, req := range []map[string]any{
 		{"fn": "date.getHolidays", argsKey: []any{2026.5}},
-		{"fn": "pixCode.build", argsKey: []any{map[string]any{"pixKey": "x", "bogus": 1}}},
+		{"fn": "pixCode.build", argsKey: []any{map[string]any{"pixKey": 1}}},
 	} {
 		if got := serve(t, req); !crashed(got) {
 			t.Fatalf("%v gave %v, want a crash", req, got)
+		}
+	}
+}
+
+// TestUndeclaredKeysAreRefused sends options that are not an object, a key that the function does not declare,
+// and a record with a key it does not declare. Each is invalid_argument naming the field (C-OPT-1).
+func TestUndeclaredKeysAreRefused(t *testing.T) {
+	t.Parallel()
+	pix := map[string]any{"pixKey": "123456789", "merchantName": "Fulano", "merchantCity": "BRASILIA", "bogus": "1"}
+	cpf := []any{"52998224725"}
+	for _, c := range []struct {
+		req   map[string]any
+		field string
+	}{
+		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: map[string]any{"mode": "strict"}}, "mode"},
+		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: "strict"}, optionsKey},
+		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: []any{1}}, optionsKey},
+		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: nil}, optionsKey},
+		{map[string]any{"fn": "pixCode.build", argsKey: []any{pix}}, "bogus"},
+	} {
+		got := serve(t, c.req)
+		e, ok := got["error"].(map[string]any)
+		fn := c.req["fn"]
+		if !ok || e["kind"] != "invalid_argument" || e["function"] != fn || e["field"] != c.field ||
+			errorShape(e) != "" {
+			t.Errorf("%v gave %v, want invalid_argument on %s", c.req, got, c.field)
 		}
 	}
 }

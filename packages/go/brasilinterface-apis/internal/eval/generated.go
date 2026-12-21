@@ -25,21 +25,21 @@ var registry = map[string]entry{
 		if err != nil {
 			return nil, err
 		}
-		opts, err := clientOpts("bcbSgs.getSeries", o)
+		opts, err := clientOpts(o)
 		if err != nil {
 			return nil, err
 		}
 		return bcbsgs.GetSeries(context.Background(), v0, v1, v2, opts...)
 	},
 	"ibge.listStates": func(_ []any, o map[string]any) (any, error) {
-		opts, err := clientOpts("ibge.listStates", o)
+		opts, err := clientOpts(o)
 		if err != nil {
 			return nil, err
 		}
 		return ibge.ListStates(context.Background(), opts...)
 	},
 	"ibge.listRegions": func(_ []any, o map[string]any) (any, error) {
-		opts, err := clientOpts("ibge.listRegions", o)
+		opts, err := clientOpts(o)
 		if err != nil {
 			return nil, err
 		}
@@ -50,7 +50,7 @@ var registry = map[string]entry{
 		if err != nil {
 			return nil, err
 		}
-		opts, err := clientOpts("ibge.listMunicipalities", o)
+		opts, err := clientOpts(o)
 		if err != nil {
 			return nil, err
 		}
@@ -61,7 +61,7 @@ var registry = map[string]entry{
 		if err != nil {
 			return nil, err
 		}
-		opts, err := clientOpts("ibge.getMunicipality", o)
+		opts, err := clientOpts(o)
 		if err != nil {
 			return nil, err
 		}
@@ -72,12 +72,24 @@ var registry = map[string]entry{
 		if err != nil {
 			return nil, err
 		}
-		opts, err := clientOpts("ibge.getCnae", o)
+		opts, err := clientOpts(o)
 		if err != nil {
 			return nil, err
 		}
 		return ibge.GetCnae(context.Background(), v0, opts...)
 	},
+}
+
+var clientOptionKeys = []string{"baseUrl", "timeout", "userAgent"}
+
+// optionKeys are the option keys each function declares (C-OPT-1).
+var optionKeys = map[string][]string{
+	"bcbSgs.getSeries":        clientOptionKeys,
+	"ibge.getCnae":            clientOptionKeys,
+	"ibge.getMunicipality":    clientOptionKeys,
+	"ibge.listMunicipalities": clientOptionKeys,
+	"ibge.listRegions":        clientOptionKeys,
+	"ibge.listStates":         clientOptionKeys,
 }
 
 // Signature pins: each fails to build when a public function drifts from the spec.
