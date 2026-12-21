@@ -632,7 +632,22 @@
     }
    }
   ],
-  "getCnae-x006": []
+  "getCnae-x006": [],
+  "listStates-x024": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+     "status": 429,
+     "headers": {
+      "retry-after": "99999999999999999999"
+     },
+     "body": ""
+    }
+   }
+  ]
  },
  "cases": [
   {
@@ -952,6 +967,20 @@
     "ibge.R12"
    ],
    "fixture": "listStates-x023"
+  },
+  {
+   "id": "ibge.listStates.x024",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "rate_limited"
+    }
+   },
+   "rules": [
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x024"
   },
   {
    "id": "ibge.listRegions.x001",
