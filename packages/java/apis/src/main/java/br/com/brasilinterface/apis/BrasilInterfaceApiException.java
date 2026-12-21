@@ -9,11 +9,13 @@ import java.util.Optional;
  */
 public final class BrasilInterfaceApiException extends RuntimeException {
   private static final long serialVersionUID = 1L;
+  private static final Duration NO_WAIT = Duration.ofSeconds(-1);
 
   private final ApiErrorKind kind;
   private final String function;
-  private final transient Optional<String> field;
-  private final transient Optional<Duration> retryAfter;
+  // Empty and negative for none: Optional is not serializable.
+  private final String field;
+  private final Duration retryAfter;
 
   BrasilInterfaceApiException(
       ApiErrorKind kind,
@@ -24,16 +26,16 @@ public final class BrasilInterfaceApiException extends RuntimeException {
     super(message);
     this.kind = kind;
     this.function = function;
-    this.field = field;
-    this.retryAfter = retryAfter;
+    this.field = field.orElse("");
+    this.retryAfter = retryAfter.orElse(NO_WAIT);
   }
 
   BrasilInterfaceApiException(ApiErrorKind kind, String function, String message, Throwable cause) {
     super(message, cause);
     this.kind = kind;
     this.function = function;
-    this.field = Optional.empty();
-    this.retryAfter = Optional.empty();
+    this.field = "";
+    this.retryAfter = NO_WAIT;
   }
 
   /** The stable error kind (C-ERR-2). */
@@ -52,15 +54,15 @@ public final class BrasilInterfaceApiException extends RuntimeException {
   }
 
   /**
-   * The spec name of the argument or option that is wrong, or null for an error that does not name
+   * The spec name of the argument or option that is wrong, or empty for an error that does not name
    * one. Always set for {@code INVALID_ARGUMENT} (C-ERR-3).
    */
   public Optional<String> getField() {
-    return field;
+    return Optional.of(field).filter(name -> !name.isEmpty());
   }
 
   /** On {@code RATE_LIMITED}, how long the API asked to wait, when it said so. */
   public Optional<Duration> getRetryAfter() {
-    return retryAfter;
+    return Optional.of(retryAfter).filter(wait -> !wait.isNegative());
   }
 }

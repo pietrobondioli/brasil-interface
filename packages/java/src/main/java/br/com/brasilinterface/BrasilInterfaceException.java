@@ -11,14 +11,13 @@ public final class BrasilInterfaceException extends RuntimeException {
 
   private final ErrorKind kind;
   private final String function;
-  private final transient Optional<String> field;
+  private final String field; // empty for none: Optional is not serializable
 
   BrasilInterfaceException(ErrorKind kind, String function, String message) {
-    this(kind, function, message, Optional.empty());
+    this(kind, function, message, "");
   }
 
-  private BrasilInterfaceException(
-      ErrorKind kind, String function, String message, Optional<String> field) {
+  private BrasilInterfaceException(ErrorKind kind, String function, String message, String field) {
     super(message);
     this.kind = kind;
     this.function = function;
@@ -30,8 +29,7 @@ public final class BrasilInterfaceException extends RuntimeException {
    * call can leave it out (C-ERR-3).
    */
   static BrasilInterfaceException badArgument(String function, String field, String message) {
-    return new BrasilInterfaceException(
-        ErrorKind.INVALID_ARGUMENT, function, message, Optional.of(field));
+    return new BrasilInterfaceException(ErrorKind.INVALID_ARGUMENT, function, message, field);
   }
 
   /** The stable error kind (C-ERR-1). */
@@ -54,6 +52,6 @@ public final class BrasilInterfaceException extends RuntimeException {
    * does not name one. Always set for {@code INVALID_ARGUMENT} (C-ERR-3).
    */
   public Optional<String> getField() {
-    return field;
+    return Optional.of(field).filter(name -> !name.isEmpty());
   }
 }
