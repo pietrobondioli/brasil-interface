@@ -20,7 +20,7 @@ final class VoterId
     /** @param Mode|string $mode `permissive` (default) or `strict`; any other string is invalid_argument */
     public static function isValid(mixed $value, Mode|string $mode = Mode::Permissive): bool
     {
-        $m = self::mode('voterId.isValid', $mode);
+        $m = Mode::of('voterId.isValid', $mode);
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN);
 
         return $s !== null && self::ufOk($s) && self::checkDigitsOk($s, $m);
@@ -34,7 +34,7 @@ final class VoterId
     /** A strict-mode voter ID with a UF code in 01-28. */
     public static function generate(): string
     {
-        $uf = str_pad((string) Random::int(1, count(VoterIdData::UF_CODES)), 2, '0', STR_PAD_LEFT);
+        $uf = \str_pad((string) Random::int(1, \count(VoterIdData::UF_CODES)), 2, '0', STR_PAD_LEFT);
         $head = Digits::random(8, Digits::DIGITS) . $uf;
         $dv1 = self::accepted(Digits::weightedSum($head, self::W1), $uf, Mode::Strict)[0];
         $dv2 = self::accepted(Digits::weightedSum(\substr($head, 8) . $dv1, self::W2), $uf, Mode::Strict)[0];
@@ -62,20 +62,6 @@ final class VoterId
         }
 
         return new VoterIdInfo($uf);
-    }
-
-    private static function mode(string $fn, Mode|string $mode): Mode
-    {
-        if ($mode instanceof Mode) {
-            return $mode;
-        }
-
-        return Mode::tryFrom($mode)
-            ?? throw new BrasilInterfaceException(
-                ErrorKind::InvalidArgument,
-                $fn,
-                "{$fn}: mode must be \"permissive\" or \"strict\"",
-            );
     }
 
     /** The UF code at positions 9-10: a key of VoterIdData::UF_CODES when it is 01-28. */

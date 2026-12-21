@@ -1,4 +1,4 @@
-/vendor/
+vendor/
 /.phpunit.cache/
 /.php-cs-fixer.cache
 /build/

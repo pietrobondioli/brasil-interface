@@ -21,7 +21,7 @@ final class Renavam
             return false;
         }
         // A 9-digit historical code gets `00` on the left (renavam.R3).
-        $s = strlen($s) === 9 ? '00' . $s : $s;
+        $s = \strlen($s) === 9 ? '00' . $s : $s;
 
         return self::checkDigit($s) === Digits::value($s, 10);
     }

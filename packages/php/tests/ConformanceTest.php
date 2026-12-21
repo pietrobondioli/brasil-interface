@@ -19,8 +19,12 @@ final class ConformanceTest extends TestCase
     public static function cases(): iterable
     {
         $naTags = self::strings(self::decodeFile(dirname(__DIR__) . '/conformance.json')['na_tags'] ?? []);
-        foreach (self::files(self::casesDir(__DIR__)) as $file) {
-            foreach (self::asArray(self::decodeFile($file)['cases'] ?? []) as $case) {
+        foreach (self::files() as $file) {
+            $doc = self::decodeFile($file);
+            if (($doc['package'] ?? 'core') !== 'core') {
+                continue;
+            }
+            foreach (self::asArray($doc['cases'] ?? []) as $case) {
                 $case = self::asArray($case);
                 $expect = self::asArray($case['expect'] ?? []);
                 $tags = self::strings($case['tags'] ?? []);
@@ -60,24 +64,10 @@ final class ConformanceTest extends TestCase
         }
     }
 
-    /** spec-draft/cases/ in the nearest ancestor of $dir that has it, or '' at the root. */
-    public static function casesDir(string $dir): string
+    /** @return list<string> the spec case files: spec/cases in the repository root */
+    private static function files(): array
     {
-        while (!is_dir($dir . '/spec-draft/cases')) {
-            $parent = dirname($dir);
-            if ($parent === $dir) {
-                return '';
-            }
-            $dir = $parent;
-        }
-
-        return $dir . '/spec-draft/cases';
-    }
-
-    /** @return list<string> */
-    private static function files(string $casesDir): array
-    {
-        $found = glob($casesDir . '/*.json');
+        $found = glob(dirname(__DIR__, 3) . '/spec/cases/*.json');
 
         return $found === false ? [] : $found;
     }

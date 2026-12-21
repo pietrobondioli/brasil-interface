@@ -13,6 +13,6 @@ final class Random
     /** A uniform integer from $min to $max, both included. */
     public static function int(int $min, int $max): int
     {
-        return (self::$source ?? random_int(...))($min, $max);
+        return (self::$source ?? \random_int(...))($min, $max);
     }
 }

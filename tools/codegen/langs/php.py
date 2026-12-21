@@ -219,7 +219,7 @@ def pins(p: Package, domains: list[model.Domain]) -> str:
         [
             *(f"use {p.ns}\\{cls(d)};" for d in domains),
             "",
-            "/** Signature pins: PHPStan (level max) checks each closure type against its method. Tests call check(). */",
+            "/** Signature pins: PHPStan (level max) checks each closure against its method. Tests call check(). */",
             "final class Pins",
             "{",
             "    /** @return list<\\Closure> */",

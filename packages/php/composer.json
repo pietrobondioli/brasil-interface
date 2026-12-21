@@ -16,12 +16,14 @@
     },
     "autoload": {
         "psr-4": {
-            "BrasilInterface\\": "src/"
+            "BrasilInterface\\": "src/",
+            "BrasilInterface\\Apis\\": "apis/src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "BrasilInterface\\Tests\\": "tests/"
+            "BrasilInterface\\Tests\\": "tests/",
+            "BrasilInterface\\Apis\\Tests\\": "apis/tests/"
         }
     },
     "config": {

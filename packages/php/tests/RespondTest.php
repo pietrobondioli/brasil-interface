@@ -45,6 +45,10 @@ final class RespondTest extends TestCase
             ['error' => ['kind' => 'invalid_argument', 'function' => 'voterId.isValid']],
             Respond::line('{"fn":"voterId.isValid","args":["102345670388"],"options":{"mode":true}}'),
         );
+        self::assertSame(
+            ['error' => ['kind' => 'invalid_argument', 'function' => 'date.isHoliday']],
+            Respond::line('{"fn":"date.isHoliday","args":["2026-01-01"],"options":{"uf":5}}'),
+        );
     }
 
     public function testBrasilInterfaceErrorsCarryOnlyKindAndFunction(): void
@@ -52,6 +56,28 @@ final class RespondTest extends TestCase
         self::assertSame(
             ['error' => ['kind' => 'invalid_check_digit', 'function' => 'cpf.getInfo']],
             Respond::line('{"fn":"cpf.getInfo","args":["52998224726"]}'),
+        );
+    }
+
+    public function testNonObjectRequestsAndNonStringFunctionsAreMalformed(): void
+    {
+        $malformed = ['crash' => 'LogicException: malformed request'];
+        self::assertSame($malformed, Respond::line('5'));
+        self::assertSame($malformed, Respond::line('null'));
+        self::assertSame($malformed, Respond::line('{"fn":5}'));
+    }
+
+    public function testAPixArgumentThatIsNotAnObjectIsNotASuccess(): void
+    {
+        // php.py raises LogicException here; C-ERR-6 wants invalid_argument. Reported as a backend problem.
+        self::assertArrayHasKey('crash', Respond::line('{"fn":"pixCode.build","args":[42]}'));
+    }
+
+    public function testAPixFieldOfTheWrongTypeIsInvalidArgument(): void
+    {
+        self::assertSame(
+            ['error' => ['kind' => 'invalid_argument', 'function' => 'pixCode.build']],
+            Respond::line('{"fn":"pixCode.build","args":[{"pixKey":5,"merchantName":"A","merchantCity":"B"}]}'),
         );
     }
 }
