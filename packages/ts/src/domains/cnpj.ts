@@ -1,6 +1,6 @@
 import { ALNUM_UPPER, mask, mod11, randomChars, valueAt, weightedSum } from "../digits.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { flagOf, rejectUndeclared } from "../options.js";
+import { flagOf, rejectExtra, rejectUndeclared } from "../options.js";
 
 export interface GenerateOptions {
   formatted?: boolean;
@@ -24,22 +24,28 @@ function build(): string {
   return `${base}${dv1}${mod11(weightedSum(`${base}${dv1}`, W2))}`;
 }
 
-export function isValid(value: string): boolean {
+export function isValid(value: string): boolean;
+export function isValid(value: string, extra?: unknown): boolean {
+  rejectExtra("cnpj.isValid", extra);
   const s = canonical(value, SHAPE);
   return s !== undefined && checkDigitsOk(s);
 }
 
-export function format(value: string): string {
+export function format(value: string): string;
+export function format(value: string, extra?: unknown): string {
+  rejectExtra("cnpj.format", extra);
   return mask(MASK, canonicalOrThrow("cnpj.format", value, SHAPE));
 }
 
-export function parse(value: string): string {
+export function parse(value: string): string;
+export function parse(value: string, extra?: unknown): string {
+  rejectExtra("cnpj.parse", extra);
   return canonicalOrThrow("cnpj.parse", value, SHAPE);
 }
 
 export function generate(options?: GenerateOptions): string {
   rejectUndeclared("cnpj.generate", ["formatted"], options);
-  const formatted = flagOf("cnpj.generate", options?.formatted);
+  const formatted = flagOf("cnpj.generate", "formatted", options?.formatted);
   const s = build();
   return formatted ? mask(MASK, s) : s;
 }

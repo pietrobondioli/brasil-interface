@@ -6,15 +6,27 @@ description: "Documentos, datas, valores, pagamentos e APIs públicas do Brasil 
 
 Documentos, datas, valores, pagamentos e APIs públicas do Brasil em 10 linguagens, a partir de uma só especificação.
 
-## CPF
+## BCB SGS (séries temporais do Banco Central)
 
 | Função | Resumo | Proveniência |
 |---|---|---|
-| [`cpf.isValid`](/funcoes/cpf/isvalid/) | Diz se o valor é um CPF válido. | consensus |
-| [`cpf.format`](/funcoes/cpf/format/) | Formata como 000.000.000-00. | consensus |
-| [`cpf.parse`](/funcoes/cpf/parse/) | Devolve a forma canônica (11 dígitos). | consensus |
-| [`cpf.generate`](/funcoes/cpf/generate/) | Gera um CPF válido. Só para dados de teste. | consensus |
-| [`cpf.getInfo`](/funcoes/cpf/getinfo/) | Região fiscal (9º dígito) de um CPF válido. | consensus |
+| [`bcbSgs.getSeries`](/funcoes/bcbsgs/getseries/) | Valores de uma série do SGS entre duas datas, em ordem crescente de data. | consensus |
+
+## Boleto
+
+| Função | Resumo | Proveniência |
+|---|---|---|
+| [`boleto.isValid`](/funcoes/boleto/isvalid/) | Valida a forma e os DVs de boleto bancário (44 e 47 dígitos) e de arrecadação (44 e 48 dígitos). | consensus |
+| [`boleto.parse`](/funcoes/boleto/parse/) | Devolve o código de barras de 44 dígitos (só forma; sem DV). | consensus |
+| [`boleto.getInfo`](/funcoes/boleto/getinfo/) | Tipo, banco, moeda, vencimento, valor e campo livre de um boleto válido. | consensus |
+
+## CNH
+
+| Função | Resumo | Proveniência |
+|---|---|---|
+| [`cnh.isValid`](/funcoes/cnh/isvalid/) | Diz se o valor é um número de CNH válido. | consensus |
+| [`cnh.parse`](/funcoes/cnh/parse/) | Devolve a forma canônica (11 dígitos). | official |
+| [`cnh.generate`](/funcoes/cnh/generate/) | Gera uma CNH válida. Só para dados de teste. | consensus |
 
 ## CNPJ
 
@@ -25,38 +37,39 @@ Documentos, datas, valores, pagamentos e APIs públicas do Brasil em 10 linguage
 | [`cnpj.parse`](/funcoes/cnpj/parse/) | Devolve a forma canônica (14 caracteres, maiúsculas). | consensus |
 | [`cnpj.generate`](/funcoes/cnpj/generate/) | Gera um CNPJ alfanumérico válido. Só para dados de teste. | consensus |
 
-## PIS/PASEP
+## CPF
 
 | Função | Resumo | Proveniência |
 |---|---|---|
-| [`pis.isValid`](/funcoes/pis/isvalid/) | Diz se o valor é um PIS/PASEP válido. | consensus |
-| [`pis.format`](/funcoes/pis/format/) | Formata como 000.00000.00-0. | consensus |
-| [`pis.parse`](/funcoes/pis/parse/) | Devolve a forma canônica (11 dígitos). | consensus |
-| [`pis.generate`](/funcoes/pis/generate/) | Gera um PIS válido. Só para dados de teste. | consensus |
+| [`cpf.isValid`](/funcoes/cpf/isvalid/) | Diz se o valor é um CPF válido. | consensus |
+| [`cpf.format`](/funcoes/cpf/format/) | Formata como 000.000.000-00. | consensus |
+| [`cpf.parse`](/funcoes/cpf/parse/) | Devolve a forma canônica (11 dígitos). | consensus |
+| [`cpf.generate`](/funcoes/cpf/generate/) | Gera um CPF válido. Só para dados de teste. | consensus |
+| [`cpf.getInfo`](/funcoes/cpf/getinfo/) | Região fiscal (9º dígito) de um CPF válido. | consensus |
 
-## CNH
-
-| Função | Resumo | Proveniência |
-|---|---|---|
-| [`cnh.isValid`](/funcoes/cnh/isvalid/) | Diz se o valor é um número de CNH válido. | consensus |
-| [`cnh.parse`](/funcoes/cnh/parse/) | Devolve a forma canônica (11 dígitos). | official |
-| [`cnh.generate`](/funcoes/cnh/generate/) | Gera uma CNH válida. Só para dados de teste. | consensus |
-
-## Título de eleitor
+## Moeda
 
 | Função | Resumo | Proveniência |
 |---|---|---|
-| [`voterId.isValid`](/funcoes/voterid/isvalid/) | Diz se o valor é um título de eleitor válido. | consensus |
-| [`voterId.parse`](/funcoes/voterid/parse/) | Devolve a forma canônica (12 dígitos). | consensus |
-| [`voterId.generate`](/funcoes/voterid/generate/) | Gera um título válido no modo strict. Só para dados de teste. | consensus |
-| [`voterId.getInfo`](/funcoes/voterid/getinfo/) | UF de emissão de um título válido. | consensus |
+| [`currency.format`](/funcoes/currency/format/) | Exibição do valor: R$ 1.234,56. | consensus |
+| [`currency.convertToWords`](/funcoes/currency/converttowords/) | Valor por extenso, em reais e centavos. | consensus |
 
-## RENAVAM
+## Datas e feriados
 
 | Função | Resumo | Proveniência |
 |---|---|---|
-| [`renavam.isValid`](/funcoes/renavam/isvalid/) | Diz se o valor é um RENAVAM válido. | consensus |
-| [`renavam.generate`](/funcoes/renavam/generate/) | Gera um RENAVAM válido de 11 dígitos. Só para dados de teste. | consensus |
+| [`date.isHoliday`](/funcoes/date/isholiday/) | Diz se o dia é feriado nacional ou, com uf, feriado nacional ou da UF. | consensus |
+| [`date.getHolidays`](/funcoes/date/getholidays/) | Lista os feriados de um ano: nacionais e, com uf, os da UF. | consensus |
+
+## IBGE (localidades e CNAE)
+
+| Função | Resumo | Proveniência |
+|---|---|---|
+| [`ibge.listStates`](/funcoes/ibge/liststates/) | Os 27 estados, por sigla (uf). | official |
+| [`ibge.listRegions`](/funcoes/ibge/listregions/) | As 5 grandes regiões. | consensus |
+| [`ibge.listMunicipalities`](/funcoes/ibge/listmunicipalities/) | Os municípios de uma UF, por código IBGE. | consensus |
+| [`ibge.getMunicipality`](/funcoes/ibge/getmunicipality/) | Um município pelo código IBGE de 7 dígitos. | consensus |
+| [`ibge.getCnae`](/funcoes/ibge/getcnae/) | Uma subclasse CNAE pelo código de 7 dígitos. | consensus |
 
 ## Inscrição estadual (SP)
 
@@ -73,19 +86,14 @@ Documentos, datas, valores, pagamentos e APIs públicas do Brasil em 10 linguage
 | [`municipality.getByCode`](/funcoes/municipality/getbycode/) | Município pelo código IBGE de 7 dígitos. none se a chave não existe ou é malformada. | official |
 | [`municipality.getCodeByName`](/funcoes/municipality/getcodebyname/) | Código IBGE de 7 dígitos de um município, pelo nome dentro de uma UF. none se não casa. | official |
 
-## Moeda
+## PIS/PASEP
 
 | Função | Resumo | Proveniência |
 |---|---|---|
-| [`currency.format`](/funcoes/currency/format/) | Exibição do valor: R$ 1.234,56. | consensus |
-| [`currency.convertToWords`](/funcoes/currency/converttowords/) | Valor por extenso, em reais e centavos. | consensus |
-
-## Datas e feriados
-
-| Função | Resumo | Proveniência |
-|---|---|---|
-| [`date.isHoliday`](/funcoes/date/isholiday/) | Diz se o dia é feriado nacional ou, com uf, feriado nacional ou da UF. | consensus |
-| [`date.getHolidays`](/funcoes/date/getholidays/) | Lista os feriados de um ano: nacionais e, com uf, os da UF. | consensus |
+| [`pis.isValid`](/funcoes/pis/isvalid/) | Diz se o valor é um PIS/PASEP válido. | consensus |
+| [`pis.format`](/funcoes/pis/format/) | Formata como 000.00000.00-0. | consensus |
+| [`pis.parse`](/funcoes/pis/parse/) | Devolve a forma canônica (11 dígitos). | consensus |
+| [`pis.generate`](/funcoes/pis/generate/) | Gera um PIS válido. Só para dados de teste. | consensus |
 
 ## BR Code do Pix
 
@@ -95,26 +103,18 @@ Documentos, datas, valores, pagamentos e APIs públicas do Brasil em 10 linguage
 | [`pixCode.getInfo`](/funcoes/pixcode/getinfo/) | Lê um BR Code Pix válido e devolve chave ou URL, valor, txid, nome e cidade. | consensus |
 | [`pixCode.build`](/funcoes/pixcode/build/) | Gera um BR Code Pix estático a partir de chave, nome, cidade e, se houver, valor, txid e informação. | official |
 
-## Boleto
+## RENAVAM
 
 | Função | Resumo | Proveniência |
 |---|---|---|
-| [`boleto.isValid`](/funcoes/boleto/isvalid/) | Valida a forma e os DVs de boleto bancário (44 e 47 dígitos) e de arrecadação (44 e 48 dígitos). | consensus |
-| [`boleto.parse`](/funcoes/boleto/parse/) | Devolve o código de barras de 44 dígitos (só forma; sem DV). | consensus |
-| [`boleto.getInfo`](/funcoes/boleto/getinfo/) | Tipo, banco, moeda, vencimento, valor e campo livre de um boleto válido. | consensus |
+| [`renavam.isValid`](/funcoes/renavam/isvalid/) | Diz se o valor é um RENAVAM válido. | consensus |
+| [`renavam.generate`](/funcoes/renavam/generate/) | Gera um RENAVAM válido de 11 dígitos. Só para dados de teste. | consensus |
 
-## BCB SGS (séries temporais do Banco Central)
-
-| Função | Resumo | Proveniência |
-|---|---|---|
-| [`bcbSgs.getSeries`](/funcoes/bcbsgs/getseries/) | Valores de uma série do SGS entre duas datas, em ordem crescente de data. | consensus |
-
-## IBGE (localidades e CNAE)
+## Título de eleitor
 
 | Função | Resumo | Proveniência |
 |---|---|---|
-| [`ibge.listStates`](/funcoes/ibge/liststates/) | Os 27 estados, por sigla (uf). | official |
-| [`ibge.listRegions`](/funcoes/ibge/listregions/) | As 5 grandes regiões. | consensus |
-| [`ibge.listMunicipalities`](/funcoes/ibge/listmunicipalities/) | Os municípios de uma UF, por código IBGE. | consensus |
-| [`ibge.getMunicipality`](/funcoes/ibge/getmunicipality/) | Um município pelo código IBGE de 7 dígitos. | consensus |
-| [`ibge.getCnae`](/funcoes/ibge/getcnae/) | Uma subclasse CNAE pelo código de 7 dígitos. | consensus |
+| [`voterId.isValid`](/funcoes/voterid/isvalid/) | Diz se o valor é um título de eleitor válido. | consensus |
+| [`voterId.parse`](/funcoes/voterid/parse/) | Devolve a forma canônica (12 dígitos). | consensus |
+| [`voterId.generate`](/funcoes/voterid/generate/) | Gera um título válido no modo strict. Só para dados de teste. | consensus |
+| [`voterId.getInfo`](/funcoes/voterid/getinfo/) | UF de emissão de um título válido. | consensus |

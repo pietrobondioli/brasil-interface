@@ -45,7 +45,7 @@ pub fn is_valid(value: &str) -> bool {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidInput`] when the value is not 11 digits after normalisation.
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not 11 digits after normalisation.
 pub fn format(value: &str) -> Result<String, Error> {
     Ok(mask(MASK, &canonical("pis.format", value)?))
 }
@@ -54,7 +54,7 @@ pub fn format(value: &str) -> Result<String, Error> {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidInput`] when the value is not 11 digits after normalisation.
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not 11 digits after normalisation.
 pub fn parse(value: &str) -> Result<String, Error> {
     canonical("pis.parse", value)
 }

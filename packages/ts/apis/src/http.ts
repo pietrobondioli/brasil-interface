@@ -1,4 +1,4 @@
-import { BrasilInterfaceApiError } from "./errors.js";
+import { BrasilInterfaceApiError, badArgument } from "./errors.js";
 
 /** Options of every client (C-NET-2). */
 export interface ClientOptions {
@@ -32,63 +32,72 @@ const LONGEST_TIMER = 2_147_483_647;
 /** Waits before the first and the second retry (C-NET-3). */
 const WAITS = [1000, 2000];
 const RETRY_STATUS = [502, 503, 504];
-/** `URL` alone also takes `https:host`, `https:///host`, and spaces and line breaks. */
-const WEB_ROOT = /^https?:\/\/[!-.0-~][!-~]*$/iu;
+/** `URL` alone also takes `https:host`, `https:///host`, spaces and line breaks. The path goes at the end: no `?` or `#`. */
+const WEB_ROOT = /^https?:\/\/(?![/?#])[!"$->@-~]+$/iu;
 /** Printable ASCII and not only spaces: a line break would start another header. */
 const USER_AGENT = /^ *[!-~][ -~]*$/u;
 const FINAL_SLASH = /\/$/u;
 const SECONDS = /^[0-9]+$/u;
-const HTTP_DATE =
-  /^[A-Z][a-z]{2}, [0-9]{2} [A-Z][a-z]{2} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT$/u;
+const SPACES_AROUND = /^[ \t]+|[ \t]+$/gu;
+/** The three formats of RFC 9110, section 5.6.7: `Sun, 06 Nov 1994`, `Sunday, 06-Nov-94` and `Sun Nov  6 ... 1994`. */
+const HTTP_DATES = [
+  /^[A-Z][a-z]{2}, (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) (?<year>[0-9]{4}) (?<time>[0-9:]{8}) GMT$/u,
+  /^[A-Z][a-z]{5,8}, (?<day>[0-9]{2})-(?<month>[A-Z][a-z]{2})-(?<year>[0-9]{2}) (?<time>[0-9:]{8}) GMT$/u,
+  /^[A-Z][a-z]{2} (?<month>[A-Z][a-z]{2}) (?<day>[ 0-9][0-9]) (?<time>[0-9:]{8}) (?<year>[0-9]{4})$/u,
+];
 
-/** The client for a call, or `invalid_argument` for an option it does not have or a bad value. */
+/** The client for a call, or `invalid_argument` for an option it does not have or a bad value (C-OPT-1). */
 export function clientOf(fn: string, defaultUrl: string, options: ClientOptions = {}): Client {
+  if (Object.prototype.toString.call(options) !== "[object Object]") {
+    throw badArgument(fn, "options", "options must be an object");
+  }
   const bad = Object.keys(options).find((key) => !DECLARED.includes(key));
   if (bad !== undefined) {
-    throw new BrasilInterfaceApiError("invalid_argument", fn, `${fn}: unknown option ${bad}`);
+    throw badArgument(fn, bad, `unknown option ${bad}`);
   }
   const {
     baseUrl = defaultUrl,
     timeout = DEFAULT_TIMEOUT,
     userAgent = `brasil-interface/${VERSION}`,
   } = options;
-  if (typeof baseUrl !== "string" || typeof userAgent !== "string") {
-    throw new BrasilInterfaceApiError(
-      "invalid_argument",
-      fn,
-      `${fn}: baseUrl and userAgent must be strings`,
-    );
+  if (typeof userAgent !== "string" || !USER_AGENT.test(userAgent)) {
+    throw badArgument(fn, "userAgent", "userAgent must be printable ASCII");
   }
-  if (!USER_AGENT.test(userAgent)) {
-    throw new BrasilInterfaceApiError(
-      "invalid_argument",
-      fn,
-      `${fn}: userAgent must be printable ASCII`,
-    );
-  }
-  if (!(WEB_ROOT.test(baseUrl) && URL.canParse(baseUrl)) || new URL(baseUrl).port === "0") {
-    throw new BrasilInterfaceApiError(
-      "invalid_argument",
-      fn,
-      `${fn}: baseUrl must be an absolute http or https URL`,
-    );
+  if (
+    typeof baseUrl !== "string" ||
+    !(WEB_ROOT.test(baseUrl) && URL.canParse(baseUrl)) ||
+    new URL(baseUrl).port === "0"
+  ) {
+    throw badArgument(fn, "baseUrl", "baseUrl must be an absolute http or https URL");
   }
   if (!Number.isSafeInteger(timeout) || timeout <= 0) {
-    throw new BrasilInterfaceApiError(
-      "invalid_argument",
-      fn,
-      `${fn}: timeout must be a whole number of milliseconds above 0`,
-    );
+    throw badArgument(fn, "timeout", "timeout must be a whole number of milliseconds above 0");
   }
   return { fn, baseUrl: baseUrl.replace(FINAL_SLASH, ""), timeout, userAgent };
 }
 
-/** Milliseconds a `Retry-After` header asks for, or null for one in neither of its two forms. */
-function retryAfterOf(header: string): number | null {
-  if (SECONDS.test(header)) {
-    return Number(header) * 1000;
+/** A two-digit year is in this century, or in the last one when that would be over 50 years ahead (C-NET-3). */
+function fullYear(year: string): number {
+  const now = new Date().getUTCFullYear();
+  const near = now - (now % 100) + Number(year);
+  return near > now + 50 ? near - 100 : near;
+}
+
+/** The instant of an HTTP date, or NaN for any other text. */
+function httpDate(text: string): number {
+  const { day, month, year, time } =
+    HTTP_DATES.map((form) => form.exec(text)?.groups).find((found) => found !== undefined) ?? {};
+  return Date.parse(`${day} ${month} ${year?.length === 2 ? fullYear(year) : year} ${time} GMT`);
+}
+
+/** Milliseconds a `Retry-After` header asks for, or null for one in neither of its two forms (C-NET-3). */
+export function retryAfterOf(header: string): number | null {
+  const text = header.replace(SPACES_AROUND, "");
+  if (SECONDS.test(text)) {
+    return Number(text) * 1000;
   }
-  return HTTP_DATE.test(header) ? Math.max(0, Date.parse(header) - Date.now()) : null;
+  const wait = httpDate(text) - Date.now();
+  return Number.isNaN(wait) ? null : Math.max(0, wait);
 }
 
 /** One request, with no retry. A 429 raises here; any other status comes back. */

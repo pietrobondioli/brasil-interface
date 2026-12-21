@@ -48,7 +48,7 @@ def base_url(opts, default):
     if not re.fullmatch(r" *[!-~][ -~]*", opts.get("userAgent", "brasil-interface")):
         raise Err("invalid_argument")
     url = opts.get("baseUrl", default)
-    if not re.fullmatch(r"[!-~]+", url):
+    if not re.fullmatch(r"[!\"$->@-~]+", url):  # U+0021 to U+007E without # and ?
         raise Err("invalid_argument")
     try:
         parts = urlsplit(url)

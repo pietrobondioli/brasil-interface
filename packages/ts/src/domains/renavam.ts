@@ -1,5 +1,6 @@
 import { DIGITS, randomChars, valueAt, weightedSum } from "../digits.js";
 import { canonical, type Shape } from "../normalise.js";
+import { rejectExtra } from "../options.js";
 
 const SHAPE: Shape = { separators: " ", upper: false, pattern: /^[0-9]{9}(?:[0-9]{2})?$/u };
 const W = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
@@ -16,7 +17,9 @@ function padded(value: unknown): string | undefined {
   return s?.length === 9 ? `00${s}` : s;
 }
 
-export function isValid(value: string): boolean {
+export function isValid(value: string): boolean;
+export function isValid(value: string, extra?: unknown): boolean {
+  rejectExtra("renavam.isValid", extra);
   const s = padded(value);
   return s !== undefined && checkDigit(s.slice(0, 10)) === valueAt(s, 10);
 }

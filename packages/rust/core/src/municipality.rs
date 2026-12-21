@@ -56,7 +56,7 @@ pub fn get_by_code(code: &str) -> Option<MunicipalityInfo> {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidArgument`] when `uf` is not one of the 27 codes.
+/// [`ErrorKind::InvalidArgument`](crate::ErrorKind::InvalidArgument) when `uf` is not one of the 27 codes.
 pub fn get_code_by_name(name: &str, uf: &str) -> Result<Option<String>, Error> {
     let uf = uf::canonical("municipality.getCodeByName", uf)?;
     let Some(wanted) = bounded(name).map(fold) else {

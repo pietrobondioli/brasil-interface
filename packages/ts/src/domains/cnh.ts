@@ -1,5 +1,6 @@
 import { allSame, DIGITS, randomChars, valueAt, weightedSum } from "../digits.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
+import { rejectExtra } from "../options.js";
 
 const SHAPE: Shape = { separators: " ", upper: false, pattern: /^[0-9]{11}$/u };
 const W_DV1 = [9, 8, 7, 6, 5, 4, 3, 2, 1];
@@ -23,12 +24,16 @@ function valid(s: string): boolean {
   return !allSame(s) && checkDigitsOk(s);
 }
 
-export function isValid(value: string): boolean {
+export function isValid(value: string): boolean;
+export function isValid(value: string, extra?: unknown): boolean {
+  rejectExtra("cnh.isValid", extra);
   const s = canonical(value, SHAPE);
   return s !== undefined && valid(s);
 }
 
-export function parse(value: string): string {
+export function parse(value: string): string;
+export function parse(value: string, extra?: unknown): string {
+  rejectExtra("cnh.parse", extra);
   return canonicalOrThrow("cnh.parse", value, SHAPE);
 }
 

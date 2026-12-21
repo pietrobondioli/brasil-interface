@@ -138,7 +138,7 @@ pub fn is_valid(value: &str) -> bool {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidInput`] when the value is not 44 digits.
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not 44 digits.
 pub fn parse(value: &str) -> Result<String, Error> {
     canonical("boleto.parse", value, &SEPARATORS, false, &[BARCODE])
 }
@@ -147,8 +147,8 @@ pub fn parse(value: &str) -> Result<String, Error> {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidInput`] for a bad shape or a due-date factor from 1 to 999;
-/// [`Error::InvalidCheckDigit`] for wrong check digits; [`Error::Unsupported`] for bank 988.
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) for a bad shape or a due-date factor from 1 to 999;
+/// [`ErrorKind::InvalidCheckDigit`](crate::ErrorKind::InvalidCheckDigit) for wrong check digits; [`ErrorKind::Unsupported`](crate::ErrorKind::Unsupported) for bank 988.
 pub fn get_info(value: &str) -> Result<BoletoInfo, Error> {
     get_info_with(value, GetInfoOptions::default())
 }
@@ -157,7 +157,7 @@ pub fn get_info(value: &str) -> Result<BoletoInfo, Error> {
 ///
 /// # Errors
 ///
-/// As [`get_info`], and [`Error::InvalidArgument`] when `as_of` is not an ISO date or puts the due
+/// As [`get_info`], and [`ErrorKind::InvalidArgument`](crate::ErrorKind::InvalidArgument) when `as_of` is not an ISO date or puts the due
 /// date outside years 0001 to 9999.
 pub fn get_info_with(value: &str, options: GetInfoOptions) -> Result<BoletoInfo, Error> {
     const FUNCTION: &str = "boleto.getInfo";
@@ -166,7 +166,7 @@ pub fn get_info_with(value: &str, options: GetInfoOptions) -> Result<BoletoInfo,
         None => RESTART,
         Some(date) => {
             let day = parse_day(&date)
-                .ok_or_else(|| invalid_argument(FUNCTION, "asOf is not an ISO date"))?;
+                .ok_or_else(|| invalid_argument(FUNCTION, "asOf", "asOf is not an ISO date"))?;
             day - CYCLE / 2 + 1
         }
     };
@@ -205,6 +205,7 @@ fn due_date(function: &'static str, factor: &str, first_day: i64) -> Result<Opti
             if date.is_none() {
                 return Err(invalid_argument(
                     function,
+                    "asOf",
                     "asOf puts the due date outside years 0001 to 9999",
                 ));
             }

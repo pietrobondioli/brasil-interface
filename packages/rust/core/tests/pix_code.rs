@@ -8,7 +8,7 @@ fn a_payload_without_a_field_it_needs_has_the_wrong_shape() {
     let kind = |fields: &str| {
         // The CRC is wrong on purpose: it is looked at only when the shape is right.
         let result = pix_code::get_info(&format!("{fields}63040000"));
-        result.err().map(|error| error.kind())
+        result.err().map(|error| error.kind.as_str())
     };
     assert_eq!(
         kind(&format!("{head}6001B62050501X")),

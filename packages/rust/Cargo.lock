@@ -112,11 +112,11 @@ dependencies = [
 
 [[package]]
 name = "brasil_interface"
-version = "0.0.1"
+version = "0.1.0"
 
 [[package]]
 name = "brasil_interface_apis"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -125,7 +125,7 @@ dependencies = [
 
 [[package]]
 name = "brasil_interface_conformance"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "brasil_interface",
  "brasil_interface_apis",
@@ -138,7 +138,7 @@ dependencies = [
 
 [[package]]
 name = "brasili"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "brasil_interface",
  "brasil_interface_apis",

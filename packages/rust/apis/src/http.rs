@@ -29,11 +29,13 @@ pub struct Reply {
 }
 
 fn is_web_root(url: &str) -> bool {
-    url.parse::<ureq::http::Uri>().is_ok_and(|uri| {
-        matches!(uri.scheme_str(), Some("http" | "https"))
-            && uri.host().is_some_and(|host| !host.is_empty())
-            && uri.authority().is_some_and(has_real_port)
-    })
+    // The path goes at the end of the URL, so a query or a fragment would swallow it.
+    !url.contains(['?', '#'])
+        && url.parse::<ureq::http::Uri>().is_ok_and(|uri| {
+            matches!(uri.scheme_str(), Some("http" | "https"))
+                && uri.host().is_some_and(|host| !host.is_empty())
+                && uri.authority().is_some_and(has_real_port)
+        })
 }
 
 /// `Uri` reads a port above 65535 as no port, and the request would go to the default one.
@@ -183,27 +185,61 @@ impl Client {
 /// How long a `Retry-After` header asks to wait: seconds, or an HTTP date. A date in the past gives
 /// 0, and text in neither form gives nothing (C-NET-3).
 fn retry_after(header: &str) -> Option<Duration> {
-    if header.bytes().all(|b| b.is_ascii_digit()) {
-        return header.parse().ok().map(Duration::from_secs);
+    let text = header.trim_matches([' ', '\t']);
+    if text.bytes().all(|b| b.is_ascii_digit()) {
+        return text.parse().ok().map(Duration::from_secs);
     }
     let now = SystemTime::UNIX_EPOCH.elapsed().unwrap_or_default();
-    http_date(header).map(|until| until.saturating_sub(now))
+    let today = i64::try_from(now.as_secs() / 86_400).unwrap_or_default();
+    http_date(text, calendar::civil(today).0).map(|until| until.saturating_sub(now))
 }
 
-/// An HTTP date (`Wed, 21 Oct 2015 07:28:00 GMT`), as time since 1970.
-fn http_date(text: &str) -> Option<Duration> {
+/// An HTTP date in one of the three formats of RFC 9110, section 5.6.7, as time since 1970.
+fn http_date(text: &str, this_year: i64) -> Option<Duration> {
+    let parts: Vec<&str> = text.split(' ').collect();
+    match parts[..] {
+        // Sun, 06 Nov 1994 08:49:37 GMT
+        [weekday, day, month, year, time, "GMT"] if weekday.ends_with(',') => {
+            instant(year, month, day, time)
+        }
+        // Sunday, 06-Nov-94 08:49:37 GMT
+        [weekday, date, time, "GMT"] if weekday.ends_with(',') => {
+            let (day, rest) = date.split_once('-')?;
+            let (month, year) = rest.split_once('-')?;
+            instant(&full_year(year, this_year)?.to_string(), month, day, time)
+        }
+        // Sun Nov  6 08:49:37 1994, or Sun Nov 16 08:49:37 1994
+        [_, month, "", day, time, year] => instant(year, month, &format!("0{day}"), time),
+        [_, month, day, time, year] => instant(year, month, day, time),
+        _ => None,
+    }
+}
+
+/// A two-digit year is in this century, or in the last one when that would be more than 50 years
+/// ahead (C-NET-3).
+fn full_year(year: &str, this_year: i64) -> Option<i64> {
+    let two = year.parse::<i64>().ok().filter(|_| year.len() == 2)?;
+    let near = this_year - this_year % 100 + two;
+    Some(if near > this_year + 50 {
+        near - 100
+    } else {
+        near
+    })
+}
+
+/// A date and a time of day, as time since 1970.
+fn instant(year: &str, month: &str, day: &str, time: &str) -> Option<Duration> {
     const MONTHS: [&str; 12] = [
         "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
     ];
-    let (_, rest) = text.split_once(", ")?;
-    let parts: Vec<&str> = rest.split([' ', ':']).collect();
-    let [d, month, y, h, min, s, "GMT"] = parts[..] else {
+    let month = 1 + MONTHS.iter().position(|m| *m == month)?;
+    let day = calendar::parse("yyyy-mm-dd", &format!("{year}-{month:02}-{day}"))?;
+    let parts: Vec<&str> = time.split(':').collect();
+    let [h, min, s] = parts[..] else {
         return None;
     };
-    let month = 1 + MONTHS.iter().position(|m| *m == month)?;
-    let day = calendar::parse("yyyy-mm-dd", &format!("{y}-{month:02}-{d}"))?;
-    let time = |s: &str| s.parse::<u64>().ok().filter(|n| *n <= 60);
-    let seconds = time(h)? * 3600 + time(min)? * 60 + time(s)?;
+    let part = |s: &str| s.parse::<u64>().ok().filter(|n| *n <= 60);
+    let seconds = part(h)? * 3600 + part(min)? * 60 + part(s)?;
     Some(Duration::from_secs(
         u64::try_from(day).ok()? * 86_400 + seconds,
     ))
@@ -215,17 +251,31 @@ mod tests {
 
     #[test]
     fn retry_after_reads_both_forms() {
-        assert_eq!(retry_after("30"), Some(Duration::from_secs(30)));
-        assert_eq!(
-            http_date("Wed, 21 Oct 2015 07:28:05 GMT"),
-            Some(Duration::from_secs(1_445_412_485))
-        );
+        assert_eq!(retry_after("\t 30 "), Some(Duration::from_secs(30)));
+        for (text, seconds) in [
+            ("Wed, 21 Oct 2015 07:28:05 GMT", 1_445_412_485),
+            ("Sun, 06 Nov 1994 08:49:37 GMT", 784_111_777),
+            ("Sunday, 06-Nov-94 08:49:37 GMT", 784_111_777),
+            ("Sun Nov  6 08:49:37 1994", 784_111_777),
+            ("Wed Nov 16 08:49:37 1994", 784_975_777),
+        ] {
+            let want = Some(Duration::from_secs(seconds));
+            assert_eq!(http_date(text, 2026), want, "{text}");
+        }
         assert_eq!(
             retry_after("Wed, 21 Oct 2015 07:28:00 GMT"),
             Some(Duration::ZERO)
         );
         let far = retry_after("Fri, 31 Dec 9999 23:59:59 GMT").unwrap();
         assert!(far > Duration::from_hours(24 * 365 * 7000));
+    }
+
+    #[test]
+    fn a_two_digit_year_is_at_most_50_years_ahead() {
+        assert_eq!(full_year("26", 2026), Some(2026));
+        assert_eq!(full_year("76", 2026), Some(2076));
+        assert_eq!(full_year("77", 2026), Some(1977));
+        assert_eq!(full_year("1994", 2026), None);
     }
 
     #[test]
@@ -243,6 +293,12 @@ mod tests {
             "Wed, 21 Oct 2015 07:99:00 GMT",
             "Wed, 21 Oct 2015 07:28:-1 GMT",
             "Wed, 31 Dec 1969 07:28:00 GMT",
+            "Wed, 21 Oct 2015 07:28 GMT",
+            "Wed 21 Oct 2015 07:28:00 GMT",
+            "Sunday 06-Nov-94 08:49:37 GMT",
+            "Sunday, 06 08:49:37 GMT",
+            "Sunday, 06-Nov 08:49:37 GMT",
+            "Sunday, 06-Nov-1994 08:49:37 GMT",
         ] {
             assert_eq!(retry_after(bad), None, "{bad}");
         }

@@ -5,6 +5,7 @@
 #[doc(hidden)]
 pub mod generated;
 
+use std::collections::BTreeMap;
 use std::io::{self, BufRead, Write};
 use std::panic::{self, AssertUnwindSafe};
 
@@ -44,14 +45,21 @@ pub fn respond_with(line: &str, dispatch: Dispatch) -> Value {
         Ok(Err(Failure::Library {
             kind,
             function,
+            message,
+            rule,
+            field,
             retry_after,
-            ..
         })) => {
-            let error = json!({ "kind": kind, "function": function });
-            let waited = retry_after.map(
-                |wait| json!({ "kind": kind, "function": function, "retryAfter": wait.as_secs() }),
-            );
-            json!({ "error": waited.unwrap_or(error) })
+            let fields = [
+                ("kind", json!(kind)),
+                ("function", json!(function)),
+                ("message", json!(message)),
+                ("rule", json!(rule)),
+                ("field", json!(field)),
+            ];
+            let after = retry_after.map(|wait| ("retryAfter", json!(wait.as_secs())));
+            let error: BTreeMap<&str, Value> = fields.into_iter().chain(after).collect();
+            json!({ "error": error })
         }
         Err(_) => json!({ "crash": "panic" }),
     }

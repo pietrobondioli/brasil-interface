@@ -1,4 +1,4 @@
-import { BrasilInterfaceError } from "./errors.js";
+import { badArgument } from "./errors.js";
 import { trim } from "./normalise.js";
 
 const UFS = new Set(
@@ -12,7 +12,7 @@ export function ufOf(fn: string, value: unknown): string {
   const code = typeof value === "string" ? trim(value) : "";
   const uf = code.toUpperCase();
   if (!(TWO_LETTERS.test(code) && UFS.has(uf))) {
-    throw new BrasilInterfaceError("invalid_argument", fn, `${fn}: uf is not one of the 27 codes`);
+    throw badArgument(fn, "uf", "uf is not one of the 27 codes");
   }
   return uf;
 }

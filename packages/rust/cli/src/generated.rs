@@ -54,36 +54,24 @@ pub struct McpTool {
 
 pub const DOMAINS: &[DomainSpec] = &[
     DomainSpec {
-        cli_domain: "cpf",
-        summary: "Receita Federal number for a natural person: 11 digits, 2 check digits.",
+        cli_domain: "bcb-sgs",
+        summary: "Values of Sistema Gerenciador de Séries Temporais series, read through the REST API. Network client (apis): no key, windows of at most 10 years.",
     },
     DomainSpec {
-        cli_domain: "cnpj",
-        summary: "Receita Federal number for a legal entity: 14 characters, alphanumeric since July 2026.",
-    },
-    DomainSpec {
-        cli_domain: "pis",
-        summary: "Worker PIS/PASEP/NIT number: 11 digits, 1 check digit.",
+        cli_domain: "boleto",
+        summary: "Bancário and arrecadação slips: validation, barcode and field reading.",
     },
     DomainSpec {
         cli_domain: "cnh",
         summary: "National driver licence registration number: 11 positions, 2 check digits.",
     },
     DomainSpec {
-        cli_domain: "voter-id",
-        summary: "Voter registration number: 12 digits (sequence, UF, 2 check digits).",
+        cli_domain: "cnpj",
+        summary: "Receita Federal number for a legal entity: 14 characters, alphanumeric since July 2026.",
     },
     DomainSpec {
-        cli_domain: "renavam",
-        summary: "Vehicle RENAVAM code: 11 digits (historical 9-digit codes are left-padded).",
-    },
-    DomainSpec {
-        cli_domain: "ie",
-        summary: "Validates, formats and normalises the São Paulo state registration, in the commercial (12 digits) and rural producer (P + 12 digits) forms.",
-    },
-    DomainSpec {
-        cli_domain: "municipality",
-        summary: "IBGE 7-digit code and name of municipalities, from the DTB 2025 (5,571 municipalities).",
+        cli_domain: "cpf",
+        summary: "Receita Federal number for a natural person: 11 digits, 2 check digits.",
     },
     DomainSpec {
         cli_domain: "currency",
@@ -94,24 +82,206 @@ pub const DOMAINS: &[DomainSpec] = &[
         summary: "Tells whether a calendar day is a holiday in Brazil, national or for a UF, and lists the holidays of a year.",
     },
     DomainSpec {
+        cli_domain: "ibge",
+        summary: "States, regions and municipalities from the IBGE localities API, and CNAE subclasses. Network client (apis): no key.",
+    },
+    DomainSpec {
+        cli_domain: "ie",
+        summary: "Validates, formats and normalises the São Paulo state registration, in the commercial (12 digits) and rural producer (P + 12 digits) forms.",
+    },
+    DomainSpec {
+        cli_domain: "municipality",
+        summary: "IBGE 7-digit code and name of municipalities, from the DTB 2025 (5,571 municipalities).",
+    },
+    DomainSpec {
+        cli_domain: "pis",
+        summary: "Worker PIS/PASEP/NIT number: 11 digits, 1 check digit.",
+    },
+    DomainSpec {
         cli_domain: "pix-code",
         summary: "Pix payment code (BR Code, EMV QRCPS-MPM): reads and checks static and dynamic codes, and builds static ones.",
     },
     DomainSpec {
-        cli_domain: "boleto",
-        summary: "Bancário and arrecadação slips: validation, barcode and field reading.",
+        cli_domain: "renavam",
+        summary: "Vehicle RENAVAM code: 11 digits (historical 9-digit codes are left-padded).",
     },
     DomainSpec {
-        cli_domain: "bcb-sgs",
-        summary: "Values of Sistema Gerenciador de Séries Temporais series, read through the REST API. Network client (apis): no key, windows of at most 10 years.",
-    },
-    DomainSpec {
-        cli_domain: "ibge",
-        summary: "States, regions and municipalities from the IBGE localities API, and CNAE subclasses. Network client (apis): no key.",
+        cli_domain: "voter-id",
+        summary: "Voter registration number: 12 digits (sequence, UF, 2 check digits).",
     },
 ];
 
 pub const COMMANDS: &[CommandSpec] = &[
+    CommandSpec {
+        id: "bcbSgs.getSeries",
+        domain: "bcbSgs",
+        op: "getSeries",
+        cli_domain: "bcb-sgs",
+        cli_op: "get-series",
+        params: &[
+            ("code", Kind::Int),
+            ("startDate", Kind::Text),
+            ("endDate", Kind::Text),
+        ],
+        summary: "Values of an SGS series between two dates, in ascending date order.",
+        help: "Values of an SGS series between two dates, in ascending date order.\n\nProvenance: consensus, sources: BCB SGS REST API (series data); Secondary research compilation (Dec 2026), Part E public APIs.",
+        mcp_tool: "api_call",
+        options: &[
+            OptionSpec {
+                cli: "base-url",
+                json: "baseUrl",
+                kind: Kind::Text,
+                choices: &[],
+                default: "https://api.bcb.gov.br",
+            },
+            OptionSpec {
+                cli: "timeout",
+                json: "timeout",
+                kind: Kind::Int,
+                choices: &[],
+                default: "10",
+            },
+            OptionSpec {
+                cli: "user-agent",
+                json: "userAgent",
+                kind: Kind::Text,
+                choices: &[],
+                default: "brasil-interface/<version>",
+            },
+        ],
+    },
+    CommandSpec {
+        id: "boleto.isValid",
+        domain: "boleto",
+        op: "isValid",
+        cli_domain: "boleto",
+        cli_op: "is-valid",
+        params: &[("value", Kind::Text)],
+        summary: "Validates the form and check digits of bancário (44 and 47 digits) and arrecadação (44 and 48 digits) slips.",
+        help: "Validates the form and check digits of bancário (44 and 47 digits) and arrecadação (44 and 48 digits) slips.\n\nProvenance: consensus, sources: Convenção da Cobrança FEBRABAN FB-0061/2021; Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026); Carta-Circular BCB 2.926/2000 (due-date factor origin); Resolução BCB 443/2024 (revokes Circular 3.598/2012); Secondary research compilation (Dec 2026), A14 boleto.",
+        mcp_tool: "validate",
+        options: &[],
+    },
+    CommandSpec {
+        id: "boleto.parse",
+        domain: "boleto",
+        op: "parse",
+        cli_domain: "boleto",
+        cli_op: "parse",
+        params: &[("value", Kind::Text)],
+        summary: "Returns the 44-digit barcode (shape only; no DV check).",
+        help: "Returns the 44-digit barcode (shape only; no DV check).\n\nProvenance: consensus, sources: Convenção da Cobrança FEBRABAN FB-0061/2021; Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026); Carta-Circular BCB 2.926/2000 (due-date factor origin); Secondary research compilation (Dec 2026), A14 boleto.",
+        mcp_tool: "parse",
+        options: &[],
+    },
+    CommandSpec {
+        id: "boleto.getInfo",
+        domain: "boleto",
+        op: "getInfo",
+        cli_domain: "boleto",
+        cli_op: "get-info",
+        params: &[("value", Kind::Text)],
+        summary: "Type, bank, currency, due date, amount and free field of a valid slip.",
+        help: "Type, bank, currency, due date, amount and free field of a valid slip.\n\nProvenance: consensus, sources: Convenção da Cobrança FEBRABAN FB-0061/2021; Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026); Carta-Circular BCB 2.926/2000 (due-date factor origin); Kmee blog: due-date factor change from 22/02/2025; Secondary research compilation (Dec 2026), A14 boleto.",
+        mcp_tool: "inspect",
+        options: &[OptionSpec {
+            cli: "as-of",
+            json: "asOf",
+            kind: Kind::Text,
+            choices: &[],
+            default: "",
+        }],
+    },
+    CommandSpec {
+        id: "cnh.isValid",
+        domain: "cnh",
+        op: "isValid",
+        cli_domain: "cnh",
+        cli_op: "is-valid",
+        params: &[("value", Kind::Text)],
+        summary: "Tells whether the value is a valid CNH number.",
+        help: "Tells whether the value is a valid CNH number.\n\nProvenance: consensus, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.",
+        mcp_tool: "validate",
+        options: &[],
+    },
+    CommandSpec {
+        id: "cnh.parse",
+        domain: "cnh",
+        op: "parse",
+        cli_domain: "cnh",
+        cli_op: "parse",
+        params: &[("value", Kind::Text)],
+        summary: "Returns the canonical form (11 digits).",
+        help: "Returns the canonical form (11 digits).\n\nProvenance: official, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.",
+        mcp_tool: "parse",
+        options: &[],
+    },
+    CommandSpec {
+        id: "cnh.generate",
+        domain: "cnh",
+        op: "generate",
+        cli_domain: "cnh",
+        cli_op: "generate",
+        params: &[],
+        summary: "Generates a valid CNH. Test data only.",
+        help: "Generates a valid CNH. Test data only.\n\nProvenance: consensus, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.",
+        mcp_tool: "generate",
+        options: &[],
+    },
+    CommandSpec {
+        id: "cnpj.isValid",
+        domain: "cnpj",
+        op: "isValid",
+        cli_domain: "cnpj",
+        cli_op: "is-valid",
+        params: &[("value", Kind::Text)],
+        summary: "Tells whether the value is a valid CNPJ (numeric or alphanumeric).",
+        help: "Tells whether the value is a valid CNPJ (numeric or alphanumeric).\n\nProvenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.",
+        mcp_tool: "validate",
+        options: &[],
+    },
+    CommandSpec {
+        id: "cnpj.format",
+        domain: "cnpj",
+        op: "format",
+        cli_domain: "cnpj",
+        cli_op: "format",
+        params: &[("value", Kind::Text)],
+        summary: "Formats as AA.AAA.AAA/AAAA-DD.",
+        help: "Formats as AA.AAA.AAA/AAAA-DD.\n\nProvenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.",
+        mcp_tool: "format",
+        options: &[],
+    },
+    CommandSpec {
+        id: "cnpj.parse",
+        domain: "cnpj",
+        op: "parse",
+        cli_domain: "cnpj",
+        cli_op: "parse",
+        params: &[("value", Kind::Text)],
+        summary: "Returns the canonical form (14 characters, upper case).",
+        help: "Returns the canonical form (14 characters, upper case).\n\nProvenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.",
+        mcp_tool: "parse",
+        options: &[],
+    },
+    CommandSpec {
+        id: "cnpj.generate",
+        domain: "cnpj",
+        op: "generate",
+        cli_domain: "cnpj",
+        cli_op: "generate",
+        params: &[],
+        summary: "Generates a valid alphanumeric CNPJ. Test data only.",
+        help: "Generates a valid alphanumeric CNPJ. Test data only.\n\nProvenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.",
+        mcp_tool: "generate",
+        options: &[OptionSpec {
+            cli: "formatted",
+            json: "formatted",
+            kind: Kind::Flag,
+            choices: &[],
+            default: "false",
+        }],
+    },
     CommandSpec {
         id: "cpf.isValid",
         domain: "cpf",
@@ -185,294 +355,6 @@ pub const COMMANDS: &[CommandSpec] = &[
         options: &[],
     },
     CommandSpec {
-        id: "cnpj.isValid",
-        domain: "cnpj",
-        op: "isValid",
-        cli_domain: "cnpj",
-        cli_op: "is-valid",
-        params: &[("value", Kind::Text)],
-        summary: "Tells whether the value is a valid CNPJ (numeric or alphanumeric).",
-        help: "Tells whether the value is a valid CNPJ (numeric or alphanumeric).\n\nProvenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.",
-        mcp_tool: "validate",
-        options: &[],
-    },
-    CommandSpec {
-        id: "cnpj.format",
-        domain: "cnpj",
-        op: "format",
-        cli_domain: "cnpj",
-        cli_op: "format",
-        params: &[("value", Kind::Text)],
-        summary: "Formats as AA.AAA.AAA/AAAA-DD.",
-        help: "Formats as AA.AAA.AAA/AAAA-DD.\n\nProvenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.",
-        mcp_tool: "format",
-        options: &[],
-    },
-    CommandSpec {
-        id: "cnpj.parse",
-        domain: "cnpj",
-        op: "parse",
-        cli_domain: "cnpj",
-        cli_op: "parse",
-        params: &[("value", Kind::Text)],
-        summary: "Returns the canonical form (14 characters, upper case).",
-        help: "Returns the canonical form (14 characters, upper case).\n\nProvenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.",
-        mcp_tool: "parse",
-        options: &[],
-    },
-    CommandSpec {
-        id: "cnpj.generate",
-        domain: "cnpj",
-        op: "generate",
-        cli_domain: "cnpj",
-        cli_op: "generate",
-        params: &[],
-        summary: "Generates a valid alphanumeric CNPJ. Test data only.",
-        help: "Generates a valid alphanumeric CNPJ. Test data only.\n\nProvenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.",
-        mcp_tool: "generate",
-        options: &[OptionSpec {
-            cli: "formatted",
-            json: "formatted",
-            kind: Kind::Flag,
-            choices: &[],
-            default: "false",
-        }],
-    },
-    CommandSpec {
-        id: "pis.isValid",
-        domain: "pis",
-        op: "isValid",
-        cli_domain: "pis",
-        cli_op: "is-valid",
-        params: &[("value", Kind::Text)],
-        summary: "Tells whether the value is a valid PIS/PASEP.",
-        help: "Tells whether the value is a valid PIS/PASEP.\n\nProvenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.",
-        mcp_tool: "validate",
-        options: &[],
-    },
-    CommandSpec {
-        id: "pis.format",
-        domain: "pis",
-        op: "format",
-        cli_domain: "pis",
-        cli_op: "format",
-        params: &[("value", Kind::Text)],
-        summary: "Formats as 000.00000.00-0.",
-        help: "Formats as 000.00000.00-0.\n\nProvenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.",
-        mcp_tool: "format",
-        options: &[],
-    },
-    CommandSpec {
-        id: "pis.parse",
-        domain: "pis",
-        op: "parse",
-        cli_domain: "pis",
-        cli_op: "parse",
-        params: &[("value", Kind::Text)],
-        summary: "Returns the canonical form (11 digits).",
-        help: "Returns the canonical form (11 digits).\n\nProvenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.",
-        mcp_tool: "parse",
-        options: &[],
-    },
-    CommandSpec {
-        id: "pis.generate",
-        domain: "pis",
-        op: "generate",
-        cli_domain: "pis",
-        cli_op: "generate",
-        params: &[],
-        summary: "Generates a valid PIS. Test data only.",
-        help: "Generates a valid PIS. Test data only.\n\nProvenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.",
-        mcp_tool: "generate",
-        options: &[OptionSpec {
-            cli: "formatted",
-            json: "formatted",
-            kind: Kind::Flag,
-            choices: &[],
-            default: "false",
-        }],
-    },
-    CommandSpec {
-        id: "cnh.isValid",
-        domain: "cnh",
-        op: "isValid",
-        cli_domain: "cnh",
-        cli_op: "is-valid",
-        params: &[("value", Kind::Text)],
-        summary: "Tells whether the value is a valid CNH number.",
-        help: "Tells whether the value is a valid CNH number.\n\nProvenance: consensus, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.",
-        mcp_tool: "validate",
-        options: &[],
-    },
-    CommandSpec {
-        id: "cnh.parse",
-        domain: "cnh",
-        op: "parse",
-        cli_domain: "cnh",
-        cli_op: "parse",
-        params: &[("value", Kind::Text)],
-        summary: "Returns the canonical form (11 digits).",
-        help: "Returns the canonical form (11 digits).\n\nProvenance: official, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.",
-        mcp_tool: "parse",
-        options: &[],
-    },
-    CommandSpec {
-        id: "cnh.generate",
-        domain: "cnh",
-        op: "generate",
-        cli_domain: "cnh",
-        cli_op: "generate",
-        params: &[],
-        summary: "Generates a valid CNH. Test data only.",
-        help: "Generates a valid CNH. Test data only.\n\nProvenance: consensus, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.",
-        mcp_tool: "generate",
-        options: &[],
-    },
-    CommandSpec {
-        id: "voterId.isValid",
-        domain: "voterId",
-        op: "isValid",
-        cli_domain: "voter-id",
-        cli_op: "is-valid",
-        params: &[("value", Kind::Text)],
-        summary: "Tells whether the value is a valid voter ID.",
-        help: "Tells whether the value is a valid voter ID.\n\nProvenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
-        mcp_tool: "validate",
-        options: &[OptionSpec {
-            cli: "mode",
-            json: "mode",
-            kind: Kind::Text,
-            choices: &["permissive", "strict"],
-            default: "permissive",
-        }],
-    },
-    CommandSpec {
-        id: "voterId.parse",
-        domain: "voterId",
-        op: "parse",
-        cli_domain: "voter-id",
-        cli_op: "parse",
-        params: &[("value", Kind::Text)],
-        summary: "Returns the canonical form (12 digits).",
-        help: "Returns the canonical form (12 digits).\n\nProvenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
-        mcp_tool: "parse",
-        options: &[],
-    },
-    CommandSpec {
-        id: "voterId.generate",
-        domain: "voterId",
-        op: "generate",
-        cli_domain: "voter-id",
-        cli_op: "generate",
-        params: &[],
-        summary: "Generates a voter ID valid in strict mode. Test data only.",
-        help: "Generates a voter ID valid in strict mode. Test data only.\n\nProvenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
-        mcp_tool: "generate",
-        options: &[],
-    },
-    CommandSpec {
-        id: "voterId.getInfo",
-        domain: "voterId",
-        op: "getInfo",
-        cli_domain: "voter-id",
-        cli_op: "get-info",
-        params: &[("value", Kind::Text)],
-        summary: "UF of issue of a valid voter ID.",
-        help: "UF of issue of a valid voter ID.\n\nProvenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
-        mcp_tool: "inspect",
-        options: &[],
-    },
-    CommandSpec {
-        id: "renavam.isValid",
-        domain: "renavam",
-        op: "isValid",
-        cli_domain: "renavam",
-        cli_op: "is-valid",
-        params: &[("value", Kind::Text)],
-        summary: "Tells whether the value is a valid RENAVAM.",
-        help: "Tells whether the value is a valid RENAVAM.\n\nProvenance: consensus, sources: Portaria DENATRAN 27/2013 (RENAVAM); Secondary research compilation (Dec 2026), A9 RENAVAM.",
-        mcp_tool: "validate",
-        options: &[],
-    },
-    CommandSpec {
-        id: "renavam.generate",
-        domain: "renavam",
-        op: "generate",
-        cli_domain: "renavam",
-        cli_op: "generate",
-        params: &[],
-        summary: "Generates a valid 11-digit RENAVAM. Test data only.",
-        help: "Generates a valid 11-digit RENAVAM. Test data only.\n\nProvenance: consensus, sources: Portaria DENATRAN 27/2013 (RENAVAM); Secondary research compilation (Dec 2026), A9 RENAVAM.",
-        mcp_tool: "generate",
-        options: &[],
-    },
-    CommandSpec {
-        id: "ie.isValid",
-        domain: "ie",
-        op: "isValid",
-        cli_domain: "ie",
-        cli_op: "is-valid",
-        params: &[("value", Kind::Text), ("uf", Kind::Text)],
-        summary: "Tells whether the state registration is valid for the UF. Only SP for now.",
-        help: "Tells whether the state registration is valid for the UF. Only SP for now.\n\nProvenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.",
-        mcp_tool: "validate",
-        options: &[OptionSpec {
-            cli: "mode",
-            json: "mode",
-            kind: Kind::Text,
-            choices: &["permissive", "strict"],
-            default: "permissive",
-        }],
-    },
-    CommandSpec {
-        id: "ie.format",
-        domain: "ie",
-        op: "format",
-        cli_domain: "ie",
-        cli_op: "format",
-        params: &[("value", Kind::Text), ("uf", Kind::Text)],
-        summary: "Formats an SP registration with the display mask.",
-        help: "Formats an SP registration with the display mask.\n\nProvenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.",
-        mcp_tool: "format",
-        options: &[],
-    },
-    CommandSpec {
-        id: "ie.parse",
-        domain: "ie",
-        op: "parse",
-        cli_domain: "ie",
-        cli_op: "parse",
-        params: &[("value", Kind::Text), ("uf", Kind::Text)],
-        summary: "Returns the canonical form of an SP registration.",
-        help: "Returns the canonical form of an SP registration.\n\nProvenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.",
-        mcp_tool: "parse",
-        options: &[],
-    },
-    CommandSpec {
-        id: "municipality.getByCode",
-        domain: "municipality",
-        op: "getByCode",
-        cli_domain: "municipality",
-        cli_op: "get-by-code",
-        params: &[("code", Kind::Text)],
-        summary: "Municipality by its 7-digit IBGE code. none if the key is absent or malformed.",
-        help: "Municipality by its 7-digit IBGE code. none if the key is absent or malformed.\n\nProvenance: official, sources: IBGE DTB 2025; IBGE API localidades /estados.",
-        mcp_tool: "lookup",
-        options: &[],
-    },
-    CommandSpec {
-        id: "municipality.getCodeByName",
-        domain: "municipality",
-        op: "getCodeByName",
-        cli_domain: "municipality",
-        cli_op: "get-code-by-name",
-        params: &[("name", Kind::Text), ("uf", Kind::Text)],
-        summary: "IBGE 7-digit code of a municipality, by name inside a UF. none if no match.",
-        help: "IBGE 7-digit code of a municipality, by name inside a UF. none if no match.\n\nProvenance: official, sources: IBGE DTB 2025; IBGE API localidades /estados.",
-        mcp_tool: "lookup",
-        options: &[],
-    },
-    CommandSpec {
         id: "currency.format",
         domain: "currency",
         op: "format",
@@ -537,122 +419,6 @@ pub const COMMANDS: &[CommandSpec] = &[
             choices: &[],
             default: "",
         }],
-    },
-    CommandSpec {
-        id: "pixCode.isValid",
-        domain: "pixCode",
-        op: "isValid",
-        cli_domain: "pix-code",
-        cli_op: "is-valid",
-        params: &[("value", Kind::Text)],
-        summary: "Says whether the payload is a valid Pix BR Code: layout, mandatory fields, Pix GUI and CRC.",
-        help: "Says whether the payload is a valid Pix BR Code: layout, mandatory fields, Pix GUI and CRC.\n\nProvenance: consensus, sources: Manual de Padrões para Iniciação do Pix; Manual BR Code; Secondary research compilation (Dec 2026), A15 Pix.",
-        mcp_tool: "validate",
-        options: &[],
-    },
-    CommandSpec {
-        id: "pixCode.getInfo",
-        domain: "pixCode",
-        op: "getInfo",
-        cli_domain: "pix-code",
-        cli_op: "get-info",
-        params: &[("value", Kind::Text)],
-        summary: "Reads a valid Pix BR Code and returns the key or URL, amount, txid, name and city.",
-        help: "Reads a valid Pix BR Code and returns the key or URL, amount, txid, name and city.\n\nProvenance: consensus, sources: Manual de Padrões para Iniciação do Pix; Manual BR Code; Secondary research compilation (Dec 2026), A15 Pix.",
-        mcp_tool: "inspect",
-        options: &[],
-    },
-    CommandSpec {
-        id: "pixCode.build",
-        domain: "pixCode",
-        op: "build",
-        cli_domain: "pix-code",
-        cli_op: "build",
-        params: &[("fields", Kind::Record)],
-        summary: "Builds a static Pix BR Code from key, name and city, and when given amount, txid and description.",
-        help: "Builds a static Pix BR Code from key, name and city, and when given amount, txid and description.\n\nProvenance: official, sources: Manual de Padrões para Iniciação do Pix; Manual BR Code.",
-        mcp_tool: "build",
-        options: &[],
-    },
-    CommandSpec {
-        id: "boleto.isValid",
-        domain: "boleto",
-        op: "isValid",
-        cli_domain: "boleto",
-        cli_op: "is-valid",
-        params: &[("value", Kind::Text)],
-        summary: "Validates the form and check digits of bancário (44 and 47 digits) and arrecadação (44 and 48 digits) slips.",
-        help: "Validates the form and check digits of bancário (44 and 47 digits) and arrecadação (44 and 48 digits) slips.\n\nProvenance: consensus, sources: Convenção da Cobrança FEBRABAN FB-0061/2021; Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026); Carta-Circular BCB 2.926/2000 (due-date factor origin); Resolução BCB 443/2024 (revokes Circular 3.598/2012); Secondary research compilation (Dec 2026), A14 boleto.",
-        mcp_tool: "validate",
-        options: &[],
-    },
-    CommandSpec {
-        id: "boleto.parse",
-        domain: "boleto",
-        op: "parse",
-        cli_domain: "boleto",
-        cli_op: "parse",
-        params: &[("value", Kind::Text)],
-        summary: "Returns the 44-digit barcode (shape only; no DV check).",
-        help: "Returns the 44-digit barcode (shape only; no DV check).\n\nProvenance: consensus, sources: Convenção da Cobrança FEBRABAN FB-0061/2021; Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026); Carta-Circular BCB 2.926/2000 (due-date factor origin); Secondary research compilation (Dec 2026), A14 boleto.",
-        mcp_tool: "parse",
-        options: &[],
-    },
-    CommandSpec {
-        id: "boleto.getInfo",
-        domain: "boleto",
-        op: "getInfo",
-        cli_domain: "boleto",
-        cli_op: "get-info",
-        params: &[("value", Kind::Text)],
-        summary: "Type, bank, currency, due date, amount and free field of a valid slip.",
-        help: "Type, bank, currency, due date, amount and free field of a valid slip.\n\nProvenance: consensus, sources: Convenção da Cobrança FEBRABAN FB-0061/2021; Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026); Carta-Circular BCB 2.926/2000 (due-date factor origin); Kmee blog: due-date factor change from 22/02/2025; Secondary research compilation (Dec 2026), A14 boleto.",
-        mcp_tool: "inspect",
-        options: &[OptionSpec {
-            cli: "as-of",
-            json: "asOf",
-            kind: Kind::Text,
-            choices: &[],
-            default: "",
-        }],
-    },
-    CommandSpec {
-        id: "bcbSgs.getSeries",
-        domain: "bcbSgs",
-        op: "getSeries",
-        cli_domain: "bcb-sgs",
-        cli_op: "get-series",
-        params: &[
-            ("code", Kind::Int),
-            ("startDate", Kind::Text),
-            ("endDate", Kind::Text),
-        ],
-        summary: "Values of an SGS series between two dates, in ascending date order.",
-        help: "Values of an SGS series between two dates, in ascending date order.\n\nProvenance: consensus, sources: BCB SGS REST API (series data); Secondary research compilation (Dec 2026), Part E public APIs.",
-        mcp_tool: "api_call",
-        options: &[
-            OptionSpec {
-                cli: "base-url",
-                json: "baseUrl",
-                kind: Kind::Text,
-                choices: &[],
-                default: "https://api.bcb.gov.br",
-            },
-            OptionSpec {
-                cli: "timeout",
-                json: "timeout",
-                kind: Kind::Int,
-                choices: &[],
-                default: "10",
-            },
-            OptionSpec {
-                cli: "user-agent",
-                json: "userAgent",
-                kind: Kind::Text,
-                choices: &[],
-                default: "brasil-interface/<version>",
-            },
-        ],
     },
     CommandSpec {
         id: "ibge.listStates",
@@ -824,32 +590,266 @@ pub const COMMANDS: &[CommandSpec] = &[
             },
         ],
     },
+    CommandSpec {
+        id: "ie.isValid",
+        domain: "ie",
+        op: "isValid",
+        cli_domain: "ie",
+        cli_op: "is-valid",
+        params: &[("value", Kind::Text), ("uf", Kind::Text)],
+        summary: "Tells whether the state registration is valid for the UF. Only SP for now.",
+        help: "Tells whether the state registration is valid for the UF. Only SP for now.\n\nProvenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.",
+        mcp_tool: "validate",
+        options: &[OptionSpec {
+            cli: "mode",
+            json: "mode",
+            kind: Kind::Text,
+            choices: &["permissive", "strict"],
+            default: "permissive",
+        }],
+    },
+    CommandSpec {
+        id: "ie.format",
+        domain: "ie",
+        op: "format",
+        cli_domain: "ie",
+        cli_op: "format",
+        params: &[("value", Kind::Text), ("uf", Kind::Text)],
+        summary: "Formats an SP registration with the display mask.",
+        help: "Formats an SP registration with the display mask.\n\nProvenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.",
+        mcp_tool: "format",
+        options: &[],
+    },
+    CommandSpec {
+        id: "ie.parse",
+        domain: "ie",
+        op: "parse",
+        cli_domain: "ie",
+        cli_op: "parse",
+        params: &[("value", Kind::Text), ("uf", Kind::Text)],
+        summary: "Returns the canonical form of an SP registration.",
+        help: "Returns the canonical form of an SP registration.\n\nProvenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.",
+        mcp_tool: "parse",
+        options: &[],
+    },
+    CommandSpec {
+        id: "municipality.getByCode",
+        domain: "municipality",
+        op: "getByCode",
+        cli_domain: "municipality",
+        cli_op: "get-by-code",
+        params: &[("code", Kind::Text)],
+        summary: "Municipality by its 7-digit IBGE code. none if the key is absent or malformed.",
+        help: "Municipality by its 7-digit IBGE code. none if the key is absent or malformed.\n\nProvenance: official, sources: IBGE DTB 2025; IBGE API localidades /estados.",
+        mcp_tool: "lookup",
+        options: &[],
+    },
+    CommandSpec {
+        id: "municipality.getCodeByName",
+        domain: "municipality",
+        op: "getCodeByName",
+        cli_domain: "municipality",
+        cli_op: "get-code-by-name",
+        params: &[("name", Kind::Text), ("uf", Kind::Text)],
+        summary: "IBGE 7-digit code of a municipality, by name inside a UF. none if no match.",
+        help: "IBGE 7-digit code of a municipality, by name inside a UF. none if no match.\n\nProvenance: official, sources: IBGE DTB 2025; IBGE API localidades /estados.",
+        mcp_tool: "lookup",
+        options: &[],
+    },
+    CommandSpec {
+        id: "pis.isValid",
+        domain: "pis",
+        op: "isValid",
+        cli_domain: "pis",
+        cli_op: "is-valid",
+        params: &[("value", Kind::Text)],
+        summary: "Tells whether the value is a valid PIS/PASEP.",
+        help: "Tells whether the value is a valid PIS/PASEP.\n\nProvenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.",
+        mcp_tool: "validate",
+        options: &[],
+    },
+    CommandSpec {
+        id: "pis.format",
+        domain: "pis",
+        op: "format",
+        cli_domain: "pis",
+        cli_op: "format",
+        params: &[("value", Kind::Text)],
+        summary: "Formats as 000.00000.00-0.",
+        help: "Formats as 000.00000.00-0.\n\nProvenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.",
+        mcp_tool: "format",
+        options: &[],
+    },
+    CommandSpec {
+        id: "pis.parse",
+        domain: "pis",
+        op: "parse",
+        cli_domain: "pis",
+        cli_op: "parse",
+        params: &[("value", Kind::Text)],
+        summary: "Returns the canonical form (11 digits).",
+        help: "Returns the canonical form (11 digits).\n\nProvenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.",
+        mcp_tool: "parse",
+        options: &[],
+    },
+    CommandSpec {
+        id: "pis.generate",
+        domain: "pis",
+        op: "generate",
+        cli_domain: "pis",
+        cli_op: "generate",
+        params: &[],
+        summary: "Generates a valid PIS. Test data only.",
+        help: "Generates a valid PIS. Test data only.\n\nProvenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.",
+        mcp_tool: "generate",
+        options: &[OptionSpec {
+            cli: "formatted",
+            json: "formatted",
+            kind: Kind::Flag,
+            choices: &[],
+            default: "false",
+        }],
+    },
+    CommandSpec {
+        id: "pixCode.isValid",
+        domain: "pixCode",
+        op: "isValid",
+        cli_domain: "pix-code",
+        cli_op: "is-valid",
+        params: &[("value", Kind::Text)],
+        summary: "Says whether the payload is a valid Pix BR Code: layout, mandatory fields, Pix GUI and CRC.",
+        help: "Says whether the payload is a valid Pix BR Code: layout, mandatory fields, Pix GUI and CRC.\n\nProvenance: consensus, sources: Manual de Padrões para Iniciação do Pix; Manual BR Code; Secondary research compilation (Dec 2026), A15 Pix.",
+        mcp_tool: "validate",
+        options: &[],
+    },
+    CommandSpec {
+        id: "pixCode.getInfo",
+        domain: "pixCode",
+        op: "getInfo",
+        cli_domain: "pix-code",
+        cli_op: "get-info",
+        params: &[("value", Kind::Text)],
+        summary: "Reads a valid Pix BR Code and returns the key or URL, amount, txid, name and city.",
+        help: "Reads a valid Pix BR Code and returns the key or URL, amount, txid, name and city.\n\nProvenance: consensus, sources: Manual de Padrões para Iniciação do Pix; Manual BR Code; Secondary research compilation (Dec 2026), A15 Pix.",
+        mcp_tool: "inspect",
+        options: &[],
+    },
+    CommandSpec {
+        id: "pixCode.build",
+        domain: "pixCode",
+        op: "build",
+        cli_domain: "pix-code",
+        cli_op: "build",
+        params: &[("fields", Kind::Record)],
+        summary: "Builds a static Pix BR Code from key, name and city, and when given amount, txid and description.",
+        help: "Builds a static Pix BR Code from key, name and city, and when given amount, txid and description.\n\nProvenance: official, sources: Manual de Padrões para Iniciação do Pix; Manual BR Code.",
+        mcp_tool: "build",
+        options: &[],
+    },
+    CommandSpec {
+        id: "renavam.isValid",
+        domain: "renavam",
+        op: "isValid",
+        cli_domain: "renavam",
+        cli_op: "is-valid",
+        params: &[("value", Kind::Text)],
+        summary: "Tells whether the value is a valid RENAVAM.",
+        help: "Tells whether the value is a valid RENAVAM.\n\nProvenance: consensus, sources: Portaria DENATRAN 27/2013 (RENAVAM); Secondary research compilation (Dec 2026), A9 RENAVAM.",
+        mcp_tool: "validate",
+        options: &[],
+    },
+    CommandSpec {
+        id: "renavam.generate",
+        domain: "renavam",
+        op: "generate",
+        cli_domain: "renavam",
+        cli_op: "generate",
+        params: &[],
+        summary: "Generates a valid 11-digit RENAVAM. Test data only.",
+        help: "Generates a valid 11-digit RENAVAM. Test data only.\n\nProvenance: consensus, sources: Portaria DENATRAN 27/2013 (RENAVAM); Secondary research compilation (Dec 2026), A9 RENAVAM.",
+        mcp_tool: "generate",
+        options: &[],
+    },
+    CommandSpec {
+        id: "voterId.isValid",
+        domain: "voterId",
+        op: "isValid",
+        cli_domain: "voter-id",
+        cli_op: "is-valid",
+        params: &[("value", Kind::Text)],
+        summary: "Tells whether the value is a valid voter ID.",
+        help: "Tells whether the value is a valid voter ID.\n\nProvenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
+        mcp_tool: "validate",
+        options: &[OptionSpec {
+            cli: "mode",
+            json: "mode",
+            kind: Kind::Text,
+            choices: &["permissive", "strict"],
+            default: "permissive",
+        }],
+    },
+    CommandSpec {
+        id: "voterId.parse",
+        domain: "voterId",
+        op: "parse",
+        cli_domain: "voter-id",
+        cli_op: "parse",
+        params: &[("value", Kind::Text)],
+        summary: "Returns the canonical form (12 digits).",
+        help: "Returns the canonical form (12 digits).\n\nProvenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
+        mcp_tool: "parse",
+        options: &[],
+    },
+    CommandSpec {
+        id: "voterId.generate",
+        domain: "voterId",
+        op: "generate",
+        cli_domain: "voter-id",
+        cli_op: "generate",
+        params: &[],
+        summary: "Generates a voter ID valid in strict mode. Test data only.",
+        help: "Generates a voter ID valid in strict mode. Test data only.\n\nProvenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
+        mcp_tool: "generate",
+        options: &[],
+    },
+    CommandSpec {
+        id: "voterId.getInfo",
+        domain: "voterId",
+        op: "getInfo",
+        cli_domain: "voter-id",
+        cli_op: "get-info",
+        params: &[("value", Kind::Text)],
+        summary: "UF of issue of a valid voter ID.",
+        help: "UF of issue of a valid voter ID.\n\nProvenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
+        mcp_tool: "inspect",
+        options: &[],
+    },
 ];
 
 pub const MCP_TOOLS: &[McpTool] = &[
     McpTool {
         name: "validate",
-        description: "Checks whether a Brazilian document number is valid, check digits included, or whether a date is a holiday. A bad value gives false, not an error.\n\nFunctions:\n- cpf.isValid(value): Tells whether the value is a valid CPF. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).\n- cnpj.isValid(value): Tells whether the value is a valid CNPJ (numeric or alphanumeric). Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- pis.isValid(value): Tells whether the value is a valid PIS/PASEP. Provenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.\n- cnh.isValid(value): Tells whether the value is a valid CNH number. Provenance: consensus, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.\n- voterId.isValid(value): Tells whether the value is a valid voter ID. Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.\n- renavam.isValid(value): Tells whether the value is a valid RENAVAM. Provenance: consensus, sources: Portaria DENATRAN 27/2013 (RENAVAM); Secondary research compilation (Dec 2026), A9 RENAVAM.\n- ie.isValid(value, uf): Tells whether the state registration is valid for the UF. Only SP for now. Provenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.\n- date.isHoliday(date): Tells whether the day is a national holiday, or with uf a national or UF holiday. Provenance: consensus, sources: Lei 662/1949 as amended by Lei 10.607/2002; Lei 6.802/1980 (12 Oct); Lei 14.759/2023 (20 Nov); Lei 9.093/1995 (civil and religious holidays); Portaria MGI 11.460/2025 (federal calendar 2026); STF ADI 7898 (RJ, Corpus Christi); STF ADI 4820 (AP, 25/07); STF ADI 3940 (RO, 18/06); Secondary research compilation (Dec 2026), Part C holidays.\n- pixCode.isValid(value): Says whether the payload is a valid Pix BR Code: layout, mandatory fields, Pix GUI and CRC. Provenance: consensus, sources: Manual de Padrões para Iniciação do Pix; Manual BR Code; Secondary research compilation (Dec 2026), A15 Pix.\n- boleto.isValid(value): Validates the form and check digits of bancário (44 and 47 digits) and arrecadação (44 and 48 digits) slips. Provenance: consensus, sources: Convenção da Cobrança FEBRABAN FB-0061/2021; Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026); Carta-Circular BCB 2.926/2000 (due-date factor origin); Resolução BCB 443/2024 (revokes Circular 3.598/2012); Secondary research compilation (Dec 2026), A14 boleto.",
+        description: "Checks whether a Brazilian document number is valid, check digits included, or whether a date is a holiday. A bad value gives false, not an error.\n\nFunctions:\n- boleto.isValid(value): Validates the form and check digits of bancário (44 and 47 digits) and arrecadação (44 and 48 digits) slips. Provenance: consensus, sources: Convenção da Cobrança FEBRABAN FB-0061/2021; Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026); Carta-Circular BCB 2.926/2000 (due-date factor origin); Resolução BCB 443/2024 (revokes Circular 3.598/2012); Secondary research compilation (Dec 2026), A14 boleto.\n- cnh.isValid(value): Tells whether the value is a valid CNH number. Provenance: consensus, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.\n- cnpj.isValid(value): Tells whether the value is a valid CNPJ (numeric or alphanumeric). Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- cpf.isValid(value): Tells whether the value is a valid CPF. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).\n- date.isHoliday(date): Tells whether the day is a national holiday, or with uf a national or UF holiday. Provenance: consensus, sources: Lei 662/1949 as amended by Lei 10.607/2002; Lei 6.802/1980 (12 Oct); Lei 14.759/2023 (20 Nov); Lei 9.093/1995 (civil and religious holidays); Portaria MGI 11.460/2025 (federal calendar 2026); STF ADI 7898 (RJ, Corpus Christi); STF ADI 4820 (AP, 25/07); STF ADI 3940 (RO, 18/06); Secondary research compilation (Dec 2026), Part C holidays.\n- ie.isValid(value, uf): Tells whether the state registration is valid for the UF. Only SP for now. Provenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.\n- pis.isValid(value): Tells whether the value is a valid PIS/PASEP. Provenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.\n- pixCode.isValid(value): Says whether the payload is a valid Pix BR Code: layout, mandatory fields, Pix GUI and CRC. Provenance: consensus, sources: Manual de Padrões para Iniciação do Pix; Manual BR Code; Secondary research compilation (Dec 2026), A15 Pix.\n- renavam.isValid(value): Tells whether the value is a valid RENAVAM. Provenance: consensus, sources: Portaria DENATRAN 27/2013 (RENAVAM); Secondary research compilation (Dec 2026), A9 RENAVAM.\n- voterId.isValid(value): Tells whether the value is a valid voter ID. Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
     },
     McpTool {
         name: "format",
-        description: "Formats a value the way it is displayed. Checks the shape only, not the check digits.\n\nFunctions:\n- cpf.format(value): Formats as 000.000.000-00. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog); Lei 15.321/2025 (LDO 2026) art. 163: CPF masking in published data.\n- cnpj.format(value): Formats as AA.AAA.AAA/AAAA-DD. Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- pis.format(value): Formats as 000.00000.00-0. Provenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.\n- ie.format(value, uf): Formats an SP registration with the display mask. Provenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.\n- currency.format(value): Display form of the amount: R$ 1.234,56. Provenance: consensus, sources: Lei 9.069/1995 art. 1 (Real); Lei 7.357/1985 art. 12 (cheque amount in words); Resolução CMN 5.071/2023 (cheque model); Secondary research compilation (Dec 2026), A18 amounts in words.",
+        description: "Formats a value the way it is displayed. Checks the shape only, not the check digits.\n\nFunctions:\n- cnpj.format(value): Formats as AA.AAA.AAA/AAAA-DD. Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- cpf.format(value): Formats as 000.000.000-00. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog); Lei 15.321/2025 (LDO 2026) art. 163: CPF masking in published data.\n- currency.format(value): Display form of the amount: R$ 1.234,56. Provenance: consensus, sources: Lei 9.069/1995 art. 1 (Real); Lei 7.357/1985 art. 12 (cheque amount in words); Resolução CMN 5.071/2023 (cheque model); Secondary research compilation (Dec 2026), A18 amounts in words.\n- ie.format(value, uf): Formats an SP registration with the display mask. Provenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.\n- pis.format(value): Formats as 000.00000.00-0. Provenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.",
     },
     McpTool {
         name: "parse",
-        description: "Gives the canonical form of a value. Checks the shape only, not the check digits.\n\nFunctions:\n- cpf.parse(value): Returns the canonical form (11 digits). Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).\n- cnpj.parse(value): Returns the canonical form (14 characters, upper case). Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- pis.parse(value): Returns the canonical form (11 digits). Provenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.\n- cnh.parse(value): Returns the canonical form (11 digits). Provenance: official, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.\n- voterId.parse(value): Returns the canonical form (12 digits). Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.\n- ie.parse(value, uf): Returns the canonical form of an SP registration. Provenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.\n- boleto.parse(value): Returns the 44-digit barcode (shape only; no DV check). Provenance: consensus, sources: Convenção da Cobrança FEBRABAN FB-0061/2021; Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026); Carta-Circular BCB 2.926/2000 (due-date factor origin); Secondary research compilation (Dec 2026), A14 boleto.",
+        description: "Gives the canonical form of a value. Checks the shape only, not the check digits.\n\nFunctions:\n- boleto.parse(value): Returns the 44-digit barcode (shape only; no DV check). Provenance: consensus, sources: Convenção da Cobrança FEBRABAN FB-0061/2021; Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026); Carta-Circular BCB 2.926/2000 (due-date factor origin); Secondary research compilation (Dec 2026), A14 boleto.\n- cnh.parse(value): Returns the canonical form (11 digits). Provenance: official, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.\n- cnpj.parse(value): Returns the canonical form (14 characters, upper case). Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- cpf.parse(value): Returns the canonical form (11 digits). Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).\n- ie.parse(value, uf): Returns the canonical form of an SP registration. Provenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.\n- pis.parse(value): Returns the canonical form (11 digits). Provenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.\n- voterId.parse(value): Returns the canonical form (12 digits). Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
     },
     McpTool {
         name: "generate",
-        description: "Generates a random valid value. Test data only: never use the output as a real person's or company's document.\n\nFunctions:\n- cpf.generate(): Generates a valid CPF. Test data only. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).\n- cnpj.generate(): Generates a valid alphanumeric CNPJ. Test data only. Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- pis.generate(): Generates a valid PIS. Test data only. Provenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.\n- cnh.generate(): Generates a valid CNH. Test data only. Provenance: consensus, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.\n- voterId.generate(): Generates a voter ID valid in strict mode. Test data only. Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.\n- renavam.generate(): Generates a valid 11-digit RENAVAM. Test data only. Provenance: consensus, sources: Portaria DENATRAN 27/2013 (RENAVAM); Secondary research compilation (Dec 2026), A9 RENAVAM.",
+        description: "Generates a random valid value. Test data only: never use the output as a real person's or company's document.\n\nFunctions:\n- cnh.generate(): Generates a valid CNH. Test data only. Provenance: consensus, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.\n- cnpj.generate(): Generates a valid alphanumeric CNPJ. Test data only. Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- cpf.generate(): Generates a valid CPF. Test data only. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).\n- pis.generate(): Generates a valid PIS. Test data only. Provenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.\n- renavam.generate(): Generates a valid 11-digit RENAVAM. Test data only. Provenance: consensus, sources: Portaria DENATRAN 27/2013 (RENAVAM); Secondary research compilation (Dec 2026), A9 RENAVAM.\n- voterId.generate(): Generates a voter ID valid in strict mode. Test data only. Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
     },
     McpTool {
         name: "inspect",
-        description: "Gives details of a valid value. A value that is not valid gives an error, never partial details.\n\nFunctions:\n- cpf.getInfo(value): Fiscal region (9th digit) of a valid CPF. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).\n- voterId.getInfo(value): UF of issue of a valid voter ID. Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.\n- pixCode.getInfo(value): Reads a valid Pix BR Code and returns the key or URL, amount, txid, name and city. Provenance: consensus, sources: Manual de Padrões para Iniciação do Pix; Manual BR Code; Secondary research compilation (Dec 2026), A15 Pix.\n- boleto.getInfo(value): Type, bank, currency, due date, amount and free field of a valid slip. Provenance: consensus, sources: Convenção da Cobrança FEBRABAN FB-0061/2021; Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026); Carta-Circular BCB 2.926/2000 (due-date factor origin); Kmee blog: due-date factor change from 22/02/2025; Secondary research compilation (Dec 2026), A14 boleto.",
+        description: "Gives details of a valid value. A value that is not valid gives an error, never partial details.\n\nFunctions:\n- boleto.getInfo(value): Type, bank, currency, due date, amount and free field of a valid slip. Provenance: consensus, sources: Convenção da Cobrança FEBRABAN FB-0061/2021; Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026); Carta-Circular BCB 2.926/2000 (due-date factor origin); Kmee blog: due-date factor change from 22/02/2025; Secondary research compilation (Dec 2026), A14 boleto.\n- cpf.getInfo(value): Fiscal region (9th digit) of a valid CPF. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).\n- pixCode.getInfo(value): Reads a valid Pix BR Code and returns the key or URL, amount, txid, name and city. Provenance: consensus, sources: Manual de Padrões para Iniciação do Pix; Manual BR Code; Secondary research compilation (Dec 2026), A15 Pix.\n- voterId.getInfo(value): UF of issue of a valid voter ID. Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
     },
     McpTool {
         name: "lookup",
-        description: "Finds records in the tables the library ships. A key that is not in the table gives null.\n\nFunctions:\n- municipality.getByCode(code): Municipality by its 7-digit IBGE code. none if the key is absent or malformed. Provenance: official, sources: IBGE DTB 2025; IBGE API localidades /estados.\n- municipality.getCodeByName(name, uf): IBGE 7-digit code of a municipality, by name inside a UF. none if no match. Provenance: official, sources: IBGE DTB 2025; IBGE API localidades /estados.\n- date.getHolidays(year): Lists the holidays of a year: national ones and, with uf, the UF's. Provenance: consensus, sources: Lei 662/1949 as amended by Lei 10.607/2002; Lei 6.802/1980 (12 Oct); Lei 14.759/2023 (20 Nov); Lei 9.093/1995 (civil and religious holidays); Portaria MGI 11.460/2025 (federal calendar 2026); STF ADI 7898 (RJ, Corpus Christi); STF ADI 4820 (AP, 25/07); STF ADI 3940 (RO, 18/06); Secondary research compilation (Dec 2026), Part C holidays.",
+        description: "Finds records in the tables the library ships. A key that is not in the table gives null.\n\nFunctions:\n- date.getHolidays(year): Lists the holidays of a year: national ones and, with uf, the UF's. Provenance: consensus, sources: Lei 662/1949 as amended by Lei 10.607/2002; Lei 6.802/1980 (12 Oct); Lei 14.759/2023 (20 Nov); Lei 9.093/1995 (civil and religious holidays); Portaria MGI 11.460/2025 (federal calendar 2026); STF ADI 7898 (RJ, Corpus Christi); STF ADI 4820 (AP, 25/07); STF ADI 3940 (RO, 18/06); Secondary research compilation (Dec 2026), Part C holidays.\n- municipality.getByCode(code): Municipality by its 7-digit IBGE code. none if the key is absent or malformed. Provenance: official, sources: IBGE DTB 2025; IBGE API localidades /estados.\n- municipality.getCodeByName(name, uf): IBGE 7-digit code of a municipality, by name inside a UF. none if no match. Provenance: official, sources: IBGE DTB 2025; IBGE API localidades /estados.",
     },
     McpTool {
         name: "convert",
@@ -869,20 +869,111 @@ pub const MCP_TOOLS: &[McpTool] = &[
 pub fn call(request: &Request) -> Result<Value, Failure> {
     let (domain, op) = request.id.split_once('.').unwrap_or((request.id, ""));
     match domain {
-        "cpf" => call_cpf(op, request),
-        "cnpj" => call_cnpj(op, request),
-        "pis" => call_pis(op, request),
+        "bcbSgs" => call_bcb_sgs(op, request),
+        "boleto" => call_boleto(op, request),
         "cnh" => call_cnh(op, request),
-        "voterId" => call_voter_id(op, request),
-        "renavam" => call_renavam(op, request),
-        "ie" => call_ie(op, request),
-        "municipality" => call_municipality(op, request),
+        "cnpj" => call_cnpj(op, request),
+        "cpf" => call_cpf(op, request),
         "currency" => call_currency(op, request),
         "date" => call_date(op, request),
-        "pixCode" => call_pix_code(op, request),
-        "boleto" => call_boleto(op, request),
-        "bcbSgs" => call_bcb_sgs(op, request),
         "ibge" => call_ibge(op, request),
+        "ie" => call_ie(op, request),
+        "municipality" => call_municipality(op, request),
+        "pis" => call_pis(op, request),
+        "pixCode" => call_pix_code(op, request),
+        "renavam" => call_renavam(op, request),
+        "voterId" => call_voter_id(op, request),
+        _ => Err(request.unknown()),
+    }
+}
+
+fn call_bcb_sgs(op: &str, request: &Request) -> Result<Value, Failure> {
+    match op {
+        "getSeries" => {
+            let code = request.int(0)?;
+            let start_date = request.text(1)?;
+            let end_date = request.text(2)?;
+            let base_url = request.option_text("baseUrl")?;
+            let timeout = request.seconds("timeout")?;
+            let user_agent = request.option_text("userAgent")?;
+            let options = ClientOptions {
+                base_url,
+                timeout,
+                user_agent,
+            };
+            let result = bcb_sgs::get_series_with(code, start_date, end_date, options)?;
+            Ok(result.iter().map(bcb_sgs_series_point).collect())
+        }
+        _ => Err(request.unknown()),
+    }
+}
+
+fn call_boleto(op: &str, request: &Request) -> Result<Value, Failure> {
+    match op {
+        "isValid" => {
+            let value = request.text(0)?;
+            let result = boleto::is_valid(value);
+            Ok(Value::from(result))
+        }
+        "parse" => {
+            let value = request.text(0)?;
+            let result = boleto::parse(value)?;
+            Ok(Value::from(result))
+        }
+        "getInfo" => {
+            let value = request.text(0)?;
+            let as_of = request.option_text("asOf")?;
+            let options = boleto::GetInfoOptions { as_of };
+            let result = boleto::get_info_with(value, options)?;
+            Ok(boleto_boleto_info(&result))
+        }
+        _ => Err(request.unknown()),
+    }
+}
+
+fn call_cnh(op: &str, request: &Request) -> Result<Value, Failure> {
+    match op {
+        "isValid" => {
+            let value = request.text(0)?;
+            let result = cnh::is_valid(value);
+            Ok(Value::from(result))
+        }
+        "parse" => {
+            let value = request.text(0)?;
+            let result = cnh::parse(value)?;
+            Ok(Value::from(result))
+        }
+        "generate" => {
+            let result = cnh::generate();
+            Ok(Value::from(result))
+        }
+        _ => Err(request.unknown()),
+    }
+}
+
+fn call_cnpj(op: &str, request: &Request) -> Result<Value, Failure> {
+    match op {
+        "isValid" => {
+            let value = request.text(0)?;
+            let result = cnpj::is_valid(value);
+            Ok(Value::from(result))
+        }
+        "format" => {
+            let value = request.text(0)?;
+            let result = cnpj::format(value)?;
+            Ok(Value::from(result))
+        }
+        "parse" => {
+            let value = request.text(0)?;
+            let result = cnpj::parse(value)?;
+            Ok(Value::from(result))
+        }
+        "generate" => {
+            let formatted = request.flag("formatted")?;
+            let options = cnpj::GenerateOptions { formatted };
+            let result = cnpj::generate_with(options);
+            Ok(Value::from(result))
+        }
         _ => Err(request.unknown()),
     }
 }
@@ -916,173 +1007,6 @@ fn call_cpf(op: &str, request: &Request) -> Result<Value, Failure> {
             let value = request.text(0)?;
             let result = cpf::get_info(value)?;
             Ok(cpf_cpf_info(&result))
-        }
-        _ => Err(request.unknown()),
-    }
-}
-
-fn call_cnpj(op: &str, request: &Request) -> Result<Value, Failure> {
-    match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cnpj::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = cnpj::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cnpj::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let formatted = request.flag("formatted")?;
-            let options = cnpj::GenerateOptions { formatted };
-            let result = cnpj::generate_with(options);
-            Ok(Value::from(result))
-        }
-        _ => Err(request.unknown()),
-    }
-}
-
-fn call_pis(op: &str, request: &Request) -> Result<Value, Failure> {
-    match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = pis::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = pis::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = pis::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let formatted = request.flag("formatted")?;
-            let options = pis::GenerateOptions { formatted };
-            let result = pis::generate_with(options);
-            Ok(Value::from(result))
-        }
-        _ => Err(request.unknown()),
-    }
-}
-
-fn call_cnh(op: &str, request: &Request) -> Result<Value, Failure> {
-    match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cnh::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cnh::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let result = cnh::generate();
-            Ok(Value::from(result))
-        }
-        _ => Err(request.unknown()),
-    }
-}
-
-fn call_voter_id(op: &str, request: &Request) -> Result<Value, Failure> {
-    match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let mode = match request.choice("mode", "permissive")? {
-                "permissive" => voter_id::Mode::Permissive,
-                "strict" => voter_id::Mode::Strict,
-                other => return Err(request.bad_choice("mode", other)),
-            };
-            let options = voter_id::IsValidOptions { mode };
-            let result = voter_id::is_valid_with(value, options);
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = voter_id::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let result = voter_id::generate();
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let result = voter_id::get_info(value)?;
-            Ok(voter_id_voter_id_info(&result))
-        }
-        _ => Err(request.unknown()),
-    }
-}
-
-fn call_renavam(op: &str, request: &Request) -> Result<Value, Failure> {
-    match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = renavam::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let result = renavam::generate();
-            Ok(Value::from(result))
-        }
-        _ => Err(request.unknown()),
-    }
-}
-
-fn call_ie(op: &str, request: &Request) -> Result<Value, Failure> {
-    match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let uf = request.text(1)?;
-            let mode = match request.choice("mode", "permissive")? {
-                "permissive" => ie::Mode::Permissive,
-                "strict" => ie::Mode::Strict,
-                other => return Err(request.bad_choice("mode", other)),
-            };
-            let options = ie::IsValidOptions { mode };
-            let result = ie::is_valid_with(value, uf, options)?;
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let uf = request.text(1)?;
-            let result = ie::format(value, uf)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let uf = request.text(1)?;
-            let result = ie::parse(value, uf)?;
-            Ok(Value::from(result))
-        }
-        _ => Err(request.unknown()),
-    }
-}
-
-fn call_municipality(op: &str, request: &Request) -> Result<Value, Failure> {
-    match op {
-        "getByCode" => {
-            let code = request.text(0)?;
-            let result = municipality::get_by_code(code);
-            Ok(result.as_ref().map(municipality_municipality_info).into())
-        }
-        "getCodeByName" => {
-            let name = request.text(0)?;
-            let uf = request.text(1)?;
-            let result = municipality::get_code_by_name(name, uf)?;
-            Ok(Value::from(result))
         }
         _ => Err(request.unknown()),
     }
@@ -1125,71 +1049,6 @@ fn call_date(op: &str, request: &Request) -> Result<Value, Failure> {
             let options = date::GetHolidaysOptions { uf };
             let result = date::get_holidays_with(year, options)?;
             Ok(result.iter().map(date_holiday).collect())
-        }
-        _ => Err(request.unknown()),
-    }
-}
-
-fn call_pix_code(op: &str, request: &Request) -> Result<Value, Failure> {
-    match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = pix_code::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let result = pix_code::get_info(value)?;
-            Ok(pix_code_pix_code_info(&result))
-        }
-        "build" => {
-            let fields = &pix_code_pix_code_input(&request.record(0)?)?;
-            let result = pix_code::build(fields)?;
-            Ok(Value::from(result))
-        }
-        _ => Err(request.unknown()),
-    }
-}
-
-fn call_boleto(op: &str, request: &Request) -> Result<Value, Failure> {
-    match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = boleto::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = boleto::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let as_of = request.option_text("asOf")?;
-            let options = boleto::GetInfoOptions { as_of };
-            let result = boleto::get_info_with(value, options)?;
-            Ok(boleto_boleto_info(&result))
-        }
-        _ => Err(request.unknown()),
-    }
-}
-
-fn call_bcb_sgs(op: &str, request: &Request) -> Result<Value, Failure> {
-    match op {
-        "getSeries" => {
-            let code = request.int(0)?;
-            let start_date = request.text(1)?;
-            let end_date = request.text(2)?;
-            let base_url = request.option_text("baseUrl")?;
-            let timeout = request.seconds("timeout")?;
-            let user_agent = request.option_text("userAgent")?;
-            let options = ClientOptions {
-                base_url,
-                timeout,
-                user_agent,
-            };
-            let result = bcb_sgs::get_series_with(code, start_date, end_date, options)?;
-            Ok(result.iter().map(bcb_sgs_series_point).collect())
         }
         _ => Err(request.unknown()),
     }
@@ -1264,63 +1123,151 @@ fn call_ibge(op: &str, request: &Request) -> Result<Value, Failure> {
     }
 }
 
-fn cpf_cpf_info(item: &cpf::CpfInfo) -> Value {
-    json!({
-        "fiscalRegion": item.fiscal_region,
-        "states": item.states,
-    })
+fn call_ie(op: &str, request: &Request) -> Result<Value, Failure> {
+    match op {
+        "isValid" => {
+            let value = request.text(0)?;
+            let uf = request.text(1)?;
+            let mode = match request.choice("mode", "permissive")? {
+                "permissive" => ie::Mode::Permissive,
+                "strict" => ie::Mode::Strict,
+                other => return Err(request.bad_choice("mode", other)),
+            };
+            let options = ie::IsValidOptions { mode };
+            let result = ie::is_valid_with(value, uf, options)?;
+            Ok(Value::from(result))
+        }
+        "format" => {
+            let value = request.text(0)?;
+            let uf = request.text(1)?;
+            let result = ie::format(value, uf)?;
+            Ok(Value::from(result))
+        }
+        "parse" => {
+            let value = request.text(0)?;
+            let uf = request.text(1)?;
+            let result = ie::parse(value, uf)?;
+            Ok(Value::from(result))
+        }
+        _ => Err(request.unknown()),
+    }
 }
 
-fn voter_id_voter_id_info(item: &voter_id::VoterIdInfo) -> Value {
-    json!({
-        "uf": item.uf,
-    })
+fn call_municipality(op: &str, request: &Request) -> Result<Value, Failure> {
+    match op {
+        "getByCode" => {
+            let code = request.text(0)?;
+            let result = municipality::get_by_code(code);
+            Ok(result.as_ref().map(municipality_municipality_info).into())
+        }
+        "getCodeByName" => {
+            let name = request.text(0)?;
+            let uf = request.text(1)?;
+            let result = municipality::get_code_by_name(name, uf)?;
+            Ok(Value::from(result))
+        }
+        _ => Err(request.unknown()),
+    }
 }
 
-fn municipality_municipality_info(item: &municipality::MunicipalityInfo) -> Value {
-    json!({
-        "code": item.code,
-        "name": item.name,
-        "uf": item.uf,
-    })
+fn call_pis(op: &str, request: &Request) -> Result<Value, Failure> {
+    match op {
+        "isValid" => {
+            let value = request.text(0)?;
+            let result = pis::is_valid(value);
+            Ok(Value::from(result))
+        }
+        "format" => {
+            let value = request.text(0)?;
+            let result = pis::format(value)?;
+            Ok(Value::from(result))
+        }
+        "parse" => {
+            let value = request.text(0)?;
+            let result = pis::parse(value)?;
+            Ok(Value::from(result))
+        }
+        "generate" => {
+            let formatted = request.flag("formatted")?;
+            let options = pis::GenerateOptions { formatted };
+            let result = pis::generate_with(options);
+            Ok(Value::from(result))
+        }
+        _ => Err(request.unknown()),
+    }
 }
 
-fn date_holiday(item: &date::Holiday) -> Value {
+fn call_pix_code(op: &str, request: &Request) -> Result<Value, Failure> {
+    match op {
+        "isValid" => {
+            let value = request.text(0)?;
+            let result = pix_code::is_valid(value);
+            Ok(Value::from(result))
+        }
+        "getInfo" => {
+            let value = request.text(0)?;
+            let result = pix_code::get_info(value)?;
+            Ok(pix_code_pix_code_info(&result))
+        }
+        "build" => {
+            let fields = &pix_code_pix_code_input(&request.record(0)?)?;
+            let result = pix_code::build(fields)?;
+            Ok(Value::from(result))
+        }
+        _ => Err(request.unknown()),
+    }
+}
+
+fn call_renavam(op: &str, request: &Request) -> Result<Value, Failure> {
+    match op {
+        "isValid" => {
+            let value = request.text(0)?;
+            let result = renavam::is_valid(value);
+            Ok(Value::from(result))
+        }
+        "generate" => {
+            let result = renavam::generate();
+            Ok(Value::from(result))
+        }
+        _ => Err(request.unknown()),
+    }
+}
+
+fn call_voter_id(op: &str, request: &Request) -> Result<Value, Failure> {
+    match op {
+        "isValid" => {
+            let value = request.text(0)?;
+            let mode = match request.choice("mode", "permissive")? {
+                "permissive" => voter_id::Mode::Permissive,
+                "strict" => voter_id::Mode::Strict,
+                other => return Err(request.bad_choice("mode", other)),
+            };
+            let options = voter_id::IsValidOptions { mode };
+            let result = voter_id::is_valid_with(value, options);
+            Ok(Value::from(result))
+        }
+        "parse" => {
+            let value = request.text(0)?;
+            let result = voter_id::parse(value)?;
+            Ok(Value::from(result))
+        }
+        "generate" => {
+            let result = voter_id::generate();
+            Ok(Value::from(result))
+        }
+        "getInfo" => {
+            let value = request.text(0)?;
+            let result = voter_id::get_info(value)?;
+            Ok(voter_id_voter_id_info(&result))
+        }
+        _ => Err(request.unknown()),
+    }
+}
+
+fn bcb_sgs_series_point(item: &bcb_sgs::SeriesPoint) -> Value {
     json!({
         "date": item.date,
-        "name": item.name,
-        "scope": item.scope,
-    })
-}
-
-fn pix_code_pix_code_info(item: &pix_code::PixCodeInfo) -> Value {
-    json!({
-        "pixKey": item.pix_key,
-        "url": item.url,
-        "description": item.description,
-        "amount": item.amount,
-        "txid": item.txid,
-        "merchantName": item.merchant_name,
-        "merchantCity": item.merchant_city,
-    })
-}
-
-fn pix_code_pix_code_input(fields: &Fields) -> Result<pix_code::PixCodeInput, Failure> {
-    fields.only(&[
-        "pixKey",
-        "merchantName",
-        "merchantCity",
-        "amount",
-        "txid",
-        "description",
-    ])?;
-    Ok(pix_code::PixCodeInput {
-        pix_key: fields.required("pixKey")?,
-        merchant_name: fields.required("merchantName")?,
-        merchant_city: fields.required("merchantCity")?,
-        amount: fields.optional("amount")?,
-        txid: fields.optional("txid")?,
-        description: fields.optional("description")?,
+        "value": item.value,
     })
 }
 
@@ -1339,10 +1286,18 @@ fn boleto_boleto_info(item: &boleto::BoletoInfo) -> Value {
     })
 }
 
-fn bcb_sgs_series_point(item: &bcb_sgs::SeriesPoint) -> Value {
+fn cpf_cpf_info(item: &cpf::CpfInfo) -> Value {
+    json!({
+        "fiscalRegion": item.fiscal_region,
+        "states": item.states,
+    })
+}
+
+fn date_holiday(item: &date::Holiday) -> Value {
     json!({
         "date": item.date,
-        "value": item.value,
+        "name": item.name,
+        "scope": item.scope,
     })
 }
 
@@ -1377,5 +1332,50 @@ fn ibge_cnae_subclass(item: &ibge::CnaeSubclass) -> Value {
         "description": item.description,
         "classCode": item.class_code,
         "observations": item.observations,
+    })
+}
+
+fn municipality_municipality_info(item: &municipality::MunicipalityInfo) -> Value {
+    json!({
+        "code": item.code,
+        "name": item.name,
+        "uf": item.uf,
+    })
+}
+
+fn pix_code_pix_code_info(item: &pix_code::PixCodeInfo) -> Value {
+    json!({
+        "pixKey": item.pix_key,
+        "url": item.url,
+        "description": item.description,
+        "amount": item.amount,
+        "txid": item.txid,
+        "merchantName": item.merchant_name,
+        "merchantCity": item.merchant_city,
+    })
+}
+
+fn pix_code_pix_code_input(fields: &Fields) -> Result<pix_code::PixCodeInput, Failure> {
+    fields.only(&[
+        "pixKey",
+        "merchantName",
+        "merchantCity",
+        "amount",
+        "txid",
+        "description",
+    ])?;
+    Ok(pix_code::PixCodeInput {
+        pix_key: fields.required("pixKey")?,
+        merchant_name: fields.required("merchantName")?,
+        merchant_city: fields.required("merchantCity")?,
+        amount: fields.optional("amount")?,
+        txid: fields.optional("txid")?,
+        description: fields.optional("description")?,
+    })
+}
+
+fn voter_id_voter_id_info(item: &voter_id::VoterIdInfo) -> Value {
+    json!({
+        "uf": item.uf,
     })
 }

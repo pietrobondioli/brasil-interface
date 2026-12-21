@@ -1,4 +1,4 @@
-import { BrasilInterfaceError } from "../errors.js";
+import { BrasilInterfaceError, badArgument } from "../errors.js";
 import { dateHolidays, type DateHolidaysRow } from "../generated/data.js";
 import { dayOf, isoDate, parseDay, weekday } from "../isoDate.js";
 import { rejectUndeclared } from "../options.js";
@@ -68,8 +68,8 @@ function dateOf(row: HolidayRow, year: number): string | undefined {
 /** National rows, plus the UF's. A UF with a row on hold is `unsupported` for every date (R7). */
 function rowsFor(fn: string, options: { uf?: string } | undefined): HolidayRow[] {
   rejectUndeclared(fn, ["uf"], options);
-  const uf = options?.uf ?? null;
-  const scope = uf === null ? "BR" : ufOf(fn, uf);
+  const uf = options?.uf;
+  const scope = uf === undefined ? "BR" : ufOf(fn, uf);
   const rows = dateHolidays.filter((row) => row.uf === "BR" || row.uf === scope);
   if (rows.some((row) => row.answer === "unsupported")) {
     throw new BrasilInterfaceError(
@@ -79,6 +79,11 @@ function rowsFor(fn: string, options: { uf?: string } | undefined): HolidayRow[]
     );
   }
   return rows.filter((row): row is HolidayRow => row.answer === "holiday");
+}
+
+/** Date, then scope, then name (R15). No two holidays share all three. */
+function orderKey({ date, scope, name }: Holiday): string {
+  return `${date} ${scope} ${name}`;
 }
 
 export function isHoliday(date: string, options?: IsHolidayOptions): boolean {
@@ -93,12 +98,12 @@ export function getHolidays(year: number, options?: GetHolidaysOptions): readonl
   const fn = "date.getHolidays";
   const rows = rowsFor(fn, options);
   if (!Number.isInteger(year) || year < 1 || year > 9999) {
-    throw new BrasilInterfaceError("invalid_argument", fn, `${fn}: year must be 1 to 9999`);
+    throw badArgument(fn, "year", "year must be 1 to 9999");
   }
   return rows
     .flatMap((row) => {
       const date = dateOf(row, year);
       return date === undefined ? [] : [{ date, name: row.name, scope: row.uf }];
     })
-    .sort((a, b) => (`${a.date} ${a.scope}` < `${b.date} ${b.scope}` ? -1 : 1));
+    .sort((a, b) => (orderKey(a) < orderKey(b) ? -1 : 1));
 }

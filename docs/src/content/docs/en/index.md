@@ -6,15 +6,27 @@ description: "Brazilian documents, dates, amounts, payments and public APIs in 1
 
 Brazilian documents, dates, amounts, payments and public APIs in 10 languages, from one spec.
 
-## CPF
+## BCB SGS (Banco Central time series)
 
 | Function | Summary | Provenance |
 |---|---|---|
-| [`cpf.isValid`](/en/functions/cpf/isvalid/) | Tells whether the value is a valid CPF. | consensus |
-| [`cpf.format`](/en/functions/cpf/format/) | Formats as 000.000.000-00. | consensus |
-| [`cpf.parse`](/en/functions/cpf/parse/) | Returns the canonical form (11 digits). | consensus |
-| [`cpf.generate`](/en/functions/cpf/generate/) | Generates a valid CPF. Test data only. | consensus |
-| [`cpf.getInfo`](/en/functions/cpf/getinfo/) | Fiscal region (9th digit) of a valid CPF. | consensus |
+| [`bcbSgs.getSeries`](/en/functions/bcbsgs/getseries/) | Values of an SGS series between two dates, in ascending date order. | consensus |
+
+## Boleto
+
+| Function | Summary | Provenance |
+|---|---|---|
+| [`boleto.isValid`](/en/functions/boleto/isvalid/) | Validates the form and check digits of bancário (44 and 47 digits) and arrecadação (44 and 48 digits) slips. | consensus |
+| [`boleto.parse`](/en/functions/boleto/parse/) | Returns the 44-digit barcode (shape only; no DV check). | consensus |
+| [`boleto.getInfo`](/en/functions/boleto/getinfo/) | Type, bank, currency, due date, amount and free field of a valid slip. | consensus |
+
+## CNH
+
+| Function | Summary | Provenance |
+|---|---|---|
+| [`cnh.isValid`](/en/functions/cnh/isvalid/) | Tells whether the value is a valid CNH number. | consensus |
+| [`cnh.parse`](/en/functions/cnh/parse/) | Returns the canonical form (11 digits). | official |
+| [`cnh.generate`](/en/functions/cnh/generate/) | Generates a valid CNH. Test data only. | consensus |
 
 ## CNPJ
 
@@ -25,38 +37,39 @@ Brazilian documents, dates, amounts, payments and public APIs in 10 languages, f
 | [`cnpj.parse`](/en/functions/cnpj/parse/) | Returns the canonical form (14 characters, upper case). | consensus |
 | [`cnpj.generate`](/en/functions/cnpj/generate/) | Generates a valid alphanumeric CNPJ. Test data only. | consensus |
 
-## PIS/PASEP
+## CPF
 
 | Function | Summary | Provenance |
 |---|---|---|
-| [`pis.isValid`](/en/functions/pis/isvalid/) | Tells whether the value is a valid PIS/PASEP. | consensus |
-| [`pis.format`](/en/functions/pis/format/) | Formats as 000.00000.00-0. | consensus |
-| [`pis.parse`](/en/functions/pis/parse/) | Returns the canonical form (11 digits). | consensus |
-| [`pis.generate`](/en/functions/pis/generate/) | Generates a valid PIS. Test data only. | consensus |
+| [`cpf.isValid`](/en/functions/cpf/isvalid/) | Tells whether the value is a valid CPF. | consensus |
+| [`cpf.format`](/en/functions/cpf/format/) | Formats as 000.000.000-00. | consensus |
+| [`cpf.parse`](/en/functions/cpf/parse/) | Returns the canonical form (11 digits). | consensus |
+| [`cpf.generate`](/en/functions/cpf/generate/) | Generates a valid CPF. Test data only. | consensus |
+| [`cpf.getInfo`](/en/functions/cpf/getinfo/) | Fiscal region (9th digit) of a valid CPF. | consensus |
 
-## CNH
-
-| Function | Summary | Provenance |
-|---|---|---|
-| [`cnh.isValid`](/en/functions/cnh/isvalid/) | Tells whether the value is a valid CNH number. | consensus |
-| [`cnh.parse`](/en/functions/cnh/parse/) | Returns the canonical form (11 digits). | official |
-| [`cnh.generate`](/en/functions/cnh/generate/) | Generates a valid CNH. Test data only. | consensus |
-
-## Voter ID (título de eleitor)
+## Currency
 
 | Function | Summary | Provenance |
 |---|---|---|
-| [`voterId.isValid`](/en/functions/voterid/isvalid/) | Tells whether the value is a valid voter ID. | consensus |
-| [`voterId.parse`](/en/functions/voterid/parse/) | Returns the canonical form (12 digits). | consensus |
-| [`voterId.generate`](/en/functions/voterid/generate/) | Generates a voter ID valid in strict mode. Test data only. | consensus |
-| [`voterId.getInfo`](/en/functions/voterid/getinfo/) | UF of issue of a valid voter ID. | consensus |
+| [`currency.format`](/en/functions/currency/format/) | Display form of the amount: R$ 1.234,56. | consensus |
+| [`currency.convertToWords`](/en/functions/currency/converttowords/) | Amount in words, in reais and centavos. | consensus |
 
-## RENAVAM
+## Dates and holidays
 
 | Function | Summary | Provenance |
 |---|---|---|
-| [`renavam.isValid`](/en/functions/renavam/isvalid/) | Tells whether the value is a valid RENAVAM. | consensus |
-| [`renavam.generate`](/en/functions/renavam/generate/) | Generates a valid 11-digit RENAVAM. Test data only. | consensus |
+| [`date.isHoliday`](/en/functions/date/isholiday/) | Tells whether the day is a national holiday, or with uf a national or UF holiday. | consensus |
+| [`date.getHolidays`](/en/functions/date/getholidays/) | Lists the holidays of a year: national ones and, with uf, the UF's. | consensus |
+
+## IBGE (localities and CNAE)
+
+| Function | Summary | Provenance |
+|---|---|---|
+| [`ibge.listStates`](/en/functions/ibge/liststates/) | The 27 states, by uf code. | official |
+| [`ibge.listRegions`](/en/functions/ibge/listregions/) | The 5 macro-regions. | consensus |
+| [`ibge.listMunicipalities`](/en/functions/ibge/listmunicipalities/) | The municipalities of a UF, by IBGE code. | consensus |
+| [`ibge.getMunicipality`](/en/functions/ibge/getmunicipality/) | One municipality by its 7-digit IBGE code. | consensus |
+| [`ibge.getCnae`](/en/functions/ibge/getcnae/) | One CNAE subclass by its 7-digit code. | consensus |
 
 ## State registration (SP)
 
@@ -73,19 +86,14 @@ Brazilian documents, dates, amounts, payments and public APIs in 10 languages, f
 | [`municipality.getByCode`](/en/functions/municipality/getbycode/) | Municipality by its 7-digit IBGE code. none if the key is absent or malformed. | official |
 | [`municipality.getCodeByName`](/en/functions/municipality/getcodebyname/) | IBGE 7-digit code of a municipality, by name inside a UF. none if no match. | official |
 
-## Currency
+## PIS/PASEP
 
 | Function | Summary | Provenance |
 |---|---|---|
-| [`currency.format`](/en/functions/currency/format/) | Display form of the amount: R$ 1.234,56. | consensus |
-| [`currency.convertToWords`](/en/functions/currency/converttowords/) | Amount in words, in reais and centavos. | consensus |
-
-## Dates and holidays
-
-| Function | Summary | Provenance |
-|---|---|---|
-| [`date.isHoliday`](/en/functions/date/isholiday/) | Tells whether the day is a national holiday, or with uf a national or UF holiday. | consensus |
-| [`date.getHolidays`](/en/functions/date/getholidays/) | Lists the holidays of a year: national ones and, with uf, the UF's. | consensus |
+| [`pis.isValid`](/en/functions/pis/isvalid/) | Tells whether the value is a valid PIS/PASEP. | consensus |
+| [`pis.format`](/en/functions/pis/format/) | Formats as 000.00000.00-0. | consensus |
+| [`pis.parse`](/en/functions/pis/parse/) | Returns the canonical form (11 digits). | consensus |
+| [`pis.generate`](/en/functions/pis/generate/) | Generates a valid PIS. Test data only. | consensus |
 
 ## Pix BR Code
 
@@ -95,26 +103,18 @@ Brazilian documents, dates, amounts, payments and public APIs in 10 languages, f
 | [`pixCode.getInfo`](/en/functions/pixcode/getinfo/) | Reads a valid Pix BR Code and returns the key or URL, amount, txid, name and city. | consensus |
 | [`pixCode.build`](/en/functions/pixcode/build/) | Builds a static Pix BR Code from key, name and city, and when given amount, txid and description. | official |
 
-## Boleto
+## RENAVAM
 
 | Function | Summary | Provenance |
 |---|---|---|
-| [`boleto.isValid`](/en/functions/boleto/isvalid/) | Validates the form and check digits of bancário (44 and 47 digits) and arrecadação (44 and 48 digits) slips. | consensus |
-| [`boleto.parse`](/en/functions/boleto/parse/) | Returns the 44-digit barcode (shape only; no DV check). | consensus |
-| [`boleto.getInfo`](/en/functions/boleto/getinfo/) | Type, bank, currency, due date, amount and free field of a valid slip. | consensus |
+| [`renavam.isValid`](/en/functions/renavam/isvalid/) | Tells whether the value is a valid RENAVAM. | consensus |
+| [`renavam.generate`](/en/functions/renavam/generate/) | Generates a valid 11-digit RENAVAM. Test data only. | consensus |
 
-## BCB SGS (Banco Central time series)
-
-| Function | Summary | Provenance |
-|---|---|---|
-| [`bcbSgs.getSeries`](/en/functions/bcbsgs/getseries/) | Values of an SGS series between two dates, in ascending date order. | consensus |
-
-## IBGE (localities and CNAE)
+## Voter ID (título de eleitor)
 
 | Function | Summary | Provenance |
 |---|---|---|
-| [`ibge.listStates`](/en/functions/ibge/liststates/) | The 27 states, by uf code. | official |
-| [`ibge.listRegions`](/en/functions/ibge/listregions/) | The 5 macro-regions. | consensus |
-| [`ibge.listMunicipalities`](/en/functions/ibge/listmunicipalities/) | The municipalities of a UF, by IBGE code. | consensus |
-| [`ibge.getMunicipality`](/en/functions/ibge/getmunicipality/) | One municipality by its 7-digit IBGE code. | consensus |
-| [`ibge.getCnae`](/en/functions/ibge/getcnae/) | One CNAE subclass by its 7-digit code. | consensus |
+| [`voterId.isValid`](/en/functions/voterid/isvalid/) | Tells whether the value is a valid voter ID. | consensus |
+| [`voterId.parse`](/en/functions/voterid/parse/) | Returns the canonical form (12 digits). | consensus |
+| [`voterId.generate`](/en/functions/voterid/generate/) | Generates a voter ID valid in strict mode. Test data only. | consensus |
+| [`voterId.getInfo`](/en/functions/voterid/getinfo/) | UF of issue of a valid voter ID. | consensus |

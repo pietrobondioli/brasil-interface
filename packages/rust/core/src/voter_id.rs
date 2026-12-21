@@ -96,7 +96,7 @@ pub fn is_valid_with(value: &str, options: IsValidOptions) -> bool {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidInput`] when the value is not 12 digits after normalisation.
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not 12 digits after normalisation.
 pub fn parse(value: &str) -> Result<String, Error> {
     canonical("voterId.parse", value)
 }
@@ -106,8 +106,8 @@ pub fn parse(value: &str) -> Result<String, Error> {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidInput`] for a bad shape or a UF code outside 01-28;
-/// [`Error::InvalidCheckDigit`] for wrong check digits.
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) for a bad shape or a UF code outside 01-28;
+/// [`ErrorKind::InvalidCheckDigit`](crate::ErrorKind::InvalidCheckDigit) for wrong check digits.
 pub fn get_info(value: &str) -> Result<VoterIdInfo, Error> {
     let s = canonical("voterId.getInfo", value)?;
     let Some(uf) = VOTER_ID_UF_CODES

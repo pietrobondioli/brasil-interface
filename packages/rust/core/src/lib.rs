@@ -9,7 +9,7 @@
 //! assert!(cpf::is_valid("529.982.247-25"));
 //! assert_eq!(cpf::parse("529 982 247 25").unwrap(), "52998224725");
 //! let err: Error = cpf::parse("123").unwrap_err();
-//! assert_eq!(err.kind(), "invalid_input");
+//! assert_eq!(err.kind.as_str(), "invalid_input");
 //! ```
 
 pub mod boleto;
@@ -34,4 +34,4 @@ mod norm;
 mod random;
 mod uf;
 
-pub use error::Error;
+pub use error::{Error, ErrorKind};

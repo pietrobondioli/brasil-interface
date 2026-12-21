@@ -6,11 +6,27 @@ export type ErrorKind =
 export class BrasilInterfaceError extends Error {
   readonly kind: ErrorKind;
   readonly function: string;
+  /** The id of the spec rule that failed, or null when the error does not say. */
+  readonly rule: string | null;
+  /** On `invalid_argument`, the argument, option or record field that is wrong. */
+  readonly field: string | null;
 
-  constructor(kind: ErrorKind, fn: string, message: string) {
+  constructor(
+    kind: ErrorKind,
+    fn: string,
+    message: string,
+    { rule = null, field = null }: { rule?: string | null; field?: string | null } = {},
+  ) {
     super(message);
     this.name = "BrasilInterfaceError";
     this.kind = kind;
     this.function = fn;
+    this.rule = rule;
+    this.field = field;
   }
+}
+
+/** The error for a bad argument, option or record field (C-ERR-4). */
+export function badArgument(fn: string, field: string, message: string): BrasilInterfaceError {
+  return new BrasilInterfaceError("invalid_argument", fn, `${fn}: ${message}`, { field });
 }

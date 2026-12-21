@@ -1,8 +1,8 @@
 import { mod11, valueAt, weightedSum } from "../digits.js";
-import { BrasilInterfaceError, type ErrorKind } from "../errors.js";
+import { BrasilInterfaceError, badArgument, type ErrorKind } from "../errors.js";
 import { dayOf, inRange, isoDate, parseDay } from "../isoDate.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { rejectUndeclared } from "../options.js";
+import { rejectExtra, rejectUndeclared } from "../options.js";
 
 export interface GetInfoOptions {
   asOf?: string;
@@ -45,6 +45,7 @@ const BANK_FIELDS = [
 const LEADING_ZEROS = /^0+(?=[0-9])/u;
 const SLIP_BLOCKS = [0, 12, 24, 36];
 
+const FN = "boleto.getInfo";
 const BASE = dayOf("1997-10-07"); // factor 0 (R13)
 const RESTART = dayOf("2025-02-22"); // factor 1000 again (R19)
 const CYCLE = 9000;
@@ -112,7 +113,7 @@ function amountOf(cents: string): string {
 }
 
 function fail(kind: ErrorKind, message: string): BrasilInterfaceError {
-  return new BrasilInterfaceError(kind, "boleto.getInfo", `boleto.getInfo: ${message}`);
+  return new BrasilInterfaceError(kind, FN, `${FN}: ${message}`);
 }
 
 /** The due date of a factor (R13, R18 to R20): the one in the 9000 days that start at `from`. */
@@ -126,19 +127,19 @@ function dueDate(factor: number, from: number): string | null {
   const first = from - BASE;
   const day = from + ((((factor - first) % CYCLE) + CYCLE) % CYCLE);
   if (!inRange(day)) {
-    throw fail("invalid_argument", "asOf puts the due date outside years 0001 to 9999");
+    throw badArgument(FN, "asOf", "asOf puts the due date outside years 0001 to 9999");
   }
   return isoDate(day);
 }
 
 /** The first day of the window a due date is in: around `asOf`, or the last known cycle (R19). */
 function windowStart(asOf: unknown): number {
-  if (asOf === undefined || asOf === null) {
+  if (asOf === undefined) {
     return RESTART;
   }
   const day = parseDay(asOf);
   if (day === undefined) {
-    throw fail("invalid_argument", "asOf is not an ISO date");
+    throw badArgument(FN, "asOf", "asOf is not an ISO date");
   }
   return day - CYCLE / 2 + 1;
 }
@@ -164,17 +165,21 @@ function slipInfo(barcode: string): BoletoInfo {
   };
 }
 
-export function isValid(value: string): boolean {
+export function isValid(value: string): boolean;
+export function isValid(value: string, extra?: unknown): boolean {
+  rejectExtra("boleto.isValid", extra);
   return read(value)?.digitsOk === true;
 }
 
 /** The barcode only, 44 digits; no check digit is checked (R15). */
-export function parse(value: string): string {
+export function parse(value: string): string;
+export function parse(value: string, extra?: unknown): string {
+  rejectExtra("boleto.parse", extra);
   return canonicalOrThrow("boleto.parse", value, BARCODE);
 }
 
 export function getInfo(value: string, options?: GetInfoOptions): BoletoInfo {
-  rejectUndeclared("boleto.getInfo", ["asOf"], options);
+  rejectUndeclared(FN, ["asOf"], options);
   const from = windowStart(options?.asOf);
   const reading = read(value);
   if (reading === undefined) {

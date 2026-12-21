@@ -1,6 +1,6 @@
 # Placa de veículo (`licensePlate`)
 
-> Catálogo (gerado, não editar): família `vehicles` · `licensePlate.convertToMercosul` (consensus, cited), `licensePlate.format` (official, read), `licensePlate.generate` (official, read), `licensePlate.getFormat` (official, read), `licensePlate.isValid` (official, read), `licensePlate.parse` (pendente)
+> Catálogo (gerado, não editar): família `vehicles` · `licensePlate.convertToMercosul` (consensus, cited, ainda sem contrato), `licensePlate.format` (official, read, ainda sem contrato), `licensePlate.generate` (official, read, ainda sem contrato), `licensePlate.getFormat` (official, read, ainda sem contrato), `licensePlate.isValid` (official, read, ainda sem contrato), `licensePlate.parse` (pendente)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

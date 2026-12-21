@@ -1,5 +1,6 @@
 [package]
 name = "brasili"
+publish = false # until the release job exists (docs/ci-security.md)
 description = "brasil-interface CLI and MCP server"
 readme = "README.md"
 keywords = ["brazil", "cpf", "boleto", "mcp", "cli"]

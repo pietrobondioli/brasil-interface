@@ -2,116 +2,103 @@
 
 use std::fmt;
 
-/// Why a function refused its input. [`Error::kind`] is the spec kind (C-ERR-1).
+/// Error kinds (C-ERR-1). A new kind can come in a later version, so a `match` needs a `_` arm.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Error {
+#[non_exhaustive]
+pub enum ErrorKind {
     /// Wrong length, characters or shape after normalisation.
-    InvalidInput {
-        /// Spec id of the function, e.g. `cpf.format`.
-        function: &'static str,
-        /// English message for humans.
-        message: &'static str,
-    },
+    InvalidInput,
     /// Shape is right, check digits are wrong (`get_info` only).
-    InvalidCheckDigit {
-        /// Spec id of the function, e.g. `cpf.getInfo`.
-        function: &'static str,
-        /// English message for humans.
-        message: &'static str,
-    },
+    InvalidCheckDigit,
     /// A parameter other than the value is wrong.
-    InvalidArgument {
-        /// Spec id of the function.
-        function: &'static str,
-        /// English message for humans.
-        message: &'static str,
-    },
+    InvalidArgument,
     /// Well-formed input the library has no rule or data for, on purpose.
-    Unsupported {
-        /// Spec id of the function.
-        function: &'static str,
-        /// English message for humans.
-        message: &'static str,
-    },
+    Unsupported,
     /// A numeric or date value is outside the supported range.
-    OutOfRange {
-        /// Spec id of the function.
-        function: &'static str,
-        /// English message for humans.
-        message: &'static str,
-    },
+    OutOfRange,
 }
 
-impl Error {
-    /// The spec kind, e.g. `invalid_input`.
+impl ErrorKind {
+    /// The stable kind name, as in the spec (`invalid_input`, `out_of_range`, ...).
     #[must_use]
-    pub const fn kind(&self) -> &'static str {
+    pub const fn as_str(self) -> &'static str {
         match self {
-            Self::InvalidInput { .. } => "invalid_input",
-            Self::InvalidCheckDigit { .. } => "invalid_check_digit",
-            Self::InvalidArgument { .. } => "invalid_argument",
-            Self::Unsupported { .. } => "unsupported",
-            Self::OutOfRange { .. } => "out_of_range",
+            Self::InvalidInput => "invalid_input",
+            Self::InvalidCheckDigit => "invalid_check_digit",
+            Self::InvalidArgument => "invalid_argument",
+            Self::Unsupported => "unsupported",
+            Self::OutOfRange => "out_of_range",
         }
     }
+}
 
-    /// The spec id of the function that failed, e.g. `cpf.format`.
-    #[must_use]
-    pub const fn function(&self) -> &'static str {
-        match *self {
-            Self::InvalidInput { function, .. }
-            | Self::InvalidCheckDigit { function, .. }
-            | Self::InvalidArgument { function, .. }
-            | Self::Unsupported { function, .. }
-            | Self::OutOfRange { function, .. } => function,
-        }
-    }
-
+/// Why a function refused its input (C-ERR-3 fields).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
+pub struct Error {
+    /// The kind, as in C-ERR-1.
+    pub kind: ErrorKind,
+    /// Spec id of the function, e.g. `cpf.format`.
+    pub function: &'static str,
     /// English message for humans. Not part of the contract.
-    #[must_use]
-    pub const fn message(&self) -> &'static str {
-        match *self {
-            Self::InvalidInput { message, .. }
-            | Self::InvalidCheckDigit { message, .. }
-            | Self::InvalidArgument { message, .. }
-            | Self::Unsupported { message, .. }
-            | Self::OutOfRange { message, .. } => message,
-        }
-    }
+    pub message: &'static str,
+    /// Id of the spec rule that failed, when the error says it.
+    pub rule: Option<&'static str>,
+    /// Spec name of the bad argument, option or record field, on `InvalidArgument`.
+    pub field: Option<&'static str>,
 }
 
 impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}: {}", self.function(), self.message())
+        write!(f, "{}: {}", self.function, self.message)
     }
 }
 
 impl std::error::Error for Error {}
 
+const fn error(kind: ErrorKind, function: &'static str, message: &'static str) -> Error {
+    Error {
+        kind,
+        function,
+        message,
+        rule: None,
+        field: None,
+    }
+}
+
 /// Shape check failed (C-NORM-7, C-SIG-4).
 pub const fn invalid_input(function: &'static str) -> Error {
-    Error::InvalidInput {
-        function,
-        message: "wrong length or characters",
-    }
+    let message = "wrong length or characters";
+    error(ErrorKind::InvalidInput, function, message)
 }
 
 /// Shape is right but the check digits do not match (C-SIG-6).
 pub const fn bad_check_digit(function: &'static str) -> Error {
-    Error::InvalidCheckDigit {
-        function,
-        message: "check digits do not match",
-    }
+    let message = "check digits do not match";
+    error(ErrorKind::InvalidCheckDigit, function, message)
 }
 
-/// An option or an argument other than the value is wrong (C-SIG-12).
-pub const fn invalid_argument(function: &'static str, message: &'static str) -> Error {
-    Error::InvalidArgument { function, message }
+/// The option, the record field or the argument other than the value named `field` is wrong
+/// (C-SIG-12).
+pub const fn invalid_argument(
+    function: &'static str,
+    field: &'static str,
+    message: &'static str,
+) -> Error {
+    Error {
+        field: Some(field),
+        ..error(ErrorKind::InvalidArgument, function, message)
+    }
 }
 
 /// A rule or a row on hold (C-SIG-1).
 pub const fn unsupported(function: &'static str, message: &'static str) -> Error {
-    Error::Unsupported { function, message }
+    error(ErrorKind::Unsupported, function, message)
+}
+
+/// A value outside the range the spec supports.
+pub const fn out_of_range(function: &'static str, message: &'static str) -> Error {
+    error(ErrorKind::OutOfRange, function, message)
 }
 
 #[cfg(test)]
@@ -119,44 +106,21 @@ mod tests {
     use super::*;
 
     #[test]
-    fn every_variant_gives_its_kind_function_message_and_display() {
-        let all = [
-            Error::InvalidInput {
-                function: "f",
-                message: "m",
-            },
-            Error::InvalidCheckDigit {
-                function: "f",
-                message: "m",
-            },
-            Error::InvalidArgument {
-                function: "f",
-                message: "m",
-            },
-            Error::Unsupported {
-                function: "f",
-                message: "m",
-            },
-            Error::OutOfRange {
-                function: "f",
-                message: "m",
-            },
-        ];
-        let kinds: Vec<&str> = all.iter().map(Error::kind).collect();
-        assert_eq!(
-            kinds,
-            [
-                "invalid_input",
-                "invalid_check_digit",
+    fn every_error_has_its_kind_and_fields() {
+        for (error, kind, field) in [
+            (invalid_input("f"), "invalid_input", None),
+            (bad_check_digit("f"), "invalid_check_digit", None),
+            (
+                invalid_argument("f", "uf", "m"),
                 "invalid_argument",
-                "unsupported",
-                "out_of_range"
-            ]
-        );
-        for error in all {
-            assert_eq!(error.function(), "f");
-            assert_eq!(error.message(), "m");
-            assert_eq!(error.to_string(), "f: m");
+                Some("uf"),
+            ),
+            (unsupported("f", "m"), "unsupported", None),
+            (out_of_range("f", "m"), "out_of_range", None),
+        ] {
+            assert_eq!(error.kind.as_str(), kind);
+            assert_eq!((error.rule, error.field), (None, field));
+            assert_eq!(error.to_string(), format!("f: {}", error.message));
         }
     }
 }

@@ -9,7 +9,7 @@
 //! ```
 
 use crate::Error;
-use crate::error::invalid_input;
+use crate::error::{invalid_input, out_of_range};
 use crate::norm::{all_digits, bounded};
 
 const UNITS: [&str; 20] = [
@@ -159,7 +159,7 @@ fn whole_words(whole: &str, fourteen: Fourteen) -> String {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidInput`] when the value is not an amount.
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not an amount.
 pub fn format(value: &str) -> Result<String, Error> {
     let (whole, cents) = amount("currency.format", value)?;
     let mut grouped = String::new();
@@ -176,7 +176,7 @@ pub fn format(value: &str) -> Result<String, Error> {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidInput`] when the value is not an amount; [`Error::OutOfRange`] from one trillion.
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not an amount; [`ErrorKind::OutOfRange`](crate::ErrorKind::OutOfRange) from one trillion.
 pub fn convert_to_words(value: &str) -> Result<String, Error> {
     convert_to_words_with(value, ConvertToWordsOptions::default())
 }
@@ -190,10 +190,7 @@ pub fn convert_to_words_with(value: &str, options: ConvertToWordsOptions) -> Res
     const FUNCTION: &str = "currency.convertToWords";
     let (whole, cents) = amount(FUNCTION, value)?;
     if whole.len() > MAX_DIGITS {
-        return Err(Error::OutOfRange {
-            function: FUNCTION,
-            message: "value is one trillion or more",
-        });
+        return Err(out_of_range(FUNCTION, "value is one trillion or more"));
     }
     let reais = match whole.as_str() {
         "0" => String::new(),
@@ -233,11 +230,11 @@ mod tests {
     fn format_has_no_upper_limit() {
         assert_eq!(format(&"1".repeat(13)).unwrap(), "R$ 1.111.111.111.111,00");
         assert_eq!(
-            convert_to_words(&"1".repeat(13)).unwrap_err().kind(),
+            convert_to_words(&"1".repeat(13)).unwrap_err().kind.as_str(),
             "out_of_range"
         );
         assert_eq!(
-            format(&"1".repeat(257)).unwrap_err().kind(),
+            format(&"1".repeat(257)).unwrap_err().kind.as_str(),
             "invalid_input"
         );
     }

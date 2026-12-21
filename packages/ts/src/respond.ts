@@ -17,12 +17,13 @@ export function respond(line: string): unknown {
     if (entry === undefined) {
       return { crash: `unknown function: ${req.fn}` };
     }
-    const options = req.options ?? {};
+    const { options = {} } = req;
     rejectUndeclared(req.fn, entry.options, options);
     return { returns: entry.call(req.args ?? [], options) };
   } catch (e) {
     if (e instanceof BrasilInterfaceError) {
-      return { error: { kind: e.kind, function: e.function } };
+      const { kind, function: fn, message, rule, field } = e;
+      return { error: { kind, function: fn, message, rule, field } };
     }
     return { crash: String((e as Error).stack ?? e) };
   }

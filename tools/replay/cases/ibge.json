@@ -1221,6 +1221,40 @@
    "fixture": "sem-requisicao"
   },
   {
+   "id": "ibge.listStates.x039",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "baseUrl": "http://127.0.0.1:9/a?b=1"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "ibge.listStates.x040",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "baseUrl": "http://127.0.0.1:9/a#b"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
    "id": "ibge.listRegions.x001",
    "fn": "ibge.listRegions",
    "args": [],

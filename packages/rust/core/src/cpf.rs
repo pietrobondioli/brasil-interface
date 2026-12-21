@@ -69,7 +69,7 @@ pub fn is_valid(value: &str) -> bool {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidInput`] when the value is not 11 digits after normalisation.
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not 11 digits after normalisation.
 pub fn format(value: &str) -> Result<String, Error> {
     format_with(value, FormatOptions::default())
 }
@@ -78,7 +78,7 @@ pub fn format(value: &str) -> Result<String, Error> {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidInput`] when the value is not 11 digits after normalisation.
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not 11 digits after normalisation.
 pub fn format_with(value: &str, options: FormatOptions) -> Result<String, Error> {
     let s = canonical("cpf.format", value)?;
     Ok(if options.obfuscate {
@@ -95,7 +95,7 @@ pub fn format_with(value: &str, options: FormatOptions) -> Result<String, Error>
 ///
 /// # Errors
 ///
-/// [`Error::InvalidInput`] when the value is not 11 digits after normalisation.
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not 11 digits after normalisation.
 pub fn parse(value: &str) -> Result<String, Error> {
     canonical("cpf.parse", value)
 }
@@ -123,8 +123,8 @@ pub fn generate_with(options: GenerateOptions) -> String {
 ///
 /// # Errors
 ///
-/// [`Error::InvalidInput`] for a bad shape or an all-same value (C-SIG-6),
-/// [`Error::InvalidCheckDigit`] when the check digits fail.
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) for a bad shape or an all-same value (C-SIG-6),
+/// [`ErrorKind::InvalidCheckDigit`](crate::ErrorKind::InvalidCheckDigit) when the check digits fail.
 pub fn get_info(value: &str) -> Result<CpfInfo, Error> {
     let d = digits(&canonical("cpf.getInfo", value)?);
     if all_same(&d) {
