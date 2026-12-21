@@ -47,6 +47,7 @@ def test_java_and_csharp_scopes() -> None:
     pom = (
         "<dependency><artifactId>a</artifactId><scope>test</scope></dependency>"
         "<dependency><artifactId>b</artifactId></dependency>"
+        "<plugins><plugin><dependencies><dependency><artifactId>c</artifactId></dependency></dependencies></plugin></plugins>"
     )
     assert len(RUNTIME_DEPS["java"](pom)) == 1
     csproj = '<PackageReference Include="A" PrivateAssets="all" /><PackageReference Include="B" Version="1" />'
