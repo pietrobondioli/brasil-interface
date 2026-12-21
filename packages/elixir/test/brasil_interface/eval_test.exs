@@ -12,9 +12,9 @@ defmodule BrasilInterface.EvalTest do
   test "returns, errors and crashes follow the protocol" do
     assert respond(%{fn: "cpf.isValid", args: ["52998224725"]}) == %{"returns" => true}
 
-    assert respond(%{fn: "cpf.format", args: ["1"]}) == %{
+    assert %{
              "error" => %{"kind" => "invalid_input", "function" => "cpf.format"}
-           }
+           } = respond(%{fn: "cpf.format", args: ["1"]})
 
     assert %{"crash" => "unknown function: cpf.nope"} = respond(%{fn: "cpf.nope", args: []})
   end
@@ -23,21 +23,47 @@ defmodule BrasilInterface.EvalTest do
     assert respond(%{fn: "voterId.isValid", args: ["102345670388"], options: %{mode: "strict"}}) ==
              %{"returns" => true}
 
-    assert respond(%{fn: "voterId.isValid", args: ["x"], options: %{mode: "loose"}}) == %{
+    assert %{
              "error" => %{"kind" => "invalid_argument", "function" => "voterId.isValid"}
-           }
+           } = respond(%{fn: "voterId.isValid", args: ["x"], options: %{mode: "loose"}})
   end
 
   test "an option the function does not take is invalid_argument" do
     assert respond(%{fn: "cpf.isValid", args: ["52998224725"], options: %{mode: "strict"}}) == %{
-             "error" => %{"kind" => "invalid_argument", "function" => "cpf.isValid"}
+             "error" => %{
+               "kind" => "invalid_argument",
+               "function" => "cpf.isValid",
+               "message" => "cpf.isValid: unknown option mode",
+               "rule" => nil,
+               "field" => "mode"
+             }
            }
   end
 
+  test "an error reply has the five fields, and an invalid argument names the key that is wrong" do
+    assert %{"error" => error} = respond(%{fn: "cpf.format", args: ["1"]})
+    assert %{"kind" => "invalid_input", "rule" => nil, "field" => nil} = error
+    assert error["message"] =~ "cpf.format"
+
+    assert %{"error" => %{"field" => "obfuscate"}} =
+             respond(%{fn: "cpf.format", args: ["52998224725"], options: %{obfuscate: "yes"}})
+
+    assert %{"error" => %{"field" => "options"}} =
+             respond(%{fn: "cpf.format", args: ["52998224725"], options: "obfuscate"})
+  end
+
+  test "a record argument that is not an object names its parameter" do
+    assert %{"error" => %{"kind" => "invalid_argument", "field" => "fields"}} =
+             respond(%{fn: "pixCode.build", args: [1]})
+
+    assert %{"error" => %{"kind" => "invalid_argument", "field" => "ammount"}} =
+             respond(%{fn: "pixCode.build", args: [%{"ammount" => "1"}]})
+  end
+
   test "a non-option key on a function with options is invalid_argument" do
-    assert respond(%{fn: "cpf.format", args: ["52998224725"], options: %{nope: 1}}) == %{
+    assert %{
              "error" => %{"kind" => "invalid_argument", "function" => "cpf.format"}
-           }
+           } = respond(%{fn: "cpf.format", args: ["52998224725"], options: %{nope: 1}})
   end
 
   test "numbers are not values: predicates are false" do

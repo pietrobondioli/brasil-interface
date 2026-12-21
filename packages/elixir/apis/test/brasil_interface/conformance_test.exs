@@ -86,19 +86,29 @@ defmodule BrasilInterface.Apis.ConformanceTest do
       else: got == %{"returns" => expect["returns"]}
   end
 
-  # A Retry-After count may differ by the slack the runner allows (2 seconds).
   defp error?(want, %{"error" => got}, function) do
-    retry = Map.get(want, "retryAfter")
-    seen = Map.get(got, "retryAfter")
-
-    got["kind"] == want["kind"] and got["function"] == function and
-      if(is_integer(retry),
-        do: is_integer(seen) and abs(seen - retry) <= 2,
-        else: retry == seen or not Map.has_key?(want, "retryAfter")
-      )
+    got["kind"] == want["kind"] and got["function"] == function and five_fields?(got) and
+      retry_after?(want, got)
   end
 
   defp error?(_want, _got, _function), do: false
+
+  # C-ERR-3: every field is there, the message is not empty, and an invalid_argument names its field.
+  defp five_fields?(got) do
+    is_binary(got["message"]) and got["message"] != "" and Map.has_key?(got, "rule") and
+      Map.has_key?(got, "field") and
+      (got["kind"] != "invalid_argument" or is_binary(got["field"]))
+  end
+
+  # A Retry-After count may differ by the slack the runner allows (2 seconds).
+  defp retry_after?(want, got) do
+    retry = Map.get(want, "retryAfter")
+    seen = Map.get(got, "retryAfter")
+
+    if is_integer(retry),
+      do: is_integer(seen) and abs(seen - retry) <= 2,
+      else: retry == seen or not Map.has_key?(want, "retryAfter")
+  end
 
   defp get(url) do
     {:ok, {_status, _headers, body}} =

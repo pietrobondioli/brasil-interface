@@ -74,7 +74,7 @@ defmodule BrasilInterface.BcbSgs do
   defp check_code(fun, code) do
     if is_integer(code) and code >= 1 and code <= @max_safe,
       do: :ok,
-      else: {:error, Error.new(:invalid_argument, fun, "#{fun}: code must be 1 or more")}
+      else: {:error, Error.bad_argument(fun, "code", "#{fun}: code must be 1 or more")}
   end
 
   defp date_of(fun, value) do
@@ -89,7 +89,7 @@ defmodule BrasilInterface.BcbSgs do
 
   defp check_order(fun, start, finish) do
     if start > finish,
-      do: {:error, Error.new(:invalid_argument, fun, "#{fun}: startDate is after endDate")},
+      do: {:error, Error.bad_argument(fun, "startDate", "#{fun}: startDate is after endDate")},
       else: :ok
   end
 

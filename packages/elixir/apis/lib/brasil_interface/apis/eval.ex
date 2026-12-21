@@ -31,32 +31,50 @@ defmodule BrasilInterface.Apis.Eval do
     e -> %{"crash" => Exception.format(:error, e, __STACKTRACE__)}
   end
 
-  # C-OPT-1: a key the function does not take is invalid_argument, even when it has no options.
+  # C-OPT-1: a key the function does not take is invalid_argument, named by its key, even when the
+  # function has no options. Options come as a JSON object; anything else is `options`.
   defp run(id, call, request, spec) do
-    opts = options(request, spec)
-
-    if Enum.all?(opts, fn {key, _value} -> is_atom(key) end) do
+    with {:ok, given} <- object(id, request),
+         opts = for({key, value} <- given, do: option(key, value, spec)),
+         :ok <- known(id, opts) do
       args = Map.get(request, "args", [])
       reply(call.(args, opts))
     else
-      error_reply(Error.new(:invalid_argument, id, "#{id}: unknown option"))
+      {:error, error} -> error_reply(error)
+    end
+  end
+
+  defp object(id, request) do
+    case Map.get(request, "options", %{}) do
+      given when is_map(given) -> {:ok, given}
+      _other -> {:error, Error.bad_argument(id, "options", "#{id}: options must be an object")}
+    end
+  end
+
+  defp known(id, opts) do
+    case Enum.find(opts, fn {key, _value} -> not is_atom(key) end) do
+      nil -> :ok
+      {key, _value} -> {:error, Error.bad_argument(id, key, "#{id}: unknown option #{key}")}
     end
   end
 
   defp reply({:ok, value}), do: %{"returns" => to_json(value)}
   defp reply({:error, %Error{} = e}), do: error_reply(e)
 
-  defp error_reply(%Error{kind: kind, function: function, retry_after: retry_after}) do
-    error = %{"kind" => Atom.to_string(kind), "function" => function}
-    %{"error" => if(retry_after, do: Map.put(error, "retryAfter", retry_after), else: error)}
+  defp error_reply(%Error{} = e) do
+    error = %{
+      "kind" => Atom.to_string(e.kind),
+      "function" => e.function,
+      "message" => e.message,
+      "rule" => e.rule,
+      "field" => e.field
+    }
+
+    %{"error" => if(e.retry_after, do: Map.put(error, "retryAfter", e.retry_after), else: error)}
   end
 
   # JSON option names and enum strings become the atoms the library takes. A time is written in
   # seconds and passed in milliseconds (C-NET-2). An unknown name stays a string: invalid_argument.
-  defp options(request, spec) do
-    for {key, value} <- Map.get(request, "options", %{}), do: option(key, value, spec)
-  end
-
   defp option(key, value, spec) do
     case Enum.find(spec, fn {atom, _type} -> camel(atom) == key end) do
       nil -> {key, value}

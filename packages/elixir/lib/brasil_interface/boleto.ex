@@ -262,7 +262,7 @@ defmodule BrasilInterface.Boleto do
 
     if IsoDate.in_range?(day),
       do: {:ok, IsoDate.iso(day)},
-      else: fail(:invalid_argument, "asOf puts the due date outside years 0001 to 9999")
+      else: bad_as_of("asOf puts the due date outside years 0001 to 9999")
   end
 
   # The first day of the window a due date is in: around `as_of`, or the last known cycle (R19).
@@ -270,12 +270,16 @@ defmodule BrasilInterface.Boleto do
 
   defp window_start(as_of) do
     case IsoDate.parse_day(as_of) do
-      nil -> fail(:invalid_argument, "asOf is not an ISO date")
+      nil -> bad_as_of("asOf is not an ISO date")
       day -> {:ok, day - div(@cycle, 2) + 1}
     end
   end
 
   defp fail(kind, message) do
     {:error, Error.new(kind, "boleto.getInfo", "boleto.getInfo: " <> message)}
+  end
+
+  defp bad_as_of(message) do
+    {:error, Error.bad_argument("boleto.getInfo", "asOf", "boleto.getInfo: " <> message)}
   end
 end

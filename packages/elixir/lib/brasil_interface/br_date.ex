@@ -41,7 +41,7 @@ defmodule BrasilInterface.BrDate do
     with {:ok, rows} <- rows_for("date.getHolidays", opts),
          :ok <- check_year(year) do
       holidays = Enum.flat_map(rows, &holiday_in(&1, year))
-      {:ok, Enum.sort_by(holidays, &{&1.date, &1.scope})}
+      {:ok, Enum.sort_by(holidays, &{&1.date, &1.scope, &1.name})}
     end
   end
 
@@ -64,7 +64,7 @@ defmodule BrasilInterface.BrDate do
 
   defp check_year(_year) do
     message = "date.getHolidays: year must be 1 to 9999"
-    {:error, Error.new(:invalid_argument, "date.getHolidays", message)}
+    {:error, Error.bad_argument("date.getHolidays", "year", message)}
   end
 
   # National rows, plus the UF's. A UF with a row on hold is `unsupported` for every date (R7).

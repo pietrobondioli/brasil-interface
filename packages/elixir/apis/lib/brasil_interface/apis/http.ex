@@ -6,6 +6,7 @@ defmodule BrasilInterface.Apis.Http do
   # read on 429. Nothing here calls a live service: the tests point `base_url` at a replay.
 
   alias BrasilInterface.Apis.Error
+  alias BrasilInterface.Apis.RetryAfter
 
   @version "0.1.0"
   @default_timeout 10_000
@@ -18,13 +19,10 @@ defmodule BrasilInterface.Apis.Http do
   @doc "The client of a call: its options checked, `base_url` without a final `/` (C-NET-2, C-NET-5)."
   @spec client(String.t(), String.t(), keyword()) :: {:ok, map()} | {:error, Error.t()}
   def client(function, default_url, opts) do
-    if keyword?(opts),
+    if Keyword.keyword?(opts),
       do: build_client(function, default_url, opts),
-      else: bad(function, "options must be a keyword list")
+      else: bad(function, "options", "options must be a keyword list")
   end
-
-  defp keyword?(opts),
-    do: is_list(opts) and Enum.all?(opts, &match?({key, _} when is_atom(key), &1))
 
   defp build_client(function, default_url, opts) do
     base_url = Keyword.get(opts, :base_url, default_url)
@@ -41,41 +39,43 @@ defmodule BrasilInterface.Apis.Http do
            user_agent: user_agent
          }}
 
-      message ->
-        bad(function, message)
+      {field, message} ->
+        bad(function, field, message)
     end
   end
 
-  # What is wrong with the client options, or nil when nothing is (C-NET-2, C-NET-5, DEC-97).
+  # The field that is wrong in the client options and why, or nil when none is (C-NET-2, C-NET-5).
   defp problem(opts, base_url, user_agent, timeout) do
+    case Enum.find(opts, fn {key, _value} -> key not in @declared end) do
+      {key, _value} -> {to_string(key), "unknown option"}
+      nil -> value_problem(base_url, user_agent, timeout)
+    end
+  end
+
+  defp value_problem(base_url, user_agent, timeout) do
     cond do
-      Enum.any?(opts, fn {key, _value} -> key not in @declared end) ->
-        "unknown option"
-
-      not (is_binary(base_url) and is_binary(user_agent)) ->
-        "baseUrl and userAgent must be strings"
-
-      not absolute_url?(base_url) ->
-        "baseUrl must be an absolute http or https URL"
+      not (is_binary(base_url) and absolute_url?(base_url)) ->
+        {"baseUrl", "baseUrl must be an absolute http or https URL"}
 
       # Printable ASCII and not only spaces: a line break could start another header.
-      not Regex.match?(~r/\A *[!-~][ -~]*\z/, user_agent) ->
-        "userAgent must be printable ASCII"
+      not (is_binary(user_agent) and Regex.match?(~r/\A *[!-~][ -~]*\z/, user_agent)) ->
+        {"userAgent", "userAgent must be printable ASCII"}
 
       not (is_integer(timeout) and timeout > 0) ->
-        "timeout must be a whole number of milliseconds above 0"
+        {"timeout", "timeout must be a whole number of milliseconds above 0"}
 
       true ->
         nil
     end
   end
 
-  # C-NET-2 (DEC-97): an absolute http or https URL with a host, read by the platform's URI parser.
+  # C-NET-2 (DEC-97): an absolute http or https URL with a host and no query or fragment, read by
+  # the platform's URI parser. The path goes at the end, so a `?` or `#` would swallow it.
   defp absolute_url?(url) do
     %URI{scheme: scheme, host: host, port: port} = URI.parse(url)
 
-    Regex.match?(~r/\A[!-~]+\z/, url) and scheme in ["http", "https"] and is_binary(host) and
-      host != "" and port in 1..65_535
+    Regex.match?(~r/\A[!-~]+\z/, url) and not String.contains?(url, ["?", "#"]) and
+      scheme in ["http", "https"] and is_binary(host) and host != "" and port in 1..65_535
   end
 
   @doc "Runs `parse`, whose shape errors are raised, and gives its value or the error."
@@ -130,42 +130,18 @@ defmodule BrasilInterface.Apis.Http do
 
   @doc """
   Seconds a Retry-After header asks for: a count of seconds, or an HTTP date (0 when it is past).
-  Text in neither form, or no header, gives nil (C-NET-3).
+  Spaces and tabs around it are not part of it. Text in neither form, or no header, gives nil
+  (C-NET-3).
   """
   @spec retry_after(String.t() | nil) :: non_neg_integer() | nil
   def retry_after(nil), do: nil
 
   def retry_after(header) do
-    cond do
-      Regex.match?(~r/\A[0-9]+\z/, header) ->
-        String.to_integer(header)
+    text = Regex.replace(~r/\A[ \t]+|[ \t]+\z/, header, "")
 
-      Regex.match?(
-        ~r/\A[A-Z][a-z]{2}, [0-9]{2} [A-Z][a-z]{2} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT\z/,
-        header
-      ) ->
-        http_date_wait(header)
-
-      true ->
-        nil
-    end
-  end
-
-  defp http_date_wait(header) do
-    charlist = String.to_charlist(header)
-
-    case :httpd_util.convert_request_date(charlist) do
-      {date, _time} = datetime ->
-        if :calendar.valid_date(date), do: seconds_from_now(datetime), else: nil
-
-      :bad_date ->
-        nil
-    end
-  end
-
-  defp seconds_from_now(datetime) do
-    now = :calendar.datetime_to_gregorian_seconds(:calendar.universal_time())
-    max(0, :calendar.datetime_to_gregorian_seconds(datetime) - now)
+    if Regex.match?(~r/\A[0-9]+\z/, text),
+      do: String.to_integer(text),
+      else: RetryAfter.seconds(text)
   end
 
   # One request, with no retry. `timeout` is the deadline of the whole request, connect and body
@@ -210,10 +186,10 @@ defmodule BrasilInterface.Apis.Http do
     do: {:error, Error.new(:network, client.function, "#{client.function}: network")}
 
   defp retry_after_header(headers) do
-    case List.keyfind(headers, ~c"retry-after", 0) do
+    case Enum.find(headers, fn {name, _value} -> name == ~c"retry-after" end) do
       {_name, value} ->
         value
-        |> List.to_string()
+        |> to_string()
         |> retry_after()
 
       nil ->
@@ -234,6 +210,6 @@ defmodule BrasilInterface.Apis.Http do
   defp upstream(client, status),
     do: Error.new(:upstream, client.function, "#{client.function}: HTTP #{status}")
 
-  defp bad(function, message),
-    do: {:error, Error.new(:invalid_argument, function, "#{function}: #{message}")}
+  defp bad(function, field, message),
+    do: {:error, Error.bad_argument(function, field, "#{function}: #{message}")}
 end
