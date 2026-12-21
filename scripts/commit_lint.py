@@ -1,7 +1,7 @@
 """Check that every commit on a branch follows Conventional Commits.
 
 Subject: `type(scope)!: text`, at most 100 characters, no trailing period.
-Types: the Conventional Commits set plus `spec` and `spec-draft` (spec changes).
+Types: the Conventional Commits set plus `spec` (spec changes) and `spec-draft` (only in old history).
 Merge commits (`Merge ...`) pass: stacked branches take their parent by merge.
 
 Usage: python3 -I scripts/commit_lint.py BASE   (checks BASE..HEAD)

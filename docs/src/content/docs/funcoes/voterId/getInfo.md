@@ -6,6 +6,8 @@ description: "UF de emissão de um título válido."
 
 UF de emissão de um título válido.
 
+**Pacote:** `core`, sem acesso à rede.
+
 **Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários). Apoiado em: Secondary research compilation (Dec 2026), A4 Título de eleitor.
 
 [Regras de comportamento (PT-BR, normativo)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/voterId/rules.pt-br.md)
@@ -14,17 +16,17 @@ UF de emissão de um título válido.
 
 | Linguagem | Assinatura |
 |---|---|
-| TypeScript | `voterId.getInfo(v)` |
-| Python | `voter_id.get_info(v)` |
-| Java | `VoterId.getInfo(v)` |
-| PHP | `VoterId::getInfo($v)` |
-| C# | `VoterId.GetInfo(v)` |
-| Go | `voterid.GetInfo(v)` |
-| Rust | `voter_id::get_info(v)` |
-| Ruby | `VoterId.get_info(v)` |
-| Dart | `voter_id.getInfo(v)` |
-| Elixir | `VoterId.get_info(v)` |
-| CLI | `brasili voter-id get-info VALUE` |
+| TypeScript | `voterId.getInfo(value)` |
+| Python | `voter_id.get_info(value)` |
+| Java | `VoterId.getInfo(value)` |
+| PHP | `VoterId::getInfo($value)` |
+| C# | `VoterId.GetInfo(value)` |
+| Go | `voterid.GetInfo(value)` |
+| Rust | `voter_id::get_info(value)` |
+| Ruby | `VoterId.get_info(value)` |
+| Dart | `voter_id.getInfo(value)` |
+| Elixir | `VoterId.get_info(value)` |
+| CLI | `brasili voter-id get-info <value>` |
 
 ## Erros
 

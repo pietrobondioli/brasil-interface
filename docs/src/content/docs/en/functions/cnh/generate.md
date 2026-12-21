@@ -6,6 +6,8 @@ description: "Generates a valid CNH. Test data only."
 
 Generates a valid CNH. Test data only.
 
+**Package:** `core`, no network access.
+
 **Provenance:** `consensus`. At least one rule rests only on Tier 2 sources (open-data validators, acquirer and ERP docs, secondary guides).
 
 :::caution

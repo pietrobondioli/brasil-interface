@@ -6,6 +6,8 @@ description: "Fiscal region (9th digit) of a valid CPF."
 
 Fiscal region (9th digit) of a valid CPF.
 
+**Package:** `core`, no network access.
+
 **Provenance:** `consensus`. At least one rule rests only on Tier 2 sources (open-data validators, acquirer and ERP docs, secondary guides). Rests on: Secondary research compilation (Dec 2026), A1 CPF/CNPJ.
 
 [Behaviour rules (PT-BR, normative)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cpf/rules.pt-br.md)
@@ -14,17 +16,17 @@ Fiscal region (9th digit) of a valid CPF.
 
 | Language | Signature |
 |---|---|
-| TypeScript | `cpf.getInfo(v)` |
-| Python | `cpf.get_info(v)` |
-| Java | `Cpf.getInfo(v)` |
-| PHP | `Cpf::getInfo($v)` |
-| C# | `Cpf.GetInfo(v)` |
-| Go | `cpf.GetInfo(v)` |
-| Rust | `cpf::get_info(v)` |
-| Ruby | `Cpf.get_info(v)` |
-| Dart | `cpf.getInfo(v)` |
-| Elixir | `Cpf.get_info(v)` |
-| CLI | `brasili cpf get-info VALUE` |
+| TypeScript | `cpf.getInfo(value)` |
+| Python | `cpf.get_info(value)` |
+| Java | `Cpf.getInfo(value)` |
+| PHP | `Cpf::getInfo($value)` |
+| C# | `Cpf.GetInfo(value)` |
+| Go | `cpf.GetInfo(value)` |
+| Rust | `cpf::get_info(value)` |
+| Ruby | `Cpf.get_info(value)` |
+| Dart | `cpf.getInfo(value)` |
+| Elixir | `Cpf.get_info(value)` |
+| CLI | `brasili cpf get-info <value>` |
 
 ## Errors
 

@@ -183,5 +183,12 @@ def data_files(domains: list[Domain]) -> dict[str, str]:
 def render(domains: list[Domain]) -> dict[str, str]:
     """Render the pins and the core data tables."""
     lines = [f"// {HEADER}", "// Signature pins: the public API must match the spec signatures.", ""]
-    lines += [*imports(domains), "", "type Called<T> = Result<T, ApiError>;", "", *(p for d in domains for p in pins(d)), ""]
+    lines += [
+        *imports(domains),
+        "",
+        "type Called<T> = Result<T, ApiError>;",
+        "",
+        *(p for d in domains for p in pins(d)),
+        "",
+    ]
     return {OUT: "\n".join(lines), **data_files(domains)}

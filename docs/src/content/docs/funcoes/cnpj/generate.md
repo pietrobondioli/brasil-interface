@@ -6,6 +6,8 @@ description: "Gera um CNPJ alfanumérico válido. Só para dados de teste."
 
 Gera um CNPJ alfanumérico válido. Só para dados de teste.
 
+**Pacote:** `core`, sem acesso à rede.
+
 **Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários).
 
 :::caution
@@ -20,11 +22,11 @@ Só para dados de teste.
 |---|---|
 | TypeScript | `cnpj.generate({ formatted: … })` |
 | Python | `cnpj.generate(formatted=…)` |
-| Java | `Cnpj.generate(GenerateOptions.builder().formatted(…).build())` |
+| Java | `Cnpj.generate(Cnpj.GenerateOptions.builder().formatted(…).build())` |
 | PHP | `Cnpj::generate(formatted: …)` |
-| C# | `Cnpj.Generate(formatted: …)` |
-| Go | `cnpj.Generate(cnpj. type GenerateOption; constructor WithFormatted, or GenerateWithFormatted when two functions of the domain share the option name(…))` |
-| Rust | `cnpj::generate_with(GenerateOptions { formatted: …, ..Default::default() })` |
+| C# | `Cnpj.Generate(new Cnpj.GenerateOptions { Formatted = … })` |
+| Go | `cnpj.Generate(cnpj.WithFormatted(…))` |
+| Rust | `cnpj::generate_with(cnpj::GenerateOptions { formatted: …, ..Default::default() })` |
 | Ruby | `Cnpj.generate(formatted: …)` |
 | Dart | `cnpj.generate(formatted: …)` |
 | Elixir | `Cnpj.generate(formatted: …)` |
@@ -38,7 +40,7 @@ Só para dados de teste.
 
 ## Erros
 
-Nenhum.
+- `invalid_argument`: um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.
 
 ## Regras
 

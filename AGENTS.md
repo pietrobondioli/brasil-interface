@@ -23,7 +23,7 @@ What an agent cannot learn from the code. Keep it a map: rules that grow move in
 - Tests compare error **kinds**, never messages.
 - Fix the code, never add a lint suppression or loosen a config.
 - Core packages have zero runtime dependencies and no network code (`make arch` checks both). Hand-written files stay at or under 500 lines.
-- Commit subjects follow Conventional Commits (`feat`, `fix`, `refactor`, `test`, `docs`, `build`, `ci`, `chore`, `perf`, `style`, `revert`, `spec`, `spec-draft`).
+- Commit subjects follow Conventional Commits (`feat`, `fix`, `refactor`, `test`, `docs`, `build`, `ci`, `chore`, `perf`, `style`, `revert`, `spec`).
 - CI security (`docs/ci-security.md`): never add `pull_request_target` or `workflow_run`, never read a secret in a pull request workflow, start every workflow with `permissions: contents: read`, pin every action to a full SHA. Only push to `main`, scheduled and release jobs may use the self-hosted runner.
 
 ## Lanes

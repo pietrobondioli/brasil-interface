@@ -2,7 +2,6 @@
 
 import re
 from collections.abc import Callable
-from pathlib import Path
 
 import pytest
 
@@ -42,25 +41,9 @@ def loads(c: Obj) -> Callable[[str], Obj]:
     return lambda _domain: c
 
 
-def test_contract_path_uses_spec_first() -> None:
-    """A real domain resolves under spec/."""
+def test_contract_path_is_under_spec() -> None:
+    """A domain resolves to its contract."""
     assert interp.contract_path("cpf") == interp.ROOT / "spec/domains/cpf/contract.json"
-
-
-def test_contract_path_falls_back_to_spec_draft(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """A domain that only exists under spec-draft/ is found there."""
-    folder = tmp_path / "spec-draft/domains/zz"
-    folder.mkdir(parents=True)
-    (folder / "contract.json").write_text("{}")
-    monkeypatch.setattr(interp, "ROOT", tmp_path)
-    assert interp.contract_path("zz") == folder / "contract.json"
-
-
-def test_contract_path_missing_domain_raises(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """An unknown domain raises FileNotFoundError."""
-    monkeypatch.setattr(interp, "ROOT", tmp_path)
-    with pytest.raises(FileNotFoundError):
-        interp.contract_path("nope")
 
 
 def test_error_carries_kind() -> None:

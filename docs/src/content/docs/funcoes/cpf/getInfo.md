@@ -6,6 +6,8 @@ description: "Região fiscal (9º dígito) de um CPF válido."
 
 Região fiscal (9º dígito) de um CPF válido.
 
+**Pacote:** `core`, sem acesso à rede.
+
 **Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários). Apoiado em: Secondary research compilation (Dec 2026), A1 CPF/CNPJ.
 
 [Regras de comportamento (PT-BR, normativo)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cpf/rules.pt-br.md)
@@ -14,17 +16,17 @@ Região fiscal (9º dígito) de um CPF válido.
 
 | Linguagem | Assinatura |
 |---|---|
-| TypeScript | `cpf.getInfo(v)` |
-| Python | `cpf.get_info(v)` |
-| Java | `Cpf.getInfo(v)` |
-| PHP | `Cpf::getInfo($v)` |
-| C# | `Cpf.GetInfo(v)` |
-| Go | `cpf.GetInfo(v)` |
-| Rust | `cpf::get_info(v)` |
-| Ruby | `Cpf.get_info(v)` |
-| Dart | `cpf.getInfo(v)` |
-| Elixir | `Cpf.get_info(v)` |
-| CLI | `brasili cpf get-info VALUE` |
+| TypeScript | `cpf.getInfo(value)` |
+| Python | `cpf.get_info(value)` |
+| Java | `Cpf.getInfo(value)` |
+| PHP | `Cpf::getInfo($value)` |
+| C# | `Cpf.GetInfo(value)` |
+| Go | `cpf.GetInfo(value)` |
+| Rust | `cpf::get_info(value)` |
+| Ruby | `Cpf.get_info(value)` |
+| Dart | `cpf.getInfo(value)` |
+| Elixir | `Cpf.get_info(value)` |
+| CLI | `brasili cpf get-info <value>` |
 
 ## Erros
 

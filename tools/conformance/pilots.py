@@ -14,9 +14,54 @@ type Draw = Callable[[random.Random], tuple[str, list[JSON], dict[str, JSON]]]
 
 ROOT = Path(__file__).resolve().parents[2]
 DIGITS = "0123456789"
-UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split()
-BAD_UFS = ["XX", "", "S", "SPX", "S P", "ＳＰ", "sp ", " Sp", "ſp", "﻿SP"]
-ODD = [" ", ".", "-", "/", "\xa0", "　", "﻿", "\x1c", "A", "p", "P", "é", "́", "０", "٣", "😀"]
+UFS = [
+    "AC",
+    "AL",
+    "AP",
+    "AM",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MT",
+    "MS",
+    "MG",
+    "PA",
+    "PB",
+    "PR",
+    "PE",
+    "PI",
+    "RJ",
+    "RN",
+    "RS",
+    "RO",
+    "RR",
+    "SC",
+    "SP",
+    "SE",
+    "TO",
+]
+BAD_UFS = ["XX", "", "S", "SPX", "S P", "\uff33\uff30", "sp ", " Sp", "\u017fp", "\ufeffSP"]
+ODD = [
+    " ",
+    ".",
+    "-",
+    "/",
+    "\xa0",
+    "\u3000",
+    "\ufeff",
+    "\x1c",
+    "A",
+    "p",
+    "P",
+    "\u00e9",
+    "\u0301",
+    "\uff10",
+    "\u0663",
+    "\U0001f600",
+]
 PLAIN = str.maketrans("ÁÀÂÃÉÊÍÓÔÕÚÜÇáàâãéêíóôõúüç", "AAAAEEIOOOUUCaaaaeeiooouuc")
 ROWS: list[list[str]] = json.loads((ROOT / "spec/data/municipalities.json").read_text())["rows"]
 LIMIT = 10  # a draw below this many out of 100 takes the rare path

@@ -6,6 +6,8 @@ description: "Devolve a forma canônica (11 dígitos)."
 
 Devolve a forma canônica (11 dígitos).
 
+**Pacote:** `core`, sem acesso à rede.
+
 **Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários). Apoiado em: Secondary research compilation (Dec 2026), A1 CPF/CNPJ.
 
 [Regras de comportamento (PT-BR, normativo)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cpf/rules.pt-br.md)
@@ -14,17 +16,17 @@ Devolve a forma canônica (11 dígitos).
 
 | Linguagem | Assinatura |
 |---|---|
-| TypeScript | `cpf.parse(v)` |
-| Python | `cpf.parse(v)` |
-| Java | `Cpf.parse(v)` |
-| PHP | `Cpf::parse($v)` |
-| C# | `Cpf.Parse(v)` |
-| Go | `cpf.Parse(v)` |
-| Rust | `cpf::parse(v)` |
-| Ruby | `Cpf.parse(v)` |
-| Dart | `cpf.parse(v)` |
-| Elixir | `Cpf.parse(v)` |
-| CLI | `brasili cpf parse VALUE` |
+| TypeScript | `cpf.parse(value)` |
+| Python | `cpf.parse(value)` |
+| Java | `Cpf.parse(value)` |
+| PHP | `Cpf::parse($value)` |
+| C# | `Cpf.Parse(value)` |
+| Go | `cpf.Parse(value)` |
+| Rust | `cpf::parse(value)` |
+| Ruby | `Cpf.parse(value)` |
+| Dart | `cpf.parse(value)` |
+| Elixir | `Cpf.parse(value)` |
+| CLI | `brasili cpf parse <value>` |
 
 ## Erros
 

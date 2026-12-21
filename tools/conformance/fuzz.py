@@ -96,7 +96,7 @@ type Request = tuple[str, list[JSON], dict[str, JSON]]
 
 
 def requests(rng: random.Random, c: Contract) -> Iterator[Request]:
-    """The calls for one draw: every shape function of a family domain on one input, or one pilot call."""
+    """Return the calls for one draw: every shape function of a family domain on one input, or one pilot call."""
     if c["domain"] in pilots.DRAWS:
         yield pilots.DRAWS[c["domain"]](rng)
         return
@@ -107,7 +107,7 @@ def requests(rng: random.Random, c: Contract) -> Iterator[Request]:
 
 
 def difference(lib: EvalProc, oracle: EvalProc, request: Request) -> tuple[Response, Response] | None:
-    """The oracle's answer and the library's when they differ, else None."""
+    """Return the oracle's answer and the library's when they differ, else None."""
     want, got = oracle.call(*request), lib.call(*request)
     return None if "unknown" in want or got == want else (want, got)
 

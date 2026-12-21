@@ -6,6 +6,8 @@ description: "Formats as 000.000.000-00."
 
 Formats as 000.000.000-00.
 
+**Package:** `core`, no network access.
+
 **Provenance:** `consensus`. At least one rule rests only on Tier 2 sources (open-data validators, acquirer and ERP docs, secondary guides). Rests on: Secondary research compilation (Dec 2026), A1 CPF/CNPJ; Lei 15.321/2025 (LDO 2026) art. 163: CPF masking in published data.
 
 [Behaviour rules (PT-BR, normative)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cpf/rules.pt-br.md)
@@ -14,17 +16,17 @@ Formats as 000.000.000-00.
 
 | Language | Signature |
 |---|---|
-| TypeScript | `cpf.format(v, { obfuscate: … })` |
-| Python | `cpf.format(v, obfuscate=…)` |
-| Java | `Cpf.format(v, FormatOptions.builder().obfuscate(…).build())` |
-| PHP | `Cpf::format($v, obfuscate: …)` |
-| C# | `Cpf.Format(v, obfuscate: …)` |
-| Go | `cpf.Format(v, cpf. type FormatOption; constructor WithObfuscate, or FormatWithObfuscate when two functions of the domain share the option name(…))` |
-| Rust | `cpf::format_with(v, FormatOptions { obfuscate: …, ..Default::default() })` |
-| Ruby | `Cpf.format(v, obfuscate: …)` |
-| Dart | `cpf.format(v, obfuscate: …)` |
-| Elixir | `Cpf.format(v, obfuscate: …)` |
-| CLI | `brasili cpf format VALUE [--obfuscate]` |
+| TypeScript | `cpf.format(value, { obfuscate: … })` |
+| Python | `cpf.format(value, obfuscate=…)` |
+| Java | `Cpf.format(value, Cpf.FormatOptions.builder().obfuscate(…).build())` |
+| PHP | `Cpf::format($value, obfuscate: …)` |
+| C# | `Cpf.Format(value, new Cpf.FormatOptions { Obfuscate = … })` |
+| Go | `cpf.Format(value, cpf.WithObfuscate(…))` |
+| Rust | `cpf::format_with(value, cpf::FormatOptions { obfuscate: …, ..Default::default() })` |
+| Ruby | `Cpf.format(value, obfuscate: …)` |
+| Dart | `cpf.format(value, obfuscate: …)` |
+| Elixir | `Cpf.format(value, obfuscate: …)` |
+| CLI | `brasili cpf format <value> [--obfuscate]` |
 
 ## Options
 
@@ -35,6 +37,7 @@ Formats as 000.000.000-00.
 ## Errors
 
 - `invalid_input`: the value has the wrong type, is empty, or has the wrong shape after normalisation.
+- `invalid_argument`: a parameter other than the value (option, UF, date) is wrong. It is a programming error.
 
 ## Rules
 

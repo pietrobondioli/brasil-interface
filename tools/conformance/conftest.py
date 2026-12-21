@@ -30,13 +30,13 @@ def contract(program: Callable[[str, str], list[str]]) -> list[str]:
 
 
 @pytest.fixture
-def package(tmp_path: Path) -> Callable[[str, list[str], list[str]], Path]:
-    """Write a package directory whose conformance.json names the eval argv and na tags."""
+def package(tmp_path: Path) -> Callable[..., Path]:
+    """Write a package directory whose conformance.json names the eval argv, the na tags and the package."""
 
-    def make(name: str, argv: list[str], na_tags: list[str]) -> Path:
+    def make(name: str, argv: list[str], na_tags: list[str], ships: str = "core") -> Path:
         pkg = tmp_path / name
         pkg.mkdir()
-        (pkg / "conformance.json").write_text(json.dumps({"eval": argv, "na_tags": na_tags}))
+        (pkg / "conformance.json").write_text(json.dumps({"eval": argv, "na_tags": na_tags, "package": ships}))
         return pkg
 
     return make

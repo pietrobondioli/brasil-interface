@@ -6,6 +6,8 @@ description: "Tells whether the value is a valid CPF."
 
 Tells whether the value is a valid CPF.
 
+**Package:** `core`, no network access.
+
 **Provenance:** `consensus`. At least one rule rests only on Tier 2 sources (open-data validators, acquirer and ERP docs, secondary guides). Rests on: Secondary research compilation (Dec 2026), A1 CPF/CNPJ.
 
 [Behaviour rules (PT-BR, normative)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cpf/rules.pt-br.md)
@@ -14,17 +16,17 @@ Tells whether the value is a valid CPF.
 
 | Language | Signature |
 |---|---|
-| TypeScript | `cpf.isValid(v)` |
-| Python | `cpf.is_valid(v)` |
-| Java | `Cpf.isValid(v)` |
-| PHP | `Cpf::isValid($v)` |
-| C# | `Cpf.IsValid(v)` |
-| Go | `cpf.IsValid(v)` |
-| Rust | `cpf::is_valid(v)` |
-| Ruby | `Cpf.valid?(v)` |
-| Dart | `cpf.isValid(v)` |
-| Elixir | `Cpf.valid?(v)` |
-| CLI | `brasili cpf is-valid VALUE` |
+| TypeScript | `cpf.isValid(value)` |
+| Python | `cpf.is_valid(value)` |
+| Java | `Cpf.isValid(value)` |
+| PHP | `Cpf::isValid($value)` |
+| C# | `Cpf.IsValid(value)` |
+| Go | `cpf.IsValid(value)` |
+| Rust | `cpf::is_valid(value)` |
+| Ruby | `Cpf.valid?(value)` |
+| Dart | `cpf.isValid(value)` |
+| Elixir | `Cpf.valid?(value)` |
+| CLI | `brasili cpf is-valid <value>` |
 
 ## Errors
 

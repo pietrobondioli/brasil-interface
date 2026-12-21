@@ -28,6 +28,10 @@ def test_lean_and_go_dirs() -> None:
     ]
 
 
+def test_the_go_module_of_the_network_clients_belongs_to_go() -> None:
+    assert [u["unit"] for u in plan(["packages/go/brasilinterface-apis/ibge/ibge.go"], UNITS)["units"]] == ["go"]
+
+
 def test_unit_dir() -> None:
     assert unit_dir("ts") == "packages/ts"
     assert unit_dir("go") == "packages/go/brasilinterface"

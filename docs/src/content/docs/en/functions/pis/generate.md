@@ -6,6 +6,8 @@ description: "Generates a valid PIS. Test data only."
 
 Generates a valid PIS. Test data only.
 
+**Package:** `core`, no network access.
+
 **Provenance:** `consensus`. At least one rule rests only on Tier 2 sources (open-data validators, acquirer and ERP docs, secondary guides).
 
 :::caution
@@ -20,11 +22,11 @@ Test data only.
 |---|---|
 | TypeScript | `pis.generate({ formatted: … })` |
 | Python | `pis.generate(formatted=…)` |
-| Java | `Pis.generate(GenerateOptions.builder().formatted(…).build())` |
+| Java | `Pis.generate(Pis.GenerateOptions.builder().formatted(…).build())` |
 | PHP | `Pis::generate(formatted: …)` |
-| C# | `Pis.Generate(formatted: …)` |
-| Go | `pis.Generate(pis. type GenerateOption; constructor WithFormatted, or GenerateWithFormatted when two functions of the domain share the option name(…))` |
-| Rust | `pis::generate_with(GenerateOptions { formatted: …, ..Default::default() })` |
+| C# | `Pis.Generate(new Pis.GenerateOptions { Formatted = … })` |
+| Go | `pis.Generate(pis.WithFormatted(…))` |
+| Rust | `pis::generate_with(pis::GenerateOptions { formatted: …, ..Default::default() })` |
 | Ruby | `Pis.generate(formatted: …)` |
 | Dart | `pis.generate(formatted: …)` |
 | Elixir | `Pis.generate(formatted: …)` |
@@ -38,7 +40,7 @@ Test data only.
 
 ## Errors
 
-None.
+- `invalid_argument`: a parameter other than the value (option, UF, date) is wrong. It is a programming error.
 
 ## Rules
 

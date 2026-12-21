@@ -6,6 +6,8 @@ description: "Generates a valid CPF. Test data only."
 
 Generates a valid CPF. Test data only.
 
+**Package:** `core`, no network access.
+
 **Provenance:** `consensus`. At least one rule rests only on Tier 2 sources (open-data validators, acquirer and ERP docs, secondary guides).
 
 :::caution
@@ -20,11 +22,11 @@ Test data only.
 |---|---|
 | TypeScript | `cpf.generate({ formatted: … })` |
 | Python | `cpf.generate(formatted=…)` |
-| Java | `Cpf.generate(GenerateOptions.builder().formatted(…).build())` |
+| Java | `Cpf.generate(Cpf.GenerateOptions.builder().formatted(…).build())` |
 | PHP | `Cpf::generate(formatted: …)` |
-| C# | `Cpf.Generate(formatted: …)` |
-| Go | `cpf.Generate(cpf. type GenerateOption; constructor WithFormatted, or GenerateWithFormatted when two functions of the domain share the option name(…))` |
-| Rust | `cpf::generate_with(GenerateOptions { formatted: …, ..Default::default() })` |
+| C# | `Cpf.Generate(new Cpf.GenerateOptions { Formatted = … })` |
+| Go | `cpf.Generate(cpf.WithFormatted(…))` |
+| Rust | `cpf::generate_with(cpf::GenerateOptions { formatted: …, ..Default::default() })` |
 | Ruby | `Cpf.generate(formatted: …)` |
 | Dart | `cpf.generate(formatted: …)` |
 | Elixir | `Cpf.generate(formatted: …)` |
@@ -38,7 +40,7 @@ Test data only.
 
 ## Errors
 
-None.
+- `invalid_argument`: a parameter other than the value (option, UF, date) is wrong. It is a programming error.
 
 ## Rules
 

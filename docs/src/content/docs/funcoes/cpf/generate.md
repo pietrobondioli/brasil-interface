@@ -6,6 +6,8 @@ description: "Gera um CPF válido. Só para dados de teste."
 
 Gera um CPF válido. Só para dados de teste.
 
+**Pacote:** `core`, sem acesso à rede.
+
 **Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários).
 
 :::caution
@@ -20,11 +22,11 @@ Só para dados de teste.
 |---|---|
 | TypeScript | `cpf.generate({ formatted: … })` |
 | Python | `cpf.generate(formatted=…)` |
-| Java | `Cpf.generate(GenerateOptions.builder().formatted(…).build())` |
+| Java | `Cpf.generate(Cpf.GenerateOptions.builder().formatted(…).build())` |
 | PHP | `Cpf::generate(formatted: …)` |
-| C# | `Cpf.Generate(formatted: …)` |
-| Go | `cpf.Generate(cpf. type GenerateOption; constructor WithFormatted, or GenerateWithFormatted when two functions of the domain share the option name(…))` |
-| Rust | `cpf::generate_with(GenerateOptions { formatted: …, ..Default::default() })` |
+| C# | `Cpf.Generate(new Cpf.GenerateOptions { Formatted = … })` |
+| Go | `cpf.Generate(cpf.WithFormatted(…))` |
+| Rust | `cpf::generate_with(cpf::GenerateOptions { formatted: …, ..Default::default() })` |
 | Ruby | `Cpf.generate(formatted: …)` |
 | Dart | `cpf.generate(formatted: …)` |
 | Elixir | `Cpf.generate(formatted: …)` |
@@ -38,7 +40,7 @@ Só para dados de teste.
 
 ## Erros
 
-Nenhum.
+- `invalid_argument`: um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.
 
 ## Regras
 

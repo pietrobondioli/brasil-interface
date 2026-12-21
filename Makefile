@@ -22,7 +22,7 @@ spec: ## Spec checks (catalog, docs, descriptor format, JSON schemas)
 scripts-test: ## Tests for scripts/ (tools/ is its own unit)
 	cd scripts && python3 -m pytest -q -p no:cacheprovider
 
-contracts: ## Contract interpreter over every draft contract case (gaps = facts the contract JSON lacks)
+contracts: ## Contract interpreter over every contract case (gaps = facts the contract JSON lacks)
 	python3 -E -s -m tools.contract.check
 
 py-lint: ## Format check, ruff ALL and pyright strict on the repo's own Python (scripts/, tools/)

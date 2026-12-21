@@ -49,5 +49,5 @@ def contract(domain: str) -> tuple[dict[str, Any], Path]:
 
 def answer(fn: str, args: list[object], options: dict[str, Any]) -> dict[str, Any]:
     """Return `{"returns": ...}` or `{"error": {"kind": ...}}` for one call."""
-    body, path = contract(fn.split(".")[0])
+    body, path = contract(fn.split(".", maxsplit=1)[0])
     return evaluator().run(body, {"fn": fn, "args": args, "options": options}, path)

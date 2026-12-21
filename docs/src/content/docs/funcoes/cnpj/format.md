@@ -6,6 +6,8 @@ description: "Formata como AA.AAA.AAA/AAAA-DD."
 
 Formata como AA.AAA.AAA/AAAA-DD.
 
+**Pacote:** `core`, sem acesso à rede.
+
 **Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários). Apoiado em: CNPJ Alfanumérico, Dúvidas e Respostas.
 
 [Regras de comportamento (PT-BR, normativo)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cnpj/rules.pt-br.md)
@@ -14,17 +16,17 @@ Formata como AA.AAA.AAA/AAAA-DD.
 
 | Linguagem | Assinatura |
 |---|---|
-| TypeScript | `cnpj.format(v)` |
-| Python | `cnpj.format(v)` |
-| Java | `Cnpj.format(v)` |
-| PHP | `Cnpj::format($v)` |
-| C# | `Cnpj.Format(v)` |
-| Go | `cnpj.Format(v)` |
-| Rust | `cnpj::format(v)` |
-| Ruby | `Cnpj.format(v)` |
-| Dart | `cnpj.format(v)` |
-| Elixir | `Cnpj.format(v)` |
-| CLI | `brasili cnpj format VALUE` |
+| TypeScript | `cnpj.format(value)` |
+| Python | `cnpj.format(value)` |
+| Java | `Cnpj.format(value)` |
+| PHP | `Cnpj::format($value)` |
+| C# | `Cnpj.Format(value)` |
+| Go | `cnpj.Format(value)` |
+| Rust | `cnpj::format(value)` |
+| Ruby | `Cnpj.format(value)` |
+| Dart | `cnpj.format(value)` |
+| Elixir | `Cnpj.format(value)` |
+| CLI | `brasili cnpj format <value>` |
 
 ## Erros
 

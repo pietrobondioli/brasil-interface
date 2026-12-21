@@ -6,6 +6,8 @@ description: "Devolve a forma canônica (11 dígitos)."
 
 Devolve a forma canônica (11 dígitos).
 
+**Pacote:** `core`, sem acesso à rede.
+
 **Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários). Apoiado em: SIPREV Regras de Validação v1.14, RV_03; Secondary research compilation (Dec 2026), A6 PIS; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP.
 
 [Regras de comportamento (PT-BR, normativo)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/pis/rules.pt-br.md)
@@ -14,17 +16,17 @@ Devolve a forma canônica (11 dígitos).
 
 | Linguagem | Assinatura |
 |---|---|
-| TypeScript | `pis.parse(v)` |
-| Python | `pis.parse(v)` |
-| Java | `Pis.parse(v)` |
-| PHP | `Pis::parse($v)` |
-| C# | `Pis.Parse(v)` |
-| Go | `pis.Parse(v)` |
-| Rust | `pis::parse(v)` |
-| Ruby | `Pis.parse(v)` |
-| Dart | `pis.parse(v)` |
-| Elixir | `Pis.parse(v)` |
-| CLI | `brasili pis parse VALUE` |
+| TypeScript | `pis.parse(value)` |
+| Python | `pis.parse(value)` |
+| Java | `Pis.parse(value)` |
+| PHP | `Pis::parse($value)` |
+| C# | `Pis.Parse(value)` |
+| Go | `pis.Parse(value)` |
+| Rust | `pis::parse(value)` |
+| Ruby | `Pis.parse(value)` |
+| Dart | `pis.parse(value)` |
+| Elixir | `Pis.parse(value)` |
+| CLI | `brasili pis parse <value>` |
 
 ## Erros
 
