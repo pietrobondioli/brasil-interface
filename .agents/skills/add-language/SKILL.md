@@ -77,6 +77,9 @@ CI then runs `make differential UNIT=<unit>`: the same fuzz against the Lean ora
 | Locale-dependent case and formatting | Java | `Locale.ROOT`; Error Prone needs the `--add-exports` lines in `.mvn/jvm.config`; NullAway in tests too |
 | The HTTP library follows redirects | most; not Ruby `net/http` or Java `HttpClient` | Turn it off (C-NET-6); case `ibge.listStates.0005` fails if a client follows one |
 | The timeout covers one socket read, not the whole reply | Python `urllib`, Ruby `net/http`, Java `HttpClient` (headers only) | A deadline over the request and its body |
+| A line break in `userAgent` starts another header, and a port above 65535 is read as no port | PHP, C# (header); Rust (port) | Check both options first (C-NET-2); cases `ibge.listStates.x027` to `x038` |
+| The HTTP library sends a GET again by itself | C# `SocketsHttpHandler`, Java `HttpClient` | Turn it off; where there is no switch (Java), tag `library-resend` in `na_tags` (C-NET-3) |
+| A hand-written JSON reader overflows the stack on a deeply nested reply | Java | A depth limit; a deeper reply is `upstream` |
 | `$` in a regex matches before a final newline | Python, PHP, Ruby, Elixir, C# | `\Z`, `\z` or the `D` flag |
 | Native gems link the host libm | Ruby, any native build | The flake shells unset `NIX_CFLAGS_LINK` and `LD_LIBRARY_PATH`; never add host `-L` paths |
 

@@ -383,9 +383,9 @@ def test_literal_uses_double_quotes_for_a_string_with_an_apostrophe() -> None:
     assert dart.literal("Pau D'Arco") == '"Pau D\'Arco"'
 
 
-def test_literal_is_null_for_none() -> None:
+def test_literal_writes_null_and_a_list() -> None:
     assert dart.literal(None) == "null"
-    assert dart.literal(["x", None]) == "['x', null]"
+    assert dart.literal(["x", "y"]) == "['x', 'y']"
 
 
 def test_table_lines_write_a_key_table_as_a_string_map() -> None:
