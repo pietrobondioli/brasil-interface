@@ -55,7 +55,7 @@
       "predicate": "{op:camel}",
       "none": "Optional<T>",
       "error": "BrasilInterfaceException",
-      "options": "record-builder",
+      "options": "final-class-builder",
       "enum": "enum:UPPER_SNAKE",
       "optionName": "{option:camel}",
       "optionsType": "{op:pascal}Options",
