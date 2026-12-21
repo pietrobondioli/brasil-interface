@@ -109,7 +109,7 @@ public static class BrDate
         List<DateHolidaysRow> rows = RowsFor(fn, options.Uf);
         if (year < 1 || year > 9999)
         {
-            throw new BrasilInterfaceException(ErrorKind.InvalidArgument, fn, $"{fn}: year must be 1 to 9999");
+            throw BrasilInterfaceException.BadArgument(fn, "year", "year must be 1 to 9999");
         }
 
         var found = new List<Holiday>();
@@ -121,6 +121,10 @@ public static class BrDate
             }
         }
 
-        return found.OrderBy(h => h.Date + " " + h.Scope, StringComparer.Ordinal).ToList();
+        return found
+            .OrderBy(h => h.Date, StringComparer.Ordinal)
+            .ThenBy(h => h.Scope, StringComparer.Ordinal)
+            .ThenBy(h => h.Name, StringComparer.Ordinal)
+            .ToList();
     }
 }

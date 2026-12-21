@@ -112,7 +112,7 @@ public class ConformanceTests
             JsonNode? seenWait = seen?["retryAfter"];
             bool waitOk = !error.TryGetProperty("retryAfter", out JsonElement want)
                 || (want.ValueKind == JsonValueKind.Number ? seenWait is not null && Math.Abs(seenWait.GetValue<long>() - want.GetInt64()) <= 2 : seenWait is null);
-            return kindOk && waitOk && got.Count == 1 ? null : $"want error {error}, got {got}";
+            return kindOk && waitOk && FiveFields(seen) && got.Count == 1 ? null : $"want error {error}, got {got}";
         }
 
         if (expect.TryGetProperty("matches", out JsonElement matches))
@@ -124,6 +124,14 @@ public class ConformanceTests
         var want2 = new JsonObject { ["returns"] = JsonNode.Parse(expect.GetProperty("returns").GetRawText()) };
         return JsonNode.DeepEquals(want2, got) ? null : $"want {want2}, got {got}";
     }
+
+    /// <summary>The C-ERR-3 fields: a message, a rule and a field that are null or present, and a field on every invalid_argument.</summary>
+    private static bool FiveFields(JsonNode? seen) =>
+        seen is JsonObject e
+        && e.ContainsKey("rule") && e["rule"] is null
+        && e.ContainsKey("field")
+        && !string.IsNullOrEmpty(e["message"]?.GetValue<string>())
+        && (e["kind"]?.GetValue<string>() != "invalid_argument" || e["field"] is not null);
 
     private static (Process, string) StartReplay()
     {

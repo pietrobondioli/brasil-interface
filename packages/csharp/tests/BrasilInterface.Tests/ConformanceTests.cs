@@ -56,15 +56,19 @@ public class ConformanceTests
 
         if (expect.TryGetProperty("error", out JsonElement error))
         {
-            var want = new JsonObject
+            string kind = error.GetProperty("kind").GetString() ?? "";
+            JsonObject? reply = got["error"]?.AsObject();
+            Assert.Single(got);
+            Assert.NotNull(reply);
+            Assert.Equal(kind, reply["kind"]?.GetValue<string>());
+            Assert.Equal(fn, reply["function"]?.GetValue<string>());
+            Assert.False(string.IsNullOrEmpty(reply["message"]?.GetValue<string>()), $"{id}: no message");
+            Assert.True(reply.ContainsKey("rule") && reply["rule"] is null, $"{id}: rule is not null");
+            Assert.True(reply.ContainsKey("field"), $"{id}: no field");
+            if (kind == "invalid_argument")
             {
-                ["error"] = new JsonObject
-                {
-                    ["kind"] = error.GetProperty("kind").GetString(),
-                    ["function"] = fn,
-                },
-            };
-            Assert.True(JsonNode.DeepEquals(want, got), $"{id}: want {want}, got {got}");
+                Assert.NotNull(reply["field"]);
+            }
         }
         else if (expect.TryGetProperty("matches", out JsonElement matches))
         {

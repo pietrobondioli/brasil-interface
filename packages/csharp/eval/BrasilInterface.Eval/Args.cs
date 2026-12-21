@@ -30,7 +30,7 @@ internal static class Args
             if (!known.Contains(property.Name))
             {
                 string fn = request.GetProperty("fn").GetString() ?? "";
-                throw new BrasilInterfaceException(ErrorKind.InvalidArgument, fn, $"{fn}: unknown field {property.Name}");
+                throw new BrasilInterfaceException(ErrorKind.InvalidArgument, fn, $"{fn}: unknown field {property.Name}", property.Name);
             }
         }
 

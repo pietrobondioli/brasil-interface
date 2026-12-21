@@ -26,7 +26,7 @@ public sealed class BrasilInterfaceApiException : Exception
 {
     /// <summary>Standard forms (CA1032): the kind is InvalidInput and the function is empty.</summary>
     public BrasilInterfaceApiException()
-        : this(ApiErrorKind.InvalidInput, string.Empty, string.Empty)
+        : this(ApiErrorKind.InvalidInput, string.Empty, "invalid input")
     {
     }
 
@@ -42,14 +42,19 @@ public sealed class BrasilInterfaceApiException : Exception
     {
     }
 
-    /// <summary>The full form: the kind, the spec id of the function, the message, the wait of a 429, and the exception it wraps.</summary>
-    public BrasilInterfaceApiException(ApiErrorKind kind, string function, string message, TimeSpan? retryAfter = null, Exception? inner = null)
+    /// <summary>The full form: the kind, the spec id of the function, the message, the wait of a 429, the exception it wraps, and the field of an invalid_argument.</summary>
+    public BrasilInterfaceApiException(ApiErrorKind kind, string function, string message, TimeSpan? retryAfter = null, Exception? inner = null, string? field = null)
         : base(message, inner)
     {
         Kind = kind;
         Function = function;
         RetryAfter = retryAfter;
+        Field = field;
     }
+
+    /// <summary>The error for a bad argument or option, checked before any request. The field is always named (C-ERR-3).</summary>
+    internal static BrasilInterfaceApiException BadArgument(string function, string field, string message) =>
+        new(ApiErrorKind.InvalidArgument, function, $"{function}: {message}", field: field);
 
     /// <summary>The kind of the error.</summary>
     public ApiErrorKind Kind { get; }
@@ -59,4 +64,10 @@ public sealed class BrasilInterfaceApiException : Exception
 
     /// <summary>On RateLimited, how long the API asked to wait, when it said so (C-NET-3).</summary>
     public TimeSpan? RetryAfter { get; }
+
+    /// <summary>The argument, option or record field that is wrong, or null when the error does not say.</summary>
+    public string? Field { get; }
+
+    /// <summary>The rule id that failed. No rule fills it yet, so it is always null (C-ERR-3).</summary>
+    public string? Rule { get; }
 }

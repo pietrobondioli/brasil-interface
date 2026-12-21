@@ -66,10 +66,7 @@ public static class VoterId
         Options.Require(options, "voterId.isValid");
         if (!Enum.IsDefined(options.Mode))
         {
-            throw new BrasilInterfaceException(
-                ErrorKind.InvalidArgument,
-                "voterId.isValid",
-                "voterId.isValid: mode must be Permissive or Strict");
+            throw BrasilInterfaceException.BadArgument("voterId.isValid", "mode", "mode must be Permissive or Strict");
         }
 
         return Normalise.Canonical(value, ShapeOf) is { } s && UfOk(s) && CheckDigitsOk(s, options.Mode);

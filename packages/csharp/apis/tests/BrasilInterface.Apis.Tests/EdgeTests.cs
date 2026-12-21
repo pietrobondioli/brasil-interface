@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Sockets;
+using System.Text.Json.Nodes;
 using BrasilInterface.Apis.Eval;
 using Xunit;
 
@@ -146,13 +147,35 @@ public class EdgeTests
     }
 
     [Theory]
+    [InlineData("http://servicodados.ibge.gov.br?")]
+    [InlineData("http://servicodados.ibge.gov.br#")]
+    [InlineData("https://example.test/root?a=1")]
+    [InlineData("https://example.test/root#top")]
+    public async Task ABaseUrlWithAQueryOrAFragmentIsInvalidArgumentBeforeAnyRequest(string text)
+    {
+        using var script = new Script();
+        var options = new ClientOptions { BaseUrl = new Uri(text, UriKind.Absolute) };
+
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.ListStatesAsync(options, script.Http)).ConfigureAwait(true);
+
+        Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
+        Assert.Equal("baseUrl", error.Field);
+        Assert.Empty(script.Uris);
+    }
+
+    [Theory]
     [InlineData("https://")]
     [InlineData("https:///host")]
-    public async Task AnEvalUrlNoUriAcceptsIsInvalidArgument(string text)
+    public async Task AnEvalUrlNoUriAcceptsIsInvalidArgumentForBaseUrl(string text)
     {
         string request = "{\"fn\":\"ibge.listStates\",\"args\":[],\"options\":{\"baseUrl\":\"" + text + "\"}}";
-        string reply = (await Program.RespondAsync(request).ConfigureAwait(true)).ToJsonString();
-        Assert.Equal("""{"error":{"kind":"invalid_argument","function":"ibge.listStates"}}""", reply);
+        JsonObject reply = await Program.RespondAsync(request).ConfigureAwait(true);
+        JsonObject error = reply["error"]!.AsObject();
+        Assert.Equal("invalid_argument", error["kind"]!.GetValue<string>());
+        Assert.Equal("ibge.listStates", error["function"]!.GetValue<string>());
+        Assert.Equal("baseUrl", error["field"]!.GetValue<string>());
+        Assert.Null(error["rule"]);
+        Assert.False(string.IsNullOrEmpty(error["message"]!.GetValue<string>()));
     }
 
     private static int Port(TcpListener listener) => ((IPEndPoint)listener.LocalEndpoint).Port;

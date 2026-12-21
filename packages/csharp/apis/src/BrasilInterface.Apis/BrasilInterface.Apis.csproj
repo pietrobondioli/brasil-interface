@@ -3,6 +3,7 @@
   <PropertyGroup>
     <RootNamespace>BrasilInterface.Apis</RootNamespace>
     <PackageId>BrasilInterface.Apis</PackageId>
+    <IsPackable>false</IsPackable>
     <Version>0.1.0</Version>
     <Description>Network clients for Brazilian public data: the BCB SGS series and the IBGE localities and CNAE. Separate from the BrasilInterface validators.</Description>
   </PropertyGroup>
