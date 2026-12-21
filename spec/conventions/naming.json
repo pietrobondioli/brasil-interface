@@ -197,7 +197,12 @@
     },
     "mcp": {
       "tool": "by kind: predicate -> validate; format; parse; generate; inspect; lookup, list, calendar -> lookup; convert; build; network -> api_call",
-      "domainArg": "{domain:camel}"
+      "domainArg": "{domain:camel}",
+      "excludedOptions": {
+        "api_call": [
+          "baseUrl"
+        ]
+      }
     }
   },
   "examples": [

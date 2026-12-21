@@ -4952,7 +4952,7 @@
   },
   {
    "id": "mcp.api_call",
-   "covers": "every function of kind network (opt-in)",
+   "covers": "every function of kind network (opt-in), without the option baseUrl (C-NET-2)",
    "status": "ship",
    "hold": null,
    "doc": "pending",
