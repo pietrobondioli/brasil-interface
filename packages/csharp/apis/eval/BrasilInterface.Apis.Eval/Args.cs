@@ -13,8 +13,13 @@ internal static class Args
     internal static long Whole(JsonElement request, int index) =>
         request.GetProperty("args")[index].GetInt64();
 
-    internal static string? Text(JsonElement request, string name) =>
-        Option(request, name) is { } value ? value.GetString() : null;
+    /// <summary>A text option. Null means absent, as in the library (C-OPT-2).</summary>
+    internal static string? Text(JsonElement request, string name) => Option(request, name) switch
+    {
+        null or { ValueKind: JsonValueKind.Null } => null,
+        { ValueKind: JsonValueKind.String } value => value.GetString(),
+        _ => throw WrongType(request, name),
+    };
 
     /// <summary>
     /// The URL as the client gets it. Text no Uri accepts becomes a relative one, which the client refuses as invalid_argument
@@ -30,8 +35,15 @@ internal static class Args
         return Uri.TryCreate(text, UriKind.RelativeOrAbsolute, out Uri? url) ? url : new Uri("/", UriKind.Relative);
     }
 
-    internal static TimeSpan Seconds(JsonElement request, string name, int fallback) =>
-        TimeSpan.FromSeconds(Option(request, name) is { } value ? value.GetDouble() : fallback);
+    internal static TimeSpan Seconds(JsonElement request, string name, int fallback) => Option(request, name) switch
+    {
+        null => TimeSpan.FromSeconds(fallback),
+        { ValueKind: JsonValueKind.Number } value => TimeSpan.FromSeconds(value.GetDouble()),
+        _ => throw WrongType(request, name),
+    };
+
+    private static BrasilInterfaceApiException WrongType(JsonElement request, string name) =>
+        BrasilInterfaceApiException.BadArgument(request.GetProperty("fn").GetString() ?? "", name, $"option {name} has the wrong type");
 
     /// <summary>
     /// The one check of a request's options, before its call (C-OPT-1). Missing means none. Anything but an object is

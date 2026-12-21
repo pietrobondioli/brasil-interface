@@ -178,5 +178,39 @@ public class EdgeTests
         Assert.False(string.IsNullOrEmpty(error["message"]!.GetValue<string>()));
     }
 
+    [Theory]
+    [InlineData("baseUrl", "1")]
+    [InlineData("timeout", "null")]
+    [InlineData("timeout", "\"1\"")]
+    [InlineData("userAgent", "[]")]
+    public async Task AnEvalOptionOfAWrongTypeIsInvalidArgument(string key, string value)
+    {
+        JsonObject reply = await Program.RespondAsync("{\"fn\":\"ibge.listStates\",\"options\":{\"" + key + "\":" + value + "}}").ConfigureAwait(true);
+        Assert.Equal("invalid_argument", reply["error"]?["kind"]?.GetValue<string>());
+        Assert.Equal(key, reply["error"]?["field"]?.GetValue<string>());
+    }
+
+    [Fact]
+    public async Task ALoneSurrogateIsRefusedBeforeAnyRequest()
+    {
+        const string Half = "\ud800";
+        using var script = new Script();
+        (string? Field, ApiErrorKind Kind, Func<Task> Call)[] calls =
+        [
+            ("uf", ApiErrorKind.InvalidArgument, () => Ibge.ListMunicipalitiesAsync(Half, null, script.Http)),
+            ("code", ApiErrorKind.InvalidArgument, () => Ibge.GetMunicipalityAsync(Half, null, script.Http)),
+            ("code", ApiErrorKind.InvalidArgument, () => Ibge.GetCnaeAsync(Half, null, script.Http)),
+            ("userAgent", ApiErrorKind.InvalidArgument, () => Ibge.ListStatesAsync(new ClientOptions { UserAgent = Half }, script.Http)),
+            (null, ApiErrorKind.InvalidInput, () => BcbSgs.GetSeriesAsync(433, Half, "2024-01-01", null, script.Http)),
+        ];
+        foreach ((string? field, ApiErrorKind kind, Func<Task> call) in calls)
+        {
+            BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(call).ConfigureAwait(true);
+            Assert.Equal((kind, field), (error.Kind, error.Field));
+        }
+
+        Assert.Empty(script.Uris);
+    }
+
     private static int Port(TcpListener listener) => ((IPEndPoint)listener.LocalEndpoint).Port;
 }

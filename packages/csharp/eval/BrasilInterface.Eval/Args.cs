@@ -64,20 +64,38 @@ internal static class Args
         }
     }
 
-    internal static bool Flag(JsonElement request, string name, bool fallback) =>
-        Option(request, name) is { } value ? value.GetBoolean() : fallback;
+    internal static bool Flag(JsonElement request, string name, bool fallback) => Option(request, name) switch
+    {
+        null => fallback,
+        { ValueKind: JsonValueKind.True or JsonValueKind.False } value => value.GetBoolean(),
+        _ => throw WrongType(request, name),
+    };
 
-    internal static string? Text(JsonElement request, string name) =>
-        Option(request, name) is { } value ? value.GetString() : null;
+    /// <summary>A text option. Null means absent, as in the library (C-OPT-2).</summary>
+    internal static string? Text(JsonElement request, string name) => Option(request, name) switch
+    {
+        null or { ValueKind: JsonValueKind.Null } => null,
+        { ValueKind: JsonValueKind.String } value => value.GetString(),
+        _ => throw WrongType(request, name),
+    };
 
-    /// <summary>An enum option by its lowercase name. A value with no variant throws, which the runner reports as a crash.</summary>
+    /// <summary>An enum option by its exact lowercase name. Text with no variant throws, which the runner reports as a crash.</summary>
     internal static T Choice<T>(JsonElement request, string name, string fallback)
         where T : struct, Enum
     {
-        string text = Option(request, name) is { } value ? value.GetString() ?? "" : fallback;
-        return Enum.TryParse(text, ignoreCase: true, out T result)
-            ? result
-            : throw new ArgumentException($"option {name} has no variant {text}");
+        string? text = Option(request, name) switch
+        {
+            null => fallback,
+            { ValueKind: JsonValueKind.String } value => value.GetString(),
+            _ => throw WrongType(request, name),
+        };
+        return Enum.GetValues<T>().Single(variant => JsonNamingPolicy.CamelCase.ConvertName(variant.ToString()) == text);
+    }
+
+    private static BrasilInterfaceException WrongType(JsonElement request, string name)
+    {
+        string fn = request.GetProperty("fn").GetString() ?? "";
+        return new BrasilInterfaceException(ErrorKind.InvalidArgument, fn, $"{fn}: option {name} has the wrong type", name);
     }
 
     /// <summary>The option, or null when the request has none. CheckOptions has already made options an object.</summary>
