@@ -6,6 +6,8 @@ description: "Formata como 000.000.000-00."
 
 Formata como 000.000.000-00.
 
+**Pacote:** `core`, sem acesso à rede.
+
 **Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários). Apoiado em: Secondary research compilation (Dec 2026), A1 CPF/CNPJ; Lei 15.321/2025 (LDO 2026) art. 163: CPF masking in published data.
 
 [Regras de comportamento (PT-BR, normativo)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cpf/rules.pt-br.md)
@@ -14,17 +16,17 @@ Formata como 000.000.000-00.
 
 | Linguagem | Assinatura |
 |---|---|
-| TypeScript | `cpf.format(v, { obfuscate: … })` |
-| Python | `cpf.format(v, obfuscate=…)` |
-| Java | `Cpf.format(v, FormatOptions.builder().obfuscate(…).build())` |
-| PHP | `Cpf::format($v, obfuscate: …)` |
-| C# | `Cpf.Format(v, obfuscate: …)` |
-| Go | `cpf.Format(v, cpf. type FormatOption; constructor WithObfuscate, or FormatWithObfuscate when two functions of the domain share the option name(…))` |
-| Rust | `cpf::format_with(v, FormatOptions { obfuscate: …, ..Default::default() })` |
-| Ruby | `Cpf.format(v, obfuscate: …)` |
-| Dart | `cpf.format(v, obfuscate: …)` |
-| Elixir | `Cpf.format(v, obfuscate: …)` |
-| CLI | `brasili cpf format VALUE [--obfuscate]` |
+| TypeScript | `cpf.format(value, { obfuscate: … })` |
+| Python | `cpf.format(value, obfuscate=…)` |
+| Java | `Cpf.format(value, Cpf.FormatOptions.builder().obfuscate(…).build())` |
+| PHP | `Cpf::format($value, obfuscate: …)` |
+| C# | `Cpf.Format(value, new Cpf.FormatOptions { Obfuscate = … })` |
+| Go | `cpf.Format(value, cpf.WithObfuscate(…))` |
+| Rust | `cpf::format_with(value, cpf::FormatOptions { obfuscate: …, ..Default::default() })` |
+| Ruby | `Cpf.format(value, obfuscate: …)` |
+| Dart | `cpf.format(value, obfuscate: …)` |
+| Elixir | `Cpf.format(value, obfuscate: …)` |
+| CLI | `brasili cpf format <value> [--obfuscate]` |
 
 ## Opções
 
@@ -35,6 +37,7 @@ Formata como 000.000.000-00.
 ## Erros
 
 - `invalid_input`: o valor tem tipo, tamanho ou formato errado depois da normalização.
+- `invalid_argument`: um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.
 
 ## Regras
 

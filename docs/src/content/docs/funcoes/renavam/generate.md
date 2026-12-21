@@ -6,6 +6,8 @@ description: "Gera um RENAVAM válido de 11 dígitos. Só para dados de teste."
 
 Gera um RENAVAM válido de 11 dígitos. Só para dados de teste.
 
+**Pacote:** `core`, sem acesso à rede.
+
 **Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários).
 
 :::caution

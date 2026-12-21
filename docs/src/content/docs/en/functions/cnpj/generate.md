@@ -6,6 +6,8 @@ description: "Generates a valid alphanumeric CNPJ. Test data only."
 
 Generates a valid alphanumeric CNPJ. Test data only.
 
+**Package:** `core`, no network access.
+
 **Provenance:** `consensus`. At least one rule rests only on Tier 2 sources (open-data validators, acquirer and ERP docs, secondary guides).
 
 :::caution
@@ -20,11 +22,11 @@ Test data only.
 |---|---|
 | TypeScript | `cnpj.generate({ formatted: … })` |
 | Python | `cnpj.generate(formatted=…)` |
-| Java | `Cnpj.generate(GenerateOptions.builder().formatted(…).build())` |
+| Java | `Cnpj.generate(Cnpj.GenerateOptions.builder().formatted(…).build())` |
 | PHP | `Cnpj::generate(formatted: …)` |
-| C# | `Cnpj.Generate(formatted: …)` |
-| Go | `cnpj.Generate(cnpj. type GenerateOption; constructor WithFormatted, or GenerateWithFormatted when two functions of the domain share the option name(…))` |
-| Rust | `cnpj::generate_with(GenerateOptions { formatted: …, ..Default::default() })` |
+| C# | `Cnpj.Generate(new Cnpj.GenerateOptions { Formatted = … })` |
+| Go | `cnpj.Generate(cnpj.WithFormatted(…))` |
+| Rust | `cnpj::generate_with(cnpj::GenerateOptions { formatted: …, ..Default::default() })` |
 | Ruby | `Cnpj.generate(formatted: …)` |
 | Dart | `cnpj.generate(formatted: …)` |
 | Elixir | `Cnpj.generate(formatted: …)` |
@@ -38,7 +40,7 @@ Test data only.
 
 ## Errors
 
-None.
+- `invalid_argument`: a parameter other than the value (option, UF, date) is wrong. It is a programming error.
 
 ## Rules
 

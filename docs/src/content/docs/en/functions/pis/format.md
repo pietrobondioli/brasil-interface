@@ -6,6 +6,8 @@ description: "Formats as 000.00000.00-0."
 
 Formats as 000.00000.00-0.
 
+**Package:** `core`, no network access.
+
 **Provenance:** `consensus`. At least one rule rests only on Tier 2 sources (open-data validators, acquirer and ERP docs, secondary guides). Rests on: SIPREV Regras de Validação v1.14, RV_03; Secondary research compilation (Dec 2026), A6 PIS; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP.
 
 [Behaviour rules (PT-BR, normative)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/pis/rules.pt-br.md)
@@ -14,17 +16,17 @@ Formats as 000.00000.00-0.
 
 | Language | Signature |
 |---|---|
-| TypeScript | `pis.format(v)` |
-| Python | `pis.format(v)` |
-| Java | `Pis.format(v)` |
-| PHP | `Pis::format($v)` |
-| C# | `Pis.Format(v)` |
-| Go | `pis.Format(v)` |
-| Rust | `pis::format(v)` |
-| Ruby | `Pis.format(v)` |
-| Dart | `pis.format(v)` |
-| Elixir | `Pis.format(v)` |
-| CLI | `brasili pis format VALUE` |
+| TypeScript | `pis.format(value)` |
+| Python | `pis.format(value)` |
+| Java | `Pis.format(value)` |
+| PHP | `Pis::format($value)` |
+| C# | `Pis.Format(value)` |
+| Go | `pis.Format(value)` |
+| Rust | `pis::format(value)` |
+| Ruby | `Pis.format(value)` |
+| Dart | `pis.format(value)` |
+| Elixir | `Pis.format(value)` |
+| CLI | `brasili pis format <value>` |
 
 ## Errors
 

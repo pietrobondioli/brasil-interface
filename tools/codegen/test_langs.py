@@ -47,28 +47,10 @@ def test_ts_type_rejects_an_unknown_type() -> None:
         ts.ts_type("blob", make_domain([]))
 
 
-def test_rust_option_lines_reject_a_type_with_no_rust_form() -> None:
-    fn = make_fn(options=[model.Option("count", "int", 1)])
-    with pytest.raises(SystemExit, match="has no rust form"):
-        rust.option_lines("demo", fn)
-
-
-def test_rust_signature_wraps_one_parameter_per_line_when_too_long() -> None:
-    params = [f"parameter_number_{i}: &str" for i in range(8)]
-    lines = rust.signature("dispatch_demo", params, 0)
-    assert lines[0] == "fn dispatch_demo("
-    assert lines[1] == "    parameter_number_0: &str,"
-    assert lines[-1] == ") -> Result<Value, String> {"
-
-
-def test_rust_record_fns_skip_a_record_no_function_returns() -> None:
-    domain = make_domain(
-        [make_fn(kind="lookup", returns="record<Info>")],
-        {"Info": {"uf": "string"}, "Unused": {"x": "string"}},
-    )
-    out = "\n".join(rust.record_fns(domain))
-    assert "fn info_json" in out
-    assert "unused_json" not in out
+def test_rust_wraps_what_does_not_fit_on_a_line() -> None:
+    long = [f"&parameter_number_{i}" for i in range(8)]
+    assert rust.pin(["&str"], "bool", "m::f") == ["const _: fn(&str) -> bool = m::f;"]
+    assert rust.pin(long, "bool", "m::f")[:2] == ["const _: fn(", "    &parameter_number_0,"]
 
 
 def test_rust_cli_command_lines_lists_every_option_when_there_are_several() -> None:
@@ -78,23 +60,38 @@ def test_rust_cli_command_lines_lists_every_option_when_there_are_several() -> N
     assert sum("OptionSpec {" in line for line in lines) == 2
 
 
+def test_rust_cli_refuses_a_default_the_options_struct_does_not_carry() -> None:
+    with pytest.raises(SystemExit, match="option limit has a default"):
+        rust_cli.option_value("demo", make_fn(), model.Option("limit", "string", "10"))
+
+
 def test_rust_cli_command_lines_reject_a_generate_summary_without_test_data() -> None:
     fn = make_fn(kind="generate", returns="string", summary_en="Makes a value.")
     with pytest.raises(SystemExit, match="must say test data only"):
         rust_cli.command_lines(fn, "demo", "make", "prov")
 
 
-def test_rust_cli_record_lines_skip_a_record_no_function_returns() -> None:
+def test_rust_cli_record_lines_skip_a_record_no_function_uses() -> None:
     domain = make_domain(
         [make_fn(kind="lookup", returns="record<Info>")],
         {"Info": {"uf": "string"}, "Unused": {"x": "string"}},
     )
     out = "\n".join(rust_cli.record_lines(domain))
-    assert "fn info_json" in out
-    assert "unused_json" not in out
+    assert "Info" in out
+    assert "Unused" not in out
 
 
-def test_docs_namespace_needs_a_domain_placeholder_when_none_is_given() -> None:
-    cfg: docs.LangNaming = {"module": "no-placeholder", "function": "f", "predicate": "p", "options": "o"}
+def test_docs_namespace_needs_a_domain_placeholder_when_none_is_given(monkeypatch: pytest.MonkeyPatch) -> None:
+    cfg: docs.LangNaming = {"module": "no-placeholder", "function": "f", "predicate": "p"}
+    monkeypatch.setitem(docs.NAMING["languages"], "java", cfg)
     with pytest.raises(SystemExit, match="does not end in"):
-        docs.namespace(cfg, "cpf")
+        docs.namespace("java", "cpf")
+
+
+def test_docs_use_the_name_of_a_domain_that_clashes() -> None:
+    assert [docs.namespace(lang, "date") for lang in ("java", "ruby", "csharp", "go")] == [
+        "BrDate",
+        "BrDate",
+        "Date",
+        "date",
+    ]

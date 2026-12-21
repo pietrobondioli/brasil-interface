@@ -12,7 +12,6 @@ import argparse
 import json
 import re
 import sys
-import urllib.request
 from pathlib import Path
 from typing import NotRequired, TypedDict, cast
 
@@ -65,16 +64,14 @@ def same_error(want: dict[str, JSON], got: JSON, fn: str) -> bool:
     return "retryAfter" not in want or after == seen
 
 
-def replayed(ev: EvalProc, case: Case, url: str) -> str | None:
-    """Run a network case against the replay server at `url`: None when it passes, else the reason."""
+def replayed(ev: EvalProc, case: Case, replay: server.Server) -> str | None:
+    """Run a network case against the replay server: None when it passes, else the reason."""
     key = f"{case['id']}/{case['fn'].split('.')[0]}/{case.get('fixture')}"
     given = case.get("options", {})
     slash = "/" if str(given.get("baseUrl", "")).endswith("/") else ""
-    options: dict[str, JSON] = {**given, "baseUrl": f"{url}/{key}{slash}"}
+    options: dict[str, JSON] = {**given, "baseUrl": f"{replay.url}/{key}{slash}"}
     reason = check(ev, {**case, "options": options})
-    with urllib.request.urlopen(f"{url}/_check/{key}") as reply:
-        harness: str = reply.read().decode()
-    return harness or reason
+    return replay.finish(key) or reason
 
 
 def check(ev: EvalProc, case: Case) -> str | None:
@@ -84,7 +81,7 @@ def check(ev: EvalProc, case: Case) -> str | None:
         return properties.check(ev.call, exp["property"]["name"], fn, args, opts)
     r = ev.call(fn, args, opts)
     if "error" in exp:
-        ok = r.keys() == {"error"} and same_error(exp["error"], cast("JSON", r["error"]), fn)
+        ok = r.keys() == {"error"} and same_error(exp["error"], cast("JSON", r.get("error")), fn)
         return None if ok else f"want error {exp['error']} from {fn}, got {r}"
     if "matches" in exp:
         ok = "returns" in r and isinstance(r["returns"], str) and re.fullmatch(exp["matches"], r["returns"])
@@ -118,7 +115,7 @@ def main() -> None:
             if na_tags & set(case.get("tags", [])):
                 counts["n/a"] += 1
                 continue
-            reason = replayed(ev, case, replay.url) if "fixture" in case else check(ev, case)
+            reason = replayed(ev, case, replay) if "fixture" in case else check(ev, case)
             if reason is None:
                 counts["pass"] += 1
                 continue

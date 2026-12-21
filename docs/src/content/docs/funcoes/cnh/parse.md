@@ -6,6 +6,8 @@ description: "Devolve a forma canônica (11 dígitos)."
 
 Devolve a forma canônica (11 dígitos).
 
+**Pacote:** `core`, sem acesso à rede.
+
 **Proveniência:** `official`. Toda regra normativa desta função se apoia em fonte de nível 1 (lei, decreto, resolução, manual oficial ou decisão do STF).
 
 [Regras de comportamento (PT-BR, normativo)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cnh/rules.pt-br.md)
@@ -14,17 +16,17 @@ Devolve a forma canônica (11 dígitos).
 
 | Linguagem | Assinatura |
 |---|---|
-| TypeScript | `cnh.parse(v)` |
-| Python | `cnh.parse(v)` |
-| Java | `Cnh.parse(v)` |
-| PHP | `Cnh::parse($v)` |
-| C# | `Cnh.Parse(v)` |
-| Go | `cnh.Parse(v)` |
-| Rust | `cnh::parse(v)` |
-| Ruby | `Cnh.parse(v)` |
-| Dart | `cnh.parse(v)` |
-| Elixir | `Cnh.parse(v)` |
-| CLI | `brasili cnh parse VALUE` |
+| TypeScript | `cnh.parse(value)` |
+| Python | `cnh.parse(value)` |
+| Java | `Cnh.parse(value)` |
+| PHP | `Cnh::parse($value)` |
+| C# | `Cnh.Parse(value)` |
+| Go | `cnh.Parse(value)` |
+| Rust | `cnh::parse(value)` |
+| Ruby | `Cnh.parse(value)` |
+| Dart | `cnh.parse(value)` |
+| Elixir | `Cnh.parse(value)` |
+| CLI | `brasili cnh parse <value>` |
 
 ## Erros
 

@@ -6,6 +6,8 @@ description: "Diz se o valor é um CNPJ válido (numérico ou alfanumérico)."
 
 Diz se o valor é um CNPJ válido (numérico ou alfanumérico).
 
+**Pacote:** `core`, sem acesso à rede.
+
 **Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários). Apoiado em: CNPJ Alfanumérico, Dúvidas e Respostas.
 
 [Regras de comportamento (PT-BR, normativo)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cnpj/rules.pt-br.md)
@@ -14,17 +16,17 @@ Diz se o valor é um CNPJ válido (numérico ou alfanumérico).
 
 | Linguagem | Assinatura |
 |---|---|
-| TypeScript | `cnpj.isValid(v)` |
-| Python | `cnpj.is_valid(v)` |
-| Java | `Cnpj.isValid(v)` |
-| PHP | `Cnpj::isValid($v)` |
-| C# | `Cnpj.IsValid(v)` |
-| Go | `cnpj.IsValid(v)` |
-| Rust | `cnpj::is_valid(v)` |
-| Ruby | `Cnpj.valid?(v)` |
-| Dart | `cnpj.isValid(v)` |
-| Elixir | `Cnpj.valid?(v)` |
-| CLI | `brasili cnpj is-valid VALUE` |
+| TypeScript | `cnpj.isValid(value)` |
+| Python | `cnpj.is_valid(value)` |
+| Java | `Cnpj.isValid(value)` |
+| PHP | `Cnpj::isValid($value)` |
+| C# | `Cnpj.IsValid(value)` |
+| Go | `cnpj.IsValid(value)` |
+| Rust | `cnpj::is_valid(value)` |
+| Ruby | `Cnpj.valid?(value)` |
+| Dart | `cnpj.isValid(value)` |
+| Elixir | `Cnpj.valid?(value)` |
+| CLI | `brasili cnpj is-valid <value>` |
 
 ## Erros
 

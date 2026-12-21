@@ -6,6 +6,8 @@ description: "Diz se o valor é um RENAVAM válido."
 
 Diz se o valor é um RENAVAM válido.
 
+**Pacote:** `core`, sem acesso à rede.
+
 **Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários). Apoiado em: Portaria DENATRAN 27/2013 (RENAVAM); Secondary research compilation (Dec 2026), A9 RENAVAM.
 
 [Regras de comportamento (PT-BR, normativo)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/renavam/rules.pt-br.md)
@@ -14,17 +16,17 @@ Diz se o valor é um RENAVAM válido.
 
 | Linguagem | Assinatura |
 |---|---|
-| TypeScript | `renavam.isValid(v)` |
-| Python | `renavam.is_valid(v)` |
-| Java | `Renavam.isValid(v)` |
-| PHP | `Renavam::isValid($v)` |
-| C# | `Renavam.IsValid(v)` |
-| Go | `renavam.IsValid(v)` |
-| Rust | `renavam::is_valid(v)` |
-| Ruby | `Renavam.valid?(v)` |
-| Dart | `renavam.isValid(v)` |
-| Elixir | `Renavam.valid?(v)` |
-| CLI | `brasili renavam is-valid VALUE` |
+| TypeScript | `renavam.isValid(value)` |
+| Python | `renavam.is_valid(value)` |
+| Java | `Renavam.isValid(value)` |
+| PHP | `Renavam::isValid($value)` |
+| C# | `Renavam.IsValid(value)` |
+| Go | `renavam.IsValid(value)` |
+| Rust | `renavam::is_valid(value)` |
+| Ruby | `Renavam.valid?(value)` |
+| Dart | `renavam.isValid(value)` |
+| Elixir | `Renavam.valid?(value)` |
+| CLI | `brasili renavam is-valid <value>` |
 
 ## Erros
 

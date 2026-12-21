@@ -6,6 +6,8 @@ description: "Returns the canonical form (14 characters, upper case)."
 
 Returns the canonical form (14 characters, upper case).
 
+**Package:** `core`, no network access.
+
 **Provenance:** `consensus`. At least one rule rests only on Tier 2 sources (open-data validators, acquirer and ERP docs, secondary guides). Rests on: CNPJ Alfanumérico, Dúvidas e Respostas.
 
 [Behaviour rules (PT-BR, normative)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cnpj/rules.pt-br.md)
@@ -14,17 +16,17 @@ Returns the canonical form (14 characters, upper case).
 
 | Language | Signature |
 |---|---|
-| TypeScript | `cnpj.parse(v)` |
-| Python | `cnpj.parse(v)` |
-| Java | `Cnpj.parse(v)` |
-| PHP | `Cnpj::parse($v)` |
-| C# | `Cnpj.Parse(v)` |
-| Go | `cnpj.Parse(v)` |
-| Rust | `cnpj::parse(v)` |
-| Ruby | `Cnpj.parse(v)` |
-| Dart | `cnpj.parse(v)` |
-| Elixir | `Cnpj.parse(v)` |
-| CLI | `brasili cnpj parse VALUE` |
+| TypeScript | `cnpj.parse(value)` |
+| Python | `cnpj.parse(value)` |
+| Java | `Cnpj.parse(value)` |
+| PHP | `Cnpj::parse($value)` |
+| C# | `Cnpj.Parse(value)` |
+| Go | `cnpj.Parse(value)` |
+| Rust | `cnpj::parse(value)` |
+| Ruby | `Cnpj.parse(value)` |
+| Dart | `cnpj.parse(value)` |
+| Elixir | `Cnpj.parse(value)` |
+| CLI | `brasili cnpj parse <value>` |
 
 ## Errors
 

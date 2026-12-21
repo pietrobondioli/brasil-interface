@@ -6,6 +6,8 @@ description: "Tells whether the value is a valid PIS/PASEP."
 
 Tells whether the value is a valid PIS/PASEP.
 
+**Package:** `core`, no network access.
+
 **Provenance:** `consensus`. At least one rule rests only on Tier 2 sources (open-data validators, acquirer and ERP docs, secondary guides). Rests on: SIPREV Regras de Validação v1.14, RV_03; Secondary research compilation (Dec 2026), A6 PIS; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP.
 
 [Behaviour rules (PT-BR, normative)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/pis/rules.pt-br.md)
@@ -14,17 +16,17 @@ Tells whether the value is a valid PIS/PASEP.
 
 | Language | Signature |
 |---|---|
-| TypeScript | `pis.isValid(v)` |
-| Python | `pis.is_valid(v)` |
-| Java | `Pis.isValid(v)` |
-| PHP | `Pis::isValid($v)` |
-| C# | `Pis.IsValid(v)` |
-| Go | `pis.IsValid(v)` |
-| Rust | `pis::is_valid(v)` |
-| Ruby | `Pis.valid?(v)` |
-| Dart | `pis.isValid(v)` |
-| Elixir | `Pis.valid?(v)` |
-| CLI | `brasili pis is-valid VALUE` |
+| TypeScript | `pis.isValid(value)` |
+| Python | `pis.is_valid(value)` |
+| Java | `Pis.isValid(value)` |
+| PHP | `Pis::isValid($value)` |
+| C# | `Pis.IsValid(value)` |
+| Go | `pis.IsValid(value)` |
+| Rust | `pis::is_valid(value)` |
+| Ruby | `Pis.valid?(value)` |
+| Dart | `pis.isValid(value)` |
+| Elixir | `Pis.valid?(value)` |
+| CLI | `brasili pis is-valid <value>` |
 
 ## Errors
 

@@ -6,6 +6,8 @@ description: "Gera um PIS válido. Só para dados de teste."
 
 Gera um PIS válido. Só para dados de teste.
 
+**Pacote:** `core`, sem acesso à rede.
+
 **Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários).
 
 :::caution
@@ -20,11 +22,11 @@ Só para dados de teste.
 |---|---|
 | TypeScript | `pis.generate({ formatted: … })` |
 | Python | `pis.generate(formatted=…)` |
-| Java | `Pis.generate(GenerateOptions.builder().formatted(…).build())` |
+| Java | `Pis.generate(Pis.GenerateOptions.builder().formatted(…).build())` |
 | PHP | `Pis::generate(formatted: …)` |
-| C# | `Pis.Generate(formatted: …)` |
-| Go | `pis.Generate(pis. type GenerateOption; constructor WithFormatted, or GenerateWithFormatted when two functions of the domain share the option name(…))` |
-| Rust | `pis::generate_with(GenerateOptions { formatted: …, ..Default::default() })` |
+| C# | `Pis.Generate(new Pis.GenerateOptions { Formatted = … })` |
+| Go | `pis.Generate(pis.WithFormatted(…))` |
+| Rust | `pis::generate_with(pis::GenerateOptions { formatted: …, ..Default::default() })` |
 | Ruby | `Pis.generate(formatted: …)` |
 | Dart | `pis.generate(formatted: …)` |
 | Elixir | `Pis.generate(formatted: …)` |
@@ -38,7 +40,7 @@ Só para dados de teste.
 
 ## Erros
 
-Nenhum.
+- `invalid_argument`: um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.
 
 ## Regras
 

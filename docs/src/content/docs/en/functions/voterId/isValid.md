@@ -6,6 +6,8 @@ description: "Tells whether the value is a valid voter ID."
 
 Tells whether the value is a valid voter ID.
 
+**Package:** `core`, no network access.
+
 **Provenance:** `consensus`. At least one rule rests only on Tier 2 sources (open-data validators, acquirer and ERP docs, secondary guides). Rests on: Secondary research compilation (Dec 2026), A4 Título de eleitor; Resolução TSE 20.132/1998 art. 10.
 
 [Behaviour rules (PT-BR, normative)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/voterId/rules.pt-br.md)
@@ -14,17 +16,17 @@ Tells whether the value is a valid voter ID.
 
 | Language | Signature |
 |---|---|
-| TypeScript | `voterId.isValid(v, { mode: … })` |
-| Python | `voter_id.is_valid(v, mode=…)` |
-| Java | `VoterId.isValid(v, IsValidOptions.builder().mode(…).build())` |
-| PHP | `VoterId::isValid($v, mode: …)` |
-| C# | `VoterId.IsValid(v, mode: …)` |
-| Go | `voterid.IsValid(v, voterid. type IsValidOption; constructor WithMode, or IsValidWithMode when two functions of the domain share the option name(…))` |
-| Rust | `voter_id::is_valid_with(v, IsValidOptions { mode: …, ..Default::default() })` |
-| Ruby | `VoterId.valid?(v, mode: …)` |
-| Dart | `voter_id.isValid(v, mode: …)` |
-| Elixir | `VoterId.valid?(v, mode: …)` |
-| CLI | `brasili voter-id is-valid VALUE [--mode <permissive\|strict>]` |
+| TypeScript | `voterId.isValid(value, { mode: … })` |
+| Python | `voter_id.is_valid(value, mode=…)` |
+| Java | `VoterId.isValid(value, VoterId.IsValidOptions.builder().mode(…).build())` |
+| PHP | `VoterId::isValid($value, mode: …)` |
+| C# | `VoterId.IsValid(value, new VoterId.IsValidOptions { Mode = … })` |
+| Go | `voterid.IsValid(value, voterid.WithMode(…))` |
+| Rust | `voter_id::is_valid_with(value, voter_id::IsValidOptions { mode: …, ..Default::default() })` |
+| Ruby | `VoterId.valid?(value, mode: …)` |
+| Dart | `voter_id.isValid(value, mode: …)` |
+| Elixir | `VoterId.valid?(value, mode: …)` |
+| CLI | `brasili voter-id is-valid <value> [--mode <permissive\|strict>]` |
 
 ## Options
 

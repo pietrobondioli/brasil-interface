@@ -6,6 +6,8 @@ description: "Returns the canonical form (11 digits)."
 
 Returns the canonical form (11 digits).
 
+**Package:** `core`, no network access.
+
 **Provenance:** `consensus`. At least one rule rests only on Tier 2 sources (open-data validators, acquirer and ERP docs, secondary guides). Rests on: SIPREV Regras de Validação v1.14, RV_03; Secondary research compilation (Dec 2026), A6 PIS; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP.
 
 [Behaviour rules (PT-BR, normative)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/pis/rules.pt-br.md)
@@ -14,17 +16,17 @@ Returns the canonical form (11 digits).
 
 | Language | Signature |
 |---|---|
-| TypeScript | `pis.parse(v)` |
-| Python | `pis.parse(v)` |
-| Java | `Pis.parse(v)` |
-| PHP | `Pis::parse($v)` |
-| C# | `Pis.Parse(v)` |
-| Go | `pis.Parse(v)` |
-| Rust | `pis::parse(v)` |
-| Ruby | `Pis.parse(v)` |
-| Dart | `pis.parse(v)` |
-| Elixir | `Pis.parse(v)` |
-| CLI | `brasili pis parse VALUE` |
+| TypeScript | `pis.parse(value)` |
+| Python | `pis.parse(value)` |
+| Java | `Pis.parse(value)` |
+| PHP | `Pis::parse($value)` |
+| C# | `Pis.Parse(value)` |
+| Go | `pis.Parse(value)` |
+| Rust | `pis::parse(value)` |
+| Ruby | `Pis.parse(value)` |
+| Dart | `pis.parse(value)` |
+| Elixir | `Pis.parse(value)` |
+| CLI | `brasili pis parse <value>` |
 
 ## Errors
 

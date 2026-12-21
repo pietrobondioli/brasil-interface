@@ -6,6 +6,8 @@ description: "Returns the canonical form (11 digits)."
 
 Returns the canonical form (11 digits).
 
+**Package:** `core`, no network access.
+
 **Provenance:** `consensus`. At least one rule rests only on Tier 2 sources (open-data validators, acquirer and ERP docs, secondary guides). Rests on: Secondary research compilation (Dec 2026), A1 CPF/CNPJ.
 
 [Behaviour rules (PT-BR, normative)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cpf/rules.pt-br.md)
@@ -14,17 +16,17 @@ Returns the canonical form (11 digits).
 
 | Language | Signature |
 |---|---|
-| TypeScript | `cpf.parse(v)` |
-| Python | `cpf.parse(v)` |
-| Java | `Cpf.parse(v)` |
-| PHP | `Cpf::parse($v)` |
-| C# | `Cpf.Parse(v)` |
-| Go | `cpf.Parse(v)` |
-| Rust | `cpf::parse(v)` |
-| Ruby | `Cpf.parse(v)` |
-| Dart | `cpf.parse(v)` |
-| Elixir | `Cpf.parse(v)` |
-| CLI | `brasili cpf parse VALUE` |
+| TypeScript | `cpf.parse(value)` |
+| Python | `cpf.parse(value)` |
+| Java | `Cpf.parse(value)` |
+| PHP | `Cpf::parse($value)` |
+| C# | `Cpf.Parse(value)` |
+| Go | `cpf.Parse(value)` |
+| Rust | `cpf::parse(value)` |
+| Ruby | `Cpf.parse(value)` |
+| Dart | `cpf.parse(value)` |
+| Elixir | `Cpf.parse(value)` |
+| CLI | `brasili cpf parse <value>` |
 
 ## Errors
 

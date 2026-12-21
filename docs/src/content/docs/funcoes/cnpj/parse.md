@@ -6,6 +6,8 @@ description: "Devolve a forma canônica (14 caracteres, maiúsculas)."
 
 Devolve a forma canônica (14 caracteres, maiúsculas).
 
+**Pacote:** `core`, sem acesso à rede.
+
 **Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários). Apoiado em: CNPJ Alfanumérico, Dúvidas e Respostas.
 
 [Regras de comportamento (PT-BR, normativo)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cnpj/rules.pt-br.md)
@@ -14,17 +16,17 @@ Devolve a forma canônica (14 caracteres, maiúsculas).
 
 | Linguagem | Assinatura |
 |---|---|
-| TypeScript | `cnpj.parse(v)` |
-| Python | `cnpj.parse(v)` |
-| Java | `Cnpj.parse(v)` |
-| PHP | `Cnpj::parse($v)` |
-| C# | `Cnpj.Parse(v)` |
-| Go | `cnpj.Parse(v)` |
-| Rust | `cnpj::parse(v)` |
-| Ruby | `Cnpj.parse(v)` |
-| Dart | `cnpj.parse(v)` |
-| Elixir | `Cnpj.parse(v)` |
-| CLI | `brasili cnpj parse VALUE` |
+| TypeScript | `cnpj.parse(value)` |
+| Python | `cnpj.parse(value)` |
+| Java | `Cnpj.parse(value)` |
+| PHP | `Cnpj::parse($value)` |
+| C# | `Cnpj.Parse(value)` |
+| Go | `cnpj.Parse(value)` |
+| Rust | `cnpj::parse(value)` |
+| Ruby | `Cnpj.parse(value)` |
+| Dart | `cnpj.parse(value)` |
+| Elixir | `Cnpj.parse(value)` |
+| CLI | `brasili cnpj parse <value>` |
 
 ## Erros
 

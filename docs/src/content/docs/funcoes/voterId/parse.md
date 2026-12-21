@@ -6,6 +6,8 @@ description: "Devolve a forma canônica (12 dígitos)."
 
 Devolve a forma canônica (12 dígitos).
 
+**Pacote:** `core`, sem acesso à rede.
+
 **Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários). Apoiado em: Secondary research compilation (Dec 2026), A4 Título de eleitor; Resolução TSE 20.132/1998 art. 10.
 
 [Regras de comportamento (PT-BR, normativo)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/voterId/rules.pt-br.md)
@@ -14,17 +16,17 @@ Devolve a forma canônica (12 dígitos).
 
 | Linguagem | Assinatura |
 |---|---|
-| TypeScript | `voterId.parse(v)` |
-| Python | `voter_id.parse(v)` |
-| Java | `VoterId.parse(v)` |
-| PHP | `VoterId::parse($v)` |
-| C# | `VoterId.Parse(v)` |
-| Go | `voterid.Parse(v)` |
-| Rust | `voter_id::parse(v)` |
-| Ruby | `VoterId.parse(v)` |
-| Dart | `voter_id.parse(v)` |
-| Elixir | `VoterId.parse(v)` |
-| CLI | `brasili voter-id parse VALUE` |
+| TypeScript | `voterId.parse(value)` |
+| Python | `voter_id.parse(value)` |
+| Java | `VoterId.parse(value)` |
+| PHP | `VoterId::parse($value)` |
+| C# | `VoterId.Parse(value)` |
+| Go | `voterid.Parse(value)` |
+| Rust | `voter_id::parse(value)` |
+| Ruby | `VoterId.parse(value)` |
+| Dart | `voter_id.parse(value)` |
+| Elixir | `VoterId.parse(value)` |
+| CLI | `brasili voter-id parse <value>` |
 
 ## Erros
 

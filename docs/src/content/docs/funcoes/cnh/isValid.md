@@ -6,6 +6,8 @@ description: "Diz se o valor é um número de CNH válido."
 
 Diz se o valor é um número de CNH válido.
 
+**Pacote:** `core`, sem acesso à rede.
+
 **Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários). Apoiado em: Resolução CONTRAN 1.020/2025; Secondary research compilation (Dec 2026), A3 CNH.
 
 [Regras de comportamento (PT-BR, normativo)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cnh/rules.pt-br.md)
@@ -14,17 +16,17 @@ Diz se o valor é um número de CNH válido.
 
 | Linguagem | Assinatura |
 |---|---|
-| TypeScript | `cnh.isValid(v)` |
-| Python | `cnh.is_valid(v)` |
-| Java | `Cnh.isValid(v)` |
-| PHP | `Cnh::isValid($v)` |
-| C# | `Cnh.IsValid(v)` |
-| Go | `cnh.IsValid(v)` |
-| Rust | `cnh::is_valid(v)` |
-| Ruby | `Cnh.valid?(v)` |
-| Dart | `cnh.isValid(v)` |
-| Elixir | `Cnh.valid?(v)` |
-| CLI | `brasili cnh is-valid VALUE` |
+| TypeScript | `cnh.isValid(value)` |
+| Python | `cnh.is_valid(value)` |
+| Java | `Cnh.isValid(value)` |
+| PHP | `Cnh::isValid($value)` |
+| C# | `Cnh.IsValid(value)` |
+| Go | `cnh.IsValid(value)` |
+| Rust | `cnh::is_valid(value)` |
+| Ruby | `Cnh.valid?(value)` |
+| Dart | `cnh.isValid(value)` |
+| Elixir | `Cnh.valid?(value)` |
+| CLI | `brasili cnh is-valid <value>` |
 
 ## Erros
 

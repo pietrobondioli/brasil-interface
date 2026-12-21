@@ -6,6 +6,8 @@ description: "Gera uma CNH válida. Só para dados de teste."
 
 Gera uma CNH válida. Só para dados de teste.
 
+**Pacote:** `core`, sem acesso à rede.
+
 **Proveniência:** `consensus`. Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes e ERPs, guias secundários).
 
 :::caution

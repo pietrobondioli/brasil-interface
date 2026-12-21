@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from tools.conformance import fuzz
+from tools.conformance import fuzz, pilots
 
 BOGUS = """
 import json
@@ -24,7 +24,7 @@ def test_main_exits_0_when_the_library_matches_the_oracle(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    """Identical programs have no differences; 300 draws reach every class, cnh included."""
+    """Identical programs have no differences; 300 draws reach every class, cnh and the pilot domains included."""
     pkg = package("pkg", contract, [])
     argv = [
         "fuzz",
@@ -32,7 +32,7 @@ def test_main_exits_0_when_the_library_matches_the_oracle(
         "--oracle",
         shlex.join(contract),
         "--domains",
-        "cpf,voterId,cnh",
+        ",".join(["cpf", "voterId", "cnh", *pilots.DRAWS]),
         "--n",
         "300",
         "--seed",

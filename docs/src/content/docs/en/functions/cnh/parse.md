@@ -6,6 +6,8 @@ description: "Returns the canonical form (11 digits)."
 
 Returns the canonical form (11 digits).
 
+**Package:** `core`, no network access.
+
 **Provenance:** `official`. Every normative rule of this function rests on a Tier 1 source (law, decree, resolution, official manual or STF ruling).
 
 [Behaviour rules (PT-BR, normative)](https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cnh/rules.pt-br.md)
@@ -14,17 +16,17 @@ Returns the canonical form (11 digits).
 
 | Language | Signature |
 |---|---|
-| TypeScript | `cnh.parse(v)` |
-| Python | `cnh.parse(v)` |
-| Java | `Cnh.parse(v)` |
-| PHP | `Cnh::parse($v)` |
-| C# | `Cnh.Parse(v)` |
-| Go | `cnh.Parse(v)` |
-| Rust | `cnh::parse(v)` |
-| Ruby | `Cnh.parse(v)` |
-| Dart | `cnh.parse(v)` |
-| Elixir | `Cnh.parse(v)` |
-| CLI | `brasili cnh parse VALUE` |
+| TypeScript | `cnh.parse(value)` |
+| Python | `cnh.parse(value)` |
+| Java | `Cnh.parse(value)` |
+| PHP | `Cnh::parse($value)` |
+| C# | `Cnh.Parse(value)` |
+| Go | `cnh.Parse(value)` |
+| Rust | `cnh::parse(value)` |
+| Ruby | `Cnh.parse(value)` |
+| Dart | `cnh.parse(value)` |
+| Elixir | `Cnh.parse(value)` |
+| CLI | `brasili cnh parse <value>` |
 
 ## Errors
 

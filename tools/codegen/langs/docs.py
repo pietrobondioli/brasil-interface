@@ -18,7 +18,6 @@ class LangNaming(TypedDict):
     module: str
     function: str
     predicate: str
-    options: str
     namespace: NotRequired[str]
     importPrefix: NotRequired[str]
     withOptions: NotRequired[str]
@@ -46,6 +45,8 @@ class Labels(TypedDict):
     examples: str
     example_head: tuple[str, str, str, str]
     error: str
+    package: str
+    timeout_unit: str
     no_errors: str
     no_examples: str
     rests_on: str
@@ -80,12 +81,16 @@ T: dict[str, Labels] = {
         "examples": "Exemplos",
         "example_head": ("Entrada", "Opções", "Resultado", "Tipo de fonte"),
         "error": "erro",
+        "package": "Pacote",
+        "timeout_unit": "`timeout` está em segundos no contrato. Cada linguagem usa o seu tipo de duração; "
+        "TypeScript e Elixir usam milissegundos (C-NET-2).",
         "no_errors": "Nenhum.",
         "no_examples": "Nenhum exemplo.",
         "rests_on": "Apoiado em",
         "function_head": ("Função", "Resumo", "Proveniência"),
         "index_title": "brasil-interface",
-        "index_desc": "Validadores de documentos brasileiros em 10 linguagens, a partir de uma só especificação.",
+        "index_desc": "Documentos, datas, valores, pagamentos e APIs públicas do Brasil em 10 linguagens, "
+        "a partir de uma só especificação.",
     },
     "en": {
         "signature": "Signature",
@@ -101,12 +106,15 @@ T: dict[str, Labels] = {
         "examples": "Examples",
         "example_head": ("Input", "Options", "Result", "Source kind"),
         "error": "error",
+        "package": "Package",
+        "timeout_unit": "`timeout` is in seconds in the contract. Each language uses its own duration type; "
+        "TypeScript and Elixir use milliseconds (C-NET-2).",
         "no_errors": "None.",
         "no_examples": "No examples.",
         "rests_on": "Rests on",
         "function_head": ("Function", "Summary", "Provenance"),
         "index_title": "brasil-interface",
-        "index_desc": "Brazilian document validators in 10 languages, from one spec.",
+        "index_desc": "Brazilian documents, dates, amounts, payments and public APIs in 10 languages, from one spec.",
     },
 }
 
@@ -126,7 +134,13 @@ PROV = {
     },
 }
 
-# C-ERR-1 meanings.
+# The two packages (C-NET-4).
+PACKAGES = {
+    "core": {"pt-BR": "`core`, sem acesso à rede", "en": "`core`, no network access"},
+    "apis": {"pt-BR": "`apis`, que chama a API pela rede", "en": "`apis`, which calls the API over the network"},
+}
+
+# C-ERR-1 and C-ERR-2 meanings.
 ERRORS = {
     "invalid_input": {
         "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
@@ -149,6 +163,26 @@ ERRORS = {
     "out_of_range": {
         "pt-BR": "valor numérico ou de data fora da faixa suportada.",
         "en": "a numeric or date value is outside the supported range.",
+    },
+    "network": {
+        "pt-BR": "a conexão falhou (DNS, TLS ou rede).",
+        "en": "the connection failed (DNS, TLS or network).",
+    },
+    "timeout": {
+        "pt-BR": "a resposta não chegou inteira dentro de `timeout`.",
+        "en": "the whole reply did not arrive within `timeout`.",
+    },
+    "not_found": {
+        "pt-BR": "a API respondeu 404.",
+        "en": "the API answered 404.",
+    },
+    "rate_limited": {
+        "pt-BR": "a API respondeu 429. O erro traz `retryAfter` quando a resposta informa a espera.",
+        "en": "the API answered 429. The error has `retryAfter` when the reply says how long to wait.",
+    },
+    "upstream": {
+        "pt-BR": "a API respondeu outro status, um redirecionamento, ou um corpo fora do formato esperado.",
+        "en": "the API answered another status, a redirect, or a body outside the expected shape.",
     },
 }
 
@@ -177,9 +211,9 @@ STEPS: dict[str, Callable[[str], str]] = {
 }
 
 
-def fill(tpl: str, domain: str, op: str, option: str = "") -> str:
+def fill(tpl: str, domain: str, op: str) -> str:
     """Expand naming.json placeholders such as {op:strip-is:snake}."""
-    vals = {"domain": domain, "op": op, "option": option}
+    vals = {"domain": domain, "op": op}
 
     def sub(m: re.Match[str]) -> str:
         ident = vals[m.group(1)]
@@ -190,8 +224,9 @@ def fill(tpl: str, domain: str, op: str, option: str = "") -> str:
     return PLACEHOLDER.sub(sub, tpl)
 
 
-def namespace(cfg: LangNaming, domain: str) -> str:
+def namespace(lang: str, domain: str) -> str:
     """Return the name a call is qualified with: the module's last segment, or the explicit namespace."""
+    cfg = NAMING["languages"][lang]
     tpl = cfg.get("namespace") or cfg.get("importPrefix")
     if tpl is None:
         found = re.search(r"\{domain:[\w:-]+\}$", cfg["module"])
@@ -199,64 +234,60 @@ def namespace(cfg: LangNaming, domain: str) -> str:
             msg = f"module template {cfg['module']} does not end in a {{domain:...}} placeholder"
             raise SystemExit(msg)
         tpl = found.group(0)
-    return fill(tpl, domain, "")
+    return names.module(lang, domain) if tpl == "{domain:pascal}" else fill(tpl, domain, "")
 
 
-def option_name(lang: str, name: str) -> str:
-    """Return an option's name in the language's style."""
-    case: dict[str, Callable[[str], str]] = {
-        "python": names.snake,
-        "rust": names.snake,
-        "ruby": names.snake,
-        "elixir": names.snake,
-        "go": names.pascal,
+def local_name(lang: str, name: str) -> str:
+    """Return a parameter or an option by name, in the language's style."""
+    return names.snake(name) if lang in {"python", "rust", "ruby", "elixir"} else names.camel(name)
+
+
+def go_option(d: model.Domain, fn: model.Function, option: str) -> str:
+    """Return the Go constructor of an option. Two functions that share its name each get their own."""
+    if d.package == "apis":
+        return f"apis.With{names.pascal(option)}"
+    shared = sum(any(o.name == option for o in f.options) for f in d.functions) > 1
+    return f"{names.lower(d.id)}.{names.pascal(fn.op) if shared else ''}With{names.pascal(option)}"
+
+
+def option_args(lang: str, d: model.Domain, fn: model.Function) -> str:
+    """Return the options argument in the language's style; each value is an ellipsis."""
+    keys = [local_name(lang, o.name) for o in fn.options]
+    own = f"{namespace(lang, d.id)}{SEPARATOR.get(lang, '.')}{names.pascal(fn.op)}Options"
+    typ = "ClientOptions" if d.package == "apis" else own
+    styles: dict[str, Callable[[], str]] = {
+        "ts": lambda: "{ " + ", ".join(f"{k}: …" for k in keys) + " }",
+        "python": lambda: ", ".join(f"{k}=…" for k in keys),
+        "java": lambda: f"{typ}.builder()" + "".join(f".{k}(…)" for k in keys) + ".build()",
+        "csharp": lambda: f"new {typ} {{ " + ", ".join(f"{names.pascal(k)} = …" for k in keys) + " }",
+        "go": lambda: ", ".join(f"{go_option(d, fn, o.name)}(…)" for o in fn.options),
+        "rust": lambda: f"{typ} {{ " + ", ".join(f"{k}: …" for k in keys) + ", ..Default::default() }",
     }
-    return case.get(lang, names.camel)(name)
+    return styles.get(lang, lambda: ", ".join(f"{k}: …" for k in keys))()
 
 
-def option_args(lang: str, cfg: LangNaming, fn: model.Function, ns: str) -> str:
-    """Return the options argument in the language's style (naming.json `options`); each value is an ellipsis."""
-    style = cfg["options"].split(":")[0]
-    keys = [option_name(lang, o.name) for o in fn.options]
-    if style == "object":
-        return "{ " + ", ".join(f"{k}: …" for k in keys) + " }"
-    if style == "keyword-only":
-        return ", ".join(f"{k}=…" for k in keys)
-    if style == "record-builder":
-        return f"{names.pascal(fn.op)}Options.builder()" + "".join(f".{k}(…)" for k in keys) + ".build()"
-    if style == "functional-options":
-        tpl = cfg["options"].split(":", 1)[1]
-        return ", ".join(f"{ns}.{fill(tpl, fn.domain, fn.op, o.name)}(…)" for o in fn.options)
-    if style == "struct-default":
-        return f"{names.pascal(fn.op)}Options {{ " + ", ".join(f"{k}: …" for k in keys) + ", ..Default::default() }"
-    return ", ".join(f"{k}: …" for k in keys)
-
-
-def signature(lang: str, fn: model.Function) -> str:
+def signature(lang: str, d: model.Domain, fn: model.Function) -> str:
     """Return the call signature of a function in one language."""
     cfg = NAMING["languages"][lang]
-    ns = namespace(cfg, fn.domain)
     base = cfg["predicate"] if fn.kind == "predicate" else cfg["function"]
     name = fill(cfg["withOptions"] if fn.options and "withOptions" in cfg else base, fn.domain, fn.op)
-    args: list[str] = []
-    if fn.params:
-        args.append("$v" if lang == "php" else "v")
+    args = [("$" if lang == "php" else "") + local_name(lang, p["name"]) for p in fn.params]
+    if d.package == "apis" and lang == "csharp":
+        name += "Async"
+    if d.package == "apis" and lang == "go":
+        args.insert(0, "ctx")
     if fn.options:
-        args.append(option_args(lang, cfg, fn, ns))
-    return f"{ns}{SEPARATOR.get(lang, '.')}{name}({', '.join(args)})"
+        args.append(option_args(lang, d, fn))
+    return f"{namespace(lang, d.id)}{SEPARATOR.get(lang, '.')}{name}({', '.join(args)})"
 
 
 def cli_signature(fn: model.Function) -> str:
     """Return the CLI command line of a function, with its flags."""
-    parts = [fill(CLI_COMMAND, fn.domain, fn.op)]
-    if fn.params:
-        parts.append("VALUE")
+    parts = [fill(CLI_COMMAND, fn.domain, fn.op), *(f"<{p['name']}>" for p in fn.params)]
     for o in fn.options:
         flag = "--" + names.kebab(o.name)
-        if o.type.startswith("enum<"):
-            parts.append(f"[{flag} <{'|'.join(o.enum_values)}>]")
-        else:
-            parts.append(f"[{flag}]")
+        value = "" if o.type == "bool" else f" <{'|'.join(o.enum_values) or names.kebab(o.name)}>"
+        parts.append(f"[{flag}{value}]")
     return " ".join(parts)
 
 
@@ -286,6 +317,36 @@ def source_cell(src: model.RuleSource) -> str:
     return f"{loc} · {src['status']}"
 
 
+def rule_rows(locale: str, d: model.Domain, fn: model.Function) -> list[list[str]]:
+    """Return the rows of the rules table of a function."""
+    rules = {r["id"]: r for r in d.contract["rules"]}
+    rows: list[list[str]] = []
+    for rid in fn.rules:
+        r = rules[rid]
+        srcs = "; ".join(source_cell(s) for s in r["sources"]) or "—"
+        rows.append([f"`{rid}`", r["text"][locale], srcs, r["provenance"]])
+    return rows
+
+
+def example_rows(locale: str, fn: model.Function) -> list[list[str]]:
+    """Return the rows of the examples table of a function: its cases with a fixed result."""
+    rows: list[list[str]] = []
+    for case in model.cases(fn.domain):
+        exp = case["expect"]
+        if case["fn"] != fn.id:
+            continue
+        if "returns" in exp:
+            result = js(exp["returns"])
+        elif "error" in exp:
+            result = f"{T[locale]['error']}: `{exp['error']['kind']}`"
+        else:
+            continue
+        args = ", ".join(js(a, clip=True) for a in case["args"]) or "—"
+        opts = js(given) if (given := case.get("options")) else "—"
+        rows.append([args, opts, result, case["source"]["kind"]])
+    return rows
+
+
 def function_page(locale: str, d: model.Domain, fn: model.Function) -> str:
     """Return the page of one function in one locale."""
     t, lk = T[locale], locale
@@ -302,6 +363,7 @@ def function_page(locale: str, d: model.Domain, fn: model.Function) -> str:
         "",
     ]
 
+    lines += [f"**{t['package']}:** {PACKAGES[d.package][lk]}.", ""]
     prov = f"**{t['provenance']}:** `{fn.provenance}`. {PROV[fn.provenance][lk]}"
     ids = list(dict.fromkeys(s["id"] for rid in fn.rules for s in rules[rid]["sources"]))
     if fn.provenance == "consensus" and ids:
@@ -313,15 +375,19 @@ def function_page(locale: str, d: model.Domain, fn: model.Function) -> str:
     lines += [f"[{t['behaviour']}]({BEHAVIOUR_URL.format(d=fn.domain)})", ""]
 
     lines += [f"## {t['signature']}", ""]
-    rows = [[name, f"`{signature(lang, fn)}`"] for name, lang in SIGNATURE_LANGS]
+    rows = [[name, f"`{signature(lang, d, fn)}`"] for name, lang in SIGNATURE_LANGS]
     rows.append(["CLI", f"`{cli_signature(fn)}`"])
     lines += [*table((t["language"], t["signature"]), rows), ""]
 
     if fn.options:
         lines += [f"## {t['options']}", ""]
         rule_of = {o["name"]: o.get("rule") or "—" for o in raw.get("options", [])}
-        rows = [[f"`{o.name}`", o.type, js(o.default), rule_of[o.name]] for o in fn.options]
+        rows = [
+            [f"`{o.name}`", o.type, "—" if o.default is None else js(o.default), rule_of[o.name]] for o in fn.options
+        ]
         lines += [*table(t["option_head"], rows), ""]
+        if d.package == "apis":
+            lines += [t["timeout_unit"], ""]
 
     lines += [f"## {t['errors']}", ""]
     if fn.errors:
@@ -329,30 +395,9 @@ def function_page(locale: str, d: model.Domain, fn: model.Function) -> str:
     else:
         lines += [t["no_errors"], ""]
 
-    lines += [f"## {t['rules']}", ""]
-    rows: list[list[str]] = []
-    for rid in fn.rules:
-        r = rules[rid]
-        srcs = "; ".join(source_cell(s) for s in r["sources"]) or "—"
-        rows.append([f"`{rid}`", r["text"][lk], srcs, r["provenance"]])
-    lines += [*table(t["rule_head"], rows), ""]
-
-    lines += [f"## {t['examples']}", ""]
-    rows: list[list[str]] = []
-    for case in model.cases(fn.domain):
-        if case["fn"] != fn.id:
-            continue
-        exp = case["expect"]
-        if "returns" in exp:
-            result = js(exp["returns"])
-        elif "error" in exp:
-            result = f"{t['error']}: `{exp['error']['kind']}`"
-        else:
-            continue
-        args = ", ".join(js(a, clip=True) for a in case["args"]) or "—"
-        opts = js(case["options"]) if "options" in case else "—"
-        rows.append([args, opts, result, case["source"]["kind"]])
-    lines += table(t["example_head"], rows) if rows else [t["no_examples"]]
+    lines += [f"## {t['rules']}", "", *table(t["rule_head"], rule_rows(locale, d, fn)), ""]
+    rows = example_rows(locale, fn)
+    lines += [f"## {t['examples']}", "", *(table(t["example_head"], rows) if rows else [t["no_examples"]])]
     return "\n".join([*lines, ""])
 
 
