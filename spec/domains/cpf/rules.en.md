@@ -27,9 +27,9 @@ Wrong citations, do not re-add: Lei 12.309/2010 (LDO 2011), Lei 14.194/2021 (bud
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
 | `cpf.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) |
-| `cpf.format` | format | `(value: string, options?) -> string` | `obfuscate: bool = false` | `invalid_input` |
+| `cpf.format` | format | `(value: string, options?) -> string` | `obfuscate: bool = false` | `invalid_input`, `invalid_argument` (bad option only) |
 | `cpf.parse` | parse | `(value: string) -> string` | none | `invalid_input` |
-| `cpf.generate` | generate | `(options?) -> string` | `formatted: bool = false` | none |
+| `cpf.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (bad option only) |
 | `cpf.getInfo` | inspect | `(value: string) -> record<CpfInfo>` where `CpfInfo = { fiscalRegion: string, states: list<string> }` | none | `invalid_input`, `invalid_check_digit` |
 
 ## Normalisation

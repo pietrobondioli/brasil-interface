@@ -27,7 +27,7 @@ Wrong citations, do not re-add: `manual-dv-cnpj.pdf` (not found on the Receita p
 | `cnpj.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) |
 | `cnpj.format` | format | `(value: string) -> string` | none | `invalid_input` |
 | `cnpj.parse` | parse | `(value: string) -> string` | none | `invalid_input` |
-| `cnpj.generate` | generate | `(options?) -> string` | `formatted: bool = false` | none |
+| `cnpj.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (bad option only) |
 | `cnpj.getInfo` | inspect · **pending** | `(value: string) -> { root: string, branch: string, checkDigits: string }` (proposal, see Open points 6) | none | `invalid_input`, `invalid_check_digit` |
 
 ## Normalisation

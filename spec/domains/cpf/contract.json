@@ -322,7 +322,8 @@
         "cpf.R8"
       ],
       "errors": [
-        "invalid_input"
+        "invalid_input",
+        "invalid_argument"
       ],
       "options": [
         {
@@ -371,7 +372,9 @@
       "rules": [
         "cpf.R10"
       ],
-      "errors": [],
+      "errors": [
+        "invalid_argument"
+      ],
       "options": [
         {
           "name": "formatted",

@@ -180,9 +180,9 @@ def evaluate(d, s, mode, chosen, digits=True):
 def check(contract, value, mode, full=True, fn=None, args=None):
     """(canonical value, failure) where failure is None, "shape" or "digit". full=False checks shape only
     (C-SIG-2): rejects still apply, check digits do not. fn and args resolve argument-keyed normalisation."""
+    norm, chosen = resolve(contract["normalisation"], fn, args) if fn else (contract["normalisation"], {})  # C-SIG-12: before the value
     if not isinstance(value, str) or len(value) > 256:  # C-NORM-1, C-NORM-8
         return None, "shape"
-    norm, chosen = resolve(contract["normalisation"], fn, args) if fn else (contract["normalisation"], {})
     s = value.strip(WHITE)
     for sep in norm["separators"]:
         s = s.replace(sep, "")
@@ -228,10 +228,14 @@ def pick_mask(masks, name, s):
 FOLDS = {None: lambda v: v, "C-NORM-9": norm_uf, "C-NORM-10": fold, "municipality.R3": lambda v: fold(collapse(v))}
 
 
+def table_file(d):
+    return SPEC / "data" / (d["table"].split(".", 1)[1] + ".json")
+
+
 def table(c, name):
     d = c["data"][name]
-    if "package" in d:
-        d = json.loads((SPEC / "data" / (d["package"].split(".", 1)[1] + ".json")).read_text())
+    if "table" in d:
+        d = json.loads(table_file(d).read_text())
     return [dict(zip(d["columns"], r)) for r in d["rows"]]
 
 
@@ -301,6 +305,7 @@ def generic(c, case, fn, op, opts):
     return None
 
 
+TYPES = {"bool": bool, "int": int, "string": str}
 NETWORK = {"bcbSgs": bcbsgs.answer, "ibge": ibge.answer}
 REFERENCE = {"currency": currency.answer, "date": date.answer, "pixCode": pixcode.answer}
 
@@ -311,9 +316,9 @@ def run(c, case, path):
     fn = c["functions"][op]
     opts = case.get("options") or {}
     known = {o["name"]: o for o in fn.get("options", [])}
-    for k, v in opts.items():  # C-OPT-1/2: unknown key or value outside the enum
+    for k, v in opts.items():  # C-OPT-1/2: unknown key, wrong type or value outside the enum
         t = known.get(k, {}).get("type", "")
-        if not t or (t.startswith("enum<") and v not in t[5:-1].split(",")):
+        if not t or (t.startswith("enum<") and v not in t[5:-1].split(",")) or (t in TYPES and type(v) is not TYPES[t]):
             return {"error": {"kind": "invalid_argument"}}
     if fn["kind"] == "network":
         return network.run(lambda http: NETWORK[c["domain"]](c, case, http), case, path.parent / "fixtures")
@@ -332,15 +337,15 @@ def run(c, case, path):
 
 
 def data_errors(c, path):
-    """Packages, row tables, table lookups and network fixtures must point at things that exist."""
+    """Table files, row tables, table lookups and network fixtures must point at things that exist."""
     errs, tables = [], {}
     for t, d in c.get("data", {}).items():
-        if "package" in d:
-            pkg = SPEC / "data" / (d["package"].split(".", 1)[1] + ".json")
-            if not pkg.is_file():
-                errs.append(f"data {t}: package file {pkg.relative_to(SPEC)} does not exist")
+        if "table" in d:
+            file = table_file(d)
+            if not file.is_file():
+                errs.append(f"data {t}: table file {file.relative_to(SPEC)} does not exist")
                 continue
-            d = json.loads(pkg.read_text())
+            d = json.loads(file.read_text())
         if "columns" in d:
             tables[t] = d["columns"]
             errs += [f"data {t}: row {i} has {len(r)} cells, not {len(d['columns'])}" for i, r in enumerate(d["rows"]) if len(r) != len(d["columns"])]
@@ -359,8 +364,15 @@ def data_errors(c, path):
                     errs.append(f"{op}: tableLookup column {m['column']} is not in {tl['table']}")
         if (fn["kind"] == "network") != ("request" in fn):
             errs.append(f"{op}: a network function needs `request`, and only a network function has one")
+        if fn.get("options") and "invalid_argument" not in fn["errors"]:
+            errs.append(f"{op}: has options, so errors must list invalid_argument (C-OPT-1, C-OPT-2)")
     kinds = {f"{c['domain']}.{op}": fn["kind"] for op, fn in c["functions"].items()}
     for k in c["cases"]:
+        fn = c["functions"].get(k["fn"].split(".")[1], {})
+        kind = k["expect"].get("error", {}).get("kind")
+        undeclared = kind == "invalid_argument" and k.get("options") and not fn.get("options")  # the JSON boundary refuses it
+        if kind and kind not in fn.get("errors", [kind]) and not undeclared:
+            errs.append(f"{k['id']}: expects {kind}, which {k['fn']} does not list in errors")
         fx = k.get("fixture")
         if fx and not (path.parent / "fixtures" / f"{fx}.json").is_file():
             errs.append(f"{k['id']}: fixture {fx} does not exist")

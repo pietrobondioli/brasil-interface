@@ -27,7 +27,7 @@ Citações erradas, não readicionar: `manual-dv-cnpj.pdf` (não encontrado nas 
 | `cnpj.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
 | `cnpj.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `cnpj.parse` | parse | `(value: string) -> string` | nenhuma | `invalid_input` |
-| `cnpj.generate` | generate | `(options?) -> string` | `formatted: bool = false` | nenhum |
+| `cnpj.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (só opção ruim) |
 | `cnpj.getInfo` | inspect · **pendente** | `(value: string) -> { root: string, branch: string, checkDigits: string }` (proposta, ver Pontos em aberto 6) | nenhuma | `invalid_input`, `invalid_check_digit` |
 
 ## Normalização

@@ -119,7 +119,7 @@ def errors(cat, sources, write):
             errs.append(f"{fid}: unknown sourceStatus")
         if f["doc"] == "written" and f["status"] == "hold":
             errs.append(f"{fid}: a held function cannot have doc written")
-    for group in ("dataPackages", "cliCommands", "mcpTools"):
+    for group in ("dataTables", "cliCommands", "mcpTools"):
         for x in cat[group]:
             if x["status"] not in STATUS or x.get("doc") not in DOC:
                 errs.append(f"{x['id']}: bad status or doc")
@@ -257,7 +257,7 @@ def render(cat):
         f"Catalog {cat['catalogVersion']}, spec {cat['specVersion']}. {len(fs)} functions: "
         f"{count[('ship', 'written')]} ship with a written behaviour doc, {count[('ship', 'pending')]} ship with the doc pending, "
         f"{sum(f['status'] == 'hold' for f in fs)} on hold. {sum(f['inBrazilianUtils'] for f in fs)} share an id with brazilian-utils. "
-        f"{len(cat['dataPackages'])} data packages, "
+        f"{len(cat['dataTables'])} data tables, "
         f"{len(cat['cliCommands'])} CLI commands, {len(cat['mcpTools'])} MCP tools.",
         "",
         "A **pending** doc means the behaviour is not specified yet: no signature, output shape or provenance is claimed, "
@@ -286,8 +286,8 @@ def render(cat):
     for f in fs:
         for h in f["partialHolds"]:
             lines.append(f"| `{f['id']}` | {cell(h['item'])} | {h['decision']} | {cell(h.get('behaviour'))} |")
-    lines += ["", "## Data packages", "", "| Id | Table | Sources | Licence | Used by | Status |", "|---|---|---|---|---|---|"]
-    for x in cat["dataPackages"]:
+    lines += ["", "## Data tables", "", "| Id | Table | Sources | Licence | Used by | Status |", "|---|---|---|---|---|---|"]
+    for x in cat["dataTables"]:
         st = status_cell(x) + "".join(f"; hold {h['item']} ({h['decision']})" for h in x.get("partialHolds", []))
         lines.append(f"| `{x['id']}` | {cell(x['table'])} | {', '.join(x['sources'])} | {cell(x['licence'])} | {', '.join(x['usedBy'])} | {cell(st)} |")
     lines += ["", "## CLI commands", "", "| Id | Command | Covers | Status |", "|---|---|---|---|"]

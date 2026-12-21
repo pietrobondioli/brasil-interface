@@ -21,7 +21,10 @@ def due_date(factor, as_of):
     else:  # the date with this factor in (asOf - 4500, asOf + 4500]
         lo = days(as_of) - CYCLE // 2 + 1
         n = lo + (factor - lo) % CYCLE
-    return (BASE + dt.timedelta(days=n)).isoformat()
+    try:
+        return (BASE + dt.timedelta(days=n)).isoformat()
+    except OverflowError:  # boleto.R19: outside years 0001 to 9999, which only an asOf near an end can cause
+        raise Err("invalid_argument") from None
 
 
 def barcode(s):

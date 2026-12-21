@@ -66,7 +66,7 @@ def rows(contract):
 
 def in_force(row, d):
     vf, vu = row["validFrom"], row["validUntil"]
-    return not (vf not in ("", "-") and d < dt.date.fromisoformat(vf)) and not (vu not in ("", "-") and d > dt.date.fromisoformat(vu))
+    return not (vf and d < dt.date.fromisoformat(vf)) and not (vu and d > dt.date.fromisoformat(vu))
 
 
 def scope(contract, opts):
@@ -87,10 +87,11 @@ def is_holiday(contract, value, opts):
 
 
 def get_holidays(contract, year, opts):
+    rs = scope(contract, opts)  # options first (C-SIG-12)
     if not isinstance(year, int) or isinstance(year, bool) or not 1 <= year <= 9999:
         raise Err("invalid_argument")
     out = []
-    for r in scope(contract, opts):
+    for r in rs:
         d = rule_date(r["rule"], year)
         if d and d.year == year and in_force(r, d):
             out.append({"date": d.isoformat(), "name": r["name"], "scope": r["uf"]})

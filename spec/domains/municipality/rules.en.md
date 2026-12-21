@@ -20,7 +20,7 @@ The IBGE Divisão Territorial Brasileira (DTB) lists the UFs, municipalities, di
 
 What the sources do **not** settle: the rule for matching by name (the decision is DEC-45, not a source) and the special characters in names (Open points, items 2 and 3).
 
-Licence: the DTB file does not say. `dr-partd` says "dados públicos oficiais IBGE" (official IBGE public data) and that the formal licence is not in the excerpts. The package carries `IBGE public data, licence not stated in the file`.
+Licence: the DTB file does not say. `dr-partd` says "dados públicos oficiais IBGE" (official IBGE public data) and that the formal licence is not in the excerpts. The table carries `IBGE public data, licence not stated in the file`.
 
 ## Functions
 
@@ -41,7 +41,7 @@ The UF is a required argument (C-SIG-9). Without it the name has no meaning: 240
 - Name (`getCodeByName`): R3.
 - UF: C-NORM-9. Two ASCII letters, case-insensitive, trimmed first. Must be one of the 27 siglas of `ibge-localidades-api` (R2).
 - Canonical form of the code: the 7 digits, no separator (R1). `getByCode` and `getCodeByName` return that form.
-- Data: package `data.municipalities` (`spec/data/municipalities.json`), 5,571 rows, columns `code`, `name`, `uf`, sorted by code. `dataVersion` 2025-12-31 (R8).
+- Data: table `data.municipalities` (`spec/data/municipalities.json`), 5,571 rows, columns `code`, `name`, `uf`, sorted by code. `dataVersion` 2025-12-31 (R8).
 
 ## Rules
 
@@ -54,7 +54,7 @@ The UF is a required argument (C-SIG-9). Without it the name has no meaning: 240
 | `municipality.R5` | A well-formed key with no match returns `none` (C-NULL-1). A name that is empty after `trim`, a name that is not text, or a name with more than 256 code points in the text before `trim` returns `invalid_input` (C-NORM-8). A name with characters that appear in no municipality (digits, punctuation) is not an error: it does not match and returns `none` | getCodeByName | C-NULL-1; C-NORM-1; C-NORM-8; C-ERR-1 | convention | - |
 | `municipality.R6` | The result of `getCodeByName` is the 7-digit code as text, or `none`. DEC-45 | getCodeByName | DEC-45; C-NULL-1; kind table in section 1 (`lookup`: `T` is a record or a string) | convention | - |
 | `municipality.R7` | `getByCode`: `trim` (C-NORM-2) is applied to the key. If the result is not exactly 7 ASCII digits (C-NORM-4), the key is malformed and the result is `none`. Separators are not removed: `3550.308` is `none`. A 7-digit code that is not in the table is also `none`. It never raises an error (C-NULL-1) | getByCode | C-NORM-2; C-NORM-4; C-NULL-1 | convention | - |
-| `municipality.R8` | The package `data.municipalities` has one row per municipality of the DTB 2025 sheet (5,571 rows), with `code` (code as published), `name` (name as published, unedited) and `uf` (sigla, R9). Order: code ascending (C-NULL-2). `dataVersion` 2025-12-31 (the sheet's data base) | getByCode, getCodeByName | `ibge-dtb-2025` (sheet `DTB_Municípios`, rows 8 to 5578) | official | read |
+| `municipality.R8` | The table `data.municipalities` has one row per municipality of the DTB 2025 sheet (5,571 rows), with `code` (code as published), `name` (name as published, unedited) and `uf` (sigla, R9). Order: code ascending (C-NULL-2). `dataVersion` 2025-12-31 (the sheet's data base) | getByCode, getCodeByName | `ibge-dtb-2025` (sheet `DTB_Municípios`, rows 8 to 5578) | official | read |
 | `municipality.R9` | The `uf` column is the sigla of the UF whose `id` in `/estados` equals the first two digits of the municipality code (e.g. `id` 35 is SP). The UF names in the sheet match the `/estados` names for all 27 UFs | getByCode, getCodeByName, data.municipalities | `ibge-localidades-api` (`/estados`, fields `id` and `sigla`); `ibge-dtb-2025` (sheet, columns A and B) | official | read |
 
 No rule computes or checks the 7th digit of the code (Open points, item 10). `getByCode` and `getCodeByName` return the codes from the table as they are.
@@ -102,13 +102,14 @@ No rule computes or checks the 7th digit of the code (Open points, item 10). `ge
 | `getCodeByName("Cidade Inexistente", "SP")` | getCodeByName | `none` | R5 | derived | No row in the sheet |
 | `getCodeByName("São Paulo", "XX")` | getCodeByName | error `invalid_argument` | R2 | convention | C-NORM-9 |
 | `getCodeByName("", "SP")` | getCodeByName | error `invalid_input` | R5 | convention | C-NULL-1, C-NORM-8 |
+| `getCodeByName("", "XX")` | getCodeByName | error `invalid_argument` | R2, R5 | convention | C-SIG-12: the UF comes before the name |
 
 ## Open points
 
-1. **DTB licence.** Open: the file does not carry a licence. `dr-partd` says the formal licence is not in the excerpts. Before the package is published, check the licence on the IBGE site (DEC-66: each source's licence decides what the package may ship).
+1. **DTB licence.** Open: the file does not carry a licence. `dr-partd` says the formal licence is not in the excerpts. Before `core`, which carries the table, is published, check the licence on the IBGE site (DEC-66: each source's licence decides what the package may ship).
 2. **Curly apostrophe (U+2019).** Pending decision DEC-86. Recommendation: do not fold. C-NORM-10 folds only accents, by its table, and nothing else. The data uses only the straight apostrophe (U+0027), so `’` gives `none`. Option: fold `’` to `'` in step 3 of R3.
 3. **Hyphen and space.** Pending decision DEC-86. Recommendation: do not turn a hyphen into a space. The DTB writes `Ji-Paraná` and `Olhos-d'Água` with a hyphen. Option: treat hyphen and space as the same character in step 3 of R3.
-4. **Two municipalities with the same name in one UF.** No case in the DTB 2025: R4 holds. Recommendation: the package build fails if a future release has a collision, so R4 always holds. If some release needs a rule for a collision (pending decision DEC-86), the options are `none`, the lowest code, or a new error kind. There is no rule for it today.
+4. **Two municipalities with the same name in one UF.** No case in the DTB 2025: R4 holds. Recommendation: the `core` build fails if a future release has a collision, so R4 always holds. If some release needs a rule for a collision (pending decision DEC-86), the options are `none`, the lowest code, or a new error kind. There is no rule for it today.
 5. **Anatel code column.** Open: is the `CO_MUNICIPIO` of `pgcn.zip` the 7-digit IBGE code? Only the header has been read. It does not affect `getByCode` or `getCodeByName`. Confirm when reading the CSV, for `listByAreaCode`.
 6. **`listByAreaCode`.** Pending. Depends on the Anatel column (item 5) and on a rule for area codes (DDD).
 7. **Data version.** `dataVersion` is 2025-12-31, the data base printed on the sheet. C-VER-3 says publication date. The publication date (30/03/2026) comes only from `dr-partd`, Tier 2. Confirm which to use. If it is the publication date, only the `dataVersion` field changes.
