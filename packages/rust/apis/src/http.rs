@@ -32,7 +32,16 @@ fn is_web_root(url: &str) -> bool {
     url.parse::<ureq::http::Uri>().is_ok_and(|uri| {
         matches!(uri.scheme_str(), Some("http" | "https"))
             && uri.host().is_some_and(|host| !host.is_empty())
+            && uri.authority().is_some_and(has_real_port)
     })
+}
+
+/// `Uri` reads a port above 65535 as no port, and the request would go to the default one.
+fn has_real_port(authority: &ureq::http::uri::Authority) -> bool {
+    authority.port_u16().map_or_else(
+        || authority.as_str().rsplit('@').next() == Some(authority.host()),
+        |port| port > 0,
+    )
 }
 
 impl Client {

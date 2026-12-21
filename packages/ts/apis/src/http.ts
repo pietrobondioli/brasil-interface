@@ -66,7 +66,7 @@ export function clientOf(fn: string, defaultUrl: string, options: ClientOptions 
       `${fn}: userAgent must be printable ASCII`,
     );
   }
-  if (!(WEB_ROOT.test(baseUrl) && URL.canParse(baseUrl))) {
+  if (!(WEB_ROOT.test(baseUrl) && URL.canParse(baseUrl)) || new URL(baseUrl).port === "0") {
     throw new BrasilInterfaceApiError(
       "invalid_argument",
       fn,
