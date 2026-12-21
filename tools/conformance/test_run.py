@@ -47,6 +47,10 @@ NETWORK = """
 import json, urllib.request
 for line in sys.stdin:
     options = json.loads(line)["options"]
+    if options["baseUrl"] == "own":
+        sys.stdout.write('{"returns": 0}\\n')
+        sys.stdout.flush()
+        continue
     with urllib.request.urlopen(options["baseUrl"].rstrip("/") + "/api/v1/localidades/regioes") as reply:
         size = len(json.load(reply))
     sys.stdout.write(json.dumps({"returns": size}) + "\\n")
@@ -137,7 +141,10 @@ def test_run_replays_the_network_cases_of_an_apis_package(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    """An apis package gets only the network domains. A wrong answer or a wrong request fails the case."""
+    """An apis package gets only the network domains. A wrong answer or a wrong request fails the case.
+
+    A case that must send no request keeps its own `baseUrl`.
+    """
 
     def case(number: int, returns: int, base_url: str, fixture: str) -> dict[str, object]:
         return {
@@ -150,7 +157,7 @@ def test_run_replays_the_network_cases_of_an_apis_package(
         }
 
     cases = [case(1, 5, "x", "regioes"), case(2, 5, "x/", "regioes"), case(3, 4, "x", "regioes")]
-    cases.append(case(4, 27, "x", "estados-503-synthetic"))
+    cases += [case(4, 27, "x", "estados-503-synthetic"), case(5, 0, "own", "sem-requisicao")]
     ibge = {"domain": "ibge", "package": "apis", "cases": cases}
     (root / "spec/cases/ibge.json").write_text(json.dumps(ibge))
     pkg = package("pkg", program("network.py", NETWORK), [], "apis")
@@ -161,6 +168,7 @@ def test_run_replays_the_network_cases_of_an_apis_package(
     assert "FAIL ibge.listRegions.3" in out
     assert "ibge.listRegions.1" not in out
     assert "ibge.listRegions.2" not in out
+    assert "ibge.listRegions.5" not in out
 
 
 @pytest.mark.parametrize(

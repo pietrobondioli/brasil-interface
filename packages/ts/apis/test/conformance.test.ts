@@ -51,7 +51,10 @@ describe.concurrent("conformance cases", () => {
     async (_id, c) => {
       const key = `${c.id}/${c.fn.split(".")[0]}/${c.fixture}`;
       const slash = String(c.options?.baseUrl).endsWith("/") ? "/" : "";
-      const options = { ...c.options, baseUrl: `${replay.url}/${key}${slash}` };
+      const baseUrl = `${replay.url}/${key}${slash}`;
+      // A case that must send no request keeps a baseUrl of its own.
+      const own = c.fixture === "sem-requisicao" ? c.options : {};
+      const options = { ...c.options, baseUrl, ...own };
       const got = await respond(JSON.stringify({ fn: c.fn, args: c.args, options }));
       const unmet = await fetch(`${replay.url}/_check/${key}`);
       expect(got).toEqual(wanted(c));

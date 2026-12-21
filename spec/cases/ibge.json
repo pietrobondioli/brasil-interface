@@ -891,6 +891,48 @@
     "network",
     "synthetic"
    ]
+  },
+  {
+   "id": "ibge.listStates.0006",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "baseUrl": "servicodados.ibge.gov.br"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NET-2"
+   },
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "ibge.listStates.0007",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "baseUrl": "ftp://servicodados.ibge.gov.br"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NET-2"
+   },
+   "fixture": "sem-requisicao"
   }
  ]
 }

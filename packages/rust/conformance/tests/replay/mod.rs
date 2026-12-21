@@ -78,10 +78,13 @@ impl Replay {
     }
 
     /// The base URL that replays the fixture of a case. It ends in `/` when the case's own does.
+    /// A case that must send no request keeps a base URL of its own.
     pub fn base_url(&self, case: &Value) -> String {
-        let own = get(get(case, "options"), "baseUrl")
-            .as_str()
-            .unwrap_or_default();
+        let own = get(get(case, "options"), "baseUrl").as_str();
+        if let (Some(url), Some("sem-requisicao")) = (own, get(case, "fixture").as_str()) {
+            return url.to_owned();
+        }
+        let own = own.unwrap_or_default();
         let slash = if own.ends_with('/') { "/" } else { "" };
         format!("http://127.0.0.1:{}/{}{slash}", self.port, key(case))
     }

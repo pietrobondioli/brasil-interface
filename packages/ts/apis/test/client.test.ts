@@ -38,6 +38,11 @@ async function requestsOf(
 describe("client options", () => {
   it.each([
     { baseUrl: 1 },
+    { baseUrl: "https://" },
+    { baseUrl: "https:host" },
+    { baseUrl: "https:///host" },
+    { baseUrl: "https://host:x" },
+    { baseUrl: "see https://host" },
     { userAgent: null },
     { timeout: 1.5 },
     { timeout: "10" },

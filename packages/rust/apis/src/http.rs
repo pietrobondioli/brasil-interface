@@ -28,8 +28,16 @@ pub struct Reply {
     pub body: String,
 }
 
+fn is_web_root(url: &str) -> bool {
+    url.parse::<ureq::http::Uri>().is_ok_and(|uri| {
+        matches!(uri.scheme_str(), Some("http" | "https"))
+            && uri.host().is_some_and(|host| !host.is_empty())
+    })
+}
+
 impl Client {
-    /// The client of a call. A timeout of 0 is `InvalidArgument` (C-NET-2).
+    /// The client of a call. A timeout of 0, or a base URL that is not an absolute http(s) one, is
+    /// `InvalidArgument` (C-NET-2).
     pub fn new(
         function: &'static str,
         default_url: &str,
@@ -50,6 +58,14 @@ impl Client {
             ));
         }
         let base_url = base_url.unwrap_or_else(|| default_url.to_owned());
+        if !is_web_root(&base_url) {
+            return Err(ApiError::refused(
+                ApiErrorKind::InvalidArgument,
+                function,
+                "baseUrl",
+                "baseUrl must be an absolute http or https URL",
+            ));
+        }
         let user_agent = user_agent
             .unwrap_or_else(|| concat!("brasil-interface/", env!("CARGO_PKG_VERSION")).to_owned());
         let agent = ureq::Agent::config_builder()

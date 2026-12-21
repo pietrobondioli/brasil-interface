@@ -22,6 +22,7 @@ from tools.replay import server
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CASE_DIRS = ("spec/cases", "tools/replay/cases")
+NO_REQUEST = "sem-requisicao"  # the fixture of the cases a client refuses before any request
 RETRY_AFTER_SLACK = 2  # seconds: a Retry-After date is read a moment after the server wrote it
 
 
@@ -65,11 +66,15 @@ def same_error(want: dict[str, JSON], got: JSON, fn: str) -> bool:
 
 
 def replayed(ev: EvalProc, case: Case, replay: server.Server) -> str | None:
-    """Run a network case against the replay server: None when it passes, else the reason."""
+    """Run a network case against the replay server: None when it passes, else the reason.
+
+    A case that must send no request keeps a `baseUrl` of its own.
+    """
     key = f"{case['id']}/{case['fn'].split('.')[0]}/{case.get('fixture')}"
     given = case.get("options", {})
     slash = "/" if str(given.get("baseUrl", "")).endswith("/") else ""
-    options: dict[str, JSON] = {**given, "baseUrl": f"{replay.url}/{key}{slash}"}
+    url = {"baseUrl": f"{replay.url}/{key}{slash}"}
+    options: dict[str, JSON] = {**url, **given} if case.get("fixture") == NO_REQUEST else {**given, **url}
     reason = check(ev, {**case, "options": options})
     return replay.finish(key) or reason
 

@@ -32,6 +32,8 @@ const LONGEST_TIMER = 2_147_483_647;
 /** Waits before the first and the second retry (C-NET-3). */
 const WAITS = [1000, 2000];
 const RETRY_STATUS = [502, 503, 504];
+/** `URL` alone also takes `https:host` and `https:///host`. */
+const WEB_ROOT = /^https?:\/\/[^/]/iu;
 const FINAL_SLASH = /\/$/u;
 const SECONDS = /^[0-9]+$/u;
 const HTTP_DATE =
@@ -53,6 +55,13 @@ export function clientOf(fn: string, defaultUrl: string, options: ClientOptions 
       "invalid_argument",
       fn,
       `${fn}: baseUrl and userAgent must be strings`,
+    );
+  }
+  if (!(WEB_ROOT.test(baseUrl) && URL.canParse(baseUrl))) {
+    throw new BrasilInterfaceApiError(
+      "invalid_argument",
+      fn,
+      `${fn}: baseUrl must be an absolute http or https URL`,
     );
   }
   if (!Number.isSafeInteger(timeout) || timeout <= 0) {

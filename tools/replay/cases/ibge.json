@@ -983,6 +983,40 @@
    "fixture": "listStates-x024"
   },
   {
+   "id": "ibge.listStates.x025",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "baseUrl": ""
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "ibge.listStates.x026",
+   "fn": "ibge.listStates",
+   "args": [],
+   "options": {
+    "baseUrl": "/api"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R14"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
    "id": "ibge.listRegions.x001",
    "fn": "ibge.listRegions",
    "args": [],
