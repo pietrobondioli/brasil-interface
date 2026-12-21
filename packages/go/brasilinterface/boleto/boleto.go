@@ -73,12 +73,7 @@ func Parse(value string) (string, error) {
 // GetInfo returns the fields of a valid boleto. The due date is the one from 2025-02-22 on, or the one nearest
 // asOf (boleto.R13, R19). A factor of 0000 has no due date (R18). Bank 988 is unsupported (R17).
 func GetInfo(value string, opts ...GetInfoOption) (Info, error) {
-	var o getInfoOptions
-	for _, opt := range opts {
-		if opt != nil {
-			opt(&o)
-		}
-	}
+	o := norm.Options(opts)
 	const fn = "boleto.getInfo"
 	firstDay, err := firstDayOf(o.asOf)
 	if err != nil {

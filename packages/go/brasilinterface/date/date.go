@@ -48,12 +48,7 @@ func GetHolidaysWithUf(uf string) GetHolidaysOption {
 // IsHoliday reports whether a date is a holiday: national, or of the UF given (date.R3 to R6). A date that does
 // not exist is false. A UF whose holidays are on hold is unsupported for every date (R7).
 func IsHoliday(date string, opts ...IsHolidayOption) (bool, error) {
-	var o isHolidayOptions
-	for _, opt := range opts {
-		if opt != nil {
-			opt(&o)
-		}
-	}
+	o := norm.Options(opts)
 	rows, err := holidayRows("date.isHoliday", o.uf)
 	if err != nil {
 		return false, err
@@ -74,12 +69,7 @@ func IsHoliday(date string, opts ...IsHolidayOption) (bool, error) {
 // GetHolidays lists the holidays of a year, national and of the UF given, by date then scope (date.R15). A year
 // outside 1 to 9999 is invalid_argument, checked after the UF (R16, C-SIG-12). An empty list means none.
 func GetHolidays(year int64, opts ...GetHolidaysOption) ([]Holiday, error) {
-	var o getHolidaysOptions
-	for _, opt := range opts {
-		if opt != nil {
-			opt(&o)
-		}
-	}
+	o := norm.Options(opts)
 	const fn = "date.getHolidays"
 	rows, err := holidayRows(fn, o.uf)
 	if err != nil {

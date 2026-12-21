@@ -43,12 +43,7 @@ func WithMode(m Mode) IsValidOption {
 // IsValid reports whether value is a valid state registration of uf: the shape, and both check digits for the
 // commercial form (ie.R2 to R5). A bad value is false. The UF is checked first (ie.R1).
 func IsValid(value, uf string, opts ...IsValidOption) (bool, error) {
-	var o isValidOptions
-	for _, opt := range opts {
-		if opt != nil {
-			opt(&o)
-		}
-	}
+	_ = norm.Options(opts) // both modes give the same answer (ie.R8)
 	s, err := normalise("ie.isValid", value, uf)
 	if errors.Is(err, brasilinterface.ErrInvalidInput) {
 		return false, nil

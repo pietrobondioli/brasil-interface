@@ -72,12 +72,7 @@ func Format(value string) (string, error) {
 // ConvertToWords writes the amount in lower case words, for example "mil e duzentos reais e um centavo"
 // (currency.R6 to R19).
 func ConvertToWords(value string, opts ...ConvertToWordsOption) (string, error) {
-	var o convertOptions
-	for _, opt := range opts {
-		if opt != nil {
-			opt(&o)
-		}
-	}
+	o := norm.Options(opts)
 	const fn = "currency.convertToWords"
 	whole, cents, err := amount(fn, value)
 	if err != nil {

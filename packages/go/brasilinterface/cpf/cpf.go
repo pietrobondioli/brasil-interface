@@ -61,12 +61,7 @@ func IsValid(v string) bool {
 
 // Format returns ddd.ddd.ddd-dd, or the obfuscated form. It checks the shape only (C-SIG-2).
 func Format(v string, opts ...FormatOption) (string, error) {
-	var o formatOptions
-	for _, opt := range opts {
-		if opt != nil {
-			opt(&o)
-		}
-	}
+	o := norm.Options(opts)
 	s, err := norm.Require("cpf.format", v, shape)
 	if err != nil {
 		return "", err
@@ -89,12 +84,7 @@ func Generate(opts ...GenerateOption) string {
 
 // generateWith is Generate with the random source injected, so a test can script the draws.
 func generateWith(r io.Reader, opts ...GenerateOption) string {
-	var o generateOptions
-	for _, opt := range opts {
-		if opt != nil {
-			opt(&o)
-		}
-	}
+	o := norm.Options(opts)
 	s := build(r)
 	for !valid(s) {
 		s = build(r)

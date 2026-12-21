@@ -56,12 +56,7 @@ func Generate(opts ...GenerateOption) string {
 
 // generateWith is Generate with the random source injected, so a test can script the draws.
 func generateWith(r io.Reader, opts ...GenerateOption) string {
-	var o generateOptions
-	for _, opt := range opts {
-		if opt != nil {
-			opt(&o)
-		}
-	}
+	o := norm.Options(opts)
 	s := build(r)
 	for !valid(s) {
 		s = build(r)

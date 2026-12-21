@@ -59,12 +59,7 @@ func Parse(v string) (string, error) {
 
 // Generate returns a random valid CNPJ, canonical unless WithFormatted(true). Test data only.
 func Generate(opts ...GenerateOption) string {
-	var o generateOptions
-	for _, opt := range opts {
-		if opt != nil {
-			opt(&o)
-		}
-	}
+	o := norm.Options(opts)
 	base := check.Chars(rand.Reader, 12, check.AlnumUpper)
 	s := base + strconv.Itoa(check.Mod11(check.WeightedSum(base, w1)))
 	s += strconv.Itoa(check.Mod11(check.WeightedSum(s, w2)))

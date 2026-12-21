@@ -42,12 +42,7 @@ func WithMode(m Mode) IsValidOption {
 
 // IsValid reports whether v is a valid voter ID (voterId.R1 to voterId.R8).
 func IsValid(v string, opts ...IsValidOption) bool {
-	var o isValidOptions
-	for _, opt := range opts {
-		if opt != nil {
-			opt(&o)
-		}
-	}
+	o := norm.Options(opts)
 	s, ok := norm.Canonical(v, shape)
 	return ok && ufOK(ufCode(s)) && checkDigits(s, o.mode)
 }

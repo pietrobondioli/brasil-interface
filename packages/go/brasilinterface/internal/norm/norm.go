@@ -141,3 +141,14 @@ func Digits(s string) bool {
 func Trim(v string) string {
 	return strings.TrimFunc(v, isWhiteSpace)
 }
+
+// Options is the options of a call, from the zero O. A nil option is an absent one (C-OPT-2).
+func Options[O any, F ~func(*O)](opts []F) O {
+	var o O
+	for _, opt := range opts {
+		if opt != nil {
+			opt(&o)
+		}
+	}
+	return o
+}
