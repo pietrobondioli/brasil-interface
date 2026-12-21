@@ -92,3 +92,6 @@ Builds a static Pix BR Code from key, name and city, and when given amount, txid
 | `{"pixKey": "123456789", "merchantName": "Fulano de Tal", "me… (198 chars)` | — | error: `invalid_argument` | convention |
 | `{"pixKey": 12345, "merchantName": "Fulano de Tal", "merchant… (129 chars)` | — | error: `invalid_argument` | convention |
 | `{"pixKey": "123456789", "merchantName": "Fulano de Tal", "me… (104 chars)` | — | error: `invalid_argument` | convention |
+| `null` | — | error: `invalid_argument` | convention |
+| `[]` | — | error: `invalid_argument` | convention |
+| `"52998224725"` | — | error: `invalid_argument` | convention |

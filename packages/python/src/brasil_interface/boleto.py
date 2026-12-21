@@ -1,0 +1,200 @@
+# Copyright 2023-2026 Pietro Bondioli
+"""Boleto barcodes and payment lines: bank slips and arrecadacao (boleto.R1 to R22)."""
+
+import re
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
+from typing import Final
+
+from brasil_interface._digits import char_value, mod11, weighted_sum
+from brasil_interface._isodate import FIRST, LAST, day_of, iso_date, parse_day
+from brasil_interface._normalise import Shape, canonical, canonical_or_raise
+from brasil_interface.errors import BrasilInterfaceError, ErrorKind
+
+
+@dataclass(frozen=True, slots=True)
+class BoletoInfo:
+    """What a valid barcode or payment line says. Fields that do not apply are None."""
+
+    type: str
+    bank_code: str | None
+    currency: str | None
+    due_date: str | None
+    amount: str | None
+    free_field: str
+    segment: str | None
+    value_type: str | None
+    reference: str | None
+    company_id: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class _Reading:
+    """A value of the right shape, as its 44-digit barcode, and whether its check digits match."""
+
+    barcode: str
+    digits_ok: bool
+
+
+# boleto.R1, R3, R8: a barcode or a bank line, or an arrecadacao barcode or line (first digit 8).
+SHAPE: Final = Shape(
+    separators=".- ",
+    pattern=re.compile(r"8[0-9][6-9][0-9]{41}(?:[0-9]{4})?|[0-79][0-9]{43}(?:[0-9]{3})?"),
+)
+BARCODE: Final = Shape(separators=".- ", pattern=re.compile(r"[0-9]{44}"))
+BANK_LINE: Final = 47
+SLIP_LINE: Final = 48
+# The three fields of a bank line that end in a check digit, as (start, end) (boleto.R6).
+BANK_FIELDS: Final = ((0, 10), (10, 21), (21, 32))
+SLIP_BLOCKS: Final = (0, 12, 24, 36)
+BASE: Final = day_of("1997-10-07")  # factor 0 (boleto.R13)
+RESTART: Final = day_of("2025-02-22")  # factor 1000 again (boleto.R19)
+CYCLE: Final = 9000
+MIN_FACTOR: Final = 1000  # the due-date factors that are in use
+MAX_DIGIT: Final = 9
+DIGIT_SUM: Final = 9
+
+
+def _mod10(s: str) -> int:
+    """Return the mod-10 check digit (boleto.R5, R9): weights 2 and 1, products over 9 summed."""
+    total = 0
+    for i, c in enumerate(reversed(s)):
+        product = char_value(c) * (2 if i % 2 == 0 else 1)
+        total += product - DIGIT_SUM if product > MAX_DIGIT else product
+    return (10 - total % 10) % 10
+
+
+def _cyclic_sum(s: str) -> int:
+    """Weighted sum with weights 2 to 9 from the right, repeated (boleto.R4, R9)."""
+    return weighted_sum(s, [2 + (len(s) - 1 - i) % 8 for i in range(len(s))])
+
+
+def _mod11(s: str) -> int:
+    return mod11(_cyclic_sum(s))
+
+
+def _parts_ok(parts: Sequence[str], check: Callable[[str], int]) -> bool:
+    """Every part ends in the digit `check` gives for the rest of it."""
+    return all(check(p[:-1]) == char_value(p[-1]) for p in parts)
+
+
+def _barcode_of(s: str) -> str:
+    """Return the 44 digits of the barcode behind a line, or the barcode itself (boleto.R6, R10)."""
+    if len(s) == SLIP_LINE:
+        return "".join(s[at : at + 11] for at in SLIP_BLOCKS)
+    if len(s) == BANK_LINE:
+        return s[0:4] + s[32:] + s[4:9] + s[10:20] + s[21:31]
+    return s
+
+
+def _read(value: object) -> _Reading | None:
+    """Return the reading of a value, or None if it is not a barcode or line of the right shape."""
+    s = canonical(value, SHAPE)
+    if s is None:
+        return None
+    barcode = _barcode_of(s)
+    bank = not s.startswith("8")
+    dv_at = 4 if bank else 3
+    rest = barcode[:dv_at] + barcode[dv_at + 1 :]
+    dv = char_value(barcode[dv_at])
+    if bank:
+        fields = [s[a:b] for a, b in BANK_FIELDS] if len(s) == BANK_LINE else []
+        # boleto.R4: where mod 11 gives 0, the bank check digit is 1
+        dac = _mod11(rest) or 1
+        return _Reading(barcode, dac == dv and _parts_ok(fields, _mod10))
+    blocks = [s[at : at + 12] for at in SLIP_BLOCKS] if len(s) == SLIP_LINE else []
+    check = _mod10 if s[2] in "67" else _mod11
+    return _Reading(barcode, check(rest) == dv and _parts_ok(blocks, check))
+
+
+def _amount_of(cents: str) -> str:
+    """Return digits of centavos as an amount with two decimal places (boleto.R16, R22)."""
+    return f"{cents[:-2].lstrip('0') or '0'}.{cents[-2:]}"
+
+
+def _fail(kind: ErrorKind, message: str, field: str | None) -> BrasilInterfaceError:
+    return BrasilInterfaceError(kind, "boleto.getInfo", f"boleto.getInfo: {message}", field=field)
+
+
+def _window_start(as_of: str | None) -> int:
+    """Return the first day of the window a due date is in (boleto.R19)."""
+    if as_of is None:
+        return RESTART
+    day = parse_day(as_of)
+    if day is None:
+        raise _fail(ErrorKind.INVALID_ARGUMENT, "asOf is not an ISO date", "asOf")
+    return day - CYCLE // 2 + 1
+
+
+def _due_date(factor: int, start: int) -> str | None:
+    """Return the due date of a factor in the 9000 days from `start` (boleto.R13, R18 to R20)."""
+    if factor == 0:
+        return None
+    if factor < MIN_FACTOR:
+        msg = "the due-date factor is not 0000 or 1000 to 9999"
+        raise _fail(ErrorKind.INVALID_INPUT, msg, None)
+    day = start + (factor - (start - BASE)) % CYCLE
+    if not FIRST <= day <= LAST:
+        msg = "asOf puts the due date outside years 0001 to 9999"
+        raise _fail(ErrorKind.INVALID_ARGUMENT, msg, "asOf")
+    return iso_date(day)
+
+
+def _slip_info(barcode: str) -> BoletoInfo:
+    """Return the fields of an arrecadacao barcode (boleto.R21, R22)."""
+    segment = barcode[1]
+    value_type = barcode[2]
+    value = barcode[4:15]
+    is_amount = value_type in "68"
+    company_end = 23 if segment == "6" else 19
+    return BoletoInfo(
+        type="arrecadacao",
+        bank_code=None,
+        currency=None,
+        due_date=None,
+        amount=_amount_of(value) if is_amount else None,
+        free_field=barcode[company_end:],
+        segment=segment,
+        value_type=value_type,
+        reference=None if is_amount else value,
+        company_id=barcode[15:company_end],
+    )
+
+
+def is_valid(value: str) -> bool:
+    """Return whether the value is a barcode or line whose check digits match (boleto.R15)."""
+    reading = _read(value)
+    return reading is not None and reading.digits_ok
+
+
+def parse(value: str) -> str:
+    """Return the 44-digit barcode. No check digit is checked (boleto.R15)."""
+    return canonical_or_raise("boleto.parse", value, BARCODE)
+
+
+def get_info(value: str, *, as_of: str | None = None) -> BoletoInfo:
+    """Return the fields of a valid barcode or payment line, due dates read around `as_of`."""
+    start = _window_start(as_of)
+    reading = _read(value)
+    if reading is None:
+        raise _fail(ErrorKind.INVALID_INPUT, "value is not a barcode or a payment line", None)
+    if not reading.digits_ok:
+        raise _fail(ErrorKind.INVALID_CHECK_DIGIT, "check digits do not match", None)
+    barcode = reading.barcode
+    if barcode.startswith("8"):
+        return _slip_info(barcode)
+    bank_code = barcode[:3]
+    if bank_code == "988":
+        raise _fail(ErrorKind.UNSUPPORTED, "the fields of bank 988 are on hold", None)
+    return BoletoInfo(
+        type="bancario",
+        bank_code=bank_code,
+        currency=barcode[3],
+        due_date=_due_date(int(barcode[5:9]), start),
+        amount=_amount_of(barcode[9:19]),
+        free_field=barcode[19:],
+        segment=None,
+        value_type=None,
+        reference=None,
+        company_id=None,
+    )

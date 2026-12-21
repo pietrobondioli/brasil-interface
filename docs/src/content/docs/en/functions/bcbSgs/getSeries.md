@@ -21,7 +21,7 @@ Values of an SGS series between two dates, in ascending date order.
 | Java | `BcbSgs.getSeries(code, startDate, endDate, ClientOptions.builder().baseUrl(…).timeout(…).userAgent(…).build())` |
 | PHP | `BcbSgs::getSeries($code, $startDate, $endDate, baseUrl: …, timeout: …, userAgent: …)` |
 | C# | `BcbSgs.GetSeriesAsync(code, startDate, endDate, new ClientOptions { BaseUrl = …, Timeout = …, UserAgent = … })` |
-| Go | `bcbsgs.GetSeries(ctx, code, startDate, endDate, apis.WithBaseUrl(…), apis.WithTimeout(…), apis.WithUserAgent(…))` |
+| Go | `bcbsgs.GetSeries(ctx, code, startDate, endDate, brasilinterfaceapis.WithBaseUrl(…), brasilinterfaceapis.WithTimeout(…), brasilinterfaceapis.WithUserAgent(…))` |
 | Rust | `bcb_sgs::get_series_with(code, start_date, end_date, ClientOptions { base_url: …, timeout: …, user_agent: …, ..Default::default() })` |
 | Ruby | `BcbSgs.get_series(code, start_date, end_date, base_url: …, timeout: …, user_agent: …)` |
 | Dart | `bcb_sgs.getSeries(code, startDate, endDate, baseUrl: …, timeout: …, userAgent: …)` |

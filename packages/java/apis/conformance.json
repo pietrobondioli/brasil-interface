@@ -1,0 +1,5 @@
+{
+  "package": "apis",
+  "eval": ["java", "-cp", "target/classes:target/test-classes", "br.com.brasilinterface.apis.conformance.Eval"],
+  "na_tags": ["bad-option-value", "dynamic-only", "library-resend"]
+}

@@ -1,0 +1,95 @@
+<?php
+
+declare(strict_types=1);
+
+namespace BrasilInterface;
+
+use BrasilInterface\Generated\CpfData;
+use BrasilInterface\Internal\Digits;
+use BrasilInterface\Internal\Normalise;
+
+/**
+ * CPF, the individual taxpayer number (cpf.R1 to cpf.R11). `generate()` returns test data only.
+ *
+ * Text arguments are `mixed` on purpose: a value that is not a string is not valid, never a `\TypeError` (C-NORM-1).
+ */
+final class Cpf
+{
+    private const SEPARATORS = ' .-';
+    private const PATTERN = '/\A[0-9]{11}\z/';
+    private const MASK = 'ddd.ddd.ddd-dd';
+    private const W1 = [10, 9, 8, 7, 6, 5, 4, 3, 2];
+    private const W2 = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2];
+
+    public static function isValid(mixed $value): bool
+    {
+        $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN);
+
+        return $s !== null && self::valid($s);
+    }
+
+    public static function format(mixed $value, bool $obfuscate = false): string
+    {
+        $s = Normalise::canonicalOrThrow('cpf.format', $value, self::SEPARATORS, self::PATTERN);
+        if ($obfuscate) {
+            $s = '***' . \substr($s, 3, 6) . '**';
+        }
+
+        return Digits::mask(self::MASK, $s);
+    }
+
+    public static function parse(mixed $value): string
+    {
+        return Normalise::canonicalOrThrow('cpf.parse', $value, self::SEPARATORS, self::PATTERN);
+    }
+
+    public static function generate(bool $formatted = false): string
+    {
+        do {
+            $s = self::build();
+        } while (!self::valid($s));
+
+        return $formatted ? Digits::mask(self::MASK, $s) : $s;
+    }
+
+    /** Fiscal region of a valid CPF (cpf.R6). */
+    public static function getInfo(mixed $value): CpfInfo
+    {
+        $s = Normalise::canonicalOrThrow('cpf.getInfo', $value, self::SEPARATORS, self::PATTERN);
+        if (Digits::allSame($s)) {
+            throw new BrasilInterfaceException(ErrorKind::InvalidInput, 'cpf.getInfo', 'cpf.getInfo: all digits the same');
+        }
+        if (!self::checkDigitsOk($s)) {
+            throw new BrasilInterfaceException(
+                ErrorKind::InvalidCheckDigit,
+                'cpf.getInfo',
+                'cpf.getInfo: check digits do not match',
+            );
+        }
+
+        return new CpfInfo($s[8], CpfData::REGIONS[$s[8]]);
+    }
+
+    /** Both check digits match (R3, R4) and the value is not all one digit (R5). */
+    private static function valid(string $s): bool
+    {
+        return !Digits::allSame($s) && self::checkDigitsOk($s);
+    }
+
+    private static function checkDigitsOk(string $s): bool
+    {
+        $dv1 = Digits::mod11(Digits::weightedSum($s, self::W1));
+        $dv2 = Digits::mod11(Digits::weightedSum($s, self::W2));
+
+        return $dv1 === Digits::value($s, 9) && $dv2 === Digits::value($s, 10);
+    }
+
+    private static function build(): string
+    {
+        $base = Digits::random(9, Digits::DIGITS);
+        $dv1 = Digits::mod11(Digits::weightedSum($base, self::W1));
+        $dv2 = Digits::mod11(Digits::weightedSum($base . $dv1, self::W2));
+
+        return $base . $dv1 . $dv2;
+    }
+}

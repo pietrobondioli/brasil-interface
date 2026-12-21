@@ -59,6 +59,15 @@ def test_clean_tree_passes(tmp_path: Path) -> None:
     assert violations(root) == []
 
 
+@pytest.mark.parametrize("call", ["TCPSocket.new", "UNIXSocket.new", "Socket.tcp", "TCPServer.new", "Net::HTTP.get"])
+def test_ruby_sockets_are_network_code(tmp_path: Path, call: str) -> None:
+    files = {
+        "packages/ruby/brasil_interface.gemspec": "Gem::Specification.new do |s|\nend\n",
+        "packages/ruby/lib/probe.rb": f'{call}("example.invalid", 80)\n',
+    }
+    assert violations(repo(tmp_path, files)) == ["packages/ruby/lib/probe.rb: network API in core library code"]
+
+
 def test_network_adapter_and_size_rules(tmp_path: Path) -> None:
     root = repo(
         tmp_path,

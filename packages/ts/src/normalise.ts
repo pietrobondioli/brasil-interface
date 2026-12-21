@@ -14,7 +14,8 @@ const MAX_CODE_POINTS = 256; // C-NORM-8
 
 // Unicode White_Space (C-NORM-2), listed on purpose: String.prototype.trim also strips U+FEFF.
 const WS = "\\t-\\r \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000";
-const TRIM = new RegExp(`^[${WS}]+|[${WS}]+$`, "gu");
+// The lookbehind starts a trailing run at its first space only. Without it a long run inside the text takes quadratic time.
+const TRIM = new RegExp(`^[${WS}]+|(?<![${WS}])[${WS}]+$`, "gu");
 const SPACES = new RegExp(`[${WS}]+`, "gu");
 
 /** `s` without the C-NORM-2 spaces at its ends. */

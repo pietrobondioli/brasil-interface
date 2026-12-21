@@ -1,0 +1,49 @@
+package br.com.brasilinterface.apis;
+
+import java.util.Locale;
+import java.util.Set;
+import java.util.regex.Pattern;
+
+/** Argument checks of the clients: the trim of C-NORM-2, the UF (C-NORM-9) and the 7-digit code. */
+final class Text {
+  // Unicode White_Space (C-NORM-2), listed on purpose: String.trim stops at U+0020.
+  private static final String WS =
+      "\\t-\\r \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000";
+  // The lookbehind starts a trailing run at its first space only. Without it a long run inside the
+  // text takes quadratic time.
+  private static final Pattern TRIM =
+      Pattern.compile("^[" + WS + "]+|(?<![" + WS + "])[" + WS + "]+$");
+  private static final Set<String> UFS =
+      Set.of(
+          "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO"
+              .split(" "));
+  // Checked before folding: toUpperCase would turn U+017F into S.
+  private static final Pattern TWO_LETTERS = Pattern.compile("[A-Za-z]{2}");
+  private static final Pattern SEVEN_DIGITS = Pattern.compile("[0-9]{7}");
+
+  private Text() {}
+
+  /** The value without the C-NORM-2 spaces at its ends, or empty when it is null. */
+  static String trimmed(String value) {
+    return value == null ? "" : TRIM.matcher(value).replaceAll("");
+  }
+
+  /** The canonical UF, or {@code invalid_argument} naming {@code fn} (C-NORM-9). */
+  static String ufOf(String fn, String value) {
+    String code = trimmed(value);
+    String uf = code.toUpperCase(Locale.ROOT);
+    if (!TWO_LETTERS.matcher(code).matches() || !UFS.contains(uf)) {
+      throw Http.invalidArgument(fn, "uf", fn + ": uf is not one of the 27 codes");
+    }
+    return uf;
+  }
+
+  /** A code of seven ASCII digits, or {@code invalid_argument} naming {@code fn} (ibge.R2). */
+  static String codeOf(String fn, String value) {
+    String code = trimmed(value);
+    if (!SEVEN_DIGITS.matcher(code).matches()) {
+      throw Http.invalidArgument(fn, "code", fn + ": code is not 7 digits");
+    }
+    return code;
+  }
+}

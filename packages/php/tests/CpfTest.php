@@ -1,0 +1,78 @@
+<?php
+
+declare(strict_types=1);
+
+namespace BrasilInterface\Tests;
+
+use BrasilInterface\BrasilInterfaceException;
+use BrasilInterface\Cpf;
+use BrasilInterface\ErrorKind;
+use PHPUnit\Framework\TestCase;
+
+final class CpfTest extends TestCase
+{
+    public function testAcceptsMaskedAndPlainValues(): void
+    {
+        self::assertTrue(Cpf::isValid('529.982.247-25'));
+        self::assertTrue(Cpf::isValid(" 52998224725\u{3000}"));
+        self::assertFalse(Cpf::isValid('52998224726'));
+    }
+
+    public function testRejectsAllSameDigitsAndNonStrings(): void
+    {
+        self::assertFalse(Cpf::isValid('11111111111'));
+        self::assertFalse(Cpf::isValid(52998224725));
+    }
+
+    public function testFormatObfuscates(): void
+    {
+        self::assertSame('529.982.247-25', Cpf::format('52998224725'));
+        self::assertSame('***.982.247-**', Cpf::format('52998224725', obfuscate: true));
+    }
+
+    public function testFormatRejectsWrongShapeWithItsOwnId(): void
+    {
+        try {
+            Cpf::format('123');
+            self::fail('expected invalid_input');
+        } catch (BrasilInterfaceException $e) {
+            self::assertSame(ErrorKind::InvalidInput, $e->kind);
+            self::assertSame('cpf.format', $e->function);
+        }
+    }
+
+    public function testGenerateIsValid(): void
+    {
+        self::assertTrue(Cpf::isValid(Cpf::generate()));
+        self::assertMatchesRegularExpression('/^\d{3}\.\d{3}\.\d{3}-\d{2}$/', Cpf::generate(formatted: true));
+    }
+
+    public function testGetInfoReturnsRegionAndStates(): void
+    {
+        $info = Cpf::getInfo('529.982.247-25');
+        self::assertSame('7', $info->fiscalRegion);
+        self::assertSame([], $info->states);
+    }
+
+    public function testGetInfoRejectsBadCheckDigit(): void
+    {
+        try {
+            Cpf::getInfo('52998224726');
+            self::fail('expected invalid_check_digit');
+        } catch (BrasilInterfaceException $e) {
+            self::assertSame(ErrorKind::InvalidCheckDigit, $e->kind);
+        }
+    }
+
+    protected function tearDown(): void
+    {
+        RandomScript::reset();
+    }
+
+    public function testGenerateDrawsAgainWhenTheDigitsAreAllZero(): void
+    {
+        // 000000000 gives check digits 00, one digit repeated: generate() draws again.
+        RandomScript::use([0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+        self::assertSame('12345678909', Cpf::generate());
+    }
+}

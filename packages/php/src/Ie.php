@@ -1,0 +1,77 @@
+<?php
+
+declare(strict_types=1);
+
+namespace BrasilInterface;
+
+use BrasilInterface\Internal\Digits;
+use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Uf;
+
+/**
+ * State registration, inscricao estadual, for SP only (ie.R1 to ie.R8). Other UFs have no rules here yet.
+ *
+ * Text arguments are `mixed` on purpose: a value that is not a string is not valid, never a `\TypeError` (C-NORM-1).
+ */
+final class Ie
+{
+    private const SEPARATORS = '.-/ ';
+    private const PATTERN = '/\AP?[0-9]{12}\z/';
+    private const COMMERCIAL_MASK = 'ddd.ddd.ddd.ddd';
+    private const RURAL_MASK = 'd-dddddddd.d/ddd';
+    private const W1 = [1, 3, 4, 5, 6, 7, 8, 10];
+    private const W2 = [3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2];
+
+    /** `mode` changes nothing for SP (ie.R8). */
+    public static function isValid(mixed $value, mixed $uf, Mode $mode = Mode::Permissive): bool
+    {
+        self::requireSupported('ie.isValid', $uf);
+        $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN, upper: true);
+
+        return $s !== null && self::checkDigitsOk($s);
+    }
+
+    public static function format(mixed $value, mixed $uf): string
+    {
+        self::requireSupported('ie.format', $uf);
+        $s = Normalise::canonicalOrThrow('ie.format', $value, self::SEPARATORS, self::PATTERN, upper: true);
+
+        return Digits::mask(\strlen($s) === 12 ? self::COMMERCIAL_MASK : self::RURAL_MASK, $s);
+    }
+
+    public static function parse(mixed $value, mixed $uf): string
+    {
+        self::requireSupported('ie.parse', $uf);
+
+        return Normalise::canonicalOrThrow('ie.parse', $value, self::SEPARATORS, self::PATTERN, upper: true);
+    }
+
+    /** Only SP has rules (ie.R1). The UF is checked before the value is read (C-SIG-1, C-SIG-12). */
+    private static function requireSupported(string $fn, mixed $uf): void
+    {
+        if (Uf::of($fn, $uf) !== 'SP') {
+            throw new BrasilInterfaceException(ErrorKind::Unsupported, $fn, "{$fn}: only SP has rules");
+        }
+    }
+
+    /**
+     * The last digit of the weighted sum mod 11, so remainder 10 gives 0 (ie.R3 to ie.R5).
+     *
+     * @param list<int> $weights
+     */
+    private static function digit(string $chars, array $weights): int
+    {
+        return (Digits::weightedSum($chars, $weights) % 11) % 10;
+    }
+
+    /** Commercial: both check digits (ie.R3, R4). Rural producer: the digit after the P (ie.R5). */
+    private static function checkDigitsOk(string $s): bool
+    {
+        if (\strlen($s) === 12) {
+            return self::digit($s, self::W1) === Digits::value($s, 8)
+                && self::digit($s, self::W2) === Digits::value($s, 11);
+        }
+
+        return self::digit(\substr($s, 1), self::W1) === Digits::value($s, 9);
+    }
+}

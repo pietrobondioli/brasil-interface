@@ -1,0 +1,48 @@
+<?php
+
+declare(strict_types=1);
+
+namespace BrasilInterface\Apis\Internal;
+
+use BrasilInterface\Apis\BrasilInterfaceApiException;
+
+/** The UF and IBGE code arguments (C-NORM-2, C-NORM-9, ibge.R2). This package does not import the core. */
+final class Text
+{
+    // Unicode White_Space (C-NORM-2), listed on purpose: PHP trim() keeps U+00A0 and strips NUL.
+    private const TRIM = '/\A[\x{9}-\x{d}\x{20}\x{85}\x{a0}\x{1680}\x{2000}-\x{200a}\x{2028}\x{2029}\x{202f}\x{205f}\x{3000}]+|[\x{9}-\x{d}\x{20}\x{85}\x{a0}\x{1680}\x{2000}-\x{200a}\x{2028}\x{2029}\x{202f}\x{205f}\x{3000}]+\z/u';
+
+    /** The value without the C-NORM-2 spaces at its ends, or an empty string when it is not a string. */
+    public static function trimmed(mixed $value): string
+    {
+        return \is_string($value) ? (string) \preg_replace(self::TRIM, '', $value) : '';
+    }
+
+    /** The canonical UF (C-NORM-9), or invalid_argument naming the function. */
+    public static function ufOf(string $fn, mixed $value): string
+    {
+        $code = self::trimmed($value);
+        $uf = \strtoupper($code);
+        if (\preg_match('/\A[A-Za-z]{2}\z/', $code) !== 1 || !\in_array($uf, self::UFS, true)) {
+            throw BrasilInterfaceApiException::badArgument($fn, 'uf', 'uf is not one of the 27 codes');
+        }
+
+        return $uf;
+    }
+
+    /** A code of seven ASCII digits, or invalid_argument (ibge.R2). */
+    public static function codeOf(string $fn, mixed $value): string
+    {
+        $code = self::trimmed($value);
+        if (\preg_match('/\A[0-9]{7}\z/', $code) !== 1) {
+            throw BrasilInterfaceApiException::badArgument($fn, 'code', 'code is not 7 digits');
+        }
+
+        return $code;
+    }
+
+    private const UFS = [
+        'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA',
+        'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO',
+    ];
+}

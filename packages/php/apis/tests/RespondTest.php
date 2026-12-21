@@ -1,0 +1,115 @@
+<?php
+
+declare(strict_types=1);
+
+namespace BrasilInterface\Apis\Tests;
+
+use BrasilInterface\Apis\Internal\Respond;
+use PHPUnit\Framework\TestCase;
+
+/** The eval line handler: a request that is not an object, an option of the wrong type, and an error with a Retry-After. */
+final class RespondTest extends TestCase
+{
+    public function testARequestThatIsNotAnObjectIsMalformed(): void
+    {
+        $malformed = ['crash' => 'LogicException: malformed request'];
+        self::assertSame($malformed, Respond::line('5'));
+        self::assertSame($malformed, Respond::line('null'));
+        self::assertSame($malformed, Respond::line('{"fn":"ibge.listStates","args":"x"}'));
+    }
+
+    public function testOptionsThatAreNotAnObjectAreInvalidArgumentNamingOptions(): void
+    {
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'ibge.listStates',
+                'message' => 'ibge.listStates: options must be an object',
+                'rule' => null,
+                'field' => 'options',
+            ]],
+            Respond::line('{"fn":"ibge.listStates","options":"x"}'),
+        );
+    }
+
+    public function testAnOptionOfTheWrongTypeIsInvalidArgument(): void
+    {
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'ibge.listStates',
+                'message' => 'ibge.listStates: baseUrl must be a string',
+                'rule' => null,
+                'field' => 'baseUrl',
+            ]],
+            Respond::line('{"fn":"ibge.listStates","options":{"baseUrl":5}}'),
+        );
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'ibge.listStates',
+                'message' => 'ibge.listStates: timeout must be a number of seconds',
+                'rule' => null,
+                'field' => 'timeout',
+            ]],
+            Respond::line('{"fn":"ibge.listStates","options":{"timeout":"x"}}'),
+        );
+    }
+
+    public function testRateLimitedCarriesItsRetryAfter(): void
+    {
+        $seconds = \BrasilInterface\Apis\Internal\Http::$transport;
+        \BrasilInterface\Apis\Internal\Http::$transport = static fn(): \BrasilInterface\Apis\Internal\Reply => new \BrasilInterface\Apis\Internal\Reply(429, '', '7');
+        try {
+            self::assertSame(
+                ['error' => [
+                    'kind' => 'rate_limited',
+                    'function' => 'ibge.listStates',
+                    'message' => 'ibge.listStates: HTTP 429',
+                    'rule' => null,
+                    'field' => null,
+                    'retryAfter' => 7,
+                ]],
+                Respond::line('{"fn":"ibge.listStates","options":{"baseUrl":"https://api.example"}}'),
+            );
+        } finally {
+            \BrasilInterface\Apis\Internal\Http::$transport = $seconds;
+        }
+    }
+
+    public function testAnUndeclaredOptionIsInvalidArgumentNamingTheKey(): void
+    {
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'ibge.listStates',
+                'message' => 'ibge.listStates: unknown option mode',
+                'rule' => null,
+                'field' => 'mode',
+            ]],
+            Respond::line('{"fn":"ibge.listStates","options":{"mode":"strict"}}'),
+        );
+    }
+
+    public function testAListOfOptionsIsInvalidArgumentNamingOptions(): void
+    {
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'ibge.listStates',
+                'message' => 'ibge.listStates: options must be an object',
+                'rule' => null,
+                'field' => 'options',
+            ]],
+            Respond::line('{"fn":"ibge.listStates","options":[]}'),
+        );
+    }
+
+    public function testAnUnknownFunctionWithOptionsIsACrash(): void
+    {
+        self::assertSame(
+            ['crash' => 'LogicException: unknown function: nope.fn'],
+            Respond::line('{"fn":"nope.fn","options":{"x":1}}'),
+        );
+    }
+}

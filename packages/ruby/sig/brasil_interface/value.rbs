@@ -1,0 +1,4 @@
+module BrasilInterface
+  # A value the eval protocol can produce: JSON, plus the Symbol that eval makes from an enum string.
+  type value = String | Integer | Float | bool | nil | Symbol | Array[value] | Hash[String, value]
+end

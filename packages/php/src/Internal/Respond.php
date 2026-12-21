@@ -1,0 +1,64 @@
+<?php
+
+declare(strict_types=1);
+
+namespace BrasilInterface\Internal;
+
+use BrasilInterface\BrasilInterfaceException;
+use BrasilInterface\Generated\Registry;
+use Throwable;
+
+/** One eval request line (tools/conformance/PROTOCOL.md) to its response. Only BrasilInterfaceException is `error`. */
+final class Respond
+{
+    /** @return array<string, mixed> */
+    public static function line(string $line): array
+    {
+        try {
+            // Objects stay objects: an array here is a JSON list, which is not a record or an options object (C-OPT-1).
+            $req = \json_decode($line, false, 512, JSON_THROW_ON_ERROR);
+            $fn = $req instanceof \stdClass ? ($req->fn ?? null) : null;
+            $args = $req instanceof \stdClass ? ($req->args ?? []) : [];
+            if (!$req instanceof \stdClass || !\is_string($fn) || !\is_array($args)) {
+                throw new \LogicException('malformed request');
+            }
+
+            return ['returns' => Registry::call($fn, $args, self::optionsOf($fn, $req))];
+        } catch (BrasilInterfaceException $e) {
+            return ['error' => [
+                'kind' => $e->kind->value,
+                'function' => $e->function,
+                'message' => $e->getMessage(),
+                'rule' => $e->rule,
+                'field' => $e->field,
+            ]];
+        } catch (Throwable $e) {
+            return ['crash' => $e::class . ': ' . $e->getMessage()];
+        }
+    }
+
+    /**
+     * The options of a request (C-OPT-1): an object whose keys the function declares. A missing `options` is {}. A
+     * list, a string, a number or null is invalid_argument naming `options`; an undeclared key names itself.
+     *
+     * @return array<array-key, mixed>
+     */
+    private static function optionsOf(string $fn, \stdClass $req): array
+    {
+        if (!\property_exists($req, 'options')) {
+            return [];
+        }
+        $options = $req->options;
+        if (!$options instanceof \stdClass) {
+            throw BrasilInterfaceException::badArgument($fn, 'options', 'options must be an object');
+        }
+        $given = \get_object_vars($options);
+        foreach (\array_keys($given) as $key) {
+            if (!\in_array($key, Registry::options($fn), true)) {
+                throw BrasilInterfaceException::badArgument($fn, (string) $key, "unknown option {$key}");
+            }
+        }
+
+        return $given;
+    }
+}

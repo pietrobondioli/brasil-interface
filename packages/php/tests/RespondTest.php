@@ -1,0 +1,228 @@
+<?php
+
+declare(strict_types=1);
+
+namespace BrasilInterface\Tests;
+
+use BrasilInterface\Internal\Respond;
+use PHPUnit\Framework\TestCase;
+
+final class RespondTest extends TestCase
+{
+    public function testDefaultsMissingArgsAndOptions(): void
+    {
+        self::assertSame(['returns' => true], Respond::line('{"fn":"cpf.isValid","args":["52998224725"]}'));
+        $generated = Respond::line('{"fn":"cpf.generate"}');
+        self::assertArrayHasKey('returns', $generated);
+        self::assertIsString($generated['returns']);
+    }
+
+    public function testReportsAnUnknownFunctionAndAnyOtherFailureAsACrash(): void
+    {
+        self::assertSame(['crash' => 'LogicException: unknown function: nope.fn'], Respond::line('{"fn":"nope.fn"}'));
+        $notJson = Respond::line('not json');
+        self::assertArrayHasKey('crash', $notJson);
+        self::assertIsString($notJson['crash']);
+        self::assertStringStartsWith('JsonException:', $notJson['crash']);
+    }
+
+    public function testRejectsAMalformedRequest(): void
+    {
+        $malformed = ['crash' => 'LogicException: malformed request'];
+        self::assertSame($malformed, Respond::line('"cpf.isValid"'));
+        self::assertSame($malformed, Respond::line('[]'));
+        self::assertSame($malformed, Respond::line('{"fn":"cpf.isValid","args":"52998224725"}'));
+    }
+
+    public function testOptionsThatAreNotAnObjectAreInvalidArgumentNamingOptions(): void
+    {
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'cpf.isValid',
+                'message' => 'cpf.isValid: options must be an object',
+                'rule' => null,
+                'field' => 'options',
+            ]],
+            Respond::line('{"fn":"cpf.isValid","options":"strict"}'),
+        );
+    }
+
+    public function testAnOptionOfTheWrongTypeIsInvalidArgument(): void
+    {
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'cpf.format',
+                'message' => 'cpf.format: obfuscate must be true or false',
+                'rule' => null,
+                'field' => 'obfuscate',
+            ]],
+            Respond::line('{"fn":"cpf.format","args":["52998224725"],"options":{"obfuscate":"yes"}}'),
+        );
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'voterId.isValid',
+                'message' => 'voterId.isValid: mode must be a string',
+                'rule' => null,
+                'field' => 'mode',
+            ]],
+            Respond::line('{"fn":"voterId.isValid","args":["102345670388"],"options":{"mode":true}}'),
+        );
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'date.isHoliday',
+                'message' => 'date.isHoliday: uf must be a string',
+                'rule' => null,
+                'field' => 'uf',
+            ]],
+            Respond::line('{"fn":"date.isHoliday","args":["2026-01-01"],"options":{"uf":5}}'),
+        );
+    }
+
+    public function testBrasilInterfaceErrorsCarryTheFiveFields(): void
+    {
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_check_digit',
+                'function' => 'cpf.getInfo',
+                'message' => 'cpf.getInfo: check digits do not match',
+                'rule' => null,
+                'field' => null,
+            ]],
+            Respond::line('{"fn":"cpf.getInfo","args":["52998224726"]}'),
+        );
+    }
+
+    public function testNonObjectRequestsAndNonStringFunctionsAreMalformed(): void
+    {
+        $malformed = ['crash' => 'LogicException: malformed request'];
+        self::assertSame($malformed, Respond::line('5'));
+        self::assertSame($malformed, Respond::line('null'));
+        self::assertSame($malformed, Respond::line('{"fn":5}'));
+    }
+
+    public function testAPixArgumentThatIsNotAnObjectIsInvalidArgumentNamingFields(): void
+    {
+        foreach (['null', '42', '"x"', '[]', '[{}]'] as $record) {
+            self::assertSame(
+                ['error' => [
+                    'kind' => 'invalid_argument',
+                    'function' => 'pixCode.build',
+                    'message' => 'pixCode.build: fields must be an object',
+                    'rule' => null,
+                    'field' => 'fields',
+                ]],
+                Respond::line('{"fn":"pixCode.build","args":[' . $record . ']}'),
+            );
+        }
+    }
+
+    public function testAnEnumOptionReachesTheLibraryAsItsCase(): void
+    {
+        self::assertSame(
+            ['returns' => 'catorze reais'],
+            Respond::line('{"fn":"currency.convertToWords","args":["14"],"options":{"fourteen":"catorze"}}'),
+        );
+    }
+
+    public function testAPixFieldOfTheWrongTypeIsInvalidArgument(): void
+    {
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'pixCode.build',
+                'message' => 'pixCode.build: pixKey must be a string',
+                'rule' => null,
+                'field' => 'pixKey',
+            ]],
+            Respond::line('{"fn":"pixCode.build","args":[{"pixKey":5,"merchantName":"A","merchantCity":"B"}]}'),
+        );
+    }
+
+    public function testAnUndeclaredOptionIsInvalidArgumentNamingTheKey(): void
+    {
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'cpf.parse',
+                'message' => 'cpf.parse: unknown option mode',
+                'rule' => null,
+                'field' => 'mode',
+            ]],
+            Respond::line('{"fn":"cpf.parse","args":["52998224725"],"options":{"mode":"strict"}}'),
+        );
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'cpf.format',
+                'message' => 'cpf.format: unknown option nope',
+                'rule' => null,
+                'field' => 'nope',
+            ]],
+            Respond::line('{"fn":"cpf.format","args":["52998224725"],"options":{"obfuscate":true,"nope":1}}'),
+        );
+    }
+
+    public function testAnOptionsValueThatIsNotAnObjectIsInvalidArgumentNamingOptions(): void
+    {
+        foreach (['[]', '[1]', '"x"', '5', 'null'] as $options) {
+            self::assertSame(
+                ['error' => [
+                    'kind' => 'invalid_argument',
+                    'function' => 'cpf.format',
+                    'message' => 'cpf.format: options must be an object',
+                    'rule' => null,
+                    'field' => 'options',
+                ]],
+                Respond::line('{"fn":"cpf.format","args":["52998224725"],"options":' . $options . '}'),
+            );
+        }
+    }
+
+    public function testAMissingOptionsIsTheSameAsAnEmptyObject(): void
+    {
+        self::assertSame(
+            Respond::line('{"fn":"cpf.format","args":["52998224725"]}'),
+            Respond::line('{"fn":"cpf.format","args":["52998224725"],"options":{}}'),
+        );
+    }
+
+    public function testAnUndeclaredRecordFieldIsInvalidArgumentNamingTheField(): void
+    {
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'pixCode.build',
+                'message' => 'pixCode.build: unknown field ammount',
+                'rule' => null,
+                'field' => 'ammount',
+            ]],
+            Respond::line('{"fn":"pixCode.build","args":[{"pixKey":"k","merchantName":"A","merchantCity":"B","ammount":"1"}]}'),
+        );
+    }
+
+    public function testAnUnknownFunctionWithOptionsIsACrash(): void
+    {
+        self::assertSame(
+            ['crash' => 'LogicException: unknown function: nope.fn'],
+            Respond::line('{"fn":"nope.fn","options":{"x":1}}'),
+        );
+    }
+
+    public function testAnEmptyRecordFailsOnItsFirstField(): void
+    {
+        self::assertSame(
+            ['error' => [
+                'kind' => 'invalid_argument',
+                'function' => 'pixCode.build',
+                'message' => 'pixCode.build: bad pixKey',
+                'rule' => null,
+                'field' => 'pixKey',
+            ]],
+            Respond::line('{"fn":"pixCode.build","args":[{}]}'),
+        );
+    }
+}

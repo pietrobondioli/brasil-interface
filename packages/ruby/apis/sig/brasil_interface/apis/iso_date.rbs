@@ -1,0 +1,13 @@
+module BrasilInterface
+  module Apis
+    module IsoDate
+      ISO: Regexp
+      FIRST: Integer
+      LAST: Integer
+
+      def self?.parse_day: (untyped value) -> Integer?
+      def self?.iso_date: (Integer day) -> String
+      def self?.ten_years_later: (Integer day) -> Integer
+    end
+  end
+end

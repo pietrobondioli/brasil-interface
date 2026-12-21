@@ -1,0 +1,10 @@
+# What a Composer archive leaves out: the eval program of the conformance runner, and the tests and tools.
+/bin export-ignore
+/src/Internal/Respond.php export-ignore
+/src/Generated/Registry.php export-ignore
+/tests export-ignore
+/conformance.json export-ignore
+/infection.json5 export-ignore
+/Makefile export-ignore
+/phpstan.neon.dist export-ignore
+/phpunit.xml.dist export-ignore

@@ -38,7 +38,7 @@ const WEB_ROOT = /^https?:\/\/(?![/?#])[!"$->@-~]+$/iu;
 const USER_AGENT = /^ *[!-~][ -~]*$/u;
 const FINAL_SLASH = /\/$/u;
 const SECONDS = /^[0-9]+$/u;
-const SPACES_AROUND = /^[ \t]+|[ \t]+$/gu;
+const SPACES_AROUND = /^[ \t]+|(?<![ \t])[ \t]+$/gu; // the lookbehind keeps a long run inside linear
 /** The three formats of RFC 9110, section 5.6.7: `Sun, 06 Nov 1994`, `Sunday, 06-Nov-94` and `Sun Nov  6 ... 1994`. */
 const HTTP_DATES = [
   /^[A-Z][a-z]{2}, (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) (?<year>[0-9]{4}) (?<time>[0-9:]{8}) GMT$/u,

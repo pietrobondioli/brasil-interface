@@ -1,0 +1,215 @@
+using System.Globalization;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+
+namespace BrasilInterface.Apis;
+
+/// <summary>Where and how one call sends its requests. Fn is the spec id its errors carry.</summary>
+internal sealed record Client(string Fn, string BaseUrl, TimeSpan Timeout, string UserAgent);
+
+/// <summary>A 2xx or 404 reply, or any other reply that is not an error yet (502 is retried).</summary>
+internal sealed record Reply(int Status, string Text);
+
+/// <summary>GET with the C-NET-3 rules: at most two retries, after 1 s and 2 s; redirects are never followed.</summary>
+internal static class Http
+{
+    internal const string Version = "0.1.0";
+    private static readonly TimeSpan[] Waits = [TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(2)];
+    private static readonly int[] RetryStatus = [502, 503, 504];
+    private static readonly TimeSpan LongestTimer = TimeSpan.FromMilliseconds(int.MaxValue);
+
+    // Printable ASCII and not only spaces: .NET sends a line break as it is, which starts another header (C-NET-2).
+    private static readonly Regex AgentForm = new(@"\A *[!-~][ -~]*\z", RegexOptions.CultureInvariant);
+    private static readonly Regex UrlForm = new(@"\A[!-~]+\z", RegexOptions.CultureInvariant);
+    private static readonly Regex SecondsForm = new(@"\A[0-9]+\z", RegexOptions.CultureInvariant);
+
+    // The three forms of an HTTP date (RFC 9110, section 5.6.7). Names are read as English text, never by culture.
+    private static readonly Regex[] DateForms =
+    [
+        new(@"\A[A-Z][a-z]{2}, (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) (?<year>[0-9]{4}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT\z", RegexOptions.CultureInvariant),
+        new(@"\A[A-Z][a-z]{5,8}, (?<day>[0-9]{2})-(?<month>[A-Z][a-z]{2})-(?<year>[0-9]{2}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT\z", RegexOptions.CultureInvariant),
+        new(@"\A[A-Z][a-z]{2} (?<month>[A-Z][a-z]{2}) (?<day>[ 0-9][0-9]) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) (?<year>[0-9]{4})\z", RegexOptions.CultureInvariant),
+    ];
+    private static readonly string[] Months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    /// <summary>The shared transport. Its own deadline is off: each request sets its own (C-NET-2). Tests replace it to see the default hosts without a live call.</summary>
+    internal static HttpClient Shared { get; set; } = new(new OneTryHandler())
+    {
+        Timeout = System.Threading.Timeout.InfiniteTimeSpan,
+    };
+
+    /// <summary>The client for a call, or invalid_argument for a bad timeout, baseUrl or userAgent, before any request (C-NET-2).</summary>
+    internal static Client ClientOf(string fn, string defaultRoot, ClientOptions? options)
+    {
+        ClientOptions given = options ?? new ClientOptions();
+        if (given.Timeout <= TimeSpan.Zero)
+        {
+            throw BrasilInterfaceApiException.BadArgument(fn, "timeout", "timeout must be above 0");
+        }
+
+        // OriginalString, not Query: a bare ? or # leaves no query or fragment to read, and the path would be swallowed.
+        Uri? baseUrl = given.BaseUrl;
+        if (baseUrl is not null && (!baseUrl.IsAbsoluteUri || baseUrl.Scheme is not ("http" or "https") || baseUrl.Host.Length == 0 || baseUrl.Port == 0 || !UrlForm.IsMatch(baseUrl.OriginalString) || baseUrl.OriginalString.IndexOfAny(['?', '#']) >= 0))
+        {
+            throw BrasilInterfaceApiException.BadArgument(fn, "baseUrl", "baseUrl must be an absolute http or https URL with a host and no ? or #");
+        }
+
+        string agent = given.UserAgent ?? $"brasil-interface/{Version}";
+        if (!AgentForm.IsMatch(agent))
+        {
+            throw BrasilInterfaceApiException.BadArgument(fn, "userAgent", "userAgent must be printable ASCII");
+        }
+
+        string root = baseUrl?.AbsoluteUri ?? defaultRoot;
+        return new Client(fn, root.EndsWith('/') ? root[..^1] : root, given.Timeout, agent);
+    }
+
+    /// <summary>Seconds or an HTTP date give the wait, 0 for a date in the past; text in neither form gives null (C-NET-3).</summary>
+    internal static TimeSpan? RetryAfterOf(string header)
+    {
+        string text = header.Trim(' ', '\t');
+        if (SecondsForm.IsMatch(text))
+        {
+            double seconds = double.Parse(text, CultureInfo.InvariantCulture);
+            return seconds >= TimeSpan.MaxValue.TotalSeconds ? TimeSpan.MaxValue : TimeSpan.FromSeconds(seconds);
+        }
+
+        if (HttpDateOf(text) is not { } when)
+        {
+            return null;
+        }
+
+        TimeSpan wait = when - DateTimeOffset.UtcNow;
+        return wait > TimeSpan.Zero ? wait : TimeSpan.Zero;
+    }
+
+    /// <summary>The instant of an HTTP date in one of its three forms, or null for other text or a date that does not exist.</summary>
+    private static DateTimeOffset? HttpDateOf(string text)
+    {
+        Match? match = DateForms.Select(form => form.Match(text)).FirstOrDefault(found => found.Success);
+        if (match is null)
+        {
+            return null;
+        }
+
+        int year = int.Parse(match.Groups["year"].Value, CultureInfo.InvariantCulture);
+        if (match.Groups["year"].Length == 2)
+        {
+            year = FullYear(year);
+        }
+
+        string[] clock = match.Groups["time"].Value.Split(':');
+        try
+        {
+            // A month of 0 (an unknown name) or a day or hour out of range throws: the date gives none.
+            return new DateTimeOffset(
+                year,
+                Array.IndexOf(Months, match.Groups["month"].Value) + 1,
+                int.Parse(match.Groups["day"].Value, CultureInfo.InvariantCulture),
+                int.Parse(clock[0], CultureInfo.InvariantCulture),
+                int.Parse(clock[1], CultureInfo.InvariantCulture),
+                int.Parse(clock[2], CultureInfo.InvariantCulture),
+                TimeSpan.Zero);
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>A two-digit year is in this century, or in the last one when that would be over 50 years ahead (C-NET-3). DateTime.Year is always Gregorian.</summary>
+    private static int FullYear(int year)
+    {
+        int now = DateTime.UtcNow.Year;
+        int near = now - now % 100 + year;
+        return near > now + 50 ? near - 100 : near;
+    }
+
+    /// <summary>One request, with no retry. A 429 raises here; any other status comes back.</summary>
+    private static async Task<Reply> SendAsync(HttpClient http, Client client, string path)
+    {
+        TimeSpan deadline = client.Timeout < LongestTimer ? client.Timeout : LongestTimer;
+        using var cancel = new CancellationTokenSource(deadline);
+        try
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, client.BaseUrl + path);
+            request.Headers.TryAddWithoutValidation("Accept", "application/json");
+            request.Headers.TryAddWithoutValidation("User-Agent", client.UserAgent);
+            using HttpResponseMessage response = await http.SendAsync(request, cancel.Token).ConfigureAwait(false);
+            if (response.StatusCode == System.Net.HttpStatusCode.TooManyRequests)
+            {
+                // NonValidated gives the header as the server sent it; the typed RetryAfter would reformat some forms.
+                string header = response.Headers.NonValidated.TryGetValues("Retry-After", out var values) ? values.First() : "";
+                throw new BrasilInterfaceApiException(ApiErrorKind.RateLimited, client.Fn, $"{client.Fn}: HTTP 429", RetryAfterOf(header));
+            }
+
+            string text = await response.Content.ReadAsStringAsync(cancel.Token).ConfigureAwait(false);
+            return new Reply((int)response.StatusCode, text);
+        }
+        catch (Exception e) when (e is HttpRequestException or IOException or OperationCanceledException)
+        {
+            ApiErrorKind kind = cancel.IsCancellationRequested ? ApiErrorKind.Timeout : ApiErrorKind.Network;
+            throw new BrasilInterfaceApiException(kind, client.Fn, $"{client.Fn}: {kind}", inner: e);
+        }
+    }
+
+    /// <summary>GET with the retries. Gives a 2xx or 404 reply, and raises for anything else.</summary>
+    internal static async Task<Reply> GetAsync(HttpClient http, Client client, string path)
+    {
+        for (int attempt = 0; ; attempt++)
+        {
+            BrasilInterfaceApiException failure;
+            try
+            {
+                Reply reply = await SendAsync(http, client, path).ConfigureAwait(false);
+                if ((reply.Status is >= 200 and < 300) || reply.Status == 404)
+                {
+                    return reply;
+                }
+
+                failure = new BrasilInterfaceApiException(ApiErrorKind.Upstream, client.Fn, $"{client.Fn}: HTTP {reply.Status}");
+                if (!RetryStatus.Contains(reply.Status))
+                {
+                    throw failure;
+                }
+            }
+            catch (BrasilInterfaceApiException e) when (e.Kind is ApiErrorKind.Network or ApiErrorKind.Timeout)
+            {
+                failure = e;
+            }
+
+            if (attempt == Waits.Length)
+            {
+                throw failure;
+            }
+
+            await Task.Delay(Waits[attempt]).ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>The JSON of a reply body, or null when it is not JSON. No reply shape accepts null.</summary>
+    internal static JsonElement? JsonOf(string text)
+    {
+        try
+        {
+            using JsonDocument document = JsonDocument.Parse(text);
+            return document.RootElement.Clone();
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>The JSON of a 2xx reply. A 404 raises not_found.</summary>
+    internal static async Task<JsonElement?> GetJsonAsync(HttpClient http, Client client, string path)
+    {
+        Reply reply = await GetAsync(http, client, path).ConfigureAwait(false);
+        if (reply.Status == 404)
+        {
+            throw new BrasilInterfaceApiException(ApiErrorKind.NotFound, client.Fn, $"{client.Fn}: HTTP 404");
+        }
+
+        return JsonOf(reply.Text);
+    }
+}

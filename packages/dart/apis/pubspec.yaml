@@ -1,0 +1,13 @@
+name: brasil_interface_apis
+description: "Network clients for Brazilian public data: BCB SGS series and IBGE localities. Standalone: no dependency on brasil_interface."
+version: 0.1.0
+publish_to: none
+# pub.dev reads the licence from a LICENSE file, not from here. The licence is MIT (LICENSE at the repo root): copy that
+# file next to this one before a release.
+
+environment:
+  sdk: ^3.14.0
+dev_dependencies:
+  coverage: 1.16.2
+  test: 1.34.0
+  very_good_analysis: 11.1.0

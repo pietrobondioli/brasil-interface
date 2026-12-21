@@ -1,0 +1,7 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative "../lib/brasil_interface/apis"
+require_relative "../lib/brasil_interface/apis/eval"
+
+BrasilInterface::Apis::Eval.run($stdin, $stdout)

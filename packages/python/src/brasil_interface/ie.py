@@ -1,0 +1,57 @@
+# Copyright 2023-2026 Pietro Bondioli
+"""State registration, Sao Paulo only (ie.R1 to ie.R9). The other 26 UFs are on hold."""
+
+import re
+from typing import Final
+
+from brasil_interface._digits import char_value, mask, weighted_sum
+from brasil_interface._normalise import Shape, canonical, canonical_or_raise
+from brasil_interface._options import Mode, check_mode
+from brasil_interface._uf import uf_of
+from brasil_interface.errors import BrasilInterfaceError, ErrorKind
+
+# ie.R2: 12 digits (commercial), or P and 12 digits (rural producer).
+SHAPE: Final = Shape(separators=".-/ ", pattern=re.compile(r"P?[0-9]{12}"), upper=True)
+LENGTH: Final = 12  # digits in the commercial form
+COMMERCIAL_MASK: Final = "ddd.ddd.ddd.ddd"
+RURAL_MASK: Final = "d-dddddddd.d/ddd"  # the P is written as d: each d takes the next character
+W1: Final = (1, 3, 4, 5, 6, 7, 8, 10)
+W2: Final = (3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2)
+
+
+def _require_sp(fn: str, uf: str) -> None:
+    """Raise unless the UF is SP, the only one with written rules (ie.R1). Runs before the value."""
+    if uf_of(fn, uf) != "SP":
+        raise BrasilInterfaceError(ErrorKind.UNSUPPORTED, fn, f"{fn}: only SP has rules")
+
+
+def _digit(chars: str, weights: tuple[int, ...]) -> int:
+    """Return the last digit of the sum mod 11, so remainder 10 gives 0 (ie.R3 to R5)."""
+    return (weighted_sum(chars, weights) % 11) % 10
+
+
+def _check_digits_ok(s: str) -> bool:
+    if len(s) == LENGTH:
+        return _digit(s[:8], W1) == char_value(s[8]) and _digit(s[:11], W2) == char_value(s[11])
+    return _digit(s[1:9], W1) == char_value(s[9])
+
+
+def is_valid(value: str, uf: str, *, mode: Mode = "permissive") -> bool:
+    """Return whether `value` is a valid SP registration. `mode` changes nothing (ie.R8)."""
+    check_mode("ie.isValid", mode)
+    _require_sp("ie.isValid", uf)
+    s = canonical(value, SHAPE)
+    return s is not None and _check_digits_ok(s)
+
+
+def format(value: str, uf: str) -> str:
+    """Return the SP mask of the registration (ie.R7)."""
+    _require_sp("ie.format", uf)
+    s = canonical_or_raise("ie.format", value, SHAPE)
+    return mask(COMMERCIAL_MASK if len(s) == LENGTH else RURAL_MASK, s)
+
+
+def parse(value: str, uf: str) -> str:
+    """Return the canonical form: 12 digits, or P and 12 digits (ie.R6)."""
+    _require_sp("ie.parse", uf)
+    return canonical_or_raise("ie.parse", value, SHAPE)

@@ -1,0 +1,177 @@
+# frozen_string_literal: true
+
+require "test_helper"
+require_relative "support"
+require "brasil_interface/apis"
+require "socket"
+
+# The client against a local socket that answers each connection with a raw reply, for what the replay
+# fixtures cannot show: a reply that never comes, a truncated body, and the default base URL.
+class ApisHttpTest < Minitest::Test
+  Http = BrasilInterface::Apis::Http
+
+  # The request line and headers of a connection, up to the blank line.
+  def read_head(socket)
+    lines = []
+    while (line = socket.gets) && line != "\r\n"
+      lines << line
+    end
+    lines
+  end
+
+  # Answers every connection with `reply` (nil: never answers, and holds the connection open).
+  def with_server(reply)
+    server = TCPServer.new("127.0.0.1", 0)
+    thread = Thread.new do
+      loop do
+        socket = server.accept
+        read_head(socket)
+        reply.nil? ? sleep : socket.write(reply)
+        socket.close
+      end
+    end
+    yield "http://127.0.0.1:#{server.addr[1]}"
+  ensure
+    thread&.kill
+    server&.close
+  end
+
+  def ok(body)
+    "HTTP/1.1 200 OK\r\nContent-Length: #{body.bytesize}\r\nConnection: close\r\n\r\n#{body}"
+  end
+
+  def failure_of
+    yield
+  rescue BrasilInterface::ApiError => e
+    e
+  else
+    raise "expected an ApiError"
+  end
+
+  def test_client_refuses_a_bad_option_value_before_any_request_and_names_it
+    {{base_url: 1} => "baseUrl", {user_agent: nil} => "userAgent", {timeout: 0} => "timeout",
+     {timeout: -1} => "timeout", {timeout: "5"} => "timeout"}.each do |options, field|
+      error = failure_of { Http.client("f.id", "https://d", **options) }
+
+      assert_equal [:invalid_argument, field], [error.kind, error.field]
+      assert_equal "f.id", error.function
+    end
+  end
+
+  def test_client_drops_one_final_slash
+    assert_equal "https://d/x", Http.client("f", "https://d/x/").base_url
+    assert_equal "https://d/", Http.client("f", "https://d//").base_url
+  end
+
+  def test_client_clamps_a_long_timeout_and_defaults_the_rest
+    assert_equal Http::LONGEST_TIMEOUT, Http.client("f", "https://d", timeout: 10**30).timeout
+    assert_equal Http::DEFAULT_TIMEOUT, Http.client("f", "https://d").timeout
+    assert_equal Http::USER_AGENT, Http.client("f", "https://d").user_agent
+  end
+
+  def test_retry_after_reads_seconds_and_trims_spaces_and_tabs
+    assert_equal 30, Http.retry_after("30")
+    assert_equal 30, Http.retry_after(" \t30 \t")
+  end
+
+  def test_retry_after_reads_the_three_http_date_forms
+    assert_equal 0, Http.retry_after("Sun, 06 Nov 1994 08:49:37 GMT")
+    assert_equal 0, Http.retry_after("Sunday, 06-Nov-94 08:49:37 GMT")
+    assert_equal 0, Http.retry_after("Sun Nov  6 08:49:37 1994")
+  end
+
+  def test_retry_after_trims_spaces_and_tabs_around_an_http_date
+    assert_equal 0, Http.retry_after("\tSun Nov  6 08:49:37 1994 ")
+  end
+
+  def test_retry_after_counts_a_future_date_from_now_in_each_form
+    later = Time.now.utc + 120
+
+    assert_operator Http.retry_after(later.strftime("%a, %d %b %Y %H:%M:%S GMT")), :>=, 118
+    assert_operator Http.retry_after(later.strftime("%A, %d-%b-%y %H:%M:%S GMT")), :>=, 118
+    assert_operator Http.retry_after(later.strftime("%a %b %e %H:%M:%S %Y")), :>=, 118
+  end
+
+  def test_a_two_digit_year_is_this_century_or_the_one_before_when_50_years_ahead
+    this_year = Time.now.utc.year
+    century = this_year - (this_year % 100)
+
+    assert_equal century + 30, Http.full_year(30)
+    assert_equal century - 6, Http.full_year(94)
+  end
+
+  def test_retry_after_gives_nil_for_text_in_neither_form
+    assert_nil Http.retry_after("soon")
+    assert_nil Http.retry_after(nil)
+    assert_nil Http.retry_after("Funday, 06 Nov 2027 08:49:37 GMT")
+  end
+
+  def test_retry_after_gives_nil_for_a_date_that_is_not_real
+    assert_nil Http.retry_after("Sun, 31 Feb 2027 08:49:37 GMT")
+    assert_nil Http.retry_after("Sun, 06 Foo 2027 08:49:37 GMT")
+    assert_nil Http.retry_after("Sun, 06 Nov 2027 24:00:00 GMT")
+  end
+
+  def test_json_of_is_nil_for_text_that_is_not_json
+    assert_nil Http.json_of("<html>")
+    assert_equal [1], Http.json_of("[1]")
+  end
+
+  def test_a_reply_that_never_comes_is_a_timeout_after_three_tries
+    with_server(nil) do |base|
+      error = failure_of { BrasilInterface::Ibge.list_regions(base_url: base, timeout: 0.2) }
+
+      assert_equal :timeout, error.kind
+      assert_equal "ibge.listRegions", error.function
+    end
+  end
+
+  def test_a_base_url_that_is_not_an_absolute_http_url_is_invalid_before_any_request
+    bases = [
+      "", "relative/path", "ftp://example.invalid/", "https://", "https:host", "https:///host", "http:/d", "https://a b", "https://[",
+      "http://h?", "http://h#", "http://h?x", "http://h#x", "http://h:0", "http://h:65536"
+    ]
+    bases.each do |base|
+      error = failure_of { BrasilInterface::Ibge.list_regions(base_url: base) }
+
+      assert_equal [:invalid_argument, "baseUrl"], [error.kind, error.field], base
+      assert_equal "ibge.listRegions", error.function
+    end
+  end
+
+  def test_a_base_url_with_an_http_scheme_and_a_host_is_accepted
+    assert_equal "http://127.0.0.1:8080", Http.client("f", "https://d", base_url: "http://127.0.0.1:8080/").base_url
+    assert_equal "HTTPS://d", Http.client("f", "https://d", base_url: "HTTPS://d").base_url
+  end
+
+  def test_the_default_base_url_and_user_agent_are_sent
+    seen = []
+    ApisSupport::Transport.answer = lambda { |client, path|
+      seen << [client.base_url, path, client.user_agent]
+      Http::Reply.new(status: 200, retry_after: nil, text: "[]")
+    }
+
+    assert_empty BrasilInterface::Ibge.list_regions
+    assert_equal [["https://servicodados.ibge.gov.br", "/api/v1/localidades/regioes", Http::USER_AGENT]], seen
+  ensure
+    ApisSupport::Transport.answer = nil
+  end
+
+  def test_the_request_carries_the_json_accept_header_and_the_user_agent
+    server = TCPServer.new("127.0.0.1", 0)
+    thread = Thread.new do
+      socket = server.accept
+      request = read_head(socket)
+      socket.write(ok("[]"))
+      socket.close
+      request
+    end
+    BrasilInterface::Ibge.list_regions(base_url: "http://127.0.0.1:#{server.addr[1]}", user_agent: "app/1")
+    request = thread.value
+
+    assert_includes request, "User-Agent: app/1\r\n"
+    assert_includes request, "Accept: application/json\r\n"
+  ensure
+    server&.close
+  end
+end

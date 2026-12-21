@@ -1,0 +1,252 @@
+<?php
+
+declare(strict_types=1);
+
+namespace BrasilInterface;
+
+use BrasilInterface\Internal\Digits;
+use BrasilInterface\Internal\Isodate;
+use BrasilInterface\Internal\Normalise;
+
+/**
+ * Boleto bancario and arrecadacao codes: the 44-digit barcode and the payment line (boleto.R1 to boleto.R22).
+ *
+ * Text arguments are `mixed` on purpose: a value that is not a string is not valid, never a `\TypeError` (C-NORM-1).
+ */
+final class Boleto
+{
+    // R1, R3, R8: a barcode or a bancario line, or an arrecadacao barcode or line (first digit 8, third 6 to 9).
+    private const SHAPE = '/\A(?:8[0-9][6-9][0-9]{41}(?:[0-9]{4})?|[0-79][0-9]{43}(?:[0-9]{3})?)\z/';
+    private const BARCODE = '/\A[0-9]{44}\z/';
+    private const SEPARATORS = '.- ';
+    private const BANK_LINE = 47;
+    private const SLIP_LINE = 48;
+    /** The three fields of a bancario line that end in a check digit, as [start, length] (R6). */
+    private const BANK_FIELDS = [[0, 10], [10, 11], [21, 11]];
+    private const SLIP_BLOCKS = [0, 12, 24, 36];
+    private const CYCLE = 9000;
+
+    /** The 44-digit barcode, no check digit checked (R15). */
+    public static function parse(mixed $value): string
+    {
+        return Normalise::canonicalOrThrow('boleto.parse', $value, self::SEPARATORS, self::BARCODE);
+    }
+
+    public static function isValid(mixed $value): bool
+    {
+        $reading = self::read($value);
+
+        return $reading !== null && $reading[1];
+    }
+
+    /**
+     * The fields of a barcode or payment line. `asOf` (an ISO date) picks the due-date window (boleto.R19).
+     */
+    public static function getInfo(mixed $value, ?string $asOf = null): BoletoInfo
+    {
+        $from = self::windowStart($asOf);
+        $reading = self::read($value);
+        if ($reading === null) {
+            throw self::fail(ErrorKind::InvalidInput, 'value is not a barcode or a payment line');
+        }
+        [$barcode, $digitsOk] = $reading;
+        if (!$digitsOk) {
+            throw self::fail(ErrorKind::InvalidCheckDigit, 'check digits do not match');
+        }
+        if (\str_starts_with($barcode, '8')) {
+            return self::slipInfo($barcode);
+        }
+        $bankCode = \substr($barcode, 0, 3);
+        if ($bankCode === '988') {
+            throw self::fail(ErrorKind::Unsupported, 'the fields of bank 988 are on hold');
+        }
+
+        return new BoletoInfo(
+            type: 'bancario',
+            bankCode: $bankCode,
+            currency: $barcode[3],
+            dueDate: self::dueDate((int) \substr($barcode, 5, 4), $from),
+            amount: self::amountOf(\substr($barcode, 9, 10)),
+            freeField: \substr($barcode, 19),
+            segment: null,
+            valueType: null,
+            reference: null,
+            companyId: null,
+        );
+    }
+
+    /**
+     * The barcode behind a value, and whether its check digits match; null for a bad shape.
+     *
+     * @return array{string, bool}|null
+     */
+    private static function read(mixed $value): ?array
+    {
+        $s = Normalise::canonical($value, self::SEPARATORS, self::SHAPE);
+        if ($s === null) {
+            return null;
+        }
+        $barcode = self::barcodeOf($s);
+        $bank = !\str_starts_with($s, '8');
+        $dvAt = $bank ? 4 : 3;
+        $rest = \substr($barcode, 0, $dvAt) . \substr($barcode, $dvAt + 1);
+        $dv = Digits::value($barcode, $dvAt);
+        if ($bank) {
+            $fields = \strlen($s) === self::BANK_LINE ? self::slices($s, self::BANK_FIELDS) : [];
+            // R4: where mod 11 gives 0 for the other digits, a bancario DAC is 1.
+            $dac = Digits::mod11(self::cyclicSum($rest));
+            if ($dac === 0) {
+                $dac = 1;
+            }
+
+            return [$barcode, $dac === $dv && self::partsOk($fields, true)];
+        }
+        $blocks = \strlen($s) === self::SLIP_LINE ? self::slices($s, \array_map(static fn(int $at): array => [$at, 12], self::SLIP_BLOCKS)) : [];
+        $mod10 = \str_contains('67', $s[2]);
+
+        return [$barcode, self::checkOf($mod10, $rest) === $dv && self::partsOk($blocks, $mod10)];
+    }
+
+    /** The 44 digits of the barcode behind a line, or the barcode itself (R6, R10). */
+    private static function barcodeOf(string $s): string
+    {
+        if (\strlen($s) === self::SLIP_LINE) {
+            return \implode('', self::slices($s, \array_map(static fn(int $at): array => [$at, 11], self::SLIP_BLOCKS)));
+        }
+        if (\strlen($s) === self::BANK_LINE) {
+            return \substr($s, 0, 4) . \substr($s, 32) . \substr($s, 4, 5) . \substr($s, 10, 10) . \substr($s, 21, 10);
+        }
+
+        return $s;
+    }
+
+    /**
+     * The pieces of a string as [start, length] pairs.
+     *
+     * @param list<array{int, int}> $spans
+     * @return list<string>
+     */
+    private static function slices(string $s, array $spans): array
+    {
+        return \array_map(static fn(array $span): string => \substr($s, $span[0], $span[1]), $spans);
+    }
+
+    /** Weighted sum with weights 2 to 9 from the right, repeated (boleto.R4, R9). */
+    private static function cyclicSum(string $s): int
+    {
+        $n = \strlen($s);
+        $weights = [];
+        for ($i = 0; $i < $n; $i++) {
+            $weights[] = 2 + (($n - 1 - $i) % 8);
+        }
+
+        return Digits::weightedSum($s, $weights);
+    }
+
+    /** Mod-10 digit, weights 2 and 1 from the right, products above 9 summed by their digits (boleto.R5, R9). */
+    private static function mod10(string $s): int
+    {
+        $sum = 0;
+        $n = \strlen($s);
+        for ($i = 0; $i < $n; $i++) {
+            $product = Digits::value($s, $n - 1 - $i) * ($i % 2 === 0 ? 2 : 1);
+            $sum += $product > 9 ? $product - 9 : $product;
+        }
+
+        return (10 - $sum % 10) % 10;
+    }
+
+    /** Mod-11 digit of the cyclic weighted sum (boleto.R4). */
+    private static function mod11Cyclic(string $s): int
+    {
+        return Digits::mod11(self::cyclicSum($s));
+    }
+
+    /** The check digit of a string: mod 10 when `$mod10`, else mod 11 of the cyclic sum. */
+    private static function checkOf(bool $mod10, string $s): int
+    {
+        return $mod10 ? self::mod10($s) : self::mod11Cyclic($s);
+    }
+
+    /**
+     * Every part ends in the check digit of the rest of it.
+     *
+     * @param list<string> $parts
+     */
+    private static function partsOk(array $parts, bool $mod10): bool
+    {
+        foreach ($parts as $p) {
+            if (self::checkOf($mod10, \substr($p, 0, -1)) !== Digits::value($p, \strlen($p) - 1)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /** Digits of centavos as an amount with two decimal places (boleto.R16, R22). */
+    private static function amountOf(string $cents): string
+    {
+        return (string) \preg_replace('/\A0+(?=[0-9])/', '', \substr($cents, 0, -2)) . '.' . \substr($cents, -2);
+    }
+
+    /** The first day of the window a due date is in: around `asOf`, or the last known cycle (boleto.R19). */
+    private static function windowStart(?string $asOf): int
+    {
+        if ($asOf === null) {
+            return Isodate::fromCivil(2025, 2, 22); // R19: factor 1000 again
+        }
+        $day = Isodate::parseDay($asOf);
+        if ($day === null) {
+            throw BrasilInterfaceException::badArgument('boleto.getInfo', 'asOf', 'asOf is not an ISO date');
+        }
+
+        return $day - \intdiv(self::CYCLE, 2) + 1;
+    }
+
+    /** The due date of a factor (boleto.R13, R18 to R20): the one in the 9000 days that start at `from`. */
+    private static function dueDate(int $factor, int $from): ?string
+    {
+        if ($factor === 0) {
+            return null;
+        }
+        if ($factor < 1000) {
+            throw self::fail(ErrorKind::InvalidInput, 'the due-date factor is not 0000 or 1000 to 9999');
+        }
+        $first = $from - Isodate::fromCivil(1997, 10, 7); // factor 0 (R13)
+        $day = $from + ((($factor - $first) % self::CYCLE) + self::CYCLE) % self::CYCLE;
+        if (!Isodate::inRange($day)) {
+            throw BrasilInterfaceException::badArgument('boleto.getInfo', 'asOf', 'asOf puts the due date outside years 0001 to 9999');
+        }
+
+        return Isodate::toIso($day);
+    }
+
+    /** The fields of an arrecadacao barcode (boleto.R21, R22). */
+    private static function slipInfo(string $barcode): BoletoInfo
+    {
+        $segment = $barcode[1];
+        $valueType = $barcode[2];
+        $value = \substr($barcode, 4, 11);
+        $isAmount = \str_contains('68', $valueType);
+        $companyEnd = $segment === '6' ? 23 : 19;
+
+        return new BoletoInfo(
+            type: 'arrecadacao',
+            bankCode: null,
+            currency: null,
+            dueDate: null,
+            amount: $isAmount ? self::amountOf($value) : null,
+            freeField: \substr($barcode, $companyEnd),
+            segment: $segment,
+            valueType: $valueType,
+            reference: $isAmount ? null : $value,
+            companyId: \substr($barcode, 15, $companyEnd - 15),
+        );
+    }
+
+    private static function fail(ErrorKind $kind, string $message): BrasilInterfaceException
+    {
+        return new BrasilInterfaceException($kind, 'boleto.getInfo', "boleto.getInfo: {$message}");
+    }
+}

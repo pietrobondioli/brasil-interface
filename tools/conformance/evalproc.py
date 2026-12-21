@@ -74,6 +74,9 @@ class EvalProc:
         return cast("Response", json.loads(line))
 
     def close(self) -> None:
-        """Close the request stream and wait for the program to exit."""
+        """Close the request stream and wait for the program to exit. A failure exit is an error."""
         self.stdin.close()
-        self.p.wait(timeout=30)
+        code = self.p.wait(timeout=30)
+        if code != 0:
+            msg = f"eval program exited with code {code} after its last answer"
+            raise RuntimeError(msg)

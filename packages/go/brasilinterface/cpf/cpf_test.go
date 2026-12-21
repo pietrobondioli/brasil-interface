@@ -1,0 +1,79 @@
+package cpf_test
+
+import (
+	"bytes"
+	"errors"
+	"testing"
+
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cpf"
+)
+
+func TestIsValid(t *testing.T) {
+	t.Parallel()
+	for _, v := range []string{"529.982.247-25", " 52998224725 ", "111.444.777-35"} {
+		if !cpf.IsValid(v) {
+			t.Errorf("IsValid(%q) = false, want true", v)
+		}
+	}
+	for _, v := range []string{"", "52998224726", "00000000000", "5299822472X", "５２９９８２２４７２５"} {
+		if cpf.IsValid(v) {
+			t.Errorf("IsValid(%q) = true, want false", v)
+		}
+	}
+}
+
+func TestFormat(t *testing.T) {
+	t.Parallel()
+	got, err := cpf.Format("52998224725")
+	if err != nil || got != "529.982.247-25" {
+		t.Fatalf("Format = %q, %v", got, err)
+	}
+	got, err = cpf.Format("52998224725", cpf.WithObfuscate(true))
+	if err != nil || got != "***.982.247-**" {
+		t.Fatalf("Format obfuscated = %q, %v", got, err)
+	}
+	if _, err := cpf.Format("123"); !errors.Is(err, brasilinterface.ErrInvalidInput) {
+		t.Fatalf("Format(short) error = %v, want invalid_input", err)
+	}
+}
+
+func TestGetInfo(t *testing.T) {
+	t.Parallel()
+	info, err := cpf.GetInfo("123.456.781-43")
+	if err != nil || info.FiscalRegion != "1" || len(info.States) != 5 {
+		t.Fatalf("GetInfo(region 1) = %+v, %v", info, err)
+	}
+	info, err = cpf.GetInfo("529.982.247-25")
+	if err != nil || info.FiscalRegion != "7" || len(info.States) != 0 {
+		t.Fatalf("GetInfo(region 7) = %+v, %v; want no states (DEC-76)", info, err)
+	}
+	if _, err := cpf.GetInfo("52998224726"); !errors.Is(err, brasilinterface.ErrInvalidCheckDigit) {
+		t.Fatalf("GetInfo(bad check digit) error = %v, want invalid_check_digit", err)
+	}
+	if _, err := cpf.GetInfo("00000000000"); !errors.Is(err, brasilinterface.ErrInvalidInput) {
+		t.Fatalf("GetInfo(all same) error = %v, want invalid_input", err)
+	}
+}
+
+func TestGenerateIsValid(t *testing.T) {
+	t.Parallel()
+	for range 200 {
+		if v := cpf.Generate(); !cpf.IsValid(v) {
+			t.Fatalf("Generate() = %q is not valid", v)
+		}
+	}
+	if v := cpf.Generate(cpf.WithFormatted(true)); len(v) != 14 || !cpf.IsValid(v) {
+		t.Fatalf("Generate(WithFormatted) = %q", v)
+	}
+}
+
+// TestGenerateRedrawsAnAllSameNumber scripts the draws: nine zero digits give 00000000000, which is all one
+// digit and is redrawn; the next nine digits give 52998224725.
+func TestGenerateRedrawsAnAllSameNumber(t *testing.T) {
+	t.Parallel()
+	script := append(make([]byte, 9), 5, 2, 9, 9, 8, 2, 2, 4, 7)
+	if got := cpf.GenerateFrom(bytes.NewReader(script)); got != "52998224725" {
+		t.Fatalf("GenerateFrom = %q, want 52998224725", got)
+	}
+}

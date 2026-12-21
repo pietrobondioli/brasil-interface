@@ -61,7 +61,7 @@ CORES: dict[str, Core] = {
     "ruby": Core(
         "packages/ruby/brasil_interface.gemspec",
         "packages/ruby/lib",
-        r"\b(Net::HTTP|Socket|URI\.open|open-uri)\b",
+        r"\b(Net::HTTP|\w*Socket|(TCP|UNIX)Server|URI\.open|open-uri)\b",
         r"brasil_interface/eval",
     ),
     "dart": Core("packages/dart/pubspec.yaml", "packages/dart/lib", r"HttpClient|Socket\b|package:http/"),

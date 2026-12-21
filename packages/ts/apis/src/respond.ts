@@ -6,12 +6,15 @@ import { registry } from "./generated/registry.js";
 interface Request {
   fn: string;
   args?: unknown[];
-  options?: Record<string, unknown>;
+  options?: unknown;
 }
 
-/** The options in this package's units: the protocol counts a timeout in seconds (C-NET-2). */
-function nativeOptions({ timeout, ...rest }: Record<string, unknown>): Record<string, unknown> {
-  return timeout === undefined ? rest : { ...rest, timeout: Number(timeout) * 1000 };
+/** The options in this package's units: the protocol counts a timeout in seconds (C-NET-2). A wrong type passes as it is. */
+function nativeOptions(options: unknown): unknown {
+  const timeout = (options as { timeout?: unknown } | null)?.timeout;
+  return typeof timeout === "number"
+    ? { ...(options as object), timeout: timeout * 1000 }
+    : options;
 }
 
 function errorReply(e: BrasilInterfaceApiError): unknown {
@@ -27,7 +30,8 @@ export async function respond(line: string): Promise<unknown> {
     if (entry === undefined) {
       return { crash: `unknown function: ${req.fn}` };
     }
-    return { returns: await entry.call(req.args ?? [], nativeOptions(req.options ?? {})) };
+    const { options = {} } = req;
+    return { returns: await entry.call(req.args ?? [], nativeOptions(options)) };
   } catch (e) {
     return e instanceof BrasilInterfaceApiError ? errorReply(e) : { crash: String(e) };
   }

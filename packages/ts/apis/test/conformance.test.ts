@@ -1,7 +1,7 @@
 // Every case of the network domains through respond(), the same handler the eval program uses, against
 // the replay server and compared the way tools/conformance/run.py compares.
 import { readFileSync } from "node:fs";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { respond } from "../src/respond.js";
 import { Replay, repoRoot } from "./replay.js";
 
@@ -23,6 +23,8 @@ const cases = FILES.flatMap(
 /** Retries sleep 3 seconds, and the timeout case waits 3 more. */
 const SLOWEST = 20_000;
 
+const NOT_EMPTY = /./u;
+
 /** The response run.py accepts. A Retry-After date is read a moment after the server wrote it. */
 function wanted(c: Case): unknown {
   if (c.expect.error === undefined) {
@@ -31,18 +33,22 @@ function wanted(c: Case): unknown {
   const { kind, retryAfter } = c.expect.error;
   const wait =
     typeof retryAfter === "number" ? expect.closeTo(retryAfter, -Math.log10(4)) : undefined;
-  return { error: { kind, function: c.fn, retryAfter: wait as unknown } };
+  const field: unknown = kind.startsWith("invalid_") ? expect.stringMatching(NOT_EMPTY) : null;
+  const message: unknown = expect.stringMatching(new RegExp(`^${c.fn}: .`, "u"));
+  return {
+    error: { kind, function: c.fn, message, rule: null, field, retryAfter: wait as unknown },
+  };
 }
 
-/** The part of a response run.py compares. `retryAfter` counts only when the case names it. */
+/** A response as it is compared: `retryAfter` counts only when the case names it. */
 function compared(c: Case, response: unknown): unknown {
   const { error } = response as { error?: Record<string, unknown> };
   if (error === undefined) {
     return response;
   }
-  const { kind, function: fn, retryAfter } = error;
+  const { retryAfter } = error;
   const named = c.expect.error?.retryAfter !== undefined;
-  return { error: { kind, function: fn, retryAfter: named ? retryAfter : undefined } };
+  return { error: { ...error, retryAfter: named ? retryAfter : undefined } };
 }
 
 let replay: Replay;
@@ -90,5 +96,22 @@ describe("respond", () => {
         field: "code",
       },
     });
+  });
+
+  it.each([
+    [null, "options"],
+    [[], "options"],
+    ["x", "options"],
+    [1, "options"],
+    [true, "options"],
+    [false, "options"],
+    [{ timeout: "1" }, "timeout"],
+    [{ timeout: null }, "timeout"],
+  ])("refuses the options %o, naming %s, with no request", async (options, field) => {
+    const request = vi.spyOn(globalThis, "fetch");
+    const line = JSON.stringify({ fn: "ibge.listStates", options });
+    expect(await respond(line)).toMatchObject({ error: { kind: "invalid_argument", field } });
+    expect(request).not.toHaveBeenCalled();
+    request.mockRestore();
   });
 });

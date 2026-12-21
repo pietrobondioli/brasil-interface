@@ -22,15 +22,20 @@ export function choiceOf<T extends string>(
   return choice;
 }
 
+/** Whether a value is an object and not null, a list or another built-in. */
+export function isRecord(value: unknown): value is object {
+  return Object.prototype.toString.call(value) === "[object Object]";
+}
+
 /** Options that are not a plain object, or a key the function does not declare, are `invalid_argument` (C-OPT-1). */
 export function rejectUndeclared(fn: string, declared: readonly string[], options: unknown): void {
   if (options === undefined) {
     return;
   }
-  if (Object.prototype.toString.call(options) !== "[object Object]") {
+  if (!isRecord(options)) {
     throw badArgument(fn, "options", "options must be an object");
   }
-  for (const key of Object.keys(options as object)) {
+  for (const key of Object.keys(options)) {
     if (!declared.includes(key)) {
       throw badArgument(fn, key, `unknown option ${key}`);
     }

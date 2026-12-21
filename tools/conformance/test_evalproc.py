@@ -25,6 +25,14 @@ def test_call_raises_when_the_program_exits(program: Callable[[str, str], list[s
     ev.close()
 
 
+def test_close_raises_when_the_program_fails_at_the_end(program: Callable[[str, str], list[str]]) -> None:
+    """An answer followed by a crash is not a pass."""
+    ev = EvalProc(program("late.py", 'sys.stdin.readline()\nprint("{}", flush=True)\nsys.stdin.read()\nsys.exit(3)\n'))
+    assert ev.call("cpf.isValid", ["1"]) == {}
+    with pytest.raises(RuntimeError, match="exited with code 3"):
+        ev.close()
+
+
 def test_call_kills_a_program_that_does_not_answer(
     program: Callable[[str, str], list[str]], monkeypatch: pytest.MonkeyPatch
 ) -> None:

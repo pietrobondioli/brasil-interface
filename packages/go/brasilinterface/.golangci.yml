@@ -1,0 +1,60 @@
+version: "2"
+
+run:
+  tests: true
+
+linters:
+  default: standard
+  enable:
+    - cyclop
+    - dupl
+    - errname
+    - errorlint
+    - exhaustive
+    - forcetypeassert
+    - funlen
+    - gocognit
+    - gocritic
+    - godot
+    - goconst
+    - gosec
+    - misspell
+    - nilerr
+    - nilnil
+    - nolintlint
+    - paralleltest
+    - perfsprint
+    - prealloc
+    - revive
+    - testpackage
+    - thelper
+    - unconvert
+    - unparam
+    - wrapcheck
+  settings:
+    gocritic:
+      enable-all: true
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+    revive:
+      enable-all-rules: true
+      rules:
+        - name: line-length-limit
+          arguments: [120]
+        # Names are mechanical (spec C-NAME-2, DEC-7): an acronym is a word, so Url and Id, not URL and ID.
+        - name: var-naming
+          arguments: [["URL", "ID"]]
+        # Numbers here are spec constants (digit positions, check-digit moduli, weights). Naming each one hides
+        # the rule it is in, so add-constant (and mnd, which flags the same literals) stay off.
+        - name: add-constant
+          disabled: true
+    wrapcheck:
+      # internal/norm builds the library's own *Error. Wrapping it would prefix Error() and change the message
+      # callers see, so errors from the internal packages are returned as they are.
+      ignore-package-globs:
+        - "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/*"
+
+formatters:
+  enable:
+    - gofumpt

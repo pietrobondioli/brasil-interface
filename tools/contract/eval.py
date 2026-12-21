@@ -5,8 +5,17 @@ Usage: python3 -E -s -m tools.contract.eval   (JSON lines on stdin and stdout)
 
 import json
 import sys
+from typing import Any, cast
 
 from tools.contract import interp
+
+
+def options_of(req: dict[str, Any]) -> dict[str, Any]:
+    """Return the options of a request, or raise invalid_argument when they are not an object (C-OPT-1)."""
+    options = req.get("options", {})
+    if not isinstance(options, dict):
+        raise interp.Error(kind="invalid_argument")
+    return cast("dict[str, Any]", options)
 
 
 def main() -> None:
@@ -14,7 +23,7 @@ def main() -> None:
     for line in sys.stdin:
         req = json.loads(line)
         try:
-            out = {"returns": interp.call(req["fn"], req["args"], req.get("options") or {})}
+            out = {"returns": interp.call(req["fn"], req["args"], options_of(req))}
         except interp.Error as e:
             out = {"error": {"kind": e.kind, "function": req["fn"]}}
         except interp.NotInContractError as e:

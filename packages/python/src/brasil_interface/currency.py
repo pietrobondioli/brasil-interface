@@ -1,0 +1,129 @@
+# Copyright 2023-2026 Pietro Bondioli
+"""Amounts of money as text: the R$ mask and the amount in words (currency.R1 to R19)."""
+
+import re
+from typing import Final, Literal
+
+from brasil_interface._normalise import bounded
+from brasil_interface.errors import BrasilInterfaceError, ErrorKind, bad_argument
+
+type Fourteen = Literal["quatorze", "catorze"]
+FOURTEEN_CHOICES: Final[tuple[Fourteen, ...]] = ("quatorze", "catorze")
+MAX_DIGITS: Final = 12  # currency.R16: below one trillion
+HUNDRED: Final = 100
+TWENTY: Final = 20
+FOURTEEN: Final = 14
+# A decimal amount: whole reais, then at most two digits of centavos (currency.R1, R2, R14).
+AMOUNT: Final = re.compile(r"0*(?P<whole>[0-9]+)(?:\.(?P<cents>[0-9]{1,2}))?")
+
+UNITS: Final = (
+    "",
+    "um",
+    "dois",
+    "três",
+    "quatro",
+    "cinco",
+    "seis",
+    "sete",
+    "oito",
+    "nove",
+    "dez",
+    "onze",
+    "doze",
+    "treze",
+    "quatorze",
+    "quinze",
+    "dezesseis",
+    "dezessete",
+    "dezoito",
+    "dezenove",
+)
+TENS: Final = (
+    "",
+    "",
+    "vinte",
+    "trinta",
+    "quarenta",
+    "cinquenta",
+    "sessenta",
+    "setenta",
+    "oitenta",
+    "noventa",
+)
+HUNDREDS: Final = (
+    "",
+    "cento",
+    "duzentos",
+    "trezentos",
+    "quatrocentos",
+    "quinhentos",
+    "seiscentos",
+    "setecentos",
+    "oitocentos",
+    "novecentos",
+)
+# One of each class of three digits: the singular and the plural word of the class.
+CLASSES: Final = (("um bilhão", " bilhões"), ("um milhão", " milhões"), ("mil", " mil"), ("um", ""))
+
+
+def _amount(fn: str, value: object) -> tuple[str, str]:
+    """Return the whole reais and the two digits of centavos, or raise invalid_input."""
+    match = AMOUNT.fullmatch(bounded(value) or "")
+    if match is None:
+        msg = f"{fn}: value is not an amount like 1234.5"
+        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg)
+    return match["whole"], (match["cents"] or "").ljust(2, "0")
+
+
+def _small(n: int, fourteen: str) -> str:
+    """Return 1 to 999 in words."""
+    if n == HUNDRED:
+        return "cem"
+    words = [HUNDREDS[n // HUNDRED]] if n > HUNDRED else []
+    rest = n % HUNDRED
+    if rest == FOURTEEN:
+        words.append(fourteen)
+    elif rest >= TWENTY:
+        words += [TENS[rest // 10], UNITS[rest % 10]]
+    else:
+        words.append(UNITS[rest])
+    return " e ".join(w for w in words if w)
+
+
+def _whole(whole: str, fourteen: str) -> str:
+    """Return a whole number of reais in words, from 1 (currency.R9 to R13)."""
+    padded = whole.zfill(MAX_DIGITS)
+    words = ""
+    for i, (one, many) in enumerate(CLASSES):
+        end = 3 * i + 3
+        n = int(padded[end - 3 : end])
+        if n > 0:
+            is_last = padded[end:].strip("0") == ""
+            joiner = " e " if is_last and (n < HUNDRED or n % HUNDRED == 0) else " "
+            if words:
+                words += joiner
+            words += one if n == 1 else _small(n, fourteen) + many
+    return f"{words} de" if padded.endswith("000000") else words
+
+
+def format(value: str) -> str:
+    """Return the amount with the R$ mask: R$ 1.234,50 (currency.R1, R2)."""
+    whole, cents = _amount("currency.format", value)
+    return f"R$ {int(whole):,}".replace(",", ".") + f",{cents}"
+
+
+def convert_to_words(value: str, *, fourteen: Fourteen = "quatorze") -> str:
+    """Return the amount in Portuguese words (currency.R9 to R19)."""
+    fn = "currency.convertToWords"
+    if fourteen not in FOURTEEN_CHOICES:
+        raise bad_argument(fn, "fourteen", 'fourteen must be "quatorze" or "catorze"')
+    whole, cents = _amount(fn, value)
+    if len(whole) > MAX_DIGITS:
+        msg = f"{fn}: value is one trillion or more"
+        raise BrasilInterfaceError(ErrorKind.OUT_OF_RANGE, fn, msg)
+    parts: list[str] = []
+    if whole != "0":
+        parts.append(f"{_whole(whole, fourteen)} {'real' if whole == '1' else 'reais'}")
+    if cents != "00":
+        parts.append(f"{_small(int(cents), fourteen)} {'centavo' if cents == '01' else 'centavos'}")
+    return " e ".join(parts) or "zero reais"

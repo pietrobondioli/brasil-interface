@@ -1,0 +1,14 @@
+module BrasilInterface
+  module Digits
+    DIGITS: String
+    ALNUM_UPPER: String
+    MODULUS: Integer
+
+    def self?.char_value: (String char) -> Integer
+    def self?.weighted_sum: (String chars, Array[Integer] weights) -> Integer
+    def self?.mod11: (Integer total) -> Integer
+    def self?.all_same?: (String text) -> bool
+    def self?.random_chars: (Integer count, String alphabet) -> String
+    def self?.mask: (String pattern, String chars) -> String
+  end
+end

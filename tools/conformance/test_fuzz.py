@@ -48,7 +48,11 @@ def test_main_exits_0_when_the_library_matches_the_oracle(
     with pytest.raises(SystemExit) as exc:
         fuzz.main()
     assert exc.value.code == 0
-    assert "0 differences" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "0 differences in " in out
+    listed = out.split("not compared, cases only: ")[1].strip().split(", ")
+    assert {"cpf.generate", "pis.isValid", "ibge.listStates"} <= set(listed)
+    assert not {"cpf.isValid", "cpf.getInfo", "boleto.parse"} & set(listed)
 
 
 def test_main_prints_the_first_20_differences_and_exits_1(
@@ -67,23 +71,44 @@ def test_main_prints_the_first_20_differences_and_exits_1(
     assert exc.value.code == 1
     out = capsys.readouterr().out
     assert out.count("DIFF ") == fuzz.MAX_PRINTED
-    assert "30 differences" in out
+    assert "differences in 40 compared requests of 4 functions" in out
 
 
-def test_main_counts_what_the_oracle_cannot_answer(
+def test_main_fails_when_the_oracle_answers_nothing(
     contract: list[str],
     program: Callable[[str, str], list[str]],
     package: Callable[[str, list[str], list[str]], Path],
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    """A skipped comparison is not silent."""
+    """Zero differences in zero comparisons is a failure, not a pass."""
     oracle = shlex.join(program("silent.py", SILENT))
     pkg = package("pkg", contract, [])
     monkeypatch.setattr(sys, "argv", ["fuzz", str(pkg), "--oracle", oracle, "--domains", "cpf", "--n", "2"])
-    with pytest.raises(SystemExit):
+    with pytest.raises(SystemExit) as exc:
         fuzz.main()
-    assert "0 differences, 6 the oracle has no answer for" in capsys.readouterr().out
+    assert exc.value.code == f"fuzz {pkg}: no request was compared for cpf"
+    out = capsys.readouterr().out
+    assert "0 differences in 0 compared requests of 0 functions, 8 the oracle has no answer for" in out
+
+
+@pytest.mark.parametrize(("domains", "empty"), [("cpf,pis", "pis"), ("", "any domain")])
+def test_main_fails_when_a_named_domain_was_not_compared(
+    contract: list[str],
+    package: Callable[[str, list[str], list[str]], Path],
+    monkeypatch: pytest.MonkeyPatch,
+    domains: str,
+    empty: str,
+) -> None:
+    """One draw reaches cpf only, so pis was never compared. No domain at all is a failure too."""
+    pkg = package("pkg", contract, [])
+    n = "1" if domains else "0"
+    monkeypatch.setattr(
+        sys, "argv", ["fuzz", str(pkg), "--oracle", shlex.join(contract), "--domains", domains, "--n", n]
+    )
+    with pytest.raises(SystemExit) as exc:
+        fuzz.main()
+    assert exc.value.code == f"fuzz {pkg}: no request was compared for {empty}"
 
 
 def test_main_without_seed_prints_the_seed_it_used(
@@ -99,7 +124,7 @@ def test_main_without_seed_prints_the_seed_it_used(
     with pytest.raises(SystemExit) as exc:
         fuzz.main()
     assert exc.value.code == 0
-    assert "fuzz seed=" in capsys.readouterr().out
+    assert " seed=" in capsys.readouterr().out
 
 
 def test_fuzz_prints_help_when_run_as_a_script(

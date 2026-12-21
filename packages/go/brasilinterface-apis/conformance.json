@@ -1,0 +1,5 @@
+{
+  "eval": ["go", "run", "./cmd/eval"],
+  "package": "apis",
+  "na_tags": ["bad-option-value", "dynamic-only"]
+}

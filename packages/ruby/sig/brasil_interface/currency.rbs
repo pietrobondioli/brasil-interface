@@ -1,0 +1,17 @@
+module BrasilInterface
+  module Currency
+    UNITS: Array[String]
+    TENS: Array[String]
+    HUNDREDS: Array[String]
+    CLASSES: Array[Array[String]]
+    MAX_DIGITS: Integer
+    AMOUNT: Regexp
+    THOUSANDS: Regexp
+
+    def self?.format: (value value) -> String
+    def self?.convert_to_words: (value value, ?fourteen: Symbol) -> String
+    def self?.amount_of: (String fn, value value) -> [String, String]
+    def self?.small_words: (Integer n, Symbol | String fourteen) -> String
+    def self?.whole_words: (String whole, Symbol | String fourteen) -> String
+  end
+end

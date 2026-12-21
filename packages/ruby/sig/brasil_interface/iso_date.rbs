@@ -1,0 +1,12 @@
+module BrasilInterface
+  module IsoDate
+    ISO: Regexp
+    FIRST: Integer
+    LAST: Integer
+
+    def self?.parse_day: (value value) -> Integer?
+    def self?.in_range?: (Integer day) -> bool
+    def self?.iso_date: (Integer day) -> String
+    def self?.weekday: (Integer day) -> Integer
+  end
+end

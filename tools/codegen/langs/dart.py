@@ -1,0 +1,301 @@
+"""Dart backend: eval dispatch, signature pins and data tables for packages/dart (conventions C-NAME-1, C-SIG).
+
+Writes, for both pub packages, lib/src/generated/registry.dart (function id -> native call with JSON
+adapters) and bin/generated/pins.dart (a typedef per public function, checked by the analyzer), and
+lib/src/generated/<domain>_data.dart for each contract with data tables. Hand-written code (domain
+libraries, src/, bin/eval.dart) is not generated. The output is already in dart format's layout.
+"""
+
+from dataclasses import dataclass
+
+from tools.codegen import model, names
+
+
+@dataclass(frozen=True)
+class Package:
+    """A pub package: its folder and its name. Clients are async (C-NET-1)."""
+
+    path: str
+    name: str
+    is_async: bool
+
+
+PACKAGES = {
+    "core": Package("packages/dart", "brasil_interface", is_async=False),
+    "apis": Package("packages/dart/apis", "brasil_interface_apis", is_async=True),
+}
+WIDTH = 80  # dart format's default page width
+SCALARS = {"string": "String", "bool": "bool", "decimal": "String", "date": "String", "uf": "String", "int": "int"}
+
+
+def alias(d: model.Domain) -> str:
+    """Return the import prefix (lower_case_with_underscores, the library_prefixes lint): `voter_id`."""
+    return names.snake(d.id)
+
+
+def dart_type(d: model.Domain, t: str) -> str:
+    """Return the Dart type of a contract type."""
+    if t in SCALARS:
+        return SCALARS[t]
+    item = model.inner(t, "list")
+    if item is not None:
+        return f"List<{dart_type(d, item)}>"
+    item = model.inner(t, "optional")
+    if item is not None:
+        return f"{dart_type(d, item)}?"
+    name = model.record_name(t)
+    if name is None:
+        msg = f"dart backend: no Dart type for {t} in {d.id}"
+        raise SystemExit(msg)
+    return f"{alias(d)}.{name}"
+
+
+def option_type(d: model.Domain, o: model.Option) -> str:
+    """Return the type of an option. An enum is named after it (C-NAME-4), and a time is a Duration (C-NET-2)."""
+    if o.enum_values:
+        return f"{alias(d)}.{names.pascal(o.name)}"
+    return {"bool": "bool", "int": "Duration"}.get(o.type, "String?")
+
+
+def fit(head: str, items: list[str], tail: str) -> list[str]:
+    """Return `head items tail` on one line, or one item per line with trailing commas when it is too wide."""
+    one = f"{head}{', '.join(items)}{tail}"
+    if len(one) <= WIDTH:
+        return [one]
+    indent = " " * (len(head) - len(head.lstrip()))
+    return [head, *(f"{indent}  {x}," for x in items), f"{indent}{tail}"]
+
+
+def option_lines(d: model.Domain, o: model.Option) -> list[str]:
+    """Return the statements that read one option, or its default when absent, into a variable."""
+    name = names.camel(o.name)
+    if o.enum_values:
+        return [
+            f"final {name}Name = o.read('{o.name}', '{o.default}');",
+            f"final {name} = {option_type(d, o)}.values.byName({name}Name);",
+        ]
+    if o.type == "bool":
+        return [f"final {name} = o.read('{o.name}', {str(o.default).lower()});"]
+    if o.type == "int":
+        return [f"final {name} = Duration(seconds: o.read('{o.name}', {o.default}));"]
+    return [f"final {name} = o.read<String?>('{o.name}', null);"]
+
+
+def options_class() -> list[str]:
+    """Return the class the adapters read options from. A null passes only where the type is nullable (C-OPT-2)."""
+    return [
+        "/// The options of one request, for the function [fn].",
+        "final class Options {",
+        "  /// Creates the options of a request.",
+        "  const new(this.fn, this.values);",
+        "",
+        "  /// The function id.",
+        "  final String fn;",
+        "",
+        "  /// The JSON object of the request.",
+        "  final Map<String, Object?> values;",
+        "",
+        "  /// The option [key], or [fallback] when the request leaves it out. A value",
+        "  /// of another type is `invalid_argument`.",
+        "  T read<T>(String key, T fallback) {",
+        "    final value = values.containsKey(key) ? values[key] : fallback;",
+        "    if (value is T) return value;",
+        "    throw badArgument(fn, key, 'option $key has the wrong type');",
+        "  }",
+        "}",
+        "",
+    ]
+
+
+def argument_line(fn: str, p: model.Param, i: int) -> str:
+    """Return the statement that reads argument i into `arg<i>`: its own name could hide an import, as `date` does."""
+    record = model.record_name(p["type"])
+    if record is not None:
+        return f"final arg{i} = _{names.camel(record)}(a[{i}]! as Map<String, Object?>, '{fn}');"
+    return f"final arg{i} = a[{i}]! as {SCALARS[p['type']]};"
+
+
+def to_json(t: str, expr: str) -> str:
+    """Return the expression that turns a result or a field into JSON."""
+    item = model.inner(t, "list")
+    name = model.record_name(item) if item is not None else None
+    if name is not None:
+        return f"[for (final r in {expr}) _json{name}(r)]"
+    item = model.inner(t, "optional")
+    name = model.record_name(item) if item is not None else None
+    if name is not None:
+        return f"{expr} == null ? null : _json{name}({expr})"
+    name = model.record_name(t)
+    return expr if name is None else f"_json{name}({expr})"
+
+
+def registry_entry(p: Package, d: model.Domain, f: model.Function) -> list[str]:
+    """Return one map entry: a statement per argument and option, then the call."""
+    lines = [argument_line(f.id, x, i) for i, x in enumerate(f.params)]
+    lines += [line for o in f.options for line in option_lines(d, o)]
+    args = [f"arg{i}" for i in range(len(f.params))] + [
+        f"{names.camel(o.name)}: {names.camel(o.name)}" for o in f.options
+    ]
+    head = f"{'await ' if p.is_async else ''}{alias(d)}.{names.camel(f.op)}("
+    value = to_json(f.returns, "result")
+    if value == "result":
+        lines += fit(f"return {head}", args, ");")
+    else:
+        lines += [line.removeprefix("    ") for line in fit(f"    final result = {head}", args, ");")]
+        lines.append(f"return {value};")
+    key = f"  '{f.id}': (a, o)"
+    if len(lines) == 1:
+        return [f"{key} => {lines[0].removeprefix('return ')[:-1]},"]
+    return [f"{key} {'async ' if p.is_async else ''}{{", *(f"    {line}" for line in lines), "  },"]
+
+
+def declared(domains: list[model.Domain]) -> list[str]:
+    """Return the table of the option names each function declares (C-OPT-1), sorted by function id."""
+    functions = sorted((f for d in domains for f in d.functions), key=lambda f: f.id)
+    rows = [
+        line
+        for f in functions
+        for line in fit(f"  '{f.id}': [", [literal(n) for n in sorted(o.name for o in f.options)], "],")
+    ]
+    return [
+        "/// The option names each function declares (C-OPT-1). The JSON boundary",
+        "/// rejects any other key.",
+        "const Map<String, List<String>> declared = {",
+        *rows,
+        "};",
+        "",
+    ]
+
+
+def json_helper(d: model.Domain, record: str) -> list[str]:
+    """Return the record -> JSON map helper, with the spec's field names (C-NAME-5)."""
+    head = f"Map<String, Object?> _json{record}({alias(d)}.{record} r) => {{"
+    return fit(head, [f"'{k}': {to_json(t, f'r.{names.camel(k)}')}" for k, t in d.types[record].items()], "};")
+
+
+def record_helper(d: model.Domain, record: str) -> list[str]:
+    """Return the JSON map -> record helper of a record argument. An undeclared field is invalid_argument (C-OPT-1)."""
+    const = fit("  const keys = [", [literal(k) for k in sorted(d.types[record])], "];")
+    check = [
+        "  for (final key in r.keys) {",
+        "    if (!keys.contains(key)) {",
+        "      throw badArgument(fn, key, 'unknown field $key');",
+        "    }",
+        "  }",
+    ]
+    fields = [
+        f"{names.camel(k)}: r['{k}']{'!' if model.inner(t, 'optional') is None else ''} as {dart_type(d, t)}"
+        for k, t in d.types[record].items()
+    ]
+    typ = f"{alias(d)}.{record}"
+    head = f"{typ} _{names.camel(record)}(Map<String, Object?> r, String fn) {{"
+    return [head, *const, *check, *fit(f"  return {typ}(", fields, ");"), "}", ""]
+
+
+def imports(p: Package, domains: list[model.Domain]) -> list[str]:
+    """Return the import of each domain library, with its prefix."""
+    return sorted(f"import 'package:{p.name}/{names.snake(d.id)}.dart' as {alias(d)};" for d in domains)
+
+
+def registry(p: Package, domains: list[model.Domain]) -> str:
+    """Return registry.dart: the eval dispatch from function id to its call."""
+    helpers: list[str] = []
+    for d in domains:
+        for record in model.records_in(d, [f.returns for f in d.functions]):
+            helpers += [*json_helper(d, record), ""]
+        for record in model.records_in(d, [x["type"] for f in d.functions for x in f.params]):
+            helpers += record_helper(d, record)
+    head = sorted([*imports(p, domains), f"import 'package:{p.name}/src/errors.dart';"])
+    result = "Future<Object?>" if p.is_async else "Object?"
+    typedef = fit(f"typedef Entry = {result} Function(", ["List<Object?> a", "Options o"], ");")
+    return "\n".join(
+        [
+            f"// {model.HEADER}",
+            *head,
+            "",
+            "/// One eval call: the JSON arguments and options in, the result out.",
+            *typedef,
+            "",
+            *options_class(),
+            *declared(domains),
+            *helpers,
+            "/// Every public function by id, as the eval program dispatches it.",
+            "final Map<String, Entry> registry = {",
+            *(line for d in domains for f in d.functions for line in registry_entry(p, d, f)),
+            "};",
+            "",
+        ]
+    )
+
+
+def pin(p: Package, d: model.Domain, f: model.Function) -> list[str]:
+    """Return the typedef of one public function and a const that the analyzer checks against it."""
+    stem = names.pascal(d.id) + names.pascal(f.op)
+    params = [f"{dart_type(d, x['type'])} {names.camel(x['name'])}" for x in f.params]
+    options = [f"{option_type(d, o)} {names.camel(o.name)}" for o in f.options]
+    returns = dart_type(d, f.returns)
+    head = f"{f'Future<{returns}>' if p.is_async else returns} Function("
+    both = [*params, *(["{" + ", ".join(options) + "}"] if options else [])]
+    one = f"typedef Pin{stem} = {head}{', '.join(both)});"
+    if len(one) <= WIDTH:
+        typedef = [one]
+    else:
+        opened = [*params[:-1], f"{params[-1]}, {{"] if params and options else params
+        body = [f"  {x}{'' if x.endswith('{') else ','}" for x in [*opened, *options]]
+        opening = "{" if options and not params else ""
+        typedef = [f"typedef Pin{stem} = {head}{opening}", *body, "});" if options else ");"]
+    const = f"const Pin{stem} pin{stem} = {alias(d)}.{names.camel(f.op)};"
+    if len(const) > WIDTH:
+        const = const.replace(" = ", " =\n    ")
+    return [*typedef, const]
+
+
+def pins(p: Package, domains: list[model.Domain]) -> str:
+    """Return pins.dart: one typed const per public function."""
+    body = [line for d in domains for f in d.functions for line in pin(p, d, f)]
+    return "\n".join([f"// {model.HEADER}", *imports(p, domains), "", *body, ""])
+
+
+def literal(v: str | list[str] | None) -> str:
+    """Return a table value as a Dart const: a string, a list of strings, or null."""
+    if isinstance(v, list):
+        return "[" + ", ".join(literal(x) for x in v) + "]"
+    if v is None:
+        return "null"
+    return f'"{v}"' if "'" in str(v) else f"'{v}'"
+
+
+def table_lines(d: model.Domain, name: str, table: model.KeyTable | model.RowTable) -> list[str]:
+    """Return one table: a const map by key, or a const list of Dart records. An absent cell is null."""
+    var = names.camel(d.id) + names.pascal(name)
+    doc = f"/// {d.id} data `{name}` (rule {table.rule})."
+    if isinstance(table, model.KeyTable):
+        lists = any(isinstance(v, list) for v in table.values.values())
+        head = f"const Map<String, {'List<String>' if lists else 'String'}> {var} = {{"
+        rows = [f"  {literal(k)}: {literal(v)}," for k, v in table.values.items()]
+        return [doc, head, *rows, "};", ""]
+    cells = ["String?" if any(r[i] is None for r in table.rows) else "String" for i in range(len(table.columns))]
+    rows = [line for r in table.rows for line in fit("  (", [literal(c) for c in r], "),")]
+    return [
+        doc,
+        f"/// Columns: {', '.join(table.columns)}.",
+        f"const List<({', '.join(cells)})> {var} = [",
+        *rows,
+        "];",
+        "",
+    ]
+
+
+def render(domains: list[model.Domain]) -> dict[str, str]:
+    """Return every Dart file the backend writes, by path. A data file is loaded by its own domain only."""
+    out: dict[str, str] = {}
+    for package, p in PACKAGES.items():
+        own = [d for d in domains if d.package == package]
+        out[f"{p.path}/lib/src/generated/registry.dart"] = registry(p, own)
+        out[f"{p.path}/bin/generated/pins.dart"] = pins(p, own)
+        for d in own:
+            if d.tables:
+                tables = [line for name, table in d.tables.items() for line in table_lines(d, name, table)]
+                text = "\n".join([f"// {model.HEADER}", "", *tables])
+                out[f"{p.path}/lib/src/generated/{names.snake(d.id)}_data.dart"] = text
+    return out

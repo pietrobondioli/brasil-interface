@@ -1,0 +1,404 @@
+package eval_test
+
+import (
+	"bytes"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"reflect"
+	"regexp"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/eval"
+)
+
+const (
+	argsKey         = "args"
+	optionsKey      = "options"
+	modeKey         = "mode"
+	invalidArgument = "invalid_argument"
+	cpfParse        = "cpf.parse"
+)
+
+// specCase is one case of spec/cases.
+type specCase struct {
+	ID      string         `json:"id"`
+	Fn      string         `json:"fn"`
+	Args    []any          `json:"args"`
+	Options map[string]any `json:"options"`
+	Tags    []string       `json:"tags"`
+	Expect  expectation    `json:"expect"`
+}
+
+type expectation struct {
+	Returns  any      `json:"returns"`
+	Error    *errKind `json:"error"`
+	Matches  *string  `json:"matches"`
+	Property any      `json:"property"`
+}
+
+type errKind struct {
+	Kind string `json:"kind"`
+}
+
+// loadCases returns every spec case the Go runner checks: the property cases and the tags conformance.json
+// marks n/a for Go are left out, as tools/conformance/run.py leaves them out.
+func loadCases(t *testing.T) []*specCase {
+	t.Helper()
+	na := naTags(t)
+	cases := os.DirFS(specDir(t))
+	files, err := fs.Glob(cases, "*.json")
+	must(t, err)
+	out := make([]*specCase, 0, len(files))
+	for _, f := range files {
+		if apiFiles[f] {
+			continue
+		}
+		out = append(out, runnable(t, cases, f, na)...)
+	}
+	if len(out) == 0 {
+		t.Fatal("no spec cases loaded")
+	}
+	return out
+}
+
+// runnable is the cases of one spec file that the Go runner checks.
+func runnable(t *testing.T, fsys fs.FS, name string, na map[string]bool) []*specCase {
+	t.Helper()
+	var doc struct {
+		Cases []*specCase `json:"cases"`
+	}
+	readJSON(t, fsys, name, &doc)
+	var out []*specCase
+	for _, c := range doc.Cases {
+		if c.Expect.Property == nil && !hasAny(c.Tags, na) {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
+// naTags is the set of tags conformance.json marks n/a for Go.
+func naTags(t *testing.T) map[string]bool {
+	t.Helper()
+	var conf struct {
+		NATags []string `json:"na_tags"`
+	}
+	readJSON(t, os.DirFS("../.."), "conformance.json", &conf)
+	na := make(map[string]bool, len(conf.NATags))
+	for _, tag := range conf.NATags {
+		na[tag] = true
+	}
+	return na
+}
+
+// apiFiles are the spec case files of the apis module, which this module does not run (C-NET-4).
+var apiFiles = map[string]bool{"bcbSgs.json": true, "ibge.json": true}
+
+// specDir is spec/cases in the nearest ancestor of the working directory that has it.
+func specDir(t *testing.T) string {
+	t.Helper()
+	dir, err := os.Getwd()
+	must(t, err)
+	for {
+		cases := filepath.Join(dir, "spec", "cases")
+		if info, err := os.Stat(cases); err == nil && info.IsDir() {
+			return cases
+		}
+		parent := filepath.Dir(dir)
+		if parent == dir {
+			t.Fatal("spec/cases not found above the working directory")
+		}
+		dir = parent
+	}
+}
+
+func readJSON(t *testing.T, fsys fs.FS, name string, v any) {
+	t.Helper()
+	b, err := fs.ReadFile(fsys, name)
+	must(t, err)
+	if err := json.Unmarshal(b, v); err != nil {
+		t.Fatalf("%s: %v", name, err)
+	}
+}
+
+func must(t *testing.T, err error) {
+	t.Helper()
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+
+func hasAny(tags []string, set map[string]bool) bool {
+	for _, tag := range tags {
+		if set[tag] {
+			return true
+		}
+	}
+	return false
+}
+
+// serve sends one request through eval.Serve and returns the one response line.
+func serve(t *testing.T, req map[string]any) map[string]any {
+	t.Helper()
+	line, err := json.Marshal(req)
+	must(t, err)
+	var out bytes.Buffer
+	must(t, eval.Serve(bytes.NewReader(append(line, '\n')), &out))
+	var resp map[string]any
+	if err := json.Unmarshal(out.Bytes(), &resp); err != nil {
+		t.Fatalf("response %q: %v", out.String(), err)
+	}
+	return resp
+}
+
+// crashed reports whether resp is a crash, the shape a non-library failure takes.
+func crashed(resp map[string]any) bool {
+	_, ok := resp["crash"]
+	return ok && len(resp) == 1
+}
+
+// TestConformance compares every spec case the way tools/conformance/run.py does.
+func TestConformance(t *testing.T) {
+	t.Parallel()
+	for _, c := range loadCases(t) {
+		opts := c.Options
+		if opts == nil {
+			opts = map[string]any{}
+		}
+		t.Run(c.ID, func(t *testing.T) {
+			t.Parallel()
+			got := serve(t, map[string]any{"fn": c.Fn, argsKey: c.Args, optionsKey: opts})
+			if reason := mismatch(got, c); reason != "" {
+				t.Fatalf("%s: %s (got %v)", c.ID, reason, got)
+			}
+		})
+	}
+}
+
+// mismatch is the run.py check for one case: "" when the response is what the case expects. An error matches
+// on its kind and function and has the five C-ERR-3 fields; a matches pattern must match the whole returned
+// string, and anything else must equal returns.
+func mismatch(got map[string]any, c *specCase) string {
+	if c.Expect.Error != nil {
+		e, ok := got["error"].(map[string]any)
+		if !ok || e["kind"] != c.Expect.Error.Kind || e["function"] != c.Fn {
+			return "want error " + c.Expect.Error.Kind
+		}
+		return errorShape(e)
+	}
+	if c.Expect.Matches != nil {
+		return matchReason(got, *c.Expect.Matches)
+	}
+	if !reflect.DeepEqual(got, map[string]any{"returns": c.Expect.Returns}) {
+		return "returns differs"
+	}
+	return ""
+}
+
+// errorShape is the C-ERR-3 check of an error object: a message, a rule and a field keys, the rule null (nothing
+// fills it yet), and a field for every invalid_argument.
+func errorShape(e map[string]any) string {
+	msg, isMsg := e["message"].(string)
+	field, isField := e["field"].(string)
+	_, hasRule := e["rule"]
+	_, hasField := e["field"]
+	switch {
+	case !isMsg || msg == "":
+		return "error has no message"
+	case !hasRule || e["rule"] != nil:
+		return "rule is not null or missing"
+	case !hasField:
+		return "error has no field key"
+	case e["kind"] == invalidArgument && (!isField || field == ""):
+		return "invalid_argument has no field"
+	}
+	return ""
+}
+
+func matchReason(got map[string]any, pattern string) string {
+	s, ok := got["returns"].(string)
+	if !ok || !regexp.MustCompile("^(?:"+pattern+")$").MatchString(s) {
+		return "returns does not match /" + pattern + "/"
+	}
+	return ""
+}
+
+// TestMissingArgumentIsACrash sends every spec case that has arguments with none of them, then with all but the
+// last, and so on. Go reports a missing or non-string argument as a crash, never as a library error.
+func TestMissingArgumentIsACrash(t *testing.T) {
+	t.Parallel()
+	for _, c := range loadCases(t) {
+		for n := range c.Args {
+			t.Run(fmt.Sprintf("%s/%d", c.ID, n), func(t *testing.T) {
+				t.Parallel()
+				requireCrash(t, map[string]any{"fn": c.Fn, argsKey: c.Args[:n]})
+			})
+		}
+	}
+}
+
+func requireCrash(t *testing.T, req map[string]any) {
+	t.Helper()
+	if got := serve(t, req); !crashed(got) {
+		t.Fatalf("%v gave %v, want a crash", req, got)
+	}
+}
+
+// TestNonStringArgumentIsACrash sends a number where a string is expected. Numbers are dynamic-only cases
+// (C-NORM-1), so Go reports them as a crash.
+func TestNonStringArgumentIsACrash(t *testing.T) {
+	t.Parallel()
+	if got := serve(t, map[string]any{"fn": "cpf.isValid", "args": []any{52998224725}}); !crashed(got) {
+		t.Fatalf("number argument gave %v, want a crash", got)
+	}
+}
+
+// optionCases are the spec cases with options. A case tagged unknown-option is left out: its key is refused
+// before any value is read.
+func optionCases(t *testing.T) []*specCase {
+	t.Helper()
+	var out []*specCase
+	for _, c := range loadCases(t) {
+		if len(c.Options) > 0 && !slices.Contains(c.Tags, "unknown-option") {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
+// TestOptionOfTheWrongTypeIsRefused gives every option of every spec case a number, which is neither a bool nor a
+// string, and expects invalid_argument naming the option.
+func TestOptionOfTheWrongTypeIsRefused(t *testing.T) {
+	t.Parallel()
+	for _, c := range optionCases(t) {
+		bad := numbers(c.Options)
+		t.Run(c.ID, func(t *testing.T) {
+			t.Parallel()
+			got := serve(t, map[string]any{"fn": c.Fn, argsKey: c.Args, optionsKey: bad})
+			e, ok := got["error"].(map[string]any)
+			if !ok || e["kind"] != invalidArgument || !hasKey(bad, e["field"]) {
+				t.Fatalf("options %v gave %v, want invalid_argument naming the option", bad, got)
+			}
+		})
+	}
+}
+
+func hasKey(m map[string]any, key any) bool {
+	s, ok := key.(string)
+	_, in := m[s]
+	return ok && in
+}
+
+// TestEnumOptionIsReadExactly sends an enum value in another case, which no typed constant has.
+func TestEnumOptionIsReadExactly(t *testing.T) {
+	t.Parallel()
+	requireCrash(t, map[string]any{
+		"fn": "voterId.isValid", argsKey: []any{"102345670388"}, optionsKey: map[string]any{modeKey: "STRICT"},
+	})
+}
+
+// numbers is opts with every value replaced by 1.
+func numbers(opts map[string]any) map[string]any {
+	out := make(map[string]any, len(opts))
+	for k := range opts {
+		out[k] = 1
+	}
+	return out
+}
+
+func TestServeSkipsBlankLinesAndCrashesOnBadInput(t *testing.T) {
+	t.Parallel()
+	in := "\n" + "not json\n" + `{"fn":"nope.fn"}` + "\n\n" + `{"fn":"cpf.isValid","args":["52998224725"]}` + "\n"
+	var out bytes.Buffer
+	must(t, eval.Serve(strings.NewReader(in), &out))
+	lines := strings.Split(strings.TrimSpace(out.String()), "\n")
+	if len(lines) != 3 {
+		t.Fatalf("got %d response lines, want 3: %q", len(lines), out.String())
+	}
+	if !strings.Contains(lines[0], `"crash"`) || !strings.Contains(lines[1], "unknown function: nope.fn") {
+		t.Fatalf("bad input responses: %q", lines[:2])
+	}
+	if lines[2] != `{"returns":true}` {
+		t.Fatalf("valid request response = %q", lines[2])
+	}
+}
+
+func TestServeReturnsAReadError(t *testing.T) {
+	t.Parallel()
+	// A line over the 16 MiB scanner limit stops the reader with an error.
+	long := strings.Repeat("x", 16*1024*1024+1)
+	if err := eval.Serve(strings.NewReader(long), &bytes.Buffer{}); err == nil {
+		t.Fatal("Serve on an oversized line = nil error, want one")
+	}
+}
+
+type failingWriter struct{}
+
+func (failingWriter) Write([]byte) (int, error) {
+	return 0, errors.New("disk full")
+}
+
+func TestServeReturnsAWriteError(t *testing.T) {
+	t.Parallel()
+	in := strings.NewReader(`{"fn":"cpf.isValid","args":["x"]}` + "\n")
+	if err := eval.Serve(in, failingWriter{}); err == nil {
+		t.Fatal("Serve with a failing writer = nil error, want one")
+	}
+}
+
+func TestRespondReportsAPanicAsACrash(t *testing.T) {
+	t.Parallel()
+	reg := map[string]eval.Entry{
+		"x.panic": func([]any, map[string]any) (any, error) { panic("boom") },
+	}
+	got := eval.RespondWith([]byte(`{"fn":"x.panic"}`), reg)
+	if got["crash"] != "panic: boom" || len(got) != 1 {
+		t.Fatalf("RespondWith = %v, want a crash naming the panic", got)
+	}
+}
+
+// TestWrongArgumentShapeIsACrash sends a fraction where a whole number is expected, and a record whose field has
+// the wrong type. Both are crashes, not library errors.
+func TestWrongArgumentShapeIsACrash(t *testing.T) {
+	t.Parallel()
+	for _, req := range []map[string]any{
+		{"fn": "date.getHolidays", argsKey: []any{2026.5}},
+		{"fn": "pixCode.build", argsKey: []any{map[string]any{"pixKey": 1}}},
+	} {
+		if got := serve(t, req); !crashed(got) {
+			t.Fatalf("%v gave %v, want a crash", req, got)
+		}
+	}
+}
+
+// TestUndeclaredKeysAreRefused sends options that are not an object, a key that the function does not declare,
+// and a record with a key it does not declare. Each is invalid_argument naming the field (C-OPT-1).
+func TestUndeclaredKeysAreRefused(t *testing.T) {
+	t.Parallel()
+	pix := map[string]any{"pixKey": "123456789", "merchantName": "Fulano", "merchantCity": "BRASILIA", "bogus": "1"}
+	cpf := []any{"52998224725"}
+	for _, c := range []struct {
+		req   map[string]any
+		field string
+	}{
+		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: map[string]any{modeKey: "strict"}}, modeKey},
+		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: "strict"}, optionsKey},
+		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: []any{1}}, optionsKey},
+		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: nil}, optionsKey},
+		{map[string]any{"fn": "pixCode.build", argsKey: []any{pix}}, "bogus"},
+	} {
+		got := serve(t, c.req)
+		e, ok := got["error"].(map[string]any)
+		fn := c.req["fn"]
+		if !ok || e["kind"] != invalidArgument || e["function"] != fn || e["field"] != c.field ||
+			errorShape(e) != "" {
+			t.Errorf("%v gave %v, want invalid_argument on %s", c.req, got, c.field)
+		}
+	}
+}

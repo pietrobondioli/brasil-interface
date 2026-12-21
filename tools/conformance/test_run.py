@@ -1,6 +1,7 @@
 """The shared runner: pass, fail, n/a, missing and the domain filter, end to end."""
 
 import json
+import re
 import runpy
 import sys
 from collections.abc import Callable
@@ -9,6 +10,7 @@ from pathlib import Path
 import pytest
 
 from tools.conformance import run
+from tools.conformance.conftest import ROOT
 from tools.conformance.evalproc import JSON
 
 CPF: dict[str, object] = {
@@ -123,6 +125,58 @@ def test_run_domains_filter_skips_other_domains(
     assert exc.value.code == 0
     results = json.loads((root / "results" / "pkg.json").read_text())
     assert "pis.isValid" not in results["functions"]
+
+
+@pytest.mark.parametrize(
+    "case",
+    [("core", "nope", "nope"), ("core", "cpf,nope", "nope"), ("typo", "", "this package")],
+)
+def test_run_fails_when_no_case_ran(
+    root: Path,
+    contract: list[str],
+    package: Callable[..., Path],
+    monkeypatch: pytest.MonkeyPatch,
+    case: tuple[str, str, str],
+) -> None:
+    """A domain with no case and a package no case file names are failures, not empty passes."""
+    ships, domains, named = case
+    pkg = package("pkg", contract, ["bad-option-value"], ships)
+    monkeypatch.setattr(sys, "argv", ["run", str(pkg), "--domains", domains])
+    with pytest.raises(SystemExit) as exc:
+        run.main()
+    assert exc.value.code == f"pkg: no case ran for {named}"
+    assert (root / "results/pkg.json").exists()
+
+
+def test_run_fails_when_every_case_is_not_applicable(
+    root: Path, contract: list[str], package: Callable[..., Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A case that is n/a did not run."""
+    case = {"id": "x", "fn": "cpf.isValid", "args": [1], "expect": {"returns": False}, "tags": ["dynamic-only"]}
+    (root / "spec/cases/cpf.json").write_text(json.dumps({"domain": "cpf", "package": "core", "cases": [case]}))
+    pkg = package("pkg", contract, ["dynamic-only"])
+    monkeypatch.setattr(sys, "argv", ["run", str(pkg), "--domains", "cpf"])
+    with pytest.raises(SystemExit) as exc:
+        run.main()
+    assert exc.value.code == "pkg: no case ran for this package"
+
+
+def test_run_rejects_a_tag_that_is_not_reserved(
+    contract: list[str], package: Callable[..., Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A free-text tag in na_tags would skip cases that the language can run."""
+    pkg = package("pkg", contract, ["dynamic-only", "slow"])
+    monkeypatch.setattr(sys, "argv", ["run", str(pkg)])
+    with pytest.raises(SystemExit) as exc:
+        run.main()
+    assert exc.value.code == f"{pkg}: na_tags that are not reserved: ['slow']"
+
+
+def test_the_reserved_tags_are_those_of_the_spec() -> None:
+    """`unconfirmed` is reserved too, but it says nothing about a language, so none may list it."""
+    text = (ROOT / "spec/interface/contract-format.md").read_text(encoding="utf-8")
+    table = text.split("Reserved `tags`")[1].split("`n/a` is not a skip")[0]
+    assert set(re.findall(r"^\| `([a-z-]+)` \|", table, re.MULTILINE)) == run.NA_TAGS | {"unconfirmed"}
 
 
 def test_run_marks_crashing_functions_missing(

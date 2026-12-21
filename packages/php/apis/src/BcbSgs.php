@@ -1,0 +1,125 @@
+<?php
+
+declare(strict_types=1);
+
+namespace BrasilInterface\Apis;
+
+use BrasilInterface\Apis\Internal\Client;
+use BrasilInterface\Apis\Internal\Http;
+use BrasilInterface\Apis\Internal\Isodate;
+
+/** Banco Central time series (SGS): the points of a series between two dates (bcbSgs.R1 to bcbSgs.R7). */
+final class BcbSgs
+{
+    private const BASE_URL = 'https://api.bcb.gov.br';
+    private const REPLY_DATE = '/\A(?<day>[0-9]{2})\/(?<month>[0-9]{2})\/(?<year>[0-9]{4})\z/';
+    private const DECIMAL = '/\A-?[0-9]+(?:\.[0-9]+)?\z/';
+    private const MAX_CODE = 9007199254740991; // R1: 2^53 - 1
+
+    /**
+     * The points of a series from `startDate` to `endDate`, both included, in date order. Dates are ISO text (C-SIG-10).
+     *
+     * @return list<SeriesPoint>
+     */
+    public static function getSeries(
+        mixed $code,
+        mixed $startDate,
+        mixed $endDate,
+        ?string $baseUrl = null,
+        int|float $timeout = 10,
+        ?string $userAgent = null,
+    ): array {
+        $fn = 'bcbSgs.getSeries';
+        $client = Http::client($fn, self::BASE_URL, $baseUrl, $timeout, $userAgent);
+        if (!\is_int($code) || $code < 1 || $code > self::MAX_CODE) {
+            throw BrasilInterfaceApiException::badArgument($fn, 'code', 'code must be 1 to 2^53 - 1');
+        }
+        $start = self::dayOf($fn, $startDate);
+        $end = self::dayOf($fn, $endDate);
+        if ($start > $end) {
+            throw BrasilInterfaceApiException::badArgument($fn, 'startDate', 'startDate is after endDate');
+        }
+        $points = [];
+        foreach (self::windows($start, $end) as [$from, $to]) {
+            $range = 'dataInicial=' . self::brazilian($from) . '&dataFinal=' . self::brazilian($to);
+            $path = "/dados/serie/bcdata.sgs.{$code}/dados?formato=json&{$range}";
+            \array_push($points, ...self::windowPoints($client, $path));
+        }
+        \usort($points, static fn(SeriesPoint $a, SeriesPoint $b): int => \strcmp($a->date, $b->date));
+
+        return $points;
+    }
+
+    /** The day of a date argument, or invalid_input for a date that does not exist (C-SIG-10). */
+    private static function dayOf(string $fn, mixed $value): int
+    {
+        return Isodate::parseDay($value)
+            ?? throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: not an ISO date");
+    }
+
+    /**
+     * Consecutive windows of at most ten years, in date order (bcbSgs.R3).
+     *
+     * @return list<array{int, int}>
+     */
+    private static function windows(int $start, int $end): array
+    {
+        $last = Isodate::tenYearsLater($start) - 1;
+        if ($last >= $end) {
+            return [[$start, $end]];
+        }
+
+        return [[$start, $last], ...self::windows($last + 1, $end)];
+    }
+
+    /** The `dd/MM/yyyy` form the API reads (bcbSgs.R4). */
+    private static function brazilian(int $day): string
+    {
+        return \implode('/', \array_reverse(\explode('-', Isodate::isoDate($day))));
+    }
+
+    /**
+     * The points of one window. A 404 with an `erro` object means there are none (bcbSgs.R6, R7).
+     *
+     * @return list<SeriesPoint>
+     */
+    private static function windowPoints(Client $client, string $path): array
+    {
+        $reply = Http::get($client, $path);
+        $body = \json_decode($reply->body);
+        if ($reply->status === 404) {
+            $erro = $body instanceof \stdClass ? ($body->erro ?? null) : null;
+            if (\is_array($erro) || $erro instanceof \stdClass) {
+                return [];
+            }
+
+            throw new BrasilInterfaceApiException(ApiErrorKind::NotFound, $client->fn, "{$client->fn}: HTTP 404");
+        }
+        if (!\is_array($body)) {
+            throw Http::upstream($client->fn, 'the reply has an unknown shape');
+        }
+        $points = [];
+        foreach ($body as $item) {
+            $points[] = self::pointOf($client->fn, $item);
+        }
+
+        return $points;
+    }
+
+    /** One object of a reply: `data` as dd/MM/yyyy and `valor` as a decimal text (bcbSgs.R5). */
+    private static function pointOf(string $fn, mixed $item): SeriesPoint
+    {
+        $data = $item instanceof \stdClass ? ($item->data ?? null) : null;
+        $valor = $item instanceof \stdClass ? ($item->valor ?? null) : null;
+        $parts = [];
+        if (!\is_string($data) || \preg_match(self::REPLY_DATE, $data, $parts) !== 1) {
+            throw Http::upstream($fn, 'the reply has an unknown shape');
+        }
+        $date = "{$parts['year']}-{$parts['month']}-{$parts['day']}";
+        if (Isodate::parseDay($date) === null || !\is_string($valor) || \preg_match(self::DECIMAL, $valor) !== 1) {
+            throw Http::upstream($fn, 'the reply has an unknown shape');
+        }
+
+        return new SeriesPoint($date, $valor);
+    }
+}

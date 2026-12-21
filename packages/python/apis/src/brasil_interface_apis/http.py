@@ -1,0 +1,256 @@
+# Copyright 2023-2026 Pietro Bondioli
+"""The clients' HTTP: GET with C-NET-3 retries, the C-NET-2 timeout, no redirects (C-NET-6)."""
+
+import contextlib
+import http.client
+import json
+import math
+import re
+import socket
+import threading
+import time
+import urllib.parse
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from typing import Final, cast
+
+from brasil_interface_apis.errors import ApiErrorKind, BrasilInterfaceApiError, bad_argument
+
+VERSION: Final = "0.1.0"
+DEFAULT_TIMEOUT: Final = 10
+# Longer timeouts fail in the threading and socket layers. A limit this long never fires anyway.
+MAX_TIMEOUT: Final = 1e8
+WAITS: Final = (1, 2)  # seconds before the first and the second retry (C-NET-3)
+RETRY_STATUS: Final = (502, 503, 504)
+SUCCESS: Final = range(200, 300)
+NOT_FOUND_STATUS: Final = 404
+RATE_LIMIT_STATUS: Final = 429
+# Printable ASCII and not only spaces: a line break would start another header (C-NET-2).
+USER_AGENT: Final = re.compile(r" *[!-~][ -~]*")
+URL_CHARACTERS: Final = re.compile(r"[!-~]+")
+SECONDS: Final = re.compile(r"[0-9]{1,18}")  # longer counts are no wait at all
+MONTHS: Final = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+FULL_YEAR_DIGITS: Final = 4
+# The three HTTP date forms of RFC 9110 section 5.6.7, with English names only (never the locale's).
+_DAY: Final = "(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)"
+_LONG_DAY: Final = "(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)"
+_MONTH: Final = "(?P<month>" + "|".join(MONTHS) + ")"
+_CLOCK: Final = "(?P<hour>[0-9]{2}):(?P<minute>[0-9]{2}):(?P<second>[0-9]{2})"
+HTTP_DATE_FORMS: Final = (
+    re.compile(rf"{_DAY}, (?P<day>[0-9]{{2}}) {_MONTH} (?P<year>[0-9]{{4}}) {_CLOCK} GMT"),
+    re.compile(rf"{_LONG_DAY}, (?P<day>[0-9]{{2}})-{_MONTH}-(?P<year>[0-9]{{2}}) {_CLOCK} GMT"),
+    re.compile(rf"{_DAY} {_MONTH} (?P<day>[ 0-9][0-9]) {_CLOCK} (?P<year>[0-9]{{4}})"),
+)
+
+
+@dataclass(frozen=True, slots=True)
+class Client:
+    """Where and how one call sends its requests. `fn` is the spec id its errors carry."""
+
+    fn: str
+    base_url: str
+    timeout: float
+    user_agent: str
+
+
+@dataclass(frozen=True, slots=True)
+class Reply:
+    """One reply: its status, its body text, and the Retry-After seconds it gives, if any."""
+
+    status: int
+    text: str
+    retry_after: int | None = None
+
+
+def _option(fn: str, name: str, value: object, default: str) -> str:
+    """Return a text option, or the default when absent. Any other type is invalid_argument."""
+    if value is None:
+        return default
+    if not isinstance(value, str):
+        raise bad_argument(fn, name, f"{name} must be a string")
+    return value
+
+
+def _absolute_http(url: str) -> bool:
+    """Return whether a URL is absolute http or https, with a host and a valid port (C-NET-2).
+
+    No `?` or `#`: the request path is added at the end.
+    """
+    if URL_CHARACTERS.fullmatch(url) is None or "?" in url or "#" in url:
+        return False
+    try:
+        parts = urllib.parse.urlsplit(url)
+        port = parts.port  # ValueError for a port that is no number, or is above 65535
+    except ValueError:
+        return False
+    return parts.scheme in ("http", "https") and bool(parts.hostname) and port != 0
+
+
+def client_of(
+    fn: str,
+    default_url: str,
+    base_url: str | None,
+    timeout: float,
+    user_agent: str | None,
+) -> Client:
+    """Return the client for a call, or raise invalid_argument for a bad option (C-NET-2)."""
+    url = _option(fn, "baseUrl", base_url, default_url)
+    agent = _option(fn, "userAgent", user_agent, f"brasil-interface/{VERSION}")
+    if type(timeout) not in (int, float) or not 0 < timeout < math.inf:
+        raise bad_argument(fn, "timeout", "timeout must be a number of seconds above 0")
+    if not _absolute_http(url):
+        raise bad_argument(fn, "baseUrl", "baseUrl must be an absolute http or https URL")
+    if USER_AGENT.fullmatch(agent) is None:
+        raise bad_argument(fn, "userAgent", "userAgent must be printable ASCII")
+    return Client(fn, url.removesuffix("/"), min(float(timeout), MAX_TIMEOUT), agent)
+
+
+def _full_year(two_digits: int) -> int:
+    """Return the year a two-digit year means: this century, or the last if 50+ years ahead."""
+    now = datetime.now(UTC).year
+    near = now - now % 100 + two_digits
+    return near - 100 if near > now + 50 else near
+
+
+def _http_date(value: str) -> datetime | None:
+    """Return the instant of an HTTP date in one of its three forms, or None for any other text."""
+    found = next((m for form in HTTP_DATE_FORMS if (m := form.fullmatch(value))), None)
+    if found is None:
+        return None
+    year = int(found["year"])
+    if len(found["year"]) != FULL_YEAR_DIGITS:
+        year = _full_year(year)
+    try:
+        return datetime(
+            year,
+            MONTHS.index(found["month"]) + 1,
+            int(found["day"]),
+            int(found["hour"]),
+            int(found["minute"]),
+            int(found["second"]),
+            tzinfo=UTC,
+        )
+    except ValueError:  # a day or time that does not exist, such as 31 February
+        return None
+
+
+def retry_after(header: str | None) -> int | None:
+    """Return the seconds a Retry-After header asks for, or None in neither form (C-NET-3)."""
+    value = (header or "").strip(" \t")
+    if SECONDS.fullmatch(value) is not None:
+        return int(value)
+    when = _http_date(value)
+    if when is None:
+        return None
+    return max(0, round(when.timestamp() - time.time()))
+
+
+def connection_for(url: urllib.parse.SplitResult, timeout: float) -> http.client.HTTPConnection:
+    """Return a connection to the URL's host, over https or else http. client_of checked the URL."""
+    host = url.hostname or ""
+    if url.scheme == "https":
+        return http.client.HTTPSConnection(host, url.port, timeout=timeout)
+    return http.client.HTTPConnection(host, url.port, timeout=timeout)
+
+
+def _interrupt(sock: socket.socket) -> None:
+    """Cut the socket short when the deadline passes, so a read in progress returns."""
+    with contextlib.suppress(OSError):
+        sock.shutdown(socket.SHUT_RDWR)
+
+
+def _send(client: Client, path: str) -> Reply:
+    """One request, with no retry. Any status comes back as a Reply."""
+    deadline = time.monotonic() + client.timeout
+    connection: http.client.HTTPConnection | None = None
+    timer: threading.Timer | None = None
+    try:
+        url = urllib.parse.urlsplit(client.base_url + path)
+        connection = connection_for(url, client.timeout)
+        connection.connect()
+        sock = cast("socket.socket", connection.sock)
+        timer = threading.Timer(max(0.0, deadline - time.monotonic()), _interrupt, (sock,))
+        timer.daemon = True
+        timer.start()
+        target = url.path + (f"?{url.query}" if url.query else "")
+        headers = {"accept": "application/json", "user-agent": client.user_agent}
+        connection.request("GET", target, headers=headers)
+        response = connection.getresponse()
+        seconds = retry_after(response.getheader("retry-after"))
+        body = response.read()
+        return Reply(response.status, body.decode("utf-8", errors="replace"), seconds)
+    except (OSError, http.client.HTTPException, ValueError) as error:
+        kind = ApiErrorKind.TIMEOUT if time.monotonic() >= deadline else ApiErrorKind.NETWORK
+        raise BrasilInterfaceApiError(kind, client.fn, f"{client.fn}: {kind}") from error
+    finally:
+        if timer is not None:
+            timer.cancel()
+        if connection is not None:
+            connection.close()
+
+
+def get(client: Client, path: str, attempt: int = 0) -> Reply:
+    """GET with the C-NET-3 retries. Gives a 2xx or 404 reply, and raises for anything else."""
+    try:
+        reply = _send(client, path)
+    except BrasilInterfaceApiError as error:  # network or timeout, always retried
+        failure = error
+    else:
+        if reply.status in SUCCESS or reply.status == NOT_FOUND_STATUS:
+            return reply
+        if reply.status == RATE_LIMIT_STATUS:
+            msg = f"{client.fn}: HTTP 429"
+            raise BrasilInterfaceApiError(
+                ApiErrorKind.RATE_LIMITED,
+                client.fn,
+                msg,
+                retry_after=reply.retry_after,
+            )
+        failure = BrasilInterfaceApiError(
+            ApiErrorKind.UPSTREAM,
+            client.fn,
+            f"{client.fn}: HTTP {reply.status}",
+        )
+        if reply.status not in RETRY_STATUS:
+            raise failure
+    if attempt == len(WAITS):
+        raise failure
+    time.sleep(WAITS[attempt])
+    return get(client, path, attempt + 1)
+
+
+def json_of(text: str) -> object:
+    """Return the JSON of a reply body, or None when it is not JSON. No reply shape accepts None."""
+    try:
+        return cast("object", json.loads(text))
+    except (ValueError, RecursionError):
+        return None
+
+
+def get_json(client: Client, path: str) -> object:
+    """Return the JSON of a 2xx reply. A 404 raises not_found."""
+    reply = get(client, path)
+    if reply.status == NOT_FOUND_STATUS:
+        msg = f"{client.fn}: HTTP 404"
+        raise BrasilInterfaceApiError(ApiErrorKind.NOT_FOUND, client.fn, msg)
+    return json_of(reply.text)
+
+
+def mismatch(fn: str) -> BrasilInterfaceApiError:
+    """Return the error for a reply body outside the shape the rules give."""
+    msg = f"{fn}: the reply has an unknown shape"
+    return BrasilInterfaceApiError(ApiErrorKind.UPSTREAM, fn, msg)
+
+
+def object_of(fn: str, value: object) -> dict[str, object]:
+    """Return a JSON object of a reply, or raise upstream."""
+    if not isinstance(value, dict):
+        raise mismatch(fn)
+    return cast("dict[str, object]", value)
+
+
+def items_of(fn: str, value: object) -> list[object]:
+    """Return the items of a JSON list of a reply, or raise upstream."""
+    if not isinstance(value, list):
+        raise mismatch(fn)
+    return cast("list[object]", value)

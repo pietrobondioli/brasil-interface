@@ -21,7 +21,7 @@ The municipalities of a UF, by IBGE code.
 | Java | `Ibge.listMunicipalities(uf, ClientOptions.builder().baseUrl(…).timeout(…).userAgent(…).build())` |
 | PHP | `Ibge::listMunicipalities($uf, baseUrl: …, timeout: …, userAgent: …)` |
 | C# | `Ibge.ListMunicipalitiesAsync(uf, new ClientOptions { BaseUrl = …, Timeout = …, UserAgent = … })` |
-| Go | `ibge.ListMunicipalities(ctx, uf, apis.WithBaseUrl(…), apis.WithTimeout(…), apis.WithUserAgent(…))` |
+| Go | `ibge.ListMunicipalities(ctx, uf, brasilinterfaceapis.WithBaseUrl(…), brasilinterfaceapis.WithTimeout(…), brasilinterfaceapis.WithUserAgent(…))` |
 | Rust | `ibge::list_municipalities_with(uf, ClientOptions { base_url: …, timeout: …, user_agent: …, ..Default::default() })` |
 | Ruby | `Ibge.list_municipalities(uf, base_url: …, timeout: …, user_agent: …)` |
 | Dart | `ibge.listMunicipalities(uf, baseUrl: …, timeout: …, userAgent: …)` |

@@ -21,7 +21,7 @@ Um município pelo código IBGE de 7 dígitos.
 | Java | `Ibge.getMunicipality(code, ClientOptions.builder().baseUrl(…).timeout(…).userAgent(…).build())` |
 | PHP | `Ibge::getMunicipality($code, baseUrl: …, timeout: …, userAgent: …)` |
 | C# | `Ibge.GetMunicipalityAsync(code, new ClientOptions { BaseUrl = …, Timeout = …, UserAgent = … })` |
-| Go | `ibge.GetMunicipality(ctx, code, apis.WithBaseUrl(…), apis.WithTimeout(…), apis.WithUserAgent(…))` |
+| Go | `ibge.GetMunicipality(ctx, code, brasilinterfaceapis.WithBaseUrl(…), brasilinterfaceapis.WithTimeout(…), brasilinterfaceapis.WithUserAgent(…))` |
 | Rust | `ibge::get_municipality_with(code, ClientOptions { base_url: …, timeout: …, user_agent: …, ..Default::default() })` |
 | Ruby | `Ibge.get_municipality(code, base_url: …, timeout: …, user_agent: …)` |
 | Dart | `ibge.getMunicipality(code, baseUrl: …, timeout: …, userAgent: …)` |

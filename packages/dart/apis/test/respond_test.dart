@@ -1,0 +1,99 @@
+import 'package:brasil_interface_apis/src/errors.dart';
+import 'package:brasil_interface_apis/src/respond.dart';
+import 'package:test/test.dart';
+
+void main() {
+  test('an unknown function is a crash', () async {
+    expect(await respond('{"fn": "ibge.nope"}'), {
+      'crash': 'unknown function: ibge.nope',
+    });
+  });
+
+  test('an error carries the five C-ERR-3 fields', () async {
+    expect(await respond('{"fn": "ibge.getCnae", "args": ["123"]}'), {
+      'error': {
+        'kind': 'invalid_argument',
+        'function': 'ibge.getCnae',
+        'message': isNotEmpty,
+        'rule': null,
+        'field': 'code',
+      },
+    });
+  });
+
+  test('rejects an undeclared option before any request', () async {
+    expect(
+      await respond('{"fn": "ibge.listStates", "options": {"mode": "strict"}}'),
+      {
+        'error': {
+          'kind': 'invalid_argument',
+          'function': 'ibge.listStates',
+          'message': isNotEmpty,
+          'rule': null,
+          'field': 'mode',
+        },
+      },
+    );
+    expect(await respond('{"fn": "ibge.listStates", "options": "x"}'), {
+      'error': {
+        'kind': 'invalid_argument',
+        'function': 'ibge.listStates',
+        'message': isNotEmpty,
+        'rule': null,
+        'field': 'options',
+      },
+    });
+  });
+
+  test('an option of the wrong type is refused before any request', () async {
+    for (final (key, value) in [
+      ('timeout', 'null'),
+      ('timeout', '"1"'),
+      ('baseUrl', '1'),
+      ('userAgent', '[]'),
+    ]) {
+      expect(
+        await respond('{"fn": "ibge.listStates", "options": {"$key": $value}}'),
+        {
+          'error': {
+            'kind': 'invalid_argument',
+            'function': 'ibge.listStates',
+            'message': isNotEmpty,
+            'rule': null,
+            'field': key,
+          },
+        },
+      );
+    }
+  });
+
+  test('a bad date names its argument', () async {
+    for (final (args, field) in [
+      ('[433, "x", "2024-01-01"]', 'startDate'),
+      ('[433, "2024-01-01", "x"]', 'endDate'),
+    ]) {
+      expect(await respond('{"fn": "bcbSgs.getSeries", "args": $args}'), {
+        'error': {
+          'kind': 'invalid_input',
+          'function': 'bcbSgs.getSeries',
+          'message': isNotEmpty,
+          'rule': null,
+          'field': field,
+        },
+      });
+    }
+  });
+
+  test('a request that is not JSON is a crash', () async {
+    expect(await respond('not json'), {'crash': startsWith('FormatException')});
+  });
+
+  test('an error names its kind in protocol form', () {
+    const e = BrasilInterfaceApiException(
+      ErrorKind.invalidArgument,
+      'ibge.getCnae',
+      'bad',
+    );
+    expect(e.toString(), contains('invalidArgument'));
+  });
+}

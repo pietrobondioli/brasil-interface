@@ -1,0 +1,289 @@
+"""C# backend: eval dispatch, signature pins and data tables for packages/csharp (conventions C-NAME-1, C-SIG).
+
+Writes, for both NuGet packages, Generated.g.cs of the eval project: one delegate per public signature
+(the compiler checks each library method against the contract), and the request -> call registry. For the
+core one it writes Data.g.cs, and one file per large table, in the library. The library in src/ and the
+JSON readers of the eval (Args.cs) are hand-written.
+"""
+
+import json
+from dataclasses import dataclass
+
+from tools.codegen import model, names
+
+
+@dataclass(frozen=True)
+class Package:
+    """The namespace of a package, and the folders of its library and its eval. Clients are async (C-NET-1)."""
+
+    ns: str
+    lib: str
+    eval: str
+    is_async: bool
+
+
+PACKAGES = {
+    "core": Package(
+        "BrasilInterface",
+        "packages/csharp/src/BrasilInterface",
+        "packages/csharp/eval/BrasilInterface.Eval",
+        is_async=False,
+    ),
+    "apis": Package(
+        "BrasilInterface.Apis",
+        "packages/csharp/apis/src/BrasilInterface.Apis",
+        "packages/csharp/apis/eval/BrasilInterface.Apis.Eval",
+        is_async=True,
+    ),
+}
+SCALARS = {"string": "string", "bool": "bool", "decimal": "string", "date": "string", "uf": "string", "int": "long"}
+CLIENT_OPTIONS = "ClientOptions"
+
+
+def owner(d: model.Domain) -> str:
+    """Return the C# class of a domain."""
+    return names.module("csharp", d.id)
+
+
+def cs_type(t: str) -> str:
+    """Return the C# type of a result."""
+    if t in SCALARS:
+        return SCALARS[t]
+    item = model.inner(t, "list")
+    if item is not None:
+        return f"IReadOnlyList<{cs_type(item)}>"
+    item = model.inner(t, "optional")
+    if item is not None:
+        return f"{cs_type(item)}?"
+    name = model.record_name(t)
+    if name is None:
+        msg = f"csharp backend: no C# type for {t}"
+        raise SystemExit(msg)
+    return name
+
+
+def param_type(t: str) -> str:
+    """Return the parameter type. References are nullable: null is a value the library must answer (C-NORM-1)."""
+    return cs_type(t) if t in {"int", "bool"} else f"{cs_type(t)}?"
+
+
+def method(p: Package, f: model.Function) -> str:
+    """Return the C# method name: a client's ends in Async (C-NET-1)."""
+    return names.pascal(f.op) + ("Async" if p.is_async else "")
+
+
+def options_type(p: Package, d: model.Domain, f: model.Function) -> str:
+    """Return the options record: nested in its domain class, or the one all clients share (C-NET-5)."""
+    return CLIENT_OPTIONS if p.is_async else f"{owner(d)}.{names.pascal(f.op)}Options"
+
+
+def option_init(o: model.Option) -> str:
+    """Return an init property of the options record, read from the request (the default is the contract default)."""
+    prop = names.pascal(o.name)
+    if o.type == "bool":
+        return f'{prop} = Args.Flag(r, "{o.name}", {str(o.default).lower()})'
+    if o.enum_values:
+        return f'{prop} = Args.Choice<{names.pascal(o.name)}>(r, "{o.name}", "{o.default}")'
+    if o.type == "int":
+        return f'{prop} = Args.Seconds(r, "{o.name}", {o.default})'
+    if o.name == "baseUrl":
+        # A URL is a System.Uri in .NET (CA1056).
+        return f'{prop} = Args.Url(r, "{o.name}")'
+    return f'{prop} = Args.Text(r, "{o.name}")'
+
+
+def argument(t: str, i: int) -> str:
+    """Return the expression that reads argument i."""
+    record = model.record_name(t)
+    if record is not None:
+        return f"Args.Record<{record}>(r, {i})"
+    return f"Args.{'Whole' if t == 'int' else 'Str'}(r, {i})"
+
+
+def call(p: Package, d: model.Domain, f: model.Function) -> str:
+    """Return the library call for one request: the arguments by position, then the options record."""
+    args = [argument(x["type"], i) for i, x in enumerate(f.params)]
+    if f.options:
+        args.append(f"new {options_type(p, d, f)} {{ {', '.join(option_init(o) for o in f.options)} }}")
+    return f"{owner(d)}.{method(p, f)}({', '.join(args)})"
+
+
+def entry(p: Package, d: model.Domain, f: model.Function) -> str:
+    """Return the registry line of one function."""
+    lam = f"async r => await {call(p, d, f)}.ConfigureAwait(false)" if p.is_async else f"r => {call(p, d, f)}"
+    return f'            ["{f.id}"] = {lam},'
+
+
+def pins(p: Package, d: model.Domain, f: model.Function) -> list[tuple[str, str]]:
+    """Return a delegate and its field for each overload: the one without options, and the one with them if any."""
+    params = [f"{param_type(x['type'])} {names.camel(x['name'])}" for x in f.params]
+    returns = f"Task<{cs_type(f.returns)}>" if p.is_async else cs_type(f.returns)
+    overloads = {"": params}
+    if f.options:
+        overloads["WithOptions"] = [*params, f"{options_type(p, d, f)}? options"]
+    out: list[tuple[str, str]] = []
+    for suffix, signature in overloads.items():
+        name = owner(d) + names.pascal(f.op) + suffix
+        field = f"    internal static readonly Pin{name} {name} = {owner(d)}.{method(p, f)};"
+        out.append((f"internal delegate {returns} Pin{name}({', '.join(signature)});", field))
+    return out
+
+
+def declared_options(functions: list[tuple[model.Domain, model.Function]]) -> list[str]:
+    """Return the option names each function declares, sorted by id. The eval refuses any other key (C-OPT-1)."""
+    return [
+        "    // The option names each function declares: any other key is invalid_argument (C-OPT-1).",
+        "    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DeclaredOptions =",
+        "        new Dictionary<string, IReadOnlyList<string>>",
+        "        {",
+        *(
+            f"            [{cs_value(f.id)}] = {cs_value(sorted(o.name for o in f.options))},"
+            for _, f in sorted(functions, key=lambda pair: pair[1].id)
+        ),
+        "        };",
+        "",
+    ]
+
+
+def render_file(p: Package, domains: list[model.Domain]) -> str:
+    """Return Generated.g.cs: the signature pins, then the request registry."""
+    functions = [(d, f) for d in domains for f in d.functions]
+    pinned = [pin for d, f in functions for pin in pins(p, d, f)]
+    result = "Task<object?>" if p.is_async else "object?"
+    lines = [
+        f"// {model.HEADER}",
+        "#nullable enable",
+        "using System;",
+        "using System.Collections.Generic;",
+        "using System.Text.Json;",
+        *(["using System.Threading.Tasks;"] if p.is_async else []),
+        f"using {p.ns};",
+        "",
+        f"namespace {p.ns}.Eval;",
+        "",
+        "// Signature pins: each delegate matches one public method of the library, so a drift in the",
+        "// library fails to compile here.",
+        *(delegate for delegate, _ in pinned),
+        "",
+        "internal static class Pins",
+        "{",
+        *(field for _, field in pinned),
+        "}",
+        "",
+        "// Request id -> call. Only the library error type becomes `error` (see Program.cs).",
+        "internal static class Registry",
+        "{",
+        *declared_options(functions),
+        f"    internal static readonly IReadOnlyDictionary<string, Func<JsonElement, {result}>> Calls =",
+        f"        new Dictionary<string, Func<JsonElement, {result}>>",
+        "        {",
+        *(entry(p, d, f) for d, f in functions),
+        "        };",
+        "}",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def cs_value(v: str | list[str] | None) -> str:
+    """Return a table value as a C# literal: a string, an array of strings, or null."""
+    if isinstance(v, list):
+        return f"[{', '.join(cs_value(x) for x in v)}]"
+    return "null" if v is None else json.dumps(v, ensure_ascii=False)
+
+
+def key_table(name: str, table: model.KeyTable) -> list[str]:
+    """Return a table read by key as a dictionary."""
+    lists = any(isinstance(v, list) for v in table.values.values())
+    typ = "IReadOnlyList<string>" if lists else "string"
+    return [
+        f"    // {table.rule}",
+        f"    internal static readonly IReadOnlyDictionary<string, {typ}> {name} =",
+        f"        new Dictionary<string, {typ}>",
+        "        {",
+        *(f"            [{cs_value(k)}] = {cs_value(v)}," for k, v in table.values.items()),
+        "        };",
+        "",
+    ]
+
+
+def row_table(name: str, table: model.RowTable) -> list[str]:
+    """Return a table of rows as a list of `<name>Row`. An absent cell is null."""
+    return [
+        f"    // {table.rule}",
+        f"    internal static readonly IReadOnlyList<{name}Row> {name} =",
+        "    [",
+        *(f"        new({', '.join(cs_value(c) for c in r)})," for r in table.rows),
+        "    ];",
+        "",
+    ]
+
+
+def row_record(name: str, table: model.RowTable) -> str:
+    """Return the record of one row of a table."""
+    fields: list[str] = []
+    for i, column in enumerate(table.columns):
+        absent = any(r[i] is None for r in table.rows)
+        fields.append(f"string{'?' if absent else ''} {names.pascal(column)}")
+    return f"internal sealed record {name}Row({', '.join(fields)});"
+
+
+def large_table(name: str, table: model.RowTable) -> list[str]:
+    """Return a large table as text, one row per line and `|` between cells. Its domain splits it on first use."""
+    return [
+        f"    // {table.rule}: {', '.join(table.columns)}",
+        f'    internal const string {name} = """',
+        *(f"        {'|'.join(c or '' for c in r)}" for r in table.rows),
+        '        """;',
+        "",
+    ]
+
+
+def data_file(p: Package, cls: str, body: list[str], records: list[str]) -> str:
+    """Return a file with one static class of tables."""
+    doc = "Data tables from the contracts `data` blocks (generated, see tools/codegen/langs/csharp.py)."
+    return "\n".join(
+        [
+            f"// {model.HEADER}",
+            "#nullable enable",
+            "",
+            f"namespace {p.ns};",
+            "",
+            *(line for r in records for line in [r, ""]),
+            f"/// <summary>{doc}</summary>",
+            f"internal static class {cls}",
+            "{",
+            *body[:-1],
+            "}",
+            "",
+        ]
+    )
+
+
+def data(p: Package, domains: list[model.Domain]) -> dict[str, str]:
+    """Return Data.g.cs, and one file per large table (C-VER-3)."""
+    small: list[str] = []
+    records: list[str] = []
+    out: dict[str, str] = {}
+    for d in domains:
+        for key, table in d.tables.items():
+            name = names.pascal(d.id) + names.pascal(key)
+            if isinstance(table, model.KeyTable):
+                small += key_table(name, table)
+            elif table.large:
+                out[f"{name}Data.g.cs"] = data_file(p, f"{name}Data", large_table("Rows", table), [])
+            else:
+                records.append(row_record(name, table))
+                small += row_table(name, table)
+    return {"Data.g.cs": data_file(p, "Data", small, records), **out}
+
+
+def render(domains: list[model.Domain]) -> dict[str, str]:
+    """Return the generated C# files of both packages, by repo path."""
+    out: dict[str, str] = {}
+    for package, p in PACKAGES.items():
+        own = [d for d in domains if d.package == package]
+        out[f"{p.eval}/Generated.g.cs"] = render_file(p, own)
+        if any(d.tables for d in own):
+            out.update({f"{p.lib}/{name}": text for name, text in data(p, own).items()})
+    return out

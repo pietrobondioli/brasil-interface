@@ -22,7 +22,9 @@ fn right(kind: Kind) -> Value {
 fn refusal(id: &str, args: &[Value], options: &Value) -> Result<String, Box<dyn Error>> {
     let options = options.as_object().ok_or("options")?;
     match call::run(&Request { id, args, options }) {
-        Err(Failure::Request { function, message }) => {
+        Err(Failure::Request {
+            function, message, ..
+        }) => {
             assert_eq!(function, id);
             Ok(message)
         }
@@ -69,7 +71,7 @@ fn an_option_of_the_wrong_type_is_refused() -> TestResult {
             }
         }
         let message = refusal(command.id, &args, &json!({ "nope": 1 }))?;
-        assert_eq!(message, "unknown option nope");
+        assert_eq!(message, "option nope is unknown");
     }
     Ok(())
 }

@@ -245,7 +245,7 @@ def local_name(lang: str, name: str) -> str:
 def go_option(d: model.Domain, fn: model.Function, option: str) -> str:
     """Return the Go constructor of an option. Two functions that share its name each get their own."""
     if d.package == "apis":
-        return f"apis.With{names.pascal(option)}"
+        return f"brasilinterfaceapis.With{names.pascal(option)}"
     shared = sum(any(o.name == option for o in f.options) for f in d.functions) > 1
     return f"{names.lower(d.id)}.{names.pascal(fn.op) if shared else ''}With{names.pascal(option)}"
 

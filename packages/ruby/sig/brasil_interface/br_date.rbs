@@ -1,0 +1,19 @@
+module BrasilInterface
+  module BrDate
+    class Holiday < Data
+      attr_reader date: String
+      attr_reader name: String
+      attr_reader scope: String
+
+      def self.new: (date: String, name: String, scope: String) -> instance
+    end
+
+    def self?.holiday?: (untyped date, ?uf: untyped) -> bool
+    def self?.get_holidays: (value year, ?uf: value) -> Array[Holiday]
+    def self?.rows_for: (String fn, untyped uf) -> Array[Array[String?]]
+    def self?.date_of: (Array[String?] row, Integer year) -> String?
+    def self?.day_of_rule: (String rule, Integer year) -> Integer
+    def self?.easter: (Integer year) -> Integer
+    def self?.day_in: (Integer year, Integer month, Integer day) -> Integer
+  end
+end

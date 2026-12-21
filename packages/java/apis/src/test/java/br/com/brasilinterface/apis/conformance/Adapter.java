@@ -1,0 +1,55 @@
+package br.com.brasilinterface.apis.conformance;
+
+import br.com.brasilinterface.apis.Boundary;
+import br.com.brasilinterface.apis.ClientOptions;
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * JSON to Java conversions for the generated dispatch. An argument of the wrong JSON type crashes;
+ * an option of the wrong type is {@code invalid_argument} naming it.
+ */
+final class Adapter {
+  private Adapter() {}
+
+  /** The string argument at {@code index}. */
+  static String text(List<?> args, int index) {
+    return (String) args.get(index);
+  }
+
+  /** The whole-number argument at {@code index}. */
+  static long number(List<?> args, int index) {
+    return (Long) args.get(index);
+  }
+
+  /**
+   * The client options of a request. The protocol counts the timeout in seconds (C-NET-2). Null
+   * means the default, as in the builder.
+   */
+  static ClientOptions clientOptions(String fn, Map<?, ?> options) {
+    ClientOptions.Builder builder = ClientOptions.builder();
+    option(fn, options, "baseUrl", String.class).ifPresent(builder::baseUrl);
+    option(fn, options, "timeout", Number.class)
+        .map(seconds -> Duration.ofNanos(Math.round(seconds.doubleValue() * 1e9)))
+        .ifPresent(builder::timeout);
+    option(fn, options, "userAgent", String.class).ifPresent(builder::userAgent);
+    return builder.build();
+  }
+
+  /** The option as a {@code type}. A value of any other JSON type is {@code invalid_argument}. */
+  private static <T> Optional<T> option(String fn, Map<?, ?> options, String key, Class<T> type) {
+    Object value = options.get(key);
+    if (value != null && !type.isInstance(value)) {
+      throw Boundary.invalid(fn, key, key + " has the wrong type");
+    }
+    return Optional.ofNullable(value).map(type::cast);
+  }
+
+  /** The JSON value of an optional library value: its content, or null when it is empty. */
+  static <T> @Nullable T orNull(Optional<T> value) {
+    return value.orElse(null);
+  }
+}

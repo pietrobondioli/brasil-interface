@@ -1,0 +1,248 @@
+"""Python backend: eval dispatch, signature pins and data tables for packages/python (C-NAME-1, C-SIG).
+
+Writes _registry.py (function id -> call taking JSON args and options, plus the option names) and
+_pins.py (every public signature, checked by pyright strict) in both packages, brasil_interface and
+brasil_interface_apis, and the data tables in the first. Hand-written domain code, the eval adapter
+and _json.py (records from and to JSON) are not generated. The output is already in ruff's layout.
+"""
+
+import json
+
+from tools.codegen import model, names
+
+# Where each package keeps its modules, and its import name.
+PACKAGES = {
+    "core": ("packages/python/src/brasil_interface", "brasil_interface"),
+    "apis": ("packages/python/apis/src/brasil_interface_apis", "brasil_interface_apis"),
+}
+COPYRIGHT = "# Copyright 2023-2026 Pietro Bondioli"
+LINE_LENGTH = 100  # ruff line-length in pyproject.toml
+SCALARS = {"string": "str", "bool": "bool", "int": "int", "decimal": "str", "date": "str", "uf": "str"}
+
+
+def module(d: model.Domain) -> str:
+    """Return the Python module name of a domain."""
+    return names.snake(d.id)
+
+
+def imports(domains: list[model.Domain]) -> str:
+    """Return the import line for the modules of the given domains."""
+    package = PACKAGES[domains[0].package][1]
+    return "\n".join(fit(f"from {package} import ", sorted(module(d) for d in domains), "", parens=True))
+
+
+def fit(head: str, items: list[str], tail: str, *, parens: bool = False) -> list[str]:
+    """Return `head(items)tail` on one line, or one item per line when it is too long. `parens` adds them then."""
+    one = f"{head}{', '.join(items)}{tail}"
+    if len(one) <= LINE_LENGTH:
+        return [one]
+    indent = " " * (len(head) - len(head.lstrip()))
+    opening, closing = ("(", ")") if parens else ("", "")
+    return [head + opening, *(f"{indent}    {x}," for x in items), f"{indent}{closing}{tail}"]
+
+
+def static_type(o: model.Option) -> str:
+    """Return the signature type of an option. Only a bool, an enum and a time have a default of their own."""
+    if o.type == "bool":
+        return "bool"
+    if o.enum_values:
+        return "Literal[" + ", ".join(json.dumps(v) for v in o.enum_values) + "]"
+    return "float" if o.type == "int" else "str | None"
+
+
+def default(o: model.Option) -> str:
+    """Return the Python source of an option's default. A text without one, and a client's own text, is None."""
+    if static_type(o) == "str | None":
+        return "None"
+    return str(o.default) if isinstance(o.default, bool | int) else json.dumps(o.default)
+
+
+def py_type(d: model.Domain, t: str) -> str:
+    """Return the Python type of a parameter or a result."""
+    if t in SCALARS:
+        return SCALARS[t]
+    item = model.inner(t, "list")
+    if item is not None:
+        return f"list[{py_type(d, item)}]"
+    item = model.inner(t, "optional")
+    if item is not None:
+        return f"{py_type(d, item)} | None"
+    name = model.record_name(t)
+    if name is None:
+        msg = f"python backend: no Python type for {t} in {d.id}"
+        raise SystemExit(msg)
+    return f"{module(d)}.{name}"
+
+
+def argument(d: model.Domain, f: model.Function, p: model.Param, i: int) -> str:
+    """Return the expression that reads argument i. A record is built from its JSON object."""
+    name = model.record_name(p["type"])
+    return f"a[{i}]" if name is None else f'record("{f.id}", {module(d)}.{name}, a[{i}])'
+
+
+def entry(d: model.Domain, f: model.Function) -> list[str]:
+    """Return the registry entry of one function."""
+    args = [argument(d, f, p, i) for i, p in enumerate(f.params)] + (["**o"] if f.options else [])
+    a = "a" if f.params else "_a"
+    o = "o" if f.options else "_o"
+    call = f"lambda {a}, {o}: {module(d)}.{names.snake(f.op)}({', '.join(args)})"
+    opts = ", ".join(json.dumps(x.name) for x in f.options) + ("," if len(f.options) == 1 else "")
+    return [f'    "{f.id}": Entry(', f"        {call},", f"        ({opts}),", "    ),"]
+
+
+def registry(domains: list[model.Domain]) -> str:
+    """Return the text of _registry.py."""
+    entries = [line for d in domains for f in d.functions for line in entry(d, f)]
+    takes_record = any(model.record_name(p["type"]) for d in domains for f in d.functions for p in f.params)
+    package = PACKAGES[domains[0].package][1]
+    return "\n".join(
+        [
+            COPYRIGHT,
+            f"# {model.HEADER}",
+            '"""Eval dispatch: function id to call (generated, see tools/codegen/langs/python.py)."""',
+            "",
+            "from collections.abc import Callable, Mapping, Sequence",
+            "from dataclasses import dataclass",
+            "from typing import Any, Final",
+            "",
+            imports(domains),
+            *([f"from {package}._json import record"] if takes_record else []),
+            "",
+            "",
+            "@dataclass(frozen=True, slots=True)",
+            "class Entry:",
+            '    """One function: how to call it, and the spec names of the options it takes."""',
+            "",
+            "    call: Callable[[Sequence[Any], Mapping[str, Any]], object]",
+            "    options: Sequence[str]",
+            "",
+            "",
+            "REGISTRY: Final[Mapping[str, Entry]] = {",
+            *entries,
+            "}",
+            "",
+        ]
+    )
+
+
+def pin(d: model.Domain, f: model.Function) -> list[str]:
+    """Return the Protocol class and the pin assignment for one function."""
+    stem = names.pascal(d.id) + names.pascal(f.op)
+    head = ["self", *(f"{names.snake(p['name'])}: {py_type(d, p['type'])}" for p in f.params)]
+    if f.params:
+        head.append("/")
+    if f.options:
+        head.append("*")
+        head += [f"{names.snake(o.name)}: {static_type(o)} = {default(o)}" for o in f.options]
+    name = f"{names.snake(d.id)}_{names.snake(f.op)}"
+    return [
+        f"class Pin{stem}(Protocol):",
+        f'    """Signature of {f.id}. pyright checks the library against it."""',
+        "",
+        *fit("    def __call__(", head, f") -> {py_type(d, f.returns)}:"),
+        '        """Call the function."""',
+        "        ...",
+        "",
+        "",
+        f"pin_{name}: Pin{stem} = {module(d)}.{names.snake(f.op)}",
+        "",
+        "",
+    ]
+
+
+def pins(domains: list[model.Domain]) -> str:
+    """Return the text of _pins.py."""
+    body = [line for d in domains for f in d.functions for line in pin(d, f)]
+    enums = any(o.enum_values for d in domains for f in d.functions for o in f.options)
+    return "\n".join(
+        [
+            COPYRIGHT,
+            f"# {model.HEADER}",
+            '"""Signature pins (generated). Assigning each function to its pin lets pyright check it."""',
+            "",
+            f"from typing import {'Literal, ' if enums else ''}Protocol",
+            "",
+            imports(domains),
+            "",
+            "",
+            *body[:-1],
+        ]
+    )
+
+
+def literal(v: object) -> str:
+    """Return a table cell as Python source: a string, or None."""
+    return "None" if v is None else json.dumps(v, ensure_ascii=False)
+
+
+def key_table(name: str, table: model.KeyTable) -> list[str]:
+    """Return a table read by key as a dict: VOTER_ID_UF_CODES = {"01": "SP", ...}."""
+    rows = [f"    {literal(k)}: {literal(v)}," for k, v in table.values.items()]
+    return [f"# {table.rule}", f"{name} = {{", *rows, "}", ""]
+
+
+def row_table(name: str, row: str, table: model.RowTable) -> list[str]:
+    """Return a table of rows as a tuple of NamedTuples. An absent cell is None."""
+    fields: list[str] = []
+    for i, column in enumerate(table.columns):
+        absent = any(r[i] is None for r in table.rows)
+        fields.append(f"    {names.snake(column)}: str{' | None' if absent else ''}")
+    return [
+        "",
+        f"class {row}(NamedTuple):",
+        f'    """One row of {name}."""',
+        "",
+        *fields,
+        "",
+        "",
+        f"# {table.rule}",
+        f"{name}: Final[tuple[{row}, ...]] = (",
+        *(line for r in table.rows for line in fit(f"    {row}(", [literal(c) for c in r], "),")),
+        ")",
+        "",
+    ]
+
+
+def data_file(body: list[str]) -> str:
+    """Return a module of data tables."""
+    typing = ["from typing import Final, NamedTuple", ""] if "NamedTuple" in "".join(body) else []
+    return "\n".join(
+        [
+            COPYRIGHT,
+            f"# {model.HEADER}",
+            '"""Data tables of the contracts (generated, see tools/codegen/langs/python.py)."""',
+            "",
+            *typing,
+            *body,
+        ]
+    )
+
+
+def data(domains: list[model.Domain]) -> dict[str, str]:
+    """Return _data.py, and one module per large table, which only its own domain imports (C-VER-3)."""
+    small: list[str] = []
+    out: dict[str, str] = {}
+    for d in domains:
+        for key, table in d.tables.items():
+            name = f"{names.upper_snake(d.id)}_{names.upper_snake(key)}"
+            if isinstance(table, model.KeyTable):
+                small += key_table(name, table)
+                continue
+            lines = row_table(name, f"{names.pascal(d.id)}{names.pascal(key)}Row", table)
+            if table.large:
+                out[f"_data_{name.lower()}.py"] = data_file(lines)
+            else:
+                small += lines
+    return {"_data.py": data_file(small), **out}
+
+
+def render(domains: list[model.Domain]) -> dict[str, str]:
+    """Return the text of every generated file, keyed by path."""
+    out: dict[str, str] = {}
+    for package, (path, _) in PACKAGES.items():
+        own = [d for d in domains if d.package == package]
+        files = {"_registry.py": registry(own), "_pins.py": pins(own)}
+        if any(d.tables for d in own):
+            files.update(data(own))
+        out.update({f"{path}/{name}": text for name, text in files.items()})
+    return out

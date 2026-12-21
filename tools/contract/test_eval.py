@@ -42,3 +42,15 @@ def test_bad_json_line_is_not_answered(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(sys, "stdin", io.StringIO("not json\n"))
     with pytest.raises(json.JSONDecodeError):
         contract_eval.main()
+
+
+@pytest.mark.parametrize("options", ["x", [], None])
+def test_options_that_are_not_an_object_are_invalid_argument(
+    options: object, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The run goes on after such a request (C-OPT-1)."""
+    line = json.dumps({"fn": "cpf.isValid", "args": ["x"], "options": options}) + "\n"
+    monkeypatch.setattr(sys, "stdin", io.StringIO(line * 2))
+    contract_eval.main()
+    want = {"error": {"kind": "invalid_argument", "function": "cpf.isValid"}}
+    assert [json.loads(reply) for reply in capsys.readouterr().out.splitlines()] == [want, want]

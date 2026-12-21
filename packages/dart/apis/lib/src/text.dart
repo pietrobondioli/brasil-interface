@@ -1,0 +1,56 @@
+import 'package:brasil_interface_apis/src/errors.dart';
+
+const Set<String> _ufs = {
+  'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', //
+  'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', //
+  'SP', 'SE', 'TO', //
+};
+final RegExp _twoLetters = RegExp(r'^[A-Za-z]{2}$');
+final RegExp _sevenDigits = RegExp(r'^[0-9]{7}$');
+
+bool _isWhiteSpace(int c) {
+  return (c >= 0x09 && c <= 0x0D) ||
+      c == 0x20 ||
+      c == 0x85 ||
+      c == 0xA0 ||
+      c == 0x1680 ||
+      (c >= 0x2000 && c <= 0x200A) ||
+      c == 0x2028 ||
+      c == 0x2029 ||
+      c == 0x202F ||
+      c == 0x205F ||
+      c == 0x3000;
+}
+
+/// [s] without the C-NORM-2 spaces at its ends.
+String trim(String s) {
+  final runes = s.runes.toList();
+  var start = 0;
+  var end = runes.length;
+  while (start < end && _isWhiteSpace(runes[start])) {
+    start++;
+  }
+  while (end > start && _isWhiteSpace(runes[end - 1])) {
+    end--;
+  }
+  return String.fromCharCodes(runes.sublist(start, end));
+}
+
+/// The canonical UF of [value], or `invalid_argument` (C-NORM-9).
+String ufOf(String fn, String value) {
+  final code = trim(value);
+  final uf = code.toUpperCase();
+  if (!_twoLetters.hasMatch(code) || !_ufs.contains(uf)) {
+    throw badArgument(fn, 'uf', 'uf is not one of the 27 codes');
+  }
+  return uf;
+}
+
+/// The seven-digit code of [value] (ibge.R2), or `invalid_argument`.
+String codeOf(String fn, String value) {
+  final code = trim(value);
+  if (!_sevenDigits.hasMatch(code)) {
+    throw badArgument(fn, 'code', 'code is not 7 digits');
+  }
+  return code;
+}

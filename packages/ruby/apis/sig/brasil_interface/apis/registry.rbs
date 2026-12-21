@@ -1,0 +1,5 @@
+module BrasilInterface
+  module Apis
+    REGISTRY: Hash[String, [^(Array[untyped], Hash[Symbol, untyped]) -> untyped, Array[String]]]
+  end
+end

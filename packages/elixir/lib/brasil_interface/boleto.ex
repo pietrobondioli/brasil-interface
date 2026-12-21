@@ -1,0 +1,285 @@
+# Copyright 2023-2026 Pietro Bondioli
+defmodule BrasilInterface.Boleto do
+  @moduledoc """
+  Boleto bancario and arrecadacao (boleto.R1 to R22): a 44-digit barcode, or a 47- or 48-digit
+  payment line that stands for one.
+
+  `valid?/1` checks the check digits. `parse/1` gives the barcode. `get_info/2` needs a valid
+  value (C-SIG-6); its due date is read in a 9000-day window around `as_of` (boleto.R19).
+  """
+
+  alias BrasilInterface.Digits
+  alias BrasilInterface.Error
+  alias BrasilInterface.IsoDate
+  alias BrasilInterface.Normalise
+  alias BrasilInterface.Options
+
+  defmodule Info do
+    @moduledoc "The fields of a boleto (boleto.getInfo). Some fields only apply to one kind."
+    defstruct [
+      :type,
+      :bank_code,
+      :currency,
+      :due_date,
+      :amount,
+      :free_field,
+      :segment,
+      :value_type,
+      :reference,
+      :company_id
+    ]
+
+    @type t :: %__MODULE__{
+            type: String.t(),
+            bank_code: String.t() | nil,
+            currency: String.t() | nil,
+            due_date: String.t() | nil,
+            amount: String.t() | nil,
+            free_field: String.t(),
+            segment: String.t() | nil,
+            value_type: String.t() | nil,
+            reference: String.t() | nil,
+            company_id: String.t() | nil
+          }
+  end
+
+  @separators ".- "
+  @shape ~r/\A(?:8[0-9][6-9][0-9]{41}(?:[0-9]{4})?|[0-79][0-9]{43}(?:[0-9]{3})?)\z/
+  @barcode ~r/\A[0-9]{44}\z/
+  @bank_line 47
+  @slip_line 48
+  @bank_fields [{0, 10}, {10, 21}, {21, 32}]
+  @slip_blocks [0, 12, 24, 36]
+  # Factor 0 (R13) is 1997-10-07, and the factors start again on 2025-02-22 (R19).
+  @base IsoDate.day_in(1997, 10, 7)
+  @restart IsoDate.day_in(2025, 2, 22)
+  @cycle 9000
+
+  @doc "Whether `value` is a boleto or payment line whose check digits match (boleto.R4 to R12)."
+  @spec valid?(term()) :: boolean()
+  def valid?(value), do: match?({:ok, %{digits_ok: true}}, read(value))
+
+  @doc "The 44-digit barcode of a value (boleto.R15). No check digit is checked."
+  @spec parse(term()) :: {:ok, String.t()} | {:error, Error.t()}
+  def parse(value), do: Normalise.canonical("boleto.parse", value, @separators, @barcode)
+
+  @doc "Like `parse/1`, raising on error."
+  @spec parse!(term()) :: String.t()
+  def parse!(value) do
+    value
+    |> parse()
+    |> Error.unwrap!()
+  end
+
+  @doc "The fields of a valid boleto. `as_of` is an ISO date that centres the due-date window."
+  @spec get_info(term(), keyword()) :: {:ok, Info.t()} | {:error, Error.t()}
+  def get_info(value, opts \\ []) do
+    with {:ok, %{as_of: as_of}} <- Options.take("boleto.getInfo", opts, as_of: {:any, nil}),
+         {:ok, from} <- window_start(as_of),
+         {:ok, reading} <- readable(value),
+         :ok <- check_digits(reading) do
+      info(reading.barcode, from)
+    end
+  end
+
+  @doc "Like `get_info/2`, raising on error."
+  @spec get_info!(term(), keyword()) :: Info.t()
+  def get_info!(value, opts \\ []) do
+    value
+    |> get_info(opts)
+    |> Error.unwrap!()
+  end
+
+  # The barcode of a value and whether its check digits match (boleto.R4 to R10).
+  defp read(value) do
+    case Normalise.canonical("boleto.isValid", value, @separators, @shape) do
+      {:ok, s} -> {:ok, reading(s)}
+      {:error, _error} -> {:error, :shape}
+    end
+  end
+
+  defp readable(value) do
+    case read(value) do
+      {:ok, reading} -> {:ok, reading}
+      {:error, :shape} -> fail(:invalid_input, "value is not a barcode or a payment line")
+    end
+  end
+
+  defp check_digits(%{digits_ok: true}), do: :ok
+  defp check_digits(_reading), do: fail(:invalid_check_digit, "check digits do not match")
+
+  defp reading(s) do
+    barcode = barcode_of(s)
+    if String.starts_with?(s, "8"), do: slip_reading(s, barcode), else: bank_reading(s, barcode)
+  end
+
+  # R4: where mod 11 gives 0 for the other digits, a bancario DAC is 1.
+  defp bank_reading(s, barcode) do
+    fields = if byte_size(s) == @bank_line, do: Enum.map(@bank_fields, &slice(s, &1)), else: []
+
+    dac =
+      barcode
+      |> without_digit(4)
+      |> mod11_cyclic()
+      |> max(1)
+
+    digits_ok = dac == Digits.value_at(barcode, 4) and parts_ok?(fields, &mod10/1)
+    %{barcode: barcode, digits_ok: digits_ok}
+  end
+
+  defp slip_reading(s, barcode) do
+    blocks =
+      if byte_size(s) == @slip_line,
+        do: Enum.map(@slip_blocks, &slice(s, {&1, &1 + 12})),
+        else: []
+
+    check = if String.at(s, 2) in ["6", "7"], do: &mod10/1, else: &mod11_cyclic/1
+    rest = without_digit(barcode, 3)
+    digits_ok = check.(rest) == Digits.value_at(barcode, 3) and parts_ok?(blocks, check)
+    %{barcode: barcode, digits_ok: digits_ok}
+  end
+
+  # The 44 digits of the barcode behind a line, or the barcode itself (R6, R10).
+  defp barcode_of(s) when byte_size(s) == @slip_line,
+    do: Enum.map_join(@slip_blocks, &slice(s, {&1, &1 + 11}))
+
+  defp barcode_of(s) when byte_size(s) == @bank_line do
+    slice(s, {0, 4}) <>
+      slice(s, {32, 47}) <> slice(s, {4, 9}) <> slice(s, {10, 20}) <> slice(s, {21, 31})
+  end
+
+  defp barcode_of(s), do: s
+
+  # The 43 digits left when the one at `at` is taken out.
+  defp without_digit(barcode, at) do
+    binary_part(barcode, 0, at) <> binary_part(barcode, at + 1, 43 - at)
+  end
+
+  defp slice(s, {from, to}), do: String.slice(s, from, to - from)
+
+  # Mod-10 digit, weights 2 and 1 from the right, products above 9 summed by their digits (R5, R9).
+  defp mod10(s) do
+    sum =
+      s
+      |> String.to_charlist()
+      |> Enum.reverse()
+      |> Enum.with_index()
+      |> Enum.reduce(0, fn {c, i}, acc -> acc + mod10_term(c - 48, i) end)
+
+    rem(10 - rem(sum, 10), 10)
+  end
+
+  defp mod10_term(digit, i) do
+    product = digit * if(rem(i, 2) == 0, do: 2, else: 1)
+    if product > 9, do: product - 9, else: product
+  end
+
+  defp mod11_cyclic(s) do
+    s
+    |> cyclic_sum()
+    |> Digits.mod11()
+  end
+
+  # Weighted sum with weights 2 to 9 from the right, repeated (R4, R9).
+  defp cyclic_sum(s) do
+    n = byte_size(s)
+    weights = for i <- 0..(n - 1), do: 2 + rem(n - 1 - i, 8)
+    Digits.weighted_sum(s, weights)
+  end
+
+  # Every part ends in the digit `check` gives for the rest of it.
+  defp parts_ok?(parts, check) do
+    Enum.all?(parts, fn part ->
+      n = byte_size(part)
+      check.(binary_part(part, 0, n - 1)) == Digits.value_at(part, n - 1)
+    end)
+  end
+
+  defp info(barcode, from) do
+    if String.starts_with?(barcode, "8"),
+      do: {:ok, slip_info(barcode)},
+      else: bank_info(barcode, from)
+  end
+
+  # Fields of an arrecadacao barcode (R21, R22).
+  defp slip_info(barcode) do
+    segment = String.at(barcode, 1)
+    value_type = String.at(barcode, 2)
+    value = slice(barcode, {4, 15})
+    amount? = value_type in ["6", "8"]
+    company_end = if segment == "6", do: 23, else: 19
+
+    %Info{
+      type: "arrecadacao",
+      amount: if(amount?, do: amount_of(value)),
+      free_field: String.slice(barcode, company_end..-1//1),
+      segment: segment,
+      value_type: value_type,
+      reference: if(amount?, do: nil, else: value),
+      company_id: slice(barcode, {15, company_end})
+    }
+  end
+
+  defp bank_info(barcode, from) do
+    if String.slice(barcode, 0, 3) == "988",
+      do: fail(:unsupported, "the fields of bank 988 are on hold"),
+      else: bank_fields(barcode, from)
+  end
+
+  defp bank_fields(barcode, from) do
+    factor =
+      barcode
+      |> slice({5, 9})
+      |> String.to_integer()
+
+    with {:ok, due_date} <- due_date(factor, from) do
+      {:ok,
+       %Info{
+         type: "bancario",
+         bank_code: slice(barcode, {0, 3}),
+         currency: String.at(barcode, 3),
+         due_date: due_date,
+         amount: amount_of(slice(barcode, {9, 19})),
+         free_field: String.slice(barcode, 19..-1//1)
+       }}
+    end
+  end
+
+  # Digits of centavos as an amount with two decimal places (R16, R22).
+  defp amount_of(cents) do
+    whole = String.slice(cents, 0, String.length(cents) - 2)
+    Regex.replace(~r/\A0+(?=[0-9])/, whole, "") <> "." <> String.slice(cents, -2, 2)
+  end
+
+  # The due date of a factor (R13, R18 to R20): the one in the 9000 days that start at `from`.
+  defp due_date(0, _from), do: {:ok, nil}
+
+  defp due_date(factor, _from) when factor < 1000,
+    do: fail(:invalid_input, "the due-date factor is not 0000 or 1000 to 9999")
+
+  defp due_date(factor, from) do
+    day = from + Integer.mod(factor - (from - @base), @cycle)
+
+    if IsoDate.in_range?(day),
+      do: {:ok, IsoDate.iso(day)},
+      else: bad_as_of("asOf puts the due date outside years 0001 to 9999")
+  end
+
+  # The first day of the window a due date is in: around `as_of`, or the last known cycle (R19).
+  defp window_start(nil), do: {:ok, @restart}
+
+  defp window_start(as_of) do
+    case IsoDate.parse_day(as_of) do
+      nil -> bad_as_of("asOf is not an ISO date")
+      day -> {:ok, day - div(@cycle, 2) + 1}
+    end
+  end
+
+  defp fail(kind, message) do
+    {:error, Error.new(kind, "boleto.getInfo", "boleto.getInfo: " <> message)}
+  end
+
+  defp bad_as_of(message) do
+    {:error, Error.bad_argument("boleto.getInfo", "asOf", "boleto.getInfo: " <> message)}
+  end
+end

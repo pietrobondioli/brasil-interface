@@ -1,0 +1,53 @@
+# frozen_string_literal: true
+
+module BrasilInterface
+  # IE: state registration of a taxpayer, SP only (ie.R1 to R8).
+  module Ie
+    # Separators are listed with the dash last: in the middle it would make a range of characters.
+    SHAPE = Normalise::Shape.new(separators: " ./-", pattern: /\AP?[0-9]{12}\z/, upper: true)
+    COMMERCIAL_LENGTH = 12
+    COMMERCIAL_MASK = "ddd.ddd.ddd.ddd"
+    RURAL_MASK = "d-dddddddd.d/ddd"
+    W1 = [1, 3, 4, 5, 6, 7, 8, 10].freeze
+    W2 = [3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2].freeze
+
+    module_function
+
+    # Return whether `value` is a valid IE of `uf`. `mode` is checked but changes nothing: both SP forms are current (R8).
+    def valid?(value, uf, mode: :permissive)
+      Options.check_mode("ie.isValid", mode)
+      require_supported("ie.isValid", uf)
+      s = Normalise.canonical(value, SHAPE)
+      !s.nil? && check_digits_ok?(s)
+    end
+
+    def format(value, uf)
+      require_supported("ie.format", uf)
+      s = Normalise.canonical!("ie.format", value, SHAPE)
+      Digits.mask((s.length == COMMERCIAL_LENGTH) ? COMMERCIAL_MASK : RURAL_MASK, s)
+    end
+
+    def parse(value, uf)
+      require_supported("ie.parse", uf)
+      Normalise.canonical!("ie.parse", value, SHAPE)
+    end
+
+    # The UF is one whose rules are written: SP (R1). Runs before the value is read (C-SIG-1).
+    def require_supported(fn, uf)
+      raise Error.new(:unsupported, fn, "#{fn}: only SP has rules") unless Normalise.uf(fn, uf) == "SP"
+    end
+
+    def check_digits_ok?(s)
+      if s.length == COMMERCIAL_LENGTH
+        digit(s, W1) == Digits.char_value(s[8].to_s) && digit(s, W2) == Digits.char_value(s[11].to_s)
+      else
+        digit(s[1..].to_s, W1) == Digits.char_value(s[9].to_s)
+      end
+    end
+
+    # The last digit of the sum mod 11, so remainder 10 gives 0 (R3, R4, R5). The weights cover the first characters.
+    def digit(chars, weights)
+      (Digits.weighted_sum(chars[0, weights.length].to_s, weights) % 11) % 10
+    end
+  end
+end

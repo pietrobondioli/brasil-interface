@@ -4,6 +4,9 @@ A new seed on every run (printed, so a failure can be replayed with --seed).
 Inputs per domain come from the contract (normalisation, length, mask) and the
 fuzz classes of contract-format.md §5.
 
+It fails on a difference, and on a named domain where no request was compared. It lists the functions it did not
+compare: the oracle has no answer, or the output is random. Those rest on their cases alone.
+
 Usage: python3 -E -s -m tools.conformance.fuzz packages/<lang> [--oracle CMD] [--n 10000] [--seed S] [--domains ...]
 Default oracle: the contract interpreter (tools/contract/eval.py). It answers the pilot domains, drawn in
 pilots.py, through the spec's own evaluator. Network functions have no oracle: the runner replays them.
@@ -15,6 +18,7 @@ import random
 import secrets
 import shlex
 import sys
+from collections import Counter
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, cast
@@ -102,12 +106,19 @@ def requests(rng: random.Random, c: Contract) -> Iterator[Request]:
         return
     value = draw(rng, c)
     for op, f in c["functions"].items():
-        if f["kind"] in ("predicate", "parse", "format") and "unsupported" not in f["errors"]:
+        if f["kind"] in ("predicate", "parse", "format", "inspect") and "unsupported" not in f["errors"]:
             yield f"{c['domain']}.{op}", [value], {}
 
 
+def not_compared(compared: Counter[str]) -> list[str]:
+    """Return every contract function with no compared request, network functions included."""
+    contracts = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(ROOT.glob("spec/domains/*/contract.json"))]
+    ids = [f"{c['domain']}.{op}" for c in contracts for op in c["functions"]]
+    return [i for i in ids if i not in compared]
+
+
 def main() -> None:
-    """Compare one package with an oracle on fresh random inputs; exit 1 on any difference."""
+    """Compare one package with an oracle on fresh random inputs; exit 1 on any difference or empty comparison."""
     ap = argparse.ArgumentParser()
     ap.add_argument("package")
     ap.add_argument("--oracle", default="python3 -E -s -m tools.contract.eval")
@@ -122,21 +133,29 @@ def main() -> None:
     conf = cast("Conformance", json.loads((pkg / "conformance.json").read_text()))
     lib, oracle = EvalProc(conf["eval"], cwd=str(pkg)), EvalProc(shlex.split(a.oracle), cwd=str(ROOT))
     domains: list[Contract] = [interp.load(d) for d in a.domains.split(",") if d]
+    compared = Counter[str]()
     diffs = unknown = 0
     for i in range(a.n):
         for request in requests(rng, domains[i % len(domains)]):
             want, got = oracle.call(*request), lib.call(*request)
             if "unknown" in want:
                 unknown += 1
-            elif core_of(got) != core_of(want):
+                continue
+            compared[request[0]] += 1
+            if core_of(got) != core_of(want):
                 diffs += 1
                 if diffs <= MAX_PRINTED:
                     sys.stdout.write(f"DIFF {request}: oracle {want}, {pkg.name} {got}\n")
     lib.close()
     oracle.close()
     sys.stdout.write(
-        f"fuzz seed={seed} n={a.n} domains={a.domains}: {diffs} differences, {unknown} the oracle has no answer for\n"
+        f"fuzz {a.package} seed={seed} n={a.n} domains={a.domains}: {diffs} differences in {compared.total()} compared"
+        f" requests of {len(compared)} functions, {unknown} the oracle has no answer for\n"
+        f"not compared, cases only: {', '.join(not_compared(compared))}\n"
     )
+    empty = {c["domain"] for c in domains} - {fn.split(".")[0] for fn in compared}
+    if empty or not compared:
+        sys.exit(f"fuzz {a.package}: no request was compared for {', '.join(sorted(empty)) or 'any domain'}")
     sys.exit(1 if diffs else 0)
 
 

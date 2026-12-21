@@ -35,11 +35,15 @@ const cases: Case[] = readdirSync(DIR)
   .flatMap((f) => (f.package === "core" ? f.cases : []))
   .filter((c) => c.expect.property === undefined);
 
+const NOT_EMPTY = /./u;
+
 /** The response run.py accepts for a case. */
 function wanted(c: Case): unknown {
   if (c.expect.error !== undefined) {
     const { kind } = c.expect.error;
-    return { error: expect.objectContaining({ kind, function: c.fn }) as unknown };
+    const field: unknown = kind === "invalid_argument" ? expect.stringMatching(NOT_EMPTY) : null;
+    const message: unknown = expect.stringMatching(new RegExp(`^${c.fn}: .`, "u"));
+    return { error: { kind, function: c.fn, message, rule: null, field } };
   }
   if (c.expect.matches !== undefined) {
     return { returns: expect.stringMatching(new RegExp(`^(?:${c.expect.matches})$`, "u")) };

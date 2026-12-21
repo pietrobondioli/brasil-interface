@@ -79,6 +79,48 @@ describe("client options", () => {
   });
 });
 
+describe("arguments and replies", () => {
+  it.each(["xSP", "SPx", ""])("refuses %o as a UF", async (uf) => {
+    expect(await failure(ibge.listMunicipalities(uf))).toMatchObject({ field: "uf" });
+  });
+
+  it.each(["x3550308", "35503089", ""])("refuses %o as a code", async (code) => {
+    expect(await failure(ibge.getMunicipality(code))).toMatchObject({ field: "code" });
+  });
+
+  /** The points, or the error, of a one-point SGS reply. */
+  async function pointOf(data: string, valor: string): Promise<unknown> {
+    let got: unknown;
+    await requestsOf(JSON.stringify([{ data, valor }]), async (baseUrl) => {
+      const call = bcbSgs.getSeries(1, "2024-01-01", "2024-01-31", { baseUrl });
+      got = await call.catch((error: unknown) => error);
+    });
+    return got;
+  }
+
+  it.each(["0", "12", "-1.25"])("takes %o as a value", async (value) => {
+    expect(await pointOf("02/01/2024", value)).toEqual([{ date: "2024-01-02", value }]);
+  });
+
+  it.each([
+    ["x02/01/2024", "1"],
+    ["02/01/2024x", "1"],
+    ["02/01/2024", "x1"],
+    ["02/01/2024", "1x"],
+  ])("refuses the point %o, %o", async (data, valor) => {
+    expect(await pointOf(data, valor)).toMatchObject({ kind: "upstream" });
+  });
+});
+
+describe("a long run of spaces inside a value", () => {
+  // Quadratic time would take minutes here, past the test timeout.
+  it("is read in linear time", async () => {
+    const value = `x${" ".repeat(500_000)}x`;
+    expect(await failure(ibge.listMunicipalities(value))).toMatchObject({ field: "uf" });
+    expect(retryAfterOf(value)).toBeNull();
+  });
+});
+
 describe("Retry-After", () => {
   afterEach(() => {
     vi.useRealTimers();
@@ -110,6 +152,11 @@ describe("Retry-After", () => {
     "Wed, 21 Oct 2015 07:28:00 UTC",
     "x Wed, 21 Oct 2015 07:28:00 GMT",
     "Sunday, 06-Nov-1994 08:49:37 GMT",
+    "Wed, 21 Oct 2015 07:28:00 GMT x",
+    "x Sunday, 06-Nov-94 08:49:37 GMT",
+    "Sunday, 06-Nov-94 08:49:37 GMT x",
+    "x Sun Nov  6 08:49:37 1994",
+    "Sun Nov  6 08:49:37 1994 x",
   ])("gives nothing for %o", (header) => {
     expect(retryAfterOf(header)).toBeNull();
   });
