@@ -10,6 +10,8 @@ module BrasilInterface
     # Defaults for a request with no args or options. Typed constants: Steep cannot type a bare empty literal in a call.
     NO_ARGS = [] #: Array[value]
     NO_OPTIONS = {} #: Hash[String, value]
+    # The options with a closed set of values: their strings reach the library as symbols (C-OPT-2).
+    ENUM_OPTIONS = %w[mode fourteen].freeze
 
     module_function
 
@@ -38,26 +40,21 @@ module BrasilInterface
       {crash: "#{e.class}: #{e.message}"}
     end
 
-    # Unknown option keys are invalid_argument (C-OPT-1). Strings become symbols, so enum values
-    # such as "strict" reach the library as :strict; the library rejects any other value.
+    # Unknown option keys are invalid_argument (C-OPT-1). Option names become snake_case keywords.
     def options(fn, given, names)
       unknown = given.keys - names
       raise Error.new(:invalid_argument, fn, "#{fn}: bad option #{unknown.first.inspect}") unless unknown.empty?
 
-      given.transform_keys(&:to_sym).transform_values { |v| v.is_a?(String) ? v.to_sym : v }
+      given.to_h { |k, v| [Wire.snake(k), (ENUM_OPTIONS.include?(k) && v.is_a?(String)) ? v.to_sym : v] }
     end
 
-    # Records become lowerCamel objects (C-NAME-5).
+    # Records become lowerCamel objects (C-NAME-5), also inside lists and other records.
     def to_wire(value)
       case value
-      when Data then value.to_h.transform_keys { |k| camel(k) }
+      when Data then value.to_h.to_h { |k, v| [Wire.camel(k), to_wire(v)] }
+      when Array then value.map { |v| to_wire(v) }
       else value
       end
-    end
-
-    def camel(name)
-      head, *rest = name.to_s.split("_")
-      [head, *rest.map(&:capitalize)].join
     end
   end
 end

@@ -63,7 +63,7 @@ class DateHolidaysRow(NamedTuple):
 
 
 # date.R14
-DATE_HOLIDAYS: Final = (
+DATE_HOLIDAYS: Final[tuple[DateHolidaysRow, ...]] = (
     DateHolidaysRow("BR", "01-01", None, None, "holiday", "Confraternização Universal"),
     DateHolidaysRow("BR", "easter-2", None, None, "holiday", "Sexta-feira Santa"),
     DateHolidaysRow("BR", "04-21", None, None, "holiday", "Tiradentes"),

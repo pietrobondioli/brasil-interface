@@ -3,6 +3,11 @@ PATH
   specs:
     brasil_interface (0.1.0)
 
+PATH
+  remote: apis
+  specs:
+    brasil_interface-apis (0.1.0)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -132,6 +137,7 @@ PLATFORMS
 
 DEPENDENCIES
   brasil_interface!
+  brasil_interface-apis!
   minitest (= 6.1.0)
   rake (= 13.4.2)
   rbs (= 4.3.0)

@@ -5,44 +5,26 @@ One JSON request per stdin line, one JSON response per stdout line. Only BrasilI
 becomes `error`; anything else is `crash`. Run with `python -m brasil_interface._eval`.
 """
 
-import dataclasses
 import json
 import logging
 import sys
 import traceback
 from collections.abc import Mapping, Sequence
-from typing import Any, cast
+from typing import Any
 
+from brasil_interface._json import snake, to_json
 from brasil_interface._registry import REGISTRY
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
 LOG = logging.getLogger(__name__)
 
 
-def _camel(name: str) -> str:
-    head, *rest = name.split("_")
-    return head + "".join(part.capitalize() for part in rest)
-
-
-def to_json(value: object) -> object:
-    """Turn records into lowerCamel objects (C-NAME-5) and tuples into lists."""
-    if dataclasses.is_dataclass(value):
-        return {_camel(f.name): to_json(getattr(value, f.name)) for f in dataclasses.fields(value)}
-    if isinstance(value, tuple | list):
-        return [to_json(v) for v in cast("Sequence[object]", value)]
-    return value
-
-
-def check_options(fn: str, given: Mapping[str, object], allowed: Mapping[str, type]) -> None:
-    """Unknown option keys and wrong JSON types are invalid_argument (C-OPT-1, C-OPT-2)."""
-    for key, value in given.items():
-        expected = allowed.get(key)
-        if expected is None or not isinstance(value, expected):
-            raise BrasilInterfaceError(
-                ErrorKind.INVALID_ARGUMENT,
-                fn,
-                f"{fn}: bad option {key!r}",
-            )
+def check_options(fn: str, given: Mapping[str, object], declared: Sequence[str]) -> None:
+    """Refuse an option the function does not declare: invalid_argument (C-OPT-1)."""
+    for key in given:
+        if key not in declared:
+            msg = f"{fn}: bad option {key!r}"
+            raise BrasilInterfaceError(ErrorKind.INVALID_ARGUMENT, fn, msg)
 
 
 def respond(line: bytes) -> dict[str, object]:
@@ -55,7 +37,8 @@ def respond(line: bytes) -> dict[str, object]:
             return {"crash": f"unknown function: {fn}"}
         options: dict[str, Any] = req.get("options", {})
         check_options(fn, options, entry.options)
-        return {"returns": to_json(entry.call(req.get("args", []), options))}
+        kwargs = {snake(k): v for k, v in options.items()}
+        return {"returns": to_json(entry.call(req.get("args", []), kwargs))}
     except BrasilInterfaceError as e:
         return {"error": {"kind": e.kind.value, "function": e.function}}
     except Exception:

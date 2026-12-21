@@ -1,5 +1,9 @@
 """Tests for the Ruby backend: registry lines, table rows and the rendered files."""
 
+from pathlib import Path
+
+import pytest
+
 from tools.codegen import model
 from tools.codegen.langs import ruby
 
@@ -27,13 +31,24 @@ def make_fn(
     )
 
 
-def make_domain(functions: list[model.Function], data: dict[str, model.DataTable] | None = None) -> model.Domain:
-    """Return a demo domain with the given functions and data tables."""
+def make_domain(
+    functions: list[model.Function], data: dict[str, model.DataTable] | None = None, kind: str = "predicate"
+) -> model.Domain:
+    """Return a demo domain. Its package is apis when `kind` is network, else core."""
     contract: model.Contract = {
         "title": {"en": "Demo"},
         "summary": {"en": "Demo."},
         "rules": [],
-        "functions": {},
+        "functions": {
+            "demo.x": {
+                "kind": kind,
+                "summary": {"en": "Demo."},
+                "params": [],
+                "returns": {"en": "bool"},
+                "rules": [],
+                "errors": [],
+            }
+        },
         "cases": [],
     }
     if data is not None:
@@ -44,13 +59,20 @@ def make_domain(functions: list[model.Function], data: dict[str, model.DataTable
 def test_entry_with_parameters_and_options_splats_both() -> None:
     fn = make_fn(options=[model.Option("obfuscate", "bool", default=False)])
     assert ruby.entry(make_domain([]), fn) == (
-        '    "demo.check" => [->(args, opts) { Demo.public_send(:check?, *args, **opts) }, %w[obfuscate]]'
+        '"demo.check" => [->(args, opts) { Demo.public_send(:check?, *args, **opts) }, %w[obfuscate]]'
     )
 
 
 def test_entry_without_parameters_or_options_takes_no_arguments() -> None:
     fn = make_fn(kind="generate", op="make", params=[])
-    assert ruby.entry(make_domain([]), fn) == '    "demo.make" => [->(_args, _opts) { Demo.public_send(:make) }, %w[]]'
+    assert ruby.entry(make_domain([]), fn) == '"demo.make" => [->(_args, _opts) { Demo.public_send(:make) }, %w[]]'
+
+
+def test_entry_passes_a_record_parameter_through_wire() -> None:
+    fn = make_fn(params=[{"name": "input", "type": "record<PixInput>"}])
+    assert ruby.entry(make_domain([]), fn) == (
+        '"demo.check" => [->(args, _opts) { Demo.public_send(:check?, Wire.record(Demo::PixInput, args[0])) }, %w[]]'
+    )
 
 
 def test_method_drops_is_from_predicates_only() -> None:
@@ -58,36 +80,85 @@ def test_method_drops_is_from_predicates_only() -> None:
     assert ruby.method(make_fn(op="isValidMobile", kind="parse")) == "is_valid_mobile"
 
 
-def test_registry_is_a_frozen_hash_with_the_header_and_each_entry() -> None:
-    out = ruby.registry([make_domain([make_fn(), make_fn(op="format", kind="format", params=[])])])
-    assert out.startswith(f"{ruby.MAGIC}\n\n# {ruby.model.HEADER}\n")
+def test_registry_is_a_frozen_hash_inside_its_modules_with_the_header() -> None:
+    out = ruby.registry(["BrasilInterface"], [make_domain([make_fn(), make_fn(op="format", kind="format", params=[])])])
+    assert out.startswith(f"{ruby.MAGIC}\n\n# {model.HEADER}\n\nmodule BrasilInterface\n")
     assert '    "demo.check" => [->(args, _opts)' in out
     assert '    "demo.format" => [->(_args, _opts)' in out
     assert out.endswith("  }\n  REGISTRY.freeze\nend\n")
 
 
-def test_row_asserts_an_empty_list_and_puts_the_comma_before_the_comment() -> None:
-    assert ruby.row("5", [], last=False) == '      "5" => [], #: Array[String]'
-    assert ruby.row("8", [], last=True) == '      "8" => [] #: Array[String]'
+def test_key_table_types_an_empty_list_and_puts_the_comma_before_the_comment() -> None:
+    table = model.KeyTable("demo.R1", {"1": ["DF", "GO"], "5": [], "7": "SP"})
+    assert ruby.key_table("DEMO_T", table) == [
+        "# demo.R1",
+        "DEMO_T = {",
+        '  "1" => ["DF", "GO"],',
+        '  "5" => [], #: Array[String]',
+        '  "7" => "SP"',
+        "}",
+        "DEMO_T.each_value(&:freeze).freeze",
+    ]
 
 
-def test_row_writes_a_value_and_a_comma_unless_last() -> None:
-    assert ruby.row("1", ["DF", "GO"], last=False) == '      "1" => ["DF", "GO"],'
-    assert ruby.row("01", "SP", last=True) == '      "01" => "SP"'
+def test_row_table_writes_snake_columns_and_nil_for_an_absent_cell() -> None:
+    table = model.RowTable("demo.R2", ["uf", "validFrom"], [["SP", None], ["RJ", "2020-01-01"]], large=False)
+    assert ruby.row_table("DEMO_T", table) == [
+        "# demo.R2: uf, valid_from",
+        "DEMO_T = [",
+        '  ["SP", nil],',
+        '  ["RJ", "2020-01-01"]',
+        "]",
+        "DEMO_T.each(&:freeze).freeze",
+    ]
 
 
-def test_tables_freezes_each_block_and_keeps_an_empty_list_typed() -> None:
-    data: dict[str, model.DataTable] = {"regions": {"rule": "demo.R1", "values": {"1": ["DF"], "5": []}}}
-    out = ruby.tables([make_domain([], data)])
-    assert "    DEMO_REGIONS = {\n" in out
-    assert '      "1" => ["DF"],\n      "5" => [] #: Array[String]\n' in out
-    assert "    DEMO_REGIONS.each_value(&:freeze).freeze\n" in out
+def test_tables_holds_key_and_small_row_tables_inside_the_tables_module() -> None:
+    data: dict[str, model.DataTable] = {
+        "regions": {"rule": "demo.R1", "values": {"1": ["DF"], "5": []}},
+        "rows": {"rule": "demo.R2", "columns": ["uf", "source", "status"], "rows": [["SP", "src", "ok"]]},
+    }
+    out = ruby.tables(["BrasilInterface"], [make_domain([], data)])
+    assert set(out) == {"tables.rb"}
+    text = out["tables.rb"]
+    assert text.startswith(f"{ruby.MAGIC}\n\n# {model.HEADER}\n\nmodule BrasilInterface\n  module Tables\n")
+    assert "    DEMO_REGIONS = {\n" in text
+    assert '      "1" => ["DF"],\n      "5" => [] #: Array[String]\n' in text
+    assert "    DEMO_REGIONS.each_value(&:freeze).freeze\n" in text
+    assert '      ["SP"]\n' in text
+    assert "    DEMO_ROWS.each(&:freeze).freeze\n" in text
 
 
-def test_tables_without_data_is_an_empty_module() -> None:
-    assert ruby.tables([make_domain([])]).endswith("  module Tables\n  end\nend\n")
+def test_tables_writes_a_large_table_to_its_own_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    (tmp_path / "spec/data").mkdir(parents=True)
+    (tmp_path / "spec/data/big.json").write_text(
+        '{"rule": "demo.R3", "columns": ["uf", "rule"], "rows": [["SP", "x"]]}'
+    )
+    monkeypatch.setattr(model, "ROOT", tmp_path)
+    data: dict[str, model.DataTable] = {"big": {"rule": "demo.R3", "table": "data.big"}}
+    out = ruby.tables(["BrasilInterface"], [make_domain([], data)])
+    assert set(out) == {"tables.rb", "demo_big.rb"}
+    assert "DEMO_BIG" not in out["tables.rb"]
+    assert "    DEMO_BIG = [\n" in out["demo_big.rb"]
+    assert "module Tables\n" in out["demo_big.rb"]
 
 
-def test_render_writes_the_registry_and_the_tables() -> None:
-    files = ruby.render([make_domain([make_fn()])])
-    assert set(files) == {f"{ruby.OUT}/registry.rb", f"{ruby.OUT}/tables.rb"}
+def test_render_writes_the_core_registry_and_tables() -> None:
+    data: dict[str, model.DataTable] = {"regions": {"rule": "demo.R1", "values": {"1": ["DF"]}}}
+    files = ruby.render([make_domain([make_fn()], data), make_domain([make_fn()], kind="network")])
+    assert set(files) == {
+        "packages/ruby/lib/brasil_interface/registry.rb",
+        "packages/ruby/lib/brasil_interface/tables.rb",
+        "packages/ruby/apis/lib/brasil_interface/apis/registry.rb",
+    }
+
+
+def test_render_writes_an_apis_domain_to_the_apis_gem_without_tables() -> None:
+    files = ruby.render([make_domain([make_fn()]), make_domain([make_fn()], kind="network")])
+    assert set(files) == {
+        "packages/ruby/lib/brasil_interface/registry.rb",
+        "packages/ruby/apis/lib/brasil_interface/apis/registry.rb",
+    }
+    assert (
+        "module BrasilInterface\n  module Apis\n" in files["packages/ruby/apis/lib/brasil_interface/apis/registry.rb"]
+    )

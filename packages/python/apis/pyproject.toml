@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "brasil-interface-apis"
+version = "0.1.0"
+description = "Clients for public Brazilian APIs: Banco Central series and IBGE localities"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "coverage==7.18.0",
+    "pytest==9.2.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/brasil_interface_apis"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests check values with plain asserts (S101), the pytest way.
+"tests/**" = ["S101"]
+
+[tool.ruff.lint.pylint]
+# get_series: 3 arguments of its own plus the 3 client options, passed by name (C-NET-5).
+max-args = 6
+
+[tool.pyright]
+typeCheckingMode = "strict"
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+include = ["src", "tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["brasil_interface_apis"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

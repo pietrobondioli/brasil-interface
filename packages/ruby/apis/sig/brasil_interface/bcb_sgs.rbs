@@ -1,0 +1,22 @@
+module BrasilInterface
+  module BcbSgs
+    class SeriesPoint < Data
+      attr_reader date: String
+      attr_reader value: String
+
+      def self.new: (date: String, value: String) -> instance
+    end
+
+    BASE_URL: String
+    REPLY_DATE: Regexp
+    DECIMAL: Regexp
+    MAX_SAFE: Numeric
+
+    def self?.get_series: (untyped code, untyped start_date, untyped end_date, **untyped options) -> Array[SeriesPoint]
+    def self?.day_of: (String fn, untyped value) -> Integer
+    def self?.windows: (Integer start, Integer finish) -> Array[[Integer, Integer]]
+    def self?.brazilian: (Integer day) -> String
+    def self?.window_points: (Apis::Http::Client client, String path) -> Array[SeriesPoint]
+    def self?.point_of: (String fn, untyped item) -> SeriesPoint
+  end
+end

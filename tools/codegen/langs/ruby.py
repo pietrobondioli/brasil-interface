@@ -65,7 +65,7 @@ def registry(modules: list[str], domains: list[model.Domain]) -> str:
     )
 
 
-def literal(v: object) -> str:
+def literal(v: str | list[str] | None) -> str:
     """Return a table value as Ruby source."""
     if isinstance(v, list):
         return f"[{', '.join(json.dumps(x) for x in v)}]"

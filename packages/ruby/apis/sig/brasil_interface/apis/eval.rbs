@@ -1,0 +1,16 @@
+module BrasilInterface
+  module Apis
+    module Eval
+      NO_ARGS: Array[untyped]
+      NO_OPTIONS: Hash[String, untyped]
+
+      def self?.run: (IO | StringIO input, IO | StringIO output) -> void
+      def self?.respond: (String line) -> Hash[Symbol, untyped]
+      def self?.error_body: (ApiError error) -> Hash[Symbol, untyped]
+      def self?.options: (String fn, Hash[String, untyped] given, Array[String] names) -> Hash[Symbol, untyped]
+      def self?.to_wire: (untyped value) -> untyped
+      def self?.camel: (String | Symbol name) -> String
+      def self?.snake: (String name) -> Symbol
+    end
+  end
+end

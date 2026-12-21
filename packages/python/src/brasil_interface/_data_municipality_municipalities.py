@@ -14,7 +14,7 @@ class MunicipalityMunicipalitiesRow(NamedTuple):
 
 
 # municipality.R8
-MUNICIPALITY_MUNICIPALITIES: Final = (
+MUNICIPALITY_MUNICIPALITIES: Final[tuple[MunicipalityMunicipalitiesRow, ...]] = (
     MunicipalityMunicipalitiesRow("1100015", "Alta Floresta D'Oeste", "RO"),
     MunicipalityMunicipalitiesRow("1100023", "Ariquemes", "RO"),
     MunicipalityMunicipalitiesRow("1100031", "Cabixi", "RO"),

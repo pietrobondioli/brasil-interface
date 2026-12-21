@@ -1,0 +1,40 @@
+module BrasilInterface
+  module Apis
+    module Http
+      VERSION: String
+      USER_AGENT: String
+      DEFAULT_TIMEOUT: Integer
+      LONGEST_TIMEOUT: Integer
+      WAITS: Array[Integer]
+      RETRY_STATUS: Array[Integer]
+      HTTP_DATE: Regexp
+
+      class Reply < Data
+        attr_reader status: Integer
+        attr_reader retry_after: String?
+        attr_reader text: String
+
+        def self.new: (status: Integer, retry_after: String?, text: String) -> instance
+      end
+
+      class Client < Data
+        attr_reader fn: String
+        attr_reader base_url: String
+        attr_reader timeout: Numeric
+        attr_reader user_agent: String
+
+        def self.new: (fn: String, base_url: String, timeout: Numeric, user_agent: String) -> instance
+      end
+
+      def self?.absolute_http?: (String text) -> bool
+      def self?.client: (String fn, String default_url, ?base_url: untyped, ?timeout: untyped, ?user_agent: untyped) -> Client
+      def self?.get: (Client client, String path, ?Integer attempt) -> Reply
+      def self?.get_json: (Client client, String path) -> untyped
+      def self?.json_of: (String text) -> untyped
+      def self?.mismatch: (String fn) -> ApiError
+      def self?.fetch: (Client client, String path) -> Reply
+      def self?.send_request: (Client client, String path) -> Reply
+      def self?.retry_after: (untyped header) -> Integer?
+    end
+  end
+end

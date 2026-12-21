@@ -107,7 +107,9 @@ def registry_entry(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     """Return one map entry: a statement per argument and option, then the call."""
     lines = [argument_line(x, i) for i, x in enumerate(f.params)]
     lines += [line for o in f.options for line in option_lines(d, o)]
-    args = [f"arg{i}" for i in range(len(f.params))] + [f"{names.camel(o.name)}: {names.camel(o.name)}" for o in f.options]
+    args = [f"arg{i}" for i in range(len(f.params))] + [
+        f"{names.camel(o.name)}: {names.camel(o.name)}" for o in f.options
+    ]
     head = f"{'await ' if p.is_async else ''}{alias(d)}.{names.camel(f.op)}("
     value = to_json(f.returns, "result")
     if value == "result":
@@ -203,7 +205,7 @@ def pins(p: Package, domains: list[model.Domain]) -> str:
     return "\n".join([f"// {model.HEADER}", *imports(p, domains), "", *body, ""])
 
 
-def literal(v: object) -> str:
+def literal(v: str | list[str] | None) -> str:
     """Return a table value as a Dart const: a string, a list of strings, or null."""
     if isinstance(v, list):
         return "[" + ", ".join(literal(x) for x in v) + "]"
@@ -215,7 +217,7 @@ def literal(v: object) -> str:
 def table_lines(d: model.Domain, name: str, table: model.KeyTable | model.RowTable) -> list[str]:
     """Return one table: a const map by key, or a const list of Dart records. An absent cell is null."""
     var = names.camel(d.id) + names.pascal(name)
-    doc = f"/// {d.id} data `{name}` (rule {table.rule}), generated from the contract."
+    doc = f"/// {d.id} data `{name}` (rule {table.rule})."
     if isinstance(table, model.KeyTable):
         lists = any(isinstance(v, list) for v in table.values.values())
         head = f"const Map<String, {'List<String>' if lists else 'String'}> {var} = {{"

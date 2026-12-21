@@ -9,27 +9,33 @@ ROOT := $(abspath ../..)
 help: ## List targets
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
 
-install: ## Install exact dependencies from uv.lock
+install: ## Install exact dependencies from uv.lock, core and apis
 	uv sync --locked
+	cd apis && uv sync --locked
 
-fmt: ## Ruff format check (writes nothing)
-	ruff format --check .
+fmt: ## Ruff format check (writes nothing), core and apis
+	ruff format --check --extend-exclude apis .
+	cd apis && ruff format --check .
 
-lint: ## Ruff check (strict, no ignores), then pyright strict
-	ruff check .
+lint: ## Ruff check (strict, no ignores), then pyright strict, core and apis
+	ruff check --extend-exclude apis .
 	pyright
+	cd apis && ruff check . && pyright
 
-test: ## Unit tests and every conformance case in process, 100% line and branch coverage on src/
+test: ## Unit tests and every conformance case in process, 100% line and branch coverage on src/, core and apis
 	uv run --locked coverage run -m pytest -q
 	uv run --locked coverage report
+	cd apis && uv run --locked coverage run -m pytest -q
+	cd apis && uv run --locked coverage report
 
 mutation: ## mutmut over src/ (nightly); writes mutation.json {"killed", "total"} for the ratchet
 	uv run --locked mutmut run
 	uv run --locked mutmut export-cicd-stats
 	jq '{killed: (.killed + .timeout), total: (.total - .skipped)}' mutants/mutmut-cicd-stats.json > mutation.json
 
-conformance: ## Shared runner (every case), then fresh-oracle fuzz
+conformance: ## Shared runner (every case) for core and apis, then fresh-oracle fuzz of core
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)
+	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz $(CURDIR) --n 10000
 
 ci: install fmt lint test conformance ## Everything CI runs for this unit

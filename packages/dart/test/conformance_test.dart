@@ -7,16 +7,15 @@ import 'dart:io';
 import 'package:brasil_interface/src/respond.dart';
 import 'package:test/test.dart';
 
-/// spec-draft/cases/ in the nearest ancestor of the working directory that has
-/// it.
+/// spec/cases/ in the nearest ancestor of the working directory that has it.
 Directory _casesDir() {
   var dir = Directory.current.absolute;
   while (true) {
-    final cases = Directory('${dir.path}/spec-draft/cases');
+    final cases = Directory('${dir.path}/spec/cases');
     if (cases.existsSync()) return cases;
     final parent = dir.parent;
     if (parent.path == dir.path) {
-      throw StateError('spec-draft/cases/ not found above the package');
+      throw StateError('spec/cases/ not found above the package');
     }
     dir = parent;
   }
@@ -39,6 +38,8 @@ List<Map<String, Object?>> _loadCases() {
           .listSync()
           .whereType<File>()
           .where((f) => f.path.endsWith('.json'))
+          // The network domains are the apis package's (conformance.json).
+          .where((f) => !f.path.contains('bcbSgs') && !f.path.contains('ibge'))
           .toList()
         ..sort((a, b) => a.path.compareTo(b.path));
   return [

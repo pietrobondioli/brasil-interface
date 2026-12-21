@@ -7,9 +7,14 @@ module BrasilInterface
 
     module_function
 
+    # Return `value` when it is one of `allowed`, or raise invalid_argument for any other value.
+    def check_choice(fn, name, value, allowed)
+      allowed.find { |a| a == value } || raise(Error.new(:invalid_argument, fn, "#{fn}: #{name} must be one of #{allowed.join(", ")}"))
+    end
+
     # Return the mode, or raise invalid_argument for any other value.
     def check_mode(fn, mode)
-      MODES.find { |m| m == mode } || raise(Error.new(:invalid_argument, fn, "#{fn}: mode must be :permissive or :strict"))
+      check_choice(fn, :mode, mode, MODES)
     end
 
     # Return the flag, or raise invalid_argument unless it is true or false.

@@ -19,4 +19,9 @@ class NormaliseTest < Minitest::Test
     assert_nil BrasilInterface::Normalise.canonical(52_998_224_725, SHAPE)
     assert_nil BrasilInterface::Normalise.canonical("\xFF".b, SHAPE)
   end
+
+  def test_a_value_that_is_not_text_has_no_collapse
+    assert_nil BrasilInterface::Normalise.collapse(5)
+    assert_equal "a b", BrasilInterface::Normalise.collapse(" a \u3000 b ")
+  end
 end

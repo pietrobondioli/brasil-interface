@@ -1,4 +1,7 @@
-"""Tests for the Python backend: the branches the real spec does not reach, and its exact output."""
+"""Tests for the Python backend: every branch of langs/python.py, and the exact text it writes."""
+
+import json
+from pathlib import Path
 
 import pytest
 
@@ -31,13 +34,24 @@ def make_fn(
 def make_domain(
     functions: list[model.Function],
     data: dict[str, model.DataTable] | None = None,
+    *,
+    network: bool = False,
 ) -> model.Domain:
-    """Return domain demo with the given functions and contract data tables."""
+    """Return domain demo with the given functions and data tables. `network` makes it an apis domain."""
     contract: model.Contract = {
         "title": {"en": "Demo"},
         "summary": {"en": "Demo."},
         "rules": [],
-        "functions": {},
+        "functions": {
+            "check": {
+                "kind": "network" if network else "predicate",
+                "summary": {"en": "Checks."},
+                "params": [],
+                "returns": {},
+                "rules": [],
+                "errors": [],
+            },
+        },
         "cases": [],
     }
     if data is not None:
@@ -45,39 +59,67 @@ def make_domain(
     return model.Domain("demo", contract, functions, {})
 
 
-def test_returns_maps_scalars_and_records() -> None:
+def test_py_type_maps_scalars_lists_optionals_and_records() -> None:
     domain = make_domain([])
-    assert python.returns(domain, make_fn(returns="string")) == "str"
-    assert python.returns(domain, make_fn(returns="bool")) == "bool"
-    assert python.returns(domain, make_fn(returns="record<Info>")) == "demo.Info"
+    assert python.py_type(domain, "string") == "str"
+    assert python.py_type(domain, "list<string>") == "list[str]"
+    assert python.py_type(domain, "optional<int>") == "int | None"
+    assert python.py_type(domain, "record<Info>") == "demo.Info"
 
 
-def test_returns_rejects_a_type_with_no_python_form() -> None:
-    with pytest.raises(SystemExit, match=r"no Python type for blob in demo\.check"):
-        python.returns(make_domain([]), make_fn(returns="blob"))
+def test_py_type_rejects_a_type_with_no_python_form() -> None:
+    with pytest.raises(SystemExit, match=r"no Python type for blob in demo"):
+        python.py_type(make_domain([]), "blob")
 
 
-def test_option_types_at_runtime_and_in_signatures() -> None:
+def test_static_type_and_default_of_each_kind_of_option() -> None:
     flag = model.Option("obfuscate", "bool", default=False)
     mode = model.Option("mode", "enum<permissive,strict>", "permissive")
-    assert python.runtime_type(flag) == "bool"
-    assert python.runtime_type(mode) == "str"
+    limit = model.Option("limit", "int", 5)
+    name = model.Option("name", "string", None)
     assert python.static_type(flag) == "bool"
     assert python.static_type(mode) == 'Literal["permissive", "strict"]'
+    assert python.static_type(limit) == "float"
+    assert python.static_type(name) == "str | None"
+    assert python.default(flag) == "False"
+    assert python.default(mode) == '"permissive"'
+    assert python.default(limit) == "5"
+    assert python.default(name) == "None"
 
 
-def test_call_passes_params_and_options_or_takes_none() -> None:
+def test_argument_reads_a_record_from_its_json_object() -> None:
     domain = make_domain([])
-    with_options = make_fn(options=[model.Option("obfuscate", "bool", default=False)])
-    assert python.call(domain, with_options) == "lambda a, o: demo.check(a[0], **o)"
-    assert python.call(domain, make_fn(params=[])) == "lambda _a, _o: demo.check()"
+    assert python.argument(domain, {"name": "value", "type": "string"}, 0) == "a[0]"
+    info: model.Param = {"name": "info", "type": "record<Info>"}
+    assert python.argument(domain, info, 1) == "record(demo.Info, a[1])"
 
 
-def test_registry_lists_each_function_with_its_option_types() -> None:
-    fn = make_fn(options=[model.Option("obfuscate", "bool", default=False)])
-    out = python.registry([make_domain([fn])])
-    assert "from brasil_interface import demo" in out
-    assert '    "demo.check": Entry(lambda a, o: demo.check(a[0], **o), {"obfuscate": bool}),' in out
+def test_entry_calls_the_function_with_its_params_and_options() -> None:
+    domain = make_domain([])
+    flag = model.Option("obfuscate", "bool", default=False)
+    assert python.entry(domain, make_fn(options=[flag])) == [
+        '    "demo.check": Entry(',
+        "        lambda a, o: demo.check(a[0], **o),",
+        '        ("obfuscate",),',
+        "    ),",
+    ]
+    two = [model.Option("first", "bool", default=False), model.Option("second", "bool", default=True)]
+    assert python.entry(domain, make_fn(params=[], options=two))[1:3] == [
+        "        lambda _a, o: demo.check(**o),",
+        '        ("first", "second"),',
+    ]
+    assert python.entry(domain, make_fn(params=[]))[1] == "        lambda _a, _o: demo.check(),"
+
+
+def test_registry_imports_the_package_and_the_record_helper_when_needed() -> None:
+    record_fn = make_fn(params=[{"name": "info", "type": "record<Info>"}])
+    out = python.registry([make_domain([record_fn])])
+    assert "from brasil_interface import demo\n" in out
+    assert "from brasil_interface._json import record\n" in out
+    plain = python.registry([make_domain([make_fn()])])
+    assert "_json import record" not in plain
+    network = python.registry([make_domain([make_fn()], network=True)])
+    assert "from brasil_interface_apis import demo\n" in network
 
 
 def test_pin_puts_options_after_a_positional_marker() -> None:
@@ -104,21 +146,86 @@ def test_pin_wraps_a_signature_longer_than_a_line() -> None:
     assert "\n    ) -> str:\n" in text
 
 
-def test_default_is_python_source() -> None:
-    assert python.default(model.Option("flag", "bool", default=True)) == "True"
-    assert python.default(model.Option("mode", "enum<a,b>", "a")) == '"a"'
+def test_pins_imports_literal_only_when_an_option_is_an_enum() -> None:
+    enum = model.Option("mode", "enum<a,b>", "a")
+    with_enum = python.pins([make_domain([make_fn(options=[enum])])])
+    assert "from typing import Literal, Protocol\n" in with_enum
+    plain = python.pins([make_domain([make_fn()])])
+    assert "from typing import Protocol\n" in plain
 
 
-def test_data_tables_become_module_dicts() -> None:
-    table: model.DataTable = {"rule": "demo.R1", "values": {"01": "SP", "02": "MG"}}
-    out = python.data([make_domain([], data={"uf": table})])
-    assert '# demo.R1\nDEMO_UF = {\n    "01": "SP",\n    "02": "MG",\n}\n' in out
+def test_literal_is_python_source_for_a_cell() -> None:
+    assert python.literal(None) == "None"
+    assert python.literal("é") == '"é"'
 
 
-def test_render_writes_the_three_generated_modules() -> None:
-    paths = sorted(python.render([make_domain([make_fn()])]))
-    assert paths == [
-        f"{python.OUT}/_data.py",
-        f"{python.OUT}/_pins.py",
-        f"{python.OUT}/_registry.py",
+def test_key_table_is_a_dict_read_by_key() -> None:
+    table = model.KeyTable("demo.R1", {"01": "SP", "02": "MG"})
+    assert python.key_table("DEMO_UF", table) == [
+        "# demo.R1",
+        "DEMO_UF = {",
+        '    "01": "SP",',
+        '    "02": "MG",',
+        "}",
+        "",
+    ]
+
+
+def test_row_table_makes_absent_cells_optional() -> None:
+    table = model.RowTable("demo.R2", ["code", "name"], [["01", None], ["02", "x"]], large=False)
+    lines = python.row_table("DEMO_UF", "DemoUfRow", table)
+    assert "    code: str" in lines
+    assert "    name: str | None" in lines
+    assert "DEMO_UF: Final[tuple[DemoUfRow, ...]] = (" in lines
+    assert '    DemoUfRow("02", "x"),' in lines
+    assert lines[-2] == ")"
+
+
+def test_row_table_wraps_a_long_row() -> None:
+    table = model.RowTable("demo.R2", ["code", "name"], [["01", "x" * 90]], large=False)
+    lines = python.row_table("DEMO_UF", "DemoUfRow", table)
+    assert "    DemoUfRow(" in lines
+    assert '        "01",' in lines
+    assert "    )," in lines
+
+
+def test_data_file_imports_named_tuple_only_when_a_row_table_needs_it() -> None:
+    assert "from typing import Final, NamedTuple" in python.data_file(["class X(NamedTuple):"])
+    assert "from typing" not in python.data_file(["X = {}"])
+
+
+def test_data_writes_small_tables_to_one_module_and_large_ones_to_their_own(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    data_dir = tmp_path / "spec" / "data"
+    data_dir.mkdir(parents=True)
+    big = {"rule": "demo.R9", "columns": ["code", "source"], "rows": [["1", "src"]]}
+    (data_dir / "big.json").write_text(json.dumps(big))
+    monkeypatch.setattr(model, "ROOT", tmp_path)
+    domain = make_domain(
+        [],
+        data={
+            "uf": {"rule": "demo.R1", "values": {"01": "SP"}},
+            "small": {"rule": "demo.R2", "columns": ["code"], "rows": [["1"]]},
+            "big": {"rule": "demo.R9", "table": "data.big"},
+        },
+    )
+    out = python.data([domain])
+    assert sorted(out) == ["_data.py", "_data_demo_big.py"]
+    assert 'DEMO_UF = {\n    "01": "SP",\n}' in out["_data.py"]
+    assert "DEMO_SMALL: Final[tuple[DemoSmallRow, ...]] = (" in out["_data.py"]
+    assert "DEMO_BIG: Final[tuple[DemoBigRow, ...]] = (" in out["_data_demo_big.py"]
+    assert "source" not in out["_data_demo_big.py"]
+
+
+def test_render_writes_each_package_to_its_own_modules() -> None:
+    core = make_domain([make_fn()], data={"uf": {"rule": "demo.R1", "values": {"01": "SP"}}})
+    apis = make_domain([make_fn()], network=True)
+    assert sorted(python.render([core, apis])) == [
+        "packages/python/apis/src/brasil_interface_apis/_pins.py",
+        "packages/python/apis/src/brasil_interface_apis/_registry.py",
+        "packages/python/src/brasil_interface/_data.py",
+        "packages/python/src/brasil_interface/_pins.py",
+        "packages/python/src/brasil_interface/_registry.py",
     ]

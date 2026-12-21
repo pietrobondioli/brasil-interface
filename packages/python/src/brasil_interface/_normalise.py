@@ -42,11 +42,32 @@ class Shape:
     upper: bool = False
 
 
-def canonical(value: object, shape: Shape) -> str | None:
-    """Return the canonical form of `value`, or None if it is not a string of that shape."""
+_RUNS: Final = re.compile(f"[{re.escape(WHITE_SPACE)}]+")
+
+
+def trim(value: str) -> str:
+    """Return `value` without the C-NORM-2 spaces at its ends."""
+    return value.strip(WHITE_SPACE)
+
+
+def collapse(value: str) -> str:
+    """Return `value` trimmed, with each run of C-NORM-2 spaces as one U+0020."""
+    return _RUNS.sub(" ", trim(value))
+
+
+def bounded(value: object) -> str | None:
+    """Return `value` trimmed, or None if it is not a string or is over the cap (C-NORM-8)."""
     if not isinstance(value, str) or len(value) > MAX_CODE_POINTS:
         return None
-    bare = "".join(c for c in value.strip(WHITE_SPACE) if c not in shape.separators)
+    return trim(value)
+
+
+def canonical(value: object, shape: Shape) -> str | None:
+    """Return the canonical form of `value`, or None if it is not a string of that shape."""
+    trimmed = bounded(value)
+    if trimmed is None:
+        return None
+    bare = "".join(c for c in trimmed if c not in shape.separators)
     folded = bare.translate(_ASCII_UPPER) if shape.upper else bare
     return folded if shape.pattern.fullmatch(folded) else None
 

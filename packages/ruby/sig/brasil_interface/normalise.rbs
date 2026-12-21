@@ -11,8 +11,16 @@ module BrasilInterface
     MAX_CODE_POINTS: Integer
     WHITE_SPACE: Regexp
     TRIM: Regexp
+    SPACES: Regexp
+    UFS: Array[String]
+    TWO_LETTERS: Regexp
 
-    def self?.canonical: (value, Shape shape) -> String?
-    def self?.canonical!: (String fn, value, Shape shape) -> String
+    def self?.text: (value value) -> String?
+    def self?.trim: (value value) -> String?
+    def self?.bounded: (value value) -> String?
+    def self?.collapse: (value value) -> String?
+    def self?.canonical: (value value, Shape shape) -> String?
+    def self?.canonical!: (String fn, value value, Shape shape) -> String
+    def self?.uf: (String fn, value value) -> String
   end
 end

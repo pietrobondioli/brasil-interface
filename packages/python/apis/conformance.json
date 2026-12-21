@@ -1,0 +1,5 @@
+{
+  "eval": ["uv", "run", "python", "-m", "brasil_interface_apis._eval"],
+  "package": "apis",
+  "na_tags": []
+}

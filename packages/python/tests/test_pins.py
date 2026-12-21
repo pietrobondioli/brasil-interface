@@ -1,9 +1,37 @@
 # Copyright 2023-2026 Pietro Bondioli
 """The generated signature pins: one per function, each the library function it is named for."""
 
-from brasil_interface import _pins, _registry, cnh, cnpj, cpf, pis, renavam, voter_id
+from brasil_interface import (
+    _pins,
+    _registry,
+    boleto,
+    cnh,
+    cnpj,
+    cpf,
+    currency,
+    date,
+    ie,
+    municipality,
+    pis,
+    pix_code,
+    renavam,
+    voter_id,
+)
 
-MODULES = (cnh, cnpj, cpf, pis, renavam, voter_id)
+MODULES = (
+    boleto,
+    cnh,
+    cnpj,
+    cpf,
+    currency,
+    date,
+    ie,
+    municipality,
+    pis,
+    pix_code,
+    renavam,
+    voter_id,
+)
 
 
 def test_every_pin_is_the_library_function_it_names() -> None:

@@ -1,0 +1,9 @@
+module BrasilInterface
+  class ApiError < ArgumentError
+    attr_reader kind: Symbol
+    attr_reader function: String
+    attr_reader retry_after: Integer?
+
+    def initialize: (Symbol kind, String function, String message, ?retry_after: Integer?) -> void
+  end
+end

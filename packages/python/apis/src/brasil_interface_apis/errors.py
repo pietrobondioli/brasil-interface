@@ -1,0 +1,35 @@
+# Copyright 2023-2026 Pietro Bondioli
+"""The one error type of the package, and its closed set of kinds (C-ERR-2, C-ERR-4)."""
+
+import enum
+
+
+class ApiErrorKind(enum.StrEnum):
+    """Closed set of error kinds. Each value is the spec name."""
+
+    NETWORK = "network"
+    TIMEOUT = "timeout"
+    NOT_FOUND = "not_found"
+    RATE_LIMITED = "rate_limited"
+    AUTH = "auth"
+    UPSTREAM = "upstream"
+    INVALID_ARGUMENT = "invalid_argument"
+    INVALID_INPUT = "invalid_input"
+
+
+class BrasilInterfaceApiError(ValueError):
+    """A failed call. `function` is the spec id, e.g. `ibge.listStates`."""
+
+    def __init__(
+        self,
+        kind: ApiErrorKind,
+        function: str,
+        message: str,
+        *,
+        retry_after: int | None = None,
+    ) -> None:
+        """Build the error. `retry_after` is in seconds, set on `rate_limited` only."""
+        super().__init__(message)
+        self.kind = kind
+        self.function = function
+        self.retry_after = retry_after

@@ -39,11 +39,9 @@ bool _isWhiteSpace(int c) {
       c == 0x3000;
 }
 
-/// The canonical form of [value], or null when it is longer than 256 code
-/// points or does not match [shape]. Never throws.
-String? canonical(String value, Shape shape) {
-  if (value.runes.length > _maxCodePoints) return null;
-  final runes = value.runes.toList();
+/// [s] without the C-NORM-2 spaces at its ends.
+String trim(String s) {
+  final runes = s.runes.toList();
   var start = 0;
   var end = runes.length;
   while (start < end && _isWhiteSpace(runes[start])) {
@@ -52,8 +50,38 @@ String? canonical(String value, Shape shape) {
   while (end > start && _isWhiteSpace(runes[end - 1])) {
     end--;
   }
+  return String.fromCharCodes(runes.sublist(start, end));
+}
+
+/// [trim], then each run of C-NORM-2 spaces inside it becomes one U+0020.
+String collapse(String s) {
   final out = StringBuffer();
-  for (final r in runes.sublist(start, end)) {
+  var gap = false;
+  for (final r in s.runes) {
+    if (_isWhiteSpace(r)) {
+      gap = true;
+    } else {
+      if (gap && out.isNotEmpty) out.writeCharCode(0x20);
+      gap = false;
+      out.writeCharCode(r);
+    }
+  }
+  return out.toString();
+}
+
+/// [value] trimmed, or null when it is longer than 256 code points before the
+/// trim (C-NORM-8).
+String? bounded(String value) {
+  return value.runes.length > _maxCodePoints ? null : trim(value);
+}
+
+/// The canonical form of [value], or null when it is longer than 256 code
+/// points, or does not match [shape]. Never throws.
+String? canonical(String value, Shape shape) {
+  final trimmed = bounded(value);
+  if (trimmed == null) return null;
+  final out = StringBuffer();
+  for (final r in trimmed.runes) {
     if (shape.separators.runes.contains(r)) continue;
     final fold = shape.upper && r >= 0x61 && r <= 0x7A;
     out.writeCharCode(fold ? r - 0x20 : r);

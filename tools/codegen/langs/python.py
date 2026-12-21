@@ -196,7 +196,7 @@ def row_table(name: str, row: str, table: model.RowTable) -> list[str]:
         "",
         "",
         f"# {table.rule}",
-        f"{name}: Final = (",
+        f"{name}: Final[tuple[{row}, ...]] = (",
         *(line for r in table.rows for line in fit(f"    {row}(", [literal(c) for c in r], "),")),
         ")",
         "",

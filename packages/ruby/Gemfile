@@ -3,6 +3,7 @@
 source "https://rubygems.org"
 
 gemspec
+gemspec path: "apis"
 
 group :development, :test do
   gem "minitest", "= 6.1.0"

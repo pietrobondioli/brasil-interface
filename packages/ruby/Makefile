@@ -22,11 +22,12 @@ lint: ## Standard with the performance cops, Minitest cops, and Steep on lib/ (s
 	bundle exec rubocop --only Minitest
 	bundle exec steep check
 
-test: ## Minitest unit tests and the conformance cases, under 100% line and branch coverage (SimpleCov)
+test: ## Minitest unit tests of both gems and the conformance cases, under 100% line and branch coverage (SimpleCov)
 	bundle exec rake test
 
-conformance: ## Shared runner (every case), then fresh-oracle fuzz
+conformance: ## Shared runner (core and apis cases), then fresh-oracle fuzz
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)
+	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz $(CURDIR) --n 10000
 
 ci: install fmt lint test conformance ## Everything CI runs for this unit

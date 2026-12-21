@@ -4,11 +4,13 @@ require "test_helper"
 require "json"
 require "pathname"
 
-# Every spec case through Eval.respond, the handler bin/eval runs, compared the way
+# Every core case of spec/cases through Eval.respond, the handler bin/eval runs, compared the way
 # tools/conformance/run.py check() compares. Property cases stay with the shared runner.
 class ConformanceTest < Minitest::Test
-  CASES_DIR = Pathname.new(__dir__).ascend.map { |dir| dir.join("spec-draft/cases") }.find(&:directory?)
-  CASES = CASES_DIR.glob("*.json").sort.flat_map { |file| JSON.parse(file.read)["cases"] }
+  CASES_DIR = Pathname.new(__dir__).ascend.map { |dir| dir.join("spec/cases") }.find(&:directory?)
+  CASES = CASES_DIR.glob("*.json").sort.map { |file| JSON.parse(file.read) }
+    .select { |doc| doc["package"] == "core" }
+    .flat_map { |doc| doc["cases"] }
     .reject { |c| c["expect"].key?("property") }
 
   def respond(c)
