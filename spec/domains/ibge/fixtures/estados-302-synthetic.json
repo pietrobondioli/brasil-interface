@@ -1,0 +1,16 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+      "status": 302,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "location": "http://127.0.0.1/api/v1/localidades/estados"
+      },
+      "body": []
+    }
+  }
+]

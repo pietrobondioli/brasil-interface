@@ -42,6 +42,28 @@ def doc_path(domain, lang):
     return SPEC / f"domains/{domain}/rules.{lang}.md"
 
 
+def parameter_name_errors():
+    """Parameter and option names in contracts and in the docs' Functions tables against naming.json `parameterNames`."""
+    naming = json.loads((SPEC / "conventions/naming.json").read_text())["parameterNames"]
+    refused = {w for k in ("reserved", "pythonBuiltins") for w in naming[k].split(", ")}
+    found = []
+    for path in sorted(SPEC.glob("domains/*/contract.json")):
+        c = json.loads(path.read_text())
+        found += [(path, f"{c['domain']}.{op}", x["name"]) for op, f in c["functions"].items() for x in f["params"] + f.get("options", [])]
+    for path in sorted(SPEC.glob("domains/*/rules.*.md")):
+        for line in path.read_text().splitlines():
+            m = FN_ROW.match(line)
+            cells = re.split(r"(?<!\\)\|", line)
+            if not m or len(cells) < 6 or not cells[3].strip().startswith("`("):
+                continue
+            args = cells[3].split("->")[0].split("(", 1)[1].rsplit(")", 1)[0]
+            names = [a.split(":")[0] for a in args.split(",")] + re.findall(r"`(\w+\??)(?=[:`])", cells[4])
+            found += [(path, ".".join(m.groups()), n.strip(" ?")) for n in names]
+    snake = lambda n: re.sub(r"[A-Z]", lambda m: "_" + m.group().lower(), n)
+    return [f"{p.relative_to(SPEC)}: {fn} has a parameter or option named `{n}`, a reserved word or Python builtin (naming.json parameterNames)"
+            for p, fn, n in found if {n, snake(n)} & refused]
+
+
 def rule_rows(domain, ops):
     """Rule rows of the EN doc: (rule, ops it applies to, provenance, status)."""
     rows = []
@@ -301,7 +323,7 @@ def main():
     check = "--check" in sys.argv
     cat = json.loads(CATALOG.read_text())
     sources = json.loads(SOURCES.read_text())["sources"]
-    errs = errors(cat, sources, write=not check) + version_errors(cat) + evidence_errors(sources)
+    errs = errors(cat, sources, write=not check) + version_errors(cat) + evidence_errors(sources) + parameter_name_errors()
     md = render(cat)
     if check:
         if not OUT.exists() or OUT.read_text() != md:

@@ -26,12 +26,12 @@ Licence: the DTB file does not say. `dr-partd` says "dados públicos oficiais IB
 
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
-| `municipality.getByCode` | lookup | `(code: string) -> optional<record<Municipality>>` | none | none: the key never raises an error (C-NULL-1) |
-| `municipality.getCodeByName` | lookup | `(name: string, uf: string) -> optional<string>` | none | `invalid_argument` (UF); `invalid_input` (empty name, not text, or too long, R5) |
+| `municipality.getByCode` | lookup | `(code: string) -> optional<record<MunicipalityInfo>>` | none | none: the key never raises an error (C-NULL-1) |
+| `municipality.getCodeByName` | lookup | `(name: string, uf: string) -> optional<string>` | none | `invalid_argument` (UF); the name never raises an error (R5) |
 | `municipality.list` | list · **pending** | no behaviour doc yet (Open points, item 9) | | |
 | `municipality.listByAreaCode` | list · **pending** | no behaviour doc yet (Open points, item 6) | | |
 
-Record `Municipality`: `code` (text, 7 digits), `name` (name as published), `uf` (sigla, 2 letters).
+Record `MunicipalityInfo`: `code` (text, 7 digits), `name` (name as published), `uf` (sigla, 2 letters).
 
 The UF is a required argument (C-SIG-9). Without it the name has no meaning: 240 names (with no accents and no case) appear in more than one UF, such as `Pau D'Arco`, which exists in Pará and in Tocantins.
 
@@ -51,7 +51,7 @@ The UF is a required argument (C-SIG-9). Without it the name has no meaning: 240
 | `municipality.R2` | `getCodeByName` requires the UF. A UF that fails C-NORM-9, or is not one of the 27 siglas, returns `invalid_argument`. DEC-45 | getCodeByName | C-SIG-9; C-NORM-9; C-ERR-1; `ibge-localidades-api` (`/estados`) | convention | - |
 | `municipality.R3` | Before comparing, the name goes through three steps, in this order: (1) `trim` (C-NORM-2); (2) each run of C-NORM-2 space characters inside the name becomes one U+0020 space; (3) each accented letter in the C-NORM-10 table becomes its unaccented letter, and each ASCII letter A-Z becomes lower case, together with the letters of the table. Both sides (input and data) go through the same steps. No NFD: a decomposed letter does not fold. A letter outside ASCII and the table does not change case | getCodeByName | DEC-45 (ignores case, accents and extra spaces); C-NORM-2; C-NORM-10 (DEC-77) | convention | - |
 | `municipality.R4` | Inside one UF, the normalised name (R3) matches at most one municipality. Checked on the DTB 2025: 5,571 rows, no pair collides in the same UF, even with accents and case folded | getCodeByName | No source defines this. Checked on the sheet (Open points, item 4) | convention | - |
-| `municipality.R5` | A well-formed key with no match returns `none` (C-NULL-1). A name that is empty after `trim`, a name that is not text, or a name with more than 256 code points in the text before `trim` returns `invalid_input` (C-NORM-8). A name with characters that appear in no municipality (digits, punctuation) is not an error: it does not match and returns `none` | getCodeByName | C-NULL-1; C-NORM-1; C-NORM-8; C-ERR-1 | convention | - |
+| `municipality.R5` | A well-formed key with no match returns `none` (C-NULL-1). Also `none`: a name that is empty after `trim`, a name that is not text, a name with more than 256 code points in the text before `trim` (C-NORM-8), and a name with characters that appear in no municipality (digits, punctuation). The name never raises an error, like the code in R7 | getCodeByName | C-NULL-1; C-NORM-1; C-NORM-8; C-ERR-1 | convention | - |
 | `municipality.R6` | The result of `getCodeByName` is the 7-digit code as text, or `none`. DEC-45 | getCodeByName | DEC-45; C-NULL-1; kind table in section 1 (`lookup`: `T` is a record or a string) | convention | - |
 | `municipality.R7` | `getByCode`: `trim` (C-NORM-2) is applied to the key. If the result is not exactly 7 ASCII digits (C-NORM-4), the key is malformed and the result is `none`. Separators are not removed: `3550.308` is `none`. A 7-digit code that is not in the table is also `none`. It never raises an error (C-NULL-1) | getByCode | C-NORM-2; C-NORM-4; C-NULL-1 | convention | - |
 | `municipality.R8` | The table `data.municipalities` has one row per municipality of the DTB 2025 sheet (5,571 rows), with `code` (code as published), `name` (name as published, unedited) and `uf` (sigla, R9). Order: code ascending (C-NULL-2). `dataVersion` 2025-12-31 (the sheet's data base) | getByCode, getCodeByName | `ibge-dtb-2025` (sheet `DTB_Municípios`, rows 8 to 5578) | official | read |
@@ -61,8 +61,8 @@ No rule computes or checks the 7th digit of the code (Open points, item 10). `ge
 
 ## Edge cases
 
-- `""` and `"   "` as a name, in UF SP: `invalid_input` (R5). Convention.
-- A name with 257 code points: `invalid_input` (R5, C-NORM-8). A name with 256 code points that does not match: `none` (R5).
+- `""` and `"   "` as a name, in UF SP: `none` (R5). Convention.
+- A name with 257 code points: `none` (R5, C-NORM-8). A name with 256 code points that does not match: `none` (R5).
 - `"São Paulo"`, `"Sao Paulo"`, `"SÃO PAULO"`, `"  sao   PAULO "` and `"São  Paulo"` (two spaces), with UF SP: same code, 3550308 (R3, DEC-45).
 - `"Goiânia"` with the tilde as a separate letter (`a` followed by U+0303): `none`, because there is no NFD (R3, C-NORM-10).
 - `"Sant’Ana do Livramento"` with a curly apostrophe (U+2019): `none`. Pending decision (Open points, item 2).
@@ -83,6 +83,7 @@ No rule computes or checks the 7th digit of the code (Open points, item 10). `ge
 | `getByCode("9999999")` | getByCode | `none` | R7, R8 | derived | Code with no row in the sheet |
 | `getByCode("355030")` | getByCode | `none` | R7 | convention | C-NULL-1 |
 | `getByCode("355030A")` | getByCode | `none` | R7 | convention | C-NORM-4 |
+| `getByCode(null)` | getByCode | `none` | R7 | convention | C-NULL-1, C-NORM-1 |
 | `getCodeByName("São Paulo", "SP")` | getCodeByName | `"3550308"` | R1, R4, R6, R8, R9 | official | `ibge-dtb-2025`, row 3839 |
 | `getCodeByName("Sao Paulo", "SP")` | getCodeByName | `"3550308"` | R3 | derived | R3 (accent folded) |
 | `getCodeByName("  sao   PAULO ", "sp")` | getCodeByName | `"3550308"` | R2, R3 | derived | R2, R3 (case, space, lower-case UF) |
@@ -101,7 +102,8 @@ No rule computes or checks the 7th digit of the code (Open points, item 10). `ge
 | `getCodeByName("São Paulo", "RJ")` | getCodeByName | `none` | R4, R5 | derived | No São Paulo in RJ's list |
 | `getCodeByName("Cidade Inexistente", "SP")` | getCodeByName | `none` | R5 | derived | No row in the sheet |
 | `getCodeByName("São Paulo", "XX")` | getCodeByName | error `invalid_argument` | R2 | convention | C-NORM-9 |
-| `getCodeByName("", "SP")` | getCodeByName | error `invalid_input` | R5 | convention | C-NULL-1, C-NORM-8 |
+| `getCodeByName("", "SP")` | getCodeByName | `none` | R5 | convention | C-NULL-1 |
+| `getCodeByName(null, "SP")` | getCodeByName | `none` | R5 | convention | C-NULL-1, C-NORM-1 |
 | `getCodeByName("", "XX")` | getCodeByName | error `invalid_argument` | R2, R5 | convention | C-SIG-12: the UF comes before the name |
 
 ## Open points
