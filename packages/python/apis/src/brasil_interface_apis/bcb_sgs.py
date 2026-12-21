@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from typing import Final, cast
 
 from brasil_interface_apis._isodate import parse_day, ten_years_later
-from brasil_interface_apis.errors import ApiErrorKind, BrasilInterfaceApiError
+from brasil_interface_apis.errors import ApiErrorKind, BrasilInterfaceApiError, bad_argument
 from brasil_interface_apis.http import (
     NOT_FOUND_STATUS,
     Client,
@@ -102,13 +102,11 @@ def get_series(
     fn = "bcbSgs.getSeries"
     client = client_of(fn, BASE_URL, base_url, timeout, user_agent)
     if type(code) is not int or not 1 <= code <= MAX_SAFE_INTEGER:
-        msg = f"{fn}: code must be 1 or more"
-        raise BrasilInterfaceApiError(ApiErrorKind.INVALID_ARGUMENT, fn, msg)
+        raise bad_argument(fn, "code", "code must be 1 or more")
     start = _day_of(fn, start_date)
     end = _day_of(fn, end_date)
     if start > end:
-        msg = f"{fn}: startDate is after endDate"
-        raise BrasilInterfaceApiError(ApiErrorKind.INVALID_ARGUMENT, fn, msg)
+        raise bad_argument(fn, "startDate", "startDate is after endDate")
     points: list[SeriesPoint] = []
     for first, last in _windows(start, end):
         query = f"dataInicial={_brazilian(first)}&dataFinal={_brazilian(last)}"

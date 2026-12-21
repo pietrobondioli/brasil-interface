@@ -5,7 +5,7 @@ import re
 from typing import Final
 
 from brasil_interface._normalise import bounded
-from brasil_interface.errors import BrasilInterfaceError, ErrorKind
+from brasil_interface.errors import bad_argument
 
 UFS: Final = frozenset(
     [
@@ -47,6 +47,5 @@ def uf_of(fn: str, value: object) -> str:
     code = bounded(value) or ""
     uf = code.upper()
     if TWO_LETTERS.fullmatch(code) is None or uf not in UFS:
-        msg = f"{fn}: uf is not one of the 27 codes"
-        raise BrasilInterfaceError(ErrorKind.INVALID_ARGUMENT, fn, msg)
+        raise bad_argument(fn, "uf", "uf is not one of the 27 codes")
     return uf

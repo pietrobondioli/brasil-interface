@@ -2,7 +2,6 @@
 """The clients' HTTP: GET with C-NET-3 retries, the C-NET-2 timeout, no redirects (C-NET-6)."""
 
 import contextlib
-import email.utils
 import http.client
 import json
 import math
@@ -12,9 +11,10 @@ import threading
 import time
 import urllib.parse
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from typing import Final, cast
 
-from brasil_interface_apis.errors import ApiErrorKind, BrasilInterfaceApiError
+from brasil_interface_apis.errors import ApiErrorKind, BrasilInterfaceApiError, bad_argument
 
 VERSION: Final = "0.1.0"
 DEFAULT_TIMEOUT: Final = 10
@@ -29,8 +29,17 @@ RATE_LIMIT_STATUS: Final = 429
 USER_AGENT: Final = re.compile(r" *[!-~][ -~]*")
 URL_CHARACTERS: Final = re.compile(r"[!-~]+")
 SECONDS: Final = re.compile(r"[0-9]{1,18}")  # longer counts are no wait at all
-HTTP_DATE: Final = re.compile(
-    r"[A-Z][a-z]{2}, [0-9]{2} [A-Z][a-z]{2} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT",
+MONTHS: Final = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+FULL_YEAR_DIGITS: Final = 4
+# The three HTTP date forms of RFC 9110 section 5.6.7, with English names only (never the locale's).
+_DAY: Final = "(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)"
+_LONG_DAY: Final = "(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)"
+_MONTH: Final = "(?P<month>" + "|".join(MONTHS) + ")"
+_CLOCK: Final = "(?P<hour>[0-9]{2}):(?P<minute>[0-9]{2}):(?P<second>[0-9]{2})"
+HTTP_DATE_FORMS: Final = (
+    re.compile(rf"{_DAY}, (?P<day>[0-9]{{2}}) {_MONTH} (?P<year>[0-9]{{4}}) {_CLOCK} GMT"),
+    re.compile(rf"{_LONG_DAY}, (?P<day>[0-9]{{2}})-{_MONTH}-(?P<year>[0-9]{{2}}) {_CLOCK} GMT"),
+    re.compile(rf"{_DAY} {_MONTH} (?P<day>[ 0-9][0-9]) {_CLOCK} (?P<year>[0-9]{{4}})"),
 )
 
 
@@ -58,14 +67,16 @@ def _option(fn: str, name: str, value: object, default: str) -> str:
     if value is None:
         return default
     if not isinstance(value, str):
-        msg = f"{fn}: {name} must be a string"
-        raise BrasilInterfaceApiError(ApiErrorKind.INVALID_ARGUMENT, fn, msg)
+        raise bad_argument(fn, name, f"{name} must be a string")
     return value
 
 
 def _absolute_http(url: str) -> bool:
-    """Return whether a URL is absolute http or https, with a host and a valid port (C-NET-2)."""
-    if URL_CHARACTERS.fullmatch(url) is None:
+    """Return whether a URL is absolute http or https, with a host and a valid port (C-NET-2).
+
+    No `?` or `#`: the request path is added at the end.
+    """
+    if URL_CHARACTERS.fullmatch(url) is None or "?" in url or "#" in url:
         return False
     try:
         parts = urllib.parse.urlsplit(url)
@@ -83,30 +94,53 @@ def client_of(
     user_agent: str | None,
 ) -> Client:
     """Return the client for a call, or raise invalid_argument for a bad option (C-NET-2)."""
-    url = _option(fn, "base_url", base_url, default_url)
-    agent = _option(fn, "user_agent", user_agent, f"brasil-interface/{VERSION}")
+    url = _option(fn, "baseUrl", base_url, default_url)
+    agent = _option(fn, "userAgent", user_agent, f"brasil-interface/{VERSION}")
     if type(timeout) not in (int, float) or not 0 < timeout < math.inf:
-        msg = f"{fn}: timeout must be a number of seconds above 0"
-        raise BrasilInterfaceApiError(ApiErrorKind.INVALID_ARGUMENT, fn, msg)
+        raise bad_argument(fn, "timeout", "timeout must be a number of seconds above 0")
     if not _absolute_http(url):
-        msg = f"{fn}: base_url must be an absolute http or https URL with a host"
-        raise BrasilInterfaceApiError(ApiErrorKind.INVALID_ARGUMENT, fn, msg)
+        raise bad_argument(fn, "baseUrl", "baseUrl must be an absolute http or https URL")
     if USER_AGENT.fullmatch(agent) is None:
-        msg = f"{fn}: user_agent must be printable ASCII"
-        raise BrasilInterfaceApiError(ApiErrorKind.INVALID_ARGUMENT, fn, msg)
+        raise bad_argument(fn, "userAgent", "userAgent must be printable ASCII")
     return Client(fn, url.removesuffix("/"), min(float(timeout), MAX_TIMEOUT), agent)
 
 
+def _full_year(two_digits: int) -> int:
+    """Return the year a two-digit year means: this century, or the last if 50+ years ahead."""
+    now = datetime.now(UTC).year
+    near = now - now % 100 + two_digits
+    return near - 100 if near > now + 50 else near
+
+
+def _http_date(value: str) -> datetime | None:
+    """Return the instant of an HTTP date in one of its three forms, or None for any other text."""
+    found = next((m for form in HTTP_DATE_FORMS if (m := form.fullmatch(value))), None)
+    if found is None:
+        return None
+    year = int(found["year"])
+    if len(found["year"]) != FULL_YEAR_DIGITS:
+        year = _full_year(year)
+    try:
+        return datetime(
+            year,
+            MONTHS.index(found["month"]) + 1,
+            int(found["day"]),
+            int(found["hour"]),
+            int(found["minute"]),
+            int(found["second"]),
+            tzinfo=UTC,
+        )
+    except ValueError:  # a day or time that does not exist, such as 31 February
+        return None
+
+
 def retry_after(header: str | None) -> int | None:
-    """Return the seconds a Retry-After header asks for, or None if it is in neither form."""
-    value = header or ""
+    """Return the seconds a Retry-After header asks for, or None in neither form (C-NET-3)."""
+    value = (header or "").strip(" \t")
     if SECONDS.fullmatch(value) is not None:
         return int(value)
-    if HTTP_DATE.fullmatch(value) is None:
-        return None
-    try:
-        when = email.utils.parsedate_to_datetime(value)
-    except ValueError:
+    when = _http_date(value)
+    if when is None:
         return None
     return max(0, round(when.timestamp() - time.time()))
 

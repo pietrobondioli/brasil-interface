@@ -66,6 +66,58 @@ def test_retry_after_date_that_names_no_day_gives_no_wait() -> None:
     assert http.retry_after("Xxx, 99 Foo 2020 99:99:99 GMT") is None
 
 
+DAYS: Final = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+LONG_DAYS: Final = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+MONTHS: Final = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def http_dates(instant: float) -> tuple[str, str, str]:
+    """Return one instant in the three HTTP date forms, with the English names (RFC 9110)."""
+    t = time.gmtime(instant)
+    clock = f"{t.tm_hour:02d}:{t.tm_min:02d}:{t.tm_sec:02d}"
+    month = MONTHS[t.tm_mon - 1]
+    return (
+        f"{DAYS[t.tm_wday]}, {t.tm_mday:02d} {month} {t.tm_year} {clock} GMT",
+        f"{LONG_DAYS[t.tm_wday]}, {t.tm_mday:02d}-{month}-{t.tm_year % 100:02d} {clock} GMT",
+        f"{DAYS[t.tm_wday]} {month} {t.tm_mday:>2} {clock} {t.tm_year}",
+    )
+
+
+@pytest.mark.parametrize("form", range(3))
+def test_each_http_date_form_gives_the_seconds_from_now(form: int) -> None:
+    """All three forms of RFC 9110 give the wait, to the second."""
+    wait = http.retry_after(http_dates(time.time() + WAIT)[form])
+    assert wait is not None
+    assert abs(wait - WAIT) <= SKEW
+
+
+@pytest.mark.parametrize("form", range(3))
+def test_each_http_date_form_in_the_past_gives_zero(form: int) -> None:
+    """A date in the past gives 0 in every form."""
+    assert http.retry_after(http_dates(time.time() - WAIT)[form]) == 0
+
+
+@pytest.mark.parametrize(
+    ("header", "expected"),
+    [
+        ("Sunday, 06-Nov-94 08:49:37 GMT", 0),  # 1994: the two-digit year is read as the past
+        ("Sun, 06 Nov 1994 08:49:37 GMT", 0),
+        ("Sun Nov  6 08:49:37 1994", 0),
+        ("\t Sun, 06 Nov 1994 08:49:37 GMT \t", 0),  # spaces and tabs around are not part of it
+        (" \t30 \t", 30),
+        ("99999999999999999999", None),  # more than 18 digits is no wait at all
+        ("Sun, 31 Feb 2027 08:49:37 GMT", None),  # no such day
+        ("Sun, 06 Nov 1994 24:00:00 GMT", None),  # no such time
+        ("Sun Nov 6 08:49:37 1994", None),  # asctime pads the day to two places
+        ("Wed, 21 Out 2015 07:28:00 GMT", None),  # Portuguese month: not the English form
+        ("Sun, 06 Nov 1994 08:49:37", None),  # the GMT is required
+    ],
+)
+def test_retry_after_forms_and_their_limits(header: str, expected: int | None) -> None:
+    """Retry-After is read in the three forms, with English names and no locale or zone."""
+    assert http.retry_after(header) == expected
+
+
 @pytest.mark.parametrize(
     "options",
     [
@@ -170,12 +222,32 @@ def test_a_closed_port_is_a_network_error() -> None:
         "https://:443",
         "https://host:x",
         "https://host:99999",
+        "http://example.test?",
+        "http://example.test#",
+        "https://example.test/?a=1",
+        "https://example.test/#x",
     ],
 )
 def test_a_base_url_that_is_not_absolute_http_is_refused(base_url: str) -> None:
     """A base URL that is not absolute http or https with a host is invalid_argument."""
     err = failure(lambda: client_of("test.fn", base_url, None, 5, None))
     assert err.kind is ApiErrorKind.INVALID_ARGUMENT
+
+
+@pytest.mark.parametrize(
+    ("options", "field"),
+    [
+        ({"base_url": "http://h?"}, "baseUrl"),
+        ({"base_url": 1}, "baseUrl"),
+        ({"user_agent": ""}, "userAgent"),
+        ({"timeout": 0}, "timeout"),
+    ],
+)
+def test_a_bad_option_names_its_spec_field(options: dict[str, Any], field: str) -> None:
+    """The error of a bad option names the option by its spec (lowerCamel) name (C-ERR-3)."""
+    kwargs: dict[str, Any] = {"base_url": None, "timeout": 10, "user_agent": None, **options}
+    err = failure(lambda: client_of("test.fn", "http://x", **kwargs))
+    assert (err.kind, err.field, err.rule) == (ApiErrorKind.INVALID_ARGUMENT, field, None)
 
 
 @pytest.mark.usefixtures("no_waits")

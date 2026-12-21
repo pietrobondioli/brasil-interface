@@ -17,8 +17,22 @@ class ErrorKind(enum.StrEnum):
 class BrasilInterfaceError(ValueError):
     """A bad input or argument. `function` is the spec id, e.g. `cpf.format`."""
 
-    def __init__(self, kind: ErrorKind, function: str, message: str) -> None:
-        """Build the error. `message` is English free text."""
+    def __init__(
+        self,
+        kind: ErrorKind,
+        function: str,
+        message: str,
+        *,
+        field: str | None = None,
+    ) -> None:
+        """Build the error. `message` is English free text. `field` names the wrong argument."""
         super().__init__(message)
         self.kind = kind
         self.function = function
+        self.rule: str | None = None  # no rule id is named yet (C-ERR-3)
+        self.field = field
+
+
+def bad_argument(fn: str, field: str, message: str) -> BrasilInterfaceError:
+    """Return the invalid_argument error for an argument, option or record field that is wrong."""
+    return BrasilInterfaceError(ErrorKind.INVALID_ARGUMENT, fn, f"{fn}: {message}", field=field)

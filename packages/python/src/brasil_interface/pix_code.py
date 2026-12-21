@@ -5,8 +5,9 @@ import re
 from dataclasses import dataclass
 from typing import Final, NoReturn
 
+from brasil_interface._json import camel
 from brasil_interface._normalise import trim
-from brasil_interface.errors import BrasilInterfaceError, ErrorKind
+from brasil_interface.errors import BrasilInterfaceError, ErrorKind, bad_argument
 
 MAX_CHARS: Final = 512  # pixCode.R1
 GUI: Final = "br.gov.bcb.pix"
@@ -171,9 +172,9 @@ def _read(value: object) -> _Reading | None:
 
 
 def _reject(field: str) -> NoReturn:
-    """Raise invalid_argument for a field of `build` that is wrong (R34)."""
+    """Raise invalid_argument for a field of `build` that is wrong (R34), by its spec name."""
     fn = "pixCode.build"
-    raise BrasilInterfaceError(ErrorKind.INVALID_ARGUMENT, fn, f"{fn}: bad {field}")
+    raise bad_argument(fn, field, f"bad {field}")
 
 
 def _check_fields(fields: object) -> None:
@@ -185,7 +186,7 @@ def _check_fields(fields: object) -> None:
         if value is None and name in OPTIONAL:
             continue
         if not (isinstance(value, str) and rule.fullmatch(value)):
-            _reject(name)
+            _reject(camel(name))
 
 
 def is_valid(value: str) -> bool:

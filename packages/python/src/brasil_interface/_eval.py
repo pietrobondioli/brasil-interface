@@ -10,11 +10,11 @@ import logging
 import sys
 import traceback
 from collections.abc import Mapping, Sequence
-from typing import Any
+from typing import Any, cast
 
 from brasil_interface._json import snake, to_json
 from brasil_interface._registry import REGISTRY
-from brasil_interface.errors import BrasilInterfaceError, ErrorKind
+from brasil_interface.errors import BrasilInterfaceError, bad_argument
 
 LOG = logging.getLogger(__name__)
 
@@ -23,8 +23,25 @@ def check_options(fn: str, given: Mapping[str, object], declared: Sequence[str])
     """Refuse an option the function does not declare: invalid_argument (C-OPT-1)."""
     for key in given:
         if key not in declared:
-            msg = f"{fn}: bad option {key!r}"
-            raise BrasilInterfaceError(ErrorKind.INVALID_ARGUMENT, fn, msg)
+            raise bad_argument(fn, key, f"unknown option {key}")
+
+
+def options_of(fn: str, value: object) -> dict[str, Any]:
+    """Return a request's options object, or raise invalid_argument when it is not an object."""
+    if not isinstance(value, dict):
+        raise bad_argument(fn, "options", "options must be an object")
+    return cast("dict[str, Any]", value)
+
+
+def _error_reply(e: BrasilInterfaceError) -> dict[str, object]:
+    error: dict[str, object] = {
+        "kind": e.kind.value,
+        "function": e.function,
+        "message": str(e),
+        "rule": e.rule,
+        "field": e.field,
+    }
+    return {"error": error}
 
 
 def respond(line: bytes) -> dict[str, object]:
@@ -35,12 +52,12 @@ def respond(line: bytes) -> dict[str, object]:
         entry = REGISTRY.get(fn)
         if entry is None:
             return {"crash": f"unknown function: {fn}"}
-        options: dict[str, Any] = req.get("options", {})
-        check_options(fn, options, entry.options)
-        kwargs = {snake(k): v for k, v in options.items()}
+        given = options_of(fn, req.get("options", {}))
+        check_options(fn, given, entry.options)
+        kwargs = {snake(k): v for k, v in given.items()}
         return {"returns": to_json(entry.call(req.get("args", []), kwargs))}
     except BrasilInterfaceError as e:
-        return {"error": {"kind": e.kind.value, "function": e.function}}
+        return _error_reply(e)
     except Exception:
         LOG.exception("eval: unexpected exception")
         return {"crash": traceback.format_exc()}

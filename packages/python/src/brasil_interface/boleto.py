@@ -112,8 +112,8 @@ def _amount_of(cents: str) -> str:
     return f"{cents[:-2].lstrip('0') or '0'}.{cents[-2:]}"
 
 
-def _fail(kind: ErrorKind, message: str) -> BrasilInterfaceError:
-    return BrasilInterfaceError(kind, "boleto.getInfo", f"boleto.getInfo: {message}")
+def _fail(kind: ErrorKind, message: str, field: str | None) -> BrasilInterfaceError:
+    return BrasilInterfaceError(kind, "boleto.getInfo", f"boleto.getInfo: {message}", field=field)
 
 
 def _window_start(as_of: str | None) -> int:
@@ -122,7 +122,7 @@ def _window_start(as_of: str | None) -> int:
         return RESTART
     day = parse_day(as_of)
     if day is None:
-        raise _fail(ErrorKind.INVALID_ARGUMENT, "asOf is not an ISO date")
+        raise _fail(ErrorKind.INVALID_ARGUMENT, "asOf is not an ISO date", "asOf")
     return day - CYCLE // 2 + 1
 
 
@@ -131,10 +131,12 @@ def _due_date(factor: int, start: int) -> str | None:
     if factor == 0:
         return None
     if factor < MIN_FACTOR:
-        raise _fail(ErrorKind.INVALID_INPUT, "the due-date factor is not 0000 or 1000 to 9999")
+        msg = "the due-date factor is not 0000 or 1000 to 9999"
+        raise _fail(ErrorKind.INVALID_INPUT, msg, None)
     day = start + (factor - (start - BASE)) % CYCLE
     if not FIRST <= day <= LAST:
-        raise _fail(ErrorKind.INVALID_ARGUMENT, "asOf puts the due date outside years 0001 to 9999")
+        msg = "asOf puts the due date outside years 0001 to 9999"
+        raise _fail(ErrorKind.INVALID_ARGUMENT, msg, "asOf")
     return iso_date(day)
 
 
@@ -175,15 +177,15 @@ def get_info(value: str, *, as_of: str | None = None) -> BoletoInfo:
     start = _window_start(as_of)
     reading = _read(value)
     if reading is None:
-        raise _fail(ErrorKind.INVALID_INPUT, "value is not a barcode or a payment line")
+        raise _fail(ErrorKind.INVALID_INPUT, "value is not a barcode or a payment line", None)
     if not reading.digits_ok:
-        raise _fail(ErrorKind.INVALID_CHECK_DIGIT, "check digits do not match")
+        raise _fail(ErrorKind.INVALID_CHECK_DIGIT, "check digits do not match", None)
     barcode = reading.barcode
     if barcode.startswith("8"):
         return _slip_info(barcode)
     bank_code = barcode[:3]
     if bank_code == "988":
-        raise _fail(ErrorKind.UNSUPPORTED, "the fields of bank 988 are on hold")
+        raise _fail(ErrorKind.UNSUPPORTED, "the fields of bank 988 are on hold", None)
     return BoletoInfo(
         type="bancario",
         bank_code=bank_code,

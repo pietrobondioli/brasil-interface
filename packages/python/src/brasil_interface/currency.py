@@ -5,7 +5,7 @@ import re
 from typing import Final, Literal
 
 from brasil_interface._normalise import bounded
-from brasil_interface.errors import BrasilInterfaceError, ErrorKind
+from brasil_interface.errors import BrasilInterfaceError, ErrorKind, bad_argument
 
 type Fourteen = Literal["quatorze", "catorze"]
 FOURTEEN_CHOICES: Final[tuple[Fourteen, ...]] = ("quatorze", "catorze")
@@ -116,8 +116,7 @@ def convert_to_words(value: str, *, fourteen: Fourteen = "quatorze") -> str:
     """Return the amount in Portuguese words (currency.R9 to R19)."""
     fn = "currency.convertToWords"
     if fourteen not in FOURTEEN_CHOICES:
-        msg = f'{fn}: fourteen must be "quatorze" or "catorze"'
-        raise BrasilInterfaceError(ErrorKind.INVALID_ARGUMENT, fn, msg)
+        raise bad_argument(fn, "fourteen", 'fourteen must be "quatorze" or "catorze"')
     whole, cents = _amount(fn, value)
     if len(whole) > MAX_DIGITS:
         msg = f"{fn}: value is one trillion or more"

@@ -45,7 +45,11 @@ def passes(case: dict[str, Any], got: dict[str, object]) -> bool:
     """Return whether `got` meets the case, by the rules of tools/conformance/run.py check()."""
     expect = case["expect"]
     if "error" in expect:
-        return got == {"error": {"kind": expect["error"]["kind"], "function": case["fn"]}}
+        error = got.get("error")
+        return isinstance(error, dict) and (error["kind"], error["function"]) == (
+            expect["error"]["kind"],
+            case["fn"],
+        )
     if "matches" in expect:
         text = got.get("returns")
         return isinstance(text, str) and re.fullmatch(expect["matches"], text) is not None

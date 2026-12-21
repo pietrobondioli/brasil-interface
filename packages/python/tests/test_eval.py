@@ -27,7 +27,15 @@ def test_returns_json_with_lower_camel_fields() -> None:
 def test_library_error_becomes_error_object() -> None:
     """Only the library error type becomes `error`."""
     got = ask({"fn": "cpf.parse", "args": ["123"]})
-    assert got == {"error": {"kind": "invalid_input", "function": "cpf.parse"}}
+    assert got == {
+        "error": {
+            "kind": "invalid_input",
+            "function": "cpf.parse",
+            "message": "cpf.parse: value has the wrong shape",
+            "rule": None,
+            "field": None,
+        },
+    }
 
 
 def test_unknown_function_is_crash() -> None:
@@ -65,12 +73,33 @@ def test_args_and_options_default_to_empty() -> None:
 
 
 def test_unknown_option_key_is_invalid_argument() -> None:
-    """An option the function does not take is invalid_argument (C-OPT-1)."""
+    """An option the function does not take is invalid_argument, naming the key (C-OPT-1)."""
     got = ask({"fn": "cpf.format", "args": ["52998224725"], "options": {"mode": "strict"}})
-    assert got == {"error": {"kind": "invalid_argument", "function": "cpf.format"}}
+    error = cast("dict[str, object]", got["error"])
+    assert (error["kind"], error["function"], error["field"]) == (
+        "invalid_argument",
+        "cpf.format",
+        "mode",
+    )
 
 
 def test_wrong_option_type_is_invalid_argument() -> None:
-    """A bool option given as a string is invalid_argument."""
+    """A bool option given as a string is invalid_argument, naming the option."""
     got = ask({"fn": "cpf.format", "args": ["52998224725"], "options": {"obfuscate": "yes"}})
-    assert got == {"error": {"kind": "invalid_argument", "function": "cpf.format"}}
+    error = cast("dict[str, object]", got["error"])
+    assert (error["kind"], error["field"]) == ("invalid_argument", "obfuscate")
+
+
+def test_options_that_are_not_an_object_are_invalid_argument() -> None:
+    """An options value that is not a JSON object names `options` (C-OPT-1)."""
+    got = ask({"fn": "cpf.format", "args": ["52998224725"], "options": ["obfuscate"]})
+    error = cast("dict[str, object]", got["error"])
+    assert (error["kind"], error["field"]) == ("invalid_argument", "options")
+
+
+def test_invalid_argument_names_its_field_in_the_reply() -> None:
+    """A bad UF argument is invalid_argument with the argument's spec name as its field."""
+    got = ask({"fn": "ie.isValid", "args": ["1", "XX"]})
+    error = cast("dict[str, object]", got["error"])
+    assert error["field"] == "uf"
+    assert error["message"] == "ie.isValid: uf is not one of the 27 codes"
