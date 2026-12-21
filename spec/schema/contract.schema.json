@@ -446,14 +446,14 @@
       "type": "object",
       "required": [
        "rule",
-       "package"
+       "table"
       ],
       "additionalProperties": false,
       "properties": {
        "rule": {
         "$ref": "#/$defs/ruleId"
        },
-       "package": {
+       "table": {
         "type": "string",
         "pattern": "^data\\.[a-z][A-Za-z0-9]*$"
        }

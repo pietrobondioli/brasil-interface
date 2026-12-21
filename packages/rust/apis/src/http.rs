@@ -1,0 +1,213 @@
+//! One call's client: its options, the GET with retries, and the reading of replies.
+
+use std::fmt;
+use std::thread;
+use std::time::{Duration, SystemTime};
+
+use serde::de::DeserializeOwned;
+
+use crate::{ApiError, ApiErrorKind, ClientOptions, calendar};
+
+const TIMEOUT: Duration = Duration::from_secs(10);
+/// A year. The HTTP library adds the timeout to a clock, which a much longer one overflows.
+const LONGEST: Duration = Duration::from_hours(24 * 365);
+/// Waits before the first and the second retry (C-NET-3).
+const WAITS: [Duration; 2] = [Duration::from_secs(1), Duration::from_secs(2)];
+const NOT_FOUND: u16 = 404;
+
+/// Where and how one call sends its requests. `function` is the spec id its errors carry.
+pub struct Client {
+    function: &'static str,
+    base_url: String,
+    agent: ureq::Agent,
+}
+
+/// A 2xx or 404 reply.
+pub struct Reply {
+    pub not_found: bool,
+    pub body: String,
+}
+
+impl Client {
+    /// The client of a call. A timeout of 0 is `InvalidArgument` (C-NET-2).
+    pub fn new(
+        function: &'static str,
+        default_url: &str,
+        options: ClientOptions,
+    ) -> Result<Self, ApiError> {
+        let ClientOptions {
+            base_url,
+            timeout,
+            user_agent,
+        } = options;
+        let timeout = timeout.unwrap_or(TIMEOUT);
+        if timeout.is_zero() {
+            return Err(ApiError::refused(
+                ApiErrorKind::InvalidArgument,
+                function,
+                "timeout",
+                "timeout must be above 0",
+            ));
+        }
+        let base_url = base_url.unwrap_or_else(|| default_url.to_owned());
+        let user_agent = user_agent
+            .unwrap_or_else(|| concat!("brasil-interface/", env!("CARGO_PKG_VERSION")).to_owned());
+        let agent = ureq::Agent::config_builder()
+            .timeout_global(Some(timeout.min(LONGEST)))
+            .user_agent(user_agent)
+            .http_status_as_error(false)
+            .build()
+            .into();
+        Ok(Self {
+            function,
+            base_url: base_url.strip_suffix('/').unwrap_or(&base_url).to_owned(),
+            agent,
+        })
+    }
+
+    /// An error of this call.
+    pub fn error(&self, kind: ApiErrorKind, message: impl fmt::Display) -> ApiError {
+        ApiError::new(kind, self.function, message.to_string())
+    }
+
+    /// GET with the C-NET-3 retries.
+    pub fn get(&self, path: &str) -> Result<Reply, ApiError> {
+        let mut waits = WAITS.into_iter();
+        loop {
+            let (error, retry) = match self.request(path) {
+                Ok(reply) => return Ok(reply),
+                Err(failure) => failure,
+            };
+            match waits.next().filter(|_| retry) {
+                Some(wait) => thread::sleep(wait),
+                None => return Err(error),
+            }
+        }
+    }
+
+    /// One request. The flag of a failure says whether another try can help.
+    fn request(&self, path: &str) -> Result<Reply, (ApiError, bool)> {
+        let url = format!("{}{path}", self.base_url);
+        let mut reply = self.agent.get(url).call().map_err(|e| self.transport(&e))?;
+        let status = reply.status().as_u16();
+        if status == 429 {
+            let header = reply.headers().get("retry-after");
+            let retry_after = header.and_then(|v| v.to_str().ok()).and_then(retry_after);
+            let error = self.error(ApiErrorKind::RateLimited, "HTTP 429");
+            return Err((
+                ApiError {
+                    retry_after,
+                    ..error
+                },
+                false,
+            ));
+        }
+        if !(200..300).contains(&status) && status != NOT_FOUND {
+            let error = self.error(ApiErrorKind::Upstream, format_args!("HTTP {status}"));
+            return Err((error, matches!(status, 502..=504)));
+        }
+        let body = reply
+            .body_mut()
+            .read_to_string()
+            .map_err(|e| self.transport(&e))?;
+        Ok(Reply {
+            not_found: status == NOT_FOUND,
+            body,
+        })
+    }
+
+    fn transport(&self, error: &ureq::Error) -> (ApiError, bool) {
+        let kind = if matches!(error, ureq::Error::Timeout(_)) {
+            ApiErrorKind::Timeout
+        } else {
+            ApiErrorKind::Network
+        };
+        (self.error(kind, error), true)
+    }
+
+    /// The JSON of a body, or `Upstream` when it does not have the expected shape.
+    pub fn read<T: DeserializeOwned>(&self, body: &str) -> Result<T, ApiError> {
+        serde_json::from_str(body).map_err(|e| {
+            let message = format_args!("the reply has an unknown shape: {e}");
+            self.error(ApiErrorKind::Upstream, message)
+        })
+    }
+
+    /// GET, then the body of a 2xx reply. A 404 is `NotFound`.
+    pub fn get_body(&self, path: &str) -> Result<String, ApiError> {
+        let reply = self.get(path)?;
+        if reply.not_found {
+            return Err(self.error(ApiErrorKind::NotFound, "HTTP 404"));
+        }
+        Ok(reply.body)
+    }
+}
+
+/// How long a `Retry-After` header asks to wait: seconds, or an HTTP date. A date in the past gives
+/// 0, and text in neither form gives nothing (C-NET-3).
+fn retry_after(header: &str) -> Option<Duration> {
+    if header.bytes().all(|b| b.is_ascii_digit()) {
+        return header.parse().ok().map(Duration::from_secs);
+    }
+    let now = SystemTime::UNIX_EPOCH.elapsed().unwrap_or_default();
+    http_date(header).map(|until| until.saturating_sub(now))
+}
+
+/// An HTTP date (`Wed, 21 Oct 2015 07:28:00 GMT`), as time since 1970.
+fn http_date(text: &str) -> Option<Duration> {
+    const MONTHS: [&str; 12] = [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    ];
+    let (_, rest) = text.split_once(", ")?;
+    let parts: Vec<&str> = rest.split([' ', ':']).collect();
+    let [d, month, y, h, min, s, "GMT"] = parts[..] else {
+        return None;
+    };
+    let month = 1 + MONTHS.iter().position(|m| *m == month)?;
+    let day = calendar::parse("yyyy-mm-dd", &format!("{y}-{month:02}-{d}"))?;
+    let time = |s: &str| s.parse::<u64>().ok().filter(|n| *n <= 60);
+    let seconds = time(h)? * 3600 + time(min)? * 60 + time(s)?;
+    Some(Duration::from_secs(
+        u64::try_from(day).ok()? * 86_400 + seconds,
+    ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn retry_after_reads_both_forms() {
+        assert_eq!(retry_after("30"), Some(Duration::from_secs(30)));
+        assert_eq!(
+            http_date("Wed, 21 Oct 2015 07:28:05 GMT"),
+            Some(Duration::from_secs(1_445_412_485))
+        );
+        assert_eq!(
+            retry_after("Wed, 21 Oct 2015 07:28:00 GMT"),
+            Some(Duration::ZERO)
+        );
+        let far = retry_after("Fri, 31 Dec 9999 23:59:59 GMT").unwrap();
+        assert!(far > Duration::from_hours(24 * 365 * 7000));
+    }
+
+    #[test]
+    fn retry_after_ignores_anything_else() {
+        for bad in [
+            "soon",
+            "",
+            "-1",
+            "1.5",
+            "99999999999999999999",
+            "Wed, 21 Oct 2015 07:28:00 UTC",
+            "Wed, 21 Out 2015 07:28:00 GMT",
+            "Wed, 32 Oct 2015 07:28:00 GMT",
+            "Wed, 21 Oct 2015 xx:28:00 GMT",
+            "Wed, 21 Oct 2015 07:99:00 GMT",
+            "Wed, 21 Oct 2015 07:28:-1 GMT",
+            "Wed, 31 Dec 1969 07:28:00 GMT",
+        ] {
+            assert_eq!(retry_after(bad), None, "{bad}");
+        }
+    }
+}

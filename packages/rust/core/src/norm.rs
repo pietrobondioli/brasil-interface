@@ -25,6 +25,27 @@ const fn is_white_space(c: char) -> bool {
     )
 }
 
+/// `s` without the C-NORM-2 spaces at its ends.
+pub fn trim(s: &str) -> &str {
+    s.trim_matches(is_white_space)
+}
+
+/// [`trim`], then each run of spaces becomes one U+0020.
+pub fn collapse(s: &str) -> String {
+    let words: Vec<&str> = s.split(is_white_space).filter(|w| !w.is_empty()).collect();
+    words.join(" ")
+}
+
+/// `value` trimmed, or `None` when it is over the cap (C-NORM-8).
+pub fn bounded(value: &str) -> Option<&str> {
+    value.chars().nth(MAX_CHARS).is_none().then(|| trim(value))
+}
+
+/// Whether every character is an ASCII digit (C-NORM-4). True for an empty string.
+pub fn all_digits(s: &str) -> bool {
+    s.bytes().all(|b| b.is_ascii_digit())
+}
+
 /// Trim, drop the domain's separators, fold ASCII `a`-`z` to upper case, then
 /// check the alphabet (`0-9`, plus `A-Z` when `alnum`) and the allowed lengths.
 ///
@@ -37,11 +58,8 @@ pub fn canonical(
     alnum: bool,
     lengths: &[usize],
 ) -> Result<String, Error> {
-    if value.chars().nth(MAX_CHARS).is_some() {
-        return Err(invalid_input(function));
-    }
-    let s: String = value
-        .trim_matches(is_white_space)
+    let s: String = bounded(value)
+        .ok_or_else(|| invalid_input(function))?
         .chars()
         .filter(|c| !separators.contains(c))
         .map(|c| c.to_ascii_uppercase())

@@ -68,8 +68,8 @@
     {
       "id": "ie.R1",
       "text": {
-        "pt-BR": "UF (C-NORM-9): duas letras ASCII, sem diferença de caixa, espaços da borda removidos. Código que não está entre os 27: `invalid_argument`. Os outros 26 códigos: `unsupported` (pendente, ver Pontos em aberto).",
-        "en": "UF (C-NORM-9): two ASCII letters, case-insensitive, edge spaces removed. A code that is not one of the 27: `invalid_argument`. The other 26 codes: `unsupported` (pending, see Open points)."
+        "pt-BR": "UF (C-NORM-9): duas letras ASCII, sem diferença de caixa, espaços da borda removidos. Código que não está entre os 27: `invalid_argument`. Os outros 26 códigos: `unsupported` (pendente, ver Pontos em aberto). A UF é checada antes do valor, em todas as funções (C-SIG-12).",
+        "en": "UF (C-NORM-9): two ASCII letters, case-insensitive, edge spaces removed. A code that is not one of the 27: `invalid_argument`. The other 26 codes: `unsupported` (pending, see Open points). The UF is checked before the value, in every function (C-SIG-12)."
       },
       "provenance": "convention",
       "sources": []
@@ -1277,6 +1277,75 @@
       ]
     },
     {
+      "id": "ie.isValid.0033",
+      "fn": "ie.isValid",
+      "args": [
+        "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+        "XX"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-12"
+      }
+    },
+    {
+      "id": "ie.isValid.0034",
+      "fn": "ie.isValid",
+      "args": [
+        null,
+        "MG"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-12"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "ie.isValid.0035",
+      "fn": "ie.isValid",
+      "args": [
+        null,
+        "XX"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-12"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
       "id": "ie.format.0001",
       "fn": "ie.format",
       "args": [
@@ -1552,6 +1621,51 @@
       ]
     },
     {
+      "id": "ie.format.0013",
+      "fn": "ie.format",
+      "args": [
+        "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+        "XX"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-12"
+      }
+    },
+    {
+      "id": "ie.format.0014",
+      "fn": "ie.format",
+      "args": [
+        null,
+        "MG"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-12"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
       "id": "ie.parse.0001",
       "fn": "ie.parse",
       "args": [
@@ -1730,6 +1844,51 @@
         "kind": "convention",
         "rule": "C-NORM-6"
       }
+    },
+    {
+      "id": "ie.parse.0009",
+      "fn": "ie.parse",
+      "args": [
+        "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+        "XX"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-12"
+      }
+    },
+    {
+      "id": "ie.parse.0010",
+      "fn": "ie.parse",
+      "args": [
+        null,
+        "MG"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-12"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
     }
   ]
 }

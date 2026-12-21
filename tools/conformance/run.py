@@ -1,6 +1,9 @@
-"""Shared conformance runner: every case in spec-draft/cases through one language's eval program.
+"""Shared conformance runner: every case in spec/cases through one language's eval program.
 
-Usage: python3 -E -s -m tools.conformance.run packages/<lang> [--domains cpf,cnpj]
+A package whose conformance.json says `"package": "apis"` gets the network domains, plus the error replies in
+tools/replay/cases; any other package gets the core domains. Network cases run against tools/replay/server.py.
+
+Usage: python3 -E -s -m tools.conformance.run packages/<lang>[/apis] [--domains cpf,cnpj]
 Writes results/<lang>.json: {"functions": {id: pass|fail|missing}, "cases": {...}}.
 Exit 1 on any failing case or missing function.
 """
@@ -9,41 +12,69 @@ import argparse
 import json
 import re
 import sys
+import urllib.request
 from pathlib import Path
 from typing import NotRequired, TypedDict, cast
 
 from tools.conformance import properties
 from tools.conformance.evalproc import JSON, Conformance, EvalProc
+from tools.replay import server
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+CASE_DIRS = ("spec/cases", "tools/replay/cases")
+RETRY_AFTER_SLACK = 2  # seconds: a Retry-After date is read a moment after the server wrote it
 
 
 class Expect(TypedDict, total=False):
     """What a case expects: one of returns, error, matches or property."""
 
     returns: JSON
-    error: dict[str, str]
+    error: dict[str, JSON]
     matches: str
     property: dict[str, str]
 
 
 class Case(TypedDict):
-    """One case in spec-draft/cases."""
+    """One case in spec/cases."""
 
     id: str
     fn: str
     args: list[JSON]
     options: NotRequired[dict[str, JSON]]
     tags: NotRequired[list[str]]
+    fixture: NotRequired[str]
     expect: Expect
 
 
 class CaseFile(TypedDict):
-    """One file in spec-draft/cases: a domain and its cases."""
+    """One file in spec/cases: a domain, the package that ships it and its cases."""
 
     domain: str
+    package: str
     cases: list[Case]
+
+
+def same_error(want: dict[str, JSON], got: JSON, fn: str) -> bool:
+    """Return whether an error reply is the wanted one. `retryAfter` counts only when the case names it."""
+    if not isinstance(got, dict) or (got.get("kind"), got.get("function")) != (want["kind"], fn):
+        return False
+    after, seen = want.get("retryAfter"), got.get("retryAfter")
+    if isinstance(after, int) and isinstance(seen, int):
+        return abs(after - seen) <= RETRY_AFTER_SLACK
+    return "retryAfter" not in want or after == seen
+
+
+def replayed(ev: EvalProc, case: Case, url: str) -> str | None:
+    """Run a network case against the replay server at `url`: None when it passes, else the reason."""
+    key = f"{case['id']}/{case['fn'].split('.')[0]}/{case.get('fixture')}"
+    given = case.get("options", {})
+    slash = "/" if str(given.get("baseUrl", "")).endswith("/") else ""
+    options: dict[str, JSON] = {**given, "baseUrl": f"{url}/{key}{slash}"}
+    reason = check(ev, {**case, "options": options})
+    with urllib.request.urlopen(f"{url}/_check/{key}") as reply:
+        harness: str = reply.read().decode()
+    return harness or reason
 
 
 def check(ev: EvalProc, case: Case) -> str | None:
@@ -53,8 +84,8 @@ def check(ev: EvalProc, case: Case) -> str | None:
         return properties.check(ev.call, exp["property"]["name"], fn, args, opts)
     r = ev.call(fn, args, opts)
     if "error" in exp:
-        want = {"error": {"kind": exp["error"]["kind"], "function": fn}}
-        return None if r == want else f"want {want}, got {r}"
+        ok = r.keys() == {"error"} and same_error(exp["error"], cast("JSON", r["error"]), fn)
+        return None if ok else f"want error {exp['error']} from {fn}, got {r}"
     if "matches" in exp:
         ok = "returns" in r and isinstance(r["returns"], str) and re.fullmatch(exp["matches"], r["returns"])
         return None if ok else f"{r} !~ /{exp['matches']}/"
@@ -71,14 +102,15 @@ def main() -> None:
     pkg = (ROOT / a.package).resolve()
     conf = cast("Conformance", json.loads((pkg / "conformance.json").read_text()))
     na_tags = set(conf.get("na_tags", []))
-    files = sorted((ROOT / "spec-draft/cases").glob("*.json"))
+    files = [f for d in CASE_DIRS for f in sorted((ROOT / d).glob("*.json"))]
+    replay = server.start()
     want = {d for d in a.domains.split(",") if d}
     ev = EvalProc(conf["eval"], cwd=str(pkg))
     status: dict[str, str] = {}
     counts = {"pass": 0, "fail": 0, "n/a": 0}
     for f in files:
         doc = cast("CaseFile", json.loads(f.read_text()))
-        if want and doc["domain"] not in want:
+        if doc["package"] != conf.get("package", "core") or (want and doc["domain"] not in want):
             continue
         for case in doc["cases"]:
             fn = case["fn"]
@@ -86,7 +118,7 @@ def main() -> None:
             if na_tags & set(case.get("tags", [])):
                 counts["n/a"] += 1
                 continue
-            reason = check(ev, case)
+            reason = replayed(ev, case, replay.url) if "fixture" in case else check(ev, case)
             if reason is None:
                 counts["pass"] += 1
                 continue
@@ -96,7 +128,8 @@ def main() -> None:
             args = json.dumps(case["args"], ensure_ascii=False)
             sys.stdout.write(f"FAIL {case['id']} {args} {case.get('options', {})}: {reason}\n")
     ev.close()
-    lang = pkg.name
+    replay.shutdown()
+    lang = f"{pkg.parent.name}-apis" if pkg.name == "apis" else pkg.name
     out = ROOT / "results" / f"{lang}.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(

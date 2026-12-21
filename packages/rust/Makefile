@@ -22,6 +22,7 @@ mutation: ## cargo-mutants (nightly); writes mutation.json {"killed", "total"} f
 conformance:
 	cargo build --package brasil_interface_conformance --bin eval
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run packages/rust
+	cd $(ROOT) && python3 -E -s -m tools.conformance.run packages/rust/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz packages/rust --n 10000
 
 ci: fmt lint test conformance

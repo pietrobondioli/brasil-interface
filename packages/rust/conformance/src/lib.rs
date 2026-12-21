@@ -1,14 +1,14 @@
 //! Eval program of `tools/conformance/PROTOCOL.md`: one JSON request per stdin line, one JSON
-//! response per stdout line. `main.rs` drives the loop; the dispatch is in `generated.rs`.
+//! response per stdout line, for both library crates. The dispatch is the one the command line
+//! uses (`brasili::generated`), so the cases check that too. `main.rs` drives the loop.
 
 #[doc(hidden)]
 pub mod generated;
-#[doc(hidden)]
-pub mod protocol;
 
 use std::io::{self, BufRead, Write};
 use std::panic::{self, AssertUnwindSafe};
 
+use brasili::call::{self, Failure, Request as Call};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 
@@ -23,23 +23,44 @@ struct Request {
 }
 
 /// The spec dispatch, or a stand-in for it.
-pub type Dispatch = fn(&str, &[Value], &Map<String, Value>) -> Result<Value, String>;
+pub type Dispatch = fn(&Call) -> Result<Value, Failure>;
 
-/// The reply to one request line. Any error or panic is reported as a crash (C-ERR-6)
-/// instead of killing the process. `dispatch` is injected so a test can make it panic.
+/// The reply to one request line. A panic, or a request that never reaches the library, is
+/// reported as a crash (C-ERR-6) instead of killing the process. `dispatch` is injected so a test
+/// can make it panic.
 #[must_use]
 pub fn respond_with(line: &str, dispatch: Dispatch) -> Value {
-    let attempt = panic::catch_unwind(AssertUnwindSafe(|| {
-        let Ok(req) = serde_json::from_str::<Request>(line) else {
-            return Err(format!("bad request: {line}"));
-        };
-        dispatch(&req.fn_id, &req.args, &req.options)
-    }));
-    match attempt {
-        Ok(Ok(reply)) => reply,
-        Ok(Err(crash)) => json!({ "crash": crash }),
+    let Ok(request) = serde_json::from_str::<Request>(line) else {
+        return json!({ "crash": format!("bad request: {line}") });
+    };
+    let call = Call {
+        id: &request.fn_id,
+        args: &request.args,
+        options: &request.options,
+    };
+    match panic::catch_unwind(AssertUnwindSafe(|| dispatch(&call))) {
+        Ok(Ok(value)) => json!({ "returns": value }),
+        Ok(Err(Failure::Request { message, .. })) => json!({ "crash": message }),
+        Ok(Err(Failure::Library {
+            kind,
+            function,
+            retry_after,
+            ..
+        })) => {
+            let error = json!({ "kind": kind, "function": function });
+            let waited = retry_after.map(
+                |wait| json!({ "kind": kind, "function": function, "retryAfter": wait.as_secs() }),
+            );
+            json!({ "error": waited.unwrap_or(error) })
+        }
         Err(_) => json!({ "crash": "panic" }),
     }
+}
+
+/// [`respond_with`] the real dispatch.
+#[must_use]
+pub fn respond(line: &str) -> Value {
+    respond_with(line, call::run)
 }
 
 /// Reads requests from `input` and writes one reply line per request, flushing each.
@@ -49,7 +70,7 @@ pub fn respond_with(line: &str, dispatch: Dispatch) -> Value {
 /// The first read or write error ends the loop.
 pub fn serve(input: &mut dyn BufRead, output: &mut dyn Write) -> io::Result<()> {
     for line in input.lines() {
-        writeln!(output, "{}", respond_with(&line?, generated::dispatch))?;
+        writeln!(output, "{}", respond(&line?))?;
         output.flush()?;
     }
     Ok(())

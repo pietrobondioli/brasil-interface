@@ -1,8 +1,8 @@
 [package]
 name = "brasil_interface_apis"
-description = "Clients for official Brazilian public APIs (IBGE localidades)"
+description = "Clients for official Brazilian public APIs (Banco Central SGS, IBGE)"
 readme = "README.md"
-keywords = ["brazil", "ibge", "api", "http"]
+keywords = ["brazil", "ibge", "bcb", "selic", "api"]
 categories = ["api-bindings"]
 version.workspace = true
 edition.workspace = true

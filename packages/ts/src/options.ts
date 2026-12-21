@@ -3,19 +3,27 @@ import { BrasilInterfaceError } from "./errors.js";
 /** Strict or permissive check (conventions C-MODE-1). */
 export type Mode = "permissive" | "strict";
 
-/** The `mode` option. Absent means permissive. Any other value is `invalid_argument` (C-OPT-2). */
+/** The `mode` option. Absent means permissive. */
 export function modeOf(fn: string, value: unknown): Mode {
-  if (value === undefined || value === "permissive") {
-    return "permissive";
+  return choiceOf(fn, "mode", value, ["permissive", "strict"]);
+}
+
+/** An option with a closed set of values. Absent means the first. Any other is `invalid_argument` (C-OPT-2). */
+export function choiceOf<T extends string>(
+  fn: string,
+  name: string,
+  value: unknown,
+  allowed: readonly [T, ...T[]],
+): T {
+  const choice = value === undefined ? allowed[0] : allowed.find((a) => a === value);
+  if (choice === undefined) {
+    throw new BrasilInterfaceError(
+      "invalid_argument",
+      fn,
+      `${fn}: ${name} must be ${allowed.join(" or ")}`,
+    );
   }
-  if (value === "strict") {
-    return "strict";
-  }
-  throw new BrasilInterfaceError(
-    "invalid_argument",
-    fn,
-    `${fn}: mode must be "permissive" or "strict"`,
-  );
+  return choice;
 }
 
 /** Any option key the function does not declare is `invalid_argument` (C-OPT-1). */

@@ -27,7 +27,7 @@ Citações erradas, não usar: GRRF da Caixa layout 028 (layout do FGTS; só o n
 | `pis.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
 | `pis.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `pis.parse` | parse | `(value: string) -> string` | nenhuma | `invalid_input` |
-| `pis.generate` | generate | `(options?) -> string` | `formatted: bool = false` (C-NORM-6) | nenhum |
+| `pis.generate` | generate | `(options?) -> string` | `formatted: bool = false` (C-NORM-6) | `invalid_argument` (só opção ruim) |
 
 ## Normalização
 

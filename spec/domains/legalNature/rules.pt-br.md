@@ -6,7 +6,7 @@
 
 ## O que é
 
-A Tabela de Natureza Jurídica do CONCLA/IBGE (2021). É uma lista de códigos, cada um com uma descrição. O catálogo põe os dados no pacote `data.classifications`, que também tem as tabelas de CNAE e CBO. Nenhuma fonte que temos reproduz a tabela: os códigos e as descrições têm de vir do PDF do CONCLA 2021.
+A Tabela de Natureza Jurídica do CONCLA/IBGE (2021). É uma lista de códigos, cada um com uma descrição. O catálogo põe os dados na tabela `data.classifications`, que também tem as tabelas de CNAE e CBO. Nenhuma fonte que temos reproduz a tabela: os códigos e as descrições têm de vir do PDF do CONCLA 2021.
 
 ## Fontes
 

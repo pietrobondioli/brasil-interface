@@ -26,7 +26,7 @@ Errado, não usar: a validação "== 117" de `dr-a19` (parágrafo do §2). Um re
 |---|---|---|---|---|
 | `legalProcess.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
 | `legalProcess.format` | format | `(value: string) -> string` | nenhuma informada | `invalid_input` |
-| `legalProcess.generate` | generate | `(options?) -> string` | `formatted: bool = false` | nenhum |
+| `legalProcess.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (só opção ruim) |
 | `legalProcess.parse` | parse · **pendente** | `(value: string) -> string` | nenhuma informada | `invalid_input`. Sem doc de comportamento ainda |
 | `legalProcess.getInfo` | inspect · **pendente** | `(value: string) -> Record` | nenhuma informada | `invalid_input`, `invalid_check_digit`. Sem doc de comportamento ainda. Campos não informados em nenhuma fonte (ponto em aberto 1) |
 

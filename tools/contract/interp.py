@@ -1,5 +1,7 @@
 """Contract interpreter: runs isValid, parse, format and generate from contract.json alone.
 
+The pilot domains (reference.DOMAINS) go to the spec's own evaluator instead.
+
 It proves a contract is complete: if a case needs knowledge that is not in the
 contract (prose tables, custom descriptors), the interpreter says so instead of
 guessing. It is a spec tool and a second oracle next to the Lean model; no
@@ -11,6 +13,8 @@ import random
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any, cast
+
+from tools.contract import reference
 
 type Obj = dict[str, Any]  # one JSON object of a contract, read as is
 
@@ -51,12 +55,8 @@ class Error(Exception):
 
 
 def contract_path(domain: str) -> Path:
-    """Return the contract.json of a domain, from spec/ or else from spec-draft/."""
-    for base in ("spec/domains", "spec-draft/domains"):
-        p = ROOT / base / domain / "contract.json"
-        if p.exists():
-            return p
-    raise FileNotFoundError(domain)
+    """Return the contract.json of a domain."""
+    return ROOT / "spec/domains" / domain / "contract.json"
 
 
 def load(domain: str) -> Obj:
@@ -257,6 +257,11 @@ def lookup(c: Obj, lk: Obj, value: object) -> Obj:
 def call(fn_id: str, args: Sequence[object], options: Obj | None = None) -> object:
     """Run a contract function, such as `cpf.isValid`, on JSON args and options."""
     domain, op = fn_id.split(".")
+    if domain in reference.DOMAINS:
+        got = reference.answer(fn_id, list(args), options or {})
+        if "error" in got:
+            raise Error(kind=got["error"]["kind"])
+        return got["returns"]
     c = load(domain)
     fn = c["functions"][op]
     opts = check_options(fn, options or {})

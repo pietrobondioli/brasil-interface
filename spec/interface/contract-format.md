@@ -189,7 +189,7 @@ A value with no `cases` entry gets none of the selected rules (the other rules s
   "options": [ { "name": "mode", "type": "enum<permissive,strict>", "default": "permissive", "rule": "voterId.R7" } ],
   "returns": { "type": "bool" },
   "rules":   ["voterId.R1", "voterId.R2", "voterId.R3", "voterId.R4", "voterId.R5", "voterId.R6", "voterId.R7", "voterId.R8", "voterId.R9"],
-  "errors":  ["invalid_argument"],       // kinds this function may raise (C-ERR-1/2), language-neutral; a predicate lists only option or argument errors (C-SIG-1), and Go and Rust derive their return type from it
+  "errors":  ["invalid_argument"],       // kinds this function may raise (C-ERR-1/2), in any language; see "Errors" below
   "proofs":  ["Brasil.VoterId.isValid_iff_rules"],
   "oracle":  {
     "lean": "Brasil.VoterId.isValid",
@@ -198,11 +198,13 @@ A value with no `cases` entry gets none of the selected rules (the other rules s
 }
 ```
 
+Errors. `errors` lists every kind the function can raise in any language. A predicate lists only option or argument errors (C-SIG-1). A function with options, or with a record argument, always lists `invalid_argument`: an unknown key or a value of the wrong type raises it (C-OPT-1, C-OPT-2), also when nothing else can (`cpf.generate`). Go and Rust cannot express those two mistakes, so `invalid_argument` alone gives a function an error return there only when a typed argument or option can hold a bad value (a UF, a number, a date, a record). Go `cpf.Generate` returns a plain `string`. A function with no options does not list the `invalid_argument` that the JSON boundary raises for an undeclared key (C-OPT-1). The lint fails a function with options that does not list it, and a case that expects a kind its function does not list.
+
 Canonical types (codegen maps each to the language type through `naming.json`):
 
 | Type | Meaning | JSON in cases |
 |---|---|---|
-| `string`, `bool`, `int` | as named; `int` is a safe integer, -(2^53 - 1) to 2^53 - 1, so it is exact in every language including TS; a value outside raises `out_of_range` | string, bool, number |
+| `string`, `bool`, `int` | as named; `int` is a safe integer, -(2^53 - 1) to 2^53 - 1, so it is exact in every language including TS; a value outside raises `out_of_range`, unless a domain rule sets a tighter range: then that rule's kind applies to every value outside its range (`date.R16`, `bcbSgs.R1`: `invalid_argument`) | string, bool, number |
 | `decimal` | exact decimal, never binary float | string `"1234.56"` |
 | `date` | calendar date, no time zone: an ISO string `YYYY-MM-DD` in every language, checked by the library (C-SIG-10) | string `"2026-12-20"` |
 | `uf` | a `string` in every language, validated at runtime against the 27 UF codes (C-NORM-9); never a typed enum | string |
@@ -212,11 +214,11 @@ Canonical types (codegen maps each to the language type through `naming.json`):
 
 An `inspect` function that only reads a `data` table says how in `lookup`, so it needs no hand-written code: `"getInfo": { …, "lookup": { "table": "ufCodes", "key": [9, 10], "field": "uf" } }`. The key is the canonical chars at those 1-based positions, joined; the result is `{ <field>: table.values[key] }`. With `keyField`, the key itself is returned too: `"lookup": { "table": "regions", "key": [9], "keyField": "fiscalRegion", "field": "states" }` gives `{ fiscalRegion: "7", states: [] }`. A constraint on the same positions must list the same keys as the table (the lint checks it). The function first requires a valid value (C-SIG-6). A key with no row is a spec error the lint catches, not a runtime case.
 
-`types` and `data` are plain JSON. `types` maps a record name to its fields and their canonical types (`"CpfInfo": { "fiscalRegion": "string", "states": "list<string>" }`). `data` holds the small tables an `inspect` or `lookup` function reads, keyed by name, each with the rule that defines it: `"regions": { "rule": "cpf.R6", "values": { "1": ["DF", "GO", "MS", "MT", "TO"], …, "5": [], … } }` (an unconfirmed row holds an empty value, never a guess: DEC-76). Codegen, the oracle and docs read the table from here, so no language retypes it. A table name does not repeat the domain (`regions`, not `cpfRegions`), because generated names already carry it (`CPF_REGIONS`). Tables large enough to be a data package (C-VER-3) do not belong here. Tables whose rows change with the law (holidays, DDDs) carry `validFrom` and `validUntil` per row (C-SIG-11); the first one, the holiday table, has its columns fixed in the `date` doc and enters this format (and the schema) with that doc.
+`types` and `data` are plain JSON. `types` maps a record name to its fields and their canonical types (`"CpfInfo": { "fiscalRegion": "string", "states": "list<string>" }`). `data` holds the small tables an `inspect` or `lookup` function reads, keyed by name, each with the rule that defines it: `"regions": { "rule": "cpf.R6", "values": { "1": ["DF", "GO", "MS", "MT", "TO"], …, "5": [], … } }` (an unconfirmed row holds an empty value, never a guess: DEC-76). Codegen, the oracle and docs read the table from here, so no language retypes it. A table name does not repeat the domain (`regions`, not `cpfRegions`), because generated names already carry it (`CPF_REGIONS`). A table too large to read in a contract lives in its own file ("Data tables" below). Tables whose rows change with the law (holidays, DDDs) carry `validFrom` and `validUntil` per row (C-SIG-11); the first one, the holiday table, has its columns fixed in the `date` doc and enters this format (and the schema) with that doc.
 
 Row tables. A table whose rows have several columns (holidays) is `{ "rule", "columns": [...], "rows": [[...], ...] }`: dates as ISO strings, an absent value as `null`. A table whose rows change with the law carries `validFrom` and `validUntil` columns (C-SIG-11).
 
-Data packages. A table too large for a contract (municipalities) lives in `spec/data/<name>.json` (schema [`data.schema.json`](../schema/data.schema.json): `id`, `dataVersion`, `sources`, `licence`, `rule`, `columns`, `rows`) and the contract names it: `"data": { "municipalities": { "package": "data.municipalities", "rule": "municipality.R1" } }`. Codegen ships the package with the `data` package of each language (C-VER-3).
+Data tables. A table too large for a contract (municipalities) lives in `spec/data/<name>.json` (schema [`data.schema.json`](../schema/data.schema.json): `id`, `dataVersion`, `sources`, `licence`, `rule`, `columns`, `rows`) and the contract names it: `"data": { "municipalities": { "table": "data.municipalities", "rule": "municipality.R8" } }`. Codegen embeds the table in `core` as a generated module that only the domains reading it load (C-VER-3).
 
 Table lookup. A `lookup` or `list` function that reads a table says how: `"tableLookup": { "table": "municipalities", "match": [ { "param": "name", "column": "name", "fold": "C-NORM-10" }, { "param": "uf", "column": "uf", "fold": null } ], "returns": "record<Municipality>" }`. `match` entries are ANDed; `fold` names the normalisation both sides go through before comparing: a convention (`C-NORM-9` for a UF, `C-NORM-10` for accents and case) or a domain rule that defines more (`municipality.R3`: trim, collapse spaces, then C-NORM-10), or `null` for an exact match; `returns` is a record type (fields named after columns) or one column. No match gives none (C-NULL-1).
 
@@ -260,7 +262,7 @@ Reserved `tags` (any other tag is free text):
 |---|---|
 | `dynamic-only` | The case passes a non-string or a missing argument (C-NORM-1). A statically typed language cannot express it and reports `n/a` |
 | `bad-option-value` | The case passes an option value outside its enum (C-OPT-2). A language whose options are typed enums reports `n/a` |
-| `unknown-option` | The case passes an option name the function does not have, also to a function with no options (C-OPT-1). Static languages, Dart and named-argument languages (Python, Ruby, PHP) report `n/a` |
+| `unknown-option` | The case passes an option name the function does not have, also to a function with no options, or a record field the type does not have (C-OPT-1). Static languages, Dart and named-argument languages (Python, Ruby, PHP) report `n/a` |
 | `unconfirmed` | The expected value rests on a row marked unconfirmed in the doc. A source change must revisit it |
 
 `n/a` is not a skip: each language lists the reserved tags it cannot express, and the runner counts only those cases as `n/a`.

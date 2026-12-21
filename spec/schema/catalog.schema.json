@@ -8,7 +8,7 @@
   "catalogVersion",
   "specVersion",
   "functions",
-  "dataPackages",
+  "dataTables",
   "cliCommands",
   "mcpTools"
  ],
@@ -130,7 +130,7 @@
     }
    }
   },
-  "dataPackages": {
+  "dataTables": {
    "type": "array",
    "items": {
     "type": "object",

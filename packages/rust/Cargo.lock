@@ -128,9 +128,12 @@ name = "brasil_interface_conformance"
 version = "0.0.1"
 dependencies = [
  "brasil_interface",
+ "brasil_interface_apis",
+ "brasili",
  "regex",
  "serde",
  "serde_json",
+ "ureq",
 ]
 
 [[package]]
@@ -144,6 +147,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+ "ureq",
 ]
 
 [[package]]

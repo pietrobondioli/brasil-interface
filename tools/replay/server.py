@@ -1,84 +1,186 @@
-"""Serve recorded API fixtures by request path on localhost. Stdlib only.
+"""Replay recorded API exchanges on localhost, and say whether a client made exactly the recorded requests.
 
-Usage: python3 -I tools/replay/server.py --fixtures DIR [--port N]
+Usage: python3 -I tools/replay/server.py     prints "LISTENING <port>", then serves until its stdin closes
 
-Each DIR/*.json has "path", "status", "headers" and "body". A string body is sent as text,
-any other body as JSON. Port 0 picks a free port. The server prints "LISTENING <port>" on
-stdout once it is ready. Unknown paths get the live API's 404 shape (empty body).
+A case with a `fixture` runs with the option baseUrl = http://127.0.0.1:<port>/<session>/<domain>/<fixture>.
+<session> is any path-safe name, the case id for example, so parallel tests never share a replay. After the
+call, GET /_check/<session>/<domain>/<fixture> answers with an empty body when every recorded request was
+made, in order and nothing else, or with what went wrong (contract-format, network functions).
+
+Fixtures are spec/domains/<domain>/fixtures/<name>.json, and the `fixtures` of tools/replay/cases/<domain>.json:
+error replies no recording shows. Those also use two forms the spec fixtures do not have:
+- response {"close": true} drops the connection with no reply; {"delay": 2, ...} replies after 2 seconds;
+- the header value "http-date+30" becomes the HTTP date 30 seconds from now.
+
+Stdlib only and no `tools.` import: other languages' tests run this file as a script.
 """
 
-import argparse
-import contextlib
 import json
 import sys
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import threading
+import time
+from email.utils import formatdate
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import TypedDict
-from urllib.parse import urlsplit
+from typing import NotRequired, TypedDict, cast
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[2]
+HTTP_DATE = "http-date+"
 
 
-class Fixture(TypedDict):
-    """One recorded response: the request path, the status, the headers and the body."""
+class Response(TypedDict):
+    """One reply."""
 
-    path: str
-    status: int
-    headers: dict[str, str]
-    body: object
-
-
-NOT_FOUND: Fixture = {"path": "", "status": 404, "headers": {}, "body": ""}
+    status: NotRequired[int]
+    headers: NotRequired[dict[str, str]]
+    body: NotRequired[object]
+    close: NotRequired[bool]
+    delay: NotRequired[float]
 
 
-def load(directory: str) -> dict[str, Fixture]:
-    """Read every fixture file in `directory`, keyed by request path. A duplicate path exits."""
-    routes: dict[str, Fixture] = {}
-    for file in sorted(Path(directory).glob("*.json")):
-        fixture: Fixture = json.loads(file.read_text(encoding="utf-8"))
-        if fixture["path"] in routes:
-            sys.exit(f"duplicate fixture path {fixture['path']} in {file}")
-        routes[fixture["path"]] = fixture
-    return routes
+class Exchange(TypedDict):
+    """One recorded request and its reply."""
+
+    request: dict[str, str]
+    response: Response
 
 
-def make_handler(routes: dict[str, Fixture]) -> type[BaseHTTPRequestHandler]:
-    """Return a request handler class that answers from `routes`."""
+def load(domain: str, name: str) -> list[Exchange]:
+    """Return the exchanges of a fixture, from the spec or else from the extra cases."""
+    path = ROOT / "spec/domains" / domain / "fixtures" / f"{name}.json"
+    if path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
+    extra = json.loads((ROOT / "tools/replay/cases" / f"{domain}.json").read_text(encoding="utf-8"))
+    return extra["fixtures"][name]
 
-    class Handler(BaseHTTPRequestHandler):
-        def do_GET(self) -> None:
-            """Answer with the fixture for the request path, or with the live API's 404."""
-            fixture = routes.get(urlsplit(self.path).path, NOT_FOUND)
-            headers = dict(fixture["headers"])
-            body = fixture["body"]
-            if isinstance(body, str):
-                payload = body.encode("utf-8")
-                headers.setdefault("content-type", "text/plain; charset=utf-8")
-            else:
-                payload = json.dumps(body, ensure_ascii=False).encode("utf-8")
-                headers.setdefault("content-type", "application/json; charset=utf-8")
-            self.send_response(fixture["status"])
-            for name, value in headers.items():
-                self.send_header(name, value)
-            self.send_header("content-length", str(len(payload)))
-            self.end_headers()
-            self.wfile.write(payload)
 
-        def log_message(self, *args: object, **kwargs: object) -> None:
-            """Stay quiet: the server writes nothing per request."""
+def target(url: str) -> str:
+    """Return the path and query of a URL, percent-decoded, so `/` and `%2F` in a query compare equal."""
+    parts = urlsplit(url)
+    return unquote(f"{parts.path}?{parts.query}" if parts.query else parts.path)
 
-    return Handler
+
+class Replay:
+    """One fixture being replayed to one call."""
+
+    def __init__(self, exchanges: list[Exchange]) -> None:
+        """Start at the first exchange."""
+        self.exchanges = exchanges
+        self.used = 0
+        self.failure = ""
+
+    def answer(self, method: str, path: str) -> Response:
+        """Return the reply to a request. One that differs from the recording gets a 599 and fails the check."""
+        got = f"{method} {unquote(path)}"
+        if self.used == len(self.exchanges):
+            self.failure = self.failure or f"request {got} past the end of the fixture"
+            return {"status": 599, "body": self.failure}
+        exchange = self.exchanges[self.used]
+        want = f"{exchange['request']['method']} {target(exchange['request']['url'])}"
+        if got != want:
+            self.failure = self.failure or f"request {got}, fixture has {want}"
+            return {"status": 599, "body": self.failure}
+        self.used += 1
+        return exchange["response"]
+
+    def verdict(self) -> str:
+        """Return what went wrong, or an empty string."""
+        left = len(self.exchanges) - self.used
+        return self.failure or (f"{left} fixture exchange(s) not requested" if left else "")
+
+
+class Handler(BaseHTTPRequestHandler):
+    """Routes a request to the replay its first three path segments name."""
+
+    def do_GET(self) -> None:
+        """Answer from the replay, or with the verdict of `/_check/...`, which also ends that replay."""
+        server = cast("Server", self.server)
+        if self.path.startswith("/_check/"):
+            key = self.path.removeprefix("/_check/")
+            self.reply({"status": 200, "body": server.finish(key)})
+            return
+        session, domain, name, rest = self.path.lstrip("/").split("/", 3)
+        self.reply(server.answer(f"{session}/{domain}/{name}", f"/{rest}"))
+
+    def reply(self, response: Response) -> None:
+        """Send one reply. A string body is text, any other body is JSON."""
+        if response.get("close"):
+            self.close_connection = True
+            return
+        time.sleep(response.get("delay", 0))
+        body = response.get("body", "")
+        text = body if isinstance(body, str) else json.dumps(body, ensure_ascii=False)
+        payload = text.encode("utf-8")
+        self.send_response(response.get("status", 200))
+        for name, value in response.get("headers", {}).items():
+            seconds = value.removeprefix(HTTP_DATE)
+            sent = formatdate(time.time() + int(seconds), usegmt=True) if seconds != value else value
+            self.send_header(name, sent)
+        self.send_header("content-length", str(len(payload)))
+        self.end_headers()
+        self.wfile.write(payload)
+
+    def log_message(self, *args: object, **kwargs: object) -> None:
+        """Stay quiet: the server writes nothing per request."""
+
+
+class Server(ThreadingHTTPServer):
+    """The replay server: one thread per connection, one Replay per session and fixture."""
+
+    daemon_threads = True
+    # Tests run a whole case file at once. The default of 5 waiting connections drops some of them.
+    request_queue_size = 128
+
+    def __init__(self) -> None:
+        """Listen on a free port of 127.0.0.1."""
+        super().__init__(("127.0.0.1", 0), Handler)
+        self.replays: dict[str, Replay] = {}
+        self.lock = threading.Lock()
+
+    @property
+    def url(self) -> str:
+        """Return the root URL of the server."""
+        return f"http://127.0.0.1:{self.server_port}"
+
+    def replay(self, key: str) -> Replay:
+        """Return the replay of `<session>/<domain>/<fixture>`, started on its first use."""
+        if key not in self.replays:
+            _, domain, name = key.split("/")
+            self.replays[key] = Replay(load(domain, name))
+        return self.replays[key]
+
+    def answer(self, key: str, path: str) -> Response:
+        """Answer one client request."""
+        with self.lock:
+            return self.replay(key).answer("GET", path)
+
+    def finish(self, key: str) -> str:
+        """End a replay and return its verdict."""
+        with self.lock:
+            verdict = self.replay(key).verdict()
+            del self.replays[key]
+            return verdict
+
+    def handle_error(self, request: object, client_address: object) -> None:
+        """Ignore a client that hung up: the timeout cases do that on purpose."""
+        _ = request, client_address
+
+
+def start() -> Server:
+    """Serve on a background thread and return the server."""
+    server = Server()
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server
 
 
 def main() -> None:
-    """Parse the arguments, then serve the fixtures on 127.0.0.1 until interrupted."""
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--fixtures", required=True)
-    parser.add_argument("--port", type=int, default=0)
-    args = parser.parse_args()
-    server = HTTPServer(("127.0.0.1", args.port), make_handler(load(args.fixtures)))
-    sys.stdout.write(f"LISTENING {server.server_address[1]}\n")
+    """Serve until stdin closes, which happens when the test that started this exits."""
+    server = start()
+    sys.stdout.write(f"LISTENING {server.server_port}\n")
     sys.stdout.flush()
-    with contextlib.suppress(KeyboardInterrupt):
-        server.serve_forever()
+    sys.stdin.read()
+    server.shutdown()
 
 
 if __name__ == "__main__":

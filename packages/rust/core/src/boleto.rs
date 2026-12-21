@@ -1,0 +1,251 @@
+//! Boletos: barcodes and payment lines, bancario and arrecadacao (`boleto.R1`-`boleto.R23`).
+//!
+//! ```
+//! use brasil_interface::boleto;
+//! let info = boleto::get_info("00190.50095 40144.816069 06809.350314 3 37370000000100").unwrap();
+//! assert_eq!(info.r#type, "bancario");
+//! assert_eq!(info.amount.as_deref(), Some("1.00"));
+//! ```
+
+use crate::Error;
+use crate::calendar::{day, iso_date, parse as parse_day};
+use crate::check::{digits, mod10, mod11_cyclic};
+use crate::error::{bad_check_digit, invalid_argument, invalid_input, unsupported};
+use crate::norm::canonical;
+
+const SEPARATORS: [char; 3] = ['.', '-', ' '];
+const BARCODE: usize = 44;
+/// The length of a payment line: bancario, and arrecadacao.
+const BANK_LINE: usize = 47;
+const SLIP_LINE: usize = 48;
+
+/// Factor 0 (`boleto.R13`).
+const BASE: i64 = day(1997, 10, 7);
+/// The day the factor went back to 1000 (`boleto.R19`).
+const RESTART: i64 = day(2025, 2, 22);
+/// Days until a factor repeats.
+const CYCLE: i64 = 9000;
+
+/// Options for [`get_info_with`].
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct GetInfoOptions {
+    /// An ISO date near the due date, such as the day the boleto was issued. The factor of the due
+    /// date repeats every 9000 days, and this says which cycle it is in.
+    pub as_of: Option<String>,
+}
+
+/// The fields of a boleto. Which ones are there depends on `type`.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct BoletoInfo {
+    /// `bancario` or `arrecadacao`.
+    pub r#type: String,
+    /// Bancario: the three digits of the bank.
+    pub bank_code: Option<String>,
+    /// Bancario: the currency digit; 9 is the real.
+    pub currency: Option<String>,
+    /// Bancario: the due date (ISO), when the barcode has one.
+    pub due_date: Option<String>,
+    /// The amount, such as `10.50`.
+    pub amount: Option<String>,
+    /// The digits each bank or company uses as it likes.
+    pub free_field: String,
+    /// Arrecadacao: the segment digit.
+    pub segment: Option<String>,
+    /// Arrecadacao: the digit that says what the value is.
+    pub value_type: Option<String>,
+    /// Arrecadacao: the value digits, when they are not an amount in reais.
+    pub reference: Option<String>,
+    /// Arrecadacao: the company, 4 digits or the 8 of a CNPJ root.
+    pub company_id: Option<String>,
+}
+
+/// Whether each part of a line, cut at `ends`, ends in the digit `check` gives for the rest of it.
+fn parts_ok(line: &str, ends: &[usize], check: fn(&[u32]) -> u32) -> bool {
+    let mut start = 0;
+    ends.iter().all(|&end| {
+        let part = digits(&line[start..end]);
+        start = end;
+        part.split_last()
+            .is_some_and(|(dv, rest)| check(rest) == *dv)
+    })
+}
+
+/// The mod-11 digit of a bancario barcode, which is 1 where arrecadacao has 0 (`boleto.R4`).
+fn bank_digit(d: &[u32]) -> u32 {
+    mod11_cyclic(d).max(1)
+}
+
+/// The barcode of a value of the right shape, and whether its check digits match. `None` for any
+/// other shape (`boleto.R1`-`R3`, `R8`).
+fn read(function: &'static str, value: &str) -> Result<(String, bool), Error> {
+    let s = canonical(
+        function,
+        value,
+        &SEPARATORS,
+        false,
+        &[BARCODE, BANK_LINE, SLIP_LINE],
+    )?;
+    let is_slip = s.starts_with('8');
+    let shape_ok = match s.len() {
+        BANK_LINE => !is_slip,
+        SLIP_LINE => is_slip,
+        _ => true,
+    };
+    let by_ten = matches!(s.get(2..3), Some("6" | "7"));
+    let by_eleven = matches!(s.get(2..3), Some("8" | "9"));
+    if !shape_ok || (is_slip && !by_ten && !by_eleven) {
+        return Err(invalid_input(function));
+    }
+    let check = match (is_slip, by_ten) {
+        (false, _) => bank_digit,
+        (true, true) => mod10,
+        (true, false) => mod11_cyclic,
+    };
+    let line_ok = match s.len() {
+        BANK_LINE => parts_ok(&s, &[10, 21, 32], mod10),
+        SLIP_LINE => parts_ok(&s, &[12, 24, 36, 48], check),
+        _ => true,
+    };
+    let barcode = match s.len() {
+        // R6: the DAC and the value come last in the line, and first in the barcode.
+        BANK_LINE => [&s[..4], &s[32..], &s[4..9], &s[10..20], &s[21..31]].concat(),
+        SLIP_LINE => [&s[..11], &s[12..23], &s[24..35], &s[36..47]].concat(),
+        _ => s,
+    };
+    let dv_at = if is_slip { 3 } else { 4 };
+    let mut d = digits(&barcode);
+    let dv = d.remove(dv_at);
+    Ok((barcode, line_ok && check(&d) == dv))
+}
+
+/// Digits of centavos as an amount with two decimals (`boleto.R16`, `R22`).
+fn amount(cents: &str) -> String {
+    let (whole, cents) = cents.split_at(cents.len() - 2);
+    let whole = whole.trim_start_matches('0');
+    let whole = if whole.is_empty() { "0" } else { whole };
+    format!("{whole}.{cents}")
+}
+
+/// Whether `value` is a barcode or a payment line with valid check digits (`boleto.R1`-`R12`).
+/// Never fails.
+#[must_use]
+pub fn is_valid(value: &str) -> bool {
+    read("boleto.isValid", value).is_ok_and(|(_, digits_ok)| digits_ok)
+}
+
+/// The 44 digits of a barcode. A payment line is refused, and no check digit is checked
+/// (`boleto.R15`).
+///
+/// # Errors
+///
+/// [`Error::InvalidInput`] when the value is not 44 digits.
+pub fn parse(value: &str) -> Result<String, Error> {
+    canonical("boleto.parse", value, &SEPARATORS, false, &[BARCODE])
+}
+
+/// The fields of a valid boleto. The due date is the one from 2025-02-22 on (`boleto.R19`).
+///
+/// # Errors
+///
+/// [`Error::InvalidInput`] for a bad shape or a due-date factor from 1 to 999;
+/// [`Error::InvalidCheckDigit`] for wrong check digits; [`Error::Unsupported`] for bank 988.
+pub fn get_info(value: &str) -> Result<BoletoInfo, Error> {
+    get_info_with(value, GetInfoOptions::default())
+}
+
+/// [`get_info`], with the due date nearest to `as_of`.
+///
+/// # Errors
+///
+/// As [`get_info`], and [`Error::InvalidArgument`] when `as_of` is not an ISO date or puts the due
+/// date outside years 0001 to 9999.
+pub fn get_info_with(value: &str, options: GetInfoOptions) -> Result<BoletoInfo, Error> {
+    const FUNCTION: &str = "boleto.getInfo";
+    let GetInfoOptions { as_of } = options;
+    let first_day = match as_of {
+        None => RESTART,
+        Some(date) => {
+            let day = parse_day(&date)
+                .ok_or_else(|| invalid_argument(FUNCTION, "asOf is not an ISO date"))?;
+            day - CYCLE / 2 + 1
+        }
+    };
+    let (barcode, digits_ok) = read(FUNCTION, value)?;
+    if !digits_ok {
+        return Err(bad_check_digit(FUNCTION));
+    }
+    if barcode.starts_with('8') {
+        return Ok(slip_info(&barcode));
+    }
+    let field = |from: usize, to: usize| barcode[from..to].to_owned();
+    if field(0, 3) == "988" {
+        return Err(unsupported(FUNCTION, "the fields of bank 988 are on hold"));
+    }
+    Ok(BoletoInfo {
+        r#type: "bancario".to_owned(),
+        bank_code: Some(field(0, 3)),
+        currency: Some(field(3, 4)),
+        due_date: due_date(FUNCTION, &barcode[5..9], first_day)?,
+        amount: Some(amount(&barcode[9..19])),
+        free_field: field(19, 44),
+        ..BoletoInfo::default()
+    })
+}
+
+/// The date with a factor in the 9000 days from `first_day`; `None` for factor 0000
+/// (`boleto.R13`, `R18`-`R20`).
+fn due_date(function: &'static str, factor: &str, first_day: i64) -> Result<Option<String>, Error> {
+    let factor: i64 = factor.parse().unwrap_or_default();
+    match factor {
+        0 => Ok(None),
+        1..=999 => Err(invalid_input(function)),
+        _ => {
+            let day = first_day + (factor - (first_day - BASE)).rem_euclid(CYCLE);
+            let date = iso_date(day);
+            if date.is_none() {
+                return Err(invalid_argument(
+                    function,
+                    "asOf puts the due date outside years 0001 to 9999",
+                ));
+            }
+            Ok(date)
+        }
+    }
+}
+
+/// The fields of an arrecadacao barcode (`boleto.R21`, `R22`).
+fn slip_info(barcode: &str) -> BoletoInfo {
+    let field = |from: usize, to: usize| barcode[from..to].to_owned();
+    let (segment, value_type) = (field(1, 2), field(2, 3));
+    let is_amount = matches!(value_type.as_str(), "6" | "8");
+    let value = &barcode[4..15];
+    let company_end = if segment == "6" { 23 } else { 19 };
+    BoletoInfo {
+        r#type: "arrecadacao".to_owned(),
+        amount: is_amount.then(|| amount(value)),
+        reference: (!is_amount).then(|| value.to_owned()),
+        company_id: Some(field(15, company_end)),
+        free_field: field(company_end, 44),
+        segment: Some(segment),
+        value_type: Some(value_type),
+        ..BoletoInfo::default()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn as_of_moves_the_due_date_by_whole_cycles() {
+        let line = "00190500954014481606906809350314337370000000100";
+        let due = |as_of: &str| {
+            let options = GetInfoOptions {
+                as_of: Some(as_of.to_owned()),
+            };
+            get_info_with(line, options).unwrap().due_date.unwrap()
+        };
+        assert_eq!(due("2007-12-31"), "2007-12-31");
+        assert_eq!(due("2030-01-01"), get_info(line).unwrap().due_date.unwrap());
+    }
+}

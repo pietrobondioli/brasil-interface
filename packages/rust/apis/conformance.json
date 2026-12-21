@@ -1,0 +1,5 @@
+{
+  "eval": ["../target/debug/eval"],
+  "package": "apis",
+  "na_tags": ["bad-option-value", "dynamic-only", "unknown-option"]
+}

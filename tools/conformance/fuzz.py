@@ -5,7 +5,8 @@ Inputs per domain come from the contract (normalisation, length, mask) and the
 fuzz classes of contract-format.md §5.
 
 Usage: python3 -E -s -m tools.conformance.fuzz packages/<lang> [--oracle CMD] [--n 10000] [--seed S] [--domains ...]
-Default oracle: the contract interpreter (tools/contract/eval.py).
+Default oracle: the contract interpreter (tools/contract/eval.py). It answers the pilot domains, drawn in
+pilots.py, through the spec's own evaluator. Network functions have no oracle: the runner replays them.
 """
 
 import argparse
@@ -18,7 +19,8 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, cast
 
-from tools.conformance.evalproc import Conformance, EvalProc, Response
+from tools.conformance import pilots
+from tools.conformance.evalproc import JSON, Conformance, EvalProc, Response
 from tools.contract import interp
 
 type Contract = dict[str, Any]
@@ -90,16 +92,24 @@ def draw_text(rng: random.Random, c: Contract, cls: str) -> str:
     return interp.generate(c, {}) + " " * rng.choice([244, 245, 246, 300])
 
 
-def differences(lib: EvalProc, oracle: EvalProc, c: Contract, value: str) -> Iterator[tuple[str, Response, Response]]:
-    """Each (function, oracle answer, lib answer) that differs for one input."""
+type Request = tuple[str, list[JSON], dict[str, JSON]]
+
+
+def requests(rng: random.Random, c: Contract) -> Iterator[Request]:
+    """The calls for one draw: every shape function of a family domain on one input, or one pilot call."""
+    if c["domain"] in pilots.DRAWS:
+        yield pilots.DRAWS[c["domain"]](rng)
+        return
+    value = draw(rng, c)
     for op, f in c["functions"].items():
-        if f["kind"] not in ("predicate", "parse", "format") or "unsupported" in f["errors"]:
-            continue
-        fn = f"{c['domain']}.{op}"
-        want, got = oracle.call(fn, [value]), lib.call(fn, [value])
-        if "unknown" in want or got == want:
-            continue
-        yield fn, want, got
+        if f["kind"] in ("predicate", "parse", "format") and "unsupported" not in f["errors"]:
+            yield f"{c['domain']}.{op}", [value], {}
+
+
+def difference(lib: EvalProc, oracle: EvalProc, request: Request) -> tuple[Response, Response] | None:
+    """The oracle's answer and the library's when they differ, else None."""
+    want, got = oracle.call(*request), lib.call(*request)
+    return None if "unknown" in want or got == want else (want, got)
 
 
 def main() -> None:
@@ -109,7 +119,7 @@ def main() -> None:
     ap.add_argument("--oracle", default="python3 -E -s -m tools.contract.eval")
     ap.add_argument("--n", type=int, default=10000)
     ap.add_argument("--seed", type=int, default=None)
-    ap.add_argument("--domains", default=",".join(FAMILY))
+    ap.add_argument("--domains", default=",".join([*FAMILY, *pilots.DRAWS]))
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else secrets.randbits(32)
     rng = random.Random(seed)
@@ -120,12 +130,13 @@ def main() -> None:
     domains: list[Contract] = [interp.load(d) for d in a.domains.split(",") if d]
     diffs = 0
     for i in range(a.n):
-        c = domains[i % len(domains)]
-        value = draw(rng, c)
-        for fn, want, got in differences(lib, oracle, c, value):
+        for request in requests(rng, domains[i % len(domains)]):
+            found = difference(lib, oracle, request)
+            if found is None:
+                continue
             diffs += 1
             if diffs <= MAX_PRINTED:
-                sys.stdout.write(f"DIFF {fn}({value!r}): oracle {want}, {pkg.name} {got}\n")
+                sys.stdout.write(f"DIFF {request}: oracle {found[0]}, {pkg.name} {found[1]}\n")
     lib.close()
     oracle.close()
     sys.stdout.write(f"fuzz seed={seed} n={a.n} domains={a.domains}: {diffs} differences\n")

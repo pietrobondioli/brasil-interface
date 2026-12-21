@@ -1,173 +1,155 @@
-//! The client against raw HTTP replies from a local socket: the failures the replay fixtures
-//! cannot show (timeouts, refused connections, bad status codes, truncated or wrong bodies).
+//! The client against raw replies from a local socket: what the replay fixtures cannot show
+//! (refused connections, truncated bodies, the public host). The other cases, retries included,
+//! run in the conformance crate.
 
-use std::io::{Read, Write};
-use std::net::TcpListener;
+use std::error::Error;
+use std::io::{BufRead, BufReader, Write};
+use std::net::{SocketAddr, TcpListener};
+use std::process::Command;
+use std::sync::mpsc;
 use std::thread;
 use std::time::Duration;
 
-use brasil_interface_apis::ibge::Client;
-use brasil_interface_apis::{ApiError, ErrorKind};
+use brasil_interface_apis::{ApiError, ApiErrorKind, ClientOptions, bcb_sgs, ibge};
 
-/// Answers every connection with `reply`, then closes it. Returns the base URL.
-fn fake(reply: &str) -> Result<String, std::io::Error> {
+type TestResult = Result<(), Box<dyn Error>>;
+
+/// Answers every connection with `reply`, then closes it. The receiver gets each request line.
+fn fake(reply: &'static str) -> std::io::Result<(SocketAddr, mpsc::Receiver<String>)> {
     let listener = TcpListener::bind("127.0.0.1:0")?;
-    let addr = listener.local_addr()?;
-    let reply = reply.to_owned();
+    let address = listener.local_addr()?;
+    let (sender, lines) = mpsc::channel();
     thread::spawn(move || {
         for mut stream in listener.incoming().flatten() {
-            let mut request = [0u8; 2048];
-            let _ = stream.read(&mut request);
+            let mut line = String::new();
+            let mut reader = BufReader::new(&stream);
+            let _ = reader.read_line(&mut line);
+            // Read the headers too: closing with unread data resets the connection.
+            let mut rest = String::new();
+            while reader.read_line(&mut rest).is_ok_and(|n| n > 2) {
+                rest.clear();
+            }
             let _ = stream.write_all(reply.as_bytes());
+            let _ = sender.send(line);
         }
     });
-    Ok(format!("http://{addr}/api/v1/localidades"))
+    Ok((address, lines))
 }
 
-fn client(base_url: String) -> Client {
-    Client {
-        base_url,
-        timeout: Duration::from_millis(300),
-        ..Client::default()
+fn at(address: SocketAddr) -> ClientOptions {
+    ClientOptions {
+        base_url: Some(format!("http://{address}")),
+        ..ClientOptions::default()
     }
 }
 
-fn states_error(reply: &str) -> Result<ApiError, Box<dyn std::error::Error>> {
-    client(fake(reply)?)
-        .list_states()
-        .err()
-        .ok_or_else(|| "list_states succeeded".into())
-}
-
 #[test]
-fn a_bad_status_is_upstream_and_not_retried() -> Result<(), Box<dyn std::error::Error>> {
-    let error = states_error("HTTP/1.1 500 Internal Server Error\r\nContent-Length: 0\r\n\r\n")?;
-    assert_eq!(
-        (error.kind, error.message.as_str()),
-        (ErrorKind::Upstream, "HTTP 500")
-    );
-    Ok(())
-}
-
-#[test]
-fn unauthorised_and_forbidden_are_auth() -> Result<(), Box<dyn std::error::Error>> {
-    for status in ["401 Unauthorized", "403 Forbidden"] {
-        let reply = format!("HTTP/1.1 {status}\r\nContent-Length: 0\r\n\r\n");
-        let error = states_error(&reply)?;
-        assert_eq!(error.kind, ErrorKind::Auth, "{status}");
-    }
-    Ok(())
-}
-
-#[test]
-fn rate_limit_without_a_usable_retry_after_has_none() -> Result<(), Box<dyn std::error::Error>> {
-    let error = states_error(
-        "HTTP/1.1 429 Too Many Requests\r\nRetry-After: soon\r\nContent-Length: 0\r\n\r\n",
-    )?;
-    assert_eq!(
-        (error.kind, error.retry_after),
-        (ErrorKind::RateLimited, None)
-    );
-    let error = states_error("HTTP/1.1 429 Too Many Requests\r\nContent-Length: 0\r\n\r\n")?;
-    assert_eq!(error.retry_after, None);
-    Ok(())
-}
-
-#[test]
-fn a_body_of_the_wrong_shape_is_upstream() -> Result<(), Box<dyn std::error::Error>> {
-    let body = "{}";
-    let error = states_error(&format!(
-        "HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n{body}",
-        body.len()
-    ))?;
-    assert_eq!(error.kind, ErrorKind::Upstream);
-    assert!(
-        error.message.starts_with("body does not match"),
-        "{}",
-        error.message
-    );
-    Ok(())
-}
-
-#[test]
-fn a_municipality_reply_of_the_wrong_shape_is_upstream() -> Result<(), Box<dyn std::error::Error>> {
-    for body in ["\"x\"", "[{}]", "{\"id\":\"x\"}"] {
-        let reply = format!(
-            "HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n{body}",
-            body.len()
-        );
-        let client = client(fake(&reply)?);
-        let error = client.get_municipality("3550308").unwrap_err();
-        assert_eq!(error.kind, ErrorKind::Upstream, "{body}");
-    }
-    Ok(())
-}
-
-#[test]
-fn a_truncated_body_is_a_network_error_after_retries() -> Result<(), Box<dyn std::error::Error>> {
+fn a_truncated_body_is_a_network_error_after_two_retries() -> TestResult {
     // Promises 100 bytes, sends 2, then closes.
-    let error = states_error("HTTP/1.1 200 OK\r\nContent-Length: 100\r\n\r\n[]")?;
-    assert_eq!(error.kind, ErrorKind::Network);
+    let (address, lines) = fake("HTTP/1.1 200 OK\r\nContent-Length: 100\r\n\r\n[]")?;
+    let error = ibge::list_states_with(at(address)).err().ok_or("states")?;
+    assert_eq!(error.kind, ApiErrorKind::Network);
+    assert_eq!(lines.try_iter().count(), 3);
     Ok(())
 }
 
 #[test]
-fn a_refused_connection_is_a_network_error() -> Result<(), Box<dyn std::error::Error>> {
-    let port = TcpListener::bind("127.0.0.1:0")?.local_addr()?.port();
-    let error = client(format!("http://127.0.0.1:{port}"))
-        .list_regions()
-        .unwrap_err();
-    assert_eq!(error.kind, ErrorKind::Network);
+fn a_refused_connection_is_a_network_error() -> TestResult {
+    let address = TcpListener::bind("127.0.0.1:0")?.local_addr()?;
+    let error = ibge::list_regions_with(at(address))
+        .err()
+        .ok_or("regions")?;
+    assert_eq!(error.kind, ApiErrorKind::Network);
     Ok(())
 }
 
 #[test]
-fn a_silent_server_is_a_timeout() -> Result<(), Box<dyn std::error::Error>> {
-    let listener = TcpListener::bind("127.0.0.1:0")?;
-    let addr = listener.local_addr()?;
-    thread::spawn(move || {
-        for stream in listener.incoming().flatten() {
-            thread::sleep(Duration::from_secs(2));
-            drop(stream);
-        }
-    });
-    let error = client(format!("http://{addr}")).list_regions().unwrap_err();
-    assert_eq!(error.kind, ErrorKind::Timeout);
+fn a_timeout_of_0_is_refused_by_every_function() {
+    let zero = || ClientOptions {
+        timeout: Some(Duration::ZERO),
+        ..ClientOptions::default()
+    };
+    for error in [
+        bcb_sgs::get_series_with(433, "2024-01-01", "2024-01-01", zero()).err(),
+        ibge::list_regions_with(zero()).err(),
+        ibge::list_states_with(zero()).err(),
+        ibge::list_municipalities_with("SP", zero()).err(),
+        ibge::get_municipality_with("3550308", zero()).err(),
+        ibge::get_cnae_with("4929902", zero()).err(),
+    ] {
+        let kind = error.map(|e| e.kind);
+        assert_eq!(kind, Some(ApiErrorKind::InvalidArgument));
+    }
+}
+
+/// Each function that takes no options calls the public host. A child process runs them behind a
+/// proxy that refuses to connect, and the proxy sees which host they asked for.
+#[test]
+fn the_default_host_is_the_public_one() -> TestResult {
+    let (address, lines) = fake("HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\n\r\n")?;
+    let status = Command::new(std::env::current_exe()?)
+        .args(["--exact", "calls_without_options", "--ignored"])
+        .env("ALL_PROXY", format!("http://{address}"))
+        .env("NO_PROXY", "")
+        .status()?;
+    assert!(status.success());
+    let mut hosts: Vec<String> = lines.try_iter().collect();
+    hosts.sort();
+    hosts.dedup();
+    assert_eq!(
+        hosts,
+        [
+            "CONNECT api.bcb.gov.br:443 HTTP/1.1\r\n",
+            "CONNECT servicodados.ibge.gov.br:443 HTTP/1.1\r\n"
+        ]
+    );
     Ok(())
+}
+
+#[test]
+#[ignore = "run by the_default_host_is_the_public_one, behind its proxy"]
+fn calls_without_options() {
+    // Without the proxy these would reach the live services.
+    assert!(std::env::var_os("ALL_PROXY").is_some());
+    let calls: [fn() -> Option<ApiError>; 6] = [
+        || bcb_sgs::get_series(433, "2024-01-01", "2024-01-01").err(),
+        || ibge::list_regions().err(),
+        || ibge::list_states().err(),
+        || ibge::list_municipalities("SP").err(),
+        || ibge::get_municipality("3550308").err(),
+        || ibge::get_cnae("4929902").err(),
+    ];
+    let kinds: Vec<_> = calls
+        .map(thread::spawn)
+        .into_iter()
+        .map(|call| call.join().ok().flatten().map(|error| error.kind))
+        .collect();
+    assert_eq!(kinds, [Some(ApiErrorKind::Network); 6]);
 }
 
 #[test]
 fn error_kinds_have_their_spec_names_and_errors_display_them() {
-    let names: Vec<&str> = [
-        ErrorKind::Network,
-        ErrorKind::Timeout,
-        ErrorKind::NotFound,
-        ErrorKind::RateLimited,
-        ErrorKind::Auth,
-        ErrorKind::Upstream,
-        ErrorKind::InvalidArgument,
-    ]
-    .into_iter()
-    .map(ErrorKind::as_str)
-    .collect();
-    assert_eq!(
-        names,
-        [
-            "network",
-            "timeout",
-            "not_found",
-            "rate_limited",
-            "auth",
-            "upstream",
-            "invalid_argument"
-        ]
-    );
+    use ApiErrorKind::{
+        Auth, InvalidArgument, InvalidInput, Network, NotFound, RateLimited, Timeout, Upstream,
+    };
+    for (kind, name) in [
+        (Network, "network"),
+        (Timeout, "timeout"),
+        (NotFound, "not_found"),
+        (RateLimited, "rate_limited"),
+        (Auth, "auth"),
+        (Upstream, "upstream"),
+        (InvalidArgument, "invalid_argument"),
+        (InvalidInput, "invalid_input"),
+    ] {
+        assert_eq!(kind.as_str(), name);
+    }
     let error = ApiError {
-        kind: ErrorKind::Auth,
+        kind: Upstream,
         function: "ibge.listStates",
-        message: "HTTP 401".to_owned(),
+        message: "HTTP 500".to_owned(),
         field: None,
         retry_after: None,
     };
-    assert_eq!(error.to_string(), "ibge.listStates (auth): HTTP 401");
+    assert_eq!(error.to_string(), "ibge.listStates (upstream): HTTP 500");
 }

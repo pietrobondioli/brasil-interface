@@ -5,6 +5,12 @@ import * as pis from "../domains/pis.js";
 import * as cnh from "../domains/cnh.js";
 import * as voterId from "../domains/voterId.js";
 import * as renavam from "../domains/renavam.js";
+import * as ie from "../domains/ie.js";
+import * as municipality from "../domains/municipality.js";
+import * as currency from "../domains/currency.js";
+import * as date from "../domains/date.js";
+import * as pixCode from "../domains/pixCode.js";
+import * as boleto from "../domains/boleto.js";
 
 type PinCpfIsValid = (value: string) => boolean;
 export const pinCpfIsValid: PinCpfIsValid = cpf.isValid;
@@ -55,3 +61,45 @@ type PinRenavamIsValid = (value: string) => boolean;
 export const pinRenavamIsValid: PinRenavamIsValid = renavam.isValid;
 type PinRenavamGenerate = () => string;
 export const pinRenavamGenerate: PinRenavamGenerate = renavam.generate;
+type PinIeIsValid = (value: string, uf: string, options?: ie.IsValidOptions) => boolean;
+export const pinIeIsValid: PinIeIsValid = ie.isValid;
+export const optsIeIsValid: ie.IsValidOptions = { mode: "permissive" };
+type PinIeFormat = (value: string, uf: string) => string;
+export const pinIeFormat: PinIeFormat = ie.format;
+type PinIeParse = (value: string, uf: string) => string;
+export const pinIeParse: PinIeParse = ie.parse;
+type PinMunicipalityGetByCode = (code: string) => municipality.Municipality | null;
+export const pinMunicipalityGetByCode: PinMunicipalityGetByCode = municipality.getByCode;
+type PinMunicipalityGetCodeByName = (name: string, uf: string) => string | null;
+export const pinMunicipalityGetCodeByName: PinMunicipalityGetCodeByName =
+  municipality.getCodeByName;
+type PinCurrencyFormat = (value: string) => string;
+export const pinCurrencyFormat: PinCurrencyFormat = currency.format;
+type PinCurrencyConvertToWords = (
+  value: string,
+  options?: currency.ConvertToWordsOptions,
+) => string;
+export const pinCurrencyConvertToWords: PinCurrencyConvertToWords = currency.convertToWords;
+export const optsCurrencyConvertToWords: currency.ConvertToWordsOptions = { fourteen: "quatorze" };
+type PinDateIsHoliday = (date: string, options?: date.IsHolidayOptions) => boolean;
+export const pinDateIsHoliday: PinDateIsHoliday = date.isHoliday;
+export const optsDateIsHoliday: date.IsHolidayOptions = {};
+type PinDateGetHolidays = (
+  year: number,
+  options?: date.GetHolidaysOptions,
+) => readonly date.Holiday[];
+export const pinDateGetHolidays: PinDateGetHolidays = date.getHolidays;
+export const optsDateGetHolidays: date.GetHolidaysOptions = {};
+type PinPixCodeIsValid = (value: string) => boolean;
+export const pinPixCodeIsValid: PinPixCodeIsValid = pixCode.isValid;
+type PinPixCodeGetInfo = (value: string) => pixCode.PixCodeInfo;
+export const pinPixCodeGetInfo: PinPixCodeGetInfo = pixCode.getInfo;
+type PinPixCodeBuild = (input: pixCode.PixCodeInput) => string;
+export const pinPixCodeBuild: PinPixCodeBuild = pixCode.build;
+type PinBoletoIsValid = (value: string) => boolean;
+export const pinBoletoIsValid: PinBoletoIsValid = boleto.isValid;
+type PinBoletoParse = (value: string) => string;
+export const pinBoletoParse: PinBoletoParse = boleto.parse;
+type PinBoletoGetInfo = (value: string, options?: boleto.GetInfoOptions) => boleto.BoletoInfo;
+export const pinBoletoGetInfo: PinBoletoGetInfo = boleto.getInfo;
+export const optsBoletoGetInfo: boleto.GetInfoOptions = {};

@@ -35,8 +35,8 @@
         [
           "BR",
           "01-01",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Confraternização Universal",
           "lei-662-1949 art. 1",
@@ -45,8 +45,8 @@
         [
           "BR",
           "easter-2",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Sexta-feira Santa",
           "dr-partc C1, C2",
@@ -55,8 +55,8 @@
         [
           "BR",
           "04-21",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Tiradentes",
           "lei-662-1949 art. 1",
@@ -65,8 +65,8 @@
         [
           "BR",
           "05-01",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Dia do Trabalho",
           "lei-662-1949 art. 1",
@@ -75,8 +75,8 @@
         [
           "BR",
           "09-07",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Independência do Brasil",
           "lei-662-1949 art. 1",
@@ -85,8 +85,8 @@
         [
           "BR",
           "10-12",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Nossa Senhora Aparecida",
           "lei-6802-1980 art. 1",
@@ -95,8 +95,8 @@
         [
           "BR",
           "11-02",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Finados",
           "lei-662-1949 art. 1",
@@ -105,8 +105,8 @@
         [
           "BR",
           "11-15",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Proclamação da República",
           "lei-662-1949 art. 1",
@@ -116,7 +116,7 @@
           "BR",
           "11-20",
           "2023-12-22",
-          "-",
+          null,
           "holiday",
           "Dia Nacional de Zumbi e da Consciência Negra",
           "lei-14759-2023 art. 1 e art. 2",
@@ -125,8 +125,8 @@
         [
           "BR",
           "12-25",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Natal",
           "lei-662-1949 art. 1",
@@ -135,8 +135,8 @@
         [
           "AC",
           "01-23",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Dia do Evangélico",
           "lei estadual (número a conferir); dr-partc C3",
@@ -145,8 +145,8 @@
         [
           "AC",
           "03-08",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Dia da Mulher",
           "lei estadual (número a conferir); dr-partc C3",
@@ -155,8 +155,8 @@
         [
           "AC",
           "06-15",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Aniversário do Acre",
           "lei estadual (número a conferir); dr-partc C3",
@@ -165,8 +165,8 @@
         [
           "AC",
           "11-17",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Tratado de Petrópolis",
           "lei estadual (número a conferir); dr-partc C3",
@@ -175,8 +175,8 @@
         [
           "AC",
           "09-05",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Dia da Amazônia",
           "lei estadual (número a conferir); dr-partc C3",
@@ -185,8 +185,8 @@
         [
           "AL",
           "09-16",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Emancipação Política",
           "Norma SAPL 3117; dr-partc C3",
@@ -195,8 +195,8 @@
         [
           "AL",
           "06-24",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "São João",
           "Norma SAPL 3363; dr-partc C3",
@@ -205,8 +205,8 @@
         [
           "AL",
           "06-29",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "São Pedro",
           "Norma SAPL 3364; dr-partc C3",
@@ -215,8 +215,8 @@
         [
           "AL",
           "11-30",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Dia do Evangélico",
           "Lei 7.530/2013 ou 7.541/2013; dr-partc C3",
@@ -225,8 +225,8 @@
         [
           "AL",
           "12-08",
-          "-",
-          "-",
+          null,
+          null,
           "not_holiday",
           "Ponto facultativo estadual",
           "dr-partc C3",
@@ -235,8 +235,8 @@
         [
           "AM",
           "09-05",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Elevação do Amazonas à Província",
           "Norma SAPL 8919; dr-partc C3",
@@ -245,8 +245,8 @@
         [
           "AM",
           "12-08",
-          "-",
-          "-",
+          null,
+          null,
           "unsupported",
           "Imaculada Conceição",
           "dr-partc C3; ato da Câmara de Manaus (municipal, DEC-58)",
@@ -255,8 +255,8 @@
         [
           "AP",
           "03-19",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "São José",
           "lei estadual (número ausente no texto); dr-partc C3",
@@ -265,8 +265,8 @@
         [
           "AP",
           "10-05",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Criação do Estado",
           "dr-partc C3",
@@ -275,8 +275,8 @@
         [
           "AP",
           "07-25",
-          "-",
-          "-",
+          null,
+          null,
           "not_holiday",
           "São Tiago (não é feriado)",
           "STF ADI 4820 (cited); Lei 2.430/2019",
@@ -285,8 +285,8 @@
         [
           "BA",
           "07-02",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Independência da Bahia",
           "Constituição estadual, art. 6 §3; dr-partc C3",
@@ -295,8 +295,8 @@
         [
           "BA",
           "06-23",
-          "-",
-          "-",
+          null,
+          null,
           "not_holiday",
           "Ponto facultativo estadual",
           "dr-partc C3",
@@ -305,8 +305,8 @@
         [
           "BA",
           "06-24",
-          "-",
-          "-",
+          null,
+          null,
           "not_holiday",
           "Ponto facultativo estadual",
           "dr-partc C3",
@@ -315,8 +315,8 @@
         [
           "CE",
           "03-25",
-          "-",
-          "-",
+          null,
+          null,
           "unsupported",
           "Abolição da Escravidão",
           "EC 73/2011 art. 18; dr-partc C3",
@@ -325,8 +325,8 @@
         [
           "CE",
           "03-19",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "São José",
           "Constituição estadual, art. 18 par. único; dr-partc C3",
@@ -335,8 +335,8 @@
         [
           "CE",
           "08-15",
-          "-",
-          "-",
+          null,
+          null,
           "not_holiday",
           "Ponto facultativo estadual",
           "dr-partc C3",
@@ -345,8 +345,8 @@
         [
           "DF",
           "04-21",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Fundação de Brasília",
           "Lei Distrital 72/1989; dr-partc C3",
@@ -355,8 +355,8 @@
         [
           "DF",
           "11-30",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Dia do Evangélico",
           "Lei Distrital 963/1995; dr-partc C3",
@@ -365,8 +365,8 @@
         [
           "ES",
           "hold",
-          "-",
-          "-",
+          null,
+          null,
           "unsupported",
           "Nossa Senhora da Penha",
           "Lei 11.010/2019 (lead, data não confirmada)",
@@ -375,8 +375,8 @@
         [
           "MA",
           "07-28",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Adesão do Maranhão à Independência",
           "Lei 2.457/1964; dr-partc C3",
@@ -385,8 +385,8 @@
         [
           "MA",
           "easter+60",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Corpus Christi",
           "Lei 11.539/2021; dr-partc C3",
@@ -395,8 +395,8 @@
         [
           "MG",
           "04-21",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Data Magna de Minas Gerais",
           "dr-partc C3 (lei não encontrada)",
@@ -405,8 +405,8 @@
         [
           "MS",
           "10-11",
-          "-",
-          "-",
+          null,
+          null,
           "unsupported",
           "Criação do Estado de Mato Grosso do Sul",
           "dr-partc C3 (número da lei não consta)",
@@ -415,8 +415,8 @@
         [
           "PA",
           "08-15",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Adesão do Grão-Pará à Independência",
           "Lei 5.999/1996; dr-partc C3",
@@ -425,8 +425,8 @@
         [
           "PB",
           "08-05",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Fundação da Paraíba",
           "Norma SAPL 11988; dr-partc C3",
@@ -435,8 +435,8 @@
         [
           "PE",
           "03-06",
-          "-",
-          "-",
+          null,
+          null,
           "unsupported",
           "Revolução Pernambucana",
           "Lei 13.386/2007 e Lei 16.241/2017; dr-partc C3",
@@ -445,8 +445,8 @@
         [
           "PI",
           "10-19",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Dia do Piauí",
           "Norma SAPL 5849; dr-partc C3",
@@ -455,8 +455,8 @@
         [
           "PR",
           "12-19",
-          "-",
-          "-",
+          null,
+          null,
           "not_holiday",
           "Dia 19 de dezembro (não é feriado)",
           "Lei 18.384/2014 art. 1; dr-partc C3",
@@ -465,8 +465,8 @@
         [
           "RJ",
           "04-23",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "São Jorge",
           "Lei 5.198/2008; dr-partc C3",
@@ -475,8 +475,8 @@
         [
           "RJ",
           "easter-47",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Carnaval (terça-feira)",
           "Lei 5.243/2008; dr-partc C3",
@@ -485,8 +485,8 @@
         [
           "RJ",
           "easter+60",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Corpus Christi",
           "Lei 11.002/2025 (vigência não lida); STF ADI 7898 (cited); dr-partc C3",
@@ -495,8 +495,8 @@
         [
           "RN",
           "10-03",
-          "-",
-          "-",
+          null,
+          null,
           "unsupported",
           "Mártires de Cunhaú e Uruaçu",
           "Lei 8.913/2006 (lead); dr-partc C3",
@@ -505,8 +505,8 @@
         [
           "RS",
           "09-20",
-          "-",
-          "-",
+          null,
+          null,
           "unsupported",
           "Revolução Farroupilha",
           "Constituição estadual (lead); dr-partc C3",
@@ -515,8 +515,8 @@
         [
           "RO",
           "01-04",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Criação do Estado de Rondônia",
           "Norma SAPL 4958; dr-partc C3",
@@ -525,8 +525,8 @@
         [
           "RO",
           "06-18",
-          "-",
-          "-",
+          null,
+          null,
           "not_holiday",
           "Dia do Evangélico (não é feriado)",
           "STF ADI 3940 (cited); dr-partc C3",
@@ -535,8 +535,8 @@
         [
           "RR",
           "10-05",
-          "-",
-          "-",
+          null,
+          null,
           "unsupported",
           "Criação do Estado de Roraima",
           "Constituição estadual (lead, número não recuperado); dr-partc C3",
@@ -545,8 +545,8 @@
         [
           "SC",
           "08-11",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Criação da Capitania de Santa Catarina",
           "Lei 12.906/2004; dr-partc C3",
@@ -555,8 +555,8 @@
         [
           "SC",
           "date.R13",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Dia de Santa Catarina de Alexandria",
           "Lei 10.306/1996; Lei 13.408/2005; Lei 18.531/2022; dr-partc C3",
@@ -565,8 +565,8 @@
         [
           "SE",
           "07-08",
-          "-",
-          "-",
+          null,
+          null,
           "unsupported",
           "Emancipação Política de Sergipe",
           "dr-partc C3 (lei não lida)",
@@ -575,8 +575,8 @@
         [
           "SP",
           "07-09",
-          "-",
-          "-",
+          null,
+          null,
           "holiday",
           "Revolução Constitucionalista de 1932",
           "Lei 9.497/1997; dr-partc C3",
@@ -585,8 +585,8 @@
         [
           "TO",
           "05-10",
-          "-",
-          "-",
+          null,
+          null,
           "unsupported",
           "Criação do Estado do Tocantins",
           "Lei 098/1989 (lead); dr-partc C3",
@@ -595,8 +595,8 @@
         [
           "TO",
           "09-08",
-          "-",
-          "-",
+          null,
+          null,
           "unsupported",
           "Nossa Senhora da Natividade",
           "Lei 627/1993 (lead); dr-partc C3 (só blog)",
@@ -605,10 +605,10 @@
         [
           "TO",
           "03-18",
-          "-",
-          "-",
+          null,
+          null,
           "unsupported",
-          "-",
+          null,
           "Lei 960/1998 (lead, não confirmada)",
           "unconfirmed"
         ]
@@ -876,8 +876,8 @@
     {
       "id": "date.R16",
       "text": {
-        "pt-BR": "Ano é inteiro de 1 a 9999. Fora disso, `getHolidays` levanta `invalid_argument`. Não há limite inferior nos dados: linha sem `validFrom` vale em qualquer ano. Pendente de decisão (ponto em aberto 4)",
-        "en": "A year is an integer from 1 to 9999. Outside that, `getHolidays` raises `invalid_argument`. The data has no lower limit: a row without `validFrom` applies in any year. Pending decision (open point 4)"
+        "pt-BR": "Ano é inteiro de 1 a 9999. Fora disso, `getHolidays` levanta `invalid_argument`, depois de checar as opções: `getHolidays(0, { uf: \"ES\" })` levanta `unsupported` (R7, C-SIG-12). Não há limite inferior nos dados: linha sem `validFrom` vale em qualquer ano. Pendente de decisão (ponto em aberto 4)",
+        "en": "A year is an integer from 1 to 9999. Outside that, `getHolidays` raises `invalid_argument`, after the options are checked: `getHolidays(0, { uf: \"ES\" })` raises `unsupported` (R7, C-SIG-12). The data has no lower limit: a row without `validFrom` applies in any year. Pending decision (open point 4)"
       },
       "provenance": "convention",
       "sources": []
@@ -3088,6 +3088,29 @@
       "tags": [
         "validFrom"
       ]
+    },
+    {
+      "id": "date.getHolidays.0014",
+      "fn": "date.getHolidays",
+      "args": [
+        0
+      ],
+      "options": {
+        "uf": "ES"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7",
+        "date.R16"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-12"
+      }
     }
   ]
 }

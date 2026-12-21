@@ -1,0 +1,1334 @@
+{
+ "$comment": "Error replies and odd bodies that no recorded fixture shows, with the answer the cited rules give. Read by tools/conformance/run.py and by each language's tests; served by tools/replay/server.py.",
+ "domain": "ibge",
+ "package": "apis",
+ "fixtures": {
+  "listStates-x001": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+     "status": 429,
+     "headers": {
+      "retry-after": "30"
+     },
+     "body": ""
+    }
+   }
+  ],
+  "listStates-x002": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+     "status": 429,
+     "headers": {
+      "retry-after": "http-date+30"
+     },
+     "body": ""
+    }
+   }
+  ],
+  "listStates-x003": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+     "status": 429,
+     "headers": {
+      "retry-after": "Wed, 21 Oct 2015 07:28:00 GMT"
+     },
+     "body": ""
+    }
+   }
+  ],
+  "listStates-x004": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+     "status": 429,
+     "headers": {
+      "retry-after": "soon"
+     },
+     "body": ""
+    }
+   }
+  ],
+  "listStates-x005": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+     "status": 429,
+     "headers": {},
+     "body": ""
+    }
+   }
+  ],
+  "listStates-x006": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+     "status": 500,
+     "body": ""
+    }
+   }
+  ],
+  "listStates-x007": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+     "status": 403,
+     "body": ""
+    }
+   }
+  ],
+  "listStates-x008": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": "[{"
+    }
+   }
+  ],
+  "listStates-x009": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+     "status": 404,
+     "body": ""
+    }
+   }
+  ],
+  "listStates-x013": [],
+  "listStates-x014": [],
+  "listStates-x015": [],
+  "listStates-x016": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": {}
+    }
+   }
+  ],
+  "listStates-x017": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      1
+     ]
+    }
+   }
+  ],
+  "listStates-x018": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "id": "35",
+       "sigla": "SP",
+       "nome": "São Paulo",
+       "regiao": null
+      }
+     ]
+    }
+   }
+  ],
+  "listStates-x019": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "id": null,
+       "sigla": "SP",
+       "nome": "São Paulo",
+       "regiao": {
+        "id": 3,
+        "sigla": "SE",
+        "nome": "Sudeste"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "listStates-x020": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "id": 1.5,
+       "sigla": "SP",
+       "nome": "São Paulo",
+       "regiao": {
+        "id": 3,
+        "sigla": "SE",
+        "nome": "Sudeste"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "listStates-x021": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "id": true,
+       "sigla": "SP",
+       "nome": "São Paulo",
+       "regiao": {
+        "id": 3,
+        "sigla": "SE",
+        "nome": "Sudeste"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "listStates-x022": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "id": "35",
+       "sigla": "SP",
+       "nome": 1,
+       "regiao": {
+        "id": 3,
+        "sigla": "SE",
+        "nome": "Sudeste"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "listStates-x023": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": null
+    }
+   }
+  ],
+  "listRegions-x001": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/regioes"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "id": 1,
+       "sigla": "N"
+      }
+     ]
+    }
+   }
+  ],
+  "listRegions-x002": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/regioes"
+    },
+    "response": {
+     "status": 404,
+     "body": ""
+    }
+   }
+  ],
+  "listMunicipalities-x001": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados/MT/municipios"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "id": 5101837,
+       "nome": "Boa Esperança do Norte",
+       "microrregiao": null,
+       "regiao-imediata": {
+        "id": 1,
+        "nome": "x",
+        "regiao-intermediaria": {
+         "id": 1,
+         "nome": "x",
+         "UF": {
+          "id": 51,
+          "sigla": "MT",
+          "nome": "x"
+         }
+        }
+       }
+      },
+      {
+       "id": 5100102,
+       "nome": "Acorizal",
+       "microrregiao": null,
+       "regiao-imediata": {
+        "id": 1,
+        "nome": "x",
+        "regiao-intermediaria": {
+         "id": 1,
+         "nome": "x",
+         "UF": {
+          "id": 51,
+          "sigla": "MT",
+          "nome": "x"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "listMunicipalities-x002": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados/MT/municipios"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": []
+    }
+   }
+  ],
+  "listMunicipalities-x003": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados/MT/municipios"
+    },
+    "response": {
+     "status": 404,
+     "body": ""
+    }
+   }
+  ],
+  "listMunicipalities-x004": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados/MT/municipios"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": [
+      {
+       "id": 1,
+       "nome": "x"
+      }
+     ]
+    }
+   }
+  ],
+  "listMunicipalities-x005": [],
+  "listMunicipalities-x006": [],
+  "listMunicipalities-x007": [],
+  "getMunicipality-x001": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/5101837"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": {
+      "id": 5101837,
+      "nome": "Boa Esperança do Norte",
+      "microrregiao": null,
+      "regiao-imediata": {
+       "id": 1,
+       "nome": "x",
+       "regiao-intermediaria": {
+        "id": 1,
+        "nome": "x",
+        "UF": {
+         "id": 51,
+         "sigla": "MT",
+         "nome": "x"
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  "getMunicipality-x002": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/5101837"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": "[1]"
+    }
+   }
+  ],
+  "getMunicipality-x003": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/5101837"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": "\"x\""
+    }
+   }
+  ],
+  "getMunicipality-x004": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/5101837"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": "{\"id\": 5101837}"
+    }
+   }
+  ],
+  "getMunicipality-x005": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/5101837"
+    },
+    "response": {
+     "status": 404,
+     "body": ""
+    }
+   }
+  ],
+  "getMunicipality-x006": [],
+  "getMunicipality-x007": [],
+  "getCnae-x001": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v2/cnae/subclasses/4929902"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": {
+      "id": "4929902",
+      "descricao": "D",
+      "classe": null,
+      "observacoes": [
+       "a"
+      ]
+     }
+    }
+   }
+  ],
+  "getCnae-x002": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v2/cnae/subclasses/4929902"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": {
+      "id": "4929902",
+      "descricao": "D",
+      "classe": {
+       "id": "49299"
+      },
+      "observacoes": [
+       1
+      ]
+     }
+    }
+   }
+  ],
+  "getCnae-x003": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v2/cnae/subclasses/4929902"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": {
+      "id": "4929902",
+      "descricao": "D",
+      "classe": {
+       "id": "49299"
+      },
+      "observacoes": "a"
+     }
+    }
+   }
+  ],
+  "getCnae-x004": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v2/cnae/subclasses/4929902"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json; charset=utf-8"
+     },
+     "body": {
+      "id": "4929902",
+      "descricao": null,
+      "classe": {
+       "id": "49299"
+      },
+      "observacoes": [
+       "a"
+      ]
+     }
+    }
+   }
+  ],
+  "getCnae-x005": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://servicodados.ibge.gov.br/api/v2/cnae/subclasses/4929902"
+    },
+    "response": {
+     "status": 404,
+     "body": ""
+    }
+   }
+  ],
+  "getCnae-x006": []
+ },
+ "cases": [
+  {
+   "id": "ibge.listStates.x001",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "rate_limited",
+     "retryAfter": 30
+    }
+   },
+   "rules": [
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x001"
+  },
+  {
+   "id": "ibge.listStates.x002",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "rate_limited",
+     "retryAfter": 30
+    }
+   },
+   "rules": [
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x002"
+  },
+  {
+   "id": "ibge.listStates.x003",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "rate_limited",
+     "retryAfter": 0
+    }
+   },
+   "rules": [
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x003"
+  },
+  {
+   "id": "ibge.listStates.x004",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "rate_limited",
+     "retryAfter": null
+    }
+   },
+   "rules": [
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x004"
+  },
+  {
+   "id": "ibge.listStates.x005",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "rate_limited",
+     "retryAfter": null
+    }
+   },
+   "rules": [
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x005"
+  },
+  {
+   "id": "ibge.listStates.x006",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R12",
+    "ibge.R13"
+   ],
+   "fixture": "listStates-x006"
+  },
+  {
+   "id": "ibge.listStates.x007",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R12",
+    "ibge.R13"
+   ],
+   "fixture": "listStates-x007"
+  },
+  {
+   "id": "ibge.listStates.x008",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x008"
+  },
+  {
+   "id": "ibge.listStates.x009",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "not_found"
+    }
+   },
+   "rules": [
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x009"
+  },
+  {
+   "id": "ibge.listStates.x013",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x013",
+   "options": {
+    "timeout": 0
+   }
+  },
+  {
+   "id": "ibge.listStates.x014",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x014",
+   "options": {
+    "timeout": -1
+   },
+   "tags": [
+    "bad-option-value"
+   ]
+  },
+  {
+   "id": "ibge.listStates.x015",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x015",
+   "options": {
+    "retries": 1
+   },
+   "tags": [
+    "unknown-option"
+   ]
+  },
+  {
+   "id": "ibge.listStates.x016",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R3",
+    "ibge.R7",
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x016"
+  },
+  {
+   "id": "ibge.listStates.x017",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R3",
+    "ibge.R7",
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x017"
+  },
+  {
+   "id": "ibge.listStates.x018",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R3",
+    "ibge.R7",
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x018"
+  },
+  {
+   "id": "ibge.listStates.x019",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R3",
+    "ibge.R7",
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x019"
+  },
+  {
+   "id": "ibge.listStates.x020",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R3",
+    "ibge.R7",
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x020"
+  },
+  {
+   "id": "ibge.listStates.x021",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R3",
+    "ibge.R7",
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x021"
+  },
+  {
+   "id": "ibge.listStates.x022",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R3",
+    "ibge.R7",
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x022"
+  },
+  {
+   "id": "ibge.listStates.x023",
+   "fn": "ibge.listStates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R3",
+    "ibge.R7",
+    "ibge.R12"
+   ],
+   "fixture": "listStates-x023"
+  },
+  {
+   "id": "ibge.listRegions.x001",
+   "fn": "ibge.listRegions",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R4",
+    "ibge.R12"
+   ],
+   "fixture": "listRegions-x001"
+  },
+  {
+   "id": "ibge.listRegions.x002",
+   "fn": "ibge.listRegions",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "not_found"
+    }
+   },
+   "rules": [
+    "ibge.R12"
+   ],
+   "fixture": "listRegions-x002"
+  },
+  {
+   "id": "ibge.listMunicipalities.x001",
+   "fn": "ibge.listMunicipalities",
+   "args": [
+    "mt"
+   ],
+   "expect": {
+    "returns": [
+     {
+      "ibgeCode": "5100102",
+      "name": "Acorizal",
+      "uf": "MT"
+     },
+     {
+      "ibgeCode": "5101837",
+      "name": "Boa Esperança do Norte",
+      "uf": "MT"
+     }
+    ]
+   },
+   "rules": [
+    "ibge.R1",
+    "ibge.R8",
+    "ibge.R10"
+   ],
+   "fixture": "listMunicipalities-x001"
+  },
+  {
+   "id": "ibge.listMunicipalities.x002",
+   "fn": "ibge.listMunicipalities",
+   "args": [
+    "MT"
+   ],
+   "expect": {
+    "returns": []
+   },
+   "rules": [
+    "ibge.R11"
+   ],
+   "fixture": "listMunicipalities-x002"
+  },
+  {
+   "id": "ibge.listMunicipalities.x003",
+   "fn": "ibge.listMunicipalities",
+   "args": [
+    "MT"
+   ],
+   "expect": {
+    "error": {
+     "kind": "not_found"
+    }
+   },
+   "rules": [
+    "ibge.R12"
+   ],
+   "fixture": "listMunicipalities-x003"
+  },
+  {
+   "id": "ibge.listMunicipalities.x004",
+   "fn": "ibge.listMunicipalities",
+   "args": [
+    "MT"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R8",
+    "ibge.R12"
+   ],
+   "fixture": "listMunicipalities-x004"
+  },
+  {
+   "id": "ibge.listMunicipalities.x005",
+   "fn": "ibge.listMunicipalities",
+   "args": [
+    ""
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R1"
+   ],
+   "fixture": "listMunicipalities-x005"
+  },
+  {
+   "id": "ibge.listMunicipalities.x006",
+   "fn": "ibge.listMunicipalities",
+   "args": [
+    "ＭＴ"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R1"
+   ],
+   "fixture": "listMunicipalities-x006"
+  },
+  {
+   "id": "ibge.listMunicipalities.x007",
+   "fn": "ibge.listMunicipalities",
+   "args": [
+    null
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R1"
+   ],
+   "fixture": "listMunicipalities-x007",
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "ibge.getMunicipality.x001",
+   "fn": "ibge.getMunicipality",
+   "args": [
+    "5101837"
+   ],
+   "expect": {
+    "returns": {
+     "ibgeCode": "5101837",
+     "name": "Boa Esperança do Norte",
+     "uf": "MT"
+    }
+   },
+   "rules": [
+    "ibge.R8"
+   ],
+   "fixture": "getMunicipality-x001"
+  },
+  {
+   "id": "ibge.getMunicipality.x002",
+   "fn": "ibge.getMunicipality",
+   "args": [
+    "5101837"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R8",
+    "ibge.R12"
+   ],
+   "fixture": "getMunicipality-x002"
+  },
+  {
+   "id": "ibge.getMunicipality.x003",
+   "fn": "ibge.getMunicipality",
+   "args": [
+    "5101837"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R8",
+    "ibge.R12"
+   ],
+   "fixture": "getMunicipality-x003"
+  },
+  {
+   "id": "ibge.getMunicipality.x004",
+   "fn": "ibge.getMunicipality",
+   "args": [
+    "5101837"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R8",
+    "ibge.R12"
+   ],
+   "fixture": "getMunicipality-x004"
+  },
+  {
+   "id": "ibge.getMunicipality.x005",
+   "fn": "ibge.getMunicipality",
+   "args": [
+    "5101837"
+   ],
+   "expect": {
+    "error": {
+     "kind": "not_found"
+    }
+   },
+   "rules": [
+    "ibge.R12"
+   ],
+   "fixture": "getMunicipality-x005"
+  },
+  {
+   "id": "ibge.getMunicipality.x006",
+   "fn": "ibge.getMunicipality",
+   "args": [
+    "５１０１８３７"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R2"
+   ],
+   "fixture": "getMunicipality-x006"
+  },
+  {
+   "id": "ibge.getMunicipality.x007",
+   "fn": "ibge.getMunicipality",
+   "args": [
+    null
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R2"
+   ],
+   "fixture": "getMunicipality-x007",
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "ibge.getCnae.x001",
+   "fn": "ibge.getCnae",
+   "args": [
+    "4929902"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R9",
+    "ibge.R12"
+   ],
+   "fixture": "getCnae-x001"
+  },
+  {
+   "id": "ibge.getCnae.x002",
+   "fn": "ibge.getCnae",
+   "args": [
+    "4929902"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R9",
+    "ibge.R12"
+   ],
+   "fixture": "getCnae-x002"
+  },
+  {
+   "id": "ibge.getCnae.x003",
+   "fn": "ibge.getCnae",
+   "args": [
+    "4929902"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R9",
+    "ibge.R12"
+   ],
+   "fixture": "getCnae-x003"
+  },
+  {
+   "id": "ibge.getCnae.x004",
+   "fn": "ibge.getCnae",
+   "args": [
+    "4929902"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "ibge.R9",
+    "ibge.R12"
+   ],
+   "fixture": "getCnae-x004"
+  },
+  {
+   "id": "ibge.getCnae.x005",
+   "fn": "ibge.getCnae",
+   "args": [
+    "4929902"
+   ],
+   "expect": {
+    "error": {
+     "kind": "not_found"
+    }
+   },
+   "rules": [
+    "ibge.R12"
+   ],
+   "fixture": "getCnae-x005"
+  },
+  {
+   "id": "ibge.getCnae.x006",
+   "fn": "ibge.getCnae",
+   "args": [
+    4929902
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ibge.R2"
+   ],
+   "fixture": "getCnae-x006",
+   "tags": [
+    "dynamic-only"
+   ]
+  }
+ ]
+}

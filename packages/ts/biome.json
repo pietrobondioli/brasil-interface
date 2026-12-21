@@ -4,7 +4,17 @@
     "enabled": false
   },
   "files": {
-    "includes": ["src/**", "test/**", "*.json", "*.ts", "!.stryker-tmp", "!reports", "!coverage"]
+    "includes": [
+      "src/**",
+      "test/**",
+      "apis/**",
+      "*.json",
+      "*.ts",
+      "!apis/dist",
+      "!.stryker-tmp",
+      "!reports",
+      "!coverage"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -57,7 +67,7 @@
   },
   "overrides": [
     {
-      "includes": ["src/eval.ts", "test/**"],
+      "includes": ["src/eval.ts", "apis/src/eval.ts", "test/**", "apis/test/**"],
       "linter": {
         "rules": {
           "correctness": {
