@@ -309,6 +309,14 @@ final class Generated {
     return json;
   }
 
+  private static Object holidayJson(BrDate.Holiday i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("date", i.date());
+    json.put("name", i.name());
+    json.put("scope", i.scope());
+    return json;
+  }
+
   private static PixCode.PixCodeInput pixCodeInput(List<?> args, int index) {
     var json = Adapter.object(args, index, PixCode.PixCodeInput.class);
     return new PixCode.PixCodeInput(

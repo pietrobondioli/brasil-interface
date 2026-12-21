@@ -1,0 +1,179 @@
+package br.com.brasilinterface;
+
+import java.time.LocalDate;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
+
+/** Brazilian national and state holidays by ISO date (date.R1 to R14). */
+public final class BrDate {
+  private static final List<HolidayRow> ROWS =
+      Rows.of(Data.DATE_HOLIDAYS).stream()
+          .map(c -> new HolidayRow(c[0], c[1], c[2], c[3], c[4], c[5]))
+          .toList();
+
+  private BrDate() {}
+
+  /**
+   * Options for {@link #isHoliday(String, IsHolidayOptions)}. An absent UF means national holidays
+   * only.
+   */
+  public record IsHolidayOptions(Optional<String> uf) {
+    /** A builder with every option at its default. */
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    /** Builds an {@link IsHolidayOptions}. */
+    public static final class Builder {
+      private Optional<String> uf = Optional.empty();
+
+      private Builder() {}
+
+      /** The UF whose holidays count too, for example {@code SP}. */
+      public Builder uf(String value) {
+        this.uf = Optional.ofNullable(value);
+        return this;
+      }
+
+      /** Builds the options. */
+      public IsHolidayOptions build() {
+        return new IsHolidayOptions(uf);
+      }
+    }
+  }
+
+  /**
+   * Options for {@link #getHolidays(long, GetHolidaysOptions)}. An absent UF means national
+   * holidays only.
+   */
+  public record GetHolidaysOptions(Optional<String> uf) {
+    /** A builder with every option at its default. */
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    /** Builds a {@link GetHolidaysOptions}. */
+    public static final class Builder {
+      private Optional<String> uf = Optional.empty();
+
+      private Builder() {}
+
+      /** The UF whose holidays count too, for example {@code SP}. */
+      public Builder uf(String value) {
+        this.uf = Optional.ofNullable(value);
+        return this;
+      }
+
+      /** Builds the options. */
+      public GetHolidaysOptions build() {
+        return new GetHolidaysOptions(uf);
+      }
+    }
+  }
+
+  /** A holiday: its ISO date, its name, and its scope, {@code BR} or a UF. */
+  public record Holiday(String date, String name, String scope) {}
+
+  /**
+   * One row of the holiday table: the scope, the rule that gives the day, its validity, and the
+   * answer.
+   */
+  record HolidayRow(
+      String uf, String rule, String validFrom, String validUntil, String answer, String name) {}
+
+  /** Whether the date is a holiday for the UF given, or national only (date.R1 to R5). */
+  public static boolean isHoliday(String date) {
+    return isHoliday(date, IsHolidayOptions.builder().build());
+  }
+
+  /** Whether the date is a holiday for the UF given, or national only (date.R1 to R5). */
+  public static boolean isHoliday(String date, IsHolidayOptions options) {
+    List<HolidayRow> rows =
+        rowsFor("date.isHoliday", options == null ? Optional.empty() : options.uf());
+    if (IsoDate.parseDay(date).isEmpty()) {
+      return false;
+    }
+    int year = Integer.parseInt(date.substring(0, 4));
+    return rows.stream().anyMatch(r -> dateOf(r, year).filter(date::equals).isPresent());
+  }
+
+  /** The holidays of a year for the UF given, or national only, sorted by date (date.R6 to R10). */
+  public static List<Holiday> getHolidays(long year) {
+    return getHolidays(year, GetHolidaysOptions.builder().build());
+  }
+
+  /** The holidays of a year for the UF given, or national only, sorted by date (date.R6 to R10). */
+  public static List<Holiday> getHolidays(long year, GetHolidaysOptions options) {
+    String fn = "date.getHolidays";
+    List<HolidayRow> rows = rowsFor(fn, options == null ? Optional.empty() : options.uf());
+    if (year < 1 || year > 9999) {
+      throw new BrasilInterfaceException(
+          ErrorKind.INVALID_ARGUMENT, fn, fn + ": year must be 1 to 9999");
+    }
+    return rows.stream()
+        .flatMap(r -> dateOf(r, (int) year).stream().map(d -> new Holiday(d, r.name(), r.uf())))
+        .sorted(Comparator.comparing((Holiday h) -> h.date() + " " + h.scope()))
+        .toList();
+  }
+
+  /**
+   * National rows and the UF's. A UF with a row on hold is unsupported for every date (date.R7).
+   */
+  private static List<HolidayRow> rowsFor(String fn, Optional<String> uf) {
+    String scope = uf.isEmpty() ? "BR" : Uf.of(fn, uf.get());
+    List<HolidayRow> rows =
+        ROWS.stream().filter(r -> "BR".equals(r.uf()) || r.uf().equals(scope)).toList();
+    if (rows.stream().anyMatch(r -> "unsupported".equals(r.answer()))) {
+      throw new BrasilInterfaceException(
+          ErrorKind.UNSUPPORTED, fn, fn + ": the holidays of " + scope + " are on hold");
+    }
+    return rows.stream().filter(r -> "holiday".equals(r.answer())).toList();
+  }
+
+  /**
+   * The ISO date a row gives in a year, or empty when its law is not in force on that date
+   * (date.R5).
+   */
+  static Optional<String> dateOf(HolidayRow row, int year) {
+    String date = IsoDate.isoDate(dayOfRule(row.rule(), year));
+    String from = row.validFrom().isEmpty() ? date : row.validFrom();
+    String until = row.validUntil().isEmpty() ? date : row.validUntil();
+    boolean inForce = from.compareTo(date) <= 0 && date.compareTo(until) <= 0;
+    return inForce ? Optional.of(date) : Optional.empty();
+  }
+
+  /**
+   * The day a row's rule gives in a year: {@code MM-DD}, {@code easter+n}, {@code easter-n} or
+   * date.R13.
+   */
+  private static long dayOfRule(String rule, int year) {
+    if (rule.startsWith("easter")) {
+      return easter(year) + Integer.parseInt(rule.substring("easter".length()));
+    }
+    if ("date.R13".equals(rule)) {
+      // SC, 25 November: a weekday moves to the next Sunday (date.R13).
+      long day = dayIn(year, 11, 25);
+      int w = Math.floorMod(day + 4, 7);
+      return w == 0 || w == 6 ? day : day + 7 - w;
+    }
+    return dayIn(year, Integer.parseInt(rule.substring(0, 2)), Integer.parseInt(rule.substring(3)));
+  }
+
+  /** Easter Sunday of a year, as a day (date.R11: Meeus, Jones and Butcher). */
+  private static long easter(int year) {
+    int a = year % 19;
+    int b = year / 100;
+    int c = year % 100;
+    int g = (b - (b + 8) / 25 + 1) / 3;
+    int h = (19 * a + b - b / 4 - g + 15) % 30;
+    int l = (32 + 2 * (b % 4) + 2 * (c / 4) - h - (c % 4)) % 7;
+    int m = (a + 11 * h + 22 * l) / 451;
+    int n = h + l - 7 * m + 114;
+    return dayIn(year, n / 31, n % 31 + 1);
+  }
+
+  private static long dayIn(int year, int month, int day) {
+    return LocalDate.of(year, month, day).toEpochDay();
+  }
+}

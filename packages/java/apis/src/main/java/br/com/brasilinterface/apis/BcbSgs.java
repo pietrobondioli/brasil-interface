@@ -1,0 +1,137 @@
+package br.com.brasilinterface.apis;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/** The Banco Central SGS series, read through its REST API (spec domain {@code bcbSgs}). */
+public final class BcbSgs {
+  private static final String FN = "bcbSgs.getSeries";
+  private static final String BASE = "https://api.bcb.gov.br";
+  private static final long MAX_CODE = (1L << 53) - 1;
+  private static final Pattern ISO = Pattern.compile("[0-9]{4}-[0-9]{2}-[0-9]{2}");
+  private static final Pattern REPLY_DATE = Pattern.compile("([0-9]{2})/([0-9]{2})/([0-9]{4})");
+  private static final Pattern DECIMAL = Pattern.compile("-?[0-9]+(?:\\.[0-9]+)?");
+  private static final DateTimeFormatter DMY =
+      DateTimeFormatter.ofPattern("dd/MM/uuuu", Locale.ROOT);
+
+  private BcbSgs() {}
+
+  /** One value of a series: the ISO date, and the value as the API wrote it. */
+  public record SeriesPoint(String date, String value) {}
+
+  /**
+   * The points of a series from {@code startDate} to {@code endDate}, both included, in date order.
+   */
+  public static List<SeriesPoint> getSeries(long code, String startDate, String endDate) {
+    return getSeries(code, startDate, endDate, ClientOptions.builder().build());
+  }
+
+  /** As {@link #getSeries(long, String, String)}, with the client options. */
+  public static List<SeriesPoint> getSeries(
+      long code, String startDate, String endDate, ClientOptions options) {
+    Http.Client client = Http.clientOf(FN, BASE, options);
+    if (code < 1 || code > MAX_CODE) {
+      throw Http.invalidArgument(FN, FN + ": code must be 1 to 2^53 - 1");
+    }
+    LocalDate start = isoDay(startDate);
+    LocalDate end = isoDay(endDate);
+    if (start.isAfter(end)) {
+      throw Http.invalidArgument(FN, FN + ": startDate is after endDate");
+    }
+    List<SeriesPoint> points = new ArrayList<>();
+    LocalDate from = start;
+    while (!from.isAfter(end)) {
+      LocalDate to = windowEnd(from, end);
+      points.addAll(windowPoints(client, code, from, to));
+      from = to.plusDays(1);
+    }
+    return points.stream().sorted(Comparator.comparing(SeriesPoint::date)).toList();
+  }
+
+  /**
+   * The day of an ISO date, or {@code invalid_input} when it is not the date of a real day
+   * (C-SIG-10).
+   */
+  private static LocalDate isoDay(String value) {
+    return dayOf(value)
+        .orElseThrow(() -> Http.invalidInput(FN, FN + ": not an ISO date: " + value));
+  }
+
+  /** The day of an ISO date in years 0001 to 9999, or empty when it is not a real day. */
+  private static Optional<LocalDate> dayOf(String value) {
+    if (value == null || !ISO.matcher(value).matches()) {
+      return Optional.empty();
+    }
+    try {
+      LocalDate day = LocalDate.parse(value);
+      return day.getYear() >= 1 ? Optional.of(day) : Optional.empty();
+    } catch (DateTimeParseException e) {
+      return Optional.empty();
+    }
+  }
+
+  /**
+   * The last day of the window that starts at {@code from}: ten years on, less a day, or {@code
+   * end}.
+   */
+  private static LocalDate windowEnd(LocalDate from, LocalDate end) {
+    LocalDate last = from.plusYears(10).minusDays(1);
+    if (from.getMonthValue() == 2 && from.getDayOfMonth() == 29) {
+      // A leap day ten years on is 28 February; the window runs to it, not to the day before.
+      last = last.plusDays(1);
+    }
+    return last.isBefore(end) ? last : end;
+  }
+
+  /** The points of one window. A 404 with an {@code erro} object means there are none (R6, R7). */
+  private static List<SeriesPoint> windowPoints(
+      Http.Client client, long code, LocalDate from, LocalDate to) {
+    String path =
+        "/dados/serie/bcdata.sgs."
+            + code
+            + "/dados?formato=json&dataInicial="
+            + DMY.format(from)
+            + "&dataFinal="
+            + DMY.format(to);
+    Http.Reply reply = Http.get(client, path);
+    Object body = Json.parseOrNone(reply.text());
+    if (reply.status() == 404) {
+      if (body instanceof Map<?, ?> map && map.get("erro") instanceof Map<?, ?>) {
+        return List.of();
+      }
+      throw Http.notFound(FN);
+    }
+    if (!(body instanceof List<?> items)) {
+      throw Http.mismatch(FN);
+    }
+    List<SeriesPoint> points = new ArrayList<>();
+    for (Object item : items) {
+      points.add(pointOf(item));
+    }
+    return points;
+  }
+
+  /** One object of a reply (R5): {@code data} as dd/MM/yyyy, {@code valor} as decimal text. */
+  private static SeriesPoint pointOf(Object raw) {
+    Item item = new Item(FN, raw);
+    Matcher day = REPLY_DATE.matcher(item.text("data"));
+    String value = item.text("valor");
+    if (!day.matches() || !DECIMAL.matcher(value).matches()) {
+      throw Http.mismatch(FN);
+    }
+    String date = day.group(3) + "-" + day.group(2) + "-" + day.group(1);
+    if (dayOf(date).isEmpty()) {
+      throw Http.mismatch(FN);
+    }
+    return new SeriesPoint(date, value);
+  }
+}

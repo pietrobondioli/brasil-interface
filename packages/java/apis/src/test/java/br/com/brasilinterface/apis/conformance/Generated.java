@@ -67,6 +67,30 @@ final class Generated {
     return Adapter.orNull(result.map(Generated::cnaeSubclassJson));
   }
 
+  private static Object seriesPointJson(BcbSgs.SeriesPoint i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("date", i.date());
+    json.put("value", i.value());
+    return json;
+  }
+
+  private static Object regionJson(Ibge.Region i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("ibgeCode", i.ibgeCode());
+    json.put("code", i.code());
+    json.put("name", i.name());
+    return json;
+  }
+
+  private static Object stateJson(Ibge.State i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("ibgeCode", i.ibgeCode());
+    json.put("uf", i.uf());
+    json.put("name", i.name());
+    json.put("region", regionJson(i.region()));
+    return json;
+  }
+
   private static Object municipalityJson(Ibge.Municipality i) {
     Map<String, @Nullable Object> json = new LinkedHashMap<>();
     json.put("ibgeCode", i.ibgeCode());

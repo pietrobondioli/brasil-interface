@@ -33,6 +33,9 @@ class ConformanceTest {
     List<DynamicTest> tests = new ArrayList<>();
     for (Path file : caseFiles()) {
       Map<?, ?> doc = asMap(Json.parse(Files.readString(file, UTF_8)));
+      if (!"core".equals(doc.get("package"))) {
+        continue;
+      }
       List<?> cases = (List<?>) Objects.requireNonNull(doc.get("cases"));
       for (Object item : cases) {
         Map<?, ?> c = asMap(item);
@@ -75,13 +78,13 @@ class ConformanceTest {
     }
   }
 
-  /** The directory spec-draft/cases, found in the nearest ancestor of the working directory. */
+  /** The directory spec/cases, found in the nearest ancestor of the working directory. */
   private static List<Path> caseFiles() throws IOException {
     Path dir = Path.of("").toAbsolutePath();
-    while (!Files.isDirectory(dir.resolve("spec-draft/cases"))) {
-      dir = Objects.requireNonNull(dir.getParent(), "spec-draft/cases not found above the test");
+    while (!Files.isDirectory(dir.resolve("spec/cases"))) {
+      dir = Objects.requireNonNull(dir.getParent(), "spec/cases not found above the test");
     }
-    try (Stream<Path> files = Files.list(dir.resolve("spec-draft/cases"))) {
+    try (Stream<Path> files = Files.list(dir.resolve("spec/cases"))) {
       return files.filter(p -> p.toString().endsWith(".json")).sorted().toList();
     }
   }

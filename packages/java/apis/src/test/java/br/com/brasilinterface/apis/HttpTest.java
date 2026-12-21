@@ -1,0 +1,326 @@
+package br.com.brasilinterface.apis;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.IOException;
+import java.net.InetAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
+
+/** The transport against a loopback server: replies, retries, the deadline and the error kinds. */
+class HttpTest {
+  private static final String OK = "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok";
+  private static final Duration TWO_SECONDS = Duration.ofSeconds(2);
+
+  private static Http.Client client(String url, Duration timeout) {
+    return Http.clientOf(
+        "t.get",
+        "http://unused.invalid",
+        ClientOptions.builder().baseUrl(url).timeout(timeout).build());
+  }
+
+  private static void assertKind(ApiErrorKind kind, Executable call) {
+    assertEquals(kind, assertThrows(BrasilInterfaceApiException.class, call).getKind());
+  }
+
+  @Test
+  void readsChunkedRepliesWithChunkExtensions() throws Exception {
+    String raw =
+        "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n"
+            + "5;ext=1\r\nhello\r\n6\r\n world\r\n0\r\n\r\n";
+    try (LocalServer server = new LocalServer(LocalServer.reply(raw))) {
+      assertEquals("hello world", Http.get(client(server.url(), TWO_SECONDS), "/x").text());
+    }
+  }
+
+  @Test
+  void readsContentLengthAndUntilEndReplies() throws Exception {
+    try (LocalServer server = new LocalServer(LocalServer.reply(OK))) {
+      assertEquals("ok", Http.get(client(server.url(), TWO_SECONDS), "/x").text());
+    }
+    try (LocalServer server = new LocalServer(LocalServer.reply("HTTP/1.0 200 OK\r\n\r\nhi"))) {
+      assertEquals("hi", Http.get(client(server.url(), TWO_SECONDS), "/x").text());
+    }
+  }
+
+  @Test
+  void sendsTheRequestLineAndTheQuery() throws Exception {
+    try (LocalServer server = new LocalServer(LocalServer.reply(OK))) {
+      Http.get(client(server.url() + "/base", TWO_SECONDS), "/dados?a=1&b=2");
+      assertEquals("GET /base/dados?a=1&b=2 HTTP/1.1", server.requestLines().get(0));
+    }
+  }
+
+  @Test
+  void returnsA404AndLeavesItToTheCaller() throws Exception {
+    String raw = "HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n\r\n";
+    try (LocalServer server = new LocalServer(LocalServer.reply(raw))) {
+      assertEquals(404, Http.get(client(server.url(), TWO_SECONDS), "/x").status());
+    }
+    try (LocalServer server = new LocalServer(LocalServer.reply(raw))) {
+      assertKind(
+          ApiErrorKind.NOT_FOUND, () -> Http.getJson(client(server.url(), TWO_SECONDS), "/x"));
+    }
+  }
+
+  @Test
+  void redirectIsUpstreamWithoutRetry() throws Exception {
+    String raw = "HTTP/1.1 302 Found\r\nLocation: http://127.0.0.1:1/\r\nContent-Length: 0\r\n\r\n";
+    try (LocalServer server = new LocalServer(LocalServer.reply(raw))) {
+      assertKind(ApiErrorKind.UPSTREAM, () -> Http.get(client(server.url(), TWO_SECONDS), "/x"));
+      assertEquals(1, server.connections());
+    }
+  }
+
+  @Test
+  void serverErrorIsRetriedTwiceThenUpstream() throws Exception {
+    String raw = "HTTP/1.1 503 Busy\r\nContent-Length: 0\r\n\r\n";
+    try (LocalServer server =
+        new LocalServer(LocalServer.reply(raw), LocalServer.reply(raw), LocalServer.reply(raw))) {
+      assertKind(ApiErrorKind.UPSTREAM, () -> Http.get(client(server.url(), TWO_SECONDS), "/x"));
+      assertEquals(3, server.connections());
+    }
+  }
+
+  @Test
+  void retryThatSucceedsGivesTheReply() throws Exception {
+    String busy = "HTTP/1.1 502 Bad\r\nContent-Length: 0\r\n\r\n";
+    try (LocalServer server = new LocalServer(LocalServer.reply(busy), LocalServer.reply(OK))) {
+      assertEquals("ok", Http.get(client(server.url(), TWO_SECONDS), "/x").text());
+      assertEquals(2, server.connections());
+    }
+  }
+
+  @Test
+  void rateLimitedReplyCarriesItsRetryAfter() throws Exception {
+    String raw = "HTTP/1.1 429 Slow\r\nRetry-After: 30\r\nContent-Length: 0\r\n\r\n";
+    try (LocalServer server = new LocalServer(LocalServer.reply(raw))) {
+      BrasilInterfaceApiException error =
+          assertThrows(
+              BrasilInterfaceApiException.class,
+              () -> Http.get(client(server.url(), TWO_SECONDS), "/x"));
+      assertEquals(ApiErrorKind.RATE_LIMITED, error.getKind());
+      assertEquals(Duration.ofSeconds(30), error.getRetryAfter().orElseThrow());
+    }
+  }
+
+  @Test
+  void tooBigRetryAfterStillGivesRateLimitedWithoutRetryAfter() throws Exception {
+    String raw =
+        "HTTP/1.1 429 Slow\r\nRetry-After: 99999999999999999999\r\nContent-Length: 0\r\n\r\n";
+    try (LocalServer server = new LocalServer(LocalServer.reply(raw))) {
+      BrasilInterfaceApiException error =
+          assertThrows(
+              BrasilInterfaceApiException.class,
+              () -> Http.get(client(server.url(), TWO_SECONDS), "/x"));
+      assertEquals(ApiErrorKind.RATE_LIMITED, error.getKind());
+      assertFalse(error.getRetryAfter().isPresent());
+    }
+  }
+
+  @Test
+  void retryAfterTakesTheDeltaSecondsAndTheHttpDateForms() {
+    assertEquals(Duration.ofSeconds(30), Http.retryAfterOf("30").orElseThrow());
+    assertEquals(Duration.ZERO, Http.retryAfterOf("Wed, 21 Oct 2015 07:28:00 GMT").orElseThrow());
+    String later =
+        DateTimeFormatter.RFC_1123_DATE_TIME.format(
+            ZonedDateTime.now(ZoneOffset.UTC).plusSeconds(120));
+    long seconds = Http.retryAfterOf(later).orElseThrow().toSeconds();
+    assertTrue(seconds > 100 && seconds <= 120, () -> "retry after " + seconds);
+  }
+
+  @Test
+  void retryAfterInNeitherFormIsNoRetryAfter() {
+    assertFalse(Http.retryAfterOf("").isPresent());
+    assertFalse(Http.retryAfterOf("soon").isPresent());
+    // Digits too big for a long.
+    assertFalse(Http.retryAfterOf("99999999999999999999").isPresent());
+    // The right shape with a day that does not exist.
+    assertFalse(Http.retryAfterOf("Wed, 31 Feb 2015 07:28:00 GMT").isPresent());
+  }
+
+  @Test
+  void replyThatIsNotHttpIsNetworkAfterRetries() throws Exception {
+    String junk = "garbage\r\n\r\n";
+    try (LocalServer server =
+        new LocalServer(
+            LocalServer.reply(junk), LocalServer.reply(junk), LocalServer.reply(junk))) {
+      assertKind(ApiErrorKind.NETWORK, () -> Http.get(client(server.url(), TWO_SECONDS), "/x"));
+    }
+  }
+
+  @Test
+  void badChunkSizeIsNetworkAfterRetries() throws Exception {
+    String raw = "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\nzz\r\n";
+    try (LocalServer server =
+        new LocalServer(LocalServer.reply(raw), LocalServer.reply(raw), LocalServer.reply(raw))) {
+      assertKind(ApiErrorKind.NETWORK, () -> Http.get(client(server.url(), TWO_SECONDS), "/x"));
+    }
+  }
+
+  @Test
+  void connectionThatEndsInsideTheBodyIsNetworkAfterRetries() throws Exception {
+    // A body shorter than its Content-Length, and a chunk shorter than its size.
+    String short1 = "HTTP/1.1 200 OK\r\nContent-Length: 10\r\n\r\nabc";
+    String short2 = "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n10\r\nabc";
+    try (LocalServer server =
+        new LocalServer(
+            LocalServer.reply(short1), LocalServer.reply(short1), LocalServer.reply(short1))) {
+      assertKind(ApiErrorKind.NETWORK, () -> Http.get(client(server.url(), TWO_SECONDS), "/x"));
+    }
+    try (LocalServer server =
+        new LocalServer(
+            LocalServer.reply(short2), LocalServer.reply(short2), LocalServer.reply(short2))) {
+      assertKind(ApiErrorKind.NETWORK, () -> Http.get(client(server.url(), TWO_SECONDS), "/x"));
+    }
+  }
+
+  @Test
+  void connectionThatEndsBeforeTheReplyIsNetworkAfterRetries() throws Exception {
+    try (LocalServer server = new LocalServer()) {
+      assertKind(ApiErrorKind.NETWORK, () -> Http.get(client(server.url(), TWO_SECONDS), "/x"));
+    }
+  }
+
+  @Test
+  void closedPortIsNetwork() throws IOException {
+    int port;
+    try (ServerSocket free = new ServerSocket(0)) {
+      port = free.getLocalPort();
+    }
+    String url = "http://127.0.0.1:" + port;
+    assertKind(ApiErrorKind.NETWORK, () -> Http.get(client(url, TWO_SECONDS), "/x"));
+  }
+
+  @Test
+  void tlsRequestToPlainServerIsNetwork() throws Exception {
+    // The server answers in plain text, which the TLS handshake cannot read: a network failure.
+    // It serves every connection the client opens until the test closes it.
+    AtomicInteger resets = new AtomicInteger();
+    try (ServerSocket plain = new ServerSocket(0, 50, InetAddress.getLoopbackAddress())) {
+      Thread server =
+          new Thread(
+              () -> {
+                while (!plain.isClosed()) {
+                  try (Socket client = plain.accept()) {
+                    client.getOutputStream().write(OK.getBytes(StandardCharsets.UTF_8));
+                  } catch (IOException e) {
+                    // A client that resets first must not end the server.
+                    resets.incrementAndGet();
+                  }
+                }
+              });
+      server.setDaemon(true);
+      server.start();
+      String url = "https://127.0.0.1:" + plain.getLocalPort();
+      // The handshake fails at once; the long limit only keeps a loaded machine's first TLS start
+      // from reading as a timeout.
+      assertKind(ApiErrorKind.NETWORK, () -> Http.get(client(url, Duration.ofSeconds(10)), "/x"));
+    }
+  }
+
+  @Test
+  void slowReplyIsTimeoutAfterRetries() throws Exception {
+    Duration half = Duration.ofMillis(500);
+    try (LocalServer server =
+        new LocalServer(
+            LocalServer.after(1500, LocalServer.reply(OK)),
+            LocalServer.after(1500, LocalServer.reply(OK)),
+            LocalServer.after(1500, LocalServer.reply(OK)))) {
+      assertKind(ApiErrorKind.TIMEOUT, () -> Http.get(client(server.url(), half), "/x"));
+    }
+  }
+
+  @Test
+  void headersThenStalledBodyIsTimeoutAfterRetries() throws Exception {
+    // The headers come in time; the body never does. The deadline covers the body too.
+    LocalServer.Script stall =
+        out -> {
+          out.write(
+              "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n".getBytes(StandardCharsets.UTF_8));
+          out.flush();
+          Thread.sleep(1500);
+          out.write("ok".getBytes(StandardCharsets.UTF_8));
+        };
+    try (LocalServer server = new LocalServer(stall, stall, stall)) {
+      assertKind(
+          ApiErrorKind.TIMEOUT, () -> Http.get(client(server.url(), Duration.ofMillis(300)), "/x"));
+    }
+  }
+
+  @Test
+  void replyThatOutlastsTheTimeoutInTotalIsTimeout() throws Exception {
+    // Each gap comes within the timeout, but the four bytes take longer than the timeout in total.
+    Duration limit = Duration.ofMillis(200);
+    LocalServer.Script trickle =
+        out -> {
+          out.write(
+              "HTTP/1.1 200 OK\r\nContent-Length: 4\r\n\r\no".getBytes(StandardCharsets.UTF_8));
+          out.flush();
+          for (String rest : new String[] {"k", "a", "b"}) {
+            Thread.sleep(120);
+            out.write(rest.getBytes(StandardCharsets.UTF_8));
+            out.flush();
+          }
+        };
+    try (LocalServer server = new LocalServer(trickle, trickle, trickle)) {
+      assertKind(ApiErrorKind.TIMEOUT, () -> Http.get(client(server.url(), limit), "/x"));
+    }
+  }
+
+  @Test
+  void hugeTimeoutIsAcceptedAndCapped() throws Exception {
+    try (LocalServer server = new LocalServer(LocalServer.reply(OK))) {
+      assertEquals("ok", Http.get(client(server.url(), Duration.ofDays(400_000)), "/x").text());
+    }
+  }
+
+  @Test
+  void interruptBeforeRetryIsNetwork() throws Exception {
+    String busy = "HTTP/1.1 503 Busy\r\nContent-Length: 0\r\n\r\n";
+    try (LocalServer server = new LocalServer(LocalServer.reply(busy))) {
+      Thread.currentThread().interrupt();
+      try {
+        assertKind(ApiErrorKind.NETWORK, () -> Http.get(client(server.url(), TWO_SECONDS), "/x"));
+      } finally {
+        Thread.interrupted();
+      }
+    }
+  }
+
+  @Test
+  void requestCountIsThreeOn503AndOneOn429And500() throws Exception {
+    String on503 = "HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\n\r\n";
+    String on429 = "HTTP/1.1 429 Too Many Requests\r\nRetry-After: 1\r\nContent-Length: 0\r\n\r\n";
+    String on500 = "HTTP/1.1 500 Internal Server Error\r\nContent-Length: 0\r\n\r\n";
+    try (LocalServer server =
+        new LocalServer(
+            LocalServer.reply(on503),
+            LocalServer.reply(on503),
+            LocalServer.reply(on503),
+            LocalServer.reply(on503))) {
+      assertKind(ApiErrorKind.UPSTREAM, () -> Http.get(client(server.url(), TWO_SECONDS), "/x"));
+      assertEquals(3, server.connections());
+    }
+    try (LocalServer server = new LocalServer(LocalServer.reply(on429), LocalServer.reply(on429))) {
+      assertKind(
+          ApiErrorKind.RATE_LIMITED, () -> Http.get(client(server.url(), TWO_SECONDS), "/x"));
+      assertEquals(1, server.connections());
+    }
+    try (LocalServer server = new LocalServer(LocalServer.reply(on500), LocalServer.reply(on500))) {
+      assertKind(ApiErrorKind.UPSTREAM, () -> Http.get(client(server.url(), TWO_SECONDS), "/x"));
+      assertEquals(1, server.connections());
+    }
+  }
+}

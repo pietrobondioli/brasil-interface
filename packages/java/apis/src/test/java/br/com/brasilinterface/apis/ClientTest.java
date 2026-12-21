@@ -1,0 +1,190 @@
+package br.com.brasilinterface.apis;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
+
+/**
+ * Argument checks, options and the domain readers, with no network: each bad input fails before a
+ * request.
+ */
+class ClientTest {
+  private static final String FN = "t.fn";
+
+  private static void assertInvalid(Executable call) {
+    assertEquals(
+        ApiErrorKind.INVALID_ARGUMENT,
+        assertThrows(BrasilInterfaceApiException.class, call).getKind());
+  }
+
+  private static void assertUpstream(Executable call) {
+    assertEquals(
+        ApiErrorKind.UPSTREAM, assertThrows(BrasilInterfaceApiException.class, call).getKind());
+  }
+
+  private static Http.Client clientWith(String baseUrl, Duration timeout) {
+    return Http.clientOf(
+        FN,
+        "https://default.example",
+        ClientOptions.builder().baseUrl(baseUrl).timeout(timeout).build());
+  }
+
+  @Test
+  void theDefaultOptionsAreTheSpecDefaults() {
+    ClientOptions defaults = ClientOptions.builder().build();
+    assertEquals(Duration.ofSeconds(10), defaults.timeout());
+    assertEquals("brasil-interface/0.1.0", defaults.userAgent());
+    assertTrue(defaults.baseUrl().isEmpty());
+    assertEquals("ua", ClientOptions.builder().userAgent("ua").build().userAgent());
+  }
+
+  @Test
+  void finalSlashOfTheBaseUrlIsDropped() {
+    assertEquals("https://host", clientWith("https://host/", Duration.ofSeconds(1)).baseUrl());
+    assertEquals("https://host", clientWith("https://host", Duration.ofSeconds(1)).baseUrl());
+    assertEquals(
+        "https://default.example",
+        Http.clientOf(FN, "https://default.example/", ClientOptions.builder().build()).baseUrl());
+  }
+
+  @Test
+  void baseUrlThatIsNotAbsoluteHttpIsInvalidArgument() {
+    String[] bad = {
+      "",
+      "/relative",
+      "ftp://host",
+      "https://",
+      "https:host",
+      "https:///host",
+      "http://",
+      "not a url",
+      "https://ho st",
+      "https://host/ ",
+      "https://ho|st",
+      "https://h" + (char) 0xe9 + "st"
+    };
+    for (String baseUrl : bad) {
+      assertInvalid(() -> clientWith(baseUrl, Duration.ofSeconds(1)));
+    }
+  }
+
+  @Test
+  void timeoutOfZeroOrLessIsInvalidArgument() {
+    assertInvalid(() -> clientWith("https://host", Duration.ZERO));
+    assertInvalid(() -> clientWith("https://host", Duration.ofSeconds(-1)));
+    assertEquals(Duration.ofNanos(1), clientWith("https://host", Duration.ofNanos(1)).timeout());
+  }
+
+  @Test
+  void userAgentMustBePrintableAndNotBlank() {
+    String[] bad = {"", "   ", "a\rb", "a\nb", "a\tb", "caf" + (char) 0xe9, "a" + (char) 0x7f};
+    for (String agent : bad) {
+      assertInvalid(
+          () ->
+              Http.clientOf(FN, "https://host", ClientOptions.builder().userAgent(agent).build()));
+    }
+    assertEquals(
+        " a b~",
+        Http.clientOf(FN, "https://host", ClientOptions.builder().userAgent(" a b~").build())
+            .userAgent());
+  }
+
+  @Test
+  void textTrimsTheSpecSpacesAndChecksTheCodes() {
+    // A null reaches trimmed through a variable, as the other null tests do.
+    Function<String, String> trimmed = Text::trimmed;
+    assertEquals("", trimmed.apply(null));
+    assertEquals("x", Text.trimmed("\u00a0\u3000x\t"));
+    assertEquals("RR", Text.ufOf(FN, " rr "));
+    assertInvalid(() -> Text.ufOf(FN, "XX"));
+    assertInvalid(() -> Text.ufOf(FN, "R" + (char) 0x17f));
+    assertEquals("1400100", Text.codeOf(FN, " 1400100 "));
+    assertInvalid(() -> Text.codeOf(FN, "140010"));
+  }
+
+  @Test
+  void anItemReadsItsFieldsAndRejectsOtherShapes() {
+    Item item = new Item(FN, Map.of("id", 5.0, "nome", "Acre", "tags", List.of("a", "b")));
+    assertEquals("5", item.id());
+    assertEquals("Acre", item.text("nome"));
+    assertEquals(List.of("a", "b"), item.texts("tags"));
+    assertUpstream(() -> new Item(FN, "text"));
+    assertUpstream(() -> item.text("missing"));
+    assertUpstream(() -> item.texts("nome"));
+    assertUpstream(() -> new Item(FN, Map.of("tags", List.of(1.0))).texts("tags"));
+    assertUpstream(() -> new Item(FN, Map.of("id", 5.5)).id());
+    assertUpstream(() -> new Item(FN, Map.of("id", 1e300)).id());
+    assertEquals("ab", new Item(FN, Map.of("id", "ab")).id());
+    assertUpstream(() -> new Item(FN, Map.of()).id());
+  }
+
+  @Test
+  void bcbSgsChecksItsArgumentsBeforeAnyRequest() {
+    assertInvalid(() -> BcbSgs.getSeries(0, "2024-01-01", "2024-01-02"));
+    assertInvalid(() -> BcbSgs.getSeries(1L << 53, "2024-01-01", "2024-01-02"));
+    assertEquals(
+        ApiErrorKind.INVALID_INPUT,
+        assertThrows(
+                BrasilInterfaceApiException.class,
+                () -> BcbSgs.getSeries(433, "2024-02-30", "2024-03-01"))
+            .getKind());
+    Function<String, Object> from = start -> BcbSgs.getSeries(433, start, "2024-03-01");
+    assertEquals(
+        ApiErrorKind.INVALID_INPUT,
+        assertThrows(BrasilInterfaceApiException.class, () -> from.apply(null)).getKind());
+    assertEquals(
+        ApiErrorKind.INVALID_INPUT,
+        assertThrows(
+                BrasilInterfaceApiException.class,
+                () -> BcbSgs.getSeries(433, "2024-1-01", "2024-03-01"))
+            .getKind());
+    assertEquals(
+        ApiErrorKind.INVALID_INPUT,
+        assertThrows(
+                BrasilInterfaceApiException.class,
+                () -> BcbSgs.getSeries(433, "0000-01-01", "2024-03-01"))
+            .getKind());
+    assertInvalid(() -> BcbSgs.getSeries(433, "2024-03-31", "2024-01-01"));
+    assertInvalid(
+        () ->
+            BcbSgs.getSeries(
+                433,
+                "2024-01-01",
+                "2024-03-01",
+                ClientOptions.builder().timeout(Duration.ZERO).build()));
+  }
+
+  @Test
+  void ibgeChecksItsArgumentsBeforeAnyRequest() {
+    assertInvalid(() -> Ibge.listMunicipalities("XX"));
+    assertInvalid(
+        () -> Ibge.listMunicipalities("RR", ClientOptions.builder().baseUrl("ftp://x").build()));
+    assertInvalid(() -> Ibge.getMunicipality("abc"));
+    assertInvalid(
+        () ->
+            Ibge.getMunicipality(
+                "1400100", ClientOptions.builder().timeout(Duration.ZERO).build()));
+    assertInvalid(() -> Ibge.getCnae("492990"));
+    assertInvalid(
+        () -> Ibge.getCnae("4929902", ClientOptions.builder().baseUrl("https://").build()));
+  }
+
+  /**
+   * The overloads with no options use the default host, which only the caller can reach: with
+   * arguments that fail first, their one line runs with no request.
+   */
+  @Test
+  void theDefaultOptionOverloadsDelegate() {
+    assertInvalid(() -> BcbSgs.getSeries(0, "2024-01-01", "2024-01-02"));
+    assertInvalid(() -> Ibge.getMunicipality("abc"));
+    assertInvalid(() -> Ibge.getCnae("abc"));
+    assertInvalid(() -> Ibge.listMunicipalities("XX"));
+  }
+}

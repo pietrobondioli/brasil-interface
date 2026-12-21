@@ -16,12 +16,24 @@ final class Normalise {
 
   private Normalise() {}
 
-  /** The canonical form of {@code value}, or empty when it has the wrong shape. Never throws. */
-  static Optional<String> canonical(String value, Shape shape) {
+  /**
+   * The value trimmed (C-NORM-2), or empty when it is null or over 256 code points (C-NORM-1,
+   * C-NORM-8).
+   */
+  static Optional<String> bounded(String value) {
     if (value == null || value.codePointCount(0, value.length()) > MAX_CODE_POINTS) {
       return Optional.empty();
     }
-    String bare = stripSeparators(trim(value), shape.separators());
+    return Optional.of(trim(value));
+  }
+
+  /** The canonical form of {@code value}, or empty when it has the wrong shape. Never throws. */
+  static Optional<String> canonical(String value, Shape shape) {
+    Optional<String> trimmed = bounded(value);
+    if (trimmed.isEmpty()) {
+      return Optional.empty();
+    }
+    String bare = stripSeparators(trimmed.get(), shape.separators());
     String folded = shape.upper() ? foldUpper(bare) : bare;
     return shape.pattern().matcher(folded).matches() ? Optional.of(folded) : Optional.empty();
   }
@@ -50,7 +62,26 @@ final class Normalise {
         || c == 0x3000;
   }
 
-  private static String trim(String s) {
+  /** {@code trim}, then each run of spaces becomes one U+0020 (C-NORM-2). */
+  static String collapse(String s) {
+    StringBuilder out = new StringBuilder();
+    boolean gap = false;
+    for (char c : trim(s).toCharArray()) {
+      if (isWhiteSpace(c)) {
+        gap = true;
+      } else {
+        if (gap) {
+          out.append(' ');
+        }
+        gap = false;
+        out.append(c);
+      }
+    }
+    return out.toString();
+  }
+
+  /** {@code s} without the C-NORM-2 spaces at its ends. */
+  static String trim(String s) {
     int start = 0;
     int end = s.length();
     while (start < end && isWhiteSpace(s.charAt(start))) {

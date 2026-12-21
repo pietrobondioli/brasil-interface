@@ -12,7 +12,6 @@ continuation +4), so spotless passes: a call that could need a break is split in
 """
 
 import json
-from collections.abc import Iterator
 from dataclasses import dataclass
 
 from tools.codegen import model, names
@@ -140,14 +139,6 @@ def arm(d: model.Domain, f: model.Function) -> str:
     return f'{IND * 3}case "{f.id}" -> {handler_name(d, f)}({", ".join(args)});'
 
 
-def used_records(d: model.Domain, types: list[str]) -> Iterator[str]:
-    """Return the records of the domain that a list of contract types names, the fields of a record included."""
-    for name, fields in d.types.items():
-        if any(f"record<{name}>" in t for t in types):
-            yield name
-            yield from used_records(d, list(fields.values()))
-
-
 def record_json(d: model.Domain, name: str) -> list[str]:
     """Return the method that turns one record into the JSON object the protocol expects."""
     puts = [f'json.put("{k}", {to_json(t, f"i.{names.camel(k)}()")});' for k, t in d.types[name].items()]
@@ -184,9 +175,9 @@ def dispatch_file(p: Package, domains: list[model.Domain]) -> str:
     enums = {names.pascal(o.name) for _, f in funcs for o in f.options if o.enum_values}
     body = [line for d, f in funcs for line in handler(d, f)]
     for d in domains:
-        for name in dict.fromkeys(used_records(d, [x["type"] for f in d.functions for x in f.params])):
+        for name in model.records_in(d, [x["type"] for f in d.functions for x in f.params]):
             body += record_input(d, name)
-        for name in dict.fromkeys(used_records(d, [f.returns for f in d.functions])):
+        for name in model.records_in(d, [f.returns for f in d.functions]):
             body += record_json(d, name)
     # The clients' own types are named only by Adapter.
     types = {cls(d) for d in domains} | enums
