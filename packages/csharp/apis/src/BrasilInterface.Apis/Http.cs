@@ -40,7 +40,7 @@ internal static class Http
         }
 
         Uri? baseUrl = given.BaseUrl;
-        if (baseUrl is not null && (!baseUrl.IsAbsoluteUri || baseUrl.Scheme is not ("http" or "https") || baseUrl.Host.Length == 0 || !UrlForm.IsMatch(baseUrl.OriginalString)))
+        if (baseUrl is not null && (!baseUrl.IsAbsoluteUri || baseUrl.Scheme is not ("http" or "https") || baseUrl.Host.Length == 0 || baseUrl.Port == 0 || !UrlForm.IsMatch(baseUrl.OriginalString)))
         {
             throw new BrasilInterfaceApiException(ApiErrorKind.InvalidArgument, fn, $"{fn}: baseUrl must be an absolute http or https URL with a host");
         }

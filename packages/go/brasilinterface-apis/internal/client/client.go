@@ -137,7 +137,14 @@ func valueOr[T any](v *T, def T) T {
 // absoluteHTTP reports whether v is an absolute http or https URL with a host (C-NET-2).
 func absoluteHTTP(v string) bool {
 	u, err := url.Parse(v)
-	return err == nil && asciiFrom('!', v) && (u.Scheme == "http" || u.Scheme == "https") && u.Hostname() != ""
+	return err == nil && asciiFrom('!', v) && (u.Scheme == "http" || u.Scheme == "https") &&
+		u.Hostname() != "" && realPort(u.Port())
+}
+
+// realPort reports whether port is empty, for the default one, or 1 to 65535.
+func realPort(port string) bool {
+	n, err := strconv.ParseUint(port, 10, 16)
+	return port == "" || err == nil && n > 0
 }
 
 // asciiFrom reports whether every byte of v is from first to "~". A line break could start another header.

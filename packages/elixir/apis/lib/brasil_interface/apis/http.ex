@@ -72,10 +72,10 @@ defmodule BrasilInterface.Apis.Http do
 
   # C-NET-2 (DEC-97): an absolute http or https URL with a host, read by the platform's URI parser.
   defp absolute_url?(url) do
-    %URI{scheme: scheme, host: host} = URI.parse(url)
+    %URI{scheme: scheme, host: host, port: port} = URI.parse(url)
 
     Regex.match?(~r/\A[!-~]+\z/, url) and scheme in ["http", "https"] and is_binary(host) and
-      host != ""
+      host != "" and port in 1..65_535
   end
 
   @doc "Runs `parse`, whose shape errors are raised, and gives its value or the error."

@@ -83,7 +83,9 @@ Client clientOf(
   if (root == null ||
       !_urlText.hasMatch(url) ||
       !_schemes.contains(root.scheme) ||
-      root.host.isEmpty) {
+      root.host.isEmpty ||
+      root.port < 1 ||
+      root.port > 65535) {
     throw BrasilInterfaceApiException(
       ErrorKind.invalidArgument,
       fn,

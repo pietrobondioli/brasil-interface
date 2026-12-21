@@ -45,7 +45,7 @@ module BrasilInterface
         return false unless /\A[!-~]+\z/.match?(text)
 
         uri = URI.parse(text)
-        uri.is_a?(URI::HTTP) && !uri.host.to_s.empty?
+        uri.is_a?(URI::HTTP) && !uri.host.to_s.empty? && (1..65_535).cover?(uri.port)
       rescue URI::InvalidURIError
         false
       end

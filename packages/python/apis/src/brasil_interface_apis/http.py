@@ -69,10 +69,10 @@ def _absolute_http(url: str) -> bool:
         return False
     try:
         parts = urllib.parse.urlsplit(url)
-        _ = parts.port  # ValueError for a port that is no number, or is out of range
+        port = parts.port  # ValueError for a port that is no number, or is above 65535
     except ValueError:
         return False
-    return parts.scheme in ("http", "https") and bool(parts.hostname)
+    return parts.scheme in ("http", "https") and bool(parts.hostname) and port != 0
 
 
 def client_of(
