@@ -5,7 +5,7 @@ tools/replay/cases; any other package gets the core domains. Network cases run a
 
 Usage: python3 -E -s -m tools.conformance.run packages/<lang>[/apis] [--domains cpf,cnpj]
 Writes results/<lang>.json: {"functions": {id: pass|fail|missing|n/a}, "cases": {...}}.
-Exit 1 on any failing case or missing function.
+Exit 1 on any failing case or missing function, when no case ran, or when a named domain has no case.
 """
 
 import argparse
@@ -23,6 +23,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CASE_DIRS = ("spec/cases", "tools/replay/cases")
 NO_REQUEST = "sem-requisicao"  # the fixture of the cases a client refuses before any request
+# The reserved tags a language may list in na_tags (contract-format.md section 6). Any other tag would skip cases.
+NA_TAGS = {"bad-option-value", "dynamic-only", "library-resend", "unknown-option"}
 RETRY_AFTER_SLACK = 2  # seconds: a Retry-After date is read a moment after the server wrote it
 
 
@@ -140,18 +142,22 @@ def main() -> None:
     conf = cast("Conformance", json.loads((pkg / "conformance.json").read_text()))
     oracle = conf.get("oracle", False)
     na_tags = set(conf.get("na_tags", []))
+    if not na_tags <= NA_TAGS:
+        sys.exit(f"{a.package}: na_tags that are not reserved: {sorted(na_tags - NA_TAGS)}")
     files = [f for d in CASE_DIRS for f in sorted((ROOT / d).glob("*.json"))]
     replay = server.start()
     want = {d for d in a.domains.split(",") if d}
     ev = EvalProc(conf["eval"], cwd=str(pkg))
     status: dict[str, str] = {}
     counts = {"pass": 0, "fail": 0, "n/a": 0}
+    empty = set(want)
     for f in files:
         doc = cast("CaseFile", json.loads(f.read_text()))
         if doc["package"] != conf.get("package", "core") or (want and doc["domain"] not in want):
             continue
         for case in doc["cases"]:
             fn = case["fn"]
+            empty.discard(doc["domain"])
             if na_tags & set(case.get("tags", [])):
                 status.setdefault(fn, "n/a")
                 counts["n/a"] += 1
@@ -177,6 +183,8 @@ def main() -> None:
     )
     passed = sum(1 for s in status.values() if s == "pass")
     sys.stdout.write(f"{lang}: {passed}/{len(status)} functions pass; cases {counts}\n")
+    if empty or counts["pass"] + counts["fail"] == 0:
+        sys.exit(f"{lang}: no case ran for {', '.join(sorted(empty)) or 'this package'}")
     sys.exit(0 if counts["fail"] == 0 else 1)
 
 
