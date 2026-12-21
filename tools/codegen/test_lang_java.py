@@ -83,11 +83,11 @@ def test_java_type_rejects_a_type_with_no_java_form() -> None:
 
 def test_option_line_reads_an_enum_a_flag_and_a_string() -> None:
     enum = model.Option("mode", "enum<permissive,strict>", "permissive")
-    assert java.option_line(enum) == 'Adapter.choice(o, "mode", Mode.class).ifPresent(b::mode);'
+    assert java.option_line(enum, "demo.run") == 'Adapter.choice("demo.run", o, "mode", Mode.class).ifPresent(b::mode);'
     flag = model.Option("formatted", "bool", default=False)
-    assert java.option_line(flag) == 'Adapter.flag(o, "formatted").ifPresent(b::formatted);'
+    assert java.option_line(flag, "demo.run") == 'Adapter.flag("demo.run", o, "formatted").ifPresent(b::formatted);'
     text = model.Option("base_url", "string", None)
-    assert java.option_line(text) == 'Adapter.string(o, "base_url").ifPresent(b::baseUrl);'
+    assert java.option_line(text, "demo.run") == 'Adapter.string("demo.run", o, "base_url").ifPresent(b::baseUrl);'
 
 
 def test_options_lines_read_a_core_builder_and_an_apis_client_options() -> None:
@@ -95,11 +95,11 @@ def test_options_lines_read_a_core_builder_and_an_apis_client_options() -> None:
     core = make_domain()
     assert java.options_lines(core, make_fn(options=opts)) == [
         "var b = Demo.CheckOptions.builder();",
-        'Adapter.flag(o, "formatted").ifPresent(b::formatted);',
+        'Adapter.flag("demo.check", o, "formatted").ifPresent(b::formatted);',
         "var options = b.build();",
     ]
     apis = make_domain(network=True)
-    assert java.options_lines(apis, make_fn(options=opts)) == ["var options = Adapter.clientOptions(o);"]
+    assert java.options_lines(apis, make_fn(options=opts)) == ['var options = Adapter.clientOptions("demo.check", o);']
 
 
 def test_argument_reads_a_record_an_integer_or_text() -> None:
@@ -134,7 +134,7 @@ def test_handler_passes_params_and_options_and_returns_the_call() -> None:
         "  private static @Nullable Object demoCheck(List<?> args, Map<?, ?> o) {",
         "    var value = Adapter.text(args, 0);",
         "    var b = Demo.CheckOptions.builder();",
-        '    Adapter.flag(o, "formatted").ifPresent(b::formatted);',
+        '    Adapter.flag("demo.check", o, "formatted").ifPresent(b::formatted);',
         "    var options = b.build();",
         "    return Demo.check(value, options);",
         "  }",
@@ -207,13 +207,13 @@ def test_dispatch_file_imports_an_enum_option_from_the_library() -> None:
     fn = make_fn(options=[model.Option("mode", "enum<permissive,strict>", "permissive")])
     out = java.dispatch_file(java.PACKAGES["core"], [make_domain([fn])])
     assert "import br.com.brasilinterface.Mode;" in out
-    assert 'Adapter.choice(o, "mode", Mode.class).ifPresent(b::mode);' in out
+    assert 'Adapter.choice("demo.check", o, "mode", Mode.class).ifPresent(b::mode);' in out
 
 
 def test_dispatch_file_reads_apis_options_from_client_options() -> None:
     fn = make_fn(options=[model.Option("base_url", "string", None)])
     out = java.dispatch_file(java.PACKAGES["apis"], [make_domain([fn], network=True)])
-    assert "var options = Adapter.clientOptions(o);" in out
+    assert 'var options = Adapter.clientOptions("demo.check", o);' in out
     assert "import br.com.brasilinterface.apis.Demo;" in out
 
 

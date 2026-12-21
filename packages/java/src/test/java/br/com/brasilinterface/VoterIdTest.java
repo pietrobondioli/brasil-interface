@@ -49,8 +49,8 @@ class VoterIdTest {
   void nullOptionsMeanTheDefaults() {
     BiFunction<String, VoterId.IsValidOptions, Boolean> isValid = VoterId::isValid;
     assertTrue(isValid.apply("100000010108", null));
-    Function<Mode, VoterId.IsValidOptions> options = VoterId.IsValidOptions::new;
-    assertEquals(Mode.PERMISSIVE, options.apply(null).mode());
+    Function<Mode, VoterId.IsValidOptions.Builder> mode = VoterId.IsValidOptions.builder()::mode;
+    assertTrue(VoterId.isValid("100000010108", mode.apply(null).build()));
   }
 
   @Test

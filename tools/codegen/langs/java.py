@@ -77,19 +77,19 @@ def shared_types(domains: list[model.Domain]) -> set[str]:
     return out | {"ClientOptions"} if any(d.package == "apis" for d in domains) else out
 
 
-def option_line(o: model.Option) -> str:
+def option_line(o: model.Option, fn: str) -> str:
     """Return the statement that sets one option. An option the request leaves out keeps the library default."""
     name = names.camel(o.name)
     if o.enum_values:
-        return f'Adapter.choice(o, "{o.name}", {names.pascal(o.name)}.class).ifPresent(b::{name});'
-    return f'Adapter.{"flag" if o.type == "bool" else "string"}(o, "{o.name}").ifPresent(b::{name});'
+        return f'Adapter.choice("{fn}", o, "{o.name}", {names.pascal(o.name)}.class).ifPresent(b::{name});'
+    return f'Adapter.{"flag" if o.type == "bool" else "string"}("{fn}", o, "{o.name}").ifPresent(b::{name});'
 
 
 def options_lines(d: model.Domain, f: model.Function) -> list[str]:
     """Return the statements that read the options into `options`."""
     if d.package == "apis":
-        return ["var options = Adapter.clientOptions(o);"]
-    lines = [f"var b = {options_cls(d, f)}.builder();", *(option_line(o) for o in f.options)]
+        return [f'var options = Adapter.clientOptions("{f.id}", o);']
+    lines = [f"var b = {options_cls(d, f)}.builder();", *(option_line(o, f.id) for o in f.options)]
     return [*lines, "var options = b.build();"]
 
 

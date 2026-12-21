@@ -15,7 +15,13 @@ public final class Cpf {
   private Cpf() {}
 
   /** Options for {@link #format(String, FormatOptions)}. */
-  public record FormatOptions(boolean obfuscate) {
+  public static final class FormatOptions {
+    private final boolean obfuscate;
+
+    private FormatOptions(boolean obfuscate) {
+      this.obfuscate = obfuscate;
+    }
+
     /** A builder with every option at its default. */
     public static Builder builder() {
       return new Builder();
@@ -41,7 +47,13 @@ public final class Cpf {
   }
 
   /** Options for {@link #generate(GenerateOptions)}. */
-  public record GenerateOptions(boolean formatted) {
+  public static final class GenerateOptions {
+    private final boolean formatted;
+
+    private GenerateOptions(boolean formatted) {
+      this.formatted = formatted;
+    }
+
     /** A builder with every option at its default. */
     public static Builder builder() {
       return new Builder();
@@ -88,7 +100,7 @@ public final class Cpf {
   /** Formats as {@code 000.000.000-00}, optionally obfuscated (cpf.R8). Checks the shape only. */
   public static String format(String value, FormatOptions options) {
     String s = Normalise.require("cpf.format", value, SHAPE);
-    boolean obfuscate = options != null && options.obfuscate();
+    boolean obfuscate = options != null && options.obfuscate;
     return Digits.mask(MASK, obfuscate ? "***" + s.substring(3, 9) + "**" : s);
   }
 
@@ -104,7 +116,7 @@ public final class Cpf {
 
   /** A random valid CPF, masked when {@code formatted} is set (cpf.R10). Test data only. */
   public static String generate(GenerateOptions options) {
-    boolean formatted = options != null && options.formatted();
+    boolean formatted = options != null && options.formatted;
     String s;
     do {
       s = build();

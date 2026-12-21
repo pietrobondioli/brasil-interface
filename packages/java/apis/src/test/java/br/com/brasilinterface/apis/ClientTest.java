@@ -8,6 +8,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
@@ -47,6 +48,23 @@ class ClientTest {
   }
 
   @Test
+  void nullMeansTheDefaultOfAnOption() {
+    ClientOptions.Builder builder =
+        ClientOptions.builder().baseUrl("http://h").timeout(Duration.ZERO).userAgent("x");
+    BiFunction<ClientOptions.Builder, String, ClientOptions.Builder> baseUrl =
+        ClientOptions.Builder::baseUrl;
+    BiFunction<ClientOptions.Builder, Duration, ClientOptions.Builder> timeout =
+        ClientOptions.Builder::timeout;
+    BiFunction<ClientOptions.Builder, String, ClientOptions.Builder> userAgent =
+        ClientOptions.Builder::userAgent;
+    ClientOptions options =
+        userAgent.apply(timeout.apply(baseUrl.apply(builder, null), null), null).build();
+    assertEquals(
+        Http.clientOf(FN, "https://default.example", ClientOptions.builder().build()),
+        Http.clientOf(FN, "https://default.example", options));
+  }
+
+  @Test
   void finalSlashOfTheBaseUrlIsDropped() {
     assertEquals("https://host", clientWith("https://host/", Duration.ofSeconds(1)).baseUrl());
     assertEquals("https://host", clientWith("https://host", Duration.ofSeconds(1)).baseUrl());
@@ -78,6 +96,24 @@ class ClientTest {
     for (String baseUrl : bad) {
       assertInvalid(() -> clientWith(baseUrl, Duration.ofSeconds(1)));
     }
+  }
+
+  @Test
+  void loneSurrogateIsInvalidArgument() {
+    String half = String.valueOf((char) 0xd800);
+    assertInvalid(() -> clientWith("http://h" + half, Duration.ofSeconds(1)));
+    assertInvalid(
+        () ->
+            Http.clientOf(
+                FN, "https://default.example", ClientOptions.builder().userAgent(half).build()));
+    assertInvalid(() -> Ibge.listMunicipalities(half));
+    assertInvalid(() -> Ibge.getMunicipality(half));
+    assertInvalid(() -> Ibge.getCnae(half));
+    assertEquals(
+        ApiErrorKind.INVALID_INPUT,
+        assertThrows(
+                BrasilInterfaceApiException.class, () -> BcbSgs.getSeries(433, half, "2024-01-01"))
+            .getKind());
   }
 
   @Test

@@ -40,40 +40,40 @@ final class Generated {
     var code = Adapter.number(args, 0);
     var startDate = Adapter.text(args, 1);
     var endDate = Adapter.text(args, 2);
-    var options = Adapter.clientOptions(o);
+    var options = Adapter.clientOptions("bcbSgs.getSeries", o);
     var result = BcbSgs.getSeries(code, startDate, endDate, options);
     return result.stream().map(Generated::seriesPointJson).toList();
   }
 
   private static @Nullable Object ibgeListStates(Map<?, ?> o) {
-    var options = Adapter.clientOptions(o);
+    var options = Adapter.clientOptions("ibge.listStates", o);
     var result = Ibge.listStates(options);
     return result.stream().map(Generated::stateJson).toList();
   }
 
   private static @Nullable Object ibgeListRegions(Map<?, ?> o) {
-    var options = Adapter.clientOptions(o);
+    var options = Adapter.clientOptions("ibge.listRegions", o);
     var result = Ibge.listRegions(options);
     return result.stream().map(Generated::regionJson).toList();
   }
 
   private static @Nullable Object ibgeListMunicipalities(List<?> args, Map<?, ?> o) {
     var uf = Adapter.text(args, 0);
-    var options = Adapter.clientOptions(o);
+    var options = Adapter.clientOptions("ibge.listMunicipalities", o);
     var result = Ibge.listMunicipalities(uf, options);
     return result.stream().map(Generated::municipalityJson).toList();
   }
 
   private static @Nullable Object ibgeGetMunicipality(List<?> args, Map<?, ?> o) {
     var code = Adapter.text(args, 0);
-    var options = Adapter.clientOptions(o);
+    var options = Adapter.clientOptions("ibge.getMunicipality", o);
     var result = Ibge.getMunicipality(code, options);
     return Adapter.orNull(result.map(Generated::municipalityJson));
   }
 
   private static @Nullable Object ibgeGetCnae(List<?> args, Map<?, ?> o) {
     var code = Adapter.text(args, 0);
-    var options = Adapter.clientOptions(o);
+    var options = Adapter.clientOptions("ibge.getCnae", o);
     var result = Ibge.getCnae(code, options);
     return Adapter.orNull(result.map(Generated::cnaeSubclassJson));
   }

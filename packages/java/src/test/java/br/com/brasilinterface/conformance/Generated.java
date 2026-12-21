@@ -123,7 +123,7 @@ final class Generated {
   private static @Nullable Object boletoGetInfo(List<?> args, Map<?, ?> o) {
     var value = Adapter.text(args, 0);
     var b = Boleto.GetInfoOptions.builder();
-    Adapter.string(o, "asOf").ifPresent(b::asOf);
+    Adapter.string("boleto.getInfo", o, "asOf").ifPresent(b::asOf);
     var options = b.build();
     var result = Boleto.getInfo(value, options);
     return boletoInfoJson(result);
@@ -160,7 +160,7 @@ final class Generated {
 
   private static @Nullable Object cnpjGenerate(Map<?, ?> o) {
     var b = Cnpj.GenerateOptions.builder();
-    Adapter.flag(o, "formatted").ifPresent(b::formatted);
+    Adapter.flag("cnpj.generate", o, "formatted").ifPresent(b::formatted);
     var options = b.build();
     return Cnpj.generate(options);
   }
@@ -173,7 +173,7 @@ final class Generated {
   private static @Nullable Object cpfFormat(List<?> args, Map<?, ?> o) {
     var value = Adapter.text(args, 0);
     var b = Cpf.FormatOptions.builder();
-    Adapter.flag(o, "obfuscate").ifPresent(b::obfuscate);
+    Adapter.flag("cpf.format", o, "obfuscate").ifPresent(b::obfuscate);
     var options = b.build();
     return Cpf.format(value, options);
   }
@@ -185,7 +185,7 @@ final class Generated {
 
   private static @Nullable Object cpfGenerate(Map<?, ?> o) {
     var b = Cpf.GenerateOptions.builder();
-    Adapter.flag(o, "formatted").ifPresent(b::formatted);
+    Adapter.flag("cpf.generate", o, "formatted").ifPresent(b::formatted);
     var options = b.build();
     return Cpf.generate(options);
   }
@@ -204,7 +204,7 @@ final class Generated {
   private static @Nullable Object currencyConvertToWords(List<?> args, Map<?, ?> o) {
     var value = Adapter.text(args, 0);
     var b = BrCurrency.ConvertToWordsOptions.builder();
-    Adapter.choice(o, "fourteen", Fourteen.class).ifPresent(b::fourteen);
+    Adapter.choice("currency.convertToWords", o, "fourteen", Fourteen.class).ifPresent(b::fourteen);
     var options = b.build();
     return BrCurrency.convertToWords(value, options);
   }
@@ -212,7 +212,7 @@ final class Generated {
   private static @Nullable Object dateIsHoliday(List<?> args, Map<?, ?> o) {
     var date = Adapter.text(args, 0);
     var b = BrDate.IsHolidayOptions.builder();
-    Adapter.string(o, "uf").ifPresent(b::uf);
+    Adapter.string("date.isHoliday", o, "uf").ifPresent(b::uf);
     var options = b.build();
     return BrDate.isHoliday(date, options);
   }
@@ -220,7 +220,7 @@ final class Generated {
   private static @Nullable Object dateGetHolidays(List<?> args, Map<?, ?> o) {
     var year = Adapter.number(args, 0);
     var b = BrDate.GetHolidaysOptions.builder();
-    Adapter.string(o, "uf").ifPresent(b::uf);
+    Adapter.string("date.getHolidays", o, "uf").ifPresent(b::uf);
     var options = b.build();
     var result = BrDate.getHolidays(year, options);
     return result.stream().map(Generated::holidayJson).toList();
@@ -230,7 +230,7 @@ final class Generated {
     var value = Adapter.text(args, 0);
     var uf = Adapter.text(args, 1);
     var b = Ie.IsValidOptions.builder();
-    Adapter.choice(o, "mode", Mode.class).ifPresent(b::mode);
+    Adapter.choice("ie.isValid", o, "mode", Mode.class).ifPresent(b::mode);
     var options = b.build();
     return Ie.isValid(value, uf, options);
   }
@@ -277,7 +277,7 @@ final class Generated {
 
   private static @Nullable Object pisGenerate(Map<?, ?> o) {
     var b = Pis.GenerateOptions.builder();
-    Adapter.flag(o, "formatted").ifPresent(b::formatted);
+    Adapter.flag("pis.generate", o, "formatted").ifPresent(b::formatted);
     var options = b.build();
     return Pis.generate(options);
   }
@@ -310,7 +310,7 @@ final class Generated {
   private static @Nullable Object voterIdIsValid(List<?> args, Map<?, ?> o) {
     var value = Adapter.text(args, 0);
     var b = VoterId.IsValidOptions.builder();
-    Adapter.choice(o, "mode", Mode.class).ifPresent(b::mode);
+    Adapter.choice("voterId.isValid", o, "mode", Mode.class).ifPresent(b::mode);
     var options = b.build();
     return VoterId.isValid(value, options);
   }

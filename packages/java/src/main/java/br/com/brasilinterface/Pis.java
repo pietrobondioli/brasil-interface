@@ -12,7 +12,13 @@ public final class Pis {
   private Pis() {}
 
   /** Options for {@link #generate(GenerateOptions)}. */
-  public record GenerateOptions(boolean formatted) {
+  public static final class GenerateOptions {
+    private final boolean formatted;
+
+    private GenerateOptions(boolean formatted) {
+      this.formatted = formatted;
+    }
+
     /** A builder with every option at its default. */
     public static Builder builder() {
       return new Builder();
@@ -59,7 +65,7 @@ public final class Pis {
 
   /** A random valid PIS, masked when {@code formatted} is set (pis.R9). Test data only. */
   public static String generate(GenerateOptions options) {
-    boolean formatted = options != null && options.formatted();
+    boolean formatted = options != null && options.formatted;
     String s;
     do {
       s = build();

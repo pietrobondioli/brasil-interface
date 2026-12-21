@@ -18,10 +18,11 @@ public final class VoterId {
   public record VoterIdInfo(String uf) {}
 
   /** Options for {@link #isValid(String, IsValidOptions)}. */
-  public record IsValidOptions(Mode mode) {
-    /** Replaces a null mode with {@link Mode#PERMISSIVE}. */
-    public IsValidOptions(Mode mode) {
-      this.mode = mode == null ? Mode.PERMISSIVE : mode;
+  public static final class IsValidOptions {
+    private final Mode mode;
+
+    private IsValidOptions(Mode mode) {
+      this.mode = mode;
     }
 
     /** A builder with every option at its default. */
@@ -37,7 +38,7 @@ public final class VoterId {
 
       /** {@link Mode#PERMISSIVE} accepts both digits for remainder 0 in UF 01 and 02 (R7). */
       public Builder mode(Mode value) {
-        this.mode = value;
+        this.mode = value == null ? Mode.PERMISSIVE : value;
         return this;
       }
 
@@ -55,9 +56,9 @@ public final class VoterId {
     return isValid(value, IsValidOptions.builder().build());
   }
 
-  /** Whether the value is a valid voter ID in {@code options.mode()} (voterId.R8). */
+  /** Whether the value is a valid voter ID in {@code options.mode} (voterId.R8). */
   public static boolean isValid(String value, IsValidOptions options) {
-    Mode mode = options == null ? Mode.PERMISSIVE : options.mode();
+    Mode mode = options == null ? Mode.PERMISSIVE : options.mode;
     return Normalise.canonical(value, SHAPE)
         .filter(s -> ufOk(s) && checkDigitsOk(s, mode))
         .isPresent();

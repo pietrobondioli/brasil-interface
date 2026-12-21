@@ -18,7 +18,13 @@ public final class BrDate {
    * Options for {@link #isHoliday(String, IsHolidayOptions)}. An absent UF means national holidays
    * only.
    */
-  public record IsHolidayOptions(Optional<String> uf) {
+  public static final class IsHolidayOptions {
+    private final Optional<String> uf;
+
+    private IsHolidayOptions(Optional<String> uf) {
+      this.uf = uf;
+    }
+
     /** A builder with every option at its default. */
     public static Builder builder() {
       return new Builder();
@@ -47,7 +53,13 @@ public final class BrDate {
    * Options for {@link #getHolidays(long, GetHolidaysOptions)}. An absent UF means national
    * holidays only.
    */
-  public record GetHolidaysOptions(Optional<String> uf) {
+  public static final class GetHolidaysOptions {
+    private final Optional<String> uf;
+
+    private GetHolidaysOptions(Optional<String> uf) {
+      this.uf = uf;
+    }
+
     /** A builder with every option at its default. */
     public static Builder builder() {
       return new Builder();
@@ -90,7 +102,7 @@ public final class BrDate {
   /** Whether the date is a holiday for the UF given, or national only (date.R1 to R5). */
   public static boolean isHoliday(String date, IsHolidayOptions options) {
     List<HolidayRow> rows =
-        rowsFor("date.isHoliday", options == null ? Optional.empty() : options.uf());
+        rowsFor("date.isHoliday", options == null ? Optional.empty() : options.uf);
     if (IsoDate.parseDay(date).isEmpty()) {
       return false;
     }
@@ -106,7 +118,7 @@ public final class BrDate {
   /** The holidays of a year for the UF given, or national only, sorted by date (date.R6 to R10). */
   public static List<Holiday> getHolidays(long year, GetHolidaysOptions options) {
     String fn = "date.getHolidays";
-    List<HolidayRow> rows = rowsFor(fn, options == null ? Optional.empty() : options.uf());
+    List<HolidayRow> rows = rowsFor(fn, options == null ? Optional.empty() : options.uf);
     if (year < 1 || year > 9999) {
       throw BrasilInterfaceException.badArgument(fn, "year", fn + ": year must be 1 to 9999");
     }

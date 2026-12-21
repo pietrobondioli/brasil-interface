@@ -55,7 +55,13 @@ public final class BrCurrency {
   private BrCurrency() {}
 
   /** Options for {@link #convertToWords(String, ConvertToWordsOptions)}. */
-  public record ConvertToWordsOptions(Fourteen fourteen) {
+  public static final class ConvertToWordsOptions {
+    private final Fourteen fourteen;
+
+    private ConvertToWordsOptions(Fourteen fourteen) {
+      this.fourteen = fourteen;
+    }
+
     /** A builder with every option at its default. */
     public static Builder builder() {
       return new Builder();
@@ -69,7 +75,7 @@ public final class BrCurrency {
 
       /** The spelling of 14 in every place it appears. Default {@code QUATORZE}. */
       public Builder fourteen(Fourteen value) {
-        this.fourteen = value;
+        this.fourteen = value == null ? Fourteen.QUATORZE : value;
         return this;
       }
 
@@ -98,7 +104,7 @@ public final class BrCurrency {
   public static String convertToWords(String value, ConvertToWordsOptions options) {
     String fn = "currency.convertToWords";
     String fourteen =
-        options == null || options.fourteen() == Fourteen.QUATORZE ? "quatorze" : "catorze";
+        options == null || options.fourteen == Fourteen.QUATORZE ? "quatorze" : "catorze";
     Amount a = amountOf(fn, value);
     if (a.whole().length() > MAX_DIGITS) {
       throw new BrasilInterfaceException(

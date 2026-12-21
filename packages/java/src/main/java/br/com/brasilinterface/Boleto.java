@@ -32,7 +32,13 @@ public final class Boleto {
    * Options for {@link #getInfo(String, GetInfoOptions)}. An absent {@code asOf} is the last known
    * cycle.
    */
-  public record GetInfoOptions(Optional<String> asOf) {
+  public static final class GetInfoOptions {
+    private final Optional<String> asOf;
+
+    private GetInfoOptions(Optional<String> asOf) {
+      this.asOf = asOf;
+    }
+
     /** A builder with every option at its default. */
     public static Builder builder() {
       return new Builder();
@@ -95,7 +101,7 @@ public final class Boleto {
 
   /** The fields of a payment slip (boleto.R13 to R22). */
   public static BoletoInfo getInfo(String value, GetInfoOptions options) {
-    Optional<String> asOf = options == null ? Optional.empty() : options.asOf();
+    Optional<String> asOf = options == null ? Optional.empty() : options.asOf;
     checkAsOf(asOf);
     Reading reading =
         read(value)

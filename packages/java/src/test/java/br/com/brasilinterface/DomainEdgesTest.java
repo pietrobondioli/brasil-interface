@@ -36,6 +36,9 @@ class DomainEdgesTest {
   void nullOptionsMeanTheDefaults() {
     BiFunction<String, BrCurrency.ConvertToWordsOptions, String> words = BrCurrency::convertToWords;
     assertEquals("quatorze reais", words.apply("14", null));
+    Function<Fourteen, BrCurrency.ConvertToWordsOptions.Builder> fourteen =
+        BrCurrency.ConvertToWordsOptions.builder()::fourteen;
+    assertEquals("quatorze reais", BrCurrency.convertToWords("14", fourteen.apply(null).build()));
     BiFunction<String, BrDate.IsHolidayOptions, Boolean> holiday = BrDate::isHoliday;
     assertTrue(holiday.apply("2026-01-01", null));
     BiFunction<Long, BrDate.GetHolidaysOptions, List<BrDate.Holiday>> holidays =
@@ -190,17 +193,25 @@ class DomainEdgesTest {
   }
 
   @Test
-  void optionBuildersKeepWhatTheyAreGiven() {
-    assertEquals(Mode.STRICT, Ie.IsValidOptions.builder().mode(Mode.STRICT).build().mode());
-    assertTrue(Pis.GenerateOptions.builder().formatted(true).build().formatted());
-    assertTrue(Cnpj.GenerateOptions.builder().formatted(true).build().formatted());
-    assertEquals(Optional.of("SP"), BrDate.IsHolidayOptions.builder().uf("SP").build().uf());
+  void optionsReachTheFunction() {
+    assertTrue(
+        Ie.isValid("110.042.490.114", "SP", Ie.IsValidOptions.builder().mode(Mode.STRICT).build()));
+    assertEquals(14, Pis.generate(Pis.GenerateOptions.builder().formatted(true).build()).length());
     assertEquals(
-        Fourteen.CATORZE,
-        BrCurrency.ConvertToWordsOptions.builder().fourteen(Fourteen.CATORZE).build().fourteen());
+        18, Cnpj.generate(Cnpj.GenerateOptions.builder().formatted(true).build()).length());
+    // 9 July is a holiday in SP only.
+    assertFalse(BrDate.isHoliday("2026-07-09"));
+    assertTrue(BrDate.isHoliday("2026-07-09", BrDate.IsHolidayOptions.builder().uf("SP").build()));
     assertEquals(
-        Optional.of("2026-06-15"),
-        Boleto.GetInfoOptions.builder().asOf("2026-06-15").build().asOf());
+        "catorze reais",
+        BrCurrency.convertToWords(
+            "14", BrCurrency.ConvertToWordsOptions.builder().fourteen(Fourteen.CATORZE).build()));
+    assertEquals(
+        Optional.of("2000-07-03"),
+        Boleto.getInfo(
+                "00193100000000123450123456789012345678901234",
+                Boleto.GetInfoOptions.builder().asOf("2000-07-03").build())
+            .dueDate());
   }
 
   @Test

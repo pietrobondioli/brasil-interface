@@ -11,7 +11,10 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import org.jspecify.annotations.Nullable;
 
-/** JSON to Java conversions for the generated dispatch. A value of the wrong JSON type crashes. */
+/**
+ * JSON to Java conversions for the generated dispatch. An argument of the wrong JSON type crashes;
+ * an option of the wrong type is {@code invalid_argument} naming it.
+ */
 final class Adapter {
   private Adapter() {}
 
@@ -54,14 +57,41 @@ final class Adapter {
     return Optional.ofNullable((String) options.get(key));
   }
 
-  /** A boolean option, or empty when the request leaves it out. */
-  static Optional<Boolean> flag(Map<?, ?> options, String key) {
-    return Optional.ofNullable((Boolean) options.get(key));
+  /** An optional text option, or empty when the request leaves it out or sends null (C-OPT-2). */
+  static Optional<String> string(String fn, Map<?, ?> options, String key) {
+    return option(fn, options, key, String.class);
   }
 
-  /** An enum option from its JSON string (lower case), or empty when left out. */
-  static <E extends Enum<E>> Optional<E> choice(Map<?, ?> options, String key, Class<E> type) {
-    return string(options, key).map(v -> Enum.valueOf(type, v.toUpperCase(Locale.ROOT)));
+  /** A boolean option, or empty when the request leaves it out. A Java boolean is never null. */
+  static Optional<Boolean> flag(String fn, Map<?, ?> options, String key) {
+    if (options.containsKey(key) && options.get(key) == null) {
+      throw Boundary.invalid(fn, key, key + " must be true or false");
+    }
+    return option(fn, options, key, Boolean.class);
+  }
+
+  /**
+   * An enum option from its JSON string, or empty when left out or null (C-OPT-2). The string is
+   * exact, lower case; one that names no variant crashes.
+   */
+  static <E extends Enum<E>> Optional<E> choice(
+      String fn, Map<?, ?> options, String key, Class<E> type) {
+    return string(fn, options, key)
+        .map(
+            text ->
+                Arrays.stream(type.getEnumConstants())
+                    .filter(e -> e.name().toLowerCase(Locale.ROOT).equals(text))
+                    .findFirst()
+                    .orElseThrow());
+  }
+
+  /** The option as a {@code type}. A value of any other JSON type is {@code invalid_argument}. */
+  private static <T> Optional<T> option(String fn, Map<?, ?> options, String key, Class<T> type) {
+    Object value = options.get(key);
+    if (value != null && !type.isInstance(value)) {
+      throw Boundary.invalid(fn, key, key + " has the wrong type");
+    }
+    return Optional.ofNullable(value).map(type::cast);
   }
 
   /** The JSON value of an optional library value: its content, or null when it is empty. */

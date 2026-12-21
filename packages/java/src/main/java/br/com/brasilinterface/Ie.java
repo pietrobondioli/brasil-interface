@@ -15,7 +15,9 @@ public final class Ie {
   private Ie() {}
 
   /** Options for {@link #isValid(String, String, IsValidOptions)}. */
-  public record IsValidOptions(Mode mode) {
+  public static final class IsValidOptions {
+    private IsValidOptions() {}
+
     /** A builder with every option at its default. */
     public static Builder builder() {
       return new Builder();
@@ -23,22 +25,19 @@ public final class Ie {
 
     /** Builds an {@link IsValidOptions}. */
     public static final class Builder {
-      private Mode mode = Mode.PERMISSIVE;
-
       private Builder() {}
 
       /**
-       * Permissive or strict. Both SP forms are current, so it changes nothing (ie.R8). Default
-       * permissive.
+       * Permissive or strict. Both SP forms are current, so it changes nothing (ie.R8) and the
+       * value is not kept. Default permissive.
        */
       public Builder mode(Mode value) {
-        this.mode = value;
         return this;
       }
 
       /** Builds the options. */
       public IsValidOptions build() {
-        return new IsValidOptions(mode);
+        return new IsValidOptions();
       }
     }
   }

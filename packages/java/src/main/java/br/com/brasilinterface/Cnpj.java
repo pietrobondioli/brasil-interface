@@ -15,7 +15,13 @@ public final class Cnpj {
   private Cnpj() {}
 
   /** Options for {@link #generate(GenerateOptions)}. */
-  public record GenerateOptions(boolean formatted) {
+  public static final class GenerateOptions {
+    private final boolean formatted;
+
+    private GenerateOptions(boolean formatted) {
+      this.formatted = formatted;
+    }
+
     /** A builder with every option at its default. */
     public static Builder builder() {
       return new Builder();
@@ -62,7 +68,7 @@ public final class Cnpj {
 
   /** A random valid CNPJ, masked when {@code formatted} is set (cnpj.R11). Test data only. */
   public static String generate(GenerateOptions options) {
-    boolean formatted = options != null && options.formatted();
+    boolean formatted = options != null && options.formatted;
     String s = build();
     return formatted ? Digits.mask(MASK, s) : s;
   }
