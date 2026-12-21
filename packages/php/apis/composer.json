@@ -1,0 +1,15 @@
+{
+    "name": "brasil-interface/apis",
+    "description": "Clients for public Brazilian APIs: Banco Central time series (SGS) and IBGE localities and CNAE.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "ext-curl": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "BrasilInterface\\Apis\\": "src/"
+        }
+    }
+}

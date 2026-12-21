@@ -67,6 +67,21 @@ final class NormaliseTest extends TestCase
         self::assertNull(Normalise::canonical(str_repeat('a', 257), '', '/\\Aa+\\z/'));
     }
 
+    public function testTrimAndCollapseKeepTheValueSpacesOnly(): void
+    {
+        self::assertSame('a b', Normalise::collapse("  a \u{3000}\t b  "));
+        self::assertSame('a', Normalise::trim("\u{2028}a\u{202f}"));
+        self::assertNull(Normalise::bounded(42));
+        self::assertNull(Normalise::bounded(str_repeat('a', 257)));
+    }
+
+    public function testNonStringsAndWrongShapesAreNull(): void
+    {
+        self::assertNull(Normalise::canonical(42, '', '/x/'));
+        self::assertNull(Normalise::canonical('abc', '', '/\\Ax\\z/'));
+        self::assertSame('ABC', Normalise::canonical('abc', '', '/\\AABC\\z/', upper: true));
+    }
+
     /**
      * A PCRE limit is not bad input: it surfaces as a LogicException, never as a null that looks like invalid input.
      * The pattern is compiled once per process with the limit in force, so this runs in its own process.

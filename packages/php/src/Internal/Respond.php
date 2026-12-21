@@ -15,11 +15,11 @@ final class Respond
     public static function line(string $line): array
     {
         try {
-            $req = json_decode($line, true, 512, JSON_THROW_ON_ERROR);
-            $fn = is_array($req) ? ($req['fn'] ?? null) : null;
-            $args = is_array($req) ? ($req['args'] ?? []) : [];
-            $options = is_array($req) ? ($req['options'] ?? []) : [];
-            if (!is_string($fn) || !is_array($args) || !is_array($options)) {
+            $req = \json_decode($line, true, 512, JSON_THROW_ON_ERROR);
+            $fn = \is_array($req) ? ($req['fn'] ?? null) : null;
+            $args = \is_array($req) ? ($req['args'] ?? []) : [];
+            $options = \is_array($req) ? ($req['options'] ?? []) : [];
+            if (!\is_string($fn) || !\is_array($args) || !\is_array($options)) {
                 throw new \LogicException('malformed request');
             }
 

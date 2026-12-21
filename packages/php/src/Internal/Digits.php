@@ -13,7 +13,7 @@ final class Digits
     /** Character value: code minus 48, so 0-9 give 0-9 and A-Z give 17-42 (CNPJ R4). */
     public static function value(string $s, int $i): int
     {
-        return ord($s[$i]) - 48;
+        return \ord($s[$i]) - 48;
     }
 
     /**
@@ -42,7 +42,7 @@ final class Digits
 
     public static function allSame(string $s): bool
     {
-        return count(array_unique(str_split($s))) === 1;
+        return \count(\array_unique(\str_split($s))) === 1;
     }
 
     /** $n characters drawn uniformly from $alphabet, with random_int. */
@@ -50,7 +50,7 @@ final class Digits
     {
         $out = '';
         for ($i = 0; $i < $n; $i++) {
-            $out .= $alphabet[Random::int(0, strlen($alphabet) - 1)];
+            $out .= $alphabet[Random::int(0, \strlen($alphabet) - 1)];
         }
 
         return $out;
@@ -61,7 +61,7 @@ final class Digits
     {
         $out = '';
         $next = 0;
-        foreach (str_split($pattern) as $c) {
+        foreach (\str_split($pattern) as $c) {
             if ($c === 'd') {
                 $out .= $chars[$next];
                 $next++;

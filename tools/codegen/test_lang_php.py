@@ -1,9 +1,13 @@
-"""Tests for the PHP backend: registry arms, helpers, signature pins, data files and the rendered files."""
+"""Tests for the PHP backend: every branch of langs/php.py, and the exact text it writes."""
 
 import pytest
 
 from tools.codegen import model
 from tools.codegen.langs import php
+
+CORE = php.PACKAGES["core"]
+APIS = php.PACKAGES["apis"]
+INFO = {"code": "string", "note": "optional<string>"}
 
 
 def make_fn(
@@ -12,7 +16,7 @@ def make_fn(
     options: list[model.Option] | None = None,
     returns: str = "bool",
 ) -> model.Function:
-    """Return a demo function with the given parameters, options and return type."""
+    """Return function demo.<op>; one string parameter unless `params` is given."""
     return model.Function(
         id=f"demo.{op}",
         domain="demo",
@@ -29,172 +33,239 @@ def make_fn(
     )
 
 
-def make_domain(functions: list[model.Function], data: dict[str, model.DataTable] | None = None) -> model.Domain:
-    """Return a demo domain with the given functions and data tables."""
+def make_domain(
+    functions: list[model.Function] | None = None,
+    data: dict[str, model.DataTable] | None = None,
+    types: dict[str, dict[str, str]] | None = None,
+    *,
+    network: bool = False,
+) -> model.Domain:
+    """Return domain demo with the given functions, data and record types. `network` makes it an apis domain."""
     contract: model.Contract = {
         "title": {"en": "Demo"},
         "summary": {"en": "Demo."},
         "rules": [],
-        "functions": {},
+        "functions": {
+            "check": {
+                "kind": "network" if network else "predicate",
+                "summary": {"en": "Checks."},
+                "params": [],
+                "returns": {},
+                "rules": [],
+                "errors": [],
+            },
+        },
         "cases": [],
     }
     if data is not None:
         contract["data"] = data
-    return model.Domain("demo", contract, functions, {})
+    return model.Domain("demo", contract, functions or [], types or {})
 
 
-def test_lit_writes_bools_strings_and_nested_lists() -> None:
+def test_lit_writes_null_bools_numbers_and_strings() -> None:
+    assert php.lit(None) == "null"
     assert php.lit(v=True) == "true"
     assert php.lit(v=False) == "false"
+    assert php.lit(7) == "7"
     assert php.lit("DF") == "'DF'"
+
+
+def test_lit_escapes_a_quote_and_a_backslash() -> None:
+    assert php.lit("it's") == "'it\\'s'"
+    assert php.lit("a\\b") == "'a\\\\b'"
+
+
+def test_lit_writes_a_list_and_a_nested_list() -> None:
+    assert php.lit([]) == "[]"
     assert php.lit(["DF", ["GO"]]) == "['DF', ['GO']]"
 
 
-def test_lit_refuses_a_string_with_a_quote_or_a_backslash() -> None:
-    with pytest.raises(SystemExit, match="unsupported value"):
-        php.lit("it's")
-    with pytest.raises(SystemExit, match="unsupported value"):
-        php.lit("a\\b")
+def test_php_type_maps_scalars_lists_optionals_and_records_to_the_package_class() -> None:
+    assert php.php_type(CORE, "decimal") == "string"
+    assert php.php_type(CORE, "int") == "int"
+    assert php.php_type(CORE, "list<string>") == "list<string>"
+    assert php.php_type(CORE, "optional<string>") == "string|null"
+    assert php.php_type(CORE, "record<Info>") == r"\BrasilInterface\Info"
+    assert php.php_type(APIS, "record<Info>") == r"\BrasilInterface\Apis\Info"
+    assert php.php_type(CORE, "list<record<Info>>") == r"list<\BrasilInterface\Info>"
 
 
-def test_lit_refuses_a_number() -> None:
-    with pytest.raises(SystemExit, match="unsupported value 1"):
-        php.lit(1)
+def test_php_type_refuses_a_type_with_no_php_form() -> None:
+    with pytest.raises(SystemExit, match="no PHP type for martian"):
+        php.php_type(CORE, "martian")
 
 
-def test_ret_type_maps_scalars_and_records_to_the_package_class() -> None:
-    assert php.ret_type("string") == "string"
-    assert php.ret_type("bool") == "bool"
-    assert php.ret_type("record<Cpf>") == "\\BrasilInterface\\Cpf"
-
-
-def test_ret_type_refuses_an_unknown_type() -> None:
-    with pytest.raises(SystemExit, match="no PHP type for int"):
-        php.ret_type("int")
-
-
-def test_helper_is_text_for_an_enum_and_flag_for_a_bool() -> None:
+def test_helper_reads_a_flag_a_number_an_enum_and_text() -> None:
+    assert php.helper(model.Option("formatted", "bool", default=False)) == "flag"
+    assert php.helper(model.Option("timeout", "int", default=10)) == "seconds"
     assert php.helper(model.Option("mode", "enum<strict,loose>", default="strict")) == "text"
-    assert php.helper(model.Option("obfuscate", "bool", default=False)) == "flag"
+    assert php.helper(model.Option("base_url", "string", default=None)) == "optionalText"
 
 
-def test_call_passes_positional_arguments_then_named_options() -> None:
-    fn = make_fn(options=[model.Option("obfuscate", "bool", default=False)])
-    assert php.call(make_domain([]), fn) == (
-        "Demo::check($args[0], obfuscate: self::flag('demo.check', $options, 'obfuscate', false))"
-    )
+def test_default_is_null_for_optional_text_and_the_contract_value_otherwise() -> None:
+    assert php.default(model.Option("base_url", "string", default="x")) is None
+    assert php.default(model.Option("formatted", "bool", default=False)) is False
 
 
-def test_call_without_options_has_only_positional_arguments() -> None:
-    fn = make_fn(params=[])
-    assert php.call(make_domain([]), fn) == "Demo::check()"
-
-
-def test_helper_lines_for_a_flag_check_the_bool_type() -> None:
-    lines = php.helper_lines("flag")
-    assert lines[1] == "    private static function flag(string $fn, array $options, string $name, bool $default): bool"
-    assert "        if (is_bool($value)) {" in lines
-    assert any("must be true or false" in line for line in lines)
-
-
-def test_helper_lines_for_text_check_the_string_type() -> None:
-    lines = php.helper_lines("text")
-    assert (
-        lines[1]
-        == "    private static function text(string $fn, array $options, string $name, string $default): string"
-    )
-    assert "        if (is_string($value)) {" in lines
-    assert any("must be a string" in line for line in lines)
-
-
-def test_helpers_are_only_the_kinds_the_options_use() -> None:
-    assert php.helpers([make_domain([make_fn()])]) == []
-    flag_only = make_fn(options=[model.Option("obfuscate", "bool", default=False)])
-    assert [line for line in php.helpers([make_domain([flag_only])]) if "function" in line] == [
-        "    private static function flag(string $fn, array $options, string $name, bool $default): bool"
+def test_call_passes_the_arguments_then_the_options_by_name() -> None:
+    options = [
+        model.Option("formatted", "bool", default=False),
+        model.Option("base_url", "string", default=None),
     ]
-    both = make_fn(
+    fn = make_fn(
+        params=[{"name": "info", "type": "record<Info>"}, {"name": "value", "type": "string"}],
+        options=options,
+    )
+    assert php.call(make_domain(), fn) == (
+        "Demo::check(self::info('demo.check', $args[0]), $args[1], "
+        "formatted: self::flag('demo.check', $options, 'formatted', false), "
+        "base_url: self::optionalText('demo.check', $options, 'base_url', null))"
+    )
+
+
+def test_helper_lines_checks_the_type_and_throws_invalid_argument() -> None:
+    for name, (typ, test, want) in php.HELPERS.items():
+        text = "\n".join(php.helper_lines(CORE, name))
+        signature = f"    private static function {name}(string $fn, array $given, string $name, {typ} $default): {typ}"
+        assert signature in text
+        assert f"        if ({test}) {{" in text
+        assert f'{want}");' in text
+        assert r"\BrasilInterface\BrasilInterfaceException(" in text
+
+
+def test_helper_lines_uses_the_apis_exception_in_the_apis_package() -> None:
+    text = "\n".join(php.helper_lines(APIS, "flag"))
+    assert r"\BrasilInterface\Apis\BrasilInterfaceApiException(" in text
+    assert r"\BrasilInterface\Apis\ApiErrorKind::InvalidArgument" in text
+
+
+def test_field_helper_reads_an_optional_field_as_optional_text() -> None:
+    assert php.field_helper("string") == "text"
+    assert php.field_helper("optional<string>") == "optionalText"
+
+
+def test_record_lines_reads_each_field_and_defaults_an_absent_optional_to_null() -> None:
+    assert php.record_lines(CORE, make_domain(types={"Info": INFO}), "Info") == [
+        r"    private static function info(string $fn, mixed $json): \BrasilInterface\Info",
+        "    {",
+        "        if (!is_array($json)) {",
+        r'            throw new \LogicException("{$fn}: the argument is not an object");',
+        "        }",
+        "",
+        r"        return new \BrasilInterface\Info(",
+        "            code: self::text($fn, $json, 'code', ''),",
+        "            note: self::optionalText($fn, $json, 'note', null),",
+        "        );",
+        "    }",
+        "",
+    ]
+
+
+def test_helpers_writes_only_the_readers_and_records_in_use() -> None:
+    fn = make_fn(
+        params=[{"name": "info", "type": "record<Info>"}],
+        options=[model.Option("formatted", "bool", default=False)],
+    )
+    text = "\n".join(php.helpers(CORE, [make_domain([fn], types={"Info": INFO})]))
+    assert "private static function info(" in text
+    assert "private static function flag(" in text
+    assert "private static function text(" in text
+    assert "private static function optionalText(" in text
+    assert "private static function seconds(" not in text
+
+
+def test_helpers_is_empty_for_a_function_with_no_record_or_option() -> None:
+    assert php.helpers(CORE, [make_domain([make_fn()])]) == []
+
+
+def test_registry_has_one_arm_per_function_and_a_default_that_throws() -> None:
+    fn = make_fn(options=[model.Option("formatted", "bool", default=False)])
+    text = php.registry(CORE, [make_domain([fn])])
+    assert f"// {model.HEADER}" in text
+    assert "namespace BrasilInterface\\Generated;" in text
+    assert "use BrasilInterface\\Demo;" in text
+    arm = "'demo.check' => Demo::check($args[0], formatted: self::flag('demo.check', $options, 'formatted', false)),"
+    assert f"            {arm}" in text
+    assert r'            default => throw new \LogicException("unknown function: {$fn}"),' in text
+
+
+def test_pin_gives_a_typed_closure_for_each_argument_option_and_return() -> None:
+    fn = make_fn(
+        params=[{"name": "value", "type": "string"}, {"name": "info", "type": "record<Info>"}],
         options=[
-            model.Option("obfuscate", "bool", default=False),
             model.Option("mode", "enum<strict,loose>", default="strict"),
-        ]
+            model.Option("formatted", "bool", default=False),
+        ],
+        returns="optional<record<Info>>",
     )
-    assert [line for line in php.helpers([make_domain([both])]) if "function" in line] == [
-        "    private static function flag(string $fn, array $options, string $name, bool $default): bool",
-        "    private static function text(string $fn, array $options, string $name, string $default): string",
-    ]
-
-
-def test_registry_has_the_header_one_arm_per_function_and_the_default_arm() -> None:
-    out = php.registry([make_domain([make_fn(), make_fn(op="format", params=[])])])
-    assert out.startswith(f"<?php\n\n// {model.HEADER}\n\ndeclare(strict_types=1);\n")
-    assert "            'demo.check' => Demo::check($args[0])," in out
-    assert "            'demo.format' => Demo::format()," in out
-    assert '            default => throw new \\LogicException("unknown function: {$fn}"),' in out
-    assert out.endswith("}\n")
-
-
-def test_pin_for_a_plain_function_types_every_parameter_as_mixed() -> None:
-    assert php.pin(make_domain([]), make_fn()) == [
-        "        /** @var \\Closure(mixed): bool $demoCheck */",
+    assert php.pin(CORE, make_domain([fn]), fn) == [
+        (
+            r"        /** @var \Closure(mixed, \BrasilInterface\Info, \BrasilInterface\Mode|string=, bool=): "
+            r"(\BrasilInterface\Info|null) $demoCheck */"
+        ),
         "        $demoCheck = Demo::check(...);",
     ]
 
 
-def test_pin_types_an_enum_option_as_its_enum_or_string_and_a_bool_option_as_bool() -> None:
-    fn = make_fn(
-        options=[
-            model.Option("obfuscate", "bool", default=False),
-            model.Option("mode", "enum<strict,loose>", default="strict"),
-        ]
-    )
-    assert php.pin(make_domain([]), fn)[0] == (
-        "        /** @var \\Closure(mixed, bool=, \\BrasilInterface\\Mode|string=): bool $demoCheck */"
-    )
+def test_pins_lists_every_closure_in_one_check_method() -> None:
+    text = php.pins(CORE, [make_domain([make_fn()])])
+    assert "final class Pins" in text
+    assert "use BrasilInterface\\Demo;" in text
+    assert "        return [\n            $demoCheck,\n        ];\n    }\n}\n" in text
 
 
-def test_pins_returns_every_closure_in_a_list() -> None:
-    out = php.pins([make_domain([make_fn(), make_fn(op="format", params=[])])])
-    assert "    /** @return list<\\Closure> */" in out
-    assert "            $demoCheck," in out
-    assert "            $demoFormat," in out
-    assert out.count("(...);") == 2
-
-
-def test_data_file_has_one_constant_per_table_with_its_values() -> None:
-    tables: dict[str, model.DataTable] = {
-        "regions": {"rule": "demo.R1", "values": {"1": ["DF"], "5": []}},
-    }
-    out = php.data_file(make_domain([], tables), tables)
-    assert out.startswith(f"<?php\n\n// {model.HEADER}\n")
-    assert (
-        "final class DemoData\n{\n    public const REGIONS = [\n        '1' => ['DF'],\n        '5' => [],\n    ];\n}\n"
-        in out
-    )
-
-
-def test_render_writes_the_registry_and_pins_and_a_data_file_only_for_tables() -> None:
-    plain = make_domain([make_fn()])
-    with_data = make_domain([make_fn()], {"regions": {"rule": "demo.R1", "values": {"1": ["DF"]}}})
-    assert sorted(php.render([plain])) == [
-        "packages/php/src/Generated/Pins.php",
-        "packages/php/src/Generated/Registry.php",
+def test_table_lines_writes_a_key_table_as_a_map() -> None:
+    table = model.KeyTable("the rule", {"DF": "x", "GO": ["a", "b"]})
+    assert php.table_lines("uf_names", table) == [
+        "    /** the rule */",
+        "    public const UF_NAMES = [",
+        "        'DF' => 'x',",
+        "        'GO' => ['a', 'b'],",
+        "    ];",
+        "",
     ]
-    assert sorted(php.render([with_data])) == [
+
+
+def test_table_lines_writes_a_row_table_with_absent_cells_as_null() -> None:
+    table = model.RowTable("the rule", ["code", "name"], [["DF", "Brasilia"], ["GO", None]], large=False)
+    assert php.table_lines("cities", table) == [
+        "    /** the rule: code, name. @var list<array{string, string|null}> */",
+        "    public const CITIES = [",
+        "        ['DF', 'Brasilia'],",
+        "        ['GO', null],",
+        "    ];",
+        "",
+    ]
+
+
+def test_table_lines_types_a_row_cell_as_string_when_no_row_is_absent() -> None:
+    table = model.RowTable("the rule", ["code"], [["DF"]], large=False)
+    assert php.table_lines("cities", table)[0] == "    /** the rule: code. @var list<array{string}> */"
+
+
+def test_data_file_holds_one_constant_per_table_in_its_own_class() -> None:
+    d = make_domain(data={"uf_names": {"rule": "the rule", "values": {"DF": "x"}}})
+    assert php.data_file(CORE, d).endswith(
+        "final class DemoData\n{\n    /** the rule */\n    public const UF_NAMES = [\n        'DF' => 'x',\n    ];\n}\n"
+    )
+
+
+def test_render_writes_each_package_and_its_data_only_when_it_has_tables() -> None:
+    core = make_domain([make_fn()], data={"uf_names": {"rule": "the rule", "values": {"DF": "x"}}})
+    apis = make_domain([make_fn()], network=True)
+    files = php.render([core, apis])
+    assert set(files) == {
+        "packages/php/src/Generated/Registry.php",
+        "packages/php/src/Generated/Pins.php",
         "packages/php/src/Generated/DemoData.php",
-        "packages/php/src/Generated/Pins.php",
-        "packages/php/src/Generated/Registry.php",
-    ]
-
-
-def test_render_of_the_real_spec_has_the_registry_pins_and_each_data_file() -> None:
-    domains = model.load()
-    out = php.render(domains)
-    with_tables = {f"packages/php/src/Generated/{php.cls(d)}Data.php" for d in domains if d.contract.get("data")}
-    assert set(out) == {
-        "packages/php/src/Generated/Registry.php",
-        "packages/php/src/Generated/Pins.php",
-        *with_tables,
+        "packages/php/apis/src/Generated/Registry.php",
+        "packages/php/apis/src/Generated/Pins.php",
     }
-    for path in with_tables:
-        assert "public const" in out[path]
+    assert all(text.startswith("<?php") for text in files.values())
+
+
+def test_render_writes_the_real_spec_for_both_packages() -> None:
+    files = php.render(model.load())
+    assert "packages/php/src/Generated/Registry.php" in files
+    assert "packages/php/apis/src/Generated/Registry.php" in files
+    assert all(f"// {model.HEADER}" in text for text in files.values())

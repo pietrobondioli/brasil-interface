@@ -1,0 +1,47 @@
+<?php
+
+declare(strict_types=1);
+
+namespace BrasilInterface\Apis\Tests;
+
+use BrasilInterface\Apis\Internal\Respond;
+use PHPUnit\Framework\TestCase;
+
+/** The eval line handler: a request that is not an object, an option of the wrong type, and an error with a Retry-After. */
+final class RespondTest extends TestCase
+{
+    public function testARequestThatIsNotAnObjectIsMalformed(): void
+    {
+        $malformed = ['crash' => 'LogicException: malformed request'];
+        self::assertSame($malformed, Respond::line('5'));
+        self::assertSame($malformed, Respond::line('null'));
+        self::assertSame($malformed, Respond::line('{"fn":"ibge.listStates","args":"x"}'));
+        self::assertSame($malformed, Respond::line('{"fn":"ibge.listStates","options":"x"}'));
+    }
+
+    public function testAnOptionOfTheWrongTypeIsInvalidArgument(): void
+    {
+        self::assertSame(
+            ['error' => ['kind' => 'invalid_argument', 'function' => 'ibge.listStates']],
+            Respond::line('{"fn":"ibge.listStates","options":{"baseUrl":5}}'),
+        );
+        self::assertSame(
+            ['error' => ['kind' => 'invalid_argument', 'function' => 'ibge.listStates']],
+            Respond::line('{"fn":"ibge.listStates","options":{"timeout":"x"}}'),
+        );
+    }
+
+    public function testRateLimitedCarriesItsRetryAfter(): void
+    {
+        $seconds = \BrasilInterface\Apis\Internal\Http::$transport;
+        \BrasilInterface\Apis\Internal\Http::$transport = static fn(): \BrasilInterface\Apis\Internal\Reply => new \BrasilInterface\Apis\Internal\Reply(429, '', '7');
+        try {
+            self::assertSame(
+                ['error' => ['kind' => 'rate_limited', 'function' => 'ibge.listStates', 'retryAfter' => 7]],
+                Respond::line('{"fn":"ibge.listStates","options":{"baseUrl":"https://api.example"}}'),
+            );
+        } finally {
+            \BrasilInterface\Apis\Internal\Http::$transport = $seconds;
+        }
+    }
+}

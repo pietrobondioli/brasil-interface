@@ -8,3 +8,6 @@ parameters:
         - bin
         - src
         - tests
+        - apis/bin
+        - apis/src
+        - apis/tests

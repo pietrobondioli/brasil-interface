@@ -7,11 +7,13 @@
     <testsuites>
         <testsuite name="unit">
             <directory>tests</directory>
+            <directory>apis/tests</directory>
         </testsuite>
     </testsuites>
     <source>
         <include>
             <directory>src</directory>
+            <directory>apis/src</directory>
         </include>
     </source>
     <php>

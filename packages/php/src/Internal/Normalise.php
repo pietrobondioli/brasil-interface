@@ -15,6 +15,41 @@ final class Normalise
     // Unicode White_Space (C-NORM-2), listed on purpose: PHP trim() keeps U+00A0 and strips NUL.
     private const WHITE_SPACE = '\x{9}-\x{d}\x{20}\x{85}\x{a0}\x{1680}\x{2000}-\x{200a}\x{2028}\x{2029}\x{202f}\x{205f}\x{3000}';
     private const TRIM = '/\A[' . self::WHITE_SPACE . ']+|[' . self::WHITE_SPACE . ']+\z/u';
+    private const SPACES = '/[' . self::WHITE_SPACE . ']+/u';
+
+    /** The C-NORM-2 trim of a string. */
+    public static function trim(string $value): string
+    {
+        return self::pcre(\preg_replace(self::TRIM, '', $value));
+    }
+
+    /** A PCRE result, or a LogicException when PCRE failed (a limit is not bad input). */
+    private static function pcre(?string $out): string
+    {
+        return $out ?? throw new \LogicException('normalise: PCRE failed (limit reached)');
+    }
+
+    /** The trimmed value with each run of white space as one space (C-NORM-10 names). */
+    public static function collapse(string $value): string
+    {
+        return self::pcre(\preg_replace(self::SPACES, ' ', self::trim($value)));
+    }
+
+    /**
+     * The trimmed value, or null when it is not a UTF-8 string or is longer than 256 code points
+     * (C-NORM-1, C-NORM-8). The length is counted before the trim.
+     */
+    public static function bounded(mixed $value): ?string
+    {
+        if (!\is_string($value) || \preg_match('//u', $value) !== 1) {
+            return null;
+        }
+        if (\mb_strlen($value, 'UTF-8') > self::MAX_CODE_POINTS) {
+            return null;
+        }
+
+        return self::trim($value);
+    }
 
     /**
      * The canonical form, or null when the value is not a UTF-8 string, is longer than 256 code points,
@@ -27,20 +62,13 @@ final class Normalise
      */
     public static function canonical(mixed $value, string $separators, string $pattern, bool $upper = false): ?string
     {
-        if (!is_string($value)) {
+        $trimmed = self::bounded($value);
+        if ($trimmed === null) {
             return null;
         }
-        if (\preg_match('//u', $value) !== 1) {
-            return null;
-        }
-        if (mb_strlen($value, 'UTF-8') > self::MAX_CODE_POINTS) {
-            return null;
-        }
-        $trimmed = \preg_replace(self::TRIM, '', $value)
-            ?? throw new \LogicException('normalise: PCRE failed to trim a valid value (limit reached)');
-        $bare = str_replace(str_split($separators), '', $trimmed);
+        $bare = \str_replace(\str_split($separators), '', $trimmed);
         if ($upper) {
-            $bare = strtoupper($bare); // ASCII only since PHP 8.2
+            $bare = \strtoupper($bare); // ASCII only since PHP 8.2
         }
 
         return \preg_match($pattern, $bare) === 1 ? $bare : null;

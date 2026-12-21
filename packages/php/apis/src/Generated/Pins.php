@@ -9,7 +9,7 @@ namespace BrasilInterface\Apis\Generated;
 use BrasilInterface\Apis\BcbSgs;
 use BrasilInterface\Apis\Ibge;
 
-/** Signature pins: PHPStan (level max) checks each closure type against its method. Tests call check(). */
+/** Signature pins: PHPStan (level max) checks each closure against its method. Tests call check(). */
 final class Pins
 {
     /** @return list<\Closure> */
