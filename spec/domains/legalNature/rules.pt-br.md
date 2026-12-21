@@ -28,7 +28,7 @@ O que as fontes **não** resolvem: os códigos, o formato deles, as descrições
 | Id | Tipo | Assinatura (canônica) | Opções | Erros |
 |---|---|---|---|---|
 | `legalNature.isValid` | predicate · **pendente** | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
-| `legalNature.getDescription` | lookup · **pendente** | `(key: string) -> Record \| none` (o registro traz a descrição) | nenhuma | `invalid_input` para chave malformada. `none` para código bem formado que não está na tabela (C-NULL-1) |
+| `legalNature.getDescription` | lookup · **pendente** | `(key: string) -> Record \| none` (o registro traz a descrição) | nenhuma | nenhum: a chave nunca gera erro. `none` para chave malformada ou que não está na tabela (C-NULL-1) |
 | `legalNature.list` | list · **pendente** | `(options?) -> list<Record>` | nenhuma (DEC-72: sem filtro genérico; `listByCategory` filtra) | nunca vazia: a tabela tem linhas |
 | `legalNature.format` | format · **pendente** | `(value: string) -> string` | nenhuma informada | Sem doc de comportamento ainda |
 | `legalNature.generate` | generate · **pendente** | `(options?) -> string` | nenhuma informada | Sem doc de comportamento ainda |
@@ -40,7 +40,7 @@ As assinaturas das funções sem doc de comportamento vêm só do tipo do catál
 
 ## Normalização
 
-- Vale C-NORM-1: códigos são strings. Um número passado como código dá `invalid_input` (lookup) ou `false` (`isValid`) em linguagens dinâmicas.
+- Vale C-NORM-1: códigos são strings. Um número passado como código dá `none` (lookup) ou `false` (`isValid`) em linguagens dinâmicas.
 - Vale C-NORM-2: remover espaços do começo e do fim.
 - Separadores, alfabeto, caixa, tamanho, zeros à esquerda e forma canônica: **não confirmado** (R7). Não dá para escrever antes de ler o PDF.
 
@@ -51,18 +51,18 @@ As assinaturas das funções sem doc de comportamento vêm só do tipo do catál
 | `legalNature.R1` | A tabela é a Tabela de Natureza Jurídica 2021 do CONCLA. É a única fonte de códigos e descrições, para todas as funções | todas | `concla-natureza-juridica` | official | read |
 | `legalNature.R2` | Os dados saem do PDF de 2021, em `data.classifications` (linhas de natureza jurídica). Um registro por código do PDF. Nenhum código ou descrição é digitado à mão. A versão dos dados é a data de publicação do PDF (C-VER-3), ainda não informada | todas | `concla-natureza-juridica`; catálogo `data.classifications` | consensus | read (tabela não lida em dados) |
 | `legalNature.R3` | `isValid(value)` dá `true` quando o valor, depois do R6, é igual a um código da tabela. Senão dá `false`. Nunca lança erro por causa do valor | isValid | `concla-natureza-juridica`; C-SIG-1 | official | read |
-| `legalNature.R4` | `getDescription(key)` devolve o registro de um código da tabela. Código bem formado que não está na tabela dá `none`. Chave vazia, não string ou malformada dá `invalid_input` | getDescription | `concla-natureza-juridica`; C-NULL-1, C-ERR-1 | convention | read |
+| `legalNature.R4` | `getDescription(key)` devolve o registro de um código da tabela. Código bem formado que não está na tabela dá `none`. Chave vazia, não string ou malformada também dá `none` | getDescription | `concla-natureza-juridica`; C-NULL-1 | convention | read |
 | `legalNature.R5` | `list()` devolve todos os registros da tabela, um por código, na ordem do PDF. Uma lista vazia nunca sai para a tabela completa. Sem filtro (DEC-72) | list | `concla-natureza-juridica`; C-NULL-2 | convention | read |
 | `legalNature.R6` | Normalização: o valor é uma string, e espaços do começo e do fim saem (C-NORM-1, C-NORM-2). Nada mais sai até o R7 ser lido | todas | C-NORM-1, C-NORM-2 | convention | - |
 | `legalNature.R7` | Formato do código: tamanho, dígitos ou letras, zeros à esquerda, separadores e caixa. Nenhuma fonte que temos informa | todas | nenhuma | nenhuma | não confirmado |
 
 ## Casos de borda
 
-- `""`: `isValid` false (R3). `getDescription` lança `invalid_input` (R4). Convenção.
+- `""`: `isValid` false (R3). `getDescription` dá `none` (R4). Convenção.
 - `"  "` (só espaços): igual a `""` depois do trim (R6). Convenção.
 - Um código do PDF com espaços em volta: mesmo resultado do código puro (R6). Dado pendente.
 - Código bem formado que não está no PDF: `isValid` false, `getDescription` `none` (R3, R4, C-NULL-1). O exemplo espera o R7.
-- Número como valor em linguagem dinâmica: `isValid` false, `getDescription` `invalid_input` (C-NORM-1).
+- Número como valor em linguagem dinâmica: `isValid` false, `getDescription` `none` (C-NORM-1, C-NULL-1).
 - Código que muda só na caixa, se os códigos tiverem letras: decidido pelo R7 (não confirmado).
 
 ## Exemplos
@@ -72,7 +72,7 @@ Nenhuma fonte que temos traz um código ou uma descrição de natureza jurídica
 | Entrada | Função | Resultado | Regras | Tipo de caso | Fonte |
 |---|---|---|---|---|---|
 | `""` | isValid | false | R3 | convention | C-SIG-1 |
-| `""` | getDescription | erro `invalid_input` | R4 | convention | C-NULL-1 |
+| `""` | getDescription | `none` | R4 | convention | C-NULL-1 |
 | sem filtro | list | todos os registros da tabela do PDF de 2021; contagem do PDF | R5 | dado pendente (official quando o PDF for lido) | `concla-natureza-juridica` |
 | um código impresso no PDF | isValid | true | R3, R6 | dado pendente | `concla-natureza-juridica` |
 | o mesmo código com espaços em volta | isValid | true | R3, R6 | dado pendente | `concla-natureza-juridica` |

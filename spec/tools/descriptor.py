@@ -250,8 +250,6 @@ def table_lookup(c, fn, args):
             keys[m["column"]] = norm_uf(v)
             continue
         if not isinstance(v, str) or len(v) > 256 or (m["fold"] and not trim(v)):  # C-NORM-1, C-NORM-8
-            if "invalid_input" in fn["errors"]:
-                raise Err("invalid_input")
             return None
         if m["fold"] is None:  # the key itself: the domain normalisation decides its shape
             s, bad = check(c, v, "permissive", full=False)
@@ -364,6 +362,8 @@ def data_errors(c, path):
                     errs.append(f"{op}: tableLookup column {m['column']} is not in {tl['table']}")
         if (fn["kind"] == "network") != ("request" in fn):
             errs.append(f"{op}: a network function needs `request`, and only a network function has one")
+        if fn["kind"] == "lookup" and set(fn["errors"]) - {"invalid_argument", "unsupported"}:
+            errs.append(f"{op}: a lookup never raises for its key, so errors may hold only invalid_argument and unsupported (C-NULL-1)")
         if fn.get("options") and "invalid_argument" not in fn["errors"]:
             errs.append(f"{op}: has options, so errors must list invalid_argument (C-OPT-1, C-OPT-2)")
     kinds = {f"{c['domain']}.{op}": fn["kind"] for op, fn in c["functions"].items()}
