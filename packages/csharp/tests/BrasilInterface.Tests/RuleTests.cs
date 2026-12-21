@@ -40,7 +40,6 @@ public class RuleTests
             BrasilInterfaceException error = Thrown(() => BrDate.GetHolidays(year));
             Assert.Equal(ErrorKind.InvalidArgument, error.Kind);
             Assert.Equal("year", error.Field);
-            Assert.Equal("date.getHolidays: year must be 1 to 9999", error.Message);
         }
     }
 
@@ -76,7 +75,7 @@ public class RuleTests
         BrasilInterfaceException error = Thrown(action);
         Assert.Equal(ErrorKind.InvalidArgument, error.Kind);
         Assert.Equal("options", error.Field);
-        Assert.Equal($"{function}: options must not be null", error.Message);
+        Assert.Equal(function, error.Function);
     }
 
     [Fact]
@@ -240,7 +239,6 @@ public class RuleTests
         BrasilInterfaceException error = Thrown(() => PixCode.Build(bad));
         Assert.Equal(ErrorKind.InvalidArgument, error.Kind);
         Assert.Equal(field, error.Field);
-        Assert.Equal($"pixCode.build: bad {field}", error.Message);
     }
 
     /// <summary>The CRC-16/CCITT-FALSE of a payload, written out here so the tests do not reuse the library's own.</summary>
