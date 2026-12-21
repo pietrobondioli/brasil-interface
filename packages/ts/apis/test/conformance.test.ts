@@ -23,6 +23,8 @@ const cases = FILES.flatMap(
 /** Retries sleep 3 seconds, and the timeout case waits 3 more. */
 const SLOWEST = 20_000;
 
+const NOT_EMPTY = /./u;
+
 /** The response run.py accepts. A Retry-After date is read a moment after the server wrote it. */
 function wanted(c: Case): unknown {
   if (c.expect.error === undefined) {
@@ -31,7 +33,7 @@ function wanted(c: Case): unknown {
   const { kind, retryAfter } = c.expect.error;
   const wait =
     typeof retryAfter === "number" ? expect.closeTo(retryAfter, -Math.log10(4)) : undefined;
-  const field: unknown = kind.startsWith("invalid_") ? expect.stringMatching(/./u) : null;
+  const field: unknown = kind.startsWith("invalid_") ? expect.stringMatching(NOT_EMPTY) : null;
   const message: unknown = expect.stringMatching(new RegExp(`^${c.fn}: .`, "u"));
   return {
     error: { kind, function: c.fn, message, rule: null, field, retryAfter: wait as unknown },
@@ -44,8 +46,9 @@ function compared(c: Case, response: unknown): unknown {
   if (error === undefined) {
     return response;
   }
+  const { retryAfter } = error;
   const named = c.expect.error?.retryAfter !== undefined;
-  return { error: { ...error, retryAfter: named ? error["retryAfter"] : undefined } };
+  return { error: { ...error, retryAfter: named ? retryAfter : undefined } };
 }
 
 let replay: Replay;
