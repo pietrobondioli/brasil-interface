@@ -31,9 +31,8 @@ def make_fn(
 
 def make_domain(
     functions: list[model.Function] | None = None,
-    data: dict[str, model.DataTable] | None = None,
 ) -> model.Domain:
-    """Return a domain named demo with the given functions and `data` tables."""
+    """Return a domain named demo with the given functions."""
     contract: model.Contract = {
         "title": {"en": "Demo"},
         "summary": {"en": "Demo."},
@@ -41,8 +40,6 @@ def make_domain(
         "functions": {},
         "cases": [],
     }
-    if data is not None:
-        contract["data"] = data
     return model.Domain("demo", contract, functions or [], {})
 
 
