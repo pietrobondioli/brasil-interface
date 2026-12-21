@@ -9,8 +9,9 @@ from typing import cast
 
 import pytest
 
-from brasil_interface import _eval
+from brasil_interface import _eval, cpf
 from brasil_interface._eval import respond
+from brasil_interface.errors import BrasilInterfaceError
 
 
 def ask(request: dict[str, object]) -> dict[str, object]:
@@ -36,6 +37,13 @@ def test_library_error_becomes_error_object() -> None:
             "field": None,
         },
     }
+
+
+def test_the_error_has_its_message_as_a_field() -> None:
+    """The five fields of C-ERR-3 are public (C-ERR-4)."""
+    with pytest.raises(BrasilInterfaceError) as caught:
+        cpf.parse("123")
+    assert caught.value.message == str(caught.value) == "cpf.parse: value has the wrong shape"
 
 
 def test_unknown_function_is_crash() -> None:

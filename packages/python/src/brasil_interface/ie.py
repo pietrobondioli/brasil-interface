@@ -44,7 +44,7 @@ def is_valid(value: str, uf: str, *, mode: Mode = "permissive") -> bool:
     return s is not None and _check_digits_ok(s)
 
 
-def format(value: str, uf: str) -> str:  # noqa: A001
+def format(value: str, uf: str) -> str:
     """Return the SP mask of the registration (ie.R7)."""
     _require_sp("ie.format", uf)
     s = canonical_or_raise("ie.format", value, SHAPE)

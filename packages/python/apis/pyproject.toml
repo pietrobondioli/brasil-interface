@@ -6,6 +6,7 @@ build-backend = "hatchling.build"
 name = "brasil-interface-apis"
 version = "0.1.0"
 description = "Clients for public Brazilian APIs: Banco Central series and IBGE localities"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = []
 classifiers = ["Private :: Do Not Upload"]
@@ -15,6 +16,13 @@ dev = [
     "coverage==7.18.0",
     "pytest==9.2.0",
 ]
+
+# The eval program of the conformance runner is not part of the library.
+[tool.hatch.build]
+exclude = ["_eval.py", "_registry.py"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/brasil_interface_apis"]

@@ -42,7 +42,7 @@ def _error_reply(e: BrasilInterfaceApiError) -> dict[str, object]:
     error: dict[str, object] = {
         "kind": e.kind.value,
         "function": e.function,
-        "message": str(e),
+        "message": e.message,
         "rule": e.rule,
         "field": e.field,
     }

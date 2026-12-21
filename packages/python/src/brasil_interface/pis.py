@@ -24,7 +24,7 @@ def is_valid(value: str) -> bool:
     return s is not None and _valid(s)
 
 
-def format(value: str) -> str:  # noqa: A001
+def format(value: str) -> str:
     """Return the mask `ddd.ddddd.dd-d`."""
     return mask(MASK, canonical_or_raise("pis.format", value, SHAPE))
 

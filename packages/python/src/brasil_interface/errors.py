@@ -27,6 +27,7 @@ class BrasilInterfaceError(ValueError):
     ) -> None:
         """Build the error. `message` is English free text. `field` names the wrong argument."""
         super().__init__(message)
+        self.message = message
         self.kind = kind
         self.function = function
         self.rule: str | None = None  # no rule id is named yet (C-ERR-3)

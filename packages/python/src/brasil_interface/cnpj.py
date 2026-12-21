@@ -37,7 +37,7 @@ def is_valid(value: str) -> bool:
     return s is not None and _check_digits_ok(s)
 
 
-def format(value: str) -> str:  # noqa: A001
+def format(value: str) -> str:
     """Return the mask `dd.ddd.ddd/dddd-dd`."""
     return mask(MASK, canonical_or_raise("cnpj.format", value, SHAPE))
 

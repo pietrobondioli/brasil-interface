@@ -57,7 +57,7 @@ def is_valid(value: str) -> bool:
     return s is not None and _valid(s)
 
 
-def format(value: str, *, obfuscate: bool = False) -> str:  # noqa: A001
+def format(value: str, *, obfuscate: bool = False) -> str:
     """Return the mask `ddd.ddd.ddd-dd`, or `***.ddd.ddd-**` when `obfuscate` is true (cpf.R8)."""
     obfuscate = check_bool("cpf.format", "obfuscate", obfuscate)
     s = canonical_or_raise("cpf.format", value, SHAPE)

@@ -31,6 +31,7 @@ class BrasilInterfaceApiError(ValueError):
     ) -> None:
         """Build the error. `retry_after` is in seconds, set on `rate_limited` only."""
         super().__init__(message)
+        self.message = message
         self.kind = kind
         self.function = function
         self.rule: str | None = None  # no rule id is named yet (C-ERR-3)

@@ -1,6 +1,7 @@
 # Copyright 2023-2026 Pietro Bondioli
 """Shared fixtures: a local HTTP server that answers with scripted replies, and no live service."""
 
+import contextlib
 import threading
 from collections.abc import Callable, Iterator
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -26,12 +27,14 @@ def serve() -> Iterator[Callable[[list[Answer]], tuple[str, Recorder]]]:
                 if answer.delay:
                     threading.Event().wait(answer.delay)
                 payload = answer.body.encode()
-                self.send_response(answer.status)
-                for name, value in answer.headers.items():
-                    self.send_header(name, value)
-                self.send_header("content-length", str(len(payload)))
-                self.end_headers()
-                self.wfile.write(payload)
+                # The client of a timeout test hangs up before a delayed reply.
+                with contextlib.suppress(ConnectionError):
+                    self.send_response(answer.status)
+                    for name, value in answer.headers.items():
+                        self.send_header(name, value)
+                    self.send_header("content-length", str(len(payload)))
+                    self.end_headers()
+                    self.wfile.write(payload)
 
         server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         server.daemon_threads = True

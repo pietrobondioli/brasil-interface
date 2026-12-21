@@ -106,7 +106,7 @@ def _whole(whole: str, fourteen: str) -> str:
     return f"{words} de" if padded.endswith("000000") else words
 
 
-def format(value: str) -> str:  # noqa: A001
+def format(value: str) -> str:
     """Return the amount with the R$ mask: R$ 1.234,50 (currency.R1, R2)."""
     whole, cents = _amount("currency.format", value)
     return f"R$ {int(whole):,}".replace(",", ".") + f",{cents}"

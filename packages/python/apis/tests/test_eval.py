@@ -8,8 +8,9 @@ import sys
 
 import pytest
 
-from brasil_interface_apis import _eval
+from brasil_interface_apis import _eval, bcb_sgs
 from brasil_interface_apis._eval import respond
+from brasil_interface_apis.errors import BrasilInterfaceApiError
 
 
 def test_unknown_function_is_crash() -> None:
@@ -29,6 +30,13 @@ def test_library_error_becomes_error_object() -> None:
             "field": "code",
         },
     }
+
+
+def test_the_error_has_its_message_as_a_field() -> None:
+    """The five fields of C-ERR-3 are public (C-ERR-4)."""
+    with pytest.raises(BrasilInterfaceApiError) as caught:
+        bcb_sgs.get_series(0, "2024-01-01", "2024-01-02")
+    assert caught.value.message == str(caught.value) == "bcbSgs.getSeries: code must be 1 or more"
 
 
 def test_unknown_option_is_invalid_argument() -> None:
