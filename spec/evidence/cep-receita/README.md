@@ -1,4 +1,4 @@
-# CEP and state totals from official open data (DEC-151)
+# CEP and state totals from Receita Federal CNPJ and DATASUS CNES (DEC-151)
 
 These files are the basis of `spec/data/cep-ranges.json`. They hold totals only: one row per CEP block (first five digits of a CEP) and state. No rows, company names or addresses are committed.
 
