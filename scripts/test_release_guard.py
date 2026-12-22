@@ -5,7 +5,7 @@ import shutil
 from pathlib import Path
 
 import pytest
-from release_guard import PACKAGES, BadTag, GuardOn, NotAllowed, UnknownPackage, check
+from release_guard import PACKAGES, BadTagError, GuardOnError, NotAllowedError, UnknownPackageError, check
 
 ROOT = Path(__file__).resolve().parent.parent
 GUARDED = [pkg_id for pkg_id, pkg in PACKAGES.items() if pkg.guard_file is not None]
@@ -38,7 +38,7 @@ def strip_guard(root: Path, pkg_id: str) -> None:
 
 @pytest.mark.parametrize("pkg_id", PACKAGES)
 def test_the_repo_as_it_is_refuses_every_package(pkg_id: str) -> None:
-    with pytest.raises(NotAllowed):
+    with pytest.raises(NotAllowedError):
         check(f"{pkg_id}-v1.0.0", ROOT)
 
 
@@ -56,14 +56,14 @@ def test_the_repo_allows_nothing() -> None:
 @pytest.mark.parametrize("pkg_id", GUARDED)
 def test_an_allowed_package_with_its_guard_on_is_refused(tree: Path, pkg_id: str) -> None:
     allow(tree, pkg_id)
-    with pytest.raises(GuardOn):
+    with pytest.raises(GuardOnError):
         check(f"{pkg_id}-v1.0.0", tree)
 
 
 @pytest.mark.parametrize("pkg_id", GUARDED)
 def test_a_guard_off_but_not_allowed_is_refused(tree: Path, pkg_id: str) -> None:
     strip_guard(tree, pkg_id)
-    with pytest.raises(NotAllowed):
+    with pytest.raises(NotAllowedError):
         check(f"{pkg_id}-v1.0.0", tree)
 
 
@@ -84,7 +84,7 @@ def test_an_allowed_package_with_its_guard_off_is_released(tree: Path, pkg_id: s
 def test_allowing_java_does_not_release_java_apis(tree: Path) -> None:
     allow(tree, "java")
     strip_guard(tree, "java")
-    with pytest.raises(NotAllowed):
+    with pytest.raises(NotAllowedError):
         check("java-apis-v1.0.0", tree)
 
 
@@ -92,13 +92,13 @@ def test_allowing_java_does_not_release_java_apis(tree: Path) -> None:
 def test_a_tag_that_is_not_id_v_version_is_refused(tree: Path, tag: str) -> None:
     allow(tree, "ts")
     strip_guard(tree, "ts")
-    with pytest.raises(BadTag):
+    with pytest.raises(BadTagError):
         check(tag, tree)
 
 
 def test_an_unknown_id_is_refused(tree: Path) -> None:
     allow(tree, "unknown")
-    with pytest.raises(UnknownPackage):
+    with pytest.raises(UnknownPackageError):
         check("unknown-v0.1.0", tree)
 
 

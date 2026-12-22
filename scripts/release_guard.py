@@ -83,19 +83,19 @@ class ReleaseError(Exception):
     """The release is refused; the message says why. Each refusal has its own subclass."""
 
 
-class BadTag(ReleaseError):
+class BadTagError(ReleaseError):
     """The tag is not <id>-v<version>."""
 
 
-class UnknownPackage(ReleaseError):
+class UnknownPackageError(ReleaseError):
     """The tag names an id that is not in PACKAGES."""
 
 
-class NotAllowed(ReleaseError):
+class NotAllowedError(ReleaseError):
     """The id is not listed in release/allowed.json."""
 
 
-class GuardOn(ReleaseError):
+class GuardOnError(ReleaseError):
     """The manifest still holds its publish guard."""
 
 
@@ -104,19 +104,19 @@ def check(tag: str, root: Path) -> dict[str, str]:
     match = TAG.fullmatch(tag)
     if match is None:
         msg = f"tag {tag!r} is not <id>-v<version>"
-        raise BadTag(msg)
+        raise BadTagError(msg)
     pkg_id = match["id"]
     pkg = PACKAGES.get(pkg_id)
     if pkg is None:
         msg = f"unknown package id {pkg_id!r}"
-        raise UnknownPackage(msg)
+        raise UnknownPackageError(msg)
     allowed: list[str] = json.loads((root / ALLOWED).read_text(encoding="utf-8"))
     if pkg_id not in allowed:
         msg = f"{pkg_id} is not in {ALLOWED}"
-        raise NotAllowed(msg)
+        raise NotAllowedError(msg)
     if pkg.guard_file is not None and pkg.guard_text in (root / pkg.guard_file).read_text(encoding="utf-8"):
         msg = f"{pkg.guard_file} still holds the publish guard {pkg.guard_text!r}"
-        raise GuardOn(msg)
+        raise GuardOnError(msg)
     return {"id": pkg_id, "registry": pkg.registry, "dir": pkg.dir, "version": match["version"]}
 
 
