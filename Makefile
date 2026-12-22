@@ -67,7 +67,17 @@ differential: ## Fuzz UNIT's eval against the Lean oracle on every modelled doma
 plan: ## Show which units a change touches (vs BASE)
 	@python3 -I scripts/ci_plan.py $(BASE)
 
-pr-ready: ## Pre-push gate: the repo checks, then every touched unit, each in its Nix shell
+pre-push: ## Before a push: the repo checks, then fmt and lint of each unit whose files changed; stops at the first failure
+	nix develop .#repo -c $(MAKE) repo-check
+	@python3 -I scripts/ci_plan.py --touched $(BASE) | while read -r u; do \
+	  for d in $$(python3 -I scripts/ci_plan.py --dir $$u) $$(python3 -I scripts/ci_plan.py --dir $$u)-apis; do \
+	    for t in fmt lint; do \
+	      if [ -f $$d/Makefile ] && grep -q "^$$t:" $$d/Makefile; then echo "== $$d $$t"; nix develop .#$$u -c $(MAKE) -C $$d $$t; fi; \
+	    done; \
+	  done; \
+	done
+
+full: ## The full set CI runs, by hand: the repo checks, then every unit the change touches, each in its Nix shell
 	nix develop .#repo -c $(MAKE) repo-check
 	@python3 -I scripts/ci_plan.py $(BASE) | python3 -I -c 'import json,sys; [print(u["unit"]) for u in json.load(sys.stdin)["units"]]' | \
 	while read -r u; do echo "== $$u"; nix develop .#$$u -c $(MAKE) ci UNIT=$$u; done
@@ -78,4 +88,4 @@ setup-hooks: ## Use .githooks (gitleaks on staged files, commit message lint)
 doctor: ## Show tool versions in the default shell
 	@nix develop -c bash -c 'for t in node cargo lean python3 java php dotnet go ruby dart elixir; do printf "%-8s " $$t; $$t --version 2>&1 | head -1; done'
 
-.PHONY: help spec contracts differential scripts-test py-lint arch commit-lint secrets workflows deps-audit repo-check generate check-generated ci plan pr-ready setup-hooks doctor
+.PHONY: help spec contracts differential scripts-test py-lint arch commit-lint secrets workflows deps-audit repo-check generate check-generated ci plan pre-push full setup-hooks doctor
