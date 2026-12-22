@@ -10,6 +10,32 @@ BASE ?= origin/main
 UNIT ?=
 UNIT_DIR = $(shell python3 -I scripts/ci_plan.py --dir $(UNIT))
 PY_DIRS = scripts spec/tools
+ONLY ?=
+DOMAIN ?=
+
+# Step 1 (AGENTS.md): each language's own test runner, given ONLY as its arguments (a file or a name filter), without
+# the coverage gate: that needs every test, so `make ci` and CI keep it. Runs in the unit's directory.
+TEST_ONE.ts = ./node_modules/.bin/vitest run --coverage.enabled=false $(ONLY)
+TEST_ONE.rust = cargo test --workspace $(ONLY)
+TEST_ONE.python = uv run --locked pytest -q $(ONLY)
+TEST_ONE.java = mvn -q -B test -Dsurefire.failIfNoSpecifiedTests=false -Dtest='$(ONLY)'
+TEST_ONE.csharp = dotnet test tests/BrasilInterface.Tests -c Release --filter '$(ONLY)'
+TEST_ONE.php = ./vendor/bin/phpunit $(ONLY)
+TEST_ONE.ruby = bundle exec ruby -Itest -Ilib -rsimplecov -e 'SimpleCov.external_at_exit = true; ARGV.each { require File.expand_path(_1) }' $(ONLY)
+TEST_ONE.dart = dart test $(ONLY)
+TEST_ONE.elixir = mix test $(ONLY)
+TEST_ONE.go = go test -count=1 $(ONLY)
+TEST_ONE.lean = lake build $(ONLY)
+
+# Step 2: the package (core or apis) that ships DOMAIN, and the build of UNIT's eval program for it.
+PKG_DIR = $(UNIT_DIR)$(if $(filter apis,$(shell python3 -I -c 'import json, sys; print(json.load(open(sys.argv[1]))["package"])' spec/cases/$(DOMAIN).json 2>/dev/null)),$(if $(filter go,$(UNIT)),-apis,/apis))
+EVAL_BUILD.ts = cd $(UNIT_DIR) && npm run build
+EVAL_BUILD.rust = cd $(UNIT_DIR) && cargo build --package brasil_interface_conformance --bin eval
+EVAL_BUILD.dart = $(MAKE) -C $(UNIT_DIR) build
+EVAL_BUILD.lean = $(MAKE) -C proofs oracle
+EVAL_BUILD.java = cd $(PKG_DIR) && mvn -q -B test-compile
+EVAL_BUILD.csharp = cd $(PKG_DIR) && dotnet build eval/*/*.csproj -c Release
+EVAL_BUILD.elixir = cd $(PKG_DIR) && mix compile
 
 help: ## List targets
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -61,6 +87,15 @@ ci: ## Run one unit's CI: make ci UNIT=ts
 	@test -n "$(UNIT)" || { echo "UNIT is required"; exit 2; }
 	$(MAKE) -C $(UNIT_DIR) ci
 
+test-one: ## Step 1: UNIT's own tests that ONLY selects, no coverage gate: make test-one UNIT=rust ONLY=cpf
+	@test -n "$(UNIT)" && test -n "$(ONLY)" || { echo "UNIT and ONLY are required"; exit 2; }
+	cd $(UNIT_DIR) && $(TEST_ONE.$(UNIT))
+
+cases: ## Step 2: DOMAIN's shared cases through UNIT's eval program, no fuzz: make cases UNIT=ts DOMAIN=cpf
+	@test -n "$(UNIT)" && test -f spec/cases/$(DOMAIN).json || { echo "UNIT and DOMAIN (a file in spec/cases) are required"; exit 2; }
+	$(or $(EVAL_BUILD.$(UNIT)),true)
+	python3 -E -s -m tools.conformance.run $(PKG_DIR) --domains $(DOMAIN)
+
 differential: ## Fuzz UNIT's eval against the Lean oracle on every modelled domain, CNH included (run after make -C proofs oracle and the unit's conformance)
 	python3 -E -s -m tools.conformance.fuzz $(UNIT_DIR) --oracle "proofs/.lake/build/bin/oracle eval" --domains cpf,cnpj,pis,cnh,voterId,renavam --n 10000
 
@@ -88,4 +123,4 @@ setup-hooks: ## Use .githooks (gitleaks on staged files, commit message lint)
 doctor: ## Show tool versions in the default shell
 	@nix develop -c bash -c 'for t in node cargo lean python3 java php dotnet go ruby dart elixir; do printf "%-8s " $$t; $$t --version 2>&1 | head -1; done'
 
-.PHONY: help spec contracts differential scripts-test py-lint arch commit-lint secrets workflows deps-audit repo-check generate check-generated ci plan pre-push full setup-hooks doctor
+.PHONY: help spec contracts differential scripts-test py-lint arch commit-lint secrets workflows deps-audit repo-check generate check-generated ci test-one cases plan pre-push full setup-hooks doctor
