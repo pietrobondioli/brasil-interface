@@ -42049,8 +42049,8 @@
               "id": "state.R5",
               "anchor": "state-r5",
               "text": {
-                "pt-BR": "Sigla que não é uma das 27 levanta `invalid_argument` com o campo `uf`",
-                "en": "An abbreviation that is not one of the 27 raises `invalid_argument` with field `uf`"
+                "pt-BR": "Sigla que não é texto, ou não é uma das 27, levanta `invalid_argument` com o campo `uf`",
+                "en": "An abbreviation that is not text, or is not one of the 27, raises `invalid_argument` with field `uf`"
               },
               "provenance": "convention",
               "sources": []
@@ -42607,8 +42607,8 @@
               "id": "state.R6",
               "anchor": "state-r6",
               "text": {
-                "pt-BR": "Região que não é N, NE, SE, S ou CO levanta `invalid_argument` com o campo `region`",
-                "en": "A region that is not N, NE, SE, S or CO raises `invalid_argument` with field `region`"
+                "pt-BR": "Região que não é texto, ou não é N, NE, SE, S ou CO, levanta `invalid_argument` com o campo `region`",
+                "en": "A region that is not text, or is not N, NE, SE, S or CO, raises `invalid_argument` with field `region`"
               },
               "provenance": "convention",
               "sources": []

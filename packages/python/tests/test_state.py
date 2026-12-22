@@ -96,6 +96,25 @@ def test_list_by_region_raises_invalid_argument_for_any_other_region(region: str
     assert caught.value.field == "region"
 
 
+def test_non_text_uf_or_region_raises_invalid_argument_naming_its_field_and_rule() -> None:
+    """A uf or region that is not text is an argument error on that field (state.R5, state.R6)."""
+    with pytest.raises(BrasilInterfaceError) as uf_none:
+        state.get_timezone(cast("str", None))
+    assert uf_none.value.kind == ErrorKind.INVALID_ARGUMENT
+    assert uf_none.value.field == "uf"
+    assert uf_none.value.rule == "state.R5"
+    with pytest.raises(BrasilInterfaceError) as uf_int:
+        state.get_timezone(cast("str", 5))
+    assert uf_int.value.kind == ErrorKind.INVALID_ARGUMENT
+    assert uf_int.value.field == "uf"
+    assert uf_int.value.rule == "state.R5"
+    with pytest.raises(BrasilInterfaceError) as region_none:
+        state.list_by_region(cast("str", None))
+    assert region_none.value.kind == ErrorKind.INVALID_ARGUMENT
+    assert region_none.value.field == "region"
+    assert region_none.value.rule == "state.R6"
+
+
 def test_get_regions_gives_the_five_regions_in_code_order() -> None:
     """Five regions with their names, in code order (state.R3)."""
     assert state.get_regions() == [

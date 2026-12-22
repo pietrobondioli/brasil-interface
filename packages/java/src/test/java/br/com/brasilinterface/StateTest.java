@@ -65,7 +65,21 @@ class StateTest {
         assertThrows(BrasilInterfaceException.class, () -> State.getTimezone("XX"));
     assertEquals(ErrorKind.INVALID_ARGUMENT, error.getKind());
     assertEquals(Optional.of("uf"), error.getField());
-    assertThrows(BrasilInterfaceException.class, () -> State.getTimezone(null));
+  }
+
+  @Test
+  void nullUfOrRegionIsInvalidArgument() {
+    BrasilInterfaceException uf =
+        assertThrows(BrasilInterfaceException.class, () -> State.getTimezone(null));
+    assertEquals(ErrorKind.INVALID_ARGUMENT, uf.getKind());
+    assertEquals(Optional.of("uf"), uf.getField());
+    assertEquals("state.R5", uf.getRule());
+
+    BrasilInterfaceException region =
+        assertThrows(BrasilInterfaceException.class, () -> State.listByRegion(null));
+    assertEquals(ErrorKind.INVALID_ARGUMENT, region.getKind());
+    assertEquals(Optional.of("region"), region.getField());
+    assertEquals("state.R6", region.getRule());
   }
 
   @Test

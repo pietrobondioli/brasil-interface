@@ -46,6 +46,18 @@ defmodule BrasilInterface.StateTest do
     assert_raise Error, fn -> State.get_timezone!(nil) end
   end
 
+  test "a uf or region that is not text is invalid_argument, named by its field" do
+    for value <- [nil, 5, ["SP"]] do
+      assert {:error, %Error{kind: :invalid_argument, field: "uf", rule: "state.R5"}} =
+               State.get_timezone(value)
+
+      assert {:error, %Error{kind: :invalid_argument, field: "region", rule: "state.R6"}} =
+               State.list_by_region(value)
+    end
+
+    assert_raise Error, fn -> State.list_by_region!(nil) end
+  end
+
   test "list gives the 27 UFs in IBGE code order" do
     states = State.list()
 

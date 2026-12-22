@@ -50,6 +50,13 @@ class StateTest < Minitest::Test
     end
   end
 
+  def test_a_uf_or_region_that_is_not_text_raises_invalid_argument
+    assert_error(:invalid_argument, "state.getTimezone", "state.R5", field: "uf") { STATE.get_timezone(nil) }
+    assert_error(:invalid_argument, "state.getTimezone", "state.R5", field: "uf") { STATE.get_timezone(5) }
+    assert_error(:invalid_argument, "state.listByRegion", "state.R6", field: "region") { STATE.list_by_region(nil) }
+    assert_error(:invalid_argument, "state.listByRegion", "state.R6", field: "region") { STATE.list_by_region(5) }
+  end
+
   def test_list_gives_the_27_ufs_in_ibge_order
     everyone = STATE.list
 

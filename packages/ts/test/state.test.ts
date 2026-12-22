@@ -68,15 +68,14 @@ describe("state", () => {
     });
   });
 
-  it("raises invalid_argument for a UF that is not one of the 27 (state.R5)", () => {
-    expect(thrown(() => state.getTimezone("XX"))).toMatchObject({
-      kind: "invalid_argument",
-      field: "uf",
-    });
-    expect(thrown(() => state.getTimezone(51 as unknown as string))).toMatchObject({
-      kind: "invalid_argument",
-      field: "uf",
-    });
+  it("raises invalid_argument for a UF that is not one of the 27, or not text (state.R5)", () => {
+    for (const uf of ["XX", 51, null, {}]) {
+      expect(thrown(() => state.getTimezone(uf as unknown as string))).toMatchObject({
+        kind: "invalid_argument",
+        field: "uf",
+        rule: "state.R5",
+      });
+    }
   });
 });
 
@@ -99,7 +98,15 @@ describe("state lists", () => {
   });
 
   it("raises invalid_argument for a region that is not N, NE, SE, S or CO (state.R6)", () => {
-    for (const region of ["XX", "NORTE", "", "1", 3 as unknown as string]) {
+    for (const region of [
+      "XX",
+      "NORTE",
+      "",
+      "1",
+      3 as unknown as string,
+      null as unknown as string,
+      {} as unknown as string,
+    ]) {
       expect(thrown(() => state.listByRegion(region))).toMatchObject({
         kind: "invalid_argument",
         field: "region",
