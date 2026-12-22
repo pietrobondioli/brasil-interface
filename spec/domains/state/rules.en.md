@@ -1,6 +1,6 @@
 # Federative Units (`state`)
 
-> Catalog (generated, do not edit): family `territory` · `state.getByIbgeCode` (official, read, no contract yet), `state.getCapital` (consensus, unconfirmed, no contract yet), `state.getCodeByName` (official, read, no contract yet), `state.getNameByCode` (official, read, no contract yet), `state.getRegions` (official, read, no contract yet), `state.getTimezone` (official, read, no contract yet), `state.list` (official, read, no contract yet), `state.listByRegion` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `territory` · `state.getByIbgeCode` (official, read), `state.getCapital` (consensus, unconfirmed, no contract yet), `state.getCodeByName` (official, read), `state.getNameByCode` (official, read), `state.getRegions` (official, read), `state.getTimezone` (official, read), `state.list` (official, read), `state.listByRegion` (official, read)
 
 > This PT-BR text is the normative one (C-DOC-1). It must carry the same rule ids as `rules.pt-br.md`. This English text is a translation.
 
@@ -35,8 +35,8 @@ What the sources do **not** settle: (a) which municipalities are capitals. The I
 
 Records (the same field names in every language, after the contract is generated):
 
-- `State`: `{ibgeCode, uf, name, region}`. `ibgeCode` is 2-digit text. `uf` is the abbreviation. `region` is the region abbreviation (`N`, `NE`, `SE`, `S`, `CO`).
-- `Region`: `{code, name}`. Example: `{code: "N", name: "Norte"}`.
+- `StateInfo`: `{ibgeCode, uf, name, region}`. `ibgeCode` is 2-digit text. `uf` is the abbreviation. `region` is the region abbreviation (`N`, `NE`, `SE`, `S`, `CO`).
+- `RegionInfo`: `{code, name}`. Example: `{code: "N", name: "Norte"}`.
 
 ## Normalisation
 

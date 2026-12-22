@@ -147,6 +147,31 @@ var ufs = []string{
 	"PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO",
 }
 
+// FoldName is name in the form two names are compared in: trimmed, one space between words, no accents, ASCII
+// lower case (C-NORM-10, municipality.R3, state.R7).
+func FoldName(name string) string {
+	return strings.Map(func(r rune) rune {
+		switch r {
+		case 'á', 'à', 'â', 'ã', 'ä', 'Á', 'À', 'Â', 'Ã', 'Ä':
+			return 'a'
+		case 'ç', 'Ç':
+			return 'c'
+		case 'é', 'ê', 'É', 'Ê':
+			return 'e'
+		case 'í', 'Í':
+			return 'i'
+		case 'ó', 'ô', 'õ', 'Ó', 'Ô', 'Õ':
+			return 'o'
+		case 'ú', 'ü', 'Ú', 'Ü':
+			return 'u'
+		}
+		if r >= 'A' && r <= 'Z' {
+			return r + ('a' - 'A')
+		}
+		return r
+	}, Collapse(name))
+}
+
 // UF is the canonical UF of v: trimmed, ASCII letters upper-cased. Only ASCII case is folded, so the long s
 // (U+017F) is not an S. Any other value is invalid_argument for fn.
 func UF(fn, v string) (string, error) {

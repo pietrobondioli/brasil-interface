@@ -57,6 +57,23 @@ export function bounded(value: unknown): string | undefined {
   return trim(value);
 }
 
+/** The accented letters that fold, by base letter (C-NORM-10). */
+const ACCENTS = { a: "áàâãäÁÀÂÃÄ", c: "çÇ", e: "éêÉÊ", i: "íÍ", o: "óôõÓÔÕ", u: "úüÚÜ" };
+const BASE = new Map(
+  Object.entries(ACCENTS).flatMap(([base, letters]) => [...letters].map((c) => [c, base] as const)),
+);
+
+/** A name in the form names are compared in: trimmed, one space between words, no accents, ASCII lower case (C-NORM-10). Undefined when `value` is not a string or is over the cap. */
+export function foldedName(value: unknown): string | undefined {
+  const s = bounded(value);
+  if (s === undefined) {
+    return undefined;
+  }
+  return [...collapse(s).replace(/[A-Z]/gu, (c) => c.toLowerCase())]
+    .map((c) => BASE.get(c) ?? c)
+    .join("");
+}
+
 const SYMBOL = /[^\p{L}\p{N}]/u;
 
 /** The value trimmed, without separators and with ASCII a-z folded, or undefined when it is not a string or is over the cap. */

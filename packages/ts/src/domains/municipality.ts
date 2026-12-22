@@ -1,5 +1,5 @@
 import { municipalityMunicipalities as rows } from "../generated/municipalityMunicipalities.js";
-import { bounded, canonical, collapse, type Shape } from "../normalise.js";
+import { canonical, foldedName, type Shape } from "../normalise.js";
 import { ufOf } from "../uf.js";
 
 /** A municipality, as {@link getByCode} returns it. */
@@ -17,19 +17,6 @@ const CODE: Shape = {
   rule: "municipality.R1",
 };
 
-/** The accented letters that fold, by base letter (C-NORM-10). */
-const ACCENTS = { a: "áàâãäÁÀÂÃÄ", c: "çÇ", e: "éêÉÊ", i: "íÍ", o: "óôõÓÔÕ", u: "úüÚÜ" };
-const BASE = new Map(
-  Object.entries(ACCENTS).flatMap(([base, letters]) => [...letters].map((c) => [c, base] as const)),
-);
-
-/** The form two names are compared in: one space between words, no accents, ASCII lower case (R3). */
-function fold(name: string): string {
-  return [...collapse(name).replace(/[A-Z]/gu, (c) => c.toLowerCase())]
-    .map((c) => BASE.get(c) ?? c)
-    .join("");
-}
-
 /**
  * The municipality with this 7-digit IBGE code, or `null` if the code is absent or malformed.
  */
@@ -45,11 +32,7 @@ export function getByCode(code: string): MunicipalityInfo | null {
  */
 export function getCodeByName(name: string, uf: string): string | null {
   const state = ufOf("municipality.getCodeByName", uf);
-  const wanted = bounded(name);
-  if (wanted === undefined || wanted === "") {
-    return null;
-  }
-  const key = fold(wanted);
-  const row = rows.find(([, known, rowUf]) => rowUf === state && fold(known) === key);
+  const key = foldedName(name);
+  const row = rows.find(([, known, rowUf]) => rowUf === state && foldedName(known) === key);
   return row === undefined ? null : row[0];
 }

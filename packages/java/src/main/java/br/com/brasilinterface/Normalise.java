@@ -9,6 +9,10 @@ final class Normalise {
   /** The longest input accepted, in code points (C-NORM-8). */
   private static final int MAX_CODE_POINTS = 256;
 
+  // The accented letters that fold, and the base letter of each (C-NORM-10).
+  private static final String ACCENTED = "áàâãäÁÀÂÃÄçÇéêÉÊíÍóôõÓÔÕúüÚÜ";
+  private static final String PLAIN = "aaaaaaaaaa" + "cc" + "eeee" + "ii" + "oooooo" + "uuuu";
+
   /**
    * What normalisation keeps of one identifier: the separators to drop (C-NORM-3), whether to fold
    * ASCII a-z to upper case (C-NORM-5), the canonical form the result must match, and the rule id
@@ -78,6 +82,20 @@ final class Normalise {
         gap = false;
         out.append(c);
       }
+    }
+    return out.toString();
+  }
+
+  /**
+   * The form two names compare in (C-NORM-10): one space between words, no accents, ASCII lower
+   * case.
+   */
+  static String fold(String name) {
+    StringBuilder out = new StringBuilder();
+    for (char c : collapse(name).toCharArray()) {
+      char lower = c >= 'A' && c <= 'Z' ? (char) (c + 32) : c;
+      int at = ACCENTED.indexOf(lower);
+      out.append(at < 0 ? lower : PLAIN.charAt(at));
     }
     return out.toString();
   }

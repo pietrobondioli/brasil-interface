@@ -1123,7 +1123,24 @@
       "status": "read",
       "url": null,
       "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "passport",
+          "ruleId": "passport.R2",
+          "fnIds": [
+            "passport.isValid",
+            "passport.format",
+            "passport.parse"
+          ]
+        },
+        {
+          "domain": "passport",
+          "ruleId": "passport.R3",
+          "fnIds": [
+            "passport.isValid"
+          ]
+        }
+      ]
     },
     {
       "id": "dr-a14",
@@ -2196,6 +2213,33 @@
             "municipality.getByCode",
             "municipality.getCodeByName"
           ]
+        },
+        {
+          "domain": "state",
+          "ruleId": "state.R1",
+          "fnIds": [
+            "state.getByIbgeCode",
+            "state.list"
+          ]
+        },
+        {
+          "domain": "state",
+          "ruleId": "state.R2",
+          "fnIds": [
+            "state.getNameByCode",
+            "state.getCodeByName",
+            "state.list"
+          ]
+        },
+        {
+          "domain": "state",
+          "ruleId": "state.R3",
+          "fnIds": [
+            "state.getByIbgeCode",
+            "state.list",
+            "state.listByRegion",
+            "state.getRegions"
+          ]
         }
       ]
     },
@@ -2396,7 +2440,36 @@
       "status": "read",
       "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12876.htm",
       "note": "Texto lido no arquivo. Fonte dos fusos vigentes (art. 1º, alíneas b, c e e).",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "state",
+          "ruleId": "state.R8",
+          "fnIds": [
+            "state.getTimezone"
+          ]
+        },
+        {
+          "domain": "state",
+          "ruleId": "state.R9",
+          "fnIds": [
+            "state.getTimezone"
+          ]
+        },
+        {
+          "domain": "state",
+          "ruleId": "state.R10",
+          "fnIds": [
+            "state.getTimezone"
+          ]
+        },
+        {
+          "domain": "state",
+          "ruleId": "state.R11",
+          "fnIds": [
+            "state.getTimezone"
+          ]
+        }
+      ]
     },
     {
       "id": "lei-14534-2023",
@@ -2748,7 +2821,17 @@
       "status": "read",
       "url": "https://www.gov.br/pf/pt-br/assuntos/passaporte/ajuda/duvidas_/caderneta/caderneta-numero-onde-fica-e",
       "note": "",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "passport",
+          "ruleId": "passport.R1",
+          "fnIds": [
+            "passport.isValid",
+            "passport.format",
+            "passport.parse"
+          ]
+        }
+      ]
     },
     {
       "id": "portaria-denatran-27-2013",

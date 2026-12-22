@@ -29,12 +29,14 @@ import br.com.brasilinterface.Mode;
 import br.com.brasilinterface.Municipality;
 import br.com.brasilinterface.NfeKey;
 import br.com.brasilinterface.NfseKey;
+import br.com.brasilinterface.Passport;
 import br.com.brasilinterface.Phone;
 import br.com.brasilinterface.Pis;
 import br.com.brasilinterface.PixCode;
 import br.com.brasilinterface.PlateFormat;
 import br.com.brasilinterface.Renavam;
 import br.com.brasilinterface.Rg;
+import br.com.brasilinterface.State;
 import br.com.brasilinterface.VoterId;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -123,6 +125,10 @@ final class Generated {
           Map.entry("nfseKey.getInfo", Set.of()),
           Map.entry("nfseKey.isValid", Set.of()),
           Map.entry("nfseKey.parse", Set.of()),
+          Map.entry("passport.format", Set.of()),
+          Map.entry("passport.generate", Set.of()),
+          Map.entry("passport.isValid", Set.of()),
+          Map.entry("passport.parse", Set.of()),
           Map.entry("phone.format", Set.of()),
           Map.entry("phone.generate", Set.of("formatted")),
           Map.entry("phone.isValid", Set.of()),
@@ -140,6 +146,13 @@ final class Generated {
           Map.entry("rg.generate", Set.of("formatted", "uf")),
           Map.entry("rg.isValid", Set.of("checkDigit")),
           Map.entry("rg.parse", Set.of()),
+          Map.entry("state.getByIbgeCode", Set.of()),
+          Map.entry("state.getCodeByName", Set.of()),
+          Map.entry("state.getNameByCode", Set.of()),
+          Map.entry("state.getRegions", Set.of()),
+          Map.entry("state.getTimezone", Set.of()),
+          Map.entry("state.list", Set.of()),
+          Map.entry("state.listByRegion", Set.of()),
           Map.entry("voterId.generate", Set.of()),
           Map.entry("voterId.getInfo", Set.of()),
           Map.entry("voterId.isValid", Set.of("mode")),
@@ -221,6 +234,10 @@ final class Generated {
       case "nfseKey.isValid" -> nfseKeyIsValid(args);
       case "nfseKey.parse" -> nfseKeyParse(args);
       case "nfseKey.getInfo" -> nfseKeyGetInfo(args);
+      case "passport.isValid" -> passportIsValid(args);
+      case "passport.format" -> passportFormat(args);
+      case "passport.parse" -> passportParse(args);
+      case "passport.generate" -> passportGenerate();
       case "phone.isValid" -> phoneIsValid(args);
       case "phone.format" -> phoneFormat(args);
       case "phone.generate" -> phoneGenerate(o);
@@ -238,6 +255,13 @@ final class Generated {
       case "rg.format" -> rgFormat(args);
       case "rg.parse" -> rgParse(args);
       case "rg.generate" -> rgGenerate(o);
+      case "state.getByIbgeCode" -> stateGetByIbgeCode(args);
+      case "state.getNameByCode" -> stateGetNameByCode(args);
+      case "state.getCodeByName" -> stateGetCodeByName(args);
+      case "state.getTimezone" -> stateGetTimezone(args);
+      case "state.list" -> stateList();
+      case "state.listByRegion" -> stateListByRegion(args);
+      case "state.getRegions" -> stateGetRegions();
       case "voterId.isValid" -> voterIdIsValid(args, o);
       case "voterId.parse" -> voterIdParse(args);
       case "voterId.generate" -> voterIdGenerate();
@@ -662,6 +686,25 @@ final class Generated {
     return nfseKeyInfoJson(result);
   }
 
+  private static @Nullable Object passportIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Passport.isValid(value);
+  }
+
+  private static @Nullable Object passportFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Passport.format(value);
+  }
+
+  private static @Nullable Object passportParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Passport.parse(value);
+  }
+
+  private static @Nullable Object passportGenerate() {
+    return Passport.generate();
+  }
+
   private static @Nullable Object phoneIsValid(List<?> args) {
     var value = Adapter.text(args, 0);
     return Phone.isValid(value);
@@ -758,6 +801,45 @@ final class Generated {
     Adapter.flag("rg.generate", o, "formatted").ifPresent(b::formatted);
     var options = b.build();
     return Rg.generate(options);
+  }
+
+  private static @Nullable Object stateGetByIbgeCode(List<?> args) {
+    var code = Adapter.text(args, 0);
+    var result = State.getByIbgeCode(code);
+    return Adapter.orNull(result.map(Generated::stateInfoJson));
+  }
+
+  private static @Nullable Object stateGetNameByCode(List<?> args) {
+    var code = Adapter.text(args, 0);
+    var result = State.getNameByCode(code);
+    return Adapter.orNull(result);
+  }
+
+  private static @Nullable Object stateGetCodeByName(List<?> args) {
+    var name = Adapter.text(args, 0);
+    var result = State.getCodeByName(name);
+    return Adapter.orNull(result);
+  }
+
+  private static @Nullable Object stateGetTimezone(List<?> args) {
+    var uf = Adapter.text(args, 0);
+    return State.getTimezone(uf);
+  }
+
+  private static @Nullable Object stateList() {
+    var result = State.list();
+    return result.stream().map(Generated::stateInfoJson).toList();
+  }
+
+  private static @Nullable Object stateListByRegion(List<?> args) {
+    var region = Adapter.text(args, 0);
+    var result = State.listByRegion(region);
+    return result.stream().map(Generated::stateInfoJson).toList();
+  }
+
+  private static @Nullable Object stateGetRegions() {
+    var result = State.getRegions();
+    return result.stream().map(Generated::regionInfoJson).toList();
   }
 
   private static @Nullable Object voterIdIsValid(List<?> args, Map<?, ?> o) {
@@ -916,6 +998,22 @@ final class Generated {
     json.put("txid", i.txid());
     json.put("merchantName", i.merchantName());
     json.put("merchantCity", i.merchantCity());
+    return json;
+  }
+
+  private static Object stateInfoJson(State.StateInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("ibgeCode", i.ibgeCode());
+    json.put("uf", i.uf());
+    json.put("name", i.name());
+    json.put("region", i.region());
+    return json;
+  }
+
+  private static Object regionInfoJson(State.RegionInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("code", i.code());
+    json.put("name", i.name());
     return json;
   }
 

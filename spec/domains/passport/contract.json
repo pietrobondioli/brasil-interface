@@ -1,0 +1,606 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "passport",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "$comment": "Brazilian passport number (booklet number, 2 letters and 6 digits). No check digit (DEC-60 for the MRZ).",
+  "title": {
+    "pt-BR": "Passaporte brasileiro",
+    "en": "Brazilian passport"
+  },
+  "summary": {
+    "pt-BR": "Número do passaporte impresso na caderneta: 2 letras seguidas de 6 dígitos. Sem dígito verificador.",
+    "en": "Passport number printed in the booklet: 2 letters followed by 6 digits. No check digit."
+  },
+  "normalisation": {
+    "separators": [
+      " "
+    ],
+    "positionAlphabet": {
+      "1-2": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z"
+      ],
+      "3-8": "digits"
+    },
+    "case": "upper",
+    "length": [
+      8
+    ],
+    "padding": null,
+    "mask": null
+  },
+  "rules": [
+    {
+      "id": "passport.R1",
+      "text": {
+        "pt-BR": "Depois da normalização, o número tem 8 caracteres: duas letras e seis dígitos",
+        "en": "After normalisation the number has 8 characters: two letters, then six digits"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "pf-faq-passaporte",
+          "locator": "answer on the number: two letters ... six digits",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "passport.R2",
+      "text": {
+        "pt-BR": "As duas letras são A a Z em ASCII. Qualquer outro caractere nessas posições torna o valor inválido",
+        "en": "The two letters are ASCII A to Z. Any other character in those positions makes the value invalid"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a13",
+          "locator": "section A13: ^[A-Z]{2}\\d{6}$",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "passport.R3",
+      "text": {
+        "pt-BR": "O número não tem dígito verificador, então não se faz nenhuma conta com os dígitos",
+        "en": "The number has no check digit, so no digit arithmetic is done on it"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a13",
+          "locator": "section A13: has no check digit",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "passport.R4",
+      "text": {
+        "pt-BR": "O checksum da MRZ da OACI não é verificado. Ele precisa da MRZ inteira, que a biblioteca não recebe (DEC-60)",
+        "en": "The ICAO MRZ checksum is not checked. It needs the full MRZ, which this library does not receive (DEC-60)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "passport.R5",
+      "text": {
+        "pt-BR": "`format` e `parse` devolvem a forma canônica de 8 caracteres quando R1 e R2 valem",
+        "en": "`format` and `parse` return the 8-character canonical form when R1 and R2 hold"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "passport.R6",
+      "text": {
+        "pt-BR": "`isValid` devolve `true` quando R1 e R2 valem, e `false` caso contrário",
+        "en": "`isValid` returns `true` when R1 and R2 hold, and `false` otherwise"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "passport.R7",
+      "text": {
+        "pt-BR": "`generate` sorteia duas letras de A a Z e seis dígitos. O valor gerado sempre passa em `isValid`",
+        "en": "`generate` draws two letters from A to Z and six digits. The generated value always passes `isValid`"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor é um número de passaporte: duas letras e seis dígitos.",
+        "en": "Tells whether the value is a passport number: two letters and six digits."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "passport.R1",
+        "passport.R2",
+        "passport.R3",
+        "passport.R6"
+      ],
+      "errors": []
+    },
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "A forma canônica de 8 caracteres, sem espaços, em maiúsculas.",
+        "en": "The canonical 8-character form, with no spaces, in upper case."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "passport.R1",
+        "passport.R2",
+        "passport.R5"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "parse": {
+      "kind": "parse",
+      "summary": {
+        "pt-BR": "A forma canônica de 8 caracteres de um número de passaporte.",
+        "en": "The canonical 8-character form of a passport number."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "passport.R1",
+        "passport.R2",
+        "passport.R5"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "generate": {
+      "kind": "generate",
+      "summary": {
+        "pt-BR": "Gera um número de passaporte válido. Só para dados de teste.",
+        "en": "Generates a valid passport number. Test data only."
+      },
+      "params": [],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "passport.R7"
+      ],
+      "errors": []
+    }
+  },
+  "cases": [
+    {
+      "id": "passport.isValid.0001",
+      "fn": "passport.isValid",
+      "args": [
+        "CS265436"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "passport.R1",
+        "passport.R2",
+        "passport.R6"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "pf-faq-passaporte",
+        "locator": "FAQ example CS265436"
+      },
+      "tags": [
+        "real-row"
+      ]
+    },
+    {
+      "id": "passport.isValid.0002",
+      "fn": "passport.isValid",
+      "args": [
+        "FH123456"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "passport.R1",
+        "passport.R2",
+        "passport.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a13",
+        "locator": "section A13, example FH123456"
+      }
+    },
+    {
+      "id": "passport.isValid.0003",
+      "fn": "passport.isValid",
+      "args": [
+        "fh123456"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "passport.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "passport.R2"
+      }
+    },
+    {
+      "id": "passport.isValid.0004",
+      "fn": "passport.isValid",
+      "args": [
+        "FH 123456"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "passport.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "passport.isValid.0005",
+      "fn": "passport.isValid",
+      "args": [
+        "AB-123456"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "passport.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "passport.isValid.0006",
+      "fn": "passport.isValid",
+      "args": [
+        "FH12345"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "passport.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "passport.R1"
+      }
+    },
+    {
+      "id": "passport.isValid.0007",
+      "fn": "passport.isValid",
+      "args": [
+        "F1234567"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "passport.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "passport.R2"
+      }
+    },
+    {
+      "id": "passport.isValid.0008",
+      "fn": "passport.isValid",
+      "args": [
+        "1H123456"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "passport.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "passport.R2"
+      }
+    },
+    {
+      "id": "passport.isValid.0009",
+      "fn": "passport.isValid",
+      "args": [
+        "FH12345A"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "passport.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "passport.R1"
+      }
+    },
+    {
+      "id": "passport.isValid.0010",
+      "fn": "passport.isValid",
+      "args": [
+        "ÉH123456"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "passport.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "passport.R2"
+      }
+    },
+    {
+      "id": "passport.isValid.0011",
+      "fn": "passport.isValid",
+      "args": [
+        "OO000000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "passport.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "passport.R2"
+      }
+    },
+    {
+      "id": "passport.isValid.0012",
+      "fn": "passport.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "passport.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "passport.R1"
+      }
+    },
+    {
+      "id": "passport.format.0001",
+      "fn": "passport.format",
+      "args": [
+        "FH 123456"
+      ],
+      "expect": {
+        "returns": "FH123456"
+      },
+      "rules": [
+        "passport.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "passport.R5"
+      }
+    },
+    {
+      "id": "passport.format.0002",
+      "fn": "passport.format",
+      "args": [
+        "fh123456"
+      ],
+      "expect": {
+        "returns": "FH123456"
+      },
+      "rules": [
+        "passport.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "passport.R5"
+      }
+    },
+    {
+      "id": "passport.format.0003",
+      "fn": "passport.format",
+      "args": [
+        "FH12345"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "passport.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "passport.R1"
+      }
+    },
+    {
+      "id": "passport.format.0004",
+      "fn": "passport.format",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "passport.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "passport.R1"
+      }
+    },
+    {
+      "id": "passport.parse.0001",
+      "fn": "passport.parse",
+      "args": [
+        "AB 123456"
+      ],
+      "expect": {
+        "returns": "AB123456"
+      },
+      "rules": [
+        "passport.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "passport.R5"
+      }
+    },
+    {
+      "id": "passport.parse.0002",
+      "fn": "passport.parse",
+      "args": [
+        "1H123456"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "passport.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "passport.R2"
+      }
+    },
+    {
+      "id": "passport.isValid.0013",
+      "fn": "passport.isValid",
+      "args": [
+        "FH123457"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "passport.R3",
+        "passport.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "passport.R3"
+      }
+    },
+    {
+      "id": "passport.generate.0001",
+      "fn": "passport.generate",
+      "args": [],
+      "expect": {
+        "property": {
+          "name": "generateIsValid"
+        }
+      },
+      "rules": [
+        "passport.R7",
+        "passport.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "passport.R7"
+      }
+    },
+    {
+      "id": "passport.format.0005",
+      "fn": "passport.format",
+      "args": [
+        "FH123456"
+      ],
+      "expect": {
+        "property": {
+          "name": "formatParseRoundTrip"
+        }
+      },
+      "rules": [
+        "passport.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "passport.R5"
+      }
+    }
+  ]
+}

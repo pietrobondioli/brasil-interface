@@ -19,20 +19,6 @@ defmodule BrasilInterface.Municipality do
     @type t :: %__MODULE__{code: String.t(), name: String.t(), uf: String.t()}
   end
 
-  # The accented letters that fold, by base letter (C-NORM-10).
-  @accents %{
-    "a" => "áàâãäÁÀÂÃÄ",
-    "c" => "çÇ",
-    "e" => "éêÉÊ",
-    "i" => "íÍ",
-    "o" => "óôõÓÔÕ",
-    "u" => "úüÚÜ"
-  }
-  @base for {base, letters} <- @accents,
-            <<c::utf8 <- letters>>,
-            into: %{},
-            do: {<<c::utf8>>, base}
-
   @doc "The municipality with this code, or nil (municipality.R1, R2)."
   @spec get_by_code(String.t()) :: Info.t() | nil
   def get_by_code(code) do
@@ -72,21 +58,12 @@ defmodule BrasilInterface.Municipality do
   defp find_code(wanted, _state) when wanted in [nil, ""], do: nil
 
   defp find_code(wanted, state) do
-    key = fold(wanted)
+    key = Normalise.fold(wanted)
 
     Enum.find_value(rows(), fn [code, known, row_uf] ->
-      if row_uf == state and fold(known) == key, do: code
+      if row_uf == state and Normalise.fold(known) == key, do: code
     end)
   end
 
   defp rows, do: MunicipalityMunicipalities.rows()
-
-  # The form two names are compared in: one space between words, no accents, ASCII lower case (R3).
-  defp fold(name) do
-    name
-    |> Normalise.collapse()
-    |> String.replace(~r/[A-Z]/, &String.downcase/1)
-    |> String.to_charlist()
-    |> Enum.map_join(&Map.get(@base, <<&1::utf8>>, <<&1::utf8>>))
-  end
 end

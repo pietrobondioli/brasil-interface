@@ -1,6 +1,6 @@
 # Brazilian Passport (`passport`)
 
-> Catalog (generated, do not edit): family `legal-and-registries` · `passport.format` (consensus, read, no contract yet), `passport.generate` (consensus, read, no contract yet), `passport.isValid` (consensus, read, no contract yet), `passport.parse` (consensus, read, no contract yet)
+> Catalog (generated, do not edit): family `legal-and-registries` · `passport.format` (consensus, read), `passport.generate` (consensus, read), `passport.isValid` (consensus, read), `passport.parse` (consensus, read)
 
 > This PT-BR text is the normative one (C-DOC-1). It must carry the same rule ids as `rules.pt-br.md`. This English text is a translation.
 

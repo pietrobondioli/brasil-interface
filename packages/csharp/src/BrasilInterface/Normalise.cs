@@ -134,6 +134,36 @@ internal static class Normalise
         return sb.ToString();
     }
 
+    /// <summary>The accented letters that fold, and the base letter of each group (C-NORM-10).</summary>
+    private static readonly string[] Accents = ["áàâãäÁÀÂÃÄ", "çÇ", "éêÉÊ", "íÍ", "óôõÓÔÕ", "úüÚÜ"];
+    private const string Bases = "aceiou";
+
+    /// <summary>The form two names are compared in: one space between words, no accents, ASCII lower case (C-NORM-10).</summary>
+    internal static string Fold(string name)
+    {
+        var sb = new StringBuilder();
+        foreach (char c in Collapse(name))
+        {
+            char lower = c is >= 'A' and <= 'Z' ? (char)(c + 32) : c;
+            sb.Append(BaseOf(lower));
+        }
+
+        return sb.ToString();
+    }
+
+    private static char BaseOf(char c)
+    {
+        for (int i = 0; i < Accents.Length; i++)
+        {
+            if (Accents[i].Contains(c, StringComparison.Ordinal))
+            {
+                return Bases[i];
+            }
+        }
+
+        return c;
+    }
+
     /// <summary>Unicode White_Space (C-NORM-2), written out so no platform trim is used.</summary>
     private static bool IsWhiteSpace(char c) =>
         c is (>= '\t' and <= '\r') or ' ' or '\u0085' or '\u00A0' or '\u1680'

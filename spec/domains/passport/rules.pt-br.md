@@ -1,6 +1,6 @@
 # Passaporte Brasileiro (`passport`)
 
-> Catálogo (gerado, não editar): família `legal-and-registries` · `passport.format` (consensus, read, ainda sem contrato), `passport.generate` (consensus, read, ainda sem contrato), `passport.isValid` (consensus, read, ainda sem contrato), `passport.parse` (consensus, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `legal-and-registries` · `passport.format` (consensus, read), `passport.generate` (consensus, read), `passport.isValid` (consensus, read), `passport.parse` (consensus, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

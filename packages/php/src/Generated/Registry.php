@@ -31,11 +31,13 @@ use BrasilInterface\LicensePlate;
 use BrasilInterface\Municipality;
 use BrasilInterface\NfeKey;
 use BrasilInterface\NfseKey;
+use BrasilInterface\Passport;
 use BrasilInterface\Phone;
 use BrasilInterface\Pis;
 use BrasilInterface\PixCode;
 use BrasilInterface\Renavam;
 use BrasilInterface\Rg;
+use BrasilInterface\State;
 use BrasilInterface\VoterId;
 
 final class Registry
@@ -121,6 +123,10 @@ final class Registry
             'nfseKey.isValid' => NfseKey::isValid(self::argText('nfseKey.isValid', 'value', $args[0])),
             'nfseKey.parse' => NfseKey::parse(self::argText('nfseKey.parse', 'value', $args[0])),
             'nfseKey.getInfo' => NfseKey::getInfo(self::argText('nfseKey.getInfo', 'value', $args[0])),
+            'passport.isValid' => Passport::isValid(self::argText('passport.isValid', 'value', $args[0])),
+            'passport.format' => Passport::format(self::argText('passport.format', 'value', $args[0])),
+            'passport.parse' => Passport::parse(self::argText('passport.parse', 'value', $args[0])),
+            'passport.generate' => Passport::generate(),
             'phone.isValid' => Phone::isValid(self::argText('phone.isValid', 'value', $args[0])),
             'phone.format' => Phone::format(self::argText('phone.format', 'value', $args[0])),
             'phone.generate' => Phone::generate(formatted: self::flag('phone.generate', $options, 'formatted', false)),
@@ -138,6 +144,13 @@ final class Registry
             'rg.format' => Rg::format(self::argText('rg.format', 'value', $args[0]), self::argText('rg.format', 'uf', $args[1])),
             'rg.parse' => Rg::parse(self::argText('rg.parse', 'value', $args[0]), self::argText('rg.parse', 'uf', $args[1])),
             'rg.generate' => Rg::generate(uf: self::optionalText('rg.generate', $options, 'uf', null), formatted: self::flag('rg.generate', $options, 'formatted', false)),
+            'state.getByIbgeCode' => State::getByIbgeCode(self::argText('state.getByIbgeCode', 'code', $args[0])),
+            'state.getNameByCode' => State::getNameByCode(self::argText('state.getNameByCode', 'code', $args[0])),
+            'state.getCodeByName' => State::getCodeByName(self::argText('state.getCodeByName', 'name', $args[0])),
+            'state.getTimezone' => State::getTimezone(self::argText('state.getTimezone', 'uf', $args[0])),
+            'state.list' => State::list(),
+            'state.listByRegion' => State::listByRegion(self::argText('state.listByRegion', 'region', $args[0])),
+            'state.getRegions' => State::getRegions(),
             'voterId.isValid' => VoterId::isValid(self::argText('voterId.isValid', 'value', $args[0]), mode: \BrasilInterface\Mode::tryFrom(self::text('voterId.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('voterId.isValid', 'mode', 'C-OPT-2', 'mode is not a known value')),
             'voterId.parse' => VoterId::parse(self::argText('voterId.parse', 'value', $args[0])),
             'voterId.generate' => VoterId::generate(),
@@ -222,6 +235,10 @@ final class Registry
         'nfseKey.getInfo' => [],
         'nfseKey.isValid' => [],
         'nfseKey.parse' => [],
+        'passport.format' => [],
+        'passport.generate' => [],
+        'passport.isValid' => [],
+        'passport.parse' => [],
         'phone.format' => [],
         'phone.generate' => ['formatted'],
         'phone.isValid' => [],
@@ -239,6 +256,13 @@ final class Registry
         'rg.generate' => ['formatted', 'uf'],
         'rg.isValid' => ['checkDigit'],
         'rg.parse' => [],
+        'state.getByIbgeCode' => [],
+        'state.getCodeByName' => [],
+        'state.getNameByCode' => [],
+        'state.getRegions' => [],
+        'state.getTimezone' => [],
+        'state.list' => [],
+        'state.listByRegion' => [],
         'voterId.generate' => [],
         'voterId.getInfo' => [],
         'voterId.isValid' => ['mode'],

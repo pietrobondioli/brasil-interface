@@ -177,6 +177,15 @@ PHONE_AREA_CODES = {
     "99": "MA",
 }
 
+# state.R3
+STATE_REGIONS = {
+    "CO": "Centro-Oeste",
+    "N": "Norte",
+    "NE": "Nordeste",
+    "S": "Sul",
+    "SE": "Sudeste",
+}
+
 # voterId.R3
 VOTER_ID_UF_CODES = {
     "01": "SP",

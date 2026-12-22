@@ -1,6 +1,6 @@
 # Unidades da Federação (`state`)
 
-> Catálogo (gerado, não editar): família `territory` · `state.getByIbgeCode` (official, read, ainda sem contrato), `state.getCapital` (consensus, unconfirmed, ainda sem contrato), `state.getCodeByName` (official, read, ainda sem contrato), `state.getNameByCode` (official, read, ainda sem contrato), `state.getRegions` (official, read, ainda sem contrato), `state.getTimezone` (official, read, ainda sem contrato), `state.list` (official, read, ainda sem contrato), `state.listByRegion` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `territory` · `state.getByIbgeCode` (official, read), `state.getCapital` (consensus, unconfirmed, ainda sem contrato), `state.getCodeByName` (official, read), `state.getNameByCode` (official, read), `state.getRegions` (official, read), `state.getTimezone` (official, read), `state.list` (official, read), `state.listByRegion` (official, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -35,8 +35,8 @@ O que as fontes **não** resolvem: (a) quais municípios são capitais. O relat�
 
 Registros (mesmo nome dos campos em todas as linguagens, depois da geração do contrato):
 
-- `State`: `{ibgeCode, uf, name, region}`. `ibgeCode` é texto de 2 dígitos. `uf` é a sigla. `region` é a sigla da região (`N`, `NE`, `SE`, `S`, `CO`).
-- `Region`: `{code, name}`. Exemplo: `{code: "N", name: "Norte"}`.
+- `StateInfo`: `{ibgeCode, uf, name, region}`. `ibgeCode` é texto de 2 dígitos. `uf` é a sigla. `region` é a sigla da região (`N`, `NE`, `SE`, `S`, `CO`).
+- `RegionInfo`: `{code, name}`. Exemplo: `{code: "N", name: "Norte"}`.
 
 ## Normalização
 

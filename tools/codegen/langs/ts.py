@@ -7,6 +7,7 @@ The output must pass `biome format`, so a line over 100 columns is broken the wa
 """
 
 import json
+import re
 
 from tools.codegen import model, names
 
@@ -149,13 +150,18 @@ def pin_file(domains: list[model.Domain]) -> str:
     return "\n".join([f"// {model.HEADER}", *imports, "", *body, ""])
 
 
+def object_key(k: str) -> str:
+    """Return an object key the way Biome quotes it: bare when it is an identifier, else quoted."""
+    return k if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", k) else json.dumps(k)
+
+
 def key_table(name: str, table: model.KeyTable) -> list[str]:
     """Return a table read by key, as an object, and the type of its keys."""
     kind = "readonly string[]" if any(isinstance(v, list) for v in table.values.values()) else "string"
     return [
         f"// {table.rule}",
         f"export const {name} = {{",
-        *(f"  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}," for k, v in table.values.items()),
+        *(f"  {object_key(k)}: {json.dumps(v, ensure_ascii=False)}," for k, v in table.values.items()),
         f"}} as const satisfies Readonly<Record<string, {kind}>>;",
         f"export type {names.pascal(name)}Key = keyof typeof {name};",
         "",

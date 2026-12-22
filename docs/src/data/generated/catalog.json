@@ -32178,6 +32178,1047 @@
       ]
     },
     {
+      "id": "passport",
+      "package": "core",
+      "title": {
+        "pt-BR": "Passaporte brasileiro",
+        "en": "Brazilian passport"
+      },
+      "summary": {
+        "pt-BR": "Número do passaporte impresso na caderneta: 2 letras seguidas de 6 dígitos. Sem dígito verificador.",
+        "en": "Passport number printed in the booklet: 2 letters followed by 6 digits. No check digit."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/passport/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/passport.json",
+      "functions": [
+        {
+          "id": "passport.isValid",
+          "domain": "passport",
+          "op": "isValid",
+          "slug": "passport/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor é um número de passaporte: duas letras e seis dígitos.",
+            "en": "Tells whether the value is a passport number: two letters and six digits."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "pf-faq-passaporte",
+              "title": "Polícia Federal passport FAQ",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "dr-a13",
+              "title": "Secondary research compilation (Dec 2026), A13 passport",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "passport.R1",
+              "anchor": "passport-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o número tem 8 caracteres: duas letras e seis dígitos",
+                "en": "After normalisation the number has 8 characters: two letters, then six digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "pf-faq-passaporte",
+                  "locator": "answer on the number: two letters ... six digits",
+                  "status": "read",
+                  "title": "Polícia Federal passport FAQ",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "passport.R2",
+              "anchor": "passport-r2",
+              "text": {
+                "pt-BR": "As duas letras são A a Z em ASCII. Qualquer outro caractere nessas posições torna o valor inválido",
+                "en": "The two letters are ASCII A to Z. Any other character in those positions makes the value invalid"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a13",
+                  "locator": "section A13: ^[A-Z]{2}\\d{6}$",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A13 passport",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "passport.R3",
+              "anchor": "passport-r3",
+              "text": {
+                "pt-BR": "O número não tem dígito verificador, então não se faz nenhuma conta com os dígitos",
+                "en": "The number has no check digit, so no digit arithmetic is done on it"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a13",
+                  "locator": "section A13: has no check digit",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A13 passport",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "passport.R6",
+              "anchor": "passport-r6",
+              "text": {
+                "pt-BR": "`isValid` devolve `true` quando R1 e R2 valem, e `false` caso contrário",
+                "en": "`isValid` returns `true` when R1 and R2 hold, and `false` otherwise"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "passport.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "passport.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Passport.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Passport::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Passport.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "passport.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "passport::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Passport.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "passport.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Passport.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili passport is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { passport } from \"@brasil-interface/core\";\n\npassport.isValid(\"CS265436\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import passport\n\npassport.is_valid(\"CS265436\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Passport;\n\nPassport.isValid(\"CS265436\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Passport;\n\nPassport::isValid(\"CS265436\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nPassport.IsValid(\"CS265436\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/passport\"\n\npassport.IsValid(\"CS265436\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::passport;\n\npassport::is_valid(\"CS265436\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Passport.valid?(\"CS265436\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/passport.dart' as passport;\n\npassport.isValid(\"CS265436\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Passport\n\nPassport.valid?(\"CS265436\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili passport is-valid CS265436 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"CS265436\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"FH123456\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"fh123456\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"FH 123456\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"AB-123456\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"FH12345\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"F1234567\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1H123456\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"FH12345A\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"ÉH123456\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"OO000000\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"FH123457\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            }
+          ]
+        },
+        {
+          "id": "passport.format",
+          "domain": "passport",
+          "op": "format",
+          "slug": "passport/format",
+          "kind": "format",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "format",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "A forma canônica de 8 caracteres, sem espaços, em maiúsculas.",
+            "en": "The canonical 8-character form, with no spaces, in upper case."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "pf-faq-passaporte",
+              "title": "Polícia Federal passport FAQ",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "dr-a13",
+              "title": "Secondary research compilation (Dec 2026), A13 passport",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "passport.R1",
+              "anchor": "passport-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o número tem 8 caracteres: duas letras e seis dígitos",
+                "en": "After normalisation the number has 8 characters: two letters, then six digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "pf-faq-passaporte",
+                  "locator": "answer on the number: two letters ... six digits",
+                  "status": "read",
+                  "title": "Polícia Federal passport FAQ",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "passport.R2",
+              "anchor": "passport-r2",
+              "text": {
+                "pt-BR": "As duas letras são A a Z em ASCII. Qualquer outro caractere nessas posições torna o valor inválido",
+                "en": "The two letters are ASCII A to Z. Any other character in those positions makes the value invalid"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a13",
+                  "locator": "section A13: ^[A-Z]{2}\\d{6}$",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A13 passport",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "passport.R5",
+              "anchor": "passport-r5",
+              "text": {
+                "pt-BR": "`format` e `parse` devolvem a forma canônica de 8 caracteres quando R1 e R2 valem",
+                "en": "`format` and `parse` return the 8-character canonical form when R1 and R2 hold"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "passport.format(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "passport.format(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Passport.format(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Passport::format($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Passport.Format(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "passport.Format(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "passport::format(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Passport.format(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "passport.format(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Passport.format(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili passport format <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { passport } from \"@brasil-interface/core\";\n\npassport.format(\"fh123456\"); // \"FH123456\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import passport\n\npassport.format(\"fh123456\")  # \"FH123456\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Passport;\n\nPassport.format(\"fh123456\"); // \"FH123456\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Passport;\n\nPassport::format(\"fh123456\"); // \"FH123456\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nPassport.Format(\"fh123456\"); // \"FH123456\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/passport\"\n\npassport.Format(\"fh123456\")  // \"FH123456\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::passport;\n\npassport::format(\"fh123456\")  // \"FH123456\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Passport.format(\"fh123456\")  # => \"FH123456\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/passport.dart' as passport;\n\npassport.format(\"fh123456\"); // \"FH123456\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Passport\n\nPassport.format(\"fh123456\")  # \"FH123456\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili passport format fh123456 --json\n# \"FH123456\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"FH 123456\""
+              ],
+              "options": null,
+              "result": "\"FH123456\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"fh123456\""
+              ],
+              "options": null,
+              "result": "\"FH123456\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"FH12345\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "passport.parse",
+          "domain": "passport",
+          "op": "parse",
+          "slug": "passport/parse",
+          "kind": "parse",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "parse",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "A forma canônica de 8 caracteres de um número de passaporte.",
+            "en": "The canonical 8-character form of a passport number."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "pf-faq-passaporte",
+              "title": "Polícia Federal passport FAQ",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "dr-a13",
+              "title": "Secondary research compilation (Dec 2026), A13 passport",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "passport.R1",
+              "anchor": "passport-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o número tem 8 caracteres: duas letras e seis dígitos",
+                "en": "After normalisation the number has 8 characters: two letters, then six digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "pf-faq-passaporte",
+                  "locator": "answer on the number: two letters ... six digits",
+                  "status": "read",
+                  "title": "Polícia Federal passport FAQ",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "passport.R2",
+              "anchor": "passport-r2",
+              "text": {
+                "pt-BR": "As duas letras são A a Z em ASCII. Qualquer outro caractere nessas posições torna o valor inválido",
+                "en": "The two letters are ASCII A to Z. Any other character in those positions makes the value invalid"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a13",
+                  "locator": "section A13: ^[A-Z]{2}\\d{6}$",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A13 passport",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "passport.R5",
+              "anchor": "passport-r5",
+              "text": {
+                "pt-BR": "`format` e `parse` devolvem a forma canônica de 8 caracteres quando R1 e R2 valem",
+                "en": "`format` and `parse` return the 8-character canonical form when R1 and R2 hold"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "passport.parse(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "passport.parse(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Passport.parse(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Passport::parse($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Passport.Parse(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "passport.Parse(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "passport::parse(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Passport.parse(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "passport.parse(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Passport.parse(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili passport parse <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { passport } from \"@brasil-interface/core\";\n\npassport.parse(\"AB 123456\"); // \"AB123456\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import passport\n\npassport.parse(\"AB 123456\")  # \"AB123456\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Passport;\n\nPassport.parse(\"AB 123456\"); // \"AB123456\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Passport;\n\nPassport::parse(\"AB 123456\"); // \"AB123456\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nPassport.Parse(\"AB 123456\"); // \"AB123456\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/passport\"\n\npassport.Parse(\"AB 123456\")  // \"AB123456\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::passport;\n\npassport::parse(\"AB 123456\")  // \"AB123456\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Passport.parse(\"AB 123456\")  # => \"AB123456\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/passport.dart' as passport;\n\npassport.parse(\"AB 123456\"); // \"AB123456\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Passport\n\nPassport.parse(\"AB 123456\")  # \"AB123456\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili passport parse \"AB 123456\" --json\n# \"AB123456\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"AB 123456\""
+              ],
+              "options": null,
+              "result": "\"AB123456\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1H123456\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "passport.generate",
+          "domain": "passport",
+          "op": "generate",
+          "slug": "passport/generate",
+          "kind": "generate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "generate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Gera um número de passaporte válido. Só para dados de teste.",
+            "en": "Generates a valid passport number. Test data only."
+          },
+          "returns": "string",
+          "params": [],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [],
+          "rules": [
+            {
+              "id": "passport.R7",
+              "anchor": "passport-r7",
+              "text": {
+                "pt-BR": "`generate` sorteia duas letras de A a Z e seis dígitos. O valor gerado sempre passa em `isValid`",
+                "en": "`generate` draws two letters from A to Z and six digits. The generated value always passes `isValid`"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "passport.generate()"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "passport.generate()"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Passport.generate()"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Passport::generate()"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Passport.Generate()"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "passport.Generate()"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "passport::generate()"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Passport.generate()"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "passport.generate()"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Passport.generate()"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili passport generate"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { passport } from \"@brasil-interface/core\";\n\npassport.generate(); // test data only"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import passport\n\npassport.generate()  # test data only"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Passport;\n\nPassport.generate(); // test data only"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Passport;\n\nPassport::generate(); // test data only"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nPassport.Generate(); // test data only"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/passport\"\n\npassport.Generate()  // test data only"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::passport;\n\npassport::generate()  // test data only"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Passport.generate()  # => test data only"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/passport.dart' as passport;\n\npassport.generate(); // test data only"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Passport\n\nPassport.generate()  # test data only"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili passport generate --json\n# test data only"
+            }
+          ],
+          "examples": []
+        }
+      ]
+    },
+    {
       "id": "phone",
       "package": "core",
       "title": {
@@ -40178,6 +41219,1727 @@
               "result": "invalid_argument",
               "isError": true,
               "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "package": "core",
+      "title": {
+        "pt-BR": "Unidades federativas",
+        "en": "Federative units"
+      },
+      "summary": {
+        "pt-BR": "As 26 UFs e o Distrito Federal, com código IBGE, sigla, nome, região e fuso.",
+        "en": "The 26 states and the Federal District, with IBGE code, abbreviation, name, region and time zone."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/state/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/state.json",
+      "functions": [
+        {
+          "id": "state.getByIbgeCode",
+          "domain": "state",
+          "op": "getByIbgeCode",
+          "slug": "state/getbyibgecode",
+          "kind": "lookup",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "lookup",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Estado do código IBGE de 2 dígitos. none se não existe.",
+            "en": "State for the 2-digit IBGE code. none if there is none."
+          },
+          "returns": "optional<record<StateInfo>>",
+          "params": [
+            {
+              "name": "code",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "ibge-localidades-api",
+              "title": "IBGE API localidades /estados",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "state.R1",
+              "anchor": "state-r1",
+              "text": {
+                "pt-BR": "As 27 UFs (26 estados e o DF) têm código IBGE, sigla e nome",
+                "en": "The 27 UFs (26 states and the DF) have an IBGE code, an abbreviation and a name"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "ibge-localidades-api",
+                  "locator": "fields id and sigla",
+                  "status": "read",
+                  "title": "IBGE API localidades /estados",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "state.R3",
+              "anchor": "state-r3",
+              "text": {
+                "pt-BR": "Há cinco regiões: N, NE, SE, S e CO. Cada UF pertence a uma região",
+                "en": "There are five regions: N, NE, SE, S and CO. Each UF belongs to one region"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "ibge-localidades-api",
+                  "locator": "field regiao",
+                  "status": "read",
+                  "title": "IBGE API localidades /estados",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "state.R4",
+              "anchor": "state-r4",
+              "text": {
+                "pt-BR": "Código que não tem 2 dígitos, ou que não tem linha na tabela, devolve none. Nunca levanta erro por causa da chave (C-NULL-1)",
+                "en": "A code that is not 2 digits, or that has no row in the table, returns none. It never raises an error because of the key (C-NULL-1)"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "state.getByIbgeCode(code)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "state.get_by_ibge_code(code)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "State.getByIbgeCode(code)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "State::getByIbgeCode($code)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "State.GetByIbgeCode(code)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "state.GetByIbgeCode(code)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "state::get_by_ibge_code(code)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "State.get_by_ibge_code(code)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "state.getByIbgeCode(code)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "State.get_by_ibge_code(code)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili state get-by-ibge-code <code>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { state } from \"@brasil-interface/core\";\n\nstate.getByIbgeCode(\"3\"); // null"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import state\n\nstate.get_by_ibge_code(\"3\")  # null"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.State;\n\nState.getByIbgeCode(\"3\"); // null"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\State;\n\nState::getByIbgeCode(\"3\"); // null"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nState.GetByIbgeCode(\"3\"); // null"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/state\"\n\nstate.GetByIbgeCode(\"3\")  // null"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::state;\n\nstate::get_by_ibge_code(\"3\")  // null"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::State.get_by_ibge_code(\"3\")  # => null"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/state.dart' as state;\n\nstate.getByIbgeCode(\"3\"); // null"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.State\n\nState.get_by_ibge_code(\"3\")  # null"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili state get-by-ibge-code 3 --json\n# null"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"35\""
+              ],
+              "options": null,
+              "result": "{\"ibgeCode\": \"35\", \"uf\": \"SP\", \"name\": \"São Paulo\", \"region\": \"SE\"}",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"11\""
+              ],
+              "options": null,
+              "result": "{\"ibgeCode\": \"11\", \"uf\": \"RO\", \"name\": \"Rondônia\", \"region\": \"N\"}",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"53\""
+              ],
+              "options": null,
+              "result": "{\"ibgeCode\": \"53\", \"uf\": \"DF\", \"name\": \"Distrito Federal\", \"region\": \"CO\"}",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"99\""
+              ],
+              "options": null,
+              "result": "null",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"3\""
+              ],
+              "options": null,
+              "result": "null",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"003\""
+              ],
+              "options": null,
+              "result": "null",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "null",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "state.getNameByCode",
+          "domain": "state",
+          "op": "getNameByCode",
+          "slug": "state/getnamebycode",
+          "kind": "lookup",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "lookup",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Nome da UF pelo código IBGE de 2 dígitos. none se não existe.",
+            "en": "Name of the UF for the 2-digit IBGE code. none if there is none."
+          },
+          "returns": "optional<string>",
+          "params": [
+            {
+              "name": "code",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "ibge-localidades-api",
+              "title": "IBGE API localidades /estados",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "state.R2",
+              "anchor": "state-r2",
+              "text": {
+                "pt-BR": "O nome de cada UF é o campo `nome` da API do IBGE, com acentos e iniciais maiúsculas",
+                "en": "The name of each UF is the `nome` field of the IBGE API, with accents and title case"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "ibge-localidades-api",
+                  "locator": "field nome",
+                  "status": "read",
+                  "title": "IBGE API localidades /estados",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "state.R4",
+              "anchor": "state-r4",
+              "text": {
+                "pt-BR": "Código que não tem 2 dígitos, ou que não tem linha na tabela, devolve none. Nunca levanta erro por causa da chave (C-NULL-1)",
+                "en": "A code that is not 2 digits, or that has no row in the table, returns none. It never raises an error because of the key (C-NULL-1)"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "state.getNameByCode(code)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "state.get_name_by_code(code)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "State.getNameByCode(code)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "State::getNameByCode($code)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "State.GetNameByCode(code)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "state.GetNameByCode(code)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "state::get_name_by_code(code)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "State.get_name_by_code(code)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "state.getNameByCode(code)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "State.get_name_by_code(code)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili state get-name-by-code <code>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { state } from \"@brasil-interface/core\";\n\nstate.getNameByCode(\"35\"); // \"São Paulo\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import state\n\nstate.get_name_by_code(\"35\")  # \"São Paulo\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.State;\n\nState.getNameByCode(\"35\"); // \"São Paulo\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\State;\n\nState::getNameByCode(\"35\"); // \"São Paulo\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nState.GetNameByCode(\"35\"); // \"São Paulo\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/state\"\n\nstate.GetNameByCode(\"35\")  // \"São Paulo\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::state;\n\nstate::get_name_by_code(\"35\")  // \"São Paulo\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::State.get_name_by_code(\"35\")  # => \"São Paulo\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/state.dart' as state;\n\nstate.getNameByCode(\"35\"); // \"São Paulo\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.State\n\nState.get_name_by_code(\"35\")  # \"São Paulo\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili state get-name-by-code 35 --json\n# \"São Paulo\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"35\""
+              ],
+              "options": null,
+              "result": "\"São Paulo\"",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"99\""
+              ],
+              "options": null,
+              "result": "null",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "state.getCodeByName",
+          "domain": "state",
+          "op": "getCodeByName",
+          "slug": "state/getcodebyname",
+          "kind": "lookup",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "lookup",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Código IBGE da UF com este nome (acentos e caixa ignorados). none se não existe.",
+            "en": "IBGE code of the UF with this name (accents and case ignored). none if there is none."
+          },
+          "returns": "optional<string>",
+          "params": [
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "ibge-localidades-api",
+              "title": "IBGE API localidades /estados",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "state.R2",
+              "anchor": "state-r2",
+              "text": {
+                "pt-BR": "O nome de cada UF é o campo `nome` da API do IBGE, com acentos e iniciais maiúsculas",
+                "en": "The name of each UF is the `nome` field of the IBGE API, with accents and title case"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "ibge-localidades-api",
+                  "locator": "field nome",
+                  "status": "read",
+                  "title": "IBGE API localidades /estados",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "state.R7",
+              "anchor": "state-r7",
+              "text": {
+                "pt-BR": "Busca por nome: igualdade exata após trim, dobra de acentos e caixa, espaços repetidos reduzidos a um. Sem correspondência parcial",
+                "en": "Name search: exact equality after trim, accent and case folding, repeated spaces reduced to one. No partial match"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "state.getCodeByName(name)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "state.get_code_by_name(name)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "State.getCodeByName(name)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "State::getCodeByName($name)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "State.GetCodeByName(name)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "state.GetCodeByName(name)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "state::get_code_by_name(name)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "State.get_code_by_name(name)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "state.getCodeByName(name)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "State.get_code_by_name(name)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili state get-code-by-name <name>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { state } from \"@brasil-interface/core\";\n\nstate.getCodeByName(\"\"); // null"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import state\n\nstate.get_code_by_name(\"\")  # null"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.State;\n\nState.getCodeByName(\"\"); // null"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\State;\n\nState::getCodeByName(\"\"); // null"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nState.GetCodeByName(\"\"); // null"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/state\"\n\nstate.GetCodeByName(\"\")  // null"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::state;\n\nstate::get_code_by_name(\"\")  // null"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::State.get_code_by_name(\"\")  # => null"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/state.dart' as state;\n\nstate.getCodeByName(\"\"); // null"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.State\n\nState.get_code_by_name(\"\")  # null"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili state get-code-by-name \"\" --json\n# null"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"Pará\""
+              ],
+              "options": null,
+              "result": "\"15\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"sao  paulo\""
+              ],
+              "options": null,
+              "result": "\"35\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"  São   Paulo \""
+              ],
+              "options": null,
+              "result": "\"35\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"Par\""
+              ],
+              "options": null,
+              "result": "null",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "null",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"Fernando de Noronha\""
+              ],
+              "options": null,
+              "result": "null",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "state.getTimezone",
+          "domain": "state",
+          "op": "getTimezone",
+          "slug": "state/gettimezone",
+          "kind": "lookup",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "lookup",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Deslocamento UTC da UF, como `-HH:MM`. Levanta para UF desconhecida e para o AM.",
+            "en": "UTC offset of the UF, as `-HH:MM`. Raises for an unknown UF and for AM."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "uf",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_argument",
+              "description": {
+                "pt-BR": "um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.",
+                "en": "a parameter other than the value (option, UF, date) is wrong. It is a programming error.",
+                "es": "un parámetro distinto del valor (opción, UF, fecha) es incorrecto. Es un error de programación."
+              }
+            },
+            {
+              "kind": "unsupported",
+              "description": {
+                "pt-BR": "o valor é bem formado, mas a biblioteca não tem regra ou dado para ele de propósito.",
+                "en": "the value is well formed, but the library intentionally has no rule or data for it.",
+                "es": "el valor está bien formado, pero la biblioteca no tiene regla ni datos para él de forma deliberada."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "lei-12876-2013",
+              "title": "Lei 12.876/2013 (time zones)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "state.R5",
+              "anchor": "state-r5",
+              "text": {
+                "pt-BR": "Sigla que não é uma das 27 levanta `invalid_argument` com o campo `uf`",
+                "en": "An abbreviation that is not one of the 27 raises `invalid_argument` with field `uf`"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "state.R8",
+              "anchor": "state-r8",
+              "text": {
+                "pt-BR": "Fuso -03:00: DF, RS, SC, PR, SP, RJ, MG, ES, GO, TO, BA, SE, AL, PE, PB, RN, CE, PI, MA, PA e AP",
+                "en": "Zone -03:00: DF, RS, SC, PR, SP, RJ, MG, ES, GO, TO, BA, SE, AL, PE, PB, RN, CE, PI, MA, PA and AP"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "lei-12876-2013",
+                  "locator": "art. 1, item b",
+                  "status": "read",
+                  "title": "Lei 12.876/2013 (time zones)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "state.R9",
+              "anchor": "state-r9",
+              "text": {
+                "pt-BR": "Fuso -04:00: MT, MS, RO e RR. A parte do AM a leste da linha do R11 também é -04:00",
+                "en": "Zone -04:00: MT, MS, RO and RR. The part of AM east of the line in R11 is also -04:00"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "lei-12876-2013",
+                  "locator": "art. 1, item c",
+                  "status": "read",
+                  "title": "Lei 12.876/2013 (time zones)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "state.R10",
+              "anchor": "state-r10",
+              "text": {
+                "pt-BR": "Fuso -05:00: AC. A parte do AM a oeste da linha do R11 também é -05:00",
+                "en": "Zone -05:00: AC. The part of AM west of the line in R11 is also -05:00"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "lei-12876-2013",
+                  "locator": "art. 1, item e, points 1 and 2",
+                  "status": "read",
+                  "title": "Lei 12.876/2013 (time zones)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "state.R11",
+              "anchor": "state-r11",
+              "text": {
+                "pt-BR": "AM tem dois fusos, separados pela linha de Tabatinga a Porto Acre. Sem tabela de municípios para esse trecho, `getTimezone(\"AM\")` levanta `unsupported` (DEC-118)",
+                "en": "AM has two zones, split by the line from Tabatinga to Porto Acre. Without a municipality table for that stretch, `getTimezone(\"AM\")` raises `unsupported` (DEC-118)"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "lei-12876-2013",
+                  "locator": "art. 1, items c and e",
+                  "status": "read",
+                  "title": "Lei 12.876/2013 (time zones)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "state.R12",
+              "anchor": "state-r12",
+              "text": {
+                "pt-BR": "`getTimezone` devolve o deslocamento em relação a Greenwich como texto `-HH:MM`, não um nome de fuso IANA",
+                "en": "`getTimezone` returns the Greenwich offset as text `-HH:MM`, not an IANA zone name"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "state.getTimezone(uf)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "state.get_timezone(uf)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "State.getTimezone(uf)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "State::getTimezone($uf)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "State.GetTimezone(uf)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "state.GetTimezone(uf)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "state::get_timezone(uf)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "State.get_timezone(uf)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "state.getTimezone(uf)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "State.get_timezone(uf)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili state get-timezone <uf>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { state } from \"@brasil-interface/core\";\n\nstate.getTimezone(\"AC\"); // \"-05:00\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import state\n\nstate.get_timezone(\"AC\")  # \"-05:00\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.State;\n\nState.getTimezone(\"AC\"); // \"-05:00\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\State;\n\nState::getTimezone(\"AC\"); // \"-05:00\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nState.GetTimezone(\"AC\"); // \"-05:00\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/state\"\n\nstate.GetTimezone(\"AC\")  // \"-05:00\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::state;\n\nstate::get_timezone(\"AC\")  // \"-05:00\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::State.get_timezone(\"AC\")  # => \"-05:00\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/state.dart' as state;\n\nstate.getTimezone(\"AC\"); // \"-05:00\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.State\n\nState.get_timezone(\"AC\")  # \"-05:00\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili state get-timezone AC --json\n# \"-05:00\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"AC\""
+              ],
+              "options": null,
+              "result": "\"-05:00\"",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"DF\""
+              ],
+              "options": null,
+              "result": "\"-03:00\"",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"MS\""
+              ],
+              "options": null,
+              "result": "\"-04:00\"",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"sp\""
+              ],
+              "options": null,
+              "result": "\"-03:00\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"AM\""
+              ],
+              "options": null,
+              "result": "unsupported",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"XX\""
+              ],
+              "options": null,
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "state.list",
+          "domain": "state",
+          "op": "list",
+          "slug": "state/list",
+          "kind": "list",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "lookup",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "As 27 UFs, em ordem de código IBGE.",
+            "en": "The 27 UFs, ordered by IBGE code."
+          },
+          "returns": "list<record<StateInfo>>",
+          "params": [],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "ibge-localidades-api",
+              "title": "IBGE API localidades /estados",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "state.R1",
+              "anchor": "state-r1",
+              "text": {
+                "pt-BR": "As 27 UFs (26 estados e o DF) têm código IBGE, sigla e nome",
+                "en": "The 27 UFs (26 states and the DF) have an IBGE code, an abbreviation and a name"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "ibge-localidades-api",
+                  "locator": "fields id and sigla",
+                  "status": "read",
+                  "title": "IBGE API localidades /estados",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "state.R2",
+              "anchor": "state-r2",
+              "text": {
+                "pt-BR": "O nome de cada UF é o campo `nome` da API do IBGE, com acentos e iniciais maiúsculas",
+                "en": "The name of each UF is the `nome` field of the IBGE API, with accents and title case"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "ibge-localidades-api",
+                  "locator": "field nome",
+                  "status": "read",
+                  "title": "IBGE API localidades /estados",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "state.R3",
+              "anchor": "state-r3",
+              "text": {
+                "pt-BR": "Há cinco regiões: N, NE, SE, S e CO. Cada UF pertence a uma região",
+                "en": "There are five regions: N, NE, SE, S and CO. Each UF belongs to one region"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "ibge-localidades-api",
+                  "locator": "field regiao",
+                  "status": "read",
+                  "title": "IBGE API localidades /estados",
+                  "tier": 1
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "state.list()"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "state.list()"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "State.list()"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "State::list()"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "State.List()"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "state.List()"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "state::list()"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "State.list()"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "state.list()"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "State.list()"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili state list"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { state } from \"@brasil-interface/core\";\n\nstate.list(); // [{\"ibgeCode\": \"11\", \"uf\": \"RO\", \"name\": \"Rondônia\", \"..."
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import state\n\nstate.list()  # [{\"ibgeCode\": \"11\", \"uf\": \"RO\", \"name\": \"Rondônia\", \"..."
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.State;\n\nState.list(); // [{\"ibgeCode\": \"11\", \"uf\": \"RO\", \"name\": \"Rondônia\", \"..."
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\State;\n\nState::list(); // [{\"ibgeCode\": \"11\", \"uf\": \"RO\", \"name\": \"Rondônia\", \"..."
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nState.List(); // [{\"ibgeCode\": \"11\", \"uf\": \"RO\", \"name\": \"Rondônia\", \"..."
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/state\"\n\nstate.List()  // [{\"ibgeCode\": \"11\", \"uf\": \"RO\", \"name\": \"Rondônia\", \"..."
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::state;\n\nstate::list()  // [{\"ibgeCode\": \"11\", \"uf\": \"RO\", \"name\": \"Rondônia\", \"..."
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::State.list()  # => [{\"ibgeCode\": \"11\", \"uf\": \"RO\", \"name\": \"Rondônia\", \"..."
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/state.dart' as state;\n\nstate.list(); // [{\"ibgeCode\": \"11\", \"uf\": \"RO\", \"name\": \"Rondônia\", \"..."
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.State\n\nState.list()  # [{\"ibgeCode\": \"11\", \"uf\": \"RO\", \"name\": \"Rondônia\", \"..."
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili state list --json\n# [{\"ibgeCode\": \"11\", \"uf\": \"RO\", \"name\": \"Rondônia\", \"..."
+            }
+          ],
+          "examples": [
+            {
+              "args": [],
+              "options": null,
+              "result": "[{\"ibgeCode\": \"11\", \"uf\": \"RO\", \"name\": \"Rondônia\", \"region\": \"N\"}, {\"ibgeCode\": \"12\", \"uf\": \"AC\", \"name\": \"Acre\", \"region\": \"N\"}, {\"ibgeCode\": \"13\", \"uf\": \"AM\", \"name\": \"Amazonas\", \"region\": \"N\"}, {\"ibgeCode\": \"14\", \"uf\": \"RR\", \"name\": \"Roraima\", \"region\": \"N\"}, {\"ibgeCode\": \"15\", \"uf\": \"PA\", \"name\": \"Pará\", \"region\": \"N\"}, {\"ibgeCode\": \"16\", \"uf\": \"AP\", \"name\": \"Amapá\", \"region\": \"N\"}, {\"ibgeCode\": \"17\", \"uf\": \"TO\", \"name\": \"Tocantins\", \"region\": \"N\"}, {\"ibgeCode\": \"21\", \"uf\": \"MA\", \"name\": \"Maranhão\", \"region\": \"NE\"}, {\"ibgeCode\": \"22\", \"uf\": \"PI\", \"name\": \"Piauí\", \"region\": \"NE\"}, {\"ibgeCode\": \"23\", \"uf\": \"CE\", \"name\": \"Ceará\", \"region\": \"NE\"}, {\"ibgeCode\": \"24\", \"uf\": \"RN\", \"name\": \"Rio Grande do Norte\", \"region\": \"NE\"}, {\"ibgeCode\": \"25\", \"uf\": \"PB\", \"name\": \"Paraíba\", \"region\": \"NE\"}, {\"ibgeCode\": \"26\", \"uf\": \"PE\", \"name\": \"Pernambuco\", \"region\": \"NE\"}, {\"ibgeCode\": \"27\", \"uf\": \"AL\", \"name\": \"Alagoas\", \"region\": \"NE\"}, {\"ibgeCode\": \"28\", \"uf\": \"SE\", \"name\": \"Sergipe\", \"region\": \"NE\"}, {\"ibgeCode\": \"29\", \"uf\": \"BA\", \"name\": \"Bahia\", \"region\": \"NE\"}, {\"ibgeCode\": \"31\", \"uf\": \"MG\", \"name\": \"Minas Gerais\", \"region\": \"SE\"}, {\"ibgeCode\": \"32\", \"uf\": \"ES\", \"name\": \"Espírito Santo\", \"region\": \"SE\"}, {\"ibgeCode\": \"33\", \"uf\": \"RJ\", \"name\": \"Rio de Janeiro\", \"region\": \"SE\"}, {\"ibgeCode\": \"35\", \"uf\": \"SP\", \"name\": \"São Paulo\", \"region\": \"SE\"}, {\"ibgeCode\": \"41\", \"uf\": \"PR\", \"name\": \"Paraná\", \"region\": \"S\"}, {\"ibgeCode\": \"42\", \"uf\": \"SC\", \"name\": \"Santa Catarina\", \"region\": \"S\"}, {\"ibgeCode\": \"43\", \"uf\": \"RS\", \"name\": \"Rio Grande do Sul\", \"region\": \"S\"}, {\"ibgeCode\": \"50\", \"uf\": \"MS\", \"name\": \"Mato Grosso do Sul\", \"region\": \"CO\"}, {\"ibgeCode\": \"51\", \"uf\": \"MT\", \"name\": \"Mato Grosso\", \"region\": \"CO\"}, {\"ibgeCode\": \"52\", \"uf\": \"GO\", \"name\": \"Goiás\", \"region\": \"CO\"}, {\"ibgeCode\": \"53\", \"uf\": \"DF\", \"name\": \"Distrito Federal\", \"region\": \"CO\"}]",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "state.listByRegion",
+          "domain": "state",
+          "op": "listByRegion",
+          "slug": "state/listbyregion",
+          "kind": "list",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "lookup",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "As UFs de uma região, em ordem de código IBGE.",
+            "en": "The UFs of one region, ordered by IBGE code."
+          },
+          "returns": "list<record<StateInfo>>",
+          "params": [
+            {
+              "name": "region",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_argument",
+              "description": {
+                "pt-BR": "um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.",
+                "en": "a parameter other than the value (option, UF, date) is wrong. It is a programming error.",
+                "es": "un parámetro distinto del valor (opción, UF, fecha) es incorrecto. Es un error de programación."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "ibge-localidades-api",
+              "title": "IBGE API localidades /estados",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "state.R3",
+              "anchor": "state-r3",
+              "text": {
+                "pt-BR": "Há cinco regiões: N, NE, SE, S e CO. Cada UF pertence a uma região",
+                "en": "There are five regions: N, NE, SE, S and CO. Each UF belongs to one region"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "ibge-localidades-api",
+                  "locator": "field regiao",
+                  "status": "read",
+                  "title": "IBGE API localidades /estados",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "state.R6",
+              "anchor": "state-r6",
+              "text": {
+                "pt-BR": "Região que não é N, NE, SE, S ou CO levanta `invalid_argument` com o campo `region`",
+                "en": "A region that is not N, NE, SE, S or CO raises `invalid_argument` with field `region`"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "state.listByRegion(region)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "state.list_by_region(region)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "State.listByRegion(region)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "State::listByRegion($region)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "State.ListByRegion(region)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "state.ListByRegion(region)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "state::list_by_region(region)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "State.list_by_region(region)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "state.listByRegion(region)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "State.list_by_region(region)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili state list-by-region <region>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { state } from \"@brasil-interface/core\";\n\nstate.listByRegion(\"SE\"); // [{\"ibgeCode\": \"31\", \"uf\": \"MG\", \"name\": \"Minas Gerais..."
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import state\n\nstate.list_by_region(\"SE\")  # [{\"ibgeCode\": \"31\", \"uf\": \"MG\", \"name\": \"Minas Gerais..."
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.State;\n\nState.listByRegion(\"SE\"); // [{\"ibgeCode\": \"31\", \"uf\": \"MG\", \"name\": \"Minas Gerais..."
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\State;\n\nState::listByRegion(\"SE\"); // [{\"ibgeCode\": \"31\", \"uf\": \"MG\", \"name\": \"Minas Gerais..."
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nState.ListByRegion(\"SE\"); // [{\"ibgeCode\": \"31\", \"uf\": \"MG\", \"name\": \"Minas Gerais..."
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/state\"\n\nstate.ListByRegion(\"SE\")  // [{\"ibgeCode\": \"31\", \"uf\": \"MG\", \"name\": \"Minas Gerais..."
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::state;\n\nstate::list_by_region(\"SE\")  // [{\"ibgeCode\": \"31\", \"uf\": \"MG\", \"name\": \"Minas Gerais..."
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::State.list_by_region(\"SE\")  # => [{\"ibgeCode\": \"31\", \"uf\": \"MG\", \"name\": \"Minas Gerais..."
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/state.dart' as state;\n\nstate.listByRegion(\"SE\"); // [{\"ibgeCode\": \"31\", \"uf\": \"MG\", \"name\": \"Minas Gerais..."
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.State\n\nState.list_by_region(\"SE\")  # [{\"ibgeCode\": \"31\", \"uf\": \"MG\", \"name\": \"Minas Gerais..."
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili state list-by-region SE --json\n# [{\"ibgeCode\": \"31\", \"uf\": \"MG\", \"name\": \"Minas Gerais..."
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"SE\""
+              ],
+              "options": null,
+              "result": "[{\"ibgeCode\": \"31\", \"uf\": \"MG\", \"name\": \"Minas Gerais\", \"region\": \"SE\"}, {\"ibgeCode\": \"32\", \"uf\": \"ES\", \"name\": \"Espírito Santo\", \"region\": \"SE\"}, {\"ibgeCode\": \"33\", \"uf\": \"RJ\", \"name\": \"Rio de Janeiro\", \"region\": \"SE\"}, {\"ibgeCode\": \"35\", \"uf\": \"SP\", \"name\": \"São Paulo\", \"region\": \"SE\"}]",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"CO\""
+              ],
+              "options": null,
+              "result": "[{\"ibgeCode\": \"50\", \"uf\": \"MS\", \"name\": \"Mato Grosso do Sul\", \"region\": \"CO\"}, {\"ibgeCode\": \"51\", \"uf\": \"MT\", \"name\": \"Mato Grosso\", \"region\": \"CO\"}, {\"ibgeCode\": \"52\", \"uf\": \"GO\", \"name\": \"Goiás\", \"region\": \"CO\"}, {\"ibgeCode\": \"53\", \"uf\": \"DF\", \"name\": \"Distrito Federal\", \"region\": \"CO\"}]",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\" n \""
+              ],
+              "options": null,
+              "result": "[{\"ibgeCode\": \"11\", \"uf\": \"RO\", \"name\": \"Rondônia\", \"region\": \"N\"}, {\"ibgeCode\": \"12\", \"uf\": \"AC\", \"name\": \"Acre\", \"region\": \"N\"}, {\"ibgeCode\": \"13\", \"uf\": \"AM\", \"name\": \"Amazonas\", \"region\": \"N\"}, {\"ibgeCode\": \"14\", \"uf\": \"RR\", \"name\": \"Roraima\", \"region\": \"N\"}, {\"ibgeCode\": \"15\", \"uf\": \"PA\", \"name\": \"Pará\", \"region\": \"N\"}, {\"ibgeCode\": \"16\", \"uf\": \"AP\", \"name\": \"Amapá\", \"region\": \"N\"}, {\"ibgeCode\": \"17\", \"uf\": \"TO\", \"name\": \"Tocantins\", \"region\": \"N\"}]",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"XX\""
+              ],
+              "options": null,
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "state.getRegions",
+          "domain": "state",
+          "op": "getRegions",
+          "slug": "state/getregions",
+          "kind": "list",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "lookup",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "As cinco regiões, em ordem de código.",
+            "en": "The five regions, ordered by code."
+          },
+          "returns": "list<record<RegionInfo>>",
+          "params": [],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "ibge-localidades-api",
+              "title": "IBGE API localidades /estados",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "state.R3",
+              "anchor": "state-r3",
+              "text": {
+                "pt-BR": "Há cinco regiões: N, NE, SE, S e CO. Cada UF pertence a uma região",
+                "en": "There are five regions: N, NE, SE, S and CO. Each UF belongs to one region"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "ibge-localidades-api",
+                  "locator": "field regiao",
+                  "status": "read",
+                  "title": "IBGE API localidades /estados",
+                  "tier": 1
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "state.getRegions()"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "state.get_regions()"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "State.getRegions()"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "State::getRegions()"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "State.GetRegions()"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "state.GetRegions()"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "state::get_regions()"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "State.get_regions()"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "state.getRegions()"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "State.get_regions()"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili state get-regions"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { state } from \"@brasil-interface/core\";\n\nstate.getRegions(); // [{\"code\": \"CO\", \"name\": \"Centro-Oeste\"}, {\"code\": \"N\"..."
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import state\n\nstate.get_regions()  # [{\"code\": \"CO\", \"name\": \"Centro-Oeste\"}, {\"code\": \"N\"..."
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.State;\n\nState.getRegions(); // [{\"code\": \"CO\", \"name\": \"Centro-Oeste\"}, {\"code\": \"N\"..."
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\State;\n\nState::getRegions(); // [{\"code\": \"CO\", \"name\": \"Centro-Oeste\"}, {\"code\": \"N\"..."
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nState.GetRegions(); // [{\"code\": \"CO\", \"name\": \"Centro-Oeste\"}, {\"code\": \"N\"..."
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/state\"\n\nstate.GetRegions()  // [{\"code\": \"CO\", \"name\": \"Centro-Oeste\"}, {\"code\": \"N\"..."
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::state;\n\nstate::get_regions()  // [{\"code\": \"CO\", \"name\": \"Centro-Oeste\"}, {\"code\": \"N\"..."
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::State.get_regions()  # => [{\"code\": \"CO\", \"name\": \"Centro-Oeste\"}, {\"code\": \"N\"..."
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/state.dart' as state;\n\nstate.getRegions(); // [{\"code\": \"CO\", \"name\": \"Centro-Oeste\"}, {\"code\": \"N\"..."
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.State\n\nState.get_regions()  # [{\"code\": \"CO\", \"name\": \"Centro-Oeste\"}, {\"code\": \"N\"..."
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili state get-regions --json\n# [{\"code\": \"CO\", \"name\": \"Centro-Oeste\"}, {\"code\": \"N\"..."
+            }
+          ],
+          "examples": [
+            {
+              "args": [],
+              "options": null,
+              "result": "[{\"code\": \"CO\", \"name\": \"Centro-Oeste\"}, {\"code\": \"N\", \"name\": \"Norte\"}, {\"code\": \"NE\", \"name\": \"Nordeste\"}, {\"code\": \"S\", \"name\": \"Sul\"}, {\"code\": \"SE\", \"name\": \"Sudeste\"}]",
+              "isError": false,
+              "sourceKind": "official",
               "curated": true
             }
           ]

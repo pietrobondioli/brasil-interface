@@ -31,6 +31,17 @@ WHITE_SPACE: Final = "".join(
 )
 
 _ASCII_UPPER: Final = str.maketrans(string.ascii_lowercase, string.ascii_uppercase)
+_ASCII_LOWER: Final = str.maketrans(string.ascii_uppercase, string.ascii_lowercase)
+# Accented letters that fold to their base letter (C-NORM-10), upper case included.
+_ACCENTS: Final = {
+    "a": "áàâãäÁÀÂÃÄ",
+    "c": "çÇ",
+    "e": "éêÉÊ",
+    "i": "íÍ",
+    "o": "óôõÓÔÕ",
+    "u": "úüÚÜ",
+}
+_BASE: Final = {c: base for base, letters in _ACCENTS.items() for c in letters}
 
 
 @dataclass(frozen=True, slots=True)
@@ -68,6 +79,11 @@ def trim(value: str) -> str:
 def collapse(value: str) -> str:
     """Return `value` trimmed, with each run of C-NORM-2 spaces as one U+0020."""
     return _RUNS.sub(" ", trim(value))
+
+
+def fold_name(name: str) -> str:
+    """Return the form names are compared in: single spaces, no accents, lower case (C-NORM-10)."""
+    return "".join(_BASE.get(c, c) for c in collapse(name).translate(_ASCII_LOWER))
 
 
 def bounded(value: object) -> str | None:

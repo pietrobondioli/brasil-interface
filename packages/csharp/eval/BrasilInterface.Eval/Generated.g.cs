@@ -95,6 +95,10 @@ internal delegate NfeKeyInfo PinNfeKeyGetInfo(string? value);
 internal delegate bool PinNfseKeyIsValid(string? value);
 internal delegate string PinNfseKeyParse(string? value);
 internal delegate NfseKeyInfo PinNfseKeyGetInfo(string? value);
+internal delegate bool PinPassportIsValid(string? value);
+internal delegate string PinPassportFormat(string? value);
+internal delegate string PinPassportParse(string? value);
+internal delegate string PinPassportGenerate();
 internal delegate bool PinPhoneIsValid(string? value);
 internal delegate string PinPhoneFormat(string? value);
 internal delegate string PinPhoneGenerate();
@@ -116,6 +120,13 @@ internal delegate string PinRgFormat(string? value, string? uf);
 internal delegate string PinRgParse(string? value, string? uf);
 internal delegate string PinRgGenerate();
 internal delegate string PinRgGenerateWithOptions(Rg.GenerateOptions? options);
+internal delegate StateInfo? PinStateGetByIbgeCode(string? code);
+internal delegate string? PinStateGetNameByCode(string? code);
+internal delegate string? PinStateGetCodeByName(string? name);
+internal delegate string PinStateGetTimezone(string? uf);
+internal delegate IReadOnlyList<StateInfo> PinStateList();
+internal delegate IReadOnlyList<StateInfo> PinStateListByRegion(string? region);
+internal delegate IReadOnlyList<RegionInfo> PinStateGetRegions();
 internal delegate bool PinVoterIdIsValid(string? value);
 internal delegate bool PinVoterIdIsValidWithOptions(string? value, VoterId.IsValidOptions? options);
 internal delegate string PinVoterIdParse(string? value);
@@ -209,6 +220,10 @@ internal static class Pins
     internal static readonly PinNfseKeyIsValid NfseKeyIsValid = NfseKey.IsValid;
     internal static readonly PinNfseKeyParse NfseKeyParse = NfseKey.Parse;
     internal static readonly PinNfseKeyGetInfo NfseKeyGetInfo = NfseKey.GetInfo;
+    internal static readonly PinPassportIsValid PassportIsValid = Passport.IsValid;
+    internal static readonly PinPassportFormat PassportFormat = Passport.Format;
+    internal static readonly PinPassportParse PassportParse = Passport.Parse;
+    internal static readonly PinPassportGenerate PassportGenerate = Passport.Generate;
     internal static readonly PinPhoneIsValid PhoneIsValid = Phone.IsValid;
     internal static readonly PinPhoneFormat PhoneFormat = Phone.Format;
     internal static readonly PinPhoneGenerate PhoneGenerate = Phone.Generate;
@@ -230,6 +245,13 @@ internal static class Pins
     internal static readonly PinRgParse RgParse = Rg.Parse;
     internal static readonly PinRgGenerate RgGenerate = Rg.Generate;
     internal static readonly PinRgGenerateWithOptions RgGenerateWithOptions = Rg.Generate;
+    internal static readonly PinStateGetByIbgeCode StateGetByIbgeCode = State.GetByIbgeCode;
+    internal static readonly PinStateGetNameByCode StateGetNameByCode = State.GetNameByCode;
+    internal static readonly PinStateGetCodeByName StateGetCodeByName = State.GetCodeByName;
+    internal static readonly PinStateGetTimezone StateGetTimezone = State.GetTimezone;
+    internal static readonly PinStateList StateList = State.List;
+    internal static readonly PinStateListByRegion StateListByRegion = State.ListByRegion;
+    internal static readonly PinStateGetRegions StateGetRegions = State.GetRegions;
     internal static readonly PinVoterIdIsValid VoterIdIsValid = VoterId.IsValid;
     internal static readonly PinVoterIdIsValidWithOptions VoterIdIsValidWithOptions = VoterId.IsValid;
     internal static readonly PinVoterIdParse VoterIdParse = VoterId.Parse;
@@ -318,6 +340,10 @@ internal static class Registry
             ["nfseKey.getInfo"] = [],
             ["nfseKey.isValid"] = [],
             ["nfseKey.parse"] = [],
+            ["passport.format"] = [],
+            ["passport.generate"] = [],
+            ["passport.isValid"] = [],
+            ["passport.parse"] = [],
             ["phone.format"] = [],
             ["phone.generate"] = ["formatted"],
             ["phone.isValid"] = [],
@@ -335,6 +361,13 @@ internal static class Registry
             ["rg.generate"] = ["formatted", "uf"],
             ["rg.isValid"] = ["checkDigit"],
             ["rg.parse"] = [],
+            ["state.getByIbgeCode"] = [],
+            ["state.getCodeByName"] = [],
+            ["state.getNameByCode"] = [],
+            ["state.getRegions"] = [],
+            ["state.getTimezone"] = [],
+            ["state.list"] = [],
+            ["state.listByRegion"] = [],
             ["voterId.generate"] = [],
             ["voterId.getInfo"] = [],
             ["voterId.isValid"] = ["mode"],
@@ -418,6 +451,10 @@ internal static class Registry
             ["nfseKey.isValid"] = r => NfseKey.IsValid(Args.Str(r, 0)),
             ["nfseKey.parse"] = r => NfseKey.Parse(Args.Str(r, 0)),
             ["nfseKey.getInfo"] = r => NfseKey.GetInfo(Args.Str(r, 0)),
+            ["passport.isValid"] = r => Passport.IsValid(Args.Str(r, 0)),
+            ["passport.format"] = r => Passport.Format(Args.Str(r, 0)),
+            ["passport.parse"] = r => Passport.Parse(Args.Str(r, 0)),
+            ["passport.generate"] = r => Passport.Generate(),
             ["phone.isValid"] = r => Phone.IsValid(Args.Str(r, 0)),
             ["phone.format"] = r => Phone.Format(Args.Str(r, 0)),
             ["phone.generate"] = r => Phone.Generate(new Phone.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
@@ -435,6 +472,13 @@ internal static class Registry
             ["rg.format"] = r => Rg.Format(Args.Str(r, 0), Args.Str(r, 1)),
             ["rg.parse"] = r => Rg.Parse(Args.Str(r, 0), Args.Str(r, 1)),
             ["rg.generate"] = r => Rg.Generate(new Rg.GenerateOptions { Uf = Args.Text(r, "uf"), Formatted = Args.Flag(r, "formatted", false) }),
+            ["state.getByIbgeCode"] = r => State.GetByIbgeCode(Args.Str(r, 0)),
+            ["state.getNameByCode"] = r => State.GetNameByCode(Args.Str(r, 0)),
+            ["state.getCodeByName"] = r => State.GetCodeByName(Args.Str(r, 0)),
+            ["state.getTimezone"] = r => State.GetTimezone(Args.Str(r, 0)),
+            ["state.list"] = r => State.List(),
+            ["state.listByRegion"] = r => State.ListByRegion(Args.Str(r, 0)),
+            ["state.getRegions"] = r => State.GetRegions(),
             ["voterId.isValid"] = r => VoterId.IsValid(Args.Str(r, 0), new VoterId.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
             ["voterId.parse"] = r => VoterId.Parse(Args.Str(r, 0)),
             ["voterId.generate"] = r => VoterId.Generate(),

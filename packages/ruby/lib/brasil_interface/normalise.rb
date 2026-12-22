@@ -17,6 +17,9 @@ module BrasilInterface
 
     UFS = %w[AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO].freeze # C-NORM-9
     TWO_LETTERS = /\A[A-Za-z]{2}\z/
+    # The accented letters that fold, by base letter (C-NORM-10).
+    ACCENTS = {"a" => "áàâãäÁÀÂÃÄ", "c" => "çÇ", "e" => "éêÉÊ", "i" => "íÍ", "o" => "óôõÓÔÕ", "u" => "úüÚÜ"}.freeze
+    BASE = ACCENTS.flat_map { |base, letters| letters.each_char.map { |c| [c, base] } }.to_h.freeze
 
     module_function
 
@@ -43,6 +46,13 @@ module BrasilInterface
     # `value` trimmed, with each run of spaces as one ASCII space (C-NORM-2).
     def collapse(value)
       trim(value)&.gsub(SPACES, " ")
+    end
+
+    # Two names in the form they are compared in: one space between words, no accents, ASCII lower case (C-NORM-10).
+    # nil when `value` is not text.
+    def fold(value)
+      text = collapse(value)
+      text && text.tr("A-Z", "a-z").each_char.map { |c| BASE.fetch(c, c) }.join
     end
 
     # Return the canonical form of `value`, or nil when it is not a string of that shape.
