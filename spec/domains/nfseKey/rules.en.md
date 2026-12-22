@@ -74,7 +74,7 @@ Remainder map for R8 (no default is assumed):
 Worked example (`35503082299999999000191000000000012326100000045674`, from `dr-a16`, checked by us):
 
 - Positions 1-49 give s = 766. r = 766 mod 11 = 7. dv = 11 − 7 = 4. Position 50 is `4`: valid.
-- The same key with position 50 read as `0`, from the guide example `31062001251235800000112230000000173023019580208160`: s = 554, r = 4, dv = 7. The guide says 0. The example is wrong, and it is rejected here (see Edge cases).
+- The guide example `31062001251235800000112230000000173023019580208160` is a different key. Positions 1-49 give s = 554, r = 4, dv = 7. The guide says 0. The example is wrong, and it is rejected here (see Edge cases).
 
 ## Edge cases
 
@@ -83,8 +83,8 @@ Worked example (`35503082299999999000191000000000012326100000045674`, from `dr-a
 - A key of 49 or 51 characters: invalid (R1). No padding, no truncation.
 - `"35503082299999999000191000000000012326100000045674"` (valid, see Examples).
 - A CPF issuer `355030821000529982247250000000000001260700001A1B22` (position 9 `1`, positions 10-12 `000`): valid (R5, R8).
-- A CPF issuer without the zeros, `355030821123529982247250000000000001260700001A1B2X` (positions 10-12 not `000`): invalid (R5).
-- A CNPJ issuer with letters, `35503082212ABC34501DE350000000000001260700001A1B23` (positions 10-21 `12ABC34501DE35`): valid (R5, R6, R8).
+- A CPF issuer without the zeros, `355030821123529982247250000000000001260700001A1B20` (positions 10-12 not `000`; check digit 0 is correct): invalid (R5).
+- A CNPJ issuer with letters, `35503082212ABC34501DE350000000000001260700001A1B23` (positions 10-23 `12ABC34501DE35`, letters in 10-21, digits in 22-23): valid (R5, R6, R8).
 - A letter in position 1-9 or 24-40, for example `A5503082...`: invalid (R4). Convention.
 - Position 9 as `3`: invalid (R5). Only `1` and `2` are federal identifier kinds (dr-a16).
 - Lower-case random code, `...A1b2...`: folded and accepted (R3, R6).
@@ -99,7 +99,7 @@ Worked example (`35503082299999999000191000000000012326100000045674`, from `dr-a
 | `35503082299999999000191000000000012326100000045674` | isValid | true | R1, R5, R6, R8 | secondary | `dr-a16` (A16, s = 766, dv = 4), checked by us |
 | `35503082299999999000191000000000012326100000045674` | getInfo | `{municipalityCode: "3550308", environment: "2", federalIdKind: "2", federalId: "99999999000191", number: "0000000000123", yearMonth: "2026-10", series: "00000", randomCode: "4567", checkDigit: "4"}` | R9, R10 | secondary | layout of `nfse-nt-009-2026` §2.17 |
 | `35503082212ABC34501DE350000000000001260700001A1B23` | isValid | true | R5, R6, R8 | derived | CNPJ issuer with letters, computed with R8 |
-| `35503082212ABC34501DE350000000000001260700001A1B23` | getInfo | `{municipalityCode: "3550308", environment: "2", federalIdKind: "2", federalId: "12ABC34501DE35", number: "0000000000001", yearMonth: "2607", series: "00001", randomCode: "A1B2", checkDigit: "3"}` | R9, R10 | derived | layout of `nfse-nt-009-2026` §2.17 |
+| `35503082212ABC34501DE350000000000001260700001A1B23` | getInfo | `{municipalityCode: "3550308", environment: "2", federalIdKind: "2", federalId: "12ABC34501DE35", number: "0000000000001", yearMonth: "2026-07", series: "00001", randomCode: "A1B2", checkDigit: "3"}` | R9, R10 | derived | layout of `nfse-nt-009-2026` §2.17 |
 | `355030821000529982247250000000000001260700001A1B22` | isValid | true | R5, R8 | derived | CPF issuer, computed with R8 |
 | `31062001251235800000112230000000173023019580208160` | isValid | false | R8 | derived | a guide gives it as valid; its check digit is 7, not 0 |
 | `NFS35503082299999999000191000000000012326100000045674` | isValid | false | R1 | convention | 53 characters |
