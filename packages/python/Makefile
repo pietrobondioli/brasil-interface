@@ -28,10 +28,12 @@ test: ## Unit tests and every conformance case in process, 100% line and branch 
 	cd apis && uv run --locked coverage run -m pytest -q
 	cd apis && uv run --locked coverage report
 
-mutation: ## mutmut over src/ (nightly); writes mutation.json {"killed", "total"} for the ratchet
+mutation: ## mutmut over src/ of core and apis (nightly); writes mutation.json {"killed", "total"} summed over both for the ratchet
 	uv run --locked mutmut run
 	uv run --locked mutmut export-cicd-stats
-	jq '{killed: (.killed + .timeout), total: (.total - .skipped)}' mutants/mutmut-cicd-stats.json > mutation.json
+	cd apis && uv run --locked mutmut run
+	cd apis && uv run --locked mutmut export-cicd-stats
+	jq -s '{killed: map(.killed + .timeout) | add, total: map(.total - .skipped) | add}' mutants/mutmut-cicd-stats.json apis/mutants/mutmut-cicd-stats.json > mutation.json
 
 conformance: ## Shared runner (every case) for core and apis, then fresh-oracle fuzz of core
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)

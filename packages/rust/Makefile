@@ -19,12 +19,13 @@ test: ## Tests under coverage: 100% lines, regions and functions (conformance ca
 # retry waits), so only the mutants of apis/ run them.
 MUTANTS := cargo mutants --no-shuffle -j 4 --test-package brasil_interface_conformance
 
-mutation: ## cargo-mutants (nightly); writes mutation.json {"killed", "total"} for the ratchet
+mutation: ## cargo-mutants over core, apis and cli (nightly); writes mutation.json {"killed", "total"} summed over all three for the ratchet
 	export BRASIL_REPO_ROOT=$(abspath $(ROOT)); \
 	ok() { "$$@" || case $$? in 2|3) ;; *) return 1 ;; esac; }; \
 	ok $(MUTANTS) -o core -p brasil_interface -p brasil_interface_conformance --test-package brasil_interface -- -- --skip every_network_case_passes; \
 	ok $(MUTANTS) -o apis -p brasil_interface_apis --test-package brasil_interface_apis; \
-	jq -s '{killed: (map(.caught + .timeout) | add), total: (map(.caught + .timeout + .missed) | add)}' {core,apis}/mutants.out/outcomes.json > mutation.json
+	ok cargo mutants --no-shuffle -j 4 -o cli -p brasili --test-package brasili; \
+	jq -s '{killed: (map(.caught + .timeout) | add), total: (map(.caught + .timeout + .missed) | add)}' {core,apis,cli}/mutants.out/outcomes.json > mutation.json
 	# 2 is a missed mutant and 3 a timeout: the ratchet judges the score
 
 conformance:
