@@ -86,9 +86,9 @@
    "title": "Manual Operacional do DICT v8.5 (IN BCB 766/2026)",
    "issuer": "BCB",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras/X_ManualOperacionaldoDICT-versao8-5.pdf",
-   "note": ""
+   "note": "Read: archived text of v8.5 (spec/evidence/bcb-manual-dict.txt), table of key formats (pixKey)."
   },
   {
    "id": "bcb-manual-iniciacao-pix",
@@ -131,9 +131,9 @@
    "title": "CNJ acts on certidão models and matrícula",
    "issuer": "CNJ",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://atos.cnj.jus.br/atos/detalhar/5243",
-   "note": "Which act is in force (149/2023 vs 2/2009, 3/2009) unconfirmed."
+   "note": "Read: consolidated Provimento 149/2023 as amended to Provimento 242 (21/07/2026). Arts. 330-333 used (certidao). Which act is in force is unconfirmed (certidao open point 2)."
   },
   {
    "id": "cnj-res-477-2022",
@@ -194,9 +194,9 @@
    "title": "Correios e-DNE Básica (CEP database)",
    "issuer": "Correios",
    "tier": 1,
-   "status": "unconfirmed",
+   "status": "read",
    "url": "https://www.correios.com.br/comprar/loja-online/dne",
-   "note": "Claim rests on secondary notes."
+   "note": "Read: archived product page (spec/evidence/correios-edne-basica.txt). Licensed product; Basico and Master are paid; free e-DNE-GU only for own addresses and Correios postings. data.cepRanges is not bundled (DEC-135)."
   },
   {
    "id": "correios-guia-enderecamento",
@@ -761,9 +761,9 @@
    "title": "NF-e NT 2026.002 (Reforma Tributária; SUFRAMA field)",
    "issuer": "ENCAT/Receita",
    "tier": 1,
-   "status": "cited",
+   "status": "unconfirmed",
    "url": null,
-   "note": ""
+   "note": "Not found (evidence entry missing). dr-a12 names it for the SUFRAMA field and Rejeicao 1186. No rule in suframa depends on it."
   },
   {
    "id": "nfe-ntcj-2025-001",
@@ -1034,6 +1034,24 @@
    "status": "read",
    "url": "https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address",
    "note": "Fetched 2026-12-20 through a summarising fetch; check the regex character by character before freeze. Regex checked against the evidence text (identical); live page not yet compared."
+  },
+  {
+   "id": "iso-7064",
+   "title": "ISO 7064:2003, check character systems (MOD 97-10)",
+   "issuer": "ISO",
+   "tier": 2,
+   "status": "cited",
+   "url": null,
+   "note": "Named by cnj-provimento-certidoes art. 330 section 2 for the CNM check digits. Not read; no copy in evidence. Standards bodies are consensus (DEC-21)."
+  },
+  {
+   "id": "lei-6015-1973",
+   "title": "Lei 6.015/1973 (registros publicos), art. 235-A and art. 176",
+   "issuer": "Presidencia da Republica",
+   "tier": 1,
+   "status": "cited",
+   "url": null,
+   "note": "Named by cnj-provimento-certidoes art. 330. Not read; not in evidence."
   }
  ]
 }

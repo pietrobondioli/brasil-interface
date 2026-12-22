@@ -1,6 +1,6 @@
 # Currency (`currency`)
 
-> Catalog (generated, do not edit): family `words-and-text` · `currency.convertToWords` (consensus, cited), `currency.format` (consensus, cited), `currency.parse` (pending)
+> Catalog (generated, do not edit): family `words-and-text` · `currency.convertToWords` (consensus, cited), `currency.format` (consensus, cited), `currency.parse` (consensus, cited, no contract yet)
 >
 > PT-BR is normative (C-DOC-1). Both files carry the same rule ids.
 
@@ -33,7 +33,7 @@ Wrong citations: none for this function. Do not use Lei 9.069/1995 as a source f
 |---|---|---|---|---|
 | `currency.format` | format | `(value: string) -> string` | none | `invalid_input` |
 | `currency.convertToWords` | convert | `(value: decimal, options?) -> string` | `fourteen: "quatorze" \| "catorze" = "quatorze"` (R13) | `invalid_input` (R1, R2, R19), `out_of_range` (R16), `invalid_argument` (option with a wrong value or unknown key, C-OPT-1, C-OPT-2) |
-| `currency.parse` | parse · **pending** | `(value: string) -> string` | none | not specified yet (no behaviour doc) |
+| `currency.parse` | parse | `(value: string) -> string` | none | `invalid_input` (R20, R23) |
 
 `decimal` is the decimal string of contract-format §5 (`"1234.56"`). It is not a floating-point number.
 
@@ -52,7 +52,7 @@ Wrong citations: none for this function. Do not use Lei 9.069/1995 as a source f
 |---|---|---|---|---|---|
 | `currency.R1` | The input is a decimal string: ASCII digits, an optional point, and one or two digits after it (`1234`, `1234.5`, `1234.56`). Decimal comma, thousands dots and other characters are invalid | format, convertToWords | C-NORM-2, C-NORM-4; type `decimal` (contract-format §5) | convention | - |
 | `currency.R2` | An empty input, a wrong shape or more than two decimal places raises `invalid_input`. Nothing is rounded | format, convertToWords | C-ERR-1 (`invalid_input`); open point 10 | convention | - |
-| `currency.R3` | `format` writes `R$ ` followed by the value with a decimal comma and two digits: `100` becomes `R$ 100,00`; `3.41` becomes `R$ 3,41` | format | `res-cmn-5071-2023` (examples), via `dr-a18` | consensus | cited |
+| `currency.R3` | `format` writes `R$ ` followed by the value with a decimal comma and two digits: `100` becomes `R$ 100,00`; `3.41` becomes `R$ 3,41` | format, parse | `res-cmn-5071-2023` (examples), via `dr-a18` | consensus | cited |
 | `currency.R4` | Thousands grouped by `.` every three digits (`1.234,56`). One space (U+0020) between `R$` and the number | format | Convention. Thousands dot printed in `lc-214-2025` ("R$ 1.000.000,00"); type of space: open point 5 | convention | - |
 | `currency.R5` | One real has 100 centavos. The centavo is one hundredth of the real | convertToWords | `lei-9069-1995` art. 1, § 2 | official | read |
 | `currency.R6` | `convertToWords` writes the integer part in words, followed by "real" (integer value 1) or "reais" (other values). If there are centavos (1 to 99), it adds " e " and the centavos in words with "centavo" (1) or "centavos" (other values). With no integer part, only the centavos: "cinquenta centavos" | convertToWords | `res-cmn-5071-2023` art. 10, § 1, I and art. 18, caput (printed examples); `lc-214-2025` art. 537, § 4; `lei-7357-1985` art. 12 (precedence only, not the form) | consensus | cited |
@@ -69,6 +69,10 @@ Wrong citations: none for this function. Do not use Lei 9.069/1995 as a source f
 | `currency.R17` | Form: all lower case; words separated by one space (U+0020); no comma, no hyphen, no space at the start or end. The form follows the cheque (`res-cmn-5071-2023` art. 10, § 1, I), without the comma that `lei-15321-2025` art. 2, § 1 puts between classes (open point 12) | convertToWords | Convention, referring to the cheque model | convention | - |
 | `currency.R18` | No feminine inflection in money: "real" and "centavo" are masculine, and the numeral that counts reais stays masculine ("dois mil reais", "duzentos mil reais"). Feminine forms ("duas mil", "duzentas") belong to `number.convertToWords`, which is pending (open point 6) | convertToWords | Convention. `dr-a18` cites feminine inflection in general, not for money | convention | - |
 | `currency.R19` | The integer part needs at least one digit: `.50` is invalid and `0.50` is valid. Leading zeros do not change the value: `0100.00` is `100.00` | format, convertToWords | C-NORM-2, C-NORM-4; convention | convention | - |
+| `currency.R20` | `parse` takes the form that `format` writes (R3, R4): an optional `R$` followed by one space (U+0020), then the integer part, then a decimal comma and exactly two digits. `R$ 1.234,56`, `1.234,56`, `1234,56` and `0,50` are valid. Any other text raises `invalid_input` | parse | R3, R4; `res-cmn-5071-2023` art. 6 (printed form "R$ 100,00"); DEC-138 (the optional `R$` and a comma without dots) | convention | - |
+| `currency.R21` | Thousands dots, when present, group the digits in threes (`1.234`, `12.345.678`). `1.23,45`, `1234.5,00` and `1.2345,00` are invalid. Leading zeros in the integer part are allowed (`0.100,00` is `100.00`) | parse | R4; DEC-138 | convention | - |
+| `currency.R22` | `parse` returns a decimal string with two places and a point, with no thousands separator and no leading zero other than one `0` before the point: `1234.56`, `0.50`, `100.00`. One real is 100 centavos (R5) | parse | R5 (`lei-9069-1995` art. 1 §2); DEC-138 | convention | - |
+| `currency.R23` | `parse` never rounds and never checks a limit: the digits it reads are the digits it returns. It takes no sign: `-R$ 1,00` is invalid. A value of more than 256 characters raises `invalid_input` (C-NORM-8) | parse | C-NORM-8; DEC-138 | convention | - |
 
 ### Algorithm of `convertToWords`
 
@@ -208,6 +212,14 @@ The full cases, with ids `currency.<function>.NNNN`, are in `contract.json`. Thi
 | 0007 | `0100` | format | `R$ 100,00` | R19 | convention | Convenção: R19 |
 | 0008 | `0000` | format | `R$ 0,00` | R19 | convention | Convenção: R19 |
 | 0009 | `.50` | format | error `invalid_input` | R19 | convention | Convenção: R19 |
+| 0072 | `R$ 1.234,56` | parse | `1234.56` | R20, R21, R22 | convention | Convention: R20 to R22 |
+| 0073 | `1234,56` | parse | `1234.56` | R20, R22 | convention | Convention: R20 |
+| 0074 | `0,50` | parse | `0.50` | R20, R22 | convention | Convention: R22 |
+| 0075 | `R$100,00` | parse | error `invalid_input` | R20 | convention | Convention: R20 (no space after `R$`) |
+| 0076 | `1234,5` | parse | error `invalid_input` | R20 | convention | Convention: R20 (two places) |
+| 0077 | `1234.56` | parse | error `invalid_input` | R20 | convention | Convention: R20 (decimal comma only) |
+| 0078 | `1.23,45` | parse | error `invalid_input` | R21 | convention | Convention: R21 |
+| 0079 | `-R$ 1,00` | parse | error `invalid_input` | R23 | convention | Convention: R23 |
 
 Case source kinds (C-PROV-3): `official` is printed in a Tier 1 text (the words are the Portuguese printed text). `secondary` comes from a Tier 2 source, or from a printed example in a law we did not read in full. `derived` was computed by our check script from the rule cited. `convention` follows the convention cited. No case is `model`.
 
@@ -220,11 +232,11 @@ Punctuation difference: Lei 15.321/2025 prints a comma between classes (case 004
 3. **Singular (R8).** "um centavo" is printed in `lei-9069-1995` art. 25, § 2, with "de REAL". We use "um centavo", as the cheque model does (no "de" on the unit). "um real" has no source read. Open: which citable grammar gives "um real"? And confirm that the "de" of the law is left out.
 4. **Negative and zero (R14, R15). Pending decision DEC-87.** Recommendation: `-12.30` raises `invalid_input`; zero becomes "zero reais". Alternative for zero: `invalid_input`, since a cheque has no zero amount. Open: confirm both rules. For `format`, the earlier proposal (`-R$ 12,30`) stays open, separately.
 5. **Thousands and space (R4).** Open point of the `format` function, unchanged. `lc-214-2025` prints "R$ 1.000.000,00", which confirms the thousands dot. The type of space stays open.
-6. **Feminine inflection (R18).** It does not apply to money: reais and centavos are masculine. Open: confirm that inflection stays out of `currency`. `number.convertToWords` stays pending.
+6. **Feminine inflection (R18).** It does not apply to money: reais and centavos are masculine. Open: confirm that inflection stays out of `currency`. The feminine forms of the numerals are in `number.convertToWords` (option `gender`, DEC-137).
 7. **Option `fourteen` (R13).** Proposed name `fourteen`, values `quatorze` (default) and `catorze`. Open: confirm the name. `catorze` is printed in `bcb-manual-dict` ("catorze dias"), not in a money amount.
 8. **Grammar source (R9 to R13).** `dr-a18` cites "ABL / Gramática normativa" with no title and no page. The printed examples in acts (`lc-214-2025`, `lei-15321-2025`, `res-cmn-5071-2023`) confirm the forms, but do not state the rules. R9 to R13 stay `consensus` with status `cited` until there is an exact citation.
 9. **Texts read in this review.** Lei 9.069/1995 art. 1, §§ 1, 2 and 5, and art. 25, § 2; Lei 7.357/1985 art. 12; Resolução CMN 5.071/2023 art. 2, V, art. 3, art. 6, art. 10, § 1, I, and art. 18; Decreto 12.002/2024 art. 11, item 2.3; LC 214/2025 and Lei 15.321/2025 (printed examples only). None states the algorithm. Lei 7.357 art. 12 only says that the words prevail in a conflict with the figures.
 10. **Decimal places above two (R2). Pending decision DEC-87.** Recommendation: `invalid_input`, no rounding. Lei 9.069/1995 art. 1, § 5, lets fractions below the centavo be dropped only in securities markets, exchange rates, UFIR and specific calculations, "ao final dos cálculos" (at the end of the calculations). That is not a rule for writing an amount. Open: confirm.
-11. **`currency.parse`.** No behaviour doc yet. Open: confirm the canonical output (a decimal string with two places, such as `1234.50`) when `parse` is written.
+11. **`currency.parse` (DEC-138).** The output is a decimal string with two places (`1234.50`, R22). The input is the display form of `format` (R20), with the `R$` prefix optional and the thousands dots optional. Open: confirm that `R$1.234,56` (no space) stays invalid, and that the bare `1234,56` form is accepted.
 12. **Comma between classes (R17). Convention.** Lei 15.321/2025 art. 2, § 1, writes "sessenta e oito bilhões, quinhentos e vinte e nove milhões, duzentos e sete mil e trinta e sete reais". Our form has no comma. The words are the same. Open: confirm the form without a comma.
 13. **Cheque exemption for centavos. Note, no decision.** Res. CMN 5.071/2023, art. 3, lets a cheque leave out the words for the centavos when it carries "e centavos acima" or the full amount in figures. That rule belongs to the cheque form. This function writes the centavos when there are some. Whoever fills in the cheque decides.
