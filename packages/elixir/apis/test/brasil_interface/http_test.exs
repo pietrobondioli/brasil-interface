@@ -13,6 +13,11 @@ defmodule BrasilInterface.Apis.HttpTest do
            }
   end
 
+  test "an unclosed string is copied whole, in linear time" do
+    unclosed = "\"" <> String.duplicate("\\\"", 100_000)
+    assert Http.numbers_as_text(unclosed) == unclosed
+  end
+
   test "Retry-After as seconds" do
     assert Http.retry_after("120") == 120
     assert Http.retry_after("0") == 0

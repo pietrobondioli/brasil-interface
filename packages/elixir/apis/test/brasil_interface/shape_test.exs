@@ -26,4 +26,12 @@ defmodule BrasilInterface.Apis.ShapeTest do
     assert_raise Error, fn -> Shape.decimal("f", %{"v" => "13.75"}, "v") end
     assert_raise Error, fn -> Shape.decimal("f", %{"v" => %{"\u0001" => "1", "x" => 2}}, "v") end
   end
+
+  test "a long run of zeros is trimmed at the end only, in linear time" do
+    zeros = String.duplicate("0", 100_000)
+    assert Shape.decimal("f", %{"v" => %{"\u0001" => "2." <> zeros}}, "v") == "2"
+
+    assert Shape.decimal("f", %{"v" => %{"\u0001" => "2." <> zeros <> "1"}}, "v") ==
+             "2." <> zeros <> "1"
+  end
 end

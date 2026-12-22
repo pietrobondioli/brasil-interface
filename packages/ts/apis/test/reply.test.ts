@@ -60,3 +60,13 @@ describe("cep options", () => {
     });
   });
 });
+
+describe("long input", () => {
+  it("trims a long run of zeros at the end only, and takes an unclosed string whole", () => {
+    const zeros = "0".repeat(100_000);
+    expect(numberItem(`2.${zeros}`).decimal("v")).toBe("2");
+    expect(numberItem(`2.${zeros}1`).decimal("v")).toBe(`2.${zeros}1`);
+    const unclosed = `"${'\\"'.repeat(100_000)}`;
+    expect(numbersAsText(unclosed)).toBe(unclosed);
+  });
+});

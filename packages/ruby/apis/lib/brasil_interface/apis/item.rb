@@ -61,7 +61,11 @@ module BrasilInterface
         text = number_text(@fields[name])
         raise Http.mismatch(@fn) unless text && DECIMAL.match?(text)
 
-        text.include?(".") ? text.sub(/0+\z/, "").chomp(".") : text
+        return text unless text.include?(".")
+
+        trimmed = text.dup
+        trimmed.chop! while trimmed.end_with?("0")
+        trimmed.chomp(".")
       end
 
       # The text of a number that keeps its text (Http.numbers_as_text), or nil for any other value.

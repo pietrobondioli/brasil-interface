@@ -259,9 +259,10 @@ Future<Reply> get(Client c, String path, {Refusal? refusal}) async {
 }
 
 // A string, or a JSON number. A string is matched first, so a number inside one
-// is not a token.
+// is not a token. The closing quote is optional: an unclosed string then takes
+// the rest of the text, so matching never restarts inside it.
 final RegExp _jsonToken = RegExp(
-  r'"(?:[^"\\]|\\.)*"|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?',
+  r'"(?:[^"\\]|\\.)*"?|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?',
 );
 
 /// The body with each JSON number written as `{"\u0001": "<its text>"}`, so

@@ -9,8 +9,16 @@ export function mismatch(fn: string): BrasilInterfaceApiError {
 
 /** A JSON number as its text, with no exponent (brasilApi.R18). */
 const DECIMAL = /^-?[0-9]+(?:\.[0-9]+)?$/u;
-const TRAILING_ZEROS = /0+$/u;
 const POINT_END = /\.$/u;
+
+/** A decimal with a point, without its trailing zeros and then its point: `13.50` is `13.5`, `13.0` is `13`. */
+function shortDecimal(text: string): string {
+  let end = text.length;
+  while (text[end - 1] === "0") {
+    end -= 1;
+  }
+  return text.slice(0, end).replace(POINT_END, "");
+}
 
 /** The text of a number that keeps its text (numbersAsText), or undefined for any other value. */
 function numberText(value: unknown): string | undefined {
@@ -66,7 +74,7 @@ export class Item {
     if (text === undefined || !DECIMAL.test(text)) {
       throw mismatch(this.fn);
     }
-    return text.includes(".") ? text.replace(TRAILING_ZEROS, "").replace(POINT_END, "") : text;
+    return text.includes(".") ? shortDecimal(text) : text;
   }
 
   /** A whole number, or null when the reply sends null. */

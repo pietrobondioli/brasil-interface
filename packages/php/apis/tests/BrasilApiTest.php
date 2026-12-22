@@ -165,6 +165,20 @@ final class BrasilApiTest extends TestCase
         self::assertSame(['Tiny=0.0000001', 'Whole=13.5'], $values);
     }
 
+    public function testALongRunOfZerosIsTrimmedAtTheEndOnly(): void
+    {
+        $zeros = \str_repeat('0', 100000);
+        $this->answer('[{"nome":"Long","valor":2.' . $zeros . '},{"nome":"Digits","valor":2.' . $zeros . '1}]');
+        $values = array_map(static fn($r): string => "{$r->name}={$r->value}", BrasilApi::rates(baseUrl: self::BASE));
+        self::assertSame(['Digits=2.' . $zeros . '1', 'Long=2'], $values);
+    }
+
+    public function testAnUnclosedStringIsCopiedWholeInLinearTime(): void
+    {
+        $unclosed = '"' . \str_repeat('\\"', 100000);
+        self::assertSame($unclosed, \BrasilInterface\Apis\Internal\Http::numbersAsText($unclosed));
+    }
+
     public function testTheIsbnCheckCharacterIsUpperCased(): void
     {
         $seen = '';

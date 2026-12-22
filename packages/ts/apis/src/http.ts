@@ -188,8 +188,9 @@ export async function get(
   return get(client, path, refusal, attempt + 1);
 }
 
-// A string, or a JSON number. A string is matched first, so a number inside one is not a token.
-const JSON_TOKEN = /"(?:[^"\\]|\\.)*"|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/gu;
+// A string, or a JSON number. A string is matched first, so a number inside one is not a token. The closing quote
+// is optional: an unclosed string then takes the rest of the text, so matching never restarts inside it.
+const JSON_TOKEN = /"(?:[^"\\]|\\.)*"?|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/gu;
 
 /**
  * The body with each JSON number written as `{"\u0001": "<its text>"}`, so JSON.parse keeps the digits of

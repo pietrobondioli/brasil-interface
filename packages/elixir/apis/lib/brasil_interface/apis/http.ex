@@ -101,8 +101,9 @@ defmodule BrasilInterface.Apis.Http do
     end
   end
 
-  # A string, or a JSON number. A string is matched first, so a number inside one is not a token.
-  defp json_token, do: ~r/"(?:[^"\\]|\\.)*"|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/
+  # A string, or a JSON number. A string is matched first, so a number inside one is not a token. The closing
+  # quote is optional: an unclosed string then takes the rest of the body, so matching never restarts inside it.
+  defp json_token, do: ~r/"(?:[^"\\]|\\.)*"?|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/
 
   @doc ~S"""
   The body with each JSON number written as {"\u0001": "<its text>"}, so the decoder keeps the digits of 0.0000001

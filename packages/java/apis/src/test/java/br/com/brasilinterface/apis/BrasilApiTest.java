@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.time.Duration;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
 
@@ -28,6 +29,25 @@ class BrasilApiTest {
       ClientOptions options =
           ClientOptions.builder().baseUrl(server.url()).timeout(Duration.ofSeconds(2)).build();
       assertKind(ApiErrorKind.UPSTREAM, () -> BrasilApi.ncm("84713012", options));
+    }
+  }
+
+  @Test
+  void longRunOfZerosIsTrimmedAtTheEndOnly() throws Exception {
+    String zeros = "0".repeat(100_000);
+    String body =
+        "[{\"nome\":\"Long\",\"valor\":2."
+            + zeros
+            + "},{\"nome\":\"Digits\",\"valor\":2."
+            + zeros
+            + "1}]";
+    String ok = "HTTP/1.1 200 OK\r\nContent-Length: " + body.length() + "\r\n\r\n" + body;
+    try (LocalServer server = new LocalServer(LocalServer.reply(ok))) {
+      ClientOptions options =
+          ClientOptions.builder().baseUrl(server.url()).timeout(Duration.ofSeconds(5)).build();
+      List<BrasilApi.Rate> rates = BrasilApi.rates(options);
+      assertEquals("2." + zeros + "1", rates.get(0).value());
+      assertEquals("2", rates.get(1).value());
     }
   }
 

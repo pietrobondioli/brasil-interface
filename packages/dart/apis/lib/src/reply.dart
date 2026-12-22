@@ -7,7 +7,6 @@ import 'package:brasil_interface_apis/src/http.dart';
 
 const int _maxSafe = 9007199254740991;
 final RegExp _decimal = RegExp(r'^-?[0-9]+(?:\.[0-9]+)?$');
-final RegExp _trailingZeros = RegExp(r'\.?0+$');
 
 /// One object of a reply. Its fields are read for the function that owns it.
 final class Item {
@@ -43,7 +42,7 @@ final class Item {
   String decimal(String name) {
     final text = _numberText(_fields[name]);
     if (text == null || !_decimal.hasMatch(text)) throw mismatch(_fn);
-    return text.contains('.') ? text.replaceFirst(_trailingZeros, '') : text;
+    return text.contains('.') ? _shortDecimal(text) : text;
   }
 
   /// The whole number at [name], or null when the reply sends null.
@@ -60,6 +59,19 @@ final class Item {
     }
     return _textOf(_fn, value);
   }
+}
+
+/// A decimal with a point, without its trailing zeros and then its point:
+/// `13.50` is `13.5`, `13.0` is `13`.
+String _shortDecimal(String text) {
+  var end = text.length;
+  while (end > 0 && text[end - 1] == '0') {
+    end--;
+  }
+  final trimmed = text.substring(0, end);
+  return trimmed.endsWith('.')
+      ? trimmed.substring(0, trimmed.length - 1)
+      : trimmed;
 }
 
 /// The text of a number that keeps its text (numbersAsText), or null for any

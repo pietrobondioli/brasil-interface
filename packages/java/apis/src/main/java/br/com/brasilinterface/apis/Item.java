@@ -83,7 +83,20 @@ final class Item {
     if (text == null || !SHORT_DECIMAL.matcher(text).matches()) {
       throw Http.mismatch(fn);
     }
-    return text.contains(".") ? text.replaceFirst("0+$", "").replaceFirst("\\.$", "") : text;
+    return text.contains(".") ? shortDecimal(text) : text;
+  }
+
+  /**
+   * A decimal with a point, without its trailing zeros and then its point: 13.50 is 13.5, 13.0 is
+   * 13.
+   */
+  private static String shortDecimal(String text) {
+    int end = text.length();
+    while (text.charAt(end - 1) == '0') {
+      end--;
+    }
+    String trimmed = text.substring(0, end);
+    return trimmed.endsWith(".") ? trimmed.substring(0, trimmed.length() - 1) : trimmed;
   }
 
   /** The text of a number that keeps its text (Json.numbersAsText), or null for any other value. */

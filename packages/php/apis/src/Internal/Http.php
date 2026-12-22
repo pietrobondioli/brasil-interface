@@ -130,7 +130,7 @@ final class Http
     {
         // Null only when PCRE fails. The body then keeps bare numbers, and decimal() refuses them.
         return \preg_replace_callback(
-            '/"(?:[^"\\\\]|\\\\.)*"|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/',
+            '/"(?:[^"\\\\]|\\\\.)*"?|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/',
             static fn(array $m): string => $m[0][0] === '"' ? $m[0] : '{"\\u0001":"' . $m[0] . '"}',
             $body,
         ) ?? $body;

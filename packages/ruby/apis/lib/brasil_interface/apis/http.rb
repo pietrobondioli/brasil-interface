@@ -110,8 +110,9 @@ module BrasilInterface
         yield Item.new(client.fn, json_of(reply.text))
       end
 
-      # A string, or a JSON number. A string is matched first, so a number inside one is not a token.
-      JSON_TOKEN = /"(?:[^"\\]|\\.)*"|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/
+      # A string, or a JSON number. A string is matched first, so a number inside one is not a token. The closing
+      # quote is optional: an unclosed string then takes the rest of the body, so matching never restarts inside it.
+      JSON_TOKEN = /"(?:[^"\\]|\\.)*"?|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/
 
       # The body with each JSON number written as {"\u0001": "<its text>"}, so JSON.parse keeps the digits of
       # 0.0000001 and of 1e-3 (brasilApi.R18). Only an object with that key is a number; a string never is.

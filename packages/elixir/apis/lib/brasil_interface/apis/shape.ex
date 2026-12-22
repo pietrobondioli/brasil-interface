@@ -74,7 +74,14 @@ defmodule BrasilInterface.Apis.Shape do
       end
 
     unless Regex.match?(~r/\A-?[0-9]+(?:\.[0-9]+)?\z/, text), do: raise(mismatch(function))
-    if String.contains?(text, "."), do: String.replace(text, ~r/\.?0+\z/, ""), else: text
+
+    if String.contains?(text, ".") do
+      text
+      |> String.trim_trailing("0")
+      |> String.trim_trailing(".")
+    else
+      text
+    end
   end
 
   @doc "The texts of the list under `key`."

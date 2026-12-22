@@ -72,4 +72,14 @@ void main() {
       );
     }
   });
+
+  test('a long input is handled in linear time', () {
+    final zeros = '0' * 100000;
+    Item body(String json) =>
+        Item('x.y', jsonDecode(numbersAsText('{"v": $json}')));
+    expect(body('2.$zeros').decimal('v'), '2');
+    expect(body('2.${zeros}1').decimal('v'), '2.${zeros}1');
+    final unclosed = '"${r'\"' * 100000}';
+    expect(numbersAsText(unclosed), unclosed);
+  });
 }

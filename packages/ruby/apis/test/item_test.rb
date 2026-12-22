@@ -31,6 +31,14 @@ class ApisItemTest < Minitest::Test
     assert_equal "13.75", item.decimal("short")
   end
 
+  def test_a_long_run_of_zeros_is_trimmed_at_the_end_only
+    long = "2.#{"0" * 100_000}"
+    item = Item.new("f", {"zeros" => {"\u0001" => long}, "digits" => {"\u0001" => "#{long}1"}})
+
+    assert_equal "2", item.decimal("zeros")
+    assert_equal "#{long}1", item.decimal("digits")
+  end
+
   def test_a_decimal_that_is_text_or_a_bare_number_is_upstream
     item = Item.new("f", {"text" => "13.75", "bare" => 13.75})
 
