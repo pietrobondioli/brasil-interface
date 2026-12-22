@@ -4,7 +4,9 @@ import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
 import { type Mode, modeOf, rejectExtra, rejectUndeclared } from "../options.js";
 import { ufOf } from "../uf.js";
 
+/** Options for {@link isValid}. */
 export interface IsValidOptions {
+  /** `"permissive"` (default) or `"strict"`. Strict accepts a subset of what permissive accepts (C-MODE-2). */
   mode?: Mode;
 }
 
@@ -36,6 +38,10 @@ function checkDigitsOk(s: string): boolean {
 }
 
 /** `mode` is checked but changes nothing: both SP forms are current (R8). */
+/**
+ * Tells whether the state registration is valid for the UF. Only SP is ruled for now.
+ * A UF that is not one of the 27 raises `invalid_argument`; one of the other UFs raises `unsupported` (ie.R1).
+ */
 export function isValid(value: string, uf: string, options?: IsValidOptions): boolean {
   rejectUndeclared("ie.isValid", ["mode"], options);
   modeOf("ie.isValid", options?.mode);
@@ -44,6 +50,9 @@ export function isValid(value: string, uf: string, options?: IsValidOptions): bo
   return s !== undefined && checkDigitsOk(s);
 }
 
+/**
+ * Formats an SP state registration with the display mask. Checks the shape only. Throws {@link BrasilInterfaceError} for a value of the wrong shape.
+ */
 export function format(value: string, uf: string): string;
 export function format(value: string, uf: string, extra?: unknown): string {
   rejectExtra("ie.format", extra);
@@ -52,6 +61,9 @@ export function format(value: string, uf: string, extra?: unknown): string {
   return mask(s.length === COMMERCIAL_LENGTH ? COMMERCIAL_MASK : RURAL_MASK, s);
 }
 
+/**
+ * Returns the canonical form of an SP state registration. Checks the shape only. Throws {@link BrasilInterfaceError} for a value of the wrong shape.
+ */
 export function parse(value: string, uf: string): string;
 export function parse(value: string, uf: string, extra?: unknown): string {
   rejectExtra("ie.parse", extra);

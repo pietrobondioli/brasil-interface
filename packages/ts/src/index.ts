@@ -12,3 +12,6 @@ export * as pixCode from "./domains/pixCode.js";
 export * as boleto from "./domains/boleto.js";
 export { BrasilInterfaceError, type ErrorKind } from "./errors.js";
 export type { Mode } from "./options.js";
+
+/** The spec version this package implements (C-VER-1). Matches `specVersion` in `spec/catalog/catalog.json`. */
+export const SPEC_VERSION = "0.1.0";

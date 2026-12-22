@@ -2,7 +2,9 @@ import { BrasilInterfaceError } from "../errors.js";
 import { bounded } from "../normalise.js";
 import { choiceOf, rejectExtra, rejectUndeclared } from "../options.js";
 
+/** Options for {@link convertToWords}. */
 export interface ConvertToWordsOptions {
+  /** Spelling of 14: `"quatorze"` (default) or `"catorze"` (currency.R13). */
   fourteen?: "quatorze" | "catorze";
 }
 
@@ -80,6 +82,9 @@ function wholeWords(whole: string, fourteen: string): string {
   return padded.endsWith("000000") ? `${words} de` : words;
 }
 
+/**
+ * Display form of the amount: `R$ 1.234,56`. Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape.
+ */
 export function format(value: string): string;
 export function format(value: string, extra?: unknown): string {
   rejectExtra("currency.format", extra);
@@ -87,6 +92,9 @@ export function format(value: string, extra?: unknown): string {
   return `R$ ${whole.replace(THOUSANDS, ".")},${cents}`;
 }
 
+/**
+ * Amount in words, in reais and centavos. Throws {@link BrasilInterfaceError} (`invalid_input` or `out_of_range`) for a value that cannot be written out.
+ */
 export function convertToWords(value: string, options?: ConvertToWordsOptions): string {
   const fn = "currency.convertToWords";
   rejectUndeclared(fn, ["fourteen"], options);

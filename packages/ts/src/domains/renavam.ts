@@ -17,6 +17,10 @@ function padded(value: unknown): string | undefined {
   return s?.length === 9 ? `00${s}` : s;
 }
 
+/**
+ * Tells whether the value is a valid RENAVAM: 9 or 11 digits, with the check digit right.
+ * A 9-digit value is padded with `00` on the left first. Never throws because of the value.
+ */
 export function isValid(value: string): boolean;
 export function isValid(value: string, extra?: unknown): boolean {
   rejectExtra("renavam.isValid", extra);
@@ -24,6 +28,9 @@ export function isValid(value: string, extra?: unknown): boolean {
   return s !== undefined && checkDigit(s.slice(0, 10)) === valueAt(s, 10);
 }
 
+/**
+ * Generates a valid 11-digit RENAVAM. **Test data only**: a generated RENAVAM can belong to a real vehicle.
+ */
 export function generate(): string {
   const base = randomChars(10, DIGITS);
   return `${base}${checkDigit(base)}`;

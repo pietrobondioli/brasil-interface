@@ -20,6 +20,7 @@ describe("package entry", () => {
         "pis",
         "pixCode",
         "renavam",
+        "SPEC_VERSION",
         "voterId",
       ].sort((a, b) => a.localeCompare(b)),
     );

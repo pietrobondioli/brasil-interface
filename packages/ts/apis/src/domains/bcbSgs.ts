@@ -2,8 +2,11 @@ import { BrasilInterfaceApiError, badArgument } from "../errors.js";
 import { type Client, type ClientOptions, clientOf, get, jsonOf, mismatch } from "../http.js";
 import { DAY, isoDate, parseDay, tenYearsLater } from "../isoDate.js";
 
+/** One value of an SGS series. `value` is a decimal string, kept exact. */
 export interface SeriesPoint {
+  /** ISO date, `YYYY-MM-DD`. */
   readonly date: string;
+  /** The value as SGS publishes it, e.g. `"13.75"`. */
   readonly value: string;
 }
 
@@ -62,7 +65,11 @@ async function windowPoints(client: Client, path: string): Promise<SeriesPoint[]
   return body.map((item) => pointOf(fn, item));
 }
 
-/** The points of a series from `startDate` to `endDate`, both included, in date order. */
+/**
+ * Values of an SGS series (Banco Central do Brasil) between two ISO dates, both included, in date order.
+ * A range longer than ten years is split into several requests. Throws {@link BrasilInterfaceApiError}:
+ * `invalid_argument` for a bad code or option, `invalid_input` for a bad date, and a network or upstream kind when the call fails.
+ */
 export async function getSeries(
   code: number,
   startDate: string,

@@ -2,7 +2,9 @@ import { ALNUM_UPPER, mask, mod11, randomChars, valueAt, weightedSum } from "../
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
 import { flagOf, rejectExtra, rejectUndeclared } from "../options.js";
 
+/** Options for {@link generate}. */
 export interface GenerateOptions {
+  /** Return `AA.AAA.AAA/AAAA-DD` instead of 14 characters. Default `false`. */
   formatted?: boolean;
 }
 
@@ -24,6 +26,10 @@ function build(): string {
   return `${base}${dv1}${mod11(weightedSum(`${base}${dv1}`, W2))}`;
 }
 
+/**
+ * Tells whether the value is a valid CNPJ, numeric or alphanumeric (since 07/2026). Both check digits must match.
+ * Never throws because of the value; a non-string value gives `false`.
+ */
 export function isValid(value: string): boolean;
 export function isValid(value: string, extra?: unknown): boolean {
   rejectExtra("cnpj.isValid", extra);
@@ -31,18 +37,29 @@ export function isValid(value: string, extra?: unknown): boolean {
   return s !== undefined && checkDigitsOk(s);
 }
 
+/**
+ * Formats as `AA.AAA.AAA/AAAA-DD`. Checks the shape only, not the check digits.
+ * Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape.
+ */
 export function format(value: string): string;
 export function format(value: string, extra?: unknown): string {
   rejectExtra("cnpj.format", extra);
   return mask(MASK, canonicalOrThrow("cnpj.format", value, SHAPE));
 }
 
+/**
+ * Returns the canonical form: 14 characters, upper case. Checks the shape only, not the check digits.
+ * Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape.
+ */
 export function parse(value: string): string;
 export function parse(value: string, extra?: unknown): string {
   rejectExtra("cnpj.parse", extra);
   return canonicalOrThrow("cnpj.parse", value, SHAPE);
 }
 
+/**
+ * Generates a valid alphanumeric CNPJ. **Test data only**: a generated CNPJ can belong to a real company.
+ */
 export function generate(options?: GenerateOptions): string {
   rejectUndeclared("cnpj.generate", ["formatted"], options);
   const formatted = flagOf("cnpj.generate", "formatted", options?.formatted);
