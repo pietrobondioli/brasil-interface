@@ -1,0 +1,827 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "nfseKey",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "Chave de acesso da NFS-e",
+    "en": "NFS-e access key"
+  },
+  "summary": {
+    "pt-BR": "Chave de 50 caracteres da NFS-e do Padrão Nacional: município, ambiente, identificador federal, número, competência, série da DPS, código aleatório e dígito verificador.",
+    "en": "50-character access key of the National Standard NFS-e: municipality, environment, federal identifier, number, month, DPS series, random code and check digit."
+  },
+  "normalisation": {
+    "separators": [
+      " "
+    ],
+    "alphabet": "alnum-upper",
+    "positionAlphabet": {
+      "1-9": "digits",
+      "10-21": "alnum-upper",
+      "22-40": "digits",
+      "41-49": "alnum-upper",
+      "50": "digits"
+    },
+    "case": "upper",
+    "length": [
+      50
+    ],
+    "padding": null
+  },
+  "constraints": [
+    {
+      "positions": [
+        9
+      ],
+      "in": [
+        "1",
+        "2"
+      ],
+      "rule": "nfseKey.R5"
+    }
+  ],
+  "types": {
+    "NfseKeyInfo": {
+      "municipalityCode": "string",
+      "environment": "string",
+      "federalIdKind": "string",
+      "federalId": "string",
+      "number": "string",
+      "yearMonth": "string",
+      "series": "string",
+      "randomCode": "string",
+      "checkDigit": "string"
+    }
+  },
+  "rules": [
+    {
+      "id": "nfseKey.R1",
+      "text": {
+        "pt-BR": "Depois da normalização o valor tem exatamente 50 caracteres: o `id` da NFS-e de 53 posições sem o prefixo `NFS`",
+        "en": "After normalisation the value is exactly 50 characters: the NFS-e `id` of 53 positions without the `NFS` prefix"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "nfse-nt-009-2026",
+          "locator": "§2.17 (53 posições com `NFS`)",
+          "status": "read"
+        },
+        {
+          "id": "nfse-nt-008-2026",
+          "locator": "§2.1.1 (Chave de Acesso, 50 dígitos)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "nfseKey.R2",
+      "text": {
+        "pt-BR": "O único separador é o espaço ASCII. Qualquer outro caractere torna o valor inválido",
+        "en": "The only separator is the ASCII space. Any other character makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "nfseKey.R3",
+      "text": {
+        "pt-BR": "Letras ASCII viram maiúsculas antes de qualquer outra verificação",
+        "en": "ASCII letters fold to upper case before any other check"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "nfseKey.R4",
+      "text": {
+        "pt-BR": "As posições 1-9, 24-40 e 50 são dígitos ASCII. Os tipos desses campos não estão no texto lido (ponto em aberto 2)",
+        "en": "Positions 1-9, 24-40 and 50 are ASCII digits. The types of these fields are not in the text read (open point 2)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "nfseKey.R5",
+      "text": {
+        "pt-BR": "Identificador federal: a posição 9 é `1` (CPF) ou `2` (CNPJ), e qualquer outro valor é inválido. Se `1`, as posições 10-12 são `000` e as posições 13-23 são dígitos. Se `2`, as posições 10-21 são `A`-`Z` ou `0`-`9` e as posições 22-23 são dígitos",
+        "en": "Federal identifier: position 9 is `1` (CPF) or `2` (CNPJ), and any other value is invalid. If `1`, positions 10-12 are `000` and positions 13-23 are digits. If `2`, positions 10-21 are `A`-`Z` or `0`-`9` and positions 22-23 are digits"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "nfse-nt-009-2026",
+          "locator": "§2.1 (CNPJ como tipo C) e §2.17 (CPF completado com `000`)",
+          "status": "read"
+        },
+        {
+          "id": "nfe-ntcj-2025-001",
+          "locator": "§4 (dois últimos dígitos do CNPJ numéricos)",
+          "status": "read"
+        },
+        {
+          "id": "dr-a16",
+          "locator": "A16, NFS-e (valores de tpInsc)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "nfseKey.R6",
+      "text": {
+        "pt-BR": "As posições 46-49 (código aleatório) são `A`-`Z` ou `0`-`9` ASCII",
+        "en": "Positions 46-49 (random code) are ASCII `A`-`Z` or `0`-`9`"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "nfse-nt-009-2026",
+          "locator": "§2.17 (código aleatório, \"permitida a utilização de caracteres alfanuméricos\")",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "nfseKey.R7",
+      "text": {
+        "pt-BR": "As posições 41-45 (série da DPS) são `A`-`Z` ou `0`-`9` ASCII. Aceitam-se letras porque o tipo não está no texto lido (ponto em aberto 2). Por isso uma chave de antes da NT 009 v1.02 (código aleatório de 9 dígitos em 41-49) é aceita",
+        "en": "Positions 41-45 (DPS series) are ASCII `A`-`Z` or `0`-`9`. Letters are accepted because the type is not in the text read (open point 2). A key from before NT 009 v1.02 (a 9-digit random code in 41-49) is therefore accepted"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "nfseKey.R8",
+      "text": {
+        "pt-BR": "Dígito verificador: tome as posições 1-49; troque cada caractere pelo código ASCII menos 48; multiplique a partir da posição mais à direita pelos pesos 2, 3, … 9, e recomece em 2; s = Σ; r = s mod 11; dv = 0 se r < 2, senão 11 − r. A posição 50 tem de ser igual a dv",
+        "en": "Check digit: take positions 1-49; map each character to its ASCII code minus 48; multiply from the rightmost position by weights 2, 3, … 9, then 2 again; s = Σ; r = s mod 11; dv = 0 if r < 2, else 11 − r. Position 50 must equal dv"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a16",
+          "locator": "A16, parágrafo da NFS-e (citada)",
+          "status": "cited"
+        },
+        {
+          "id": "nfe-ntcj-2025-001",
+          "locator": "Anexo II (mesmo método das chaves de NF-e)",
+          "status": "read"
+        }
+      ],
+      "descriptor": {
+        "type": "weighted-sum",
+        "target": 50,
+        "inputs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "charValue": "ascii-minus-48",
+        "weights": [
+          2,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2
+        ],
+        "productTransform": "none",
+        "modulus": 11,
+        "value": "complement",
+        "map": {
+          "10": "0",
+          "11": "0"
+        }
+      }
+    },
+    {
+      "id": "nfseKey.R9",
+      "text": {
+        "pt-BR": "`getInfo` devolve os campos da tabela de leiaute, com `yearMonth` como `YYYY-MM`",
+        "en": "`getInfo` returns the fields of the layout table, with `yearMonth` as `YYYY-MM`"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "nfse-nt-009-2026",
+          "locator": "§2.17",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "nfseKey.R10",
+      "text": {
+        "pt-BR": "`yearMonth` lê AAMM como ano `20AA` e mês `MM`",
+        "en": "`yearMonth` reads AAMM as year `20AA` and month `MM`"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "nfseKey.R11",
+      "text": {
+        "pt-BR": "`parse` devolve a forma canônica de um valor que satisfaz R1 a R7",
+        "en": "`parse` returns the canonical form of a value that satisfies R1 to R7"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor é uma chave de acesso de NFS-e válida.",
+        "en": "Tells whether the value is a valid NFS-e access key."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "nfseKey.R1",
+        "nfseKey.R2",
+        "nfseKey.R3",
+        "nfseKey.R4",
+        "nfseKey.R5",
+        "nfseKey.R7",
+        "nfseKey.R8"
+      ],
+      "errors": []
+    },
+    "parse": {
+      "kind": "parse",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica (50 caracteres).",
+        "en": "Returns the canonical form (50 characters)."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "nfseKey.R1",
+        "nfseKey.R2",
+        "nfseKey.R3",
+        "nfseKey.R4",
+        "nfseKey.R5",
+        "nfseKey.R11"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "getInfo": {
+      "kind": "inspect",
+      "summary": {
+        "pt-BR": "Lê os campos de uma chave válida.",
+        "en": "Reads the fields of a valid key."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "record<NfseKeyInfo>"
+      },
+      "rules": [
+        "nfseKey.R1",
+        "nfseKey.R5",
+        "nfseKey.R6",
+        "nfseKey.R8",
+        "nfseKey.R9",
+        "nfseKey.R10"
+      ],
+      "errors": [
+        "invalid_input",
+        "invalid_check_digit"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "nfseKey.isValid.0001",
+      "fn": "nfseKey.isValid",
+      "args": [
+        "35503082299999999000191000000000012326100000045674"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "nfseKey.R1",
+        "nfseKey.R4",
+        "nfseKey.R5",
+        "nfseKey.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a16",
+        "locator": "A16, NFS-e (s = 766, dv = 4)"
+      }
+    },
+    {
+      "id": "nfseKey.isValid.0002",
+      "fn": "nfseKey.isValid",
+      "args": [
+        "35503082212ABC34501DE350000000000001260700001A1B23"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "nfseKey.R5",
+        "nfseKey.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nfseKey.R8"
+      }
+    },
+    {
+      "id": "nfseKey.isValid.0003",
+      "fn": "nfseKey.isValid",
+      "args": [
+        "355030821000529982247250000000000001260700001A1B22"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "nfseKey.R5",
+        "nfseKey.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nfseKey.R8"
+      }
+    },
+    {
+      "id": "nfseKey.isValid.0004",
+      "fn": "nfseKey.isValid",
+      "args": [
+        "31062001251235800000112230000000173023019580208160"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nfseKey.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nfseKey.R8"
+      }
+    },
+    {
+      "id": "nfseKey.isValid.0005",
+      "fn": "nfseKey.isValid",
+      "args": [
+        "NFS35503082299999999000191000000000012326100000045674"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nfseKey.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nfseKey.R1"
+      }
+    },
+    {
+      "id": "nfseKey.isValid.0006",
+      "fn": "nfseKey.isValid",
+      "args": [
+        "3550308229999999900019100000000001232610000004567"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nfseKey.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nfseKey.R1"
+      }
+    },
+    {
+      "id": "nfseKey.isValid.0007",
+      "fn": "nfseKey.isValid",
+      "args": [
+        "35503082399999999000191000000000012326100000045674"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nfseKey.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nfseKey.R5"
+      }
+    },
+    {
+      "id": "nfseKey.isValid.0008",
+      "fn": "nfseKey.isValid",
+      "args": [
+        "A5503082299999999000191000000000012326100000045674"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nfseKey.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "nfseKey.R4"
+      }
+    },
+    {
+      "id": "nfseKey.isValid.0009",
+      "fn": "nfseKey.isValid",
+      "args": [
+        "35503082212ABC34501DE350000000000001260700001a1b23"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "nfseKey.R3",
+        "nfseKey.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "nfseKey.R3"
+      }
+    },
+    {
+      "id": "nfseKey.isValid.0010",
+      "fn": "nfseKey.isValid",
+      "args": [
+        "3550308 2299999999000 191000000000012326100000045674"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "nfseKey.R2",
+        "nfseKey.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "nfseKey.R2"
+      }
+    },
+    {
+      "id": "nfseKey.isValid.0011",
+      "fn": "nfseKey.isValid",
+      "args": [
+        "3550308229999999900019100000000001232610A000145678"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "nfseKey.R7",
+        "nfseKey.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nfseKey.R7"
+      }
+    },
+    {
+      "id": "nfseKey.isValid.0012",
+      "fn": "nfseKey.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nfseKey.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "nfseKey.R1"
+      }
+    },
+    {
+      "id": "nfseKey.isValid.0013",
+      "fn": "nfseKey.isValid",
+      "args": [
+        "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nfseKey.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "nfseKey.parse.0001",
+      "fn": "nfseKey.parse",
+      "args": [
+        "35503082299999999000191000000000012326100000045674"
+      ],
+      "expect": {
+        "returns": "35503082299999999000191000000000012326100000045674"
+      },
+      "rules": [
+        "nfseKey.R11"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "nfseKey.R11"
+      }
+    },
+    {
+      "id": "nfseKey.parse.0002",
+      "fn": "nfseKey.parse",
+      "args": [
+        "3550308 2299999999000 191000000000012326100000045674"
+      ],
+      "expect": {
+        "returns": "35503082299999999000191000000000012326100000045674"
+      },
+      "rules": [
+        "nfseKey.R2",
+        "nfseKey.R11"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      }
+    },
+    {
+      "id": "nfseKey.parse.0003",
+      "fn": "nfseKey.parse",
+      "args": [
+        "31062001251235800000112230000000173023019580208160"
+      ],
+      "expect": {
+        "returns": "31062001251235800000112230000000173023019580208160"
+      },
+      "rules": [
+        "nfseKey.R11"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "nfseKey.parse.0004",
+      "fn": "nfseKey.parse",
+      "args": [
+        "355030822999999990001910000000000123261000000456740"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "nfseKey.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "nfseKey.parse.0005",
+      "fn": "nfseKey.parse",
+      "args": [
+        "NFS35503082299999999000191000000000012326100000045674"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "nfseKey.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nfseKey.R1"
+      }
+    },
+    {
+      "id": "nfseKey.getInfo.0001",
+      "fn": "nfseKey.getInfo",
+      "args": [
+        "35503082299999999000191000000000012326100000045674"
+      ],
+      "expect": {
+        "returns": {
+          "municipalityCode": "3550308",
+          "environment": "2",
+          "federalIdKind": "2",
+          "federalId": "99999999000191",
+          "number": "0000000000123",
+          "yearMonth": "2026-10",
+          "series": "00000",
+          "randomCode": "4567",
+          "checkDigit": "4"
+        }
+      },
+      "rules": [
+        "nfseKey.R5",
+        "nfseKey.R8",
+        "nfseKey.R9",
+        "nfseKey.R10"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a16",
+        "locator": "A16, NFS-e; layout of NT 009/2026 §2.17"
+      }
+    },
+    {
+      "id": "nfseKey.getInfo.0002",
+      "fn": "nfseKey.getInfo",
+      "args": [
+        "35503082212ABC34501DE350000000000001260700001A1B23"
+      ],
+      "expect": {
+        "returns": {
+          "municipalityCode": "3550308",
+          "environment": "2",
+          "federalIdKind": "2",
+          "federalId": "12ABC34501DE35",
+          "number": "0000000000001",
+          "yearMonth": "2026-07",
+          "series": "00001",
+          "randomCode": "A1B2",
+          "checkDigit": "3"
+        }
+      },
+      "rules": [
+        "nfseKey.R5",
+        "nfseKey.R6",
+        "nfseKey.R8",
+        "nfseKey.R9",
+        "nfseKey.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nfseKey.R9"
+      }
+    },
+    {
+      "id": "nfseKey.getInfo.0003",
+      "fn": "nfseKey.getInfo",
+      "args": [
+        "31062001251235800000112230000000173023019580208160"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_check_digit"
+        }
+      },
+      "rules": [
+        "nfseKey.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nfseKey.R8"
+      }
+    },
+    {
+      "id": "nfseKey.getInfo.0004",
+      "fn": "nfseKey.getInfo",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "nfseKey.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "nfseKey.R1"
+      }
+    }
+  ]
+}

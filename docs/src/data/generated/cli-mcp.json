@@ -1425,6 +1425,167 @@
       "options": []
     },
     {
+      "id": "nfeKey.isValid",
+      "domain": "nfeKey",
+      "op": "isValid",
+      "slug": "nfekey/isvalid",
+      "cliDomain": "nfe-key",
+      "cliOp": "is-valid",
+      "usage": "brasili nfe-key is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é uma chave de acesso de NF-e válida.",
+        "en": "Tells whether the value is a valid NF-e access key."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "nfeKey.format",
+      "domain": "nfeKey",
+      "op": "format",
+      "slug": "nfekey/format",
+      "cliDomain": "nfe-key",
+      "cliOp": "format",
+      "usage": "brasili nfe-key format <value>",
+      "summary": {
+        "pt-BR": "Agrupa os 44 caracteres de quatro em quatro.",
+        "en": "Groups the 44 characters in fours."
+      },
+      "package": "core",
+      "kind": "format",
+      "mcpTool": "format",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "nfeKey.parse",
+      "domain": "nfeKey",
+      "op": "parse",
+      "slug": "nfekey/parse",
+      "cliDomain": "nfe-key",
+      "cliOp": "parse",
+      "usage": "brasili nfe-key parse <value>",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica (44 caracteres).",
+        "en": "Returns the canonical form (44 characters)."
+      },
+      "package": "core",
+      "kind": "parse",
+      "mcpTool": "parse",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "nfeKey.getInfo",
+      "domain": "nfeKey",
+      "op": "getInfo",
+      "slug": "nfekey/getinfo",
+      "cliDomain": "nfe-key",
+      "cliOp": "get-info",
+      "usage": "brasili nfe-key get-info <value>",
+      "summary": {
+        "pt-BR": "Lê os campos de uma chave válida.",
+        "en": "Reads the fields of a valid key."
+      },
+      "package": "core",
+      "kind": "inspect",
+      "mcpTool": "inspect",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "nfseKey.isValid",
+      "domain": "nfseKey",
+      "op": "isValid",
+      "slug": "nfsekey/isvalid",
+      "cliDomain": "nfse-key",
+      "cliOp": "is-valid",
+      "usage": "brasili nfse-key is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é uma chave de acesso de NFS-e válida.",
+        "en": "Tells whether the value is a valid NFS-e access key."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "nfseKey.parse",
+      "domain": "nfseKey",
+      "op": "parse",
+      "slug": "nfsekey/parse",
+      "cliDomain": "nfse-key",
+      "cliOp": "parse",
+      "usage": "brasili nfse-key parse <value>",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica (50 caracteres).",
+        "en": "Returns the canonical form (50 characters)."
+      },
+      "package": "core",
+      "kind": "parse",
+      "mcpTool": "parse",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "nfseKey.getInfo",
+      "domain": "nfseKey",
+      "op": "getInfo",
+      "slug": "nfsekey/getinfo",
+      "cliDomain": "nfse-key",
+      "cliOp": "get-info",
+      "usage": "brasili nfse-key get-info <value>",
+      "summary": {
+        "pt-BR": "Lê os campos de uma chave válida.",
+        "en": "Reads the fields of a valid key."
+      },
+      "package": "core",
+      "kind": "inspect",
+      "mcpTool": "inspect",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
       "id": "phone.isValid",
       "domain": "phone",
       "op": "isValid",
@@ -2039,6 +2200,18 @@
           "slug": "licenseplate/isvalid"
         },
         {
+          "id": "nfeKey.isValid",
+          "domain": "nfeKey",
+          "op": "isValid",
+          "slug": "nfekey/isvalid"
+        },
+        {
+          "id": "nfseKey.isValid",
+          "domain": "nfseKey",
+          "op": "isValid",
+          "slug": "nfsekey/isvalid"
+        },
+        {
           "id": "phone.isValid",
           "domain": "phone",
           "op": "isValid",
@@ -2145,6 +2318,12 @@
           "slug": "licenseplate/format"
         },
         {
+          "id": "nfeKey.format",
+          "domain": "nfeKey",
+          "op": "format",
+          "slug": "nfekey/format"
+        },
+        {
           "id": "phone.format",
           "domain": "phone",
           "op": "format",
@@ -2219,6 +2398,18 @@
           "domain": "ie",
           "op": "parse",
           "slug": "ie/parse"
+        },
+        {
+          "id": "nfeKey.parse",
+          "domain": "nfeKey",
+          "op": "parse",
+          "slug": "nfekey/parse"
+        },
+        {
+          "id": "nfseKey.parse",
+          "domain": "nfseKey",
+          "op": "parse",
+          "slug": "nfsekey/parse"
         },
         {
           "id": "pis.parse",
@@ -2341,6 +2532,18 @@
           "domain": "licensePlate",
           "op": "getFormat",
           "slug": "licenseplate/getformat"
+        },
+        {
+          "id": "nfeKey.getInfo",
+          "domain": "nfeKey",
+          "op": "getInfo",
+          "slug": "nfekey/getinfo"
+        },
+        {
+          "id": "nfseKey.getInfo",
+          "domain": "nfseKey",
+          "op": "getInfo",
+          "slug": "nfsekey/getinfo"
         },
         {
           "id": "pixCode.getInfo",

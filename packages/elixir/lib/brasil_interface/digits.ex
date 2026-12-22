@@ -34,6 +34,20 @@ defmodule BrasilInterface.Digits do
     |> mod11()
   end
 
+  @doc """
+  Check digit of a key body (nfeKey.R5, nfseKey.R8): mod 11 of the weighted sum, weights 2 to 9
+  cycling from the right, so the last character weighs 2.
+  """
+  @spec key_check_digit(String.t()) :: 0..10
+  def key_check_digit(body), do: check_digit(body, key_weights(String.length(body)))
+
+  defp key_weights(n) do
+    2..9
+    |> Stream.cycle()
+    |> Enum.take(n)
+    |> Enum.reverse()
+  end
+
   @cei_weights [7, 4, 1, 8, 5, 2, 1, 6, 3, 7, 4]
 
   @doc "Check digit of the 11 digits of a CEI or CNO: t is tens plus units of the weighted sum (cei.R3)."

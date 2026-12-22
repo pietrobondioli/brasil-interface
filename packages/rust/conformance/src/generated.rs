@@ -3,7 +3,7 @@
 
 use brasil_interface::{
     Error, boleto, caepf, cei, cep, cnh, cno, cnpj, cpf, currency, date, email, ie, legal_process,
-    license_plate, municipality, phone, pis, pix_code, renavam, rg, voter_id,
+    license_plate, municipality, nfe_key, nfse_key, phone, pis, pix_code, renavam, rg, voter_id,
 };
 use brasil_interface_apis::{ApiError, ClientOptions, bcb_sgs, ibge};
 
@@ -83,6 +83,13 @@ const _: fn(&str) -> Result<license_plate::LicensePlateFormat, Error> = license_
 const _: fn(&str) -> Result<String, Error> = license_plate::convert_to_mercosul;
 const _: fn(&str) -> Option<municipality::MunicipalityInfo> = municipality::get_by_code;
 const _: fn(&str, &str) -> Result<Option<String>, Error> = municipality::get_code_by_name;
+const _: fn(&str) -> bool = nfe_key::is_valid;
+const _: fn(&str) -> Result<String, Error> = nfe_key::format;
+const _: fn(&str) -> Result<String, Error> = nfe_key::parse;
+const _: fn(&str) -> Result<nfe_key::NfeKeyInfo, Error> = nfe_key::get_info;
+const _: fn(&str) -> bool = nfse_key::is_valid;
+const _: fn(&str) -> Result<String, Error> = nfse_key::parse;
+const _: fn(&str) -> Result<nfse_key::NfseKeyInfo, Error> = nfse_key::get_info;
 const _: fn(&str) -> bool = phone::is_valid;
 const _: fn(&str) -> Result<String, Error> = phone::format;
 const _: fn() -> String = phone::generate;

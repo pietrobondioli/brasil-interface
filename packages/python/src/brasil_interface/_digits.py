@@ -40,3 +40,13 @@ def mask(pattern: str, chars: str) -> str:
     """Return `chars` written into `pattern`: each `d` takes the next character."""
     it = iter(chars)
     return "".join(next(it) if c == "d" else c for c in pattern)
+
+
+def key_weights(n: int) -> list[int]:
+    """Return weights 2 to 9 cycling from the right, the last character weighing 2 (R5, R8)."""
+    return [(n - 1 - i) % 8 + 2 for i in range(n)]
+
+
+def key_check_digit(body: str) -> str:
+    """Return the check digit of a key body: mod 11 of the weighted sum (NF-e R5, NFS-e R8)."""
+    return str(mod11(weighted_sum(body, key_weights(len(body)))))

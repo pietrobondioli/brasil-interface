@@ -19,6 +19,8 @@ import br.com.brasilinterface.LegalProcess;
 import br.com.brasilinterface.LicensePlate;
 import br.com.brasilinterface.Mode;
 import br.com.brasilinterface.Municipality;
+import br.com.brasilinterface.NfeKey;
+import br.com.brasilinterface.NfseKey;
 import br.com.brasilinterface.Phone;
 import br.com.brasilinterface.Pis;
 import br.com.brasilinterface.PixCode;
@@ -84,6 +86,13 @@ final class Generated {
           Map.entry("licensePlate.isValid", Set.of()),
           Map.entry("municipality.getByCode", Set.of()),
           Map.entry("municipality.getCodeByName", Set.of()),
+          Map.entry("nfeKey.format", Set.of()),
+          Map.entry("nfeKey.getInfo", Set.of()),
+          Map.entry("nfeKey.isValid", Set.of()),
+          Map.entry("nfeKey.parse", Set.of()),
+          Map.entry("nfseKey.getInfo", Set.of()),
+          Map.entry("nfseKey.isValid", Set.of()),
+          Map.entry("nfseKey.parse", Set.of()),
           Map.entry("phone.format", Set.of()),
           Map.entry("phone.generate", Set.of("formatted")),
           Map.entry("phone.isValid", Set.of()),
@@ -153,6 +162,13 @@ final class Generated {
       case "licensePlate.convertToMercosul" -> licensePlateConvertToMercosul(args);
       case "municipality.getByCode" -> municipalityGetByCode(args);
       case "municipality.getCodeByName" -> municipalityGetCodeByName(args);
+      case "nfeKey.isValid" -> nfeKeyIsValid(args);
+      case "nfeKey.format" -> nfeKeyFormat(args);
+      case "nfeKey.parse" -> nfeKeyParse(args);
+      case "nfeKey.getInfo" -> nfeKeyGetInfo(args);
+      case "nfseKey.isValid" -> nfseKeyIsValid(args);
+      case "nfseKey.parse" -> nfseKeyParse(args);
+      case "nfseKey.getInfo" -> nfseKeyGetInfo(args);
       case "phone.isValid" -> phoneIsValid(args);
       case "phone.format" -> phoneFormat(args);
       case "phone.generate" -> phoneGenerate(o);
@@ -442,6 +458,43 @@ final class Generated {
     return Adapter.orNull(result);
   }
 
+  private static @Nullable Object nfeKeyIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return NfeKey.isValid(value);
+  }
+
+  private static @Nullable Object nfeKeyFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return NfeKey.format(value);
+  }
+
+  private static @Nullable Object nfeKeyParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return NfeKey.parse(value);
+  }
+
+  private static @Nullable Object nfeKeyGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = NfeKey.getInfo(value);
+    return nfeKeyInfoJson(result);
+  }
+
+  private static @Nullable Object nfseKeyIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return NfseKey.isValid(value);
+  }
+
+  private static @Nullable Object nfseKeyParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return NfseKey.parse(value);
+  }
+
+  private static @Nullable Object nfseKeyGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = NfseKey.getInfo(value);
+    return nfseKeyInfoJson(result);
+  }
+
   private static @Nullable Object phoneIsValid(List<?> args) {
     var value = Adapter.text(args, 0);
     return Phone.isValid(value);
@@ -604,6 +657,34 @@ final class Generated {
     json.put("code", i.code());
     json.put("name", i.name());
     json.put("uf", i.uf());
+    return json;
+  }
+
+  private static Object nfeKeyInfoJson(NfeKey.NfeKeyInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("uf", i.uf());
+    json.put("yearMonth", i.yearMonth());
+    json.put("issuer", i.issuer());
+    json.put("model", i.model());
+    json.put("series", i.series());
+    json.put("number", i.number());
+    json.put("emissionType", i.emissionType());
+    json.put("numericCode", i.numericCode());
+    json.put("checkDigit", i.checkDigit());
+    return json;
+  }
+
+  private static Object nfseKeyInfoJson(NfseKey.NfseKeyInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("municipalityCode", i.municipalityCode());
+    json.put("environment", i.environment());
+    json.put("federalIdKind", i.federalIdKind());
+    json.put("federalId", i.federalId());
+    json.put("number", i.number());
+    json.put("yearMonth", i.yearMonth());
+    json.put("series", i.series());
+    json.put("randomCode", i.randomCode());
+    json.put("checkDigit", i.checkDigit());
     return json;
   }
 

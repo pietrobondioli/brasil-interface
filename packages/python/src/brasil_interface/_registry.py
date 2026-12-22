@@ -22,6 +22,8 @@ from brasil_interface import (
     legal_process,
     license_plate,
     municipality,
+    nfe_key,
+    nfse_key,
     phone,
     pis,
     pix_code,
@@ -219,6 +221,34 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     ),
     "municipality.getCodeByName": Entry(
         lambda a, _o: municipality.get_code_by_name(a[0], a[1]),
+        (),
+    ),
+    "nfeKey.isValid": Entry(
+        lambda a, _o: nfe_key.is_valid(a[0]),
+        (),
+    ),
+    "nfeKey.format": Entry(
+        lambda a, _o: nfe_key.format(a[0]),
+        (),
+    ),
+    "nfeKey.parse": Entry(
+        lambda a, _o: nfe_key.parse(a[0]),
+        (),
+    ),
+    "nfeKey.getInfo": Entry(
+        lambda a, _o: nfe_key.get_info(a[0]),
+        (),
+    ),
+    "nfseKey.isValid": Entry(
+        lambda a, _o: nfse_key.is_valid(a[0]),
+        (),
+    ),
+    "nfseKey.parse": Entry(
+        lambda a, _o: nfse_key.parse(a[0]),
+        (),
+    ),
+    "nfseKey.getInfo": Entry(
+        lambda a, _o: nfse_key.get_info(a[0]),
         (),
     ),
     "phone.isValid": Entry(

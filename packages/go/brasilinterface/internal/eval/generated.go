@@ -19,6 +19,8 @@ import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/legalprocess"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/licenseplate"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/municipality"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/nfekey"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/nfsekey"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/phone"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/pis"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/pixcode"
@@ -397,6 +399,55 @@ var registry = map[string]entry{
 		}
 		return municipality.GetCodeByName(v0, v1)
 	},
+	"nfeKey.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return nfekey.IsValid(v0), nil
+	},
+	"nfeKey.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return nfekey.Format(v0)
+	},
+	"nfeKey.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return nfekey.Parse(v0)
+	},
+	"nfeKey.getInfo": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return nfekey.GetInfo(v0)
+	},
+	"nfseKey.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return nfsekey.IsValid(v0), nil
+	},
+	"nfseKey.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return nfsekey.Parse(v0)
+	},
+	"nfseKey.getInfo": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return nfsekey.GetInfo(v0)
+	},
 	"phone.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
@@ -613,6 +664,13 @@ var optionKeys = map[string][]string{
 	"licensePlate.isValid":                 {},
 	"municipality.getByCode":               {},
 	"municipality.getCodeByName":           {},
+	"nfeKey.format":                        {},
+	"nfeKey.getInfo":                       {},
+	"nfeKey.isValid":                       {},
+	"nfeKey.parse":                         {},
+	"nfseKey.getInfo":                      {},
+	"nfseKey.isValid":                      {},
+	"nfseKey.parse":                        {},
 	"phone.format":                         {},
 	"phone.generate":                       {"formatted"},
 	"phone.isValid":                        {},
@@ -683,6 +741,13 @@ var (
 	_ func(string) (string, error)                                   = licenseplate.ConvertToMercosul
 	_ func(string) (municipality.Info, bool)                         = municipality.GetByCode
 	_ func(string, string) (*string, error)                          = municipality.GetCodeByName
+	_ func(string) bool                                              = nfekey.IsValid
+	_ func(string) (string, error)                                   = nfekey.Format
+	_ func(string) (string, error)                                   = nfekey.Parse
+	_ func(string) (nfekey.Info, error)                              = nfekey.GetInfo
+	_ func(string) bool                                              = nfsekey.IsValid
+	_ func(string) (string, error)                                   = nfsekey.Parse
+	_ func(string) (nfsekey.Info, error)                             = nfsekey.GetInfo
 	_ func(string) bool                                              = phone.IsValid
 	_ func(string) (string, error)                                   = phone.Format
 	_ func(...phone.GenerateOption) string                           = phone.Generate

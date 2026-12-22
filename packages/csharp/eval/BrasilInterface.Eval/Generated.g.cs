@@ -66,6 +66,13 @@ internal delegate LicensePlateFormat PinLicensePlateGetFormat(string? value);
 internal delegate string PinLicensePlateConvertToMercosul(string? value);
 internal delegate MunicipalityInfo? PinMunicipalityGetByCode(string? code);
 internal delegate string? PinMunicipalityGetCodeByName(string? name, string? uf);
+internal delegate bool PinNfeKeyIsValid(string? value);
+internal delegate string PinNfeKeyFormat(string? value);
+internal delegate string PinNfeKeyParse(string? value);
+internal delegate NfeKeyInfo PinNfeKeyGetInfo(string? value);
+internal delegate bool PinNfseKeyIsValid(string? value);
+internal delegate string PinNfseKeyParse(string? value);
+internal delegate NfseKeyInfo PinNfseKeyGetInfo(string? value);
 internal delegate bool PinPhoneIsValid(string? value);
 internal delegate string PinPhoneFormat(string? value);
 internal delegate string PinPhoneGenerate();
@@ -151,6 +158,13 @@ internal static class Pins
     internal static readonly PinLicensePlateConvertToMercosul LicensePlateConvertToMercosul = LicensePlate.ConvertToMercosul;
     internal static readonly PinMunicipalityGetByCode MunicipalityGetByCode = Municipality.GetByCode;
     internal static readonly PinMunicipalityGetCodeByName MunicipalityGetCodeByName = Municipality.GetCodeByName;
+    internal static readonly PinNfeKeyIsValid NfeKeyIsValid = NfeKey.IsValid;
+    internal static readonly PinNfeKeyFormat NfeKeyFormat = NfeKey.Format;
+    internal static readonly PinNfeKeyParse NfeKeyParse = NfeKey.Parse;
+    internal static readonly PinNfeKeyGetInfo NfeKeyGetInfo = NfeKey.GetInfo;
+    internal static readonly PinNfseKeyIsValid NfseKeyIsValid = NfseKey.IsValid;
+    internal static readonly PinNfseKeyParse NfseKeyParse = NfseKey.Parse;
+    internal static readonly PinNfseKeyGetInfo NfseKeyGetInfo = NfseKey.GetInfo;
     internal static readonly PinPhoneIsValid PhoneIsValid = Phone.IsValid;
     internal static readonly PinPhoneFormat PhoneFormat = Phone.Format;
     internal static readonly PinPhoneGenerate PhoneGenerate = Phone.Generate;
@@ -231,6 +245,13 @@ internal static class Registry
             ["licensePlate.isValid"] = [],
             ["municipality.getByCode"] = [],
             ["municipality.getCodeByName"] = [],
+            ["nfeKey.format"] = [],
+            ["nfeKey.getInfo"] = [],
+            ["nfeKey.isValid"] = [],
+            ["nfeKey.parse"] = [],
+            ["nfseKey.getInfo"] = [],
+            ["nfseKey.isValid"] = [],
+            ["nfseKey.parse"] = [],
             ["phone.format"] = [],
             ["phone.generate"] = ["formatted"],
             ["phone.isValid"] = [],
@@ -302,6 +323,13 @@ internal static class Registry
             ["licensePlate.convertToMercosul"] = r => LicensePlate.ConvertToMercosul(Args.Str(r, 0)),
             ["municipality.getByCode"] = r => Municipality.GetByCode(Args.Str(r, 0)),
             ["municipality.getCodeByName"] = r => Municipality.GetCodeByName(Args.Str(r, 0), Args.Str(r, 1)),
+            ["nfeKey.isValid"] = r => NfeKey.IsValid(Args.Str(r, 0)),
+            ["nfeKey.format"] = r => NfeKey.Format(Args.Str(r, 0)),
+            ["nfeKey.parse"] = r => NfeKey.Parse(Args.Str(r, 0)),
+            ["nfeKey.getInfo"] = r => NfeKey.GetInfo(Args.Str(r, 0)),
+            ["nfseKey.isValid"] = r => NfseKey.IsValid(Args.Str(r, 0)),
+            ["nfseKey.parse"] = r => NfseKey.Parse(Args.Str(r, 0)),
+            ["nfseKey.getInfo"] = r => NfseKey.GetInfo(Args.Str(r, 0)),
             ["phone.isValid"] = r => Phone.IsValid(Args.Str(r, 0)),
             ["phone.format"] = r => Phone.Format(Args.Str(r, 0)),
             ["phone.generate"] = r => Phone.Generate(new Phone.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),

@@ -17,6 +17,8 @@ import br.com.brasilinterface.Ie;
 import br.com.brasilinterface.LegalProcess;
 import br.com.brasilinterface.LicensePlate;
 import br.com.brasilinterface.Municipality;
+import br.com.brasilinterface.NfeKey;
+import br.com.brasilinterface.NfseKey;
 import br.com.brasilinterface.Phone;
 import br.com.brasilinterface.Pis;
 import br.com.brasilinterface.PixCode;
@@ -104,6 +106,13 @@ final class Pins {
       Municipality::getByCode;
   static final BiFunction<String, String, Optional<String>> MUNICIPALITY_GET_CODE_BY_NAME =
       Municipality::getCodeByName;
+  static final Function<String, Boolean> NFE_KEY_IS_VALID = NfeKey::isValid;
+  static final Function<String, String> NFE_KEY_FORMAT = NfeKey::format;
+  static final Function<String, String> NFE_KEY_PARSE = NfeKey::parse;
+  static final Function<String, NfeKey.NfeKeyInfo> NFE_KEY_GET_INFO = NfeKey::getInfo;
+  static final Function<String, Boolean> NFSE_KEY_IS_VALID = NfseKey::isValid;
+  static final Function<String, String> NFSE_KEY_PARSE = NfseKey::parse;
+  static final Function<String, NfseKey.NfseKeyInfo> NFSE_KEY_GET_INFO = NfseKey::getInfo;
   static final Function<String, Boolean> PHONE_IS_VALID = Phone::isValid;
   static final Function<String, String> PHONE_FORMAT = Phone::format;
   static final Supplier<String> PHONE_GENERATE = Phone::generate;

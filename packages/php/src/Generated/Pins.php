@@ -21,6 +21,8 @@ use BrasilInterface\Ie;
 use BrasilInterface\LegalProcess;
 use BrasilInterface\LicensePlate;
 use BrasilInterface\Municipality;
+use BrasilInterface\NfeKey;
+use BrasilInterface\NfseKey;
 use BrasilInterface\Phone;
 use BrasilInterface\Pis;
 use BrasilInterface\PixCode;
@@ -124,6 +126,20 @@ final class Pins
         $municipalityGetByCode = Municipality::getByCode(...);
         /** @var \Closure(string, string): (string|null) $municipalityGetCodeByName */
         $municipalityGetCodeByName = Municipality::getCodeByName(...);
+        /** @var \Closure(string): (bool) $nfeKeyIsValid */
+        $nfeKeyIsValid = NfeKey::isValid(...);
+        /** @var \Closure(string): (string) $nfeKeyFormat */
+        $nfeKeyFormat = NfeKey::format(...);
+        /** @var \Closure(string): (string) $nfeKeyParse */
+        $nfeKeyParse = NfeKey::parse(...);
+        /** @var \Closure(string): (\BrasilInterface\NfeKeyInfo) $nfeKeyGetInfo */
+        $nfeKeyGetInfo = NfeKey::getInfo(...);
+        /** @var \Closure(string): (bool) $nfseKeyIsValid */
+        $nfseKeyIsValid = NfseKey::isValid(...);
+        /** @var \Closure(string): (string) $nfseKeyParse */
+        $nfseKeyParse = NfseKey::parse(...);
+        /** @var \Closure(string): (\BrasilInterface\NfseKeyInfo) $nfseKeyGetInfo */
+        $nfseKeyGetInfo = NfseKey::getInfo(...);
         /** @var \Closure(string): (bool) $phoneIsValid */
         $phoneIsValid = Phone::isValid(...);
         /** @var \Closure(string): (string) $phoneFormat */
@@ -212,6 +228,13 @@ final class Pins
             $licensePlateConvertToMercosul,
             $municipalityGetByCode,
             $municipalityGetCodeByName,
+            $nfeKeyIsValid,
+            $nfeKeyFormat,
+            $nfeKeyParse,
+            $nfeKeyGetInfo,
+            $nfseKeyIsValid,
+            $nfseKeyParse,
+            $nfseKeyGetInfo,
             $phoneIsValid,
             $phoneFormat,
             $phoneGenerate,

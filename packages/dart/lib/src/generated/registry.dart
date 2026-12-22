@@ -14,6 +14,8 @@ import 'package:brasil_interface/ie.dart' as ie;
 import 'package:brasil_interface/legal_process.dart' as legal_process;
 import 'package:brasil_interface/license_plate.dart' as license_plate;
 import 'package:brasil_interface/municipality.dart' as municipality;
+import 'package:brasil_interface/nfe_key.dart' as nfe_key;
+import 'package:brasil_interface/nfse_key.dart' as nfse_key;
 import 'package:brasil_interface/phone.dart' as phone;
 import 'package:brasil_interface/pis.dart' as pis;
 import 'package:brasil_interface/pix_code.dart' as pix_code;
@@ -93,6 +95,13 @@ const Map<String, List<String>> declared = {
   'licensePlate.isValid': [],
   'municipality.getByCode': [],
   'municipality.getCodeByName': [],
+  'nfeKey.format': [],
+  'nfeKey.getInfo': [],
+  'nfeKey.isValid': [],
+  'nfeKey.parse': [],
+  'nfseKey.getInfo': [],
+  'nfseKey.isValid': [],
+  'nfseKey.parse': [],
   'phone.format': [],
   'phone.generate': ['formatted'],
   'phone.isValid': [],
@@ -148,6 +157,30 @@ Map<String, Object?> _jsonMunicipalityInfo(municipality.MunicipalityInfo r) => {
   'code': r.code,
   'name': r.name,
   'uf': r.uf,
+};
+
+Map<String, Object?> _jsonNfeKeyInfo(nfe_key.NfeKeyInfo r) => {
+  'uf': r.uf,
+  'yearMonth': r.yearMonth,
+  'issuer': r.issuer,
+  'model': r.model,
+  'series': r.series,
+  'number': r.number,
+  'emissionType': r.emissionType,
+  'numericCode': r.numericCode,
+  'checkDigit': r.checkDigit,
+};
+
+Map<String, Object?> _jsonNfseKeyInfo(nfse_key.NfseKeyInfo r) => {
+  'municipalityCode': r.municipalityCode,
+  'environment': r.environment,
+  'federalIdKind': r.federalIdKind,
+  'federalId': r.federalId,
+  'number': r.number,
+  'yearMonth': r.yearMonth,
+  'series': r.series,
+  'randomCode': r.randomCode,
+  'checkDigit': r.checkDigit,
 };
 
 Map<String, Object?> _jsonPixCodeInfo(pix_code.PixCodeInfo r) => {
@@ -388,6 +421,36 @@ final Map<String, Entry> registry = {
     final arg0 = a[0]! as String;
     final arg1 = a[1]! as String;
     return municipality.getCodeByName(arg0, arg1);
+  },
+  'nfeKey.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    return nfe_key.isValid(arg0);
+  },
+  'nfeKey.format': (a, o) {
+    final arg0 = a[0]! as String;
+    return nfe_key.format(arg0);
+  },
+  'nfeKey.parse': (a, o) {
+    final arg0 = a[0]! as String;
+    return nfe_key.parse(arg0);
+  },
+  'nfeKey.getInfo': (a, o) {
+    final arg0 = a[0]! as String;
+    final result = nfe_key.getInfo(arg0);
+    return _jsonNfeKeyInfo(result);
+  },
+  'nfseKey.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    return nfse_key.isValid(arg0);
+  },
+  'nfseKey.parse': (a, o) {
+    final arg0 = a[0]! as String;
+    return nfse_key.parse(arg0);
+  },
+  'nfseKey.getInfo': (a, o) {
+    final arg0 = a[0]! as String;
+    final result = nfse_key.getInfo(arg0);
+    return _jsonNfseKeyInfo(result);
   },
   'phone.isValid': (a, o) {
     final arg0 = a[0]! as String;
