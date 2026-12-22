@@ -253,9 +253,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1828-2018",
     "dr-a8"
@@ -273,9 +273,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1828-2018",
     "dr-a8"
@@ -293,9 +293,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1828-2018",
     "dr-a8"
@@ -313,9 +313,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1828-2018",
     "dr-a8"
@@ -333,9 +333,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1828-2018",
     "dr-a8"
@@ -353,9 +353,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1828-2018",
     "dr-a8"
@@ -460,9 +460,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-2061-2021",
     "serpro-cno",
@@ -481,9 +481,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-2061-2021",
     "serpro-cno",
@@ -502,9 +502,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "in-rfb-2061-2021",
     "serpro-cno",
@@ -918,9 +918,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "decreto-10977-2022",
     "dr-a5"
@@ -938,9 +938,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "decreto-10977-2022",
     "dr-a5"
@@ -964,9 +964,9 @@
      "behaviour": "format-only check; option checkDigit raises unsupported"
     }
    ],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "decreto-10977-2022",
     "dr-a5"
@@ -984,9 +984,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "decreto-10977-2022",
     "dr-a5"
@@ -1217,7 +1217,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -1239,7 +1239,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -1261,7 +1261,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -1371,7 +1371,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -1393,9 +1393,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "nfe-nt-2025-002",
     "nfe-ntcj-2025-001",
@@ -1414,9 +1414,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "nfe-nt-2025-002",
     "nfe-ntcj-2025-001",
@@ -1435,9 +1435,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "nfe-nt-2025-002",
     "nfe-ntcj-2025-001",
@@ -1456,9 +1456,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "nfe-nt-2025-002",
     "nfe-ntcj-2025-001",
@@ -1477,9 +1477,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "nfse-nt-009-2026",
     "nfse-nt-008-2026",
@@ -1498,9 +1498,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "nfse-nt-009-2026",
     "nfse-nt-008-2026",
@@ -1519,9 +1519,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "nfse-nt-009-2026",
     "nfse-nt-008-2026",
@@ -1873,7 +1873,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -1894,7 +1894,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -1936,7 +1936,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -4676,8 +4676,8 @@
    "partialHolds": [],
    "status": "ship",
    "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
+   "doc": "written",
+   "provenance": "consensus"
   },
   {
    "id": "data.cepRanges",

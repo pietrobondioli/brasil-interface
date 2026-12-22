@@ -8,8 +8,10 @@ import 'package:brasil_interface/currency.dart' as currency;
 import 'package:brasil_interface/date.dart' as date;
 import 'package:brasil_interface/email.dart' as email;
 import 'package:brasil_interface/ie.dart' as ie;
+import 'package:brasil_interface/legal_process.dart' as legal_process;
 import 'package:brasil_interface/license_plate.dart' as license_plate;
 import 'package:brasil_interface/municipality.dart' as municipality;
+import 'package:brasil_interface/phone.dart' as phone;
 import 'package:brasil_interface/pis.dart' as pis;
 import 'package:brasil_interface/pix_code.dart' as pix_code;
 import 'package:brasil_interface/renavam.dart' as renavam;
@@ -68,6 +70,9 @@ const Map<String, List<String>> declared = {
   'ie.format': [],
   'ie.isValid': ['mode'],
   'ie.parse': [],
+  'legalProcess.format': [],
+  'legalProcess.generate': ['formatted'],
+  'legalProcess.isValid': [],
   'licensePlate.convertToMercosul': [],
   'licensePlate.format': [],
   'licensePlate.generate': ['formatted', 'plateFormat'],
@@ -75,6 +80,10 @@ const Map<String, List<String>> declared = {
   'licensePlate.isValid': [],
   'municipality.getByCode': [],
   'municipality.getCodeByName': [],
+  'phone.format': [],
+  'phone.generate': ['formatted'],
+  'phone.isValid': [],
+  'phone.removeInternationalDialingCode': [],
   'pis.format': [],
   'pis.generate': ['formatted'],
   'pis.isValid': [],
@@ -277,6 +286,18 @@ final Map<String, Entry> registry = {
     final arg1 = a[1]! as String;
     return ie.parse(arg0, arg1);
   },
+  'legalProcess.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    return legal_process.isValid(arg0);
+  },
+  'legalProcess.format': (a, o) {
+    final arg0 = a[0]! as String;
+    return legal_process.format(arg0);
+  },
+  'legalProcess.generate': (a, o) {
+    final formatted = o.read('formatted', false);
+    return legal_process.generate(formatted: formatted);
+  },
   'licensePlate.isValid': (a, o) {
     final arg0 = a[0]! as String;
     return license_plate.isValid(arg0);
@@ -314,6 +335,22 @@ final Map<String, Entry> registry = {
     final arg0 = a[0]! as String;
     final arg1 = a[1]! as String;
     return municipality.getCodeByName(arg0, arg1);
+  },
+  'phone.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    return phone.isValid(arg0);
+  },
+  'phone.format': (a, o) {
+    final arg0 = a[0]! as String;
+    return phone.format(arg0);
+  },
+  'phone.generate': (a, o) {
+    final formatted = o.read('formatted', false);
+    return phone.generate(formatted: formatted);
+  },
+  'phone.removeInternationalDialingCode': (a, o) {
+    final arg0 = a[0]! as String;
+    return phone.removeInternationalDialingCode(arg0);
   },
   'pis.isValid': (a, o) {
     final arg0 = a[0]! as String;

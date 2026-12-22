@@ -294,7 +294,7 @@
         "letter"
        ],
        "additionalProperties": false,
-       "description": "mask follows the class of the canonical char at position: digit or letter (DEC-101)",
+       "description": "mask follows the class of the canonical char at position: digit or letter (DEC-104)",
        "properties": {
         "position": {
          "type": "integer",

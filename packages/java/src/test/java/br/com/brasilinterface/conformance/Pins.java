@@ -11,8 +11,10 @@ import br.com.brasilinterface.Cnpj;
 import br.com.brasilinterface.Cpf;
 import br.com.brasilinterface.Email;
 import br.com.brasilinterface.Ie;
+import br.com.brasilinterface.LegalProcess;
 import br.com.brasilinterface.LicensePlate;
 import br.com.brasilinterface.Municipality;
+import br.com.brasilinterface.Phone;
 import br.com.brasilinterface.Pis;
 import br.com.brasilinterface.PixCode;
 import br.com.brasilinterface.Renavam;
@@ -71,6 +73,11 @@ final class Pins {
       Ie::isValid;
   static final BiFunction<String, String, String> IE_FORMAT = Ie::format;
   static final BiFunction<String, String, String> IE_PARSE = Ie::parse;
+  static final Function<String, Boolean> LEGAL_PROCESS_IS_VALID = LegalProcess::isValid;
+  static final Function<String, String> LEGAL_PROCESS_FORMAT = LegalProcess::format;
+  static final Supplier<String> LEGAL_PROCESS_GENERATE = LegalProcess::generate;
+  static final Function<LegalProcess.GenerateOptions, String> LEGAL_PROCESS_GENERATE_WITH_OPTIONS =
+      LegalProcess::generate;
   static final Function<String, Boolean> LICENSE_PLATE_IS_VALID = LicensePlate::isValid;
   static final Function<String, String> LICENSE_PLATE_FORMAT = LicensePlate::format;
   static final Supplier<String> LICENSE_PLATE_GENERATE = LicensePlate::generate;
@@ -84,6 +91,13 @@ final class Pins {
       Municipality::getByCode;
   static final BiFunction<String, String, Optional<String>> MUNICIPALITY_GET_CODE_BY_NAME =
       Municipality::getCodeByName;
+  static final Function<String, Boolean> PHONE_IS_VALID = Phone::isValid;
+  static final Function<String, String> PHONE_FORMAT = Phone::format;
+  static final Supplier<String> PHONE_GENERATE = Phone::generate;
+  static final Function<Phone.GenerateOptions, String> PHONE_GENERATE_WITH_OPTIONS =
+      Phone::generate;
+  static final Function<String, String> PHONE_REMOVE_INTERNATIONAL_DIALING_CODE =
+      Phone::removeInternationalDialingCode;
   static final Function<String, Boolean> PIS_IS_VALID = Pis::isValid;
   static final Function<String, String> PIS_FORMAT = Pis::format;
   static final Function<String, String> PIS_PARSE = Pis::parse;

@@ -5,6 +5,8 @@ import * as cpf from '@brasil-interface/core/cpf';
 import * as currency from '@brasil-interface/core/currency';
 import * as date from '@brasil-interface/core/date';
 import * as ie from '@brasil-interface/core/ie';
+import * as legalProcess from '@brasil-interface/core/legal-process';
+import * as phone from '@brasil-interface/core/phone';
 import * as pis from '@brasil-interface/core/pis';
 import * as pixCode from '@brasil-interface/core/pix-code';
 import * as renavam from '@brasil-interface/core/renavam';
@@ -48,6 +50,8 @@ export const OFFLINE_DOMAINS = new Set([
   'cep',
   'email',
   'licensePlate',
+  'phone',
+  'legalProcess',
 ]);
 
 async function runCore(domain: string, op: string, i: RunInput): Promise<unknown> {
@@ -71,6 +75,20 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       return cnpj.parse(i.value);
     case 'cnpj.generate':
       return cnpj.generate({ formatted: i.formatted });
+    case 'phone.isValid':
+      return phone.isValid(i.value);
+    case 'phone.format':
+      return phone.format(i.value);
+    case 'phone.generate':
+      return phone.generate({ formatted: i.formatted });
+    case 'phone.removeInternationalDialingCode':
+      return phone.removeInternationalDialingCode(i.value);
+    case 'legalProcess.isValid':
+      return legalProcess.isValid(i.value);
+    case 'legalProcess.format':
+      return legalProcess.format(i.value);
+    case 'legalProcess.generate':
+      return legalProcess.generate({ formatted: i.formatted });
     case 'pis.isValid':
       return pis.isValid(i.value);
     case 'pis.format':

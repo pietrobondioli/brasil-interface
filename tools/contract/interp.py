@@ -198,7 +198,7 @@ def is_valid(c: Obj, value: object, mode: str = "permissive") -> bool:
 
 
 def pick_mask(n: Obj, s: str, name: str = "default") -> str:
-    """Return the mask for canonical `s`: a string, named masks, or a class selector (DEC-101)."""
+    """Return the mask for canonical `s`: a string, named masks, or a class selector (DEC-104)."""
     m = n.get("mask")
     if isinstance(m, dict) and "position" in m:
         sel = cast("dict[str, Any]", m)
@@ -251,7 +251,7 @@ def format_value(c: Obj, fn: Obj, opts: Obj, value: object) -> str:
     s = normalise(c["normalisation"], value)
     mask = c["normalisation"].get("mask")
     if isinstance(mask, dict) and "position" in mask and any(o.get("mask") for o in fn.get("options", [])):
-        msg = "a position-class mask cannot combine with named option masks (DEC-101)"
+        msg = "a position-class mask cannot combine with named option masks (DEC-104)"
         raise ValueError(msg)
     chosen = [o["mask"] for o in fn.get("options", []) if o.get("mask") and opts.get(o["name"])]
     return apply_mask(pick_mask(c["normalisation"], s, chosen[0] if chosen else "default"), s)
@@ -278,6 +278,9 @@ def call(fn_id: str, args: Sequence[object], options: Obj | None = None) -> obje
     opts = check_options(fn, options or {})
     kind = fn["kind"]
     if kind == "predicate":
+        if not descriptors(c):
+            msg = "predicate has no check-digit descriptor: its rules are prose only"
+            raise NotInContractError(msg)
         return is_valid(c, args[0], opts.get("mode", "permissive"))
     if "unsupported" in fn["errors"] and kind == "format":
         raise Error(kind="unsupported")

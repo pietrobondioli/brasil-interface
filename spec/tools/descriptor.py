@@ -294,7 +294,7 @@ def pick_mask(masks: str | dict[str, Any], name: str, s: str) -> str:
     """Return the mask: a mask string, a named mask, a mask keyed by canonical length, or a class selector (§3)."""
     if isinstance(masks, str):
         return masks
-    if "position" in masks:  # DEC-101: the class of the canonical char at position, digit or letter
+    if "position" in masks:  # DEC-104: the class of the canonical char at position, digit or letter
         p = masks["position"]
         if not 1 <= p <= len(s):
             msg = f"mask position {p} is outside the canonical length {len(s)}"
@@ -382,7 +382,7 @@ def normalised(
         opt = {o["name"]: o for o in fn.get("options", [])}
         name = next((o["mask"] for k, o in opt.items() if o.get("mask") and opts.get(k)), "default")
         if isinstance(norm["mask"], dict) and "position" in norm["mask"] and any(o.get("mask") for o in opt.values()):
-            msg = "a position-class mask cannot combine with named option masks (DEC-101)"
+            msg = "a position-class mask cannot combine with named option masks (DEC-104)"
             raise ValueError(msg)
         return {"returns": apply_mask(pick_mask(norm["mask"], name, s), s)}
     return None
@@ -410,6 +410,8 @@ def generic(
     if fn["kind"] in ("predicate", "format", "parse") and "normalisation" in c and "length" in c["normalisation"]:
         if any(r.get("descriptor") and r["descriptor"]["type"] not in ("weighted-sum", "select") for r in c["rules"]):
             return None
+        if fn["kind"] == "predicate" and not any(r.get("descriptor") for r in c["rules"]):
+            return None  # prose-only rules: shape alone is not the answer
         got = normalised(c, fn, op, opts, args)
         if got is not None:
             return got

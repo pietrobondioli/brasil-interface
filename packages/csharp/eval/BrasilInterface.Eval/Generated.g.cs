@@ -45,6 +45,10 @@ internal delegate bool PinIeIsValid(string? value, string? uf);
 internal delegate bool PinIeIsValidWithOptions(string? value, string? uf, Ie.IsValidOptions? options);
 internal delegate string PinIeFormat(string? value, string? uf);
 internal delegate string PinIeParse(string? value, string? uf);
+internal delegate bool PinLegalProcessIsValid(string? value);
+internal delegate string PinLegalProcessFormat(string? value);
+internal delegate string PinLegalProcessGenerate();
+internal delegate string PinLegalProcessGenerateWithOptions(LegalProcess.GenerateOptions? options);
 internal delegate bool PinLicensePlateIsValid(string? value);
 internal delegate string PinLicensePlateFormat(string? value);
 internal delegate string PinLicensePlateGenerate();
@@ -53,6 +57,11 @@ internal delegate LicensePlateFormat PinLicensePlateGetFormat(string? value);
 internal delegate string PinLicensePlateConvertToMercosul(string? value);
 internal delegate MunicipalityInfo? PinMunicipalityGetByCode(string? code);
 internal delegate string? PinMunicipalityGetCodeByName(string? name, string? uf);
+internal delegate bool PinPhoneIsValid(string? value);
+internal delegate string PinPhoneFormat(string? value);
+internal delegate string PinPhoneGenerate();
+internal delegate string PinPhoneGenerateWithOptions(Phone.GenerateOptions? options);
+internal delegate string PinPhoneRemoveInternationalDialingCode(string? value);
 internal delegate bool PinPisIsValid(string? value);
 internal delegate string PinPisFormat(string? value);
 internal delegate string PinPisParse(string? value);
@@ -106,6 +115,10 @@ internal static class Pins
     internal static readonly PinIeIsValidWithOptions IeIsValidWithOptions = Ie.IsValid;
     internal static readonly PinIeFormat IeFormat = Ie.Format;
     internal static readonly PinIeParse IeParse = Ie.Parse;
+    internal static readonly PinLegalProcessIsValid LegalProcessIsValid = LegalProcess.IsValid;
+    internal static readonly PinLegalProcessFormat LegalProcessFormat = LegalProcess.Format;
+    internal static readonly PinLegalProcessGenerate LegalProcessGenerate = LegalProcess.Generate;
+    internal static readonly PinLegalProcessGenerateWithOptions LegalProcessGenerateWithOptions = LegalProcess.Generate;
     internal static readonly PinLicensePlateIsValid LicensePlateIsValid = LicensePlate.IsValid;
     internal static readonly PinLicensePlateFormat LicensePlateFormat = LicensePlate.Format;
     internal static readonly PinLicensePlateGenerate LicensePlateGenerate = LicensePlate.Generate;
@@ -114,6 +127,11 @@ internal static class Pins
     internal static readonly PinLicensePlateConvertToMercosul LicensePlateConvertToMercosul = LicensePlate.ConvertToMercosul;
     internal static readonly PinMunicipalityGetByCode MunicipalityGetByCode = Municipality.GetByCode;
     internal static readonly PinMunicipalityGetCodeByName MunicipalityGetCodeByName = Municipality.GetCodeByName;
+    internal static readonly PinPhoneIsValid PhoneIsValid = Phone.IsValid;
+    internal static readonly PinPhoneFormat PhoneFormat = Phone.Format;
+    internal static readonly PinPhoneGenerate PhoneGenerate = Phone.Generate;
+    internal static readonly PinPhoneGenerateWithOptions PhoneGenerateWithOptions = Phone.Generate;
+    internal static readonly PinPhoneRemoveInternationalDialingCode PhoneRemoveInternationalDialingCode = Phone.RemoveInternationalDialingCode;
     internal static readonly PinPisIsValid PisIsValid = Pis.IsValid;
     internal static readonly PinPisFormat PisFormat = Pis.Format;
     internal static readonly PinPisParse PisParse = Pis.Parse;
@@ -164,6 +182,9 @@ internal static class Registry
             ["ie.format"] = [],
             ["ie.isValid"] = ["mode"],
             ["ie.parse"] = [],
+            ["legalProcess.format"] = [],
+            ["legalProcess.generate"] = ["formatted"],
+            ["legalProcess.isValid"] = [],
             ["licensePlate.convertToMercosul"] = [],
             ["licensePlate.format"] = [],
             ["licensePlate.generate"] = ["formatted", "plateFormat"],
@@ -171,6 +192,10 @@ internal static class Registry
             ["licensePlate.isValid"] = [],
             ["municipality.getByCode"] = [],
             ["municipality.getCodeByName"] = [],
+            ["phone.format"] = [],
+            ["phone.generate"] = ["formatted"],
+            ["phone.isValid"] = [],
+            ["phone.removeInternationalDialingCode"] = [],
             ["pis.format"] = [],
             ["pis.generate"] = ["formatted"],
             ["pis.isValid"] = [],
@@ -215,6 +240,9 @@ internal static class Registry
             ["ie.isValid"] = r => Ie.IsValid(Args.Str(r, 0), Args.Str(r, 1), new Ie.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
             ["ie.format"] = r => Ie.Format(Args.Str(r, 0), Args.Str(r, 1)),
             ["ie.parse"] = r => Ie.Parse(Args.Str(r, 0), Args.Str(r, 1)),
+            ["legalProcess.isValid"] = r => LegalProcess.IsValid(Args.Str(r, 0)),
+            ["legalProcess.format"] = r => LegalProcess.Format(Args.Str(r, 0)),
+            ["legalProcess.generate"] = r => LegalProcess.Generate(new LegalProcess.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
             ["licensePlate.isValid"] = r => LicensePlate.IsValid(Args.Str(r, 0)),
             ["licensePlate.format"] = r => LicensePlate.Format(Args.Str(r, 0)),
             ["licensePlate.generate"] = r => LicensePlate.Generate(new LicensePlate.GenerateOptions { Formatted = Args.Flag(r, "formatted", false), PlateFormat = Args.Choice<PlateFormat>(r, "plateFormat", "mercosul") }),
@@ -222,6 +250,10 @@ internal static class Registry
             ["licensePlate.convertToMercosul"] = r => LicensePlate.ConvertToMercosul(Args.Str(r, 0)),
             ["municipality.getByCode"] = r => Municipality.GetByCode(Args.Str(r, 0)),
             ["municipality.getCodeByName"] = r => Municipality.GetCodeByName(Args.Str(r, 0), Args.Str(r, 1)),
+            ["phone.isValid"] = r => Phone.IsValid(Args.Str(r, 0)),
+            ["phone.format"] = r => Phone.Format(Args.Str(r, 0)),
+            ["phone.generate"] = r => Phone.Generate(new Phone.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
+            ["phone.removeInternationalDialingCode"] = r => Phone.RemoveInternationalDialingCode(Args.Str(r, 0)),
             ["pis.isValid"] = r => Pis.IsValid(Args.Str(r, 0)),
             ["pis.format"] = r => Pis.Format(Args.Str(r, 0)),
             ["pis.parse"] = r => Pis.Parse(Args.Str(r, 0)),

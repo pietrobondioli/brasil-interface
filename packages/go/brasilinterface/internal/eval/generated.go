@@ -13,8 +13,10 @@ import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/date"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/email"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/ie"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/legalprocess"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/licenseplate"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/municipality"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/phone"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/pis"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/pixcode"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/renavam"
@@ -242,6 +244,27 @@ var registry = map[string]entry{
 		}
 		return ie.Parse(v0, v1)
 	},
+	"legalProcess.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return legalprocess.IsValid(v0), nil
+	},
+	"legalProcess.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return legalprocess.Format(v0)
+	},
+	"legalProcess.generate": func(_ []any, o map[string]any) (any, error) {
+		opts, err := boolOpts(o, "formatted", legalprocess.WithFormatted)
+		if err != nil {
+			return nil, err
+		}
+		return legalprocess.Generate(opts...), nil
+	},
 	"licensePlate.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
@@ -306,6 +329,34 @@ var registry = map[string]entry{
 			return nil, err
 		}
 		return municipality.GetCodeByName(v0, v1)
+	},
+	"phone.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return phone.IsValid(v0), nil
+	},
+	"phone.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return phone.Format(v0)
+	},
+	"phone.generate": func(_ []any, o map[string]any) (any, error) {
+		opts, err := boolOpts(o, "formatted", phone.WithFormatted)
+		if err != nil {
+			return nil, err
+		}
+		return phone.Generate(opts...), nil
+	},
+	"phone.removeInternationalDialingCode": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return phone.RemoveInternationalDialingCode(v0)
 	},
 	"pis.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
@@ -401,52 +452,59 @@ var registry = map[string]entry{
 
 // optionKeys are the option keys each function declares (C-OPT-1).
 var optionKeys = map[string][]string{
-	"boleto.getInfo":                 {"asOf"},
-	"boleto.isValid":                 {},
-	"boleto.parse":                   {},
-	"cep.format":                     {},
-	"cep.generate":                   {"formatted"},
-	"cep.isValid":                    {},
-	"cnh.generate":                   {},
-	"cnh.isValid":                    {},
-	"cnh.parse":                      {},
-	"cnpj.format":                    {},
-	"cnpj.generate":                  {"formatted"},
-	"cnpj.isValid":                   {},
-	"cnpj.parse":                     {},
-	"cpf.format":                     {"obfuscate"},
-	"cpf.generate":                   {"formatted"},
-	"cpf.getInfo":                    {},
-	"cpf.isValid":                    {},
-	"cpf.parse":                      {},
-	"currency.convertToWords":        {"fourteen"},
-	"currency.format":                {},
-	"date.getHolidays":               {"uf"},
-	"date.isHoliday":                 {"uf"},
-	"email.isValid":                  {},
-	"ie.format":                      {},
-	"ie.isValid":                     {"mode"},
-	"ie.parse":                       {},
-	"licensePlate.convertToMercosul": {},
-	"licensePlate.format":            {},
-	"licensePlate.generate":          {"formatted", "plateFormat"},
-	"licensePlate.getFormat":         {},
-	"licensePlate.isValid":           {},
-	"municipality.getByCode":         {},
-	"municipality.getCodeByName":     {},
-	"pis.format":                     {},
-	"pis.generate":                   {"formatted"},
-	"pis.isValid":                    {},
-	"pis.parse":                      {},
-	"pixCode.build":                  {},
-	"pixCode.getInfo":                {},
-	"pixCode.isValid":                {},
-	"renavam.generate":               {},
-	"renavam.isValid":                {},
-	"voterId.generate":               {},
-	"voterId.getInfo":                {},
-	"voterId.isValid":                {"mode"},
-	"voterId.parse":                  {},
+	"boleto.getInfo":                       {"asOf"},
+	"boleto.isValid":                       {},
+	"boleto.parse":                         {},
+	"cep.format":                           {},
+	"cep.generate":                         {"formatted"},
+	"cep.isValid":                          {},
+	"cnh.generate":                         {},
+	"cnh.isValid":                          {},
+	"cnh.parse":                            {},
+	"cnpj.format":                          {},
+	"cnpj.generate":                        {"formatted"},
+	"cnpj.isValid":                         {},
+	"cnpj.parse":                           {},
+	"cpf.format":                           {"obfuscate"},
+	"cpf.generate":                         {"formatted"},
+	"cpf.getInfo":                          {},
+	"cpf.isValid":                          {},
+	"cpf.parse":                            {},
+	"currency.convertToWords":              {"fourteen"},
+	"currency.format":                      {},
+	"date.getHolidays":                     {"uf"},
+	"date.isHoliday":                       {"uf"},
+	"email.isValid":                        {},
+	"ie.format":                            {},
+	"ie.isValid":                           {"mode"},
+	"ie.parse":                             {},
+	"legalProcess.format":                  {},
+	"legalProcess.generate":                {"formatted"},
+	"legalProcess.isValid":                 {},
+	"licensePlate.convertToMercosul":       {},
+	"licensePlate.format":                  {},
+	"licensePlate.generate":                {"formatted", "plateFormat"},
+	"licensePlate.getFormat":               {},
+	"licensePlate.isValid":                 {},
+	"municipality.getByCode":               {},
+	"municipality.getCodeByName":           {},
+	"phone.format":                         {},
+	"phone.generate":                       {"formatted"},
+	"phone.isValid":                        {},
+	"phone.removeInternationalDialingCode": {},
+	"pis.format":                           {},
+	"pis.generate":                         {"formatted"},
+	"pis.isValid":                          {},
+	"pis.parse":                            {},
+	"pixCode.build":                        {},
+	"pixCode.getInfo":                      {},
+	"pixCode.isValid":                      {},
+	"renavam.generate":                     {},
+	"renavam.isValid":                      {},
+	"voterId.generate":                     {},
+	"voterId.getInfo":                      {},
+	"voterId.isValid":                      {"mode"},
+	"voterId.parse":                        {},
 }
 
 // Signature pins: each fails to build when a public function drifts from the spec.
@@ -477,6 +535,9 @@ var (
 	_ func(string, string, ...ie.IsValidOption) (bool, error)        = ie.IsValid
 	_ func(string, string) (string, error)                           = ie.Format
 	_ func(string, string) (string, error)                           = ie.Parse
+	_ func(string) bool                                              = legalprocess.IsValid
+	_ func(string) (string, error)                                   = legalprocess.Format
+	_ func(...legalprocess.GenerateOption) string                    = legalprocess.Generate
 	_ func(string) bool                                              = licenseplate.IsValid
 	_ func(string) (string, error)                                   = licenseplate.Format
 	_ func(...licenseplate.GenerateOption) string                    = licenseplate.Generate
@@ -484,6 +545,10 @@ var (
 	_ func(string) (string, error)                                   = licenseplate.ConvertToMercosul
 	_ func(string) (municipality.Info, bool)                         = municipality.GetByCode
 	_ func(string, string) (*string, error)                          = municipality.GetCodeByName
+	_ func(string) bool                                              = phone.IsValid
+	_ func(string) (string, error)                                   = phone.Format
+	_ func(...phone.GenerateOption) string                           = phone.Generate
+	_ func(string) (string, error)                                   = phone.RemoveInternationalDialingCode
 	_ func(string) bool                                              = pis.IsValid
 	_ func(string) (string, error)                                   = pis.Format
 	_ func(string) (string, error)                                   = pis.Parse

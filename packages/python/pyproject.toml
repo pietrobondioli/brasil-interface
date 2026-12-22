@@ -56,7 +56,7 @@ select = ["ALL"]
 # Tests check values with plain asserts (S101), the pytest way.
 "tests/**" = ["S101"]
 # `format` is the spec name of these functions (spec/interface/naming.json), so it hides the builtin (A001).
-"src/brasil_interface/{cep,cnpj,cpf,currency,ie,license_plate,pis}.py" = ["A001"]
+"src/brasil_interface/{cep,cnpj,cpf,currency,ie,legal_process,license_plate,phone,pis}.py" = ["A001"]
 
 [tool.pyright]
 typeCheckingMode = "strict"

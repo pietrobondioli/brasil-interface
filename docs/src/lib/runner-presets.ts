@@ -84,6 +84,19 @@ export function getPresets(domain: string, op: string, locale: Locale = 'pt-BR')
     ],
     'cnpj.format': [{ label: '12ABC34501DE35', patch: { value: '12ABC34501DE35' } }],
     'cnpj.parse': [{ label: '12.abc.345/01de-35', patch: { value: '12.abc.345/01de-35' } }],
+    'phone.isValid': [
+      { label: '(11) 99999-9999', patch: { value: '(11) 99999-9999' } },
+      { label: '11 3333-3333', patch: { value: '11 3333-3333' } },
+    ],
+    'phone.format': [{ label: '1133333333', patch: { value: '1133333333' } }],
+    'phone.removeInternationalDialingCode': [
+      { label: '+55 11 99999-9999', patch: { value: '+55 11 99999-9999' } },
+    ],
+    'legalProcess.isValid': [
+      { label: '0122386-69.2025.1.00.0000', patch: { value: '0122386-69.2025.1.00.0000' } },
+      { label: '0122386-00.2025.1.00.0000', patch: { value: '0122386-00.2025.1.00.0000' } },
+    ],
+    'legalProcess.format': [{ label: '01223866920251000000', patch: { value: '01223866920251000000' } }],
     'pis.isValid': [
       { label: '120.5641.284-7', patch: { value: '120.5641.284-7' } },
       { label: '120.5641.284-8', patch: { value: '120.5641.284-8' } },

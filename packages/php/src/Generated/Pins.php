@@ -15,8 +15,10 @@ use BrasilInterface\Currency;
 use BrasilInterface\Date;
 use BrasilInterface\Email;
 use BrasilInterface\Ie;
+use BrasilInterface\LegalProcess;
 use BrasilInterface\LicensePlate;
 use BrasilInterface\Municipality;
+use BrasilInterface\Phone;
 use BrasilInterface\Pis;
 use BrasilInterface\PixCode;
 use BrasilInterface\Renavam;
@@ -80,6 +82,12 @@ final class Pins
         $ieFormat = Ie::format(...);
         /** @var \Closure(string, string): (string) $ieParse */
         $ieParse = Ie::parse(...);
+        /** @var \Closure(string): (bool) $legalProcessIsValid */
+        $legalProcessIsValid = LegalProcess::isValid(...);
+        /** @var \Closure(string): (string) $legalProcessFormat */
+        $legalProcessFormat = LegalProcess::format(...);
+        /** @var \Closure(bool=): (string) $legalProcessGenerate */
+        $legalProcessGenerate = LegalProcess::generate(...);
         /** @var \Closure(string): (bool) $licensePlateIsValid */
         $licensePlateIsValid = LicensePlate::isValid(...);
         /** @var \Closure(string): (string) $licensePlateFormat */
@@ -94,6 +102,14 @@ final class Pins
         $municipalityGetByCode = Municipality::getByCode(...);
         /** @var \Closure(string, string): (string|null) $municipalityGetCodeByName */
         $municipalityGetCodeByName = Municipality::getCodeByName(...);
+        /** @var \Closure(string): (bool) $phoneIsValid */
+        $phoneIsValid = Phone::isValid(...);
+        /** @var \Closure(string): (string) $phoneFormat */
+        $phoneFormat = Phone::format(...);
+        /** @var \Closure(bool=): (string) $phoneGenerate */
+        $phoneGenerate = Phone::generate(...);
+        /** @var \Closure(string): (string) $phoneRemoveInternationalDialingCode */
+        $phoneRemoveInternationalDialingCode = Phone::removeInternationalDialingCode(...);
         /** @var \Closure(string): (bool) $pisIsValid */
         $pisIsValid = Pis::isValid(...);
         /** @var \Closure(string): (string) $pisFormat */
@@ -147,6 +163,9 @@ final class Pins
             $ieIsValid,
             $ieFormat,
             $ieParse,
+            $legalProcessIsValid,
+            $legalProcessFormat,
+            $legalProcessGenerate,
             $licensePlateIsValid,
             $licensePlateFormat,
             $licensePlateGenerate,
@@ -154,6 +173,10 @@ final class Pins
             $licensePlateConvertToMercosul,
             $municipalityGetByCode,
             $municipalityGetCodeByName,
+            $phoneIsValid,
+            $phoneFormat,
+            $phoneGenerate,
+            $phoneRemoveInternationalDialingCode,
             $pisIsValid,
             $pisFormat,
             $pisParse,

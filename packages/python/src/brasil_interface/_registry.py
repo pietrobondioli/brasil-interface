@@ -16,8 +16,10 @@ from brasil_interface import (
     date,
     email,
     ie,
+    legal_process,
     license_plate,
     municipality,
+    phone,
     pis,
     pix_code,
     renavam,
@@ -139,6 +141,18 @@ REGISTRY: Final[Mapping[str, Entry]] = {
         lambda a, _o: ie.parse(a[0], a[1]),
         (),
     ),
+    "legalProcess.isValid": Entry(
+        lambda a, _o: legal_process.is_valid(a[0]),
+        (),
+    ),
+    "legalProcess.format": Entry(
+        lambda a, _o: legal_process.format(a[0]),
+        (),
+    ),
+    "legalProcess.generate": Entry(
+        lambda _a, o: legal_process.generate(**o),
+        ("formatted",),
+    ),
     "licensePlate.isValid": Entry(
         lambda a, _o: license_plate.is_valid(a[0]),
         (),
@@ -165,6 +179,22 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     ),
     "municipality.getCodeByName": Entry(
         lambda a, _o: municipality.get_code_by_name(a[0], a[1]),
+        (),
+    ),
+    "phone.isValid": Entry(
+        lambda a, _o: phone.is_valid(a[0]),
+        (),
+    ),
+    "phone.format": Entry(
+        lambda a, _o: phone.format(a[0]),
+        (),
+    ),
+    "phone.generate": Entry(
+        lambda _a, o: phone.generate(**o),
+        ("formatted",),
+    ),
+    "phone.removeInternationalDialingCode": Entry(
+        lambda a, _o: phone.remove_international_dialing_code(a[0]),
         (),
     ),
     "pis.isValid": Entry(

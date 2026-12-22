@@ -1,0 +1,10 @@
+module BrasilInterface
+  module LegalProcess
+    private def self.rotated: (String s) -> String
+    private def rotated: (String s) -> String
+    private def self.mod97: (String digits) -> Integer
+    private def mod97: (String digits) -> Integer
+    SHAPE: Normalise::Shape
+    MASK: String
+  end
+end

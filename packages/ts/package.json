@@ -91,6 +91,14 @@
       "types": "./dist/domains/boleto.d.ts",
       "default": "./dist/domains/boleto.js"
     },
+    "./phone": {
+      "types": "./dist/domains/phone.d.ts",
+      "default": "./dist/domains/phone.js"
+    },
+    "./legal-process": {
+      "types": "./dist/domains/legalProcess.d.ts",
+      "default": "./dist/domains/legalProcess.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

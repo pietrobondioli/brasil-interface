@@ -2,8 +2,8 @@
 // Signature pins: the public API must match the spec signatures.
 
 use brasil_interface::{
-    Error, boleto, cep, cnh, cnpj, cpf, currency, date, email, ie, license_plate, municipality,
-    pis, pix_code, renavam, voter_id,
+    Error, boleto, cep, cnh, cnpj, cpf, currency, date, email, ie, legal_process, license_plate,
+    municipality, phone, pis, pix_code, renavam, voter_id,
 };
 use brasil_interface_apis::{ApiError, ClientOptions, bcb_sgs, ibge};
 
@@ -62,6 +62,10 @@ const _: fn(&str, &str) -> Result<bool, Error> = ie::is_valid;
 const _: fn(&str, &str, ie::IsValidOptions) -> Result<bool, Error> = ie::is_valid_with;
 const _: fn(&str, &str) -> Result<String, Error> = ie::format;
 const _: fn(&str, &str) -> Result<String, Error> = ie::parse;
+const _: fn(&str) -> bool = legal_process::is_valid;
+const _: fn(&str) -> Result<String, Error> = legal_process::format;
+const _: fn() -> String = legal_process::generate;
+const _: fn(legal_process::GenerateOptions) -> String = legal_process::generate_with;
 const _: fn(&str) -> bool = license_plate::is_valid;
 const _: fn(&str) -> Result<String, Error> = license_plate::format;
 const _: fn() -> String = license_plate::generate;
@@ -70,6 +74,11 @@ const _: fn(&str) -> Result<license_plate::LicensePlateFormat, Error> = license_
 const _: fn(&str) -> Result<String, Error> = license_plate::convert_to_mercosul;
 const _: fn(&str) -> Option<municipality::MunicipalityInfo> = municipality::get_by_code;
 const _: fn(&str, &str) -> Result<Option<String>, Error> = municipality::get_code_by_name;
+const _: fn(&str) -> bool = phone::is_valid;
+const _: fn(&str) -> Result<String, Error> = phone::format;
+const _: fn() -> String = phone::generate;
+const _: fn(phone::GenerateOptions) -> String = phone::generate_with;
+const _: fn(&str) -> Result<String, Error> = phone::remove_international_dialing_code;
 const _: fn(&str) -> bool = pis::is_valid;
 const _: fn(&str) -> Result<String, Error> = pis::format;
 const _: fn(&str) -> Result<String, Error> = pis::parse;

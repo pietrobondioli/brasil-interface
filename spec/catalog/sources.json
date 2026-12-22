@@ -745,7 +745,7 @@
    "tier": 1,
    "status": "cited",
    "url": "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=AKD/muSmiIY=",
-   "note": ""
+   "note": "The archived copy reads 'Versão 1.51, Julho de 2026' (checked 2026-12-22), not 1.61 as the title says. Which version governs needs confirming (nfeKey open point 4). BB05 key rules read by search only, not adopted (DEC-103)."
   },
   {
    "id": "nfe-nt-2026-002",
@@ -761,9 +761,9 @@
    "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
    "issuer": "ENCAT/Receita",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=5ZkvIZt10mQ%3D",
-   "note": "PDF fetched, body not parsed."
+   "note": "Body read 2026-12-22 on the archived text: §4 CNPJ regex, §5 key layout and check digit, Anexo I and Anexo II. Letters I, O, U, Q, F exclusion not confirmed (DEC-102)."
   },
   {
    "id": "nfse-nt-008-2026",

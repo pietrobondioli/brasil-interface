@@ -1008,8 +1008,8 @@
    "id": "in-rfb-2061-2021",
    "status": "missing",
    "url": null,
-   "checked": "2026-12-21",
-   "reason": "Cited as revoking IN RFB 1.845/2018 on the saved IN RFB 1.845/2018 page; text not fetched yet."
+   "checked": "2026-12-22",
+   "reason": "BLOCKED. Text not fetched. Official URLs tried 2026-12-22: normasinternet2.receita.fazenda.gov.br (a client-side app; curl got a protocol reset and no text), normas.receita.fazenda.gov.br (a client-side app, no link to the act), www.gov.br/receitafederal CNO page (200, no link to the act), www.in.gov.br (DOU, reset). Secondary copies only (IRIB, Legisweb, Okai), not archived as official. Needs Pietro or Brave to save the DOU or normas text, then add parts with sha256."
   },
   {
    "id": "in-rfb-2229-2024",

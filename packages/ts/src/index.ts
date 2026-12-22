@@ -13,6 +13,8 @@ export * as boleto from "./domains/boleto.js";
 export * as cep from "./domains/cep.js";
 export * as email from "./domains/email.js";
 export * as licensePlate from "./domains/licensePlate.js";
+export * as phone from "./domains/phone.js";
+export * as legalProcess from "./domains/legalProcess.js";
 export { BrasilInterfaceError, type ErrorKind } from "./errors.js";
 export type { Mode } from "./options.js";
 
