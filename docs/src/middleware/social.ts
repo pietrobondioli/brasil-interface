@@ -15,6 +15,8 @@ export const onRequest = defineRouteMiddleware((context) => {
   const locale: Locale = route.lang === 'en' ? 'en' : route.lang === 'es' ? 'es' : 'pt-BR';
   route.head.push(
     { tag: 'meta', attrs: { property: 'og:image', content: COVER } },
+    { tag: 'meta', attrs: { property: 'og:image:width', content: '1280' } },
+    { tag: 'meta', attrs: { property: 'og:image:height', content: '640' } },
     { tag: 'meta', attrs: { property: 'og:image:alt', content: ALT[locale] } },
     { tag: 'meta', attrs: { name: 'twitter:image:alt', content: ALT[locale] } },
   );
