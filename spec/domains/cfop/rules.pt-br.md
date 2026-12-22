@@ -54,7 +54,7 @@ O que as fontes **não** resolvem: a data de atualização da página, e se houv
 - `"5.949"`: válido. É código ("Outra saída de mercadoria ou prestação de serviço não especificada"), embora a nota fale de "este grupo".
 - `"1.255"`: válido (R3). A nota do código está na mesma linha do título.
 - `"4.102"`: inválido. A lista não tem grupo 4 (R3).
-- `"9.102"`: inválido. A lista não tem grupo 9 (R3).
+- `"9.102"`: `parse` devolve `9102` (R7), porque a forma tem 4 dígitos. `isValid` é falso, porque a lista não tem grupo 9 (R3).
 - `"5.99"` (3 dígitos) e `"5.9999"` (5 dígitos): inválidos (R1).
 - `"５.１０２"` (dígitos de largura cheia): inválido (C-NORM-4).
 - `"7.667"`: válido. `get` devolve a redação de 39/25 (R5).

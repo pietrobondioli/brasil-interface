@@ -34,7 +34,7 @@ What the source **does not** settle: whether the Table B in the archived text is
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
 | `cst.R1` | After normalisation, the value has 3 ASCII digits | isValid | `confaz-cvsn-1970` (Annex I, Explanatory Note 1: "três dígitos na forma ABB"); C-NORM-7 | official | read |
-| `cst.R2` | The separators are only the ASCII space, at any position. Any other character makes the value invalid | isValid | C-NORM-3, C-NORM-4 | convention | n/a |
+| `cst.R2` | Only the ASCII space at the ends is trimmed (C-NORM-2). Any other character, including a space inside the value, makes the value invalid | isValid | C-NORM-3, C-NORM-4 | convention | n/a |
 | `cst.R3` | The first digit (A) is from 0 to 8, by the Table A in force (see the table below) | isValid | `confaz-cvsn-1970` (Annex I, Table A, wording given by Ajuste SINIEF 15/13 and later) | official | read |
 | `cst.R4` | The last two digits (BB) are one of the 15 codes of the Table B in force (see the table below). Codes 12, 13, 52, 72 and 74 were revoked by Ajuste SINIEF 20/24, from 09.07.24. The "sem efeitos" copies and the Ajuste SINIEF 11/19 block marked "sem efeitos" do not count | isValid | `confaz-cvsn-1970` (Annex I, Table B, wording given by Ajuste SINIEF 39/23, effective 01.12.23, and revocation notes) | official | read |
 | `cst.R5` | `isValid` is true when R1 to R4 hold. There is no other validity rule for the CST | isValid | conjunction of R1 to R4 | convention | n/a |

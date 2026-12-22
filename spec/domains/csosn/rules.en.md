@@ -34,9 +34,9 @@ Gap to record: art. 5º-B takes effect on 01.12.23, but Annex III-A takes effect
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
 | `csosn.R1` | After normalisation, the value has 3 ASCII digits | isValid | `confaz-cvsn-1970` (Annex III-A, 3-digit code); C-NORM-7 | official | read |
-| `csosn.R2` | The separators are only the ASCII space, at any position. Any other character makes the value invalid | isValid | C-NORM-3, C-NORM-4 | convention | n/a |
+| `csosn.R2` | Only the ASCII space at the ends is trimmed (C-NORM-2). Any other character, including a space inside the value, makes the value invalid | isValid | C-NORM-3, C-NORM-4 | convention | n/a |
 | `csosn.R3` | The value is one of the 10 codes of Annex III-A: 101, 102, 103, 201, 202, 203, 300, 400, 500, 900 | isValid | `confaz-cvsn-1970` (Annex III-A, table of codes) | official | read |
-| `csosn.R4` | The CSOSN is only used on the document when the CRT is 1 or 4. `isValid` does not take the CRT and does not check this | convention | `confaz-cvsn-1970` (Annex III-A, explanatory note: "exclusivamente quando o CRT for igual a '1' ou '4'") | official | read |
+| `csosn.R4` | The CSOSN is only used on the document when the CRT is 1 or 4. `isValid` does not take the CRT and does not check this | none (use rule) | `confaz-cvsn-1970` (Annex III-A, explanatory note: "exclusivamente quando o CRT for igual a '1' ou '4'") | official | read |
 | `csosn.R5` | `isValid` is true when R1 to R3 hold. R4 is a use rule, outside `isValid` | isValid | conjunction of R1 to R3 | convention | n/a |
 
 Table of codes in force (short descriptions; the full text is in Annex III-A):

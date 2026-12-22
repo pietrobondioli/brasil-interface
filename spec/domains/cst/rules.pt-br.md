@@ -34,7 +34,7 @@ O que a fonte **não** resolve: se a Tabela B do texto arquivado é a última. A
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
 | `cst.R1` | Depois da normalização, o valor tem 3 dígitos ASCII | isValid | `confaz-cvsn-1970` (Anexo I, Nota Explicativa 1: "três dígitos na forma ABB"); C-NORM-7 | official | read |
-| `cst.R2` | Os separadores são só o espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido | isValid | C-NORM-3, C-NORM-4 | convention | n/a |
+| `cst.R2` | Só o espaço ASCII nas pontas é aparado (C-NORM-2). Qualquer outro caractere, inclusive espaço no meio, torna o valor inválido | isValid | C-NORM-3, C-NORM-4 | convention | n/a |
 | `cst.R3` | O primeiro dígito (A) é de 0 a 8, pela Tabela A em vigor (ver a tabela abaixo) | isValid | `confaz-cvsn-1970` (Anexo I, Tabela A, redação dada pelo Ajuste SINIEF 15/13 e posteriores) | official | read |
 | `cst.R4` | Os dois últimos dígitos (BB) são um dos 15 códigos da Tabela B em vigor (ver a tabela abaixo). Os códigos 12, 13, 52, 72 e 74 foram revogados pelo Ajuste SINIEF 20/24, a partir de 09.07.24. As cópias "sem efeitos" e o bloco do Ajuste SINIEF 11/19 "sem efeitos" não entram | isValid | `confaz-cvsn-1970` (Anexo I, Tabela B, redação dada pelo Ajuste SINIEF 39/23, efeitos a partir de 01.12.23, e notas de revogação) | official | read |
 | `cst.R5` | `isValid` é verdadeiro quando R1 a R4 valem. Não há outra regra de validade para o CST | isValid | conjunção de R1 a R4 | convention | n/a |
