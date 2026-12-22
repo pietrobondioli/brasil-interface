@@ -336,7 +336,7 @@ jobs:
             echo "::notice::$NAME is already on Maven Central with the same files; nothing to upload."
             echo "published=true" >> "$GITHUB_OUTPUT"
           elif [ "${#found[@]}" -gt 0 ]; then
-            echo "::error::Only part of $NAME is on Maven Central (missing: ${missing[*]}). Check the Central Portal."
+            echo "::error::Only part of $NAME is on repo1 (missing: ${missing[*]}). Central may still be syncing: rerun later; if it persists, check the Central Portal."
             exit 1
           fi
       - name: Sign and checksum every file
