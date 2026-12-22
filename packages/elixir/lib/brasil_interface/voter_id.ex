@@ -25,11 +25,14 @@ defmodule BrasilInterface.VoterId do
   @w1 [2, 3, 4, 5, 6, 7, 8, 9]
   @w2 [7, 8, 9]
 
+  @typedoc "An option of valid?: `mode` is `:permissive` (default) or `:strict`."
+  @type option :: {:mode, :permissive | :strict}
+
   @doc """
   Whether `value` is a valid voter ID. `mode` is `:permissive` (default) or `:strict`.
   Raises `BrasilInterface.Error` for a bad mode.
   """
-  @spec valid?(term(), keyword()) :: boolean()
+  @spec valid?(term(), [option()]) :: boolean()
   def valid?(value, opts \\ []) do
     %{mode: mode} =
       Options.take!("voterId.isValid", opts, mode: {[:permissive, :strict], :permissive})

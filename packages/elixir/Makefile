@@ -22,6 +22,9 @@ fmt: ## mix format check (writes nothing)
 lint: ## Compile with warnings as errors, then Credo strict, then Dialyzer
 	for p in $(PROJECTS); do (cd $$p && mix compile --force --warnings-as-errors && mix credo --strict && mix dialyzer) || exit 1; done
 
+docs: ## ExDoc HTML build with warnings as errors (ex_doc is dev only)
+	for p in $(PROJECTS); do (cd $$p && mix docs --warnings-as-errors) || exit 1; done
+
 test: ## ExUnit unit tests, 100% line coverage of lib/ (mix.exs test_coverage)
 	@# mix test exits 0 when a project has no test file, so the count it prints must be above 0.
 	mkdir -p cover
@@ -36,6 +39,6 @@ conformance: ## Shared runner (every case of each package), then fresh-oracle fu
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz $(CURDIR) --n 10000
 
-ci: install fmt lint test conformance ## Everything CI runs for this unit
+ci: install fmt lint docs test conformance ## Everything CI runs for this unit
 
-.PHONY: help install fmt lint test conformance ci
+.PHONY: help install fmt lint docs test conformance ci

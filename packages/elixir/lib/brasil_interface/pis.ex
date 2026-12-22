@@ -16,6 +16,9 @@ defmodule BrasilInterface.Pis do
   @mask "ddd.ddddd.dd-d"
   @w [3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
 
+  @typedoc "An option of generate: `formatted: true` returns the masked form."
+  @type generate_option :: {:formatted, boolean()}
+
   @doc "Whether `value` is a valid PIS (pis.R1 to pis.R6). A bad value gives `false`."
   @spec valid?(term()) :: boolean()
   def valid?(value) do
@@ -52,11 +55,11 @@ defmodule BrasilInterface.Pis do
   end
 
   @doc "Return a random valid PIS in canonical form, or masked with `formatted: true`. Test data only."
-  @spec generate(keyword()) :: String.t()
+  @spec generate([generate_option()]) :: String.t()
   def generate(opts \\ []), do: generate(opts, &Enum.random/1)
 
   @doc false
-  @spec generate(keyword(), ([String.t()] -> String.t())) :: String.t()
+  @spec generate([generate_option()], ([String.t()] -> String.t())) :: String.t()
   def generate(opts, pick) do
     %{formatted: formatted} = Options.take!("pis.generate", opts, formatted: {:boolean, false})
     s = random_valid(pick)

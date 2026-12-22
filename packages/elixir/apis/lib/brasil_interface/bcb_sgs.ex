@@ -14,6 +14,7 @@ defmodule BrasilInterface.BcbSgs do
 
   defmodule SeriesPoint do
     @moduledoc "One value of a series: its ISO date and its decimal text (bcbSgs.R5)."
+    @enforce_keys [:date, :value]
     defstruct [:date, :value]
 
     @type t :: %__MODULE__{date: String.t(), value: String.t()}
@@ -23,7 +24,7 @@ defmodule BrasilInterface.BcbSgs do
   @max_safe 9_007_199_254_740_991
 
   @doc "The points of series `code` from `start_date` to `end_date`, both included, in date order."
-  @spec get_series(term(), term(), term(), keyword()) ::
+  @spec get_series(term(), term(), term(), [BrasilInterface.Apis.option()]) ::
           {:ok, [SeriesPoint.t()]} | {:error, Error.t()}
   def get_series(code, start_date, end_date, opts \\ []) do
     fun = "bcbSgs.getSeries"
@@ -64,7 +65,7 @@ defmodule BrasilInterface.BcbSgs do
   defp sorted_points({:error, _error} = error), do: error
 
   @doc "Like `get_series/4`, raising on error."
-  @spec get_series!(term(), term(), term(), keyword()) :: [SeriesPoint.t()]
+  @spec get_series!(term(), term(), term(), [BrasilInterface.Apis.option()]) :: [SeriesPoint.t()]
   def get_series!(code, start_date, end_date, opts \\ []) do
     code
     |> get_series(start_date, end_date, opts)

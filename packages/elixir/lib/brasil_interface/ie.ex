@@ -20,11 +20,14 @@ defmodule BrasilInterface.Ie do
   @w1 [1, 3, 4, 5, 6, 7, 8, 10]
   @w2 [3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2]
 
+  @typedoc "An option of valid?: `mode` is `:permissive` (default) or `:strict`."
+  @type option :: {:mode, :permissive | :strict}
+
   @doc """
   Whether `value` is a valid SP registration (ie.R3 to ie.R5). `mode` is checked but changes
   nothing: both SP forms are current (ie.R8). A bad option or a UF without rules raises.
   """
-  @spec valid?(term(), term(), keyword()) :: boolean()
+  @spec valid?(term(), term(), [option()]) :: boolean()
   def valid?(value, uf, opts \\ []) do
     %{mode: _mode} =
       Options.take!("ie.isValid", opts, mode: {[:permissive, :strict], :permissive})

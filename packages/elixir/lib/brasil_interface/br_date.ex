@@ -21,11 +21,14 @@ defmodule BrasilInterface.BrDate do
     @type t :: %__MODULE__{date: String.t(), name: String.t(), scope: String.t()}
   end
 
+  @typedoc "An option: `uf` adds that state's holidays to the national ones."
+  @type option :: {:uf, String.t() | nil}
+
   @doc """
   Whether `date` is a holiday in the national scope, or in `uf` when given (date.R1 to R5).
   A bad option or UF, or a UF on hold, raises. A value that is not a date is false.
   """
-  @spec holiday?(term(), keyword()) :: boolean()
+  @spec holiday?(term(), [option()]) :: boolean()
   def holiday?(date, opts \\ []) do
     rows =
       "date.isHoliday"
@@ -36,7 +39,7 @@ defmodule BrasilInterface.BrDate do
   end
 
   @doc "The holidays of a year, by date then scope (date.R6 to R14)."
-  @spec get_holidays(term(), keyword()) :: {:ok, [Holiday.t()]} | {:error, Error.t()}
+  @spec get_holidays(term(), [option()]) :: {:ok, [Holiday.t()]} | {:error, Error.t()}
   def get_holidays(year, opts \\ []) do
     with {:ok, rows} <- rows_for("date.getHolidays", opts),
          :ok <- check_year(year) do
@@ -46,7 +49,7 @@ defmodule BrasilInterface.BrDate do
   end
 
   @doc "Like `get_holidays/2`, raising on error."
-  @spec get_holidays!(term(), keyword()) :: [Holiday.t()]
+  @spec get_holidays!(term(), [option()]) :: [Holiday.t()]
   def get_holidays!(year, opts \\ []) do
     year
     |> get_holidays(opts)

@@ -80,9 +80,9 @@ defmodule BrasilInterface.DomainsTest do
     assert PixCode.build!(%PixCode.Input{pix_key: "x", merchant_name: "n", merchant_city: "c"}) ==
              built
 
-    assert_raise Error, fn ->
-      PixCode.build!(%PixCode.Input{merchant_name: "n", merchant_city: "c"})
-    end
+    no_key = struct(PixCode.Input, merchant_name: "n", merchant_city: "c")
+
+    assert_raise Error, fn -> PixCode.build!(no_key) end
   end
 
   test "pix code: fields that are not an Input are invalid_argument, and build! raises it" do

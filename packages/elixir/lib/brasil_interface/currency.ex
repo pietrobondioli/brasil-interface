@@ -21,6 +21,9 @@ defmodule BrasilInterface.Currency do
   @max_digits 12
   @amount ~r/\A0*(?<whole>[0-9]+)(?:\.(?<cents>[0-9]{1,2}))?\z/
 
+  @typedoc "An option of convert_to_words: `fourteen` picks the word for 14, `:quatorze` by default."
+  @type option :: {:fourteen, :quatorze | :catorze}
+
   @doc "The amount with a thousands dot and a comma before the centavos: `R$ 1.234,50` (currency.R1, R2)."
   @spec format(term()) :: {:ok, String.t()} | {:error, Error.t()}
   def format(value) do
@@ -39,7 +42,7 @@ defmodule BrasilInterface.Currency do
   end
 
   @doc "The amount in words, in Portuguese (currency.R9 to R19)."
-  @spec convert_to_words(term(), keyword()) :: {:ok, String.t()} | {:error, Error.t()}
+  @spec convert_to_words(term(), [option()]) :: {:ok, String.t()} | {:error, Error.t()}
   def convert_to_words(value, opts \\ []) do
     fn_name = "currency.convertToWords"
 
@@ -53,7 +56,7 @@ defmodule BrasilInterface.Currency do
   end
 
   @doc "Like `convert_to_words/2`, raising on error."
-  @spec convert_to_words!(term(), keyword()) :: String.t()
+  @spec convert_to_words!(term(), [option()]) :: String.t()
   def convert_to_words!(value, opts \\ []) do
     value
     |> convert_to_words(opts)
