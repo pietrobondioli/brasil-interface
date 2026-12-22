@@ -3,7 +3,8 @@
 import subprocess
 from pathlib import Path
 
-from ci_plan import all_units, changed, plan, unit_dir, with_target
+import pytest
+from ci_plan import all_units, changed, plan, touched, unit_dir, with_target
 
 UNITS = {"ts": "packages/ts", "rust": "packages/rust", "lean": "proofs", "go": "packages/go/brasilinterface"}
 
@@ -12,10 +13,54 @@ def test_package_change_runs_only_that_unit() -> None:
     assert plan(["packages/ts/src/cpf.ts"], UNITS)["units"] == [{"unit": "ts", "dir": "packages/ts"}]
 
 
-def test_spec_change_runs_everything() -> None:
-    p = plan(["spec/domains/cpf/rules.en.md"], UNITS)
-    assert [u["unit"] for u in p["units"]] == ["go", "lean", "rust", "ts"]
+@pytest.mark.parametrize(
+    "path",
+    [
+        "spec/domains/cpf/contract.json",
+        "spec/cases/cpf.json",
+        "spec/data/cbo.json",
+        "spec/data/cbo.NOTICE.md",
+        "spec/schema/cases.schema.json",
+        "spec/catalog/catalog.json",
+        "spec/conventions/naming.json",
+        "spec/conventions/conventions.md",
+        "spec/domains/ibge/fixtures/estados.json",
+        "spec/tools/catalog.py",
+        "spec/VERSION",
+        "spec/README.md",
+        "spec/domains/cpf/rules.de.md",
+        "spec/domains/cpf/notes/rules.en.md",
+    ],
+)
+def test_a_spec_change_a_unit_reads_runs_everything(path: str) -> None:
+    p = plan([path], {**UNITS, "docs": "docs"})
+    assert [u["unit"] for u in p["units"]] == ["docs", "go", "lean", "rust", "ts"]
     assert p["spec"] is True
+
+
+@pytest.mark.parametrize(
+    "path", ["spec/domains/cpf/rules.en.md", "spec/domains/cpf/rules.pt-br.md", "spec/DECISIONS.md"]
+)
+def test_spec_text_runs_no_unit_but_the_spec_checks(path: str) -> None:
+    assert plan([path], {**UNITS, "docs": "docs"}) == {"units": [], "spec": True}
+
+
+def test_evidence_runs_only_docs_which_shows_its_count() -> None:
+    p = plan(["spec/evidence/index.json", "spec/evidence/dr/a.txt"], {**UNITS, "docs": "docs"})
+    assert p == {"units": [{"unit": "docs", "dir": "docs"}], "spec": True}
+
+
+def test_spec_text_with_a_package_change_runs_that_package() -> None:
+    assert [u["unit"] for u in plan(["spec/DECISIONS.md", "packages/ts/src/cpf.ts"], UNITS)["units"]] == ["ts"]
+
+
+def test_spec_text_with_a_contract_change_runs_everything() -> None:
+    files = ["spec/domains/cpf/rules.en.md", "spec/domains/cpf/contract.json"]
+    assert [u["unit"] for u in plan(files, UNITS)["units"]] == ["go", "lean", "rust", "ts"]
+
+
+def test_no_change_runs_nothing() -> None:
+    assert plan([], UNITS) == {"units": [], "spec": False}
 
 
 def test_prefix_is_a_directory() -> None:
@@ -79,3 +124,8 @@ def test_with_target(tmp_path: Path) -> None:
         (tmp_path / d).mkdir(parents=True)
         (tmp_path / d / "Makefile").write_text(text)
     assert with_target("mutation", tmp_path) == [{"unit": "ts", "dir": "packages/ts"}]
+
+
+def test_touched_is_only_the_units_whose_files_changed() -> None:
+    files = ["scripts/ci_plan.py", "proofs/Brasil/Cpf.lean", "packages/go/brasilinterface-apis/ibge/ibge.go"]
+    assert touched(files, UNITS) == ["go", "lean"]

@@ -7,6 +7,8 @@ packages/go/brasilinterface (go: the directory is the Go module path).
 Usage:
   python3 -I scripts/ci_plan.py [BASE]     JSON plan for the change since BASE (default origin/main):
                                            {"units": [{"unit": "ts", "dir": "packages/ts"}, ...], "spec": true}
+  python3 -I scripts/ci_plan.py --touched [BASE]
+                                           the units whose own files changed, one name per line (the pre-push gate)
   python3 -I scripts/ci_plan.py --dir UNIT print the directory of one unit
   python3 -I scripts/ci_plan.py --with-target T
                                            JSON list of the units whose Makefile has target T (e.g. mutation)
@@ -39,6 +41,16 @@ ROOT = Path(__file__).resolve().parent.parent
 SPECIAL = {"lean": "proofs", "docs": "docs", "tools": "tools", "go": "packages/go/brasilinterface"}
 # A change under any of these runs every unit: they feed codegen or the CI itself.
 GLOBAL = ("spec/", "tools/", "scripts/", ".github/", "flake.nix", "flake.lock", "Makefile")
+# Spec files no unit reads: only spec/tools (the repo job) does. A change to one runs no unit, except that codegen
+# counts the evidence files into the docs site's stats, so evidence runs docs.
+RULES_TEXT = re.compile(r"spec/domains/[^/]+/rules\.(en|pt-br)\.md")
+EVIDENCE = "spec/evidence/"
+DECISIONS = "spec/DECISIONS.md"
+
+
+def text_only(path: str) -> bool:
+    """Return whether a path is spec text that no unit reads."""
+    return path == DECISIONS or path.startswith(EVIDENCE) or RULES_TEXT.fullmatch(path) is not None
 
 
 def all_units(root: Path = ROOT) -> dict[str, str]:
@@ -80,25 +92,40 @@ def changed(base: str, root: Path = ROOT) -> list[str]:
     return [line for line in out.stdout.splitlines() if line]
 
 
+def own_folders(unit_dir: str) -> tuple[str, str]:
+    """Return the folders a unit owns. The Go module of the network clients is the folder next to its unit."""
+    return f"{unit_dir}/", f"{unit_dir}-apis/"
+
+
+def touched(files: list[str], units: dict[str, str]) -> list[str]:
+    """Return the units whose own files changed, by name."""
+    return sorted(u for u, d in units.items() if any(f.startswith(own_folders(d)) for f in files))
+
+
 def plan(files: list[str], units: dict[str, str]) -> Plan:
-    """Return the units a change touches; a change to a GLOBAL path touches all of them."""
-    everything = any(f.startswith(GLOBAL) for f in files)
+    """Return the units a change touches; a change to a GLOBAL path that is not text_only touches all of them."""
+    everything = any(f.startswith(GLOBAL) and not text_only(f) for f in files)
+    docs = any(f.startswith(EVIDENCE) for f in files)
     # The Lean oracle judges every package, so a change to it runs each package and its differential.
     oracle = any(f.startswith("proofs/") for f in files)
-    # The Go module of the network clients is the folder next to its unit; the other languages nest theirs.
-    folders = {u: (f"{d}/", f"{d}-apis/") for u, d in units.items()}
+    own = set(touched(files, units))
     picked = {
         u
-        for u, own in folders.items()
-        if everything or (oracle and units[u].startswith("packages/")) or any(f.startswith(own) for f in files)
+        for u, d in units.items()
+        if everything or (oracle and d.startswith("packages/")) or (docs and u == "docs") or u in own
     }
-    return {"units": [{"unit": u, "dir": units[u]} for u in sorted(picked)], "spec": everything}
+    spec = everything or any(f.startswith("spec/") for f in files)
+    return {"units": [{"unit": u, "dir": units[u]} for u in sorted(picked)], "spec": spec}
 
 
 def main(argv: list[str]) -> None:
-    """Print the plan, one unit directory (--dir), or the units with a target (--with-target)."""
+    """Print the plan, the touched units (--touched), one unit directory (--dir), or the units with a target."""
     if argv[:1] == ["--dir"]:
         sys.stdout.write(unit_dir(argv[1]) + "\n")
+        return
+    if argv[:1] == ["--touched"]:
+        base = argv[1] if argv[1:] else "origin/main"
+        sys.stdout.write("".join(f"{u}\n" for u in touched(changed(base), all_units())))
         return
     if argv[:1] == ["--with-target"]:
         sys.stdout.write(json.dumps(with_target(argv[1])) + "\n")
