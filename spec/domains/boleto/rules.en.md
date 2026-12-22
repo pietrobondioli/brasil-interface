@@ -1,6 +1,6 @@
 # Boleto (`boleto`)
 
-> Catalog (generated, do not edit): family `payments` · `boleto.format` (pending), `boleto.generate` (pending), `boleto.getInfo` (consensus, unconfirmed), `boleto.isValid` (consensus, unconfirmed), `boleto.parse` (consensus, read)
+> Catalog (generated, do not edit): family `payments` · `boleto.format` (consensus, unconfirmed, no contract yet), `boleto.generate` (consensus, cited, no contract yet), `boleto.getInfo` (consensus, unconfirmed), `boleto.isValid` (consensus, unconfirmed), `boleto.parse` (consensus, read)
 >
 > The PT-BR text is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -13,7 +13,7 @@ A boleto is a payment slip with a barcode. There are two kinds, and each has its
 
 `isValid` checks the form and the DVs. `parse` returns the 44-digit barcode. `getInfo` reads the fields of a valid slip (see "getInfo return fields"). No function checks whether the bank exists, whether the amount is owed, or whether the currency is the expected one.
 
-`format` and `generate` stay pending.
+`format` (R24, R25) and `generate` (R26) are specified here. Both are written from the layouts already in the rules below.
 
 ## Sources
 
@@ -41,9 +41,9 @@ Not sources for these rules:
 | Spec id | Kind | Signature (canonical) | Options | Errors | Doc |
 |---|---|---|---|---|---|
 | `boleto.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) | this document |
-| `boleto.format` | format · **pending** | `(value: string) -> string` (44-digit barcode to masked LD; proposed) | none | `invalid_input` | no behaviour doc yet |
+| `boleto.format` | format | `(value: string) -> string` (44-digit barcode to masked LD, R24, R25) | none | `invalid_input` (R24) |
 | `boleto.parse` | parse | `(value: string) -> string` (canonical 44-digit barcode; barcode only, DEC-47) | none | `invalid_input` | this document (R15) |
-| `boleto.generate` | generate · **pending** | `(options?) -> string` | to decide (open point 9) | `invalid_argument` | no behaviour doc yet (uses R13) |
+| `boleto.generate` | generate | `(options?) -> string` | `formatted: bool = false` (R26) | `invalid_argument` (bad option only) |
 | `boleto.getInfo` | inspect | `(value: string, options?) -> BoletoInfo` | `asOf` (ISO date, R23) | `invalid_input`, `invalid_check_digit`, `invalid_argument`, `unsupported` | this document |
 
 `isValid` is in brazilian-utils' core 40 (catalog). `getInfo` accepts an LD and a barcode, as `isValid` does (C-SIG-6). `parse` accepts the barcode only (DEC-47).
@@ -105,6 +105,9 @@ Situação 2 (bank code 988) gives `unsupported` in `getInfo` (R17, open point 1
 | `boleto.R21` | Arrecadação fields (getInfo): segment = position 2; identifier = position 3; company = positions 16 to 19 (4 characters) or, for segment 6 (numeric CNPJ), positions 16 to 23 (8 digits); free field = positions 20 to 44, or 24 to 44 for segment 6. Value (identifier 6 and 8) or reference (7 and 9) = positions 5 to 15. The free field is returned raw; a due date it may carry is not read. | getInfo | `febraban-arrecadacao-v8` [pages 6 a 8], itens 05 (identificação do segmento, campos 16 a 44) e 08 | consensus | read |
 | `boleto.R22` | Arrecadação value (identifier 6 and 8): 11 positions, given as a decimal string with 2 places ('143.59'). The layout says "em reais" and 11 positions, but does not say how many decimal places. Unconfirmed (open point 4). | getInfo | `febraban-arrecadacao-v8` [page 5], item E ("em reais"; 11 posições) | consensus | unconfirmed |
 | `boleto.R23` | Option `asOf` (ISO date `YYYY-MM-DD`). A date that does not exist or has the wrong form: `invalid_argument` (C-OPT-2). Unknown option: `invalid_argument` (C-OPT-1). Options are checked before the value. | getInfo | convenção (C-NORM, DEC-47) | convention | n/a |
+| `boleto.R24` | `format` takes the 44-digit barcode after R2. A 47- or 48-digit LD raises `invalid_input` (R15). It checks the shape only, not the DVs (C-SIG-2). A bancário barcode (first digit not 8) gives the 47-digit LD of R25; an arrecadação barcode (first digit 8) gives the 48-digit LD of four blocks, each with the DV of R10 and R11 (module from the identifier, R8) | format | `febraban-fb-0061-2021` annex V item 2.3.4 (fields and DVs, read); `febraban-arrecadacao-v8` pages 5 and 14-16 (read); C-SIG-2 | consensus | unconfirmed |
+| `boleto.R25` | Mask of the bancário LD: `AAAAA.AAAAA BBBBB.BBBBBB CCCCC.CCCCCC D EEEEEEEEEEEEEE`. Fields 1 to 3 are the bancário fields of R6 with their DVs, and a dot after the 5th digit; field 4 is barcode position 5 (the DAC); field 5 is barcode positions 6 to 19 (factor and value). Mask of the arrecadação LD: each 11-digit block, a hyphen, its DV, and one space between blocks (`84670000001-7 43590024020-9 02405000243-5 84221010811-9`) | format, generate | `dr-a14` section A14 (printed LDs, secondary); R6; R10 | consensus | cited |
+| `boleto.R26` | `generate` returns a random 44-digit bancário barcode: bank code (3 digits), currency 9, factor (4 digits) and value (10 digits) random, free field (25 digits) random. The first digit is not 8. The DAC (R4) is computed. With `formatted: true` it returns the LD of R25. Test data only (C-SIG-5). Option `formatted` (default `false`) | generate | R4 (DAC); C-SIG-5; C-SIG-8 (generate is the only randomness) | convention | - |
 
 ## Algorithms and maps
 
@@ -311,6 +314,9 @@ All examples were checked by a script independent of this text (the vectors are 
 | `84680000001435900240200240500024384221010811` | getInfo | `invalid_check_digit` | R14 | derived | derived from `boleto.R9` |
 | `85880000002-4 50000064202-0 61220000000-5 00000123456-0` | getInfo | `invalid_check_digit` | R14 | derived | derived from `boleto.R10` |
 | `858800000025000006420261220000000000001234569` | getInfo | `invalid_input` | R14 | derived | derived from `boleto.R1` |
+| `00196100000000123450000001234567890123456789` | format | `00190.00009 01234.567897 01234.567897 6 10000000012345` | R24, R25 | secondary | `dr-a14` (printed LD of the same example); fields recomputed and matched |
+| `84670000001435900240200240500024384221010811` | format | `84670000001-7 43590024020-9 02405000243-5 84221010811-9` | R24, R25 | secondary | `dr-a14` (printed arrecadação LD); DVs recomputed and matched (R10, R11) |
+| `00190000090123456789701234567897610000000012345` (47-digit LD) | format | error `invalid_input` | R24 | derived | a 44-digit barcode is needed. A LD is refused, as in R15 |
 
 Round trip (C-SIG-3): holds for the forms where `parse` succeeds (the 44-digit barcode). For the LD, see open point 1.
 

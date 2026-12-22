@@ -1,6 +1,6 @@
 # CEP (`cep`)
 
-> Catálogo (gerado, não editar): família `territory` · `cep.format` (official, read), `cep.generate` (consensus, unconfirmed), `cep.getAddressInfo` (consensus, cited), `cep.getInfoByAddress` (consensus, cited), `cep.getState` (pendente), `cep.isValid` (consensus, cited), `cep.parse` (pendente)
+> Catálogo (gerado, não editar): família `territory` · `cep.format` (official, read), `cep.generate` (consensus, unconfirmed), `cep.getAddressInfo` (consensus, cited), `cep.getInfoByAddress` (consensus, cited), `cep.getState` (pendente), `cep.isValid` (consensus, cited), `cep.parse` (official, read, ainda sem contrato)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -16,14 +16,14 @@ Não há checagem de existência offline. O CEP não tem dígito verificador pr�
 |---|---|---|---|---|---|
 | `correios-guia-enderecamento` | Guia de Endereçamento, Correios | 1 | Definição de CEP; exemplo `01311-000` | read | Corpo lido: "conjunto numérico de oito dígitos" (R1) e o exemplo (R6). Não traz faixas por UF nem máscara em palavras. O "Validador do CEP Destino" é campo da etiqueta, não dígito do CEP (R4). |
 | `correios-tudo-sobre-cep` | Tudo sobre CEP, Correios | 1 | Definição de CEP | read | "constituído de oito algarismos" (R1). |
-| `correios-busca-cep` | Busca CEP, Correios | 1 | Página de consulta | cited | Consulta interativa de faixas por UF e localidade. Sem lista em massa. Não serve como dado. |
-| `correios-manual-api-busca-cep` | Manual API Busca CEP, Correios | 1 | Nota 245 de `dr-parte` | cited | Não lido. O `dr-parte` diz que a API oficial usa credenciais contratuais. |
-| `correios-edne-basica` | e-DNE Básica, Correios | 1 | Tabela e notas 246 e 247 de `dr-parte` | unconfirmed | O `dr-parte` diz que existe versão Básica gratuita. A afirmação vem de notas secundárias (blog e Reddit), não do site dos Correios. |
+| `correios-busca-cep` | Busca CEP, Correios | 1 | Página de consulta; página Sobre (`veja_tambem/sobre`), aviso de uso | read | A busca de faixas exige CAPTCHA e os resultados não estão arquivados. Aviso da página Sobre (arquivado em `correios-busca-cep-sobre.txt`): "O uso deste aplicativo é restrito a consultas individuais de CEP, destinadas a endereçamentos de objetos de correspondências a serem postadas nos Correios. Para outras finalidades consulte o e-DNE." Não serve como dado. |
+| `correios-manual-api-busca-cep` | Manual API Busca CEP, Correios | 1 | Seções 1.2 e 1.3; `GET /v1/ufs` | read | Arquivado. Seção 1.2: a API "tem o escopo exclusivo de consulta aos dados de endereçamento pelos clientes detentores de contratos comerciais". A seção 1.3 exige contrato comercial com o serviço código 86738. `GET /v1/ufs` "Lista todas as UFs e suas respectivas faixas de CEP". O manual não fixa limite de uso para os dados devolvidos. A API não é gratuita. |
+| `correios-edne-basica` | e-DNE, Correios (página do produto e tabela de preços) | 1 | Página do produto: "Produto licenciado"; "Informações legais"; tabela de preços | read | Produto licenciado com limites de uso. Básico (R$ 2.950,00) e Master (R$ 6.950,00) são pagos na tabela de preços. O uso gratuito (e-DNE-GU) vale só para endereços próprios da empresa e postagens dos Correios. A página não menciona a tabela de faixas por UF. A afirmação de Básico gratuito no `dr-parte` (notas 246 e 247) não tem apoio (R17). |
 | `dr-parte` | Compilação secundária de pesquisa (dez 2026), Parte E, APIs públicas | 2 | Parte E, notas 243-249 | read | Limites e termos de ViaCEP, BrasilAPI e CepAberto. Não fixa tamanho nem máscara. |
 | `viacep` | ViaCEP | 2 | Página inicial; respostas gravadas em `spec/domains/cep/fixtures` (2026-12-22) | read | Sem SLA. Caminho `/ws/{cep}/json/`. Busca com mínimo de 3 caracteres e até 50 resultados (texto da home, confirmado pelas sondas). CEP inexistente: 200 com `{"erro": "true"}` (R19). Não é fonte de regra (DEC-53). |
 | `brasilapi` | BrasilAPI | 2 | CEP v2, respostas gravadas em `spec/domains/cep/fixtures` (2026-12-22) | read | Comunitária, em beta. Sem número de limite. O 404 mistura "não existe" e "serviço fora" (R20). Não é fonte de regra (DEC-53). |
 
-O que as fontes **não** resolvem: as faixas por UF (`data.cepRanges`) e qualquer checagem de existência. Tamanho e máscara estão resolvidos (R1, R6), mas a máscara vem só do exemplo do guia. ViaCEP e BrasilAPI não são fonte de regra (DEC-53). Não citar esses dois para uma regra.
+O que as fontes **não** resolvem: as faixas por UF (`data.cepRanges`), inclusive se a tabela pode ser redistribuída (R17 é inferência), e qualquer checagem de existência. Tamanho e máscara estão resolvidos (R1, R6), mas a máscara vem só do exemplo do guia. ViaCEP e BrasilAPI não são fonte de regra (DEC-53). Não citar esses dois para uma regra.
 
 Não reusar: `correios-busca-cep` como base de dados (é consulta interativa), nem o gist de terceiros nem o código do handler do BrasilAPI (ambos secundários).
 
@@ -36,8 +36,8 @@ Não reusar: `correios-busca-cep` como base de dados (é consulta interativa), n
 | `cep.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (só opção inválida) |
 | `cep.getAddressInfo` | network (`apis`) | `(cep: string, options?) -> CepAddress \| none` | `provider: "viaCep" \| "brasilApi"` (padrão `viaCep`, R16); opções de cliente (`baseUrl`, `timeout`, `userAgent`) | `invalid_argument` (provider, opções); `invalid_input` (CEP); `network`, `timeout`, `rate_limited`, `upstream`, `not_found` (C-ERR-2) |
 | `cep.getInfoByAddress` | network (`apis`) | `(uf: string, city: string, street: string, options?) -> list<CepAddress>` | opções de cliente (`baseUrl`, `timeout`, `userAgent`) | `invalid_argument` (UF, opções); `invalid_input` (cidade ou rua com menos de 3 caracteres); `network`, `timeout`, `rate_limited`, `upstream` |
-| `cep.parse` | parse · **pendente** | `(value: string) -> string` | nenhuma | sem doc de comportamento ainda |
-| `cep.getState` | inspect · **pendente** | `(value: string) -> Record` | nenhuma | sem doc de comportamento ainda (depende de `data.cepRanges`, não lido) |
+| `cep.parse` | parse | `(value: string) -> string` | nenhuma | `invalid_input` (R22) |
+| `cep.getState` | inspect · **pendente** | `(value: string) -> Record` | nenhuma | bloqueada: precisa de `data.cepRanges`, ainda não lida (R23, ponto em aberto 3) |
 
 Operações de rede (C-NET-1): em TS e Dart são assíncronas (`Promise`, `Future`). Em Python, Java, PHP, Go, Ruby e Rust são síncronas. Em C# o nome leva o sufixo `Async` e retorna `Task`. Em Elixir é uma chamada simples. Cada cliente recebe `baseUrl`, `timeout` (10 s), `userAgent` e nenhuma chave (C-NET-2).
 
@@ -56,7 +56,7 @@ Valem C-NORM-1 a C-NORM-8. C-NORM-9 vale para a UF em `getInfoByAddress`.
 
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `cep.R1` | Depois da normalização o valor tem exatamente 8 dígitos ASCII. Forma canônica `01310100` | todas | `correios-guia-enderecamento` (definição de CEP: "conjunto numérico de oito dígitos"); `correios-tudo-sobre-cep` (definição de CEP: "oito algarismos") | official | read |
+| `cep.R1` | Depois da normalização o valor tem exatamente 8 dígitos ASCII. Forma canônica `01310100` | todas, parse | `correios-guia-enderecamento` (definição de CEP: "conjunto numérico de oito dígitos"); `correios-tudo-sobre-cep` (definição de CEP: "oito algarismos") | official | read |
 | `cep.R2` | Os separadores são `.`, `-` e espaço ASCII, em qualquer posição e quantidade. Qualquer outro caractere torna o valor inválido | todas | C-NORM-3 | convention | - |
 | `cep.R3` | Só dígitos ASCII `0`-`9`. Letras, dígitos de outro alfabeto e largura total são inválidos | todas | C-NORM-4 | convention | - |
 | `cep.R4` | Não há checagem de existência offline. O CEP não tem dígito verificador próprio. O guia traz um "Validador do CEP Destino" de 1 dígito, calculado com os 8 dígitos, mas ele é campo da etiqueta e não valida o CEP. Um valor de 8 dígitos que cumpre R1-R3 pode não existir | isValid, getAddressInfo | `correios-guia-enderecamento` (corpo lido: "Validador do CEP Destino", campo da linha de dados da etiqueta, não dígito do CEP); nenhuma fonte dá base de CEP em lote (Busca CEP, Lei 6.538/1978) | consensus | cited |
@@ -77,6 +77,8 @@ Valem C-NORM-1 a C-NORM-8. C-NORM-9 vale para a UF em `getInfoByAddress`.
 | `cep.R19` | Com `provider: viaCep`, um CEP bem formado que o ViaCEP não tem responde 200 com `{"erro": "true"}` (texto, como foi gravado; `true` booleano também conta). `getAddressInfo` devolve `none` (C-NULL-1). Esta é a única forma de não encontrado do ViaCEP que a biblioteca trata. | getAddressInfo | resposta gravada viacep-99999999-inexistente | convention | - |
 | `cep.R20` | Com `provider: brasilApi`, uma resposta 404 devolve `none`. O BrasilAPI usa o mesmo 404 quando nenhum serviço acha o CEP e quando um serviço não responde: o corpo lista os erros por serviço e não separa os dois casos. A biblioteca não separa, então este caso é limitação do provedor (DEC-118). Para uma resposta exata, use `viaCep`. | getAddressInfo | resposta gravada brasilapi-cep-inexistente (404, service_error); DEC-118 | convention | - |
 | `cep.R21` | `getInfoByAddress` faz GET em `{baseUrl}/ws/{UF}/{cidade}/{logradouro}/json/`, com a UF em maiúsculas e cidade e logradouro codificados em UTF-8 (percent-encoding). A resposta é uma lista de até 50 itens (R14), e cada item vira `CepAddress` (R17, R18). A lista sai na ordem do ViaCEP, sem reordenar. Lista vazia é lista vazia. | getInfoByAddress | respostas gravadas viacep-busca-sp-sao-paulo-paulista (50 itens) e viacep-busca-vazia | convention | - |
+| `cep.R22` | `parse` devolve a forma canônica `01310100` para um valor que cumpre R1-R3. Qualquer outro valor gera `invalid_input`. `parse` não acrescenta máscara e não checa existência (R4) | parse | R1-R3; C-NORM-1 a C-NORM-8 | convention | - |
+| `cep.R23` | Decisão do dono, DEC-135 (2026-12-22): `cep.getState` vai na 1.0.0. As faixas de CEP por UF são tratadas como fatos públicos, os Correios são creditados em `NOTICE` junto com a tabela, e o risco é aceito. **Nenhuma licença foi encontrada:** nenhum dos textos lidos autoriza o reuso da tabela de faixas. O aviso de Sobre do Busca CEP limita o site a consultas individuais de CEP para endereçamento postal e aponta o e-DNE para outras finalidades. Isto não é autorização dos Correios. Até a tabela ser incluída, `cep.getState` continua pendente nos documentos | getState, data.cepRanges | Decisão do dono (DEC-135), não é regra oficial. Base: `correios-busca-cep` (aviso de Sobre), `correios-edne-basica` (página do produto, sem a tabela de faixas), `correios-manual-api-busca-cep` (seção 1.2) | consensus | unconfirmed |
 
 Sem algoritmo de dígito: não há soma nem mapa de restos para mostrar.
 
@@ -114,6 +116,9 @@ Sem algoritmo de dígito: não há soma nem mapa de restos para mostrar.
 | `getAddressInfo("1310100")` | getAddressInfo | erro `invalid_input`, sem rede | R9 | convention | C-NORM-7 |
 | `getInfoByAddress("XX", "Sao Paulo", "Paulista")` | getInfoByAddress | erro `invalid_argument` | R13 | convention | C-NORM-9 |
 | `getInfoByAddress("SP", "Sao", "Pa")` | getInfoByAddress | erro `invalid_input` (rua com 2 caracteres) | R13 | convention | Regra de 3 caracteres (página inicial do ViaCEP) |
+| `01310-100` | parse | `01310100` | R2, R22 | convention | Forma canônica |
+| `01310/100` | parse | erro `invalid_input` | R2, R22 | convention | C-NORM-3 |
+| `1310100` | parse | erro `invalid_input` | R1, R22 | convention | C-NORM-7 |
 
 Os resultados desta tabela vêm das respostas gravadas em `spec/domains/cep/fixtures` (2026-12-22), não de testes contra a rede. Os casos de `getAddressInfo` e `getInfoByAddress` estão em `spec/domains/cep/contract.json`.
 
@@ -121,15 +126,15 @@ Os resultados desta tabela vêm das respostas gravadas em `spec/domains/cep/fixt
 
 1. **Corpo do Guia de Endereçamento lido (resolvido).** R1 e R6 passam a `official`, com status `read`: o guia dá oito dígitos e o exemplo `01311-000`. O corpo não traz faixas por UF, então R8 segue `unconfirmed`.
 2. **Máscara `00000-000` (R6): resolvida pelo exemplo.** O guia mostra `01311-000` e não define a máscara em palavras. A regra de erro e a ausência de máscara parcial são C-SIG-4 (convenção, que não rebaixa o selo, C-PROV-1). Nada em aberto.
-3. **Faixas por UF (`data.cepRanges`, licença desconhecida).** Sem a tabela, `generate` só garante R7 e `isValid` só checa forma. `cep.getState` (sem doc de comportamento ainda) depende dela. Em aberto: a tabela entra, e de qual fonte (faixas dos Correios ou e-DNE)?
+3. **Faixas por UF (`data.cepRanges`): ainda não lidas.** A página de faixas do Correios mostra um bloco de CAPTCHA antes de cada consulta (`spec/evidence/correios-busca-cep-rendered.txt`). Não resolvemos o CAPTCHA. Sem as 27 UFs, `cep.getState` não pode ser escrita, e `generate` só garante R7 e `isValid` só confere a forma. Próximo passo: ler as faixas à mão, uma UF por vez, e arquivar o que for lido, incluindo estados com mais de uma faixa e CEPs fora de todas as faixas. A decisão do dono (DEC-135) é entregar `cep.getState`. Isso não é autorização.
 4. **Conflito com C-NULL-2 em `getInfoByAddress`.** Uma proposta anterior previa `none` sem resultado. A família `network` aceita `none`, mas C-NULL-2 manda lista vazia para lista. A doc segue C-NULL-2 (R14). Em aberto: confirmar esta leitura. Não mudamos a convenção.
 5. **`provider` em `getAddressInfo`. Resolvido (DEC-116).** Padrão `viaCep`. `provider` é opção da operação (C-SIG-7), e a base de cada provedor é o padrão dele (R16).
 6. **Campos de `CepAddress`. Resolvido (DEC-117).** Os campos são os que os dois provedores dão (R17), lidos das respostas gravadas. O tipo do v1 do repo não é fonte.
 7. **Resposta de "não encontrado" do ViaCEP. Resolvido (R19).** Para um CEP bem formado e sem uso, o ViaCEP responde 200 com `{"erro": "true"}` (texto). O C-ERR-2 cita a mesma resposta com booleano.
 8. **Resposta de bloqueio por uso em massa não lida.** Em aberto: o ViaCEP responde 429, 403 ou outro código ao bloquear? Isso decide se vira `rate_limited` ou `upstream`.
 9. **Mínimo de 3 caracteres. Resolvido (R13).** As sondas com cidade `Sa` e com rua `Pa` deram 400. O mínimo vale para os dois campos.
-10. **e-DNE Básica.** O `dr-parte` diz que existe versão Básica gratuita. A fonte são notas secundárias (246 e 247). A nota 245 diz que a API oficial usa credenciais contratuais. `correios-edne-basica` fica `unconfirmed` até o texto dos Correios ser lido.
-11. **Sem doc de comportamento ainda.** `cep.parse` e `cep.getState` ficam sem regras nesta doc. `cep.getState` depende do item 3.
+10. **e-DNE e a afirmação de Básico gratuito (resolvido).** A página do produto (`correios-edne-basica`, lida) lista a base Básica como paga (R$ 2.950,00) e diz que o e-DNE é licenciado com limites de uso. Ela não menciona a tabela de faixas por UF. A afirmação de Básico gratuito no `dr-parte` (notas 246 e 247) não tem apoio nessa página. A API Manual (`correios-manual-api-busca-cep`, lida) exige contrato comercial (seção 1.3). A R17 registra isso.
+11. **`cep.parse` escrito (R22). `cep.getState` pendente.** Depende do item 3: a tabela tem de ser lida antes de escrever as regras para estados com mais de uma faixa e para CEPs fora de todas as faixas.
 13. **`cepAberto`** (`apis`, hold para v1.1, token) não entra nesta doc. Ver catálogo.
 14. **"Validador do CEP Destino" (R4).** O corpo do guia define um validador de 1 dígito, calculado com os 8 dígitos do CEP, para a linha de dados da etiqueta. Lido como campo da etiqueta, e não como dígito do CEP, `isValid` segue só na forma. Em aberto: confirmar essa leitura. Se o validador entrar em `isValid`, R4 e R5 mudam.
 15. **Separador `.` (R2).** O guia diz que os algarismos do CEP "não deverão ser sublinhados ou separados por ponto" (ao escrever). R2 ainda aceita `.` na entrada (C-NORM-3). Em aberto: manter `.` como separador de entrada, ou tirá-lo da lista do CEP?

@@ -10051,7 +10051,7 @@
               "id": "correios-busca-cep",
               "title": "Busca CEP (Correios lookup page)",
               "tier": 1,
-              "status": "cited"
+              "status": "read"
             }
           ],
           "rules": [
@@ -21349,7 +21349,7 @@
               "id": "lc-214-2025",
               "title": "Lei Complementar 214/2025",
               "tier": 1,
-              "status": "cited"
+              "status": "read"
             },
             {
               "id": "dr-a18",

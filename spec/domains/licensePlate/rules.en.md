@@ -1,6 +1,6 @@
 # Vehicle plate (`licensePlate`)
 
-> Catalog (generated, do not edit): family `vehicles` · `licensePlate.convertToMercosul` (consensus, cited), `licensePlate.format` (consensus, read), `licensePlate.generate` (consensus, read), `licensePlate.getFormat` (consensus, read), `licensePlate.isValid` (consensus, read), `licensePlate.parse` (pending)
+> Catalog (generated, do not edit): family `vehicles` · `licensePlate.convertToMercosul` (consensus, cited), `licensePlate.format` (consensus, read), `licensePlate.generate` (consensus, read), `licensePlate.getFormat` (consensus, read), `licensePlate.isValid` (consensus, read), `licensePlate.parse` (consensus, read, no contract yet)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -29,7 +29,7 @@ Not cited: CONTRAN Res. 780/2019. Its DOU link is dead, and its revocation by 96
 | `licensePlate.generate` | generate | `(options?) -> string` | `formatted: bool = false`; `plateFormat: enum<mercosul,legacy> = "mercosul"` (`"mercosul"` or `"legacy"`, names chosen by this library, no source names them) | `invalid_argument` (bad option only) |
 | `licensePlate.getFormat` | inspect | `(value: string) -> record<LicensePlateFormat>` where `LicensePlateFormat = { format: string }` (`"mercosul"` or `"legacy"`) | none | `invalid_input` |
 | `licensePlate.convertToMercosul` | convert | `(value: string) -> string` | none | `invalid_input` |
-| `licensePlate.parse` | parse · **pending** | `(value: string) -> string` | none | `invalid_input` (no behaviour doc yet) |
+| `licensePlate.parse` | parse | `(value: string) -> string` | none | `invalid_input` (R14) |
 
 ## Normalisation
 
@@ -55,9 +55,9 @@ Positions by format:
 | `licensePlate.R1` | After normalisation the value has 7 ASCII characters, upper-case letters and digits, no separator | all | C-NORM-5, C-NORM-6 | convention | - |
 | `licensePlate.R2` | Separators are `-` and space, at any position and any number of times. Any other character makes the value invalid | all | C-NORM-3; `res-contran-969-2022` Art. 2 §3 (spelling `AAA-1111`) | convention | - |
 | `licensePlate.R3` | ASCII letters `a`-`z` are upper-cased before any other check, after separators are removed. Other letters are invalid. `format` returns upper case | all | C-NORM-5, DEC-13 | convention | - |
-| `licensePlate.R4` | Mercosul format `LLLNLNN`: positions 1-3 letters `A`-`Z`; position 4 digit; position 5 letter `A`-`Z`; positions 6-7 digits | isValid, format, getFormat, convertToMercosul, generate | `dr-a10` A10 | consensus | read |
-| `licensePlate.R5` | Old format `LLLNNNN`: positions 1-3 letters `A`-`Z`; positions 4-7 digits | isValid, format, getFormat, convertToMercosul, generate | `res-contran-969-2022` Art. 2 §3; `res-contran-231-2007` Art. 1 (origin, revoked by art. 64 VI of 969) | official | read |
-| `licensePlate.R6` | `isValid` is true if the value, after R1 to R3, matches R4 or R5. An old-format plate stays valid | isValid | `res-contran-969-2022` Art. 2 §3 and art. 57 | official | read |
+| `licensePlate.R4` | Mercosul format `LLLNLNN`: positions 1-3 letters `A`-`Z`; position 4 digit; position 5 letter `A`-`Z`; positions 6-7 digits | isValid, format, getFormat, convertToMercosul, generate, parse | `dr-a10` A10 | consensus | read |
+| `licensePlate.R5` | Old format `LLLNNNN`: positions 1-3 letters `A`-`Z`; positions 4-7 digits | isValid, format, getFormat, convertToMercosul, generate, parse | `res-contran-969-2022` Art. 2 §3; `res-contran-231-2007` Art. 1 (origin, revoked by art. 64 VI of 969) | official | read |
+| `licensePlate.R6` | `isValid` is true if the value, after R1 to R3, matches R4 or R5. An old-format plate stays valid | isValid, parse | `res-contran-969-2022` Art. 2 §3 and art. 57 | official | read |
 | `licensePlate.R7` | The plate has no check digit. No arithmetic on the digits enters `isValid` (C-SIG-2) | isValid, generate | `dr-a10` A10 ("ambos sem dígito verificador") | consensus | read |
 | `licensePlate.R8` | `format` returns the mask of the format: old `AAA-1111`; Mercosul `AAA1A11`. It first checks R4 or R5; if that fails, `invalid_input`. The old mask comes from the spelling in Art. 2 §3. The Mercosul mask is this library's choice | format | `res-contran-969-2022` Art. 2 §3 (old); none for Mercosul | convention | - |
 | `licensePlate.R9` | `getFormat` returns `{ format: "mercosul" }` or `{ format: "legacy" }` for a value that matches R4 or R5. Any other value: `invalid_input` (C-SIG-6). Return type: DEC-25 | getFormat | C-SIG (kind `inspect`) | convention | - |
@@ -65,6 +65,7 @@ Positions by format:
 | `licensePlate.R11` | `convertToMercosul` of a Mercosul plate returns the canonical form, the plate unchanged (idempotent) | convertToMercosul | convention | convention | - |
 | `licensePlate.R12` | `convertToMercosul` of a value outside R4 and R5: `invalid_input` | convertToMercosul | C-SIG (kind `convert`) | convention | - |
 | `licensePlate.R13` | `generate` returns a plate that matches R4 (`plateFormat` default `"mercosul"`) or R5 (`plateFormat: "legacy"`). Each character is drawn uniformly from its class (letter or digit). Canonical form, unless `formatted: true` (R8 mask) | generate | Convention: uniform draw per class and default format. Annex I not read (item 7) | convention | - |
+| `licensePlate.R14` | `parse` returns the canonical form (R1, upper case, no separator) of a value that is valid under R6. Any other value raises `invalid_input` (C-SIG-6). `parse` adds no mask | parse | R1-R3, R6; C-NORM-6 | convention | - |
 
 Conversion map of R10 (position 5, complete; no default map):
 
@@ -110,6 +111,9 @@ Worked example: `ABC1234`. Position 5 is `2`, which becomes `C`. Result: `ABC1C3
 | `ABC-1234` | convertToMercosul | `ABC1C34` | R2, R10 | derived | normalised first |
 | `ABC1D23` | convertToMercosul | `ABC1D23` | R11 | convention | idempotent |
 | `ABC123` | convertToMercosul | error `invalid_input` | R12 | convention | C-SIG (kind convert) |
+| `abc-1d23` | parse | `ABC1D23` | R2, R3, R14 | convention | C-NORM-6 |
+| `ABC1234` | parse | `ABC1234` | R5, R14 | derived | old plate stays valid (R6) |
+| `ABC1DE3` | parse | error `invalid_input` | R4, R5, R14 | derived | position 6 must be a digit |
 | - | generate | 7 characters, `isValid` true, matches R4 | R13 | model | property (oracle) |
 | `{plateFormat: "legacy"}` | generate | matches R5, `isValid` true | R13 | model | property |
 

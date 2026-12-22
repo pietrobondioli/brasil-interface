@@ -320,6 +320,7 @@
    "enum": [
     "official",
     "consensus",
+    "convention",
     "none",
     "unverified"
    ]

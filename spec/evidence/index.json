@@ -344,6 +344,24 @@
       "correios-busca-cep.txt"
      ],
      "original": "correios-busca-cep.html"
+    },
+    {
+     "url": "https://buscacepinter.correios.com.br/app/veja_tambem/sobre/index.php",
+     "sha256": "917c71fb34477df300d8f8ab94ac79c01d57d2f3fe9c6b86e3d8b00fa3bd6f0b",
+     "format": "html",
+     "files": [
+      "correios-busca-cep-sobre.txt"
+     ],
+     "original": "correios-busca-cep-sobre.html"
+    },
+    {
+     "url": "https://buscacepinter.correios.com.br/app/faixa_cep_uf_localidade/index.php",
+     "sha256": "2eb72b0b102922faefbffb8e985e0ebe98203a7d2cd04fd331dd33bf6c84e2d5",
+     "format": "html",
+     "files": [
+      "correios-busca-cep-rendered.txt"
+     ],
+     "original": "correios-busca-cep-rendered.html"
     }
    ]
   },
@@ -2110,6 +2128,198 @@
       "whatwg-html-email.txt"
      ],
      "original": "whatwg-html-email.html"
+    }
+   ]
+  },
+  {
+   "id": "iso-7064",
+   "status": "missing",
+   "url": null,
+   "checked": "2026-12-22",
+   "reason": "Named by cnj-provimento-certidoes art. 330 section 2. The ISO text is not in evidence; not read."
+  },
+  {
+   "id": "lei-6015-1973",
+   "status": "missing",
+   "url": null,
+   "checked": "2026-12-22",
+   "reason": "Named by cnj-provimento-certidoes art. 330. The law text is not in evidence; not read."
+  },
+  {
+   "id": "mte-cbo-ocupacao",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "parts": [
+    {
+     "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/cbo2002-ocupacao.csv",
+     "sha256": "ad6d51d5d139125b15ea746464b2a39fa832ae295cdb6aa63dc7eddf2d2bed00",
+     "format": "csv",
+     "files": [
+      "mte-cbo-ocupacao.csv"
+     ],
+     "original": "mte-cbo-ocupacao.csv"
+    }
+   ]
+  },
+  {
+   "id": "nbs-anexo-i-2.0",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "note": "The PDF was fetched by curl; its text layer was made with poppler (pdftotext -layout).",
+   "parts": [
+    {
+     "url": "https://www.gov.br/mdic/pt-br/images/REPOSITORIO/scs/decos/NBS/Anexoa_Ia_NBSa_2.0.pdf",
+     "sha256": "031baf344820f69ba1b4c74f9b6809656c11fac6f59d1e1ef7d46a88e41c6e09",
+     "format": "pdf",
+     "files": [
+      "nbs-anexo-i-2.0.txt",
+      "nbs-anexo-i-2.0.pdf"
+     ],
+     "original": "nbs-anexo-i-2.0.pdf"
+    }
+   ]
+  },
+  {
+   "id": "rfb-scs-2000-2018",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "note": "Act text read in the Orca browser (research profile) on the Receita norms page; saved with the browser's PDF print. The print is the page, not the DOU or the signed act, and it says it does not replace the official text. Text by pdftotext -layout.",
+   "parts": [
+    {
+     "url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/97484",
+     "sha256": "6134343ec0071d32480d1d78e14243563b915c397884b0828f3eaf612f14db4a",
+     "format": "pdf",
+     "files": [
+      "rfb-scs-2000-2018.txt",
+      "rfb-scs-2000-2018.pdf"
+     ],
+     "original": "rfb-scs-2000-2018.pdf"
+    }
+   ]
+  },
+  {
+   "id": "rfb-scs-2000-2018-anexo-i",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "note": "Anexo I.pdf linked from the Receita act page (Word 2013 file, creation date 2018-12-20), downloaded with the Orca browser. Text by pdftotext -layout. Differs from nbs-anexo-i-2.0 in two codes (1.0402.11.10/.90 here, 1.0402.11.11/.19 in the MDIC copy) and in four titles.",
+   "parts": [
+    {
+     "url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/97484",
+     "sha256": "da09ac7b62d66cf15a7670208e3c0abefa0ece6a8a81b6d57fd6aeff3ade8948",
+     "format": "pdf",
+     "files": [
+      "rfb-scs-2000-2018-anexo-i.txt",
+      "rfb-scs-2000-2018-anexo-i.pdf"
+     ],
+     "original": "rfb-scs-2000-2018-anexo-i.pdf"
+    }
+   ]
+  },
+  {
+   "id": "svrs-informe-tecnico",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "note": "Informe Técnico 2025.002 v1.71 (Outubro de 2026, 13 pages), as hosted at reformatributaria.com. Not an SVRS or Portal Nacional copy. The Informe names the SVRS table pages as the official location. The tables are in a separate spreadsheet, not in the PDF.",
+   "parts": [
+    {
+     "url": "https://www.reformatributaria.com/wp-content/uploads/2026/10/IT-2025.002-v.1.71-Tabelas-de-Classificacao-do-IBS-e-da-CBS.pdf",
+     "sha256": "96fb4d462e5973096534e7c3cfef77b2ca1054bff5a4237a2c2a74726e162da1",
+     "format": "pdf",
+     "files": [
+      "svrs-informe-tecnico.txt",
+      "svrs-informe-tecnico.pdf"
+     ],
+     "original": "svrs-informe-tecnico.pdf"
+    }
+   ]
+  },
+  {
+   "id": "cc-by-nd-3.0",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "note": "Full legal code of CC BY-ND 3.0 Unported, from creativecommons.org (HTML; the plain-text copy is our extraction).",
+   "parts": [
+    {
+     "url": "https://creativecommons.org/licenses/by-nd/3.0/legalcode",
+     "sha256": "155d6a3be4125574bbfec17ba3293be8af45003e190aa34502fb0f126474f17f",
+     "format": "html",
+     "files": [
+      "cc-by-nd-3.0-legalcode.txt",
+      "cc-by-nd-3.0-legalcode.html"
+     ],
+     "original": "cc-by-nd-3.0-legalcode.html"
+    }
+   ]
+  },
+  {
+   "id": "lei-9610-1998",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "note": "Lei 9.610/1998, art. 8 (not protected: IV official acts, V common-use registers). Printed from the Orca browser (research profile); text by pdftotext -layout. Planalto page refused curl.",
+   "parts": [
+    {
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+     "sha256": "3e176c4b7d854fee09b272d5452d878c985b47c28d438cf1b151d0f115bfe7c9",
+     "format": "pdf",
+     "files": [
+      "lei-9610-1998.txt",
+      "lei-9610-1998.pdf"
+     ],
+     "original": "lei-9610-1998.pdf"
+    }
+   ]
+  },
+  {
+   "id": "portaria-me-413-2019",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "note": "DOU text of Portaria 413/2019 (MDIC copy). Art. 10: version 2.0 is the one in Annexes I and II of Portaria Conjunta RFB/SCS 2.000/2018. Art. 11: revokes Portaria Conjunta RFB/SCS 1.429/2018.",
+   "parts": [
+    {
+     "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos/normativo/2019-08-19-portaria-me-413-comissao-nbs.pdf",
+     "sha256": "bfe337d89100b8fd8408b0b377ea37149d62b695f9f03d935d836a1037b5ed48",
+     "format": "pdf",
+     "files": [
+      "portaria-me-413-2019.txt",
+      "portaria-me-413-2019.pdf"
+     ],
+     "original": "portaria-me-413-2019.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ibge-cnae-v23-livro",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "note": "CNAE-Subclasses para Uso da Administração Pública, Versão 2.3 (IBGE/CONCLA, 2019, 608 pages). Prints the subclass as NNNN-N/NN (0111-3/01) and gives the structure counts 21/87/285/673/1,332.",
+   "parts": [
+    {
+     "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv101721.pdf",
+     "sha256": "9cda3b32fbde768fb2a4975fed51183c5eb6881962417445b3d88b0dc90d59b4",
+     "format": "pdf",
+     "files": [
+      "ibge-cnae-v23-livro.txt",
+      "ibge-cnae-v23-livro.pdf"
+     ],
+     "original": "ibge-cnae-v23-livro.pdf"
+    }
+   ]
+  },
+  {
+   "id": "mte-cbo-lista",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "note": "CBO 2002 list (MTE, report dated 22/06/2023, 428 pages). Prints codes as NNNN-NN. Same 2,694 codes as mte-cbo-ocupacao.",
+   "parts": [
+    {
+     "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/cbo2002_lista.pdf",
+     "sha256": "fedb77ffa8b9561e5871bbd9e0e627ae9c0781a3616583545d67cf12bddb0432",
+     "format": "pdf",
+     "files": [
+      "mte-cbo-lista.txt",
+      "mte-cbo-lista.pdf"
+     ],
+     "original": "mte-cbo-lista.pdf"
     }
    ]
   }

@@ -1,0 +1,116 @@
+Busca CEP
+-->
+Acessibilidade
+Português
+.
+Ir para o conteúdo
+(alt+1)
+Ir para o menu
+(alt+2)
+Ir para o rodapé
+(alt+3)
+Alto
+Libras
+Saiba mais sobre acessibilidade
+.
+app/index.php"> . --->
+.
+--->
+Busca CEP 1.7.7
+core/seguranca/entrar.php">Entrar
+--->
+Voltar ao menu
+Por Endereço ou CEP
+Por Localidade/Logradouro
+Por CEP
+Logradouro por Bairro
+Faixa de CEP por UF/Localidade
+Caixa Postal
+Clique e Retire
+Locker -->
+Ponto de Coleta
+Agência Modular
+Veja Também
+Tudo sobre CEP
+CEP de outros Países
+Sobre
+Portal Correios --->
+Portal Correios
+Sobre o sistema
+Busca CEP
+--->
+Busca CEP
+Versão: 1.5.7
+Versão DNE: 26121
+* Para uma melhor experiência mantenha o navegador atualizado.
+* Uso do Busca CEP:
+O uso deste aplicativo é restrito a consultas individuais de  CEP,  destinadas  a
+endereçamentos de objetos de
+correspondências a serem postadas nos Correios.
+Para outras finalidades consulte o e-DNE.
+e-DNE. --->
+Voltar
+.
+--->
+Fale Conosco
+Registro de manifestações
+Central de atendimento
+Soluções para o seu negócio
+Suporte ao cliente com contrato
+Ouvidoria
+Denúncia
+Segurança
+Sobre os Correios
+Identidade corporativa
+Educação e cultura
+Código de Conduta Ética e Integridade
+Transparência e prestação de contas
+Sustentabilidade
+Política de privacidade e cookies
+Minha Privacidade nos Correios
+Informações
+Loja online dos Correios
+Ministério das Comunicações
+--->
+Postalis
+Postal Saúde
+Ministério das Comunicações
+Carta de Serviço ao Usuário
+Carta de Serviço ao Usuário
+Acesso à Informação
+Siga os Correios
+Youtube -->
+-->
+Twitter - Correios -->
+-->
+Instagram -->
+Aplicativos Correios
+Siga os Correios
+Aplicativos Correios
+--->
+© Copyright 2024 Correios
+Fale Conosco
+Registro de manifestações
+Chat
+Central de atendimento
+Soluções para o seu negócio
+Suporte ao Cliente com Contrato
+Ouvidoria
+Denúncia
+Sobre Correios
+Identidade Corporativa
+Educação e Cultura
+Código de Ética
+Venda de imóveis
+Gestão do Portal Correios (acesso restrito)
+Outros Sites
+Loja online dos Correios
+Ministério das Comunicações
+--->
+--->
+.
+.
+.
+--->
+Por favor, habilite o JavaScript em seu navegador.
+Por favor, habilite o JavaScript em seu navegador
