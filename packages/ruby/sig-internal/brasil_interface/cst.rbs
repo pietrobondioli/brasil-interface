@@ -1,0 +1,5 @@
+module BrasilInterface
+  module Cst
+    SHAPE: Normalise::Shape
+  end
+end

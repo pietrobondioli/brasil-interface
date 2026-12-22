@@ -12,56 +12,68 @@ const List<(String, String, String, String)> cfopCfop = [
   ('1.102', 'Compra para comercialização.', 'inbound', 'state'),
   (
     '1.111',
-    'Compra para industrialização de mercadoria recebida anteriormente em consignação industrial.',
+    'Compra para industrialização de mercadoria recebida anteriormente em '
+        'consignação industrial.',
     'inbound',
     'state',
   ),
   (
     '1.113',
-    'Compra para comercialização, de mercadoria recebida anteriormente em consignação mercantil.',
+    'Compra para comercialização, de mercadoria recebida anteriormente em '
+        'consignação mercantil.',
     'inbound',
     'state',
   ),
   (
     '1.116',
-    'Compra para industrialização ou produção rural originada de encomenda para recebimento futuro.',
+    'Compra para industrialização ou produção rural originada de '
+        'encomenda para recebimento futuro.',
     'inbound',
     'state',
   ),
   (
     '1.117',
-    'Compra para comercialização originada de encomenda para recebimento futuro.',
+    'Compra para comercialização originada de encomenda para recebimento '
+        'futuro.',
     'inbound',
     'state',
   ),
   (
     '1.118',
-    'Compra de mercadoria para comercialização pelo adquirente originário, entregue pelo vendedor remetente ao destinatário, em venda à ordem.',
+    'Compra de mercadoria para comercialização pelo adquirente '
+        'originário, entregue pelo vendedor remetente ao destinatário, em '
+        'venda à ordem.',
     'inbound',
     'state',
   ),
   (
     '1.120',
-    'Compra para industrialização ou produção rural, em venda à ordem, já recebida do vendedor remetente.',
+    'Compra para industrialização ou produção rural, em venda à ordem, já '
+        'recebida do vendedor remetente.',
     'inbound',
     'state',
   ),
   (
     '1.121',
-    'Compra para comercialização, em venda à ordem, já recebida do vendedor remetente.',
+    'Compra para comercialização, em venda à ordem, já recebida do '
+        'vendedor remetente.',
     'inbound',
     'state',
   ),
   (
     '1.122',
-    'Compra para industrialização em que a mercadoria foi remetida pelo fornecedor ao industrializador sem transitar pelo estabelecimento adquirente.',
+    'Compra para industrialização em que a mercadoria foi remetida pelo '
+        'fornecedor ao industrializador sem transitar pelo estabelecimento '
+        'adquirente.',
     'inbound',
     'state',
   ),
   ('1.124', 'Industrialização efetuada por outra empresa.', 'inbound', 'state'),
   (
     '1.125',
-    'Industrialização efetuada por outra empresa quando a mercadoria remetida para utilização no processo de industrialização não transitou pelo estabelecimento adquirente da mercadoria.',
+    'Industrialização efetuada por outra empresa quando a mercadoria '
+        'remetida para utilização no processo de industrialização não '
+        'transitou pelo estabelecimento adquirente da mercadoria.',
     'inbound',
     'state',
   ),
@@ -79,19 +91,24 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.131',
-    'Entrada de mercadoria, com previsão de posterior ajuste ou fixação de preço, em ato cooperativo.',
+    'Entrada de mercadoria, com previsão de posterior ajuste ou fixação '
+        'de preço, em ato cooperativo.',
     'inbound',
     'state',
   ),
   (
     '1.132',
-    'Fixação de preço de produção do estabelecimento produtor, inclusive quando remetidas anteriormente com previsão de posterior ajuste ou fixação de preço, em ato cooperativo, para comercialização.',
+    'Fixação de preço de produção do estabelecimento produtor, inclusive '
+        'quando remetidas anteriormente com previsão de posterior ajuste ou '
+        'fixação de preço, em ato cooperativo, para comercialização.',
     'inbound',
     'state',
   ),
   (
     '1.135',
-    'Fixação de preço de produção do estabelecimento produtor, inclusive quando remetidas anteriormente com previsão de posterior ajuste ou fixação de preço, em ato cooperativo, para industrialização.',
+    'Fixação de preço de produção do estabelecimento produtor, inclusive '
+        'quando remetidas anteriormente com previsão de posterior ajuste ou '
+        'fixação de preço, em ato cooperativo, para industrialização.',
     'inbound',
     'state',
   ),
@@ -116,7 +133,8 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.159',
-    'Entrada decorrente do fornecimento de produto ou mercadoria em ato cooperativo.',
+    'Entrada decorrente do fornecimento de produto ou mercadoria em ato '
+        'cooperativo.',
     'inbound',
     'state',
   ),
@@ -128,19 +146,23 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.202',
-    'Devolução de venda de mercadoria adquirida ou recebida de terceiros, ou qualquer devolução de mercadoria efetuada pelo MEI com exceção das classificadas nos códigos 1.503, 1.504, 1.505 e 1.506.',
+    'Devolução de venda de mercadoria adquirida ou recebida de terceiros, '
+        'ou qualquer devolução de mercadoria efetuada pelo MEI com exceção '
+        'das classificadas nos códigos 1.503, 1.504, 1.505 e 1.506.',
     'inbound',
     'state',
   ),
   (
     '1.203',
-    'Devolução de venda de produção do estabelecimento, destinada à Zona Franca de Manaus ou Áreas de Livre Comércio.',
+    'Devolução de venda de produção do estabelecimento, destinada à Zona '
+        'Franca de Manaus ou Áreas de Livre Comércio.',
     'inbound',
     'state',
   ),
   (
     '1.204',
-    'Devolução de venda de mercadoria adquirida ou recebida de terceiros, destinada à Zona Franca de Manaus ou Áreas de Livre Comércio.',
+    'Devolução de venda de mercadoria adquirida ou recebida de terceiros, '
+        'destinada à Zona Franca de Manaus ou Áreas de Livre Comércio.',
     'inbound',
     'state',
   ),
@@ -170,37 +192,45 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.209',
-    'Devolução de mercadoria adquirida ou recebida de terceiros, remetida em transferência.',
+    'Devolução de mercadoria adquirida ou recebida de terceiros, remetida '
+        'em transferência.',
     'inbound',
     'state',
   ),
   (
     '1.212',
-    'Devolução de venda no mercado interno de mercadoria industrializada e insumo importado sob o Regime Aduaneiro Especial de Entreposto Industrial sob Controle Informatizado do Sistema Público de Escrituração Digital (Recof-Sped).',
+    'Devolução de venda no mercado interno de mercadoria industrializada '
+        'e insumo importado sob o Regime Aduaneiro Especial de Entreposto '
+        'Industrial sob Controle Informatizado do Sistema Público de '
+        'Escrituração Digital (Recof-Sped).',
     'inbound',
     'state',
   ),
   (
     '1.213',
-    'Devolução de remessa de produção do estabelecimento, com previsão de posterior ajuste ou fixação de preço, em ato cooperativo.',
+    'Devolução de remessa de produção do estabelecimento, com previsão de '
+        'posterior ajuste ou fixação de preço, em ato cooperativo.',
     'inbound',
     'state',
   ),
   (
     '1.214',
-    'Devolução referente à fixação de preço de produção do estabelecimento produtor em ato cooperativo.',
+    'Devolução referente à fixação de preço de produção do '
+        'estabelecimento produtor em ato cooperativo.',
     'inbound',
     'state',
   ),
   (
     '1.215',
-    'Devolução de fornecimento de produção do estabelecimento em ato cooperativo.',
+    'Devolução de fornecimento de produção do estabelecimento em ato '
+        'cooperativo.',
     'inbound',
     'state',
   ),
   (
     '1.216',
-    'Devolução de fornecimento de mercadoria adquirida ou recebida de terceiros em ato cooperativo.',
+    'Devolução de fornecimento de mercadoria adquirida ou recebida de '
+        'terceiros em ato cooperativo.',
     'inbound',
     'state',
   ),
@@ -224,13 +254,17 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.254',
-    'Compra de energia elétrica por estabelecimento prestador de serviço de transporte.',
+    'Compra de energia elétrica por estabelecimento prestador de serviço '
+        'de transporte.',
     'inbound',
     'state',
   ),
   (
     '1.255',
-    'Compra de energia elétrica por estabelecimento prestador de serviço de comunicação. Classificam-se neste código as compras de energia elétrica utilizada por estabelecimento prestador de serviços de comunicação.',
+    'Compra de energia elétrica por estabelecimento prestador de serviço '
+        'de comunicação. Classificam-se neste código as compras de energia '
+        'elétrica utilizada por estabelecimento prestador de serviços de '
+        'comunicação.',
     'inbound',
     'state',
   ),
@@ -248,7 +282,8 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.301',
-    'Aquisição de serviço de comunicação para execução de serviço da mesma natureza.',
+    'Aquisição de serviço de comunicação para execução de serviço da '
+        'mesma natureza.',
     'inbound',
     'state',
   ),
@@ -266,25 +301,29 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.304',
-    'Aquisição de serviço de comunicação por estabelecimento de prestador de serviço de transporte.',
+    'Aquisição de serviço de comunicação por estabelecimento de prestador '
+        'de serviço de transporte.',
     'inbound',
     'state',
   ),
   (
     '1.305',
-    'Aquisição de serviço de comunicação por estabelecimento de geradora ou de distribuidora de energia elétrica.',
+    'Aquisição de serviço de comunicação por estabelecimento de geradora '
+        'ou de distribuidora de energia elétrica.',
     'inbound',
     'state',
   ),
   (
     '1.306',
-    'Aquisição de serviço de comunicação por estabelecimento de produtor rural.',
+    'Aquisição de serviço de comunicação por estabelecimento de produtor '
+        'rural.',
     'inbound',
     'state',
   ),
   (
     '1.351',
-    'Aquisição de serviço de transporte para execução de serviço da mesma natureza.',
+    'Aquisição de serviço de transporte para execução de serviço da mesma '
+        'natureza.',
     'inbound',
     'state',
   ),
@@ -302,85 +341,102 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.354',
-    'Aquisição de serviço de transporte por estabelecimento de prestador de serviço de comunicação.',
+    'Aquisição de serviço de transporte por estabelecimento de prestador '
+        'de serviço de comunicação.',
     'inbound',
     'state',
   ),
   (
     '1.355',
-    'Aquisição de serviço de transporte por estabelecimento de geradora ou de distribuidora de energia elétrica.',
+    'Aquisição de serviço de transporte por estabelecimento de geradora '
+        'ou de distribuidora de energia elétrica.',
     'inbound',
     'state',
   ),
   (
     '1.356',
-    'Aquisição de serviço de transporte por estabelecimento de produtor rural.',
+    'Aquisição de serviço de transporte por estabelecimento de produtor '
+        'rural.',
     'inbound',
     'state',
   ),
   (
     '1.360',
-    'Aquisição de serviço de transporte por contribuinte substituto em relação ao serviço de transporte.',
+    'Aquisição de serviço de transporte por contribuinte substituto em '
+        'relação ao serviço de transporte.',
     'inbound',
     'state',
   ),
   (
     '1.401',
-    'Compra para industrialização ou produção rural em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Compra para industrialização ou produção rural em operação com '
+        'mercadoria sujeita ao regime de substituição tributária.',
     'inbound',
     'state',
   ),
   (
     '1.403',
-    'Compra para comercialização em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Compra para comercialização em operação com mercadoria sujeita ao '
+        'regime de substituição tributária.',
     'inbound',
     'state',
   ),
   (
     '1.406',
-    'Compra de bem para o ativo imobilizado cuja mercadoria está sujeita ao regime de substituição tributária.',
+    'Compra de bem para o ativo imobilizado cuja mercadoria está sujeita '
+        'ao regime de substituição tributária.',
     'inbound',
     'state',
   ),
   (
     '1.407',
-    'Compra de mercadoria para uso ou consumo cuja mercadoria está sujeita ao regime de substituição tributária.',
+    'Compra de mercadoria para uso ou consumo cuja mercadoria está '
+        'sujeita ao regime de substituição tributária.',
     'inbound',
     'state',
   ),
   (
     '1.408',
-    'Transferência para industrialização ou produção rural em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Transferência para industrialização ou produção rural em operação '
+        'com mercadoria sujeita ao regime de substituição tributária.',
     'inbound',
     'state',
   ),
   (
     '1.409',
-    'Transferência para comercialização em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Transferência para comercialização em operação com mercadoria '
+        'sujeita ao regime de substituição tributária.',
     'inbound',
     'state',
   ),
   (
     '1.410',
-    'Devolução de venda de produção do estabelecimento em operação com produto sujeito ao regime de substituição tributária.',
+    'Devolução de venda de produção do estabelecimento em operação com '
+        'produto sujeito ao regime de substituição tributária.',
     'inbound',
     'state',
   ),
   (
     '1.411',
-    'Devolução de venda de mercadoria adquirida ou recebida de terceiros em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Devolução de venda de mercadoria adquirida ou recebida de terceiros '
+        'em operação com mercadoria sujeita ao regime de substituição '
+        'tributária.',
     'inbound',
     'state',
   ),
   (
     '1.414',
-    'Retorno de produção do estabelecimento, remetida para venda fora do estabelecimento em operação com produto sujeito ao regime de substituição tributária.',
+    'Retorno de produção do estabelecimento, remetida para venda fora do '
+        'estabelecimento em operação com produto sujeito ao regime de '
+        'substituição tributária.',
     'inbound',
     'state',
   ),
   (
     '1.415',
-    'Retorno de mercadoria adquirida ou recebida de terceiros, remetida para venda fora do estabelecimento em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Retorno de mercadoria adquirida ou recebida de terceiros, remetida '
+        'para venda fora do estabelecimento em operação com mercadoria '
+        'sujeita ao regime de substituição tributária.',
     'inbound',
     'state',
   ),
@@ -398,25 +454,29 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.453',
-    'Retorno do animal ou da produção - Sistema de Integração e Parceria Rural.',
+    'Retorno do animal ou da produção - Sistema de Integração e Parceria '
+        'Rural.',
     'inbound',
     'state',
   ),
   (
     '1.454',
-    'Retorno simbólico do animal ou da produção - Sistema de Integração e Parceria Rural.',
+    'Retorno simbólico do animal ou da produção - Sistema de Integração e '
+        'Parceria Rural.',
     'inbound',
     'state',
   ),
   (
     '1.455',
-    'Retorno de insumo não utilizado na produção - Sistema de Integração e Parceria Rural.',
+    'Retorno de insumo não utilizado na produção - Sistema de Integração '
+        'e Parceria Rural.',
     'inbound',
     'state',
   ),
   (
     '1.456',
-    'Entrada referente à remuneração do produtor no Sistema de Integração e Parceria Rural.',
+    'Entrada referente à remuneração do produtor no Sistema de Integração '
+        'e Parceria Rural.',
     'inbound',
     'state',
   ),
@@ -428,25 +488,32 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.503',
-    'Entrada decorrente de devolução de produto remetido com fim específico de exportação, de produção do estabelecimento.',
+    'Entrada decorrente de devolução de produto remetido com fim '
+        'específico de exportação, de produção do estabelecimento.',
     'inbound',
     'state',
   ),
   (
     '1.504',
-    'Entrada decorrente de devolução, inclusive simbólica, de mercadoria remetida com fim específico de exportação, adquirida ou recebida de terceiros.',
+    'Entrada decorrente de devolução, inclusive simbólica, de mercadoria '
+        'remetida com fim específico de exportação, adquirida ou recebida de '
+        'terceiros.',
     'inbound',
     'state',
   ),
   (
     '1.505',
-    'Entrada decorrente de devolução, inclusive simbólica, de mercadorias remetidas para formação de lote de exportação, de produtos industrializados ou produzidos pelo próprio estabelecimento.',
+    'Entrada decorrente de devolução, inclusive simbólica, de mercadorias '
+        'remetidas para formação de lote de exportação, de produtos '
+        'industrializados ou produzidos pelo próprio estabelecimento.',
     'inbound',
     'state',
   ),
   (
     '1.506',
-    'Entrada decorrente de devolução, inclusive simbólica, de mercadorias adquiridas ou recebidas de terceiros, remetidas para formação de lote de exportação.',
+    'Entrada decorrente de devolução, inclusive simbólica, de mercadorias '
+        'adquiridas ou recebidas de terceiros, remetidas para formação de '
+        'lote de exportação.',
     'inbound',
     'state',
   ),
@@ -460,13 +527,15 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.554',
-    'Retorno de bem do ativo imobilizado remetido para uso fora do estabelecimento.',
+    'Retorno de bem do ativo imobilizado remetido para uso fora do '
+        'estabelecimento.',
     'inbound',
     'state',
   ),
   (
     '1.555',
-    'Entrada de bem do ativo imobilizado de terceiro, remetido para uso no estabelecimento.',
+    'Entrada de bem do ativo imobilizado de terceiro, remetido para uso '
+        'no estabelecimento.',
     'inbound',
     'state',
   ),
@@ -485,7 +554,9 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.602',
-    'Recebimento, por transferência, de saldo credor de ICMS de outro estabelecimento da mesma empresa, para compensação de saldo devedor de ICMS.',
+    'Recebimento, por transferência, de saldo credor de ICMS de outro '
+        'estabelecimento da mesma empresa, para compensação de saldo devedor '
+        'de ICMS.',
     'inbound',
     'state',
   ),
@@ -497,19 +568,22 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.604',
-    'Lançamento do crédito relativo à compra de bem para o ativo imobilizado.',
+    'Lançamento do crédito relativo à compra de bem para o ativo '
+        'imobilizado.',
     'inbound',
     'state',
   ),
   (
     '1.605',
-    'Recebimento, por transferência, de saldo devedor de ICMS de outro estabelecimento da mesma empresa.',
+    'Recebimento, por transferência, de saldo devedor de ICMS de outro '
+        'estabelecimento da mesma empresa.',
     'inbound',
     'state',
   ),
   (
     '1.651',
-    'Compra de combustíveis ou lubrificantes para industrialização subsequente.',
+    'Compra de combustíveis ou lubrificantes para industrialização '
+        'subsequente.',
     'inbound',
     'state',
   ),
@@ -521,13 +595,15 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.653',
-    'Compra de combustíveis ou lubrificantes por consumidor ou usuário final.',
+    'Compra de combustíveis ou lubrificantes por consumidor ou usuário '
+        'final.',
     'inbound',
     'state',
   ),
   (
     '1.657',
-    'Retorno de remessa de combustíveis ou lubrificantes para venda fora do estabelecimento.',
+    'Retorno de remessa de combustíveis ou lubrificantes para venda fora '
+        'do estabelecimento.',
     'inbound',
     'state',
   ),
@@ -545,19 +621,22 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.660',
-    'Devolução de venda de combustíveis ou lubrificantes destinados à industrialização subsequente.',
+    'Devolução de venda de combustíveis ou lubrificantes destinados à '
+        'industrialização subsequente.',
     'inbound',
     'state',
   ),
   (
     '1.661',
-    'Devolução de venda de combustíveis ou lubrificantes destinados à comercialização.',
+    'Devolução de venda de combustíveis ou lubrificantes destinados à '
+        'comercialização.',
     'inbound',
     'state',
   ),
   (
     '1.662',
-    'Devolução de venda de combustíveis ou lubrificantes destinados a consumidor ou usuário final.',
+    'Devolução de venda de combustíveis ou lubrificantes destinados a '
+        'consumidor ou usuário final.',
     'inbound',
     'state',
   ),
@@ -582,31 +661,39 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.903',
-    'Entrada de mercadoria remetida para industrialização e não aplicada no referido processo.',
+    'Entrada de mercadoria remetida para industrialização e não aplicada '
+        'no referido processo.',
     'inbound',
     'state',
   ),
   (
     '1.904',
-    'Retorno de remessa para venda fora do estabelecimento, ou qualquer entrada e retorno de remessa efetuada pelo MEI com exceção dos classificados nos códigos 1.202, 1.503, 1.504, 1.505 e 1.506.',
+    'Retorno de remessa para venda fora do estabelecimento, ou qualquer '
+        'entrada e retorno de remessa efetuada pelo MEI com exceção dos '
+        'classificados nos códigos 1.202, 1.503, 1.504, 1.505 e 1.506.',
     'inbound',
     'state',
   ),
   (
     '1.905',
-    'Entrada de mercadoria recebida para depósito em depósito fechado, armazém geral ou outro estabelecimentoda mesma empresa ou de terceiro.',
+    'Entrada de mercadoria recebida para depósito em depósito fechado, '
+        'armazém geral ou outro estabelecimentoda mesma empresa ou de '
+        'terceiro.',
     'inbound',
     'state',
   ),
   (
     '1.906',
-    'Retorno de mercadoria remetida para depósito fechado, armazém geral ou outro estabelecimento, da mesma empresa ou de terceiro.',
+    'Retorno de mercadoria remetida para depósito fechado, armazém geral '
+        'ou outro estabelecimento, da mesma empresa ou de terceiro.',
     'inbound',
     'state',
   ),
   (
     '1.907',
-    'Retorno simbólico de mercadoria remetida para depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro.',
+    'Retorno simbólico de mercadoria remetida para depósito fechado, '
+        'armazém geral ou outro estabelecimento da mesma empresa ou de '
+        'terceiro.',
     'inbound',
     'state',
   ),
@@ -626,13 +713,15 @@ const List<(String, String, String, String)> cfopCfop = [
   ('1.911', 'Entrada de amostra grátis.', 'inbound', 'state'),
   (
     '1.912',
-    'Entrada de mercadoria ou bem recebido para demonstração ou mostruário.',
+    'Entrada de mercadoria ou bem recebido para demonstração ou '
+        'mostruário.',
     'inbound',
     'state',
   ),
   (
     '1.913',
-    'Retorno de mercadoria ou bem remetido para demonstração, mostruário ou treinamento.',
+    'Retorno de mercadoria ou bem remetido para demonstração, mostruário '
+        'ou treinamento.',
     'inbound',
     'state',
   ),
@@ -656,80 +745,99 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.917',
-    'Entrada de mercadoria recebida em consignação mercantil ou industrial.',
+    'Entrada de mercadoria recebida em consignação mercantil ou '
+        'industrial.',
     'inbound',
     'state',
   ),
   (
     '1.918',
-    'Devolução de mercadoria remetida em consignação mercantil ou industrial.',
+    'Devolução de mercadoria remetida em consignação mercantil ou '
+        'industrial.',
     'inbound',
     'state',
   ),
   (
     '1.919',
-    'Devolução simbólica de mercadoria vendida ou utilizada em processo industrial, remetida anteriormente em consignação mercantil ou industrial.',
+    'Devolução simbólica de mercadoria vendida ou utilizada em processo '
+        'industrial, remetida anteriormente em consignação mercantil ou '
+        'industrial.',
     'inbound',
     'state',
   ),
   (
     '1.920',
-    'Entrada de embalagens, bombonas, vasilhames, sacarias, pallets ou assemelhados.',
+    'Entrada de embalagens, bombonas, vasilhames, sacarias, pallets ou '
+        'assemelhados.',
     'inbound',
     'state',
   ),
   (
     '1.921',
-    'Retorno de embalagens, bombonas, vasilhames, sacarias, pallets ou assemelhados.',
+    'Retorno de embalagens, bombonas, vasilhames, sacarias, pallets ou '
+        'assemelhados.',
     'inbound',
     'state',
   ),
   (
     '1.922',
-    'Lançamento efetuado a título de simples faturamento decorrente de compra para recebimento futuro.',
+    'Lançamento efetuado a título de simples faturamento decorrente de '
+        'compra para recebimento futuro.',
     'inbound',
     'state',
   ),
   (
     '1.923',
-    'Entrada de mercadoria recebida do vendedor remetente, em venda à ordem.',
+    'Entrada de mercadoria recebida do vendedor remetente, em venda à '
+        'ordem.',
     'inbound',
     'state',
   ),
   (
     '1.924',
-    'Entrada para industrialização por conta e ordem do adquirente da mercadoria, quando esta não transitar pelo estabelecimento do adquirente.',
+    'Entrada para industrialização por conta e ordem do adquirente da '
+        'mercadoria, quando esta não transitar pelo estabelecimento do '
+        'adquirente.',
     'inbound',
     'state',
   ),
   (
     '1.925',
-    'Retorno de mercadoria remetida para industrialização por conta e ordem do adquirente da mercadoria, quando esta não transitar pelo estabelecimento do adquirente.',
+    'Retorno de mercadoria remetida para industrialização por conta e '
+        'ordem do adquirente da mercadoria, quando esta não transitar pelo '
+        'estabelecimento do adquirente.',
     'inbound',
     'state',
   ),
   (
     '1.926',
-    'Lançamento efetuado a título de reclassificação de mercadoria decorrente de formação de kit ou de sua desagregação.',
+    'Lançamento efetuado a título de reclassificação de mercadoria '
+        'decorrente de formação de kit ou de sua desagregação.',
     'inbound',
     'state',
   ),
   (
     '1.931',
-    'Lançamento efetuado pelo tomador do serviço de transporte quando a responsabilidade de retenção do imposto for atribuída ao remetente ou alienante da mercadoria, pelo serviço de transporte realizado por transportador autônomo ou por transportador não inscrito na unidade da Federação onde iniciado o serviço.',
+    'Lançamento efetuado pelo tomador do serviço de transporte quando a '
+        'responsabilidade de retenção do imposto for atribuída ao remetente '
+        'ou alienante da mercadoria, pelo serviço de transporte realizado por '
+        'transportador autônomo ou por transportador não inscrito na unidade '
+        'da Federação onde iniciado o serviço.',
     'inbound',
     'state',
   ),
   (
     '1.932',
-    'Aquisição de serviço de transporte iniciado em unidade da Federação diversa daquela onde inscrito o prestador.',
+    'Aquisição de serviço de transporte iniciado em unidade da Federação '
+        'diversa daquela onde inscrito o prestador.',
     'inbound',
     'state',
   ),
   ('1.933', 'Aquisição de serviço sujeito ao ISSQN.', 'inbound', 'state'),
   (
     '1.934',
-    'Entrada simbólica de mercadoria recebida para depósito em depósito fechado ou armazém geral.',
+    'Entrada simbólica de mercadoria recebida para depósito em depósito '
+        'fechado ou armazém geral.',
     'inbound',
     'state',
   ),
@@ -748,49 +856,59 @@ const List<(String, String, String, String)> cfopCfop = [
   ('2.102', 'Compra para comercialização.', 'inbound', 'otherStates'),
   (
     '2.111',
-    'Compra para industrialização de mercadoria recebida anteriormente em consignação industrial.',
+    'Compra para industrialização de mercadoria recebida anteriormente em '
+        'consignação industrial.',
     'inbound',
     'otherStates',
   ),
   (
     '2.113',
-    'Compra para comercialização, de mercadoria recebida anteriormente em consignação mercantil.',
+    'Compra para comercialização, de mercadoria recebida anteriormente em '
+        'consignação mercantil.',
     'inbound',
     'otherStates',
   ),
   (
     '2.116',
-    'Compra para industrialização ou produção rural originada de encomenda para recebimento futuro.',
+    'Compra para industrialização ou produção rural originada de '
+        'encomenda para recebimento futuro.',
     'inbound',
     'otherStates',
   ),
   (
     '2.117',
-    'Compra para comercialização originada de encomenda para recebimento futuro.',
+    'Compra para comercialização originada de encomenda para recebimento '
+        'futuro.',
     'inbound',
     'otherStates',
   ),
   (
     '2.118',
-    'Compra de mercadoria para comercialização pelo adquirente originário, entregue pelo vendedor remetente ao destinatário, em venda à ordem.',
+    'Compra de mercadoria para comercialização pelo adquirente '
+        'originário, entregue pelo vendedor remetente ao destinatário, em '
+        'venda à ordem.',
     'inbound',
     'otherStates',
   ),
   (
     '2.120',
-    'Compra para industrialização ou produção rural, em venda à ordem, já recebida do vendedor remetente.',
+    'Compra para industrialização ou produção rural, em venda à ordem, já '
+        'recebida do vendedor remetente.',
     'inbound',
     'otherStates',
   ),
   (
     '2.121',
-    'Compra para comercialização, em venda à ordem, já recebida do vendedor remetente.',
+    'Compra para comercialização, em venda à ordem, já recebida do '
+        'vendedor remetente.',
     'inbound',
     'otherStates',
   ),
   (
     '2.122',
-    'Compra para industrialização em que a mercadoria foi remetida pelo fornecedor ao industrializador sem transitar pelo estabelecimento adquirente.',
+    'Compra para industrialização em que a mercadoria foi remetida pelo '
+        'fornecedor ao industrializador sem transitar pelo estabelecimento '
+        'adquirente.',
     'inbound',
     'otherStates',
   ),
@@ -802,7 +920,9 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.125',
-    'Industrialização efetuada por outra empresa quando a mercadoria remetida para utilização no processo de industrialização não transitou pelo estabelecimento adquirente da mercadoria.',
+    'Industrialização efetuada por outra empresa quando a mercadoria '
+        'remetida para utilização no processo de industrialização não '
+        'transitou pelo estabelecimento adquirente da mercadoria.',
     'inbound',
     'otherStates',
   ),
@@ -820,19 +940,24 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.131',
-    'Entrada de mercadoria, com previsão de posterior ajuste ou fixação de preço, em ato cooperativo.',
+    'Entrada de mercadoria, com previsão de posterior ajuste ou fixação '
+        'de preço, em ato cooperativo.',
     'inbound',
     'otherStates',
   ),
   (
     '2.132',
-    'Fixação de preço de produção do estabelecimento produtor, inclusive quando remetidas anteriormente com previsão de posterior ajuste ou fixação de preço, em ato cooperativo, para comercialização.',
+    'Fixação de preço de produção do estabelecimento produtor, inclusive '
+        'quando remetidas anteriormente com previsão de posterior ajuste ou '
+        'fixação de preço, em ato cooperativo, para comercialização.',
     'inbound',
     'otherStates',
   ),
   (
     '2.135',
-    'Fixação de preço de produção do estabelecimento produtor, inclusive quando remetidas anteriormente com previsão de posterior ajuste ou fixação de preço, em ato cooperativo, para industrialização.',
+    'Fixação de preço de produção do estabelecimento produtor, inclusive '
+        'quando remetidas anteriormente com previsão de posterior ajuste ou '
+        'fixação de preço, em ato cooperativo, para industrialização.',
     'inbound',
     'otherStates',
   ),
@@ -857,7 +982,8 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.159',
-    'Entrada decorrente do fornecimento de produto ou mercadoria em ato cooperativo.',
+    'Entrada decorrente do fornecimento de produto ou mercadoria em ato '
+        'cooperativo.',
     'inbound',
     'otherStates',
   ),
@@ -869,19 +995,23 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.202',
-    'Devolução de venda de mercadoria adquirida ou recebida de terceiros, ou qualquer devolução de mercadoria efetuada pelo MEI com exceção das classificadas nos códigos 2.503, 2.504, 2.505 e 2.506.',
+    'Devolução de venda de mercadoria adquirida ou recebida de terceiros, '
+        'ou qualquer devolução de mercadoria efetuada pelo MEI com exceção '
+        'das classificadas nos códigos 2.503, 2.504, 2.505 e 2.506.',
     'inbound',
     'otherStates',
   ),
   (
     '2.203',
-    'Devolução de venda de produção do estabelecimento, destinada à Zona Franca de Manaus ou Áreas de Livre Comércio.',
+    'Devolução de venda de produção do estabelecimento, destinada à Zona '
+        'Franca de Manaus ou Áreas de Livre Comércio.',
     'inbound',
     'otherStates',
   ),
   (
     '2.204',
-    'Devolução de venda de mercadoria adquirida ou recebida de terceiros, destinada à Zona Franca de Manaus ou Áreas de Livre Comércio.',
+    'Devolução de venda de mercadoria adquirida ou recebida de terceiros, '
+        'destinada à Zona Franca de Manaus ou Áreas de Livre Comércio.',
     'inbound',
     'otherStates',
   ),
@@ -911,37 +1041,45 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.209',
-    'Devolução de mercadoria adquirida ou recebida de terceiros, remetida em transferência.',
+    'Devolução de mercadoria adquirida ou recebida de terceiros, remetida '
+        'em transferência.',
     'inbound',
     'otherStates',
   ),
   (
     '2.212',
-    'Devolução de venda no mercado interno de mercadoria industrializada e insumo importado sob o Regime Aduaneiro Especial de Entreposto Industrial sob Controle Informatizado do Sistema Público de Escrituração Digital (Recof-Sped).',
+    'Devolução de venda no mercado interno de mercadoria industrializada '
+        'e insumo importado sob o Regime Aduaneiro Especial de Entreposto '
+        'Industrial sob Controle Informatizado do Sistema Público de '
+        'Escrituração Digital (Recof-Sped).',
     'inbound',
     'otherStates',
   ),
   (
     '2.213',
-    'Devolução de remessa de produção do estabelecimento, com previsão de posterior ajuste ou fixação de preço, em ato cooperativo.',
+    'Devolução de remessa de produção do estabelecimento, com previsão de '
+        'posterior ajuste ou fixação de preço, em ato cooperativo.',
     'inbound',
     'otherStates',
   ),
   (
     '2.214',
-    'Devolução referente à fixação de preço de produção do estabelecimento produtor, em ato cooperativo.',
+    'Devolução referente à fixação de preço de produção do '
+        'estabelecimento produtor, em ato cooperativo.',
     'inbound',
     'otherStates',
   ),
   (
     '2.215',
-    'Devolução de fornecimento de produção do estabelecimento em ato cooperativo.',
+    'Devolução de fornecimento de produção do estabelecimento em ato '
+        'cooperativo.',
     'inbound',
     'otherStates',
   ),
   (
     '2.216',
-    'Devolução de fornecimento de mercadoria adquirida ou recebida de terceiros em ato cooperativo.',
+    'Devolução de fornecimento de mercadoria adquirida ou recebida de '
+        'terceiros em ato cooperativo.',
     'inbound',
     'otherStates',
   ),
@@ -965,13 +1103,15 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.254',
-    'Compra de energia elétrica por estabelecimento prestador de serviço de transporte.',
+    'Compra de energia elétrica por estabelecimento prestador de serviço '
+        'de transporte.',
     'inbound',
     'otherStates',
   ),
   (
     '2.255',
-    'Compra de energia elétrica por estabelecimento prestador de serviço de comunicação.',
+    'Compra de energia elétrica por estabelecimento prestador de serviço '
+        'de comunicação.',
     'inbound',
     'otherStates',
   ),
@@ -989,7 +1129,8 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.301',
-    'Aquisição de serviço de comunicação para execução de serviço da mesma natureza.',
+    'Aquisição de serviço de comunicação para execução de serviço da '
+        'mesma natureza.',
     'inbound',
     'otherStates',
   ),
@@ -1007,25 +1148,29 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.304',
-    'Aquisição de serviço de comunicação por estabelecimento de prestador de serviço de transporte.',
+    'Aquisição de serviço de comunicação por estabelecimento de prestador '
+        'de serviço de transporte.',
     'inbound',
     'otherStates',
   ),
   (
     '2.305',
-    'Aquisição de serviço de comunicação por estabelecimento de geradora ou de distribuidora de energia elétrica.',
+    'Aquisição de serviço de comunicação por estabelecimento de geradora '
+        'ou de distribuidora de energia elétrica.',
     'inbound',
     'otherStates',
   ),
   (
     '2.306',
-    'Aquisição de serviço de comunicação por estabelecimento de produtor rural.',
+    'Aquisição de serviço de comunicação por estabelecimento de produtor '
+        'rural.',
     'inbound',
     'otherStates',
   ),
   (
     '2.351',
-    'Aquisição de serviço de transporte para execução de serviço da mesma natureza.',
+    'Aquisição de serviço de transporte para execução de serviço da mesma '
+        'natureza.',
     'inbound',
     'otherStates',
   ),
@@ -1043,79 +1188,95 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.354',
-    'Aquisição de serviço de transporte por estabelecimento de prestador de serviço de comunicação.',
+    'Aquisição de serviço de transporte por estabelecimento de prestador '
+        'de serviço de comunicação.',
     'inbound',
     'otherStates',
   ),
   (
     '2.355',
-    'Aquisição de serviço de transporte por estabelecimento de geradora ou de distribuidora de energia elétrica.',
+    'Aquisição de serviço de transporte por estabelecimento de geradora '
+        'ou de distribuidora de energia elétrica.',
     'inbound',
     'otherStates',
   ),
   (
     '2.356',
-    'Aquisição de serviço de transporte por estabelecimento de produtor rural.',
+    'Aquisição de serviço de transporte por estabelecimento de produtor '
+        'rural.',
     'inbound',
     'otherStates',
   ),
   (
     '2.401',
-    'Compra para industrialização ou produção rural em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Compra para industrialização ou produção rural em operação com '
+        'mercadoria sujeita ao regime de substituição tributária.',
     'inbound',
     'otherStates',
   ),
   (
     '2.403',
-    'Compra para comercialização em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Compra para comercialização em operação com mercadoria sujeita ao '
+        'regime de substituição tributária.',
     'inbound',
     'otherStates',
   ),
   (
     '2.406',
-    'Compra de bem para o ativo imobilizado cuja mercadoria está sujeita ao regime de substituição tributária.',
+    'Compra de bem para o ativo imobilizado cuja mercadoria está sujeita '
+        'ao regime de substituição tributária.',
     'inbound',
     'otherStates',
   ),
   (
     '2.407',
-    'Compra de mercadoria para uso ou consumo cuja mercadoria está sujeita ao regime de substituição tributária.',
+    'Compra de mercadoria para uso ou consumo cuja mercadoria está '
+        'sujeita ao regime de substituição tributária.',
     'inbound',
     'otherStates',
   ),
   (
     '2.408',
-    'Transferência para industrialização ou produção rural em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Transferência para industrialização ou produção rural em operação '
+        'com mercadoria sujeita ao regime de substituição tributária.',
     'inbound',
     'otherStates',
   ),
   (
     '2.409',
-    'Transferência para comercialização em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Transferência para comercialização em operação com mercadoria '
+        'sujeita ao regime de substituição tributária.',
     'inbound',
     'otherStates',
   ),
   (
     '2.410',
-    'Devolução de venda de produção do estabelecimento em operação com produto sujeito ao regime de substituição tributária.',
+    'Devolução de venda de produção do estabelecimento em operação com '
+        'produto sujeito ao regime de substituição tributária.',
     'inbound',
     'otherStates',
   ),
   (
     '2.411',
-    'Devolução de venda de mercadoria adquirida ou recebida de terceiros em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Devolução de venda de mercadoria adquirida ou recebida de terceiros '
+        'em operação com mercadoria sujeita ao regime de substituição '
+        'tributária.',
     'inbound',
     'otherStates',
   ),
   (
     '2.414',
-    'Retorno de produção do estabelecimento, remetida para venda fora do estabelecimento em operação com produto sujeito ao regime de substituição tributária.',
+    'Retorno de produção do estabelecimento, remetida para venda fora do '
+        'estabelecimento em operação com produto sujeito ao regime de '
+        'substituição tributária.',
     'inbound',
     'otherStates',
   ),
   (
     '2.415',
-    'Retorno de mercadoria adquirida ou recebida de terceiros, remetida para venda fora do estabelecimento em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Retorno de mercadoria adquirida ou recebida de terceiros, remetida '
+        'para venda fora do estabelecimento em operação com mercadoria '
+        'sujeita ao regime de substituição tributária.',
     'inbound',
     'otherStates',
   ),
@@ -1133,25 +1294,29 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.453',
-    'Retorno do animal ou da produção - Sistema de Integração e Parceria Rural.',
+    'Retorno do animal ou da produção - Sistema de Integração e Parceria '
+        'Rural.',
     'inbound',
     'otherStates',
   ),
   (
     '2.454',
-    'Retorno simbólico do animal ou da produção - Sistema de Integração e Parceria Rural.',
+    'Retorno simbólico do animal ou da produção - Sistema de Integração e '
+        'Parceria Rural.',
     'inbound',
     'otherStates',
   ),
   (
     '2.455',
-    'Retorno de insumo não utilizado na produção - Sistema de Integração e Parceria Rural.',
+    'Retorno de insumo não utilizado na produção - Sistema de Integração '
+        'e Parceria Rural.',
     'inbound',
     'otherStates',
   ),
   (
     '2.456',
-    'Entrada referente à remuneração do produtor no Sistema de Integração e Parceria Rural.',
+    'Entrada referente à remuneração do produtor no Sistema de Integração '
+        'e Parceria Rural.',
     'inbound',
     'otherStates',
   ),
@@ -1163,25 +1328,32 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.503',
-    'Entrada decorrente de devolução de produto remetido com fim específico de exportação, de produção do estabelecimento.',
+    'Entrada decorrente de devolução de produto remetido com fim '
+        'específico de exportação, de produção do estabelecimento.',
     'inbound',
     'otherStates',
   ),
   (
     '2.504',
-    'Entrada decorrente de devolução, inclusive simbólica, de mercadoria remetida com fim específico de exportação, adquirida ou recebida de terceiros.',
+    'Entrada decorrente de devolução, inclusive simbólica, de mercadoria '
+        'remetida com fim específico de exportação, adquirida ou recebida de '
+        'terceiros.',
     'inbound',
     'otherStates',
   ),
   (
     '2.505',
-    'Entrada decorrente de devolução, inclusive simbólica, de mercadorias remetidas para formação de lote de exportação, de produtos industrializados ou produzidos pelo próprio estabelecimento.',
+    'Entrada decorrente de devolução, inclusive simbólica, de mercadorias '
+        'remetidas para formação de lote de exportação, de produtos '
+        'industrializados ou produzidos pelo próprio estabelecimento.',
     'inbound',
     'otherStates',
   ),
   (
     '2.506',
-    'Entrada decorrente de devolução, inclusive simbólica, de mercadorias adquiridas ou recebidas de terceiros, remetidas para formação de lote de exportação.',
+    'Entrada decorrente de devolução, inclusive simbólica, de mercadorias '
+        'adquiridas ou recebidas de terceiros, remetidas para formação de '
+        'lote de exportação.',
     'inbound',
     'otherStates',
   ),
@@ -1205,13 +1377,15 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.554',
-    'Retorno de bem do ativo imobilizado remetido para uso fora do estabelecimento.',
+    'Retorno de bem do ativo imobilizado remetido para uso fora do '
+        'estabelecimento.',
     'inbound',
     'otherStates',
   ),
   (
     '2.555',
-    'Entrada de bem do ativo imobilizado de terceiro, remetido para uso no estabelecimento.',
+    'Entrada de bem do ativo imobilizado de terceiro, remetido para uso '
+        'no estabelecimento.',
     'inbound',
     'otherStates',
   ),
@@ -1235,7 +1409,8 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.651',
-    'Compra de combustíveis ou lubrificantes para industrialização subsequente.',
+    'Compra de combustíveis ou lubrificantes para industrialização '
+        'subsequente.',
     'inbound',
     'otherStates',
   ),
@@ -1247,13 +1422,15 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.653',
-    'Compra de combustíveis ou lubrificantes por consumidor ou usuário final.',
+    'Compra de combustíveis ou lubrificantes por consumidor ou usuário '
+        'final.',
     'inbound',
     'otherStates',
   ),
   (
     '2.657',
-    'Retorno de remessa de combustíveis ou lubrificantes para venda fora do estabelecimento.',
+    'Retorno de remessa de combustíveis ou lubrificantes para venda fora '
+        'do estabelecimento.',
     'inbound',
     'otherStates',
   ),
@@ -1271,19 +1448,22 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.660',
-    'Devolução de venda de combustíveis ou lubrificantes destinados à industrialização subsequente.',
+    'Devolução de venda de combustíveis ou lubrificantes destinados à '
+        'industrialização subsequente.',
     'inbound',
     'otherStates',
   ),
   (
     '2.661',
-    'Devolução de venda de combustíveis ou lubrificantes destinados à comercialização.',
+    'Devolução de venda de combustíveis ou lubrificantes destinados à '
+        'comercialização.',
     'inbound',
     'otherStates',
   ),
   (
     '2.662',
-    'Devolução de venda de combustíveis ou lubrificantes destinados a consumidor ou usuário final.',
+    'Devolução de venda de combustíveis ou lubrificantes destinados a '
+        'consumidor ou usuário final.',
     'inbound',
     'otherStates',
   ),
@@ -1313,31 +1493,39 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.903',
-    'Entrada de mercadoria remetida para industrialização e não aplicada no referido processo.',
+    'Entrada de mercadoria remetida para industrialização e não aplicada '
+        'no referido processo.',
     'inbound',
     'otherStates',
   ),
   (
     '2.904',
-    'Retorno de remessa para venda fora do estabelecimento, ou qualquer entrada e retorno de remessa efetuada pelo MEI com exceção dos classificados nos códigos 2.202, 2.503, 2.504, 2.505 e 2.506.',
+    'Retorno de remessa para venda fora do estabelecimento, ou qualquer '
+        'entrada e retorno de remessa efetuada pelo MEI com exceção dos '
+        'classificados nos códigos 2.202, 2.503, 2.504, 2.505 e 2.506.',
     'inbound',
     'otherStates',
   ),
   (
     '2.905',
-    'Entrada de mercadoria recebida para depósito em depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro.',
+    'Entrada de mercadoria recebida para depósito em depósito fechado, '
+        'armazém geral ou outro estabelecimento da mesma empresa ou de '
+        'terceiro.',
     'inbound',
     'otherStates',
   ),
   (
     '2.906',
-    'Retorno de mercadoria remetida para depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro.',
+    'Retorno de mercadoria remetida para depósito fechado, armazém geral '
+        'ou outro estabelecimento da mesma empresa ou de terceiro.',
     'inbound',
     'otherStates',
   ),
   (
     '2.907',
-    'Retorno simbólico de mercadoria remetida para depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro.',
+    'Retorno simbólico de mercadoria remetida para depósito fechado, '
+        'armazém geral ou outro estabelecimento da mesma empresa ou de '
+        'terceiro.',
     'inbound',
     'otherStates',
   ),
@@ -1362,13 +1550,15 @@ const List<(String, String, String, String)> cfopCfop = [
   ('2.911', 'Entrada de amostra grátis.', 'inbound', 'otherStates'),
   (
     '2.912',
-    'Entrada de mercadoria ou bem recebido para demonstração ou mostruário.',
+    'Entrada de mercadoria ou bem recebido para demonstração ou '
+        'mostruário.',
     'inbound',
     'otherStates',
   ),
   (
     '2.913',
-    'Retorno de mercadoria ou bem remetido para demonstração, mostruário ou treinamento.',
+    'Retorno de mercadoria ou bem remetido para demonstração, mostruário '
+        'ou treinamento.',
     'inbound',
     'otherStates',
   ),
@@ -1392,74 +1582,92 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.917',
-    'Entrada de mercadoria recebida em consignação mercantil ou industrial.',
+    'Entrada de mercadoria recebida em consignação mercantil ou '
+        'industrial.',
     'inbound',
     'otherStates',
   ),
   (
     '2.918',
-    'Devolução de mercadoria remetida em consignação mercantil ou industrial.',
+    'Devolução de mercadoria remetida em consignação mercantil ou '
+        'industrial.',
     'inbound',
     'otherStates',
   ),
   (
     '2.919',
-    'Devolução simbólica de mercadoria vendida ou utilizada em processo industrial, remetida anteriormente em consignação mercantil ou industrial.',
+    'Devolução simbólica de mercadoria vendida ou utilizada em processo '
+        'industrial, remetida anteriormente em consignação mercantil ou '
+        'industrial.',
     'inbound',
     'otherStates',
   ),
   (
     '2.920',
-    'Entrada de embalagens, bombonas, vasilhames, sacarias, pallets ou assemelhados.',
+    'Entrada de embalagens, bombonas, vasilhames, sacarias, pallets ou '
+        'assemelhados.',
     'inbound',
     'otherStates',
   ),
   (
     '2.921',
-    'Retorno de embalagens, bombonas, vasilhames, sacarias, pallets ou assemelhados.',
+    'Retorno de embalagens, bombonas, vasilhames, sacarias, pallets ou '
+        'assemelhados.',
     'inbound',
     'otherStates',
   ),
   (
     '2.922',
-    'Lançamento efetuado a título de simples faturamento decorrente de compra para recebimento futuro.',
+    'Lançamento efetuado a título de simples faturamento decorrente de '
+        'compra para recebimento futuro.',
     'inbound',
     'otherStates',
   ),
   (
     '2.923',
-    'Entrada de mercadoria recebida do vendedor remetente, em venda à ordem.',
+    'Entrada de mercadoria recebida do vendedor remetente, em venda à '
+        'ordem.',
     'inbound',
     'otherStates',
   ),
   (
     '2.924',
-    'Entrada para industrialização por conta e ordem do adquirente da mercadoria, quando esta não transitar pelo estabelecimento do adquirente.',
+    'Entrada para industrialização por conta e ordem do adquirente da '
+        'mercadoria, quando esta não transitar pelo estabelecimento do '
+        'adquirente.',
     'inbound',
     'otherStates',
   ),
   (
     '2.925',
-    'Retorno de mercadoria remetida para industrialização por conta e ordem do adquirente da mercadoria, quando esta não transitar pelo estabelecimento do adquirente.',
+    'Retorno de mercadoria remetida para industrialização por conta e '
+        'ordem do adquirente da mercadoria, quando esta não transitar pelo '
+        'estabelecimento do adquirente.',
     'inbound',
     'otherStates',
   ),
   (
     '2.931',
-    'Lançamento efetuado pelo tomador do serviço de transporte quando a responsabilidade de retenção do imposto for atribuída ao remetente ou alienante da mercadoria, pelo serviço de transporte realizado por transportador autônomo ou por transportador não inscrito na unidade da Federação onde iniciado o serviço.',
+    'Lançamento efetuado pelo tomador do serviço de transporte quando a '
+        'responsabilidade de retenção do imposto for atribuída ao remetente '
+        'ou alienante da mercadoria, pelo serviço de transporte realizado por '
+        'transportador autônomo ou por transportador não inscrito na unidade '
+        'da Federação onde iniciado o serviço.',
     'inbound',
     'otherStates',
   ),
   (
     '2.932',
-    'Aquisição de serviço de transporte iniciado em unidade da Federação diversa daquela onde inscrito o prestador.',
+    'Aquisição de serviço de transporte iniciado em unidade da Federação '
+        'diversa daquela onde inscrito o prestador.',
     'inbound',
     'otherStates',
   ),
   ('2.933', 'Aquisição de serviço sujeito ao ISSQN.', 'inbound', 'otherStates'),
   (
     '2.934',
-    'Entrada simbólica de mercadoria recebida para depósito em depósito fechado ou armazém geral.',
+    'Entrada simbólica de mercadoria recebida para depósito em depósito '
+        'fechado ou armazém geral.',
     'inbound',
     'otherStates',
   ),
@@ -1496,7 +1704,9 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '3.129',
-    'Compra para industrialização sob o Regime Aduaneiro Especial de Entreposto Industrial sob Controle Informatizado do Sistema Público de Escrituração Digital (Recof-Sped).',
+    'Compra para industrialização sob o Regime Aduaneiro Especial de '
+        'Entreposto Industrial sob Controle Informatizado do Sistema Público '
+        'de Escrituração Digital (Recof-Sped).',
     'inbound',
     'abroad',
   ),
@@ -1532,13 +1742,17 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '3.211',
-    'Devolução de venda de produção do estabelecimento sob o regime de “drawback”.',
+    'Devolução de venda de produção do estabelecimento sob o regime de '
+        '“drawback”.',
     'inbound',
     'abroad',
   ),
   (
     '3.212',
-    'Devolução de venda no mercado externo de mercadoria industrializada sob o Regime Aduaneiro Especial de Entreposto Industrial sob Controle Informatizado do Sistema Público de Escrituração Digital (Recof-Sped).',
+    'Devolução de venda no mercado externo de mercadoria industrializada '
+        'sob o Regime Aduaneiro Especial de Entreposto Industrial sob '
+        'Controle Informatizado do Sistema Público de Escrituração Digital '
+        '(Recof-Sped).',
     'inbound',
     'abroad',
   ),
@@ -1550,13 +1764,15 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '3.301',
-    'Aquisição de serviço de comunicação para execução de serviço da mesma natureza.',
+    'Aquisição de serviço de comunicação para execução de serviço da '
+        'mesma natureza.',
     'inbound',
     'abroad',
   ),
   (
     '3.351',
-    'Aquisição de serviço de transporte para execução de serviço da mesma natureza.',
+    'Aquisição de serviço de transporte para execução de serviço da mesma '
+        'natureza.',
     'inbound',
     'abroad',
   ),
@@ -1574,32 +1790,38 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '3.354',
-    'Aquisição de serviço de transporte por estabelecimento de prestador de serviço de comunicação.',
+    'Aquisição de serviço de transporte por estabelecimento de prestador '
+        'de serviço de comunicação.',
     'inbound',
     'abroad',
   ),
   (
     '3.355',
-    'Aquisição de serviço de transporte por estabelecimento de geradora ou de distribuidora de energia elétrica.',
+    'Aquisição de serviço de transporte por estabelecimento de geradora '
+        'ou de distribuidora de energia elétrica.',
     'inbound',
     'abroad',
   ),
   (
     '3.356',
-    'Aquisição de serviço de transporte por estabelecimento de produtor rural.',
+    'Aquisição de serviço de transporte por estabelecimento de produtor '
+        'rural.',
     'inbound',
     'abroad',
   ),
   (
     '3.503',
-    'Devolução de mercadoria exportada que tenha sido recebida com fim específico de exportação.',
+    'Devolução de mercadoria exportada que tenha sido recebida com fim '
+        'específico de exportação.',
     'inbound',
     'abroad',
   ),
   ('3.551', 'Compra de bem para o ativo imobilizado.', 'inbound', 'abroad'),
   (
     '3.552',
-    'Entrada de produto destinado para uso ou consumo de bordo, em embarcações ou aeronaves exclusivamente em tráfego internacional com destino ao exterior.',
+    'Entrada de produto destinado para uso ou consumo de bordo, em '
+        'embarcações ou aeronaves exclusivamente em tráfego internacional com '
+        'destino ao exterior.',
     'inbound',
     'abroad',
   ),
@@ -1612,7 +1834,8 @@ const List<(String, String, String, String)> cfopCfop = [
   ('3.556', 'Compra de material para uso ou consumo.', 'inbound', 'abroad'),
   (
     '3.651',
-    'Compra de combustíveis ou lubrificantes para industrialização subsequente.',
+    'Compra de combustíveis ou lubrificantes para industrialização '
+        'subsequente.',
     'inbound',
     'abroad',
   ),
@@ -1624,19 +1847,23 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '3.653',
-    'Compra de combustíveis ou lubrificantes por consumidor ou usuário final.',
+    'Compra de combustíveis ou lubrificantes por consumidor ou usuário '
+        'final.',
     'inbound',
     'abroad',
   ),
   (
     '3.667',
-    'Entrada de combustíveis ou lubrificantes para consumo final, em embarcações ou aeronaves exclusivamente em tráfego internacional com destino ao exterior.',
+    'Entrada de combustíveis ou lubrificantes para consumo final, em '
+        'embarcações ou aeronaves exclusivamente em tráfego internacional com '
+        'destino ao exterior.',
     'inbound',
     'abroad',
   ),
   (
     '3.930',
-    'Lançamento efetuado a título de entrada de bem sob amparo de regime especial aduaneiro de admissão temporária.',
+    'Lançamento efetuado a título de entrada de bem sob amparo de regime '
+        'especial aduaneiro de admissão temporária.',
     'inbound',
     'abroad',
   ),
@@ -1649,19 +1876,23 @@ const List<(String, String, String, String)> cfopCfop = [
   ('5.101', 'Venda de produção do estabelecimento.', 'outbound', 'state'),
   (
     '5.102',
-    'Venda de mercadoria adquirida ou recebida de terceiros, ou qualquer venda de mercadoria efetuada pelo MEI com exceção das saídas classificadas nos códigos 5.501, 5.502, 5.504 e 5.505.',
+    'Venda de mercadoria adquirida ou recebida de terceiros, ou qualquer '
+        'venda de mercadoria efetuada pelo MEI com exceção das saídas '
+        'classificadas nos códigos 5.501, 5.502, 5.504 e 5.505.',
     'outbound',
     'state',
   ),
   (
     '5.103',
-    'Venda de produção do estabelecimento, efetuada fora do estabelecimento.',
+    'Venda de produção do estabelecimento, efetuada fora do '
+        'estabelecimento.',
     'outbound',
     'state',
   ),
   (
     '5.104',
-    'Venda de mercadoria adquirida ou recebida de terceiros, efetuada fora do estabelecimento.',
+    'Venda de mercadoria adquirida ou recebida de terceiros, efetuada '
+        'fora do estabelecimento.',
     'outbound',
     'state',
   ),
@@ -1673,91 +1904,110 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.106',
-    'Venda de mercadoria adquirida ou recebida de terceiros, que não deva por ele transitar.',
+    'Venda de mercadoria adquirida ou recebida de terceiros, que não deva '
+        'por ele transitar.',
     'outbound',
     'state',
   ),
   (
     '5.109',
-    'Venda de produção do estabelecimento, destinada à Zona Franca de Manaus ou Áreas de Livre Comércio.',
+    'Venda de produção do estabelecimento, destinada à Zona Franca de '
+        'Manaus ou Áreas de Livre Comércio.',
     'outbound',
     'state',
   ),
   (
     '5.110',
-    'Venda de mercadoria adquirida ou recebida de terceiros, destinada à Zona Franca de Manaus ou Áreas de Livre Comércio.',
+    'Venda de mercadoria adquirida ou recebida de terceiros, destinada à '
+        'Zona Franca de Manaus ou Áreas de Livre Comércio.',
     'outbound',
     'state',
   ),
   (
     '5.111',
-    'Venda de produção do estabelecimento remetida anteriormente em consignação industrial.',
+    'Venda de produção do estabelecimento remetida anteriormente em '
+        'consignação industrial.',
     'outbound',
     'state',
   ),
   (
     '5.112',
-    'Venda de mercadoria adquirida ou recebida de terceiros remetida anteriormente em consignação industrial.',
+    'Venda de mercadoria adquirida ou recebida de terceiros remetida '
+        'anteriormente em consignação industrial.',
     'outbound',
     'state',
   ),
   (
     '5.113',
-    'Venda de produção do estabelecimento remetida anteriormente em consignação mercantil.',
+    'Venda de produção do estabelecimento remetida anteriormente em '
+        'consignação mercantil.',
     'outbound',
     'state',
   ),
   (
     '5.114',
-    'Venda de mercadoria adquirida ou recebida de terceiros remetida anteriormente em consignação mercantil.',
+    'Venda de mercadoria adquirida ou recebida de terceiros remetida '
+        'anteriormente em consignação mercantil.',
     'outbound',
     'state',
   ),
   (
     '5.115',
-    'Venda de mercadoria adquirida ou recebida de terceiros, recebida anteriormente em consignação mercantil.',
+    'Venda de mercadoria adquirida ou recebida de terceiros, recebida '
+        'anteriormente em consignação mercantil.',
     'outbound',
     'state',
   ),
   (
     '5.116',
-    'Venda de produção do estabelecimento originada de encomenda para entrega futura.',
+    'Venda de produção do estabelecimento originada de encomenda para '
+        'entrega futura.',
     'outbound',
     'state',
   ),
   (
     '5.117',
-    'Venda de mercadoria adquirida ou recebida de terceiros, originada de encomenda para entrega futura.',
+    'Venda de mercadoria adquirida ou recebida de terceiros, originada de '
+        'encomenda para entrega futura.',
     'outbound',
     'state',
   ),
   (
     '5.118',
-    'Venda de produção do estabelecimento industrial ou rural, entregue ao destinatário por conta e ordem do adquirente originário, em venda à ordem.',
+    'Venda de produção do estabelecimento industrial ou rural, entregue '
+        'ao destinatário por conta e ordem do adquirente originário, em venda '
+        'à ordem.',
     'outbound',
     'state',
   ),
   (
     '5.119',
-    'Venda de mercadoria adquirida ou recebida de terceiros entregue ao destinatário por conta e ordem do adquirente originário, em venda à ordem.',
+    'Venda de mercadoria adquirida ou recebida de terceiros entregue ao '
+        'destinatário por conta e ordem do adquirente originário, em venda à '
+        'ordem.',
     'outbound',
     'state',
   ),
   (
     '5.120',
-    'Venda de mercadoria adquirida ou recebida de terceiros entregue ao destinatário pelo vendedor remetente, em venda à ordem.',
+    'Venda de mercadoria adquirida ou recebida de terceiros entregue ao '
+        'destinatário pelo vendedor remetente, em venda à ordem.',
     'outbound',
     'state',
   ),
   (
     '5.122',
-    'Venda de produção do estabelecimento remetida para industrialização, por conta e ordem do adquirente, sem transitar pelo estabelecimento do adquirente.',
+    'Venda de produção do estabelecimento remetida para industrialização, '
+        'por conta e ordem do adquirente, sem transitar pelo estabelecimento '
+        'do adquirente.',
     'outbound',
     'state',
   ),
   (
     '5.123',
-    'Venda de mercadoria adquirida ou recebida de terceiros remetida para industrialização, por conta e ordem do adquirente, sem transitar pelo estabelecimento do adquirente.',
+    'Venda de mercadoria adquirida ou recebida de terceiros remetida para '
+        'industrialização, por conta e ordem do adquirente, sem transitar '
+        'pelo estabelecimento do adquirente.',
     'outbound',
     'state',
   ),
@@ -1769,25 +2019,33 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.125',
-    'Industrialização efetuada para outra empresa quando a mercadoria recebida para utilização no processo de industrialização não transitar pelo estabelecimento adquirente da mercadoria.',
+    'Industrialização efetuada para outra empresa quando a mercadoria '
+        'recebida para utilização no processo de industrialização não '
+        'transitar pelo estabelecimento adquirente da mercadoria.',
     'outbound',
     'state',
   ),
   (
     '5.129',
-    'Venda de mercadoria industrializada e de insumo importado sob o amparo do Regime Aduaneiro Especial de Entreposto Industrial sob Controle Informatizado do Sistema Público de Escrituração Digital (Recof-Sped).',
+    'Venda de mercadoria industrializada e de insumo importado sob o '
+        'amparo do Regime Aduaneiro Especial de Entreposto Industrial sob '
+        'Controle Informatizado do Sistema Público de Escrituração Digital '
+        '(Recof-Sped).',
     'outbound',
     'state',
   ),
   (
     '5.131',
-    'Remessa de produção do estabelecimento, com previsão de posterior ajuste ou fixação de preço, em ato cooperativo.',
+    'Remessa de produção do estabelecimento, com previsão de posterior '
+        'ajuste ou fixação de preço, em ato cooperativo.',
     'outbound',
     'state',
   ),
   (
     '5.132',
-    'Fixação de preço de produção do estabelecimento, inclusive quando remetidas anteriormente com previsão de posterior ajuste ou fixação de preço, em ato cooperativo.',
+    'Fixação de preço de produção do estabelecimento, inclusive quando '
+        'remetidas anteriormente com previsão de posterior ajuste ou fixação '
+        'de preço, em ato cooperativo.',
     'outbound',
     'state',
   ),
@@ -1806,13 +2064,17 @@ const List<(String, String, String, String)> cfopCfop = [
   ('5.153', 'Transferência de energia elétrica.', 'outbound', 'state'),
   (
     '5.155',
-    'Transferência de produção do estabelecimento para depósito em depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro, que não deva por ele transitar.',
+    'Transferência de produção do estabelecimento para depósito em '
+        'depósito fechado, armazém geral ou outro estabelecimento da mesma '
+        'empresa ou de terceiro, que não deva por ele transitar.',
     'outbound',
     'state',
   ),
   (
     '5.156',
-    'Transferência de mercadoria adquirida ou recebida de terceiros para depósito em depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro, que não deva por ele transitar.',
+    'Transferência de mercadoria adquirida ou recebida de terceiros para '
+        'depósito em depósito fechado, armazém geral ou outro estabelecimento '
+        'da mesma empresa ou de terceiro, que não deva por ele transitar.',
     'outbound',
     'state',
   ),
@@ -1824,7 +2086,8 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.160',
-    'Fornecimento de mercadoria adquirida ou recebida de terceiros em ato cooperativo.',
+    'Fornecimento de mercadoria adquirida ou recebida de terceiros em ato '
+        'cooperativo.',
     'outbound',
     'state',
   ),
@@ -1836,7 +2099,9 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.202',
-    'Devolução de compra para comercialização, ou qualquer devolução de mercadorias efetuada pelo MEI com exceção das classificadas no código 5.503.',
+    'Devolução de compra para comercialização, ou qualquer devolução de '
+        'mercadorias efetuada pelo MEI com exceção das classificadas no '
+        'código 5.503.',
     'outbound',
     'state',
   ),
@@ -1860,13 +2125,15 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.208',
-    'Devolução de mercadoria recebida em transferência para industrialização ou produção rural.',
+    'Devolução de mercadoria recebida em transferência para '
+        'industrialização ou produção rural.',
     'outbound',
     'state',
   ),
   (
     '5.209',
-    'Devolução de mercadoria recebida em transferência para comercialização.',
+    'Devolução de mercadoria recebida em transferência para '
+        'comercialização.',
     'outbound',
     'state',
   ),
@@ -1878,25 +2145,33 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.213',
-    'Devolução de entrada, inclusive simbólica, de mercadoria com previsão de posterior ajuste ou fixação de preço, em ato cooperativo.',
+    'Devolução de entrada, inclusive simbólica, de mercadoria com '
+        'previsão de posterior ajuste ou fixação de preço, em ato cooperativo.',
     'outbound',
     'state',
   ),
   (
     '5.214',
-    'Devolução referente à fixação de preço de produção do estabelecimento produtor, inclusive quando remetidas anteriormente com previsão de posterior ajuste ou fixação de preço, em ato cooperativo, para comercialização.',
+    'Devolução referente à fixação de preço de produção do '
+        'estabelecimento produtor, inclusive quando remetidas anteriormente '
+        'com previsão de posterior ajuste ou fixação de preço, em ato '
+        'cooperativo, para comercialização.',
     'outbound',
     'state',
   ),
   (
     '5.215',
-    'Devolução referente à fixação de preço de produção do estabelecimento produtor, inclusive quando remetidas anteriormente com previsão de posterior ajuste ou fixação de preço, em ato cooperativo, para industrialização.',
+    'Devolução referente à fixação de preço de produção do '
+        'estabelecimento produtor, inclusive quando remetidas anteriormente '
+        'com previsão de posterior ajuste ou fixação de preço, em ato '
+        'cooperativo, para industrialização.',
     'outbound',
     'state',
   ),
   (
     '5.216',
-    'Devolução de entrada decorrente do fornecimento de produto ou mercadoria em ato cooperativo.',
+    'Devolução de entrada decorrente do fornecimento de produto ou '
+        'mercadoria em ato cooperativo.',
     'outbound',
     'state',
   ),
@@ -1920,13 +2195,15 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.254',
-    'Venda de energia elétrica para estabelecimento prestador de serviço de transporte.',
+    'Venda de energia elétrica para estabelecimento prestador de serviço '
+        'de transporte.',
     'outbound',
     'state',
   ),
   (
     '5.255',
-    'Venda de energia elétrica para estabelecimento prestador de serviço de comunicação.',
+    'Venda de energia elétrica para estabelecimento prestador de serviço '
+        'de comunicação.',
     'outbound',
     'state',
   ),
@@ -1950,7 +2227,8 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.301',
-    'Prestação de serviço de comunicação para execução de serviço da mesma natureza.',
+    'Prestação de serviço de comunicação para execução de serviço da '
+        'mesma natureza.',
     'outbound',
     'state',
   ),
@@ -1968,19 +2246,22 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.304',
-    'Prestação de serviço de comunicação a estabelecimento de prestador de serviço de transporte.',
+    'Prestação de serviço de comunicação a estabelecimento de prestador '
+        'de serviço de transporte.',
     'outbound',
     'state',
   ),
   (
     '5.305',
-    'Prestação de serviço de comunicação a estabelecimento de geradora ou de distribuidora de energia elétrica.',
+    'Prestação de serviço de comunicação a estabelecimento de geradora ou '
+        'de distribuidora de energia elétrica.',
     'outbound',
     'state',
   ),
   (
     '5.306',
-    'Prestação de serviço de comunicação a estabelecimento de produtor rural.',
+    'Prestação de serviço de comunicação a estabelecimento de produtor '
+        'rural.',
     'outbound',
     'state',
   ),
@@ -1992,7 +2273,8 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.351',
-    'Prestação de serviço de transporte para execução de serviço da mesma natureza.',
+    'Prestação de serviço de transporte para execução de serviço da mesma '
+        'natureza.',
     'outbound',
     'state',
   ),
@@ -2010,19 +2292,22 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.354',
-    'Prestação de serviço de transporte a estabelecimento de prestador de serviço de comunicação.',
+    'Prestação de serviço de transporte a estabelecimento de prestador de '
+        'serviço de comunicação.',
     'outbound',
     'state',
   ),
   (
     '5.355',
-    'Prestação de serviço de transporte a estabelecimento de geradora ou de distribuidora de energia elétrica.',
+    'Prestação de serviço de transporte a estabelecimento de geradora ou '
+        'de distribuidora de energia elétrica.',
     'outbound',
     'state',
   ),
   (
     '5.356',
-    'Prestação de serviço de transporte a estabelecimento de produtor rural.',
+    'Prestação de serviço de transporte a estabelecimento de produtor '
+        'rural.',
     'outbound',
     'state',
   ),
@@ -2034,85 +2319,106 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.359',
-    'Prestação de serviço de transporte a contribuinte ou a não contribuinte quando a mercadoria transportada está dispensada de emissão de nota fiscal.',
+    'Prestação de serviço de transporte a contribuinte ou a não '
+        'contribuinte quando a mercadoria transportada está dispensada de '
+        'emissão de nota fiscal.',
     'outbound',
     'state',
   ),
   (
     '5.360',
-    'Prestação de serviço de transporte a contribuinte substituto em relação ao serviço de transporte.',
+    'Prestação de serviço de transporte a contribuinte substituto em '
+        'relação ao serviço de transporte.',
     'outbound',
     'state',
   ),
   (
     '5.401',
-    'Venda de produção do estabelecimento em operação com produto sujeito ao regime de substituição tributária, na condição de contribuinte substituto.',
+    'Venda de produção do estabelecimento em operação com produto sujeito '
+        'ao regime de substituição tributária, na condição de contribuinte '
+        'substituto.',
     'outbound',
     'state',
   ),
   (
     '5.402',
-    'Venda de produção do estabelecimento de produto sujeito ao regime de substituição tributária, em operação entre contribuintes substitutos do mesmo produto.',
+    'Venda de produção do estabelecimento de produto sujeito ao regime de '
+        'substituição tributária, em operação entre contribuintes substitutos '
+        'do mesmo produto.',
     'outbound',
     'state',
   ),
   (
     '5.403',
-    'Venda de mercadoria adquirida ou recebida de terceiros em operação com mercadoria sujeita ao regime de substituição tributária, na condição de contribuinte substituto.',
+    'Venda de mercadoria adquirida ou recebida de terceiros em operação '
+        'com mercadoria sujeita ao regime de substituição tributária, na '
+        'condição de contribuinte substituto.',
     'outbound',
     'state',
   ),
   (
     '5.405',
-    'Venda de mercadoria adquirida ou recebida de terceiros em operação com mercadoria sujeita ao regime de substituição tributária, na condição de contribuinte substituído.',
+    'Venda de mercadoria adquirida ou recebida de terceiros em operação '
+        'com mercadoria sujeita ao regime de substituição tributária, na '
+        'condição de contribuinte substituído.',
     'outbound',
     'state',
   ),
   (
     '5.408',
-    'Transferência de produção do estabelecimento em operação com produto sujeito ao regime de substituição tributária.',
+    'Transferência de produção do estabelecimento em operação com produto '
+        'sujeito ao regime de substituição tributária.',
     'outbound',
     'state',
   ),
   (
     '5.409',
-    'Transferência de mercadoria adquirida ou recebida de terceiros em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Transferência de mercadoria adquirida ou recebida de terceiros em '
+        'operação com mercadoria sujeita ao regime de substituição tributária.',
     'outbound',
     'state',
   ),
   (
     '5.410',
-    'Devolução de compra para industrialização ou produção rural em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Devolução de compra para industrialização ou produção rural em '
+        'operação com mercadoria sujeita ao regime de substituição tributária.',
     'outbound',
     'state',
   ),
   (
     '5.411',
-    'Devolução de compra para comercialização em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Devolução de compra para comercialização em operação com mercadoria '
+        'sujeita ao regime de substituição tributária.',
     'outbound',
     'state',
   ),
   (
     '5.412',
-    'Devolução de bem do ativo imobilizado, em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Devolução de bem do ativo imobilizado, em operação com mercadoria '
+        'sujeita ao regime de substituição tributária.',
     'outbound',
     'state',
   ),
   (
     '5.413',
-    'Devolução de mercadoria destinada para uso ou consumo, em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Devolução de mercadoria destinada para uso ou consumo, em operação '
+        'com mercadoria sujeita ao regime de substituição tributária.',
     'outbound',
     'state',
   ),
   (
     '5.414',
-    'Remessa de produção do estabelecimento para venda fora do estabelecimento em operação com produto sujeito ao regime de substituição tributária.',
+    'Remessa de produção do estabelecimento para venda fora do '
+        'estabelecimento em operação com produto sujeito ao regime de '
+        'substituição tributária.',
     'outbound',
     'state',
   ),
   (
     '5.415',
-    'Remessa de mercadoria adquirida ou recebida de terceiros para venda fora do estabelecimento, em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Remessa de mercadoria adquirida ou recebida de terceiros para venda '
+        'fora do estabelecimento, em operação com mercadoria sujeita ao '
+        'regime de substituição tributária.',
     'outbound',
     'state',
   ),
@@ -2130,37 +2436,43 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.453',
-    'Retorno de animal ou da produção - Sistema de Integração e Parceria Rural.',
+    'Retorno de animal ou da produção - Sistema de Integração e Parceria '
+        'Rural.',
     'outbound',
     'state',
   ),
   (
     '5.454',
-    'Retorno simbólico de animal ou da produção - Sistema de Integração e Parceria Rural.',
+    'Retorno simbólico de animal ou da produção - Sistema de Integração e '
+        'Parceria Rural.',
     'outbound',
     'state',
   ),
   (
     '5.455',
-    'Retorno de insumos não utilizados na produção - Sistema de Integração e Parceria Rural.',
+    'Retorno de insumos não utilizados na produção - Sistema de '
+        'Integração e Parceria Rural.',
     'outbound',
     'state',
   ),
   (
     '5.456',
-    'Saída referente à remuneração do produtor - Sistema de Integração e Parceria Rural.',
+    'Saída referente à remuneração do produtor - Sistema de Integração e '
+        'Parceria Rural.',
     'outbound',
     'state',
   ),
   (
     '5.501',
-    'Remessa de produção do estabelecimento, com fim específico de exportação.',
+    'Remessa de produção do estabelecimento, com fim específico de '
+        'exportação.',
     'outbound',
     'state',
   ),
   (
     '5.502',
-    'Remessa de mercadoria adquirida ou recebida de terceiros, com fim específico de exportação.',
+    'Remessa de mercadoria adquirida ou recebida de terceiros, com fim '
+        'específico de exportação.',
     'outbound',
     'state',
   ),
@@ -2172,13 +2484,15 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.504',
-    'Remessa de mercadorias para formação de lote de exportação, de produtos industrializados ou produzidos pelo próprio estabelecimento.',
+    'Remessa de mercadorias para formação de lote de exportação, de '
+        'produtos industrializados ou produzidos pelo próprio estabelecimento.',
     'outbound',
     'state',
   ),
   (
     '5.505',
-    'Remessa de mercadorias, adquiridas ou recebidas de terceiros, para formação de lote de exportação.',
+    'Remessa de mercadorias, adquiridas ou recebidas de terceiros, para '
+        'formação de lote de exportação.',
     'outbound',
     'state',
   ),
@@ -2198,7 +2512,8 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.555',
-    'Devolução de bem do ativo imobilizado de terceiro, recebido para uso no estabelecimento.',
+    'Devolução de bem do ativo imobilizado de terceiro, recebido para uso '
+        'no estabelecimento.',
     'outbound',
     'state',
   ),
@@ -2217,7 +2532,8 @@ const List<(String, String, String, String)> cfopCfop = [
   ('5.601', 'Transferência de crédito de ICMS acumulado.', 'outbound', 'state'),
   (
     '5.602',
-    'Transferência de saldo credor de ICMS para outro estabelecimento da mesma empresa, destinado à compensação de saldo devedor de ICMS.',
+    'Transferência de saldo credor de ICMS para outro estabelecimento da '
+        'mesma empresa, destinado à compensação de saldo devedor de ICMS.',
     'outbound',
     'state',
   ),
@@ -2229,85 +2545,99 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.605',
-    'Transferência de saldo devedor de ICMS de outro estabelecimento da mesma empresa.',
+    'Transferência de saldo devedor de ICMS de outro estabelecimento da '
+        'mesma empresa.',
     'outbound',
     'state',
   ),
   (
     '5.606',
-    'Utilização de saldo credor de ICMS para extinção por compensação de débitos fiscais.',
+    'Utilização de saldo credor de ICMS para extinção por compensação de '
+        'débitos fiscais.',
     'outbound',
     'state',
   ),
   (
     '5.651',
-    'Venda de combustíveis ou lubrificantes de produção do estabelecimento destinados à industrialização subsequente.',
+    'Venda de combustíveis ou lubrificantes de produção do '
+        'estabelecimento destinados à industrialização subsequente.',
     'outbound',
     'state',
   ),
   (
     '5.652',
-    'Venda de combustíveis ou lubrificantes de produção do estabelecimento destinados à comercialização.',
+    'Venda de combustíveis ou lubrificantes de produção do '
+        'estabelecimento destinados à comercialização.',
     'outbound',
     'state',
   ),
   (
     '5.653',
-    'Venda de combustíveis ou lubrificantes de produção do estabelecimento destinados a consumidor ou usuário final.',
+    'Venda de combustíveis ou lubrificantes de produção do '
+        'estabelecimento destinados a consumidor ou usuário final.',
     'outbound',
     'state',
   ),
   (
     '5.654',
-    'Venda de combustíveis ou lubrificantes adquiridos ou recebidos de terceiros destinados à industrialização subsequente.',
+    'Venda de combustíveis ou lubrificantes adquiridos ou recebidos de '
+        'terceiros destinados à industrialização subsequente.',
     'outbound',
     'state',
   ),
   (
     '5.655',
-    'Venda de combustíveis ou lubrificantes adquiridos ou recebidos de terceiros destinados à comercialização.',
+    'Venda de combustíveis ou lubrificantes adquiridos ou recebidos de '
+        'terceiros destinados à comercialização.',
     'outbound',
     'state',
   ),
   (
     '5.656',
-    'Venda de combustíveis ou lubrificantes adquiridos ou recebidos de terceiros destinados a consumidor ou usuário final.',
+    'Venda de combustíveis ou lubrificantes adquiridos ou recebidos de '
+        'terceiros destinados a consumidor ou usuário final.',
     'outbound',
     'state',
   ),
   (
     '5.657',
-    'Remessa de combustíveis ou lubrificantes adquiridos ou recebidos de terceiros para venda fora do estabelecimento.',
+    'Remessa de combustíveis ou lubrificantes adquiridos ou recebidos de '
+        'terceiros para venda fora do estabelecimento.',
     'outbound',
     'state',
   ),
   (
     '5.658',
-    'Transferência de combustíveis ou lubrificantes de produção do estabelecimento.',
+    'Transferência de combustíveis ou lubrificantes de produção do '
+        'estabelecimento.',
     'outbound',
     'state',
   ),
   (
     '5.659',
-    'Transferência de combustíveis ou lubrificantes adquiridos ou recebidos de terceiro.',
+    'Transferência de combustíveis ou lubrificantes adquiridos ou '
+        'recebidos de terceiro.',
     'outbound',
     'state',
   ),
   (
     '5.660',
-    'Devolução de compra de combustíveis ou lubrificantes adquiridos para industrialização subsequente.',
+    'Devolução de compra de combustíveis ou lubrificantes adquiridos para '
+        'industrialização subsequente.',
     'outbound',
     'state',
   ),
   (
     '5.661',
-    'Devolução de compra de combustíveis ou lubrificantes adquiridos para comercialização.',
+    'Devolução de compra de combustíveis ou lubrificantes adquiridos para '
+        'comercialização.',
     'outbound',
     'state',
   ),
   (
     '5.662',
-    'Devolução de compra de combustíveis ou lubrificantes adquiridos por consumidor ou usuário final.',
+    'Devolução de compra de combustíveis ou lubrificantes adquiridos por '
+        'consumidor ou usuário final.',
     'outbound',
     'state',
   ),
@@ -2325,19 +2655,22 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.665',
-    'Retorno simbólico de combustíveis ou lubrificantes recebidos para armazenagem.',
+    'Retorno simbólico de combustíveis ou lubrificantes recebidos para '
+        'armazenagem.',
     'outbound',
     'state',
   ),
   (
     '5.666',
-    'Remessa por conta e ordem de terceiros de combustíveis ou lubrificantes recebidos para armazenagem.',
+    'Remessa por conta e ordem de terceiros de combustíveis ou '
+        'lubrificantes recebidos para armazenagem.',
     'outbound',
     'state',
   ),
   (
     '5.667',
-    'Venda de combustíveis ou lubrificantes a consumidor ou usuário final estabelecido em outra unidade da Federação.',
+    'Venda de combustíveis ou lubrificantes a consumidor ou usuário final '
+        'estabelecido em outra unidade da Federação.',
     'outbound',
     'state',
   ),
@@ -2355,31 +2688,38 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.903',
-    'Retorno de mercadoria recebida para industrialização e não aplicada no referido processo.',
+    'Retorno de mercadoria recebida para industrialização e não aplicada '
+        'no referido processo.',
     'outbound',
     'state',
   ),
   (
     '5.904',
-    'Remessa para venda fora do estabelecimento, ou qualquer remessa efetuada pelo MEI com exceção das classificadas nos códigos 5.502 e 5.505.',
+    'Remessa para venda fora do estabelecimento, ou qualquer remessa '
+        'efetuada pelo MEI com exceção das classificadas nos códigos 5.502 e '
+        '5.505.',
     'outbound',
     'state',
   ),
   (
     '5.905',
-    'Remessa para depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro.',
+    'Remessa para depósito fechado, armazém geral ou outro '
+        'estabelecimento da mesma empresa ou de terceiro.',
     'outbound',
     'state',
   ),
   (
     '5.906',
-    'Retorno de mercadoria depositada em depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro.',
+    'Retorno de mercadoria depositada em depósito fechado, armazém geral '
+        'ou outro estabelecimento da mesma empresa ou de terceiro.',
     'outbound',
     'state',
   ),
   (
     '5.907',
-    'Retorno simbólico de mercadoria depositada em depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro.',
+    'Retorno simbólico de mercadoria depositada em depósito fechado, '
+        'armazém geral ou outro estabelecimento da mesma empresa ou de '
+        'terceiro.',
     'outbound',
     'state',
   ),
@@ -2399,13 +2739,15 @@ const List<(String, String, String, String)> cfopCfop = [
   ('5.911', 'Remessa de amostra grátis.', 'outbound', 'state'),
   (
     '5.912',
-    'Remessa de mercadoria ou bem para demonstração, mostruário ou treinamento.',
+    'Remessa de mercadoria ou bem para demonstração, mostruário ou '
+        'treinamento.',
     'outbound',
     'state',
   ),
   (
     '5.913',
-    'Retorno de mercadoria ou bem recebido para demonstração ou mostruário.',
+    'Retorno de mercadoria ou bem recebido para demonstração ou '
+        'mostruário.',
     'outbound',
     'state',
   ),
@@ -2435,92 +2777,115 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.918',
-    'Devolução de mercadoria recebida em consignação mercantil ou industrial.',
+    'Devolução de mercadoria recebida em consignação mercantil ou '
+        'industrial.',
     'outbound',
     'state',
   ),
   (
     '5.919',
-    'Devolução simbólica de mercadoria vendida ou utilizada em processo industrial, recebida anteriormente em consignação mercantil ou industrial.',
+    'Devolução simbólica de mercadoria vendida ou utilizada em processo '
+        'industrial, recebida anteriormente em consignação mercantil ou '
+        'industrial.',
     'outbound',
     'state',
   ),
   (
     '5.920',
-    'Remessa de embalagens, bombonas, vasilhames, sacarias, pallets, containers ou assemelhados.',
+    'Remessa de embalagens, bombonas, vasilhames, sacarias, pallets, '
+        'containers ou assemelhados.',
     'outbound',
     'state',
   ),
   (
     '5.921',
-    'Devolução de embalagens, bombonas, vasilhames, sacarias, pallets, containers ou assemelhados.',
+    'Devolução de embalagens, bombonas, vasilhames, sacarias, pallets, '
+        'containers ou assemelhados.',
     'outbound',
     'state',
   ),
   (
     '5.922',
-    'Lançamento efetuado a título de simples faturamento decorrente de venda para entrega futura.',
+    'Lançamento efetuado a título de simples faturamento decorrente de '
+        'venda para entrega futura.',
     'outbound',
     'state',
   ),
   (
     '5.923',
-    'Remessa de mercadoria por conta e ordem de terceiros, em venda à ordem ou em operações com armazém geral ou depósito fechado.',
+    'Remessa de mercadoria por conta e ordem de terceiros, em venda à '
+        'ordem ou em operações com armazém geral ou depósito fechado.',
     'outbound',
     'state',
   ),
   (
     '5.924',
-    'Remessa para industrialização por conta e ordem do adquirente da mercadoria, quando esta não transitar pelo estabelecimento do adquirente.',
+    'Remessa para industrialização por conta e ordem do adquirente da '
+        'mercadoria, quando esta não transitar pelo estabelecimento do '
+        'adquirente.',
     'outbound',
     'state',
   ),
   (
     '5.925',
-    'Retorno de mercadoria recebida para industrialização por conta e ordem do adquirente da mercadoria, quando aquela não transitar pelo estabelecimento do adquirente.',
+    'Retorno de mercadoria recebida para industrialização por conta e '
+        'ordem do adquirente da mercadoria, quando aquela não transitar pelo '
+        'estabelecimento do adquirente.',
     'outbound',
     'state',
   ),
   (
     '5.926',
-    'Lançamento efetuado a título de reclassificação de mercadoria decorrente de formação de kit ou de sua desagregação.',
+    'Lançamento efetuado a título de reclassificação de mercadoria '
+        'decorrente de formação de kit ou de sua desagregação.',
     'outbound',
     'state',
   ),
   (
     '5.927',
-    'Lançamento efetuado a título de baixa de estoque decorrente de perda, roubo, deterioração.',
+    'Lançamento efetuado a título de baixa de estoque decorrente de '
+        'perda, roubo, deterioração.',
     'outbound',
     'state',
   ),
   (
     '5.928',
-    'Lançamento efetuado a título de baixa de estoque decorrente do encerramento da atividade do estabelecimento da empresa ou transferência por venda do fundo de comércio.',
+    'Lançamento efetuado a título de baixa de estoque decorrente do '
+        'encerramento da atividade do estabelecimento da empresa ou '
+        'transferência por venda do fundo de comércio.',
     'outbound',
     'state',
   ),
   (
     '5.929',
-    'Lançamento efetuado em decorrência de emissão de documento fiscal relativo à operação ou prestação também acobertada por documento fiscal do varejo.',
+    'Lançamento efetuado em decorrência de emissão de documento fiscal '
+        'relativo à operação ou prestação também acobertada por documento '
+        'fiscal do varejo.',
     'outbound',
     'state',
   ),
   (
     '5.931',
-    'Lançamento efetuado em decorrência da responsabilidade de retenção do imposto por substituição tributária, atribuída ao remetente ou alienante da mercadoria, pelo serviço de transporte realizado por transportador autônomo ou por transportador não inscrito na unidade da Federação onde iniciado o serviço.',
+    'Lançamento efetuado em decorrência da responsabilidade de retenção '
+        'do imposto por substituição tributária, atribuída ao remetente ou '
+        'alienante da mercadoria, pelo serviço de transporte realizado por '
+        'transportador autônomo ou por transportador não inscrito na unidade '
+        'da Federação onde iniciado o serviço.',
     'outbound',
     'state',
   ),
   (
     '5.932',
-    'Prestação de serviço de transporte iniciada em unidade da Federação diversa daquela onde inscrito o prestador.',
+    'Prestação de serviço de transporte iniciada em unidade da Federação '
+        'diversa daquela onde inscrito o prestador.',
     'outbound',
     'state',
   ),
   ('5.933', 'Prestação de serviço sujeita ao ISSQN.', 'outbound', 'state'),
   (
     '5.934',
-    'Remessa simbólica de mercadoria depositada em armazém geral ou depósito fechado.',
+    'Remessa simbólica de mercadoria depositada em armazém geral ou '
+        'depósito fechado.',
     'outbound',
     'state',
   ),
@@ -2533,31 +2898,39 @@ const List<(String, String, String, String)> cfopCfop = [
   ('6.101', 'Venda de produção do estabelecimento.', 'outbound', 'otherStates'),
   (
     '6.102',
-    'Venda de mercadoria adquirida ou recebida de terceiros, ou qualquer venda de mercadoria efetuada pelo MEI com exceção das saídas classificadas nos códigos 6.501, 6.502, 6.504 e 6.505.',
+    'Venda de mercadoria adquirida ou recebida de terceiros, ou qualquer '
+        'venda de mercadoria efetuada pelo MEI com exceção das saídas '
+        'classificadas nos códigos 6.501, 6.502, 6.504 e 6.505.',
     'outbound',
     'otherStates',
   ),
   (
     '6.103',
-    'Venda de produção do estabelecimento, efetuada fora do estabelecimento.',
+    'Venda de produção do estabelecimento, efetuada fora do '
+        'estabelecimento.',
     'outbound',
     'otherStates',
   ),
   (
     '6.104',
-    'Venda de mercadoria adquirida ou recebida de terceiros, efetuada fora do estabelecimento.',
+    'Venda de mercadoria adquirida ou recebida de terceiros, efetuada '
+        'fora do estabelecimento.',
     'outbound',
     'otherStates',
   ),
   (
     '6.105',
-    'Venda de produção do estabelecimento armazenada em depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro, que não deva por ele transitar.',
+    'Venda de produção do estabelecimento armazenada em depósito fechado, '
+        'armazém geral ou outro estabelecimento da mesma empresa ou de '
+        'terceiro, que não deva por ele transitar.',
     'outbound',
     'otherStates',
   ),
   (
     '6.106',
-    'Venda de mercadoria adquirida ou recebida de terceiros armazenada em depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro, que não deva por ele transitar.',
+    'Venda de mercadoria adquirida ou recebida de terceiros armazenada em '
+        'depósito fechado, armazém geral ou outro estabelecimento da mesma '
+        'empresa ou de terceiro, que não deva por ele transitar.',
     'outbound',
     'otherStates',
   ),
@@ -2569,91 +2942,110 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.108',
-    'Venda de mercadoria adquirida ou recebida de terceiros, destinada a não contribuinte.',
+    'Venda de mercadoria adquirida ou recebida de terceiros, destinada a '
+        'não contribuinte.',
     'outbound',
     'otherStates',
   ),
   (
     '6.109',
-    'Venda de produção do estabelecimento, destinada à Zona Franca de Manaus ou Áreas de Livre Comércio.',
+    'Venda de produção do estabelecimento, destinada à Zona Franca de '
+        'Manaus ou Áreas de Livre Comércio.',
     'outbound',
     'otherStates',
   ),
   (
     '6.110',
-    'Venda de mercadoria adquirida ou recebida de terceiros, destinada à Zona Franca de Manaus ou Áreas de Livre Comércio.',
+    'Venda de mercadoria adquirida ou recebida de terceiros, destinada à '
+        'Zona Franca de Manaus ou Áreas de Livre Comércio.',
     'outbound',
     'otherStates',
   ),
   (
     '6.111',
-    'Venda de produção do estabelecimento remetida anteriormente em consignação industrial.',
+    'Venda de produção do estabelecimento remetida anteriormente em '
+        'consignação industrial.',
     'outbound',
     'otherStates',
   ),
   (
     '6.112',
-    'Venda de mercadoria adquirida ou recebida de Terceiros remetida anteriormente em consignação industrial.',
+    'Venda de mercadoria adquirida ou recebida de Terceiros remetida '
+        'anteriormente em consignação industrial.',
     'outbound',
     'otherStates',
   ),
   (
     '6.113',
-    'Venda de produção do estabelecimento remetida anteriormente em consignação mercantil.',
+    'Venda de produção do estabelecimento remetida anteriormente em '
+        'consignação mercantil.',
     'outbound',
     'otherStates',
   ),
   (
     '6.114',
-    'Venda de mercadoria adquirida ou recebida de terceiros remetida anteriormente em consignação mercantil.',
+    'Venda de mercadoria adquirida ou recebida de terceiros remetida '
+        'anteriormente em consignação mercantil.',
     'outbound',
     'otherStates',
   ),
   (
     '6.115',
-    'Venda de mercadoria adquirida ou recebida de terceiros, recebida anteriormente em consignação mercantil.',
+    'Venda de mercadoria adquirida ou recebida de terceiros, recebida '
+        'anteriormente em consignação mercantil.',
     'outbound',
     'otherStates',
   ),
   (
     '6.116',
-    'Venda de produção do estabelecimento originada de encomenda para entrega futura.',
+    'Venda de produção do estabelecimento originada de encomenda para '
+        'entrega futura.',
     'outbound',
     'otherStates',
   ),
   (
     '6.117',
-    'Venda de mercadoria adquirida ou recebida de terceiros, originada de encomenda para entrega futura.',
+    'Venda de mercadoria adquirida ou recebida de terceiros, originada de '
+        'encomenda para entrega futura.',
     'outbound',
     'otherStates',
   ),
   (
     '6.118',
-    'Venda de produção do estabelecimento industrial ou rural, entregue ao destinatário por conta e ordem do adquirente originário, em venda à ordem.',
+    'Venda de produção do estabelecimento industrial ou rural, entregue '
+        'ao destinatário por conta e ordem do adquirente originário, em venda '
+        'à ordem.',
     'outbound',
     'otherStates',
   ),
   (
     '6.119',
-    'Venda de mercadoria adquirida ou recebida de terceiros entregue ao destinatário por conta e ordem do adquirente originário, em venda à ordem.',
+    'Venda de mercadoria adquirida ou recebida de terceiros entregue ao '
+        'destinatário por conta e ordem do adquirente originário, em venda à '
+        'ordem.',
     'outbound',
     'otherStates',
   ),
   (
     '6.120',
-    'Venda de mercadoria adquirida ou recebida de terceiros entregue ao destinatário pelo vendedor remetente, em venda à ordem.',
+    'Venda de mercadoria adquirida ou recebida de terceiros entregue ao '
+        'destinatário pelo vendedor remetente, em venda à ordem.',
     'outbound',
     'otherStates',
   ),
   (
     '6.122',
-    'Venda de produção do estabelecimento remetida para industrialização, por conta e ordem do adquirente, sem transitar pelo estabelecimento do adquirente.',
+    'Venda de produção do estabelecimento remetida para industrialização, '
+        'por conta e ordem do adquirente, sem transitar pelo estabelecimento '
+        'do adquirente.',
     'outbound',
     'otherStates',
   ),
   (
     '6.123',
-    'Venda de mercadoria adquirida ou recebida de terceiros remetida para industrialização, por conta e ordem do adquirente, sem transitar pelo estabelecimento do adquirente.',
+    'Venda de mercadoria adquirida ou recebida de terceiros remetida para '
+        'industrialização, por conta e ordem do adquirente, sem transitar '
+        'pelo estabelecimento do adquirente.',
     'outbound',
     'otherStates',
   ),
@@ -2665,25 +3057,33 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.125',
-    'Industrialização efetuada para outra empresa quando a mercadoria recebida para utilização no processo de industrialização não transitar pelo estabelecimento adquirente da mercadoria.',
+    'Industrialização efetuada para outra empresa quando a mercadoria '
+        'recebida para utilização no processo de industrialização não '
+        'transitar pelo estabelecimento adquirente da mercadoria.',
     'outbound',
     'otherStates',
   ),
   (
     '6.129',
-    'Venda de mercadoria industrializada e de insumo importado sob o amparo do Regime Aduaneiro Especial de Entreposto Industrial sob Controle Informatizado do Sistema Público de Escrituração Digital (Recof-Sped).',
+    'Venda de mercadoria industrializada e de insumo importado sob o '
+        'amparo do Regime Aduaneiro Especial de Entreposto Industrial sob '
+        'Controle Informatizado do Sistema Público de Escrituração Digital '
+        '(Recof-Sped).',
     'outbound',
     'otherStates',
   ),
   (
     '6.131',
-    'Remessa de produção do estabelecimento, com previsão de posterior ajuste ou fixação de preço, em ato cooperativo.',
+    'Remessa de produção do estabelecimento, com previsão de posterior '
+        'ajuste ou fixação de preço, em ato cooperativo.',
     'outbound',
     'otherStates',
   ),
   (
     '6.132',
-    'Fixação de preço de produção do estabelecimento, inclusive quando remetidas anteriormente com previsão de posterior ajuste ou fixação de preço, em ato cooperativo.',
+    'Fixação de preço de produção do estabelecimento, inclusive quando '
+        'remetidas anteriormente com previsão de posterior ajuste ou fixação '
+        'de preço, em ato cooperativo.',
     'outbound',
     'otherStates',
   ),
@@ -2702,13 +3102,18 @@ const List<(String, String, String, String)> cfopCfop = [
   ('6.153', 'Transferência de energia elétrica.', 'outbound', 'otherStates'),
   (
     '6.155',
-    'Transferência de produção do estabelecimento armazenada em depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro, que não deva por ele transitar.',
+    'Transferência de produção do estabelecimento armazenada em depósito '
+        'fechado, armazém geral ou outro estabelecimento da mesma empresa ou '
+        'de terceiro, que não deva por ele transitar.',
     'outbound',
     'otherStates',
   ),
   (
     '6.156',
-    'Transferência de mercadoria adquirida ou recebida de terceiros armazenada em depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro, que não deva por ele transitar.',
+    'Transferência de mercadoria adquirida ou recebida de terceiros '
+        'armazenada em depósito fechado, armazém geral ou outro '
+        'estabelecimento da mesma empresa ou de terceiro, que não deva por '
+        'ele transitar.',
     'outbound',
     'otherStates',
   ),
@@ -2720,7 +3125,8 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.160',
-    'Fornecimento de mercadoria adquirida ou recebida de terceiros em ato cooperativo.',
+    'Fornecimento de mercadoria adquirida ou recebida de terceiros em ato '
+        'cooperativo.',
     'outbound',
     'otherStates',
   ),
@@ -2732,7 +3138,9 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.202',
-    'Devolução de compra para comercialização, ou qualquer devolução de mercadoria efetuada pelo MEI com exceção das classificadas no código 6.503.',
+    'Devolução de compra para comercialização, ou qualquer devolução de '
+        'mercadoria efetuada pelo MEI com exceção das classificadas no código '
+        '6.503.',
     'outbound',
     'otherStates',
   ),
@@ -2756,13 +3164,15 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.208',
-    'Devolução de mercadoria recebida em transferência para industrialização ou produção rural.',
+    'Devolução de mercadoria recebida em transferência para '
+        'industrialização ou produção rural.',
     'outbound',
     'otherStates',
   ),
   (
     '6.209',
-    'Devolução de mercadoria recebida em transferência para comercialização.',
+    'Devolução de mercadoria recebida em transferência para '
+        'comercialização.',
     'outbound',
     'otherStates',
   ),
@@ -2774,25 +3184,33 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.213',
-    'Devolução de entrada, inclusive simbólica, de mercadoria, com previsão de posterior ajuste ou fixação de preço, em ato cooperativo.',
+    'Devolução de entrada, inclusive simbólica, de mercadoria, com '
+        'previsão de posterior ajuste ou fixação de preço, em ato cooperativo.',
     'outbound',
     'otherStates',
   ),
   (
     '6.214',
-    'Devolução referente à fixação de preço de produção do estabelecimento produtor, inclusive quando remetidas anteriormente com previsão de posterior ajuste ou fixação de preço, em ato cooperativo, para comercialização.',
+    'Devolução referente à fixação de preço de produção do '
+        'estabelecimento produtor, inclusive quando remetidas anteriormente '
+        'com previsão de posterior ajuste ou fixação de preço, em ato '
+        'cooperativo, para comercialização.',
     'outbound',
     'otherStates',
   ),
   (
     '6.215',
-    'Devolução referente à fixação de preço de produção do estabelecimento produtor, inclusive quando remetidas anteriormente com previsão de posterior ajuste ou fixação de preço, em ato cooperativo, para industrialização.',
+    'Devolução referente à fixação de preço de produção do '
+        'estabelecimento produtor, inclusive quando remetidas anteriormente '
+        'com previsão de posterior ajuste ou fixação de preço, em ato '
+        'cooperativo, para industrialização.',
     'outbound',
     'otherStates',
   ),
   (
     '6.216',
-    'Devolução de entrada decorrente do fornecimento de produto ou mercadoria em ato cooperativo.',
+    'Devolução de entrada decorrente do fornecimento de produto ou '
+        'mercadoria em ato cooperativo.',
     'outbound',
     'otherStates',
   ),
@@ -2816,13 +3234,15 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.254',
-    'Venda de energia elétrica para estabelecimento prestador de serviço de transporte.',
+    'Venda de energia elétrica para estabelecimento prestador de serviço '
+        'de transporte.',
     'outbound',
     'otherStates',
   ),
   (
     '6.255',
-    'Venda de energia elétrica para estabelecimento prestador de serviço de comunicação.',
+    'Venda de energia elétrica para estabelecimento prestador de serviço '
+        'de comunicação.',
     'outbound',
     'otherStates',
   ),
@@ -2846,7 +3266,8 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.301',
-    'Prestação de serviço de comunicação para execução de serviço da mesma natureza.',
+    'Prestação de serviço de comunicação para execução de serviço da '
+        'mesma natureza.',
     'outbound',
     'otherStates',
   ),
@@ -2864,19 +3285,22 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.304',
-    'Prestação de serviço de comunicação a estabelecimento de prestador de serviço de transporte.',
+    'Prestação de serviço de comunicação a estabelecimento de prestador '
+        'de serviço de transporte.',
     'outbound',
     'otherStates',
   ),
   (
     '6.305',
-    'Prestação de serviço de comunicação a estabelecimento de geradora ou de distribuidora de energia elétrica.',
+    'Prestação de serviço de comunicação a estabelecimento de geradora ou '
+        'de distribuidora de energia elétrica.',
     'outbound',
     'otherStates',
   ),
   (
     '6.306',
-    'Prestação de serviço de comunicação a estabelecimento de produtor rural.',
+    'Prestação de serviço de comunicação a estabelecimento de produtor '
+        'rural.',
     'outbound',
     'otherStates',
   ),
@@ -2888,7 +3312,8 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.351',
-    'Prestação de serviço de transporte para execução de serviço da mesma natureza.',
+    'Prestação de serviço de transporte para execução de serviço da mesma '
+        'natureza.',
     'outbound',
     'otherStates',
   ),
@@ -2906,19 +3331,22 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.354',
-    'Prestação de serviço de transporte a estabelecimento de prestador de serviço de comunicação.',
+    'Prestação de serviço de transporte a estabelecimento de prestador de '
+        'serviço de comunicação.',
     'outbound',
     'otherStates',
   ),
   (
     '6.355',
-    'Prestação de serviço de transporte a estabelecimento de geradora ou de distribuidora de energia elétrica.',
+    'Prestação de serviço de transporte a estabelecimento de geradora ou '
+        'de distribuidora de energia elétrica.',
     'outbound',
     'otherStates',
   ),
   (
     '6.356',
-    'Prestação de serviço de transporte a estabelecimento de produtor rural.',
+    'Prestação de serviço de transporte a estabelecimento de produtor '
+        'rural.',
     'outbound',
     'otherStates',
   ),
@@ -2930,85 +3358,105 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.359',
-    'Prestação de serviço de transporte a contribuinte ou a não contribuinte quando a mercadoria transportada está dispensada de emissão de nota fiscal.',
+    'Prestação de serviço de transporte a contribuinte ou a não '
+        'contribuinte quando a mercadoria transportada está dispensada de '
+        'emissão de nota fiscal.',
     'outbound',
     'otherStates',
   ),
   (
     '6.360',
-    'Prestação de serviço de transporte a contribuinte substituto em relação ao serviço de transporte.',
+    'Prestação de serviço de transporte a contribuinte substituto em '
+        'relação ao serviço de transporte.',
     'outbound',
     'otherStates',
   ),
   (
     '6.401',
-    'Venda de produção do estabelecimento em operação com produto sujeito ao regime de substituição tributária, na condição de contribuinte substituto.',
+    'Venda de produção do estabelecimento em operação com produto sujeito '
+        'ao regime de substituição tributária, na condição de contribuinte '
+        'substituto.',
     'outbound',
     'otherStates',
   ),
   (
     '6.402',
-    'Venda de produção do estabelecimento de produto sujeito ao regime de substituição tributária, em operação entre contribuintes substitutos do mesmo produto.',
+    'Venda de produção do estabelecimento de produto sujeito ao regime de '
+        'substituição tributária, em operação entre contribuintes substitutos '
+        'do mesmo produto.',
     'outbound',
     'otherStates',
   ),
   (
     '6.403',
-    'Venda de mercadoria adquirida ou recebida de terceiros em operação com mercadoria sujeita ao regime de substituição tributária, na condição de contribuinte substituto.',
+    'Venda de mercadoria adquirida ou recebida de terceiros em operação '
+        'com mercadoria sujeita ao regime de substituição tributária, na '
+        'condição de contribuinte substituto.',
     'outbound',
     'otherStates',
   ),
   (
     '6.404',
-    'Venda de mercadoria sujeita ao regime de substituição tributária, cujo imposto já tenha sido retido anteriormente.',
+    'Venda de mercadoria sujeita ao regime de substituição tributária, '
+        'cujo imposto já tenha sido retido anteriormente.',
     'outbound',
     'otherStates',
   ),
   (
     '6.408',
-    'Transferência de produção do estabelecimento em operação com produto sujeito ao regime de substituição tributária.',
+    'Transferência de produção do estabelecimento em operação com produto '
+        'sujeito ao regime de substituição tributária.',
     'outbound',
     'otherStates',
   ),
   (
     '6.409',
-    'Transferência de mercadoria adquirida ou recebida de terceiros em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Transferência de mercadoria adquirida ou recebida de terceiros em '
+        'operação com mercadoria sujeita ao regime de substituição tributária.',
     'outbound',
     'otherStates',
   ),
   (
     '6.410',
-    'Devolução de compra para industrialização ou produção rural em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Devolução de compra para industrialização ou produção rural em '
+        'operação com mercadoria sujeita ao regime de substituição tributária.',
     'outbound',
     'otherStates',
   ),
   (
     '6.411',
-    'Devolução de compra para comercialização em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Devolução de compra para comercialização em operação com mercadoria '
+        'sujeita ao regime de substituição tributária.',
     'outbound',
     'otherStates',
   ),
   (
     '6.412',
-    'Devolução de bem do ativo imobilizado, em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Devolução de bem do ativo imobilizado, em operação com mercadoria '
+        'sujeita ao regime de substituição tributária.',
     'outbound',
     'otherStates',
   ),
   (
     '6.413',
-    'Devolução de mercadoria destinada para uso ou consumo, em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Devolução de mercadoria destinada para uso ou consumo, em operação '
+        'com mercadoria sujeita ao regime de substituição tributária.',
     'outbound',
     'otherStates',
   ),
   (
     '6.414',
-    'Remessa de produção do estabelecimento para venda fora do estabelecimento em operação com produto sujeito ao regime de substituição tributária.',
+    'Remessa de produção do estabelecimento para venda fora do '
+        'estabelecimento em operação com produto sujeito ao regime de '
+        'substituição tributária.',
     'outbound',
     'otherStates',
   ),
   (
     '6.415',
-    'Remessa de mercadoria adquirida ou recebida de terceiros para venda fora do estabelecimento, em operação com mercadoria sujeita ao regime de substituição tributária.',
+    'Remessa de mercadoria adquirida ou recebida de terceiros para venda '
+        'fora do estabelecimento, em operação com mercadoria sujeita ao '
+        'regime de substituição tributária.',
     'outbound',
     'otherStates',
   ),
@@ -3026,37 +3474,43 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.453',
-    'Retorno de animal ou da produção - Sistema de Integração e Parceria Rural.',
+    'Retorno de animal ou da produção - Sistema de Integração e Parceria '
+        'Rural.',
     'outbound',
     'otherStates',
   ),
   (
     '6.454',
-    'Retorno simbólico de animal ou da produção - Sistema de Integração e Parceria Rural.',
+    'Retorno simbólico de animal ou da produção - Sistema de Integração e '
+        'Parceria Rural.',
     'outbound',
     'otherStates',
   ),
   (
     '6.455',
-    'Retorno de insumos não utilizados na produção - Sistema de Integração e Parceria Rural.',
+    'Retorno de insumos não utilizados na produção - Sistema de '
+        'Integração e Parceria Rural.',
     'outbound',
     'otherStates',
   ),
   (
     '6.456',
-    'Saída referente à remuneração do produtor - Sistema de Integração e Parceria Rural.',
+    'Saída referente à remuneração do produtor - Sistema de Integração e '
+        'Parceria Rural.',
     'outbound',
     'otherStates',
   ),
   (
     '6.501',
-    'Remessa de produção do estabelecimento, com fim específico de exportação.',
+    'Remessa de produção do estabelecimento, com fim específico de '
+        'exportação.',
     'outbound',
     'otherStates',
   ),
   (
     '6.502',
-    'Remessa de mercadoria adquirida ou recebida de terceiros, com fim específico de exportação.',
+    'Remessa de mercadoria adquirida ou recebida de terceiros, com fim '
+        'específico de exportação.',
     'outbound',
     'otherStates',
   ),
@@ -3068,13 +3522,15 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.504',
-    'Remessa de mercadorias para formação de lote de exportação, de produtos industrializados ou produzidos pelo próprio estabelecimento.',
+    'Remessa de mercadorias para formação de lote de exportação, de '
+        'produtos industrializados ou produzidos pelo próprio estabelecimento.',
     'outbound',
     'otherStates',
   ),
   (
     '6.505',
-    'Remessa de mercadorias, adquiridas ou recebidas de terceiros, para formação de lote de exportação.',
+    'Remessa de mercadorias, adquiridas ou recebidas de terceiros, para '
+        'formação de lote de exportação.',
     'outbound',
     'otherStates',
   ),
@@ -3099,7 +3555,8 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.555',
-    'Devolução de bem do ativo imobilizado de terceiro, recebido para uso no estabelecimento.',
+    'Devolução de bem do ativo imobilizado de terceiro, recebido para uso '
+        'no estabelecimento.',
     'outbound',
     'otherStates',
   ),
@@ -3123,73 +3580,85 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.651',
-    'Venda de combustíveis ou lubrificantes de produção do estabelecimento destinados à industrialização subsequente.',
+    'Venda de combustíveis ou lubrificantes de produção do '
+        'estabelecimento destinados à industrialização subsequente.',
     'outbound',
     'otherStates',
   ),
   (
     '6.652',
-    'Venda de combustíveis ou lubrificantes de produção do estabelecimento destinados à comercialização.',
+    'Venda de combustíveis ou lubrificantes de produção do '
+        'estabelecimento destinados à comercialização.',
     'outbound',
     'otherStates',
   ),
   (
     '6.653',
-    'Venda de combustíveis ou lubrificantes de produção do estabelecimento destinados a consumidor ou usuário final.',
+    'Venda de combustíveis ou lubrificantes de produção do '
+        'estabelecimento destinados a consumidor ou usuário final.',
     'outbound',
     'otherStates',
   ),
   (
     '6.654',
-    'Venda de combustíveis ou lubrificantes adquiridos ou recebidos de terceiros destinados à industrialização subsequente.',
+    'Venda de combustíveis ou lubrificantes adquiridos ou recebidos de '
+        'terceiros destinados à industrialização subsequente.',
     'outbound',
     'otherStates',
   ),
   (
     '6.655',
-    'Venda de combustíveis ou lubrificantes adquiridos ou recebidos de terceiros destinados à comercialização.',
+    'Venda de combustíveis ou lubrificantes adquiridos ou recebidos de '
+        'terceiros destinados à comercialização.',
     'outbound',
     'otherStates',
   ),
   (
     '6.656',
-    'Venda de combustíveis ou lubrificantes adquiridos ou recebidos de terceiros destinados a consumidor ou usuário final.',
+    'Venda de combustíveis ou lubrificantes adquiridos ou recebidos de '
+        'terceiros destinados a consumidor ou usuário final.',
     'outbound',
     'otherStates',
   ),
   (
     '6.657',
-    'Remessa de combustíveis ou lubrificantes adquiridos ou recebidos de terceiros para venda fora do estabelecimento.',
+    'Remessa de combustíveis ou lubrificantes adquiridos ou recebidos de '
+        'terceiros para venda fora do estabelecimento.',
     'outbound',
     'otherStates',
   ),
   (
     '6.658',
-    'Transferência de combustíveis ou lubrificantes de produção do estabelecimento.',
+    'Transferência de combustíveis ou lubrificantes de produção do '
+        'estabelecimento.',
     'outbound',
     'otherStates',
   ),
   (
     '6.659',
-    'Transferência de combustíveis ou lubrificantes adquiridos ou recebidos de terceiro.',
+    'Transferência de combustíveis ou lubrificantes adquiridos ou '
+        'recebidos de terceiro.',
     'outbound',
     'otherStates',
   ),
   (
     '6.660',
-    'Devolução de compra de combustíveis ou lubrificantes adquiridos para industrialização subsequente.',
+    'Devolução de compra de combustíveis ou lubrificantes adquiridos para '
+        'industrialização subsequente.',
     'outbound',
     'otherStates',
   ),
   (
     '6.661',
-    'Devolução de compra de combustíveis ou lubrificantes adquiridos para comercialização.',
+    'Devolução de compra de combustíveis ou lubrificantes adquiridos para '
+        'comercialização.',
     'outbound',
     'otherStates',
   ),
   (
     '6.662',
-    'Devolução de compra de combustíveis ou lubrificantes adquiridos por consumidor ou usuário final.',
+    'Devolução de compra de combustíveis ou lubrificantes adquiridos por '
+        'consumidor ou usuário final.',
     'outbound',
     'otherStates',
   ),
@@ -3207,19 +3676,23 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.665',
-    'Retorno simbólico de combustíveis ou lubrificantes recebidos para armazenagem.',
+    'Retorno simbólico de combustíveis ou lubrificantes recebidos para '
+        'armazenagem.',
     'outbound',
     'otherStates',
   ),
   (
     '6.666',
-    'Remessa por conta e ordem de terceiros de combustíveis ou lubrificantes recebidos para armazenagem.',
+    'Remessa por conta e ordem de terceiros de combustíveis ou '
+        'lubrificantes recebidos para armazenagem.',
     'outbound',
     'otherStates',
   ),
   (
     '6.667',
-    'Venda de combustíveis ou lubrificantes a consumidor ou usuário final estabelecido em outra unidade da Federação diferente da que ocorrer o consumo.',
+    'Venda de combustíveis ou lubrificantes a consumidor ou usuário final '
+        'estabelecido em outra unidade da Federação diferente da que ocorrer '
+        'o consumo.',
     'outbound',
     'otherStates',
   ),
@@ -3237,31 +3710,38 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.903',
-    'Retorno de mercadoria recebida para industrialização e não aplicada no referido processo.',
+    'Retorno de mercadoria recebida para industrialização e não aplicada '
+        'no referido processo.',
     'outbound',
     'otherStates',
   ),
   (
     '6.904',
-    'Remessa para venda fora do estabelecimento, ou qualquer remessa efetuada pelo MEI com exceção das classificadas nos códigos 6.502 e 6.505.',
+    'Remessa para venda fora do estabelecimento, ou qualquer remessa '
+        'efetuada pelo MEI com exceção das classificadas nos códigos 6.502 e '
+        '6.505.',
     'outbound',
     'otherStates',
   ),
   (
     '6.905',
-    'Remessa para depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro.',
+    'Remessa para depósito fechado, armazém geral ou outro '
+        'estabelecimento da mesma empresa ou de terceiro.',
     'outbound',
     'otherStates',
   ),
   (
     '6.906',
-    'Retorno de mercadoria depositada em depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro.',
+    'Retorno de mercadoria depositada em depósito fechado, armazém geral '
+        'ou outro estabelecimento da mesma empresa ou de terceiro.',
     'outbound',
     'otherStates',
   ),
   (
     '6.907',
-    'Retorno simbólico de mercadoria depositada em depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro.',
+    'Retorno simbólico de mercadoria depositada em depósito fechado, '
+        'armazém geral ou outro estabelecimento da mesma empresa ou de '
+        'terceiro.',
     'outbound',
     'otherStates',
   ),
@@ -3286,13 +3766,15 @@ const List<(String, String, String, String)> cfopCfop = [
   ('6.911', 'Remessa de amostra grátis.', 'outbound', 'otherStates'),
   (
     '6.912',
-    'Remessa de mercadoria ou bem para demonstração, mostruário ou treinamento.',
+    'Remessa de mercadoria ou bem para demonstração, mostruário ou '
+        'treinamento.',
     'outbound',
     'otherStates',
   ),
   (
     '6.913',
-    'Retorno de mercadoria ou bem recebido para demonstração ou mostruário.',
+    'Retorno de mercadoria ou bem recebido para demonstração ou '
+        'mostruário.',
     'outbound',
     'otherStates',
   ),
@@ -3322,67 +3804,85 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.918',
-    'Devolução de mercadoria recebida em consignação mercantil ou industrial.',
+    'Devolução de mercadoria recebida em consignação mercantil ou '
+        'industrial.',
     'outbound',
     'otherStates',
   ),
   (
     '6.919',
-    'Devolução simbólica de mercadoria vendida ou utilizada em processo industrial, recebida anteriormente em consignação mercantil ou industrial.',
+    'Devolução simbólica de mercadoria vendida ou utilizada em processo '
+        'industrial, recebida anteriormente em consignação mercantil ou '
+        'industrial.',
     'outbound',
     'otherStates',
   ),
   (
     '6.920',
-    'Remessa de embalagens, bombonas, vasilhames, sacarias, pallets, containers ou assemelhados.',
+    'Remessa de embalagens, bombonas, vasilhames, sacarias, pallets, '
+        'containers ou assemelhados.',
     'outbound',
     'otherStates',
   ),
   (
     '6.921',
-    'Devolução de embalagens, bombonas, vasilhames, sacarias, pallets, containers ou assemelhados.',
+    'Devolução de embalagens, bombonas, vasilhames, sacarias, pallets, '
+        'containers ou assemelhados.',
     'outbound',
     'otherStates',
   ),
   (
     '6.922',
-    'Lançamento efetuado a título de simples faturamento decorrente de venda para entrega futura.',
+    'Lançamento efetuado a título de simples faturamento decorrente de '
+        'venda para entrega futura.',
     'outbound',
     'otherStates',
   ),
   (
     '6.923',
-    'Remessa de mercadoria por conta e ordem de terceiros, em venda à ordem ou em operações com armazém geral ou depósito fechado.',
+    'Remessa de mercadoria por conta e ordem de terceiros, em venda à '
+        'ordem ou em operações com armazém geral ou depósito fechado.',
     'outbound',
     'otherStates',
   ),
   (
     '6.924',
-    'Remessa para industrialização por conta e ordem do adquirente da mercadoria, quando esta não transitar pelo estabelecimento do adquirente.',
+    'Remessa para industrialização por conta e ordem do adquirente da '
+        'mercadoria, quando esta não transitar pelo estabelecimento do '
+        'adquirente.',
     'outbound',
     'otherStates',
   ),
   (
     '6.925',
-    'Retorno de mercadoria recebida para industrialização por conta e ordem do adquirente da mercadoria, quando aquela não transitar pelo estabelecimento do adquirente.',
+    'Retorno de mercadoria recebida para industrialização por conta e '
+        'ordem do adquirente da mercadoria, quando aquela não transitar pelo '
+        'estabelecimento do adquirente.',
     'outbound',
     'otherStates',
   ),
   (
     '6.929',
-    'Lançamento efetuado em decorrência de emissão de documento fiscal relativo à operação ou prestação também acobertada por documento fiscal do varejo.',
+    'Lançamento efetuado em decorrência de emissão de documento fiscal '
+        'relativo à operação ou prestação também acobertada por documento '
+        'fiscal do varejo.',
     'outbound',
     'otherStates',
   ),
   (
     '6.931',
-    'Lançamento efetuado em decorrência da responsabilidade de retenção do imposto por substituição tributária, atribuída ao remetente ou alienante da mercadoria, pelo serviço de transporte realizado por transportador autônomo ou por transportador não inscrito na unidade da Federação onde iniciado o serviço.',
+    'Lançamento efetuado em decorrência da responsabilidade de retenção '
+        'do imposto por substituição tributária, atribuída ao remetente ou '
+        'alienante da mercadoria, pelo serviço de transporte realizado por '
+        'transportador autônomo ou por transportador não inscrito na unidade '
+        'da Federação onde iniciado o serviço.',
     'outbound',
     'otherStates',
   ),
   (
     '6.932',
-    'Prestação de serviço de transporte iniciada em unidade da Federação diversa daquela onde inscrito o prestador.',
+    'Prestação de serviço de transporte iniciada em unidade da Federação '
+        'diversa daquela onde inscrito o prestador.',
     'outbound',
     'otherStates',
   ),
@@ -3394,7 +3894,8 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.934',
-    'Remessa simbólica de mercadoria depositada em armazém geral ou depósito fechado.',
+    'Remessa simbólica de mercadoria depositada em armazém geral ou '
+        'depósito fechado.',
     'outbound',
     'otherStates',
   ),
@@ -3413,13 +3914,17 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '7.105',
-    'Venda de produção do estabelecimento armazenada em depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro, que não deva por ele transitar.',
+    'Venda de produção do estabelecimento armazenada em depósito fechado, '
+        'armazém geral ou outro estabelecimento da mesma empresa ou de '
+        'terceiro, que não deva por ele transitar.',
     'outbound',
     'abroad',
   ),
   (
     '7.106',
-    'Venda de mercadoria adquirida ou recebida de terceiros armazenada em depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro, que não deva por ele transitar.',
+    'Venda de mercadoria adquirida ou recebida de terceiros armazenada em '
+        'depósito fechado, armazém geral ou outro estabelecimento da mesma '
+        'empresa ou de terceiro, que não deva por ele transitar.',
     'outbound',
     'abroad',
   ),
@@ -3431,7 +3936,10 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '7.129',
-    'Venda de produção do estabelecimento ao mercado externo de mercadoria industrializada sob o amparo do Regime Aduaneiro Especial de Entreposto Industrial sob Controle Informatizado do Sistema Público de Escrituração Digital (Recof-Sped).',
+    'Venda de produção do estabelecimento ao mercado externo de '
+        'mercadoria industrializada sob o amparo do Regime Aduaneiro Especial '
+        'de Entreposto Industrial sob Controle Informatizado do Sistema '
+        'Público de Escrituração Digital (Recof-Sped).',
     'outbound',
     'abroad',
   ),
@@ -3468,20 +3976,25 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '7.211',
-    'Devolução de compras para industrialização sob o regime de “drawback”.',
+    'Devolução de compras para industrialização sob o regime de '
+        '“drawback”.',
     'outbound',
     'abroad',
   ),
   (
     '7.212',
-    'Devolução de compras para industrialização sob o regime de Regime Aduaneiro Especial de Entreposto Industrial sob Controle Informatizado do Sistema Público de Escrituração Digital (Recof-Sped).',
+    'Devolução de compras para industrialização sob o regime de Regime '
+        'Aduaneiro Especial de Entreposto Industrial sob Controle '
+        'Informatizado do Sistema Público de Escrituração Digital '
+        '(Recof-Sped).',
     'outbound',
     'abroad',
   ),
   ('7.251', 'Venda de energia elétrica para o exterior.', 'outbound', 'abroad'),
   (
     '7.301',
-    'Prestação de serviço de comunicação para execução de serviço da mesma natureza.',
+    'Prestação de serviço de comunicação para execução de serviço da '
+        'mesma natureza.',
     'outbound',
     'abroad',
   ),
@@ -3494,14 +4007,17 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '7.504',
-    'Exportação de mercadoria que foi objeto de formação de lote de exportação.',
+    'Exportação de mercadoria que foi objeto de formação de lote de '
+        'exportação.',
     'outbound',
     'abroad',
   ),
   ('7.551', 'Venda de bem do ativo imobilizado.', 'outbound', 'abroad'),
   (
     '7.552',
-    'Saída de produto destinado para uso ou consumo de bordo, em embarcações ou aeronaves exclusivamente em tráfego internacional com destino ao exterior.',
+    'Saída de produto destinado para uso ou consumo de bordo, em '
+        'embarcações ou aeronaves exclusivamente em tráfego internacional com '
+        'destino ao exterior.',
     'outbound',
     'abroad',
   ),
@@ -3519,13 +4035,15 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '7.651',
-    'Venda de combustíveis ou lubrificantes de produção do estabelecimento.',
+    'Venda de combustíveis ou lubrificantes de produção do '
+        'estabelecimento.',
     'outbound',
     'abroad',
   ),
   (
     '7.654',
-    'Venda de combustíveis ou lubrificantes adquiridos ou recebidos de terceiros.',
+    'Venda de combustíveis ou lubrificantes adquiridos ou recebidos de '
+        'terceiros.',
     'outbound',
     'abroad',
   ),
@@ -3537,7 +4055,9 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '7.930',
-    'Lançamento efetuado a título de devolução de bem cuja entrada tenha ocorrido sob amparo de regime especial aduaneiro de admissão temporária.',
+    'Lançamento efetuado a título de devolução de bem cuja entrada tenha '
+        'ocorrido sob amparo de regime especial aduaneiro de admissão '
+        'temporária.',
     'outbound',
     'abroad',
   ),

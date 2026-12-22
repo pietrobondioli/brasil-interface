@@ -281,6 +281,40 @@ def literal(v: str | list[str] | None) -> str:
     return f'"{v}"' if "'" in str(v) else f"'{v}'"
 
 
+CELL_ROOM = WIDTH - 8 - 3  # text in a cell line at the continuation indent, with the quotes and the comma
+
+
+def cell_pieces(v: str | None) -> list[str]:
+    """Return a table value as literals. A text too wide for one line is cut at spaces into adjacent literals."""
+    if v is None or len(v) <= CELL_ROOM:
+        return [literal(v)]
+    pieces: list[str] = []
+    rest = v
+    while len(rest) > CELL_ROOM:
+        cut = rest.rfind(" ", 0, CELL_ROOM)
+        cut = cut + 1 if cut > 0 else CELL_ROOM
+        pieces.append(rest[:cut])
+        rest = rest[cut:]
+    pieces.append(rest)
+    return [literal(x) for x in pieces]
+
+
+def row_lines(row: list[str | None]) -> list[str]:
+    """Return one record of a row table: on one line when it fits, else one cell per line (dart format's layout)."""
+    one = fit("  (", [literal(c) for c in row], "),")
+    if len(one) == 1:
+        return one
+    lines = ["  ("]
+    for c in row:
+        pieces = cell_pieces(c)
+        for i, piece in enumerate(pieces):
+            indent = "    " if i == 0 else "        "
+            comma = "," if i == len(pieces) - 1 else ""
+            lines.append(f"{indent}{piece}{comma}")
+    lines.append("  ),")
+    return lines
+
+
 def table_lines(d: model.Domain, name: str, table: model.KeyTable | model.RowTable) -> list[str]:
     """Return one table: a const map by key, or a const list of Dart records. An absent cell is null."""
     var = names.camel(d.id) + names.pascal(name)
@@ -291,7 +325,7 @@ def table_lines(d: model.Domain, name: str, table: model.KeyTable | model.RowTab
         rows = [f"  {literal(k)}: {literal(v)}," for k, v in table.values.items()]
         return [doc, head, *rows, "};", ""]
     cells = ["String?" if any(r[i] is None for r in table.rows) else "String" for i in range(len(table.columns))]
-    rows = [line for r in table.rows for line in fit("  (", [literal(c) for c in r], "),")]
+    rows = [line for r in table.rows for line in row_lines(r)]
     return [
         doc,
         f"/// Columns: {', '.join(table.columns)}.",

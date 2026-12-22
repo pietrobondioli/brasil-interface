@@ -349,8 +349,18 @@ defmodule BrasilInterface.Data.CfopCfop do
         "inbound",
         "state"
       ],
-      ["1.451", "Entrada de animal - Sistema de Integração e Parceria Rural.", "inbound", "state"],
-      ["1.452", "Entrada de insumo - Sistema de Integração e Parceria Rural.", "inbound", "state"],
+      [
+        "1.451",
+        "Entrada de animal - Sistema de Integração e Parceria Rural.",
+        "inbound",
+        "state"
+      ],
+      [
+        "1.452",
+        "Entrada de insumo - Sistema de Integração e Parceria Rural.",
+        "inbound",
+        "state"
+      ],
       [
         "1.453",
         "Retorno do animal ou da produção - Sistema de Integração e Parceria Rural.",
@@ -1741,7 +1751,12 @@ defmodule BrasilInterface.Data.CfopCfop do
         "outbound",
         "state"
       ],
-      ["5.252", "Venda de energia elétrica para estabelecimento industrial.", "outbound", "state"],
+      [
+        "5.252",
+        "Venda de energia elétrica para estabelecimento industrial.",
+        "outbound",
+        "state"
+      ],
       ["5.253", "Venda de energia elétrica para estabelecimento comercial.", "outbound", "state"],
       [
         "5.254",
@@ -2101,7 +2116,12 @@ defmodule BrasilInterface.Data.CfopCfop do
         "outbound",
         "state"
       ],
-      ["5.663", "Remessa para armazenagem de combustíveis ou lubrificantes.", "outbound", "state"],
+      [
+        "5.663",
+        "Remessa para armazenagem de combustíveis ou lubrificantes.",
+        "outbound",
+        "state"
+      ],
       [
         "5.664",
         "Retorno de combustíveis ou lubrificantes recebidos para armazenagem.",
@@ -2835,7 +2855,12 @@ defmodule BrasilInterface.Data.CfopCfop do
       ],
       ["6.551", "Venda de bem do ativo imobilizado.", "outbound", "otherStates"],
       ["6.552", "Transferência de bem do ativo imobilizado.", "outbound", "otherStates"],
-      ["6.553", "Devolução de compra de bem para o ativo imobilizado.", "outbound", "otherStates"],
+      [
+        "6.553",
+        "Devolução de compra de bem para o ativo imobilizado.",
+        "outbound",
+        "otherStates"
+      ],
       [
         "6.554",
         "Remessa de bem do ativo imobilizado para uso fora do estabelecimento.",
@@ -2848,7 +2873,12 @@ defmodule BrasilInterface.Data.CfopCfop do
         "outbound",
         "otherStates"
       ],
-      ["6.556", "Devolução de compra de material para uso ou consumo.", "outbound", "otherStates"],
+      [
+        "6.556",
+        "Devolução de compra de material para uso ou consumo.",
+        "outbound",
+        "otherStates"
+      ],
       ["6.557", "Transferência de material para uso ou consumo.", "outbound", "otherStates"],
       [
         "6.603",

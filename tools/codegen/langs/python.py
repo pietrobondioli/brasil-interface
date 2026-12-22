@@ -185,6 +185,31 @@ def key_table(name: str, table: model.KeyTable) -> list[str]:
     return [f"# {table.rule}", f"{name} = {{", *rows, "}", ""]
 
 
+def split_cell(encoded: str) -> list[str]:
+    """Return a long string literal as pieces that each fit a line, cut after a space. The value does not change."""
+    body = encoded[1:-1]
+    pieces: list[str] = []
+    while len(body) > LINE_LENGTH - 14 and (cut := body.rfind(" ", 0, LINE_LENGTH - 14) + 1) > 0:
+        pieces.append(f'"{body[:cut]}"')
+        body = body[cut:]
+    return [*pieces, f'"{body}"']
+
+
+def row_lines(row: str, cells: list[str | None]) -> list[str]:
+    """Return one row: on one line if it fits, else one cell per line (long cells split by split_cell)."""
+    items = [literal(c) for c in cells]
+    one = f"    {row}({', '.join(items)}),"
+    if len(one) <= LINE_LENGTH:
+        return [one]
+    lines = [f"    {row}("]
+    for item in items:
+        if len(item) + 9 <= LINE_LENGTH:
+            lines.append(f"        {item},")
+        else:
+            lines += ["        (", *(f"            {piece}" for piece in split_cell(item)), "        ),"]
+    return [*lines, "    ),"]
+
+
 def row_table(name: str, row: str, table: model.RowTable) -> list[str]:
     """Return a table of rows as a tuple of NamedTuples. An absent cell is None."""
     fields: list[str] = []
@@ -201,7 +226,7 @@ def row_table(name: str, row: str, table: model.RowTable) -> list[str]:
         "",
         f"# {table.rule}",
         f"{name}: Final[tuple[{row}, ...]] = (",
-        *(line for r in table.rows for line in fit(f"    {row}(", [literal(c) for c in r], "),")),
+        *(line for r in table.rows for line in row_lines(row, r)),
         ")",
         "",
     ]

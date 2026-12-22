@@ -1,0 +1,17 @@
+module BrasilInterface
+  module Cfop
+    class CfopInfo < Data
+      attr_reader code: String
+      attr_reader description: String
+      attr_reader direction: String
+      attr_reader destination: String
+
+      def self.new: (code: String, description: String, direction: String, destination: String) -> instance
+    end
+
+    def self?.valid?: (value) -> bool
+    def self?.format: (value) -> String
+    def self?.parse: (value) -> String
+    def self?.get: (value) -> CfopInfo?
+  end
+end
