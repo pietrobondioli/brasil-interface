@@ -26,6 +26,12 @@ What an agent cannot learn from the code. Keep it a map: rules that grow move in
 - Commit subjects follow Conventional Commits (`feat`, `fix`, `refactor`, `test`, `docs`, `build`, `ci`, `chore`, `perf`, `style`, `revert`, `spec`).
 - CI security (`docs/ci-security.md`): never add `pull_request_target` or `workflow_run`, never read a secret in a pull request workflow, start every workflow with `permissions: contents: read`, pin every action to a full SHA. Only push to `main`, scheduled and release jobs may use the self-hosted runner.
 
+## Pull requests
+
+- Branch: `<type>/<short-kebab-slug>`, with `<type>` one of `feat`, `fix`, `spec`, `docs`, `test`, `ci`, `refactor`, `chore`. Lowercase, no internal wave codes (`wave3a`, `phase8`).
+- PR title: `<type>(<scope>): <imperative summary>`. Lowercase after the colon, 72 characters or fewer, no trailing period.
+- PR description: follow `.github/pull_request_template.md`.
+
 ## Lanes
 
 Each unit owns its directory: `packages/<lang>/` (Go: `packages/go/brasilinterface/`), `proofs/` (Lean), `docs/`, `tools/`. A change to one language does not edit another.
