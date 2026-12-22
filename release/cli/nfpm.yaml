@@ -1,0 +1,19 @@
+# The .deb and .rpm for brasili. cli-build.yml sets ARCH (amd64 or arm64), VERSION and BIN (the static binary).
+name: brasili
+arch: ${ARCH}
+platform: linux
+version: ${VERSION}
+release: 1
+section: utils
+maintainer: brasil-interface (https://github.com/brasil-interface/brasil-interface/issues)
+description: Command line and MCP server for Brazilian documents, municipalities, holidays, Pix codes and boletos
+homepage: https://github.com/brasil-interface/brasil-interface
+license: MIT
+contents:
+  - src: ${BIN}
+    dst: /usr/bin/brasili
+    expand: true
+    file_info:
+      mode: 0755
+  - src: packages/rust/cli/LICENSE
+    dst: /usr/share/doc/brasili/LICENSE

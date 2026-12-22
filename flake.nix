@@ -9,6 +9,29 @@
       forAll = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
     in
     {
+      # The brasili CLI from source: nix run github:brasil-interface/brasil-interface#brasili -- --help
+      packages = forAll (pkgs: rec {
+        brasili = pkgs.rustPlatform.buildRustPackage {
+          pname = "brasili";
+          version = (builtins.fromTOML (builtins.readFile ./packages/rust/Cargo.toml)).workspace.package.version;
+          src = ./packages/rust;
+          cargoLock.lockFile = ./packages/rust/Cargo.lock;
+          cargoBuildFlags = [ "-p" "brasili" ];
+          # The tests read spec/ (outside src) and call the network; the rust unit's CI runs them.
+          doCheck = false;
+          # nixpkgs links aws-lc-sys (TLS for the API clients) to its own AWS-LC.
+          nativeBuildInputs = [ pkgs.pkg-config ];
+          buildInputs = [ pkgs.aws-lc ];
+          meta = {
+            description = "Command line and MCP server for Brazilian documents, Pix codes and boletos";
+            homepage = "https://brasil-interface.com.br/en/cli/";
+            license = pkgs.lib.licenses.mit;
+            mainProgram = "brasili";
+          };
+        };
+        default = brasili;
+      });
+
       devShells = forAll (pkgs:
         let
           # Every shell gets the repo tools: make, python (scripts/, tools/), gitleaks, actionlint.
