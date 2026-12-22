@@ -138,7 +138,8 @@ fn a_bad_option_is_invalid_argument_naming_it() {
 fn an_enum_string_is_read_exactly() {
     let got =
         respond(r#"{"fn":"voterId.isValid","args":["102345670388"],"options":{"mode":"STRICT"}}"#);
-    assert!(got.get("crash").is_some(), "{got}");
+    assert_eq!(got["error"]["kind"], "invalid_argument", "{got}");
+    assert_eq!(got["error"]["field"], "mode", "{got}");
 }
 
 #[test]

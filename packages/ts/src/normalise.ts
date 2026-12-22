@@ -10,6 +10,22 @@ export interface Shape {
   readonly pattern: RegExp;
   /** The domain's shape rule, e.g. `cpf.R1`, given on `invalid_input`. */
   readonly rule: string;
+  /** Which rule each step breaks, when the domain names them. Without it every wrong shape gives `rule`. */
+  readonly steps?: Steps;
+}
+
+/** The rules of the three normalisation steps a wrong shape can break, checked in this order. */
+export interface Steps {
+  /** A character that is neither a letter, a digit nor a separator (C-NORM-3). */
+  readonly symbol: string;
+  /** A letter or digit outside `chars`, the alphabet after folding (C-NORM-4). */
+  readonly alphabet: string;
+  /** A length other than `size` (C-NORM-7), and a value that is not a string or is over the cap (C-NORM-1, C-NORM-8). */
+  readonly length: string;
+  /** One allowed character, e.g. `/[0-9]/u`. Tested once per character, so it must not be global. */
+  readonly chars: RegExp;
+  /** The length of the canonical form. */
+  readonly size: number;
 }
 
 const MAX_CODE_POINTS = 256; // C-NORM-8
@@ -41,27 +57,52 @@ export function bounded(value: unknown): string | undefined {
   return trim(value);
 }
 
-/**
- * The canonical form of `value`, or undefined when it is not a string, is longer than 256 code
- * points, or does not match the shape. Never throws.
- */
-export function canonical(value: unknown, shape: Shape): string | undefined {
+const SYMBOL = /[^\p{L}\p{N}]/u;
+
+/** The value trimmed, without separators and with ASCII a-z folded, or undefined when it is not a string or is over the cap. */
+function folded(value: unknown, shape: Shape): string | undefined {
   const trimmed = bounded(value);
   if (trimmed === undefined) {
     return undefined;
   }
   const bare = [...trimmed].filter((c) => !shape.separators.includes(c)).join("");
-  const folded = shape.upper ? bare.replace(/[a-z]/gu, (c) => c.toUpperCase()) : bare;
-  return shape.pattern.test(folded) ? folded : undefined;
+  return shape.upper ? bare.replace(/[a-z]/gu, (c) => c.toUpperCase()) : bare;
 }
 
-/** `canonical`, or `invalid_input` naming the function. */
-export function canonicalOrThrow(fn: string, value: unknown, shape: Shape): string {
-  const s = canonical(value, shape);
-  if (s === undefined) {
-    throw new BrasilInterfaceError("invalid_input", fn, `${fn}: value has the wrong shape`, {
-      rule: shape.rule,
-    });
+/**
+ * The canonical form of `value`, or undefined when it is not a string, is longer than 256 code
+ * points, or does not match the shape. Never throws.
+ */
+export function canonical(value: unknown, shape: Shape): string | undefined {
+  const s = folded(value, shape);
+  return s !== undefined && shape.pattern.test(s) ? s : undefined;
+}
+
+/** The rule a value of the wrong shape breaks: the first of the steps in `shape.steps` that fails, else `shape.rule`. */
+function brokenRule(s: string | undefined, shape: Shape): string {
+  const { steps } = shape;
+  if (steps === undefined) {
+    return shape.rule;
   }
-  return s;
+  if (s === undefined) {
+    return steps.length;
+  }
+  if (SYMBOL.test(s)) {
+    return steps.symbol;
+  }
+  if ([...s].some((c) => !steps.chars.test(c))) {
+    return steps.alphabet;
+  }
+  return [...s].length === steps.size ? shape.rule : steps.length;
+}
+
+/** `canonical`, or `invalid_input` naming the function and the rule the value breaks. */
+export function canonicalOrThrow(fn: string, value: unknown, shape: Shape): string {
+  const s = folded(value, shape);
+  if (s !== undefined && shape.pattern.test(s)) {
+    return s;
+  }
+  throw new BrasilInterfaceError("invalid_input", fn, `${fn}: value has the wrong shape`, {
+    rule: brokenRule(s, shape),
+  });
 }

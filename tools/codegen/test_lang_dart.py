@@ -257,6 +257,20 @@ def test_json_helper_wraps_a_long_record_one_field_per_line() -> None:
     assert lines[-1] == "};"
 
 
+def test_json_helper_puts_a_parameter_of_a_long_head_on_its_own_line() -> None:
+    record = "AVeryLongRecordNameForTheHelperHead"
+    domain = make_domain([], {record: {"uf": "string"}})
+    assert dart.json_helper(domain, record) == [
+        f"Map<String, Object?> _json{record}(",
+        f"  demo.{record} r,",
+        ") => {'uf': r.uf};",
+    ]
+
+
+def test_fit_wraps_at_the_width_it_is_given() -> None:
+    assert dart.fit("x = f(", ["a", "b"], ");", width=8) == ["x = f(", "  a,", "  b,", ");"]
+
+
 def test_record_helper_checks_each_key_and_keeps_a_short_helper_on_one_line() -> None:
     domain = make_domain([], {"Info": {"uf": "optional<string>"}})
     assert dart.record_helper(domain, "Info") == [

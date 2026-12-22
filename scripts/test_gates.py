@@ -61,12 +61,12 @@ def catalog(tmp_path: Path) -> Callable[[], str]:
 def test_a_written_function_without_a_contract_fails(catalog: Callable[[], str], tmp_path: Path) -> None:
     path = tmp_path / "spec/catalog/catalog.json"
     doc = json.loads(path.read_text())
-    status = {"email.isValid": "written", "cpf.isValid": "uncontracted"}
+    status = {"cep.parse": "written", "cpf.isValid": "uncontracted"}
     for f in doc["functions"]:
         f["doc"] = status.get(f["id"], f["doc"])
     path.write_text(json.dumps(doc))
     errors = catalog()
-    assert "email.isValid: written, but no contract has it" in errors
+    assert "cep.parse: written, but no contract has it" in errors
     assert "cpf.isValid: in a contract, so its doc status must be written" in errors
 
 

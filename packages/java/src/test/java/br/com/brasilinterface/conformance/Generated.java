@@ -5,17 +5,21 @@ package br.com.brasilinterface.conformance;
 import br.com.brasilinterface.Boleto;
 import br.com.brasilinterface.BrCurrency;
 import br.com.brasilinterface.BrDate;
+import br.com.brasilinterface.Cep;
 import br.com.brasilinterface.Cnh;
 import br.com.brasilinterface.Cnpj;
 import br.com.brasilinterface.Cpf;
+import br.com.brasilinterface.Email;
 import br.com.brasilinterface.Fourteen;
 import br.com.brasilinterface.Ie;
 import br.com.brasilinterface.LegalProcess;
+import br.com.brasilinterface.LicensePlate;
 import br.com.brasilinterface.Mode;
 import br.com.brasilinterface.Municipality;
 import br.com.brasilinterface.Phone;
 import br.com.brasilinterface.Pis;
 import br.com.brasilinterface.PixCode;
+import br.com.brasilinterface.PlateFormat;
 import br.com.brasilinterface.Renavam;
 import br.com.brasilinterface.VoterId;
 import java.util.LinkedHashMap;
@@ -34,6 +38,9 @@ final class Generated {
           Map.entry("boleto.getInfo", Set.of("asOf")),
           Map.entry("boleto.isValid", Set.of()),
           Map.entry("boleto.parse", Set.of()),
+          Map.entry("cep.format", Set.of()),
+          Map.entry("cep.generate", Set.of("formatted")),
+          Map.entry("cep.isValid", Set.of()),
           Map.entry("cnh.generate", Set.of()),
           Map.entry("cnh.isValid", Set.of()),
           Map.entry("cnh.parse", Set.of()),
@@ -50,12 +57,18 @@ final class Generated {
           Map.entry("currency.format", Set.of()),
           Map.entry("date.getHolidays", Set.of("uf")),
           Map.entry("date.isHoliday", Set.of("uf")),
+          Map.entry("email.isValid", Set.of()),
           Map.entry("ie.format", Set.of()),
           Map.entry("ie.isValid", Set.of("mode")),
           Map.entry("ie.parse", Set.of()),
           Map.entry("legalProcess.format", Set.of()),
           Map.entry("legalProcess.generate", Set.of("formatted")),
           Map.entry("legalProcess.isValid", Set.of()),
+          Map.entry("licensePlate.convertToMercosul", Set.of()),
+          Map.entry("licensePlate.format", Set.of()),
+          Map.entry("licensePlate.generate", Set.of("formatted", "plateFormat")),
+          Map.entry("licensePlate.getFormat", Set.of()),
+          Map.entry("licensePlate.isValid", Set.of()),
           Map.entry("municipality.getByCode", Set.of()),
           Map.entry("municipality.getCodeByName", Set.of()),
           Map.entry("phone.format", Set.of()),
@@ -81,6 +94,9 @@ final class Generated {
       case "boleto.isValid" -> boletoIsValid(args);
       case "boleto.parse" -> boletoParse(args);
       case "boleto.getInfo" -> boletoGetInfo(args, o);
+      case "cep.isValid" -> cepIsValid(args);
+      case "cep.format" -> cepFormat(args);
+      case "cep.generate" -> cepGenerate(o);
       case "cnh.isValid" -> cnhIsValid(args);
       case "cnh.parse" -> cnhParse(args);
       case "cnh.generate" -> cnhGenerate();
@@ -97,12 +113,18 @@ final class Generated {
       case "currency.convertToWords" -> currencyConvertToWords(args, o);
       case "date.isHoliday" -> dateIsHoliday(args, o);
       case "date.getHolidays" -> dateGetHolidays(args, o);
+      case "email.isValid" -> emailIsValid(args);
       case "ie.isValid" -> ieIsValid(args, o);
       case "ie.format" -> ieFormat(args);
       case "ie.parse" -> ieParse(args);
       case "legalProcess.isValid" -> legalProcessIsValid(args);
       case "legalProcess.format" -> legalProcessFormat(args);
       case "legalProcess.generate" -> legalProcessGenerate(o);
+      case "licensePlate.isValid" -> licensePlateIsValid(args);
+      case "licensePlate.format" -> licensePlateFormat(args);
+      case "licensePlate.generate" -> licensePlateGenerate(o);
+      case "licensePlate.getFormat" -> licensePlateGetFormat(args);
+      case "licensePlate.convertToMercosul" -> licensePlateConvertToMercosul(args);
       case "municipality.getByCode" -> municipalityGetByCode(args);
       case "municipality.getCodeByName" -> municipalityGetCodeByName(args);
       case "phone.isValid" -> phoneIsValid(args);
@@ -143,6 +165,23 @@ final class Generated {
     var options = b.build();
     var result = Boleto.getInfo(value, options);
     return boletoInfoJson(result);
+  }
+
+  private static @Nullable Object cepIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cep.isValid(value);
+  }
+
+  private static @Nullable Object cepFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cep.format(value);
+  }
+
+  private static @Nullable Object cepGenerate(Map<?, ?> o) {
+    var b = Cep.GenerateOptions.builder();
+    Adapter.flag("cep.generate", o, "formatted").ifPresent(b::formatted);
+    var options = b.build();
+    return Cep.generate(options);
   }
 
   private static @Nullable Object cnhIsValid(List<?> args) {
@@ -242,6 +281,11 @@ final class Generated {
     return result.stream().map(Generated::holidayJson).toList();
   }
 
+  private static @Nullable Object emailIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Email.isValid(value);
+  }
+
   private static @Nullable Object ieIsValid(List<?> args, Map<?, ?> o) {
     var value = Adapter.text(args, 0);
     var uf = Adapter.text(args, 1);
@@ -278,6 +322,36 @@ final class Generated {
     Adapter.flag("legalProcess.generate", o, "formatted").ifPresent(b::formatted);
     var options = b.build();
     return LegalProcess.generate(options);
+  }
+
+  private static @Nullable Object licensePlateIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return LicensePlate.isValid(value);
+  }
+
+  private static @Nullable Object licensePlateFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return LicensePlate.format(value);
+  }
+
+  private static @Nullable Object licensePlateGenerate(Map<?, ?> o) {
+    var b = LicensePlate.GenerateOptions.builder();
+    Adapter.flag("licensePlate.generate", o, "formatted").ifPresent(b::formatted);
+    Adapter.choice("licensePlate.generate", o, "plateFormat", PlateFormat.class)
+        .ifPresent(b::plateFormat);
+    var options = b.build();
+    return LicensePlate.generate(options);
+  }
+
+  private static @Nullable Object licensePlateGetFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = LicensePlate.getFormat(value);
+    return licensePlateFormatJson(result);
+  }
+
+  private static @Nullable Object licensePlateConvertToMercosul(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return LicensePlate.convertToMercosul(value);
   }
 
   private static @Nullable Object municipalityGetByCode(List<?> args) {
@@ -412,6 +486,12 @@ final class Generated {
     json.put("date", i.date());
     json.put("name", i.name());
     json.put("scope", i.scope());
+    return json;
+  }
+
+  private static Object licensePlateFormatJson(LicensePlate.LicensePlateFormat i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("format", i.format());
     return json;
   }
 

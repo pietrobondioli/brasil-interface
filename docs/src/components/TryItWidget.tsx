@@ -26,7 +26,8 @@ export default function TryItWidget({ locale, domain, op, kind, embedded = true 
   const acceptsUfOptional = domain === 'date';
   const acceptsAsOf = domain === 'boleto' && op === 'getInfo';
   const acceptsObfuscate = domain === 'cpf' && op === 'format';
-  const acceptsFormatted = isGenerate && (domain === 'cpf' || domain === 'cnpj' || domain === 'pis');
+  const acceptsFormatted =
+    isGenerate && (domain === 'cpf' || domain === 'cnpj' || domain === 'pis' || domain === 'cep' || domain === 'licensePlate');
   const acceptsMode = (domain === 'voterId' || domain === 'ie') && op === 'isValid';
   const acceptsFourteen = domain === 'currency' && op === 'convertToWords';
 

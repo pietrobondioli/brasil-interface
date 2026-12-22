@@ -482,7 +482,13 @@
       "status": "read",
       "url": "https://brasilapi.com.br/",
       "note": "Bars crawling and exhaustive loops.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "cep",
+          "ruleId": "cep.R10",
+          "fnIds": []
+        }
+      ]
     },
     {
       "id": "cnj-provimento-certidoes",
@@ -552,7 +558,15 @@
       "status": "cited",
       "url": "https://buscacepinter.correios.com.br/app/faixa_cep_uf_localidade/index.php",
       "note": "Interactive lookup of ranges by UF and locality; no bulk list.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "cep",
+          "ruleId": "cep.R4",
+          "fnIds": [
+            "cep.isValid"
+          ]
+        }
+      ]
     },
     {
       "id": "correios-edne-basica",
@@ -569,10 +583,41 @@
       "title": "Guia de Endereçamento",
       "issuer": "Correios",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "https://www.correios.com.br/enviar/precisa-de-ajuda/guia-de-enderecamento/guia-de-enderecamento",
-      "note": "Title read only.",
-      "citedBy": []
+      "note": "Body read: CEP is 'um conjunto numerico de oito digitos' and the printed example is 01311-000 (evidence txt, Tier 1). Validador do CEP Destino is a label barcode field, not a CEP check digit.",
+      "citedBy": [
+        {
+          "domain": "cep",
+          "ruleId": "cep.R1",
+          "fnIds": [
+            "cep.isValid",
+            "cep.format"
+          ]
+        },
+        {
+          "domain": "cep",
+          "ruleId": "cep.R4",
+          "fnIds": [
+            "cep.isValid"
+          ]
+        },
+        {
+          "domain": "cep",
+          "ruleId": "cep.R6",
+          "fnIds": [
+            "cep.format",
+            "cep.generate"
+          ]
+        },
+        {
+          "domain": "cep",
+          "ruleId": "cep.R8",
+          "fnIds": [
+            "cep.generate"
+          ]
+        }
+      ]
     },
     {
       "id": "correios-manual-api-busca-cep",
@@ -589,10 +634,19 @@
       "title": "Tudo sobre CEP",
       "issuer": "Correios",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "https://www.correios.com.br/enviar/precisa-de-ajuda/tudo-sobre-cep",
-      "note": "Title only.",
-      "citedBy": []
+      "note": "Body read: CEP is 'constituido de oito algarismos' (evidence txt, Tier 1).",
+      "citedBy": [
+        {
+          "domain": "cep",
+          "ruleId": "cep.R1",
+          "fnIds": [
+            "cep.isValid",
+            "cep.format"
+          ]
+        }
+      ]
     },
     {
       "id": "datasus-cid10",
@@ -712,7 +766,34 @@
       "status": "read",
       "url": null,
       "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "licensePlate",
+          "ruleId": "licensePlate.R4",
+          "fnIds": [
+            "licensePlate.isValid",
+            "licensePlate.format",
+            "licensePlate.generate",
+            "licensePlate.getFormat",
+            "licensePlate.convertToMercosul"
+          ]
+        },
+        {
+          "domain": "licensePlate",
+          "ruleId": "licensePlate.R7",
+          "fnIds": [
+            "licensePlate.isValid",
+            "licensePlate.generate"
+          ]
+        },
+        {
+          "domain": "licensePlate",
+          "ruleId": "licensePlate.R10",
+          "fnIds": [
+            "licensePlate.convertToMercosul"
+          ]
+        }
+      ]
     },
     {
       "id": "dr-a11",
@@ -1311,6 +1392,11 @@
           "fnIds": [
             "bcbSgs.getSeries"
           ]
+        },
+        {
+          "domain": "cep",
+          "ruleId": "cep.R15",
+          "fnIds": []
         }
       ]
     },
@@ -2255,8 +2341,20 @@
       "tier": 1,
       "status": "read",
       "url": "https://www.gov.br/transportes/pt-br/centrais-de-conteudo/resolucao-231-pdf/@@download/file",
-      "note": "Art. 1: LLLNNNN.",
-      "citedBy": []
+      "note": "Art. 1: LLLNNNN. Revoked by res. 969/2022 art. 64, VI.",
+      "citedBy": [
+        {
+          "domain": "licensePlate",
+          "ruleId": "licensePlate.R5",
+          "fnIds": [
+            "licensePlate.isValid",
+            "licensePlate.format",
+            "licensePlate.generate",
+            "licensePlate.getFormat",
+            "licensePlate.convertToMercosul"
+          ]
+        }
+      ]
     },
     {
       "id": "res-contran-886-2021",
@@ -2285,8 +2383,52 @@
       "tier": 1,
       "status": "read",
       "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022.pdf/@@download/file",
-      "note": "Anexo I read; Anexo II (conversion) not extracted.",
-      "citedBy": []
+      "note": "Body read (art. 2 §3, art. 57, art. 64 VI, art. 65). Anexo I and Anexo II not in evidence (art. 63 points to SENATRAN). LLLNLNN not verified against the annex.",
+      "citedBy": [
+        {
+          "domain": "licensePlate",
+          "ruleId": "licensePlate.R2",
+          "fnIds": [
+            "licensePlate.isValid",
+            "licensePlate.format",
+            "licensePlate.getFormat",
+            "licensePlate.convertToMercosul"
+          ]
+        },
+        {
+          "domain": "licensePlate",
+          "ruleId": "licensePlate.R5",
+          "fnIds": [
+            "licensePlate.isValid",
+            "licensePlate.format",
+            "licensePlate.generate",
+            "licensePlate.getFormat",
+            "licensePlate.convertToMercosul"
+          ]
+        },
+        {
+          "domain": "licensePlate",
+          "ruleId": "licensePlate.R6",
+          "fnIds": [
+            "licensePlate.isValid"
+          ]
+        },
+        {
+          "domain": "licensePlate",
+          "ruleId": "licensePlate.R8",
+          "fnIds": [
+            "licensePlate.format",
+            "licensePlate.generate"
+          ]
+        },
+        {
+          "domain": "licensePlate",
+          "ruleId": "licensePlate.R10",
+          "fnIds": [
+            "licensePlate.convertToMercosul"
+          ]
+        }
+      ]
     },
     {
       "id": "res-tse-20132-1998",
@@ -2558,7 +2700,28 @@
       "status": "read",
       "url": "https://viacep.com.br/",
       "note": "No SLA.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "cep",
+          "ruleId": "cep.R10",
+          "fnIds": []
+        },
+        {
+          "domain": "cep",
+          "ruleId": "cep.R13",
+          "fnIds": []
+        },
+        {
+          "domain": "cep",
+          "ruleId": "cep.R14",
+          "fnIds": []
+        },
+        {
+          "domain": "cep",
+          "ruleId": "cep.R15",
+          "fnIds": []
+        }
+      ]
     },
     {
       "id": "whatwg-html-email",
@@ -2567,8 +2730,58 @@
       "tier": 2,
       "status": "read",
       "url": "https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address",
-      "note": "Fetched 2026-12-20 through a summarising fetch; check the regex character by character before freeze.",
-      "citedBy": []
+      "note": "Fetched 2026-12-20 through a summarising fetch; check the regex character by character before freeze. Regex checked against the evidence text (identical); live page not yet compared.",
+      "citedBy": [
+        {
+          "domain": "email",
+          "ruleId": "email.R3",
+          "fnIds": [
+            "email.isValid"
+          ]
+        },
+        {
+          "domain": "email",
+          "ruleId": "email.R4",
+          "fnIds": [
+            "email.isValid"
+          ]
+        },
+        {
+          "domain": "email",
+          "ruleId": "email.R5",
+          "fnIds": [
+            "email.isValid"
+          ]
+        },
+        {
+          "domain": "email",
+          "ruleId": "email.R6",
+          "fnIds": [
+            "email.isValid"
+          ]
+        },
+        {
+          "domain": "email",
+          "ruleId": "email.R7",
+          "fnIds": [
+            "email.isValid"
+          ]
+        },
+        {
+          "domain": "email",
+          "ruleId": "email.R8",
+          "fnIds": [
+            "email.isValid"
+          ]
+        },
+        {
+          "domain": "email",
+          "ruleId": "email.R9",
+          "fnIds": [
+            "email.isValid"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -202,10 +202,12 @@ def test_option_lines_of_a_network_call_are_the_client_options() -> None:
     ]
 
 
-def test_option_lines_reject_more_than_one_option() -> None:
+def test_option_lines_read_every_option_and_append_the_rest() -> None:
     f = fn(options=[model.Option("a", "bool", default=False), model.Option("b", "bool", default=False)])
-    with pytest.raises(SystemExit, match=r"demo\.check has more than one option"):
-        go.option_lines(make_domain([f]), f)
+    lines = go.option_lines(make_domain([f]), f)
+    assert 'opts, err := boolOpts(o, "a", demo.WithA)' in lines
+    assert 'opts1, err := boolOpts(o, "b", demo.WithB)' in lines
+    assert "opts = append(opts, opts1...)" in lines
 
 
 def test_adapter_without_arguments_or_options_ignores_both() -> None:

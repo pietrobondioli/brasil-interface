@@ -1198,13 +1198,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "read",
    "sources": [
     "whatwg-html-email"
    ],
-   "note": "DEC-60: WHATWG valid e-mail address; no government rule."
+   "note": "DEC-46: WHATWG valid e-mail address, ASCII only, no length limit beyond the 256 cap. DEC-60: no government rule."
   },
   {
    "id": "phone.format",
@@ -3338,9 +3338,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
-   "provenance": "consensus",
-   "sourceStatus": "unconfirmed",
+   "doc": "written",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "correios-guia-enderecamento",
     "dr-parte"
@@ -3358,7 +3358,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "unconfirmed",
    "sources": [
@@ -3437,9 +3437,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
-   "sourceStatus": "unconfirmed",
+   "sourceStatus": "cited",
    "sources": [
     "correios-guia-enderecamento",
     "dr-parte"
@@ -3733,7 +3733,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -3741,7 +3741,7 @@
     "dr-a10",
     "res-contran-231-2007"
    ],
-   "note": "Res. 969/2022 Anexo II not extracted; mapping 0-9 -> A-J on the 5th character is Tier 2 (`dr-a10`). Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
+   "note": "Res. 969/2022 Anexo II not extracted; mapping 0-9 -> A-J on the 5th character is Tier 2 (`dr-a10`). Format from dr-a10 A10 (Tier 2); Anexo I not in evidence. convertToMercosul from Anexo II (unread): consensus."
   },
   {
    "id": "licensePlate.format",
@@ -3754,15 +3754,15 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
-   "provenance": "official",
+   "doc": "written",
+   "provenance": "consensus",
    "sourceStatus": "read",
    "sources": [
     "res-contran-969-2022",
     "dr-a10",
     "res-contran-231-2007"
    ],
-   "note": "Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
+   "note": "Format from dr-a10 A10 (Tier 2); Anexo I not in evidence. convertToMercosul from Anexo II (unread): consensus."
   },
   {
    "id": "licensePlate.generate",
@@ -3775,15 +3775,15 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
-   "provenance": "official",
+   "doc": "written",
+   "provenance": "consensus",
    "sourceStatus": "read",
    "sources": [
     "res-contran-969-2022",
     "dr-a10",
     "res-contran-231-2007"
    ],
-   "note": "Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
+   "note": "Format from dr-a10 A10 (Tier 2); Anexo I not in evidence. convertToMercosul from Anexo II (unread): consensus."
   },
   {
    "id": "licensePlate.getFormat",
@@ -3796,15 +3796,15 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
-   "provenance": "official",
+   "doc": "written",
+   "provenance": "consensus",
    "sourceStatus": "read",
    "sources": [
     "res-contran-969-2022",
     "dr-a10",
     "res-contran-231-2007"
    ],
-   "note": "Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
+   "note": "Format from dr-a10 A10 (Tier 2); Anexo I not in evidence. convertToMercosul from Anexo II (unread): consensus."
   },
   {
    "id": "licensePlate.isValid",
@@ -3817,15 +3817,15 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
-   "provenance": "official",
+   "doc": "written",
+   "provenance": "consensus",
    "sourceStatus": "read",
    "sources": [
     "res-contran-969-2022",
     "dr-a10",
     "res-contran-231-2007"
    ],
-   "note": "Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
+   "note": "Format from dr-a10 A10 (Tier 2); Anexo I not in evidence. convertToMercosul from Anexo II (unread): consensus."
   },
   {
    "id": "licensePlate.parse",

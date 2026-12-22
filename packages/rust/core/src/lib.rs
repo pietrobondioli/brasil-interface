@@ -13,13 +13,16 @@
 //! ```
 
 pub mod boleto;
+pub mod cep;
 pub mod cnh;
 pub mod cnpj;
 pub mod cpf;
 pub mod currency;
 pub mod date;
+pub mod email;
 pub mod ie;
 pub mod legal_process;
+pub mod license_plate;
 pub mod municipality;
 pub mod phone;
 pub mod pis;

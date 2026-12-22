@@ -136,6 +136,79 @@
       ]
     },
     {
+      "id": "cep.isValid",
+      "domain": "cep",
+      "op": "isValid",
+      "slug": "cep/isvalid",
+      "cliDomain": "cep",
+      "cliOp": "is-valid",
+      "usage": "brasili cep is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor tem a forma de um CEP: 8 dígitos depois da normalização.",
+        "en": "Tells whether the value has the shape of a CEP: 8 digits after normalisation."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cep.format",
+      "domain": "cep",
+      "op": "format",
+      "slug": "cep/format",
+      "cliDomain": "cep",
+      "cliOp": "format",
+      "usage": "brasili cep format <value>",
+      "summary": {
+        "pt-BR": "Formata como 00000-000.",
+        "en": "Formats as 00000-000."
+      },
+      "package": "core",
+      "kind": "format",
+      "mcpTool": "format",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cep.generate",
+      "domain": "cep",
+      "op": "generate",
+      "slug": "cep/generate",
+      "cliDomain": "cep",
+      "cliOp": "generate",
+      "usage": "brasili cep generate [--formatted]",
+      "summary": {
+        "pt-BR": "Gera um CEP de 8 dígitos. Só para dados de teste.",
+        "en": "Generates an 8-digit CEP. Test data only."
+      },
+      "package": "core",
+      "kind": "generate",
+      "mcpTool": "generate",
+      "params": [],
+      "options": [
+        {
+          "name": "formatted",
+          "flag": "--formatted",
+          "type": "bool",
+          "default": false,
+          "choices": [],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
       "id": "cnh.isValid",
       "domain": "cnh",
       "op": "isValid",
@@ -546,6 +619,29 @@
       ]
     },
     {
+      "id": "email.isValid",
+      "domain": "email",
+      "op": "isValid",
+      "slug": "email/isvalid",
+      "cliDomain": "email",
+      "cliOp": "is-valid",
+      "usage": "brasili email is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é um endereço de e-mail válido pela sintaxe do WHATWG.",
+        "en": "Tells whether the value is a valid e-mail address under the WHATWG syntax."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
       "id": "ibge.listStates",
       "domain": "ibge",
       "op": "listStates",
@@ -940,6 +1036,136 @@
           "mcpAllowed": true
         }
       ]
+    },
+    {
+      "id": "licensePlate.isValid",
+      "domain": "licensePlate",
+      "op": "isValid",
+      "slug": "licenseplate/isvalid",
+      "cliDomain": "license-plate",
+      "cliOp": "is-valid",
+      "usage": "brasili license-plate is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é uma placa válida, no padrão Mercosul ou no antigo.",
+        "en": "Tells whether the value is a valid plate, Mercosul or old format."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "licensePlate.format",
+      "domain": "licensePlate",
+      "op": "format",
+      "slug": "licenseplate/format",
+      "cliDomain": "license-plate",
+      "cliOp": "format",
+      "usage": "brasili license-plate format <value>",
+      "summary": {
+        "pt-BR": "Formata como `AAA-1111` (antigo) ou `AAA1A11` (Mercosul).",
+        "en": "Formats as `AAA-1111` (old) or `AAA1A11` (Mercosul)."
+      },
+      "package": "core",
+      "kind": "format",
+      "mcpTool": "format",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "licensePlate.generate",
+      "domain": "licensePlate",
+      "op": "generate",
+      "slug": "licenseplate/generate",
+      "cliDomain": "license-plate",
+      "cliOp": "generate",
+      "usage": "brasili license-plate generate [--formatted] [--plate-format <mercosul|legacy>]",
+      "summary": {
+        "pt-BR": "Gera uma placa válida no formato escolhido. Só para dados de teste.",
+        "en": "Generates a valid plate in the chosen format. Test data only."
+      },
+      "package": "core",
+      "kind": "generate",
+      "mcpTool": "generate",
+      "params": [],
+      "options": [
+        {
+          "name": "formatted",
+          "flag": "--formatted",
+          "type": "bool",
+          "default": false,
+          "choices": [],
+          "mcpAllowed": true
+        },
+        {
+          "name": "plateFormat",
+          "flag": "--plate-format",
+          "type": "enum<mercosul,legacy>",
+          "default": "mercosul",
+          "choices": [
+            "mercosul",
+            "legacy"
+          ],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
+      "id": "licensePlate.getFormat",
+      "domain": "licensePlate",
+      "op": "getFormat",
+      "slug": "licenseplate/getformat",
+      "cliDomain": "license-plate",
+      "cliOp": "get-format",
+      "usage": "brasili license-plate get-format <value>",
+      "summary": {
+        "pt-BR": "Formato de uma placa válida: `mercosul` ou `legacy`.",
+        "en": "Format of a valid plate: `mercosul` or `legacy`."
+      },
+      "package": "core",
+      "kind": "inspect",
+      "mcpTool": "inspect",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "licensePlate.convertToMercosul",
+      "domain": "licensePlate",
+      "op": "convertToMercosul",
+      "slug": "licenseplate/converttomercosul",
+      "cliDomain": "license-plate",
+      "cliOp": "convert-to-mercosul",
+      "usage": "brasili license-plate convert-to-mercosul <value>",
+      "summary": {
+        "pt-BR": "Converte uma placa antiga para a forma Mercosul (o 2.º dígito vira letra).",
+        "en": "Converts an old-format plate to the Mercosul form (the 2nd digit becomes a letter)."
+      },
+      "package": "core",
+      "kind": "convert",
+      "mcpTool": "convert",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
     },
     {
       "id": "municipality.getByCode",
@@ -1409,6 +1635,12 @@
           "slug": "boleto/isvalid"
         },
         {
+          "id": "cep.isValid",
+          "domain": "cep",
+          "op": "isValid",
+          "slug": "cep/isvalid"
+        },
+        {
           "id": "cnh.isValid",
           "domain": "cnh",
           "op": "isValid",
@@ -1433,6 +1665,12 @@
           "slug": "date/isholiday"
         },
         {
+          "id": "email.isValid",
+          "domain": "email",
+          "op": "isValid",
+          "slug": "email/isvalid"
+        },
+        {
           "id": "ie.isValid",
           "domain": "ie",
           "op": "isValid",
@@ -1443,6 +1681,12 @@
           "domain": "legalProcess",
           "op": "isValid",
           "slug": "legalprocess/isvalid"
+        },
+        {
+          "id": "licensePlate.isValid",
+          "domain": "licensePlate",
+          "op": "isValid",
+          "slug": "licenseplate/isvalid"
         },
         {
           "id": "phone.isValid",
@@ -1485,6 +1729,12 @@
       "strippedOptions": [],
       "functions": [
         {
+          "id": "cep.format",
+          "domain": "cep",
+          "op": "format",
+          "slug": "cep/format"
+        },
+        {
           "id": "cnpj.format",
           "domain": "cnpj",
           "op": "format",
@@ -1513,6 +1763,12 @@
           "domain": "legalProcess",
           "op": "format",
           "slug": "legalprocess/format"
+        },
+        {
+          "id": "licensePlate.format",
+          "domain": "licensePlate",
+          "op": "format",
+          "slug": "licenseplate/format"
         },
         {
           "id": "phone.format",
@@ -1589,6 +1845,12 @@
       "strippedOptions": [],
       "functions": [
         {
+          "id": "cep.generate",
+          "domain": "cep",
+          "op": "generate",
+          "slug": "cep/generate"
+        },
+        {
           "id": "cnh.generate",
           "domain": "cnh",
           "op": "generate",
@@ -1611,6 +1873,12 @@
           "domain": "legalProcess",
           "op": "generate",
           "slug": "legalprocess/generate"
+        },
+        {
+          "id": "licensePlate.generate",
+          "domain": "licensePlate",
+          "op": "generate",
+          "slug": "licenseplate/generate"
         },
         {
           "id": "phone.generate",
@@ -1657,6 +1925,12 @@
           "domain": "cpf",
           "op": "getInfo",
           "slug": "cpf/getinfo"
+        },
+        {
+          "id": "licensePlate.getFormat",
+          "domain": "licensePlate",
+          "op": "getFormat",
+          "slug": "licenseplate/getformat"
         },
         {
           "id": "pixCode.getInfo",
@@ -1713,6 +1987,12 @@
           "domain": "currency",
           "op": "convertToWords",
           "slug": "currency/converttowords"
+        },
+        {
+          "id": "licensePlate.convertToMercosul",
+          "domain": "licensePlate",
+          "op": "convertToMercosul",
+          "slug": "licenseplate/converttomercosul"
         },
         {
           "id": "phone.removeInternationalDialingCode",

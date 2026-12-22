@@ -28,6 +28,10 @@ public class EvalOptionTests
         Assert.True(Respond("date.isHoliday", "\"2026-01-01\"", "\"uf\":null")["returns"]?.GetValue<bool>());
 
     [Fact]
-    public void AnEnumStringIsReadExactly() =>
-        Assert.True(Respond("voterId.isValid", "\"102345670388\"", "\"mode\":\"Strict\"").ContainsKey("crash"));
+    public void AnEnumStringIsReadExactly()
+    {
+        JsonNode? error = Respond("voterId.isValid", "\"102345670388\"", "\"mode\":\"Strict\"")["error"];
+        Assert.Equal("invalid_argument", error?["kind"]?.GetValue<string>());
+        Assert.Equal("mode", error?["field"]?.GetValue<string>());
+    }
 }

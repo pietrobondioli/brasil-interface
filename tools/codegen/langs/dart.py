@@ -25,6 +25,7 @@ PACKAGES = {
     "apis": Package("packages/dart/apis", "brasil_interface_apis", is_async=True),
 }
 WIDTH = 80  # dart format's default page width
+ENTRY_INDENT = 4  # a registry entry's body sits in a block, four spaces in
 SCALARS = {"string": "String", "bool": "bool", "decimal": "String", "date": "String", "uf": "String", "int": "int"}
 
 
@@ -57,10 +58,10 @@ def option_type(d: model.Domain, o: model.Option) -> str:
     return {"bool": "bool", "int": "Duration"}.get(o.type, "String?")
 
 
-def fit(head: str, items: list[str], tail: str) -> list[str]:
+def fit(head: str, items: list[str], tail: str, width: int = WIDTH) -> list[str]:
     """Return `head items tail` on one line, or one item per line with trailing commas when it is too wide."""
     one = f"{head}{', '.join(items)}{tail}"
-    if len(one) <= WIDTH:
+    if len(one) <= width:
         return [one]
     indent = " " * (len(head) - len(head.lstrip()))
     return [head, *(f"{indent}  {x}," for x in items), f"{indent}{tail}"]
@@ -72,7 +73,7 @@ def option_lines(d: model.Domain, o: model.Option) -> list[str]:
     if o.enum_values:
         return [
             f"final {name}Name = o.read('{o.name}', '{o.default}');",
-            f"final {name} = {option_type(d, o)}.values.byName({name}Name);",
+            *fit(f"final {name} = {option_type(d, o)}.values.byName(", [f"{name}Name"], ");", WIDTH - ENTRY_INDENT),
         ]
     if o.type == "bool":
         return [f"final {name} = o.read('{o.name}', {str(o.default).lower()});"]
@@ -138,10 +139,11 @@ def registry_entry(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     ]
     head = f"{'await ' if p.is_async else ''}{alias(d)}.{names.camel(f.op)}("
     value = to_json(f.returns, "result")
+    width = WIDTH - ENTRY_INDENT
     if value == "result":
-        lines += fit(f"return {head}", args, ");")
+        lines += fit(f"return {head}", args, ");", width)
     else:
-        lines += [line.removeprefix("    ") for line in fit(f"    final result = {head}", args, ");")]
+        lines += fit(f"final result = {head}", args, ");", width)
         lines.append(f"return {value};")
     key = f"  '{f.id}': (a, o)"
     if len(lines) == 1:
@@ -168,9 +170,19 @@ def declared(domains: list[model.Domain]) -> list[str]:
 
 
 def json_helper(d: model.Domain, record: str) -> list[str]:
-    """Return the record -> JSON map helper, with the spec's field names (C-NAME-5)."""
+    """Return the record -> JSON map helper, with the spec's field names (C-NAME-5).
+
+    A head too wide for one line takes its parameter on a line of its own, as dart format lays it out.
+    """
+    items = [f"'{k}': {to_json(t, f'r.{names.camel(k)}')}" for k, t in d.types[record].items()]
     head = f"Map<String, Object?> _json{record}({alias(d)}.{record} r) => {{"
-    return fit(head, [f"'{k}': {to_json(t, f'r.{names.camel(k)}')}" for k, t in d.types[record].items()], "};")
+    if len(head) <= WIDTH:
+        return fit(head, items, "};")
+    return [
+        f"Map<String, Object?> _json{record}(",
+        f"  {alias(d)}.{record} r,",
+        *fit(") => {", items, "};"),
+    ]
 
 
 def record_helper(d: model.Domain, record: str) -> list[str]:

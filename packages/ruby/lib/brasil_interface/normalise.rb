@@ -55,9 +55,9 @@ module BrasilInterface
       folded.match?(shape.pattern) ? folded : nil
     end
 
-    # Like canonical, but raise invalid_input naming `fn`.
-    def canonical!(fn, value, shape)
-      canonical(value, shape) || raise(Error.new(:invalid_input, fn, shape.rule, "#{fn}: value has the wrong shape"))
+    # Like canonical, but raise invalid_input naming `fn` and the rule the value breaks (the shape's by default).
+    def canonical!(fn, value, shape, rule = shape.rule)
+      canonical(value, shape) || raise(Error.new(:invalid_input, fn, rule, "#{fn}: value has the wrong shape"))
     end
 
     # The canonical UF of a UF argument or option, or invalid_argument (C-NORM-9).

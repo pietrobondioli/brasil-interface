@@ -1,0 +1,15 @@
+module BrasilInterface
+  module LicensePlate
+    class Format < Data
+      attr_reader format: String
+
+      def self.new: (format: String) -> instance
+    end
+
+    def self?.valid?: (value) -> bool
+    def self?.format: (value) -> String
+    def self?.get_format: (value) -> Format
+    def self?.convert_to_mercosul: (value) -> String
+    def self?.generate: (?formatted: bool, ?plate_format: Symbol) -> String
+  end
+end

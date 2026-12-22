@@ -174,6 +174,29 @@ export function getPresets(domain: string, op: string, locale: Locale = 'pt-BR')
     ],
     'boleto.parse': [{ label: c.boleto47 ?? 'Boleto 47', patch: { value: BOLETO_47 } }],
     'boleto.getInfo': [{ label: c.boletoDate ?? 'Boleto 47', patch: { value: BOLETO_47, asOf: '2025-02-22' } }],
+    'cep.isValid': [
+      { label: '01310-100', patch: { value: '01310-100' } },
+      { label: '1310100', patch: { value: '1310100' } },
+    ],
+    'cep.format': [{ label: '01310100', patch: { value: '01310100' } }],
+    'email.isValid': [
+      { label: 'contato@example.com', patch: { value: 'contato@example.com' } },
+      { label: 'user@-example.com', patch: { value: 'user@-example.com' } },
+    ],
+    'licensePlate.isValid': [
+      { label: 'ABC1D23', patch: { value: 'ABC1D23' } },
+      { label: 'ABC-1234', patch: { value: 'ABC-1234' } },
+      { label: 'AB1C234', patch: { value: 'AB1C234' } },
+    ],
+    'licensePlate.format': [
+      { label: 'ABC1234', patch: { value: 'ABC1234' } },
+      { label: 'ABC1D23', patch: { value: 'ABC1D23' } },
+    ],
+    'licensePlate.getFormat': [
+      { label: 'ABC-1234', patch: { value: 'ABC-1234' } },
+      { label: 'ABC1D23', patch: { value: 'ABC1D23' } },
+    ],
+    'licensePlate.convertToMercosul': [{ label: 'ABC-1234', patch: { value: 'ABC-1234' } }],
   };
   return table[`${domain}.${op}`] ?? [];
 }

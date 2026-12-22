@@ -5,13 +5,16 @@ package eval
 
 import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/boleto"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cep"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cnh"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cnpj"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cpf"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/currency"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/date"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/email"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/ie"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/legalprocess"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/licenseplate"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/municipality"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/phone"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/pis"
@@ -45,6 +48,27 @@ var registry = map[string]entry{
 			return nil, err
 		}
 		return boleto.GetInfo(v0, opts...)
+	},
+	"cep.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cep.IsValid(v0), nil
+	},
+	"cep.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cep.Format(v0)
+	},
+	"cep.generate": func(_ []any, o map[string]any) (any, error) {
+		opts, err := boolOpts(o, "formatted", cep.WithFormatted)
+		if err != nil {
+			return nil, err
+		}
+		return cep.Generate(opts...), nil
 	},
 	"cnh.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
@@ -173,6 +197,13 @@ var registry = map[string]entry{
 		}
 		return date.GetHolidays(v0, opts...)
 	},
+	"email.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return email.IsValid(v0), nil
+	},
 	"ie.isValid": func(a []any, o map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
@@ -233,6 +264,49 @@ var registry = map[string]entry{
 			return nil, err
 		}
 		return legalprocess.Generate(opts...), nil
+	},
+	"licensePlate.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return licenseplate.IsValid(v0), nil
+	},
+	"licensePlate.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return licenseplate.Format(v0)
+	},
+	"licensePlate.generate": func(_ []any, o map[string]any) (any, error) {
+		opts, err := boolOpts(o, "formatted", licenseplate.WithFormatted)
+		if err != nil {
+			return nil, err
+		}
+		opts1, err := enumOpts(o, "plateFormat", map[string]licenseplate.PlateFormat{
+			"mercosul": licenseplate.PlateFormatMercosul,
+			"legacy":   licenseplate.PlateFormatLegacy,
+		}, licenseplate.WithPlateFormat)
+		if err != nil {
+			return nil, err
+		}
+		opts = append(opts, opts1...)
+		return licenseplate.Generate(opts...), nil
+	},
+	"licensePlate.getFormat": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return licenseplate.GetFormat(v0)
+	},
+	"licensePlate.convertToMercosul": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return licenseplate.ConvertToMercosul(v0)
 	},
 	"municipality.getByCode": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
@@ -381,6 +455,9 @@ var optionKeys = map[string][]string{
 	"boleto.getInfo":                       {"asOf"},
 	"boleto.isValid":                       {},
 	"boleto.parse":                         {},
+	"cep.format":                           {},
+	"cep.generate":                         {"formatted"},
+	"cep.isValid":                          {},
 	"cnh.generate":                         {},
 	"cnh.isValid":                          {},
 	"cnh.parse":                            {},
@@ -397,12 +474,18 @@ var optionKeys = map[string][]string{
 	"currency.format":                      {},
 	"date.getHolidays":                     {"uf"},
 	"date.isHoliday":                       {"uf"},
+	"email.isValid":                        {},
 	"ie.format":                            {},
 	"ie.isValid":                           {"mode"},
 	"ie.parse":                             {},
 	"legalProcess.format":                  {},
 	"legalProcess.generate":                {"formatted"},
 	"legalProcess.isValid":                 {},
+	"licensePlate.convertToMercosul":       {},
+	"licensePlate.format":                  {},
+	"licensePlate.generate":                {"formatted", "plateFormat"},
+	"licensePlate.getFormat":               {},
+	"licensePlate.isValid":                 {},
 	"municipality.getByCode":               {},
 	"municipality.getCodeByName":           {},
 	"phone.format":                         {},
@@ -429,6 +512,9 @@ var (
 	_ func(string) bool                                              = boleto.IsValid
 	_ func(string) (string, error)                                   = boleto.Parse
 	_ func(string, ...boleto.GetInfoOption) (boleto.Info, error)     = boleto.GetInfo
+	_ func(string) bool                                              = cep.IsValid
+	_ func(string) (string, error)                                   = cep.Format
+	_ func(...cep.GenerateOption) string                             = cep.Generate
 	_ func(string) bool                                              = cnh.IsValid
 	_ func(string) (string, error)                                   = cnh.Parse
 	_ func() string                                                  = cnh.Generate
@@ -445,12 +531,18 @@ var (
 	_ func(string, ...currency.ConvertToWordsOption) (string, error) = currency.ConvertToWords
 	_ func(string, ...date.IsHolidayOption) (bool, error)            = date.IsHoliday
 	_ func(int64, ...date.GetHolidaysOption) ([]date.Holiday, error) = date.GetHolidays
+	_ func(string) bool                                              = email.IsValid
 	_ func(string, string, ...ie.IsValidOption) (bool, error)        = ie.IsValid
 	_ func(string, string) (string, error)                           = ie.Format
 	_ func(string, string) (string, error)                           = ie.Parse
 	_ func(string) bool                                              = legalprocess.IsValid
 	_ func(string) (string, error)                                   = legalprocess.Format
 	_ func(...legalprocess.GenerateOption) string                    = legalprocess.Generate
+	_ func(string) bool                                              = licenseplate.IsValid
+	_ func(string) (string, error)                                   = licenseplate.Format
+	_ func(...licenseplate.GenerateOption) string                    = licenseplate.Generate
+	_ func(string) (licenseplate.FormatInfo, error)                  = licenseplate.GetFormat
+	_ func(string) (string, error)                                   = licenseplate.ConvertToMercosul
 	_ func(string) (municipality.Info, bool)                         = municipality.GetByCode
 	_ func(string, string) (*string, error)                          = municipality.GetCodeByName
 	_ func(string) bool                                              = phone.IsValid
