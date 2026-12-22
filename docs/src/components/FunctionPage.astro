@@ -43,6 +43,8 @@ const labels =
           'The rules for this function are backed by official primary documents (laws, decrees, resolutions or government manuals).',
         sourcesIntroConsensus:
           'Some rules for this function follow widely adopted market conventions where no official government text defines every detail.',
+        sourcesIntroConvention:
+          'The rules for this function are our own conventions. No official or consensus source defines them.',
         sourcesListTitle: 'Referenced documents',
         proofLink: 'View formal verification file',
         specLink: 'Read full specification (PT-BR)',
@@ -75,6 +77,8 @@ const labels =
             'Las reglas de esta función se basan en documentos oficiales primarios (leyes, decretos, resoluciones o manuales públicos).',
           sourcesIntroConsensus:
             'Algunas reglas de esta función siguen convenciones ampliamente adoptadas cuando ningún texto oficial detalla todos los pasos.',
+          sourcesIntroConvention:
+            'Las reglas de esta función son convenciones nuestras. Ninguna fuente oficial o de consenso las define.',
           sourcesListTitle: 'Documentos referenciados',
           proofLink: 'Ver archivo de verificación formal',
           specLink: 'Leer especificación completa (PT-BR)',
@@ -106,6 +110,8 @@ const labels =
             'As regras desta função se apoiam em documentos oficiais primários (leis, decretos, resoluções ou manuais do governo).',
           sourcesIntroConsensus:
             'Algumas regras desta função seguem convenções consolidadas de mercado onde nenhum texto oficial detalha cada passo.',
+          sourcesIntroConvention:
+            'As regras desta função são convenções nossas. Nenhuma fonte oficial ou de consenso as define.',
           sourcesListTitle: 'Documentos citados',
           proofLink: 'Ver arquivo de verificação formal',
           specLink: 'Ler especificação completa (PT-BR)',
@@ -354,7 +360,7 @@ function splitCodeSpans(text: string): { text: string; code: boolean }[] {
 
   <section class="bi-legal not-content" id="verification">
     <h2>{labels.sourcesTitle}</h2>
-    <p>{fn.provenance === 'official' ? labels.sourcesIntroOfficial : labels.sourcesIntroConsensus}</p>
+    <p>{fn.provenance === 'official' ? labels.sourcesIntroOfficial : fn.provenance === 'convention' ? labels.sourcesIntroConvention : labels.sourcesIntroConsensus}</p>
     {fn.provenanceSources.length > 0 && (
       <div class="bi-legal-sources">
         <strong>{labels.sourcesListTitle}</strong>
