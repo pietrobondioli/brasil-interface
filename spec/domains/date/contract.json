@@ -279,7 +279,7 @@
           null,
           "not_holiday",
           "São Tiago (não é feriado)",
-          "STF ADI 4820 (cited); Lei 2.430/2019",
+          "STF ADI 4820 (read: Lei 1.696/2012 inconstitucional); Lei 2.430/2019 (não consta na ADI)",
           "cited"
         ],
         [
@@ -479,7 +479,7 @@
           null,
           "holiday",
           "Carnaval (terça-feira)",
-          "Lei 5.243/2008; dr-partc C3",
+          "Lei 5.243/2008 (não consta em ADI 7898); dr-partc C3",
           "cited"
         ],
         [
@@ -489,7 +489,7 @@
           null,
           "holiday",
           "Corpus Christi",
-          "Lei 11.002/2025 (vigência não lida); STF ADI 7898 (cited); dr-partc C3",
+          "Lei 11.002/2025 (ementa da ADI grafa 2015; vigência na publicação, data não lida); STF ADI 7898 (read; texto diz primeira quinta após 60 dias); dr-partc C3",
           "cited"
         ],
         [
@@ -529,7 +529,7 @@
           null,
           "not_holiday",
           "Dia do Evangélico (não é feriado)",
-          "STF ADI 3940 (cited); dr-partc C3",
+          "STF ADI 3940 (read: inconstitucional Lei 1.026/2001, sem nomear 18/06 nem Dia do Evangélico); dr-partc C3",
           "cited"
         ],
         [
@@ -1326,7 +1326,7 @@
       "id": "date.isHoliday.0018",
       "fn": "date.isHoliday",
       "args": [
-        "2026-10-30"
+        "2026-10-28"
       ],
       "expect": {
         "returns": false
@@ -1335,9 +1335,9 @@
         "date.R5"
       ],
       "source": {
-        "kind": "secondary",
-        "id": "dr-partc",
-        "locator": "C2 (30/10/2026, ponto facultativo transferido)"
+        "kind": "official",
+        "id": "mgi-portaria-11460-2025",
+        "locator": "art. 1 XIII (28/10/2026, ponto facultativo)"
       }
     },
     {

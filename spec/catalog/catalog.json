@@ -260,7 +260,7 @@
     "in-rfb-1828-2018",
     "dr-a8"
    ],
-   "note": "DEC-60: +12 mod 100 offset."
+   "note": "DEC-60: +12 mod 100 offset (community consensus via dr-a8; IN RFB 1.828/2018 gives no number format or check-digit rule)."
   },
   {
    "id": "caepf.isValid",
@@ -280,7 +280,7 @@
     "in-rfb-1828-2018",
     "dr-a8"
    ],
-   "note": "DEC-60: +12 mod 100 offset."
+   "note": "DEC-60: +12 mod 100 offset (community consensus via dr-a8; IN RFB 1.828/2018 gives no number format or check-digit rule)."
   },
   {
    "id": "caepf.parse",
@@ -300,7 +300,7 @@
     "in-rfb-1828-2018",
     "dr-a8"
    ],
-   "note": "DEC-60: +12 mod 100 offset."
+   "note": "DEC-60: +12 mod 100 offset (community consensus via dr-a8; IN RFB 1.828/2018 gives no number format or check-digit rule)."
   },
   {
    "id": "cei.format",
@@ -320,7 +320,7 @@
     "in-rfb-1828-2018",
     "dr-a8"
    ],
-   "note": "DEC-60."
+   "note": "DEC-60: check-digit rule is community consensus via dr-a8; IN RFB 1.828/2018 mentions CEI coexistence only (art. 23), with no number format or check-digit rule."
   },
   {
    "id": "cei.isValid",
@@ -340,7 +340,7 @@
     "in-rfb-1828-2018",
     "dr-a8"
    ],
-   "note": "DEC-60."
+   "note": "DEC-60: check-digit rule is community consensus via dr-a8; IN RFB 1.828/2018 mentions CEI coexistence only (art. 23), with no number format or check-digit rule."
   },
   {
    "id": "cei.parse",
@@ -360,7 +360,7 @@
     "in-rfb-1828-2018",
     "dr-a8"
    ],
-   "note": "DEC-60."
+   "note": "DEC-60: check-digit rule is community consensus via dr-a8; IN RFB 1.828/2018 mentions CEI coexistence only (art. 23), with no number format or check-digit rule."
   },
   {
    "id": "cnh.format",
@@ -464,11 +464,11 @@
    "provenance": "unverified",
    "sourceStatus": null,
    "sources": [
-    "in-rfb-1845-2018",
+    "in-rfb-2061-2021",
     "serpro-cno",
     "dr-a8"
    ],
-   "note": "DEC-60: CNO keeps the CEI number and its check digit."
+   "note": "DEC-60: CNO keeps the CEI number and its check digit (community consensus via dr-a8; not in IN RFB 1.845/2018 or serpro-cno). IN RFB 1.845/2018 was revoked by IN RFB 2.061/2021 (text unread)."
   },
   {
    "id": "cno.isValid",
@@ -485,11 +485,11 @@
    "provenance": "unverified",
    "sourceStatus": null,
    "sources": [
-    "in-rfb-1845-2018",
+    "in-rfb-2061-2021",
     "serpro-cno",
     "dr-a8"
    ],
-   "note": "DEC-60: CNO keeps the CEI number and its check digit."
+   "note": "DEC-60: CNO keeps the CEI number and its check digit (community consensus via dr-a8; not in IN RFB 1.845/2018 or serpro-cno). IN RFB 1.845/2018 was revoked by IN RFB 2.061/2021 (text unread)."
   },
   {
    "id": "cno.parse",
@@ -506,11 +506,11 @@
    "provenance": "unverified",
    "sourceStatus": null,
    "sources": [
-    "in-rfb-1845-2018",
+    "in-rfb-2061-2021",
     "serpro-cno",
     "dr-a8"
    ],
-   "note": "DEC-60: CNO keeps the CEI number and its check digit."
+   "note": "DEC-60: CNO keeps the CEI number and its check digit (community consensus via dr-a8; not in IN RFB 1.845/2018 or serpro-cno). IN RFB 1.845/2018 was revoked by IN RFB 2.061/2021 (text unread)."
   },
   {
    "id": "cnpj.format",
@@ -1011,7 +1011,7 @@
     "nfe-nt-2026-002",
     "dr-a12"
    ],
-   "note": "DEC-60."
+   "note": "DEC-60: check-digit rule is community consensus via dr-a8; IN RFB 1.828/2018 mentions CEI coexistence only (art. 23), with no number format or check-digit rule."
   },
   {
    "id": "suframa.generate",
@@ -1031,7 +1031,7 @@
     "nfe-nt-2026-002",
     "dr-a12"
    ],
-   "note": "DEC-60."
+   "note": "DEC-60: check-digit rule is community consensus via dr-a8; IN RFB 1.828/2018 mentions CEI coexistence only (art. 23), with no number format or check-digit rule."
   },
   {
    "id": "suframa.isValid",
@@ -1051,7 +1051,7 @@
     "nfe-nt-2026-002",
     "dr-a12"
    ],
-   "note": "DEC-60."
+   "note": "DEC-60: check-digit rule is community consensus via dr-a8; IN RFB 1.828/2018 mentions CEI coexistence only (art. 23), with no number format or check-digit rule."
   },
   {
    "id": "suframa.parse",
@@ -1071,7 +1071,7 @@
     "nfe-nt-2026-002",
     "dr-a12"
    ],
-   "note": "DEC-60."
+   "note": "DEC-60: check-digit rule is community consensus via dr-a8; IN RFB 1.828/2018 mentions CEI coexistence only (art. 23), with no number format or check-digit rule."
   },
   {
    "id": "voterId.format",
@@ -1095,7 +1095,7 @@
     "res-tse-20132-1998",
     "dr-a4"
    ],
-   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
+   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts read 2026-12-21: up to 12 digits, UF 01-28 and Mod 11 inputs confirmed; weights, remainder map, SP/MG rule and 13-digit form are community consensus (dr-a4)."
   },
   {
    "id": "voterId.generate",
@@ -1116,7 +1116,7 @@
     "res-tse-20132-1998",
     "dr-a4"
    ],
-   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
+   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts read 2026-12-21: up to 12 digits, UF 01-28 and Mod 11 inputs confirmed; weights, remainder map, SP/MG rule and 13-digit form are community consensus (dr-a4)."
   },
   {
    "id": "voterId.getInfo",
@@ -1137,7 +1137,7 @@
     "res-tse-20132-1998",
     "dr-a4"
    ],
-   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
+   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts read 2026-12-21: up to 12 digits, UF 01-28 and Mod 11 inputs confirmed; weights, remainder map, SP/MG rule and 13-digit form are community consensus (dr-a4)."
   },
   {
    "id": "voterId.isValid",
@@ -1164,7 +1164,7 @@
     "res-tse-20132-1998",
     "dr-a4"
    ],
-   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
+   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts read 2026-12-21: up to 12 digits, UF 01-28 and Mod 11 inputs confirmed; weights, remainder map, SP/MG rule and 13-digit form are community consensus (dr-a4)."
   },
   {
    "id": "voterId.parse",
@@ -1185,7 +1185,7 @@
     "res-tse-20132-1998",
     "dr-a4"
    ],
-   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts returned 403."
+   "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts read 2026-12-21: up to 12 digits, UF 01-28 and Mod 11 inputs confirmed; weights, remainder map, SP/MG rule and 13-digit form are community consensus (dr-a4)."
   },
   {
    "id": "email.isValid",
@@ -1222,12 +1222,11 @@
    "sourceStatus": "cited",
    "sources": [
     "anatel-res-749-2022",
-    "anatel-res-755-2022",
     "anatel-res-777-2025",
     "anatel-res-794-2026",
     "dr-a11"
    ],
-   "note": "DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+   "note": "DEC-60, DEC-65: E.164 syntax; current Res. 749/2022: fixed 8 digits from 2-6, mobile 9 digits from 7-9; from 2027-03-01 (Res. 777/2025): fixed 2-5, mobile 8-9; 67 DDDs (dr-a11)."
   },
   {
    "id": "phone.generate",
@@ -1245,12 +1244,11 @@
    "sourceStatus": "cited",
    "sources": [
     "anatel-res-749-2022",
-    "anatel-res-755-2022",
     "anatel-res-777-2025",
     "anatel-res-794-2026",
     "dr-a11"
    ],
-   "note": "DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+   "note": "DEC-60, DEC-65: E.164 syntax; current Res. 749/2022: fixed 8 digits from 2-6, mobile 9 digits from 7-9; from 2027-03-01 (Res. 777/2025): fixed 2-5, mobile 8-9; 67 DDDs (dr-a11)."
   },
   {
    "id": "phone.isValid",
@@ -1268,12 +1266,11 @@
    "sourceStatus": "cited",
    "sources": [
     "anatel-res-749-2022",
-    "anatel-res-755-2022",
     "anatel-res-777-2025",
     "anatel-res-794-2026",
     "dr-a11"
    ],
-   "note": "DEC-18: always checks the 67 DDDs (no mode); the DEC-65 strict/permissive DDD split applies to pixKey phone keys. DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+   "note": "DEC-18: always checks the 67 DDDs (no mode); the DEC-65 strict/permissive DDD split applies to pixKey phone keys. DEC-60, DEC-65: E.164 syntax; current Res. 749/2022: fixed 8 digits from 2-6, mobile 9 digits from 7-9; from 2027-03-01 (Res. 777/2025): fixed 2-5, mobile 8-9; 67 DDDs (dr-a11)."
   },
   {
    "id": "phone.isValidLandline",
@@ -1291,12 +1288,11 @@
    "sourceStatus": null,
    "sources": [
     "anatel-res-749-2022",
-    "anatel-res-755-2022",
     "anatel-res-777-2025",
     "anatel-res-794-2026",
     "dr-a11"
    ],
-   "note": "DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+   "note": "DEC-60, DEC-65: E.164 syntax; current Res. 749/2022: fixed 8 digits from 2-6, mobile 9 digits from 7-9; from 2027-03-01 (Res. 777/2025): fixed 2-5, mobile 8-9; 67 DDDs (dr-a11)."
   },
   {
    "id": "phone.isValidMobile",
@@ -1314,12 +1310,11 @@
    "sourceStatus": null,
    "sources": [
     "anatel-res-749-2022",
-    "anatel-res-755-2022",
     "anatel-res-777-2025",
     "anatel-res-794-2026",
     "dr-a11"
    ],
-   "note": "DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+   "note": "DEC-60, DEC-65: E.164 syntax; current Res. 749/2022: fixed 8 digits from 2-6, mobile 9 digits from 7-9; from 2027-03-01 (Res. 777/2025): fixed 2-5, mobile 8-9; 67 DDDs (dr-a11)."
   },
   {
    "id": "phone.isValidService",
@@ -1337,12 +1332,11 @@
    "sourceStatus": null,
    "sources": [
     "anatel-res-749-2022",
-    "anatel-res-755-2022",
     "anatel-res-777-2025",
     "anatel-res-794-2026",
     "dr-a11"
    ],
-   "note": "Res. 749/2022 arts. 27-28: 3-digit public utility codes and 11-digit CNG (0300, 0303, 0500, 0800, 0900). DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+   "note": "Res. 749/2022 art. 9 II, arts. 13-14 (3-digit SUP) and arts. 18, 28 (CNG 300, 303, 500, 800, 900; 10 digits, 11 with national 0). DEC-60, DEC-65: E.164 syntax; current Res. 749/2022: fixed 8 digits from 2-6, mobile 9 digits from 7-9; from 2027-03-01 (Res. 777/2025): fixed 2-5, mobile 8-9; 67 DDDs (dr-a11)."
   },
   {
    "id": "phone.parse",
@@ -1360,12 +1354,11 @@
    "sourceStatus": null,
    "sources": [
     "anatel-res-749-2022",
-    "anatel-res-755-2022",
     "anatel-res-777-2025",
     "anatel-res-794-2026",
     "dr-a11"
    ],
-   "note": "DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+   "note": "DEC-60, DEC-65: E.164 syntax; current Res. 749/2022: fixed 8 digits from 2-6, mobile 9 digits from 7-9; from 2027-03-01 (Res. 777/2025): fixed 2-5, mobile 8-9; 67 DDDs (dr-a11)."
   },
   {
    "id": "phone.removeInternationalDialingCode",
@@ -1383,12 +1376,11 @@
    "sourceStatus": "cited",
    "sources": [
     "anatel-res-749-2022",
-    "anatel-res-755-2022",
     "anatel-res-777-2025",
     "anatel-res-794-2026",
     "dr-a11"
    ],
-   "note": "DEC-60, DEC-65: E.164 syntax; mobile 9 digits from 9; fixed 8 digits from 2-5; 67 DDDs."
+   "note": "DEC-60, DEC-65: E.164 syntax; current Res. 749/2022: fixed 8 digits from 2-6, mobile 9 digits from 7-9; from 2027-03-01 (Res. 777/2025): fixed 2-5, mobile 8-9; 67 DDDs (dr-a11)."
   },
   {
    "id": "nfeKey.format",
