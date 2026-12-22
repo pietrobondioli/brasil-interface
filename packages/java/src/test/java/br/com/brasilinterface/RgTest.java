@@ -48,6 +48,13 @@ class RgTest {
   }
 
   @Test
+  void isValidNullOptionsMeanTheDefaults() {
+    assertTrue(Rg.isValid("24.598.981-X", "SP", null));
+    assertFalse(Rg.isValid("24.598.981-1", "SP", null));
+    assertThrows(BrasilInterfaceException.class, () -> Rg.isValid("1234567890", "RS", null));
+  }
+
+  @Test
   void checkDigitOffOnSpRjAndMgChecksTheShapeOnly() {
     assertTrue(Rg.isValid("12.030.001-2", "SP", NO_CHECK_DIGIT));
     assertTrue(Rg.isValid("2.799.811-2", "RJ", NO_CHECK_DIGIT));

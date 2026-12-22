@@ -82,7 +82,15 @@ fn operation(command: &CommandSpec) -> Command {
         });
     }
     for option in command.options {
-        let arg = Arg::new(option.cli).long(option.cli);
+        // A bool option and its --no- twin share a json name; each conflicts with the other.
+        let twin = command
+            .options
+            .iter()
+            .find(|o| o.json == option.json && o.cli != option.cli);
+        let mut arg = Arg::new(option.cli).long(option.cli);
+        if let Some(twin) = twin {
+            arg = arg.conflicts_with(twin.cli);
+        }
         cmd = cmd.arg(if matches!(option.kind, Kind::Flag | Kind::Unset) {
             arg.action(ArgAction::SetTrue)
         } else if option.choices.is_empty() {

@@ -108,14 +108,15 @@ public final class Rg {
 
   /** As {@link #isValid(String, String)}, with the check digit option (rg.R9). */
   public static boolean isValid(
-      @Nullable String value, @Nullable String uf, IsValidOptions options) {
+      @Nullable String value, @Nullable String uf, @Nullable IsValidOptions options) {
+    IsValidOptions o = options != null ? options : IsValidOptions.builder().build();
     String code = Uf.of("rg.isValid", uf, "rg.R1");
-    if (options.checkDigit && !hasCheckDigit(code)) {
+    if (o.checkDigit && !hasCheckDigit(code)) {
       throw new BrasilInterfaceException(
           ErrorKind.UNSUPPORTED, "rg.isValid", "rg.R9", "rg.isValid: no check digit for " + code);
     }
     return Normalise.canonical(value, shape(code))
-        .filter(s -> !options.checkDigit || checkDigitOk(code, s))
+        .filter(s -> !o.checkDigit || checkDigitOk(code, s))
         .isPresent();
   }
 

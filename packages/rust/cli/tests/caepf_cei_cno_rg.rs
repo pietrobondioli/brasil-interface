@@ -146,3 +146,29 @@ fn generate_prints_a_value_of_the_uf() -> TestResult {
     );
     Ok(())
 }
+
+#[test]
+fn check_digit_and_its_no_form_conflict_in_either_order() -> TestResult {
+    for words in [
+        [
+            "rg",
+            "is-valid",
+            "--check-digit",
+            "--no-check-digit",
+            "24.598.981-X",
+            "SP",
+        ],
+        [
+            "rg",
+            "is-valid",
+            "--no-check-digit",
+            "--check-digit",
+            "24.598.981-X",
+            "SP",
+        ],
+    ] {
+        let output = run(&words)?;
+        assert_eq!(output.status.code(), Some(2), "{words:?}");
+    }
+    Ok(())
+}
