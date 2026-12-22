@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 type Row = dict[str, Any]
-type RuleRow = tuple[str, set[str], str, str, bool]  # ..., cites an id from sources.json
+type RuleRow = tuple[str, set[str], str, str, tuple[str, ...]]  # ..., citations a convention rule may not make
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = ROOT / "spec"
@@ -104,8 +104,25 @@ def parameter_name_errors() -> list[str]:
     ]
 
 
+CONVENTION_CITE = re.compile(r"C-[A-Z0-9-]+|DEC-\d+")  # the only ids a convention rule may cite (C-PROV-1)
+
+
+def outside_cites(cell: str, names: set[str], src: set[str]) -> tuple[str, ...]:
+    """Return what a Source cell cites that a helper's convention rule may not (C-PROV-1).
+
+    Backticked tokens other than C-* ids, DEC-* ids and function names are refused, and so is any sources.json id
+    written without backticks.
+    """
+    backticked = re.findall(r"`([^`]+)`", cell)
+    bad = [t for t in backticked if not CONVENTION_CITE.fullmatch(t) and t not in names]
+    plain = re.sub(r"`[^`]*`", " ", cell)
+    bad += [w for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9.\-]*", plain) if w in src]
+    return tuple(bad)
+
+
 def rule_rows(domain: str, ops: list[str], src: set[str], lang: str) -> list[RuleRow]:
-    """Rule rows of one language's doc: (rule, ops it applies to, provenance, status, cites a source)."""
+    """Return the rule rows of one language's doc: (rule, ops, provenance, status, refused citations)."""
+    names = set(ops) | {f"{domain}.{o}" for o in ops}
     rows: list[RuleRow] = []
     for line in doc_path(domain, lang).read_text().splitlines():
         m = RULE_ROW.match(line)
@@ -118,8 +135,7 @@ def rule_rows(domain: str, ops: list[str], src: set[str], lang: str) -> list[Rul
         prov = cells[-2].split()[0] if cells[-2] else ""
         named = re.findall(r"\b(read|cited|unconfirmed)\b", cells[-1])  # the weakest status named in the cell counts
         status = max(named, key=RANK.__getitem__) if named else ""
-        cites = any(tok in src for tok in re.findall(r"`([^`]+)`", cells[-3]))
-        rows.append((m.group(2), hit, prov, status, cites))
+        rows.append((m.group(2), hit, prov, status, outside_cites(cells[-3], names, src)))
     return rows
 
 
@@ -227,7 +243,15 @@ def written_errors(written: list[Row], rows: list[RuleRow]) -> list[str]:
     for f in written:
         prov, status = computed(rows, f["op"])
         if prov == "none":
-            errs.append(f"{f['id']}: written, but no rule row names it (check the rule ids are `{f['domain']}.Rn`)")
+            cited = sorted({t for r in rows if f["op"] in r[1] and r[2] == "convention" for t in r[4]})
+            if cited:
+                errs.append(
+                    f"{f['id']}: a convention rule cites {', '.join(cited)}. A helper's convention rules may cite only "
+                    "C-* ids, DEC-* ids and function names (C-PROV-1, DEC-150). Move the citation to an official or "
+                    "consensus rule, or drop it"
+                )
+            else:
+                errs.append(f"{f['id']}: written, but no rule row names it (check the rule ids are `{f['domain']}.Rn`)")
         if (f["provenance"], f["sourceStatus"]) != (prov, status):
             errs.append(
                 f"{f['id']}: catalog says {f['provenance']}/{f['sourceStatus']}, "
@@ -298,7 +322,7 @@ def domain_errors(d: str, dfs: list[Row], src: set[str], *, write: bool) -> list
     rows = {lang: rule_rows(d, ops, src, lang) for lang in LANGS}
     errs += written_errors(written, rows["en"])
     # C-DOC-1: pt-br is normative, so its provenance and source status must match the EN mirror too.
-    keys = {lang: {(r[0], r[2], r[3], r[4]) for r in rows[lang]} for lang in LANGS}
+    keys = {lang: {(r[0], r[2], r[3], bool(r[4])) for r in rows[lang]} for lang in LANGS}
     if keys["pt-br"] != keys["en"]:
         diff = sorted(keys["pt-br"] ^ keys["en"])
         errs.append(f"{d}: provenance or status of rules differ between pt-br and en: {diff}")
