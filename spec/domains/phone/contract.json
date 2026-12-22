@@ -1,0 +1,1225 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "phone",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "Telefone",
+    "en": "Phone"
+  },
+  "summary": {
+    "pt-BR": "Telefone brasileiro pelo plano de numeração da Anatel: DDD e assinante fixo (8 dígitos) ou móvel (9 dígitos).",
+    "en": "Brazilian phone number under the Anatel numbering plan: DDD and a fixed (8 digits) or mobile (9 digits) subscriber number."
+  },
+  "normalisation": {
+    "separators": [
+      "(",
+      ")",
+      "-",
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      10,
+      11
+    ],
+    "padding": null,
+    "mask": null
+  },
+  "data": {
+    "areaCodes": {
+      "rule": "phone.R3",
+      "values": {
+        "11": "SP",
+        "12": "SP",
+        "13": "SP",
+        "14": "SP",
+        "15": "SP",
+        "16": "SP",
+        "17": "SP",
+        "18": "SP",
+        "19": "SP",
+        "21": "RJ",
+        "22": "RJ",
+        "24": "RJ",
+        "27": "ES",
+        "28": "ES",
+        "31": "MG",
+        "32": "MG",
+        "33": "MG",
+        "34": "MG",
+        "35": "MG",
+        "37": "MG",
+        "38": "MG",
+        "41": "PR",
+        "42": "PR",
+        "43": "PR",
+        "44": "PR",
+        "45": "PR",
+        "46": "PR",
+        "47": "SC",
+        "48": "SC",
+        "49": "SC",
+        "51": "RS",
+        "53": "RS",
+        "54": "RS",
+        "55": "RS",
+        "61": "DF",
+        "62": "GO",
+        "63": "TO",
+        "64": "GO",
+        "65": "MT",
+        "66": "MT",
+        "67": "MS",
+        "68": "AC",
+        "69": "RO",
+        "71": "BA",
+        "73": "BA",
+        "74": "BA",
+        "75": "BA",
+        "77": "BA",
+        "79": "SE",
+        "81": "PE",
+        "82": "AL",
+        "83": "PB",
+        "84": "RN",
+        "85": "CE",
+        "86": "PI",
+        "87": "PE",
+        "88": "CE",
+        "89": "PI",
+        "91": "PA",
+        "92": "AM",
+        "93": "PA",
+        "94": "PA",
+        "95": "RR",
+        "96": "AP",
+        "97": "AM",
+        "98": "MA",
+        "99": "MA"
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "phone.R1",
+      "text": {
+        "pt-BR": "Depois da normalização, o valor tem 10 dígitos (fixo) ou 11 dígitos (móvel): um DDD de 2 dígitos e um número de assinante. Qualquer outro tamanho é inválido",
+        "en": "After normalisation, the value has 10 digits (fixed) or 11 digits (mobile): a 2-digit DDD and a subscriber number. Any other length is invalid"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a11",
+          "locator": "section A11 (8 and 9 digits after the DDD); C-NORM-7",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "phone.R2",
+      "text": {
+        "pt-BR": "Separadores são `(`, `)`, `-` e espaço, em qualquer posição, quantas vezes for. O `+` não é separador: só é aceito como o `+55` inicial removido pela R9. Qualquer outro `+` torna o valor inválido para `isValid` e `format`",
+        "en": "Separators are `(`, `)`, `-` and space, at any position, any number of times. `+` is not a separator: it is accepted only as the leading `+55` removed by R9. Any other `+` makes the value invalid for `isValid` and `format`"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "phone.R3",
+      "text": {
+        "pt-BR": "O DDD (os 2 primeiros dígitos da forma canônica) tem de ser um dos 67 códigos da tabela `areaCodes`, com a UF de cada código",
+        "en": "The DDD (the first 2 digits of the canonical form) must be one of the 67 codes in the table `areaCodes`, with the UF of each code"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a11",
+          "locator": "section A11 (67 DDDs; Res. 749 has no DDD list)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "phone.R4",
+      "text": {
+        "pt-BR": "Assinante móvel: 9 dígitos. Hoje (Res. 749/2022 art. 12 I a): primeiro dígito `7`, `8` ou `9` (SMP; `700` SMGS). A regra de 2027 (Res. 777/2025 art. 22) não está codificada: ver Ponto em aberto 9",
+        "en": "Mobile subscriber: 9 digits. Today (Res. 749/2022 art. 12 I a): first digit `7`, `8` or `9` (SMP; `700` SMGS). The 2027 rule (Res. 777/2025 art. 22) is not encoded: see Open point 9"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "anatel-res-749-2022",
+          "locator": "art. 12 I a",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "phone.R5",
+      "text": {
+        "pt-BR": "Assinante fixo: 8 dígitos. Hoje (Res. 749/2022 art. 11 I a): primeiro dígito `2` a `6` (STFC/SCM). A regra de 2027 (Res. 777/2025 art. 21) não está codificada: ver Ponto em aberto 9",
+        "en": "Fixed subscriber: 8 digits. Today (Res. 749/2022 art. 11 I a): first digit `2` to `6` (STFC/SCM). The 2027 rule (Res. 777/2025 art. 21) is not encoded: see Open point 9"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "anatel-res-749-2022",
+          "locator": "art. 11 I a",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "phone.R6",
+      "text": {
+        "pt-BR": "`isValid` é verdadeiro quando valem R1, R2 e R3 e o assinante cumpre R4 (9 dígitos) ou R5 (8 dígitos). Um valor de 10 dígitos com assinante no formato móvel, ou de 11 dígitos com assinante no formato fixo, é inválido. `isValid` não aceita números de serviço",
+        "en": "`isValid` is true when R1, R2 and R3 hold and the subscriber satisfies R4 (9 digits) or R5 (8 digits). A 10-digit value with a mobile-shaped subscriber, or an 11-digit value with a fixed-shaped subscriber, is invalid. `isValid` does not accept service numbers"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "phone.R8",
+      "text": {
+        "pt-BR": "A checagem de DDD é sempre ligada (DEC-18). `phone.isValid` não recebe `mode`. O modo estrito/permissivo da DEC-65 vale só para chaves Pix (`pixKey`)",
+        "en": "The DDD check is always on (DEC-18). `phone.isValid` takes no `mode`. The strict/permissive mode of DEC-65 applies to Pix keys only (`pixKey`)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "phone.R9",
+      "text": {
+        "pt-BR": "`removeInternationalDialingCode`: depois do trim, um `+55` inicial é removido e o resto do valor volta sem mudança (separadores mantidos). Um `55` sem `+` não é removido. Valor sem prefixo `+55` volta sem mudança. Valor vazio, ou sem nada depois da remoção, lança `invalid_input` (C-ERR-1)",
+        "en": "`removeInternationalDialingCode`: after trimming, a leading `+55` is removed and the rest of the value is returned unchanged (separators kept). A bare `55` is not removed. A value with no `+55` prefix is returned unchanged. An empty value, or one with nothing left after the removal, raises `invalid_input` (C-ERR-1)"
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "dr-a15",
+          "locator": "E.164 form (`+55`)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "phone.R10",
+      "text": {
+        "pt-BR": "`format` confere R1 e a regra do assinante (R4 ou R5). Não confere R3 (C-SIG-2: só forma). Devolve `DD NNNN-NNNN` (fixo) ou `DD NNNNN-NNNN` (móvel)",
+        "en": "`format` checks R1 and the subscriber rule (R4 or R5). It does not check R3 (C-SIG-2: shape only). It returns `DD NNNN-NNNN` (fixed) or `DD NNNNN-NNNN` (mobile)"
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "dr-a11",
+          "locator": "examples `11 3333-3333` and `11 99999-9999`",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "phone.R12",
+      "text": {
+        "pt-BR": "`generate` devolve um número móvel válido: DDD escolhido entre os 67 códigos, assinante com 9 dígitos começando por `9`. Sai na forma canônica, a menos que `formatted: true`. Só dados de teste: um número gerado pode pertencer a uma pessoa real",
+        "en": "`generate` returns a valid mobile number: a DDD chosen from the 67 codes, subscriber 9 digits starting with `9`. It is canonical unless `formatted: true`. Test data only: a generated number can belong to a real person"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor é um telefone válido pelo plano de numeração da Anatel.",
+        "en": "Tells whether the value is a valid phone number under the Anatel numbering plan."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "phone.R1",
+        "phone.R2",
+        "phone.R3",
+        "phone.R4",
+        "phone.R5",
+        "phone.R6",
+        "phone.R8"
+      ],
+      "errors": []
+    },
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Devolve a máscara de exibição de um telefone com forma válida.",
+        "en": "Returns the display mask of a phone number with a valid shape."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "phone.R1",
+        "phone.R2",
+        "phone.R4",
+        "phone.R5",
+        "phone.R10"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "generate": {
+      "kind": "generate",
+      "summary": {
+        "pt-BR": "Gera um telefone móvel válido. Só para dados de teste.",
+        "en": "Generates a valid mobile phone number. Test data only."
+      },
+      "params": [],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "phone.R12"
+      ],
+      "errors": [
+        "invalid_argument"
+      ],
+      "options": [
+        {
+          "name": "formatted",
+          "type": "bool",
+          "default": false,
+          "rule": "phone.R12"
+        }
+      ]
+    },
+    "removeInternationalDialingCode": {
+      "kind": "convert",
+      "summary": {
+        "pt-BR": "Tira o prefixo internacional `+55` de um telefone.",
+        "en": "Removes the international prefix `+55` from a phone number."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "phone.R9"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "phone.isValid.0001",
+      "fn": "phone.isValid",
+      "args": [
+        "11 3333-3333"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "phone.R1",
+        "phone.R3",
+        "phone.R5"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a11",
+        "locator": "section A11 example (fixed)"
+      }
+    },
+    {
+      "id": "phone.isValid.0002",
+      "fn": "phone.isValid",
+      "args": [
+        "11 99999-9999"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "phone.R1",
+        "phone.R3",
+        "phone.R4"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a11",
+        "locator": "section A11 example (mobile)"
+      }
+    },
+    {
+      "id": "phone.isValid.0003",
+      "fn": "phone.isValid",
+      "args": [
+        "(11) 99999-9999"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "phone.R1",
+        "phone.R2",
+        "phone.R3",
+        "phone.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R4"
+      }
+    },
+    {
+      "id": "phone.isValid.0004",
+      "fn": "phone.isValid",
+      "args": [
+        "12 99999-9999"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "phone.R3",
+        "phone.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R3"
+      }
+    },
+    {
+      "id": "phone.isValid.0005",
+      "fn": "phone.isValid",
+      "args": [
+        "55 3333-3333"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "phone.R3",
+        "phone.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R3"
+      }
+    },
+    {
+      "id": "phone.isValid.0006",
+      "fn": "phone.isValid",
+      "args": [
+        "11999999999"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "phone.R4",
+        "phone.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R4"
+      }
+    },
+    {
+      "id": "phone.isValid.0007",
+      "fn": "phone.isValid",
+      "args": [
+        "11 22222222"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "phone.R5",
+        "phone.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R5"
+      }
+    },
+    {
+      "id": "phone.isValid.0008",
+      "fn": "phone.isValid",
+      "args": [
+        "1133333333"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "phone.R5",
+        "phone.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R5"
+      }
+    },
+    {
+      "id": "phone.isValid.0009",
+      "fn": "phone.isValid",
+      "args": [
+        "11 6333-3333"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "phone.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R5"
+      }
+    },
+    {
+      "id": "phone.isValid.0010",
+      "fn": "phone.isValid",
+      "args": [
+        "11 1333-3333"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "phone.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R5"
+      }
+    },
+    {
+      "id": "phone.isValid.0011",
+      "fn": "phone.isValid",
+      "args": [
+        "11 7333-3333"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "phone.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R5"
+      }
+    },
+    {
+      "id": "phone.isValid.0012",
+      "fn": "phone.isValid",
+      "args": [
+        "11 9999-9999"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "phone.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R5"
+      }
+    },
+    {
+      "id": "phone.isValid.0013",
+      "fn": "phone.isValid",
+      "args": [
+        "11 66666-6666"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "phone.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R4"
+      }
+    },
+    {
+      "id": "phone.isValid.0014",
+      "fn": "phone.isValid",
+      "args": [
+        "1199999999"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "phone.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R6"
+      }
+    },
+    {
+      "id": "phone.isValid.0015",
+      "fn": "phone.isValid",
+      "args": [
+        "10 99999-9999"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "phone.R3",
+        "phone.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R3"
+      }
+    },
+    {
+      "id": "phone.isValid.0016",
+      "fn": "phone.isValid",
+      "args": [
+        "10998765432"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "phone.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R3"
+      }
+    },
+    {
+      "id": "phone.isValid.0017",
+      "fn": "phone.isValid",
+      "args": [
+        "+5510998765432"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "phone.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R2"
+      }
+    },
+    {
+      "id": "phone.isValid.0018",
+      "fn": "phone.isValid",
+      "args": [
+        "+55 11 99999-9999"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "phone.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "phone.R2"
+      }
+    },
+    {
+      "id": "phone.isValid.0019",
+      "fn": "phone.isValid",
+      "args": [
+        "+1 (2)99999-9999"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "phone.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "phone.R2"
+      }
+    },
+    {
+      "id": "phone.isValid.0020",
+      "fn": "phone.isValid",
+      "args": [
+        "11/3333-3333"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "phone.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "phone.R2"
+      }
+    },
+    {
+      "id": "phone.isValid.0021",
+      "fn": "phone.isValid",
+      "args": [
+        "011 99999-9999"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "phone.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R1"
+      }
+    },
+    {
+      "id": "phone.isValid.0022",
+      "fn": "phone.isValid",
+      "args": [
+        "119999999999"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "phone.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R1"
+      }
+    },
+    {
+      "id": "phone.isValid.0023",
+      "fn": "phone.isValid",
+      "args": [
+        "1133333"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "phone.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "phone.isValid.0024",
+      "fn": "phone.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "phone.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-1"
+      }
+    },
+    {
+      "id": "phone.isValid.0025",
+      "fn": "phone.isValid",
+      "args": [
+        "11 3333-333A"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "phone.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "phone.isValid.0026",
+      "fn": "phone.isValid",
+      "args": [
+        "１１ ９９９９９-９９９９"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "phone.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "phone.isValid.0027",
+      "fn": "phone.isValid",
+      "args": [
+        "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "phone.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "phone.generate.0001",
+      "fn": "phone.generate",
+      "args": [],
+      "expect": {
+        "property": {
+          "name": "generateIsValid"
+        }
+      },
+      "rules": [
+        "phone.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-5"
+      }
+    },
+    {
+      "id": "phone.generate.0002",
+      "fn": "phone.generate",
+      "args": [],
+      "expect": {
+        "matches": "^[0-9]{2}9[0-9]{8}$"
+      },
+      "rules": [
+        "phone.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      }
+    },
+    {
+      "id": "phone.generate.0003",
+      "fn": "phone.generate",
+      "args": [],
+      "expect": {
+        "matches": "^[0-9]{2} 9[0-9]{4}-[0-9]{4}$"
+      },
+      "rules": [
+        "phone.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      },
+      "options": {
+        "formatted": true
+      }
+    },
+    {
+      "id": "phone.generate.0004",
+      "fn": "phone.generate",
+      "args": [],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "phone.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-2"
+      },
+      "options": {
+        "formatted": "yes"
+      }
+    },
+    {
+      "id": "phone.generate.0005",
+      "fn": "phone.generate",
+      "args": [],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "phone.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-1"
+      },
+      "options": {
+        "mode": "strict"
+      },
+      "tags": [
+        "unknown-option"
+      ]
+    },
+    {
+      "id": "phone.format.0001",
+      "fn": "phone.format",
+      "args": [
+        "1133333333"
+      ],
+      "expect": {
+        "returns": "11 3333-3333"
+      },
+      "rules": [
+        "phone.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R10"
+      }
+    },
+    {
+      "id": "phone.format.0002",
+      "fn": "phone.format",
+      "args": [
+        "11999999999"
+      ],
+      "expect": {
+        "returns": "11 99999-9999"
+      },
+      "rules": [
+        "phone.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R10"
+      }
+    },
+    {
+      "id": "phone.format.0003",
+      "fn": "phone.format",
+      "args": [
+        "(11) 99999-9999"
+      ],
+      "expect": {
+        "returns": "11 99999-9999"
+      },
+      "rules": [
+        "phone.R10",
+        "phone.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R10"
+      }
+    },
+    {
+      "id": "phone.format.0004",
+      "fn": "phone.format",
+      "args": [
+        "1199999999"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "phone.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R10"
+      }
+    },
+    {
+      "id": "phone.format.0005",
+      "fn": "phone.format",
+      "args": [
+        "11 66666-6666"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "phone.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R10"
+      }
+    },
+    {
+      "id": "phone.format.0006",
+      "fn": "phone.format",
+      "args": [
+        "1133333"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "phone.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R1"
+      }
+    },
+    {
+      "id": "phone.format.0007",
+      "fn": "phone.format",
+      "args": [
+        "+55 11 99999-9999"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "phone.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "phone.R2"
+      }
+    },
+    {
+      "id": "phone.format.0008",
+      "fn": "phone.format",
+      "args": [
+        "11/3333-3333"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "phone.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "phone.R2"
+      }
+    },
+    {
+      "id": "phone.format.0009",
+      "fn": "phone.format",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "phone.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-1"
+      }
+    },
+    {
+      "id": "phone.removeInternationalDialingCode.0001",
+      "fn": "phone.removeInternationalDialingCode",
+      "args": [
+        "+55 11 99999-9999"
+      ],
+      "expect": {
+        "returns": "11 99999-9999"
+      },
+      "rules": [
+        "phone.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R9"
+      }
+    },
+    {
+      "id": "phone.removeInternationalDialingCode.0002",
+      "fn": "phone.removeInternationalDialingCode",
+      "args": [
+        "+5511999999999"
+      ],
+      "expect": {
+        "returns": "11999999999"
+      },
+      "rules": [
+        "phone.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R9"
+      }
+    },
+    {
+      "id": "phone.removeInternationalDialingCode.0003",
+      "fn": "phone.removeInternationalDialingCode",
+      "args": [
+        "+55 (11) 99999-9999"
+      ],
+      "expect": {
+        "returns": "(11) 99999-9999"
+      },
+      "rules": [
+        "phone.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R9"
+      }
+    },
+    {
+      "id": "phone.removeInternationalDialingCode.0004",
+      "fn": "phone.removeInternationalDialingCode",
+      "args": [
+        "55 3333-3333"
+      ],
+      "expect": {
+        "returns": "55 3333-3333"
+      },
+      "rules": [
+        "phone.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R9"
+      }
+    },
+    {
+      "id": "phone.removeInternationalDialingCode.0005",
+      "fn": "phone.removeInternationalDialingCode",
+      "args": [
+        "11 99999-9999"
+      ],
+      "expect": {
+        "returns": "11 99999-9999"
+      },
+      "rules": [
+        "phone.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R9"
+      }
+    },
+    {
+      "id": "phone.removeInternationalDialingCode.0006",
+      "fn": "phone.removeInternationalDialingCode",
+      "args": [
+        "  +55 11 99999-9999  "
+      ],
+      "expect": {
+        "returns": "11 99999-9999"
+      },
+      "rules": [
+        "phone.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "phone.removeInternationalDialingCode.0007",
+      "fn": "phone.removeInternationalDialingCode",
+      "args": [
+        "+1 (2)99999-9999"
+      ],
+      "expect": {
+        "returns": "+1 (2)99999-9999"
+      },
+      "rules": [
+        "phone.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R9"
+      }
+    },
+    {
+      "id": "phone.removeInternationalDialingCode.0008",
+      "fn": "phone.removeInternationalDialingCode",
+      "args": [
+        "+55"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "phone.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "phone.R9"
+      }
+    },
+    {
+      "id": "phone.removeInternationalDialingCode.0009",
+      "fn": "phone.removeInternationalDialingCode",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "phone.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-1"
+      }
+    }
+  ]
+}

@@ -88,3 +88,4 @@ No source we have contains a legal nature code or description. Every example tha
 4. **Filter on `list`.** Settled: `list` takes no filter; `listByCategory` is the filtered one (DEC-72).
 5. **Scope of the PDF.** Open: has the 2021 PDF been parsed into data? It is usable, but no data has been read from it yet. The other CONCLA files listed above are blocked, malformed or not needed for 2021.
 6. **Version in force.** Open: is 2021 the current CONCLA revision? No source we have checks whether a later revision replaced it. Confirm before the data is released.
+7. **Code format, seen in the PDF text (R7).** The PDF text prints each code as three digits, a hyphen and one more digit, for example `101-5 - Órgão Público do Poder Executivo Federal`. The last digit looks like a check digit. No source we have says what the canonical form is or how that digit is computed. This blocks every legalNature function, so no contract is written yet.

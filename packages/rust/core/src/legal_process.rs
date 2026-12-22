@@ -1,0 +1,159 @@
+//! CNJ unified process number, `NNNNNNN-DD.AAAA.J.TR.OOOO` (`legalProcess.R1`-`legalProcess.R9`).
+//!
+//! The two check digits (DD) are ISO 7064 MOD 97-10 over the other 18 digits (`legalProcess.R4`).
+//!
+//! ```
+//! use brasil_interface::legal_process;
+//! assert!(legal_process::is_valid("0122386-69.2025.1.00.0000"));
+//! assert_eq!(
+//!     legal_process::format("01223866920251000000").unwrap(),
+//!     "0122386-69.2025.1.00.0000"
+//! );
+//! ```
+
+use crate::check::text;
+use crate::norm::{canonical as normalise, mask};
+use crate::{Error, random};
+
+const SEPARATORS: [char; 3] = ['-', '.', ' '];
+const LENGTHS: [usize; 1] = [20];
+const MASK: &str = "ddddddd-dd.dddd.d.dd.dddd";
+
+/// Options for [`generate_with`]. The default is 20 digits.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct GenerateOptions {
+    /// Return the masked form `NNNNNNN-DD.AAAA.J.TR.OOOO`.
+    pub formatted: bool,
+}
+
+fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
+    normalise(
+        function,
+        value,
+        &SEPARATORS,
+        false,
+        &LENGTHS,
+        "legalProcess.R1",
+    )
+}
+
+/// `digits` read as one number, mod 97, one digit at a time so it never leaves `u32` range.
+fn mod97(digits: impl IntoIterator<Item = u32>) -> u32 {
+    digits.into_iter().fold(0, |r, d| (r * 10 + d) % 97)
+}
+
+/// The check (`legalProcess.R4`): `NNNNNNN AAAA J TR OOOO DD` as one number is 1 mod 97.
+/// `s` is a canonical 20-digit form.
+fn holds(s: &str) -> bool {
+    let (head, tail) = s.split_at(7);
+    let (check, rest) = tail.split_at(2);
+    let digits = head.chars().chain(rest.chars()).chain(check.chars());
+    mod97(digits.filter_map(|c| c.to_digit(10))) == 1
+}
+
+/// Whether `value` is a CNJ process number whose check digits pass (`legalProcess.R1`, `R2`, `R4`).
+///
+/// Never fails: any bad value gives `false`.
+#[must_use]
+pub fn is_valid(value: &str) -> bool {
+    canonical("legalProcess.isValid", value).is_ok_and(|s| holds(&s))
+}
+
+/// Mask a process number as `NNNNNNN-DD.AAAA.J.TR.OOOO` (`legalProcess.R8`). Checks the shape
+/// only, not the check digits.
+///
+/// # Errors
+///
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) (`legalProcess.R1`) when the value is not
+/// 20 digits after normalisation.
+pub fn format(value: &str) -> Result<String, Error> {
+    Ok(mask(MASK, &canonical("legalProcess.format", value)?))
+}
+
+/// A random process number with valid check digits, canonical form. Test data only (`legalProcess.R9`).
+#[must_use]
+pub fn generate() -> String {
+    generate_with(GenerateOptions::default())
+}
+
+/// [`generate`] with options. Test data only (`legalProcess.R9`).
+#[must_use]
+pub fn generate_with(options: GenerateOptions) -> String {
+    let head = random::digits(7);
+    let rest = random::digits(11);
+    let check = 98 - mod97(head.iter().chain(&rest).copied().chain([0, 0]));
+    let s = format!("{}{check:02}{}", text(&head), text(&rest));
+    if options.formatted { mask(MASK, &s) } else { s }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::error::invalid_input;
+
+    const FORMAT: &str = "legalProcess.format";
+
+    #[test]
+    fn accepts_numbers_with_valid_check_digits() {
+        for v in [
+            "0122386-69.2025.1.00.0000",
+            "5001972-51.2026.4.03.6316",
+            "0000100-34.2008.9.21.0000",
+            "0000100-52.2008.4.03.0000",
+            "1000046-98.2025.8.26.0000",
+            "1000046-01.2025.8.26.0000",
+            "0000073-01.2025.8.26.0000",
+            "0000086-00.2025.8.26.0000",
+            "0000060-99.2025.8.26.0000",
+            "01223866920251000000",
+            " 0122386-69.2025.1.00.0000 ",
+        ] {
+            assert!(is_valid(v), "{v}");
+        }
+    }
+
+    #[test]
+    fn rejects_wrong_check_digits_separators_and_shape() {
+        let too_long = "0".repeat(257);
+        for v in [
+            "0000100-15.2008.4.03.0000",
+            "0122386-00.2025.1.00.0000",
+            "0122386/69.2025.1.00.0000",
+            "0122386-69.2025.1.00.000",
+            "0122386-69.2025.1.0A.0000",
+            "０１２２３８６-６９.2025.1.00.0000",
+            "",
+            too_long.as_str(),
+        ] {
+            assert!(!is_valid(v), "{v}");
+        }
+    }
+
+    #[test]
+    fn format_masks_and_names_the_shape_rule() {
+        assert_eq!(
+            format("01223866920251000000").unwrap(),
+            "0122386-69.2025.1.00.0000"
+        );
+        assert_eq!(
+            format("00001001520084030000").unwrap(),
+            "0000100-15.2008.4.03.0000"
+        );
+        let r1 = Err(invalid_input(FORMAT, "legalProcess.R1"));
+        assert_eq!(format("0122386-69.2025.1.00.000"), r1);
+        assert_eq!(format("0122386/69.2025.1.00.0000"), r1);
+        assert_eq!(format(""), r1);
+    }
+
+    #[test]
+    fn generated_numbers_pass_the_check() {
+        for _ in 0..200 {
+            let canonical = generate();
+            assert!(is_valid(&canonical));
+            assert_eq!(canonical.len(), 20);
+            let formatted = generate_with(GenerateOptions { formatted: true });
+            assert!(is_valid(&formatted));
+            assert_eq!(formatted.len(), 25);
+        }
+    }
+}

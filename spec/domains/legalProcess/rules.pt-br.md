@@ -1,6 +1,6 @@
 # Número Único de Processo CNJ (`legalProcess`)
 
-> Catálogo (gerado, não editar): família `legal-and-registries` · `legalProcess.format` (consensus, cited, ainda sem contrato), `legalProcess.generate` (consensus, cited, ainda sem contrato), `legalProcess.getInfo` (pendente), `legalProcess.isValid` (consensus, cited, ainda sem contrato), `legalProcess.parse` (pendente)
+> Catálogo (gerado, não editar): família `legal-and-registries` · `legalProcess.format` (consensus, cited), `legalProcess.generate` (consensus, cited), `legalProcess.getInfo` (pendente), `legalProcess.isValid` (consensus, cited), `legalProcess.parse` (pendente)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

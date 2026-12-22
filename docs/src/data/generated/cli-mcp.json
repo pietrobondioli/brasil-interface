@@ -869,6 +869,79 @@
       "options": []
     },
     {
+      "id": "legalProcess.isValid",
+      "domain": "legalProcess",
+      "op": "isValid",
+      "slug": "legalprocess/isvalid",
+      "cliDomain": "legal-process",
+      "cliOp": "is-valid",
+      "usage": "brasili legal-process is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é um número de processo CNJ com dígitos verificadores corretos.",
+        "en": "Tells whether the value is a CNJ process number with correct check digits."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "legalProcess.format",
+      "domain": "legalProcess",
+      "op": "format",
+      "slug": "legalprocess/format",
+      "cliDomain": "legal-process",
+      "cliOp": "format",
+      "usage": "brasili legal-process format <value>",
+      "summary": {
+        "pt-BR": "Devolve a máscara `NNNNNNN-DD.AAAA.J.TR.OOOO` de um número com forma válida.",
+        "en": "Returns the mask `NNNNNNN-DD.AAAA.J.TR.OOOO` of a number with a valid shape."
+      },
+      "package": "core",
+      "kind": "format",
+      "mcpTool": "format",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "legalProcess.generate",
+      "domain": "legalProcess",
+      "op": "generate",
+      "slug": "legalprocess/generate",
+      "cliDomain": "legal-process",
+      "cliOp": "generate",
+      "usage": "brasili legal-process generate [--formatted]",
+      "summary": {
+        "pt-BR": "Gera um número de processo CNJ com dígitos verificadores corretos. Só para dados de teste.",
+        "en": "Generates a CNJ process number with correct check digits. Test data only."
+      },
+      "package": "core",
+      "kind": "generate",
+      "mcpTool": "generate",
+      "params": [],
+      "options": [
+        {
+          "name": "formatted",
+          "flag": "--formatted",
+          "type": "bool",
+          "default": false,
+          "choices": [],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
       "id": "municipality.getByCode",
       "domain": "municipality",
       "op": "getByCode",
@@ -914,6 +987,102 @@
         {
           "name": "uf",
           "type": "uf"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "phone.isValid",
+      "domain": "phone",
+      "op": "isValid",
+      "slug": "phone/isvalid",
+      "cliDomain": "phone",
+      "cliOp": "is-valid",
+      "usage": "brasili phone is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é um telefone válido pelo plano de numeração da Anatel.",
+        "en": "Tells whether the value is a valid phone number under the Anatel numbering plan."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "phone.format",
+      "domain": "phone",
+      "op": "format",
+      "slug": "phone/format",
+      "cliDomain": "phone",
+      "cliOp": "format",
+      "usage": "brasili phone format <value>",
+      "summary": {
+        "pt-BR": "Devolve a máscara de exibição de um telefone com forma válida.",
+        "en": "Returns the display mask of a phone number with a valid shape."
+      },
+      "package": "core",
+      "kind": "format",
+      "mcpTool": "format",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "phone.generate",
+      "domain": "phone",
+      "op": "generate",
+      "slug": "phone/generate",
+      "cliDomain": "phone",
+      "cliOp": "generate",
+      "usage": "brasili phone generate [--formatted]",
+      "summary": {
+        "pt-BR": "Gera um telefone móvel válido. Só para dados de teste.",
+        "en": "Generates a valid mobile phone number. Test data only."
+      },
+      "package": "core",
+      "kind": "generate",
+      "mcpTool": "generate",
+      "params": [],
+      "options": [
+        {
+          "name": "formatted",
+          "flag": "--formatted",
+          "type": "bool",
+          "default": false,
+          "choices": [],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
+      "id": "phone.removeInternationalDialingCode",
+      "domain": "phone",
+      "op": "removeInternationalDialingCode",
+      "slug": "phone/removeinternationaldialingcode",
+      "cliDomain": "phone",
+      "cliOp": "remove-international-dialing-code",
+      "usage": "brasili phone remove-international-dialing-code <value>",
+      "summary": {
+        "pt-BR": "Tira o prefixo internacional `+55` de um telefone.",
+        "en": "Removes the international prefix `+55` from a phone number."
+      },
+      "package": "core",
+      "kind": "convert",
+      "mcpTool": "convert",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
         }
       ],
       "options": []
@@ -1270,6 +1439,18 @@
           "slug": "ie/isvalid"
         },
         {
+          "id": "legalProcess.isValid",
+          "domain": "legalProcess",
+          "op": "isValid",
+          "slug": "legalprocess/isvalid"
+        },
+        {
+          "id": "phone.isValid",
+          "domain": "phone",
+          "op": "isValid",
+          "slug": "phone/isvalid"
+        },
+        {
           "id": "pis.isValid",
           "domain": "pis",
           "op": "isValid",
@@ -1326,6 +1507,18 @@
           "domain": "ie",
           "op": "format",
           "slug": "ie/format"
+        },
+        {
+          "id": "legalProcess.format",
+          "domain": "legalProcess",
+          "op": "format",
+          "slug": "legalprocess/format"
+        },
+        {
+          "id": "phone.format",
+          "domain": "phone",
+          "op": "format",
+          "slug": "phone/format"
         },
         {
           "id": "pis.format",
@@ -1412,6 +1605,18 @@
           "domain": "cpf",
           "op": "generate",
           "slug": "cpf/generate"
+        },
+        {
+          "id": "legalProcess.generate",
+          "domain": "legalProcess",
+          "op": "generate",
+          "slug": "legalprocess/generate"
+        },
+        {
+          "id": "phone.generate",
+          "domain": "phone",
+          "op": "generate",
+          "slug": "phone/generate"
         },
         {
           "id": "pis.generate",
@@ -1508,6 +1713,12 @@
           "domain": "currency",
           "op": "convertToWords",
           "slug": "currency/converttowords"
+        },
+        {
+          "id": "phone.removeInternationalDialingCode",
+          "domain": "phone",
+          "op": "removeInternationalDialingCode",
+          "slug": "phone/removeinternationaldialingcode"
         }
       ]
     },

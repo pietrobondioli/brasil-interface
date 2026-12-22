@@ -1,0 +1,780 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "legalProcess",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "Número de processo CNJ",
+    "en": "CNJ process number"
+  },
+  "summary": {
+    "pt-BR": "Número Único de Processos Judiciais (CNJ): 20 dígitos, com 2 dígitos verificadores (módulo 97).",
+    "en": "CNJ unified court case number: 20 digits, with 2 check digits (mod 97)."
+  },
+  "normalisation": {
+    "separators": [
+      "-",
+      ".",
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      20
+    ],
+    "padding": null,
+    "mask": null
+  },
+  "rules": [
+    {
+      "id": "legalProcess.R1",
+      "text": {
+        "pt-BR": "Depois da normalização o valor tem exatamente 20 dígitos ASCII, na ordem NNNNNNN, DD, AAAA, J, TR, OOOO (7, 2, 4, 1, 2, 4 dígitos). Qualquer outro tamanho ou caractere torna o valor inválido",
+        "en": "After normalisation the value is exactly 20 ASCII digits, in the order NNNNNNN, DD, AAAA, J, TR, OOOO (7, 2, 4, 1, 2, 4 digits). Any other length or character makes it invalid"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "res-cnj-65-2008",
+          "locator": "art. 1 §2 (layout as quoted in `dr-a19`); C-NORM-1, C-NORM-4, C-NORM-7",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "legalProcess.R2",
+      "text": {
+        "pt-BR": "Os separadores são `-`, `.` e espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido. `/` não é separador",
+        "en": "Separators are `-`, `.` and ASCII space, at any position. Any other character makes the value invalid. `/` is not a separator"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "legalProcess.R3",
+      "text": {
+        "pt-BR": "DD para geração. Passos: (1) escreva NNNNNNN, AAAA, J, TR, OOOO como dígitos nessa ordem e acrescente `00`. Esse número de 20 dígitos é N. (2) r = N mod 97. (3) DD = 98 - r, escrito com dois dígitos",
+        "en": "DD for generation. Steps: (1) write NNNNNNN, AAAA, J, TR, OOOO as digits in that order and append `00`. This 20-digit number is N. (2) r = N mod 97. (3) DD = 98 - r, written with two digits"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a19",
+          "locator": "section A19 (formula, quoting art. 1 §2)",
+          "status": "read"
+        },
+        {
+          "id": "res-cnj-65-2008",
+          "locator": "art. 1 §2 (module 97)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "legalProcess.R4",
+      "text": {
+        "pt-BR": "Conferência. Passos: (1) normalize (R1, R2). (2) Escreva NNNNNNN, AAAA, J, TR, OOOO e DD nessa ordem (DD por último, 20 dígitos). (3) Calcule o inteiro mod 97. (4) O valor passa se o resto for 1 (ISO 7064 MOD 97-10)",
+        "en": "Check. Steps: (1) normalise (R1, R2). (2) Write NNNNNNN, AAAA, J, TR, OOOO and DD in that order (DD last, 20 digits). (3) Compute the integer mod 97. (4) The value passes if the remainder is 1 (ISO 7064 MOD 97-10)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "res-cnj-65-2008",
+          "locator": "art. 1 §2 (module, read); `dr-a19` (order)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "legalProcess.R5",
+      "text": {
+        "pt-BR": "R4 é o mesmo teste que N x 100 + DD ≡ 1 (mod 97). A geração (R3) dá DD só de 02 a 98. Mas para três restos o R4 também passa outro DD: r = 0 passa 01 (e 98), r = 1 passa 00 (e 97), r = 96 passa 99 (e 02). `isValid` aceita esses casos: aplica o teste literal (DEC-40)",
+        "en": "R4 is the same test as N x 100 + DD ≡ 1 (mod 97). Generation (R3) gives DD from 02 to 98 only. But for three remainders R4 also passes a second DD: r = 0 passes 01 (and 98), r = 1 passes 00 (and 97), r = 96 passes 99 (and 02). `isValid` accepts them: it applies the literal test (DEC-40)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a19",
+          "locator": "section A19 (derived from R3 and R4)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "legalProcess.R6",
+      "text": {
+        "pt-BR": "`isValid` confere só os dígitos verificadores (R4). Não confere J, TR nem OOOO com a tabela de segmentos (R7)",
+        "en": "`isValid` checks the check digits only (R4). It does not check J, TR or OOOO against the segment table (R7)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "legalProcess.R8",
+      "text": {
+        "pt-BR": "`format` devolve a máscara `NNNNNNN-DD.AAAA.J.TR.OOOO` para um valor que cumpre R1 e R2. Não roda R4 (C-SIG-2)",
+        "en": "`format` returns the mask `NNNNNNN-DD.AAAA.J.TR.OOOO` for a value that passes R1 and R2. It does not run R4 (C-SIG-2)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a19",
+          "locator": "section A19 (mask)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "legalProcess.R9",
+      "text": {
+        "pt-BR": "`generate` devolve um valor de 20 dígitos que cumpre R1, R3 e R4. Vem na forma canônica salvo `formatted: true`, quando usa a máscara (R8). Os campos NNNNNNN, AAAA, J, TR, OOOO saem como dígitos aleatórios; a regra de escolha ainda não foi decidida (ponto em aberto 3). Só para teste: um número gerado pode coincidir com um processo real",
+        "en": "`generate` returns a 20-digit value that passes R1, R3 and R4. It is canonical unless `formatted: true`, then it uses the mask (R8). The fields NNNNNNN, AAAA, J, TR, OOOO are uniform random digits; the rule that chooses them is not yet decided (open point 3). Test data only: a generated number may match a real case"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor é um número de processo CNJ com dígitos verificadores corretos.",
+        "en": "Tells whether the value is a CNJ process number with correct check digits."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "legalProcess.R1",
+        "legalProcess.R2",
+        "legalProcess.R3",
+        "legalProcess.R4",
+        "legalProcess.R5",
+        "legalProcess.R6"
+      ],
+      "errors": []
+    },
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Devolve a máscara `NNNNNNN-DD.AAAA.J.TR.OOOO` de um número com forma válida.",
+        "en": "Returns the mask `NNNNNNN-DD.AAAA.J.TR.OOOO` of a number with a valid shape."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "legalProcess.R1",
+        "legalProcess.R2",
+        "legalProcess.R8"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "generate": {
+      "kind": "generate",
+      "summary": {
+        "pt-BR": "Gera um número de processo CNJ com dígitos verificadores corretos. Só para dados de teste.",
+        "en": "Generates a CNJ process number with correct check digits. Test data only."
+      },
+      "params": [],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "legalProcess.R3",
+        "legalProcess.R4",
+        "legalProcess.R8",
+        "legalProcess.R9"
+      ],
+      "errors": [
+        "invalid_argument"
+      ],
+      "options": [
+        {
+          "name": "formatted",
+          "type": "bool",
+          "default": false,
+          "rule": "legalProcess.R9"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "legalProcess.isValid.0001",
+      "fn": "legalProcess.isValid",
+      "args": [
+        "0122386-69.2025.1.00.0000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "legalProcess.R1",
+        "legalProcess.R2",
+        "legalProcess.R4"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a19",
+        "locator": "section A19 (STF number, ADI 7898)"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0002",
+      "fn": "legalProcess.isValid",
+      "args": [
+        "5001972-51.2026.4.03.6316"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "legalProcess.R1",
+        "legalProcess.R2",
+        "legalProcess.R4"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a19",
+        "locator": "section A19 (TRF3 process)"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0003",
+      "fn": "legalProcess.isValid",
+      "args": [
+        "0000100-34.2008.9.21.0000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "legalProcess.R1",
+        "legalProcess.R2",
+        "legalProcess.R4"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a19",
+        "locator": "section A19 (br-validators vector, its reference 17)"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0004",
+      "fn": "legalProcess.isValid",
+      "args": [
+        "0000100-52.2008.4.03.0000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "legalProcess.R3",
+        "legalProcess.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "legalProcess.R3"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0005",
+      "fn": "legalProcess.isValid",
+      "args": [
+        "0000100-15.2008.4.03.0000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "legalProcess.R4"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "res-cnj-65-2008",
+        "locator": "Anexos I a VII (must-fail canary, DEC-64)"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0006",
+      "fn": "legalProcess.isValid",
+      "args": [
+        "0122386-00.2025.1.00.0000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "legalProcess.R4",
+        "legalProcess.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "legalProcess.R5"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0007",
+      "fn": "legalProcess.isValid",
+      "args": [
+        "1000046-98.2025.8.26.0000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "legalProcess.R3",
+        "legalProcess.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "legalProcess.R3"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0008",
+      "fn": "legalProcess.isValid",
+      "args": [
+        "1000046-01.2025.8.26.0000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "legalProcess.R4",
+        "legalProcess.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "legalProcess.R5"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0009",
+      "fn": "legalProcess.isValid",
+      "args": [
+        "0000073-01.2025.8.26.0000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "legalProcess.R4",
+        "legalProcess.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "legalProcess.R5"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0010",
+      "fn": "legalProcess.isValid",
+      "args": [
+        "0000086-00.2025.8.26.0000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "legalProcess.R4",
+        "legalProcess.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "legalProcess.R5"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0011",
+      "fn": "legalProcess.isValid",
+      "args": [
+        "0000060-99.2025.8.26.0000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "legalProcess.R4",
+        "legalProcess.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "legalProcess.R5"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0012",
+      "fn": "legalProcess.isValid",
+      "args": [
+        "01223866920251000000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "legalProcess.R1",
+        "legalProcess.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "legalProcess.R1"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0013",
+      "fn": "legalProcess.isValid",
+      "args": [
+        "0122386-53.2025.0.00.0000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "legalProcess.R4",
+        "legalProcess.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "legalProcess.R4"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0014",
+      "fn": "legalProcess.isValid",
+      "args": [
+        " 0122386-69.2025.1.00.0000 "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "legalProcess.R2",
+        "legalProcess.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0015",
+      "fn": "legalProcess.isValid",
+      "args": [
+        "0122386/69.2025.1.00.0000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "legalProcess.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0016",
+      "fn": "legalProcess.isValid",
+      "args": [
+        "0122386-69.2025.1.00.000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "legalProcess.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "legalProcess.R1"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0017",
+      "fn": "legalProcess.isValid",
+      "args": [
+        "0122386-69.2025.1.0A.0000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "legalProcess.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0018",
+      "fn": "legalProcess.isValid",
+      "args": [
+        "０１２２３８６-６９.2025.1.00.0000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "legalProcess.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0019",
+      "fn": "legalProcess.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "legalProcess.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-1"
+      }
+    },
+    {
+      "id": "legalProcess.isValid.0020",
+      "fn": "legalProcess.isValid",
+      "args": [
+        "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "legalProcess.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "legalProcess.format.0001",
+      "fn": "legalProcess.format",
+      "args": [
+        "01223866920251000000"
+      ],
+      "expect": {
+        "returns": "0122386-69.2025.1.00.0000"
+      },
+      "rules": [
+        "legalProcess.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "legalProcess.R8"
+      }
+    },
+    {
+      "id": "legalProcess.format.0002",
+      "fn": "legalProcess.format",
+      "args": [
+        "00001001520084030000"
+      ],
+      "expect": {
+        "returns": "0000100-15.2008.4.03.0000"
+      },
+      "rules": [
+        "legalProcess.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "legalProcess.R8"
+      }
+    },
+    {
+      "id": "legalProcess.format.0003",
+      "fn": "legalProcess.format",
+      "args": [
+        " 0122386-69.2025.1.00.0000 "
+      ],
+      "expect": {
+        "returns": "0122386-69.2025.1.00.0000"
+      },
+      "rules": [
+        "legalProcess.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "legalProcess.format.0004",
+      "fn": "legalProcess.format",
+      "args": [
+        "0122386-69.2025.1.00.000"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "legalProcess.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "legalProcess.R1"
+      }
+    },
+    {
+      "id": "legalProcess.format.0005",
+      "fn": "legalProcess.format",
+      "args": [
+        "0122386/69.2025.1.00.0000"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "legalProcess.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "legalProcess.format.0006",
+      "fn": "legalProcess.format",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "legalProcess.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-1"
+      }
+    },
+    {
+      "id": "legalProcess.generate.0001",
+      "fn": "legalProcess.generate",
+      "args": [],
+      "expect": {
+        "property": {
+          "name": "generateIsValid"
+        }
+      },
+      "rules": [
+        "legalProcess.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-5"
+      }
+    },
+    {
+      "id": "legalProcess.generate.0002",
+      "fn": "legalProcess.generate",
+      "args": [],
+      "expect": {
+        "matches": "^[0-9]{20}$"
+      },
+      "rules": [
+        "legalProcess.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      }
+    },
+    {
+      "id": "legalProcess.generate.0003",
+      "fn": "legalProcess.generate",
+      "args": [],
+      "expect": {
+        "matches": "^[0-9]{7}-[0-9]{2}\\.[0-9]{4}\\.[0-9]\\.[0-9]{2}\\.[0-9]{4}$"
+      },
+      "rules": [
+        "legalProcess.R8",
+        "legalProcess.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      },
+      "options": {
+        "formatted": true
+      }
+    },
+    {
+      "id": "legalProcess.generate.0004",
+      "fn": "legalProcess.generate",
+      "args": [],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "legalProcess.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-2"
+      },
+      "options": {
+        "formatted": "yes"
+      }
+    },
+    {
+      "id": "legalProcess.generate.0005",
+      "fn": "legalProcess.generate",
+      "args": [],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "legalProcess.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-1"
+      },
+      "options": {
+        "mode": "strict"
+      },
+      "tags": [
+        "unknown-option"
+      ]
+    }
+  ]
+}

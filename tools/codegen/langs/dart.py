@@ -244,10 +244,14 @@ def pin(p: Package, d: model.Domain, f: model.Function) -> list[str]:
         body = [f"  {x}{'' if x.endswith('{') else ','}" for x in [*opened, *options]]
         opening = "{" if options and not params else ""
         typedef = [f"typedef Pin{stem} = {head}{opening}", *body, "});" if options else ");"]
-    const = f"const Pin{stem} pin{stem} = {alias(d)}.{names.camel(f.op)};"
-    if len(const) > WIDTH:
-        const = const.replace(" = ", " =\n    ")
-    return [*typedef, const]
+    target = f"{alias(d)}.{names.camel(f.op)}"
+    head = f"const Pin{stem} pin{stem} ="
+    const = f"{head} {target};"
+    if len(const) <= WIDTH:
+        return [*typedef, const]
+    if len(head) <= WIDTH:  # dart format's own break: after "=", indented four
+        return [*typedef, head, f"    {target};"]
+    return [*typedef, f"const Pin{stem}", f"pin{stem} = {target};"]
 
 
 def pins(p: Package, domains: list[model.Domain]) -> str:

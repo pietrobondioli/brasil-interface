@@ -16,7 +16,9 @@ defmodule BrasilInterface.Registry do
     "currency" => "Currency",
     "date" => "BrDate",
     "ie" => "Ie",
+    "legalProcess" => "LegalProcess",
     "municipality" => "Municipality",
+    "phone" => "Phone",
     "pis" => "Pis",
     "pixCode" => "PixCode",
     "renavam" => "Renavam",
@@ -208,6 +210,30 @@ defmodule BrasilInterface.Registry.Ie do
   def fetch(_id), do: :error
 end
 
+defmodule BrasilInterface.Registry.LegalProcess do
+  @moduledoc false
+
+  alias BrasilInterface.LegalProcess
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("legalProcess.isValid") do
+    call = fn [value], _o -> LegalProcess.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("legalProcess.format") do
+    call = fn [value], _o -> LegalProcess.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("legalProcess.generate") do
+    call = fn [], o -> LegalProcess.generate(o) end
+    {:ok, {call, [formatted: :boolean]}}
+  end
+
+  def fetch(_id), do: :error
+end
+
 defmodule BrasilInterface.Registry.Municipality do
   @moduledoc false
 
@@ -221,6 +247,35 @@ defmodule BrasilInterface.Registry.Municipality do
 
   def fetch("municipality.getCodeByName") do
     call = fn [name, uf], _o -> Municipality.get_code_by_name(name, uf) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Phone do
+  @moduledoc false
+
+  alias BrasilInterface.Phone
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("phone.isValid") do
+    call = fn [value], _o -> Phone.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("phone.format") do
+    call = fn [value], _o -> Phone.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("phone.generate") do
+    call = fn [], o -> Phone.generate(o) end
+    {:ok, {call, [formatted: :boolean]}}
+  end
+
+  def fetch("phone.removeInternationalDialingCode") do
+    call = fn [value], _o -> Phone.remove_international_dialing_code(value) end
     {:ok, {call, []}}
   end
 

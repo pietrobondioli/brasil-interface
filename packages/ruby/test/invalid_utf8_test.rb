@@ -17,6 +17,8 @@ class InvalidUtf8Test < Minitest::Test
     "Cnpj" => ->(v) { Cnpj.valid?(v) },
     "Cpf" => ->(v) { Cpf.valid?(v) },
     "Ie" => ->(v) { Ie.valid?(v, "SP") },
+    "LegalProcess" => ->(v) { LegalProcess.valid?(v) },
+    "Phone" => ->(v) { Phone.valid?(v) },
     "Pis" => ->(v) { Pis.valid?(v) },
     "PixCode" => ->(v) { PixCode.valid?(v) },
     "Renavam" => ->(v) { Renavam.valid?(v) },
@@ -28,7 +30,9 @@ class InvalidUtf8Test < Minitest::Test
     "a holiday uf" => ->(v) { BrDate.holiday?("2026-01-01", uf: v) },
     "an ie uf" => ->(v) { Ie.valid?("1", v) },
     "an amount" => ->(v) { Currency.format(v) },
-    "a cpf" => ->(v) { Cpf.format(v) }
+    "a cpf" => ->(v) { Cpf.format(v) },
+    "a phone" => ->(v) { Phone.format(v) },
+    "a legal process" => ->(v) { LegalProcess.format(v) }
   }.freeze
 
   PREDICATES.each do |name, call|

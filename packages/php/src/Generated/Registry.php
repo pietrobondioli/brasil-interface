@@ -13,7 +13,9 @@ use BrasilInterface\Cpf;
 use BrasilInterface\Currency;
 use BrasilInterface\Date;
 use BrasilInterface\Ie;
+use BrasilInterface\LegalProcess;
 use BrasilInterface\Municipality;
+use BrasilInterface\Phone;
 use BrasilInterface\Pis;
 use BrasilInterface\PixCode;
 use BrasilInterface\Renavam;
@@ -50,8 +52,15 @@ final class Registry
             'ie.isValid' => Ie::isValid(self::argText('ie.isValid', 'value', $args[0]), self::argText('ie.isValid', 'uf', $args[1]), mode: \BrasilInterface\Mode::from(self::text('ie.isValid', $options, 'mode', 'permissive'))),
             'ie.format' => Ie::format(self::argText('ie.format', 'value', $args[0]), self::argText('ie.format', 'uf', $args[1])),
             'ie.parse' => Ie::parse(self::argText('ie.parse', 'value', $args[0]), self::argText('ie.parse', 'uf', $args[1])),
+            'legalProcess.isValid' => LegalProcess::isValid(self::argText('legalProcess.isValid', 'value', $args[0])),
+            'legalProcess.format' => LegalProcess::format(self::argText('legalProcess.format', 'value', $args[0])),
+            'legalProcess.generate' => LegalProcess::generate(formatted: self::flag('legalProcess.generate', $options, 'formatted', false)),
             'municipality.getByCode' => Municipality::getByCode(self::argText('municipality.getByCode', 'code', $args[0])),
             'municipality.getCodeByName' => Municipality::getCodeByName(self::argText('municipality.getCodeByName', 'name', $args[0]), self::argText('municipality.getCodeByName', 'uf', $args[1])),
+            'phone.isValid' => Phone::isValid(self::argText('phone.isValid', 'value', $args[0])),
+            'phone.format' => Phone::format(self::argText('phone.format', 'value', $args[0])),
+            'phone.generate' => Phone::generate(formatted: self::flag('phone.generate', $options, 'formatted', false)),
+            'phone.removeInternationalDialingCode' => Phone::removeInternationalDialingCode(self::argText('phone.removeInternationalDialingCode', 'value', $args[0])),
             'pis.isValid' => Pis::isValid(self::argText('pis.isValid', 'value', $args[0])),
             'pis.format' => Pis::format(self::argText('pis.format', 'value', $args[0])),
             'pis.parse' => Pis::parse(self::argText('pis.parse', 'value', $args[0])),
@@ -93,8 +102,15 @@ final class Registry
         'ie.format' => [],
         'ie.isValid' => ['mode'],
         'ie.parse' => [],
+        'legalProcess.format' => [],
+        'legalProcess.generate' => ['formatted'],
+        'legalProcess.isValid' => [],
         'municipality.getByCode' => [],
         'municipality.getCodeByName' => [],
+        'phone.format' => [],
+        'phone.generate' => ['formatted'],
+        'phone.isValid' => [],
+        'phone.removeInternationalDialingCode' => [],
         'pis.format' => [],
         'pis.generate' => ['formatted'],
         'pis.isValid' => [],
