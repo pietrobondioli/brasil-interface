@@ -19,9 +19,17 @@
 
   # The API lists releases newest first. Pre-releases (a version with -) are skipped.
   if (-not $version) {
-    $list = Invoke-RestMethod $api -UseBasicParsing
+    $pin = "Set BRASILI_VERSION (for example '1.0.0') to skip this lookup."
+    try {
+      $list = Invoke-RestMethod $api -UseBasicParsing
+    } catch {
+      $code = if ($_.Exception.Response) { [int]$_.Exception.Response.StatusCode } else { 0 }
+      if ($code -eq 403 -or $code -eq 429) { throw "brasili: GitHub API rate limit reached (60 requests an hour per IP without a token). $pin" }
+      if ($code -eq 0) { throw "brasili: could not reach $api. $pin" }
+      throw "brasili: GitHub API answered HTTP $code. $pin"
+    }
     $tag = $list | Where-Object { $_.tag_name -match '^rust-cli-v\d+\.\d+\.\d+$' } | Select-Object -First 1
-    if (-not $tag) { throw "brasili: found no release (is api.github.com reachable?). Set BRASILI_VERSION to pin one." }
+    if (-not $tag) { throw "brasili: found no brasili release. $pin" }
     $version = $tag.tag_name.Substring('rust-cli-v'.Length)
   }
   $version = $version.TrimStart('v')

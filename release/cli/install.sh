@@ -24,15 +24,24 @@ main() {
     *) fail "no prebuilt binary for $(uname -s) $(uname -m). Try: cargo install brasili" ;;
   esac
 
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+
   # The API lists releases newest first. Pre-releases (a version with -) are skipped.
   if [ -z "$version" ]; then
-    version=$(curl -fsSL "$api" | grep -o '"tag_name": *"rust-cli-v[0-9.]*"' | head -1 | sed 's/.*rust-cli-v//; s/"$//')
-    [ -n "$version" ] || fail "found no release (is api.github.com reachable?). Pass a version: sh -s -- 1.0.0"
+    pin="Pin a version to skip this lookup: sh -s -- 1.0.0"
+    code=$(curl -sSL -o "$tmp/releases.json" -w '%{http_code}' "$api") || code=000
+    case "$code" in
+      200) ;;
+      403 | 429) fail "GitHub API rate limit reached (60 requests an hour per IP without a token). $pin" ;;
+      000) fail "could not reach $api. $pin" ;;
+      *) fail "GitHub API answered HTTP $code. $pin" ;;
+    esac
+    version=$(grep -o '"tag_name": *"rust-cli-v[0-9.]*"' "$tmp/releases.json" | head -1 | sed 's/.*rust-cli-v//; s/"$//')
+    [ -n "$version" ] || fail "found no brasili release. $pin"
   fi
   url=$releases/download/rust-cli-v${version#v}
   archive=brasili-$target.tar.gz
-  tmp=$(mktemp -d)
-  trap 'rm -rf "$tmp"' EXIT
 
   echo "Downloading $url/$archive"
   curl -fsSL -o "$tmp/$archive" "$url/$archive"
