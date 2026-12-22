@@ -7,6 +7,7 @@ Writes spec/catalog/catalog.md and line 3 (the catalog line) of every behaviour 
 Stdlib only.
 """
 
+import functools
 import hashlib
 import json
 import re
@@ -104,25 +105,34 @@ def parameter_name_errors() -> list[str]:
     ]
 
 
-CONVENTION_CITE = re.compile(r"C-[A-Z0-9-]+|DEC-\d+")  # the only ids a convention rule may cite (C-PROV-1)
+CONVENTION_ITEM = re.compile(r"C-[A-Z0-9-]+|DEC-\d+")  # a C-* or DEC-* id, the only ids a convention basis may hold
 
 
-def outside_cites(cell: str, names: set[str], src: set[str]) -> tuple[str, ...]:
-    """Return what a Source cell cites that a helper's convention rule may not (C-PROV-1).
+@functools.cache
+def function_ids() -> frozenset[str]:
+    """Return the function ids of the catalog, as `domain.op`."""
+    return frozenset(f["id"] for f in json.loads(CATALOG.read_text())["functions"])
 
-    Backticked tokens other than C-* ids, DEC-* ids and function names are refused, and so is any sources.json id
-    written without backticks.
+
+def outside_cites(cell: str) -> tuple[str, ...]:
+    """Return the items of a convention rule's basis cell that break DEC-150.
+
+    The whole cell must be a list of C-* ids, DEC-* ids and backticked catalog function names, separated by
+    commas or semicolons. Each item is matched in full; anything else (prose, a trailing period, a source id,
+    an unknown function) is returned. An empty tuple means the cell is allowed.
     """
-    backticked = re.findall(r"`([^`]+)`", cell)
-    bad = [t for t in backticked if not CONVENTION_CITE.fullmatch(t) and t not in names]
-    plain = re.sub(r"`[^`]*`", " ", cell)
-    bad += [w for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9.\-]*", plain) if w in src]
+    bad: list[str] = []
+    for item in (x.strip() for x in re.split(r"[,;]", cell)):
+        if CONVENTION_ITEM.fullmatch(item):
+            continue
+        if item.startswith("`") and item.endswith("`") and item[1:-1] in function_ids():
+            continue
+        bad.append(item or "(empty)")
     return tuple(bad)
 
 
-def rule_rows(domain: str, ops: list[str], src: set[str], lang: str) -> list[RuleRow]:
+def rule_rows(domain: str, ops: list[str], lang: str) -> list[RuleRow]:
     """Return the rule rows of one language's doc: (rule, ops, provenance, status, refused citations)."""
-    names = set(ops) | {f"{domain}.{o}" for o in ops}
     rows: list[RuleRow] = []
     for line in doc_path(domain, lang).read_text().splitlines():
         m = RULE_ROW.match(line)
@@ -135,7 +145,7 @@ def rule_rows(domain: str, ops: list[str], src: set[str], lang: str) -> list[Rul
         prov = cells[-2].split()[0] if cells[-2] else ""
         named = re.findall(r"\b(read|cited|unconfirmed)\b", cells[-1])  # the weakest status named in the cell counts
         status = max(named, key=RANK.__getitem__) if named else ""
-        rows.append((m.group(2), hit, prov, status, outside_cites(cells[-3], names, src)))
+        rows.append((m.group(2), hit, prov, status, outside_cites(cells[-3])))
     return rows
 
 
@@ -319,7 +329,7 @@ def domain_errors(d: str, dfs: list[Row], src: set[str], *, write: bool) -> list
     if not a:
         errs.append(f"{d}: no rule ids found")
     ops = [f["op"] for f in dfs]
-    rows = {lang: rule_rows(d, ops, src, lang) for lang in LANGS}
+    rows = {lang: rule_rows(d, ops, lang) for lang in LANGS}
     errs += written_errors(written, rows["en"])
     # C-DOC-1: pt-br is normative, so its provenance and source status must match the EN mirror too.
     keys = {lang: {(r[0], r[2], r[3], bool(r[4])) for r in rows[lang]} for lang in LANGS}
@@ -344,7 +354,7 @@ def errors(cat: Row, sources: list[Row], *, write: bool) -> list[str]:
     return errs
 
 
-def contract_errors(cat: Row, src: set[str]) -> list[str]:
+def contract_errors(cat: Row) -> list[str]:
     """Check that written functions have a contract, and that each rule a contract follows has a case."""
     contracts = {
         c["domain"]: c for c in (json.loads(p.read_text()) for p in sorted(SPEC.glob("domains/*/contract.json")))
@@ -361,7 +371,7 @@ def contract_errors(cat: Row, src: set[str]) -> list[str]:
         # A rule that only a held or pending function follows cannot have a case yet.
         follows = {
             f"{d}.{n}": ops
-            for n, ops, _, _, _ in rule_rows(d, [f["op"] for f in cat["functions"] if f["domain"] == d], src, "en")
+            for n, ops, _, _, _ in rule_rows(d, [f["op"] for f in cat["functions"] if f["domain"] == d], "en")
         }
         for r in c["rules"]:
             waits = follows.get(r["id"]) and not follows[r["id"]] & set(c["functions"])
@@ -521,7 +531,7 @@ def main() -> None:
     sources = json.loads(SOURCES.read_text())["sources"]
     errs = (
         errors(cat, sources, write=not check)
-        + contract_errors(cat, {s["id"] for s in sources})
+        + contract_errors(cat)
         + version_errors(cat)
         + evidence_errors(sources)
         + parameter_name_errors()

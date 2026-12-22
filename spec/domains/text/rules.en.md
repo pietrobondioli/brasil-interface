@@ -31,11 +31,11 @@ No C-NORM rule applies to the input: these helpers do not trim, do not cap the l
 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `text.R1` | `capitalize` maps the first code point to upper case, using the C-NORM-10 case pairs (ASCII `a`-`z` and the letter pairs of the table). Every other code point is returned unchanged, including the rest of the value | capitalize | C-NORM-10 (DEC-77) for the pairs; DEC-136 for the choice to change only the first letter | convention | - |
-| `text.R2` | `capitalize` uses the simple, locale-free mapping of C-NORM-10. No Turkish rule: `i` becomes `I` and dotless `ı` is not in the pairs | capitalize | C-NORM-10 (DEC-77) | convention | - |
-| `text.R3` | `removeAccents` folds the letters of the C-NORM-10 table to their base letter: `á à â ã ä` to `a`, `ç` to `c`, `é ê` to `e`, `í` to `i`, `ó ô õ` to `o`, `ú ü` to `u`, and the same in upper case. Nothing else folds | removeAccents | C-NORM-10 (DEC-77) | convention | - |
-| `text.R4` | No Unicode normalisation is done. A base letter followed by a combining mark (for example `a` and U+0301) does not fold, and the mark stays. A letter outside the table stays, for example `ß`, `ø`, `đ`, `æ`, `ñ`, `è` | removeAccents, capitalize | C-NORM-10 (DEC-77) | convention | - |
-| `text.R5` | Neither function raises an error for any string. An empty value returns an empty string | capitalize, removeAccents | C-SIG-1 (no check on the value) | convention | - |
+| `text.R1` | `capitalize` maps the first code point to upper case, using the C-NORM-10 case pairs (ASCII `a`-`z` and the letter pairs of the table). Every other code point is returned unchanged, including the rest of the value | capitalize | C-NORM-10, DEC-77, DEC-136 | convention | - |
+| `text.R2` | `capitalize` uses the simple, locale-free mapping of C-NORM-10. No Turkish rule: `i` becomes `I` and dotless `ı` is not in the pairs | capitalize | C-NORM-10, DEC-77 | convention | - |
+| `text.R3` | `removeAccents` folds the letters of the C-NORM-10 table to their base letter: `á à â ã ä` to `a`, `ç` to `c`, `é ê` to `e`, `í` to `i`, `ó ô õ` to `o`, `ú ü` to `u`, and the same in upper case. Nothing else folds | removeAccents | C-NORM-10, DEC-77 | convention | - |
+| `text.R4` | No Unicode normalisation is done. A base letter followed by a combining mark (for example `a` and U+0301) does not fold, and the mark stays. A letter outside the table stays, for example `ß`, `ø`, `đ`, `æ`, `ñ`, `è` | removeAccents, capitalize | C-NORM-10, DEC-77 | convention | - |
+| `text.R5` | Neither function raises an error for any string. An empty value returns an empty string | capitalize, removeAccents | C-SIG-1 | convention | - |
 
 Worked example: `removeAccents("ação")` gives `"acao"` (R3). `capitalize("josé da silva")` gives `"José da silva"` (R1): only the first letter changes, so `capitalize` does not make a title.
 

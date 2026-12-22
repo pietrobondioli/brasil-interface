@@ -4709,7 +4709,7 @@
    "hold": null,
    "doc": "pending",
    "provenance": "unverified",
-   "note": "Not read yet: the Correios range page shows a CAPTCHA before each lookup (DEC-135). Owner decision to ship cep.getState, 2026-12-22. doc pending."
+   "note": "Not read yet: the Correios range page shows a CAPTCHA before each lookup (DEC-135). Owner decision to ship cep.getState, 2026-12-22, and to credit Correios in NOTICE together with the table (DEC-135). doc pending."
   },
   {
    "id": "data.holidays",

@@ -31,11 +31,11 @@ Nenhuma regra C-NORM se aplica à entrada: estas funções não fazem trim, não
 
 | Id da regra | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `text.R1` | `capitalize` põe o primeiro ponto de código em maiúscula, pelos pares de caixa do C-NORM-10 (`a`-`z` ASCII e os pares de letras da tabela). Todo outro ponto de código volta sem mudança, inclusive o resto do valor | capitalize | C-NORM-10 (DEC-77) para os pares; DEC-136 para a escolha de mudar só a primeira letra | convention | - |
-| `text.R2` | `capitalize` usa o mapeamento simples e sem locale do C-NORM-10. Não há regra turca: `i` vira `I` e o `ı` sem ponto não está nos pares | capitalize | C-NORM-10 (DEC-77) | convention | - |
-| `text.R3` | `removeAccents` dobra as letras da tabela do C-NORM-10 para a letra base: `á à â ã ä` para `a`, `ç` para `c`, `é ê` para `e`, `í` para `i`, `ó ô õ` para `o`, `ú ü` para `u`, e o mesmo em maiúscula. Nada mais dobra | removeAccents | C-NORM-10 (DEC-77) | convention | - |
-| `text.R4` | Não há normalização Unicode. Uma letra base seguida de marca combinante (por exemplo `a` e U+0301) não dobra, e a marca fica. Letra fora da tabela fica, por exemplo `ß`, `ø`, `đ`, `æ`, `ñ`, `è` | removeAccents, capitalize | C-NORM-10 (DEC-77) | convention | - |
-| `text.R5` | Nenhuma das duas funções levanta erro para uma string. Valor vazio devolve string vazia | capitalize, removeAccents | C-SIG-1 (nenhuma conferência do valor) | convention | - |
+| `text.R1` | `capitalize` põe o primeiro ponto de código em maiúscula, pelos pares de caixa do C-NORM-10 (`a`-`z` ASCII e os pares de letras da tabela). Todo outro ponto de código volta sem mudança, inclusive o resto do valor | capitalize | C-NORM-10, DEC-77, DEC-136 | convention | - |
+| `text.R2` | `capitalize` usa o mapeamento simples e sem locale do C-NORM-10. Não há regra turca: `i` vira `I` e o `ı` sem ponto não está nos pares | capitalize | C-NORM-10, DEC-77 | convention | - |
+| `text.R3` | `removeAccents` dobra as letras da tabela do C-NORM-10 para a letra base: `á à â ã ä` para `a`, `ç` para `c`, `é ê` para `e`, `í` para `i`, `ó ô õ` para `o`, `ú ü` para `u`, e o mesmo em maiúscula. Nada mais dobra | removeAccents | C-NORM-10, DEC-77 | convention | - |
+| `text.R4` | Não há normalização Unicode. Uma letra base seguida de marca combinante (por exemplo `a` e U+0301) não dobra, e a marca fica. Letra fora da tabela fica, por exemplo `ß`, `ø`, `đ`, `æ`, `ñ`, `è` | removeAccents, capitalize | C-NORM-10, DEC-77 | convention | - |
+| `text.R5` | Nenhuma das duas funções levanta erro para uma string. Valor vazio devolve string vazia | capitalize, removeAccents | C-SIG-1 | convention | - |
 
 Exemplo trabalhado: `removeAccents("ação")` devolve `"acao"` (R3). `capitalize("josé da silva")` devolve `"José da silva"` (R1): só a primeira letra muda, então `capitalize` não faz um título.
 
