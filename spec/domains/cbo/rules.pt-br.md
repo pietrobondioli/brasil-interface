@@ -47,7 +47,7 @@ Um registro é `{code, title}`: o código de seis dígitos e o título como impr
 
 ## Normalização
 
-- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-4 e C-NORM-7.
+- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4 e C-NORM-7.
 - Separadores (C-NORM-3): o hífen só na forma impressa `NNNN-NN` (DEC-122). Espaço é separador em qualquer posição (DEC-11). Ponto é inválido.
 - Forma canônica: seis dígitos ASCII, por exemplo `010105`.
 - Máscara de exibição (`format`): `NNNN-NN`, como o MTE a imprime, por exemplo `0101-05`.

@@ -47,7 +47,7 @@ A record is `{code, title}`: the six-digit code and the title as printed.
 
 ## Normalisation
 
-- C-NORM-1, C-NORM-2, C-NORM-4 and C-NORM-7 apply.
+- C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4 and C-NORM-7 apply.
 - Separators (C-NORM-3): the hyphen only in the printed form `NNNN-NN` (DEC-122). A space is a separator at any position (DEC-11). A dot is invalid.
 - Canonical form: six ASCII digits, for example `010105`.
 - Display mask (`format`): `NNNN-NN`, as the MTE prints it, for example `0101-05`.
