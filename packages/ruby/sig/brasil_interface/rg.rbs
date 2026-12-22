@@ -1,0 +1,8 @@
+module BrasilInterface
+  module Rg
+    def self?.valid?: (value, value uf, ?check_digit: bool) -> bool
+    def self?.format: (value, value uf) -> String
+    def self?.parse: (value, value uf) -> String
+    def self?.generate: (?uf: value, ?formatted: bool) -> String
+  end
+end

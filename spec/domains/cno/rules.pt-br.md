@@ -1,6 +1,6 @@
 # CNO (`cno`)
 
-> Catálogo (gerado, não editar): família `check-digit-documents` · `cno.format` (consensus, cited, ainda sem contrato), `cno.isValid` (consensus, cited, ainda sem contrato), `cno.parse` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `check-digit-documents` · `cno.format` (consensus, cited), `cno.isValid` (consensus, cited), `cno.parse` (official, read)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

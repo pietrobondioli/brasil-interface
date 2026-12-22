@@ -15,7 +15,7 @@ fn right(kind: Kind) -> Value {
         Kind::Text => json!("x"),
         Kind::Int => json!(1),
         Kind::Record => json!({ "pixKey": "k", "merchantName": "n", "merchantCity": "c" }),
-        Kind::Flag => json!(true),
+        Kind::Flag | Kind::Unset => json!(true),
     }
 }
 

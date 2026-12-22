@@ -1,0 +1,14 @@
+module BrasilInterface
+  module Caepf
+    private def self.broken_rule: (value value) -> String
+    private def broken_rule: (value value) -> String
+    private def self.check_digit: (Integer total) -> Integer
+    private def check_digit: (Integer total) -> Integer
+    private def self.check_digits_ok?: (String s) -> bool
+    private def check_digits_ok?: (String s) -> bool
+    SHAPE: Normalise::Shape
+    MASK: String
+    W1: Array[Integer]
+    W2: Array[Integer]
+  end
+end

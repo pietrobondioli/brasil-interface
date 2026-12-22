@@ -14,6 +14,12 @@ internal delegate bool PinBoletoIsValid(string? value);
 internal delegate string PinBoletoParse(string? value);
 internal delegate BoletoInfo PinBoletoGetInfo(string? value);
 internal delegate BoletoInfo PinBoletoGetInfoWithOptions(string? value, Boleto.GetInfoOptions? options);
+internal delegate bool PinCaepfIsValid(string? value);
+internal delegate string PinCaepfFormat(string? value);
+internal delegate string PinCaepfParse(string? value);
+internal delegate bool PinCeiIsValid(string? value);
+internal delegate string PinCeiFormat(string? value);
+internal delegate string PinCeiParse(string? value);
 internal delegate bool PinCepIsValid(string? value);
 internal delegate string PinCepFormat(string? value);
 internal delegate string PinCepGenerate();
@@ -21,6 +27,9 @@ internal delegate string PinCepGenerateWithOptions(Cep.GenerateOptions? options)
 internal delegate bool PinCnhIsValid(string? value);
 internal delegate string PinCnhParse(string? value);
 internal delegate string PinCnhGenerate();
+internal delegate bool PinCnoIsValid(string? value);
+internal delegate string PinCnoFormat(string? value);
+internal delegate string PinCnoParse(string? value);
 internal delegate bool PinCnpjIsValid(string? value);
 internal delegate string PinCnpjFormat(string? value);
 internal delegate string PinCnpjParse(string? value);
@@ -72,6 +81,12 @@ internal delegate PixCodeInfo PinPixCodeGetInfo(string? value);
 internal delegate string PinPixCodeBuild(PixCodeInput? fields);
 internal delegate bool PinRenavamIsValid(string? value);
 internal delegate string PinRenavamGenerate();
+internal delegate bool PinRgIsValid(string? value, string? uf);
+internal delegate bool PinRgIsValidWithOptions(string? value, string? uf, Rg.IsValidOptions? options);
+internal delegate string PinRgFormat(string? value, string? uf);
+internal delegate string PinRgParse(string? value, string? uf);
+internal delegate string PinRgGenerate();
+internal delegate string PinRgGenerateWithOptions(Rg.GenerateOptions? options);
 internal delegate bool PinVoterIdIsValid(string? value);
 internal delegate bool PinVoterIdIsValidWithOptions(string? value, VoterId.IsValidOptions? options);
 internal delegate string PinVoterIdParse(string? value);
@@ -84,6 +99,12 @@ internal static class Pins
     internal static readonly PinBoletoParse BoletoParse = Boleto.Parse;
     internal static readonly PinBoletoGetInfo BoletoGetInfo = Boleto.GetInfo;
     internal static readonly PinBoletoGetInfoWithOptions BoletoGetInfoWithOptions = Boleto.GetInfo;
+    internal static readonly PinCaepfIsValid CaepfIsValid = Caepf.IsValid;
+    internal static readonly PinCaepfFormat CaepfFormat = Caepf.Format;
+    internal static readonly PinCaepfParse CaepfParse = Caepf.Parse;
+    internal static readonly PinCeiIsValid CeiIsValid = Cei.IsValid;
+    internal static readonly PinCeiFormat CeiFormat = Cei.Format;
+    internal static readonly PinCeiParse CeiParse = Cei.Parse;
     internal static readonly PinCepIsValid CepIsValid = Cep.IsValid;
     internal static readonly PinCepFormat CepFormat = Cep.Format;
     internal static readonly PinCepGenerate CepGenerate = Cep.Generate;
@@ -91,6 +112,9 @@ internal static class Pins
     internal static readonly PinCnhIsValid CnhIsValid = Cnh.IsValid;
     internal static readonly PinCnhParse CnhParse = Cnh.Parse;
     internal static readonly PinCnhGenerate CnhGenerate = Cnh.Generate;
+    internal static readonly PinCnoIsValid CnoIsValid = Cno.IsValid;
+    internal static readonly PinCnoFormat CnoFormat = Cno.Format;
+    internal static readonly PinCnoParse CnoParse = Cno.Parse;
     internal static readonly PinCnpjIsValid CnpjIsValid = Cnpj.IsValid;
     internal static readonly PinCnpjFormat CnpjFormat = Cnpj.Format;
     internal static readonly PinCnpjParse CnpjParse = Cnpj.Parse;
@@ -142,6 +166,12 @@ internal static class Pins
     internal static readonly PinPixCodeBuild PixCodeBuild = PixCode.Build;
     internal static readonly PinRenavamIsValid RenavamIsValid = Renavam.IsValid;
     internal static readonly PinRenavamGenerate RenavamGenerate = Renavam.Generate;
+    internal static readonly PinRgIsValid RgIsValid = Rg.IsValid;
+    internal static readonly PinRgIsValidWithOptions RgIsValidWithOptions = Rg.IsValid;
+    internal static readonly PinRgFormat RgFormat = Rg.Format;
+    internal static readonly PinRgParse RgParse = Rg.Parse;
+    internal static readonly PinRgGenerate RgGenerate = Rg.Generate;
+    internal static readonly PinRgGenerateWithOptions RgGenerateWithOptions = Rg.Generate;
     internal static readonly PinVoterIdIsValid VoterIdIsValid = VoterId.IsValid;
     internal static readonly PinVoterIdIsValidWithOptions VoterIdIsValidWithOptions = VoterId.IsValid;
     internal static readonly PinVoterIdParse VoterIdParse = VoterId.Parse;
@@ -159,12 +189,21 @@ internal static class Registry
             ["boleto.getInfo"] = ["asOf"],
             ["boleto.isValid"] = [],
             ["boleto.parse"] = [],
+            ["caepf.format"] = [],
+            ["caepf.isValid"] = [],
+            ["caepf.parse"] = [],
+            ["cei.format"] = [],
+            ["cei.isValid"] = [],
+            ["cei.parse"] = [],
             ["cep.format"] = [],
             ["cep.generate"] = ["formatted"],
             ["cep.isValid"] = [],
             ["cnh.generate"] = [],
             ["cnh.isValid"] = [],
             ["cnh.parse"] = [],
+            ["cno.format"] = [],
+            ["cno.isValid"] = [],
+            ["cno.parse"] = [],
             ["cnpj.format"] = [],
             ["cnpj.generate"] = ["formatted"],
             ["cnpj.isValid"] = [],
@@ -205,6 +244,10 @@ internal static class Registry
             ["pixCode.isValid"] = [],
             ["renavam.generate"] = [],
             ["renavam.isValid"] = [],
+            ["rg.format"] = [],
+            ["rg.generate"] = ["formatted", "uf"],
+            ["rg.isValid"] = ["checkDigit"],
+            ["rg.parse"] = [],
             ["voterId.generate"] = [],
             ["voterId.getInfo"] = [],
             ["voterId.isValid"] = ["mode"],
@@ -217,12 +260,21 @@ internal static class Registry
             ["boleto.isValid"] = r => Boleto.IsValid(Args.Str(r, 0)),
             ["boleto.parse"] = r => Boleto.Parse(Args.Str(r, 0)),
             ["boleto.getInfo"] = r => Boleto.GetInfo(Args.Str(r, 0), new Boleto.GetInfoOptions { AsOf = Args.Text(r, "asOf") }),
+            ["caepf.isValid"] = r => Caepf.IsValid(Args.Str(r, 0)),
+            ["caepf.format"] = r => Caepf.Format(Args.Str(r, 0)),
+            ["caepf.parse"] = r => Caepf.Parse(Args.Str(r, 0)),
+            ["cei.isValid"] = r => Cei.IsValid(Args.Str(r, 0)),
+            ["cei.format"] = r => Cei.Format(Args.Str(r, 0)),
+            ["cei.parse"] = r => Cei.Parse(Args.Str(r, 0)),
             ["cep.isValid"] = r => Cep.IsValid(Args.Str(r, 0)),
             ["cep.format"] = r => Cep.Format(Args.Str(r, 0)),
             ["cep.generate"] = r => Cep.Generate(new Cep.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
             ["cnh.isValid"] = r => Cnh.IsValid(Args.Str(r, 0)),
             ["cnh.parse"] = r => Cnh.Parse(Args.Str(r, 0)),
             ["cnh.generate"] = r => Cnh.Generate(),
+            ["cno.isValid"] = r => Cno.IsValid(Args.Str(r, 0)),
+            ["cno.format"] = r => Cno.Format(Args.Str(r, 0)),
+            ["cno.parse"] = r => Cno.Parse(Args.Str(r, 0)),
             ["cnpj.isValid"] = r => Cnpj.IsValid(Args.Str(r, 0)),
             ["cnpj.format"] = r => Cnpj.Format(Args.Str(r, 0)),
             ["cnpj.parse"] = r => Cnpj.Parse(Args.Str(r, 0)),
@@ -263,6 +315,10 @@ internal static class Registry
             ["pixCode.build"] = r => PixCode.Build(Args.Record<PixCodeInput>(r, 0)),
             ["renavam.isValid"] = r => Renavam.IsValid(Args.Str(r, 0)),
             ["renavam.generate"] = r => Renavam.Generate(),
+            ["rg.isValid"] = r => Rg.IsValid(Args.Str(r, 0), Args.Str(r, 1), new Rg.IsValidOptions { CheckDigit = Args.Flag(r, "checkDigit", true) }),
+            ["rg.format"] = r => Rg.Format(Args.Str(r, 0), Args.Str(r, 1)),
+            ["rg.parse"] = r => Rg.Parse(Args.Str(r, 0), Args.Str(r, 1)),
+            ["rg.generate"] = r => Rg.Generate(new Rg.GenerateOptions { Uf = Args.Text(r, "uf"), Formatted = Args.Flag(r, "formatted", false) }),
             ["voterId.isValid"] = r => VoterId.IsValid(Args.Str(r, 0), new VoterId.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
             ["voterId.parse"] = r => VoterId.Parse(Args.Str(r, 0)),
             ["voterId.generate"] = r => VoterId.Generate(),

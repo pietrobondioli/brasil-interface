@@ -5,8 +5,11 @@ package br.com.brasilinterface.conformance;
 import br.com.brasilinterface.Boleto;
 import br.com.brasilinterface.BrCurrency;
 import br.com.brasilinterface.BrDate;
+import br.com.brasilinterface.Caepf;
+import br.com.brasilinterface.Cei;
 import br.com.brasilinterface.Cep;
 import br.com.brasilinterface.Cnh;
+import br.com.brasilinterface.Cno;
 import br.com.brasilinterface.Cnpj;
 import br.com.brasilinterface.Cpf;
 import br.com.brasilinterface.Email;
@@ -21,6 +24,7 @@ import br.com.brasilinterface.Pis;
 import br.com.brasilinterface.PixCode;
 import br.com.brasilinterface.PlateFormat;
 import br.com.brasilinterface.Renavam;
+import br.com.brasilinterface.Rg;
 import br.com.brasilinterface.VoterId;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -38,12 +42,21 @@ final class Generated {
           Map.entry("boleto.getInfo", Set.of("asOf")),
           Map.entry("boleto.isValid", Set.of()),
           Map.entry("boleto.parse", Set.of()),
+          Map.entry("caepf.format", Set.of()),
+          Map.entry("caepf.isValid", Set.of()),
+          Map.entry("caepf.parse", Set.of()),
+          Map.entry("cei.format", Set.of()),
+          Map.entry("cei.isValid", Set.of()),
+          Map.entry("cei.parse", Set.of()),
           Map.entry("cep.format", Set.of()),
           Map.entry("cep.generate", Set.of("formatted")),
           Map.entry("cep.isValid", Set.of()),
           Map.entry("cnh.generate", Set.of()),
           Map.entry("cnh.isValid", Set.of()),
           Map.entry("cnh.parse", Set.of()),
+          Map.entry("cno.format", Set.of()),
+          Map.entry("cno.isValid", Set.of()),
+          Map.entry("cno.parse", Set.of()),
           Map.entry("cnpj.format", Set.of()),
           Map.entry("cnpj.generate", Set.of("formatted")),
           Map.entry("cnpj.isValid", Set.of()),
@@ -84,6 +97,10 @@ final class Generated {
           Map.entry("pixCode.isValid", Set.of()),
           Map.entry("renavam.generate", Set.of()),
           Map.entry("renavam.isValid", Set.of()),
+          Map.entry("rg.format", Set.of()),
+          Map.entry("rg.generate", Set.of("formatted", "uf")),
+          Map.entry("rg.isValid", Set.of("checkDigit")),
+          Map.entry("rg.parse", Set.of()),
           Map.entry("voterId.generate", Set.of()),
           Map.entry("voterId.getInfo", Set.of()),
           Map.entry("voterId.isValid", Set.of("mode")),
@@ -94,12 +111,21 @@ final class Generated {
       case "boleto.isValid" -> boletoIsValid(args);
       case "boleto.parse" -> boletoParse(args);
       case "boleto.getInfo" -> boletoGetInfo(args, o);
+      case "caepf.isValid" -> caepfIsValid(args);
+      case "caepf.format" -> caepfFormat(args);
+      case "caepf.parse" -> caepfParse(args);
+      case "cei.isValid" -> ceiIsValid(args);
+      case "cei.format" -> ceiFormat(args);
+      case "cei.parse" -> ceiParse(args);
       case "cep.isValid" -> cepIsValid(args);
       case "cep.format" -> cepFormat(args);
       case "cep.generate" -> cepGenerate(o);
       case "cnh.isValid" -> cnhIsValid(args);
       case "cnh.parse" -> cnhParse(args);
       case "cnh.generate" -> cnhGenerate();
+      case "cno.isValid" -> cnoIsValid(args);
+      case "cno.format" -> cnoFormat(args);
+      case "cno.parse" -> cnoParse(args);
       case "cnpj.isValid" -> cnpjIsValid(args);
       case "cnpj.format" -> cnpjFormat(args);
       case "cnpj.parse" -> cnpjParse(args);
@@ -140,6 +166,10 @@ final class Generated {
       case "pixCode.build" -> pixCodeBuild(args);
       case "renavam.isValid" -> renavamIsValid(args);
       case "renavam.generate" -> renavamGenerate();
+      case "rg.isValid" -> rgIsValid(args, o);
+      case "rg.format" -> rgFormat(args);
+      case "rg.parse" -> rgParse(args);
+      case "rg.generate" -> rgGenerate(o);
       case "voterId.isValid" -> voterIdIsValid(args, o);
       case "voterId.parse" -> voterIdParse(args);
       case "voterId.generate" -> voterIdGenerate();
@@ -165,6 +195,36 @@ final class Generated {
     var options = b.build();
     var result = Boleto.getInfo(value, options);
     return boletoInfoJson(result);
+  }
+
+  private static @Nullable Object caepfIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Caepf.isValid(value);
+  }
+
+  private static @Nullable Object caepfFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Caepf.format(value);
+  }
+
+  private static @Nullable Object caepfParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Caepf.parse(value);
+  }
+
+  private static @Nullable Object ceiIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cei.isValid(value);
+  }
+
+  private static @Nullable Object ceiFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cei.format(value);
+  }
+
+  private static @Nullable Object ceiParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cei.parse(value);
   }
 
   private static @Nullable Object cepIsValid(List<?> args) {
@@ -196,6 +256,21 @@ final class Generated {
 
   private static @Nullable Object cnhGenerate() {
     return Cnh.generate();
+  }
+
+  private static @Nullable Object cnoIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cno.isValid(value);
+  }
+
+  private static @Nullable Object cnoFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cno.format(value);
+  }
+
+  private static @Nullable Object cnoParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cno.parse(value);
   }
 
   private static @Nullable Object cnpjIsValid(List<?> args) {
@@ -434,6 +509,35 @@ final class Generated {
 
   private static @Nullable Object renavamGenerate() {
     return Renavam.generate();
+  }
+
+  private static @Nullable Object rgIsValid(List<?> args, Map<?, ?> o) {
+    var value = Adapter.text(args, 0);
+    var uf = Adapter.text(args, 1);
+    var b = Rg.IsValidOptions.builder();
+    Adapter.flag("rg.isValid", o, "checkDigit").ifPresent(b::checkDigit);
+    var options = b.build();
+    return Rg.isValid(value, uf, options);
+  }
+
+  private static @Nullable Object rgFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var uf = Adapter.text(args, 1);
+    return Rg.format(value, uf);
+  }
+
+  private static @Nullable Object rgParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var uf = Adapter.text(args, 1);
+    return Rg.parse(value, uf);
+  }
+
+  private static @Nullable Object rgGenerate(Map<?, ?> o) {
+    var b = Rg.GenerateOptions.builder();
+    Adapter.string("rg.generate", o, "uf").ifPresent(b::uf);
+    Adapter.flag("rg.generate", o, "formatted").ifPresent(b::formatted);
+    var options = b.build();
+    return Rg.generate(options);
   }
 
   private static @Nullable Object voterIdIsValid(List<?> args, Map<?, ?> o) {

@@ -405,6 +405,64 @@ fn the_cep_email_and_plate_functions_reach_the_library() -> TestResult {
 }
 
 #[test]
+fn the_caepf_cei_cno_and_rg_functions_reach_the_library() -> TestResult {
+    let mut session = Session::start(&[])?;
+    for (tool, arguments, want) in [
+        (
+            "validate",
+            json!({ "domain": "caepf", "op": "isValid", "args": ["12345678900100"] }),
+            json!(true),
+        ),
+        (
+            "validate",
+            json!({ "domain": "cei", "op": "isValid", "args": ["212345678916"] }),
+            json!(true),
+        ),
+        (
+            "format",
+            json!({ "domain": "cno", "op": "format", "args": ["212345678916"] }),
+            json!("21.234.56789/16"),
+        ),
+        (
+            "validate",
+            json!({ "domain": "rg", "op": "isValid", "args": ["24.598.981-1", "SP"], "options": { "checkDigit": true } }),
+            json!(false),
+        ),
+        (
+            "format",
+            json!({ "domain": "rg", "op": "format", "args": ["27998111", "MG"] }),
+            json!("M27998111"),
+        ),
+    ] {
+        assert_eq!(session.value(tool, &arguments)?, want, "{arguments}");
+    }
+    for (tool, arguments, kind) in [
+        (
+            "format",
+            json!({ "domain": "caepf", "op": "format", "args": ["123"] }),
+            "invalid_input",
+        ),
+        (
+            "validate",
+            json!({ "domain": "rg", "op": "isValid", "args": ["1234567890", "RS"], "options": { "checkDigit": true } }),
+            "unsupported",
+        ),
+        (
+            "format",
+            json!({ "domain": "rg", "op": "format", "args": ["12030001", "XX"] }),
+            "invalid_argument",
+        ),
+    ] {
+        assert_eq!(
+            session.error(tool, &arguments)?["kind"],
+            kind,
+            "{arguments}"
+        );
+    }
+    Ok(())
+}
+
+#[test]
 fn api_call_is_refused_without_the_flag() -> TestResult {
     let error = Session::start(&[])?.error(
         "api_call",

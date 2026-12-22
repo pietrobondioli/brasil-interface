@@ -5,8 +5,11 @@ package br.com.brasilinterface.conformance;
 import br.com.brasilinterface.Boleto;
 import br.com.brasilinterface.BrCurrency;
 import br.com.brasilinterface.BrDate;
+import br.com.brasilinterface.Caepf;
+import br.com.brasilinterface.Cei;
 import br.com.brasilinterface.Cep;
 import br.com.brasilinterface.Cnh;
+import br.com.brasilinterface.Cno;
 import br.com.brasilinterface.Cnpj;
 import br.com.brasilinterface.Cpf;
 import br.com.brasilinterface.Email;
@@ -18,6 +21,7 @@ import br.com.brasilinterface.Phone;
 import br.com.brasilinterface.Pis;
 import br.com.brasilinterface.PixCode;
 import br.com.brasilinterface.Renavam;
+import br.com.brasilinterface.Rg;
 import br.com.brasilinterface.VoterId;
 import java.util.List;
 import java.util.Optional;
@@ -38,6 +42,12 @@ final class Pins {
   static final Function<String, Boleto.BoletoInfo> BOLETO_GET_INFO = Boleto::getInfo;
   static final BiFunction<String, Boleto.GetInfoOptions, Boleto.BoletoInfo>
       BOLETO_GET_INFO_WITH_OPTIONS = Boleto::getInfo;
+  static final Function<String, Boolean> CAEPF_IS_VALID = Caepf::isValid;
+  static final Function<String, String> CAEPF_FORMAT = Caepf::format;
+  static final Function<String, String> CAEPF_PARSE = Caepf::parse;
+  static final Function<String, Boolean> CEI_IS_VALID = Cei::isValid;
+  static final Function<String, String> CEI_FORMAT = Cei::format;
+  static final Function<String, String> CEI_PARSE = Cei::parse;
   static final Function<String, Boolean> CEP_IS_VALID = Cep::isValid;
   static final Function<String, String> CEP_FORMAT = Cep::format;
   static final Supplier<String> CEP_GENERATE = Cep::generate;
@@ -45,6 +55,9 @@ final class Pins {
   static final Function<String, Boolean> CNH_IS_VALID = Cnh::isValid;
   static final Function<String, String> CNH_PARSE = Cnh::parse;
   static final Supplier<String> CNH_GENERATE = Cnh::generate;
+  static final Function<String, Boolean> CNO_IS_VALID = Cno::isValid;
+  static final Function<String, String> CNO_FORMAT = Cno::format;
+  static final Function<String, String> CNO_PARSE = Cno::parse;
   static final Function<String, Boolean> CNPJ_IS_VALID = Cnpj::isValid;
   static final Function<String, String> CNPJ_FORMAT = Cnpj::format;
   static final Function<String, String> CNPJ_PARSE = Cnpj::parse;
@@ -108,6 +121,13 @@ final class Pins {
   static final Function<PixCode.PixCodeInput, String> PIX_CODE_BUILD = PixCode::build;
   static final Function<String, Boolean> RENAVAM_IS_VALID = Renavam::isValid;
   static final Supplier<String> RENAVAM_GENERATE = Renavam::generate;
+  static final BiFunction<String, String, Boolean> RG_IS_VALID = Rg::isValid;
+  static final Function3<String, String, Rg.IsValidOptions, Boolean> RG_IS_VALID_WITH_OPTIONS =
+      Rg::isValid;
+  static final BiFunction<String, String, String> RG_FORMAT = Rg::format;
+  static final BiFunction<String, String, String> RG_PARSE = Rg::parse;
+  static final Supplier<String> RG_GENERATE = Rg::generate;
+  static final Function<Rg.GenerateOptions, String> RG_GENERATE_WITH_OPTIONS = Rg::generate;
   static final Function<String, Boolean> VOTER_ID_IS_VALID = VoterId::isValid;
   static final BiFunction<String, VoterId.IsValidOptions, Boolean> VOTER_ID_IS_VALID_WITH_OPTIONS =
       VoterId::isValid;

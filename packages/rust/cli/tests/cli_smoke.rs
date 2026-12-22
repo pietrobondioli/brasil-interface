@@ -56,11 +56,13 @@ fn command(case: &Value) -> Option<(Vec<String>, i32, Value)> {
         if name == "formatted" && !value.is_boolean() {
             return None;
         }
-        if value != false {
-            argv.push(format!("--{}", kebab(name)));
-        }
-        if !value.is_boolean() {
-            argv.push(word(value));
+        match value {
+            Value::Bool(true) => argv.push(format!("--{}", kebab(name))),
+            Value::Bool(false) => argv.push(format!("--no-{}", kebab(name))),
+            _ => {
+                argv.push(format!("--{}", kebab(name)));
+                argv.push(word(value));
+            }
         }
     }
     argv.extend(get(case, "args").as_array()?.iter().map(word));

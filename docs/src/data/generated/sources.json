@@ -1144,7 +1144,62 @@
       "status": "read",
       "url": null,
       "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "rg",
+          "ruleId": "rg.R2",
+          "fnIds": [
+            "rg.isValid",
+            "rg.format",
+            "rg.parse",
+            "rg.generate"
+          ]
+        },
+        {
+          "domain": "rg",
+          "ruleId": "rg.R3",
+          "fnIds": [
+            "rg.isValid",
+            "rg.generate"
+          ]
+        },
+        {
+          "domain": "rg",
+          "ruleId": "rg.R4",
+          "fnIds": [
+            "rg.isValid",
+            "rg.format",
+            "rg.parse",
+            "rg.generate"
+          ]
+        },
+        {
+          "domain": "rg",
+          "ruleId": "rg.R5",
+          "fnIds": [
+            "rg.isValid",
+            "rg.generate"
+          ]
+        },
+        {
+          "domain": "rg",
+          "ruleId": "rg.R6",
+          "fnIds": [
+            "rg.isValid",
+            "rg.format",
+            "rg.parse",
+            "rg.generate"
+          ]
+        },
+        {
+          "domain": "rg",
+          "ruleId": "rg.R7",
+          "fnIds": [
+            "rg.isValid",
+            "rg.generate"
+          ]
+        }
+      ]
     },
     {
       "id": "dr-a6",
@@ -1191,7 +1246,89 @@
       "status": "read",
       "url": null,
       "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "caepf",
+          "ruleId": "caepf.R1",
+          "fnIds": [
+            "caepf.isValid",
+            "caepf.format",
+            "caepf.parse"
+          ]
+        },
+        {
+          "domain": "caepf",
+          "ruleId": "caepf.R3",
+          "fnIds": [
+            "caepf.isValid"
+          ]
+        },
+        {
+          "domain": "caepf",
+          "ruleId": "caepf.R4",
+          "fnIds": [
+            "caepf.isValid"
+          ]
+        },
+        {
+          "domain": "caepf",
+          "ruleId": "caepf.R5",
+          "fnIds": [
+            "caepf.isValid"
+          ]
+        },
+        {
+          "domain": "caepf",
+          "ruleId": "caepf.R6",
+          "fnIds": [
+            "caepf.isValid"
+          ]
+        },
+        {
+          "domain": "caepf",
+          "ruleId": "caepf.R7",
+          "fnIds": [
+            "caepf.format"
+          ]
+        },
+        {
+          "domain": "cei",
+          "ruleId": "cei.R1",
+          "fnIds": [
+            "cei.isValid",
+            "cei.format",
+            "cei.parse"
+          ]
+        },
+        {
+          "domain": "cei",
+          "ruleId": "cei.R3",
+          "fnIds": [
+            "cei.isValid"
+          ]
+        },
+        {
+          "domain": "cei",
+          "ruleId": "cei.R4",
+          "fnIds": [
+            "cei.format"
+          ]
+        },
+        {
+          "domain": "cno",
+          "ruleId": "cno.R3",
+          "fnIds": [
+            "cno.isValid"
+          ]
+        },
+        {
+          "domain": "cno",
+          "ruleId": "cno.R4",
+          "fnIds": [
+            "cno.format"
+          ]
+        }
+      ]
     },
     {
       "id": "dr-a9",
@@ -1773,7 +1910,15 @@
       "status": "read",
       "url": null,
       "note": "Text read (browser rendering), in force, amended by IN RFB 1907/2019. The text gives no CAEPF number format or check digit, so the '+12 mod 100' claim (DEC-60) is not supported. The CEI claim is not supported either.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "caepf",
+          "ruleId": "caepf.R3",
+          "fnIds": [
+            "caepf.isValid"
+          ]
+        }
+      ]
     },
     {
       "id": "in-rfb-1845-2018",
@@ -2541,7 +2686,17 @@
       "status": "read",
       "url": "https://bcadastros.serpro.gov.br/documentacao/cadastro_cno/",
       "note": "12-digit format.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "cno",
+          "ruleId": "cno.R1",
+          "fnIds": [
+            "cno.isValid",
+            "cno.format",
+            "cno.parse"
+          ]
+        }
+      ]
     },
     {
       "id": "sintegra-roteiros-2023",

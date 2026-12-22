@@ -174,6 +174,34 @@ export function getPresets(domain: string, op: string, locale: Locale = 'pt-BR')
     ],
     'boleto.parse': [{ label: c.boleto47 ?? 'Boleto 47', patch: { value: BOLETO_47 } }],
     'boleto.getInfo': [{ label: c.boletoDate ?? 'Boleto 47', patch: { value: BOLETO_47, asOf: '2025-02-22' } }],
+    'caepf.isValid': [
+      { label: '123.456.789/001-00', patch: { value: '123.456.789/001-00' } },
+      { label: '123.456.789/001-01', patch: { value: '123.456.789/001-01' } },
+    ],
+    'caepf.format': [{ label: '12345678900100', patch: { value: '12345678900100' } }],
+    'caepf.parse': [{ label: '123.456.789/001-00', patch: { value: '123.456.789/001-00' } }],
+    'cei.isValid': [
+      { label: '21.234.56789/16', patch: { value: '21.234.56789/16' } },
+      { label: '212345678917', patch: { value: '212345678917' } },
+    ],
+    'cei.format': [{ label: '212345678916', patch: { value: '212345678916' } }],
+    'cei.parse': [{ label: '21.234.56789/16', patch: { value: '21.234.56789/16' } }],
+    'cno.isValid': [
+      { label: '21.234.56789/16', patch: { value: '21.234.56789/16' } },
+      { label: '212345678917', patch: { value: '212345678917' } },
+    ],
+    'cno.format': [{ label: '212345678916', patch: { value: '212345678916' } }],
+    'cno.parse': [{ label: '21.234.56789/16', patch: { value: '21.234.56789/16' } }],
+    'rg.isValid': [
+      { label: '12.030.001-1 (SP)', patch: { value: '12.030.001-1', uf: 'SP' } },
+      { label: '2.799.811-1 (RJ)', patch: { value: '2.799.811-1', uf: 'RJ' } },
+      { label: 'M27998111 (MG)', patch: { value: 'M27998111', uf: 'MG' } },
+    ],
+    'rg.format': [
+      { label: '120300011 (SP)', patch: { value: '120300011', uf: 'SP' } },
+      { label: '27998111 (MG)', patch: { value: '27998111', uf: 'MG' } },
+    ],
+    'rg.parse': [{ label: '12.030.001-1 (SP)', patch: { value: '12.030.001-1', uf: 'SP' } }],
     'cep.isValid': [
       { label: '01310-100', patch: { value: '01310-100' } },
       { label: '1310100', patch: { value: '1310100' } },

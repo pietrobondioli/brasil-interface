@@ -1,0 +1,1330 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "rg",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "RG",
+    "en": "RG"
+  },
+  "summary": {
+    "pt-BR": "RG estadual: formato e dígito verificador de SP, RJ e MG. Outras UFs: só a forma, a não ser que checkDigit seja false.",
+    "en": "State RG: format and check digit for SP, RJ and MG. Other UFs: shape only, unless checkDigit is false."
+  },
+  "rules": [
+    {
+      "id": "rg.R1",
+      "text": {
+        "pt-BR": "Normalização como acima. A UF tem trim e caixa normalizada; o valor tem separadores e caixa normalizados",
+        "en": "Normalisation as above. The UF is trimmed and folded; the value folds separators and case"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "rg.R2",
+      "text": {
+        "pt-BR": "Forma de SP: oito dígitos e um caractere verificador, dígito 0-9 ou `X`. Nove caracteres. Só o último caractere pode ser `X`. Máscara `dd.ddd.ddd-d`",
+        "en": "SP shape: eight digits and one check character, a digit 0-9 or `X`. Nine characters. Only the last character may be `X`. Mask `dd.ddd.ddd-d`"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a5",
+          "locator": "Seção A5, SP",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "rg.R3",
+      "text": {
+        "pt-BR": "Verificação de SP: pesos 2,3,4,5,6,7,8,9 nos oito dígitos; s = Σ; r = s mod 11; verificador = 11 − r, com 11 dando `0` e 10 dando `X` (tabela de restos abaixo). O caractere verificador tem de ser igual a esse valor",
+        "en": "SP check: weights 2,3,4,5,6,7,8,9 on the eight digits; s = Σ; r = s mod 11; check = 11 − r, with 11 giving `0` and 10 giving `X` (remainder map below). The check character must equal it"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a5",
+          "locator": "Seção A5, SP",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "rg.R4",
+      "text": {
+        "pt-BR": "Forma de RJ: sete dígitos e um dígito verificador 0-9. Oito dígitos. Máscara `d.ddd.ddd-d`",
+        "en": "RJ shape: seven digits and one check digit 0-9. Eight digits. Mask `d.ddd.ddd-d`"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a5",
+          "locator": "Seção A5, RJ",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "rg.R5",
+      "text": {
+        "pt-BR": "Verificação de RJ: pesos 2,1,2,1,2,1,2 pela direita nos sete dígitos. Cada produto p é p se p < 10, senão a soma dos seus dois dígitos; s = Σ; dv = (10 − (s mod 10)) mod 10",
+        "en": "RJ check: weights 2,1,2,1,2,1,2 from the right on the seven digits. Each product p is p if p < 10, else the sum of its two digits; s = Σ; dv = (10 − (s mod 10)) mod 10"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a5",
+          "locator": "Seção A5, RJ",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "rg.R6",
+      "text": {
+        "pt-BR": "Forma de MG: um `M` opcional, depois oito dígitos (sete dígitos e um dígito verificador). Forma canônica `M` e oito dígitos, sem separadores",
+        "en": "MG shape: an optional `M`, then eight digits (seven digits and one check digit). Canonical form `M` and eight digits, with no separators"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a5",
+          "locator": "Seção A5, MG",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "rg.R7",
+      "text": {
+        "pt-BR": "Verificação de MG: igual a R5, nos sete dígitos que seguem o `M` opcional",
+        "en": "MG check: the same as R5, on the seven digits that follow the optional `M`"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a5",
+          "locator": "Seção A5, MG",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "rg.R8",
+      "text": {
+        "pt-BR": "Outras UFs, só forma (DEC-56): depois de R1 o valor não é vazio e tem só letras e dígitos ASCII. Sem máscara e sem regra de tamanho (ponto em aberto 3). `format` e `parse` devolvem o valor normalizado",
+        "en": "Other UFs, format only (DEC-56): after R1 the value is non-empty and holds only ASCII letters and digits. No mask and no length rule (open point 3). `format` and `parse` return the normalised value"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "rg.R9",
+      "text": {
+        "pt-BR": "Dígito verificador de outras UFs: `isValid` com `checkDigit` true gera `unsupported` para essa UF, qualquer que seja o valor. Com `checkDigit` false, vale R8",
+        "en": "Check digit for other UFs: `isValid` with `checkDigit` true raises `unsupported` for that UF, whatever the value. With `checkDigit` false, R8 applies"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "rg.R10",
+      "text": {
+        "pt-BR": "`generate` sem `uf` escolhe SP, RJ ou MG ao acaso. O resultado satisfaz R2-R3, R4-R5 ou R6-R7, e é canônico a não ser que `formatted` seja true. `uf` de outra UF gera `unsupported`. Só dados de teste: um valor gerado pode pertencer a uma pessoa real",
+        "en": "`generate` without `uf` picks SP, RJ or MG at random. The result satisfies R2-R3, R4-R5 or R6-R7, and is canonical unless `formatted` is true. `uf` of another UF raises `unsupported`. Test data only: a generated value can belong to a real person"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor tem a forma e, para SP, RJ e MG, o dígito verificador de um RG. Outras UFs: só a forma, a não ser que `checkDigit` seja false.",
+        "en": "Tells whether the value has the shape of an RG and, for SP, RJ and MG, its check digit. Other UFs: shape only, unless `checkDigit` is false."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "uf",
+          "type": "uf"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "rg.R1",
+        "rg.R2",
+        "rg.R3",
+        "rg.R4",
+        "rg.R5",
+        "rg.R6",
+        "rg.R7",
+        "rg.R8",
+        "rg.R9"
+      ],
+      "errors": [
+        "invalid_argument",
+        "unsupported"
+      ],
+      "options": [
+        {
+          "name": "checkDigit",
+          "type": "bool",
+          "default": true,
+          "rule": "rg.R9"
+        }
+      ]
+    },
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Formata o RG da UF: SP `dd.ddd.ddd-d`, RJ `d.ddd.ddd-d`, MG sem máscara.",
+        "en": "Formats the RG of the UF: SP `dd.ddd.ddd-d`, RJ `d.ddd.ddd-d`, MG unmasked."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "uf",
+          "type": "uf"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "rg.R1",
+        "rg.R2",
+        "rg.R4",
+        "rg.R6",
+        "rg.R8"
+      ],
+      "errors": [
+        "invalid_input",
+        "invalid_argument"
+      ]
+    },
+    "parse": {
+      "kind": "parse",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica do RG da UF.",
+        "en": "Returns the canonical form of the RG of the UF."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "uf",
+          "type": "uf"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "rg.R1",
+        "rg.R2",
+        "rg.R4",
+        "rg.R6",
+        "rg.R8"
+      ],
+      "errors": [
+        "invalid_input",
+        "invalid_argument"
+      ]
+    },
+    "generate": {
+      "kind": "generate",
+      "summary": {
+        "pt-BR": "Gera um RG de SP, RJ ou MG. Só para dados de teste.",
+        "en": "Generates an RG of SP, RJ or MG. Test data only."
+      },
+      "params": [],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "rg.R2",
+        "rg.R3",
+        "rg.R4",
+        "rg.R5",
+        "rg.R6",
+        "rg.R7",
+        "rg.R10"
+      ],
+      "errors": [
+        "invalid_argument",
+        "unsupported"
+      ],
+      "options": [
+        {
+          "name": "uf",
+          "type": "uf",
+          "default": null,
+          "rule": "rg.R10"
+        },
+        {
+          "name": "formatted",
+          "type": "bool",
+          "default": false,
+          "rule": "rg.R10"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "rg.isValid.0001",
+      "fn": "rg.isValid",
+      "args": [
+        "12.030.001-1",
+        "SP"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "rg.R1",
+        "rg.R2",
+        "rg.R3"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a5",
+        "locator": "Seção A5, SP, s = 32, verificador 1"
+      }
+    },
+    {
+      "id": "rg.isValid.0002",
+      "fn": "rg.isValid",
+      "args": [
+        "24.598.973-0",
+        "SP"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "rg.R3"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a5",
+        "locator": "Seção A5, SP, s = 275, verificador 0"
+      }
+    },
+    {
+      "id": "rg.isValid.0003",
+      "fn": "rg.isValid",
+      "args": [
+        "24.598.981-X",
+        "SP"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "rg.R3"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a5",
+        "locator": "Seção A5, SP, verificador X"
+      }
+    },
+    {
+      "id": "rg.isValid.0004",
+      "fn": "rg.isValid",
+      "args": [
+        "12.345.678-2",
+        "SP"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "rg.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "rg.R3"
+      }
+    },
+    {
+      "id": "rg.isValid.0005",
+      "fn": "rg.isValid",
+      "args": [
+        "24.598.981-1",
+        "SP"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "rg.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "rg.R3"
+      }
+    },
+    {
+      "id": "rg.isValid.0006",
+      "fn": "rg.isValid",
+      "args": [
+        "11.111.111-0",
+        "SP"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "rg.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "rg.R3"
+      }
+    },
+    {
+      "id": "rg.isValid.0007",
+      "fn": "rg.isValid",
+      "args": [
+        "2.799.811-1",
+        "RJ"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "rg.R4",
+        "rg.R5"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a5",
+        "locator": "Seção A5, RJ, s = 39, dv 1"
+      }
+    },
+    {
+      "id": "rg.isValid.0008",
+      "fn": "rg.isValid",
+      "args": [
+        "1.234.567-4",
+        "RJ"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "rg.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "rg.R5"
+      }
+    },
+    {
+      "id": "rg.isValid.0009",
+      "fn": "rg.isValid",
+      "args": [
+        "2.799.811-2",
+        "RJ"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "rg.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "rg.R5"
+      }
+    },
+    {
+      "id": "rg.isValid.0010",
+      "fn": "rg.isValid",
+      "args": [
+        "M27998111",
+        "MG"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "rg.R6",
+        "rg.R7"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a5",
+        "locator": "Seção A5, exemplo de MG"
+      }
+    },
+    {
+      "id": "rg.isValid.0011",
+      "fn": "rg.isValid",
+      "args": [
+        "M2799811",
+        "MG"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "rg.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "rg.isValid.0012",
+      "fn": "rg.isValid",
+      "args": [
+        "27998111",
+        "MG"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "rg.R6",
+        "rg.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "rg.R6"
+      }
+    },
+    {
+      "id": "rg.isValid.0013",
+      "fn": "rg.isValid",
+      "args": [
+        "m27998111",
+        "MG"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "rg.R1",
+        "rg.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-5"
+      }
+    },
+    {
+      "id": "rg.isValid.0014",
+      "fn": "rg.isValid",
+      "args": [
+        "24.598.98X-1",
+        "SP"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "rg.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "rg.R2"
+      }
+    },
+    {
+      "id": "rg.isValid.0015",
+      "fn": "rg.isValid",
+      "args": [
+        "24.598.981-x",
+        "SP"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "rg.R1",
+        "rg.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-5"
+      }
+    },
+    {
+      "id": "rg.isValid.0016",
+      "fn": "rg.isValid",
+      "args": [
+        " 12.030.001-1 ",
+        "SP"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "rg.R1",
+        "rg.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "rg.isValid.0017",
+      "fn": "rg.isValid",
+      "args": [
+        "12.030.001-1",
+        " sp "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "rg.R1",
+        "rg.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "rg.isValid.0018",
+      "fn": "rg.isValid",
+      "args": [
+        "1234567890",
+        "RS"
+      ],
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "rg.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-56"
+      }
+    },
+    {
+      "id": "rg.isValid.0019",
+      "fn": "rg.isValid",
+      "args": [
+        "1234567890",
+        "RS"
+      ],
+      "options": {
+        "checkDigit": false
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "rg.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-56"
+      }
+    },
+    {
+      "id": "rg.isValid.0020",
+      "fn": "rg.isValid",
+      "args": [
+        "",
+        "RS"
+      ],
+      "options": {
+        "checkDigit": false
+      },
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "rg.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-1"
+      }
+    },
+    {
+      "id": "rg.isValid.0021",
+      "fn": "rg.isValid",
+      "args": [
+        "12.030.001-1",
+        "SP"
+      ],
+      "options": {
+        "checkDigit": false
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "rg.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-101"
+      }
+    },
+    {
+      "id": "rg.isValid.0022",
+      "fn": "rg.isValid",
+      "args": [
+        "12.030.001-2",
+        "SP"
+      ],
+      "options": {
+        "checkDigit": false
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "rg.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-101"
+      }
+    },
+    {
+      "id": "rg.isValid.0023",
+      "fn": "rg.isValid",
+      "args": [
+        "12.030.001-1",
+        "XX"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "rg.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "rg.isValid.0024",
+      "fn": "rg.isValid",
+      "args": [
+        "12.030.001-1",
+        "SP"
+      ],
+      "options": {
+        "checkDigit": "yes"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "rg.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-2"
+      },
+      "tags": [
+        "bad-option-value"
+      ]
+    },
+    {
+      "id": "rg.isValid.0025",
+      "fn": "rg.isValid",
+      "args": [
+        "12.030.001-1",
+        "SP"
+      ],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "rg.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-1"
+      },
+      "tags": [
+        "unknown-option"
+      ]
+    },
+    {
+      "id": "rg.isValid.0026",
+      "fn": "rg.isValid",
+      "args": [
+        "",
+        "SP"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "rg.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "rg.format.0001",
+      "fn": "rg.format",
+      "args": [
+        "120300011",
+        "SP"
+      ],
+      "expect": {
+        "returns": "12.030.001-1"
+      },
+      "rules": [
+        "rg.R1",
+        "rg.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "rg.R2"
+      }
+    },
+    {
+      "id": "rg.format.0002",
+      "fn": "rg.format",
+      "args": [
+        "24.598.981-x",
+        "SP"
+      ],
+      "expect": {
+        "returns": "24.598.981-X"
+      },
+      "rules": [
+        "rg.R1",
+        "rg.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-5"
+      }
+    },
+    {
+      "id": "rg.format.0003",
+      "fn": "rg.format",
+      "args": [
+        "24.598.98X-1",
+        "SP"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "rg.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "rg.R2"
+      }
+    },
+    {
+      "id": "rg.format.0004",
+      "fn": "rg.format",
+      "args": [
+        "2799811-1",
+        "RJ"
+      ],
+      "expect": {
+        "returns": "2.799.811-1"
+      },
+      "rules": [
+        "rg.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "rg.R4"
+      }
+    },
+    {
+      "id": "rg.format.0005",
+      "fn": "rg.format",
+      "args": [
+        "27998111",
+        "MG"
+      ],
+      "expect": {
+        "returns": "M27998111"
+      },
+      "rules": [
+        "rg.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "rg.R6"
+      }
+    },
+    {
+      "id": "rg.format.0006",
+      "fn": "rg.format",
+      "args": [
+        "M2799811",
+        "MG"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "rg.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "rg.format.0007",
+      "fn": "rg.format",
+      "args": [
+        "1234567890",
+        "RS"
+      ],
+      "expect": {
+        "returns": "1234567890"
+      },
+      "rules": [
+        "rg.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-56"
+      }
+    },
+    {
+      "id": "rg.format.0008",
+      "fn": "rg.format",
+      "args": [
+        "",
+        "SP"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "rg.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "rg.format.0009",
+      "fn": "rg.format",
+      "args": [
+        "12030001",
+        "XX"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "rg.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "rg.format.0010",
+      "fn": "rg.format",
+      "args": [
+        "12.030.001-1",
+        " sp "
+      ],
+      "expect": {
+        "returns": "12.030.001-1"
+      },
+      "rules": [
+        "rg.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "rg.parse.0001",
+      "fn": "rg.parse",
+      "args": [
+        "12.030.001-1",
+        "SP"
+      ],
+      "expect": {
+        "returns": "120300011"
+      },
+      "rules": [
+        "rg.R1",
+        "rg.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      }
+    },
+    {
+      "id": "rg.parse.0002",
+      "fn": "rg.parse",
+      "args": [
+        "27998111",
+        "MG"
+      ],
+      "expect": {
+        "returns": "M27998111"
+      },
+      "rules": [
+        "rg.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      }
+    },
+    {
+      "id": "rg.parse.0003",
+      "fn": "rg.parse",
+      "args": [
+        "1234567890",
+        "RS"
+      ],
+      "expect": {
+        "returns": "1234567890"
+      },
+      "rules": [
+        "rg.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-56"
+      }
+    },
+    {
+      "id": "rg.parse.0004",
+      "fn": "rg.parse",
+      "args": [
+        "24.598.98X-1",
+        "SP"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "rg.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "rg.R2"
+      }
+    },
+    {
+      "id": "rg.parse.0005",
+      "fn": "rg.parse",
+      "args": [
+        "2.799.811",
+        "RJ"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "rg.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "rg.R4"
+      }
+    },
+    {
+      "id": "rg.parse.0006",
+      "fn": "rg.parse",
+      "args": [
+        "",
+        "MG"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "rg.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "rg.parse.0007",
+      "fn": "rg.parse",
+      "args": [
+        "12.030.001-1",
+        "XX"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "rg.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "rg.generate.0001",
+      "fn": "rg.generate",
+      "args": [],
+      "expect": {
+        "matches": "^([0-9]{8}[0-9X]|[0-9]{8}|M[0-9]{8})$"
+      },
+      "rules": [
+        "rg.R10"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-5"
+      }
+    },
+    {
+      "id": "rg.generate.0002",
+      "fn": "rg.generate",
+      "args": [],
+      "options": {
+        "uf": "SP"
+      },
+      "expect": {
+        "matches": "^[0-9]{8}[0-9X]$"
+      },
+      "rules": [
+        "rg.R2",
+        "rg.R3",
+        "rg.R10"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-5"
+      }
+    },
+    {
+      "id": "rg.generate.0003",
+      "fn": "rg.generate",
+      "args": [],
+      "options": {
+        "uf": "RJ"
+      },
+      "expect": {
+        "matches": "^[0-9]{8}$"
+      },
+      "rules": [
+        "rg.R4",
+        "rg.R5",
+        "rg.R10"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-5"
+      }
+    },
+    {
+      "id": "rg.generate.0004",
+      "fn": "rg.generate",
+      "args": [],
+      "options": {
+        "uf": "MG"
+      },
+      "expect": {
+        "matches": "^M[0-9]{8}$"
+      },
+      "rules": [
+        "rg.R6",
+        "rg.R7",
+        "rg.R10"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-5"
+      }
+    },
+    {
+      "id": "rg.generate.0005",
+      "fn": "rg.generate",
+      "args": [],
+      "options": {
+        "uf": "SP",
+        "formatted": true
+      },
+      "expect": {
+        "matches": "^[0-9]{2}\\.[0-9]{3}\\.[0-9]{3}-[0-9X]$"
+      },
+      "rules": [
+        "rg.R2",
+        "rg.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "rg.R2"
+      }
+    },
+    {
+      "id": "rg.generate.0006",
+      "fn": "rg.generate",
+      "args": [],
+      "options": {
+        "uf": "RJ",
+        "formatted": true
+      },
+      "expect": {
+        "matches": "^[0-9]\\.[0-9]{3}\\.[0-9]{3}-[0-9]$"
+      },
+      "rules": [
+        "rg.R4",
+        "rg.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "rg.R4"
+      }
+    },
+    {
+      "id": "rg.generate.0007",
+      "fn": "rg.generate",
+      "args": [],
+      "options": {
+        "uf": "RS"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "rg.R10"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-56"
+      }
+    },
+    {
+      "id": "rg.generate.0008",
+      "fn": "rg.generate",
+      "args": [],
+      "options": {
+        "uf": "XX"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "rg.R1",
+        "rg.R10"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "rg.generate.0009",
+      "fn": "rg.generate",
+      "args": [],
+      "options": {
+        "formatted": "yes"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "rg.R10"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-2"
+      },
+      "tags": [
+        "bad-option-value"
+      ]
+    },
+    {
+      "id": "rg.generate.0010",
+      "fn": "rg.generate",
+      "args": [],
+      "options": {
+        "obfusc": true
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "rg.R10"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-1"
+      },
+      "tags": [
+        "unknown-option"
+      ]
+    }
+  ]
+}

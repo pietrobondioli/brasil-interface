@@ -1,6 +1,6 @@
 # RG (`rg`)
 
-> Catálogo (gerado, não editar): família `check-digit-documents` · `rg.format` (consensus, cited, ainda sem contrato), `rg.generate` (consensus, cited, ainda sem contrato), `rg.isValid` (consensus, cited, ainda sem contrato), `rg.parse` (consensus, cited, ainda sem contrato)
+> Catálogo (gerado, não editar): família `check-digit-documents` · `rg.format` (consensus, cited), `rg.generate` (consensus, cited), `rg.isValid` (consensus, cited), `rg.parse` (consensus, cited)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

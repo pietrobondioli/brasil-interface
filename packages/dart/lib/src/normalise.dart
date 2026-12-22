@@ -130,6 +130,28 @@ String canonicalOrRefuse(
   );
 }
 
+/// [canonical], or `invalid_input` raised by [fn]. The rule is [charRule] when
+/// a character is neither a separator nor in [alphabet] (letters included),
+/// and the shape's own rule otherwise (C-ERR-3).
+String canonicalOrRefuseChar(
+  String fn,
+  String value,
+  Shape shape,
+  String alphabet,
+  String charRule,
+) {
+  final s = canonical(value, shape);
+  if (s != null) return s;
+  throw BrasilInterfaceException(
+    ErrorKind.invalidInput,
+    fn,
+    '$fn: value has the wrong shape',
+    rule: _badCharRule(fn, value, shape, alphabet) == null
+        ? shape.rule
+        : charRule,
+  );
+}
+
 /// The rule of the first character of [value] that is not a separator and not
 /// in [alphabet], or null when every character is allowed or the value is over
 /// the length cap.

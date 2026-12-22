@@ -1,0 +1,509 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "cno",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "CNO",
+    "en": "CNO"
+  },
+  "summary": {
+    "pt-BR": "CNO: 12 dígitos, exibido como XX.XXX.XXXXX/XX. Forma e dígito verificador são checados offline.",
+    "en": "CNO: 12 digits, shown as XX.XXX.XXXXX/XX. Shape and check digit are checked offline."
+  },
+  "normalisation": {
+    "separators": [
+      ".",
+      "/",
+      "-",
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      12
+    ],
+    "padding": null,
+    "mask": "dd.ddd.ddddd/dd"
+  },
+  "rules": [
+    {
+      "id": "cno.R1",
+      "text": {
+        "pt-BR": "Depois da normalização, o valor tem exatamente 12 dígitos ASCII",
+        "en": "After normalisation the value is exactly 12 ASCII digits"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "serpro-cno",
+          "locator": "campo `cno` (tamanho 12)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cno.R2",
+      "text": {
+        "pt-BR": "Os separadores são `.`, `/`, `-` e espaço, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+        "en": "The separators are `.`, `/`, `-` and space, at any position. Any other character makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cno.R3",
+      "text": {
+        "pt-BR": "Dígito verificador: pesos 7,4,1,8,5,2,1,6,3,7,4 nas posições 1-11; s = Σ; t = (dígito das dezenas de s) + (dígito das unidades de s); dv = (10 − (t mod 10)) mod 10. A posição 12 tem de ser igual a dv",
+        "en": "Check digit: weights 7,4,1,8,5,2,1,6,3,7,4 on positions 1-11; s = Σ; t = (tens digit of s) + (units digit of s); dv = (10 − (t mod 10)) mod 10. Position 12 must equal dv"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a8",
+          "locator": "Seção A8, parte CEI / CNO migrado",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "cno.R4",
+      "text": {
+        "pt-BR": "`format` devolve `XX.XXX.XXXXX/XX` a partir de um valor que satisfaz R1 e R2. Não confere R3 (C-SIG-2)",
+        "en": "`format` returns `XX.XXX.XXXXX/XX` from a value that satisfies R1 and R2. It does not check R3 (C-SIG-2)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a8",
+          "locator": "Seção A8, máscara",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "cno.R5",
+      "text": {
+        "pt-BR": "`parse` devolve a forma canônica de um valor que satisfaz R1 e R2. Não confere R3",
+        "en": "`parse` returns the canonical form of a value that satisfies R1 and R2. It does not check R3"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor tem a forma e o dígito verificador de um CNO: 12 dígitos depois da normalização.",
+        "en": "Tells whether the value has the shape and check digit of a CNO: 12 digits after normalisation."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "cno.R1",
+        "cno.R2",
+        "cno.R3"
+      ],
+      "errors": []
+    },
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Formata como XX.XXX.XXXXX/XX.",
+        "en": "Formats as XX.XXX.XXXXX/XX."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "cno.R1",
+        "cno.R2",
+        "cno.R4"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "parse": {
+      "kind": "parse",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de 12 dígitos.",
+        "en": "Returns the 12-digit canonical form."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "cno.R1",
+        "cno.R2",
+        "cno.R5"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "cno.isValid.0001",
+      "fn": "cno.isValid",
+      "args": [
+        "212345678916"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cno.R1",
+        "cno.R2",
+        "cno.R3"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a8",
+        "locator": "Seção A8, CEI / CNO migrado, exemplo s = 213, dv = 6"
+      }
+    },
+    {
+      "id": "cno.isValid.0002",
+      "fn": "cno.isValid",
+      "args": [
+        "21.234.56789/16"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cno.R2",
+        "cno.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cno.isValid.0003",
+      "fn": "cno.isValid",
+      "args": [
+        " 21 234 567 891 6 "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cno.R2",
+        "cno.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cno.isValid.0004",
+      "fn": "cno.isValid",
+      "args": [
+        "110000000014"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cno.R3"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a8",
+        "locator": "Seção A8, CEI / CNO migrado, exemplo s = 15, dv = 4"
+      }
+    },
+    {
+      "id": "cno.isValid.0005",
+      "fn": "cno.isValid",
+      "args": [
+        "512345678907"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cno.R3"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a8",
+        "locator": "Seção A8, CEI / CNO migrado, exemplo s = 230, dv = 7"
+      }
+    },
+    {
+      "id": "cno.isValid.0006",
+      "fn": "cno.isValid",
+      "args": [
+        "100000000030"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cno.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cno.R3"
+      }
+    },
+    {
+      "id": "cno.isValid.0007",
+      "fn": "cno.isValid",
+      "args": [
+        "212345678917"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cno.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cno.R3"
+      }
+    },
+    {
+      "id": "cno.isValid.0008",
+      "fn": "cno.isValid",
+      "args": [
+        "21234567891"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cno.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cno.isValid.0009",
+      "fn": "cno.isValid",
+      "args": [
+        "2123456789160"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cno.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cno.R1"
+      }
+    },
+    {
+      "id": "cno.isValid.0010",
+      "fn": "cno.isValid",
+      "args": [
+        "2123456789A6"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cno.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cno.isValid.0011",
+      "fn": "cno.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cno.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cno.format.0001",
+      "fn": "cno.format",
+      "args": [
+        "212345678916"
+      ],
+      "expect": {
+        "returns": "21.234.56789/16"
+      },
+      "rules": [
+        "cno.R1",
+        "cno.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cno.R4"
+      }
+    },
+    {
+      "id": "cno.format.0002",
+      "fn": "cno.format",
+      "args": [
+        "21 234 567 891 6"
+      ],
+      "expect": {
+        "returns": "21.234.56789/16"
+      },
+      "rules": [
+        "cno.R2",
+        "cno.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cno.format.0003",
+      "fn": "cno.format",
+      "args": [
+        "21234567891"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cno.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cno.format.0004",
+      "fn": "cno.format",
+      "args": [
+        "2123456789A6"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cno.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "cno.parse.0001",
+      "fn": "cno.parse",
+      "args": [
+        "21.234.56789/16"
+      ],
+      "expect": {
+        "returns": "212345678916"
+      },
+      "rules": [
+        "cno.R2",
+        "cno.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      }
+    },
+    {
+      "id": "cno.parse.0002",
+      "fn": "cno.parse",
+      "args": [
+        "212345678917"
+      ],
+      "expect": {
+        "returns": "212345678917"
+      },
+      "rules": [
+        "cno.R1",
+        "cno.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "cno.parse.0003",
+      "fn": "cno.parse",
+      "args": [
+        "2123456789160"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cno.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cno.isValid.0012",
+      "fn": "cno.isValid",
+      "args": [
+        "21234567891"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cno.R1"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "serpro-cno",
+        "locator": "campo `cno`, tamanho 12"
+      }
+    }
+  ]
+}

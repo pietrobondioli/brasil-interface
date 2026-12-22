@@ -6,8 +6,11 @@ from typing import Literal, Protocol
 
 from brasil_interface import (
     boleto,
+    caepf,
+    cei,
     cep,
     cnh,
+    cno,
     cnpj,
     cpf,
     currency,
@@ -21,6 +24,7 @@ from brasil_interface import (
     pis,
     pix_code,
     renavam,
+    rg,
     voter_id,
 )
 
@@ -56,6 +60,72 @@ class PinBoletoGetInfo(Protocol):
 
 
 pin_boleto_get_info: PinBoletoGetInfo = boleto.get_info
+
+
+class PinCaepfIsValid(Protocol):
+    """Signature of caepf.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_caepf_is_valid: PinCaepfIsValid = caepf.is_valid
+
+
+class PinCaepfFormat(Protocol):
+    """Signature of caepf.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_caepf_format: PinCaepfFormat = caepf.format
+
+
+class PinCaepfParse(Protocol):
+    """Signature of caepf.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_caepf_parse: PinCaepfParse = caepf.parse
+
+
+class PinCeiIsValid(Protocol):
+    """Signature of cei.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_cei_is_valid: PinCeiIsValid = cei.is_valid
+
+
+class PinCeiFormat(Protocol):
+    """Signature of cei.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cei_format: PinCeiFormat = cei.format
+
+
+class PinCeiParse(Protocol):
+    """Signature of cei.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cei_parse: PinCeiParse = cei.parse
 
 
 class PinCepIsValid(Protocol):
@@ -122,6 +192,39 @@ class PinCnhGenerate(Protocol):
 
 
 pin_cnh_generate: PinCnhGenerate = cnh.generate
+
+
+class PinCnoIsValid(Protocol):
+    """Signature of cno.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_cno_is_valid: PinCnoIsValid = cno.is_valid
+
+
+class PinCnoFormat(Protocol):
+    """Signature of cno.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cno_format: PinCnoFormat = cno.format
+
+
+class PinCnoParse(Protocol):
+    """Signature of cno.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cno_parse: PinCnoParse = cno.parse
 
 
 class PinCnpjIsValid(Protocol):
@@ -584,6 +687,50 @@ class PinRenavamGenerate(Protocol):
 
 
 pin_renavam_generate: PinRenavamGenerate = renavam.generate
+
+
+class PinRgIsValid(Protocol):
+    """Signature of rg.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, uf: str, /, *, check_digit: bool = True) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_rg_is_valid: PinRgIsValid = rg.is_valid
+
+
+class PinRgFormat(Protocol):
+    """Signature of rg.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, uf: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_rg_format: PinRgFormat = rg.format
+
+
+class PinRgParse(Protocol):
+    """Signature of rg.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, uf: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_rg_parse: PinRgParse = rg.parse
+
+
+class PinRgGenerate(Protocol):
+    """Signature of rg.generate. pyright checks the library against it."""
+
+    def __call__(self, *, uf: str | None = None, formatted: bool = False) -> str:
+        """Call the function."""
+        ...
+
+
+pin_rg_generate: PinRgGenerate = rg.generate
 
 
 class PinVoterIdIsValid(Protocol):
