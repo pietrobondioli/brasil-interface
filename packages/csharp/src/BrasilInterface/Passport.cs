@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace BrasilInterface;
 
 /// <summary>The Brazilian passport number: two letters, then six digits, no check digit (passport.R1 to R7).</summary>
@@ -26,7 +28,7 @@ public static class Passport
     private static string Require(string function, string? value) =>
         Canonical(value) ?? throw new BrasilInterfaceException(ErrorKind.InvalidInput, function, RuleOf(value), $"{function}: value has the wrong shape");
 
-    /// <summary>R2 when the first two characters are not ASCII letters, else R1 (the length, or a digit in the wrong place).</summary>
+    /// <summary>R1 when the length is not 8 code points or the last six are not ASCII digits, else R2 (the two letters). R1 is checked first.</summary>
     private static string RuleOf(string? value)
     {
         if (Normalise.Bounded(value) is not { } t)
@@ -34,7 +36,8 @@ public static class Passport
             return ShapeOf.Rule;
         }
 
-        string u = t.Replace(" ", string.Empty, StringComparison.Ordinal);
-        return u.Length == 8 && !(char.IsAsciiLetter(u[0]) && char.IsAsciiLetter(u[1])) ? "passport.R2" : ShapeOf.Rule;
+        Rune[] runes = t.Replace(" ", string.Empty, StringComparison.Ordinal).EnumerateRunes().ToArray();
+        bool digits = runes.Length == 8 && runes[2..].All(r => r.Value is >= '0' and <= '9');
+        return digits ? "passport.R2" : ShapeOf.Rule;
     }
 }

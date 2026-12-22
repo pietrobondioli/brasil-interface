@@ -96,7 +96,7 @@ String? getCodeByName(String name) {
 /// `invalid_argument` for a bad UF (state.R5) and `unsupported` for AM, whose
 /// two zones have no municipality table (state.R11).
 String getTimezone(String uf) {
-  final code = ufOf('state.getTimezone', uf);
+  final code = ufOf('state.getTimezone', uf, 'state.R5');
   final zone = stateStates.firstWhere((r) => r.$2 == code).$5;
   if (zone == null) {
     throw BrasilInterfaceException(
@@ -116,7 +116,8 @@ List<StateInfo> list() => [for (final row in stateStates) _info(row)];
 /// The states of one [region], in ascending IBGE code order. Raises
 /// `invalid_argument` for a region that is not N, NE, SE, S or CO (state.R6).
 List<StateInfo> listByRegion(String region) {
-  final key = canonical(region, _region);
+  // The region is not a value, so it has no length cap (C-NORM-8).
+  final key = canonical(trim(region), _region);
   if (key == null || !stateRegions.containsKey(key)) {
     throw badArgument(
       'state.listByRegion',

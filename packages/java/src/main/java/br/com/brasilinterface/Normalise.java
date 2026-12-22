@@ -35,11 +35,19 @@ final class Normalise {
 
   /** The canonical form of {@code value}, or empty when it has the wrong shape. Never throws. */
   static Optional<String> canonical(@Nullable String value, Shape shape) {
-    Optional<String> trimmed = bounded(value);
-    if (trimmed.isEmpty()) {
-      return Optional.empty();
-    }
-    String bare = stripSeparators(trimmed.get(), shape.separators());
+    return bounded(value).flatMap(trimmed -> match(trimmed, shape));
+  }
+
+  /**
+   * As {@link #canonical}, with no length cap: for a text argument that is not the value
+   * (C-NORM-8).
+   */
+  static Optional<String> canonicalText(@Nullable String text, Shape shape) {
+    return text == null ? Optional.empty() : match(trim(text), shape);
+  }
+
+  private static Optional<String> match(String trimmed, Shape shape) {
+    String bare = stripSeparators(trimmed, shape.separators());
     String folded = shape.upper() ? foldUpper(bare) : bare;
     return shape.pattern().matcher(folded).matches() ? Optional.of(folded) : Optional.empty();
   }

@@ -2615,23 +2615,17 @@
    "kind": "lookup",
    "package": "core",
    "inBrazilianUtils": true,
-   "status": "hold",
-   "hold": {
-    "decision": "DEC-121",
-    "reason": "The MTE site footer says all site content is CC BY-ND 3.0, which covers the CSV on its face. On our reading, CC BY-ND 3.0 allows an unchanged copy with credit and a technically necessary format change, not an adaptation. Lei 9.610 art. 8 IV and V may apply and are unread (the act that approves CBO 2002 is not read). Held until Pietro decides (spec/domains/cbo)."
-   },
+   "status": "ship",
+   "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "mte-cbo-ocupacao",
-    "mte-cbo-lista",
-    "mte-cbo",
-    "cc-by-nd-3.0",
-    "lei-9610-1998"
+    "mte-cbo-lista"
    ],
-   "note": "Held (DEC-121): table licence. Shape rule is in cbo.parse."
+   "note": "Written: the full MTE table is bundled unchanged with credit (spec/data/cbo.json, DEC-121). Membership in the 2,694 rows (R3)."
   },
   {
    "id": "cbo.isValid",
@@ -2641,23 +2635,17 @@
    "kind": "predicate",
    "package": "core",
    "inBrazilianUtils": true,
-   "status": "hold",
-   "hold": {
-    "decision": "DEC-121",
-    "reason": "The MTE site footer says all site content is CC BY-ND 3.0, which covers the CSV on its face. On our reading, CC BY-ND 3.0 allows an unchanged copy with credit and a technically necessary format change, not an adaptation. Lei 9.610 art. 8 IV and V may apply and are unread (the act that approves CBO 2002 is not read). Held until Pietro decides (spec/domains/cbo)."
-   },
+   "status": "ship",
+   "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "mte-cbo-ocupacao",
-    "mte-cbo-lista",
-    "mte-cbo",
-    "cc-by-nd-3.0",
-    "lei-9610-1998"
+    "mte-cbo-lista"
    ],
-   "note": "Held (DEC-121): table licence. Shape rule is in cbo.parse."
+   "note": "Written: the full MTE table is bundled unchanged with credit (spec/data/cbo.json, DEC-121). Membership in the 2,694 rows (R3)."
   },
   {
    "id": "cbo.parse",
@@ -4819,28 +4807,18 @@
   },
   {
    "id": "data.classifications",
-   "table": "CNAE 2.3 subclasses (IBGE), legal nature (CONCLA TNJ 2021), CBO 2002 occupations (MTE)",
+   "table": "CNAE 2.3 subclasses (IBGE), legal nature (CONCLA TNJ 2021)",
    "sources": [
     "ibge-cnae-v23-livro",
     "ibge-cnae-api",
-    "concla-natureza-juridica",
-    "mte-cbo-lista",
-    "mte-cbo-ocupacao",
-    "mte-cbo"
+    "concla-natureza-juridica"
    ],
-   "licence": "CONCLA TNJ 2021 and IBGE CNAE API: no licence stated in the archived copies. IBGE CNAE 2.3 book: no licence stated. MTE CBO: CC BY-ND 3.0 site footer, which covers the CSV on its face; the CBO table is held (DEC-121)",
+   "licence": "CONCLA TNJ 2021 and IBGE CNAE API: no licence stated in the archived copies. IBGE CNAE 2.3 book: no licence stated",
    "usedBy": [
     "cnae.*",
-    "cbo.*",
     "legalNature.*"
    ],
-   "partialHolds": [
-    {
-     "item": "CBO 2002 occupation table (cbo.get, cbo.isValid)",
-     "decision": "DEC-121",
-     "behaviour": "cbo.get and cbo.isValid raise unsupported until the licence is settled; cbo.parse and cbo.format are not table lookups"
-    }
-   ],
+   "partialHolds": [],
    "status": "ship",
    "hold": null,
    "doc": "uncontracted",
@@ -4877,6 +4855,24 @@
    "hold": null,
    "doc": "pending",
    "provenance": "unverified"
+  },
+  {
+   "id": "data.cbo",
+   "table": "CBO 2002 occupations (2,694 rows: code and title), unchanged",
+   "sources": [
+    "mte-cbo-ocupacao",
+    "mte-cbo-lista"
+   ],
+   "licence": "CC BY-ND 3.0 (MTE site footer); owner decision DEC-121; credit and notice in NOTICE and spec/data/cbo.NOTICE.md. Every package that bundles spec/data/cbo.json must ship cbo.NOTICE.md with it; this is a done condition of the task that builds the CBO packages",
+   "usedBy": [
+    "cbo.get",
+    "cbo.isValid"
+   ],
+   "partialHolds": [],
+   "status": "ship",
+   "hold": null,
+   "doc": "written",
+   "provenance": "official"
   }
  ],
  "cliCommands": [

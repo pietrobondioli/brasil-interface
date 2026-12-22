@@ -5,6 +5,7 @@ package passport
 
 import (
 	"crypto/rand"
+	"strings"
 
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
@@ -24,7 +25,11 @@ var shape = &norm.Shape{
 func canonical(fn, v string) (string, error) {
 	c, ok := norm.Canonical(v, shape)
 	if !ok {
-		rule := norm.Reason(v, shape)
+		// R1 is checked first. Reason is only asked when the length and digits hold, so a bad letter is R2.
+		rule := shape.Rule
+		if rightShape(v) {
+			rule = norm.Reason(v, shape)
+		}
 		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", rule, "value has the wrong shape")
 	}
 	if !isCapital(c[0]) || !isCapital(c[1]) {
@@ -33,6 +38,13 @@ func canonical(fn, v string) (string, error) {
 		)
 	}
 	return c, nil
+}
+
+// rightShape reports whether v has 8 characters after the spaces are dropped, the last six digits (passport.R1).
+// It counts characters, not bytes, so a non-ASCII letter in the series still reaches R2.
+func rightShape(v string) bool {
+	r := []rune(strings.ReplaceAll(norm.Trim(v), " ", ""))
+	return len(r) == 8 && norm.Digits(string(r[2:]))
 }
 
 func isCapital(b byte) bool {

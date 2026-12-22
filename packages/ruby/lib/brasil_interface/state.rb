@@ -29,14 +29,14 @@ module BrasilInterface
 
     # Return the IBGE code of the UF with this name, accents and case ignored, or nil (state.R2, R7).
     def get_code_by_name(name)
-      key = Normalise.fold(name)
+      key = Normalise.fold(Normalise.bounded(name))
       Tables::STATE_STATES.find { |_ibge, _uf, known| Normalise.fold(known) == key }&.first
     end
 
     # Return the UTC offset of the UF as -HH:MM (state.R8 to R10, R12). Raises for an unknown UF (state.R5) and for AM
     # (state.R11).
     def get_timezone(uf)
-      zone = ZONES.fetch(Normalise.uf("state.getTimezone", uf))
+      zone = ZONES.fetch(Normalise.uf("state.getTimezone", uf, "state.R5"))
       zone || raise(Error.new(:unsupported, "state.getTimezone", "state.R11",
         "state.getTimezone: AM has two zones and no municipality table (DEC-118)"))
     end

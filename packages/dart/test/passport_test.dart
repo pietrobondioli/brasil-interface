@@ -59,6 +59,14 @@ void main() {
       () => passport.parse('ÉH123456'),
       _error(passport.ErrorKind.invalidInput, 'passport.R2'),
     );
+    expect(
+      () => passport.parse('F123456'),
+      _error(passport.ErrorKind.invalidInput, 'passport.R1'),
+    );
+    expect(
+      () => passport.parse('1H1\r3456'),
+      _error(passport.ErrorKind.invalidInput, 'passport.R1'),
+    );
   });
 
   test('the eval adapter answers passport.generate with a valid number', () {

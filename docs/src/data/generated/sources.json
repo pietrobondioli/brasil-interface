@@ -3549,7 +3549,7 @@
       "tier": 1,
       "status": "read",
       "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/cbo2002-ocupacao.csv",
-      "note": "2,694 six-digit occupation codes, fetched 2026-12-22 from the MTE downloads page, latin-1 encoded. Same site licence as mte-cbo (CC BY-ND 3.0), so not bundled until DEC-121 is decided. No version or date in the file.",
+      "note": "2,694 six-digit occupation codes, fetched 2026-12-22 from the MTE downloads page, latin-1 encoded. Same site licence as mte-cbo (CC BY-ND 3.0), bundled unchanged with credit (spec/data/cbo.json, DEC-121, owner decision 2026-12-22). No version or date in the file.",
       "citedBy": []
     },
     {

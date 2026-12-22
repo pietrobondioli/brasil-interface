@@ -21,10 +21,11 @@ module BrasilInterface
     # Return two random letters and six random digits. Test data only (passport.R7).
     def generate = Digits.random_chars(2, LETTERS) + Digits.random_chars(6, Digits::DIGITS)
 
-    # passport.R2 when a letter position holds another character, else passport.R1 (the length or the digits).
+    # passport.R1 (length 8 and six digits) is checked first, so passport.R2 (letter positions) is named only when R1
+    # holds. Called only for a value that is not valid.
     def broken_rule(value)
       text = Normalise.bounded(value).to_s.delete(" ").tr("a-z", "A-Z")
-      (text.length == 8 && !text.match?(/\A[A-Z]{2}/)) ? "passport.R2" : "passport.R1"
+      text.match?(/\A..[0-9]{6}\z/m) ? "passport.R2" : "passport.R1"
     end
 
     private_class_method :broken_rule

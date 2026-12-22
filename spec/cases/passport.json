@@ -344,6 +344,24 @@
    }
   },
   {
+   "id": "passport.isValid.0014",
+   "fn": "passport.isValid",
+   "args": [
+    "F123456"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "passport.R1",
+    "passport.R2"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "passport.R1"
+   }
+  },
+  {
    "id": "passport.parse.0001",
    "fn": "passport.parse",
    "args": [

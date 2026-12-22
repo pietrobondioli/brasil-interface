@@ -9,14 +9,35 @@ Veja também a lista completa de comandos na [Referência da CLI](/cli/referenci
 
 ## Instalação
 
-Ainda não publicado: o `brasili` não está no crates.io. Compile com Cargo a partir do repositório, ou rode pelo Nix flake do repositório:
+Hoje só funcionam o Nix e o `cargo install --git`. Os outros canais passam a funcionar com a primeira versão publicada, a `1.0.0` (tag `rust-cli-v1.0.0`); até lá eles respondem 404 ou "pacote não encontrado".
+
+| Sistema | Comando | Funciona |
+|---|---|---|
+| Linux, macOS | `curl -fsSL https://raw.githubusercontent.com/brasil-interface/brasil-interface/main/release/cli/install.sh \| sh` | após a 1.0.0 |
+| Windows | `irm https://raw.githubusercontent.com/brasil-interface/brasil-interface/main/release/cli/install.ps1 \| iex` | após a 1.0.0 |
+| macOS, Linux | `brew install brasil-interface/tap/brasili` | após a 1.0.0 |
+| qualquer um com Node 18+ | `npm install -g @brasil-interface/brasili` | após a 1.0.0 |
+| Windows | `winget install BrasilInterface.Brasili` | após a 1.0.0 e a aprovação no winget-pkgs |
+| Debian, Ubuntu | `sudo apt install ./brasili_1.0.0-1_amd64.deb` | após a 1.0.0 |
+| Fedora, RHEL | `sudo dnf install ./brasili-1.0.0-1.x86_64.rpm` | após a 1.0.0 |
+| com Rust | `cargo install brasili` | após a 1.0.0 |
+| com Rust | `cargo install --git https://github.com/brasil-interface/brasil-interface brasili` | hoje |
+| com Nix | `nix run github:brasil-interface/brasil-interface#brasili -- cpf is-valid 529.982.247-25` | hoje |
+
+Os scripts instalam sem `sudo`, em `~/.local/bin` (Linux e macOS) ou `%LOCALAPPDATA%\Programs\brasili` (Windows), e só instalam se o arquivo bater com o `SHA256SUMS` da versão. Para outra pasta, use `BRASILI_INSTALL_DIR`. Para fixar uma versão:
 
 ```sh
-# Via Cargo (direto do repositório)
-cargo install --git https://github.com/pietrobondioli/brasil-interface brasili
+curl -fsSL https://raw.githubusercontent.com/brasil-interface/brasil-interface/main/release/cli/install.sh | sh -s -- 1.0.0
+```
 
-# Ou dentro do repositório com Nix
-nix develop .#rust -c cargo run -p brasili -- cpf is-valid 529.982.247-25
+```powershell
+$env:BRASILI_VERSION = '1.0.0'; irm https://raw.githubusercontent.com/brasil-interface/brasil-interface/main/release/cli/install.ps1 | iex
+```
+
+Os binários para Linux (x86_64 e arm64) são estáticos e rodam em qualquer distribuição. Os `.deb` e `.rpm`, para amd64 e arm64, estão na [página de versões](https://github.com/brasil-interface/brasil-interface/releases). Para conferir que um arquivo saiu do nosso CI:
+
+```sh
+gh attestation verify brasili-x86_64-unknown-linux-musl.tar.gz --repo brasil-interface/brasil-interface
 ```
 
 ## Uso básico

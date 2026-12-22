@@ -43,7 +43,7 @@ Records (the same field names in every language, after the contract is generated
 - Codes (`getByIbgeCode`, `getNameByCode`): text. C-NORM-1 and C-NORM-2 apply. A code is 2 ASCII digits (`11` to `53`). Any other value has no row in the table (R4).
 - UF (`getCapital`, `getTimezone`): C-NORM-9. Two ASCII letters, case-insensitive, trimmed. An abbreviation that is not one of the 27 is `invalid_argument`.
 - Region (`listByRegion`): trim, and ASCII letters become upper case (C-NORM-5). A value other than `N`, `NE`, `SE`, `S` and `CO` is `invalid_argument`.
-- Name (`getCodeByName`): trim (C-NORM-2), accent and case folding (C-NORM-10), and runs of ASCII spaces become one space, as in DEC-45 for municipalities. Exact equality with one of the 27 names after folding.
+- Name (`getCodeByName`): trim (C-NORM-2), accent and case folding (C-NORM-10), and runs of C-NORM-2 spaces become one space, as in DEC-45 for municipalities. Exact equality with one of the 27 names after folding.
 - Canonical form of a code: 2 digits, such as `35`. Canonical form of a UF: upper-case abbreviation, such as `SP`.
 
 ## Rules

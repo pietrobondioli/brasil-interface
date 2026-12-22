@@ -47,6 +47,8 @@ What the sources do **not** settle: the valid series letters. The FAQ does not l
 | `passport.R6` | `isValid` returns `true` when R1 and R2 hold, and `false` otherwise | isValid | R1, R2; C-SIG-1 | convention | n/a |
 | `passport.R7` | `generate` draws two letters from `A` to `Z` and six digits. The generated value always passes `isValid` | generate | R1, R2, R6 | convention | n/a |
 
+Rule order: rules are checked in number order, and the first one that fails is reported. So `FH12345A` gives `passport.R1`, as in the source example, and `F123456` gives `passport.R1` although R2 also fails.
+
 ## Edge cases
 
 - `""` and `"   "`: `isValid` false; `format` and `parse` raise `invalid_input` (R1). Convention.
@@ -72,6 +74,7 @@ What the sources do **not** settle: the valid series letters. The FAQ does not l
 | `F1234567` | isValid | false | R2 | derived | one letter only |
 | `1H123456` | isValid | false | R2 | derived | digit in the first position |
 | `FH12345A` | isValid | false | R1 | derived | letter at the end |
+| `F123456` | isValid | false | R1 | derived | R1 before R2 (R2 also fails) |
 | `FH123456` | generate | any value that passes `isValid` | R7 | convention | property: `isValid(generate())` is always `true` |
 
 Property (C-SIG-3): for every `x` where `parse(x)` succeeds, `parse(format(x)) == parse(x)` and `isValid(format(x)) == isValid(x)`.

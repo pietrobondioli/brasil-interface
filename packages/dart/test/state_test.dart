@@ -62,7 +62,7 @@ void main() {
         _error(
           state.ErrorKind.invalidArgument,
           'state.getTimezone',
-          'C-NORM-9',
+          'state.R5',
           'uf',
         ),
       );
@@ -84,6 +84,7 @@ void main() {
       ['MG', 'ES', 'RJ', 'SP'],
     );
     expect(state.listByRegion(' n '), hasLength(7));
+    expect(state.listByRegion('N${' ' * 300}'), hasLength(7));
   });
 
   test('listByRegion raises invalid_argument for a region that is not one', () {

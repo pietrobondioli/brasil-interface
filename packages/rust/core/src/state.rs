@@ -82,7 +82,8 @@ pub fn get_code_by_name(name: &str) -> Option<String> {
 /// not one of the 27 codes (`state.R5`), and [`ErrorKind::Unsupported`](crate::ErrorKind::Unsupported)
 /// for `AM` (`state.R11`).
 pub fn get_timezone(uf: &str) -> Result<String, Error> {
-    let uf = uf::canonical("state.getTimezone", uf)?;
+    let uf = uf::canonical("state.getTimezone", uf)
+        .map_err(|e| invalid_argument("state.getTimezone", "uf", "state.R5", e.message))?;
     STATE_STATES
         .iter()
         .find(|row| row.1 == uf)

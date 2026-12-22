@@ -33040,6 +33040,16 @@
               "isError": false,
               "sourceKind": "derived",
               "curated": false
+            },
+            {
+              "args": [
+                "\"F123456\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
             }
           ]
         },
@@ -42270,8 +42280,8 @@
               "id": "state.R7",
               "anchor": "state-r7",
               "text": {
-                "pt-BR": "Busca por nome: igualdade exata após trim, dobra de acentos e caixa, espaços repetidos reduzidos a um. Sem correspondência parcial",
-                "en": "Name search: exact equality after trim, accent and case folding, repeated spaces reduced to one. No partial match"
+                "pt-BR": "Busca por nome: igualdade exata após trim, dobra de acentos e caixa, sequências de espaço (C-NORM-2) reduzidas a um. Sem correspondência parcial",
+                "en": "Name search: exact equality after trim, accent and case folding, runs of C-NORM-2 spaces reduced to one. No partial match"
               },
               "provenance": "convention",
               "sources": []
@@ -42461,6 +42471,16 @@
               "result": "null",
               "isError": false,
               "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"São Paulo                                                  … (261 chars)"
+              ],
+              "options": null,
+              "result": "null",
+              "isError": false,
+              "sourceKind": "convention",
               "curated": true
             }
           ]

@@ -54,7 +54,11 @@ func GetNameByCode(code string) (string, bool) {
 // GetCodeByName returns the IBGE code of the UF with this name, false when there is none (state.R7). The name is
 // compared after trim, accent and case folding, and repeated spaces read as one. A partial name is not a match.
 func GetCodeByName(name string) (string, bool) {
-	want := norm.FoldName(name)
+	raw, ok := norm.Bounded(name)
+	if !ok {
+		return "", false
+	}
+	want := norm.FoldName(raw)
 	i := slices.IndexFunc(states, func(r statesRow) bool { return norm.FoldName(r.name) == want })
 	if i < 0 {
 		return "", false
@@ -69,7 +73,7 @@ func GetTimezone(uf string) (string, error) {
 	const fn = "state.getTimezone"
 	code, err := norm.UF(fn, uf)
 	if err != nil {
-		return "", err
+		return "", norm.Fail(brasilinterface.KindInvalidArgument, fn, "uf", "state.R5", "uf is not one of the 27 codes")
 	}
 	r := &states[slices.IndexFunc(states, func(r statesRow) bool { return r.uf == code })]
 	if r.timezone == "" {
