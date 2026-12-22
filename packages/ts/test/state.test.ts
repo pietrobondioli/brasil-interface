@@ -16,6 +16,7 @@ describe("state", () => {
   it("gives null for a key that is absent, malformed or not a string (C-NULL-1)", () => {
     expect(state.getByIbgeCode("99")).toBeNull();
     expect(state.getByIbgeCode("3")).toBeNull();
+    expect(state.getByIbgeCode("3 5")).toBeNull();
     expect(state.getByIbgeCode("003")).toBeNull();
     expect(state.getByIbgeCode("SP")).toBeNull();
     expect(state.getByIbgeCode("")).toBeNull();
@@ -36,6 +37,9 @@ describe("state", () => {
     expect(state.getCodeByName("  São   Paulo ")).toBe("35");
     expect(state.getCodeByName("ESPÍRITO SANTO")).toBe("32");
     expect(state.getCodeByName("Ceara")).toBe("23");
+    expect(state.getCodeByName("Sérgipe")).toBe("28");
+    expect(state.getCodeByName("Mato Grosso do Súl")).toBe("50");
+    expect(state.getCodeByName("Rio  Grande do  Norte")).toBe("24");
   });
 
   it("gives null when no name matches exactly, or the name is empty or not a string", () => {

@@ -217,6 +217,8 @@ fn each_network_domain_runs_as_a_command() -> TestResult {
     let replay = Replay::start()?;
     for (fixture, command) in [
         ("estados", "ibge list-states"),
+        ("municipio-boa-vista", "ibge get-municipality"),
+        ("cnae-4929902", "ibge get-cnae"),
         ("sgs-433-2024-q1", "bcb-sgs get-series"),
     ] {
         let case = case(fixture)?;
@@ -253,6 +255,32 @@ fn text_that_is_not_a_number_is_refused() -> TestResult {
     assert_eq!(
         got,
         json!({ "error": { "kind": "invalid_argument", "function": "ibge.listStates", "message": message } })
+    );
+    Ok(())
+}
+
+#[test]
+fn generate_prints_a_value_that_is_valid() -> TestResult {
+    for domain in ["cnh", "renavam", "voter-id"] {
+        let generated = run(&[domain, "generate"])?;
+        assert_eq!(generated.status.code(), Some(0), "{domain}");
+        let value = String::from_utf8(generated.stdout)?.trim_end().to_owned();
+        let checked = run(&[domain, "is-valid", value.as_str()])?;
+        assert_eq!(
+            String::from_utf8(checked.stdout)?,
+            "true\n",
+            "{domain} {value}"
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn a_record_argument_says_it_takes_one_json_object() -> TestResult {
+    let help = String::from_utf8(run(&["pix-code", "build", "--help"])?.stdout)?;
+    assert!(
+        help.contains("One JSON object, or - to read one per line from stdin"),
+        "{help}"
     );
     Ok(())
 }

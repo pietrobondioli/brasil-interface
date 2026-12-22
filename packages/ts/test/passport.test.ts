@@ -18,6 +18,7 @@ describe("passport", () => {
     expect(passport.isValid("FH1234567")).toBe(false);
     expect(passport.isValid("F1234567")).toBe(false);
     expect(passport.isValid("1H123456")).toBe(false);
+    expect(passport.isValid("-FH123456")).toBe(false);
     expect(passport.isValid("AB-123456")).toBe(false);
     expect(passport.isValid("ÉH123456")).toBe(false);
     expect(passport.isValid("")).toBe(false);
