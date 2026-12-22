@@ -9,14 +9,35 @@ See the full list of commands in the [CLI Reference](/en/cli/reference/).
 
 ## Installation
 
-Not published yet: `brasili` is not on crates.io. Install with Cargo from the repository, or run it through the repository's Nix flake:
+Today only Nix and `cargo install --git` work. The other channels start working with the first published version, `1.0.0` (tag `rust-cli-v1.0.0`); until then they answer 404 or "package not found".
+
+| System | Command | Works |
+|---|---|---|
+| Linux, macOS | `curl -fsSL https://github.com/brasil-interface/brasil-interface/releases/latest/download/install.sh \| sh` | after 1.0.0 |
+| Windows | `irm https://github.com/brasil-interface/brasil-interface/releases/latest/download/install.ps1 \| iex` | after 1.0.0 |
+| macOS, Linux | `brew install brasil-interface/tap/brasili` | after 1.0.0 |
+| any with Node 18+ | `npm install -g @brasil-interface/brasili` | after 1.0.0 |
+| Windows | `winget install BrasilInterface.Brasili` | after 1.0.0 and approval in winget-pkgs |
+| Debian, Ubuntu | `sudo apt install ./brasili_1.0.0-1_amd64.deb` | after 1.0.0 |
+| Fedora, RHEL | `sudo dnf install ./brasili-1.0.0-1.x86_64.rpm` | after 1.0.0 |
+| with Rust | `cargo install brasili` | after 1.0.0 |
+| with Rust | `cargo install --git https://github.com/brasil-interface/brasil-interface brasili` | today |
+| with Nix | `nix run github:brasil-interface/brasil-interface#brasili -- cpf is-valid 529.982.247-25` | today |
+
+The scripts install without `sudo`, to `~/.local/bin` (Linux and macOS) or `%LOCALAPPDATA%\Programs\brasili` (Windows), and only if the file matches the version's `SHA256SUMS`. Set `BRASILI_INSTALL_DIR` for another folder. To pin a version:
 
 ```sh
-# With Cargo (from the repository)
-cargo install --git https://github.com/pietrobondioli/brasil-interface brasili
+curl -fsSL https://github.com/brasil-interface/brasil-interface/releases/latest/download/install.sh | sh -s -- 1.0.0
+```
 
-# Or inside the repository with Nix
-nix develop .#rust -c cargo run -p brasili -- cpf is-valid 529.982.247-25
+```powershell
+$env:BRASILI_VERSION = '1.0.0'; irm https://github.com/brasil-interface/brasil-interface/releases/latest/download/install.ps1 | iex
+```
+
+The Linux binaries (x86_64 and arm64) are static and run on any distribution. The `.deb` and `.rpm` files, for amd64 and arm64, are on the [releases page](https://github.com/brasil-interface/brasil-interface/releases). To check that a file came from our CI:
+
+```sh
+gh attestation verify brasili-x86_64-unknown-linux-musl.tar.gz --repo brasil-interface/brasil-interface
 ```
 
 ## Basic usage

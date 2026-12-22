@@ -10,6 +10,7 @@ The repo is public and will use self-hosted runners. The rule: **code from a pul
 | `pull_request` from a branch in this repo | GitHub-hosted only | read-only | none |
 | `push` to `main` | self-hosted when `vars.TRUSTED_RUNNER_LABEL` is set, else GitHub-hosted | `contents: read` | none |
 | `schedule`, `workflow_dispatch` on `main` (mutation) | self-hosted when the label is set | `contents: read`; the issue job adds `issues: write` | none |
+| `pull_request` touching the CLI build (`cli-build.yml`) | GitHub-hosted only (Linux, macOS, Windows) | read-only | none |
 | release (`release.yml`, tags `<id>-v<version>`) | GitHub-hosted only | widened per job | only in the `release` or `release-apis` environment, after a required review |
 
 Same-repo pull requests stay on GitHub-hosted runners on purpose. The runner group can only allow or deny by workflow ref, and a fork pull request and a same-repo pull request share the same ref shape (`refs/pull/N/merge`). Allowing one would allow the other. Members lose nothing: the same checks run on GitHub-hosted runners.
@@ -89,13 +90,19 @@ Still to do by Pietro (needs his account): install the Renovate GitHub App on th
 | guard | `scripts/release_guard.py` on the tag | `contents: read` | none | none |
 | build | the package build, with the toolchain from `flake.lock` (`nix develop .#<unit>`) | `contents: read` | none, no environment, no OIDC | yes: dependencies, build scripts |
 | attest | a build provenance attestation for the build's files (not for pub.dev or the PHP mirror) | `contents: read`, `id-token`, `attestations: write` | Sigstore only | none |
+| cli (`rust-cli` only, `cli-build.yml`) | builds `brasili` for five targets, the `.deb`, `.rpm`, `SHA256SUMS`, npm packages, Homebrew formula and WinGet manifests, then installs them from localhost on Linux, macOS and Windows | `contents: read` | none, no environment, no OIDC | yes |
+| attest-cli | an attestation for every file `cli` made | as attest | Sigstore only | none |
 | publish-&lt;registry&gt; | waits for attest where there is one, then uploads | `contents: read`, plus `id-token` where the registry uses OIDC | that one registry's, in `release` (PyPI apis: `release-apis`) | none |
 
 The build job hands the files over as an artifact. `actions/download-artifact` (v8.0.2) checks each download against the digest recorded at upload and fails the job on a mismatch (`digest-mismatch` defaults to `error`). A publish job never runs a package's build script. Its tools are pinned: by `flake.lock` (`nix develop .#<unit>`), by commit SHA (actions), or by exact version where neither applies: Dart 3.14.3 through `setup-dart` for pub.dev, Hex 2.8.0 through `mix local.hex`. pub.dev and the PHP mirror have no build artifact and no attestation: pub.dev packs the tagged source itself, and the PHP job pushes a git tree. Three registry tools pack from source and cannot upload a prebuilt file, so those publish jobs pack the tagged checkout again: `cargo publish --no-verify` (no compile, no build script) and `mix hex.publish package` with `MIX_ENV=prod` and no dependencies fetched (it evaluates our `mix.exs` and compiles nothing). Both first compare their pack with the build's file. `dart pub publish` packs and resolves the tagged source; pub runs no package code on resolve or publish. The PHP job runs only git.
 
+`rust-cli` also ships prebuilt binaries. After attest-cli, three jobs in `release` ship them: publish-github creates the GitHub release (`contents: write`, the only job that widens `contents`) with the archives, packages, `SHA256SUMS`, install scripts and the attestation bundle; publish-npm-cli publishes `@brasil-interface/brasili-<os>-<cpu>` and then the wrapper `@brasil-interface/brasili` (OIDC); publish-homebrew, after the GitHub release, pushes `Formula/brasili.rb` to `brasil-interface/homebrew-tap` with `HOMEBREW_TAP_TOKEN`. `cli-build.yml` also runs alone on a pull request that touches it, as a dry run with nothing published. `release.yml` calls it with `./`, so the file runs from the tagged commit; zizmor's `self-repository` rule is ignored on that one line because actionlint rejects the `$/` form it suggests.
+
+WinGet takes a manual pull request. After the GitHub release: fork `microsoft/winget-pkgs`, copy the `winget/manifests/` folder from the run's `cli-dist` artifact (or run `python3 -I scripts/cli_dist.py --version <v> --dist <folder with the release's SHA256SUMS and archives> --out out`) into the fork's root, check it with `winget validate --manifest <folder>` on Windows, and open the pull request. The first one gets a human review, so allow days.
+
 Order matters in two places. Rust: `rust-core`, then `rust-apis`, then `rust-cli`, each after the previous is on crates.io. Maven: `java` ships the parent pom and `core` in one Central deployment, so `java-apis` needs `java` released first at the same parent version.
 
-The first release is manual for npm, crates.io, pub.dev and Hex: trusted publishing there needs the package to exist. Publish that one version by hand from the same commit and do not push its tag, or the tag run fails at upload because the version exists. Push the tag only from the second version on. PyPI and RubyGems have pending publishers, so their first release can come from the tag. NuGet trusted publishing works from the first version.
+The first release is manual for npm (the six CLI packages too), crates.io, pub.dev and Hex: trusted publishing there needs the package to exist. Publish that one version by hand from the same commit and do not push its tag, or the tag run fails at upload because the version exists. Push the tag only from the second version on. PyPI and RubyGems have pending publishers, so their first release can come from the tag. NuGet trusted publishing works from the first version.
 
 ### Who can start one
 
@@ -114,6 +121,7 @@ In place (checked through the API on 2026-12-22):
 To change when this PR merges, before the first tag:
 
 - **Environment `release`**: replace the tag rule `v*` with `*-v*` (no branch rule); `v*` matches none of the release tags, so every publish job would be refused. Turn "Allow administrators to bypass configured protection rules" off. Secrets: `GPG_PRIVATE_KEY`, `MAVEN_GPG_PASSPHRASE`, `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD` (Central Portal user token), `PHP_MIRROR_TOKEN` (Pietro's personal fine-grained token with `brasil-interface` as resource owner, limited to `brasil-interface/php` and `brasil-interface/php-apis` with contents read and write; an organization cannot own one, and the token stops working if Pietro leaves the organization).
+- **Environment `release`, secret `HOMEBREW_TAP_TOKEN`**: Pietro's fine-grained token with `brasil-interface` as resource owner, limited to `brasil-interface/homebrew-tap` with contents read and write. Only publish-homebrew reads it.
 - **Repository variables**: `NUGET_USER` (the nuget.org account of the trusted publishing policy) and `RUBYGEMS_OWNER_ID` (the RubyGems account ID from the pending publishers page; needed only for a gem's first push, delete it after).
 - **Trusted publishers on npm, crates.io, pub.dev and Hex**, after each first manual release. Every trusted publisher names repository owner `brasil-interface`, repository `brasil-interface`, workflow `release.yml` and an environment. Without the environment, any workflow named `release.yml` on any branch gets a token the registry accepts. A publisher registered before the move to the organization names `pietrobondioli` and no longer matches: GitHub's OIDC token carries the new owner and its IDs.
 - **Organization `brasil-interface`**: allow fine-grained personal access tokens to reach organization repositories (Settings > Personal access tokens), and approve the `PHP_MIRROR_TOKEN` request if approval is required. If the organization restricts actions (Settings > Actions > General), allow the actions `release.yml` pins: `actions/*`, `step-security/harden-runner`, `cachix/install-nix-action`, `pypa/gh-action-pypi-publish`, `rust-lang/crates-io-auth-action`, `rubygems/configure-rubygems-credentials`, `NuGet/login`, `dart-lang/setup-dart`. Keep the organization's default workflow token read-only, so `permissions:` in each job stays the only widening.
@@ -121,6 +129,7 @@ To change when this PR merges, before the first tag:
 | Registry | Package | Environment | Also |
 |---|---|---|---|
 | npm | `@brasil-interface/core`, `@brasil-interface/apis` | `release` | |
+| npm | `@brasil-interface/brasili` and `@brasil-interface/brasili-{linux-x64,linux-arm64,darwin-arm64,darwin-x64,win32-x64}` | `release` | publisher workflow `release.yml` for all six |
 | PyPI | `brasil-interface` | `release` | pending publisher |
 | PyPI | `brasil-interface-apis` | `release-apis` | pending publisher |
 | crates.io | `brasil_interface`, `brasil_interface_apis`, `brasili` | `release` | |

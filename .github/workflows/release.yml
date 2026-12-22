@@ -8,6 +8,8 @@
 #   waits for a required reviewer. It runs no package build script and holds only that registry's credential.
 #   crates.io, Hex and pub.dev pack from source and cannot upload a prebuilt file: those jobs pack the tagged
 #   checkout without running package code, and crates.io and Hex compare the result with the build's file first.
+# - rust-cli also gets prebuilt binaries: cli (cli-build.yml, no secret) builds and test-installs them, attest-cli
+#   attests them, then publish-github, publish-npm-cli and publish-homebrew ship them, each in `release`.
 # Every job runs on a GitHub-hosted runner, and every action is pinned to a full commit SHA.
 name: Release
 
@@ -491,3 +493,155 @@ jobs:
           auth=$(printf 'x-access-token:%s' "$MIRROR_TOKEN" | base64 -w0)
           git -c "http.extraheader=AUTHORIZATION: basic $auth" push --atomic "$mirror" \
             "$commit:refs/heads/main" "$commit:refs/tags/v$VERSION"
+
+  # brasili for every platform, test-installed on every OS. Same rules as build: no secret, no environment, no OIDC.
+  cli:
+    name: CLI
+    needs: guard
+    if: needs.guard.outputs.id == 'rust-cli'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/cli-build.yml # zizmor: ignore[self-repository] actionlint rejects $/ for reusable workflows; GitHub documents ./ only
+    with:
+      version: ${{ needs.guard.outputs.version }}
+
+  attest-cli:
+    name: Attest (CLI)
+    needs: cli
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Sigstore signing for the attestation
+      attestations: write # store the build provenance attestation
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cli-dist
+          path: dist
+      - id: attest
+        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3.0.0
+        with:
+          subject-path: dist/**
+      # The bundle goes on the release, for `gh attestation verify --bundle` without network.
+      - env:
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: mkdir bundle && cp "$BUNDLE" bundle/brasili.sigstore.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cli-attestation
+          path: bundle
+          if-no-files-found: error
+          retention-days: 7
+
+  # The GitHub release holds what install.sh, install.ps1, Homebrew and WinGet download.
+  publish-github:
+    name: Publish (GitHub release)
+    needs: [guard, attest-cli]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write # create the release and upload its files
+    env:
+      TAG: ${{ github.ref_name }}
+      VERSION: ${{ needs.guard.outputs.version }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cli-dist
+          path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cli-attestation
+          path: dist/release
+      # A rerun replaces the files of a release this run already made; they come from the same artifact.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$TAG" dist/release/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" dist/release/* --repo "$GITHUB_REPOSITORY" --verify-tag --latest \
+              --title "brasili $VERSION" \
+              --notes "Install: https://brasil-interface.com.br/en/cli/ . Check a file: \`gh attestation verify <file> --repo $GITHUB_REPOSITORY\`."
+          fi
+
+  # Platform packages first, so the wrapper never names a version npm does not have.
+  publish-npm-cli:
+    name: Publish (npm, CLI)
+    needs: [guard, attest-cli]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing and provenance
+    env:
+      VERSION: ${{ needs.guard.outputs.version }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cli-dist
+          path: dist
+      - shell: nix develop .#ts -c bash -euo pipefail {0}
+        run: |
+          wrapper="dist/npm/brasil-interface-brasili-$VERSION.tgz"
+          for tgz in $(find dist/npm -name '*.tgz' ! -name "${wrapper##*/}" | sort) "$wrapper"; do
+            name=$(tar -xOzf "$tgz" package/package.json | jq -r .name)
+            if npm view "$name@$VERSION" version > /dev/null 2>&1; then
+              echo "$name@$VERSION is already on npm"
+              continue
+            fi
+            npm publish "$tgz" --provenance --access public --ignore-scripts
+          done
+
+  publish-homebrew:
+    name: Publish (Homebrew tap)
+    needs: [guard, publish-github]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.guard.outputs.version }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cli-dist
+          path: dist
+      - name: Push Formula/brasili.rb to brasil-interface/homebrew-tap
+        env:
+          TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          set -euo pipefail
+          git clone -q --depth 1 https://github.com/brasil-interface/homebrew-tap.git "$RUNNER_TEMP/tap"
+          cd "$RUNNER_TEMP/tap"
+          mkdir -p Formula
+          cp "$GITHUB_WORKSPACE/dist/brew/brasili.rb" Formula/
+          git add Formula/brasili.rb
+          if git diff --cached --quiet; then
+            echo "::notice::The tap already has this formula."
+            exit 0
+          fi
+          git commit -qm "brasili $VERSION"
+          auth=$(printf 'x-access-token:%s' "$TAP_TOKEN" | base64 -w0)
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:refs/heads/main

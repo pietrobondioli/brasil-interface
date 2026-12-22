@@ -1,0 +1,253 @@
+# brasili for every platform: the binaries, the .deb and .rpm, SHA256SUMS, the npm packages, the Homebrew formula
+# and the WinGet manifests (docs/ci-security.md, "Releases").
+#
+# release.yml calls it for a rust-cli tag; a pull request that touches it runs it alone, as a dry run.
+# Every job is GitHub-hosted with a read-only token: no secret, no environment, no OIDC token, nothing published.
+# The install job serves the files on localhost and installs them the way a user would, on every OS.
+name: CLI build
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/cli-build.yml
+      - release/cli/**
+      - scripts/cli_dist.py
+      - flake.nix
+      - flake.lock
+  workflow_call:
+    inputs:
+      version:
+        description: The release version; it must match packages/rust/Cargo.toml.
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cli-build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # The flake's rustc (nix eval --raw --inputs-from . nixpkgs#rustc.version). Its musl, macOS and Windows targets
+  # come from rustup, which the flake does not package.
+  RUST_TOOLCHAIN: 1.99.1
+
+jobs:
+  build:
+    name: Build (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-unknown-linux-musl, os: ubuntu-24.04 }
+          - { target: aarch64-unknown-linux-musl, os: ubuntu-24.04-arm }
+          - { target: aarch64-apple-darwin, os: macos-15 }
+          - { target: x86_64-apple-darwin, os: macos-15 }
+          - { target: x86_64-pc-windows-msvc, os: windows-2025 }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET: ${{ matrix.target }}
+      EXE: brasili${{ contains(matrix.target, 'windows') && '.exe' || '' }}
+    steps:
+      - if: runner.os == 'Linux'
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # aws-lc-sys (TLS for the API clients) compiles C, so a static musl build needs musl-gcc.
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q musl-tools
+      - name: Build
+        env:
+          # No dependency on the Visual C++ runtime on Windows.
+          RUSTFLAGS: ${{ runner.os == 'Windows' && '-C target-feature=+crt-static' || '' }}
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --target "$TARGET"
+          cargo "+$RUST_TOOLCHAIN" build --release --locked -p brasili --target "$TARGET" \
+            --manifest-path packages/rust/Cargo.toml
+          mkdir stage out
+          cp "packages/rust/target/$TARGET/release/$EXE" packages/rust/cli/LICENSE packages/rust/cli/README.md stage/
+      # x86_64-apple-darwin runs through Rosetta on the arm64 runner.
+      - name: Run it
+        run: test "$(stage/"$EXE" cpf is-valid 529.982.247-25)" = true
+      - name: Archive
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then
+            (cd stage && 7z a -tzip "../out/brasili-$TARGET.zip" "$EXE" LICENSE README.md)
+          else
+            tar -czf "out/brasili-$TARGET.tar.gz" -C stage "$EXE" LICENSE README.md
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cli-${{ matrix.target }}
+          path: out
+          if-no-files-found: error
+          retention-days: 7
+
+  package:
+    name: Package
+    needs: build
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: cli-*
+          path: archives
+          merge-multiple: true
+      # dist/release is the GitHub release. nfpm and Node come from flake.lock's nixpkgs.
+      - id: package
+        name: .deb, .rpm, SHA256SUMS, npm, Homebrew and WinGet
+        shell: nix develop .#ts -c bash -euo pipefail {0}
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          cargo_version=$(sed -n 's/^version = "\(.*\)"$/\1/p' packages/rust/Cargo.toml | head -1)
+          version=${INPUT_VERSION:-$cargo_version}
+          if [ "$version" != "$cargo_version" ]; then
+            echo "::error::The tag says $version but packages/rust/Cargo.toml says $cargo_version."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          mkdir -p dist/release dist/npm
+          for arch in amd64:x86_64 arm64:aarch64; do
+            bin="$RUNNER_TEMP/${arch%%:*}"
+            mkdir -p "$bin"
+            tar -xzf "archives/brasili-${arch#*:}-unknown-linux-musl.tar.gz" -C "$bin" brasili
+            for format in deb rpm; do
+              ARCH=${arch%%:*} BIN="$bin/brasili" VERSION=$version \
+                nix run --inputs-from . nixpkgs#nfpm -- pkg -f release/cli/nfpm.yaml -p "$format" -t dist/release/
+            done
+          done
+          cp archives/* release/cli/install.sh release/cli/install.ps1 dist/release/
+          (cd dist/release && sha256sum -- * > SHA256SUMS)
+          python3 -I scripts/cli_dist.py --version "$version" --dist dist/release --out "$RUNNER_TEMP/gen"
+          cp -R "$RUNNER_TEMP/gen/brew" "$RUNNER_TEMP/gen/winget" dist/
+          for pkg in "$RUNNER_TEMP"/gen/npm/*/; do npm pack "$pkg" --pack-destination dist/npm; done
+          cat dist/release/SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cli-dist
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
+
+  install:
+    name: Install (${{ matrix.os }})
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ needs.package.outputs.version }}
+      BRASILI_DOWNLOAD_URL: http://127.0.0.1:8765
+    steps:
+      - if: runner.os == 'Linux'
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cli-dist
+          path: dist
+      # The same paths as GitHub: latest/download/<file> and download/rust-cli-v<version>/<file>.
+      - name: Serve the release on localhost
+        run: |
+          mkdir -p srv/latest srv/download
+          cp -R dist/release srv/latest/download
+          cp -R dist/release "srv/download/rust-cli-v$VERSION"
+          py=$(command -v python3 || command -v python)
+          "$py" -m http.server 8765 --bind 127.0.0.1 --directory srv > server.log 2>&1 &
+          for _ in $(seq 20); do curl -fsS -o /dev/null "$BRASILI_DOWNLOAD_URL/latest/download/SHA256SUMS" && exit 0; sleep 1; done
+          exit 1
+      - name: install.sh, latest and pinned
+        if: runner.os != 'Windows'
+        run: |
+          curl -fsSL "$BRASILI_DOWNLOAD_URL/latest/download/install.sh" | BRASILI_INSTALL_DIR="$RUNNER_TEMP/latest" sh
+          test "$("$RUNNER_TEMP/latest/brasili" cpf is-valid 529.982.247-25)" = true
+          BRASILI_INSTALL_DIR="$RUNNER_TEMP/pinned" sh dist/release/install.sh "$VERSION"
+          test "$("$RUNNER_TEMP/pinned/brasili" cpf is-valid 529.982.247-25)" = true
+      - name: install.ps1, latest (PowerShell 7) and pinned (Windows PowerShell 5.1)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:BRASILI_INSTALL_DIR = "$env:RUNNER_TEMP\latest"
+          irm "$env:BRASILI_DOWNLOAD_URL/latest/download/install.ps1" | iex
+          if ((& "$env:RUNNER_TEMP\latest\brasili.exe" cpf is-valid 529.982.247-25) -ne 'true') { exit 1 }
+          $env:BRASILI_INSTALL_DIR = "$env:RUNNER_TEMP\pinned"
+          $env:BRASILI_VERSION = $env:VERSION
+          powershell -NoProfile -ExecutionPolicy Bypass -File dist/release/install.ps1
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          if ((& "$env:RUNNER_TEMP\pinned\brasili.exe" cpf is-valid 529.982.247-25) -ne 'true') { exit 1 }
+      - name: .deb on Debian and .rpm on Fedora
+        if: runner.os == 'Linux'
+        run: |
+          arch=$([ "$RUNNER_ARCH" = ARM64 ] && echo arm64 || echo amd64)
+          rpm_arch=$([ "$RUNNER_ARCH" = ARM64 ] && echo aarch64 || echo x86_64)
+          deb=$(cd dist/release && ls brasili_*_"$arch".deb)
+          rpm=$(cd dist/release && ls brasili-*."$rpm_arch".rpm)
+          run() { docker run --rm -v "$PWD/dist/release:/d:ro" "$1" sh -euc "$2"; }
+          run debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 \
+            "dpkg -i /d/$deb && test \"\$(brasili cpf is-valid 529.982.247-25)\" = true"
+          run fedora@sha256:f01112b9a1f1d0504ad962d9adfa401425033f8ab067e0a821904ebdde5b8ca5 \
+            "rpm -i /d/$rpm && test \"\$(brasili cpf is-valid 529.982.247-25)\" = true"
+      # The wrapper and this platform's package, from the tarballs; npm must skip the other platforms.
+      - name: npm wrapper
+        run: |
+          platform=$(node -p 'process.platform + "-" + process.arch')
+          mkdir npm-test && cd npm-test && npm init -y > /dev/null
+          npm pkg set "dependencies.@brasil-interface/brasili=file:../dist/npm/brasil-interface-brasili-$VERSION.tgz" \
+            "dependencies.@brasil-interface/brasili-$platform=file:../dist/npm/brasil-interface-brasili-$platform-$VERSION.tgz"
+          npm install --no-audit --no-fund
+          test "$(npx --no-install brasili cpf is-valid 529.982.247-25)" = true
+      - name: Homebrew formula from a local tap
+        if: runner.os == 'macOS'
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_ANALYTICS: "1"
+        run: |
+          python3 -I scripts/cli_dist.py --version "$VERSION" --dist dist/release --out "$RUNNER_TEMP/gen" \
+            --base-url "$BRASILI_DOWNLOAD_URL/latest/download"
+          brew tap-new --no-git local/test
+          cp "$RUNNER_TEMP/gen/brew/brasili.rb" "$(brew --repository)/Library/Taps/local/homebrew-test/Formula/"
+          brew install local/test/brasili
+          brew test local/test/brasili
+
+  # The flake's package, the one `nix run github:brasil-interface/brasil-interface#brasili` builds.
+  nix:
+    name: Nix package
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - run: |
+          nix build .#brasili --print-build-logs
+          test "$(./result/bin/brasili cpf is-valid 529.982.247-25)" = true
