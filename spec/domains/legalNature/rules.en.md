@@ -17,7 +17,7 @@ The legal nature code (natureza jurídica) says what kind of entity a company or
 
 Data: licence not stated in the archived copy (DEC-133). Version: TNJ 2021. dataVersion: 2021, the year the table describes (DEC-132). Fetched 2026-12-20.
 
-What the source does not settle: the formula for the check digit (DEC-119), and any later edition of the table.
+What the source does not settle: the formula for the last printed digit (DEC-119), and any later edition of the table.
 
 Not used, with the reason:
 
@@ -48,26 +48,28 @@ A record is `{code, description, category}`: the canonical four-digit code, the 
 - Case: not applicable.
 
 ## Rules
+Rules R1 to R7 were used by the earlier pending draft of this function, with other content. They are not reused: the current rules are R8 to R14.
+
 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `legalNature.R1` | After normalisation the code has four digits. The TNJ prints each code as three digits, a hyphen and one check digit | all | `concla-natureza-juridica`, p. 1-2 | official | read |
-| `legalNature.R2` | A code is valid when it is one of the 92 codes printed in the TNJ, with the check digit as printed. Any other four digits are not valid | isValid, get, getDescription, generate, list, listByCategory | `concla-natureza-juridica`, p. 1-2 | official | read |
-| `legalNature.R3` | The first digit is the category: 1 Administração Pública; 2 Entidades empresariais; 3 Entidades sem fins lucrativos; 4 Pessoas físicas; 5 Organizações internacionais e outras instituições extraterritoriais | listByCategory | `concla-natureza-juridica`, p. 1-2 (the five headings) | official | read |
-| `legalNature.R4` | No check-digit formula is applied. None is in the archived text, so membership in R2 decides (DEC-119) | isValid | DEC-119 | convention | n/a |
-| `legalNature.R5` | `format` returns `NNN-D` for four digits. `parse` returns the four digits. Neither checks the table (C-SIG-2) | format, parse | C-SIG-2, C-SIG-3 | convention | n/a |
-| `legalNature.R6` | `generate` returns one code that R2 accepts, so `isValid` of its output is true | generate | R2 | convention | n/a |
-| `legalNature.R7` | Lists are sorted by code, ascending (C-NULL-2) | list, listByCategory | C-NULL-2 | convention | n/a |
+| `legalNature.R8` | After normalisation the code has four digits. The TNJ prints each code as three digits, a hyphen and one last digit | all | `concla-natureza-juridica`, p. 1-2 | official | read |
+| `legalNature.R9` | A code is valid when it is one of the 92 codes printed in the TNJ, with the last digit as printed. Any other four digits are not valid | isValid, get, getDescription, generate, list, listByCategory | `concla-natureza-juridica`, p. 1-2 | official | read |
+| `legalNature.R10` | The first digit is the category: 1 Administração Pública; 2 Entidades empresariais; 3 Entidades sem fins lucrativos; 4 Pessoas físicas; 5 Organizações internacionais e outras instituições extraterritoriais | listByCategory | `concla-natureza-juridica`, p. 1-2 (the five headings) | official | read |
+| `legalNature.R11` | No formula for the last digit is applied. None is in the archived text, so membership in R9 decides (DEC-119) | isValid | DEC-119 | convention | n/a |
+| `legalNature.R12` | `format` returns `NNN-D` for four digits. `parse` returns the four digits. Neither checks the table (C-SIG-2) | format, parse | C-SIG-2, C-SIG-3 | convention | n/a |
+| `legalNature.R13` | `generate` returns one code that R9 accepts, so `isValid` of its output is true | generate | R9 | convention | n/a |
+| `legalNature.R14` | Lists are sorted by code, ascending (C-NULL-2) | list, listByCategory | C-NULL-2 | convention | n/a |
 
 ## Edge cases
 
-- `""` and `"   "`: `isValid` is `false`. `format` and `parse` raise `invalid_input` (R1).
+- `""` and `"   "`: `isValid` is `false`. `format` and `parse` raise `invalid_input` (R8).
 - `"206-2"`: valid. The hyphen is a separator (C-NORM-3). `format` gives `206-2`; `parse` gives `2062`.
 - `"20 62"` and `"2062 "`: valid. The space is a separator at any position.
 - `"206/2"`: invalid. A slash is not a separator.
-- `"2063"`: `isValid` is `false`. It is not a row of the TNJ (R2).
+- `"2063"`: `isValid` is `false`. It is not a row of the TNJ (R9).
 - `"1014"`: `false`, not a row. `"1015"`: valid, printed `101-5`.
-- `"206"` and `"20620"`: invalid for `format` and `parse` (R1). `isValid` is `false`.
+- `"206"` and `"20620"`: invalid for `format` and `parse` (R8). `isValid` is `false`.
 - Full-width digits (`２０６２`): invalid (C-NORM-4).
 - `listByCategory("6")` and `listByCategory("")`: `invalid_argument` (DEC-120, DEC-50).
 - A value over 256 characters: `isValid` is `false` before any other work (C-NORM-8).
@@ -76,19 +78,19 @@ A record is `{code, description, category}`: the canonical four-digit code, the 
 
 | Input | Function | Result | Rules | Case source kind | Source |
 |---|---|---|---|---|---|
-| `206-2` | isValid | true | R1, R2 | official | `concla-natureza-juridica`, p. 1 |
-| `2062` | getDescription | `Sociedade Empresária Limitada` | R2 | official | `concla-natureza-juridica`, p. 1 |
-| `1015` | get | record with code `1015`, category `1`, the name `Órgão Público do Poder Executivo Federal` | R2 | official | `concla-natureza-juridica`, p. 1 |
-| `2063` | isValid | false | R2 | derived | not a row of the TNJ |
-| `2062` | format | `206-2` | R5 | derived | canonical form to display mask |
-| `5` | listByCategory | three records: `5010`, `5029`, `5037` | R3, R7 | official | `concla-natureza-juridica`, p. 2 |
-| `generate()` | isValid of the output | true | R6 | convention | property: `isValid(generate())` is always `true` |
+| `206-2` | isValid | true | R8, R9 | official | `concla-natureza-juridica`, p. 1 |
+| `2062` | getDescription | `Sociedade Empresária Limitada` | R9 | official | `concla-natureza-juridica`, p. 1 |
+| `1015` | get | record with code `1015`, category `1`, the name `Órgão Público do Poder Executivo Federal` | R9 | official | `concla-natureza-juridica`, p. 1 |
+| `2063` | isValid | false | R9 | derived | not a row of the TNJ |
+| `2062` | format | `206-2` | R12 | derived | canonical form to display mask |
+| `5` | listByCategory | three records: `5010`, `5029`, `5037` | R10, R14 | official | `concla-natureza-juridica`, p. 2 |
+| `generate()` | isValid of the output | true | R13 | convention | property: `isValid(generate())` is always `true` |
 
 Property (C-SIG-3): for every `x` where `parse(x)` succeeds, `parse(format(x)) == parse(x)` and `isValid(format(x)) == isValid(x)`.
 
 ## Open points
 
-1. **Check digit.** R4: the TNJ prints the digit but gives no formula. Until a source gives one, `isValid` checks membership only (DEC-119).
+1. **Last digit.** R11: the TNJ prints the digit but gives no formula or name. Until a source gives one, `isValid` checks membership only (DEC-119).
 2. **Edition.** Only the 2021 edition is archived. Later editions are not checked (DEC-132).
 3. **Category argument.** `listByCategory` takes one digit (DEC-120).
 4. **Licence.** The archived copy states none (DEC-133).

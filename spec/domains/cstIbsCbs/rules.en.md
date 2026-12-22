@@ -13,12 +13,12 @@ The CST IBS/CBS (Código de Situação Tributária) is a three-digit code for th
 | Id | Source | Tier | Locator | Status | Notes |
 |---|---|---|---|---|---|
 | `svrs-cclasstrib` | SVRS portal, Classificação Tributária (CST list) | 2 | the CST list (18 codes) | read | Portal page snapshot, 2026-12-20. The page gives no version and no licence |
-| `svrs-informe-tecnico` | Informe Técnico of the CST and cClassTrib tables | 1 | not read | cited | Not fetched in this change. Its version is needed (DEC-128) |
+| `svrs-informe-tecnico` | Informe Técnico 2025.002 v1.71 (October 2026), third-party copy | 1 | the text, sections 02 and 03 | read | Read 2026-12-22 (see `classTrib`). The text has no CST code list |
 | `lc-214-2025` | LC 214/2025 | 1 | the text on the IBS and CBS regime | read | Names the regime, not the codes |
 
 Data: licence not stated on the page (DEC-133). Version: not stated on the page (see `classTrib`). dataVersion: 2026-12-20, the snapshot date (DEC-132).
 
-What the sources do not settle: the text and version of the Informe Técnico. Until it is read, the label is `consensus` (DEC-128).
+What the sources do not settle: the CST code list in the Informe's spreadsheet, which is not archived (see `classTrib`). Until it is read, the label is `consensus` (DEC-128).
 
 ## Functions
 
@@ -63,7 +63,7 @@ A record is `{code, description}`: the three-digit code and its description as p
 
 ## Open points
 
-1. **Informe Técnico.** Its text and version are needed before the label can be `official` (DEC-128).
+1. **Spreadsheet.** The CST list is in the Informe's spreadsheet, which is not archived. Without it the label cannot be `official` (DEC-128).
 2. **Snapshot.** The list is a snapshot of 2026-12-20. Later changes are not checked.
 3. **Completeness.** The page's list may differ from the Informe. Only the Informe settles completeness.
 4. **Regime.** LC 214/2025 names the regime, not the codes.

@@ -17,7 +17,7 @@ O código de natureza jurídica diz que tipo de entidade é uma empresa ou organ
 
 Dados: licença não declarada na cópia arquivada (DEC-133). Versão: TNJ 2021. dataVersion: 2021, o ano que a tabela descreve (DEC-132). Obtida em 2026-12-20.
 
-O que a fonte não resolve: a fórmula do dígito verificador (DEC-119) e qualquer edição posterior da tabela.
+O que a fonte não resolve: a fórmula do último dígito (DEC-119) e qualquer edição posterior da tabela. O texto não dá nome a esse dígito; nesta doc ele é só "último dígito impresso".
 
 Não usadas, com o motivo:
 
@@ -48,26 +48,28 @@ Um registro é `{code, description, category}`: o código canônico de quatro d�
 - Caixa: não se aplica.
 
 ## Regras
+Os ids R1 a R7 foram usados pelo rascunho pendente anterior desta função, com outro conteúdo. Não são reutilizados: as regras atuais são R8 a R14.
+
 
 | Id da regra | Enunciado | Aplica-se a | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `legalNature.R1` | Depois da normalização o código tem quatro dígitos. A TNJ imprime cada código como três dígitos, um hífen e um dígito verificador | todas | `concla-natureza-juridica`, p. 1-2 | official | read |
-| `legalNature.R2` | Um código é válido quando é um dos 92 códigos impressos na TNJ, com o dígito verificador como impresso. Qualquer outro conjunto de quatro dígitos não é válido | isValid, get, getDescription, generate, list, listByCategory | `concla-natureza-juridica`, p. 1-2 | official | read |
-| `legalNature.R3` | O primeiro dígito é a categoria: 1 Administração Pública; 2 Entidades empresariais; 3 Entidades sem fins lucrativos; 4 Pessoas físicas; 5 Organizações internacionais e outras instituições extraterritoriais | listByCategory | `concla-natureza-juridica`, p. 1-2 (os cinco cabeçalhos) | official | read |
-| `legalNature.R4` | Nenhuma fórmula de dígito verificador é aplicada. Nenhuma consta do texto arquivado, então vale a pertinência em R2 (DEC-119) | isValid | DEC-119 | convention | n/a |
-| `legalNature.R5` | `format` devolve `NNN-D` para quatro dígitos. `parse` devolve os quatro dígitos. Nenhuma consulta a tabela (C-SIG-2) | format, parse | C-SIG-2, C-SIG-3 | convention | n/a |
-| `legalNature.R6` | `generate` devolve um código que R2 aceita, então `isValid` da saída é verdadeiro | generate | R2 | convention | n/a |
-| `legalNature.R7` | As listas saem ordenadas por código, em ordem crescente (C-NULL-2) | list, listByCategory | C-NULL-2 | convention | n/a |
+| `legalNature.R8` | Depois da normalização o código tem quatro dígitos. A TNJ imprime cada código como três dígitos, um hífen e um último dígito | todas | `concla-natureza-juridica`, p. 1-2 | official | read |
+| `legalNature.R9` | Um código é válido quando é um dos 92 códigos impressos na TNJ, com o último dígito como impresso. Qualquer outro conjunto de quatro dígitos não é válido | isValid, get, getDescription, generate, list, listByCategory | `concla-natureza-juridica`, p. 1-2 | official | read |
+| `legalNature.R10` | O primeiro dígito é a categoria: 1 Administração Pública; 2 Entidades empresariais; 3 Entidades sem fins lucrativos; 4 Pessoas físicas; 5 Organizações internacionais e outras instituições extraterritoriais | listByCategory | `concla-natureza-juridica`, p. 1-2 (os cinco cabeçalhos) | official | read |
+| `legalNature.R11` | Nenhuma fórmula para o último dígito é aplicada. Nenhuma consta do texto arquivado, então vale a pertinência em R9 (DEC-119) | isValid | DEC-119 | convention | n/a |
+| `legalNature.R12` | `format` devolve `NNN-D` para quatro dígitos. `parse` devolve os quatro dígitos. Nenhuma consulta a tabela (C-SIG-2) | format, parse | C-SIG-2, C-SIG-3 | convention | n/a |
+| `legalNature.R13` | `generate` devolve um código que R9 aceita, então `isValid` da saída é verdadeiro | generate | R9 | convention | n/a |
+| `legalNature.R14` | As listas saem ordenadas por código, em ordem crescente (C-NULL-2) | list, listByCategory | C-NULL-2 | convention | n/a |
 
 ## Casos de borda
 
-- `""` e `"   "`: `isValid` é `false`. `format` e `parse` lançam `invalid_input` (R1).
+- `""` e `"   "`: `isValid` é `false`. `format` e `parse` lançam `invalid_input` (R8).
 - `"206-2"`: válido. O hífen é separador (C-NORM-3). `format` devolve `206-2`; `parse` devolve `2062`.
 - `"20 62"` e `"2062 "`: válidos. O espaço é separador em qualquer posição.
 - `"206/2"`: inválido. A barra não é separador.
-- `"2063"`: `isValid` é `false`. Não é linha da TNJ (R2).
+- `"2063"`: `isValid` é `false`. Não é linha da TNJ (R9).
 - `"1014"`: `false`, não é linha. `"1015"`: válido, impresso `101-5`.
-- `"206"` e `"20620"`: inválidos para `format` e `parse` (R1). `isValid` é `false`.
+- `"206"` e `"20620"`: inválidos para `format` e `parse` (R8). `isValid` é `false`.
 - Dígitos de largura total (`２０６２`): inválidos (C-NORM-4).
 - `listByCategory("6")` e `listByCategory("")`: `invalid_argument` (DEC-120, DEC-50).
 - Valor com mais de 256 caracteres: `isValid` é `false` antes de qualquer outro trabalho (C-NORM-8).
@@ -76,19 +78,19 @@ Um registro é `{code, description, category}`: o código canônico de quatro d�
 
 | Entrada | Função | Resultado | Regras | Tipo de fonte do caso | Fonte |
 |---|---|---|---|---|---|
-| `206-2` | isValid | true | R1, R2 | official | `concla-natureza-juridica`, p. 1 |
-| `2062` | getDescription | `Sociedade Empresária Limitada` | R2 | official | `concla-natureza-juridica`, p. 1 |
-| `1015` | get | registro com código `1015`, categoria `1`, denominação `Órgão Público do Poder Executivo Federal` | R2 | official | `concla-natureza-juridica`, p. 1 |
-| `2063` | isValid | false | R2 | derived | não é linha da TNJ |
-| `2062` | format | `206-2` | R5 | derived | forma canônica para máscara de exibição |
-| `5` | listByCategory | três registros: `5010`, `5029`, `5037` | R3, R7 | official | `concla-natureza-juridica`, p. 2 |
-| `generate()` | isValid da saída | true | R6 | convention | propriedade: `isValid(generate())` é sempre `true` |
+| `206-2` | isValid | true | R8, R9 | official | `concla-natureza-juridica`, p. 1 |
+| `2062` | getDescription | `Sociedade Empresária Limitada` | R9 | official | `concla-natureza-juridica`, p. 1 |
+| `1015` | get | registro com código `1015`, categoria `1`, denominação `Órgão Público do Poder Executivo Federal` | R9 | official | `concla-natureza-juridica`, p. 1 |
+| `2063` | isValid | false | R9 | derived | não é linha da TNJ |
+| `2062` | format | `206-2` | R12 | derived | forma canônica para máscara de exibição |
+| `5` | listByCategory | três registros: `5010`, `5029`, `5037` | R10, R14 | official | `concla-natureza-juridica`, p. 2 |
+| `generate()` | isValid da saída | true | R13 | convention | propriedade: `isValid(generate())` é sempre `true` |
 
 Propriedade (C-SIG-3): para todo `x` em que `parse(x)` tem sucesso, `parse(format(x)) == parse(x)` e `isValid(format(x)) == isValid(x)`.
 
 ## Pontos em aberto
 
-1. **Dígito verificador.** R4: a TNJ imprime o dígito, mas não dá fórmula. Até uma fonte dar a fórmula, `isValid` só verifica pertinência (DEC-119).
+1. **Último dígito.** R11: a TNJ imprime o dígito, mas não dá fórmula nem nome. Até uma fonte dar a fórmula, `isValid` só verifica pertinência (DEC-119).
 2. **Edição.** Só a edição de 2021 está arquivada. Edições posteriores não foram conferidas (DEC-132).
 3. **Argumento de categoria.** `listByCategory` recebe um dígito (DEC-120).
 4. **Licença.** A cópia arquivada não declara nenhuma (DEC-133).

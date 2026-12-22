@@ -1,70 +1,88 @@
 # CBO 2002 occupations (`cbo`)
 
-> Catalog (generated, do not edit): family `tax-and-classification-tables` · `cbo.format` (pending), `cbo.get` (hold, DEC-121), `cbo.isValid` (hold, DEC-121), `cbo.parse` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `tax-and-classification-tables` · `cbo.format` (official, read, no contract yet), `cbo.get` (hold, DEC-121), `cbo.isValid` (hold, DEC-121), `cbo.parse` (official, read, no contract yet)
 
 > This PT-BR text is the normative one (C-DOC-1). It must carry the same rule ids as `rules.pt-br.md`. This English text is a translation.
 
 ## What it is
 
-The CBO 2002 (Classificação Brasileira de Ocupações) gives each occupation a six-digit code. The Ministério do Trabalho e Emprego (MTE) publishes the table. The archived CSV has 2,694 occupations. Every code has six digits and none repeats. The table prints no separator inside the code.
+CBO 2002 (Classificação Brasileira de Ocupações) gives each occupation a six-digit code. The Ministry of Labour and Employment (MTE) publishes the table, printed `NNNN-NN` (`6125-10`). The archived CSV has 2,694 occupations. Every code has six digits and none repeats.
 
 ## Sources
 
 | Id | Source | Tier | Locator | Status | Notes |
 |---|---|---|---|---|---|
-| `mte-cbo-ocupacao` | MTE, CBO 2002 occupations (CSV: CODIGO, TITULO) | 1 | CSV rows (2,694), CODIGO column | read | Fetched 2026-12-22 from the MTE downloads page. latin-1 encoded. The file gives no date or version |
-| `mte-cbo` | MTE, CBO downloads page | 1 | page footer | read | Footer: content under Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (CC BY-ND 3.0). The "última atualização" dates on the page are empty |
+| `mte-cbo-lista` | MTE, CBO 2002 title report (PDF, 428 pages, dated 22/06/2023) | 1 | the `CBO 2002` column | read | Read 2026-12-22. Prints the codes as `NNNN-NN`. Has the same 2,694 codes as the CSV |
+| `mte-cbo-ocupacao` | MTE, CBO 2002 occupations (CSV: CODIGO, TITULO) | 1 | CSV rows (2,694), column CODIGO | read | Fetched 2026-12-22 from the MTE downloads page. Latin-1 encoding. The file gives no date or version. Its code set equals that of `mte-cbo-lista` |
+| `mte-cbo` | MTE, CBO downloads page | 1 | page footer | read | Footer: "Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada" (CC BY-ND 3.0). The page's "last updated" dates are empty |
+| `cc-by-nd-3.0` | Creative Commons Attribution-NoDerivs 3.0 Unported, legal code | 1 | sections 1, 3, 4 | read | Read 2026-12-22. Analysis below |
+| `lei-9610-1998` | Lei 9.610/1998, art. 8 | 1 | items IV and V | read | Read 2026-12-22 on the Planalto page. Analysis below |
 
-Data: licence CC BY-ND 3.0 per the site footer. No derivatives are allowed, so the table is held (DEC-121). Version: CBO 2002, the table's own name. dataVersion: CBO 2002, with the fetch date 2026-12-22, because no publication date is stated (DEC-132).
+Data: licence CC BY-ND 3.0 per the site footer (analysis below). No derivatives are allowed, so `get` and `isValid` are on hold (DEC-121). Version: CBO 2002, the table's own name. dataVersion: CBO 2002, with the fetch date 2026-12-22, because no publication date is stated (DEC-132).
 
-What the sources do not settle: the display mask (no archived source prints `NNNN-NN`, DEC-122); the legal act that approves CBO 2002 (not read here); and the four-digit family table, which these rules do not use.
+What the sources do not settle: the act that approves CBO 2002 (Portaria MTb 397/2002, cited by the MTE, not read); whether any licence other than the footer covers the CSV; and MTE books 2 and 3, which these rules do not use.
+
+## Licence (analysis for DEC-121)
+
+This is a reading of the text, not a legal opinion. The decision is Pietro's.
+
+1. **What the footer says.** "Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada" ("All content of this site is published under the Creative Commons Attribution-NoDerivatives 3.0 licence"). The CSV is on a page of that site (`cbo2002-ocupacao.csv`, in the downloads list). On its face the footer covers the CSV. The page does not name the file, and the CSV carries no licence notice of its own (its header is `CODIGO;TITULO`).
+2. **Copy and distribute with credit, unchanged.** Allowed. Section 3 grants the right to reproduce and distribute the work. Section 4 requires: a copy of the licence or its URI "with every copy of the Work You Distribute"; keeping intact "all notices that refer to this License"; and section 4(b) requires the name of the original author or of the named "Attribution Parties", the title and the URI, "in any reasonable manner". Section 4(b) also forbids implying sponsorship or endorsement by the MTE.
+3. **Change only the format (CSV to another format, same content).** Section 3, last paragraph: "The above rights include the right to make such modifications as are technically necessary to exercise the rights in other media and formats." A format conversion that changes no row of content appears to fit that sentence. This is not certain: section 1 defines an Adaptation as "any form in which the Work may be recast, transformed, or adapted ... in any form recognizably derived from the original". Changing the order, the columns or the schema, or adding fields, is an adaptation, and the licence grants no right to make one.
+4. **Whole table inside a software package.** Section 1 does not treat as an Adaptation a "Collection", in which "the Work is included in its entirety in unmodified form along with one or more other contributions". A package with code and data may fit, but the text does not say so; this is the weakest reading.
+5. **Alternative basis, not yet read.** Lei 9.610/1998, art. 8, IV, excludes from protection "os textos de ... leis, decretos, regulamentos, decisões judiciais e demais atos oficiais" (texts of laws, decrees, regulations, court decisions and other official acts). Art. 8, V, excludes "informações de uso comum tais como calendários, agendas, cadastros ou legendas" (common-use information such as calendars, agendas, registers or legends). CBO is approved by ordinance, so it may fall under IV or V. This is not decided here without reading Portaria MTb 397/2002 and without Pietro's view.
+
+Conclusion: a complete, unchanged copy with credit and the notice is allowed by the licence. A format conversion with no change of content is probably allowed by section 3. Any other change is not. `cbo.get` and `cbo.isValid` stay on hold until Pietro decides (DEC-121).
 
 ## Functions
 
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
-| `cbo.format` | format | `(value: string) -> string` | none | **pending** (DEC-122): no mask source |
+| `cbo.format` | format | `(value: string) -> string` | none | `invalid_input` |
 | `cbo.parse` | parse | `(value: string) -> string` | none | `invalid_input` |
-| `cbo.get` | lookup | `(value: string) -> record or none` | none | **hold (DEC-121)**: not shipped until the licence is decided |
-| `cbo.isValid` | predicate | `(value: string) -> bool` | none | **hold (DEC-121)**: not shipped until the licence is decided |
+| `cbo.get` | lookup | `(value: string) -> record or none` | none | **hold (DEC-121)**: not delivered until the licence is decided |
+| `cbo.isValid` | predicate | `(value: string) -> bool` | none | **hold (DEC-121)**: not delivered until the licence is decided |
 
 ## Normalisation
 
 - C-NORM-1, C-NORM-2, C-NORM-4 and C-NORM-7 apply.
-- Separators (C-NORM-3): none inside the code (DEC-122). Leading and trailing spaces are trimmed. A hyphen, dot or inner space is invalid.
+- Separators (C-NORM-3): the hyphen only in the printed form `NNNN-NN` (DEC-122). Spaces at the start and end are removed. An inner dot or space is invalid.
 - Canonical form: six ASCII digits, for example `010105`.
-- Display mask: none yet. `format` is pending until a source gives one.
+- Display mask (`format`): `NNNN-NN`, as the MTE prints it, for example `0101-05`.
 
 ## Rules
 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `cbo.R1` | A CBO 2002 code has six digits. All 2,694 rows of the table have six digits, and none repeats | parse, format | `mte-cbo-ocupacao`, CODIGO column | official | read |
-| `cbo.R2` | `parse` accepts the six digits only. A hyphen, a dot or an inner space is invalid (DEC-122) | parse | DEC-122 | convention | n/a |
-| `cbo.R3` | A code is valid when it is one of the 2,694 codes of the table (membership). Held with the table (DEC-121) | get, isValid | `mte-cbo-ocupacao`, CODIGO column | official | read |
+| `cbo.R1` | A CBO 2002 code has six digits. All 2,694 rows of the table have six digits, and none repeats | parse, format | `mte-cbo-ocupacao`, column CODIGO; `mte-cbo-lista` | official | read |
+| `cbo.R2` | `parse` accepts the six digits or the printed form `NNNN-NN`, and returns the six digits. Any other form with a hyphen, a dot or an inner space is invalid (DEC-122) | parse | `mte-cbo-lista`, column `CBO 2002` | official | read |
+| `cbo.R3` | A code is valid when it is one of the 2,694 codes of the table (membership). On hold with the table (DEC-121) | get, isValid | `mte-cbo-ocupacao`, column CODIGO | official | read |
+| `cbo.R4` | `format` returns `NNNN-NN` for six digits. It does not check the table (C-SIG-2) | format | `mte-cbo-lista`, column `CBO 2002` (example `6125-10`) | official | read |
 
 ## Edge cases
 
 - `""` and `"   "`: `parse` raises `invalid_input` (R1).
-- `"  010105 "`: valid after trim (C-NORM-3). `parse` gives `010105`.
-- `"01010"` (five digits) and `"0101050"` (seven): `parse` raises `invalid_input` (R1).
-- `"0101-05"` and `"010 105"`: `parse` raises `invalid_input` (R2).
+- `"  010105 "`: valid once the spaces are removed (C-NORM-3). `parse` returns `010105`.
+- `"0101-05"`: `parse` returns `010105` (R2).
+- `"01010"` (five digits) and `"0101050"` (seven): `parse` and `format` raise `invalid_input` (R1).
+- `"010 105"`: `parse` raises `invalid_input` (R2).
 - Letters or full-width digits: `parse` raises `invalid_input`.
-- `"010106"`: not a row of the table (R3). Held, so no answer is given yet.
+- `"010106"`: not a row of the table (R3). On hold, so there is no answer yet.
 
 ## Examples
 
-| Input | Function | Result | Rules | Case source kind | Source |
+| Input | Function | Result | Rules | Source type of the case | Source |
 |---|---|---|---|---|---|
 | `010105` | parse | `010105` | R1, R2 | official | `mte-cbo-ocupacao`, first row (Oficial general da aeronáutica) |
+| `010105` | format | `0101-05` | R4 | official | `mte-cbo-lista`, printed form |
+| `0101-05` | parse | `010105` | R2 | official | `mte-cbo-lista`, printed form |
 | `01010` | parse | `invalid_input` | R1 | derived | five digits |
-| `0101-05` | parse | `invalid_input` | R2 | derived | hyphen refused (DEC-122) |
-| `251205` | get | held (DEC-121) | R3 | official | row `251205` is in the table (Economista) |
-| `010106` | isValid | held (DEC-121) | R3 | derived | not a row of the table |
+| `010 105` | parse | `invalid_input` | R2 | derived | inner space refused |
+| `251205` | get | on hold (DEC-121) | R3 | official | row `251205` is in the table (Economista) |
+| `010106` | isValid | on hold (DEC-121) | R3 | derived | not a row of the table |
 
 ## Open points
 
-1. **Mask.** `format` needs a source that prints `NNNN-NN` (DEC-122).
-2. **Licence.** The table cannot be bundled until DEC-121 is decided. The site footer says no derivatives.
-3. **Date.** The CSV has no date, and the MTE page leaves its update dates empty. The dataVersion is the fetch date until the MTE states one (DEC-132).
-4. **Not read.** The MTE PDF books (Livros 1 to 3) and the act that approves CBO 2002.
+1. **Licence.** The table cannot be delivered until DEC-121 is decided. See the analysis above. The question for Pietro: accept the section 3 (format) and Collection readings, or wait for Portaria MTb 397/2002 and the MTE's answer.
+2. **Date.** The CSV has no date, and the MTE page's update dates are empty. dataVersion is the fetch date until the MTE states one (DEC-132).
+3. **Not read.** MTE books 2 and 3 in PDF, and Portaria MTb 397/2002, which approves CBO 2002.

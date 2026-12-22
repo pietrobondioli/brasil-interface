@@ -13,12 +13,12 @@ O cClassTrib (Código de Classificação Tributária) é um código de seis díg
 | Id | Fonte | Tier | Localização | Status | Notas |
 |---|---|---|---|---|---|
 | `svrs-cclasstrib` | Portal da SVRS, Classificação Tributária (listas de CST e de cClassTrib) | 2 | a lista de cClassTrib (173 códigos) e a lista de CST (18) | read | Cópia da página do portal, 2026-12-20. A página não traz versão nem licença |
-| `svrs-informe-tecnico` | Informe Técnico das tabelas de CST e cClassTrib | 1 | não lido | cited | Não coletado nesta mudança. Traz as tabelas normativas. Sua versão é necessária (DEC-128) |
+| `svrs-informe-tecnico` | Informe Técnico 2025.002 v1.71 (outubro de 2026), cópia de terceiro | 1 | o histórico de versões (seção 07) | read | Lido em 2026-12-22 em reformatributaria.com, não no SVRS. O texto não traz a lista de códigos; as tabelas estão em planilha e no portal. Dá o portal SVRS como local oficial |
 | `lc-214-2025` | LC 214/2025 | 1 | o texto sobre o regime de IBS e CBS | read | Nomeia o regime, não os códigos |
 
-Dados: licença não declarada na página (DEC-133). Versão: não declarada na página. A nota do catálogo cita o Informe Técnico v1.70/1.71, que o arquivo não confirma. dataVersion: 2026-12-20, a data da cópia (DEC-132).
+Dados: licença não declarada na página (DEC-133). Versão: a cópia tem todos os códigos que a v1.70 criou (000006, 200055, 200056, 400003, 400004, 550026 a 550029), então é a v1.70 ou posterior. A v1.71 muda indicadores (indDIR em 410003 e 410999), que a cópia não traz; por isso v1.70 e v1.71 não se distinguem. dataVersion: 2026-12-20, a data da cópia (DEC-132).
 
-O que a fonte não resolve: o texto e a versão do Informe Técnico. Até ele ser lido, o rótulo é `consensus`, não `official` (DEC-128).
+O que a fonte não resolve: a versão exata (v1.70 ou v1.71) e a lista de códigos da planilha do Informe, que não foi arquivada. Sem a planilha ou uma cópia oficial, o rótulo é `consensus`, não `official` (DEC-128).
 
 ## Funções
 
@@ -65,7 +65,7 @@ Um registro é `{code, description, cst}`: o código de seis dígitos, a descri�
 
 ## Pontos em aberto
 
-1. **Informe Técnico.** Seu texto e sua versão são necessários para rotular as regras como `official` (DEC-128).
+1. **Planilha e cópia oficial.** O Informe lido é v1.71, de terceiro. A planilha com as tabelas não foi arquivada. Para rotular como `official`, arquivar a planilha ou a cópia do portal e conferir a versão (DEC-128).
 2. **Retrato.** A página é um retrato de 2026-12-20. Mudanças depois dessa data não foram conferidas.
 3. **Estrutura.** R1 usa o prefixo do código. Não é uma consulta separada ao CST, que a visão agrupada da página daria (DEC-129).
 4. **Licença.** A página não declara nenhuma (DEC-133).

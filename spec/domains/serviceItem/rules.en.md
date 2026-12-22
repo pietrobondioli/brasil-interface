@@ -6,16 +6,16 @@
 
 ## What it is
 
-The service item (item da lista de serviços) is the code of a service in the list annexed to LC 116/2003, on which the municipal tax ISS is charged. The list has 40 items and 200 subitems. Each subitem is written `N.NN`, for example `1.01` (Análise e desenvolvimento de sistemas).
+The service item (item da lista de serviços) is the code of a service in the list annexed to LC 116/2003, on which the municipal tax ISS is charged. The list has 40 items and 205 distinct subitems (213 rows; 8 subitems appear twice, DEC-130). Each subitem is written `N.NN`, for example `1.01` (Análise e desenvolvimento de sistemas).
 
 ## Sources
 
 | Id | Source | Tier | Locator | Status | Notes |
 |---|---|---|---|---|---|
-| `lc-116-2003` | Lei Complementar 116/2003, lista anexa (Planalto consolidated text) | 1 | the list: subitems `N.NN`, items 1 to 40 | read | Read 2026-12-20. Some subitems are printed twice, with the 2003 wording and the LC 157/2016 wording. The later wording is in force (DEC-130). The text says it does not replace the DOU text |
+| `lc-116-2003` | Lei Complementar 116/2003, lista anexa (Planalto consolidated text) | 1 | the list: subitems `N.NN`, items 1 to 40 | read | Read 2026-12-20. Eight subitems are printed twice, with the 2003 wording and the LC 157/2016 wording (1.03, 1.04, 7.16, 11.02, 13.05, 14.05, 16.01, 25.02). The 205 distinct codes make 213 rows. The later wording is in force (DEC-130). The text says it does not replace the DOU text |
 | `lc-214-2025` | LC 214/2025 | 1 | art. 508 (amends LC 116); the whole text searched for list references | read | No reference to a list item or subitem (DEC-131) |
 
-Data: a legal act; no licence is claimed for it (DEC-133). Version: LC 116/2003 with the LC 157/2016 wording, as Planalto consolidates it. dataVersion: 2003-07-31, the date of the act (DEC-132).
+Data: a legal act; no licence is claimed for it (DEC-133). Version: LC 116/2003 with the LC 157/2016 wording, as Planalto consolidates it. dataVersion: 2003-08-01, the DOU publication date the archived text states ("publicado no DOU de 1º.8.2003", DEC-132).
 
 What the sources do not settle: the DOU text (the Planalto page is not the DOU); any later law that changes the list after the 2026-12-20 snapshot.
 
@@ -40,7 +40,7 @@ A record is `{code, description}`: the subitem code and its wording in force.
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
 | `serviceItem.R1` | A subitem code is `N.NN`: the item from 1 to 40 with no leading zero, a dot, and a two-digit subitem | get, isValid | `lc-116-2003`, lista anexa | official | read |
-| `serviceItem.R2` | A code is valid when it is one of the 200 subitems printed in the lista anexa (DEC-131) | isValid | `lc-116-2003`, lista anexa; `lc-214-2025` | official | read |
+| `serviceItem.R2` | A code is valid when it is one of the 205 distinct subitems printed in the lista anexa (DEC-131) | isValid | `lc-116-2003`, lista anexa; `lc-214-2025` | official | read |
 | `serviceItem.R3` | `get` returns the subitem with its wording in force: the LC 157/2016 wording where the text prints both (DEC-130) | get | `lc-116-2003`, lista anexa (items 1.03, 1.04 and others) | official | read |
 
 ## Edge cases

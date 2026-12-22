@@ -1,29 +1,44 @@
 # Ocupações CBO 2002 (`cbo`)
 
-> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `cbo.format` (pendente), `cbo.get` (em espera, DEC-121), `cbo.isValid` (em espera, DEC-121), `cbo.parse` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `cbo.format` (official, read, ainda sem contrato), `cbo.get` (em espera, DEC-121), `cbo.isValid` (em espera, DEC-121), `cbo.parse` (official, read, ainda sem contrato)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
 ## O que é
 
-A CBO 2002 (Classificação Brasileira de Ocupações) dá a cada ocupação um código de seis dígitos. O Ministério do Trabalho e Emprego (MTE) publica a tabela. O CSV arquivado tem 2.694 ocupações. Todo código tem seis dígitos e nenhum se repete. A tabela não imprime separador dentro do código.
+A CBO 2002 (Classificação Brasileira de Ocupações) dá a cada ocupação um código de seis dígitos. O Ministério do Trabalho e Emprego (MTE) publica a tabela, impressa `NNNN-NN` (`6125-10`). O CSV arquivado tem 2.694 ocupações. Todo código tem seis dígitos e nenhum se repete.
 
 ## Fontes
 
 | Id | Fonte | Tier | Localização | Status | Notas |
 |---|---|---|---|---|---|
-| `mte-cbo-ocupacao` | MTE, ocupações da CBO 2002 (CSV: CODIGO, TITULO) | 1 | linhas do CSV (2.694), coluna CODIGO | read | Obtida em 2026-12-22 na página de downloads do MTE. Codificação latin-1. O arquivo não traz data nem versão |
-| `mte-cbo` | MTE, página de downloads da CBO | 1 | rodapé da página | read | Rodapé: conteúdo sob Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (CC BY-ND 3.0). As datas de "última atualização" da página estão vazias |
+| `mte-cbo-lista` | MTE, relatório de títulos da CBO 2002 (PDF, 428 páginas, de 22/06/2023) | 1 | coluna `CBO 2002` | read | Lido em 2026-12-22. Imprime os códigos como `NNNN-NN`. Tem os mesmos 2.694 códigos do CSV |
+| `mte-cbo-ocupacao` | MTE, ocupações da CBO 2002 (CSV: CODIGO, TITULO) | 1 | linhas do CSV (2.694), coluna CODIGO | read | Obtida em 2026-12-22 na página de downloads do MTE. Codificação latin-1. O arquivo não traz data nem versão. Conjunto de códigos igual ao de `mte-cbo-lista` |
+| `mte-cbo` | MTE, página de downloads da CBO | 1 | rodapé da página | read | Rodapé: "Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada" (CC BY-ND 3.0). As datas de "última atualização" da página estão vazias |
+| `cc-by-nd-3.0` | Creative Commons Attribution-NoDerivs 3.0 Unported, código legal | 1 | seções 1, 3, 4 | read | Lido em 2026-12-22. Análise abaixo |
+| `lei-9610-1998` | Lei 9.610/1998, art. 8 | 1 | incisos IV e V | read | Lida em 2026-12-22 no Planalto. Análise abaixo |
 
-Dados: licença CC BY-ND 3.0 pelo rodapé do site. Não se admitem derivações, então a tabela fica em espera (DEC-121). Versão: CBO 2002, nome próprio da tabela. dataVersion: CBO 2002, com a data da coleta 2026-12-22, porque nenhuma data de publicação é declarada (DEC-132).
+Dados: licença CC BY-ND 3.0 pelo rodapé do site (análise abaixo). Não se admitem derivações, então `get` e `isValid` ficam em espera (DEC-121). Versão: CBO 2002, nome próprio da tabela. dataVersion: CBO 2002, com a data da coleta 2026-12-22, porque nenhuma data de publicação é declarada (DEC-132).
 
-O que as fontes não resolvem: a máscara de exibição (nenhuma fonte arquivada imprime `NNNN-NN`, DEC-122); o ato legal que aprova a CBO 2002 (não lido aqui); e a tabela de famílias de quatro dígitos, que estas regras não usam.
+O que as fontes não resolvem: o ato que aprova a CBO 2002 (Portaria MTb 397/2002, citada pelo MTE, não lida); a licença que vale para o CSV além do rodapé; e os livros 2 e 3 do MTE, que estas regras não usam.
+
+## Licença (análise para DEC-121)
+
+Esta é a leitura do texto, não parecer jurídico. A decisão é de Pietro.
+
+1. **O que o rodapé diz.** "Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada." O CSV está em uma página desse site (`cbo2002-ocupacao.csv`, na lista de downloads). Pela letra, o rodapé cobre o CSV. A página não cita o arquivo, e o CSV não traz aviso de licença próprio (o cabeçalho é `CODIGO;TITULO`).
+2. **Copiar e distribuir com crédito, sem mudar nada.** Permitido. A seção 3 dá o direito de reproduzir e distribuir a obra. A seção 4 exige: incluir o código da licença ou a URI "with every copy of the Work You Distribute"; manter os avisos ("keep intact all notices that refer to this License"); e a seção 4(b) exige o nome do autor original ou da parte indicada ("Attribution Parties"), o título e a URI, "in any reasonable manner". A seção 4(b) também proíbe sugerir apoio ou vínculo com o MTE.
+3. **Mudar só o formato (CSV para outro formato, mesmo conteúdo).** A seção 3, último parágrafo, diz: "The above rights include the right to make such modifications as are technically necessary to exercise the rights in other media and formats." Uma conversão de formato sem mudar uma linha do conteúdo parece caber nessa frase. Não é certo: a seção 1 define Adaptação como "any form in which the Work may be recast, transformed, or adapted ... in any form recognizably derived from the original". Mudar a ordem, as colunas, o esquema ou acrescentar campos é adaptação, e a licença não dá esse direito.
+4. **Tabela completa dentro de um pacote de software.** A seção 1 não trata como adaptação uma "Collection", em que "the Work is included in its entirety in unmodified form along with one or more other contributions". Um pacote com código e dados pode caber, mas o texto não diz; é a leitura mais fraca.
+5. **Base alternativa que não foi lida.** A Lei 9.610/1998, art. 8, IV, exclui de proteção "os textos de ... leis, decretos, regulamentos, decisões judiciais e demais atos oficiais". O art. 8, V, exclui as "informações de uso comum tais como calendários, agendas, cadastros ou legendas". A CBO é aprovada por portaria, então pode caber em IV ou V. Não se decide aqui sem ler a Portaria MTb 397/2002 e sem a opinião de Pietro.
+
+Conclusão: a cópia integral, sem mudança, com crédito e aviso, é permitida pela licença. A conversão de formato sem mudança de conteúdo é provavelmente permitida pela seção 3. Qualquer outra mudança não é. `cbo.get` e `cbo.isValid` ficam em espera até Pietro decidir (DEC-121).
 
 ## Funções
 
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
-| `cbo.format` | format | `(value: string) -> string` | nenhuma | **pendente** (DEC-122): sem fonte de máscara |
+| `cbo.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `cbo.parse` | parse | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `cbo.get` | lookup | `(value: string) -> record or none` | nenhuma | **em espera (DEC-121)**: não entregue até a licença ser decidida |
 | `cbo.isValid` | predicate | `(value: string) -> bool` | nenhuma | **em espera (DEC-121)**: não entregue até a licença ser decidida |
@@ -31,24 +46,26 @@ O que as fontes não resolvem: a máscara de exibição (nenhuma fonte arquivada
 ## Normalização
 
 - Aplicam-se C-NORM-1, C-NORM-2, C-NORM-4 e C-NORM-7.
-- Separadores (C-NORM-3): nenhum dentro do código (DEC-122). Espaços no início e no fim são retirados. Hífen, ponto ou espaço interno são inválidos.
+- Separadores (C-NORM-3): o hífen só na forma impressa `NNNN-NN` (DEC-122). Espaços no início e no fim são retirados. Ponto ou espaço interno são inválidos.
 - Forma canônica: seis dígitos ASCII, por exemplo `010105`.
-- Máscara de exibição: nenhuma ainda. `format` fica pendente até uma fonte dar uma.
+- Máscara de exibição (`format`): `NNNN-NN`, como o MTE a imprime, por exemplo `0101-05`.
 
 ## Regras
 
 | Id da regra | Enunciado | Aplica-se a | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `cbo.R1` | Um código CBO 2002 tem seis dígitos. Todas as 2.694 linhas da tabela têm seis dígitos, e nenhuma se repete | parse, format | `mte-cbo-ocupacao`, coluna CODIGO | official | read |
-| `cbo.R2` | `parse` aceita só os seis dígitos. Hífen, ponto ou espaço interno são inválidos (DEC-122) | parse | DEC-122 | convention | n/a |
+| `cbo.R1` | Um código CBO 2002 tem seis dígitos. Todas as 2.694 linhas da tabela têm seis dígitos, e nenhuma se repete | parse, format | `mte-cbo-ocupacao`, coluna CODIGO; `mte-cbo-lista` | official | read |
+| `cbo.R2` | `parse` aceita os seis dígitos ou a forma impressa `NNNN-NN`, e devolve os seis dígitos. Outra forma com hífen, ponto ou espaço interno é inválida (DEC-122) | parse | `mte-cbo-lista`, coluna `CBO 2002` | official | read |
 | `cbo.R3` | Um código é válido quando é um dos 2.694 códigos da tabela (pertinência). Em espera junto com a tabela (DEC-121) | get, isValid | `mte-cbo-ocupacao`, coluna CODIGO | official | read |
+| `cbo.R4` | `format` devolve `NNNN-NN` para seis dígitos. Não confere a tabela (C-SIG-2) | format | `mte-cbo-lista`, coluna `CBO 2002` (exemplo `6125-10`) | official | read |
 
 ## Casos de borda
 
 - `""` e `"   "`: `parse` lança `invalid_input` (R1).
 - `"  010105 "`: válido depois de retirar os espaços (C-NORM-3). `parse` devolve `010105`.
-- `"01010"` (cinco dígitos) e `"0101050"` (sete): `parse` lança `invalid_input` (R1).
-- `"0101-05"` e `"010 105"`: `parse` lança `invalid_input` (R2).
+- `"0101-05"`: `parse` devolve `010105` (R2).
+- `"01010"` (cinco dígitos) e `"0101050"` (sete): `parse` e `format` lançam `invalid_input` (R1).
+- `"010 105"`: `parse` lança `invalid_input` (R2).
 - Letras ou dígitos de largura total: `parse` lança `invalid_input`.
 - `"010106"`: não é linha da tabela (R3). Em espera, então ainda não há resposta.
 
@@ -57,14 +74,15 @@ O que as fontes não resolvem: a máscara de exibição (nenhuma fonte arquivada
 | Entrada | Função | Resultado | Regras | Tipo de fonte do caso | Fonte |
 |---|---|---|---|---|---|
 | `010105` | parse | `010105` | R1, R2 | official | `mte-cbo-ocupacao`, primeira linha (Oficial general da aeronáutica) |
+| `010105` | format | `0101-05` | R4 | official | `mte-cbo-lista`, forma impressa |
+| `0101-05` | parse | `010105` | R2 | official | `mte-cbo-lista`, forma impressa |
 | `01010` | parse | `invalid_input` | R1 | derived | cinco dígitos |
-| `0101-05` | parse | `invalid_input` | R2 | derived | hífen recusado (DEC-122) |
+| `010 105` | parse | `invalid_input` | R2 | derived | espaço interno recusado |
 | `251205` | get | em espera (DEC-121) | R3 | official | a linha `251205` está na tabela (Economista) |
 | `010106` | isValid | em espera (DEC-121) | R3 | derived | não é linha da tabela |
 
 ## Pontos em aberto
 
-1. **Máscara.** `format` precisa de uma fonte que imprima `NNNN-NN` (DEC-122).
-2. **Licença.** A tabela não pode ser entregue até a DEC-121 ser decidida. O rodapé do site diz que não há derivações.
-3. **Data.** O CSV não traz data, e a página do MTE deixa vazias as datas de atualização. O dataVersion é a data da coleta até o MTE declarar uma (DEC-132).
-4. **Não lidos.** Os livros em PDF do MTE (Livros 1 a 3) e o ato que aprova a CBO 2002.
+1. **Licença.** A tabela não pode ser entregue até a DEC-121 ser decidida. Ver a análise acima. A pergunta para Pietro: aceitar a leitura da seção 3 (formato) e da Collection, ou esperar a Portaria MTb 397/2002 e a resposta do MTE.
+2. **Data.** O CSV não traz data, e a página do MTE deixa vazias as datas de atualização. O dataVersion é a data da coleta até o MTE declarar uma (DEC-132).
+3. **Não lidos.** Os livros 2 e 3 em PDF do MTE e a Portaria MTb 397/2002, que aprova a CBO 2002.

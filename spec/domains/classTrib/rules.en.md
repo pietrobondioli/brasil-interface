@@ -13,12 +13,12 @@ The cClassTrib (Código de Classificação Tributária) is a six-digit code that
 | Id | Source | Tier | Locator | Status | Notes |
 |---|---|---|---|---|---|
 | `svrs-cclasstrib` | SVRS portal, Classificação Tributária (CST and cClassTrib lists) | 2 | the cClassTrib list (173 codes) and the CST list (18) | read | Portal page snapshot, 2026-12-20. The page gives no version and no licence |
-| `svrs-informe-tecnico` | Informe Técnico of the CST and cClassTrib tables | 1 | not read | cited | Not fetched in this change. It holds the normative tables. Its version is needed (DEC-128) |
+| `svrs-informe-tecnico` | Informe Técnico 2025.002 v1.71 (October 2026), third-party copy | 1 | the version history (section 07) | read | Read 2026-12-22 from reformatributaria.com, not from SVRS. The text has no code list; the tables are in a spreadsheet and on the portal. It names the SVRS portal as the official location |
 | `lc-214-2025` | LC 214/2025 | 1 | the text on the IBS and CBS regime | read | Names the regime, not the codes |
 
-Data: licence not stated on the page (DEC-133). Version: not stated on the page. The catalog note names Informe Técnico v1.70/1.71, which the archive does not confirm. dataVersion: 2026-12-20, the snapshot date (DEC-132).
+Data: licence not stated on the page (DEC-133). Version: the copy has every code that v1.70 created (000006, 200055, 200056, 400003, 400004, 550026 to 550029), so it is v1.70 or later. v1.71 changes indicators (indDIR for 410003 and 410999), which the copy does not have; so v1.70 and v1.71 are not told apart. dataVersion: 2026-12-20, the snapshot date (DEC-132).
 
-What the sources do not settle: the text and version of the Informe Técnico. Until it is read, the label is `consensus`, not `official` (DEC-128).
+What the sources do not settle: the exact version (v1.70 or v1.71), and the code list in the Informe's spreadsheet, which is not archived. Without the spreadsheet or an official copy, the label is `consensus`, not `official` (DEC-128).
 
 ## Functions
 
@@ -65,7 +65,7 @@ A record is `{code, description, cst}`: the six-digit code, its description as p
 
 ## Open points
 
-1. **Informe Técnico.** Its text and version are needed to label the rules `official` (DEC-128).
+1. **Spreadsheet and official copy.** The Informe read is v1.71, from a third party. Its spreadsheet of tables is not archived. To label the rules `official`, archive the spreadsheet or the portal copy and confirm the version (DEC-128).
 2. **Snapshot.** The page is a snapshot of 2026-12-20. Changes after that date are not checked.
 3. **Structure.** R1 uses the code prefix. It is not a separate lookup of the CST, which the page's grouping view would give (DEC-129).
 4. **Licence.** The page states none (DEC-133).

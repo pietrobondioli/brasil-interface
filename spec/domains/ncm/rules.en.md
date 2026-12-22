@@ -6,7 +6,7 @@
 
 ## What it is
 
-The NCM (Nomenclatura Comum do Mercosul) classifies goods for trade. Its eight-digit item is printed `NNNN.NN.NN`, for example `0101.21.00`. The Siscomex file archived on 2026-12-20 has 10,516 items, all current on that date. The file also has chapter, heading and subheading rows, which are not items.
+The NCM (Nomenclatura Comum do Mercosul) classifies goods for trade. Its eight-digit item is printed `NNNN.NN.NN`, for example `0101.21.00`. The Siscomex file archived on 2026-12-20 has 10,516 items, all current on that date. The file also has chapter, heading and subheading rows, which are not items. For `0101.21` the file has no row: its heading is `0101.2` (`- Cavalos:`).
 
 ## Sources
 
@@ -38,7 +38,7 @@ What the sources do not settle: the `Ex` tariff extensions, which the file does 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
 | `ncm.R1` | An NCM item has eight digits. The Siscomex file prints it as NNNN.NN.NN, ten characters with two dots | format, parse, isValid | `siscomex-ncm`, `Codigo` | official | read |
-| `ncm.R2` | A code is valid when it is one of the 10,516 items of the file. Headings and subheadings, such as `0101.21`, are not items | isValid | `siscomex-ncm`, `Codigo` | official | read |
+| `ncm.R2` | A code is valid when it is one of the 10,516 items of the file. Chapters, headings and subheadings are not items. The file has the heading `0101.2`, and has no row `0101.21` | isValid | `siscomex-ncm`, `Codigo` | official | read |
 | `ncm.R3` | `format` returns the mask of R1. `parse` returns the eight digits. Dots and spaces are removed at any position (DEC-125) | format, parse | DEC-125, C-NORM-3 | convention | n/a |
 
 ## Edge cases
@@ -46,7 +46,7 @@ What the sources do not settle: the `Ex` tariff extensions, which the file does 
 - `"0101.21.00"`: valid. `format` and `parse` give `0101.21.00` and `01012100`.
 - `"01012100"`: valid. No dot is needed.
 - `"0101 21 00"`: valid. The space is a separator (C-NORM-3).
-- `"0101.21"` (a subheading row, six digits): `isValid` is `false`. `parse` raises `invalid_input` (R1).
+- `"0101.21"` (six digits; the file has no such row, only `0101.2`): `isValid` is `false`. `parse` raises `invalid_input` (R1).
 - `"0101.21.001"` and `"0101.21.0"`: `isValid` is `false`. Not items.
 - `"0101.21.00 Ex 01"`: `isValid` is `false`. The `Ex` extensions are not in the file (DEC-125).
 - `""`: `format` and `parse` raise `invalid_input`.
@@ -57,7 +57,8 @@ What the sources do not settle: the `Ex` tariff extensions, which the file does 
 | Input | Function | Result | Rules | Case source kind | Source |
 |---|---|---|---|---|---|
 | `0101.21.00` | isValid | true | R1, R2 | official | `siscomex-ncm`, record `0101.21.00` (its description: "-- Reprodutores de raça pura") |
-| `0101.21` | isValid | false | R2 | derived | subheading row, not an item |
+| `0101.2` | isValid | false | R2 | derived | heading row of the file (`- Cavalos:`), not an item |
+| `0101.21` | isValid | false | R2 | derived | not a row of the file, nor an item |
 | `01012100` | format | `0101.21.00` | R1, R3 | derived | canonical form to mask |
 | `0101 21 00` | parse | `01012100` | R3 | derived | space is a separator |
 

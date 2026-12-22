@@ -6,7 +6,7 @@
 
 ## O que é
 
-A NCM (Nomenclatura Comum do Mercosul) classifica mercadorias para o comércio. Seu item de oito dígitos aparece impresso `NNNN.NN.NN`, por exemplo `0101.21.00`. O arquivo do Siscomex arquivado em 2026-12-20 tem 10.516 itens, todos vigentes nessa data. O arquivo também traz linhas de capítulo, posição e subposição, que não são itens.
+A NCM (Nomenclatura Comum do Mercosul) classifica mercadorias para o comércio. Seu item de oito dígitos aparece impresso `NNNN.NN.NN`, por exemplo `0101.21.00`. O arquivo do Siscomex arquivado em 2026-12-20 tem 10.516 itens, todos vigentes nessa data. O arquivo também traz linhas de capítulo, posição e subposição, que não são itens. Para `0101.21` a linha do arquivo não existe: o cabeçalho é `0101.2` (`- Cavalos:`).
 
 ## Fontes
 
@@ -38,7 +38,7 @@ O que as fontes não resolvem: as extensões tarifárias `Ex`, que o arquivo nã
 | Id da regra | Enunciado | Aplica-se a | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
 | `ncm.R1` | Um item NCM tem oito dígitos. O arquivo do Siscomex o imprime como NNNN.NN.NN, dez caracteres com dois pontos | format, parse, isValid | `siscomex-ncm`, `Codigo` | official | read |
-| `ncm.R2` | Um código é válido quando é um dos 10.516 itens do arquivo. Capítulos, posições e subposições, como `0101.21`, não são itens | isValid | `siscomex-ncm`, `Codigo` | official | read |
+| `ncm.R2` | Um código é válido quando é um dos 10.516 itens do arquivo. Capítulos, posições e subposições não são itens. O arquivo tem o cabeçalho `0101.2`, e não tem a linha `0101.21` | isValid | `siscomex-ncm`, `Codigo` | official | read |
 | `ncm.R3` | `format` devolve a máscara de R1. `parse` devolve os oito dígitos. Pontos e espaços são retirados em qualquer posição (DEC-125) | format, parse | DEC-125, C-NORM-3 | convention | n/a |
 
 ## Casos de borda
@@ -46,7 +46,7 @@ O que as fontes não resolvem: as extensões tarifárias `Ex`, que o arquivo nã
 - `"0101.21.00"`: válido. `format` e `parse` devolvem `0101.21.00` e `01012100`.
 - `"01012100"`: válido. Ponto não é necessário.
 - `"0101 21 00"`: válido. O espaço é separador (C-NORM-3).
-- `"0101.21"` (linha de subposição, seis dígitos): `isValid` é `false`. `parse` lança `invalid_input` (R1).
+- `"0101.21"` (seis dígitos; o arquivo não tem essa linha, só `0101.2`): `isValid` é `false`. `parse` lança `invalid_input` (R1).
 - `"0101.21.001"` e `"0101.21.0"`: `isValid` é `false`. Não são itens.
 - `"0101.21.00 Ex 01"`: `isValid` é `false`. As extensões `Ex` não estão no arquivo (DEC-125).
 - `""`: `format` e `parse` lançam `invalid_input`.
@@ -57,7 +57,8 @@ O que as fontes não resolvem: as extensões tarifárias `Ex`, que o arquivo nã
 | Entrada | Função | Resultado | Regras | Tipo de fonte do caso | Fonte |
 |---|---|---|---|---|---|
 | `0101.21.00` | isValid | true | R1, R2 | official | `siscomex-ncm`, registro `0101.21.00` (descrição: "-- Reprodutores de raça pura") |
-| `0101.21` | isValid | false | R2 | derived | linha de subposição, não é item |
+| `0101.2` | isValid | false | R2 | derived | cabeçalho do arquivo (`- Cavalos:`), não é item |
+| `0101.21` | isValid | false | R2 | derived | não é linha do arquivo, nem item |
 | `01012100` | format | `0101.21.00` | R1, R3 | derived | forma canônica para máscara |
 | `0101 21 00` | parse | `01012100` | R3 | derived | espaço é separador |
 

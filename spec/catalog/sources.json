@@ -1046,12 +1046,12 @@
   },
   {
    "id": "svrs-informe-tecnico",
-   "title": "Informe Técnico of the CST and cClassTrib tables (SVRS, v1.70/1.71 per catalog note)",
+   "title": "Informe Técnico 2025.002 v1.71: tabelas CST, cClassTrib e crédito presumido",
    "issuer": "Comitê Gestor / SVRS",
    "tier": 1,
-   "status": "cited",
-   "url": "https://dfe-portal.svrs.rs.gov.br/DFE/ClassificacaoTributaria",
-   "note": "Not fetched in this change; the portal page states no version. Needed to pin the table version."
+   "status": "read",
+   "url": "https://www.reformatributaria.com/wp-content/uploads/2026/10/IT-2025.002-v.1.71-Tabelas-de-Classificacao-do-IBS-e-da-CBS.pdf",
+   "note": "v1.71, October 2026, read 2026-12-22 from a third-party host (reformatributaria.com), not the SVRS or Portal Nacional site. The Informe gives the SVRS table pages as the official location. Its changelog lists the cClassTrib codes created in v1.70 (000006, 200055, 200056, 400003, 400004, 550026 to 550029) and the indDIR change in v1.71 (410003, 410999). The tables are in a spreadsheet, not in the PDF. The archived SVRS page contains every v1.70 code, so it is v1.70 or later; its indicator fields are absent, so v1.70 and v1.71 are not told apart."
   },
   {
    "id": "unicode-uax15",
@@ -1079,6 +1079,51 @@
    "status": "read",
    "url": "https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address",
    "note": "Fetched 2026-12-20 through a summarising fetch; check the regex character by character before freeze. Regex checked against the evidence text (identical); live page not yet compared."
+  },
+  {
+   "id": "cc-by-nd-3.0",
+   "title": "Creative Commons Attribution-NoDerivs 3.0 Unported, legal code",
+   "issuer": "Creative Commons",
+   "tier": 1,
+   "status": "read",
+   "url": "https://creativecommons.org/licenses/by-nd/3.0/legalcode",
+   "note": "Read 2026-12-22. Sections 1 (Adaptation, Collection), 3 (grant, last paragraph: technical modifications for other media and formats), 4(a) and 4(b) (copies keep the licence notice; credit). No derivative right is granted."
+  },
+  {
+   "id": "lei-9610-1998",
+   "title": "Lei 9.610/1998 (direitos autorais), art. 8",
+   "issuer": "Presidência da República",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+   "note": "Read 2026-12-22 from the Planalto page (Orca browser). Art. 8 IV: texts of laws, decrees, regulations, court decisions and other official acts are not protected. Art. 8 V: common-use information such as calendars, agendas, registers (cadastros) or legends."
+  },
+  {
+   "id": "portaria-me-413-2019",
+   "title": "Portaria ME nº 413, de 19/08/2019 (normas complementares à NBS e NEBS)",
+   "issuer": "Ministério da Economia",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos/normativo/2019-08-19-portaria-me-413-comissao-nbs.pdf",
+   "note": "DOU 21/08/2019, seção 1, p. 38 (copy from the MDIC site). Art. 10: version 2.0 is the one in Annexes I and II of Portaria Conjunta RFB/SCS 2.000/2018. Art. 11 II: revokes Portaria Conjunta RFB/SCS 1.429/2018."
+  },
+  {
+   "id": "ibge-cnae-v23-livro",
+   "title": "CNAE-Subclasses para Uso da Administração Pública, Versão 2.3 (IBGE/CONCLA)",
+   "issuer": "IBGE / CONCLA",
+   "tier": 1,
+   "status": "read",
+   "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv101721.pdf",
+   "note": "Book read 2026-12-22 (608 pages). Confirms version 2.3 and the counts (21 sections, 87 divisions, 285 groups, 673 classes, 1,332 subclasses). Subclass printed NNNN-N/NN (for example 0111-3/01) and class printed NN.NN-N (for example 01.11-3). Section 1.6 gives the code structure."
+  },
+  {
+   "id": "mte-cbo-lista",
+   "title": "CBO 2002: relatório de títulos (MTE)",
+   "issuer": "MTE",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/cbo2002_lista.pdf",
+   "note": "Read 2026-12-22 (428 pages; report dated 22/06/2023). Prints codes as NNNN-NN (for example 6125-10). Its 2,694 codes are the same set as mte-cbo-ocupacao. Same site footer as mte-cbo (CC BY-ND 3.0)."
   }
  ]
 }
