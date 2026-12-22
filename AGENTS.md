@@ -19,7 +19,7 @@ What an agent cannot learn from the code. Keep it a map: rules that grow move in
 
 Small and early first, heavy work once. This is one attempt at a better workflow; it will change with what we measure.
 
-1. Each edit: `make test-one UNIT=<u> ONLY=<name>`, the tests of the function you changed, in one language.
+1. Each edit: `make test-one UNIT=<u> ONLY=<runner args>`, the tests of the function you changed, in one language. ONLY goes to the language's own runner: `ONLY=./cpf/` for go, `ONLY=CpfTest` for java, `ONLY=cpf` for ts or rust. It fails when no test ran.
 2. It works: `make cases UNIT=<u> DOMAIN=<d>`, that domain's shared cases, same language.
 3. Then the other languages, same two steps. Never start all ten before one passes, so a wrong rule fails once.
 4. Before a push: `make pre-push`, the repo checks then fmt and lint of the changed units; it stops at the first failure.

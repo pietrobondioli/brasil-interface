@@ -19,7 +19,7 @@ DOMAIN ?=
 TEST_ONE.ts = ./node_modules/.bin/vitest run --coverage.enabled=false $(ONLY)
 TEST_ONE.rust = cargo test --workspace $(ONLY)
 TEST_ONE.python = uv run --locked pytest -q $(ONLY)
-TEST_ONE.java = mvn -q -B test -Dsurefire.failIfNoSpecifiedTests=false -Dtest='$(ONLY)'
+TEST_ONE.java = mvn -q -B test -Dtest='$(ONLY)'
 TEST_ONE.csharp = env -u DOTNET_ROOT dotnet test tests/BrasilInterface.Tests -c Release --disable-build-servers --filter '$(ONLY)'
 TEST_ONE.php = ./vendor/bin/phpunit --no-coverage $(ONLY)
 TEST_ONE.ruby = bundle exec ruby -Itest -Ilib -rsimplecov -e 'SimpleCov.external_at_exit = true; ARGV.each { require File.expand_path(_1) }' $(ONLY)
@@ -27,6 +27,14 @@ TEST_ONE.dart = dart test $(ONLY)
 TEST_ONE.elixir = mix test $(ONLY)
 TEST_ONE.go = go test -count=1 $(ONLY)
 TEST_ONE.lean = lake build $(ONLY)
+# What a run prints once a test ran, so a filter that matches nothing fails with one message. Java, php, dart and
+# elixir already fail then, with their own message.
+RAN.python = [1-9][0-9]* passed
+RAN.ts = Tests +[0-9]+ passed
+RAN.rust = test result: ok\. [1-9]
+RAN.csharp = Passed: +[1-9]
+RAN.ruby = ^[1-9][0-9]* runs,
+RAN.go = ^ok\s+\S+\s+[0-9.]+s$$
 
 # Step 2: the package (core or apis) that ships DOMAIN, and the build of UNIT's eval program for it.
 PKG_DIR = $(UNIT_DIR)$(if $(filter apis,$(shell python3 -I -c 'import json, sys; print(json.load(open(sys.argv[1]))["package"])' spec/cases/$(DOMAIN).json 2>/dev/null)),$(if $(filter go,$(UNIT)),-apis,/apis))
@@ -90,10 +98,14 @@ ci: ## Run one unit's CI: make ci UNIT=ts
 
 test-one: ## Step 1: UNIT's own tests that ONLY selects, no coverage gate: make test-one UNIT=rust ONLY=cpf
 	@test -n "$(UNIT)" && test -n "$(ONLY)" || { echo "UNIT and ONLY are required"; exit 2; }
-	cd $(UNIT_DIR) && $(TEST_ONE.$(UNIT))
+	@out=$$(mktemp); trap 'rm -f "$$out"' EXIT; rc=0; \
+	(cd $(UNIT_DIR) && $(TEST_ONE.$(UNIT))) 2>&1 | tee "$$out" || rc=$$?; \
+	$(if $(RAN.$(UNIT)),grep -qE '$(RAN.$(UNIT))' "$$out" || { echo "test-one: ONLY='$(ONLY)' ran no test in $(UNIT)"; exit 1; };) \
+	exit $$rc
 
 cases: ## Step 2: DOMAIN's shared cases through UNIT's eval program, no fuzz: make cases UNIT=ts DOMAIN=cpf
-	@test -n "$(UNIT)" && test -f spec/cases/$(DOMAIN).json || { echo "UNIT and DOMAIN (a file in spec/cases) are required"; exit 2; }
+	@test -n "$(UNIT)" && test -n "$(DOMAIN)" || { echo "UNIT and DOMAIN are required"; exit 2; }
+	@test -f spec/cases/$(DOMAIN).json || { echo "cases: no shared cases for DOMAIN='$(DOMAIN)' (no spec/cases/$(DOMAIN).json)"; exit 1; }
 	$(or $(EVAL_BUILD.$(UNIT)),true)
 	python3 -E -s -m tools.conformance.run $(PKG_DIR) --domains $(DOMAIN)
 
