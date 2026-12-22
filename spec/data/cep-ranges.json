@@ -40,7 +40,7 @@
    "20009999",
    "",
    "unsettled",
-   "between SP and RJ"
+   "moves with the threshold; between SP and RJ"
   ],
   [
    "20010000",
@@ -61,7 +61,7 @@
    "30000999",
    "",
    "unsettled",
-   "between ES and MG"
+   "moves with the threshold; between ES and MG"
   ],
   [
    "30001000",
@@ -173,7 +173,7 @@
    "63999999",
    "",
    "unsettled",
-   "between CE and PI"
+   "moves with the threshold; between CE and PI"
   ],
   [
    "64000000",
@@ -299,7 +299,7 @@
    "72799999",
    "",
    "unsettled",
-   "between DF and GO"
+   "moves with the threshold; between DF and GO"
   ],
   [
    "72800000",
@@ -313,7 +313,7 @@
    "72981999",
    "",
    "unsettled",
-   "between GO and GO"
+   "moves with the threshold; between GO and GO"
   ],
   [
    "72982000",
@@ -327,7 +327,7 @@
    "73000999",
    "",
    "unsettled",
-   "between GO and DF"
+   "moves with the threshold; between GO and DF"
   ],
   [
    "73001000",
@@ -341,7 +341,7 @@
    "73699999",
    "",
    "unsettled",
-   "between DF and GO"
+   "moves with the threshold; between DF and GO"
   ],
   [
    "73700000",

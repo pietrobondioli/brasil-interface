@@ -3440,7 +3440,7 @@
     "receita-dados-publicos-cnpj",
     "cep-crosscheck-sites"
    ],
-   "note": "DEC-135, DEC-151 to DEC-152. Values from the Receita CNPJ and CNES totals (DEC-151), not from the Correios page. 29 unsettled runs raise unsupported. No contract yet."
+   "note": "DEC-135, DEC-151 to DEC-152. Values from the Receita CNPJ and CNES totals (DEC-151), not from the Correios page. 31 unsettled runs raise unsupported. No contract yet."
   },
   {
    "id": "cep.isValid",

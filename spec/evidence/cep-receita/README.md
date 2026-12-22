@@ -29,7 +29,8 @@ These files are the basis of `spec/data/cep-ranges.json`. They hold totals only:
 ## Result
 
 - 32 settled ranges cover all 27 states. AM, DF, GO and RO have two ranges each, and GO has a third one-block range (72982, CNES alone).
-- 31 unsettled runs stay in `data.cepRanges`, with no state. They are block edges, borders between two states, blocks with too few rows, and the 158 threshold-sensitive blocks.
+- Of the 98,331 settled blocks, 21,321 are settled by their own rows (5 rows and 95% in their state). The other 77,010 are settled by gap closure, except block 72982, which CNES settles. Of those 77,010, 73,399 have no Receita rows. The other 3,611 have some, and 72982 is one of them. Three of the 3,611 have one row of another state, and closure gives them the state of their range: 61000 (SP row, CE range), 68983 (AC row, AP range) and 93303 (PR row, RS range).
+- 31 unsettled runs stay in `data.cepRanges`, with no state. They are block edges, borders between two states, blocks with too few rows, and the 158 threshold-sensitive blocks. Each run's `note` says "moves with the threshold" when it holds one of the 158 blocks (7 runs).
 - CNES agrees with every Receita range it covers: for each settled range CNES has rows of the same state and none of another state.
 - The 27 cross-check CEPs in `spec/evidence/cep-lists/crosscheck.json` each land in a settled range of their state.
 - Border example: block 72982 has 3 GO rows in Receita, 72984 has 4, 72986 has 4, 72988 has 4, 72989 has 1, and 72990 has 3. Blocks 72981, 72983, 72985 and 72987 have no rows. So 72981 to 72990 has 19 GO rows in total, and none of them reaches 5 rows on its own.

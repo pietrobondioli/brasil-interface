@@ -30,8 +30,9 @@ JSON and generated language tables. Published values are unchanged.
 
 data.cepRanges (state CEP blocks, spec/data/cep-ranges.json, DEC-151)
 
-The ranges are derived from these official open datasets. Only totals per CEP block
-and state are committed (spec/evidence/cep-receita/). No rows are included.
+The ranges are derived from the Receita Federal CNPJ and DATASUS CNES open data. Only
+totals per CEP block and state are committed (spec/evidence/cep-receita/). No rows are
+included.
 
   Receita Federal, CNPJ open data: Estabelecimentos1.zip (folder 2026-12, file
   dated 2026-12-13). CEP and UF fields.
@@ -46,18 +47,3 @@ reads: "Todo o conteúdo deste site está publicado sob a licença Creative Comm
 Atribuição-SemDerivações 3.0 Não Adaptada" (CC BY-ND 3.0). The dataset page did not
 render, so the licence of the CNPJ files was not read. No licence text was found for
 the CNES files. The owner accepted the licence risk on 2026-12-22 (DEC-135).
-
-Comparison lists (spec/evidence/cep-lists/, not a basis of the table, DEC-151):
-
-  brazilian-utils, src/_internals/constants/cep-ranges.ts, MIT
-    Copyright (c) 2018 Hyan Mandian (LICENSE kept in spec/evidence/cep-lists/)
-
-  massa-br, index.js and package.json, MIT
-    https://github.com/oazevedolucas/massa-br
-
-  faixas-de-cep-cidades-do-brasil, faixas-de-cep.jl, MIT
-    Copyright (c) 2021 Kenny Aires (LICENSE kept in spec/evidence/cep-lists/)
-
-  go-xutils, LICENSE only, MIT (the code file embeds a CSV with no licence and is
-  not bundled; its URL, date and sha256 are in spec/catalog/sources.json)
-    Copyright (c) 2023 Thiago Zilli Sarmento

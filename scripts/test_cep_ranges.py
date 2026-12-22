@@ -97,11 +97,16 @@ def derive(receita: Totals, cnes: Totals) -> list[Row]:
         if uf:
             rows.append([start, end, uf, "settled", ""])
             continue
-        left = next((r[2] for r in reversed(runs[:i]) if r[2]), None)
-        right = next((r[2] for r in runs[i + 1 :] if r[2]), None)
-        note = f"between {left} and {right}" if left and right else "no state on one side"
-        rows.append([start, end, "", "unsettled", note])
+        moves = any(j in moving for j in range(a, b + 1))
+        rows.append([start, end, "", "unsettled", unsettled_note(rows, runs[i + 1 :], moves=moves)])
     return rows
+
+
+def unsettled_note(before: list[Row], after: list[tuple[int, int, str | None]], *, moves: bool) -> str:
+    left = next((r[2] for r in reversed(before) if r[2]), None)
+    right = next((uf for _, _, uf in after if uf), None)
+    note = f"between {left} and {right}" if left and right else "no state on one side"
+    return f"moves with the threshold; {note}" if moves else note
 
 
 @pytest.fixture(scope="module")

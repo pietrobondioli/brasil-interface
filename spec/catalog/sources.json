@@ -151,7 +151,7 @@
    "tier": 1,
    "status": "read",
    "url": "https://concla.ibge.gov.br/images/concla/documentacao/CONCLA-TNJ2021-EstruturaDetalhada.pdf",
-   "note": ""
+   "note": "TNJ 2021, estrutura detalhada: 92 codes in 5 categories, read from the PDF text layer (pdftotext). PDF metadata creation date 2022-05-24. No licence statement in the file."
   },
   {
    "id": "confaz-cfop-1-6-24",
@@ -502,7 +502,7 @@
    "tier": 1,
    "status": "read",
    "url": "https://servicodados.ibge.gov.br/api/v2/cnae/subclasses",
-   "note": ""
+   "note": "1,332 subclass records served on 2026-12-20. The response gives no version, so the catalog note \"CNAE 2.3\" is not confirmed by the archive. No licence statement in the response."
   },
   {
    "id": "ibge-dtb-2025",
@@ -608,18 +608,18 @@
    "title": "Lei Complementar 116/2003 (service list)",
    "issuer": "Presidência",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm",
-   "note": ""
+   "note": "Planalto consolidated text, read 2026-12-20. It prints some items twice: the 2003 wording and the wording given by LC 157/2016. The LC 157/2016 wording is in force. 200 unique item codes in 40 items."
   },
   {
    "id": "lc-214-2025",
    "title": "Lei Complementar 214/2025",
    "issuer": "Presidência",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
-   "note": ""
+   "note": "Planalto consolidated text, read 2026-12-20, with the LC 227/2026 amendments. Art. 508 amends LC 116 (art. 8º-B). The text does not refer to the LC 116 list. Annex NBS codes: 84 distinct codes, all present in nbs-anexo-i-2.0."
   },
   {
    "id": "lean-cpf-model",
@@ -725,9 +725,9 @@
    "title": "MDIC NBS page",
    "issuer": "MDIC",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos",
-   "note": ""
+   "note": "NBS page, fetched 2026-12-20. The archived text says the current NBS and NEBS versions can be obtained at the link below (line 826); the link is Portaria Conjunta RFB / SCS nº 2000, de 18/12/2018 (line 828). It has no '2.0' text and no code panel. Page updated 09/11/2026. Site footer: CC BY-ND 3.0 for the site content."
   },
   {
    "id": "mgi-portaria-11460-2025",
@@ -743,9 +743,9 @@
    "title": "MTE CBO downloads",
    "issuer": "MTE",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads",
-   "note": ""
+   "note": "Index page, fetched 2026-12-20. Its footer states Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (CC BY-ND 3.0) for the site content. Read for that licence; the table is mte-cbo-ocupacao."
   },
   {
    "id": "nfe-nt-2025-002",
@@ -970,7 +970,7 @@
    "tier": 1,
    "status": "read",
    "url": "https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json",
-   "note": ""
+   "note": "Header \"Vigente em 20/12/2026\"; Ato Resolução Gecex 948/2026; 10,516 eight-digit items written NNNN.NN.NN. No licence statement in the file."
   },
   {
    "id": "stf-adi-3940",
@@ -1003,10 +1003,10 @@
    "id": "svrs-cclasstrib",
    "title": "SVRS cClassTrib / CST IBS-CBS tables (Informe Técnico 2025.002)",
    "issuer": "SVRS (state consortium)",
-   "tier": 1,
-   "status": "cited",
+   "tier": 2,
+   "status": "read",
    "url": "https://dfe-portal.svrs.rs.gov.br/DFE/TabelaClassificacaoTributaria",
-   "note": "Pin version v1.70/v1.71."
+   "note": "Portal page snapshot, fetched 2026-12-20: 18 CST codes and 173 cClassTrib codes read. The page states no Informe Técnico version. No licence statement. The Informe is svrs-informe-tecnico (not archived)."
   },
   {
    "id": "unicode-uax15",
@@ -1060,7 +1060,7 @@
    "tier": 2,
    "status": "read",
    "url": "https://github.com/thiagozs/go-xutils/blob/91f42d4b1ca65e7a8b016ac7da4d17260dbb497b/cep/cep_const.go",
-   "note": "Read at commit 91f42d4 (2026-08-27). Fetched 2026-12-22, sha256 948829017be7a6d8ec8179fa7b35d27ee6c9fcda4c67e7c7c84ab9586336ec73. The code file is not bundled: it embeds the tamnil gist CSV (no licence). Only its LICENSE is kept. Comparison only (DEC-151); not a basis of the table."
+   "note": "Read at commit 91f42d4 (2026-08-27). Fetched 2026-12-22, sha256 948829017be7a6d8ec8179fa7b35d27ee6c9fcda4c67e7c7c84ab9586336ec73. The code file is not bundled: it embeds the tamnil gist CSV (no licence). Comparison only (DEC-151); not a basis of the table."
   },
   {
    "id": "cep-brazilian-utils",
@@ -1069,7 +1069,7 @@
    "tier": 2,
    "status": "read",
    "url": "https://github.com/brazilian-utils/javascript/blob/0f0f9a1539d7263a08e245e9b03f8f7dffc7cd9e/src/_internals/constants/cep-ranges.ts",
-   "note": "Read at commit 0f0f9a1 (2026-10-09). Its header says the ranges are based on the tamnil gist. Same numbers as the gist state rows. Not an independent list. Comparison only (DEC-151); not a basis of the table."
+   "note": "Read at commit 0f0f9a1 (2026-10-09). Fetched 2026-12-22, sha256 a80bbcebe2acf4fbe62efafb87ba49624e5ba50c7917c2b65dda1ba2ffab6a9. Its header says the ranges are based on the tamnil gist. Not bundled. Comparison only (DEC-151); not a basis of the table."
   },
   {
    "id": "cep-massa-br",
@@ -1078,7 +1078,7 @@
    "tier": 2,
    "status": "read",
    "url": "https://github.com/oazevedolucas/massa-br/blob/af5c55c5f02ccb9a25b5216c528b02e5132f1241/index.js",
-   "note": "Read at commit af5c55c (2026-07-15). A test data generator. Its table has one range for AM, DF and GO where the other lists have two, and RR ends at 69389999. Its package.json says MIT; the author field is a placeholder. Comparison only (DEC-151); not a basis of the table."
+   "note": "Read at commit af5c55c (2026-07-15). Fetched 2026-12-22, sha256 120b58792acead064a7c6ae4f3ff0e6952ba41477c491321049dc57e1081b709. A test data generator. Its table has one range for AM, DF and GO where the other lists have two, and RR ends at 69389999. Its package.json says MIT; the author field is a placeholder. Not bundled. Comparison only (DEC-151); not a basis of the table."
   },
   {
    "id": "cep-kennyaires",
@@ -1087,7 +1087,7 @@
    "tier": 2,
    "status": "read",
    "url": "https://github.com/kennyaires/faixas-de-cep-cidades-do-brasil/blob/161bb8671e582c299227c0280e7222f8cc85541a/faixas-de-cep.jl",
-   "note": "Read at commit 161bb86 (2021-12-24). City rows only. Every row lies inside the state block of its UF. The first usable CEP is one above the block start in 6207 of 6208 rows. Comparison only (DEC-151); not a basis of the table."
+   "note": "Read at commit 161bb86 (2021-12-24). Fetched 2026-12-22, sha256 3117d0fbebf5f0a4e6e251afbf61be26554e769b6223b4575bafc8226bb88305. City rows only. Every row lies inside the state block of its UF. The first usable CEP is one above the block start in 6207 of 6208 rows. Not bundled. Comparison only (DEC-151); not a basis of the table."
   },
   {
    "id": "cep-tamnil-gist",
