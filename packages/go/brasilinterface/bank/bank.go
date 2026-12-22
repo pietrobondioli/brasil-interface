@@ -9,7 +9,7 @@ import (
 
 // Info is one participant. Code is nil when the participant has no clearing code (DEC-110).
 type Info struct {
-	ISPB                string  `json:"ispb"`
+	Ispb                string  `json:"ispb"`
 	ShortName           string  `json:"shortName"`
 	Code                *string `json:"code"`
 	ParticipatesInCompe bool    `json:"participatesInCompe"`
@@ -36,7 +36,7 @@ const compeYes = "Sim"
 
 func toInfo(r *banksRow) Info {
 	return Info{
-		ISPB:                r.ispb,
+		Ispb:                r.ispb,
 		ShortName:           r.shortName,
 		Code:                optional(r.code),
 		ParticipatesInCompe: r.participatesInCompe == compeYes,

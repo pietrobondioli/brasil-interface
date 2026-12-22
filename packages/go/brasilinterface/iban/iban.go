@@ -12,7 +12,7 @@ import (
 
 // Info holds the parts of a valid IBAN, by position (R5 to R7).
 type Info struct {
-	ISPB        string `json:"ispb"`
+	Ispb        string `json:"ispb"`
 	Branch      string `json:"branch"`
 	Account     string `json:"account"`
 	AccountType string `json:"accountType"`
@@ -97,7 +97,7 @@ func GetInfo(v string) (Info, error) {
 		return Info{}, norm.Fail(brasilinterface.KindInvalidCheckDigit, "iban.getInfo", "", rule, msg)
 	}
 	return Info{
-		ISPB:        c[4:12],
+		Ispb:        c[4:12],
 		Branch:      c[12:17],
 		Account:     c[17:27],
 		AccountType: c[27:28],

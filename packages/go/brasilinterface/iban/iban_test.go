@@ -45,7 +45,7 @@ func TestFormatAndParse(t *testing.T) {
 func TestGetInfoReturnsTheParts(t *testing.T) {
 	t.Parallel()
 	got, err := iban.GetInfo("br1800360305000010009795493c1")
-	want := iban.Info{ISPB: "00360305", Branch: "00001", Account: "0009795493", AccountType: "C", Holder: "1"}
+	want := iban.Info{Ispb: "00360305", Branch: "00001", Account: "0009795493", AccountType: "C", Holder: "1"}
 	if err != nil || got != want {
 		t.Fatalf("GetInfo = %+v, %v", got, err)
 	}

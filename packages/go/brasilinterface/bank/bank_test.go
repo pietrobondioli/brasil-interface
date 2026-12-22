@@ -9,7 +9,7 @@ import (
 func TestGetByCodeFindsAParticipantAndItsNullCode(t *testing.T) {
 	t.Parallel()
 	got, ok := bank.GetByCode(" 001 ")
-	if !ok || got.ISPB != "00000000" || got.ShortName != "BCO DO BRASIL S.A." {
+	if !ok || got.Ispb != "00000000" || got.ShortName != "BCO DO BRASIL S.A." {
 		t.Fatalf("GetByCode(001) = %+v, %v", got, ok)
 	}
 	if got.Code == nil || *got.Code != "001" || !got.ParticipatesInCompe {
@@ -42,7 +42,7 @@ func TestListHasAllParticipantsInISPBOrder(t *testing.T) {
 		t.Fatalf("List has %d rows, want 474", len(all))
 	}
 	for i := 1; i < len(all); i++ {
-		if all[i-1].ISPB >= all[i].ISPB {
+		if all[i-1].Ispb >= all[i].Ispb {
 			t.Fatalf("row %d is not after row %d", i, i-1)
 		}
 	}
