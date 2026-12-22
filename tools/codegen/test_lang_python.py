@@ -198,6 +198,16 @@ def test_row_table_wraps_a_long_row() -> None:
     assert "    )," in lines
 
 
+def test_row_table_splits_a_cell_too_long_for_its_line_at_spaces() -> None:
+    text = "palavra " * 30 + "fim."
+    table = model.RowTable("demo.R2", ["code", "name"], [["01", text]], large=False)
+    lines = python.row_table("DEMO_UF", "DemoUfRow", table)
+    start = lines.index("        (")
+    pieces = [line.strip() for line in lines[start + 1 : lines.index("        ),", start)]]
+    assert all(len(line) <= 100 for line in lines)
+    assert "".join(json.loads(piece) for piece in pieces) == text
+
+
 def test_data_file_imports_named_tuple_only_when_a_row_table_needs_it() -> None:
     assert "from typing import Final, NamedTuple" in python.data_file(["class X(NamedTuple):"])
     assert "from typing" not in python.data_file(["X = {}"])

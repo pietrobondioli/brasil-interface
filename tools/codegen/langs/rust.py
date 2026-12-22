@@ -14,6 +14,8 @@ from tools.codegen.model import HEADER, Domain, Function, KeyTable, RowTable, in
 OUT = "packages/rust/conformance/src/generated.rs"
 CORE = "packages/rust/core/src"
 WIDTH = 100
+# rustfmt lays out the values of a tuple on one line up to 60 columns (fn_call_width), measured with rustfmt 1.9.
+FN_CALL_WIDTH = 60
 # rustfmt keeps a use list on one line up to 98 columns, and an item line of a wrapped list up to 99 (its
 # trailing comma counts against the 100 limit). Measured with rustfmt 1.9, not from its docs.
 USE_ONE_LINE = 98
@@ -168,6 +170,14 @@ def row_table(name: str, stem: str, table: RowTable) -> list[str]:
     return [*out, "];", ""]
 
 
+def row_lines(row: list[str | None]) -> list[str]:
+    """Return one tuple of a large table: one line up to FN_CALL_WIDTH columns, else one value per line."""
+    values = [json.dumps(v, ensure_ascii=False) for v in row]
+    if len(", ".join(values)) <= FN_CALL_WIDTH:
+        return [f"    ({', '.join(values)}),"]
+    return ["    (", *(f"        {v}," for v in values), "    ),"]
+
+
 def large_table(name: str, table: RowTable) -> str:
     """Return the module of a large table: a static slice of tuples, used only by the domain that reads it."""
     types = ", ".join("&str" for _ in table.columns)
@@ -177,7 +187,7 @@ def large_table(name: str, table: RowTable) -> str:
             "",
             f"/// Each row is ({', '.join(table.columns)}) ({table.rule}).",
             f"pub static {name}: &[({types})] = &[",
-            *(f"    ({', '.join(json.dumps(v, ensure_ascii=False) for v in row)})," for row in table.rows),
+            *(line for row in table.rows for line in row_lines(row)),
             "];",
             "",
         ]

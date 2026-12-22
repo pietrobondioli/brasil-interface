@@ -3,10 +3,14 @@ import 'package:brasil_interface/boleto.dart' as boleto;
 import 'package:brasil_interface/caepf.dart' as caepf;
 import 'package:brasil_interface/cei.dart' as cei;
 import 'package:brasil_interface/cep.dart' as cep;
+import 'package:brasil_interface/cest.dart' as cest;
+import 'package:brasil_interface/cfop.dart' as cfop;
 import 'package:brasil_interface/cnh.dart' as cnh;
 import 'package:brasil_interface/cno.dart' as cno;
 import 'package:brasil_interface/cnpj.dart' as cnpj;
 import 'package:brasil_interface/cpf.dart' as cpf;
+import 'package:brasil_interface/csosn.dart' as csosn;
+import 'package:brasil_interface/cst.dart' as cst;
 import 'package:brasil_interface/currency.dart' as currency;
 import 'package:brasil_interface/date.dart' as date;
 import 'package:brasil_interface/email.dart' as email;
@@ -62,6 +66,12 @@ const Map<String, List<String>> declared = {
   'cep.format': [],
   'cep.generate': ['formatted'],
   'cep.isValid': [],
+  'cest.format': [],
+  'cest.parse': [],
+  'cfop.format': [],
+  'cfop.get': [],
+  'cfop.isValid': [],
+  'cfop.parse': [],
   'cnh.generate': [],
   'cnh.isValid': [],
   'cnh.parse': [],
@@ -77,6 +87,8 @@ const Map<String, List<String>> declared = {
   'cpf.getInfo': [],
   'cpf.isValid': [],
   'cpf.parse': [],
+  'csosn.isValid': [],
+  'cst.isValid': [],
   'currency.convertToWords': ['fourteen'],
   'currency.format': [],
   'date.getHolidays': ['uf'],
@@ -136,6 +148,13 @@ Map<String, Object?> _jsonBoletoInfo(boleto.BoletoInfo r) => {
   'valueType': r.valueType,
   'reference': r.reference,
   'companyId': r.companyId,
+};
+
+Map<String, Object?> _jsonCfopInfo(cfop.CfopInfo r) => {
+  'code': r.code,
+  'description': r.description,
+  'direction': r.direction,
+  'destination': r.destination,
 };
 
 Map<String, Object?> _jsonCpfInfo(cpf.CpfInfo r) => {
@@ -271,6 +290,31 @@ final Map<String, Entry> registry = {
     final formatted = o.read('formatted', false);
     return cep.generate(formatted: formatted);
   },
+  'cest.format': (a, o) {
+    final arg0 = a[0]! as String;
+    return cest.format(arg0);
+  },
+  'cest.parse': (a, o) {
+    final arg0 = a[0]! as String;
+    return cest.parse(arg0);
+  },
+  'cfop.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    return cfop.isValid(arg0);
+  },
+  'cfop.format': (a, o) {
+    final arg0 = a[0]! as String;
+    return cfop.format(arg0);
+  },
+  'cfop.parse': (a, o) {
+    final arg0 = a[0]! as String;
+    return cfop.parse(arg0);
+  },
+  'cfop.get': (a, o) {
+    final arg0 = a[0]! as String;
+    final result = cfop.get(arg0);
+    return result == null ? null : _jsonCfopInfo(result);
+  },
   'cnh.isValid': (a, o) {
     final arg0 = a[0]! as String;
     return cnh.isValid(arg0);
@@ -329,6 +373,14 @@ final Map<String, Entry> registry = {
     final arg0 = a[0]! as String;
     final result = cpf.getInfo(arg0);
     return _jsonCpfInfo(result);
+  },
+  'csosn.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    return csosn.isValid(arg0);
+  },
+  'cst.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    return cst.isValid(arg0);
   },
   'currency.format': (a, o) {
     final arg0 = a[0]! as String;

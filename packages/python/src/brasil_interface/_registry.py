@@ -11,10 +11,14 @@ from brasil_interface import (
     caepf,
     cei,
     cep,
+    cest,
+    cfop,
     cnh,
     cno,
     cnpj,
     cpf,
+    csosn,
+    cst,
     currency,
     date,
     email,
@@ -91,6 +95,30 @@ REGISTRY: Final[Mapping[str, Entry]] = {
         lambda _a, o: cep.generate(**o),
         ("formatted",),
     ),
+    "cest.format": Entry(
+        lambda a, _o: cest.format(a[0]),
+        (),
+    ),
+    "cest.parse": Entry(
+        lambda a, _o: cest.parse(a[0]),
+        (),
+    ),
+    "cfop.isValid": Entry(
+        lambda a, _o: cfop.is_valid(a[0]),
+        (),
+    ),
+    "cfop.format": Entry(
+        lambda a, _o: cfop.format(a[0]),
+        (),
+    ),
+    "cfop.parse": Entry(
+        lambda a, _o: cfop.parse(a[0]),
+        (),
+    ),
+    "cfop.get": Entry(
+        lambda a, _o: cfop.get(a[0]),
+        (),
+    ),
     "cnh.isValid": Entry(
         lambda a, _o: cnh.is_valid(a[0]),
         (),
@@ -149,6 +177,14 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     ),
     "cpf.getInfo": Entry(
         lambda a, _o: cpf.get_info(a[0]),
+        (),
+    ),
+    "csosn.isValid": Entry(
+        lambda a, _o: csosn.is_valid(a[0]),
+        (),
+    ),
+    "cst.isValid": Entry(
+        lambda a, _o: cst.is_valid(a[0]),
         (),
     ),
     "currency.format": Entry(

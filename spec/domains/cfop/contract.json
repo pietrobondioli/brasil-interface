@@ -1,0 +1,499 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "cfop",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "$comment": "Lookup: get folds the key and the table code through cfop.R2 (separators removed), so `5.102` and `5102` find the same row. The table is spec/data/cfop.json (619 codes, printed form, wording in force). direction and destination come from the first digit (R4). Groups (76 rows) are not in the table (R3, DEC-112).",
+  "title": {
+    "pt-BR": "CFOP",
+    "en": "CFOP"
+  },
+  "summary": {
+    "pt-BR": "CFOP: código fiscal de operações e prestações, 4 dígitos, exibido como X.XXX. Os 619 códigos do Anexo II do Convênio s/nº de 15/12/1970 (CONFAZ).",
+    "en": "CFOP: fiscal code for operations and services, 4 digits, shown as X.XXX. The 619 codes of Annex II of the Convênio s/nº of 15/12/1970 (CONFAZ)."
+  },
+  "normalisation": {
+    "separators": [
+      ".",
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      4
+    ],
+    "padding": null,
+    "mask": "d.ddd"
+  },
+  "types": {
+    "CfopInfo": {
+      "code": "string",
+      "description": "string",
+      "direction": "string",
+      "destination": "string"
+    }
+  },
+  "data": {
+    "cfop": {
+      "table": "data.cfop",
+      "rule": "cfop.R3"
+    }
+  },
+  "rules": [
+    {
+      "id": "cfop.R1",
+      "text": {
+        "pt-BR": "Depois da normalização, o valor tem 4 dígitos ASCII",
+        "en": "After normalisation the value has 4 ASCII digits"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "confaz-cfop-1-6-24",
+          "locator": "Anexo II (códigos `X.XXX`)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cfop.R2",
+      "text": {
+        "pt-BR": "Os separadores são o ponto e o espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+        "en": "The separators are the dot and the ASCII space, at any position. Any other character makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cfop.R3",
+      "text": {
+        "pt-BR": "Um valor é válido quando, depois de R1 e R2, é um dos 619 códigos da tabela, isto é, uma linha com nota de código (\"Classificam-se neste código\"). As 76 linhas de grupo (por exemplo `1.100` e `5.900`, com nota \"Classificam-se neste grupo\") não são códigos (DEC-112)",
+        "en": "A value is valid when, after R1 and R2, it is one of the 619 codes of the table, that is a row with a code note (\"Classificam-se neste código\"). The 76 group rows (for example `1.100` and `5.900`, with the note \"Classificam-se neste grupo\") are not codes (DEC-112)"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "confaz-cfop-1-6-24",
+          "locator": "Anexo II, nota sob cada linha",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cfop.R4",
+      "text": {
+        "pt-BR": "`get` devolve o registro do código: `code` na forma `X.XXX`, `description` (a redação em vigor), `direction` (`inbound` ou `outbound`, pelo primeiro dígito: 1, 2 e 3 entram; 5, 6 e 7 saem) e `destination` (`state`, `otherStates` ou `abroad`, pelo primeiro dígito: 1 e 5 para o Estado; 2 e 6 para outros Estados; 3 e 7 para o exterior). Devolve `none` quando R3 não vale (C-NULL-1)",
+        "en": "`get` returns the code's record: `code` in the `X.XXX` form, `description` (the wording in force), `direction` (`inbound` or `outbound`, from the first digit: 1, 2 and 3 come in; 5, 6 and 7 go out) and `destination` (`state`, `otherStates` or `abroad`, from the first digit: 1 and 5 within the State; 2 and 6 other States; 3 and 7 abroad). It returns `none` when R3 does not hold (C-NULL-1)"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "confaz-cfop-1-6-24",
+          "locator": "títulos de grupo `1.000`, `2.000`, `3.000`, `5.000`, `6.000`, `7.000`",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cfop.R5",
+      "text": {
+        "pt-BR": "Quando um código tem duas redações, vale a em vigor. Hoje isso ocorre com o `7.667`: a redação do Ajuste SINIEF 39/25, a partir de 01.02.26, é \"Saída de combustíveis ou lubrificantes a consumidor ou usuário final\"",
+        "en": "When a code has two wordings, the one in force counts. Today this applies to `7.667`: the wording of Ajuste SINIEF 39/25, effective 01.02.26, is \"Saída de combustíveis ou lubrificantes a consumidor ou usuário final\""
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "confaz-cfop-1-6-24",
+          "locator": "nota de alteração do `7.667` (Ajuste SINIEF 39/25)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cfop.R6",
+      "text": {
+        "pt-BR": "`format` devolve `X.XXX` a partir de um valor que satisfaz R1 e R2. Não confere R3 (C-SIG-2)",
+        "en": "`format` returns `X.XXX` from a value that satisfies R1 and R2. It does not check R3 (C-SIG-2)"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "confaz-cfop-1-6-24",
+          "locator": "forma de exibição `X.XXX`",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cfop.R7",
+      "text": {
+        "pt-BR": "`parse` devolve a forma canônica (4 dígitos) de um valor que satisfaz R1 e R2. Não confere R3 (C-SIG-2)",
+        "en": "`parse` returns the canonical form (4 digits) of a value that satisfies R1 and R2. It does not check R3 (C-SIG-2)"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor é um dos 619 códigos do CFOP.",
+        "en": "Tells whether the value is one of the 619 CFOP codes."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "cfop.R1",
+        "cfop.R2",
+        "cfop.R3"
+      ],
+      "errors": []
+    },
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Formata como X.XXX.",
+        "en": "Formats as X.XXX."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "cfop.R1",
+        "cfop.R2",
+        "cfop.R6"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "parse": {
+      "kind": "parse",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de 4 dígitos.",
+        "en": "Returns the 4-digit canonical form."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "cfop.R1",
+        "cfop.R2",
+        "cfop.R7"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "get": {
+      "kind": "lookup",
+      "summary": {
+        "pt-BR": "Registro do código CFOP: forma X.XXX, descrição em vigor, sentido (entrada ou saída) e destino. none se a chave não é um dos 619 códigos.",
+        "en": "CFOP code record: X.XXX form, wording in force, direction (in or out) and destination. none if the key is not one of the 619 codes."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "optional<record<CfopInfo>>"
+      },
+      "rules": [
+        "cfop.R1",
+        "cfop.R2",
+        "cfop.R3",
+        "cfop.R4",
+        "cfop.R5"
+      ],
+      "errors": [],
+      "tableLookup": {
+        "table": "cfop",
+        "match": [
+          {
+            "param": "value",
+            "column": "code",
+            "fold": "cfop.R2"
+          }
+        ],
+        "returns": "record<CfopInfo>"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "cfop.isValid.0001",
+      "fn": "cfop.isValid",
+      "args": ["5.102"],
+      "expect": {"returns": true},
+      "rules": ["cfop.R1", "cfop.R2", "cfop.R3"],
+      "source": {"kind": "official", "id": "confaz-cfop-1-6-24", "locator": "Anexo II, código 5.102"}
+    },
+    {
+      "id": "cfop.isValid.0002",
+      "fn": "cfop.isValid",
+      "args": ["1.101"],
+      "expect": {"returns": true},
+      "rules": ["cfop.R3"],
+      "source": {"kind": "official", "id": "confaz-cfop-1-6-24", "locator": "Anexo II, código 1.101"}
+    },
+    {
+      "id": "cfop.isValid.0003",
+      "fn": "cfop.isValid",
+      "args": ["5.949"],
+      "expect": {"returns": true},
+      "rules": ["cfop.R3"],
+      "source": {"kind": "official", "id": "confaz-cfop-1-6-24", "locator": "Anexo II, código 5.949 (a nota fala de \"este grupo\", mas é código)"}
+    },
+    {
+      "id": "cfop.isValid.0004",
+      "fn": "cfop.isValid",
+      "args": ["1.255"],
+      "expect": {"returns": true},
+      "rules": ["cfop.R3"],
+      "source": {"kind": "official", "id": "confaz-cfop-1-6-24", "locator": "Anexo II, código 1.255 (nota na mesma linha do título)"}
+    },
+    {
+      "id": "cfop.isValid.0005",
+      "fn": "cfop.isValid",
+      "args": ["1.100"],
+      "expect": {"returns": false},
+      "rules": ["cfop.R3"],
+      "source": {"kind": "official", "id": "confaz-cfop-1-6-24", "locator": "Anexo II, linha de grupo 1.100"}
+    },
+    {
+      "id": "cfop.isValid.0006",
+      "fn": "cfop.isValid",
+      "args": ["5.900"],
+      "expect": {"returns": false},
+      "rules": ["cfop.R3"],
+      "source": {"kind": "official", "id": "confaz-cfop-1-6-24", "locator": "Anexo II, linha de grupo 5.900"}
+    },
+    {
+      "id": "cfop.isValid.0007",
+      "fn": "cfop.isValid",
+      "args": ["4.102"],
+      "expect": {"returns": false},
+      "rules": ["cfop.R3"],
+      "source": {"kind": "derived", "rule": "cfop.R3"}
+    },
+    {
+      "id": "cfop.isValid.0008",
+      "fn": "cfop.isValid",
+      "args": ["9.102"],
+      "expect": {"returns": false},
+      "rules": ["cfop.R3"],
+      "source": {"kind": "derived", "rule": "cfop.R3"}
+    },
+    {
+      "id": "cfop.isValid.0009",
+      "fn": "cfop.isValid",
+      "args": ["5.99"],
+      "expect": {"returns": false},
+      "rules": ["cfop.R1"],
+      "source": {"kind": "derived", "rule": "cfop.R1"}
+    },
+    {
+      "id": "cfop.isValid.0010",
+      "fn": "cfop.isValid",
+      "args": ["5.9999"],
+      "expect": {"returns": false},
+      "rules": ["cfop.R1"],
+      "source": {"kind": "derived", "rule": "cfop.R1"}
+    },
+    {
+      "id": "cfop.isValid.0011",
+      "fn": "cfop.isValid",
+      "args": ["5102"],
+      "expect": {"returns": true},
+      "rules": ["cfop.R2", "cfop.R3"],
+      "source": {"kind": "convention", "rule": "cfop.R2"}
+    },
+    {
+      "id": "cfop.isValid.0012",
+      "fn": "cfop.isValid",
+      "args": [" 5 102 "],
+      "expect": {"returns": true},
+      "rules": ["cfop.R2", "cfop.R3"],
+      "source": {"kind": "convention", "rule": "C-NORM-2"}
+    },
+    {
+      "id": "cfop.isValid.0013",
+      "fn": "cfop.isValid",
+      "args": ["5,102"],
+      "expect": {"returns": false},
+      "rules": ["cfop.R2"],
+      "source": {"kind": "convention", "rule": "cfop.R2"}
+    },
+    {
+      "id": "cfop.isValid.0014",
+      "fn": "cfop.isValid",
+      "args": [""],
+      "expect": {"returns": false},
+      "rules": ["cfop.R1"],
+      "source": {"kind": "convention", "rule": "C-NORM-7"}
+    },
+    {
+      "id": "cfop.isValid.0015",
+      "fn": "cfop.isValid",
+      "args": ["５.１０２"],
+      "expect": {"returns": false},
+      "rules": ["cfop.R2"],
+      "source": {"kind": "convention", "rule": "C-NORM-4"}
+    },
+    {
+      "id": "cfop.format.0001",
+      "fn": "cfop.format",
+      "args": ["5102"],
+      "expect": {"returns": "5.102"},
+      "rules": ["cfop.R1", "cfop.R6"],
+      "source": {"kind": "derived", "rule": "cfop.R6"}
+    },
+    {
+      "id": "cfop.format.0002",
+      "fn": "cfop.format",
+      "args": [" 5 102 "],
+      "expect": {"returns": "5.102"},
+      "rules": ["cfop.R2", "cfop.R6"],
+      "source": {"kind": "convention", "rule": "C-NORM-2"}
+    },
+    {
+      "id": "cfop.format.0003",
+      "fn": "cfop.format",
+      "args": ["9102"],
+      "expect": {"returns": "9.102"},
+      "rules": ["cfop.R6"],
+      "source": {"kind": "convention", "rule": "C-SIG-2"}
+    },
+    {
+      "id": "cfop.format.0004",
+      "fn": "cfop.format",
+      "args": ["510"],
+      "expect": {"error": {"kind": "invalid_input"}},
+      "rules": ["cfop.R1"],
+      "source": {"kind": "convention", "rule": "C-NORM-7"}
+    },
+    {
+      "id": "cfop.format.0005",
+      "fn": "cfop.format",
+      "args": ["5x02"],
+      "expect": {"error": {"kind": "invalid_input"}},
+      "rules": ["cfop.R2"],
+      "source": {"kind": "convention", "rule": "C-NORM-4"}
+    },
+    {
+      "id": "cfop.parse.0001",
+      "fn": "cfop.parse",
+      "args": ["5.102"],
+      "expect": {"returns": "5102"},
+      "rules": ["cfop.R2", "cfop.R7"],
+      "source": {"kind": "convention", "rule": "C-NORM-6"}
+    },
+    {
+      "id": "cfop.parse.0002",
+      "fn": "cfop.parse",
+      "args": ["9.102"],
+      "expect": {"returns": "9102"},
+      "rules": ["cfop.R1", "cfop.R7"],
+      "source": {"kind": "convention", "rule": "C-SIG-2"}
+    },
+    {
+      "id": "cfop.parse.0003",
+      "fn": "cfop.parse",
+      "args": ["5.9999"],
+      "expect": {"error": {"kind": "invalid_input"}},
+      "rules": ["cfop.R1"],
+      "source": {"kind": "convention", "rule": "C-NORM-7"}
+    },
+    {
+      "id": "cfop.get.0001",
+      "fn": "cfop.get",
+      "args": ["1.101"],
+      "expect": {
+        "returns": {
+          "code": "1.101",
+          "description": "Compra para industrialização ou produção rural.",
+          "direction": "inbound",
+          "destination": "state"
+        }
+      },
+      "rules": ["cfop.R3", "cfop.R4"],
+      "source": {"kind": "official", "id": "confaz-cfop-1-6-24", "locator": "Anexo II, código 1.101"}
+    },
+    {
+      "id": "cfop.get.0002",
+      "fn": "cfop.get",
+      "args": ["5102"],
+      "expect": {
+        "returns": {
+          "code": "5.102",
+          "description": "Venda de mercadoria adquirida ou recebida de terceiros, ou qualquer venda de mercadoria efetuada pelo MEI com exceção das saídas classificadas nos códigos 5.501, 5.502, 5.504 e 5.505.",
+          "direction": "outbound",
+          "destination": "state"
+        }
+      },
+      "rules": ["cfop.R2", "cfop.R4"],
+      "source": {"kind": "official", "id": "confaz-cfop-1-6-24", "locator": "Anexo II, código 5.102"}
+    },
+    {
+      "id": "cfop.get.0003",
+      "fn": "cfop.get",
+      "args": ["7.667"],
+      "expect": {
+        "returns": {
+          "code": "7.667",
+          "description": "Saída de combustíveis ou lubrificantes a consumidor ou usuário final.",
+          "direction": "outbound",
+          "destination": "abroad"
+        }
+      },
+      "rules": ["cfop.R4", "cfop.R5"],
+      "source": {"kind": "official", "id": "confaz-cfop-1-6-24", "locator": "nota de alteração do 7.667 (Ajuste SINIEF 39/25)"}
+    },
+    {
+      "id": "cfop.get.0004",
+      "fn": "cfop.get",
+      "args": ["1.100"],
+      "expect": {"returns": null},
+      "rules": ["cfop.R3"],
+      "source": {"kind": "official", "id": "confaz-cfop-1-6-24", "locator": "linha de grupo 1.100"}
+    },
+    {
+      "id": "cfop.get.0005",
+      "fn": "cfop.get",
+      "args": ["4102"],
+      "expect": {"returns": null},
+      "rules": ["cfop.R1", "cfop.R3"],
+      "source": {"kind": "derived", "rule": "cfop.R3"}
+    },
+    {
+      "id": "cfop.get.0006",
+      "fn": "cfop.get",
+      "args": [""],
+      "expect": {"returns": null},
+      "rules": ["cfop.R1"],
+      "source": {"kind": "convention", "rule": "C-NULL-1"}
+    }
+  ]
+}

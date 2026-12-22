@@ -1,0 +1,413 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "cst",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "$comment": "The sets are small and fixed: Table A (origin, digits 0 to 8) and Table B (15 codes in force) are written in the rule text. No data table. CSOSN (csosn) uses the same digits for another meaning; the CRT decides which applies, and isValid does not take it (csosn.R4).",
+  "title": {
+    "pt-BR": "CST do ICMS",
+    "en": "ICMS CST"
+  },
+  "summary": {
+    "pt-BR": "CST do ICMS: 3 dígitos na forma ABB (origem, da Tabela A, e tributação, da Tabela B). Confere a forma e as duas tabelas em vigor.",
+    "en": "ICMS CST: 3 digits in the form ABB (origin, from Table A, and taxation, from Table B). Checks the shape and the two tables in force."
+  },
+  "normalisation": {
+    "separators": [],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      3
+    ],
+    "padding": null,
+    "mask": null
+  },
+  "rules": [
+    {
+      "id": "cst.R1",
+      "text": {
+        "pt-BR": "Depois da normalização, o valor tem 3 dígitos ASCII",
+        "en": "After normalisation the value has 3 ASCII digits"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "confaz-cvsn-1970",
+          "locator": "Anexo I, Nota Explicativa 1: \"três dígitos na forma ABB\"",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cst.R2",
+      "text": {
+        "pt-BR": "Só o espaço ASCII nas pontas é aparado (C-NORM-2). Qualquer outro caractere, inclusive espaço no meio, torna o valor inválido",
+        "en": "Only the ASCII space at the ends is trimmed (C-NORM-2). Any other character, including a space inside the value, makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cst.R3",
+      "text": {
+        "pt-BR": "O primeiro dígito (A) é de 0 a 8, pela Tabela A em vigor: 0 nacional, exceto os códigos 3, 4, 5 e 8; 1 estrangeira, importação direta, exceto a do código 6; 2 estrangeira, adquirida no mercado interno, exceto a do código 7; 3 nacional, conteúdo de importação acima de 40% e até 70%; 4 nacional, produzida por processos produtivos básicos; 5 nacional, conteúdo de importação até 40%; 6 estrangeira, importação direta, sem similar nacional, constante em lista da CAMEX; 7 estrangeira, adquirida no mercado interno, sem similar nacional, constante em lista da CAMEX; 8 nacional, conteúdo de importação acima de 70%",
+        "en": "The first digit (A) is from 0 to 8, by Table A in force: 0 national, except those in codes 3, 4, 5 and 8; 1 foreign, direct import, except the one in code 6; 2 foreign, bought in the domestic market, except the one in code 7; 3 national, import content above 40% and up to 70%; 4 national, made under the basic production processes; 5 national, import content up to 40%; 6 foreign, direct import, without domestic similar, on the CAMEX list; 7 foreign, bought in the domestic market, without domestic similar, on the CAMEX list; 8 national, import content above 70%"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "confaz-cvsn-1970",
+          "locator": "Anexo I, Tabela A (redação dada pelo Ajuste SINIEF 15/13 e posteriores)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cst.R4",
+      "text": {
+        "pt-BR": "Os dois últimos dígitos (BB) são um dos 15 códigos da Tabela B em vigor: 00, 02, 10, 15, 20, 30, 40, 41, 50, 51, 53, 60, 61, 70, 90. Os códigos 12, 13, 52, 72 e 74 foram revogados pelo Ajuste SINIEF 20/24, a partir de 09.07.24. As cópias \"sem efeitos\" e o bloco do Ajuste SINIEF 11/19 \"sem efeitos\" não entram",
+        "en": "The last two digits (BB) are one of the 15 codes of Table B in force: 00, 02, 10, 15, 20, 30, 40, 41, 50, 51, 53, 60, 61, 70, 90. Codes 12, 13, 52, 72 and 74 were revoked by Ajuste SINIEF 20/24, from 09.07.24. The \"sem efeitos\" copies and the Ajuste SINIEF 11/19 block marked \"sem efeitos\" do not count"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "confaz-cvsn-1970",
+          "locator": "Anexo I, Tabela B (redação dada pelo Ajuste SINIEF 39/23, efeitos a partir de 01.12.23, e notas de revogação)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cst.R5",
+      "text": {
+        "pt-BR": "`isValid` é verdadeiro quando R1 a R4 valem. Não há outra regra de validade para o CST",
+        "en": "`isValid` is true when R1 to R4 hold. There is no other validity rule for the CST"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor é um CST do ICMS válido: origem da Tabela A e tributação da Tabela B em vigor.",
+        "en": "Tells whether the value is a valid ICMS CST: an origin from Table A and a taxation from Table B in force."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "cst.R1",
+        "cst.R2",
+        "cst.R3",
+        "cst.R4",
+        "cst.R5"
+      ],
+      "errors": []
+    }
+  },
+  "cases": [
+    {
+      "id": "cst.isValid.0001",
+      "fn": "cst.isValid",
+      "args": [
+        "000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cst.R1",
+        "cst.R3",
+        "cst.R4",
+        "cst.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cst.R5"
+      }
+    },
+    {
+      "id": "cst.isValid.0002",
+      "fn": "cst.isValid",
+      "args": [
+        "102"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cst.R3",
+        "cst.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cst.R5"
+      }
+    },
+    {
+      "id": "cst.isValid.0003",
+      "fn": "cst.isValid",
+      "args": [
+        "590"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cst.R3",
+        "cst.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cst.R5"
+      }
+    },
+    {
+      "id": "cst.isValid.0004",
+      "fn": "cst.isValid",
+      "args": [
+        "500"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cst.R3",
+        "cst.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cst.R5"
+      }
+    },
+    {
+      "id": "cst.isValid.0005",
+      "fn": "cst.isValid",
+      "args": [
+        "051"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cst.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cst.R4"
+      }
+    },
+    {
+      "id": "cst.isValid.0006",
+      "fn": "cst.isValid",
+      "args": [
+        "012"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cst.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cst.R4"
+      }
+    },
+    {
+      "id": "cst.isValid.0007",
+      "fn": "cst.isValid",
+      "args": [
+        "052"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cst.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cst.R4"
+      }
+    },
+    {
+      "id": "cst.isValid.0008",
+      "fn": "cst.isValid",
+      "args": [
+        "074"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cst.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cst.R4"
+      }
+    },
+    {
+      "id": "cst.isValid.0009",
+      "fn": "cst.isValid",
+      "args": [
+        "101"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cst.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cst.R4"
+      }
+    },
+    {
+      "id": "cst.isValid.0010",
+      "fn": "cst.isValid",
+      "args": [
+        "900"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cst.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cst.R3"
+      }
+    },
+    {
+      "id": "cst.isValid.0011",
+      "fn": "cst.isValid",
+      "args": [
+        "930"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cst.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cst.R3"
+      }
+    },
+    {
+      "id": "cst.isValid.0012",
+      "fn": "cst.isValid",
+      "args": [
+        "00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cst.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cst.R1"
+      }
+    },
+    {
+      "id": "cst.isValid.0013",
+      "fn": "cst.isValid",
+      "args": [
+        "0000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cst.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cst.isValid.0014",
+      "fn": "cst.isValid",
+      "args": [
+        "A00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cst.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "cst.isValid.0015",
+      "fn": "cst.isValid",
+      "args": [
+        "0 00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cst.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cst.isValid.0016",
+      "fn": "cst.isValid",
+      "args": [
+        " 590 "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cst.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cst.isValid.0017",
+      "fn": "cst.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cst.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    }
+  ]
+}

@@ -8,10 +8,14 @@ import br.com.brasilinterface.BrDate;
 import br.com.brasilinterface.Caepf;
 import br.com.brasilinterface.Cei;
 import br.com.brasilinterface.Cep;
+import br.com.brasilinterface.Cest;
+import br.com.brasilinterface.Cfop;
 import br.com.brasilinterface.Cnh;
 import br.com.brasilinterface.Cno;
 import br.com.brasilinterface.Cnpj;
 import br.com.brasilinterface.Cpf;
+import br.com.brasilinterface.Csosn;
+import br.com.brasilinterface.Cst;
 import br.com.brasilinterface.Email;
 import br.com.brasilinterface.Ie;
 import br.com.brasilinterface.LegalProcess;
@@ -54,6 +58,12 @@ final class Pins {
   static final Function<String, String> CEP_FORMAT = Cep::format;
   static final Supplier<String> CEP_GENERATE = Cep::generate;
   static final Function<Cep.GenerateOptions, String> CEP_GENERATE_WITH_OPTIONS = Cep::generate;
+  static final Function<String, String> CEST_FORMAT = Cest::format;
+  static final Function<String, String> CEST_PARSE = Cest::parse;
+  static final Function<String, Boolean> CFOP_IS_VALID = Cfop::isValid;
+  static final Function<String, String> CFOP_FORMAT = Cfop::format;
+  static final Function<String, String> CFOP_PARSE = Cfop::parse;
+  static final Function<String, Optional<Cfop.CfopInfo>> CFOP_GET = Cfop::get;
   static final Function<String, Boolean> CNH_IS_VALID = Cnh::isValid;
   static final Function<String, String> CNH_PARSE = Cnh::parse;
   static final Supplier<String> CNH_GENERATE = Cnh::generate;
@@ -72,6 +82,8 @@ final class Pins {
   static final Supplier<String> CPF_GENERATE = Cpf::generate;
   static final Function<Cpf.GenerateOptions, String> CPF_GENERATE_WITH_OPTIONS = Cpf::generate;
   static final Function<String, Cpf.CpfInfo> CPF_GET_INFO = Cpf::getInfo;
+  static final Function<String, Boolean> CSOSN_IS_VALID = Csosn::isValid;
+  static final Function<String, Boolean> CST_IS_VALID = Cst::isValid;
   static final Function<String, String> CURRENCY_FORMAT = BrCurrency::format;
   static final Function<String, String> CURRENCY_CONVERT_TO_WORDS = BrCurrency::convertToWords;
   static final BiFunction<String, BrCurrency.ConvertToWordsOptions, String>

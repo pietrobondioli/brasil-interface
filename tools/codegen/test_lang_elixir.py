@@ -171,6 +171,14 @@ def test_table_function_breaks_a_wide_row_across_lines() -> None:
     assert '      ["y", "z"]' in rows
 
 
+def test_table_function_counts_the_comma_after_a_row_that_is_not_last() -> None:
+    wide = "a" * 83  # 98 columns with the closing bracket: one line when last, wrapped when a comma follows
+    rows = elixir.table_function("rows", model.RowTable("r", ["a", "b"], [[wide, "b"], [wide, "b"]], large=False))
+    assert f'      ["{wide}", "b"]' in rows
+    assert f'      ["{wide}", "b"],' not in rows
+    assert "      ]," in rows
+
+
 def test_data_emits_small_tables_as_functions_and_large_ones_as_modules(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

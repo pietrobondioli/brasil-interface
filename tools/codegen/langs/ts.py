@@ -188,15 +188,23 @@ def row_table(name: str, table: model.RowTable) -> list[str]:
     return [*out, "];", ""]
 
 
+def tuple_lines(row: list[str | None]) -> list[str]:
+    """Return one row of a large table: on one line, or one cell per line when Biome would break it (WIDTH)."""
+    one = f"  {json.dumps(row, ensure_ascii=False)},"
+    if len(one) <= WIDTH:
+        return [one]
+    return ["  [", *(f"    {json.dumps(v, ensure_ascii=False)}," for v in row), "  ],"]
+
+
 def large_table(name: str, table: model.RowTable) -> str:
-    """Return the module of a large table: one tuple per line, loaded only by the domain that reads it."""
+    """Return the module of a large table: one tuple per row, loaded only by the domain that reads it."""
     types = ", ".join(t for _, t in column_types(table))
     return "\n".join(
         [
             f"// {model.HEADER}",
             f"/** Each row is [{', '.join(table.columns)}] ({table.rule}). */",
             f"export const {name}: readonly (readonly [{types}])[] = [",
-            *(f"  {json.dumps(row, ensure_ascii=False)}," for row in table.rows),
+            *(line for row in table.rows for line in tuple_lines(row)),
             "];",
             "",
         ]

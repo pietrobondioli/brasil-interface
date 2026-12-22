@@ -10,10 +10,14 @@ use BrasilInterface\Boleto;
 use BrasilInterface\Caepf;
 use BrasilInterface\Cei;
 use BrasilInterface\Cep;
+use BrasilInterface\Cest;
+use BrasilInterface\Cfop;
 use BrasilInterface\Cnh;
 use BrasilInterface\Cno;
 use BrasilInterface\Cnpj;
 use BrasilInterface\Cpf;
+use BrasilInterface\Csosn;
+use BrasilInterface\Cst;
 use BrasilInterface\Currency;
 use BrasilInterface\Date;
 use BrasilInterface\Email;
@@ -60,6 +64,18 @@ final class Pins
         $cepFormat = Cep::format(...);
         /** @var \Closure(bool=): (string) $cepGenerate */
         $cepGenerate = Cep::generate(...);
+        /** @var \Closure(string): (string) $cestFormat */
+        $cestFormat = Cest::format(...);
+        /** @var \Closure(string): (string) $cestParse */
+        $cestParse = Cest::parse(...);
+        /** @var \Closure(string): (bool) $cfopIsValid */
+        $cfopIsValid = Cfop::isValid(...);
+        /** @var \Closure(string): (string) $cfopFormat */
+        $cfopFormat = Cfop::format(...);
+        /** @var \Closure(string): (string) $cfopParse */
+        $cfopParse = Cfop::parse(...);
+        /** @var \Closure(string): (\BrasilInterface\CfopInfo|null) $cfopGet */
+        $cfopGet = Cfop::get(...);
         /** @var \Closure(string): (bool) $cnhIsValid */
         $cnhIsValid = Cnh::isValid(...);
         /** @var \Closure(string): (string) $cnhParse */
@@ -90,6 +106,10 @@ final class Pins
         $cpfGenerate = Cpf::generate(...);
         /** @var \Closure(string): (\BrasilInterface\CpfInfo) $cpfGetInfo */
         $cpfGetInfo = Cpf::getInfo(...);
+        /** @var \Closure(string): (bool) $csosnIsValid */
+        $csosnIsValid = Csosn::isValid(...);
+        /** @var \Closure(string): (bool) $cstIsValid */
+        $cstIsValid = Cst::isValid(...);
         /** @var \Closure(string): (string) $currencyFormat */
         $currencyFormat = Currency::format(...);
         /** @var \Closure(string, \BrasilInterface\Fourteen=): (string) $currencyConvertToWords */
@@ -195,6 +215,12 @@ final class Pins
             $cepIsValid,
             $cepFormat,
             $cepGenerate,
+            $cestFormat,
+            $cestParse,
+            $cfopIsValid,
+            $cfopFormat,
+            $cfopParse,
+            $cfopGet,
             $cnhIsValid,
             $cnhParse,
             $cnhGenerate,
@@ -210,6 +236,8 @@ final class Pins
             $cpfParse,
             $cpfGenerate,
             $cpfGetInfo,
+            $csosnIsValid,
+            $cstIsValid,
             $currencyFormat,
             $currencyConvertToWords,
             $dateIsHoliday,

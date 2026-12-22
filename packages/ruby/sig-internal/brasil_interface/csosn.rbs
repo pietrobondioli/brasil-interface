@@ -1,0 +1,5 @@
+module BrasilInterface
+  module Csosn
+    SHAPE: Normalise::Shape
+  end
+end

@@ -357,6 +357,18 @@ def chunks(rows: list[str]) -> list[list[str]]:
     return out
 
 
+def wrap(row: str) -> list[str]:
+    """Return the lines of one row, each within WIDTH. A broken line ends in a text block backslash."""
+    room = WIDTH - len(IND * 5) - 1
+    out: list[str] = []
+    while len(row) > room:
+        cut = row.rfind(" ", 1, room + 1)
+        cut = cut if cut > 0 else room
+        out.append(row[:cut] + "\\")
+        row = row[cut:]
+    return [*out, row]
+
+
 def row_table(name: str, table: model.RowTable) -> list[str]:
     """Return a table of rows as text: one row per line, `|` between cells, nothing for an absent cell."""
     lines = [
@@ -365,7 +377,11 @@ def row_table(name: str, table: model.RowTable) -> list[str]:
         f"{IND * 3}List.of(",
     ]
     for chunk in chunks(["|".join(c or "" for c in r) for r in table.rows]):
-        lines += [f'{IND * 5}"""', *(f"{IND * 5}{row}" for row in chunk), f'{IND * 5}""",']
+        lines += [
+            f'{IND * 5}"""',
+            *(f"{IND * 5}{line}" for row in chunk for line in wrap(row)),
+            f'{IND * 5}""",',
+        ]
     lines[-1] = lines[-1][:-1] + ");"
     return [*lines, ""]
 

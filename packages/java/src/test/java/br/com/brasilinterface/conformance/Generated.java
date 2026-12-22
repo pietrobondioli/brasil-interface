@@ -8,10 +8,14 @@ import br.com.brasilinterface.BrDate;
 import br.com.brasilinterface.Caepf;
 import br.com.brasilinterface.Cei;
 import br.com.brasilinterface.Cep;
+import br.com.brasilinterface.Cest;
+import br.com.brasilinterface.Cfop;
 import br.com.brasilinterface.Cnh;
 import br.com.brasilinterface.Cno;
 import br.com.brasilinterface.Cnpj;
 import br.com.brasilinterface.Cpf;
+import br.com.brasilinterface.Csosn;
+import br.com.brasilinterface.Cst;
 import br.com.brasilinterface.Email;
 import br.com.brasilinterface.Fourteen;
 import br.com.brasilinterface.Ie;
@@ -53,6 +57,12 @@ final class Generated {
           Map.entry("cep.format", Set.of()),
           Map.entry("cep.generate", Set.of("formatted")),
           Map.entry("cep.isValid", Set.of()),
+          Map.entry("cest.format", Set.of()),
+          Map.entry("cest.parse", Set.of()),
+          Map.entry("cfop.format", Set.of()),
+          Map.entry("cfop.get", Set.of()),
+          Map.entry("cfop.isValid", Set.of()),
+          Map.entry("cfop.parse", Set.of()),
           Map.entry("cnh.generate", Set.of()),
           Map.entry("cnh.isValid", Set.of()),
           Map.entry("cnh.parse", Set.of()),
@@ -68,6 +78,8 @@ final class Generated {
           Map.entry("cpf.getInfo", Set.of()),
           Map.entry("cpf.isValid", Set.of()),
           Map.entry("cpf.parse", Set.of()),
+          Map.entry("csosn.isValid", Set.of()),
+          Map.entry("cst.isValid", Set.of()),
           Map.entry("currency.convertToWords", Set.of("fourteen")),
           Map.entry("currency.format", Set.of()),
           Map.entry("date.getHolidays", Set.of("uf")),
@@ -129,6 +141,12 @@ final class Generated {
       case "cep.isValid" -> cepIsValid(args);
       case "cep.format" -> cepFormat(args);
       case "cep.generate" -> cepGenerate(o);
+      case "cest.format" -> cestFormat(args);
+      case "cest.parse" -> cestParse(args);
+      case "cfop.isValid" -> cfopIsValid(args);
+      case "cfop.format" -> cfopFormat(args);
+      case "cfop.parse" -> cfopParse(args);
+      case "cfop.get" -> cfopGet(args);
       case "cnh.isValid" -> cnhIsValid(args);
       case "cnh.parse" -> cnhParse(args);
       case "cnh.generate" -> cnhGenerate();
@@ -144,6 +162,8 @@ final class Generated {
       case "cpf.parse" -> cpfParse(args);
       case "cpf.generate" -> cpfGenerate(o);
       case "cpf.getInfo" -> cpfGetInfo(args);
+      case "csosn.isValid" -> csosnIsValid(args);
+      case "cst.isValid" -> cstIsValid(args);
       case "currency.format" -> currencyFormat(args);
       case "currency.convertToWords" -> currencyConvertToWords(args, o);
       case "date.isHoliday" -> dateIsHoliday(args, o);
@@ -260,6 +280,37 @@ final class Generated {
     return Cep.generate(options);
   }
 
+  private static @Nullable Object cestFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cest.format(value);
+  }
+
+  private static @Nullable Object cestParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cest.parse(value);
+  }
+
+  private static @Nullable Object cfopIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cfop.isValid(value);
+  }
+
+  private static @Nullable Object cfopFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cfop.format(value);
+  }
+
+  private static @Nullable Object cfopParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cfop.parse(value);
+  }
+
+  private static @Nullable Object cfopGet(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = Cfop.get(value);
+    return Adapter.orNull(result.map(Generated::cfopInfoJson));
+  }
+
   private static @Nullable Object cnhIsValid(List<?> args) {
     var value = Adapter.text(args, 0);
     return Cnh.isValid(value);
@@ -340,6 +391,16 @@ final class Generated {
     var value = Adapter.text(args, 0);
     var result = Cpf.getInfo(value);
     return cpfInfoJson(result);
+  }
+
+  private static @Nullable Object csosnIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Csosn.isValid(value);
+  }
+
+  private static @Nullable Object cstIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cst.isValid(value);
   }
 
   private static @Nullable Object currencyFormat(List<?> args) {
@@ -628,6 +689,15 @@ final class Generated {
     json.put("valueType", Adapter.orNull(i.valueType()));
     json.put("reference", Adapter.orNull(i.reference()));
     json.put("companyId", Adapter.orNull(i.companyId()));
+    return json;
+  }
+
+  private static Object cfopInfoJson(Cfop.CfopInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("code", i.code());
+    json.put("description", i.description());
+    json.put("direction", i.direction());
+    json.put("destination", i.destination());
     return json;
   }
 

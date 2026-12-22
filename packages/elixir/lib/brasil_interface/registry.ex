@@ -13,10 +13,14 @@ defmodule BrasilInterface.Registry do
     "caepf" => "Caepf",
     "cei" => "Cei",
     "cep" => "Cep",
+    "cest" => "Cest",
+    "cfop" => "Cfop",
     "cnh" => "Cnh",
     "cno" => "Cno",
     "cnpj" => "Cnpj",
     "cpf" => "Cpf",
+    "csosn" => "Csosn",
+    "cst" => "Cst",
     "currency" => "Currency",
     "date" => "BrDate",
     "email" => "Email",
@@ -142,6 +146,54 @@ defmodule BrasilInterface.Registry.Cep do
   def fetch(_id), do: :error
 end
 
+defmodule BrasilInterface.Registry.Cest do
+  @moduledoc false
+
+  alias BrasilInterface.Cest
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("cest.format") do
+    call = fn [value], _o -> Cest.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cest.parse") do
+    call = fn [value], _o -> Cest.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Cfop do
+  @moduledoc false
+
+  alias BrasilInterface.Cfop
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("cfop.isValid") do
+    call = fn [value], _o -> Cfop.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cfop.format") do
+    call = fn [value], _o -> Cfop.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cfop.parse") do
+    call = fn [value], _o -> Cfop.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cfop.get") do
+    call = fn [value], _o -> Cfop.get(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
 defmodule BrasilInterface.Registry.Cnh do
   @moduledoc false
 
@@ -247,6 +299,34 @@ defmodule BrasilInterface.Registry.Cpf do
 
   def fetch("cpf.getInfo") do
     call = fn [value], _o -> Cpf.get_info(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Csosn do
+  @moduledoc false
+
+  alias BrasilInterface.Csosn
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("csosn.isValid") do
+    call = fn [value], _o -> Csosn.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Cst do
+  @moduledoc false
+
+  alias BrasilInterface.Cst
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("cst.isValid") do
+    call = fn [value], _o -> Cst.valid?(value) end
     {:ok, {call, []}}
   end
 
