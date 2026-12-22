@@ -1,0 +1,76 @@
+---
+title: "Guía de la CLI (brasili)"
+description: "Cómo instalar y usar la herramienta de línea de comandos brasili: salida --json, modo por lotes con stdin y códigos de salida."
+---
+
+La CLI `brasili` lleva todas las funciones de `brasil-interface` a la terminal con las mismas reglas y validaciones que las librerías.
+
+Consulta la lista completa de comandos en la [Referencia de la CLI](/es/cli/referencia/).
+
+## Instalación
+
+Instálala con Cargo o ejecútala usando el flake de Nix del repositorio:
+
+```sh
+# Con Cargo (desde el repositorio)
+cargo install --git https://github.com/pietrobondioli/brasil-interface brasili
+
+# O dentro del repositorio con Nix
+nix develop .#rust -c cargo run -p brasili -- cpf is-valid 529.982.247-25
+```
+
+## Uso básico
+
+Los comandos siguen la forma `brasili <dominio> <operacion> [argumentos] [opciones]`:
+
+```sh
+brasili cpf is-valid 529.982.247-25
+# true
+
+brasili cnpj is-valid 12.ABC.345/01DE-35
+# true
+
+brasili currency convert-to-words 1234.56
+# mil duzentos e trinta e quatro reais e cinquenta e seis centavos
+
+brasili date is-holiday 2026-07-09 --uf SP
+# true
+```
+
+Para entradas de tipo objeto (como construir un código Pix), pasa un único objeto JSON como argumento:
+
+```sh
+brasili pix-code build '{"pixKey":"123e4567-e12b-12d1-a456-426655440000","merchantName":"Fulano de Tal","merchantCity":"BRASILIA","amount":null,"txid":"***","description":null}'
+```
+
+## Salida estructurada (`--json`)
+
+La opción global `--json` imprime el resultado en formato JSON:
+
+```sh
+brasili cpf get-info 529.982.247-25 --json
+# {"returns":{"fiscalRegion":"7","states":[]}}
+
+brasili cpf parse 123 --json
+# {"error":{"kind":"invalid_input","function":"cpf.parse","message":"..."}}
+```
+
+## Procesamiento por lotes por stdin (`-`)
+
+Pasa `-` como primer argumento para leer un valor por línea desde `stdin`. Imprime una línea de salida por cada línea recibida y devuelve `1` si alguna falla:
+
+```sh
+cat cpfs.txt | brasili cpf is-valid - --json | jq -c .
+```
+
+## Códigos de salida
+
+| Código | Significado |
+|---|---|
+| `0` | Éxito (todas las líneas se procesaron sin errores) |
+| `1` | Error de ejecución o validación (por ejemplo `invalid_input`, `invalid_check_digit` o error al leer `stdin`) |
+| `2` | Error de uso de la CLI (subcomando desconocido o argumento obligatorio faltante) |
+
+## Uso como servidor MCP
+
+El comando `brasili mcp` expone las herramientas por `stdio` para asistentes de IA. Consulta la [Guía del servidor MCP](/es/mcp/).

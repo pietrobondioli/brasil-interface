@@ -1,0 +1,32 @@
+---
+import Playground from './Playground';
+import { CATEGORY_GROUPS, catalog, domainTitle, fnHref, specText, type Locale } from '../lib/catalog';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const groups = CATEGORY_GROUPS.filter((c) => c.id !== 'apis').map((cat) => ({
+  id: cat.id,
+  label: cat.label[locale],
+  domains: cat.domains
+    .map((id) => catalog.find((d) => d.id === id))
+    .filter((d): d is NonNullable<typeof d> => d !== undefined && d.package === 'core')
+    .map((d) => ({
+      id: d.id,
+      title: domainTitle(d, locale),
+      functions: d.functions.map((f) => ({
+        id: f.id,
+        domain: f.domain,
+        op: f.op,
+        kind: f.kind,
+        summary: specText(f.summary, locale),
+        href: fnHref(locale, f.slug),
+      })),
+    })),
+}));
+---
+
+<Playground client:load locale={locale} groups={groups} />

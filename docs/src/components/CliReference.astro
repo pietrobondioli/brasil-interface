@@ -1,0 +1,89 @@
+---
+import { cliGuideHref, cliMcp, fnHref, specText, type Locale } from '../lib/catalog';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const t =
+  locale === 'en'
+    ? {
+        intro: 'Every command supported by brasili, generated directly from the shared specification. Pass --json for structured JSON output or - as the first argument to stream lines from stdin.',
+        guideLink: 'Read the CLI guide',
+        head: ['Command', 'Description', 'Flags', 'MCP tool'],
+        offline: 'offline',
+        network: 'network',
+      }
+    : locale === 'es'
+      ? {
+          intro: 'Todos los comandos disponibles en brasili, generados directamente desde la especificación compartida. Usa --json para salida JSON o - como primer argumento para leer líneas por stdin.',
+          guideLink: 'Leer la guía de la CLI',
+          head: ['Comando', 'Descripción', 'Opciones', 'Herramienta MCP'],
+          offline: 'sin red',
+          network: 'red',
+        }
+      : {
+          intro: 'Todos os comandos disponíveis no brasili, gerados diretamente da especificação compartilhada. Use --json para saída JSON ou - como primeiro argumento para ler linhas via stdin.',
+          guideLink: 'Ler o guia da CLI',
+          head: ['Comando', 'Descrição', 'Flags', 'Ferramenta MCP'],
+          offline: 'offline',
+          network: 'rede',
+        };
+---
+
+<p>{t.intro} <a href={cliGuideHref(locale)}>{t.guideLink} →</a></p>
+
+<div class="bi-table-wrap not-content">
+  <table class="bi-table">
+    <thead>
+      <tr>
+        {t.head.map((h) => <th>{h}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {cliMcp.commands.map((cmd) => (
+        <tr>
+          <td>
+            <div class="bi-cli-cmd">
+              <a href={fnHref(locale, cmd.slug)}><code>{cmd.usage}</code></a>
+              <span class={`bi-badge ${cmd.package === 'core' ? 'bi-badge--accent' : ''}`}>
+                {cmd.package === 'core' ? t.offline : t.network}
+              </span>
+            </div>
+          </td>
+          <td>{specText(cmd.summary, locale)}</td>
+          <td>
+            {cmd.options.length === 0 ? (
+              '—'
+            ) : (
+              cmd.options.map((o) => <div class="bi-cli-opt"><code>{o.flag}</code></div>)
+            )}
+          </td>
+          <td><code>{cmd.mcpTool}</code></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .bi-cli-cmd {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .bi-cli-cmd code {
+    font-size: 0.78rem;
+    word-break: break-word;
+  }
+
+  .bi-cli-opt {
+    margin-bottom: 0.2rem;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+</style>

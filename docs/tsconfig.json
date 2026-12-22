@@ -1,5 +1,24 @@
 {
   "extends": "astro/tsconfigs/strictest",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
+    "paths": {
+      "@brasil-interface/core": ["../packages/ts/src/index.ts"],
+      "@brasil-interface/core/cpf": ["../packages/ts/src/domains/cpf.ts"],
+      "@brasil-interface/core/cnpj": ["../packages/ts/src/domains/cnpj.ts"],
+      "@brasil-interface/core/pis": ["../packages/ts/src/domains/pis.ts"],
+      "@brasil-interface/core/cnh": ["../packages/ts/src/domains/cnh.ts"],
+      "@brasil-interface/core/voter-id": ["../packages/ts/src/domains/voterId.ts"],
+      "@brasil-interface/core/renavam": ["../packages/ts/src/domains/renavam.ts"],
+      "@brasil-interface/core/ie": ["../packages/ts/src/domains/ie.ts"],
+      "@brasil-interface/core/municipality": ["../packages/ts/src/domains/municipality.ts"],
+      "@brasil-interface/core/currency": ["../packages/ts/src/domains/currency.ts"],
+      "@brasil-interface/core/date": ["../packages/ts/src/domains/date.ts"],
+      "@brasil-interface/core/pix-code": ["../packages/ts/src/domains/pixCode.ts"],
+      "@brasil-interface/core/boleto": ["../packages/ts/src/domains/boleto.ts"]
+    }
+  },
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["dist"]
 }

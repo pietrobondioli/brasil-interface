@@ -1,0 +1,19 @@
+---
+const route = Astro.locals.starlightRoute;
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const isLanding = path === '/' || path === '/en/' || path === '/es/';
+---
+
+{!isLanding && <h1 id="_top">{route.entry.data.title}</h1>}
+
+<style>
+  @layer starlight.core {
+    h1 {
+      margin-top: 1rem;
+      font-size: var(--sl-text-h1);
+      line-height: var(--sl-line-height-headings);
+      font-weight: 600;
+      color: var(--sl-color-white);
+    }
+  }
+</style>

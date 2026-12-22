@@ -1,0 +1,75 @@
+---
+title: "Guia do servidor MCP"
+description: "Configure brasili mcp no Claude Desktop, Claude Code, Cursor ou Orca. Offline por padrão e com proteção contra baseUrl."
+---
+
+import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+
+O comando `brasili mcp` inicia um servidor **Model Context Protocol (MCP)** sobre `stdio`. Ele permite que assistentes de IA validem documentos, calculem dígitos verificadores, montem códigos Pix e consultem feriados sem inventar números.
+
+Veja todas as 9 ferramentas disponíveis em [Ferramentas MCP](/mcp/ferramentas/).
+
+## Configurar no seu cliente
+
+<Tabs syncKey="mcp-client">
+  <TabItem label="Claude Desktop">
+    Adicione em `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "brasil-interface": {
+      "command": "brasili",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+  </TabItem>
+  <TabItem label="Claude Code">
+    Execute no terminal:
+
+```sh
+claude mcp add brasili -- brasili mcp
+```
+  </TabItem>
+  <TabItem label="Cursor">
+    Adicione em `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "brasil-interface": {
+      "command": "brasili",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+  </TabItem>
+  <TabItem label="Orca">
+    Configure um servidor MCP `stdio` com:
+
+```json
+{
+  "name": "brasil-interface",
+  "command": "brasili",
+  "args": ["mcp"]
+}
+```
+  </TabItem>
+</Tabs>
+
+## Saída estruturada e anotações
+
+Cada ferramenta declara `outputSchema` e retorna `structuredContent` acompanhado de texto JSON como fallback para clientes mais antigos. Todas são marcadas como `readOnly: true` e `destructive: false`; apenas `generate` não é idempotente (gera valores aleatórios de teste).
+
+## Segurança: offline por padrão
+
+<Aside type="caution" title="Acesso à rede exige permissão explícita">
+Por padrão, `brasili mcp` expõe somente as **8 ferramentas offline** (`validate`, `format`, `parse`, `generate`, `inspect`, `lookup`, `convert`, `build`). Nenhuma chamada de rede é feita.
+</Aside>
+
+- **Rede opt-in (`--allow-network`):** a ferramenta `api_call` (IBGE e BCB SGS) só é registrada quando o servidor é iniciado com `brasili mcp --allow-network`.
+- **Bloqueio de `baseUrl`:** mesmo com `--allow-network`, o servidor remove `baseUrl` do schema e rejeita qualquer chamada que tente informá-la. Isso impede que um agente redirecione requisições para endereços internos.
+- **Erros seguros:** quando uma chamada falha, o servidor retorna `isError: true` com `{"error": {"kind", "function", "message"}}`.

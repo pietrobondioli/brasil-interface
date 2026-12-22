@@ -1,15 +1,17 @@
-"""Starlight docs backend: one page per function per locale, and an index per locale.
+"""Starlight docs backend: JSON data layer + thin MDX pages for PT-BR, EN and ES.
 
-PT-BR is the root locale and normative (C-DOC-1); EN lives under en/. Signatures come
-from naming.json through names.py. Run through tools.codegen.main.
+PT-BR is the root locale and normative (C-DOC-1); EN lives under en/ and ES under es/.
+Signatures and naming come from naming.json through names.py. Run through tools.codegen.main.
 """
 
 import json
 import re
 from collections.abc import Callable
-from typing import NotRequired, TypedDict, cast
+from typing import Any, NotRequired, TypedDict, cast
 
 from tools.codegen import model, names
+from tools.codegen.langs._docs_cli_mcp import build_cli_mcp
+from tools.codegen.langs._docs_snippets import LANG_SPECS, SEPARATOR, SnippetCtx, build_examples, build_snippets
 
 
 class LangNaming(TypedDict):
@@ -29,178 +31,101 @@ class Naming(TypedDict):
     languages: dict[str, LangNaming]
 
 
-class Labels(TypedDict):
-    """The fixed text of the docs pages, in one locale."""
-
-    signature: str
-    language: str
-    provenance: str
-    test_only: str
-    behaviour: str
-    options: str
-    option_head: tuple[str, str, str, str]
-    errors: str
-    rules: str
-    rule_head: tuple[str, str, str, str]
-    examples: str
-    example_head: tuple[str, str, str, str]
-    error: str
-    package: str
-    timeout_unit: str
-    no_errors: str
-    no_examples: str
-    rests_on: str
-    function_head: tuple[str, str, str]
-    index_title: str
-    index_desc: str
-
-
 NAMING = cast("Naming", json.loads((model.ROOT / "spec/conventions/naming.json").read_text()))
 SOURCE_FILE = cast(
-    "dict[str, list[dict[str, str]]]", json.loads((model.ROOT / "spec/catalog/sources.json").read_text())
+    "dict[str, list[dict[str, Any]]]", json.loads((model.ROOT / "spec/catalog/sources.json").read_text())
 )
-SOURCES = {s["id"]: s["title"] for s in SOURCE_FILE["sources"]}
-# The cli entry of naming.json has `command`, not the language keys.
+SOURCES_BY_ID: dict[str, dict[str, Any]] = {s["id"]: s for s in SOURCE_FILE["sources"]}
 CLI_COMMAND = cast("dict[str, str]", NAMING["languages"]["cli"])["command"]
-BEHAVIOUR_URL = "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/{d}/rules.pt-br.md"
+REPO_BLOB = "https://github.com/pietrobondioli/brasil-interface/blob/main"
+BEHAVIOUR_URL = f"{REPO_BLOB}/spec/domains/{{d}}/rules.pt-br.md"
+CASES_URL = f"{REPO_BLOB}/spec/cases/{{d}}.json"
 SITE = "docs/src/content/docs"
-CLIP_AT = 80
+DATA_DIR = "docs/src/data/generated"
+TIER_SECONDARY = 2
 
-T: dict[str, Labels] = {
-    "pt-BR": {
-        "signature": "Assinatura",
-        "language": "Linguagem",
-        "provenance": "Proveniência",
-        "test_only": "Só para dados de teste.",
-        "behaviour": "Regras de comportamento (PT-BR, normativo)",
-        "options": "Opções",
-        "option_head": ("Nome", "Tipo", "Padrão", "Regra"),
-        "errors": "Erros",
-        "rules": "Regras",
-        "rule_head": ("Id", "Enunciado", "Fonte", "Proveniência"),
-        "examples": "Exemplos",
-        "example_head": ("Entrada", "Opções", "Resultado", "Tipo de fonte"),
-        "error": "erro",
-        "package": "Pacote",
-        "timeout_unit": "`timeout` está em segundos no contrato. Cada linguagem usa o seu tipo de duração; "
-        "TypeScript e Elixir usam milissegundos (C-NET-2).",
-        "no_errors": "Nenhum.",
-        "no_examples": "Nenhum exemplo.",
-        "rests_on": "Apoiado em",
-        "function_head": ("Função", "Resumo", "Proveniência"),
-        "index_title": "brasil-interface",
-        "index_desc": "Documentos, datas, valores, pagamentos e APIs públicas do Brasil em 10 linguagens, "
-        "a partir de uma só especificação.",
-    },
-    "en": {
-        "signature": "Signature",
-        "language": "Language",
-        "provenance": "Provenance",
-        "test_only": "Test data only.",
-        "behaviour": "Behaviour rules (PT-BR, normative)",
-        "options": "Options",
-        "option_head": ("Name", "Type", "Default", "Rule"),
-        "errors": "Errors",
-        "rules": "Rules",
-        "rule_head": ("Id", "Statement", "Source", "Provenance"),
-        "examples": "Examples",
-        "example_head": ("Input", "Options", "Result", "Source kind"),
-        "error": "error",
-        "package": "Package",
-        "timeout_unit": "`timeout` is in seconds in the contract. Each language uses its own duration type; "
-        "TypeScript and Elixir use milliseconds (C-NET-2).",
-        "no_errors": "None.",
-        "no_examples": "No examples.",
-        "rests_on": "Rests on",
-        "function_head": ("Function", "Summary", "Provenance"),
-        "index_title": "brasil-interface",
-        "index_desc": "Brazilian documents, dates, amounts, payments and public APIs in 10 languages, from one spec.",
-    },
+INDEX_META = {
+    "pt-BR": (
+        "brasil-interface",
+        "Valide, formate e leia documentos, Pix e boletos do Brasil em 10 linguagens e no navegador.",
+    ),
+    "en": (
+        "brasil-interface",
+        "Validate, format and parse Brazilian documents, Pix and boletos across 10 languages and the browser.",
+    ),
+    "es": (
+        "brasil-interface",
+        "Valida, formatea y lee documentos, Pix y boletos de Brasil en 10 lenguajes y en el navegador.",
+    ),
 }
 
-# C-PROV-1 meanings, one line each.
-PROV = {
-    "official": {
-        "pt-BR": "Toda regra normativa desta função se apoia em fonte de nível 1 (lei, decreto, resolução, "
-        "manual oficial ou decisão do STF).",
-        "en": "Every normative rule of this function rests on a Tier 1 source (law, decree, resolution, "
-        "official manual or STF ruling).",
-    },
-    "consensus": {
-        "pt-BR": "Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, "
-        "docs de adquirentes e ERPs, guias secundários).",
-        "en": "At least one rule rests only on Tier 2 sources (open-data validators, acquirer and ERP docs, "
-        "secondary guides).",
-    },
+CLI_REF_META = {
+    "pt-BR": ("Referência da CLI", "Todos os comandos e flags gerados para a CLI brasili."),
+    "en": ("CLI Reference", "Every generated command and flag for the brasili CLI."),
+    "es": ("Referencia de la CLI", "Todos los comandos y opciones generados para la CLI brasili."),
 }
 
-# The two packages (C-NET-4).
-PACKAGES = {
-    "core": {"pt-BR": "`core`, sem acesso à rede", "en": "`core`, no network access"},
-    "apis": {"pt-BR": "`apis`, que chama a API pela rede", "en": "`apis`, which calls the API over the network"},
+MCP_REF_META = {
+    "pt-BR": ("Ferramentas MCP", "Todas as ferramentas expostas por brasili mcp, anotações e funções mapeadas."),
+    "en": ("MCP Tools", "Every tool exposed by brasili mcp, with annotations and mapped functions."),
+    "es": ("Herramientas MCP", "Todas las herramientas expuestas por brasili mcp, anotaciones y funciones."),
 }
 
-# C-ERR-1 and C-ERR-2 meanings.
+# C-ERR-1 and C-ERR-2 meanings in all three site locales.
 ERRORS = {
     "invalid_input": {
         "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
         "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+        "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización.",
     },
     "invalid_check_digit": {
         "pt-BR": "o formato está certo, mas o dígito verificador está errado.",
         "en": "the shape is right, but the check digit is wrong.",
+        "es": "el formato es correcto, pero el dígito verificador no coincide.",
     },
     "invalid_argument": {
         "pt-BR": "um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.",
         "en": "a parameter other than the value (option, UF, date) is wrong. It is a programming error.",
+        "es": "un parámetro distinto del valor (opción, UF, fecha) es incorrecto. Es un error de programación.",
     },
     "unsupported": {
-        "pt-BR": "o valor é bem formado, mas a biblioteca não tem regra ou dado para ele de propósito "
-        "(suspensão com `DEC-n`).",
-        "en": "the value is well formed, but the library has no rule or data for it on purpose "
-        "(a hold, named by a `DEC-n`).",
+        "pt-BR": "o valor é bem formado, mas a biblioteca não tem regra ou dado para ele de propósito.",
+        "en": "the value is well formed, but the library intentionally has no rule or data for it.",
+        "es": "el valor está bien formado, pero la biblioteca no tiene regla ni datos para él de forma deliberada.",
     },
     "out_of_range": {
         "pt-BR": "valor numérico ou de data fora da faixa suportada.",
         "en": "a numeric or date value is outside the supported range.",
+        "es": "valor numérico o de fecha fuera del rango admitido.",
     },
     "network": {
         "pt-BR": "a conexão falhou (DNS, TLS ou rede).",
         "en": "the connection failed (DNS, TLS or network).",
+        "es": "la conexión falló (DNS, TLS o red).",
     },
     "timeout": {
         "pt-BR": "a resposta não chegou inteira dentro de `timeout`.",
         "en": "the whole reply did not arrive within `timeout`.",
+        "es": "la respuesta no llegó completa dentro de `timeout`.",
     },
     "not_found": {
         "pt-BR": "a API respondeu 404.",
         "en": "the API answered 404.",
+        "es": "la API respondió 404.",
     },
     "rate_limited": {
         "pt-BR": "a API respondeu 429. O erro traz `retryAfter` quando a resposta informa a espera.",
         "en": "the API answered 429. The error has `retryAfter` when the reply says how long to wait.",
+        "es": "la API respondió 429. El error incluye `retryAfter` cuando la respuesta indica la espera.",
     },
     "upstream": {
         "pt-BR": "a API respondeu outro status, um redirecionamento, ou um corpo fora do formato esperado.",
         "en": "the API answered another status, a redirect, or a body outside the expected shape.",
+        "es": "la API respondió otro estado, una redirección o un cuerpo fuera del formato esperado.",
     },
 }
 
-SIGNATURE_LANGS = [
-    ("TypeScript", "ts"),
-    ("Python", "python"),
-    ("Java", "java"),
-    ("PHP", "php"),
-    ("C#", "csharp"),
-    ("Go", "go"),
-    ("Rust", "rust"),
-    ("Ruby", "ruby"),
-    ("Dart", "dart"),
-    ("Elixir", "elixir"),
-]
-SEPARATOR = {"php": "::", "rust": "::"}
 PLACEHOLDER = re.compile(r"\{(\w+):([\w:-]+)\}")
-# Each template step: the naming.json case name, to the function that applies it.
 STEPS: dict[str, Callable[[str], str]] = {
     "camel": names.camel,
     "pascal": names.pascal,
@@ -266,14 +191,21 @@ def option_args(lang: str, d: model.Domain, fn: model.Function) -> str:
     return styles.get(lang, lambda: ", ".join(f"{k}: …" for k in keys))()
 
 
-def signature(lang: str, d: model.Domain, fn: model.Function) -> str:
-    """Return the call signature of a function in one language."""
+def call_name(lang: str, d: model.Domain, fn: model.Function, *, with_options: bool = True) -> str:
+    """Return the bare function or method identifier in one language."""
     cfg = NAMING["languages"][lang]
     base = cfg["predicate"] if fn.kind == "predicate" else cfg["function"]
-    name = fill(cfg["withOptions"] if fn.options and "withOptions" in cfg else base, fn.domain, fn.op)
-    args = [("$" if lang == "php" else "") + local_name(lang, p["name"]) for p in fn.params]
+    with_opt_tpl = cfg.get("withOptions")
+    name = fill(with_opt_tpl if (with_options and fn.options and with_opt_tpl) else base, fn.domain, fn.op)
     if d.package == "apis" and lang == "csharp":
         name += "Async"
+    return name
+
+
+def signature(lang: str, d: model.Domain, fn: model.Function) -> str:
+    """Return the call signature of a function in one language."""
+    name = call_name(lang, d, fn, with_options=True)
+    args = [("$" if lang == "php" else "") + local_name(lang, p["name"]) for p in fn.params]
     if d.package == "apis" and lang == "go":
         args.insert(0, "ctx")
     if fn.options:
@@ -291,151 +223,230 @@ def cli_signature(fn: model.Function) -> str:
     return " ".join(parts)
 
 
-def cell(text: str) -> str:
-    """Escape a table cell: a pipe would end the cell."""
-    return text.replace("|", "\\|")
+def proof_path(domain_id: str) -> str | None:
+    """Return the repo-relative Lean module path when a domain has formal coverage."""
+    candidate = model.ROOT / "proofs/Brasil" / f"{names.pascal(domain_id)}.lean"
+    if candidate.is_file():
+        return candidate.relative_to(model.ROOT).as_posix()
+    return None
 
 
-def table(head: tuple[str, ...], rows: list[list[str]]) -> list[str]:
-    """Return a Markdown table: header, separator, then one line per row."""
-    out = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
-    out += ["| " + " | ".join(cell(c) for c in row) + " |" for row in rows]
-    return out
+def rule_anchor(rule_id: str) -> str:
+    """Return the stable lowercase HTML anchor ID for a rule (e.g. cpf.R3 -> cpf-r3)."""
+    return rule_id.lower().replace(".", "-")
 
 
-def js(value: object, *, clip: bool = False) -> str:
-    """Return a value as JSON in code marks; with `clip`, a long value is cut short."""
-    text = json.dumps(value, ensure_ascii=False)
-    if clip and len(text) > CLIP_AT:
-        text = text[:60] + f"… ({len(text)} chars)"
-    return "`" + text + "`"
-
-
-def source_cell(src: model.RuleSource) -> str:
-    """Return the Sources cell of one rule source: its locator and its status."""
-    loc = src["locator"] if src["id"] in src["locator"] else f"`{src['id']}` {src['locator']}"
-    return f"{loc} · {src['status']}"
-
-
-def rule_rows(locale: str, d: model.Domain, fn: model.Function) -> list[list[str]]:
-    """Return the rows of the rules table of a function."""
-    rules = {r["id"]: r for r in d.contract["rules"]}
-    rows: list[list[str]] = []
-    for rid in fn.rules:
-        r = rules[rid]
-        srcs = "; ".join(source_cell(s) for s in r["sources"]) or "—"
-        rows.append([f"`{rid}`", r["text"][locale], srcs, r["provenance"]])
-    return rows
-
-
-def example_rows(locale: str, fn: model.Function) -> list[list[str]]:
-    """Return the rows of the examples table of a function: its cases with a fixed result."""
-    rows: list[list[str]] = []
-    for case in model.cases(fn.domain):
-        exp = case["expect"]
-        if case["fn"] != fn.id:
-            continue
-        if "returns" in exp:
-            result = js(exp["returns"])
-        elif "error" in exp:
-            result = f"{T[locale]['error']}: `{exp['error']['kind']}`"
-        else:
-            continue
-        args = ", ".join(js(a, clip=True) for a in case["args"]) or "—"
-        opts = js(given) if (given := case.get("options")) else "—"
-        rows.append([args, opts, result, case["source"]["kind"]])
-    return rows
-
-
-def function_page(locale: str, d: model.Domain, fn: model.Function) -> str:
-    """Return the page of one function in one locale."""
-    t, lk = T[locale], locale
+def _build_function_data(d: model.Domain, fn: model.Function, all_cases: list[model.Case]) -> dict[str, Any]:
+    """Serialize one function's full metadata, snippets, rules, and examples for catalog.json."""
     raw = d.contract["functions"][fn.op]
-    rules = {r["id"]: r for r in d.contract["rules"]}
-    lines = [
-        "---",
-        f"title: {json.dumps(fn.id)}",
-        f"description: {json.dumps(fn.summary[lk], ensure_ascii=False)}",
-        "---",
-        f"<!-- {model.HEADER} -->",
-        "",
-        fn.summary[lk],
-        "",
+    rules_by_id = {r["id"]: r for r in d.contract["rules"]}
+    rule_of = {o["name"]: o.get("rule") for o in raw.get("options", [])}
+    src_ids = list(dict.fromkeys(s["id"] for rid in fn.rules for s in rules_by_id[rid]["sources"]))
+    prov_sources = [
+        {
+            "id": sid,
+            "title": SOURCES_BY_ID[sid]["title"] if sid in SOURCES_BY_ID else sid,
+            "tier": SOURCES_BY_ID[sid].get("tier") if sid in SOURCES_BY_ID else None,
+            "status": SOURCES_BY_ID[sid].get("status") if sid in SOURCES_BY_ID else None,
+        }
+        for sid in src_ids
     ]
-
-    lines += [f"**{t['package']}:** {PACKAGES[d.package][lk]}.", ""]
-    prov = f"**{t['provenance']}:** `{fn.provenance}`. {PROV[fn.provenance][lk]}"
-    ids = list(dict.fromkeys(s["id"] for rid in fn.rules for s in rules[rid]["sources"]))
-    if fn.provenance == "consensus" and ids:
-        prov += f" {t['rests_on']}: " + "; ".join(SOURCES.get(i, i) for i in ids) + "."
-    lines += [prov, ""]
-
-    if fn.kind == "generate":
-        lines += [":::caution", t["test_only"], ":::", ""]
-    lines += [f"[{t['behaviour']}]({BEHAVIOUR_URL.format(d=fn.domain)})", ""]
-
-    lines += [f"## {t['signature']}", ""]
-    rows = [[name, f"`{signature(lang, d, fn)}`"] for name, lang in SIGNATURE_LANGS]
-    rows.append(["CLI", f"`{cli_signature(fn)}`"])
-    lines += [*table((t["language"], t["signature"]), rows), ""]
-
-    if fn.options:
-        lines += [f"## {t['options']}", ""]
-        rule_of = {o["name"]: o.get("rule") or "—" for o in raw.get("options", [])}
-        rows = [
-            [f"`{o.name}`", o.type, "—" if o.default is None else js(o.default), rule_of[o.name]] for o in fn.options
-        ]
-        lines += [*table(t["option_head"], rows), ""]
-        if d.package == "apis":
-            lines += [t["timeout_unit"], ""]
-
-    lines += [f"## {t['errors']}", ""]
-    if fn.errors:
-        lines += [f"- `{kind}`: {ERRORS[kind][lk]}" for kind in fn.errors] + [""]
-    else:
-        lines += [t["no_errors"], ""]
-
-    lines += [f"## {t['rules']}", "", *table(t["rule_head"], rule_rows(locale, d, fn)), ""]
-    rows = example_rows(locale, fn)
-    lines += [f"## {t['examples']}", "", *(table(t["example_head"], rows) if rows else [t["no_examples"]])]
-    return "\n".join([*lines, ""])
-
-
-def index_page(locale: str, domains: list[model.Domain], prefix: str) -> str:
-    """Return the index page of one locale: one table per domain, linking each function."""
-    t = T[locale]
-    lines = [
-        "---",
-        f"title: {json.dumps(t['index_title'])}",
-        f"description: {json.dumps(t['index_desc'], ensure_ascii=False)}",
-        "---",
-        f"<!-- {model.HEADER} -->",
-        "",
-        t["index_desc"],
-        "",
+    rule_list = [
+        {
+            "id": rid,
+            "anchor": rule_anchor(rid),
+            "text": rules_by_id[rid]["text"],
+            "provenance": rules_by_id[rid]["provenance"],
+            "sources": [
+                {
+                    "id": s["id"],
+                    "locator": s["locator"],
+                    "status": s["status"],
+                    "title": SOURCES_BY_ID[s["id"]]["title"] if s["id"] in SOURCES_BY_ID else s["id"],
+                    "tier": SOURCES_BY_ID[s["id"]].get("tier") if s["id"] in SOURCES_BY_ID else None,
+                }
+                for s in rules_by_id[rid]["sources"]
+            ],
+        }
+        for rid in fn.rules
     ]
+    sigs = [
+        {
+            "lang": lang,
+            "label": label,
+            "signature": cli_signature(fn) if lang == "cli" else signature(lang, d, fn),
+        }
+        for lang, label, _ in LANG_SPECS
+    ]
+    cli_cmd = fill(CLI_COMMAND, fn.domain, fn.op)
+    ctx: SnippetCtx = {
+        "naming": cast("dict[str, Any]", NAMING),
+        "call_name_fn": call_name,
+        "ns_fn": namespace,
+        "cli_cmd": cli_cmd,
+    }
+    return {
+        "id": fn.id,
+        "domain": fn.domain,
+        "op": fn.op,
+        "slug": f"{fn.domain.lower()}/{fn.op.lower()}",
+        "kind": fn.kind,
+        "package": d.package,
+        "provenance": fn.provenance,
+        "mcpTool": fn.mcp_tool,
+        "canFail": fn.can_fail,
+        "summary": fn.summary,
+        "returns": fn.returns,
+        "params": fn.params,
+        "options": [
+            {"name": o.name, "type": o.type, "default": o.default, "rule": rule_of[o.name]} for o in fn.options
+        ],
+        "errors": [{"kind": k, "description": ERRORS[k]} for k in fn.errors],
+        "provenanceSources": prov_sources,
+        "rules": rule_list,
+        "signatures": sigs,
+        "snippets": build_snippets(d, fn, all_cases, ctx),
+        "examples": build_examples(all_cases, fn),
+    }
+
+
+def _build_catalog(domains: list[model.Domain]) -> dict[str, Any]:
+    """Serialize all domains and functions for docs/src/data/generated/catalog.json."""
+    out_domains: list[dict[str, Any]] = []
     for d in domains:
-        lines += [f"## {d.contract['title'][locale]}", ""]
-        # Astro lowercases content slugs, so the links use lowercase segments.
-        rows = [
-            [f"[`{fn.id}`]({prefix}/{fn.domain.lower()}/{fn.op.lower()}/)", fn.summary[locale], fn.provenance]
-            for fn in d.functions
+        all_cases = model.cases(d.id)
+        pfile = proof_path(d.id)
+        out_domains.append(
+            {
+                "id": d.id,
+                "package": d.package,
+                "title": d.contract["title"],
+                "summary": d.contract["summary"],
+                "proofFile": pfile,
+                "proofUrl": f"{REPO_BLOB}/{pfile}" if pfile is not None else None,
+                "behaviourUrl": BEHAVIOUR_URL.format(d=d.id),
+                "casesUrl": CASES_URL.format(d=d.id),
+                "functions": [_build_function_data(d, fn, all_cases) for fn in d.functions],
+            }
+        )
+    return {"header": model.HEADER, "domains": out_domains}
+
+
+def _build_sources(domains: list[model.Domain]) -> dict[str, Any]:
+    """Enrich spec/catalog/sources.json with reverse links to citing rules and functions."""
+    cited_by: dict[str, list[dict[str, Any]]] = {}
+    for d in domains:
+        fn_by_rule: dict[str, list[str]] = {}
+        for fn in d.functions:
+            for rid in fn.rules:
+                fn_by_rule.setdefault(rid, []).append(fn.id)
+        for r in d.contract["rules"]:
+            for s in r["sources"]:
+                cited_by.setdefault(s["id"], []).append(
+                    {"domain": d.id, "ruleId": r["id"], "fnIds": fn_by_rule.get(r["id"], [])}
+                )
+    enriched = [{**src, "citedBy": cited_by.get(src["id"], [])} for src in SOURCE_FILE["sources"]]
+    return {"header": model.HEADER, "sources": enriched}
+
+
+def _build_stats(domains: list[model.Domain]) -> dict[str, Any]:
+    """Compute live, verifiable repository counts for docs pages."""
+    spec_dirs = [p for p in (model.ROOT / "spec/domains").iterdir() if p.is_dir()]
+    total_cases = sum(len(model.cases(d.id)) for d in domains)
+    funcs = [fn for d in domains for fn in d.functions]
+    srcs = SOURCE_FILE["sources"]
+    evidence_files = sum(1 for p in (model.ROOT / "spec/evidence").rglob("*") if p.is_file())
+    lean_files = sum(1 for _ in (model.ROOT / "proofs").rglob("*.lean"))
+    lean_domains = sum(1 for d in domains if proof_path(d.id) is not None)
+    return {
+        "header": model.HEADER,
+        "languages": len(LANG_SPECS) - 1,
+        "domains": len(domains),
+        "totalSpecDomains": len(spec_dirs),
+        "pendingDomains": len(spec_dirs) - len(domains),
+        "functions": len(funcs),
+        "coreFunctions": sum(1 for d in domains if d.package == "core" for _ in d.functions),
+        "apisFunctions": sum(1 for d in domains if d.package == "apis" for _ in d.functions),
+        "cases": total_cases,
+        "sourcesTotal": len(srcs),
+        "sourcesTier1": sum(1 for s in srcs if s.get("tier") == 1),
+        "sourcesTier2": sum(1 for s in srcs if s.get("tier") == TIER_SECONDARY),
+        "sourcesRead": sum(1 for s in srcs if s.get("status") == "read"),
+        "evidenceFiles": evidence_files,
+        "leanFiles": lean_files,
+        "leanDomains": lean_domains,
+        "coreRuntimeDeps": 0,
+    }
+
+
+def _wrapper_mdx(meta: tuple[str, str], component: str, import_path: str, props: str, *, splash: bool = False) -> str:
+    """Return a thin MDX wrapper that renders a single hand-written Astro component."""
+    front = [
+        "---",
+        f"title: {json.dumps(meta[0], ensure_ascii=False)}",
+        f"description: {json.dumps(meta[1], ensure_ascii=False)}",
+    ]
+    if splash:
+        front.append("template: splash")
+    front.append("---")
+    return "\n".join(
+        [
+            *front,
+            f"{{/* {model.HEADER} */}}",
+            "",
+            f'import {component} from "{import_path}";',
+            "",
+            f"<{component} {props} />",
+            "",
         ]
-        lines += [*table(t["function_head"], rows), ""]
-    return "\n".join(lines)
+    )
 
 
-# locale -> (content subdirectory under SITE, folder for function pages)
-PAGES = {"pt-BR": ("", "funcoes"), "en": ("en/", "functions")}
+# locale -> (sub dir under SITE, function folder, fn import prefix, index import prefix, cli ref rel, mcp ref rel)
+PAGES = {
+    "pt-BR": ("", "funcoes", "../../../..", "../..", "cli/referencia.mdx", "mcp/ferramentas.mdx"),
+    "en": ("en/", "functions", "../../../../..", "../../..", "cli/reference.mdx", "mcp/tools.mdx"),
+    "es": ("es/", "funciones", "../../../../..", "../../..", "cli/referencia.mdx", "mcp/herramientas.mdx"),
+}
 
 
 def render(domains: list[model.Domain]) -> dict[str, str]:
-    """Render the function pages and the index of every locale."""
-    files: dict[str, str] = {}
-    for locale, (sub, folder) in PAGES.items():
+    """Render generated JSON data files and thin MDX pages for PT-BR, EN and ES."""
+    files: dict[str, str] = {
+        f"{DATA_DIR}/catalog.json": json.dumps(_build_catalog(domains), ensure_ascii=False, indent=2) + "\n",
+        f"{DATA_DIR}/stats.json": json.dumps(_build_stats(domains), ensure_ascii=False, indent=2) + "\n",
+        f"{DATA_DIR}/sources.json": json.dumps(_build_sources(domains), ensure_ascii=False, indent=2) + "\n",
+        f"{DATA_DIR}/cli-mcp.json": json.dumps(build_cli_mcp(domains, CLI_COMMAND), ensure_ascii=False, indent=2)
+        + "\n",
+    }
+    for locale, (sub, folder, fn_imp, idx_imp, cli_rel, mcp_rel) in PAGES.items():
         base = f"{SITE}/{sub}"
+        summary_key = "en" if locale == "en" else "pt-BR"
         for d in domains:
             for fn in d.functions:
-                files[f"{base}{folder}/{fn.domain}/{fn.op}.md"] = function_page(locale, d, fn)
-        files[f"{base}index.md"] = index_page(locale, domains, f"/{sub}{folder}")
+                meta = (fn.id, fn.summary[summary_key])
+                props = f'locale="{locale}" domain="{fn.domain}" op="{fn.op}"'
+                files[f"{base}{folder}/{fn.domain}/{fn.op}.mdx"] = _wrapper_mdx(
+                    meta, "FunctionPage", f"{fn_imp}/components/FunctionPage.astro", props
+                )
+        files[f"{base}index.mdx"] = _wrapper_mdx(
+            INDEX_META[locale],
+            "LandingPage",
+            f"{idx_imp}/components/LandingPage.astro",
+            f'locale="{locale}"',
+            splash=True,
+        )
+        ref_imp = f"{idx_imp}/.." if sub else "../../.."
+        files[f"{base}{cli_rel}"] = _wrapper_mdx(
+            CLI_REF_META[locale],
+            "CliReference",
+            f"{ref_imp}/components/CliReference.astro",
+            f'locale="{locale}"',
+        )
+        files[f"{base}{mcp_rel}"] = _wrapper_mdx(
+            MCP_REF_META[locale],
+            "McpReference",
+            f"{ref_imp}/components/McpReference.astro",
+            f'locale="{locale}"',
+        )
     return files

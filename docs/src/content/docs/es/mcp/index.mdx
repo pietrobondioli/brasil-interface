@@ -1,0 +1,75 @@
+---
+title: "Guía del servidor MCP"
+description: "Configura brasili mcp en Claude Desktop, Claude Code, Cursor u Orca. Sin red por defecto y con bloqueo de baseUrl."
+---
+
+import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+
+El comando `brasili mcp` inicia un servidor **Model Context Protocol (MCP)** sobre `stdio`. Permite que asistentes de IA validen documentos brasileños, comprueben dígitos verificadores, creen códigos Pix y consulten feriados con resultados exactos.
+
+Consulta las 9 herramientas disponibles en [Herramientas MCP](/es/mcp/herramientas/).
+
+## Configuración por cliente
+
+<Tabs syncKey="mcp-client">
+  <TabItem label="Claude Desktop">
+    Añade en `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "brasil-interface": {
+      "command": "brasili",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+  </TabItem>
+  <TabItem label="Claude Code">
+    Ejecuta en tu terminal:
+
+```sh
+claude mcp add brasili -- brasili mcp
+```
+  </TabItem>
+  <TabItem label="Cursor">
+    Añade en `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "brasil-interface": {
+      "command": "brasili",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+  </TabItem>
+  <TabItem label="Orca">
+    Configura un servidor MCP `stdio` con:
+
+```json
+{
+  "name": "brasil-interface",
+  "command": "brasili",
+  "args": ["mcp"]
+}
+```
+  </TabItem>
+</Tabs>
+
+## Salida estructurada y anotaciones
+
+Cada herramienta publica `outputSchema` y devuelve `structuredContent` junto con texto JSON de respaldo para clientes anteriores. Todas se declaran como `readOnly: true` y `destructive: false`; solo `generate` no es idempotente (devuelve valores aleatorios de prueba).
+
+## Seguridad: sin red por defecto
+
+<Aside type="caution" title="El acceso a la red requiere permiso explícito">
+Por defecto, `brasili mcp` ofrece solo las **8 herramientas sin conexión** (`validate`, `format`, `parse`, `generate`, `inspect`, `lookup`, `convert`, `build`). No realiza ninguna petición de red.
+</Aside>
+
+- **Red opcional (`--allow-network`):** `api_call` (IBGE y BCB SGS) solo se activa al iniciar con `brasili mcp --allow-network`.
+- **Bloqueo de `baseUrl`:** incluso con `--allow-network`, el servidor elimina `baseUrl` de los esquemas y rechaza cualquier llamada que intente definirla, evitando redirecciones a hosts internos.
+- **Formato de error claro:** los fallos devuelven `isError: true` con `{"error": {"kind", "function", "message"}}`.

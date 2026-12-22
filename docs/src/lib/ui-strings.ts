@@ -1,0 +1,246 @@
+import type { Locale } from './catalog';
+
+export const MCP_TOOL_DESC: Record<string, Record<Locale, string>> = {
+  validate: {
+    'pt-BR': 'Confere se um documento brasileiro é válido (incluindo dígitos verificadores) ou se uma data é feriado. Entrada inválida retorna false, nunca erro.',
+    en: 'Checks whether a Brazilian document number is valid, check digits included, or whether a date is a holiday. Bad values return false, not an error.',
+    es: 'Comprueba si un documento brasileño es válido (incluidos sus dígitos verificadores) o si una fecha es feriado. Una entrada inválida devuelve false.',
+  },
+  format: {
+    'pt-BR': 'Formata um valor para exibição. Confere apenas o formato, sem recalcular dígitos verificadores.',
+    en: 'Formats a value for display. Checks shape only, not check digits.',
+    es: 'Formatea un valor para su visualización. Solo valida la forma, no los dígitos verificadores.',
+  },
+  parse: {
+    'pt-BR': 'Retorna a forma canônica (sem pontuação). Confere apenas o formato.',
+    en: 'Returns the canonical form (punctuation stripped). Checks shape only.',
+    es: 'Devuelve la forma canónica (sin puntuación). Solo valida la forma.',
+  },
+  generate: {
+    'pt-BR': 'Gera um valor aleatório válido. Apenas para dados de teste — nunca use como dado real.',
+    en: 'Generates a random valid value. Test data only — never use as a real person or company document.',
+    es: 'Genera un valor aleatorio válido. Solo para datos de prueba: nunca lo uses como dato real.',
+  },
+  inspect: {
+    'pt-BR': 'Extrai os campos de um valor válido. Valores inválidos retornam erro em vez de dados parciais.',
+    en: 'Extracts details from a valid value. Invalid values return an error instead of partial details.',
+    es: 'Extrae los campos de un valor válido. Los valores inválidos devuelven un error en lugar de datos parciales.',
+  },
+  lookup: {
+    'pt-BR': 'Consulta registros nas tabelas embutidas (municípios e feriados). Chave ausente retorna null.',
+    en: 'Looks up records in the bundled tables (municipalities and holidays). Missing keys return null.',
+    es: 'Consulta registros en las tablas incluidas (municipios y feriados). Si la clave no existe devuelve null.',
+  },
+  convert: {
+    'pt-BR': 'Converte um valor para outra representação (ex.: valor monetário por extenso).',
+    en: 'Converts a value into another form (for example, a currency amount in words).',
+    es: 'Convierte un valor a otra representación (por ejemplo, un importe en letras).',
+  },
+  build: {
+    'pt-BR': 'Monta um payload estruturado a partir de um objeto JSON (ex.: código BR do Pix).',
+    en: 'Builds a structured payload from a JSON object (for example, a Pix BR Code).',
+    es: 'Construye un payload estructurado a partir de un objeto JSON (por ejemplo, un código BR de Pix).',
+  },
+  api_call: {
+    'pt-BR': 'Consulta APIs públicas brasileiras (IBGE e BCB SGS). Só fica disponível quando iniciado com brasili mcp --allow-network.',
+    en: 'Calls public Brazilian APIs (IBGE and BCB SGS). Offered only when started with brasili mcp --allow-network.',
+    es: 'Consulta APIs públicas brasileñas (IBGE y BCB SGS). Solo se ofrece al iniciar con brasili mcp --allow-network.',
+  },
+};
+
+export const OFFLINE_RUNNER_LABELS = {
+  'pt-BR': {
+    tryTitle: 'Testar agora (no seu navegador)',
+    tryNote: 'Executa localmente usando o pacote TypeScript. Nenhum dado sai da sua máquina.',
+    apiNoticeTitle: 'Esta função consulta uma API pública externa',
+    apiNoticeBody: 'Por privacidade e segurança, este site não dispara chamadas para APIs do governo. Use a biblioteca ou a CLI localmente.',
+    runBtn: 'Executar',
+    generateBtn: 'Gerar novo valor de teste',
+    testOnlyHint: 'Apenas para dados de teste. Um número gerado pode coincidir com um registro real.',
+    loadingMunicipality: 'Carregando base de municípios…',
+    resultLabel: 'Resultado',
+    errorLabel: 'Erro',
+    validText: 'Válido',
+    invalidText: 'Inválido',
+    samplesLabel: 'Exemplos rápidos',
+    valueLabel: 'Valor',
+    dateLabel: 'Data (AAAA-MM-DD)',
+    yearLabel: 'Ano',
+    ufLabel: 'UF (opcional)',
+    ufRequiredLabel: 'UF',
+    asOfLabel: 'Data de referência (opcional)',
+    obfuscateLabel: 'Ofuscar dígitos',
+    formattedLabel: 'Formatar resultado',
+    modeLabel: 'Modo',
+    fourteenLabel: 'Grafia de 14',
+    pixKeyLabel: 'Chave Pix',
+    merchantNameLabel: 'Nome do recebedor',
+    merchantCityLabel: 'Cidade',
+    amountLabel: 'Valor (opcional)',
+    txidLabel: 'TXID (opcional)',
+    descriptionLabel: 'Descrição (opcional)',
+    nameLabel: 'Nome do município',
+    playgroundTitle: 'Testar funções offline',
+    playgroundSub: 'Experimente documentos, Pix, boletos, moeda, feriados e municípios direto no navegador. Nenhuma chamada de rede é feita.',
+    selectDomain: 'Escolha um domínio',
+    selectOp: 'Operação',
+  },
+  en: {
+    tryTitle: 'Try it (runs in your browser)',
+    tryNote: 'Executes locally with the TypeScript library. Nothing leaves your machine.',
+    apiNoticeTitle: 'This function calls an external public API',
+    apiNoticeBody: 'For privacy and reliability, this site never calls live government APIs. Run it locally via a library or the CLI.',
+    runBtn: 'Run',
+    generateBtn: 'Generate new test value',
+    testOnlyHint: 'Test data only. A generated number can match a real record.',
+    loadingMunicipality: 'Loading municipality table…',
+    resultLabel: 'Result',
+    errorLabel: 'Error',
+    validText: 'Valid',
+    invalidText: 'Invalid',
+    samplesLabel: 'Quick examples',
+    valueLabel: 'Value',
+    dateLabel: 'Date (YYYY-MM-DD)',
+    yearLabel: 'Year',
+    ufLabel: 'UF (optional)',
+    ufRequiredLabel: 'UF',
+    asOfLabel: 'Reference date (optional)',
+    obfuscateLabel: 'Obfuscate digits',
+    formattedLabel: 'Format output',
+    modeLabel: 'Mode',
+    fourteenLabel: 'Spelling of 14',
+    pixKeyLabel: 'Pix key',
+    merchantNameLabel: 'Recipient name',
+    merchantCityLabel: 'City',
+    amountLabel: 'Amount (optional)',
+    txidLabel: 'TXID (optional)',
+    descriptionLabel: 'Description (optional)',
+    nameLabel: 'Municipality name',
+    playgroundTitle: 'Try offline functions',
+    playgroundSub: 'Test documents, Pix, boletos, currency, holidays and municipalities right in your browser. Zero network requests.',
+    selectDomain: 'Choose a domain',
+    selectOp: 'Operation',
+  },
+  es: {
+    tryTitle: 'Pruébalo ahora (en tu navegador)',
+    tryNote: 'Se ejecuta localmente con la librería TypeScript. Ningún dato sale de tu equipo.',
+    apiNoticeTitle: 'Esta función consulta una API pública externa',
+    apiNoticeBody: 'Por privacidad y seguridad, este sitio no realiza llamadas a APIs gubernamentales. Úsala localmente desde una librería o la CLI.',
+    runBtn: 'Ejecutar',
+    generateBtn: 'Generar otro valor de prueba',
+    testOnlyHint: 'Solo para datos de prueba. Un valor generado puede coincidir con un registro real.',
+    loadingMunicipality: 'Cargando tabla de municipios…',
+    resultLabel: 'Resultado',
+    errorLabel: 'Error',
+    validText: 'Válido',
+    invalidText: 'Inválido',
+    samplesLabel: 'Ejemplos rápidos',
+    valueLabel: 'Valor',
+    dateLabel: 'Fecha (AAAA-MM-DD)',
+    yearLabel: 'Año',
+    ufLabel: 'UF (opcional)',
+    ufRequiredLabel: 'UF',
+    asOfLabel: 'Fecha de referencia (opcional)',
+    obfuscateLabel: 'Ofuscar dígitos',
+    formattedLabel: 'Formatear salida',
+    modeLabel: 'Modo',
+    fourteenLabel: 'Grafía de 14',
+    pixKeyLabel: 'Clave Pix',
+    merchantNameLabel: 'Nombre del destinatario',
+    merchantCityLabel: 'Ciudad',
+    amountLabel: 'Importe (opcional)',
+    txidLabel: 'TXID (opcional)',
+    descriptionLabel: 'Descripción (opcional)',
+    nameLabel: 'Nombre del municipio',
+    playgroundTitle: 'Probar funciones sin conexión',
+    playgroundSub: 'Prueba documentos, Pix, boletos, moneda, feriados y municipios directamente en tu navegador. Sin peticiones de red.',
+    selectDomain: 'Elige un dominio',
+    selectOp: 'Operación',
+  },
+} as const;
+
+export const TRY_ERROR_LABELS: Record<Locale, Record<string, { badge: string; message: string }>> = {
+  'pt-BR': {
+    invalid_input: {
+      badge: 'Formato inválido',
+      message: 'O valor informado não tem o tamanho ou formato esperado.',
+    },
+    invalid_check_digit: {
+      badge: 'Dígito inválido',
+      message: 'O formato está correto, mas o dígito verificador não confere.',
+    },
+    invalid_argument: {
+      badge: 'Parâmetro inválido',
+      message: 'Confira os parâmetros e opções informados (por exemplo, UF ou data).',
+    },
+    out_of_range: {
+      badge: 'Fora da faixa',
+      message: 'O valor numérico ou a data está fora da faixa suportada.',
+    },
+    unsupported: {
+      badge: 'Não suportado',
+      message: 'Este caso ainda não possui regra ou dado suportado pela biblioteca.',
+    },
+    fallback: {
+      badge: 'Erro',
+      message: 'Não foi possível concluir a operação com os dados informados.',
+    },
+  },
+  en: {
+    invalid_input: {
+      badge: 'Invalid format',
+      message: 'The value does not match the expected length or shape.',
+    },
+    invalid_check_digit: {
+      badge: 'Bad check digit',
+      message: 'The shape is right, but the check digit does not match.',
+    },
+    invalid_argument: {
+      badge: 'Invalid argument',
+      message: 'Check the supplied options or parameters (such as UF or date).',
+    },
+    out_of_range: {
+      badge: 'Out of range',
+      message: 'The numeric value or date is outside the supported range.',
+    },
+    unsupported: {
+      badge: 'Unsupported',
+      message: 'This value is not currently supported by the library.',
+    },
+    fallback: {
+      badge: 'Error',
+      message: 'Could not complete the operation with the provided input.',
+    },
+  },
+  es: {
+    invalid_input: {
+      badge: 'Formato inválido',
+      message: 'El valor no tiene la longitud o el formato esperado.',
+    },
+    invalid_check_digit: {
+      badge: 'Dígito inválido',
+      message: 'El formato es correcto, pero el dígito verificador no coincide.',
+    },
+    invalid_argument: {
+      badge: 'Parámetro inválido',
+      message: 'Revisa los parámetros u opciones indicados (por ejemplo, UF o fecha).',
+    },
+    out_of_range: {
+      badge: 'Fuera de rango',
+      message: 'El valor numérico o la fecha está fuera del rango admitido.',
+    },
+    unsupported: {
+      badge: 'No admitido',
+      message: 'La librería aún no admite reglas o datos para este caso.',
+    },
+    fallback: {
+      badge: 'Error',
+      message: 'No se pudo completar la operación con los datos indicados.',
+    },
+  },
+};
+
+export function localizedTryError(locale: Locale, kind: string): { badge: string; message: string } {
+  const table = TRY_ERROR_LABELS[locale];
+  return table[kind] ?? table.fallback ?? { badge: 'Error', message: '' };
+}

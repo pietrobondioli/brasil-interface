@@ -1,0 +1,32 @@
+---
+title: "Testar online"
+description: "Experimente CPF, CNPJ alfanumérico, PIS, Pix, boletos, moeda por extenso, feriados e municípios direto no navegador, sem chamadas de rede."
+template: splash
+---
+
+import PlaygroundPage from '../../../components/PlaygroundPage.astro';
+
+<div class="bi-pg-header not-content">
+  <h2>Testar funções offline</h2>
+  <p>Execute qualquer função offline direto no seu navegador. Nenhum dado é enviado para a internet — APIs públicas externas ficam de fora de propósito.</p>
+</div>
+
+<PlaygroundPage locale="pt-BR" />
+
+<style>{`
+  .bi-pg-header {
+    padding: 1.5rem 1.25rem 0;
+  }
+  .bi-pg-header h2 {
+    margin: 0;
+    font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+    color: var(--bi-ink);
+  }
+  .bi-pg-header p {
+    margin: 0.6rem 0 0;
+    color: var(--bi-ink-muted);
+    font-size: 1rem;
+    max-width: 66ch;
+    line-height: 1.55;
+  }
+`}</style>
