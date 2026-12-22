@@ -268,6 +268,8 @@ type PinStateListByRegion = (region: string) => readonly state.StateInfo[];
 export const pinStateListByRegion: PinStateListByRegion = state.listByRegion;
 type PinStateGetRegions = () => readonly state.RegionInfo[];
 export const pinStateGetRegions: PinStateGetRegions = state.getRegions;
+type PinStateGetCapital = (uf: string) => string;
+export const pinStateGetCapital: PinStateGetCapital = state.getCapital;
 type PinVinIsValid = (value: string, options?: vin.IsValidOptions) => boolean;
 export const pinVinIsValid: PinVinIsValid = vin.isValid;
 export const optsVinIsValid: vin.IsValidOptions = { mode: "permissive" };

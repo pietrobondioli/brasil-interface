@@ -50,6 +50,22 @@ class StateTest < Minitest::Test
     end
   end
 
+  def test_get_capital_gives_the_capital_municipality_of_the_uf
+    assert_equal "São Paulo", STATE.get_capital("SP")
+    assert_equal "Brasília", STATE.get_capital("DF")
+    assert_equal "Rio Branco", STATE.get_capital(" ac ")
+  end
+
+  def test_get_capital_gives_am_its_capital_though_it_has_no_timezone
+    assert_equal "Manaus", STATE.get_capital("AM")
+  end
+
+  def test_get_capital_raises_invalid_argument_for_a_uf_that_is_not_one_of_the_27
+    ["XX", "", nil].each do |uf|
+      assert_error(:invalid_argument, "state.getCapital", "state.R5", field: "uf") { STATE.get_capital(uf) }
+    end
+  end
+
   def test_list_gives_the_27_ufs_in_ibge_order
     everyone = STATE.list
 

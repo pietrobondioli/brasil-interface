@@ -9,7 +9,7 @@ use BrasilInterface\Internal\Normalise;
 use BrasilInterface\Internal\Uf;
 
 /**
- * The 26 states and the Federal District, from a fixed table (state.R1 to state.R12). Lookups never raise for their key
+ * The 26 states and the Federal District, from a fixed table (state.R1 to state.R13). Lookups never raise for their key
  * (C-NULL-1). The lists are in IBGE code order.
  */
 final class State
@@ -70,6 +70,18 @@ final class State
             "state.getTimezone: {$code} has two zones and no municipality table (DEC-118)",
             rule: 'state.R11',
         );
+    }
+
+    /**
+     * The capital of the state, as a municipality name (state.R13). AM has one, though its timezone is unsupported.
+     *
+     * @throws BrasilInterfaceException invalid_argument when `uf` is not one of the 27 codes (state.R5)
+     */
+    public static function getCapital(string $uf): string
+    {
+        $code = Uf::of('state.getCapital', $uf, 'state.R5');
+        // Column 1 is the UF and column 5 the capital of each row of StateData::STATES.
+        return \array_column(StateData::STATES, 5, 1)[$code];
     }
 
     /**

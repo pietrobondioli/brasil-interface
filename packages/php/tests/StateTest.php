@@ -77,6 +77,23 @@ final class StateTest extends TestCase
         self::assertSame('uf', $error->field);
     }
 
+    public function testGetCapitalReturnsTheMunicipalityName(): void
+    {
+        self::assertSame('São Paulo', State::getCapital('SP'));
+        self::assertSame('Brasília', State::getCapital('DF'));
+        self::assertSame('Rio Branco', State::getCapital('AC'));
+        self::assertSame('Manaus', State::getCapital('am'), 'AM has a capital though its timezone is unsupported');
+    }
+
+    public function testGetCapitalRaisesInvalidArgumentForAnUnknownUf(): void
+    {
+        $error = self::raised(static fn() => State::getCapital('XX'));
+        self::assertSame(ErrorKind::InvalidArgument, $error->kind);
+        self::assertSame('state.getCapital', $error->function);
+        self::assertSame('state.R5', $error->rule);
+        self::assertSame('uf', $error->field);
+    }
+
     public function testListReturnsTheTwentySevenStatesInCodeOrder(): void
     {
         $all = State::list();

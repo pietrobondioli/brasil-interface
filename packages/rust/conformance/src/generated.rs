@@ -146,6 +146,7 @@ const _: fn(&str) -> Result<String, Error> = state::get_timezone;
 const _: fn() -> Vec<state::StateInfo> = state::list;
 const _: fn(&str) -> Result<Vec<state::StateInfo>, Error> = state::list_by_region;
 const _: fn() -> Vec<state::RegionInfo> = state::get_regions;
+const _: fn(&str) -> Result<String, Error> = state::get_capital;
 const _: fn(&str) -> bool = vin::is_valid;
 const _: fn(&str, vin::IsValidOptions) -> bool = vin::is_valid_with;
 const _: fn(&str) -> bool = voter_id::is_valid;

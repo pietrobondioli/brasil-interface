@@ -2775,6 +2775,29 @@
       "options": []
     },
     {
+      "id": "state.getCapital",
+      "domain": "state",
+      "op": "getCapital",
+      "slug": "state/getcapital",
+      "cliDomain": "state",
+      "cliOp": "get-capital",
+      "usage": "brasili state get-capital <uf>",
+      "summary": {
+        "pt-BR": "Capital da UF, como nome de município. Levanta para UF desconhecida.",
+        "en": "Capital of the UF, as a municipality name. Raises for an unknown UF."
+      },
+      "package": "core",
+      "kind": "lookup",
+      "mcpTool": "lookup",
+      "params": [
+        {
+          "name": "uf",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
       "id": "vin.isValid",
       "domain": "vin",
       "op": "isValid",
@@ -3591,6 +3614,12 @@
           "domain": "state",
           "op": "getRegions",
           "slug": "state/getregions"
+        },
+        {
+          "id": "state.getCapital",
+          "domain": "state",
+          "op": "getCapital",
+          "slug": "state/getcapital"
         }
       ]
     },

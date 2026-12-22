@@ -467,6 +467,10 @@ REGISTRY: Final[Mapping[str, Entry]] = {
         lambda _a, _o: state.get_regions(),
         (),
     ),
+    "state.getCapital": Entry(
+        lambda a, _o: state.get_capital(a[0]),
+        (),
+    ),
     "vin.isValid": Entry(
         lambda a, o: vin.is_valid(a[0], **o),
         ("mode",),

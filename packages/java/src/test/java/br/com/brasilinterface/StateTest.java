@@ -69,6 +69,27 @@ class StateTest {
   }
 
   @Test
+  void capitalIsTheMunicipalityOfTheUf() {
+    assertEquals("São Paulo", State.getCapital("SP"));
+    assertEquals("Brasília", State.getCapital("df"));
+    assertEquals("Rio Branco", State.getCapital(" AC "));
+  }
+
+  @Test
+  void capitalOfAmazonasIsManausNotUnsupported() {
+    assertEquals("Manaus", State.getCapital("AM"));
+  }
+
+  @Test
+  void capitalOfAnUnknownUfIsInvalidArgument() {
+    BrasilInterfaceException error =
+        assertThrows(BrasilInterfaceException.class, () -> State.getCapital("XX"));
+    assertEquals(ErrorKind.INVALID_ARGUMENT, error.getKind());
+    assertEquals(Optional.of("uf"), error.getField());
+    assertEquals("state.R5", error.getRule());
+  }
+
+  @Test
   void listHasEveryUfInCodeOrder() {
     List<State.StateInfo> all = State.list();
     assertEquals(27, all.size());

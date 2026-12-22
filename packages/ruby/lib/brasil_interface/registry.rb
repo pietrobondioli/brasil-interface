@@ -108,6 +108,7 @@ module BrasilInterface
     "state.list" => [->(_args, _opts) { State.public_send(:list) }, %w[]],
     "state.listByRegion" => [->(args, _opts) { State.public_send(:list_by_region, *args) }, %w[]],
     "state.getRegions" => [->(_args, _opts) { State.public_send(:get_regions) }, %w[]],
+    "state.getCapital" => [->(args, _opts) { State.public_send(:get_capital, *args) }, %w[]],
     "vin.isValid" => [->(args, opts) { Vin.public_send(:valid?, *args, **opts) }, %w[mode]],
     "voterId.isValid" => [->(args, opts) { VoterId.public_send(:valid?, *args, **opts) }, %w[mode]],
     "voterId.parse" => [->(args, _opts) { VoterId.public_send(:parse, *args) }, %w[]],

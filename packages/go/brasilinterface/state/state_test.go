@@ -102,6 +102,27 @@ func TestEveryRowHasAnOffsetExceptAM(t *testing.T) {
 	}
 }
 
+func TestGetCapitalGivesTheCapitalOfEachUF(t *testing.T) {
+	t.Parallel()
+	cases := []struct{ uf, want string }{
+		{"SP", "São Paulo"}, {"DF", "Brasília"}, {"AC", "Rio Branco"}, {"AM", "Manaus"},
+	}
+	for _, c := range cases {
+		if got, err := state.GetCapital(c.uf); err != nil || got != c.want {
+			t.Errorf("GetCapital(%q) = %q, %v; want %q", c.uf, got, err, c.want)
+		}
+	}
+}
+
+func TestGetCapitalRefusesAnUnknownUF(t *testing.T) {
+	t.Parallel()
+	_, err := state.GetCapital("XX")
+	var lib *brasilinterface.Error
+	if !errors.As(err, &lib) || lib.Kind != brasilinterface.KindInvalidArgument || lib.Field != "uf" {
+		t.Errorf("GetCapital(XX) = %v, want invalid_argument on uf", err)
+	}
+}
+
 func TestListIsTheTwentySevenUFsInCodeOrder(t *testing.T) {
 	t.Parallel()
 	list := state.List()

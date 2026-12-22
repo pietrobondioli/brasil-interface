@@ -43452,6 +43452,267 @@
               "curated": true
             }
           ]
+        },
+        {
+          "id": "state.getCapital",
+          "domain": "state",
+          "op": "getCapital",
+          "slug": "state/getcapital",
+          "kind": "lookup",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "lookup",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Capital da UF, como nome de município. Levanta para UF desconhecida.",
+            "en": "Capital of the UF, as a municipality name. Raises for an unknown UF."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "uf",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_argument",
+              "description": {
+                "pt-BR": "um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.",
+                "en": "a parameter other than the value (option, UF, date) is wrong. It is a programming error.",
+                "es": "un parámetro distinto del valor (opción, UF, fecha) es incorrecto. Es un error de programación."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "preparaenem-capitais",
+              "title": "PrePara ENEM: Capitais do Brasil",
+              "tier": 3,
+              "status": "read"
+            },
+            {
+              "id": "todamateria-capitais",
+              "title": "Toda Matéria: Capitais do Brasil",
+              "tier": 3,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "state.R5",
+              "anchor": "state-r5",
+              "text": {
+                "pt-BR": "Sigla que não é uma das 27 levanta `invalid_argument` com o campo `uf`",
+                "en": "An abbreviation that is not one of the 27 raises `invalid_argument` with field `uf`"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "state.R13",
+              "anchor": "state-r13",
+              "text": {
+                "pt-BR": "Cada UF tem a capital da coluna `capital` de `data.states`. Duas páginas públicas dão a mesma capital nas 27 UFs. O IBGE não foi lido (recusado), e o DTB 2025 confirma os nomes",
+                "en": "Each UF has the capital in the `capital` column of `data.states`. Two public pages give the same capital for all 27 UFs. IBGE was not read (refused), and DTB 2025 confirms the names"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "preparaenem-capitais",
+                  "locator": "tabela UF e capital",
+                  "status": "read",
+                  "title": "PrePara ENEM: Capitais do Brasil",
+                  "tier": 3
+                },
+                {
+                  "id": "todamateria-capitais",
+                  "locator": "tabela UF e capital",
+                  "status": "read",
+                  "title": "Toda Matéria: Capitais do Brasil",
+                  "tier": 3
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "state.getCapital(uf)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "state.get_capital(uf)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "State.getCapital(uf)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "State::getCapital($uf)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "State.GetCapital(uf)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "state.GetCapital(uf)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "state::get_capital(uf)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "State.get_capital(uf)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "state.getCapital(uf)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "State.get_capital(uf)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili state get-capital <uf>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { state } from \"@brasil-interface/core\";\n\nstate.getCapital(\"SP\"); // \"São Paulo\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import state\n\nstate.get_capital(\"SP\")  # \"São Paulo\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.State;\n\nState.getCapital(\"SP\"); // \"São Paulo\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\State;\n\nState::getCapital(\"SP\"); // \"São Paulo\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nState.GetCapital(\"SP\"); // \"São Paulo\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/state\"\n\nstate.GetCapital(\"SP\")  // \"São Paulo\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::state;\n\nstate::get_capital(\"SP\")  // \"São Paulo\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::State.get_capital(\"SP\")  # => \"São Paulo\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/state.dart' as state;\n\nstate.getCapital(\"SP\"); // \"São Paulo\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.State\n\nState.get_capital(\"SP\")  # \"São Paulo\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili state get-capital SP --json\n# \"São Paulo\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "\"São Paulo\"",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"DF\""
+              ],
+              "options": null,
+              "result": "\"Brasília\"",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"AC\""
+              ],
+              "options": null,
+              "result": "\"Rio Branco\"",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"AM\""
+              ],
+              "options": null,
+              "result": "\"Manaus\"",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ZZ\""
+              ],
+              "options": null,
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            }
+          ]
         }
       ]
     },

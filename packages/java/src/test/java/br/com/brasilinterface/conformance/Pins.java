@@ -184,6 +184,7 @@ final class Pins {
   static final Supplier<List<State.StateInfo>> STATE_LIST = State::list;
   static final Function<String, List<State.StateInfo>> STATE_LIST_BY_REGION = State::listByRegion;
   static final Supplier<List<State.RegionInfo>> STATE_GET_REGIONS = State::getRegions;
+  static final Function<String, String> STATE_GET_CAPITAL = State::getCapital;
   static final Function<String, Boolean> VIN_IS_VALID = Vin::isValid;
   static final BiFunction<String, Vin.IsValidOptions, Boolean> VIN_IS_VALID_WITH_OPTIONS =
       Vin::isValid;

@@ -3,7 +3,7 @@
   "domain": "state",
   "status": "draft",
   "specVersion": "0.1.0",
-  "$comment": "Federative units. Lookups and lists read data.states (27 rows, the timezone column is null for AM). getCapital is not contracted: state.R13 is unconfirmed (no source gives the capital flag).",
+  "$comment": "Federative units. Lookups and lists read data.states (27 rows, the timezone column is null for AM). getCapital reads the capital column; state.R13 is consensus of two public pages (IBGE refused).",
   "title": {
     "pt-BR": "Unidades federativas",
     "en": "Federative units"
@@ -200,6 +200,26 @@
       },
       "provenance": "convention",
       "sources": []
+    },
+    {
+      "id": "state.R13",
+      "text": {
+        "pt-BR": "Cada UF tem a capital da coluna `capital` de `data.states`. Duas páginas públicas dão a mesma capital nas 27 UFs. O IBGE não foi lido (recusado), e o DTB 2025 confirma os nomes",
+        "en": "Each UF has the capital in the `capital` column of `data.states`. Two public pages give the same capital for all 27 UFs. IBGE was not read (refused), and DTB 2025 confirms the names"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "preparaenem-capitais",
+          "locator": "tabela UF e capital",
+          "status": "read"
+        },
+        {
+          "id": "todamateria-capitais",
+          "locator": "tabela UF e capital",
+          "status": "read"
+        }
+      ]
     }
   ],
   "functions": {
@@ -349,6 +369,29 @@
         "state.R3"
       ],
       "errors": []
+    },
+    "getCapital": {
+      "kind": "lookup",
+      "summary": {
+        "pt-BR": "Capital da UF, como nome de município. Levanta para UF desconhecida.",
+        "en": "Capital of the UF, as a municipality name. Raises for an unknown UF."
+      },
+      "params": [
+        {
+          "name": "uf",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "state.R5",
+        "state.R13"
+      ],
+      "errors": [
+        "invalid_argument"
+      ]
     }
   },
   "cases": [
@@ -1161,6 +1204,97 @@
       "source": {
         "kind": "convention",
         "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "state.getCapital.0001",
+      "fn": "state.getCapital",
+      "args": [
+        "SP"
+      ],
+      "expect": {
+        "returns": "São Paulo"
+      },
+      "rules": [
+        "state.R13"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "preparaenem-capitais",
+        "locator": "tabela UF e capital, SP"
+      }
+    },
+    {
+      "id": "state.getCapital.0002",
+      "fn": "state.getCapital",
+      "args": [
+        "DF"
+      ],
+      "expect": {
+        "returns": "Brasília"
+      },
+      "rules": [
+        "state.R13"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "preparaenem-capitais",
+        "locator": "tabela UF e capital, DF"
+      }
+    },
+    {
+      "id": "state.getCapital.0003",
+      "fn": "state.getCapital",
+      "args": [
+        "AC"
+      ],
+      "expect": {
+        "returns": "Rio Branco"
+      },
+      "rules": [
+        "state.R13"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "preparaenem-capitais",
+        "locator": "tabela UF e capital, AC"
+      }
+    },
+    {
+      "id": "state.getCapital.0004",
+      "fn": "state.getCapital",
+      "args": [
+        "AM"
+      ],
+      "expect": {
+        "returns": "Manaus"
+      },
+      "rules": [
+        "state.R13"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "preparaenem-capitais",
+        "locator": "tabela UF e capital, AM (no timezone table, but a capital)"
+      }
+    },
+    {
+      "id": "state.getCapital.0005",
+      "fn": "state.getCapital",
+      "args": [
+        "ZZ"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "state.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "state.R5"
       }
     }
   ]

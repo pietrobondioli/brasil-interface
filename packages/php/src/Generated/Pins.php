@@ -254,6 +254,8 @@ final class Pins
         $stateListByRegion = State::listByRegion(...);
         /** @var \Closure(): (list<\BrasilInterface\RegionInfo>) $stateGetRegions */
         $stateGetRegions = State::getRegions(...);
+        /** @var \Closure(string): (string) $stateGetCapital */
+        $stateGetCapital = State::getCapital(...);
         /** @var \Closure(string, \BrasilInterface\Mode=): (bool) $vinIsValid */
         $vinIsValid = Vin::isValid(...);
         /** @var \Closure(string, \BrasilInterface\Mode=): (bool) $voterIdIsValid */
@@ -368,6 +370,7 @@ final class Pins
             $stateList,
             $stateListByRegion,
             $stateGetRegions,
+            $stateGetCapital,
             $vinIsValid,
             $voterIdIsValid,
             $voterIdParse,

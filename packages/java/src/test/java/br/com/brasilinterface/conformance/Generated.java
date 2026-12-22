@@ -150,6 +150,7 @@ final class Generated {
           Map.entry("rg.isValid", Set.of("checkDigit")),
           Map.entry("rg.parse", Set.of()),
           Map.entry("state.getByIbgeCode", Set.of()),
+          Map.entry("state.getCapital", Set.of()),
           Map.entry("state.getCodeByName", Set.of()),
           Map.entry("state.getNameByCode", Set.of()),
           Map.entry("state.getRegions", Set.of()),
@@ -267,6 +268,7 @@ final class Generated {
       case "state.list" -> stateList();
       case "state.listByRegion" -> stateListByRegion(args);
       case "state.getRegions" -> stateGetRegions();
+      case "state.getCapital" -> stateGetCapital(args);
       case "vin.isValid" -> vinIsValid(args, o);
       case "voterId.isValid" -> voterIdIsValid(args, o);
       case "voterId.parse" -> voterIdParse(args);
@@ -851,6 +853,11 @@ final class Generated {
   private static @Nullable Object stateGetRegions() {
     var result = State.getRegions();
     return result.stream().map(Generated::regionInfoJson).toList();
+  }
+
+  private static @Nullable Object stateGetCapital(List<?> args) {
+    var uf = Adapter.text(args, 0);
+    return State.getCapital(uf);
   }
 
   private static @Nullable Object vinIsValid(List<?> args, Map<?, ?> o) {

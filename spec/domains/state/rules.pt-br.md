@@ -1,6 +1,6 @@
 # Unidades da Federação (`state`)
 
-> Catálogo (gerado, não editar): família `territory` · `state.getByIbgeCode` (official, read), `state.getCapital` (consensus, unconfirmed, ainda sem contrato), `state.getCodeByName` (official, read), `state.getNameByCode` (official, read), `state.getRegions` (official, read), `state.getTimezone` (official, read), `state.list` (official, read), `state.listByRegion` (official, read)
+> Catálogo (gerado, não editar): família `territory` · `state.getByIbgeCode` (official, read), `state.getCapital` (consensus, read), `state.getCodeByName` (official, read), `state.getNameByCode` (official, read), `state.getRegions` (official, read), `state.getTimezone` (official, read), `state.list` (official, read), `state.listByRegion` (official, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -62,7 +62,7 @@ Registros (mesmo nome dos campos em todas as linguagens, depois da geração do 
 | `state.R10` | Fuso `-05:00`: AC. A parte do AM a oeste da linha de R11 também é `-05:00` | getTimezone | `lei-12876-2013` (art. 1º, alínea e, itens 1 e 2) | official | read |
 | `state.R11` | O AM tem dois fusos, divididos pela linha que parte de Tabatinga e vai a Porto Acre. Como não há tabela de municípios desse trecho, `getTimezone("AM")` levanta `unsupported` (DEC-118) | getTimezone | `lei-12876-2013` (art. 1º, alíneas c e e); DEC-118 | official | read |
 | `state.R12` | `getTimezone` devolve o deslocamento de Greenwich como texto `-HH:MM`: `-03:00`, `-04:00` ou `-05:00`. Não é nome de fuso IANA | getTimezone | C-SIG-2; DEC-118 | convention | n/a |
-| `state.R13` | Cada UF tem a capital da tabela de capitais abaixo. Os nomes e códigos dos municípios estão confirmados no DTB 2025. A marca de capital não está em nenhuma fonte lida | getCapital | `ibge-dtb-2025` (nomes e códigos conferidos); marca de capital: leitura nossa | consensus | unconfirmed |
+| `state.R13` | Cada UF tem a capital da tabela de capitais abaixo. Duas páginas públicas dão a mesma capital nas 27 UFs. O IBGE não foi lido (recusado), e o DTB 2025 confirma os nomes | getCapital | `preparaenem-capitais`, `todamateria-capitais`; IBGE recusado | consensus | read |
 
 Tabela de UFs (R1, R2, R3, R8 a R11). O fuso é o deslocamento de Greenwich:
 
@@ -162,7 +162,7 @@ Tabela de capitais (R13). O código é o do município no DTB 2025, com 7 dígit
 
 ## Pontos em aberto
 
-1. **Capital** (R13). Nenhuma fonte lida diz que um município é capital. Os nomes e códigos estão confirmados no DTB 2025. Próximo passo: achar um texto federal ou do IBGE que diga quais municípios são capitais.
+1. **Capital** (R13). Duas páginas públicas dão a mesma capital nas 27 UFs (consenso). O IBGE recusou o acesso (403), então a marca de capital do IBGE não foi lida. Próximo passo: ler a página "Cidades e Estados" do IBGE de uma máquina com acesso, ou um texto federal, e confirmar a tabela.
 2. **Amazonas** (R11, DEC-118). Para devolver o fuso certo do AM, falta a tabela de municípios a oeste da linha de Tabatinga e Porto Acre. Até lá, a função é `unsupported`.
 3. **Fernando de Noronha** (art. 2º, alínea a, do decreto, fuso `-02:00`). O arquipélago é de Pernambuco, mas não entra na tabela de UFs. Esta função não o modela.
 4. **Horário de verão.** Nenhuma fonte lida trata dele, e a função não o modela. Pela nossa leitura (não lida), o horário de verão não está em vigor. Próximo passo: ler a regra federal vigente.

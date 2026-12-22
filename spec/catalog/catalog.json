@@ -3584,16 +3584,15 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
-   "sourceStatus": "unconfirmed",
+   "sourceStatus": "read",
    "sources": [
-    "ibge-localidades-api",
-    "decreto-2784-1913",
-    "lei-11662-2008",
-    "lei-12876-2013"
+    "preparaenem-capitais",
+    "todamateria-capitais",
+    "ibge-cidades-e-estados"
    ],
-   "note": "UF list, regions, capitals, time zones."
+   "note": "Capital of each UF, from two public pages that agree (consensus). IBGE refused."
   },
   {
    "id": "state.getCodeByName",

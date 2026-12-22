@@ -159,6 +159,7 @@ const Map<String, List<String>> declared = {
   'rg.isValid': ['checkDigit'],
   'rg.parse': [],
   'state.getByIbgeCode': [],
+  'state.getCapital': [],
   'state.getCodeByName': [],
   'state.getNameByCode': [],
   'state.getRegions': [],
@@ -754,6 +755,10 @@ final Map<String, Entry> registry = {
   'state.getRegions': (a, o) {
     final result = state.getRegions();
     return [for (final r in result) _jsonRegionInfo(r)];
+  },
+  'state.getCapital': (a, o) {
+    final arg0 = a[0]! as String;
+    return state.getCapital(arg0);
   },
   'vin.isValid': (a, o) {
     final arg0 = a[0]! as String;

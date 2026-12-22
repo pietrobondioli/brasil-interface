@@ -1,8 +1,8 @@
 # Copyright 2023-2026 Pietro Bondioli
 defmodule BrasilInterface.State do
   @moduledoc """
-  The 27 federative units: lookups by IBGE code and name, the UTC offset, and the lists
-  (state.R1 to state.R12). `getCapital` is not here: state.R13 is unconfirmed.
+  The 27 federative units: lookups by IBGE code and name, the UTC offset, the capital, and the
+  lists (state.R1 to state.R13).
 
   Lookups never raise for their key: an unknown or malformed key gives `nil`. A bad UF or region
   is `invalid_argument`, and the time zone of AM is `unsupported`.
@@ -74,7 +74,7 @@ defmodule BrasilInterface.State do
   def get_timezone(uf) do
     with {:ok, code} <- state_uf("state.getTimezone", uf) do
       case Enum.find(rows(), &(Enum.at(&1, 1) == code)) do
-        [_ibge, _uf, _name, _region, nil] ->
+        [_ibge, _uf, _name, _region, nil, _capital] ->
           {:error,
            Error.new(
              :unsupported,
@@ -83,7 +83,7 @@ defmodule BrasilInterface.State do
              "state.R11"
            )}
 
-        [_ibge, _uf, _name, _region, timezone] ->
+        [_ibge, _uf, _name, _region, timezone, _capital] ->
           {:ok, timezone}
       end
     end
@@ -94,6 +94,25 @@ defmodule BrasilInterface.State do
   def get_timezone!(uf) do
     uf
     |> get_timezone()
+    |> Error.unwrap!()
+  end
+
+  @doc "The capital of the UF, as a municipality name (state.R5, R13)."
+  @spec get_capital(term()) :: {:ok, String.t()} | {:error, Error.t()}
+  def get_capital(uf) do
+    with {:ok, code} <- state_uf("state.getCapital", uf) do
+      [_ibge, _uf, _name, _region, _timezone, capital] =
+        Enum.find(rows(), &(Enum.at(&1, 1) == code))
+
+      {:ok, capital}
+    end
+  end
+
+  @doc "Like `get_capital/1`, raising on error."
+  @spec get_capital!(term()) :: String.t()
+  def get_capital!(uf) do
+    uf
+    |> get_capital()
     |> Error.unwrap!()
   end
 
@@ -151,8 +170,8 @@ defmodule BrasilInterface.State do
     end
   end
 
-  defp info([ibge_code, uf, name, region, _timezone]),
+  defp info([ibge_code, uf, name, region, _timezone, _capital]),
     do: %Info{ibge_code: ibge_code, uf: uf, name: name, region: region}
 
-  defp region_of([_ibge_code, _uf, _name, region, _timezone]), do: region
+  defp region_of([_ibge_code, _uf, _name, region, _timezone, _capital]), do: region
 end

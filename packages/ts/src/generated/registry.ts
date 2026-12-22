@@ -454,6 +454,10 @@ export const registry: Readonly<Record<string, Entry>> = {
     options: [],
     call: () => state.getRegions(),
   },
+  "state.getCapital": {
+    options: [],
+    call: (a) => state.getCapital(a[0] as string),
+  },
   "vin.isValid": {
     options: ["mode"],
     call: (a, o) => vin.isValid(a[0] as string, o as vin.IsValidOptions),

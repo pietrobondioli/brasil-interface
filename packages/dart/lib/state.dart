@@ -1,6 +1,6 @@
 /// State: the 26 states and the Federal District, by IBGE code, abbreviation or
-/// name, with region and time zone (state.R1 to R12). Every function reads the
-/// fixed tables; none fetches anything.
+/// name, with region, time zone and capital (state.R1 to R13). Every function
+/// reads the fixed tables; none fetches anything.
 ///
 /// Import with a prefix: `import 'package:brasil_interface/state.dart' as state;`
 library;
@@ -63,7 +63,7 @@ final class RegionInfo {
   final String name;
 }
 
-StateInfo _info((String, String, String, String, String?) row) =>
+StateInfo _info((String, String, String, String, String?, String) row) =>
     StateInfo(ibgeCode: row.$1, uf: row.$2, name: row.$3, region: row.$4);
 
 /// The state with this 2-digit IBGE [code], or `null` when the code is
@@ -108,6 +108,14 @@ String getTimezone(String uf) {
     );
   }
   return zone;
+}
+
+/// The capital of the UF [uf], as a municipality name (state.R13). Raises
+/// `invalid_argument` for a bad UF (state.R5). AM has a capital, so it does
+/// not raise `unsupported`.
+String getCapital(String uf) {
+  final code = ufOf('state.getCapital', uf, 'state.R5');
+  return stateStates.firstWhere((r) => r.$2 == code).$6;
 }
 
 /// The 27 states, in ascending IBGE code order (state.R1 to R3).

@@ -16,6 +16,7 @@ __all__ = [
     "RegionInfo",
     "StateInfo",
     "get_by_ibge_code",
+    "get_capital",
     "get_code_by_name",
     "get_name_by_code",
     "get_regions",
@@ -87,6 +88,11 @@ def get_timezone(uf: str) -> str:
             rule="state.R11",
         )
     return row.timezone
+
+
+def get_capital(uf: str) -> str:
+    """Return the capital municipality of the UF (state.R13). Raises for an unknown UF (R5)."""
+    return _BY_UF[uf_of("state.getCapital", uf, "state.R5")].capital
 
 
 def list() -> builtins.list[StateInfo]:
