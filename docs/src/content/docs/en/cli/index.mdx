@@ -1,0 +1,76 @@
+---
+title: "CLI Guide (brasili)"
+description: "How to install and use the brasili command-line tool: --json output, stdin batch mode, and exit codes."
+---
+
+The `brasili` CLI brings every `brasil-interface` function to your terminal using the exact same rules and validation as the libraries.
+
+See the full list of commands in the [CLI Reference](/en/cli/reference/).
+
+## Installation
+
+Install with Cargo or run via the repository's Nix flake:
+
+```sh
+# With Cargo (from the repository)
+cargo install --git https://github.com/pietrobondioli/brasil-interface brasili
+
+# Or inside the repository with Nix
+nix develop .#rust -c cargo run -p brasili -- cpf is-valid 529.982.247-25
+```
+
+## Basic usage
+
+Commands follow `brasili <domain> <op> [arguments] [options]`:
+
+```sh
+brasili cpf is-valid 529.982.247-25
+# true
+
+brasili cnpj is-valid 12.ABC.345/01DE-35
+# true
+
+brasili currency convert-to-words 1234.56
+# mil duzentos e trinta e quatro reais e cinquenta e seis centavos
+
+brasili date is-holiday 2026-07-09 --uf SP
+# true
+```
+
+For record inputs (such as building a Pix BR Code), pass a single JSON object argument:
+
+```sh
+brasili pix-code build '{"pixKey":"123e4567-e12b-12d1-a456-426655440000","merchantName":"Fulano de Tal","merchantCity":"BRASILIA","amount":null,"txid":"***","description":null}'
+```
+
+## Structured output (`--json`)
+
+The global `--json` flag prints structured JSON to stdout:
+
+```sh
+brasili cpf get-info 529.982.247-25 --json
+# {"returns":{"fiscalRegion":"7","states":[]}}
+
+brasili cpf parse 123 --json
+# {"error":{"kind":"invalid_input","function":"cpf.parse","message":"..."}}
+```
+
+## Stdin batch mode (`-`)
+
+Pass `-` as the first argument to stream one input per line from `stdin`. One result line is printed per input line, and the process exits `1` if any line fails:
+
+```sh
+cat cpfs.txt | brasili cpf is-valid - --json | jq -c .
+```
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | Success (every line completed without error) |
+| `1` | Runtime or domain error (for example `invalid_input`, `invalid_check_digit`, or a `stdin` read error) |
+| `2` | CLI usage error (unknown subcommand or missing required argument) |
+
+## Using as an MCP server
+
+Run `brasili mcp` to expose the tools over `stdio` for AI assistants. See the [MCP server guide](/en/mcp/).

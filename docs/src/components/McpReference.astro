@@ -1,0 +1,109 @@
+---
+import { cliMcp, fnHref, mcpGuideHref, type Locale } from '../lib/catalog';
+import { MCP_TOOL_DESC } from '../lib/ui-strings';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const t =
+  locale === 'en'
+    ? {
+        intro: 'All 9 tools exposed by brasili mcp over stdio. By default only the 8 offline tools are active; api_call requires --allow-network and rejects baseUrl.',
+        guideLink: 'Read the MCP setup guide',
+        head: ['Tool', 'Behavior', 'Flags', 'Mapped functions'],
+        offline: 'offline',
+        netFlag: 'requires --allow-network',
+        idempotent: 'idempotent',
+        nonIdempotent: 'random output',
+        blockedOpt: (opt: string) => `${opt} blocked`,
+      }
+    : locale === 'es'
+      ? {
+          intro: 'Las 9 herramientas expuestas por brasili mcp sobre stdio. Por defecto solo las 8 sin conexión están activas; api_call requiere --allow-network y rechaza baseUrl.',
+          guideLink: 'Leer la guía de configuración MCP',
+          head: ['Herramienta', 'Comportamiento', 'Atributos', 'Funciones incluidas'],
+          offline: 'sin red',
+          netFlag: 'requiere --allow-network',
+          idempotent: 'idempotente',
+          nonIdempotent: 'salida aleatoria',
+          blockedOpt: (opt: string) => `${opt} bloqueada`,
+        }
+      : {
+          intro: 'As 9 ferramentas expostas por brasili mcp via stdio. Por padrão só as 8 offline ficam ativas; api_call exige --allow-network e rejeita baseUrl.',
+          guideLink: 'Ler o guia de configuração MCP',
+          head: ['Ferramenta', 'Comportamento', 'Atributos', 'Funções mapeadas'],
+          offline: 'offline',
+          netFlag: 'exige --allow-network',
+          idempotent: 'idempotente',
+          nonIdempotent: 'saída aleatória',
+          blockedOpt: (opt: string) => `${opt} bloqueado`,
+        };
+---
+
+<p>{t.intro} <a href={mcpGuideHref(locale)}>{t.guideLink} →</a></p>
+
+<div class="bi-table-wrap not-content">
+  <table class="bi-table">
+    <thead>
+      <tr>
+        {t.head.map((h) => <th>{h}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {cliMcp.mcpTools.map((tool) => (
+        <tr>
+          <td><code>{tool.name}</code></td>
+          <td>{MCP_TOOL_DESC[tool.name]?.[locale] ?? tool.description}</td>
+          <td>
+            <div class="bi-mcp-flags">
+              <span class={`bi-badge ${tool.requiresNetwork ? 'bi-badge--warm' : 'bi-badge--accent'}`}>
+                {tool.requiresNetwork ? t.netFlag : t.offline}
+              </span>
+              <span class="bi-badge">
+                {tool.idempotent ? t.idempotent : t.nonIdempotent}
+              </span>
+              {tool.strippedOptions.map((opt) => (
+                <span class="bi-badge bi-badge--error">{t.blockedOpt(opt)}</span>
+              ))}
+            </div>
+          </td>
+          <td>
+            <div class="bi-mcp-fns">
+              {tool.functions.map((f) => (
+                <a href={fnHref(locale, f.slug)}><code>{f.id}</code></a>
+              ))}
+            </div>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .bi-mcp-flags {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+
+  .bi-mcp-fns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.6rem;
+    font-size: 0.78rem;
+  }
+
+  .bi-mcp-fns a {
+    color: var(--bi-accent-text);
+    text-decoration: none;
+  }
+
+  .bi-mcp-fns a:hover {
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,336 @@
+/* Styles for TryItWidget and Playground Preact islands (Option A: Brazilian Modernism) */
+
+.bi-try {
+  border: 1px solid var(--bi-border-strong);
+  border-radius: 0.5rem;
+  background-color: var(--bi-surface);
+  padding: 1.1rem 1.2rem;
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.bi-try--standalone {
+  margin-top: 0;
+}
+
+.bi-try-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--bi-border);
+  padding-bottom: 0.65rem;
+}
+
+.bi-try-head strong {
+  font-size: 0.95rem;
+  color: var(--bi-ink);
+}
+
+.bi-try-note {
+  font-size: 0.8rem;
+  color: var(--bi-ink-muted);
+  margin: 0;
+}
+
+.bi-try-warn {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--bi-warm-border);
+  border-radius: 0.35rem;
+  background-color: var(--bi-warm-soft);
+  color: var(--bi-warm-text);
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+
+.bi-try-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bi-try-label {
+  font-size: 0.78rem;
+  color: var(--bi-ink-muted);
+  margin-right: 0.15rem;
+}
+
+.bi-try-chip {
+  appearance: none;
+  border: 1px solid var(--bi-border-strong);
+  border-radius: 0.3rem;
+  background-color: var(--bi-surface-2);
+  color: var(--bi-ink);
+  font-family: var(--sl-font-mono);
+  font-size: 0.74rem;
+  height: 1.65rem;
+  padding: 0 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.bi-try-chip:hover {
+  border-color: var(--bi-accent);
+  color: var(--bi-accent-text);
+}
+
+.bi-try-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bi-try-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+}
+
+.bi-try-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--bi-ink-muted);
+}
+
+.bi-try-field--short {
+  max-width: 14rem;
+}
+
+.bi-try-input,
+.bi-try-select {
+  border: 1px solid var(--bi-border-strong);
+  border-radius: 0.35rem;
+  background-color: var(--bi-bg);
+  color: var(--bi-ink);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.88rem;
+  line-height: 1.3;
+  width: 100%;
+}
+
+.bi-try-input:focus,
+.bi-try-select:focus {
+  outline: 2px solid var(--bi-accent);
+  outline-offset: 1px;
+  border-color: var(--bi-accent);
+}
+
+.bi-try-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.bi-try-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--bi-ink);
+  cursor: pointer;
+}
+
+.bi-try-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--bi-ink-muted);
+}
+
+.bi-try-select-wrap .bi-try-select {
+  width: auto;
+  padding: 0.38rem 0.6rem;
+  font-size: 0.82rem;
+}
+
+.bi-try-btn {
+  appearance: none;
+  border: 1px solid var(--bi-accent);
+  border-radius: 0.35rem;
+  background-color: var(--bi-accent);
+  color: var(--bi-accent-fg);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  margin-inline-start: auto;
+}
+
+.bi-try-btn:hover {
+  background-color: var(--bi-accent-hover);
+  border-color: var(--bi-accent-hover);
+}
+
+.bi-try-out {
+  border: 1px solid var(--bi-border);
+  border-radius: 0.4rem;
+  overflow: hidden;
+  background-color: var(--bi-code-bg);
+  color: var(--bi-code-fg);
+}
+
+.bi-try-out.is-err {
+  border-color: var(--bi-error-border);
+}
+
+.bi-try-out-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--sl-font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #A8A396;
+}
+
+.bi-try-pre {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  background: transparent;
+  color: var(--bi-code-fg);
+}
+
+/* Full-page Playground layout */
+.bi-pg {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  padding: 1.5rem 1.25rem 3.5rem;
+}
+
+.bi-pg-nav {
+  border: 1px solid var(--bi-border);
+  border-radius: 0.5rem;
+  background-color: var(--bi-surface);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.bi-pg-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.bi-pg-group-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--bi-ink-muted);
+  padding: 0 0.5rem 0.25rem;
+}
+
+.bi-pg-domain-btn {
+  appearance: none;
+  border: none;
+  border-radius: 0.3rem;
+  background: transparent;
+  color: var(--bi-ink);
+  font-size: 0.84rem;
+  text-align: left;
+  padding: 0.42rem 0.55rem;
+  cursor: pointer;
+}
+
+.bi-pg-domain-btn:hover {
+  background-color: var(--bi-surface-2);
+}
+
+.bi-pg-domain-btn.is-active {
+  background-color: var(--bi-accent);
+  color: var(--bi-accent-fg);
+  font-weight: 600;
+}
+
+.bi-pg-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.bi-pg-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.bi-pg-head h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  color: var(--bi-ink);
+}
+
+.bi-pg-head p {
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+  color: var(--bi-ink-muted);
+}
+
+.bi-pg-ops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  background-color: var(--bi-surface-2);
+  border: 1px solid var(--bi-border);
+  border-radius: 0.45rem;
+  padding: 0.25rem;
+}
+
+.bi-pg-op-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 0.32rem;
+  background: transparent;
+  color: var(--bi-ink-muted);
+  font-family: var(--sl-font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  height: 2rem;
+  padding: 0 0.75rem;
+  cursor: pointer;
+}
+
+.bi-pg-op-tab:hover {
+  color: var(--bi-ink);
+  background-color: var(--bi-surface);
+}
+
+.bi-pg-op-tab.is-active {
+  background-color: var(--bi-accent);
+  color: var(--bi-accent-fg);
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .bi-pg {
+    grid-template-columns: 1fr;
+  }
+
+  .bi-try-btn {
+    margin-inline-start: 0;
+  }
+}

@@ -1,0 +1,75 @@
+---
+title: "MCP Server Guide"
+description: "Configure brasili mcp in Claude Desktop, Claude Code, Cursor or Orca. Offline by default with baseUrl protection."
+---
+
+import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+
+`brasili mcp` starts a **Model Context Protocol (MCP)** server over `stdio`. It lets AI assistants validate Brazilian documents, check digits, build Pix payloads and look up holidays deterministically instead of guessing.
+
+See all 9 tools in the [MCP Tools reference](/en/mcp/tools/).
+
+## Client setup
+
+<Tabs syncKey="mcp-client">
+  <TabItem label="Claude Desktop">
+    Add to `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "brasil-interface": {
+      "command": "brasili",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+  </TabItem>
+  <TabItem label="Claude Code">
+    Run in your terminal:
+
+```sh
+claude mcp add brasili -- brasili mcp
+```
+  </TabItem>
+  <TabItem label="Cursor">
+    Add to `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "brasil-interface": {
+      "command": "brasili",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+  </TabItem>
+  <TabItem label="Orca">
+    Register a `stdio` MCP server with:
+
+```json
+{
+  "name": "brasil-interface",
+  "command": "brasili",
+  "args": ["mcp"]
+}
+```
+  </TabItem>
+</Tabs>
+
+## Structured output & annotations
+
+Every tool publishes an `outputSchema` and returns `structuredContent` alongside a JSON text fallback for older clients. All tools declare `readOnly: true` and `destructive: false`; only `generate` is non-idempotent (returns random test values).
+
+## Security: offline by default
+
+<Aside type="caution" title="Network access is explicit opt-in">
+By default, `brasili mcp` exposes only the **8 offline tools** (`validate`, `format`, `parse`, `generate`, `inspect`, `lookup`, `convert`, `build`). It makes zero network requests.
+</Aside>
+
+- **Opt-in network (`--allow-network`):** `api_call` (IBGE and BCB SGS) is only offered when launched with `brasili mcp --allow-network`.
+- **`baseUrl` is blocked:** even with `--allow-network`, the server strips `baseUrl` from tool schemas and rejects calls that try to set it, preventing requests from being redirected to internal hosts.
+- **Clear error shape:** failures return `isError: true` with `{"error": {"kind", "function", "message"}}`.

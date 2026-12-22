@@ -6,117 +6,48 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const isEn = locale === 'en';
 
-interface LangCard {
-  label: string;
-  call: string;
-  pkgCore: string;
-  pkgApis: string;
-  errorStyle: string;
-  floor: string;
-}
+const copy =
+  locale === 'en'
+    ? {
+        title: 'Pick your language once',
+        sub: 'Every function page remembers your choice across all 10 languages and the CLI.',
+        pkgLabel: 'package',
+        errLabel: 'errors',
+      }
+    : locale === 'es'
+      ? {
+          title: 'Elige tu lenguaje una sola vez',
+          sub: 'Cada página recuerda tu elección entre los 10 lenguajes y la CLI.',
+          pkgLabel: 'paquete',
+          errLabel: 'errores',
+        }
+      : {
+          title: 'Escolha sua linguagem uma vez',
+          sub: 'Todas as páginas lembram sua preferência entre as 10 linguagens e a CLI.',
+          pkgLabel: 'pacote',
+          errLabel: 'erros',
+        };
 
-const langs: LangCard[] = [
-  {
-    label: 'TypeScript',
-    call: 'cpf.isValid',
-    pkgCore: '@brasil-interface/core',
-    pkgApis: '@brasil-interface/apis',
-    errorStyle: 'BrasilInterfaceError',
-    floor: 'ESM / Web standard',
-  },
-  {
-    label: 'Python',
-    call: 'cpf.is_valid',
-    pkgCore: 'brasil_interface',
-    pkgApis: 'brasil_interface_apis',
-    errorStyle: 'BrasilInterfaceError (StrEnum)',
-    floor: 'Python 3.11+',
-  },
-  {
-    label: 'Java',
-    call: 'Cpf.isValid',
-    pkgCore: 'br.com.brasil-interface:core',
-    pkgApis: 'br.com.brasil-interface:apis',
-    errorStyle: 'BrasilInterfaceException',
-    floor: 'Java 17+ (records)',
-  },
-  {
-    label: 'PHP',
-    call: 'Cpf::isValid',
-    pkgCore: 'BrasilInterface',
-    pkgApis: 'BrasilInterface\\Apis',
-    errorStyle: 'BrasilInterfaceException',
-    floor: 'PHP 8.1+ (backed enums)',
-  },
-  {
-    label: 'C#',
-    call: 'Cpf.IsValid',
-    pkgCore: 'BrasilInterface',
-    pkgApis: 'BrasilInterface.Apis',
-    errorStyle: 'BrasilInterfaceException',
-    floor: '.NET / C# records',
-  },
-  {
-    label: 'Go',
-    call: 'cpf.IsValid',
-    pkgCore: 'brasilinterface/cpf',
-    pkgApis: 'brasilinterface-apis',
-    errorStyle: '*Error (errors.Is)',
-    floor: 'Go stdlib only',
-  },
-  {
-    label: 'Rust',
-    call: 'cpf::is_valid',
-    pkgCore: 'brasil_interface',
-    pkgApis: 'brasil_interface_apis',
-    errorStyle: 'Result<T, Error>',
-    floor: 'Rust stable, 0 net deps',
-  },
-  {
-    label: 'Ruby',
-    call: 'Cpf.valid?',
-    pkgCore: 'brasil_interface',
-    pkgApis: 'brasil_interface-apis',
-    errorStyle: 'BrasilInterface::Error',
-    floor: 'Ruby 3.2+ (Data)',
-  },
-  {
-    label: 'Dart',
-    call: 'cpf.isValid',
-    pkgCore: 'brasil_interface',
-    pkgApis: 'brasil_interface_apis',
-    errorStyle: 'BrasilInterfaceException',
-    floor: 'Dart 3.0+ (final class)',
-  },
-  {
-    label: 'Elixir',
-    call: 'Cpf.valid?',
-    pkgCore: 'brasil_interface',
-    pkgApis: 'brasil_interface_apis',
-    errorStyle: '{:error, %Error{}}',
-    floor: 'Elixir / OTP',
-  },
-  {
-    label: 'CLI',
-    call: 'brasili cpf is-valid',
-    pkgCore: 'brasili (--json / stdin -)',
-    pkgApis: 'brasili mcp --allow-network',
-    errorStyle: 'Exit codes 0 / 1 / 2',
-    floor: 'Rust binary + MCP stdio',
-  },
+const langs = [
+  { label: 'TypeScript', call: 'cpf.isValid', pkg: '@brasil-interface/core', err: 'BrasilInterfaceError', floor: 'ESM / Browser' },
+  { label: 'Python', call: 'cpf.is_valid', pkg: 'brasil_interface', err: 'BrasilInterfaceError', floor: 'Python 3.11+' },
+  { label: 'Java', call: 'Cpf.isValid', pkg: 'br.com.brasil-interface:core', err: 'BrasilInterfaceException', floor: 'Java 17+' },
+  { label: 'PHP', call: 'Cpf::isValid', pkg: 'BrasilInterface', err: 'BrasilInterfaceException', floor: 'PHP 8.1+' },
+  { label: 'C#', call: 'Cpf.IsValid', pkg: 'BrasilInterface', err: 'BrasilInterfaceException', floor: '.NET' },
+  { label: 'Go', call: 'cpf.IsValid', pkg: 'brasilinterface/cpf', err: '*Error (errors.Is)', floor: 'Go stdlib' },
+  { label: 'Rust', call: 'cpf::is_valid', pkg: 'brasil_interface', err: 'Result<T, Error>', floor: 'Rust stable' },
+  { label: 'Ruby', call: 'Cpf.valid?', pkg: 'brasil_interface', err: 'BrasilInterface::Error', floor: 'Ruby 3.2+' },
+  { label: 'Dart', call: 'cpf.isValid', pkg: 'brasil_interface', err: 'BrasilInterfaceException', floor: 'Dart 3.0+' },
+  { label: 'Elixir', call: 'Cpf.valid?', pkg: 'brasil_interface', err: '{:error, %Error{}}', floor: 'Elixir / OTP' },
+  { label: 'CLI', call: 'brasili cpf is-valid', pkg: 'brasili (--json)', err: '0 / 1 / 2', floor: 'CLI + MCP' },
 ];
 ---
 
 <section class="bi-section" id="languages">
   <div class="bi-section-head">
-    <h2>{isEn ? '10 languages + CLI from one contract' : '10 linguagens + CLI a partir de um contrato'}</h2>
-    <p>
-      {isEn
-        ? 'Select a language to sync code examples across every reference page (stored in localStorage).'
-        : 'Selecione uma linguagem para sincronizar os exemplos de código em todas as páginas de referência (salvo em localStorage).'}
-    </p>
+    <h2>{copy.title}</h2>
+    <p>{copy.sub}</p>
   </div>
 
   <div class="bi-matrix-grid not-content" data-lang-matrix>
@@ -133,8 +64,8 @@ const langs: LangCard[] = [
         </div>
         <code class="bi-matrix-call">{item.call}</code>
         <div class="bi-matrix-meta">
-          <span>core: <code>{item.pkgCore}</code></span>
-          <span>err: <code>{item.errorStyle}</code></span>
+          <span>{copy.pkgLabel}: <code>{item.pkg}</code></span>
+          <span>{copy.errLabel}: <code>{item.err}</code></span>
         </div>
       </button>
     ))}
@@ -187,7 +118,7 @@ const langs: LangCard[] = [
     gap: 1px;
     background-color: var(--bi-border);
     border: 1px solid var(--bi-border);
-    border-radius: 0.5rem;
+    border-radius: 0.55rem;
     overflow: hidden;
   }
 
@@ -202,16 +133,16 @@ const langs: LangCard[] = [
     flex-direction: column;
     gap: 0.45rem;
     color: var(--bi-ink);
-    transition: background-color 120ms ease;
+    transition: background-color 120ms ease, color 120ms ease;
   }
 
   .bi-matrix-cell:hover {
-    background-color: var(--bi-surface-elevated);
+    background-color: var(--bi-surface-2);
   }
 
   .bi-matrix-cell.is-selected {
-    background-color: var(--bi-emerald-soft);
-    box-shadow: inset 0 -2px 0 var(--bi-emerald);
+    background-color: var(--bi-accent);
+    color: var(--bi-accent-fg);
   }
 
   .bi-matrix-top {
@@ -232,10 +163,17 @@ const langs: LangCard[] = [
     white-space: nowrap;
   }
 
+  .bi-matrix-cell.is-selected .bi-matrix-floor,
+  .bi-matrix-cell.is-selected .bi-matrix-meta,
+  .bi-matrix-cell.is-selected .bi-matrix-meta code,
+  .bi-matrix-cell.is-selected .bi-matrix-call {
+    color: var(--bi-accent-fg);
+  }
+
   .bi-matrix-call {
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--bi-emerald-ink);
+    color: var(--bi-accent-text);
     background: transparent;
     padding: 0;
   }

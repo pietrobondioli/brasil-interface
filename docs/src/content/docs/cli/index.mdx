@@ -1,0 +1,76 @@
+---
+title: "Guia da CLI (brasili)"
+description: "Como instalar e usar a ferramenta de linha de comando brasili: saída --json, modo lote via stdin e códigos de saída."
+---
+
+A CLI `brasili` leva todas as funções do `brasil-interface` para o terminal, com as mesmas regras e validações das bibliotecas.
+
+Veja também a lista completa de comandos na [Referência da CLI](/cli/referencia/).
+
+## Instalação
+
+Você pode compilar com Cargo ou rodar pelo Nix flake do repositório:
+
+```sh
+# Via Cargo (direto do repositório)
+cargo install --git https://github.com/pietrobondioli/brasil-interface brasili
+
+# Ou dentro do repositório com Nix
+nix develop .#rust -c cargo run -p brasili -- cpf is-valid 529.982.247-25
+```
+
+## Uso básico
+
+O formato é `brasili <dominio> <operacao> [argumentos] [opcoes]`:
+
+```sh
+brasili cpf is-valid 529.982.247-25
+# true
+
+brasili cnpj is-valid 12.ABC.345/01DE-35
+# true
+
+brasili currency convert-to-words 1234.56
+# mil duzentos e trinta e quatro reais e cinquenta e seis centavos
+
+brasili date is-holiday 2026-07-09 --uf SP
+# true
+```
+
+Para entradas de objeto (como montar um Pix), passe um JSON como argumento único:
+
+```sh
+brasili pix-code build '{"pixKey":"123e4567-e12b-12d1-a456-426655440000","merchantName":"Fulano de Tal","merchantCity":"BRASILIA","amount":null,"txid":"***","description":null}'
+```
+
+## Saída estruturada (`--json`)
+
+A flag global `--json` imprime o resultado em JSON na saída padrão:
+
+```sh
+brasili cpf get-info 529.982.247-25 --json
+# {"returns":{"fiscalRegion":"7","states":[]}}
+
+brasili cpf parse 123 --json
+# {"error":{"kind":"invalid_input","function":"cpf.parse","message":"..."}}
+```
+
+## Processamento em lote via stdin (`-`)
+
+Passe `-` como primeiro argumento para ler uma entrada por linha da entrada padrão (`stdin`). O comando imprime uma linha de resultado para cada linha lida e sai com código `1` se alguma falhar:
+
+```sh
+cat cpfs.txt | brasili cpf is-valid - --json | jq -c .
+```
+
+## Códigos de saída
+
+| Código | Significado |
+|---|---|
+| `0` | Sucesso (todas as linhas processadas sem erro) |
+| `1` | Erro de execução ou de validação (por exemplo `invalid_input`, `invalid_check_digit` ou falha ao ler `stdin`) |
+| `2` | Erro de uso da CLI (subcomando desconhecido ou argumento obrigatório ausente) |
+
+## Usando como servidor MCP
+
+O comando `brasili mcp` inicia um servidor MCP sobre `stdio` para assistentes de IA. Consulte o [Guia do servidor MCP](/mcp/).

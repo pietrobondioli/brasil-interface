@@ -8,10 +8,12 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@astrojs/preact": "^6.1.7",
     "@astrojs/starlight": "0.43.3",
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@fontsource/ibm-plex-sans": "^5.3.1",
-    "astro": "7.5.2"
+    "astro": "7.5.2",
+    "preact": "^11.3.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

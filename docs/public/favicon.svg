@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
   <style>
-    path, rect { stroke: #0B6E4F; }
-    .dot { fill: #0B6E4F; stroke: none; }
+    path { stroke: #14532D; }
+    .dot { fill: #14532D; stroke: none; }
     @media (prefers-color-scheme: dark) {
-      path, rect { stroke: #34D399; }
-      .dot { fill: #34D399; }
+      path { stroke: #4ADE80; }
+      .dot { fill: #4ADE80; }
     }
   </style>
   <path d="M12.5 5H6.5V27H12.5" stroke-width="3" stroke-linecap="square"/>

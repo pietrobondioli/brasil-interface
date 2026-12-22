@@ -1,0 +1,159 @@
+import * as boleto from '@brasil-interface/core/boleto';
+import * as cnh from '@brasil-interface/core/cnh';
+import * as cnpj from '@brasil-interface/core/cnpj';
+import * as cpf from '@brasil-interface/core/cpf';
+import * as currency from '@brasil-interface/core/currency';
+import * as date from '@brasil-interface/core/date';
+import * as ie from '@brasil-interface/core/ie';
+import * as pis from '@brasil-interface/core/pis';
+import * as pixCode from '@brasil-interface/core/pix-code';
+import * as renavam from '@brasil-interface/core/renavam';
+import * as voterId from '@brasil-interface/core/voter-id';
+import { BrasilInterfaceError } from '@brasil-interface/core';
+
+export interface RunInput {
+  value: string;
+  uf: string;
+  asOf: string;
+  year: string;
+  obfuscate: boolean;
+  formatted: boolean;
+  mode: 'permissive' | 'strict';
+  fourteen: 'quatorze' | 'catorze';
+  pixKey: string;
+  merchantName: string;
+  merchantCity: string;
+  amount: string;
+  txid: string;
+  description: string;
+}
+
+export type RunResult =
+  | { ok: true; value: unknown }
+  | { ok: false; kind: string; message: string };
+
+export const OFFLINE_DOMAINS = new Set([
+  'cpf',
+  'cnpj',
+  'pis',
+  'cnh',
+  'voterId',
+  'renavam',
+  'ie',
+  'municipality',
+  'currency',
+  'date',
+  'pixCode',
+  'boleto',
+]);
+
+async function runCore(domain: string, op: string, i: RunInput): Promise<unknown> {
+  const key = `${domain}.${op}`;
+  switch (key) {
+    case 'cpf.isValid':
+      return cpf.isValid(i.value);
+    case 'cpf.format':
+      return cpf.format(i.value, { obfuscate: i.obfuscate });
+    case 'cpf.parse':
+      return cpf.parse(i.value);
+    case 'cpf.generate':
+      return cpf.generate({ formatted: i.formatted });
+    case 'cpf.getInfo':
+      return cpf.getInfo(i.value);
+    case 'cnpj.isValid':
+      return cnpj.isValid(i.value);
+    case 'cnpj.format':
+      return cnpj.format(i.value);
+    case 'cnpj.parse':
+      return cnpj.parse(i.value);
+    case 'cnpj.generate':
+      return cnpj.generate({ formatted: i.formatted });
+    case 'pis.isValid':
+      return pis.isValid(i.value);
+    case 'pis.format':
+      return pis.format(i.value);
+    case 'pis.parse':
+      return pis.parse(i.value);
+    case 'pis.generate':
+      return pis.generate({ formatted: i.formatted });
+    case 'cnh.isValid':
+      return cnh.isValid(i.value);
+    case 'cnh.parse':
+      return cnh.parse(i.value);
+    case 'cnh.generate':
+      return cnh.generate();
+    case 'voterId.isValid':
+      return voterId.isValid(i.value, { mode: i.mode });
+    case 'voterId.parse':
+      return voterId.parse(i.value);
+    case 'voterId.generate':
+      return voterId.generate();
+    case 'voterId.getInfo':
+      return voterId.getInfo(i.value);
+    case 'renavam.isValid':
+      return renavam.isValid(i.value);
+    case 'renavam.generate':
+      return renavam.generate();
+    case 'ie.isValid':
+      return ie.isValid(i.value, i.uf.trim().toUpperCase(), { mode: i.mode });
+    case 'ie.format':
+      return ie.format(i.value, i.uf.trim().toUpperCase());
+    case 'ie.parse':
+      return ie.parse(i.value, i.uf.trim().toUpperCase());
+    case 'municipality.getByCode': {
+      const municipality = await import('@brasil-interface/core/municipality');
+      return municipality.getByCode(i.value);
+    }
+    case 'municipality.getCodeByName': {
+      const municipality = await import('@brasil-interface/core/municipality');
+      return municipality.getCodeByName(i.value, i.uf.trim().toUpperCase());
+    }
+    case 'currency.format':
+      return currency.format(i.value);
+    case 'currency.convertToWords':
+      return currency.convertToWords(i.value, { fourteen: i.fourteen });
+    case 'date.isHoliday':
+      return date.isHoliday(i.value, i.uf.trim() ? { uf: i.uf.trim().toUpperCase() } : undefined);
+    case 'date.getHolidays': {
+      const parsedYear = Number.parseInt(i.year.trim(), 10);
+      return date.getHolidays(parsedYear, i.uf.trim() ? { uf: i.uf.trim().toUpperCase() } : undefined);
+    }
+    case 'pixCode.isValid':
+      return pixCode.isValid(i.value);
+    case 'pixCode.getInfo':
+      return pixCode.getInfo(i.value);
+    case 'pixCode.build':
+      return pixCode.build({
+        pixKey: i.pixKey,
+        merchantName: i.merchantName,
+        merchantCity: i.merchantCity,
+        amount: i.amount.trim() ? i.amount.trim() : null,
+        txid: i.txid.trim() ? i.txid.trim() : null,
+        description: i.description.trim() ? i.description.trim() : null,
+      });
+    case 'boleto.isValid':
+      return boleto.isValid(i.value);
+    case 'boleto.parse':
+      return boleto.parse(i.value);
+    case 'boleto.getInfo':
+      return boleto.getInfo(i.value, i.asOf.trim() ? { asOf: i.asOf.trim() } : undefined);
+    default:
+      throw new Error(`Unsupported offline operation: ${key}`);
+  }
+}
+
+export async function executeOffline(domain: string, op: string, input: RunInput): Promise<RunResult> {
+  try {
+    const value = await runCore(domain, op, input);
+    return { ok: true, value };
+  } catch (err) {
+    if (err instanceof BrasilInterfaceError) {
+      return { ok: false, kind: err.kind, message: err.message };
+    }
+    return {
+      ok: false,
+      kind: 'error',
+      message: err instanceof Error ? err.message : String(err),
+    };
+  }
+}

@@ -1,7 +1,7 @@
-"""Starlight docs backend: JSON data layer + thin MDX pages for PT-BR and EN.
+"""Starlight docs backend: JSON data layer + thin MDX pages for PT-BR, EN and ES.
 
-PT-BR is the root locale and normative (C-DOC-1); EN lives under en/. Signatures and
-naming come from naming.json through names.py. Run through tools.codegen.main.
+PT-BR is the root locale and normative (C-DOC-1); EN lives under en/ and ES under es/.
+Signatures and naming come from naming.json through names.py. Run through tools.codegen.main.
 """
 
 import json
@@ -10,6 +10,7 @@ from collections.abc import Callable
 from typing import Any, NotRequired, TypedDict, cast
 
 from tools.codegen import model, names
+from tools.codegen.langs._docs_cli_mcp import build_cli_mcp
 from tools.codegen.langs._docs_snippets import LANG_SPECS, SEPARATOR, SnippetCtx, build_examples, build_snippets
 
 
@@ -46,57 +47,81 @@ TIER_SECONDARY = 2
 INDEX_META = {
     "pt-BR": (
         "brasil-interface",
-        "Documentos, pagamentos e dados do Brasil. Uma especificação, 10 linguagens, provada em Lean 4.",
+        "Valide, formate e leia documentos, Pix e boletos do Brasil em 10 linguagens e no navegador.",
     ),
     "en": (
         "brasil-interface",
-        "Brazilian documents, payments and public data. One spec, 10 languages, proven in Lean 4.",
+        "Validate, format and parse Brazilian documents, Pix and boletos across 10 languages and the browser.",
+    ),
+    "es": (
+        "brasil-interface",
+        "Valida, formatea y lee documentos, Pix y boletos de Brasil en 10 lenguajes y en el navegador.",
     ),
 }
 
-# C-ERR-1 and C-ERR-2 meanings.
+CLI_REF_META = {
+    "pt-BR": ("Referência da CLI", "Todos os comandos e flags gerados para a CLI brasili."),
+    "en": ("CLI Reference", "Every generated command and flag for the brasili CLI."),
+    "es": ("Referencia de la CLI", "Todos los comandos y opciones generados para la CLI brasili."),
+}
+
+MCP_REF_META = {
+    "pt-BR": ("Ferramentas MCP", "Todas as ferramentas expostas por brasili mcp, anotações e funções mapeadas."),
+    "en": ("MCP Tools", "Every tool exposed by brasili mcp, with annotations and mapped functions."),
+    "es": ("Herramientas MCP", "Todas las herramientas expuestas por brasili mcp, anotaciones y funciones."),
+}
+
+# C-ERR-1 and C-ERR-2 meanings in all three site locales.
 ERRORS = {
     "invalid_input": {
         "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
         "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+        "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización.",
     },
     "invalid_check_digit": {
         "pt-BR": "o formato está certo, mas o dígito verificador está errado.",
         "en": "the shape is right, but the check digit is wrong.",
+        "es": "el formato es correcto, pero el dígito verificador no coincide.",
     },
     "invalid_argument": {
         "pt-BR": "um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.",
         "en": "a parameter other than the value (option, UF, date) is wrong. It is a programming error.",
+        "es": "un parámetro distinto del valor (opción, UF, fecha) es incorrecto. Es un error de programación.",
     },
     "unsupported": {
-        "pt-BR": "o valor é bem formado, mas a biblioteca não tem regra ou dado para ele de propósito "
-        "(suspensão com `DEC-n`).",
-        "en": "the value is well formed, but the library has no rule or data for it on purpose "
-        "(a hold, named by a `DEC-n`).",
+        "pt-BR": "o valor é bem formado, mas a biblioteca não tem regra ou dado para ele de propósito.",
+        "en": "the value is well formed, but the library intentionally has no rule or data for it.",
+        "es": "el valor está bien formado, pero la biblioteca no tiene regla ni datos para él de forma deliberada.",
     },
     "out_of_range": {
         "pt-BR": "valor numérico ou de data fora da faixa suportada.",
         "en": "a numeric or date value is outside the supported range.",
+        "es": "valor numérico o de fecha fuera del rango admitido.",
     },
     "network": {
         "pt-BR": "a conexão falhou (DNS, TLS ou rede).",
         "en": "the connection failed (DNS, TLS or network).",
+        "es": "la conexión falló (DNS, TLS o red).",
     },
     "timeout": {
         "pt-BR": "a resposta não chegou inteira dentro de `timeout`.",
         "en": "the whole reply did not arrive within `timeout`.",
+        "es": "la respuesta no llegó completa dentro de `timeout`.",
     },
     "not_found": {
         "pt-BR": "a API respondeu 404.",
         "en": "the API answered 404.",
+        "es": "la API respondió 404.",
     },
     "rate_limited": {
         "pt-BR": "a API respondeu 429. O erro traz `retryAfter` quando a resposta informa a espera.",
         "en": "the API answered 429. The error has `retryAfter` when the reply says how long to wait.",
+        "es": "la API respondió 429. El error incluye `retryAfter` cuando la respuesta indica la espera.",
     },
     "upstream": {
         "pt-BR": "a API respondeu outro status, um redirecionamento, ou um corpo fora do formato esperado.",
         "en": "the API answered another status, a redirect, or a body outside the expected shape.",
+        "es": "la API respondió otro estado, una redirección o un cuerpo fuera del formato esperado.",
     },
 }
 
@@ -325,7 +350,7 @@ def _build_sources(domains: list[model.Domain]) -> dict[str, Any]:
 
 
 def _build_stats(domains: list[model.Domain]) -> dict[str, Any]:
-    """Compute live, verifiable repository counts for the landing page metrics strip."""
+    """Compute live, verifiable repository counts for docs pages."""
     spec_dirs = [p for p in (model.ROOT / "spec/domains").iterdir() if p.is_dir()]
     total_cases = sum(len(model.cases(d.id)) for d in domains)
     funcs = [fn for d in domains for fn in d.functions]
@@ -354,63 +379,74 @@ def _build_stats(domains: list[model.Domain]) -> dict[str, Any]:
     }
 
 
-def _function_mdx(locale: str, fn: model.Function, import_prefix: str) -> str:
-    """Return a thin MDX wrapper that delegates rendering to FunctionPage.astro."""
+def _wrapper_mdx(meta: tuple[str, str], component: str, import_path: str, props: str, *, splash: bool = False) -> str:
+    """Return a thin MDX wrapper that renders a single hand-written Astro component."""
+    front = [
+        "---",
+        f"title: {json.dumps(meta[0], ensure_ascii=False)}",
+        f"description: {json.dumps(meta[1], ensure_ascii=False)}",
+    ]
+    if splash:
+        front.append("template: splash")
+    front.append("---")
     return "\n".join(
         [
-            "---",
-            f"title: {json.dumps(fn.id)}",
-            f"description: {json.dumps(fn.summary[locale], ensure_ascii=False)}",
-            "---",
+            *front,
             f"{{/* {model.HEADER} */}}",
             "",
-            f'import FunctionPage from "{import_prefix}/components/FunctionPage.astro";',
+            f'import {component} from "{import_path}";',
             "",
-            f'<FunctionPage locale="{locale}" domain="{fn.domain}" op="{fn.op}" />',
+            f"<{component} {props} />",
             "",
         ]
     )
 
 
-def _index_mdx(locale: str, import_prefix: str) -> str:
-    """Return the thin MDX splash landing page wrapper for one locale."""
-    title, desc = INDEX_META[locale]
-    return "\n".join(
-        [
-            "---",
-            f"title: {json.dumps(title)}",
-            f"description: {json.dumps(desc, ensure_ascii=False)}",
-            "template: splash",
-            "---",
-            f"{{/* {model.HEADER} */}}",
-            "",
-            f'import LandingPage from "{import_prefix}/components/LandingPage.astro";',
-            "",
-            f'<LandingPage locale="{locale}" />',
-            "",
-        ]
-    )
-
-
-# locale -> (content subdirectory under SITE, folder for function pages, relative import path to docs/src)
+# locale -> (sub dir under SITE, function folder, fn import prefix, index import prefix, cli ref rel, mcp ref rel)
 PAGES = {
-    "pt-BR": ("", "funcoes", "../../../.."),
-    "en": ("en/", "functions", "../../../../.."),
+    "pt-BR": ("", "funcoes", "../../../..", "../..", "cli/referencia.mdx", "mcp/ferramentas.mdx"),
+    "en": ("en/", "functions", "../../../../..", "../../..", "cli/reference.mdx", "mcp/tools.mdx"),
+    "es": ("es/", "funciones", "../../../../..", "../../..", "cli/referencia.mdx", "mcp/herramientas.mdx"),
 }
-INDEX_IMPORTS = {"pt-BR": "../..", "en": "../../.."}
 
 
 def render(domains: list[model.Domain]) -> dict[str, str]:
-    """Render generated JSON data files, thin function MDX pages, and splash index pages."""
+    """Render generated JSON data files and thin MDX pages for PT-BR, EN and ES."""
     files: dict[str, str] = {
         f"{DATA_DIR}/catalog.json": json.dumps(_build_catalog(domains), ensure_ascii=False, indent=2) + "\n",
         f"{DATA_DIR}/stats.json": json.dumps(_build_stats(domains), ensure_ascii=False, indent=2) + "\n",
         f"{DATA_DIR}/sources.json": json.dumps(_build_sources(domains), ensure_ascii=False, indent=2) + "\n",
+        f"{DATA_DIR}/cli-mcp.json": json.dumps(build_cli_mcp(domains, CLI_COMMAND), ensure_ascii=False, indent=2)
+        + "\n",
     }
-    for locale, (sub, folder, fn_import) in PAGES.items():
+    for locale, (sub, folder, fn_imp, idx_imp, cli_rel, mcp_rel) in PAGES.items():
         base = f"{SITE}/{sub}"
+        summary_key = "en" if locale == "en" else "pt-BR"
         for d in domains:
             for fn in d.functions:
-                files[f"{base}{folder}/{fn.domain}/{fn.op}.mdx"] = _function_mdx(locale, fn, fn_import)
-        files[f"{base}index.mdx"] = _index_mdx(locale, INDEX_IMPORTS[locale])
+                meta = (fn.id, fn.summary[summary_key])
+                props = f'locale="{locale}" domain="{fn.domain}" op="{fn.op}"'
+                files[f"{base}{folder}/{fn.domain}/{fn.op}.mdx"] = _wrapper_mdx(
+                    meta, "FunctionPage", f"{fn_imp}/components/FunctionPage.astro", props
+                )
+        files[f"{base}index.mdx"] = _wrapper_mdx(
+            INDEX_META[locale],
+            "LandingPage",
+            f"{idx_imp}/components/LandingPage.astro",
+            f'locale="{locale}"',
+            splash=True,
+        )
+        ref_imp = f"{idx_imp}/.." if sub else "../../.."
+        files[f"{base}{cli_rel}"] = _wrapper_mdx(
+            CLI_REF_META[locale],
+            "CliReference",
+            f"{ref_imp}/components/CliReference.astro",
+            f'locale="{locale}"',
+        )
+        files[f"{base}{mcp_rel}"] = _wrapper_mdx(
+            MCP_REF_META[locale],
+            "McpReference",
+            f"{ref_imp}/components/McpReference.astro",
+            f'locale="{locale}"',
+        )
     return files

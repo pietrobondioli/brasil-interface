@@ -1,6 +1,8 @@
 ---
 import { Aside, Code, TabItem, Tabs } from '@astrojs/starlight/components';
-import { getFunction, type Locale } from '../lib/catalog';
+import { fnHref, getFunction, specText, type Locale } from '../lib/catalog';
+import { OFFLINE_RUNNER_LABELS } from '../lib/ui-strings';
+import TryItWidget from './TryItWidget';
 
 interface Props {
   locale: Locale;
@@ -10,123 +12,144 @@ interface Props {
 
 const { locale, domain: domainId, op } = Astro.props;
 const { domain, fn } = getFunction(domainId, op);
-const isEn = locale === 'en';
+const isOffline = fn.package === 'core';
+const runnerT = OFFLINE_RUNNER_LABELS[locale];
 
-const labels = isEn
-  ? {
-      coreBadge: 'core · 0 deps · offline',
-      apisBadge: 'apis · network',
-      officialBadge: 'official',
-      consensusBadge: 'consensus',
-      proofPill: 'Lean 4 proof',
-      specLink: 'Normative spec (PT-BR)',
-      citedSources: (n: number) => `${n} cited source${n === 1 ? '' : 's'}`,
-      officialDesc:
-        'Every normative rule of this function rests on a Tier 1 source (law, decree, resolution, official manual or STF ruling).',
-      consensusDesc:
-        'At least one rule rests only on Tier 2 sources (open-data validators, acquirer/ERP docs, secondary guides).',
-      testOnly: 'Test data only. A generated value can match a real person or record.',
-      usage: 'Usage',
-      allSignatures: 'All 11 signatures at a glance',
-      language: 'Language',
-      signature: 'Signature',
-      options: 'Options',
-      optHead: ['Name', 'Type', 'Default', 'Rule'],
-      timeoutNote:
-        'timeout is in seconds in the contract. Each language uses its own duration type; TypeScript and Elixir use milliseconds (C-NET-2).',
-      errors: 'Errors',
-      noErrors: 'None. Returns false on invalid input.',
-      rules: 'Rules',
-      ruleHead: ['Id', 'Statement', 'Sources', 'Provenance'],
-      examples: 'Examples',
-      exHead: ['Input', 'Options', 'Result', 'Source'],
-      noExamples: 'No fixed-result examples. Verified by property-based tests in the conformance suite.',
-      showMore: (n: number, total: number) => `Show remaining ${n} conformance cases (${total} total)`,
-      casesLink: 'View spec/cases JSON',
-    }
-  : {
-      coreBadge: 'core · 0 deps · offline',
-      apisBadge: 'apis · rede',
-      officialBadge: 'official',
-      consensusBadge: 'consensus',
-      proofPill: 'Prova em Lean 4',
-      specLink: 'Spec normativa (PT-BR)',
-      citedSources: (n: number) => `${n} fonte${n === 1 ? '' : 's'} citada${n === 1 ? '' : 's'}`,
-      officialDesc:
-        'Toda regra normativa desta função se apoia em fonte de nível 1 (lei, decreto, resolução, manual oficial ou decisão do STF).',
-      consensusDesc:
-        'Ao menos uma regra se apoia só em fontes de nível 2 (validadores de dados abertos, docs de adquirentes/ERPs, guias secundários).',
-      testOnly: 'Apenas para dados de teste. Um valor gerado pode pertencer a uma pessoa ou registro real.',
-      usage: 'Uso',
-      allSignatures: 'Todas as 11 assinaturas lado a lado',
-      language: 'Linguagem',
-      signature: 'Assinatura',
-      options: 'Opções',
-      optHead: ['Nome', 'Tipo', 'Padrão', 'Regra'],
-      timeoutNote:
-        'timeout está em segundos no contrato. Cada linguagem usa o seu tipo de duração; TypeScript e Elixir usam milissegundos (C-NET-2).',
-      errors: 'Erros',
-      noErrors: 'Nenhum. Retorna false para entrada inválida.',
-      rules: 'Regras',
-      ruleHead: ['Id', 'Enunciado', 'Fontes', 'Proveniência'],
-      examples: 'Exemplos',
-      exHead: ['Entrada', 'Opções', 'Resultado', 'Origem'],
-      noExamples: 'Sem exemplos de resultado fixo. Verificado por testes baseados em propriedade.',
-      showMore: (n: number, total: number) => `Ver os outros ${n} casos de conformidade (${total} no total)`,
-      casesLink: 'Abrir spec/cases JSON',
-    };
+const labels =
+  locale === 'en'
+    ? {
+        offlineLabel: 'Offline · runs in browser',
+        apiLabel: 'Calls public API',
+        testOnly: 'Test data only. A generated value can match a real person or record.',
+        usage: 'Code examples',
+        allSignatures: 'All 11 signatures side by side',
+        language: 'Language',
+        signature: 'Signature',
+        options: 'Options',
+        optHead: ['Name', 'Type', 'Default', 'Rule'],
+        timeoutNote:
+          'timeout is in seconds in the contract. TypeScript and Elixir accept milliseconds.',
+        errors: 'Possible errors',
+        noErrors: 'None. Returns false on invalid input.',
+        rules: 'How it works',
+        ruleHead: ['Rule', 'Description'],
+        examples: 'Examples',
+        exHead: ['Input', 'Options', 'Result'],
+        noExamples: 'No fixed examples. Tested with randomized property checks.',
+        showMore: (n: number, total: number) => `Show remaining ${n} test cases (${total} total)`,
+        casesLink: 'View full test file',
+        sourcesTitle: 'Legal basis & verification',
+        sourcesIntroOfficial:
+          'The rules for this function are backed by official primary documents (laws, decrees, resolutions or government manuals).',
+        sourcesIntroConsensus:
+          'Some rules for this function follow widely adopted market conventions where no official government text defines every detail.',
+        sourcesListTitle: 'Referenced documents',
+        proofLink: 'View formal verification file',
+        specLink: 'Read full specification (PT-BR)',
+        esNote: 'Rule descriptions are shown in Portuguese (the normative specification language).',
+      }
+    : locale === 'es'
+      ? {
+          offlineLabel: 'Sin conexión · corre en el navegador',
+          apiLabel: 'Llama a API pública',
+          testOnly: 'Solo para datos de prueba. Un valor generado puede coincidir con una persona o registro real.',
+          usage: 'Ejemplos de código',
+          allSignatures: 'Las 11 firmas lado a lado',
+          language: 'Lenguaje',
+          signature: 'Firma',
+          options: 'Opciones',
+          optHead: ['Nombre', 'Tipo', 'Por defecto', 'Regla'],
+          timeoutNote:
+            'timeout se expresa en segundos en el contrato. TypeScript y Elixir aceptan milisegundos.',
+          errors: 'Errores posibles',
+          noErrors: 'Ninguno. Devuelve false ante una entrada inválida.',
+          rules: 'Cómo funciona',
+          ruleHead: ['Regla', 'Descripción'],
+          examples: 'Ejemplos',
+          exHead: ['Entrada', 'Opciones', 'Resultado'],
+          noExamples: 'Sin ejemplos fijos. Verificado con pruebas basadas en propiedades.',
+          showMore: (n: number, total: number) => `Ver los otros ${n} casos de prueba (${total} en total)`,
+          casesLink: 'Ver archivo completo de pruebas',
+          sourcesTitle: 'Base legal y verificación',
+          sourcesIntroOfficial:
+            'Las reglas de esta función se basan en documentos oficiales primarios (leyes, decretos, resoluciones o manuales públicos).',
+          sourcesIntroConsensus:
+            'Algunas reglas de esta función siguen convenciones ampliamente adoptadas cuando ningún texto oficial detalla todos los pasos.',
+          sourcesListTitle: 'Documentos referenciados',
+          proofLink: 'Ver archivo de verificación formal',
+          specLink: 'Leer especificación completa (PT-BR)',
+          esNote: 'La descripción de cada regla se muestra en portugués (idioma normativo de la especificación).',
+        }
+      : {
+          offlineLabel: 'Offline · roda no navegador',
+          apiLabel: 'Chama API pública',
+          testOnly: 'Apenas para dados de teste. Um valor gerado pode pertencer a uma pessoa ou registro real.',
+          usage: 'Exemplos de código',
+          allSignatures: 'Todas as 11 assinaturas lado a lado',
+          language: 'Linguagem',
+          signature: 'Assinatura',
+          options: 'Opções',
+          optHead: ['Nome', 'Tipo', 'Padrão', 'Regra'],
+          timeoutNote:
+            'timeout está em segundos no contrato. TypeScript e Elixir aceitam milissegundos.',
+          errors: 'Erros possíveis',
+          noErrors: 'Nenhum. Retorna false para entrada inválida.',
+          rules: 'Como funciona',
+          ruleHead: ['Regra', 'Descrição'],
+          examples: 'Exemplos',
+          exHead: ['Entrada', 'Opções', 'Resultado'],
+          noExamples: 'Sem exemplos fixos. Verificado com testes baseados em propriedade.',
+          showMore: (n: number, total: number) => `Ver os outros ${n} casos de teste (${total} no total)`,
+          casesLink: 'Abrir arquivo completo de testes',
+          sourcesTitle: 'Base legal e verificação',
+          sourcesIntroOfficial:
+            'As regras desta função se apoiam em documentos oficiais primários (leis, decretos, resoluções ou manuais do governo).',
+          sourcesIntroConsensus:
+            'Algumas regras desta função seguem convenções consolidadas de mercado onde nenhum texto oficial detalha cada passo.',
+          sourcesListTitle: 'Documentos citados',
+          proofLink: 'Ver arquivo de verificação formal',
+          specLink: 'Ler especificação completa (PT-BR)',
+          esNote: '',
+        };
 
 const curated = fn.examples.filter((e) => e.curated);
 const extra = fn.examples.filter((e) => !e.curated);
-const provClass = fn.provenance === 'official' ? 'bi-badge--emerald' : 'bi-badge--amber';
-const provSummary = fn.provenance === 'official' ? labels.officialDesc : labels.consensusDesc;
 ---
 
 <div class="bi-fn">
-  <p class="bi-fn-summary">{fn.summary[locale]}</p>
+  <p class="bi-fn-summary">{specText(fn.summary, locale)}</p>
 
   <div class="bi-fn-meta not-content">
-    <span class={`bi-badge ${fn.package === 'core' ? 'bi-badge--emerald' : ''}`}>
-      {fn.package === 'core' ? labels.coreBadge : labels.apisBadge}
+    <span class={`bi-badge ${isOffline ? 'bi-badge--accent' : ''}`}>
+      {isOffline ? labels.offlineLabel : labels.apiLabel}
     </span>
-
-    <details class="bi-prov-pop">
-      <summary class={`bi-badge ${provClass}`}>
-        <span>{fn.provenance === 'official' ? labels.officialBadge : labels.consensusBadge}</span>
-        {fn.provenanceSources.length > 0 && (
-          <span class="bi-prov-count">({fn.provenanceSources.length})</span>
-        )}
-      </summary>
-      <div class="bi-prov-panel">
-        <p>{provSummary}</p>
-        {fn.provenanceSources.length > 0 && (
-          <ul>
-            {fn.provenanceSources.map((src) => (
-              <li>
-                <code>{src.id}</code>
-                {src.tier !== null && <span class="bi-prov-tier">T{src.tier}</span>}
-                <span>{src.title}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </details>
-
-    {domain.proofUrl && (
-      <a class="bi-badge bi-badge--emerald" href={domain.proofUrl} target="_blank" rel="noopener">
-        {labels.proofPill} ↗
-      </a>
+    {fn.kind === 'generate' && (
+      <span class="bi-badge bi-badge--warm">
+        {locale === 'en' ? 'Test data only' : locale === 'es' ? 'Solo datos de prueba' : 'Apenas dados de teste'}
+      </span>
     )}
-
-    <a class="bi-badge" href={domain.behaviourUrl} target="_blank" rel="noopener">
-      {labels.specLink} ↗
-    </a>
   </div>
 
   {fn.kind === 'generate' && (
     <Aside type="caution">{labels.testOnly}</Aside>
   )}
+
+  <div class="not-content">
+    {isOffline ? (
+      <TryItWidget
+        client:visible
+        locale={locale}
+        domain={fn.domain}
+        op={fn.op}
+        kind={fn.kind}
+      />
+    ) : (
+      <div class="bi-api-notice">
+        <strong>{runnerT.apiNoticeTitle}</strong>
+        <p>{runnerT.apiNoticeBody}</p>
+      </div>
+    )}
+  </div>
 
   <h2 id="usage">{labels.usage}</h2>
   <div class="not-content">
@@ -185,7 +208,7 @@ const provSummary = fn.provenance === 'official' ? labels.officialDesc : labels.
           </tbody>
         </table>
       </div>
-      {fn.package === 'apis' && <p class="bi-note">{labels.timeoutNote}</p>}
+      {!isOffline && <p class="bi-note">{labels.timeoutNote}</p>}
     </>
   )}
 
@@ -196,7 +219,7 @@ const provSummary = fn.provenance === 'official' ? labels.officialDesc : labels.
     <ul class="bi-errors not-content">
       {fn.errors.map((err) => (
         <li>
-          <span class="bi-badge bi-badge--rose">{err.kind}</span>
+          <span class="bi-badge bi-badge--error">{err.kind}</span>
           <span>{err.description[locale]}</span>
         </li>
       ))}
@@ -204,6 +227,7 @@ const provSummary = fn.provenance === 'official' ? labels.officialDesc : labels.
   )}
 
   <h2 id="rules">{labels.rules}</h2>
+  {labels.esNote && <p class="bi-note">{labels.esNote}</p>}
   <div class="bi-table-wrap not-content">
     <table class="bi-table">
       <thead>
@@ -217,33 +241,7 @@ const provSummary = fn.provenance === 'official' ? labels.officialDesc : labels.
             <td class="bi-rule-id">
               <a href={`#${rule.anchor}`}><code>{rule.id}</code></a>
             </td>
-            <td>{rule.text[locale]}</td>
-            <td class="bi-sources-cell">
-              {rule.sources.length === 0 ? (
-                <span class="bi-muted">—</span>
-              ) : (
-                rule.sources.map((src) => (
-                  <div class="bi-src-line">
-                    <code>{src.id}</code>
-                    {src.tier !== null && <span class="bi-prov-tier">T{src.tier}</span>}
-                    <span class="bi-muted">{src.status}</span>
-                  </div>
-                ))
-              )}
-            </td>
-            <td>
-              <span
-                class={`bi-badge ${
-                  rule.provenance === 'official'
-                    ? 'bi-badge--emerald'
-                    : rule.provenance === 'consensus'
-                      ? 'bi-badge--amber'
-                      : ''
-                }`}
-              >
-                {rule.provenance}
-              </span>
-            </td>
+            <td>{specText(rule.text, locale)}</td>
           </tr>
         ))}
       </tbody>
@@ -256,7 +254,7 @@ const provSummary = fn.provenance === 'official' ? labels.officialDesc : labels.
   ) : (
     <>
       <div class="bi-table-wrap not-content">
-        <table class="bi-table bi-examples-table">
+        <table class="bi-table">
           <thead>
             <tr>
               {labels.exHead.map((h) => <th>{h}</th>)}
@@ -280,14 +278,13 @@ const provSummary = fn.provenance === 'official' ? labels.officialDesc : labels.
                 <td>{row.options ? <code>{row.options}</code> : '—'}</td>
                 <td>
                   {row.isError ? (
-                    <span class="bi-badge bi-badge--rose">{row.result}</span>
+                    <span class="bi-badge bi-badge--error">{row.result}</span>
                   ) : (
                     <code class={row.result === 'true' ? 'bi-ok' : row.result === 'false' ? 'bi-bad' : ''}>
                       {row.result}
                     </code>
                   )}
                 </td>
-                <td class="bi-muted">{row.sourceKind}</td>
               </tr>
             ))}
           </tbody>
@@ -296,12 +293,10 @@ const provSummary = fn.provenance === 'official' ? labels.officialDesc : labels.
 
       {extra.length > 0 && (
         <details class="bi-details not-content">
-          <summary>
-            <span>{labels.showMore(extra.length, fn.examples.length)}</span>
-          </summary>
+          <summary>{labels.showMore(extra.length, fn.examples.length)}</summary>
           <div class="bi-details-body">
             <div class="bi-table-wrap">
-              <table class="bi-table bi-examples-table">
+              <table class="bi-table">
                 <thead>
                   <tr>
                     {labels.exHead.map((h) => <th>{h}</th>)}
@@ -325,12 +320,11 @@ const provSummary = fn.provenance === 'official' ? labels.officialDesc : labels.
                       <td>{row.options ? <code>{row.options}</code> : '—'}</td>
                       <td>
                         {row.isError ? (
-                          <span class="bi-badge bi-badge--rose">{row.result}</span>
+                          <span class="bi-badge bi-badge--error">{row.result}</span>
                         ) : (
                           <code>{row.result}</code>
                         )}
                       </td>
-                      <td class="bi-muted">{row.sourceKind}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -344,91 +338,74 @@ const provSummary = fn.provenance === 'official' ? labels.officialDesc : labels.
       )}
     </>
   )}
+
+  <section class="bi-legal not-content" id="verification">
+    <h2>{labels.sourcesTitle}</h2>
+    <p>{fn.provenance === 'official' ? labels.sourcesIntroOfficial : labels.sourcesIntroConsensus}</p>
+    {fn.provenanceSources.length > 0 && (
+      <div class="bi-legal-sources">
+        <strong>{labels.sourcesListTitle}</strong>
+        <ul>
+          {fn.provenanceSources.map((src) => (
+            <li>
+              <code>{src.id}</code> — {src.title}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+    <div class="bi-legal-links">
+      <a href={domain.behaviourUrl} target="_blank" rel="noopener">{labels.specLink} ↗</a>
+      {domain.proofUrl && (
+        <a href={domain.proofUrl} target="_blank" rel="noopener">{labels.proofLink} ↗</a>
+      )}
+      <a href={fnHref(locale, fn.slug)}>{fn.id}</a>
+    </div>
+  </section>
 </div>
 
 <style>
   .bi-fn-summary {
-    font-size: 1.08rem;
-    line-height: 1.55;
+    font-size: 1.06rem;
+    line-height: 1.6;
     color: var(--bi-ink-muted);
-    margin: 0 0 1rem;
-    max-width: 68ch;
+    margin: 0 0 0.9rem;
+    max-width: 66ch;
   }
 
   .bi-fn-meta {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.5rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
   }
 
-  .bi-prov-pop {
-    position: relative;
-  }
-
-  .bi-prov-pop > summary {
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .bi-prov-pop > summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .bi-prov-count {
-    opacity: 0.75;
-    font-size: 0.7rem;
-  }
-
-  .bi-prov-panel {
-    position: absolute;
-    top: calc(100% + 0.45rem);
-    left: 0;
-    z-index: 20;
-    width: min(24rem, calc(100vw - 2rem));
-    padding: 0.85rem 1rem;
+  .bi-api-notice {
     border: 1px solid var(--bi-border-strong);
-    border-radius: 0.375rem;
-    background-color: var(--bi-surface);
-    box-shadow: var(--bi-shadow-md);
-    font-size: 0.82rem;
-    line-height: 1.5;
+    border-radius: 0.45rem;
+    background-color: var(--bi-surface-2);
+    padding: 0.95rem 1.15rem;
+    margin-top: 1rem;
+  }
+
+  .bi-api-notice strong {
+    display: block;
+    font-size: 0.9rem;
     color: var(--bi-ink);
+    margin-bottom: 0.3rem;
   }
 
-  .bi-prov-panel p {
-    margin: 0 0 0.6rem;
-    color: var(--bi-ink-muted);
-  }
-
-  .bi-prov-panel ul {
+  .bi-api-notice p {
     margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 0.35rem;
-  }
-
-  .bi-prov-panel li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.35rem;
-  }
-
-  .bi-prov-tier {
-    font-family: var(--sl-font-mono);
-    font-size: 0.68rem;
-    padding: 0.05rem 0.3rem;
-    border: 1px solid var(--bi-border);
-    border-radius: 0.2rem;
+    font-size: 0.86rem;
+    line-height: 1.5;
     color: var(--bi-ink-muted);
   }
 
   .bi-note {
-    margin-top: 0.6rem;
-    font-size: 0.85rem;
+    margin-top: 0.55rem;
+    font-size: 0.84rem;
     color: var(--bi-ink-muted);
   }
 
@@ -441,16 +418,16 @@ const provSummary = fn.provenance === 'official' ? labels.officialDesc : labels.
     padding: 0;
     margin: 0.5rem 0 0;
     display: grid;
-    gap: 0.55rem;
+    gap: 0.6rem;
   }
 
   .bi-errors li {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: 0.65rem;
     font-size: 0.9rem;
-    line-height: 1.5;
+    line-height: 1.45;
   }
 
   .bi-rule-id {
@@ -459,7 +436,7 @@ const provSummary = fn.provenance === 'official' ? labels.officialDesc : labels.
 
   .bi-rule-id a {
     text-decoration: none;
-    color: var(--bi-emerald-ink);
+    color: var(--bi-accent-text);
     font-weight: 600;
   }
 
@@ -467,35 +444,71 @@ const provSummary = fn.provenance === 'official' ? labels.officialDesc : labels.
     text-decoration: underline;
   }
 
-  .bi-sources-cell {
-    min-width: 10rem;
-    font-size: 0.8rem;
-  }
-
-  .bi-src-line {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.3rem;
-    margin-bottom: 0.2rem;
-  }
-
   .bi-arg {
     word-break: break-word;
   }
 
   .bi-ok {
-    color: var(--bi-emerald-ink);
+    color: var(--bi-accent-text);
     font-weight: 600;
   }
 
   .bi-bad {
-    color: var(--bi-rose-ink);
+    color: var(--bi-error-text);
     font-weight: 600;
   }
 
   .bi-cases-link {
     margin: 0.7rem 0 0;
     font-size: 0.82rem;
+  }
+
+  .bi-legal {
+    margin-top: 2.5rem;
+    padding: 1.25rem 1.3rem;
+    border-top: 1px solid var(--bi-border);
+    background-color: var(--bi-surface-2);
+    border-radius: 0.45rem;
+  }
+
+  .bi-legal h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+    color: var(--bi-ink);
+  }
+
+  .bi-legal p {
+    margin: 0 0 0.85rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--bi-ink-muted);
+    max-width: 68ch;
+  }
+
+  .bi-legal-sources strong {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--bi-ink-muted);
+  }
+
+  .bi-legal-sources ul {
+    margin: 0.45rem 0 0.9rem;
+    padding-left: 1.15rem;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--bi-ink);
+  }
+
+  .bi-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem;
+    font-size: 0.84rem;
+    font-weight: 500;
+  }
+
+  .bi-legal-links a {
+    color: var(--bi-accent-text);
   }
 </style>

@@ -18,7 +18,7 @@
       "tier": 1,
       "status": "read",
       "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1641-resolucao-749",
-      "note": "Text read 2026-12-21. Art. 11 I a) gives fixed numbers 2 to 6 and art. 12 I a) mobile 7, 8 and 9. The phone docs say fixed 2 to 5 and mobile 9. The text has no DDD list, which phone.R3 cites it for.",
+      "note": "Text read 2026-12-21. Art. 11 I a) gives fixed numbers 2 to 6 (STFC/SCM) and art. 12 I a) mobile 7, 8 and 9 (SMP). Fixed 2 to 5 and mobile 8 to 9 take effect 1 March 2027 (Res. 777/2025). The text has no DDD list, which phone.R3 now cites only to dr-a11. Art. 11 II '57' was revoked by Res. 768/2024.",
       "citedBy": []
     },
     {
@@ -28,7 +28,7 @@
       "tier": 1,
       "status": "read",
       "url": null,
-      "note": "Text read 2026-12-21. The page says it is revoked by Res. 768/2024. Art. 6 revokes the numbering annex of Res. 749 within 30 days; the phone docs describe it as the fixed annex, dated 31/12/2022.",
+      "note": "Text read 2026-12-21. The page says it is revoked by Res. 768/2024. Art. 6 revokes the numbering annex of Res. 749 within 30 days. Removed from phone.* citations; no active rule depends on it.",
       "citedBy": []
     },
     {
@@ -1615,7 +1615,17 @@
       "tier": 1,
       "status": "read",
       "url": null,
-      "note": "Text read (browser rendering). The page says revoked by IN RFB 2061/2021, so the cno.* rows cite a revoked act. The text has no CEI or check-digit rule, so the 'CNO keeps the CEI number and its check digit' claim (DEC-60) is not supported.",
+      "note": "Text read (browser rendering). The page says revoked by IN RFB 2061/2021; replaced by in-rfb-2061-2021 in cno.* rows. The text has no CEI or check-digit rule, so the 'CNO keeps the CEI number and its check digit' claim (DEC-60) is community consensus (dr-a8), not supported by this act.",
+      "citedBy": []
+    },
+    {
+      "id": "in-rfb-2061-2021",
+      "title": "IN RFB 2.061/2021 (CNO)",
+      "issuer": "Receita Federal",
+      "tier": 1,
+      "status": "cited",
+      "url": null,
+      "note": "Revokes IN RFB 1.845/2018 (per the saved IN RFB 1.845/2018 page). Text not fetched or read; whether it states any check-digit algorithm is unconfirmed.",
       "citedBy": []
     },
     {
@@ -1901,7 +1911,7 @@
       "tier": 1,
       "status": "read",
       "url": "https://legis.sigepe.gov.br/legis/detalhar/24765",
-      "note": "Text not read: the official gazette link is dead.",
+      "note": "Text read 2026-12-21 (DOU 30/12/2025, Seção 1, p. 59). Lists the 9 fixed national holidays plus Paixão de Cristo (03/04) and optional points including 16/02, 05/06 and Dia do Servidor Público federal on 28/10 (art. 1 XIII). Art. 2 covers state data magna; art. 5 IV bars other state-decreed holidays.",
       "citedBy": [
         {
           "domain": "date",

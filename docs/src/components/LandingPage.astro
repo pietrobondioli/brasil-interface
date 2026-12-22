@@ -1,5 +1,14 @@
 ---
-import { catalog, fnHref, stats, type Locale } from '../lib/catalog';
+import {
+  catalog,
+  cliGuideHref,
+  domainTitle,
+  fnHref,
+  mcpGuideHref,
+  playgroundHref,
+  stats,
+  type Locale,
+} from '../lib/catalog';
 import LandingHeroPreview from './LandingHeroPreview.astro';
 import LandingMatrix from './LandingMatrix.astro';
 
@@ -8,7 +17,6 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const isEn = locale === 'en';
 const REPO = 'https://github.com/pietrobondioli/brasil-interface';
 
 const installCmds = [
@@ -22,154 +30,141 @@ const installCmds = [
   { label: 'maven', cmd: 'br.com.brasil-interface:core' },
   { label: 'pub', cmd: 'dart pub add brasil_interface' },
   { label: 'mix', cmd: '{:brasil_interface, "~> 0.1"}' },
-  { label: 'brasili', cmd: 'cargo install --git ' + REPO + ' brasili' },
+  { label: 'brasili', cmd: `cargo install --git ${REPO} brasili` },
 ];
 
-const copy = isEn
-  ? {
-      headline: 'Brazilian documents, payments and public data. One spec, 10 languages, proven in Lean 4.',
-      sub: 'Shared normative contracts, differential oracle fuzzing, zero runtime dependencies in core, and an offline-by-default CLI and MCP server.',
-      ctaPrimary: `Browse ${stats.functions} Functions`,
-      ctaSecondary: 'Inspect Repository',
-      trustItems: [
-        { num: `${stats.languages} + CLI`, label: 'Languages + MCP server' },
-        { num: `${stats.domains} · ${stats.functions}`, label: `Domains · functions (${stats.cases} cases)` },
-        { num: `${stats.leanDomains} / ${stats.leanFiles}`, label: 'Lean 4 domain proofs / files' },
-        { num: `${stats.sourcesTotal}`, label: `Sources (${stats.sourcesTier1} Tier 1 · ${stats.evidenceFiles} archived)` },
-        { num: `${stats.coreRuntimeDeps}`, label: 'Runtime deps & network in core' },
-      ],
-      cmpTitle: 'Honest comparison',
-      cmpSub: 'Direct technical tradeoffs without marketing spin.',
-      cmpHead: ['Criterion', 'brasil-interface', 'brazilian-utils'],
-      cmpRows: [
-        [
-          'Language parity',
-          '10 languages + CLI + MCP generated from one normative spec',
-          'TypeScript / JavaScript only',
+const copy =
+  locale === 'en'
+    ? {
+        headline: 'Validate, format and parse Brazilian documents, Pix and boletos.',
+        sub: 'Consistent behavior across 10 languages, a command-line tool, an MCP server for AI assistants, and an offline browser playground.',
+        ctaPrimary: 'Open Playground',
+        ctaSecondary: `Browse ${stats.functions} Functions`,
+        copyLabel: 'Copy',
+        copiedLabel: 'Copied',
+        installAria: 'Install command',
+        strip: [
+          { num: `${stats.languages}`, label: 'Languages with identical rules' },
+          { num: `${stats.coreFunctions}`, label: 'Offline functions (browser-ready)' },
+          { num: `${stats.apisFunctions}`, label: 'Public API helpers (IBGE & BCB)' },
+          { num: 'CLI + MCP', label: 'Terminal pipelines & AI tools' },
         ],
-        [
-          'Formal verification',
-          'Lean 4 executable oracle & formal proofs (CPF, CNPJ, PIS, CNH, Voter ID, RENAVAM)',
-          'Unit tests only',
+        guidesTitle: 'Tools & guides',
+        cards: [
+          {
+            title: 'Offline Playground',
+            body: 'Test CPF, alphanumeric CNPJ, PIS, Pix BR Code, boletos, currency in words, holidays and municipalities right in your browser.',
+            href: playgroundHref(locale),
+            link: 'Open playground',
+            external: false,
+          },
+          {
+            title: 'brasili CLI',
+            body: 'Fast single calls, --json output, line-by-line stdin batch processing and clear exit codes for shell scripts.',
+            href: cliGuideHref(locale),
+            link: 'CLI guide',
+            external: false,
+          },
+          {
+            title: 'MCP Server for AI',
+            body: 'Plug deterministic Brazilian validation into Claude Desktop, Claude Code, Cursor or Orca. Runs offline by default.',
+            href: mcpGuideHref(locale),
+            link: 'MCP setup guide',
+            external: false,
+          },
         ],
-        [
-          'Statutory provenance',
-          `Every rule carries a stable ID, official vs consensus tier, and ${stats.evidenceFiles} archived source files`,
-          'Community rules without archived primary sources',
-        ],
-        [
-          'Alphanumeric CNPJ (Jul 2026)',
-          'Implemented against IN RFB 2.229/2024 across all 10 languages',
-          'Varies by package release',
-        ],
-        [
-          'Core isolation',
-          'CI-enforced 0 runtime deps and 0 network imports in core; separate apis package',
-          'Single package scope',
-        ],
-        [
-          'Domain breadth today',
-          `${stats.domains} shipped domains (${stats.pendingDomains} specs in progress: CEP, phone, plate, email, etc.)`,
-          'Broader domain count today (CEP, phone, license plates, 27-state IE)',
-        ],
-      ],
-      deepTitle: 'Built for audits, terminals and AI agents',
-      deepCards: [
-        {
-          title: 'CLI & MCP Server',
-          body: 'brasili ships JSON output, stdin batch mode (-), and an offline-by-default stdio MCP server (8 core tools; api_call requires --allow-network and rejects baseUrl).',
-          href: `${REPO}/tree/main/packages/rust/cli`,
-          link: 'packages/rust/cli',
-        },
-        {
-          title: 'Lean 4 Oracle & Proofs',
-          body: 'Executable differential oracle tested against all 10 packages, plus machine-checked counterexamples showing CPF check digits miss some single-digit typos.',
-          href: `${REPO}/tree/main/proofs`,
-          link: 'proofs/',
-        },
-        {
-          title: 'Archived Official Sources',
-          body: `${stats.sourcesTotal} cataloged laws, decrees, BCB manuals, STF rulings and RFB instructions with ${stats.evidenceFiles} preserved originals under spec/evidence/.`,
-          href: `${REPO}/blob/main/spec/catalog/sources.json`,
-          link: 'spec/catalog/sources.json',
-        },
-      ],
-      dirTitle: 'Function directory',
-      dirSub: `All ${stats.functions} shipped functions across ${stats.domains} domains.`,
-    }
-  : {
-      headline: 'Documentos, pagamentos e dados do Brasil. Uma especificação, 10 linguagens, provada em Lean 4.',
-      sub: 'Contratos normativos compartilhados, fuzzing diferencial contra oráculo, zero dependências de runtime no core e CLI/MCP offline por padrão.',
-      ctaPrimary: `Referência das ${stats.functions} Funções`,
-      ctaSecondary: 'Ver Repositório',
-      trustItems: [
-        { num: `${stats.languages} + CLI`, label: 'Linguagens + servidor MCP' },
-        { num: `${stats.domains} · ${stats.functions}`, label: `Domínios · funções (${stats.cases} casos)` },
-        { num: `${stats.leanDomains} / ${stats.leanFiles}`, label: 'Provas de domínio / arquivos Lean 4' },
-        { num: `${stats.sourcesTotal}`, label: `Fontes (${stats.sourcesTier1} nível 1 · ${stats.evidenceFiles} arquivados)` },
-        { num: `${stats.coreRuntimeDeps}`, label: 'Deps de runtime e rede no core' },
-      ],
-      cmpTitle: 'Comparação honesta',
-      cmpSub: 'Trocas técnicas diretas, sem marketing.',
-      cmpHead: ['Critério', 'brasil-interface', 'brazilian-utils'],
-      cmpRows: [
-        [
-          'Paridade multi-linguagem',
-          '10 linguagens + CLI + MCP a partir de uma única especificação normativa',
-          'Apenas TypeScript / JavaScript',
-        ],
-        [
-          'Verificação formal',
-          'Oráculo executável e provas em Lean 4 (CPF, CNPJ, PIS, CNH, Título, RENAVAM)',
-          'Apenas testes unitários',
-        ],
-        [
-          'Proveniência legal',
-          `Cada regra tem ID estável, selo official vs consensus e ${stats.evidenceFiles} arquivos arquivados`,
-          'Regras comunitárias sem arquivo de fontes primárias',
-        ],
-        [
-          'CNPJ Alfanumérico (jul/2026)',
-          'Implementado segundo a IN RFB 2.229/2024 nas 10 linguagens',
-          'Depende da versão do pacote',
-        ],
-        [
-          'Isolamento do core',
-          '0 deps de runtime e 0 rede garantidos em CI; pacote apis separado',
-          'Escopo em pacote único',
-        ],
-        [
-          'Cobertura de domínios hoje',
-          `${stats.domains} domínios prontos (${stats.pendingDomains} specs em andamento: CEP, telefone, placa, etc.)`,
-          'Mais domínios hoje (CEP, telefone, placas, IE dos 27 estados)',
-        ],
-      ],
-      deepTitle: 'Feito para auditoria, terminal e agentes de IA',
-      deepCards: [
-        {
-          title: 'CLI & Servidor MCP',
-          body: 'brasili oferece saída --json, lote via stdin (-) e servidor MCP stdio offline por padrão (8 ferramentas core; api_call exige --allow-network e rejeita baseUrl).',
-          href: `${REPO}/tree/main/packages/rust/cli`,
-          link: 'packages/rust/cli',
-        },
-        {
-          title: 'Oráculo & Provas Lean 4',
-          body: 'Oráculo diferencial executado contra os 10 pacotes, além de contraexemplos verificados provando que o DV do CPF não pega toda troca de um dígito.',
-          href: `${REPO}/tree/main/proofs`,
-          link: 'proofs/',
-        },
-        {
-          title: 'Arquivo de Fontes Oficiais',
-          body: `${stats.sourcesTotal} leis, decretos, manuais do BCB, decisões do STF e INs da RFB catalogadas com ${stats.evidenceFiles} originais preservados em spec/evidence/.`,
-          href: `${REPO}/blob/main/spec/catalog/sources.json`,
-          link: 'spec/catalog/sources.json',
-        },
-      ],
-      dirTitle: 'Catálogo de funções',
-      dirSub: `Todas as ${stats.functions} funções publicadas nos ${stats.domains} domínios.`,
-    };
-
-const firstFnHref = fnHref(locale, 'cpf/isvalid');
+        dirTitle: 'Function directory',
+        dirSub: `All ${stats.functions} functions grouped by domain.`,
+        offlineTag: 'offline',
+        apiTag: 'API',
+      }
+    : locale === 'es'
+      ? {
+          headline: 'Valida, formatea y lee documentos, Pix y boletos de Brasil.',
+          sub: 'Mismo comportamiento en 10 lenguajes, una herramienta de línea de comandos, un servidor MCP para asistentes de IA y pruebas offline en el navegador.',
+          ctaPrimary: 'Probar en vivo',
+          ctaSecondary: `Ver las ${stats.functions} funciones`,
+          copyLabel: 'Copiar',
+          copiedLabel: 'Copiado',
+          installAria: 'Comando de instalación',
+          strip: [
+            { num: `${stats.languages}`, label: 'Lenguajes con reglas idénticas' },
+            { num: `${stats.coreFunctions}`, label: 'Funciones sin conexión' },
+            { num: `${stats.apisFunctions}`, label: 'Clientes de APIs públicas (IBGE y BCB)' },
+            { num: 'CLI + MCP', label: 'Terminal y herramientas de IA' },
+          ],
+          guidesTitle: 'Herramientas y guías',
+          cards: [
+            {
+              title: 'Probar sin conexión',
+              body: 'Prueba CPF, CNPJ alfanumérico, PIS, Pix, boletos, importes en letras, feriados y municipios directamente en el navegador.',
+              href: playgroundHref(locale),
+              link: 'Abrir playground',
+              external: false,
+            },
+            {
+              title: 'CLI brasili',
+              body: 'Consultas rápidas, salida --json, procesamiento por lotes desde stdin y códigos de salida claros para scripts.',
+              href: cliGuideHref(locale),
+              link: 'Guía de la CLI',
+              external: false,
+            },
+            {
+              title: 'Servidor MCP para IA',
+              body: 'Conecta validaciones exactas a Claude Desktop, Claude Code, Cursor u Orca. Funciona sin red por defecto.',
+              href: mcpGuideHref(locale),
+              link: 'Guía de MCP',
+              external: false,
+            },
+          ],
+          dirTitle: 'Directorio de funciones',
+          dirSub: `Las ${stats.functions} funciones organizadas por dominio.`,
+          offlineTag: 'sin red',
+          apiTag: 'API',
+        }
+      : {
+          headline: 'Valide, formate e leia documentos, Pix e boletos do Brasil.',
+          sub: 'Comportamento idêntico em 10 linguagens, uma CLI para terminal, um servidor MCP para assistentes de IA e testes offline direto no navegador.',
+          ctaPrimary: 'Testar online',
+          ctaSecondary: `Ver as ${stats.functions} funções`,
+          copyLabel: 'Copiar',
+          copiedLabel: 'Copiado',
+          installAria: 'Comando de instalação',
+          strip: [
+            { num: `${stats.languages}`, label: 'Linguagens com regras idênticas' },
+            { num: `${stats.coreFunctions}`, label: 'Funções offline (rodam no navegador)' },
+            { num: `${stats.apisFunctions}`, label: 'Consultas a APIs públicas (IBGE e BCB)' },
+            { num: 'CLI + MCP', label: 'Terminal e assistentes de IA' },
+          ],
+          guidesTitle: 'Ferramentas e guias',
+          cards: [
+            {
+              title: 'Testar offline',
+              body: 'Experimente CPF, CNPJ alfanumérico, PIS, Pix, boletos, valores por extenso, feriados e municípios sem sair do navegador.',
+              href: playgroundHref(locale),
+              link: 'Abrir playground',
+              external: false,
+            },
+            {
+              title: 'CLI brasili',
+              body: 'Chamadas rápidas, saída --json, lote linha a linha via stdin e códigos de saída claros para automações.',
+              href: cliGuideHref(locale),
+              link: 'Guia da CLI',
+              external: false,
+            },
+            {
+              title: 'Servidor MCP para IA',
+              body: 'Conecte validações brasileiras exatas ao Claude Desktop, Claude Code, Cursor ou Orca. Offline por padrão.',
+              href: mcpGuideHref(locale),
+              link: 'Guia de MCP',
+              external: false,
+            },
+          ],
+          dirTitle: 'Catálogo de funções',
+          dirSub: `Todas as ${stats.functions} funções organizadas por domínio.`,
+          offlineTag: 'offline',
+          apiTag: 'API',
+        };
 ---
 
 <div class="bi-landing">
@@ -179,16 +174,16 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
       <p class="bi-hero-sub">{copy.sub}</p>
 
       <div class="bi-hero-actions not-content">
-        <a class="bi-btn bi-btn--primary" href={firstFnHref}>
+        <a class="bi-btn bi-btn--primary" href={playgroundHref(locale)}>
           {copy.ctaPrimary} →
         </a>
-        <a class="bi-btn bi-btn--ghost" href={REPO} target="_blank" rel="noopener">
-          {copy.ctaSecondary} ↗
+        <a class="bi-btn bi-btn--ghost" href={fnHref(locale, 'cpf/isvalid')}>
+          {copy.ctaSecondary}
         </a>
       </div>
 
       <div class="bi-install not-content" data-install-switcher>
-        <div class="bi-install-tabs" role="tablist" aria-label={isEn ? 'Install package' : 'Instalar pacote'}>
+        <div class="bi-install-tabs" role="tablist" aria-label={copy.installAria}>
           {installCmds.map((item, idx) => (
             <button
               type="button"
@@ -211,10 +206,10 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
             type="button"
             class="bi-copy-btn"
             data-install-copy
-            data-label-default={isEn ? 'Copy' : 'Copiar'}
-            data-label-copied={isEn ? 'Copied' : 'Copiado'}
+            data-label-default={copy.copyLabel}
+            data-label-copied={copy.copiedLabel}
           >
-            {isEn ? 'Copy' : 'Copiar'}
+            {copy.copyLabel}
           </button>
         </div>
       </div>
@@ -225,52 +220,27 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
     </div>
   </section>
 
-  <section class="bi-trust not-content" aria-label={isEn ? 'Project metrics' : 'Métricas verificáveis'}>
-    {copy.trustItems.map((item) => (
-      <div class="bi-trust-item">
-        <strong class="bi-trust-num tabular-nums">{item.num}</strong>
-        <span class="bi-trust-label">{item.label}</span>
+  <section class="bi-strip not-content">
+    {copy.strip.map((item) => (
+      <div class="bi-strip-item">
+        <strong class="bi-strip-num tabular-nums">{item.num}</strong>
+        <span class="bi-strip-label">{item.label}</span>
       </div>
     ))}
   </section>
 
   <LandingMatrix locale={locale} />
 
-  <section class="bi-section" id="comparison">
-    <div class="bi-section-head">
-      <h2>{copy.cmpTitle}</h2>
-      <p>{copy.cmpSub}</p>
-    </div>
-    <div class="bi-table-wrap not-content">
-      <table class="bi-table bi-cmp-table">
-        <thead>
-          <tr>
-            {copy.cmpHead.map((h) => <th>{h}</th>)}
-          </tr>
-        </thead>
-        <tbody>
-          {copy.cmpRows.map((row) => (
-            <tr>
-              <td><strong>{row[0]}</strong></td>
-              <td class="bi-cmp-ours">{row[1]}</td>
-              <td class="bi-muted">{row[2]}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
   <section class="bi-section">
     <div class="bi-section-head">
-      <h2>{copy.deepTitle}</h2>
+      <h2>{copy.guidesTitle}</h2>
     </div>
     <div class="bi-deep-grid not-content">
-      {copy.deepCards.map((card) => (
-        <a class="bi-deep-card" href={card.href} target="_blank" rel="noopener">
+      {copy.cards.map((card) => (
+        <a class="bi-deep-card" href={card.href}>
           <h3>{card.title}</h3>
           <p>{card.body}</p>
-          <span class="bi-deep-link"><code>{card.link}</code> ↗</span>
+          <span class="bi-deep-link">{card.link} →</span>
         </a>
       ))}
     </div>
@@ -285,9 +255,9 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
       {catalog.map((domain) => (
         <div class="bi-dir-domain">
           <div class="bi-dir-head">
-            <strong>{domain.title[locale]}</strong>
-            <span class={`bi-badge ${domain.package === 'core' ? 'bi-badge--emerald' : ''}`}>
-              {domain.package}
+            <strong>{domainTitle(domain, locale)}</strong>
+            <span class={`bi-badge ${domain.package === 'core' ? 'bi-badge--accent' : ''}`}>
+              {domain.package === 'core' ? copy.offlineTag : copy.apiTag}
             </span>
           </div>
           <ul class="bi-dir-list">
@@ -296,7 +266,6 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
                 <a href={fnHref(locale, fn.slug)}>
                   <code>{fn.op}</code>
                 </a>
-                <span class="bi-dir-prov">{fn.provenance}</span>
               </li>
             ))}
           </ul>
@@ -346,7 +315,7 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
     padding: 2.75rem 1.25rem 4rem;
     display: flex;
     flex-direction: column;
-    gap: 3.75rem;
+    gap: 3.5rem;
   }
 
   .bi-hero {
@@ -358,7 +327,7 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
 
   .bi-hero-title {
     margin: 0;
-    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    font-size: clamp(2.05rem, 3.6vw, 3.1rem);
     line-height: 1.08;
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -370,11 +339,11 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
     font-size: 1.05rem;
     line-height: 1.6;
     color: var(--bi-ink-muted);
-    max-width: 58ch;
+    max-width: 56ch;
   }
 
   .bi-hero-actions {
-    margin-top: 1.65rem;
+    margin-top: 1.6rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
@@ -383,9 +352,10 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
   .bi-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.4rem;
-    padding: 0.65rem 1.15rem;
-    border-radius: 0.375rem;
+    padding: 0.65rem 1.2rem;
+    border-radius: 0.4rem;
     font-size: 0.9rem;
     font-weight: 600;
     text-decoration: none;
@@ -394,16 +364,12 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
   }
 
   .bi-btn--primary {
-    background-color: var(--bi-emerald);
-    color: #FFFFFF;
-  }
-
-  :root:not([data-theme='light']) .bi-btn--primary {
-    color: #062118;
+    background-color: var(--bi-accent);
+    color: var(--bi-accent-fg);
   }
 
   .bi-btn--primary:hover {
-    background-color: var(--bi-emerald-hover);
+    background-color: var(--bi-accent-hover);
   }
 
   .bi-btn--ghost {
@@ -413,42 +379,53 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
   }
 
   .bi-btn--ghost:hover {
-    border-color: var(--bi-emerald);
-    color: var(--bi-emerald-ink);
+    border-color: var(--bi-accent);
+    color: var(--bi-accent-text);
   }
 
   .bi-install {
-    margin-top: 1.75rem;
-    border: 1px solid var(--bi-border);
-    border-radius: 0.375rem;
+    margin-top: 1.7rem;
+    border: 1px solid var(--bi-border-strong);
+    border-radius: 0.45rem;
     background-color: var(--bi-surface);
     overflow: hidden;
   }
 
   .bi-install-tabs {
     display: flex;
+    gap: 0.15rem;
+    padding: 0.25rem;
     overflow-x: auto;
     border-bottom: 1px solid var(--bi-border);
-    background-color: var(--bi-surface-elevated);
+    background-color: var(--bi-surface-2);
   }
 
   .bi-install-tab {
     appearance: none;
-    border: none;
-    border-bottom: 2px solid transparent;
+    border: 1px solid transparent;
+    border-radius: 0.28rem;
     background: transparent;
     color: var(--bi-ink-muted);
     font-family: var(--sl-font-mono);
     font-size: 0.72rem;
-    padding: 0.45rem 0.65rem;
+    font-weight: 500;
+    height: 1.7rem;
+    padding: 0 0.6rem;
+    display: inline-flex;
+    align-items: center;
     cursor: pointer;
     white-space: nowrap;
   }
 
-  .bi-install-tab[aria-selected='true'] {
-    color: var(--bi-emerald-ink);
-    border-bottom-color: var(--bi-emerald);
+  .bi-install-tab:hover {
+    color: var(--bi-ink);
     background-color: var(--bi-surface);
+  }
+
+  .bi-install-tab[aria-selected='true'] {
+    background-color: var(--bi-accent);
+    color: var(--bi-accent-fg);
+    border-color: var(--bi-accent);
     font-weight: 600;
   }
 
@@ -457,12 +434,14 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.65rem 0.85rem;
+    padding: 0.7rem 0.9rem;
+    background-color: var(--bi-code-bg);
+    color: var(--bi-code-fg);
   }
 
   .bi-install-cmd {
     font-size: 0.8rem;
-    color: var(--bi-ink);
+    color: var(--bi-code-fg);
     background: transparent;
     padding: 0;
     overflow-x: auto;
@@ -472,46 +451,49 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
   .bi-copy-btn {
     flex-shrink: 0;
     appearance: none;
-    border: 1px solid var(--bi-border-strong);
-    border-radius: 0.25rem;
-    background-color: var(--bi-surface-elevated);
-    color: var(--bi-ink);
+    border: 1px solid rgba(244, 241, 234, 0.24);
+    border-radius: 0.28rem;
+    background-color: rgba(244, 241, 234, 0.08);
+    color: #F4F1EA;
     font-family: var(--sl-font-mono);
     font-size: 0.72rem;
-    padding: 0.25rem 0.55rem;
+    height: 1.65rem;
+    padding: 0 0.6rem;
+    display: inline-flex;
+    align-items: center;
     cursor: pointer;
   }
 
   .bi-copy-btn:hover {
-    border-color: var(--bi-emerald);
-    color: var(--bi-emerald-ink);
+    border-color: #4ADE80;
+    color: #4ADE80;
   }
 
-  .bi-trust {
+  .bi-strip {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     border-top: 1px solid var(--bi-border);
     border-bottom: 1px solid var(--bi-border);
     padding: 1.4rem 0;
     gap: 1.25rem;
   }
 
-  .bi-trust-item {
+  .bi-strip-item {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
   }
 
-  .bi-trust-num {
+  .bi-strip-num {
     font-family: var(--sl-font-mono);
-    font-size: 1.35rem;
+    font-size: 1.45rem;
     font-weight: 600;
     color: var(--bi-ink);
     line-height: 1.15;
   }
 
-  .bi-trust-label {
-    font-size: 0.8rem;
+  .bi-strip-label {
+    font-size: 0.82rem;
     line-height: 1.4;
     color: var(--bi-ink-muted);
   }
@@ -533,16 +515,7 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
     margin: 0.4rem 0 0;
     color: var(--bi-ink-muted);
     font-size: 0.95rem;
-    max-width: 66ch;
-  }
-
-  .bi-cmp-ours {
-    color: var(--bi-ink);
-    font-weight: 500;
-  }
-
-  .bi-muted {
-    color: var(--bi-ink-muted);
+    max-width: 64ch;
   }
 
   .bi-deep-grid {
@@ -555,7 +528,7 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
-    padding: 1.2rem 1.25rem;
+    padding: 1.25rem 1.3rem;
     border: 1px solid var(--bi-border);
     border-radius: 0.5rem;
     background-color: var(--bi-surface);
@@ -565,7 +538,7 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
   }
 
   .bi-deep-card:hover {
-    border-color: var(--bi-emerald);
+    border-color: var(--bi-accent);
   }
 
   .bi-deep-card h3 {
@@ -576,22 +549,17 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
 
   .bi-deep-card p {
     margin: 0;
-    font-size: 0.87rem;
+    font-size: 0.88rem;
     line-height: 1.55;
     color: var(--bi-ink-muted);
     flex: 1;
   }
 
   .bi-deep-link {
-    font-size: 0.78rem;
-    color: var(--bi-emerald-ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--bi-accent-text);
     margin-top: 0.25rem;
-  }
-
-  .bi-deep-link code {
-    background: transparent;
-    padding: 0;
-    color: var(--bi-emerald-ink);
   }
 
   .bi-dir-grid {
@@ -602,9 +570,9 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
 
   .bi-dir-domain {
     border: 1px solid var(--bi-border);
-    border-radius: 0.375rem;
+    border-radius: 0.45rem;
     background-color: var(--bi-surface);
-    padding: 0.9rem 1rem;
+    padding: 0.95rem 1rem;
   }
 
   .bi-dir-head {
@@ -614,7 +582,7 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
     gap: 0.5rem;
     padding-bottom: 0.55rem;
     border-bottom: 1px solid var(--bi-border);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.55rem;
     font-size: 0.88rem;
   }
 
@@ -626,17 +594,9 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
     gap: 0.3rem;
   }
 
-  .bi-dir-list li {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.5rem;
-    font-size: 0.8rem;
-  }
-
   .bi-dir-list a {
     text-decoration: none;
-    color: var(--bi-emerald-ink);
+    color: var(--bi-accent-text);
   }
 
   .bi-dir-list a:hover {
@@ -646,13 +606,7 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
   .bi-dir-list code {
     background: transparent;
     padding: 0;
-    font-size: 0.78rem;
-  }
-
-  .bi-dir-prov {
-    font-family: var(--sl-font-mono);
-    font-size: 0.68rem;
-    color: var(--bi-ink-muted);
+    font-size: 0.8rem;
   }
 
   @media (max-width: 960px) {
@@ -660,7 +614,7 @@ const firstFnHref = fnHref(locale, 'cpf/isvalid');
       grid-template-columns: 1fr;
     }
 
-    .bi-trust {
+    .bi-strip {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
