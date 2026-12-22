@@ -7,7 +7,7 @@
       "locator": "Anexo I, coluna CÓDIGO DO SEGMENTO (a coluna ITEM é contador de linha, não o código)"
     }
   ],
-  "licence": "Ato normativo do CONFAZ (Convênio ICMS 142/2018). O site não declara licença; ver cest.changes.md.",
+  "licence": "Ato oficial do CONFAZ (Convênio ICMS 142/2018); sem direito autoral (Lei 9.610/1998, art. 8, IV).",
   "rule": "cest.R6",
   "columns": [
     "CODIGO",

@@ -33,7 +33,7 @@ OUT_CHANGES: Final = ROOT / "spec/data/cest.changes.md"
 
 AS_OF: Final = date(2026, 12, 22)
 SOURCE_ID: Final = "conv-icms-142-2018"
-LICENCE: Final = "Ato normativo do CONFAZ (Convênio ICMS 142/2018). O site não declara licença; ver cest.changes.md."
+LICENCE: Final = "Ato oficial do CONFAZ (Convênio ICMS 142/2018); sem direito autoral (Lei 9.610/1998, art. 8, IV)."
 SUPERSEDED_CLASS: Final = "A9"
 SEGMENT_COLUMNS: Final = 3
 TWO_DIGIT_YEARS: Final = 100
@@ -47,6 +47,7 @@ SEGMENT_CODE_RE: Final = re.compile(r"^\d{2}$")
 ANNEX_RE: Final = re.compile(r"^ANEXO ([IVXL]+)\b")
 NOTE_START_RE: Final = re.compile(r"^(Nova redação|Redação|Revogad|Acrescid)")
 NCM_CODE_RE: Final = re.compile(r"^\d{4}(\.\d{2}(\.\d{2})?)?$")
+NCM_ENTRY_RE: Final = re.compile(r" (?=\d{3}|Capítulo)")  # an entry starts at 3+ digits or at a chapter
 CONVENIO_RE: Final = re.compile(r"Conv(?:ênio|\.)?\s*ICMS\s*(\d+/\d{2})")
 DATE_PATTERN: Final = r"(\d{2}\.\d{2}\.\d{2,4})"
 SPAN_RE: Final = re.compile(rf"efeitos (?:a partir de |de )?{DATE_PATTERN}\.?\s*a\s*{DATE_PATTERN}")
@@ -91,7 +92,7 @@ class Row:
     annex: str
     item: str
     cest: str
-    ncm: str
+    ncm: list[str]
     description: str
     status: str
     note: Note | None
@@ -180,16 +181,18 @@ def norm(text: str) -> str:
 def parse_date(text: str) -> date:
     """Read dd.mm.yy or dd.mm.yyyy."""
     day, month, year = text.split(".")
-    year_num = int(year)
-    if year_num < TWO_DIGIT_YEARS:
-        year_num += CENTURY
-    return date(year_num, int(month), int(day))
+    return date(int(year) + (CENTURY if int(year) < TWO_DIGIT_YEARS else 0), int(month), int(day))
 
 
 def canon_item(item: str) -> str:
     """Return '15.0' for '15' and '15.0', and keep '1.1' as it is."""
     whole, _, tenth = item.partition(".")
     return f"{whole}.{tenth or '0'}"
+
+
+def split_ncm(cell: str) -> list[str]:
+    """Split an NCM cell into its texts as printed. Joining them with a space gives the cell back."""
+    return NCM_ENTRY_RE.split(cell) if cell else []
 
 
 def note_items(text: str) -> frozenset[str]:
@@ -279,8 +282,11 @@ def _item_row(item: str, cells: list[Cell], state: State, reading: Reading) -> N
     note = _pick_note(item, superseded=superseded, state=state, reading=reading)
     status = _status(revoked=revoked, note=note, superseded=superseded, erratum=state.erratum)
     fields = [t for t in texts[2:] if t and t != "REVOGADO"]
-    ncm, description = (" ".join(fields[:-1]), fields[-1]) if fields else ("", "")
+    printed = " ".join(fields[:-1])
+    ncm, description = split_ncm(printed), (fields[-1] if fields else "")
     where = f"{cest or 'item ' + item} in Anexo {state.annex}"
+    if " ".join(ncm) != printed:
+        reading.problems.append(f"{where}: the NCM split does not give the printed cell")
     _check_row(status=status, note=note, where=where, erratum=state.erratum, reading=reading)
     if not revoked and not description:
         reading.problems.append(f"{where}: no description in {texts}")
@@ -363,7 +369,7 @@ def head(data_id: str, rule: str, columns: list[str], locator: str) -> dict[str,
     }
 
 
-def render(table_head: dict[str, object], body: list[list[str]]) -> str:
+def render(table_head: dict[str, object], body: list[list[object]]) -> str:
     """Return JSON in the house layout: the head on its own lines, one array per row."""
     lines = [json.dumps(r, ensure_ascii=False) for r in body]
     text = json.dumps(table_head, ensure_ascii=False, indent=2)[:-2]  # drop the closing brace
@@ -375,25 +381,22 @@ def changes_md(reading: Reading) -> str:
     rows = reading.rows
     in_force = reading.in_force()
     listed = [r for r in rows if r.status != "vigente" or (r.note and r.note.kind in ("new", "added"))]
-    odd_ncm = [r for r in in_force if not r.ncm or not all(NCM_CODE_RE.match(t.rstrip(",")) for t in r.ncm.split())]
+    odd_ncm = [r for r in in_force if not r.ncm or not all(NCM_CODE_RE.match(t.rstrip(",")) for t in r.ncm)]
     revoked = [r for r in rows if r.status == "revogado"]
-
-    def kind_count(kind: str) -> int:
-        return sum(1 for r in in_force if r.note and r.note.kind == kind)
 
     lines = [
         "# CEST: itens fora de vigor, revogados e alterados",
         "",
-        f"Fonte: `{SOURCE_ID}` (texto consolidado do CONFAZ, `spec/evidence/conv-icms-142-2018.html`). "
+        f"Fonte: `{SOURCE_ID}` (texto consolidado do CONFAZ, `spec/evidence/conv-icms-142-2018.html`).",
         f"Situação em {AS_OF.strftime('%d/%m/%Y')}, gerada por `spec/tools/cest_data.py`. Não editar à mão.",
         "",
         f"- Itens vigentes (em `spec/data/cest.json`): {len(in_force)}.",
         f"- Linhas fora de vigor: {sum(r.status == 'fora de vigor' for r in rows)}.",
         f"- Linhas revogadas: {len(revoked)}, das quais {sum(1 for r in revoked if not r.cest)} sem CEST na fonte.",
-        f"- Vigentes alterados por nota (Nova redação): {kind_count('new')}.",
-        f"- Vigentes incluídos por nota (Acrescido): {kind_count('added')}.",
-        "- Retificação do Anexo XXVII (Anexo XXIX, DOU de 31.12.18): as duas linhas (itens 6 e 7) repetem o texto "
-        "original de 2018, substituído pelas notas do Anexo XXVII (Conv. ICMS 150/20). Ficam fora de vigor.",
+        f"- Vigentes alterados por nota (Nova redação): {sum(r.note.kind == 'new' for r in in_force if r.note)}.",
+        f"- Vigentes incluídos por nota (Acrescido): {sum(r.note.kind == 'added' for r in in_force if r.note)}.",
+        "- Retificação do Anexo XXVII (Anexo XXIX, DOU de 31.12.18): as duas linhas (itens 6 e 7) repetem o texto",
+        "  original de 2018, substituído pelas notas do Anexo XXVII (Conv. ICMS 150/20). Ficam fora de vigor.",
         "",
         "## Ajustes de digitação na fonte",
         "",
@@ -401,12 +404,12 @@ def changes_md(reading: Reading) -> str:
         "",
         "## NCM fora do formato de código, na fonte (texto como está, vigentes)",
         "",
-        "A fonte tem NCM truncados (por exemplo `4010.3`), capítulos (`Capítulo 33`) e vazios. "
+        "A fonte tem NCM truncados (por exemplo `4010.3`), capítulos (`Capítulo 33`) e vazios.",
         "A tabela guarda o texto como está, sem corrigir.",
         "",
         "| Anexo | Item | CEST | NCM |",
         "|---|---|---|---|",
-        *[f"| {r.annex} | {r.item} | {r.cest} | {r.ncm or '(vazio)'} |" for r in odd_ncm],
+        *[f"| {r.annex} | {r.item} | {r.cest} | {' '.join(r.ncm) or '(vazio)'} |" for r in odd_ncm],
         "",
         "## Linhas fora de vigor, revogadas e alteradas",
         "",
@@ -429,8 +432,8 @@ def outputs(reading: Reading) -> dict[Path, str]:
     """Return the text of every generated file, keyed by path."""
     if reading.problems:
         sys.exit("cest_data: the source does not read cleanly:\n  " + "\n  ".join(reading.problems))
-    items = [[r.cest, r.annex, r.item, r.ncm, r.description] for r in reading.in_force()]
-    segments = [list(s) for s in reading.segments]
+    items: list[list[object]] = [[r.cest, r.annex, r.item, r.ncm, r.description] for r in reading.in_force()]
+    segments: list[list[object]] = [list(s) for s in reading.segments]
     items_head = head(
         "data.cest",
         "cest.R5",
@@ -459,10 +462,7 @@ def check_archive() -> None:
 
 
 def check_rows(raw: str, in_force: list[Row]) -> None:
-    """Fail unless each row in force is a table row of the archive with its CEST, item and description.
-
-    Spaces and markup are ignored on both sides, so accents and punctuation must match exactly.
-    """
+    """Fail unless each row in force is a table row of the archive. Spaces and markup are ignored."""
     trs = [
         re.sub(r"\s+", "", html.unescape(re.sub(r"<[^>]+>", " ", tr)))
         for tr in re.findall(r"<tr[^>]*>.*?</tr>", raw, flags=re.DOTALL)

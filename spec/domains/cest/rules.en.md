@@ -12,7 +12,7 @@ The CEST (Código Especificador da Substituição Tributária, the code that spe
 
 | Id | Source | Tier | Locator | Status | Notes |
 |---|---|---|---|---|---|
-| `conv-icms-142-2018` | Convênio ICMS 142/2018 (CEST), consolidated text from the CONFAZ, read on 22/12/2026 (`spec/evidence/conv-icms-142-2018.html`, sha256 `ae6540b1…`): clause sixth, item IV, and Annexes I to XXIX | 1 | Clause sixth, IV, paragraphs a to c; Annex I (segments, column CÓDIGO DO SEGMENTO); Annexes II to XXVII (items with CEST, NCM and description); the correction of Annex XXVII in Annex XXIX | read | Keeps the history of amendments in notes. Last amendment included: Convênio ICMS 107/26, effective 01.11.26 (Annex XX). |
+| `conv-icms-142-2018` | Convênio ICMS 142/2018 (CEST), consolidated text from the CONFAZ, read on 22/12/2026 (`spec/evidence/conv-icms-142-2018.html`, sha256 `ae6540b1…`): clause sixth, item IV, and Annexes I to XXIX | 1 | Clause sixth, IV, paragraphs a to c; Annex I (segments, column CÓDIGO DO SEGMENTO); Annexes II to XXVII (items with CEST, NCM and description); the correction of Annex XXVII in Annex XXIX | read | Keeps the history of amendments in notes. Last amendment included: Convênio ICMS 107/26, effective 01.11.26 (Annex XX). Licence: official act, not protected by copyright (Lei 9.610/1998, art. 8, IV; `lei-9610-1998`). Credit: CONFAZ and Convênio ICMS 142/2018 (DEC-156). |
 
 Annex I lists 25 segment codes: 01 to 14, 16, 17, 19 to 26 and 28. The ITEM column of Annex I is only a row counter. The code is in the CÓDIGO DO SEGMENTO column. Annex I has no segments 15, 18 or 27.
 
@@ -26,6 +26,16 @@ Which items are in force after the amendment notes is settled by the table `spec
 | `cest.format` | format | `(value: string) -> string` | none | `invalid_input` |
 | `cest.parse` | parse | `(value: string) -> string` | none | `invalid_input` |
 | `cest.get` | lookup | `(value: string) -> Cest \| none` | none | none (returns `none`) |
+
+## Return of `get`
+
+`cest.get` returns `Cest` or `none` (DEC-156). `Cest` is a record for one code:
+
+- `cest`: the canonical code (`0100100`).
+- `segment`: the segment name in Annex I (`spec/data/cest-segments.json`).
+- `items`: the items in force for the code, in annex order (II before XXIX, by the Roman numerals) and, within an annex, in the order they appear. Each item has `annex` (Roman numerals, `II`), `item` (as printed in the annex, `1.0`), `ncm` (list of texts, rule R9) and `description`.
+
+A code in two annexes returns both items, even when they are the same. A code with no row in force returns `none`.
 
 ## Normalisation
 
@@ -43,9 +53,10 @@ Which items are in force after the amendment notes is settled by the table `spec
 | `cest.R3` | The separators are the dot and the ASCII space, at any position. Any other character makes the value invalid | all | C-NORM-3 | convention | n/a |
 | `cest.R4` | The segment (positions 1 and 2) must be one of the 25 codes in the CÓDIGO DO SEGMENTO column of Annex I (`spec/data/cest-segments.json`): 01 to 14, 16, 17, 19 to 26 and 28 | isValid, get | `conv-icms-142-2018` (Annex I, column CÓDIGO DO SEGMENTO) | official | read |
 | `cest.R5` | `isValid` is true when the code passes R1, R2 and R4 and is an item in force in `spec/data/cest.json` (CEST, ANEXO, ITEM, NCM, DESCRICAO), on 22/12/2026. A row is in force when it is not prior text (a note "Redação original" or "Redação anterior", with an end date or "sem efeitos", or a row in the superseded colour) and is not REVOGADO. "Nova redação" and "Acrescido" count | isValid | `conv-icms-142-2018` (Annexes II to XXVII and their amendment notes; the correction in Annex XXIX) | official | read |
-| `cest.R6` | `get` returns the data of the item in force for the code: the canonical code, the segment (name from Annex I, `spec/data/cest-segments.json`), the description, the item number (ITEM), the annex and the NCM list as printed in the source. It returns `none` when R5 does not hold (C-NULL-1). The output shape for a code in more than one annex is open (point 4) | get | `conv-icms-142-2018` (columns of each annex: ITEM, CEST, NCM/SH, DESCRIÇÃO; Annex I) | official | read |
+| `cest.R6` | `get` returns the record of the code (section Return of `get`): the canonical code, the segment name and the items in force for the code, each with annex, item, NCM and description. It returns `none` when the code has no row in force (C-NULL-1) | get | `conv-icms-142-2018` (columns of each annex: ITEM, CEST, NCM/SH, DESCRIÇÃO; Annex I) | official | read |
 | `cest.R7` | `format` returns `SS.III.SS` from a value that satisfies R1 and R3. It does not check R4 and R5 (C-SIG-2) | format | `conv-icms-142-2018` (form `01.001.00` in the annexes); C-SIG-2 | official | read |
 | `cest.R8` | `parse` returns the canonical form (7 digits) of a value that satisfies R1 and R3. It does not check R4 and R5 (C-SIG-2) | parse | C-NORM-6, C-SIG-2 | convention | n/a |
+| `cest.R9` | Each NCM is a list of texts exactly as printed in the source. An entry starts at a text of three or more digits, or at "Capítulo" or "Capítulos"; the other texts stay in the entry before them. Joining the list with spaces gives the printed cell. An entry can be a full code, a prefix (`4010.3`) or a chapter (`Capítulo 33`), and is not always a valid NCM. An empty cell gives an empty list. Nothing is completed, dropped or fixed | get | `conv-icms-142-2018` (NCM/SH columns of each annex); `spec/tools/cest_data.py` | convention | n/a |
 
 ## Edge cases
 
@@ -59,13 +70,15 @@ Which items are in force after the amendment notes is settled by the table `spec
 - `"01.001.0A"`: invalid (R1). A letter in place of a digit.
 - `"０１.００１.００"` (full-width digits): invalid (C-NORM-4).
 - A value of more than 256 characters: `isValid` false without further work (C-NORM-8).
+- `get` of a code with rows in two annexes returns both items, in annex order, even when they are the same (`03.003.00`, Annexes IV and XXVII).
 
 ## Examples
 
 | Input | Function | Result | Rules | Case source kind | Source |
 |---|---|---|---|---|---|
 | `01.001.00` | isValid | true | R1, R2, R4, R5 | official | `conv-icms-142-2018` (Annex II, item 1.0, segment 01 Autopeças) |
-| `01.001.00` | get | segment `Autopeças`; description "Catalisadores em colmeia cerâmica ou metálica para conversão catalítica de gases de escape de veículos e outros catalisadores"; NCM `3815.12.10 3815.12.90` | R6 | official | `conv-icms-142-2018` (Annex II, item 1.0) |
+| `01.001.00` | get | `cest` `0100100`; `segment` `Autopeças`; one item: annex `II`, item `1.0`, `ncm` `["3815.12.10", "3815.12.90"]`, description "Catalisadores em colmeia cerâmica ou metálica para conversão catalítica de gases de escape de veículos e outros catalisadores" | R6, R9 | official | `conv-icms-142-2018` (Annex II, item 1.0) |
+| `03.003.00` | get | `cest` `0300300`; two items, annex `IV` and annex `XXVII`, both item `3.0`, same `ncm` `["2201.10.00", "2201.90.00"]` and same description | R6, R9 | official | `conv-icms-142-2018` (Annexes IV and XXVII, item 3.0) |
 | `01.110.00` | isValid | false | R5 | official | `conv-icms-142-2018` (Annex II, item 110.0, revoked by Convênio ICMS 165/19) |
 | `15.001.00` | isValid | false | R4 | official | `conv-icms-142-2018` (Annex I: there is no code 15) |
 | `0100100` | format | `01.001.00` | R7 | derived | canonical form of `01.001.00` |
@@ -75,13 +88,3 @@ Which items are in force after the amendment notes is settled by the table `spec
 | `01.001.0A` | isValid | false | R1 | derived | letter |
 
 Round-trip properties (C-SIG-3): for every `x` where `parse(x)` succeeds, `parse(format(x)) == parse(x)` and `isValid(format(x)) == isValid(x)`.
-
-## Open points
-
-1. **Item data table (R5 and R6): built in this step.** `spec/data/cest.json` has 1,218 rows in force on 22/12/2026, for 1,012 codes. The rows in force were checked one by one against the archived HTML, and the total of 1,598 rows with a CEST matches the count in the HTML. The packages do not use the table yet; that is for the contract step.
-2. **Segments 15 and 18.** They are not codes in Annex I: the ITEM column runs from 1 to 25, but the CÓDIGO column skips 15 and 18. R4 and the examples use the CÓDIGO column. (This corrects the list "01 to 26 and 28" in earlier text.)
-3. **NCM as printed in the source.** 122 rows in force have an NCM that is not a code: truncated (`4010.3`, `8421.9`), a chapter (`Capítulo 33`, 10 rows) or empty (2 rows, item `999.0` in Annexes II and XXVI). The table keeps the text as printed, and the list is in `spec/data/cest.changes.md`. Decide whether the NCM is corrected from another source (`siscomex-ncm`, which has no document yet) or stays as it is.
-4. **A code in more than one annex.** 206 codes in force appear in two annexes; in 195 of them the NCM and description are the same (for example `03.003.00` in Annex IV, item 3.0, and in Annex XXVII, item 3.0). Does `get` return one record per code or one per row? The signature `Cest | none` assumes one record. Decision for the owner.
-5. **Licence of the text.** The CONFAZ site states no licence. The table is derived from the official text of the Convênio. Decision for the owner, as DEC-121 is for CBO.
-6. **Correction of Annex XXIX (DOU of 31.12.18).** Items 6 and 7 repeat the 2018 original text, which the notes of Annex XXVII replaced. They are not in force. No action pending; it is the only part of the source with this case.
-7. **A note that names another item.** A note (`Redação anterior ... item 2.3`) sits between two rows of item 3.1 in Annex XXVII. It was applied to the item 3.1 row, and the case is listed in `spec/data/cest.changes.md`. Check the official source to see whether the number is right.

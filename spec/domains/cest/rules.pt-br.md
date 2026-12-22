@@ -12,7 +12,7 @@ O CEST (Código Especificador da Substituição Tributária) tem 7 dígitos, esc
 
 | Id | Fonte | Tier | Localização | Status | Notas |
 |---|---|---|---|---|---|
-| `conv-icms-142-2018` | Convênio ICMS 142/2018 (CEST), texto consolidado do CONFAZ, lido em 22/12/2026 (`spec/evidence/conv-icms-142-2018.html`, sha256 `ae6540b1…`): cláusula sexta, inciso IV, e Anexos I a XXIX | 1 | Cláusula sexta, IV, alíneas a a c; Anexo I (segmentos, coluna CÓDIGO DO SEGMENTO); Anexos II a XXVI e XXVII (itens com CEST, NCM e descrição); retificação do Anexo XXVII no Anexo XXIX | read | Traz o histórico de alterações em notas. Última alteração incluída: Convênio ICMS 107/26, com efeitos a partir de 01.11.26 (Anexo XX). |
+| `conv-icms-142-2018` | Convênio ICMS 142/2018 (CEST), texto consolidado do CONFAZ, lido em 22/12/2026 (`spec/evidence/conv-icms-142-2018.html`, sha256 `ae6540b1…`): cláusula sexta, inciso IV, e Anexos I a XXIX | 1 | Cláusula sexta, IV, alíneas a a c; Anexo I (segmentos, coluna CÓDIGO DO SEGMENTO); Anexos II a XXVII (itens com CEST, NCM e descrição); retificação do Anexo XXVII no Anexo XXIX | read | Traz o histórico de alterações em notas. Última alteração incluída: Convênio ICMS 107/26, com efeitos a partir de 01.11.26 (Anexo XX). Licença: ato oficial, sem proteção de direito autoral (Lei 9.610/1998, art. 8, IV; `lei-9610-1998`). Crédito: CONFAZ e Convênio ICMS 142/2018 (DEC-156). |
 
 O Anexo I lista 25 códigos de segmento: 01 a 14, 16, 17, 19 a 26 e 28. A coluna ITEM do Anexo I é só um contador de linha. O código está na coluna CÓDIGO DO SEGMENTO. Não existem os segmentos 15, 18 e 27 no Anexo I.
 
@@ -26,6 +26,16 @@ Quais itens estão em vigor depois das notas de alteração é resolvido pela ta
 | `cest.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `cest.parse` | parse | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `cest.get` | lookup | `(value: string) -> Cest \| none` | nenhuma | nenhum (retorna `none`) |
+
+## Retorno de `get`
+
+`cest.get` devolve `Cest` ou `none` (DEC-156). `Cest` é um registro com um só código:
+
+- `cest`: o código canônico (`0100100`).
+- `segment`: o nome do segmento no Anexo I (`spec/data/cest-segments.json`).
+- `items`: os itens em vigor do código, em ordem de anexo (II antes de XXIX, pelos algarismos romanos) e, dentro de um anexo, na ordem em que aparecem. Cada item tem `annex` (algarismos romanos, `II`), `item` (como consta no anexo, `1.0`), `ncm` (lista de textos, regra R9) e `description`.
+
+Um código em dois anexos devolve os dois itens, mesmo quando são iguais. Um código sem linha em vigor devolve `none`.
 
 ## Normalização
 
@@ -43,9 +53,10 @@ Quais itens estão em vigor depois das notas de alteração é resolvido pela ta
 | `cest.R3` | Os separadores são o ponto e o espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido | all | C-NORM-3 | convention | n/a |
 | `cest.R4` | O segmento (posições 1 e 2) deve ser um dos 25 códigos da coluna CÓDIGO DO SEGMENTO do Anexo I (`spec/data/cest-segments.json`): 01 a 14, 16, 17, 19 a 26 e 28 | isValid, get | `conv-icms-142-2018` (Anexo I, coluna CÓDIGO DO SEGMENTO) | official | read |
 | `cest.R5` | `isValid` é verdadeiro quando o código passa em R1, R2 e R4 e é um item vigente em `spec/data/cest.json` (CEST, ANEXO, ITEM, NCM, DESCRICAO), em 22/12/2026. Uma linha está vigente quando não é texto anterior (nota "Redação original" ou "Redação anterior", com data final ou "sem efeitos", ou a linha em cor de texto superado) e não é REVOGADO. "Nova redação" e "Acrescido" valem | isValid | `conv-icms-142-2018` (Anexos II a XXVII e suas notas de alteração; retificação do Anexo XXIX) | official | read |
-| `cest.R6` | `get` devolve os dados do item vigente do código: o código canônico, o segmento (nome do Anexo I, `spec/data/cest-segments.json`), a descrição, o número do item (ITEM), o anexo e a lista de NCM como consta na fonte. Devolve `none` quando R5 não vale (C-NULL-1). A forma de saída com um código em mais de um anexo está em aberto (ponto 4) | get | `conv-icms-142-2018` (colunas de cada anexo: ITEM, CEST, NCM/SH, DESCRIÇÃO; Anexo I) | official | read |
+| `cest.R6` | `get` devolve o registro do código (seção Retorno de `get`): o código canônico, o nome do segmento e os itens vigentes do código, cada um com anexo, item, NCM e descrição. Devolve `none` quando o código não tem linha vigente (C-NULL-1) | get | `conv-icms-142-2018` (colunas de cada anexo: ITEM, CEST, NCM/SH, DESCRIÇÃO; Anexo I) | official | read |
 | `cest.R7` | `format` devolve `SS.III.SS` a partir de um valor que satisfaz R1 e R3. Não confere R4 e R5 (C-SIG-2) | format | `conv-icms-142-2018` (forma `01.001.00` nos anexos); C-SIG-2 | official | read |
 | `cest.R8` | `parse` devolve a forma canônica (7 dígitos) de um valor que satisfaz R1 e R3. Não confere R4 e R5 (C-SIG-2) | parse | C-NORM-6, C-SIG-2 | convention | n/a |
+| `cest.R9` | Cada NCM é uma lista de textos como estão impressos na fonte. Uma entrada começa em um texto de três ou mais dígitos, ou em "Capítulo" ou "Capítulos"; os outros textos ficam na entrada anterior. Juntar a lista com espaços dá a célula impressa. Uma entrada pode ser um código completo, um prefixo (`4010.3`) ou um capítulo (`Capítulo 33`), e não é sempre uma NCM válida. Célula vazia dá lista vazia. Nada é completado, descartado ou corrigido | get | `conv-icms-142-2018` (colunas NCM/SH de cada anexo); `spec/tools/cest_data.py` | convention | n/a |
 
 ## Casos de borda
 
@@ -59,13 +70,15 @@ Quais itens estão em vigor depois das notas de alteração é resolvido pela ta
 - `"01.001.0A"`: inválido (R1). Letra no lugar de dígito.
 - `"０１.００１.００"` (dígitos de largura cheia): inválido (C-NORM-4).
 - Valor com mais de 256 caracteres: `isValid` false sem mais trabalho (C-NORM-8).
+- `get` de um código com linhas em dois anexos devolve os dois itens, na ordem dos anexos, mesmo quando iguais (`03.003.00`, anexos IV e XXVII).
 
 ## Exemplos
 
 | Entrada | Função | Resultado | Regras | Tipo de fonte do caso | Fonte |
 |---|---|---|---|---|---|
 | `01.001.00` | isValid | true | R1, R2, R4, R5 | official | `conv-icms-142-2018` (Anexo II, item 1.0, segmento 01 Autopeças) |
-| `01.001.00` | get | segmento `Autopeças`; descrição "Catalisadores em colmeia cerâmica ou metálica para conversão catalítica de gases de escape de veículos e outros catalisadores"; NCM `3815.12.10 3815.12.90` | R6 | official | `conv-icms-142-2018` (Anexo II, item 1.0) |
+| `01.001.00` | get | `cest` `0100100`; `segment` `Autopeças`; um item: anexo `II`, item `1.0`, `ncm` `["3815.12.10", "3815.12.90"]`, descrição "Catalisadores em colmeia cerâmica ou metálica para conversão catalítica de gases de escape de veículos e outros catalisadores" | R6, R9 | official | `conv-icms-142-2018` (Anexo II, item 1.0) |
+| `03.003.00` | get | `cest` `0300300`; dois itens, anexo `IV` e anexo `XXVII`, ambos item `3.0`, mesma `ncm` `["2201.10.00", "2201.90.00"]` e mesma descrição | R6, R9 | official | `conv-icms-142-2018` (Anexos IV e XXVII, item 3.0) |
 | `01.110.00` | isValid | false | R5 | official | `conv-icms-142-2018` (Anexo II, item 110.0, revogado pelo Convênio ICMS 165/19) |
 | `15.001.00` | isValid | false | R4 | official | `conv-icms-142-2018` (Anexo I: não há código 15) |
 | `0100100` | format | `01.001.00` | R7 | derived | forma canônica de `01.001.00` |
@@ -75,13 +88,3 @@ Quais itens estão em vigor depois das notas de alteração é resolvido pela ta
 | `01.001.0A` | isValid | false | R1 | derived | letra |
 
 Propriedades de ida e volta (C-SIG-3): para todo `x` em que `parse(x)` dá certo, `parse(format(x)) == parse(x)` e `isValid(format(x)) == isValid(x)`.
-
-## Pontos em aberto
-
-1. **Tabela de dados dos itens (R5 e R6): montada nesta etapa.** `spec/data/cest.json` tem 1.218 linhas vigentes em 22/12/2026, de 1.012 códigos. As linhas vigentes foram conferidas uma a uma contra o HTML arquivado, e o total de 1.598 linhas com CEST bate com a contagem do HTML. Os pacotes ainda não usam a tabela; isso fica para a etapa de contrato.
-2. **Segmentos 15 e 18.** Não são códigos do Anexo I: a coluna ITEM vai de 1 a 25, mas a coluna CÓDIGO pula 15 e 18. R4 e os exemplos usam a coluna CÓDIGO. (Corrige a lista "01 a 26 e 28" deste texto.)
-3. **NCM como está na fonte.** 122 linhas vigentes têm NCM que não é código: truncada (`4010.3`, `8421.9`), capítulo (`Capítulo 33`, 10 linhas) ou vazia (2 linhas, item `999.0` nos Anexos II e XXVI). A tabela guarda o texto como está, e a lista está em `spec/data/cest.changes.md`. Decidir se a NCM é corrigida por outra fonte (`siscomex-ncm`, que ainda não tem documento) ou se fica como está.
-4. **Código em mais de um anexo.** 206 códigos vigentes aparecem em dois anexos; em 195 deles a NCM e a descrição são as mesmas (ex.: `03.003.00` no Anexo IV, item 3.0, e no Anexo XXVII, item 3.0). `get` devolve um registro por código ou um por linha? A assinatura `Cest | none` supõe um registro. Decisão do responsável.
-5. **Licença do texto.** O site do CONFAZ não declara licença. A tabela é derivada do texto oficial do Convênio. Decisão do responsável, como a DEC-121 para o CBO.
-6. **Retificação do Anexo XXIX (DOU de 31.12.18).** Os dois itens (6 e 7) repetem o texto original de 2018, que as notas do Anexo XXVII substituíram. Ficam fora de vigor. Nenhuma ação pendente, mas é o único trecho da fonte com esse caso.
-7. **Notas que citam outro item.** Uma nota (`Redação anterior ... item 2.3`) fica entre duas linhas do item 3.1 do Anexo XXVII. Foi aplicada à linha do item 3.1, e o caso está em `spec/data/cest.changes.md`. Conferir na fonte oficial se o número está certo.

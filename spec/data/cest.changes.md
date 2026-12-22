@@ -1,13 +1,15 @@
 # CEST: itens fora de vigor, revogados e alterados
 
-Fonte: `conv-icms-142-2018` (texto consolidado do CONFAZ, `spec/evidence/conv-icms-142-2018.html`). Situação em 22/12/2026, gerada por `spec/tools/cest_data.py`. Não editar à mão.
+Fonte: `conv-icms-142-2018` (texto consolidado do CONFAZ, `spec/evidence/conv-icms-142-2018.html`).
+Situação em 22/12/2026, gerada por `spec/tools/cest_data.py`. Não editar à mão.
 
 - Itens vigentes (em `spec/data/cest.json`): 1218.
 - Linhas fora de vigor: 352.
 - Linhas revogadas: 31, das quais 3 sem CEST na fonte.
 - Vigentes alterados por nota (Nova redação): 182.
 - Vigentes incluídos por nota (Acrescido): 66.
-- Retificação do Anexo XXVII (Anexo XXIX, DOU de 31.12.18): as duas linhas (itens 6 e 7) repetem o texto original de 2018, substituído pelas notas do Anexo XXVII (Conv. ICMS 150/20). Ficam fora de vigor.
+- Retificação do Anexo XXVII (Anexo XXIX, DOU de 31.12.18): as duas linhas (itens 6 e 7) repetem o texto
+  original de 2018, substituído pelas notas do Anexo XXVII (Conv. ICMS 150/20). Ficam fora de vigor.
 
 ## Ajustes de digitação na fonte
 
@@ -17,7 +19,8 @@ Fonte: `conv-icms-142-2018` (texto consolidado do CONFAZ, `spec/evidence/conv-ic
 
 ## NCM fora do formato de código, na fonte (texto como está, vigentes)
 
-A fonte tem NCM truncados (por exemplo `4010.3`), capítulos (`Capítulo 33`) e vazios. A tabela guarda o texto como está, sem corrigir.
+A fonte tem NCM truncados (por exemplo `4010.3`), capítulos (`Capítulo 33`) e vazios.
+A tabela guarda o texto como está, sem corrigir.
 
 | Anexo | Item | CEST | NCM |
 |---|---|---|---|
