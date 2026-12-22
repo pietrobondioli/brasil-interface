@@ -24,20 +24,28 @@ catalog = load_catalog()
 @pytest.mark.parametrize(
     ("rows", "want"),
     [
-        ([("text.R1", {"capitalize"}, "convention", "-")], ("convention", None)),
+        ([("text.R1", {"capitalize"}, "convention", "-", False)], ("convention", None)),
         (
-            [("text.R1", {"capitalize"}, "convention", "-"), ("text.R2", {"capitalize"}, "convention", "-")],
+            [
+                ("text.R1", {"capitalize"}, "convention", "-", False),
+                ("text.R2", {"capitalize"}, "convention", "-", False),
+            ],
             ("convention", None),
         ),
         (
-            [("text.R1", {"capitalize"}, "convention", "-"), ("text.R2", {"capitalize"}, "consensus", "cited")],
+            [
+                ("text.R1", {"capitalize"}, "convention", "-", False),
+                ("text.R2", {"capitalize"}, "consensus", "cited", True),
+            ],
             ("consensus", "cited"),
         ),
-        ([("text.R1", {"removeAccents"}, "convention", "-")], ("none", None)),
+        # A convention rule that cites a source is not a pure convention (C-PROV-1).
+        ([("text.R1", {"capitalize"}, "convention", "-", True)], ("none", None)),
+        ([("text.R1", {"removeAccents"}, "convention", "-", False)], ("none", None)),
         ([], ("none", None)),
     ],
 )
 def test_a_helper_with_only_our_rules_is_convention(
-    rows: list[tuple[str, set[str], str, str]], want: tuple[str, str | None]
+    rows: list[tuple[str, set[str], str, str, bool]], want: tuple[str, str | None]
 ) -> None:
     assert catalog.computed(rows, "capitalize") == want

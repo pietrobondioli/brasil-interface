@@ -43,13 +43,13 @@ Citações erradas, não readicionar: `NT 2026.002` como fonte do campo SUFRAMA.
 | Id da regra | Enunciado | Aplica-se a | Fonte (id + localizador) | Proveniência | Status |
 |---|---|---|---|---|---|
 | `suframa.R1` | Depois do trim, o valor tem 8 ou 9 dígitos ASCII. Qualquer outro tamanho ou caractere torna o valor inválido | todas | `dr-a12` (A12: "8 ou 9 posições") | consensus | read |
-| `suframa.R2` | Não há separadores. Ponto, hífen ou espaço dentro do valor tornam o valor inválido | todas | C-NORM-3; `dr-a12` (o campo não tem separador) | convenção | - |
+| `suframa.R2` | Não há separadores. Ponto, hífen ou espaço dentro do valor tornam o valor inválido | todas | C-NORM-3; `dr-a12` (o campo não tem separador) | convention | - |
 | `suframa.R3` | Forma canônica: 9 dígitos. Valor de 8 dígitos recebe um `0` à esquerda (`12345678` vira `012345678`) | format, parse, isValid, generate | `dr-a12` (A12: "preenchidos com 0 à esquerda") | consensus | read |
 | `suframa.R4` | A forma canônica não começa com `00`. Esse valor é inválido, mesmo que R5 valha | isValid, format, parse, generate | `dr-a12` (A12: "vedado o prefixo 00") | consensus | read |
 | `suframa.R5` | Dígito verificador DV (posição 9): pesos 9, 8, 7, 6, 5, 4, 3, 2 nos 8 primeiros dígitos; s = soma de dígito × peso; r = s mod 11; DV = 0 se r < 2, senão 11 − r. Mapa completo: r = 0 → 0, 1 → 0, 2 → 9, 3 → 8, 4 → 7, 5 → 6, 6 → 5, 7 → 4, 8 → 3, 9 → 2, 10 → 1 | isValid, generate | `dr-a12` (A12: pesos, `dv = 0 se r < 2, ou 11 - r`); três exemplos trabalhados lá | consensus | read |
-| `suframa.R6` | `isValid` é `true` se, e só se, valem R1, R3, R4 e R5. Nunca levanta erro por causa do valor (C-SIG-1) | isValid | C-SIG-1; R1-R5 | convenção | - |
-| `suframa.R7` | `format` e `parse` devolvem a forma canônica (R3) de um valor que cumpre R1 e R2. Não conferem R4 nem R5 (C-SIG-2). Qualquer outro valor levanta `invalid_input` | format, parse | C-SIG-2; C-SIG-4 | convenção | - |
-| `suframa.R8` | `generate` sorteia uniformemente os 8 primeiros dígitos, com os dois primeiros não ambos `0`, e depois calcula o DV (R5). O resultado está na forma canônica e `isValid` dá `true` para ele. É só dado de teste (C-SIG-5) | generate | `dr-a12` (R4, R5); C-SIG-5 | convenção | - |
+| `suframa.R6` | `isValid` é `true` se, e só se, valem R1, R3, R4 e R5. Nunca levanta erro por causa do valor (C-SIG-1) | isValid | C-SIG-1; R1-R5 | convention | - |
+| `suframa.R7` | `format` e `parse` devolvem a forma canônica (R3) de um valor que cumpre R1 e R2. Não conferem R4 nem R5 (C-SIG-2). Qualquer outro valor levanta `invalid_input` | format, parse | C-SIG-2; C-SIG-4 | convention | - |
+| `suframa.R8` | `generate` sorteia uniformemente os 8 primeiros dígitos, com os dois primeiros não ambos `0`, e depois calcula o DV (R5). O resultado está na forma canônica e `isValid` dá `true` para ele. É só dado de teste (C-SIG-5) | generate | `dr-a12` (R4, R5); C-SIG-5 | convention | - |
 
 Exemplo trabalhado (R5), `200123459`: dígitos 2 0 0 1 2 3 4 5, pesos 9 8 7 6 5 4 3 2. s = 18 + 0 + 0 + 6 + 10 + 12 + 12 + 10 = 68. r = 68 mod 11 = 2. DV = 11 − 2 = 9. A posição 9 é `9`: confere.
 

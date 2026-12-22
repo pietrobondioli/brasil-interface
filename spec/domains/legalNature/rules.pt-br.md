@@ -54,7 +54,7 @@ As assinaturas das funções sem doc de comportamento vêm só do tipo do catál
 | `legalNature.R4` | `getDescription(key)` devolve o registro de um código da tabela. Código bem formado que não está na tabela dá `none`. Chave vazia, não string ou malformada também dá `none` | getDescription | `concla-natureza-juridica`; C-NULL-1 | convention | read |
 | `legalNature.R5` | `list()` devolve todos os registros da tabela, um por código, na ordem do PDF. Uma lista vazia nunca sai para a tabela completa. Sem filtro (DEC-72) | list | `concla-natureza-juridica`; C-NULL-2 | convention | read |
 | `legalNature.R6` | Normalização: o valor é uma string, e espaços do começo e do fim saem (C-NORM-1, C-NORM-2). Nada mais sai até o R7 ser lido | todas | C-NORM-1, C-NORM-2 | convention | - |
-| `legalNature.R7` | Formato do código: tamanho, dígitos ou letras, zeros à esquerda, separadores e caixa. Nenhuma fonte que temos informa | todas | nenhuma | nenhuma | não confirmado |
+| `legalNature.R7` | Formato do código: tamanho, dígitos ou letras, zeros à esquerda, separadores e caixa. Nenhuma fonte que temos informa | todas | nenhuma | none | unconfirmed |
 
 ## Casos de borda
 

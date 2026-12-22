@@ -871,7 +871,7 @@
       "tier": 1,
       "status": "read",
       "url": "https://www.correios.com.br/atendimento/developers/manuais/manual-api-busca-cep",
-      "note": "Read (archived). Section 1.2: the API 'tem o escopo exclusivo de consulta aos dados de endereçamento pelos clientes detentores de contratos comerciais'. Section 1.3 needs a commercial contract with service code 86738. GET /v1/ufs 'Lista todas as UFs e suas respectivas faixas de CEP'. The manual states no use limit on the returned ranges.",
+      "note": "Read (archived). Section 1.2: the API 'tem o escopo exclusivo de consulta aos dados de endereçamento pelos clientes detentores de contratos comerciais'. Section 1.3 needs a commercial contract with service code 86738. GET /v1/ufs 'Lista todas as UFs e suas respectivas faixas de CEP'. Section 1.2 limits the API's data to clients with commercial contracts, which appears to cover GET /v1/ufs too. The manual prints no separate use limit on the ranges.",
       "citedBy": []
     },
     {

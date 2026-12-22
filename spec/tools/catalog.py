@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 type Row = dict[str, Any]
-type RuleRow = tuple[str, set[str], str, str]
+type RuleRow = tuple[str, set[str], str, str, bool]  # ..., cites an id from sources.json
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = ROOT / "spec"
@@ -104,10 +104,10 @@ def parameter_name_errors() -> list[str]:
     ]
 
 
-def rule_rows(domain: str, ops: list[str]) -> list[RuleRow]:
-    """Rule rows of the EN doc: (rule, ops it applies to, provenance, status)."""
+def rule_rows(domain: str, ops: list[str], src: set[str], lang: str) -> list[RuleRow]:
+    """Rule rows of one language's doc: (rule, ops it applies to, provenance, status, cites a source)."""
     rows: list[RuleRow] = []
-    for line in doc_path(domain, "en").read_text().splitlines():
+    for line in doc_path(domain, lang).read_text().splitlines():
         m = RULE_ROW.match(line)
         if not m:
             continue
@@ -118,7 +118,8 @@ def rule_rows(domain: str, ops: list[str]) -> list[RuleRow]:
         prov = cells[-2].split()[0] if cells[-2] else ""
         named = re.findall(r"\b(read|cited|unconfirmed)\b", cells[-1])  # the weakest status named in the cell counts
         status = max(named, key=RANK.__getitem__) if named else ""
-        rows.append((m.group(2), hit, prov, status))
+        cites = any(tok in src for tok in re.findall(r"`([^`]+)`", cells[-3]))
+        rows.append((m.group(2), hit, prov, status, cites))
     return rows
 
 
@@ -126,9 +127,9 @@ def computed(rows: list[RuleRow], op: str) -> tuple[str, str | None]:
     """C-PROV-1: function provenance and source status from its normative rules."""
     norm = [r for r in rows if op in r[1] and r[2] in ("official", "consensus")]
     if not norm:
-        # DEC-150: a helper whose rules are all our conventions, with no outside rule, is `convention`.
+        # DEC-150: a helper whose rules are all our conventions, citing no source, is `convention`.
         own = [r for r in rows if op in r[1]]
-        return ("convention", None) if own and all(r[2] == "convention" for r in own) else ("none", None)
+        return ("convention", None) if own and all(r[2] == "convention" and not r[4] for r in own) else ("none", None)
     prov = "official" if all(r[2] == "official" and r[3] == "read" for r in norm) else "consensus"
     status = max((r[3] for r in norm), key=lambda s: RANK.get(s, 2))
     return prov, status if status in RANK else "unconfirmed"
@@ -293,7 +294,14 @@ def domain_errors(d: str, dfs: list[Row], src: set[str], *, write: bool) -> list
         errs.append(f"{d}: rule ids differ between pt-br and en: {sorted(a ^ b)}")
     if not a:
         errs.append(f"{d}: no rule ids found")
-    errs += written_errors(written, rule_rows(d, [f["op"] for f in dfs]))
+    ops = [f["op"] for f in dfs]
+    rows = {lang: rule_rows(d, ops, src, lang) for lang in LANGS}
+    errs += written_errors(written, rows["en"])
+    # C-DOC-1: pt-br is normative, so its provenance and source status must match the EN mirror too.
+    keys = {lang: {(r[0], r[2], r[3], r[4]) for r in rows[lang]} for lang in LANGS}
+    if keys["pt-br"] != keys["en"]:
+        diff = sorted(keys["pt-br"] ^ keys["en"])
+        errs.append(f"{d}: provenance or status of rules differ between pt-br and en: {diff}")
     for lang in LANGS:
         errs += doc_errors(dfs, lang, texts[lang], src, write=write)
     return errs
@@ -312,7 +320,7 @@ def errors(cat: Row, sources: list[Row], *, write: bool) -> list[str]:
     return errs
 
 
-def contract_errors(cat: Row) -> list[str]:
+def contract_errors(cat: Row, src: set[str]) -> list[str]:
     """Check that written functions have a contract, and that each rule a contract follows has a case."""
     contracts = {
         c["domain"]: c for c in (json.loads(p.read_text()) for p in sorted(SPEC.glob("domains/*/contract.json")))
@@ -328,7 +336,8 @@ def contract_errors(cat: Row) -> list[str]:
         cased = {r for k in c["cases"] for r in k["rules"]}
         # A rule that only a held or pending function follows cannot have a case yet.
         follows = {
-            f"{d}.{n}": ops for n, ops, _, _ in rule_rows(d, [f["op"] for f in cat["functions"] if f["domain"] == d])
+            f"{d}.{n}": ops
+            for n, ops, _, _, _ in rule_rows(d, [f["op"] for f in cat["functions"] if f["domain"] == d], src, "en")
         }
         for r in c["rules"]:
             waits = follows.get(r["id"]) and not follows[r["id"]] & set(c["functions"])
@@ -488,7 +497,7 @@ def main() -> None:
     sources = json.loads(SOURCES.read_text())["sources"]
     errs = (
         errors(cat, sources, write=not check)
-        + contract_errors(cat)
+        + contract_errors(cat, {s["id"] for s in sources})
         + version_errors(cat)
         + evidence_errors(sources)
         + parameter_name_errors()
