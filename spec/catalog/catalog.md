@@ -331,7 +331,7 @@ Provenance: consensus 110, convention 2, official 45, unverified 65.
 | `data.municipalities` | Municipalities (IBGE 7-digit codes) | ibge-dtb-2025 | IBGE public data | municipality.*, areaCode.* | ship |
 | `data.cfop` | CFOP codes (619 rows: printed code, wording in force, direction and destination) | confaz-cfop-1-6-24 | Public normative text (CONFAZ), licence not stated in the file | cfop.* | ship |
 | `data.areaCodes` | Area codes (67 DDDs) and municipality to DDD | anatel-pgcn | Anatel open data | areaCode.*, phone.*, pixKey (strict) | ship |
-| `data.cepRanges` | CEP ranges per UF | correios-edne-basica, correios-busca-cep | Not stated for the range table on the e-DNE page. Inference: not bundled (DEC-135) | cep.getState, cep.generate | ship (doc pending) |
+| `data.cepRanges` | CEP ranges per UF | correios-edne-basica, correios-busca-cep | No licence found (DEC-135). Owner decision: treat as public facts, credit Correios, accept the risk. Not permission. | cep.getState, cep.generate | ship (doc pending) |
 | `data.holidays` | National and state holidays | lei-662-1949, lei-6802-1980, lei-14759-2023, lei-9093-1995, mgi-portaria-11460-2025, stf-adi-7898, stf-adi-4820, stf-adi-3940, dr-partc | Public law | date.* | ship; hold ES, MS, RN, RS, RR, SE, TO state rows (DEC-57); hold Municipal holidays (DEC-58) |
 | `data.banks` | Banks (COMPE, ISPB) | bcb-participantes-str | ODbL 1.0 (share-alike), notice required (DEC-66) | bank.* | ship |
 | `data.fiscal` | NCM, NBS, CEST, CFOP, CST, CSOSN, cClassTrib, CST IBS/CBS, service items | siscomex-ncm, mdic-nbs, conv-icms-142-2018, confaz-cvsn-1970, svrs-cclasstrib, lc-116-2003 | Public acts | ncm.*, nbs.*, cest.*, cfop.*, cst.*, csosn.*, classTrib.*, cstIbsCbs.*, serviceItem.* | ship (doc pending) |

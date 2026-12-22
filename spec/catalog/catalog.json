@@ -4699,7 +4699,7 @@
     "correios-edne-basica",
     "correios-busca-cep"
    ],
-   "licence": "Not stated for the range table on the e-DNE page. Inference: not bundled (DEC-135)",
+   "licence": "No licence found (DEC-135). Owner decision: treat as public facts, credit Correios, accept the risk. Not permission.",
    "usedBy": [
     "cep.getState",
     "cep.generate"
@@ -4709,7 +4709,7 @@
    "hold": null,
    "doc": "pending",
    "provenance": "unverified",
-   "note": "Not bundled (DEC-135). Inference, not a Correios term: the Busca CEP Sobre notice limits use to individual CEP queries; the e-DNE page does not mention the UF range table. doc pending."
+   "note": "Not read yet: the Correios range page shows a CAPTCHA before each lookup (DEC-135). Owner decision to ship cep.getState, 2026-12-22. doc pending."
   },
   {
    "id": "data.holidays",

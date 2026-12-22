@@ -25,3 +25,16 @@ not include an embedded licence file inside the archive.
 
 Changes: Extracted columns code, name, and uf (sorted ascending by code) into
 JSON and generated language tables. Published values are unchanged.
+
+---
+
+data.cepRanges (planned, not yet bundled)
+
+Fonte: Correios, Busca CEP, faixas de CEP por UF/localidade
+  https://buscacepinter.correios.com.br/app/faixa_cep_uf_localidade/index.php
+
+Terms: no licence was found. The Busca CEP About page says: "O uso deste aplicativo é restrito a
+consultas individuais de CEP, destinadas a endereçamentos de objetos de correspondências a serem
+postadas nos Correios. Para outras finalidades consulte o e-DNE." The owner decided to treat the CEP
+ranges per state as public facts and to accept the risk (DEC-135). This is not a permission from
+Correios.
