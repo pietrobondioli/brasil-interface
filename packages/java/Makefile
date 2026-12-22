@@ -11,8 +11,8 @@ help: ## List targets
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
 
 fmt: ## Spotless check with google-java-format (writes nothing)
-	$(MVN) spotless:check
-	cd apis && $(MVN) spotless:check
+	$(MVN) com.diffplug.spotless:spotless-maven-plugin:check
+	cd apis && $(MVN) com.diffplug.spotless:spotless-maven-plugin:check
 
 lint: ## Compile with -Werror, Error Prone and NullAway; Checkstyle, PMD and javadoc doclint fail the build; enforcer runs in validate
 	$(MVN) test-compile checkstyle:check pmd:check javadoc:javadoc
