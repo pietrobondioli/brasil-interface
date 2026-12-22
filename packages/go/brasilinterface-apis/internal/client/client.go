@@ -15,6 +15,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
 )
@@ -351,6 +352,11 @@ func fullYear(yy string) int {
 		return near - 100
 	}
 	return near
+}
+
+// OverCap reports whether v has more than 256 code points. It is counted before Trim (C-NORM-8).
+func OverCap(v string) bool {
+	return utf8.RuneCountInString(v) > 256
 }
 
 // Trim is v without the C-NORM-2 spaces at its ends. Unlike strings.TrimSpace it keeps U+FEFF and U+001C to U+001F.

@@ -107,12 +107,12 @@ defmodule BrasilInterface.BrasilApi do
   def cnpj(value, opts \\ []) do
     fun = "brasilApi.cnpj"
 
-    digits =
-      value
-      |> Text.trim()
-      |> String.replace(~r/[.\/ -]/, "")
-
-    with {:ok, client} <- Http.client(fun, @base_url, opts),
+    with {:ok, value} <- capped(fun, "cnpj", value),
+         digits =
+           value
+           |> Text.trim()
+           |> String.replace(~r/[.\/ -]/, ""),
+         {:ok, client} <- Http.client(fun, @base_url, opts),
          {:ok, key} <- form(fun, "cnpj", "brasilApi.R3", digits, ~r/\A[0-9]{14}\z/),
          {:ok, body} <- Http.get_json(client, "/api/cnpj/v1/#{key}", {"cnpj", "brasilApi.R3"}) do
       Http.shaped(fun, fn -> Reply.cnpj_info(fun, body) end)
@@ -139,7 +139,8 @@ defmodule BrasilInterface.BrasilApi do
   def ddd(value, opts \\ []) do
     fun = "brasilApi.ddd"
 
-    with {:ok, client} <- Http.client(fun, @base_url, opts),
+    with {:ok, value} <- capped(fun, "ddd", value),
+         {:ok, client} <- Http.client(fun, @base_url, opts),
          {:ok, key} <- form(fun, "ddd", "brasilApi.R6", Text.trim(value), ~r/\A[0-9]{2}\z/) do
       Http.record(client, "/api/ddd/v1/#{key}", {"ddd", "brasilApi.R6"}, &Reply.ddd_info(fun, &1))
     end
@@ -181,12 +182,12 @@ defmodule BrasilInterface.BrasilApi do
   def isbn(value, opts \\ []) do
     fun = "brasilApi.isbn"
 
-    text =
-      value
-      |> Text.trim()
-      |> String.replace(~r/[ -]/, "")
-
-    with {:ok, client} <- Http.client(fun, @base_url, opts),
+    with {:ok, value} <- capped(fun, "isbn", value),
+         text =
+           value
+           |> Text.trim()
+           |> String.replace(~r/[ -]/, ""),
+         {:ok, client} <- Http.client(fun, @base_url, opts),
          {:ok, key} <-
            form(fun, "isbn", "brasilApi.R11", text, ~r/\A([0-9]{9}[0-9Xx]|[0-9]{13})\z/),
          path = "/api/isbn/v1/#{String.upcase(key)}",
@@ -200,12 +201,12 @@ defmodule BrasilInterface.BrasilApi do
   def ncm(value, opts \\ []) do
     fun = "brasilApi.ncm"
 
-    digits =
-      value
-      |> Text.trim()
-      |> String.replace(".", "")
-
-    with {:ok, client} <- Http.client(fun, @base_url, opts),
+    with {:ok, value} <- capped(fun, "code", value),
+         digits =
+           value
+           |> Text.trim()
+           |> String.replace(".", ""),
+         {:ok, client} <- Http.client(fun, @base_url, opts),
          {:ok, key} <- form(fun, "code", "brasilApi.R13", digits, ~r/\A[0-9]{8}\z/) do
       Http.record(client, "/api/ncm/v1/#{key}", nil, &Reply.ncm_code(fun, &1))
     end
@@ -371,14 +372,25 @@ defmodule BrasilInterface.BrasilApi do
 
   # The domain in lower case ASCII, one or more labels and `.br`, at most 253 bytes (brasilApi.R16).
   defp domain_of(fun, value) do
-    text =
-      value
-      |> Text.trim()
-      |> String.downcase(:ascii)
+    with {:ok, value} <- capped(fun, "domain", value) do
+      text =
+        value
+        |> Text.trim()
+        |> String.downcase(:ascii)
 
-    if byte_size(text) <= 253 and
-         Regex.match?(~r/\A([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+br\z/, text),
-       do: {:ok, text},
-       else: invalid(fun, "domain", "brasilApi.R16")
+      if byte_size(text) <= 253 and
+           Regex.match?(~r/\A([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+br\z/, text),
+         do: {:ok, text},
+         else: invalid(fun, "domain", "brasilApi.R16")
+    end
+  end
+
+  # C-NORM-8: over 256 code points, counted before trim, is invalid_argument before any other check.
+  defp capped(fun, field, value) do
+    if Text.over_cap?(value),
+      do:
+        {:error,
+         Error.bad_argument(fun, field, "C-NORM-8", "#{fun}: #{field} is over 256 code points")},
+      else: {:ok, value}
   end
 end

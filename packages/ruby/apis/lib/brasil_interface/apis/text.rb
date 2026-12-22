@@ -16,9 +16,16 @@ module BrasilInterface
         Http.text(value).to_s[INNER].to_s
       end
 
+      # C-NORM-8: at most 256 code points, counted before trim. Not text is left to the caller.
+      def within_cap?(value)
+        !value.is_a?(String) || value.length <= 256
+      end
+
       # The key of a domain: trimmed, without its `separators`, and of the form `form`. Otherwise the error of `kind`
       # names the field (C-NORM-3, C-NORM-4).
       def key_of(fn, field, rule, value, form, separators = nil, kind: :invalid_argument)
+        raise ApiError.new(kind, fn, "C-NORM-8", "#{fn}: #{field} is over 256 code points", field:) unless within_cap?(value)
+
         plain = trimmed(value)
         key = separators ? plain.gsub(separators, "") : plain
         return key if form.match?(key)

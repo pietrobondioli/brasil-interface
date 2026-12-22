@@ -290,6 +290,11 @@ public static class BrasilApi
     /// <summary>The value once trimmed and stripped of the characters in drop; invalid_argument unless it matches form (brasilApi.R3, R6, R11, R13).</summary>
     private static string KeyOf(string fn, string field, string rule, string? value, Regex form, string drop = "")
     {
+        if (!Text.WithinCap(value))
+        {
+            throw BrasilInterfaceApiException.BadArgument(fn, field, "C-NORM-8", $"{field} is over 256 code points");
+        }
+
         string key = string.Concat(Text.Trimmed(value).Where(c => !drop.Contains(c, StringComparison.Ordinal)));
         return form.IsMatch(key) ? key : throw BrasilInterfaceApiException.BadArgument(fn, field, rule, $"{field} has the wrong form");
     }
@@ -301,6 +306,11 @@ public static class BrasilApi
     /// <summary>The domain trimmed and lower-cased in ASCII, with at most 253 characters, or invalid_argument (brasilApi.R16).</summary>
     private static string DomainOf(string fn, string? value)
     {
+        if (!Text.WithinCap(value))
+        {
+            throw BrasilInterfaceApiException.BadArgument(fn, "domain", "C-NORM-8", "domain is over 256 code points");
+        }
+
         string key = string.Concat(Text.Trimmed(value).Select(c => c is >= 'A' and <= 'Z' ? (char)(c | 0x20) : c));
         return key.Length <= 253 && Domain.IsMatch(key) ? key : throw BrasilInterfaceApiException.BadArgument(fn, "domain", "brasilApi.R16", "domain is not a .br name");
     }

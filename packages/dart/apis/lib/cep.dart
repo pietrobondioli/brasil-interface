@@ -58,6 +58,9 @@ final RegExp _eight = RegExp(r'^[0-9]{8}$');
 /// The CEP once trimmed and without its separators, or `invalid_input`
 /// (cep.R9).
 String _cepOf(String fn, String value) {
+  if (value.runes.length > 256) {
+    throw badInput(fn, 'cep', 'C-NORM-8', 'cep is over 256 code points');
+  }
   final key = trim(value).replaceAll(_separators, '');
   if (!_eight.hasMatch(key)) {
     throw badInput(fn, 'cep', 'cep.R9', 'cep is not 8 digits');

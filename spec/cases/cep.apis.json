@@ -249,6 +249,177 @@
    ]
   },
   {
+   "id": "cep.getAddressInfo.0010",
+   "fn": "cep.getAddressInfo",
+   "args": [
+    "01001000"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "cep.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-2"
+   },
+   "fixture": "viacep-400-synthetic",
+   "tags": [
+    "network",
+    "synthetic"
+   ]
+  },
+  {
+   "id": "cep.getAddressInfo.0011",
+   "fn": "cep.getAddressInfo",
+   "args": [
+    "01001000"
+   ],
+   "options": {
+    "provider": "brasilApi"
+   },
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "cep.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-2"
+   },
+   "fixture": "brasilapi-400-synthetic",
+   "tags": [
+    "network",
+    "synthetic"
+   ]
+  },
+  {
+   "id": "cep.getAddressInfo.0012",
+   "fn": "cep.getAddressInfo",
+   "args": [
+    "01001-000                                                                                                                                                                                                                                                          "
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R9"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "cep.getAddressInfo.0013",
+   "fn": "cep.getAddressInfo",
+   "options": {},
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "rules": [
+    "cep.R9"
+   ],
+   "args": [
+    "01001-000　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+   ],
+   "expect": {
+    "returns": {
+     "cep": "01001000",
+     "uf": "SP",
+     "city": "São Paulo",
+     "neighborhood": "Sé",
+     "street": "Praça da Sé"
+    }
+   },
+   "fixture": "viacep-01001000",
+   "tags": [
+    "network"
+   ]
+  },
+  {
+   "id": "cep.getAddressInfo.0014",
+   "fn": "cep.getAddressInfo",
+   "args": [
+    "01001-000                                                                                                                                                                                                                                                       "
+   ],
+   "options": {},
+   "expect": {
+    "returns": {
+     "cep": "01001000",
+     "uf": "SP",
+     "city": "São Paulo",
+     "neighborhood": "Sé",
+     "street": "Praça da Sé"
+    }
+   },
+   "rules": [
+    "cep.R9"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "fixture": "viacep-01001000",
+   "tags": [
+    "network"
+   ]
+  },
+  {
+   "id": "cep.getAddressInfo.0015",
+   "fn": "cep.getAddressInfo",
+   "options": {},
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "rules": [
+    "cep.R9"
+   ],
+   "args": [
+    "01001-000　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "cep.getAddressInfo.0016",
+   "fn": "cep.getAddressInfo",
+   "options": {},
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "rules": [
+    "cep.R9"
+   ],
+   "args": [
+    "01001-000                                                                                                                                                                                                                                                😀😀😀😀😀😀😀😀"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "fixture": "sem-requisicao"
+  },
+  {
    "id": "cep.getInfoByAddress.0001",
    "fn": "cep.getInfoByAddress",
    "args": [

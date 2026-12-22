@@ -73,6 +73,9 @@ public final class Cep {
 
   /** The CEP once trimmed and without its separators, or {@code invalid_input} (cep.R9). */
   private static String cepOf(String fn, @Nullable String value) {
+    if (!Text.withinCap(value)) {
+      throw Http.invalidInput(fn, "cep", "C-NORM-8", fn + ": cep is over 256 code points");
+    }
     String key = SEPARATORS.matcher(Text.trimmed(value)).replaceAll("");
     if (!EIGHT_DIGITS.matcher(key).matches()) {
       throw Http.invalidInput(fn, "cep", "cep.R9", fn + ": cep is not 8 digits");

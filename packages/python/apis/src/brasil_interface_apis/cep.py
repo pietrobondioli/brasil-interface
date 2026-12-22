@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Final, Literal, cast
 from urllib.parse import quote
 
-from brasil_interface_apis._text import trim, uf_of
+from brasil_interface_apis._text import trim, uf_of, within_cap
 from brasil_interface_apis.errors import bad_argument, bad_input
 from brasil_interface_apis.http import (
     client_of,
@@ -46,7 +46,9 @@ class CepAddress:
 
 
 def _cep_of(fn: str, value: object) -> str:
-    """Return the CEP without its separators, or raise invalid_input (cep.R9)."""
+    """Return the CEP without its separators, or raise invalid_input (cep.R9, C-NORM-8)."""
+    if not within_cap(value):
+        raise bad_input(fn, "cep", "C-NORM-8", "cep is over 256 code points")
     key = _SEPARATORS.sub("", trim(value))
     if _EIGHT_DIGITS.fullmatch(key) is None:
         raise bad_input(fn, "cep", "cep.R9", "cep is not 8 digits")

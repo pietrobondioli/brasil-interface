@@ -1,6 +1,7 @@
 package br.com.brasilinterface.apis;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -246,5 +247,16 @@ class ClientTest {
     assertInvalid(() -> Ibge.getMunicipality("abc"));
     assertInvalid(() -> Ibge.getCnae("abc"));
     assertInvalid(() -> Ibge.listMunicipalities("XX"));
+  }
+
+  @Test
+  void capCountsCodePointsBeforeTrimAndNullIsNotOver() {
+    String ideographicSpace = String.valueOf((char) 0x3000);
+    assertTrue(Text.withinCap(null));
+    assertTrue(Text.withinCap(ideographicSpace.repeat(256)));
+    assertFalse(Text.withinCap(ideographicSpace.repeat(257)));
+    // 256 emoji: 256 code points, but 512 UTF-16 units, so a unit count would refuse it.
+    String emoji = new String(Character.toChars(0x1F600));
+    assertTrue(Text.withinCap(emoji.repeat(256)));
   }
 }

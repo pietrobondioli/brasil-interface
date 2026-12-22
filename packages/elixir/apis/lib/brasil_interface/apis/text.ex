@@ -42,4 +42,9 @@ defmodule BrasilInterface.Apis.Text do
   end
 
   def trim(_value), do: ""
+
+  @doc "C-NORM-8: whether text has more than 256 code points, counted before trim. Not text is not over."
+  @spec over_cap?(term()) :: boolean()
+  def over_cap?(value) when is_binary(value), do: length(String.codepoints(value)) > 256
+  def over_cap?(_value), do: false
 end

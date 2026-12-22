@@ -5,7 +5,7 @@ from collections.abc import Callable
 from typing import Any
 
 from network import NOT_FOUND, Http, base_url, get
-from norm import JSON, RefError, is_digits, trim
+from norm import CAP, JSON, RefError, is_digits, trim
 
 BASE = "https://brasilapi.com.br"
 BAD_REQUEST = 400
@@ -30,6 +30,13 @@ def shaped[T](fn: Callable[[Any], T], body: JSON) -> T:
         return fn(body)
     except (KeyError, TypeError, AttributeError, ValueError):
         raise RefError(kind="upstream") from None
+
+
+def ident(raw: object) -> str:
+    """C-NORM-8: the trimmed identifier. Over 256 code points, counted before trim, or not text, is invalid_argument."""
+    if not isinstance(raw, str) or len(raw) > CAP:
+        raise RefError(kind="invalid_argument")
+    return trim(raw)
 
 
 def int_arg(raw: object, lo: int, hi: int) -> int:
@@ -154,7 +161,7 @@ def items(
 
 
 def _cnpj(http: Http, base: str, a: list[Any]) -> object:
-    cnpj = re.sub(r"[./ -]", "", trim(a[0])) if isinstance(a[0], str) else ""
+    cnpj = re.sub(r"[./ -]", "", ident(a[0]))
     if len(cnpj) != CNPJ_LENGTH or not is_digits(cnpj):
         raise RefError(kind="invalid_argument")
     status, body = call(http, base, f"/api/cnpj/v1/{cnpj}", refused="invalid_input")
@@ -169,7 +176,7 @@ def _banks(http: Http, base: str, _a: list[Any]) -> object:
 
 
 def _ddd(http: Http, base: str, a: list[Any]) -> object:
-    ddd = trim(a[0]) if isinstance(a[0], str) else ""
+    ddd = ident(a[0])
     if len(ddd) != DDD_LENGTH or not is_digits(ddd):
         raise RefError(kind="invalid_argument")
     status, body = call(http, base, f"/api/ddd/v1/{ddd}", refused="invalid_input")
@@ -192,7 +199,7 @@ def _fipe(http: Http, base: str, _a: list[Any]) -> object:
 
 
 def _isbn(http: Http, base: str, a: list[Any]) -> object:
-    s = re.sub(r"[ -]", "", trim(a[0])) if isinstance(a[0], str) else ""
+    s = re.sub(r"[ -]", "", ident(a[0]))
     if re.fullmatch(r"[0-9]{9}[0-9Xx]", s):
         s = s[:9] + "X" if s[9] in "Xx" else s
     elif not re.fullmatch(r"[0-9]{13}", s):
@@ -204,7 +211,7 @@ def _isbn(http: Http, base: str, a: list[Any]) -> object:
 
 
 def _ncm(http: Http, base: str, a: list[Any]) -> object:
-    code = trim(a[0]).replace(".", "") if isinstance(a[0], str) else ""
+    code = ident(a[0]).replace(".", "")
     if len(code) != NCM_LENGTH or not is_digits(code):
         raise RefError(kind="invalid_argument")
     status, body = call(http, base, f"/api/ncm/v1/{code}")
@@ -219,7 +226,7 @@ def _pix_participants(http: Http, base: str, _a: list[Any]) -> object:
 
 
 def _registro_br(http: Http, base: str, a: list[Any]) -> object:
-    d = trim(a[0]).lower() if isinstance(a[0], str) else ""
+    d = ident(a[0]).lower()
     if len(d) > DOMAIN_MAX_LENGTH or not re.fullmatch(rf"(?:{LABEL}\.)+br", d):
         raise RefError(kind="invalid_argument")
     _, body = call(http, base, f"/api/registrobr/v1/{d}")

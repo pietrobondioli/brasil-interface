@@ -17,6 +17,9 @@ internal static class Text
     /// <summary>The argument without its C-NORM-2 spaces. Not a string is empty.</summary>
     internal static string Trimmed(string? value) => value is null ? "" : value.Trim(WhiteSpace);
 
+    /// <summary>C-NORM-8: at most 256 code points, counted before trim. Not a string is left to the caller.</summary>
+    internal static bool WithinCap(string? value) => value is null || value.EnumerateRunes().Count() <= 256;
+
     /// <summary>The canonical UF, or invalid_argument (C-NORM-9). Two ASCII letters are checked before folding.</summary>
     internal static string UfOf(string fn, string? value)
     {

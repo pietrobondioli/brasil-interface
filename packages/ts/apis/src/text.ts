@@ -16,6 +16,11 @@ export function trimmed(value: unknown): string {
   return typeof value === "string" ? value.replace(TRIM, "") : "";
 }
 
+/** C-NORM-8: at most 256 code points, counted before trim. A value that is not a string is left to the caller. */
+export function withinCap(value: unknown): boolean {
+  return typeof value !== "string" || [...value].length <= 256;
+}
+
 /** The canonical UF, or `invalid_argument` (C-NORM-9). */
 export function ufOf(fn: string, value: unknown): string {
   const code = trimmed(value);

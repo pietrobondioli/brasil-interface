@@ -36,6 +36,15 @@ String trim(String s) {
   return String.fromCharCodes(runes.sublist(start, end));
 }
 
+/// [s] itself when it has at most 256 code points, counted before
+/// [trim] (C-NORM-8). Otherwise `invalid_argument` naming [field].
+String underCap(String fn, String field, String s) {
+  if (s.runes.length > 256) {
+    throw badArgument(fn, field, 'C-NORM-8', '$field is over 256 code points');
+  }
+  return s;
+}
+
 /// The canonical UF of [value], or `invalid_argument` (C-NORM-9).
 String ufOf(String fn, String value) {
   final code = trim(value);

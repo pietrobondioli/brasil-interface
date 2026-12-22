@@ -4,7 +4,7 @@ use serde::Deserialize;
 use serde::de::DeserializeOwned;
 
 use crate::http::{Client, Refusal};
-use crate::text::is_digits;
+use crate::text::{is_digits, within_cap};
 use crate::{ApiError, ApiErrorKind, ClientOptions};
 
 mod records;
@@ -55,6 +55,14 @@ fn key_of(
     strip: &[char],
     valid: fn(&str) -> bool,
 ) -> Result<String, ApiError> {
+    if !within_cap(value) {
+        return Err(bad(
+            function,
+            field,
+            "C-NORM-8",
+            &format!("{field} is over 256 code points"),
+        ));
+    }
     let key: String = value
         .trim()
         .chars()
@@ -347,6 +355,14 @@ pub fn registro_br_availability_with(
 ) -> Result<DomainAvailability, ApiError> {
     const FUNCTION: &str = "brasilApi.registroBrAvailability";
     let client = Client::new(FUNCTION, BASE_URL, options)?;
+    if !within_cap(domain) {
+        return Err(bad(
+            FUNCTION,
+            "domain",
+            "C-NORM-8",
+            "domain is over 256 code points",
+        ));
+    }
     let Some(key) = domain_key(domain) else {
         return Err(bad(
             FUNCTION,

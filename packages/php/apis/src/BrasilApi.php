@@ -230,6 +230,9 @@ final class BrasilApi
      */
     private static function keyOf(string $fn, string $field, string $rule, string $value, string $form, ?string $strip = null): string
     {
+        if (!Text::withinCap($value)) {
+            throw BrasilInterfaceApiException::badArgument($fn, $field, 'C-NORM-8', "{$field} is over 256 code points");
+        }
         $plain = Text::trimmed($value);
         $key = $strip === null ? $plain : (string) \preg_replace($strip, '', $plain);
         if (\preg_match($form, $key) !== 1) {
@@ -242,6 +245,9 @@ final class BrasilApi
     /** The domain trimmed and lower-cased in ASCII, when it is a `.br` name of at most 253 characters (brasilApi.R16). */
     private static function domainOf(string $fn, string $value): string
     {
+        if (!Text::withinCap($value)) {
+            throw BrasilInterfaceApiException::badArgument($fn, 'domain', 'C-NORM-8', 'domain is over 256 code points');
+        }
         $key = \strtolower(Text::trimmed($value));
         if (\strlen($key) > self::DOMAIN_LONGEST || \preg_match(self::DOMAIN, $key) !== 1) {
             throw BrasilInterfaceApiException::badArgument($fn, 'domain', 'brasilApi.R16', 'domain is not a .br name');

@@ -59,11 +59,17 @@ UFS: Final = frozenset(
 # Checked before folding: upper() would turn U+017F into S.
 TWO_LETTERS: Final = re.compile(r"[A-Za-z]{2}")
 SEVEN_DIGITS: Final = re.compile(r"[0-9]{7}")
+CAP: Final = 256  # C-NORM-8: code points, counted before trim
 
 
 def trim(value: object) -> str:
     """Return `value` without the C-NORM-2 spaces at its ends, or "" when it is not a string."""
     return value.strip(WHITE_SPACE) if isinstance(value, str) else ""
+
+
+def within_cap(value: object) -> bool:
+    """Return whether a text value has at most 256 code points (C-NORM-8), counted before trim."""
+    return not isinstance(value, str) or len(value) <= CAP
 
 
 def uf_of(fn: str, value: object) -> str:

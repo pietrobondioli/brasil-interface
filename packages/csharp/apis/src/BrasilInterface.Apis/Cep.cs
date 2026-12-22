@@ -63,14 +63,13 @@ public static class Cep
         bool viaCep = given.Provider == Provider.ViaCep;
         Client client = Http.ClientOf(fn, viaCep ? ViaCepRoot : BrasilApi.DefaultRoot, given);
         string digits = CepOf(fn, cep);
-        var refusal = new Refusal("cep", "cep.R9");
         if (viaCep)
         {
-            JsonElement? body = await Http.GetJsonAsync(http, client, $"/ws/{digits}/json/", cancellationToken, refusal).ConfigureAwait(false);
+            JsonElement? body = await Http.GetJsonAsync(http, client, $"/ws/{digits}/json/", cancellationToken).ConfigureAwait(false);
             return NotFoundOnViaCep(body) ? null : ViaCepOf(fn, new Item(fn, body));
         }
 
-        return await Http.RecordOr404Async(http, client, $"/api/cep/v2/{digits}", raw => BrasilApiOf(fn, raw), cancellationToken, refusal).ConfigureAwait(false);
+        return await Http.RecordOr404Async(http, client, $"/api/cep/v2/{digits}", raw => BrasilApiOf(fn, raw), cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>The addresses of a UF, city and street search on ViaCEP, at most 50, with the default options.</summary>
@@ -103,7 +102,12 @@ public static class Cep
     /// <summary>The eight digits of a CEP, or invalid_input before any request (cep.R9): at most 256 code points, trimmed, separators removed.</summary>
     private static string CepOf(string fn, string? value)
     {
-        string digits = value is not null && value.EnumerateRunes().Count() <= 256 ? Separators.Replace(Text.Trimmed(value), "") : "";
+        if (!Text.WithinCap(value))
+        {
+            throw BrasilInterfaceApiException.BadInput(fn, "cep", "C-NORM-8", "cep is over 256 code points");
+        }
+
+        string digits = Separators.Replace(Text.Trimmed(value), "");
         return EightDigits.IsMatch(digits) ? digits : throw BrasilInterfaceApiException.BadInput(fn, "cep", "cep.R9", "cep is not 8 digits");
     }
 

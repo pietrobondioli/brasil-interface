@@ -7,7 +7,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Final
 
-from brasil_interface_apis._text import trim
+from brasil_interface_apis._text import trim, within_cap
 from brasil_interface_apis.errors import bad_argument
 from brasil_interface_apis.http import (
     JsonNumber,
@@ -194,6 +194,8 @@ def _key_of(
     strip: re.Pattern[str] | None = None,
 ) -> str:
     """Return the trimmed value without its separators, or raise invalid_argument (brasilApi.R3)."""
+    if not within_cap(value):
+        raise bad_argument(fn, field, "C-NORM-8", f"{field} is over 256 code points")
     plain = trim(value)
     key = plain if strip is None else strip.sub("", plain)
     if form.fullmatch(key) is None:
@@ -203,6 +205,8 @@ def _key_of(
 
 def _domain_of(fn: str, value: object) -> str:
     """Return the domain trimmed and lower-cased in ASCII, or raise invalid_argument (R16)."""
+    if not within_cap(value):
+        raise bad_argument(fn, "domain", "C-NORM-8", "domain is over 256 code points")
     key = trim(value).translate(_ASCII_LOWER)
     if len(key) > _DOMAIN_LONGEST or _DOMAIN.fullmatch(key) is None:
         raise bad_argument(fn, "domain", "brasilApi.R16", "domain is not a .br name")

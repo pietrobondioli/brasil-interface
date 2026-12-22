@@ -69,9 +69,12 @@ def fit(head: str, items: list[str], tail: str, width: int = WIDTH) -> list[str]
 
 
 def option_rule(d: model.Domain, f: model.Function, o: model.Option) -> str:
-    """Return the id of the contract rule that governs an option, such as `cep.R16`."""
-    options = d.contract["functions"][f.op].get("options", [])
-    return next(x["rule"] for x in options if x["name"] == o.name and "rule" in x)
+    """Return the rule id that governs an option, such as `cep.R16`. Raise if its contract gives none."""
+    for x in d.contract["functions"][f.op].get("options", []):
+        if x["name"] == o.name and "rule" in x:
+            return x["rule"]
+    msg = f"{f.id}: option {o.name} has no rule in its contract"
+    raise ValueError(msg)
 
 
 def option_lines(d: model.Domain, f: model.Function, o: model.Option) -> list[str]:

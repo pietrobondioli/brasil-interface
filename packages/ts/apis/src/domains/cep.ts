@@ -1,7 +1,7 @@
 import { badArgument, badInput } from "../errors.js";
 import { type Client, type ClientOptions, clientOf, getJson, recordOr404 } from "../http.js";
 import { Item, listOf, mismatch } from "../reply.js";
-import { trimmed, ufOf } from "../text.js";
+import { trimmed, ufOf, withinCap } from "../text.js";
 
 /** A Brazilian address by CEP (ViaCEP or BrasilAPI). Only the fields both providers give (DEC-117). */
 export interface CepAddress {
@@ -32,6 +32,9 @@ const MIN_SEARCH = 3;
 
 /** The CEP once trimmed and without its separators, or `invalid_input` (cep.R9). */
 function cepOf(fn: string, value: unknown): string {
+  if (!withinCap(value)) {
+    throw badInput(fn, "cep", "C-NORM-8", "cep is over 256 code points");
+  }
   const key = trimmed(value).replace(SEPARATORS, "");
   if (!EIGHT_DIGITS.test(key)) {
     throw badInput(fn, "cep", "cep.R9", "cep is not 8 digits");

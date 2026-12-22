@@ -7,7 +7,7 @@ use serde::Deserialize;
 use serde_json::Value;
 
 use crate::http::Client;
-use crate::text::{is_digits, uf_of};
+use crate::text::{is_digits, uf_of, within_cap};
 use crate::{ApiError, ApiErrorKind, ClientOptions};
 
 const VIA_CEP: &str = "https://viacep.com.br";
@@ -123,6 +123,16 @@ fn eight_digits(client: &Client, cep: &str) -> Result<String, ApiError> {
 
 /// The CEP once trimmed and without its separators, or `invalid_input` (`cep.R9`).
 fn cep_key(function: &'static str, value: &str) -> Result<String, ApiError> {
+    if !within_cap(value) {
+        let message = "cep is over 256 code points";
+        return Err(ApiError::refused(
+            ApiErrorKind::InvalidInput,
+            function,
+            "cep",
+            "C-NORM-8",
+            message,
+        ));
+    }
     let key: String = value
         .trim()
         .chars()

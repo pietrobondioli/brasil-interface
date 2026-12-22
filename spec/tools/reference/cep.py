@@ -6,7 +6,7 @@ from typing import Any
 from urllib.parse import quote
 
 from network import NOT_FOUND, Http, base_url, get
-from norm import JSON, RefError, is_digits, trim
+from norm import CAP, JSON, RefError, is_digits, trim
 from norm import uf as norm_uf
 
 PROVIDERS = {"viaCep": "https://viacep.com.br", "brasilApi": "https://brasilapi.com.br"}  # cep.R16
@@ -17,6 +17,8 @@ MIN_CITY_OR_STREET = 3  # cep.R13
 
 def cep_of(raw: object) -> str:
     """cep.R1, cep.R2, cep.R3, cep.R9: the canonical CEP, or invalid_input before any request."""
+    if isinstance(raw, str) and len(raw) > CAP:  # C-NORM-8, counted before trim
+        raise RefError(kind="invalid_input")
     s = SEPARATORS.sub("", trim(raw)) if isinstance(raw, str) else ""
     if len(s) != CEP_LENGTH or not is_digits(s):
         raise RefError(kind="invalid_input")

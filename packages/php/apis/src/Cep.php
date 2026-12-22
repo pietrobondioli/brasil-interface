@@ -69,6 +69,9 @@ final class Cep
     /** The CEP once trimmed and without its separators, or invalid_input (cep.R9). */
     private static function cepOf(string $fn, string $value): string
     {
+        if (!Text::withinCap($value)) {
+            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: cep is over 256 code points", rule: 'C-NORM-8', field: 'cep');
+        }
         $key = (string) \preg_replace(self::SEPARATORS, '', Text::trimmed($value));
         if (\preg_match(self::EIGHT_DIGITS, $key) !== 1) {
             throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: cep is not 8 digits", rule: 'cep.R9', field: 'cep');

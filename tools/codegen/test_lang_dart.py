@@ -440,3 +440,9 @@ def test_declared_breaks_a_long_row_one_name_per_line() -> None:
     text = "\n".join(dart.declared([make_domain([fn])]))
     assert "  'demo.build': [\n    'option0WithALongName',\n" in text
     assert "    'option4WithALongName',\n  ],\n" in text
+
+
+def test_an_option_with_no_rule_in_its_contract_is_refused_by_name() -> None:
+    option = model.Option("mode", "enum<a,b>", "a")
+    with pytest.raises(ValueError, match="option mode has no rule in its contract"):
+        dart.option_rule(make_domain([]), make_fn(options=[option]), option)

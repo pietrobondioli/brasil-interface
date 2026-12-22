@@ -2855,6 +2855,159 @@
         "rule": "brasilApi.R19"
       },
       "fixture": "sem-requisicao"
+    },
+    {
+      "id": "brasilApi.cnpj.0004",
+      "fn": "brasilApi.cnpj",
+      "args": [
+        "00.000.000/0001-91                                                                                                                                                                                                                                                "
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "brasilApi.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "brasilApi.ddd.0005",
+      "fn": "brasilApi.ddd",
+      "args": [
+        "11                                                                                                                                                                                                                                                               "
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "brasilApi.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "brasilApi.isbn.0005",
+      "fn": "brasilApi.isbn",
+      "args": [
+        "9788535902778                                                                                                                                                                                                                                                    "
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "brasilApi.R11"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "brasilApi.ncm.0003",
+      "fn": "brasilApi.ncm",
+      "args": [
+        "8471.30.12                                                                                                                                                                                                                                                       "
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "brasilApi.R13"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "brasilApi.ncm.0004",
+      "fn": "brasilApi.ncm",
+      "args": [
+        "8471.30.12                                                                                                                                                                                                                                                      "
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "code": "84713012",
+          "description": "De peso inferior a 3,5 kg, com tela de área superior a 140 cm<sup>2</sup>, mas inferior a 560 cm<sup>2</sup>",
+          "startDate": "2022-04-01",
+          "endDate": "9999-12-31"
+        }
+      },
+      "rules": [
+        "brasilApi.R13"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "fixture": "ncm-84713012"
+    },
+    {
+      "id": "brasilApi.registroBrAvailability.0005",
+      "fn": "brasilApi.registroBrAvailability",
+      "args": [
+        "xq7zk2pw9-verifica.com.br                                                                                                                                                                                                                                        "
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "brasilApi.R16"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "brasilApi.ncm.0005",
+      "fn": "brasilApi.ncm",
+      "args": [
+        "8471.30.12　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "code": "84713012",
+          "description": "De peso inferior a 3,5 kg, com tela de área superior a 140 cm<sup>2</sup>, mas inferior a 560 cm<sup>2</sup>",
+          "startDate": "2022-04-01",
+          "endDate": "9999-12-31"
+        }
+      },
+      "rules": [
+        "brasilApi.R13"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "fixture": "ncm-84713012"
     }
   ]
 }

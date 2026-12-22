@@ -124,7 +124,7 @@ public class CepTests
     }
 
     [Fact]
-    public async Task ABrasilApi404IsNoneAndA400IsInvalidInputForTheCep()
+    public async Task ABrasilApi404IsNoneAndA400IsUpstreamForTheCep()
     {
         var brasilApi = new Cep.GetAddressInfoOptions { Provider = Provider.BrasilApi };
         using var notFound = new Script(Script.Reply(404, """{"name":"CepPromiseError"}"""));
@@ -132,9 +132,21 @@ public class CepTests
 
         using var refused = new Script(Script.Reply(400, ""));
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetAddressInfoAsync("01001000", brasilApi, refused.Http));
-        Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
-        Assert.Equal("cep", error.Field);
-        Assert.Equal("cep.R9", error.Rule);
+        Assert.Equal(ApiErrorKind.Upstream, error.Kind);
+    }
+
+    [Fact]
+    public async Task TheCapCountsCodePointsBeforeTrimAndANullCepIsNotOverIt()
+    {
+        using var fake = new Script(Script.Reply(200, """{"cep":"01001000","uf":"SP","localidade":"a","bairro":"b","logradouro":"c"}"""));
+        Assert.NotNull(await Cep.GetAddressInfoAsync("01001-000" + new string('\u3000', 247), (Cep.GetAddressInfoOptions?)null, fake.Http));
+
+        BrasilInterfaceApiException over = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetAddressInfoAsync("01001-000" + new string('\u3000', 248), (Cep.GetAddressInfoOptions?)null, fake.Http));
+        Assert.Equal(ApiErrorKind.InvalidInput, over.Kind);
+        Assert.Equal("C-NORM-8", over.Rule);
+
+        BrasilInterfaceApiException missing = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetAddressInfoAsync((string?)null, (Cep.GetAddressInfoOptions?)null, fake.Http));
+        Assert.Equal("cep.R9", missing.Rule);
     }
 
     [Fact]
@@ -164,7 +176,7 @@ public class CepTests
     public async Task ABadCepOrProviderIsCheckedBeforeAnyRequest()
     {
         using var script = new Script();
-        foreach (string? cep in new[] { null, "1310100", "0131a100", "01001\t000", new string(' ', 250) + "01001000" })
+        foreach (string? cep in new[] { null, "1310100", "0131a100", "01001\t000" })
         {
             BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetAddressInfoAsync(cep, null, script.Http));
             Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);

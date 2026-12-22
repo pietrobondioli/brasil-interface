@@ -92,7 +92,12 @@ public final class BrasilApi {
     String fn = "brasilApi.cnpj";
     Http.Client client = Http.clientOf(fn, BASE, options);
     String key =
-        formOf(fn, "cnpj", "brasilApi.R3", DIGITS_14, Text.trimmed(value).replaceAll("[./ -]", ""));
+        formOf(
+            fn,
+            "cnpj",
+            "brasilApi.R3",
+            DIGITS_14,
+            trimmedCapped(fn, "cnpj", value).replaceAll("[./ -]", ""));
     Object body =
         Http.getJson(client, "/api/cnpj/v1/" + key, new Http.Refusal("cnpj", "brasilApi.R3"));
     return cnpjOf(new Item(fn, body));
@@ -124,7 +129,7 @@ public final class BrasilApi {
   public static Optional<DddInfo> ddd(@Nullable String value, ClientOptions options) {
     String fn = "brasilApi.ddd";
     Http.Client client = Http.clientOf(fn, BASE, options);
-    String key = formOf(fn, "ddd", "brasilApi.R6", DIGITS_2, Text.trimmed(value));
+    String key = formOf(fn, "ddd", "brasilApi.R6", DIGITS_2, trimmedCapped(fn, "ddd", value));
     return Http.getJsonOr404(client, "/api/ddd/v1/" + key, new Http.Refusal("ddd", "brasilApi.R6"))
         .map(body -> dddOf(new Item(fn, body)));
   }
@@ -176,7 +181,7 @@ public final class BrasilApi {
             "isbn",
             "brasilApi.R11",
             ISBN,
-            Text.trimmed(value).replaceAll("[ -]", "").toUpperCase(Locale.ROOT));
+            trimmedCapped(fn, "isbn", value).replaceAll("[ -]", "").toUpperCase(Locale.ROOT));
     Object body =
         Http.getJson(client, "/api/isbn/v1/" + key, new Http.Refusal("isbn", "brasilApi.R11"));
     return isbnOf(new Item(fn, body));
@@ -192,7 +197,12 @@ public final class BrasilApi {
     String fn = "brasilApi.ncm";
     Http.Client client = Http.clientOf(fn, BASE, options);
     String key =
-        formOf(fn, "code", "brasilApi.R13", DIGITS_8, Text.trimmed(value).replace(".", ""));
+        formOf(
+            fn,
+            "code",
+            "brasilApi.R13",
+            DIGITS_8,
+            trimmedCapped(fn, "code", value).replace(".", ""));
     return Http.getJsonOr404(client, "/api/ncm/v1/" + key, null)
         .map(body -> ncmOf(new Item(fn, body)));
   }
@@ -267,10 +277,24 @@ public final class BrasilApi {
     return text;
   }
 
+  /**
+   * The value trimmed, or invalid_argument when it is over 256 code points before the trim
+   * (C-NORM-8).
+   */
+  private static String trimmedCapped(String fn, String field, @Nullable String value) {
+    if (!Text.withinCap(value)) {
+      throw Http.invalidArgument(
+          fn, field, "C-NORM-8", fn + ": " + field + " is over 256 code points");
+    }
+    return Text.trimmed(value);
+  }
+
   /** The domain, trimmed and lower-cased in ASCII (brasilApi.R16). */
   private static String domainOf(String fn, @Nullable String value) {
     String key =
-        UPPER.matcher(Text.trimmed(value)).replaceAll(m -> m.group().toLowerCase(Locale.ROOT));
+        UPPER
+            .matcher(trimmedCapped(fn, "domain", value))
+            .replaceAll(m -> m.group().toLowerCase(Locale.ROOT));
     if (key.length() > DOMAIN_LONGEST || !DOMAIN.matcher(key).matches()) {
       throw Http.invalidArgument(fn, "domain", "brasilApi.R16", fn + ": domain is not a .br name");
     }

@@ -24,6 +24,11 @@ final class Text {
 
   private Text() {}
 
+  /** C-NORM-8: at most 256 code points, counted before trim. Null is not over the cap. */
+  static boolean withinCap(@Nullable String value) {
+    return value == null || value.codePointCount(0, value.length()) <= 256;
+  }
+
   /** The value without the C-NORM-2 spaces at its ends, or empty when it is null. */
   static String trimmed(@Nullable String value) {
     return value == null ? "" : TRIM.matcher(value).replaceAll("");

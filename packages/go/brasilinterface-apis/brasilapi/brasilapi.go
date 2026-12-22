@@ -195,6 +195,11 @@ func Cptec(ctx context.Context, cityID int64, opts ...apis.Option) (*CptecForeca
 // keyOf is value with the separators removed, when the rest has the form the rule gives. Otherwise it is
 // invalid_argument for field and rule (C-NORM-3, C-NORM-4).
 func keyOf(function, field, rule, value, seps string, form *regexp.Regexp) (string, error) {
+	if client.OverCap(value) {
+		return "", client.Refuse(
+			function, apis.KindInvalidArgument, field, "C-NORM-8", field+" is over 256 code points",
+		)
+	}
 	key := client.Plain(value, seps)
 	if !form.MatchString(key) {
 		return "", client.Refuse(function, apis.KindInvalidArgument, field, rule, field+" has the wrong form")
@@ -205,6 +210,11 @@ func keyOf(function, field, rule, value, seps string, form *regexp.Regexp) (stri
 // domainOf is value trimmed and lower-cased in ASCII, when it is a .br name of at most 253 characters (brasilApi.R16).
 // Only ASCII letters are folded, so a character such as the Kelvin sign does not become k.
 func domainOf(function, value string) (string, error) {
+	if client.OverCap(value) {
+		return "", client.Refuse(
+			function, apis.KindInvalidArgument, "domain", "C-NORM-8", "domain is over 256 code points",
+		)
+	}
 	key := strings.Map(func(r rune) rune {
 		if r >= 'A' && r <= 'Z' {
 			return r + 'a' - 'A'

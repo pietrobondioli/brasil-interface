@@ -18,6 +18,12 @@ final class Text
         return \is_string($value) ? (string) \preg_replace(self::TRIM, '', $value) : '';
     }
 
+    /** C-NORM-8: at most 256 code points, counted before trim. A value that is not a string is left to the caller. */
+    public static function withinCap(mixed $value): bool
+    {
+        return !\is_string($value) || (int) \preg_match_all('/./su', $value) <= 256;
+    }
+
     /** The canonical UF (C-NORM-9), or invalid_argument naming the function. */
     public static function ufOf(string $fn, mixed $value): string
     {

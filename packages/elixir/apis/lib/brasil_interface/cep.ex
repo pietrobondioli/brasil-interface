@@ -113,14 +113,18 @@ defmodule BrasilInterface.Cep do
 
   # The CEP without its separators, 8 ASCII digits, or invalid_input before any request (cep.R9).
   defp cep_key(fun, value) do
-    key =
-      value
-      |> Text.trim()
-      |> String.replace(~r/[.\- ]/, "")
+    if Text.over_cap?(value) do
+      {:error, Error.bad_input(fun, "cep", "C-NORM-8", "#{fun}: cep is over 256 code points")}
+    else
+      key =
+        value
+        |> Text.trim()
+        |> String.replace(~r/[.\- ]/, "")
 
-    if Regex.match?(~r/\A[0-9]{8}\z/, key),
-      do: {:ok, key},
-      else: {:error, Error.bad_input(fun, "cep", "cep.R9", "#{fun}: cep is not 8 digits")}
+      if Regex.match?(~r/\A[0-9]{8}\z/, key),
+        do: {:ok, key},
+        else: {:error, Error.bad_input(fun, "cep", "cep.R9", "#{fun}: cep is not 8 digits")}
+    end
   end
 
   defp lookup(:brasilApi, client, fun, key),

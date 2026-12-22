@@ -127,6 +127,8 @@ module BrasilInterface
 
     # The domain in lower case ASCII, or invalid_argument (R16).
     def domain_of(fn, value)
+      raise ApiError.bad_argument(fn, "domain", "C-NORM-8", "domain is over 256 code points") unless Apis::Text.within_cap?(value)
+
       key = Apis::Text.trimmed(value).downcase(:ascii)
       return key if key.length <= DOMAIN_LONGEST && DOMAIN.match?(key)
 

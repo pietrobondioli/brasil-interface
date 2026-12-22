@@ -158,6 +158,9 @@ func baseOf(provider string) string {
 
 // cepOf is the value trimmed and without its separators, when it is eight digits (cep.R9, R1 to R3).
 func cepOf(function, value string) (string, error) {
+	if client.OverCap(value) {
+		return "", client.Refuse(function, apis.KindInvalidInput, "cep", "C-NORM-8", "cep is over 256 code points")
+	}
 	key := client.Plain(value, ".- ")
 	if !eightDigits.MatchString(key) {
 		return "", client.Refuse(function, apis.KindInvalidInput, "cep", "cep.R9", "cep is not 8 digits")
