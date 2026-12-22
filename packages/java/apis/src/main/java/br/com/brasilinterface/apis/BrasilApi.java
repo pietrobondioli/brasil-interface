@@ -234,7 +234,7 @@ public final class BrasilApi {
   /** As {@link #rates()}, with the client options. */
   public static List<Rate> rates(ClientOptions options) {
     String fn = "brasilApi.rates";
-    Object body = Http.getJson(Http.clientOf(fn, BASE, options), "/api/taxas/v1");
+    Object body = Http.getJsonKeepingNumbers(Http.clientOf(fn, BASE, options), "/api/taxas/v1");
     return Item.listOf(fn, body, BrasilApi::rateOf).stream()
         .sorted(Comparator.comparing(Rate::name))
         .toList();

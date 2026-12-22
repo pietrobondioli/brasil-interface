@@ -20,8 +20,8 @@ type (
 		FullName *string `json:"fullName"`
 	}
 	rawDdd struct {
-		State  *string  `json:"state"`
-		Cities []string `json:"cities"`
+		State  *string   `json:"state"`
+		Cities []*string `json:"cities"`
 	}
 	rawHoliday struct {
 		Date *string `json:"date"`
@@ -43,12 +43,12 @@ type (
 		Cep       *string `json:"cep"`
 	}
 	rawIsbn struct {
-		Isbn      *string  `json:"isbn"`
-		Title     *string  `json:"title"`
-		Subtitle  *string  `json:"subtitle"`
-		Authors   []string `json:"authors"`
-		Publisher *string  `json:"publisher"`
-		Year      *int     `json:"year"`
+		Isbn      *string   `json:"isbn"`
+		Title     *string   `json:"title"`
+		Subtitle  *string   `json:"subtitle"`
+		Authors   []*string `json:"authors"`
+		Publisher *string   `json:"publisher"`
+		Year      *int      `json:"year"`
 	}
 	rawNcm struct {
 		Codigo     *string `json:"codigo"`
@@ -95,10 +95,23 @@ func bankOf(r rawBank) (Bank, bool) {
 
 // dddOf is a DddInfo (brasilApi.R7).
 func dddOf(r rawDdd) (DddInfo, bool) {
-	if r.State == nil || r.Cities == nil {
+	cities, ok := textsOf(r.Cities)
+	if r.State == nil || r.Cities == nil || !ok {
 		return DddInfo{}, false
 	}
-	return DddInfo{State: *r.State, Cities: r.Cities}, true
+	return DddInfo{State: *r.State, Cities: cities}, true
+}
+
+// textsOf is the texts of a list. A null element is not a text (C-ERR-2), so the list is refused.
+func textsOf(items []*string) ([]string, bool) {
+	out := make([]string, 0, len(items))
+	for _, item := range items {
+		if item == nil {
+			return nil, false
+		}
+		out = append(out, *item)
+	}
+	return out, true
 }
 
 func holidayOf(r rawHoliday) (Holiday, bool) {
@@ -128,11 +141,12 @@ func cnpjOf(r rawCnpj) (CnpjInfo, bool) {
 }
 
 func isbnOf(r rawIsbn) (IsbnBook, bool) {
-	if r.Isbn == nil || r.Title == nil || r.Authors == nil {
+	authors, ok := textsOf(r.Authors)
+	if r.Isbn == nil || r.Title == nil || r.Authors == nil || !ok {
 		return IsbnBook{}, false
 	}
 	return IsbnBook{
-		Isbn: *r.Isbn, Title: *r.Title, Subtitle: r.Subtitle, Authors: r.Authors,
+		Isbn: *r.Isbn, Title: *r.Title, Subtitle: r.Subtitle, Authors: authors,
 		Publisher: r.Publisher, Year: r.Year,
 	}, true
 }
@@ -173,12 +187,21 @@ func availabilityOf(r rawAvailability) (DomainAvailability, bool) {
 	return DomainAvailability{}, false
 }
 
-// rateOf is a Rate. The value must be a decimal JSON number with no exponent (brasilApi.R18).
+// rateOf is a Rate. The value must be a decimal JSON number with no exponent (brasilApi.R18), in its digits as the
+// reply sends them, without the zeros after the point.
 func rateOf(r rawRate) (Rate, bool) {
 	if r.Nome == nil || !decimal.Match(r.Valor) {
 		return Rate{}, false
 	}
-	return Rate{Name: *r.Nome, Value: string(r.Valor)}, true
+	return Rate{Name: *r.Nome, Value: shortDecimal(string(r.Valor))}, true
+}
+
+// shortDecimal drops the zeros after the point, and the point when nothing follows it: 13.50 is 13.5, 13.0 is 13.
+func shortDecimal(text string) string {
+	if !strings.Contains(text, ".") {
+		return text
+	}
+	return strings.TrimRight(strings.TrimRight(text, "0"), ".")
 }
 
 func dayOf(r rawDay) (CptecDay, bool) {

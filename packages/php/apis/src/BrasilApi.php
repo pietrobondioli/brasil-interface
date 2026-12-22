@@ -201,7 +201,7 @@ final class BrasilApi
     {
         $fn = 'brasilApi.rates';
         $client = Http::client($fn, self::BASE_URL, $baseUrl, $timeout, $userAgent);
-        $rates = self::listOf($fn, Http::getJson($client, '/api/taxas/v1'), static fn(Item $raw): Rate => self::rateOf($raw));
+        $rates = self::listOf($fn, Http::getJson($client, '/api/taxas/v1', null, true), static fn(Item $raw): Rate => self::rateOf($raw));
         \usort($rates, static fn(Rate $a, Rate $b): int => \strcmp($a->name, $b->name));
 
         return $rates;

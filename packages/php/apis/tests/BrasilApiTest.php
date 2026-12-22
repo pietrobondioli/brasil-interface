@@ -158,6 +158,13 @@ final class BrasilApiTest extends TestCase
         self::assertSame(['CDI=13', 'Selic=13.75'], $values);
     }
 
+    public function testRatesKeepTheDigitsTheReplySends(): void
+    {
+        $this->answer('[{"nome":"Tiny","valor":0.0000001},{"nome":"Whole","valor":13.50}]');
+        $values = array_map(static fn($r): string => "{$r->name}={$r->value}", BrasilApi::rates(baseUrl: self::BASE));
+        self::assertSame(['Tiny=0.0000001', 'Whole=13.5'], $values);
+    }
+
     public function testTheIsbnCheckCharacterIsUpperCased(): void
     {
         $seen = '';
@@ -233,6 +240,9 @@ final class BrasilApiTest extends TestCase
         yield 'a ddd city is a number' => [fn() => BrasilApi::ddd('11', baseUrl: self::BASE), '{"state":"SP","cities":[1]}'];
         yield 'a rate is text' => [fn() => BrasilApi::rates(baseUrl: self::BASE), '[{"nome":"Selic","valor":"13.75"}]'];
         yield 'a rate has an exponent' => [fn() => BrasilApi::rates(baseUrl: self::BASE), '[{"nome":"Selic","valor":1e21}]'];
+        yield 'a rate is an object with two keys' => [fn() => BrasilApi::rates(baseUrl: self::BASE), '[{"nome":"Selic","valor":{"a":1,"b":2}}]'];
+        yield 'a rate is an object without its number key' => [fn() => BrasilApi::rates(baseUrl: self::BASE), '[{"nome":"Selic","valor":{"a":1}}]'];
+        yield 'a rate is an object whose number key is a number' => [fn() => BrasilApi::rates(baseUrl: self::BASE), '[{"nome":"Selic","valor":{"\\u0001":1}}]'];
         yield 'the forecast days are an object' => [fn() => BrasilApi::cptec(244, baseUrl: self::BASE), '{"cidade":"SP","estado":"SP","atualizado_em":"2026-12-22","clima":{}}'];
         yield 'a forecast min is text' => [fn() => BrasilApi::cptec(244, baseUrl: self::BASE), '{"cidade":"SP","estado":"SP","atualizado_em":"2026-12-22","clima":[{"data":"2026-12-22","condicao_desc":"Sol","min":"1","max":2}]}'];
         yield 'a cnpj trade name is a number' => [fn() => BrasilApi::cnpj('00000000000191', baseUrl: self::BASE), '{"cnpj":"x","razao_social":"x","nome_fantasia":5}'];

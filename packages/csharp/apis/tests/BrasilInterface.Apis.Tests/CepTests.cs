@@ -138,6 +138,16 @@ public class CepTests
     }
 
     [Fact]
+    public async Task ClientOptionsAloneCompileAndReachTheSameChecks()
+    {
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetAddressInfoAsync("abc", (ClientOptions?)null));
+        Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
+
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetAddressInfoAsync("abc", new ClientOptions { Timeout = TimeSpan.FromSeconds(5) }));
+        Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
+    }
+
+    [Fact]
     public async Task AGivenBaseUrlAppliesToTheChosenProvider()
     {
         var proxy = new Uri("https://proxy.example/root/");

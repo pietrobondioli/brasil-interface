@@ -17,10 +17,13 @@ defmodule BrasilInterface.Apis.ShapeTest do
   end
 
   test "a JSON number is short decimal text, with no exponent, and anything else is upstream" do
-    assert Shape.decimal("f", %{"v" => 13}, "v") == "13"
-    assert Shape.decimal("f", %{"v" => 13.0}, "v") == "13"
-    assert Shape.decimal("f", %{"v" => 13.75}, "v") == "13.75"
-    assert_raise Error, fn -> Shape.decimal("f", %{"v" => 1.0e21}, "v") end
+    number = fn text -> %{"\u0001" => text} end
+    assert Shape.decimal("f", %{"v" => number.("13")}, "v") == "13"
+    assert Shape.decimal("f", %{"v" => number.("13.0")}, "v") == "13"
+    assert Shape.decimal("f", %{"v" => number.("13.50")}, "v") == "13.5"
+    assert Shape.decimal("f", %{"v" => number.("0.0000001")}, "v") == "0.0000001"
+    assert_raise Error, fn -> Shape.decimal("f", %{"v" => number.("1e-3")}, "v") end
     assert_raise Error, fn -> Shape.decimal("f", %{"v" => "13.75"}, "v") end
+    assert_raise Error, fn -> Shape.decimal("f", %{"v" => %{"\u0001" => "1", "x" => 2}}, "v") end
   end
 end

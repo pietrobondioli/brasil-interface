@@ -30,6 +30,11 @@ public final class Cep {
     return getAddressInfo(value, GetAddressInfoOptions.builder().build());
   }
 
+  /** As {@link #getAddressInfo(String)}, with the client options of ViaCEP. */
+  public static Optional<CepAddress> getAddressInfo(@Nullable String value, ClientOptions options) {
+    return getAddressInfo(value, GetAddressInfoOptions.builder().clientOptions(options).build());
+  }
+
   /** As {@link #getAddressInfo(String)}, with the provider and the client options. */
   public static Optional<CepAddress> getAddressInfo(
       @Nullable String value, GetAddressInfoOptions options) {

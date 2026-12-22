@@ -35,6 +35,10 @@ public static class Cep
     /// <summary>The address of a CEP from ViaCEP, with the default options (cep.R9 to R20).</summary>
     public static Task<CepAddress?> GetAddressInfoAsync(string? cep) => GetAddressInfoAsync(cep, null);
 
+    /// <summary>The address of a CEP from ViaCEP, with the client options.</summary>
+    public static Task<CepAddress?> GetAddressInfoAsync(string? cep, ClientOptions? options) =>
+        GetAddressInfoAsync(cep, options is null ? null : new GetAddressInfoOptions { BaseUrl = options.BaseUrl, Timeout = options.Timeout, UserAgent = options.UserAgent });
+
     /// <summary>The address of a CEP, or null when the provider has no such CEP (cep.R11, R19, R20).</summary>
     public static Task<CepAddress?> GetAddressInfoAsync(string? cep, GetAddressInfoOptions? options) =>
         GetAddressInfoAsync(cep, options, Http.Shared);

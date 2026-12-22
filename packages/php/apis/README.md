@@ -22,4 +22,4 @@ Errors are `BrasilInterface\Apis\BrasilInterfaceApiException` with a `kind` from
 `rate_limited` error carries `retryAfter` in seconds when the API gave one.
 
 Clients never follow a redirect and retry only network errors, timeouts and 502 to 504, twice. Requests use
-`ext-curl`. The spec is in `spec/domains/bcbSgs` and `spec/domains/ibge`.
+`ext-curl`. The spec is in `spec/domains/bcbSgs`, `ibge`, `brasilApi` and `cep`.

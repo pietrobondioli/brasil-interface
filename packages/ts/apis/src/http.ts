@@ -188,10 +188,23 @@ export async function get(
   return get(client, path, refusal, attempt + 1);
 }
 
+// A string, or a JSON number. A string is matched first, so a number inside one is not a token.
+const JSON_TOKEN = /"(?:[^"\\]|\\.)*"|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/gu;
+
+/**
+ * The body with each JSON number written as `{"\u0001": "<its text>"}`, so JSON.parse keeps the digits of
+ * `0.0000001` and of `1e-3` (brasilApi.R18). Only an object with that key is a number; a string never is.
+ */
+export function numbersAsText(text: string): string {
+  return text.replace(JSON_TOKEN, (token) =>
+    token.startsWith('"') ? token : `{"\\u0001":"${token}"}`,
+  );
+}
+
 /** The JSON of a reply body, or undefined when it is not JSON: no reply shape accepts undefined. */
-export function jsonOf(text: string): unknown {
+export function jsonOf(text: string, keepNumbers = false): unknown {
   try {
-    return JSON.parse(text);
+    return JSON.parse(keepNumbers ? numbersAsText(text) : text);
   } catch {
     return undefined;
   }
@@ -208,13 +221,18 @@ export async function recordOr404<T>(
   return reply.status === 404 ? null : read(new Item(client.fn, jsonOf(reply.text)));
 }
 
-/** The JSON of a 2xx reply. A 404 raises `not_found`. */
-export async function getJson(client: Client, path: string, refusal?: Refusal): Promise<unknown> {
+/** The JSON of a 2xx reply. A 404 raises `not_found`. `keepNumbers` reads each number as its text (see numbersAsText). */
+export async function getJson(
+  client: Client,
+  path: string,
+  refusal?: Refusal,
+  keepNumbers = false,
+): Promise<unknown> {
   const reply = await get(client, path, refusal);
   if (reply.status === 404) {
     throw new BrasilInterfaceApiError("not_found", client.fn, `${client.fn}: HTTP 404`, {
       rule: "C-ERR-2",
     });
   }
-  return jsonOf(reply.text);
+  return jsonOf(reply.text, keepNumbers);
 }

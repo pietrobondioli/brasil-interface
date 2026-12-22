@@ -739,11 +739,6 @@
         {
           "domain": "cep",
           "ruleId": "cep.R4",
-          "fnIds": []
-        },
-        {
-          "domain": "cep",
-          "ruleId": "cep.R4",
           "fnIds": [
             "cep.isValid"
           ]
@@ -774,28 +769,7 @@
           "ruleId": "cep.R1",
           "fnIds": [
             "cep.getAddressInfo",
-            "cep.getInfoByAddress"
-          ]
-        },
-        {
-          "domain": "cep",
-          "ruleId": "cep.R4",
-          "fnIds": []
-        },
-        {
-          "domain": "cep",
-          "ruleId": "cep.R6",
-          "fnIds": []
-        },
-        {
-          "domain": "cep",
-          "ruleId": "cep.R8",
-          "fnIds": []
-        },
-        {
-          "domain": "cep",
-          "ruleId": "cep.R1",
-          "fnIds": [
+            "cep.getInfoByAddress",
             "cep.isValid",
             "cep.format"
           ]
@@ -848,13 +822,7 @@
           "ruleId": "cep.R1",
           "fnIds": [
             "cep.getAddressInfo",
-            "cep.getInfoByAddress"
-          ]
-        },
-        {
-          "domain": "cep",
-          "ruleId": "cep.R1",
-          "fnIds": [
+            "cep.getInfoByAddress",
             "cep.isValid",
             "cep.format"
           ]
@@ -1774,16 +1742,6 @@
             "cep.getAddressInfo",
             "cep.getInfoByAddress"
           ]
-        },
-        {
-          "domain": "cep",
-          "ruleId": "cep.R10",
-          "fnIds": []
-        },
-        {
-          "domain": "cep",
-          "ruleId": "cep.R15",
-          "fnIds": []
         }
       ]
     },

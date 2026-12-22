@@ -6,6 +6,13 @@ defmodule BrasilInterface.Apis.HttpTest do
 
   @default "https://api.example.test/"
 
+  test "numbers_as_text keeps each number as its text, and leaves a string alone" do
+    assert Http.json(~s({"v": 0.0000001, "w": "1e-3"}), true) == %{
+             "v" => %{"\u0001" => "0.0000001"},
+             "w" => "1e-3"
+           }
+  end
+
   test "Retry-After as seconds" do
     assert Http.retry_after("120") == 120
     assert Http.retry_after("0") == 0

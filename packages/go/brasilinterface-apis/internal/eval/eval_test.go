@@ -177,6 +177,10 @@ func TestBadOptionValuesAnswer(t *testing.T) {
 			request(t, listStates, nil, `{"timeout":-1}`),
 			apiError(listStates, "timeout", "C-NET-2", "timeout must be above 0"),
 		},
+		"provider not a string": {
+			request(t, "cep.getAddressInfo", []any{"01001000"}, `{"provider":1}`),
+			apiError("cep.getAddressInfo", "provider", "C-OPT-2", "option is not a string"),
+		},
 	}
 	for name, c := range cases {
 		if got := answer(t, c.line); fmt.Sprint(got) != fmt.Sprint(c.want) {

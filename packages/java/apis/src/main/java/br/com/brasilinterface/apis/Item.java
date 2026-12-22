@@ -1,11 +1,12 @@
 package br.com.brasilinterface.apis;
 
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
+import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 
 /**
  * One object of a reply, read field by field. A field that is missing or has the wrong type is
@@ -13,9 +14,10 @@ import java.util.function.Function;
  */
 final class Item {
   private static final double MAX_SAFE = 9_007_199_254_740_991.0;
-  // A JSON number outside these bounds is written with an exponent by JavaScript (brasilApi.R18).
-  private static final double SHORTEST_DECIMAL = 1e-6;
-  private static final double LONGEST_DECIMAL = 1e21;
+  // The key that wraps a number's text (Json.numbersAsText): a JSON escape in the body, the
+  // character here.
+  static final String NUMBER_KEY = "\u0001";
+  private static final Pattern SHORT_DECIMAL = Pattern.compile("-?[0-9]+(?:\\.[0-9]+)?");
   private final String fn;
   private final Map<?, ?> fields;
 
@@ -72,13 +74,24 @@ final class Item {
     return nullField(name) ? Optional.empty() : Optional.of(longOf(fn, field(name)));
   }
 
-  /** The number field {@code name} as its short decimal text: {@code 13.75}, never an exponent. */
+  /**
+   * The number field {@code name} in short decimal form: {@code 13.75}, {@code 13} for {@code
+   * 13.0}, never an exponent (brasilApi.R18).
+   */
   String decimal(String name) {
-    Object value = field(name);
-    if (!(value instanceof Double d) || !shortDecimal(d)) {
+    String text = numberText(field(name));
+    if (text == null || !SHORT_DECIMAL.matcher(text).matches()) {
       throw Http.mismatch(fn);
     }
-    return BigDecimal.valueOf(d).stripTrailingZeros().toPlainString();
+    return text.contains(".") ? text.replaceFirst("0+$", "").replaceFirst("\\.$", "") : text;
+  }
+
+  /** The text of a number that keeps its text (Json.numbersAsText), or null for any other value. */
+  private static @Nullable String numberText(Object value) {
+    if (!(value instanceof Map<?, ?> map) || map.size() != 1) {
+      return null;
+    }
+    return map.get(NUMBER_KEY) instanceof String text ? text : null;
   }
 
   /** The list of text field {@code name}. */
@@ -127,10 +140,5 @@ final class Item {
       return d.longValue();
     }
     throw Http.mismatch(fn);
-  }
-
-  /** Zero, or a number that JavaScript writes without an exponent. */
-  private static boolean shortDecimal(double d) {
-    return d == 0 || (Math.abs(d) >= SHORTEST_DECIMAL && Math.abs(d) < LONGEST_DECIMAL);
   }
 }

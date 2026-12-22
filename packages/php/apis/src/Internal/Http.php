@@ -108,15 +108,32 @@ final class Http
         throw $failure;
     }
 
-    /** The JSON of a 2xx reply: objects are stdClass, arrays are lists. A 404 raises not_found. */
-    public static function getJson(Client $client, string $path, ?Refusal $refusal = null): mixed
+    /**
+     * The JSON of a 2xx reply: objects are stdClass, arrays are lists. A 404 raises not_found. With $keepNumbers each
+     * number is read as its text (numbersAsText).
+     */
+    public static function getJson(Client $client, string $path, ?Refusal $refusal = null, bool $keepNumbers = false): mixed
     {
         $reply = self::get($client, $path, $refusal);
         if ($reply->status === 404) {
             throw new BrasilInterfaceApiException(ApiErrorKind::NotFound, $client->fn, "{$client->fn}: HTTP 404", rule: 'C-ERR-2');
         }
 
-        return \json_decode($reply->body);
+        return \json_decode($keepNumbers ? self::numbersAsText($reply->body) : $reply->body);
+    }
+
+    /**
+     * The body with each JSON number written as {"\u0001": "<its text>"}, so json_decode keeps the digits of 0.0000001
+     * and of 1e-3 (brasilApi.R18). Only an object with that key is a number; a string never is.
+     */
+    public static function numbersAsText(string $body): string
+    {
+        // Null only when PCRE fails. The body then keeps bare numbers, and decimal() refuses them.
+        return \preg_replace_callback(
+            '/"(?:[^"\\\\]|\\\\.)*"|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/',
+            static fn(array $m): string => $m[0][0] === '"' ? $m[0] : '{"\\u0001":"' . $m[0] . '"}',
+            $body,
+        ) ?? $body;
     }
 
     /**

@@ -90,13 +90,30 @@ defmodule BrasilInterface.Apis.Http do
     error in Error -> {:error, error}
   end
 
-  @doc "The JSON of a reply body, or nil when it is not JSON: no reply shape accepts nil."
-  @spec json(String.t()) :: term()
-  def json(text) do
+  @doc "The JSON of a reply body, or nil when it is not JSON: no reply shape accepts nil. `keep_numbers` reads each number as its text."
+  @spec json(String.t(), boolean()) :: term()
+  def json(text, keep_numbers \\ false) do
+    text = if keep_numbers, do: numbers_as_text(text), else: text
+
     case JSON.decode(text) do
       {:ok, value} -> value
       {:error, _reason} -> nil
     end
+  end
+
+  # A string, or a JSON number. A string is matched first, so a number inside one is not a token.
+  defp json_token, do: ~r/"(?:[^"\\]|\\.)*"|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/
+
+  @doc ~S"""
+  The body with each JSON number written as {"\u0001": "<its text>"}, so the decoder keeps the digits of 0.0000001
+  and of 1e-3 (brasilApi.R18). Only an object with that key is a number; a string never is.
+  """
+  @spec numbers_as_text(String.t()) :: String.t()
+  def numbers_as_text(text) do
+    Regex.replace(json_token(), text, fn
+      "\"" <> _rest = token -> token
+      token -> ~s({"\\u0001":"#{token}"})
+    end)
   end
 
   @typedoc "The field and rule of a 400 the service sends for the caller's value (brasilApi.R2)."
@@ -136,15 +153,15 @@ defmodule BrasilInterface.Apis.Http do
 
   defp outcome({:error, error}, _client, _path, _refusal, _attempt), do: {:error, error}
 
-  @doc "The JSON of a 2xx reply. A 404 is not_found."
-  @spec get_json(map(), String.t(), refusal()) :: {:ok, term()} | {:error, Error.t()}
-  def get_json(client, path, refusal \\ nil) do
+  @doc "The JSON of a 2xx reply. A 404 is not_found. `keep_numbers` reads each number as its text (see numbers_as_text)."
+  @spec get_json(map(), String.t(), refusal(), boolean()) :: {:ok, term()} | {:error, Error.t()}
+  def get_json(client, path, refusal \\ nil, keep_numbers \\ false) do
     with {:ok, reply} <- get(client, path, refusal) do
       if reply.status == 404,
         do:
           {:error,
            Error.new(:not_found, client.function, "#{client.function}: HTTP 404", "C-ERR-2")},
-        else: {:ok, json(reply.text)}
+        else: {:ok, json(reply.text, keep_numbers)}
     end
   end
 

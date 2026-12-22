@@ -258,20 +258,41 @@ Future<Reply> get(Client c, String path, {Refusal? refusal}) async {
   }
 }
 
-/// The JSON of a reply body, or null when it is not JSON.
-Object? jsonOf(String text) {
+// A string, or a JSON number. A string is matched first, so a number inside one
+// is not a token.
+final RegExp _jsonToken = RegExp(
+  r'"(?:[^"\\]|\\.)*"|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?',
+);
+
+/// The body with each JSON number written as `{"\u0001": "<its text>"}`, so
+/// jsonDecode keeps the digits of `0.0000001` and of `1e-3` (brasilApi.R18).
+/// Only an object with that key is a number; a string never is.
+String numbersAsText(String text) => text.replaceAllMapped(_jsonToken, (m) {
+  final token = m[0]!;
+  return token.startsWith('"') ? token : '{"\\u0001":"$token"}';
+});
+
+/// The JSON of a reply body, or null when it is not JSON. [keepNumbers] reads
+/// each number as its text.
+Object? jsonOf(String text, {bool keepNumbers = false}) {
   try {
-    return jsonDecode(text);
+    return jsonDecode(keepNumbers ? numbersAsText(text) : text);
   } on FormatException {
     return null;
   }
 }
 
-/// The JSON of a 2xx reply. A 404 raises `not_found`.
-Future<Object?> getJson(Client c, String path, {Refusal? refusal}) async {
+/// The JSON of a 2xx reply. A 404 raises `not_found`. [keepNumbers] reads each
+/// number as its text.
+Future<Object?> getJson(
+  Client c,
+  String path, {
+  Refusal? refusal,
+  bool keepNumbers = false,
+}) async {
   final reply = await get(c, path, refusal: refusal);
   if (reply.status == 404) {
     throw _error(ErrorKind.notFound, c.fn, 'C-ERR-2', 'HTTP 404');
   }
-  return jsonOf(reply.text);
+  return jsonOf(reply.text, keepNumbers: keepNumbers);
 }

@@ -37,9 +37,23 @@ def pkg(d: model.Domain) -> str:
     return names.lower(d.id)
 
 
+CLIENT_KEYS = {"baseUrl", "timeout", "userAgent"}
+
+
+def own_options(f: model.Function) -> list[model.Option]:
+    """Return the options of a function that are not client options (C-NET-5)."""
+    return [o for o in f.options if o.name not in CLIENT_KEYS]
+
+
 def option_type(d: model.Domain, f: model.Function) -> str:
-    """Return the functional-option type of a function. All clients share one, in the root package (C-NET-5)."""
-    return "apis.Option" if d.package == "apis" else f"{pkg(d)}.{names.pascal(f.op)}Option"
+    """Return the functional-option type of a function.
+
+    A network call with only client options takes the shared `apis.Option`. One with an option of its own takes
+    its own interface, which `apis.Option` also satisfies (C-NET-5).
+    """
+    if d.package == "apis" and not own_options(f):
+        return "apis.Option"
+    return f"{pkg(d)}.{names.pascal(f.op)}Option"
 
 
 def go_type(d: model.Domain, t: str) -> str:
@@ -99,6 +113,8 @@ def option_lines(d: model.Domain, f: model.Function) -> list[str]:
     """Return the statements that read the options into opts and return on an error. Each option is read in turn."""
     fail = ["if err != nil {", "return nil, err", "}"]
     if d.package == "apis":
+        if own_options(f):
+            return [f"opts, err := {pkg(d)}Opts(o)", *fail]
         return ["opts, err := clientOpts(o)", *fail]
     out: list[str] = []
     for i, opt in enumerate(f.options):

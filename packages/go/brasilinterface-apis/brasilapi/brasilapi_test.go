@@ -154,6 +154,8 @@ func TestDdd(t *testing.T) {
 	wantRefusal(t, err, apis.KindInvalidInput, "ddd", "brasilApi.R6")
 	_, err = brasilapi.Ddd(context.Background(), "11", serve(t, one(dddPath, `{"state":"SP","cities":null}`)))
 	wantKind(t, err, apis.KindUpstream)
+	_, err = brasilapi.Ddd(context.Background(), "11", serve(t, one(dddPath, `{"state":"SP","cities":["EMBU",null]}`)))
+	wantKind(t, err, apis.KindUpstream)
 	_, err = brasilapi.Ddd(context.Background(), "11", serve(t, one(dddPath, `not json`)))
 	wantKind(t, err, apis.KindUpstream)
 }
@@ -215,7 +217,7 @@ func TestRates(t *testing.T) {
 	t.Parallel()
 	rates, err := brasilapi.Rates(context.Background(), serve(t, one(ratesPath,
 		`[{"nome":"Selic","valor":13.75},{"nome":"CDI","valor":13.0},{"nome":"IPCA","valor":4}]`)))
-	if err != nil || len(rates) != 3 || rates[0].Name != "CDI" || rates[0].Value != "13.0" ||
+	if err != nil || len(rates) != 3 || rates[0].Name != "CDI" || rates[0].Value != "13" ||
 		rates[2].Value != "13.75" {
 		t.Errorf("Rates = %+v, %v; want by name, values as decimal text", rates, err)
 	}

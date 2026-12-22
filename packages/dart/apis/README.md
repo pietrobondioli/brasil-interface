@@ -1,6 +1,6 @@
 # brasil_interface_apis (Dart)
 
-Network clients for two public APIs. It is a separate package: it does not import `brasil_interface`.
+Network clients for four public APIs. It is a separate package: it does not import `brasil_interface`.
 
 - `bcb_sgs.dart`: `getSeries`, a value series of the Central Bank (SGS) between two ISO dates, in windows of at most ten years.
 - `ibge.dart`: `listStates`, `listRegions`, `listMunicipalities`, `getMunicipality`, `getCnae`.

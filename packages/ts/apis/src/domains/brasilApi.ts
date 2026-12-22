@@ -368,7 +368,7 @@ export async function registroBrAvailability(
 /** The reference rates and indexes, by name (brasilApi.R18). */
 export async function rates(options?: ClientOptions): Promise<readonly Rate[]> {
   const fn = "brasilApi.rates";
-  const body = await getJson(clientOf(fn, BASE_URL, options), "/api/taxas/v1");
+  const body = await getJson(clientOf(fn, BASE_URL, options), "/api/taxas/v1", undefined, true);
   return listOf(fn, body, rateOf).sort(by((r) => r.name));
 }
 

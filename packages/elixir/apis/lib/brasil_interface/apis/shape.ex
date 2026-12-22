@@ -64,26 +64,17 @@ defmodule BrasilInterface.Apis.Shape do
     end
   end
 
-  @doc "The JSON number under `key` as short decimal text, with no exponent: `13.75`, not `1.375e1` (brasilApi.R18)."
+  @doc "The JSON number under `key` as short decimal text, with no exponent: `13.75`, and `13` for `13.0` (brasilApi.R18)."
   @spec decimal(String.t(), map(), String.t()) :: String.t()
   def decimal(function, map, key) do
     text =
       case Map.get(map, key) do
-        value when is_integer(value) ->
-          Integer.to_string(value)
-
-        value when is_float(value) ->
-          value
-          |> Float.to_string()
-          |> String.replace_suffix(".0", "")
-
-        _other ->
-          ""
+        %{"\u0001" => text} = number when map_size(number) == 1 and is_binary(text) -> text
+        _other -> ""
       end
 
-    if Regex.match?(~r/\A-?[0-9]+(?:\.[0-9]+)?\z/, text),
-      do: text,
-      else: raise(mismatch(function))
+    unless Regex.match?(~r/\A-?[0-9]+(?:\.[0-9]+)?\z/, text), do: raise(mismatch(function))
+    if String.contains?(text, "."), do: String.replace(text, ~r/\.?0+\z/, ""), else: text
   end
 
   @doc "The texts of the list under `key`."

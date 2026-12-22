@@ -56,13 +56,20 @@ module BrasilInterface
         value.nil? ? nil : int_of(value)
       end
 
-      # A JSON number as text in its short decimal form: `13.75` gives "13.75". Anything else is upstream.
+      # A JSON number in its short decimal form: `13.75`, and `13` for `13.0`. Anything else is upstream.
       def decimal(name)
-        value = @fields[name]
-        text = value.is_a?(Numeric) ? value.to_s : ""
-        raise Http.mismatch(@fn) unless DECIMAL.match?(text)
+        text = number_text(@fields[name])
+        raise Http.mismatch(@fn) unless text && DECIMAL.match?(text)
 
-        text
+        text.include?(".") ? text.sub(/0+\z/, "").chomp(".") : text
+      end
+
+      # The text of a number that keeps its text (Http.numbers_as_text), or nil for any other value.
+      def number_text(value)
+        return nil unless value.is_a?(Hash) && value.size == 1
+
+        text = value["\u0001"]
+        text if text.is_a?(String)
       end
 
       # The `id`, as text. The API writes it as a number or as text.

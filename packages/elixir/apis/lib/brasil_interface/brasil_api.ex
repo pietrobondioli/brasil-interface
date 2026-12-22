@@ -245,7 +245,7 @@ defmodule BrasilInterface.BrasilApi do
     fun = "brasilApi.rates"
 
     with {:ok, client} <- Http.client(fun, @base_url, opts),
-         {:ok, body} <- Http.get_json(client, "/api/taxas/v1") do
+         {:ok, body} <- Http.get_json(client, "/api/taxas/v1", nil, true) do
       Http.shaped(fun, fn ->
         body
         |> Shape.list(fun, &Reply.rate(fun, &1))

@@ -7,8 +7,20 @@ export function mismatch(fn: string): BrasilInterfaceApiError {
   });
 }
 
-/** A JSON number in short decimal form: no exponent (brasilApi.R18). */
+/** A JSON number as its text, with no exponent (brasilApi.R18). */
 const DECIMAL = /^-?[0-9]+(?:\.[0-9]+)?$/u;
+const TRAILING_ZEROS = /0+$/u;
+const POINT_END = /\.$/u;
+
+/** The text of a number that keeps its text (numbersAsText), or undefined for any other value. */
+function numberText(value: unknown): string | undefined {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    return undefined;
+  }
+  const keys = Object.keys(value);
+  const text = (value as Record<string, unknown>)["\u0001"];
+  return keys.length === 1 && typeof text === "string" ? text : undefined;
+}
 
 /** One object of a reply. A field that is missing or has the wrong type is `upstream` (C-ERR-2). */
 export class Item {
@@ -45,14 +57,16 @@ export class Item {
     return arrayOf(this.fn, this.fields[name]);
   }
 
-  /** A JSON number in its short decimal form, with no exponent: `13.75`. Anything else is `upstream`. */
+  /**
+   * A JSON number in its short decimal form, with no exponent: `13.75`, and `13` for `13.0`. Anything else is
+   * `upstream`.
+   */
   decimal(name: string): string {
-    const value = this.fields[name];
-    const text = typeof value === "number" ? String(value) : "";
-    if (!DECIMAL.test(text)) {
+    const text = numberText(this.fields[name]);
+    if (text === undefined || !DECIMAL.test(text)) {
       throw mismatch(this.fn);
     }
-    return text;
+    return text.includes(".") ? text.replace(TRAILING_ZEROS, "").replace(POINT_END, "") : text;
   }
 
   /** A whole number, or null when the reply sends null. */

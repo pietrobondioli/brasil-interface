@@ -10,6 +10,7 @@ module BrasilInterface
       AGENT: Regexp
       CLOCK: String
       HTTP_DATES: Array[Regexp]
+      JSON_TOKEN: Regexp
 
       class Reply < Data
         attr_reader status: Integer
@@ -40,9 +41,10 @@ module BrasilInterface
       def self?.client: (String fn, String default_url, ?base_url: untyped, ?timeout: untyped, ?user_agent: untyped) -> Client
       def self?.get: (Client client, String path, ?attempt: Integer, ?refusal: Refusal?) -> Reply
       def self?.status_error: (String fn, Integer status, Refusal? refusal) -> ApiError
-      def self?.get_json: (Client client, String path, ?refusal: Refusal?) -> untyped
+      def self?.get_json: (Client client, String path, ?refusal: Refusal?, ?keep_numbers: bool) -> untyped
       def self?.record_or_404: [T] (Client client, String path, ?refusal: Refusal?) { (Apis::Item) -> T } -> T?
-      def self?.json_of: (String body) -> untyped
+      def self?.numbers_as_text: (String body) -> String
+      def self?.json_of: (String body, ?keep_numbers: bool) -> untyped
       def self?.mismatch: (String fn) -> ApiError
       def self?.fetch: (Client client, String path) -> Reply
       def self?.send_request: (Client client, String path) -> Reply

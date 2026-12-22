@@ -7,6 +7,7 @@ import 'package:brasil_interface_apis/src/http.dart';
 
 const int _maxSafe = 9007199254740991;
 final RegExp _decimal = RegExp(r'^-?[0-9]+(?:\.[0-9]+)?$');
+final RegExp _trailingZeros = RegExp(r'\.?0+$');
 
 /// One object of a reply. Its fields are read for the function that owns it.
 final class Item {
@@ -36,18 +37,13 @@ final class Item {
   /// The items of the list at [name], not read yet.
   List<Object?> array(String name) => _arrayOf(_fn, _fields[name]);
 
-  /// The number at [name] in short decimal form, with no exponent: `13.75`
-  /// (brasilApi.R18). A whole number has no `.0`, as in the TypeScript package.
+  /// The number at [name] in short decimal form, with no exponent: `13.75`, and
+  /// `13` for
+  /// `13.0` (brasilApi.R18). The digits are the ones the reply sends.
   String decimal(String name) {
-    final value = _fields[name];
-    if (value is! num) throw mismatch(_fn);
-    final whole =
-        value is double &&
-        value == value.truncateToDouble() &&
-        value.abs() <= _maxSafe;
-    final text = whole ? '${value.toInt()}' : '$value';
-    if (!_decimal.hasMatch(text)) throw mismatch(_fn);
-    return text;
+    final text = _numberText(_fields[name]);
+    if (text == null || !_decimal.hasMatch(text)) throw mismatch(_fn);
+    return text.contains('.') ? text.replaceFirst(_trailingZeros, '') : text;
   }
 
   /// The whole number at [name], or null when the reply sends null.
@@ -64,6 +60,14 @@ final class Item {
     }
     return _textOf(_fn, value);
   }
+}
+
+/// The text of a number that keeps its text (numbersAsText), or null for any
+/// other value.
+String? _numberText(Object? value) {
+  if (value is! Map<String, Object?> || value.length != 1) return null;
+  final text = value['\u0001'];
+  return text is String ? text : null;
 }
 
 Map<String, Object?> _mapOf(String fn, Object? value) {

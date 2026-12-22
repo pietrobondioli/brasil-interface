@@ -27,6 +27,27 @@ final class Json {
     this.text = text;
   }
 
+  // A string, or a JSON number. A string is matched first, so a number inside one is not a token.
+  private static final Pattern TOKEN =
+      Pattern.compile(
+          "\"(?:[^\"\\\\]|\\\\.)*\"|-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?");
+
+  /**
+   * The body with each JSON number written as an object with the key {@code Item.NUMBER_KEY} and
+   * the number's text, so the reader keeps the digits of {@code 0.0000001} and of {@code 1e-3}
+   * (brasilApi.R18). Only such an object is a number; a string never is.
+   */
+  static String numbersAsText(String body) {
+    Matcher m = TOKEN.matcher(body);
+    StringBuilder out = new StringBuilder();
+    while (m.find()) {
+      String token = m.group();
+      String kept = token.startsWith("\"") ? token : "{\"\\u0001\":\"" + token + "\"}";
+      m.appendReplacement(out, Matcher.quoteReplacement(kept));
+    }
+    return m.appendTail(out).toString();
+  }
+
   /** The value of a whole body, or {@link #NONE} when it is not one JSON value. */
   static Object parseOrNone(String body) {
     Json reader = new Json(body);

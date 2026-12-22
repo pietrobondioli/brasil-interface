@@ -16,6 +16,7 @@ module BrasilInterface
       def texts: (String name) -> Array[String]
       def opt_int: (String name) -> Integer?
       def decimal: (String name) -> String
+      def number_text: (untyped value) -> String?
       def id: () -> String
     end
   end

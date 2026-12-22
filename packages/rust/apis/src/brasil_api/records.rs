@@ -12,21 +12,109 @@ where
     Option::deserialize(deserializer)
 }
 
-/// A JSON number in its short decimal form, with no exponent (`brasilApi.R18`): `13.75` gives
-/// `"13.75"`. An exponent is a body outside the shape (`upstream`).
-fn decimal<'de, D: Deserializer<'de>>(deserializer: D) -> Result<String, D::Error> {
-    let text = serde_json::Number::deserialize(deserializer)?.to_string();
-    if text.contains(['e', 'E']) {
-        return Err(serde::de::Error::custom("the value has an exponent"));
-    }
-    // A whole number comes out as `10.0`, and the reference writes `10`.
-    let whole = text.strip_suffix(".0").map(str::to_owned);
-    Ok(whole.unwrap_or(text))
+/// A number as its text: `numbers_as_text` writes each JSON number as an object with this key.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct NumberText {
+    #[serde(rename = "\u{1}")]
+    text: String,
 }
 
-/// The NCM code without its dots (`brasilApi.R14`).
+/// A JSON number in its short decimal form, with no exponent (`brasilApi.R18`): `13.75` gives
+/// `"13.75"`, and `10.0` gives `"10"`. An exponent, or a value that is not a number, is a body outside
+/// the shape (`upstream`).
+fn decimal<'de, D: Deserializer<'de>>(deserializer: D) -> Result<String, D::Error> {
+    let NumberText { text } = NumberText::deserialize(deserializer)?;
+    if !is_short_decimal(&text) {
+        return Err(serde::de::Error::custom(
+            "the value is not a decimal without an exponent",
+        ));
+    }
+    Ok(if text.contains('.') {
+        text.trim_end_matches('0').trim_end_matches('.').to_owned()
+    } else {
+        text
+    })
+}
+
+/// An optional minus sign, digits, and an optional fraction of digits: a JSON number with no exponent.
+fn is_short_decimal(text: &str) -> bool {
+    let digits = text.strip_prefix('-').unwrap_or(text);
+    let (whole, fraction) = match digits.split_once('.') {
+        Some((whole, fraction)) => (whole, Some(fraction)),
+        None => (digits, None),
+    };
+    let all_digits = |s: &str| !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit());
+    all_digits(whole) && fraction.is_none_or(all_digits)
+}
+
+/// The body with each JSON number written as `{"\u0001": "<its text>"}`, so serde reads the digits the
+/// reply sends (`brasilApi.R18`). A string is copied whole, so a number inside one is not wrapped.
+pub(super) fn numbers_as_text(body: &str) -> String {
+    let mut out = String::with_capacity(body.len() + 16);
+    let mut rest = body;
+    while let Some(c) = rest.chars().next() {
+        let end = if c == '"' {
+            string_end(rest)
+        } else {
+            token_end(rest, c)
+        };
+        let token = &rest[..end];
+        if matches!(c, '-' | '0'..='9') {
+            out.push_str("{\"\\u0001\":\"");
+            out.push_str(token);
+            out.push_str("\"}");
+        } else {
+            out.push_str(token);
+        }
+        rest = &rest[end..];
+    }
+    out
+}
+
+/// The byte after the closing quote of the string that `text` starts with, or the end of `text`.
+fn string_end(text: &str) -> usize {
+    let mut escaped = false;
+    let close = text.bytes().skip(1).position(|b| {
+        let closes = !escaped && b == b'"';
+        escaped = !escaped && b == b'\\';
+        closes
+    });
+    close.map_or(text.len(), |i| i + 2)
+}
+
+/// The length of the run of number characters at the start of `text`, or of `first`, its one other character.
+fn token_end(text: &str, first: char) -> usize {
+    let number = text
+        .bytes()
+        .take_while(|b| matches!(b, b'-' | b'+' | b'.' | b'0'..=b'9' | b'e' | b'E'))
+        .count();
+    if number == 0 {
+        first.len_utf8()
+    } else {
+        number
+    }
+}
+
+/// The NCM code without its dots, which is eight digits (`brasilApi.R14`).
 fn without_dots<'de, D: Deserializer<'de>>(deserializer: D) -> Result<String, D::Error> {
-    String::deserialize(deserializer).map(|code| code.replace('.', ""))
+    let code = String::deserialize(deserializer)?.replace('.', "");
+    digits_of(&code, 8).map_err(serde::de::Error::custom)
+}
+
+/// The ISBN, which is 13 digits (`brasilApi.R12`).
+fn isbn13<'de, D: Deserializer<'de>>(deserializer: D) -> Result<String, D::Error> {
+    let isbn = String::deserialize(deserializer)?;
+    digits_of(&isbn, 13).map_err(serde::de::Error::custom)
+}
+
+/// The text, if it is `count` ASCII digits; otherwise a body outside the shape (`upstream`).
+fn digits_of(text: &str, count: usize) -> Result<String, &'static str> {
+    if text.len() == count && text.bytes().all(|b| b.is_ascii_digit()) {
+        Ok(text.to_owned())
+    } else {
+        Err("a code has the wrong number of digits")
+    }
 }
 
 /// A bank or payment institution (`brasilApi.R5`).
@@ -107,6 +195,7 @@ pub struct CnpjInfo {
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 pub struct IsbnBook {
     /// The ISBN-13, 13 digits.
+    #[serde(deserialize_with = "isbn13")]
     pub isbn: String,
     /// The title.
     pub title: String,

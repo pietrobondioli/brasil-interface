@@ -143,7 +143,7 @@ var registry = map[string]entry{
 		if err != nil {
 			return nil, err
 		}
-		opts, err := clientOpts(o)
+		opts, err := cepOpts(o)
 		if err != nil {
 			return nil, err
 		}
@@ -256,7 +256,7 @@ var (
 	_ func(context.Context, string, ...apis.Option) (brasilapi.DomainAvailability, error)        = brasilapi.RegistroBrAvailability
 	_ func(context.Context, ...apis.Option) ([]brasilapi.Rate, error)                            = brasilapi.Rates
 	_ func(context.Context, int64, ...apis.Option) (*brasilapi.CptecForecast, error)             = brasilapi.Cptec
-	_ func(context.Context, string, ...apis.Option) (*cep.Address, error)                        = cep.GetAddressInfo
+	_ func(context.Context, string, ...cep.GetAddressInfoOption) (*cep.Address, error)           = cep.GetAddressInfo
 	_ func(context.Context, string, string, string, ...apis.Option) ([]cep.Address, error)       = cep.GetInfoByAddress
 	_ func(context.Context, ...apis.Option) ([]ibge.State, error)                                = ibge.ListStates
 	_ func(context.Context, ...apis.Option) ([]ibge.Region, error)                               = ibge.ListRegions

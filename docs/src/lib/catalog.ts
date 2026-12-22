@@ -165,6 +165,7 @@ export const cliMcp = cliMcpRaw as { commands: CliCommandData[]; mcpTools: McpTo
 const DOMAIN_TITLE_ES: Record<string, string> = {
   bcbSgs: 'BCB SGS (series temporales del Banco Central)',
   boleto: 'Boleto',
+  brasilApi: 'BrasilAPI',
   caepf: 'CAEPF',
   cei: 'CEI',
   cep: 'CEP',
@@ -261,29 +262,35 @@ export function mcpRefHref(locale: Locale): string {
   return '/mcp/ferramentas/';
 }
 
+// A split domain (DEC-3) has one entry per package with the same id; `package` picks the entry a category lists.
 export const CATEGORY_GROUPS: {
   id: string;
   label: TriText;
+  package: 'core' | 'apis';
   domains: string[];
 }[] = [
   {
     id: 'documents',
     label: { 'pt-BR': 'Documentos', en: 'Documents', es: 'Documentos' },
+    package: 'core',
     domains: ['cpf', 'cnpj', 'pis', 'cnh', 'voterId', 'renavam', 'ie', 'licensePlate', 'caepf', 'cei', 'cno', 'rg', 'nfeKey', 'nfseKey', 'cfop', 'cest', 'cst', 'csosn'],
   },
   {
     id: 'payments',
     label: { 'pt-BR': 'Pagamentos', en: 'Payments', es: 'Pagos' },
+    package: 'core',
     domains: ['pixCode', 'boleto'],
   },
   {
     id: 'data',
     label: { 'pt-BR': 'Dados e Formatação', en: 'Data & Formatting', es: 'Datos y Formato' },
+    package: 'core',
     domains: ['currency', 'date', 'municipality', 'cep', 'email'],
   },
   {
     id: 'apis',
     label: { 'pt-BR': 'APIs Públicas (rede)', en: 'Public APIs (network)', es: 'APIs Públicas (red)' },
-    domains: ['ibge', 'bcbSgs'],
+    package: 'apis',
+    domains: ['ibge', 'bcbSgs', 'brasilApi', 'cep'],
   },
 ];

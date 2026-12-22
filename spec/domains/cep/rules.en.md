@@ -34,7 +34,7 @@ Do not reuse: `correios-busca-cep` as a dataset (it is an interactive lookup), o
 | `cep.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) |
 | `cep.format` | format | `(value: string) -> string` | none | `invalid_input` |
 | `cep.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (bad option only) |
-| `cep.getAddressInfo` | network (`apis`) | `(cep: string, options?) -> CepAddress \| none` | `provider: "viaCep" \| "brasilApi"` (default `viaCep`, R16); client options (`baseUrl`, `timeout`, `userAgent`) | `invalid_argument` (provider, options); `invalid_input` (CEP); `network`, `timeout`, `rate_limited`, `upstream` (C-ERR-2) |
+| `cep.getAddressInfo` | network (`apis`) | `(cep: string, options?) -> CepAddress \| none` | `provider: "viaCep" \| "brasilApi"` (default `viaCep`, R16); client options (`baseUrl`, `timeout`, `userAgent`) | `invalid_argument` (provider, options); `invalid_input` (CEP); `network`, `timeout`, `rate_limited`, `upstream`, `not_found` (C-ERR-2) |
 | `cep.getInfoByAddress` | network (`apis`) | `(uf: string, city: string, street: string, options?) -> list<CepAddress>` | client options (`baseUrl`, `timeout`, `userAgent`) | `invalid_argument` (UF, options); `invalid_input` (city or street under 3 characters); `network`, `timeout`, `rate_limited`, `upstream` |
 | `cep.parse` | parse · **pending** | `(value: string) -> string` | none | no behaviour doc yet |
 | `cep.getState` | inspect · **pending** | `(value: string) -> Record` | none | no behaviour doc yet (needs `data.cepRanges`, not read) |

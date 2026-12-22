@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 namespace BrasilInterface.Apis;
 
@@ -7,6 +8,7 @@ namespace BrasilInterface.Apis;
 internal sealed class Item
 {
     private const long MaxSafeInteger = 9_007_199_254_740_991;
+    private static readonly Regex ShortDecimal = new(@"\A-?[0-9]+(?:\.[0-9]+)?\z", RegexOptions.CultureInvariant);
     private readonly string _fn;
     private readonly JsonElement _object;
 
@@ -50,16 +52,16 @@ internal sealed class Item
         return n;
     }
 
-    /// <summary>A JSON number in its short decimal form, with no exponent: 13.75 gives "13.75" and 13.0 gives "13" (brasilApi.R18). Anything else is upstream.</summary>
+    /// <summary>A JSON number in its short decimal form, with no exponent: 13.75 gives "13.75" and 13.0 gives "13" (brasilApi.R18). The digits are the reply's own text. Anything else is upstream.</summary>
     internal string DecimalText(string name)
     {
         JsonElement value = Field(name);
-        if (value.ValueKind != JsonValueKind.Number || !decimal.TryParse(value.GetRawText(), NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out decimal number))
+        string text = value.ValueKind == JsonValueKind.Number ? value.GetRawText() : string.Empty;
+        if (!ShortDecimal.IsMatch(text))
         {
             throw Mismatch(_fn);
         }
 
-        string text = number.ToString(CultureInfo.InvariantCulture);
         return text.Contains('.', StringComparison.Ordinal) ? text.TrimEnd('0').TrimEnd('.') : text;
     }
 

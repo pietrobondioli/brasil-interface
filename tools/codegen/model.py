@@ -222,6 +222,11 @@ class Domain:
         """Return the stem of the domain's case file: `cep.core` or `cep.apis` for a split domain, else the id."""
         return f"{self.id}.{self.split}" if self.split else self.id
 
+    def own_cases(self) -> list[Case]:
+        """Return the cases of this domain's functions; a split half has only its own."""
+        mine = {f.id for f in self.functions}
+        return [c for c in cases(self.id) if not self.split or c["fn"] in mine]
+
     @property
     def tables(self) -> dict[str, KeyTable | RowTable]:
         """Return the `data` tables, with large ones read from spec/data."""
@@ -290,38 +295,44 @@ def load() -> list[Domain]:
     out: list[Domain] = []
     for d in domains():
         c = load_contract(d)
-        packages = sorted({"apis" if f["kind"] == "network" else "core" for f in c["functions"].values()})
-        # A domain whose functions span core and apis is one `Domain` per package (DEC-3, C-NET-4).
-        for half in packages if len(packages) > 1 else [None]:
-            dom = Domain(d, c, functions=[], types=c.get("types", {}), split=half)
-            for op, f in c["functions"].items():
-                if half and ("apis" if f["kind"] == "network" else "core") != half:
-                    continue
-                cat = by_id[f"{d}.{op}"]
-                if cat["status"] != "ship" or cat["doc"] != "written":
-                    continue
-                if cat["kind"] != f["kind"]:
-                    msg = f"{d}.{op}: contract kind {f['kind']} != catalog kind {cat['kind']}"
-                    raise SystemExit(msg)
-                dom.functions.append(
-                    Function(
-                        id=f"{d}.{op}",
-                        domain=d,
-                        op=op,
-                        kind=f["kind"],
-                        params=f["params"],
-                        options=[Option(o["name"], o["type"], o["default"]) for o in f.get("options", [])],
-                        returns=f["returns"]["type"],
-                        errors=f["errors"],
-                        summary=f["summary"],
-                        rules=f["rules"],
-                        provenance=cat["provenance"],
-                        mcp_tool=MCP_TOOL[f["kind"]],
-                    )
+        by_package: dict[str, list[Function]] = {}
+        for op, f in c["functions"].items():
+            cat = by_id[f"{d}.{op}"]
+            if cat["status"] != "ship" or cat["doc"] != "written":
+                continue
+            if cat["kind"] != f["kind"]:
+                msg = f"{d}.{op}: contract kind {f['kind']} != catalog kind {cat['kind']}"
+                raise SystemExit(msg)
+            package = "apis" if f["kind"] == "network" else "core"
+            by_package.setdefault(package, []).append(
+                Function(
+                    id=f"{d}.{op}",
+                    domain=d,
+                    op=op,
+                    kind=f["kind"],
+                    params=f["params"],
+                    options=[Option(o["name"], o["type"], o["default"]) for o in f.get("options", [])],
+                    returns=f["returns"]["type"],
+                    errors=f["errors"],
+                    summary=f["summary"],
+                    rules=f["rules"],
+                    provenance=cat["provenance"],
+                    mcp_tool=MCP_TOOL[f["kind"]],
                 )
-            if half:  # each half carries only the records its own functions reach
-                roots = [t for fn in dom.functions for t in (*(p["type"] for p in fn.params), fn.returns)]
-                dom.types = {n: t for n, t in dom.types.items() if n in records_in(dom, roots)}
+            )
+        if len(by_package) <= 1:
+            functions = [f for group in by_package.values() for f in group]
+            out.append(Domain(d, c, functions=functions, types=c.get("types", {})))
+            continue
+        # A domain whose shipped functions span core and apis is one `Domain` per package (DEC-3, C-NET-4).
+        if c.get("data"):
+            msg = f"{d}: a split domain cannot have data tables yet; decide which half uses them first"
+            raise SystemExit(msg)
+        for package in sorted(by_package):
+            dom = Domain(d, c, functions=by_package[package], types=c.get("types", {}), split=package)
+            # each half carries only the records its own functions reach
+            roots = [t for fn in dom.functions for t in (*(p["type"] for p in fn.params), fn.returns)]
+            dom.types = {n: t for n, t in dom.types.items() if n in records_in(dom, roots)}
             out.append(dom)
     ready = {f["id"] for f in catalog["functions"] if f["status"] == "ship" and f["doc"] == "written"}
     if missing := sorted(ready - {f.id for dom in out for f in dom.functions}):

@@ -299,6 +299,10 @@ class DefaultHostTest {
         "[]",
         "https://viacep.com.br/ws/SP/Sao%20Paulo/Paulista/json/",
         () -> Cep.getInfoByAddress("SP", "Sao Paulo", "Paulista"));
+    assertDefaultHost(
+        ADDRESS,
+        "https://viacep.com.br/ws/01001000/json/",
+        () -> Cep.getAddressInfo("01001000", ClientOptions.builder().build()));
   }
 
   @Test
@@ -310,6 +314,8 @@ class DefaultHostTest {
     assertUpstream("[{\"nome\":\"a\",\"valor\":\"13.75\"}]", BrasilApi::rates);
     assertUpstream("[{\"nome\":\"a\",\"valor\":1e-7}]", BrasilApi::rates);
     assertUpstream("[{\"nome\":\"a\",\"valor\":1e21}]", BrasilApi::rates);
+    assertUpstream("[{\"nome\":\"a\",\"valor\":{\"x\":1,\"y\":2}}]", BrasilApi::rates);
+    assertUpstream("[{\"nome\":\"a\",\"valor\":{\"\\u0001\":1}}]", BrasilApi::rates);
     assertUpstream(
         FORECAST.replace("\"clima\":[", "\"clima\":\"x\",\"x\":["), () -> BrasilApi.cptec(244));
     assertUpstream(BANK.replace("\"code\":1", "\"code\":\"1\""), BrasilApi::banks);

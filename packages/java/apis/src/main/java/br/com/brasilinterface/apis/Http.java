@@ -212,11 +212,23 @@ final class Http {
    * As {@link #getJson(Client, String)}, with the refusal of {@link #get(Client, String, Refusal)}.
    */
   static Object getJson(Client client, String path, @Nullable Refusal refusal) {
+    return jsonOf(client, path, refusal, false);
+  }
+
+  /**
+   * As {@link #getJson(Client, String)}, but each number is read as its text (Json.numbersAsText).
+   */
+  static Object getJsonKeepingNumbers(Client client, String path) {
+    return jsonOf(client, path, null, true);
+  }
+
+  private static Object jsonOf(
+      Client client, String path, @Nullable Refusal refusal, boolean keepNumbers) {
     Reply reply = get(client, path, refusal);
     if (reply.status() == 404) {
       throw notFound(client.fn(), "C-ERR-2");
     }
-    return Json.parseOrNone(reply.text());
+    return Json.parseOrNone(keepNumbers ? Json.numbersAsText(reply.text()) : reply.text());
   }
 
   /** The JSON of a 2xx reply, or empty for a 404 reply: the record gives none (C-NULL-1). */

@@ -8037,7 +8037,7 @@
       "proofFile": null,
       "proofUrl": null,
       "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cep/rules.pt-br.md",
-      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/cep.json",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/cep.apis.json",
       "functions": [
         {
           "id": "cep.getAddressInfo",
@@ -8321,7 +8321,7 @@
             {
               "lang": "java",
               "label": "Java",
-              "signature": "Cep.getAddressInfo(cep, Cep.GetAddressInfoOptions.builder().provider(…).baseUrl(…).timeout(…).userAgent(…).build())"
+              "signature": "Cep.getAddressInfo(cep, GetAddressInfoOptions.builder().provider(…).clientOptions(ClientOptions.builder().baseUrl(…).timeout(…).userAgent(…).build()).build())"
             },
             {
               "lang": "php",
@@ -8336,7 +8336,7 @@
             {
               "lang": "go",
               "label": "Go",
-              "signature": "cep.GetAddressInfo(ctx, cep, brasilinterfaceapis.WithProvider(…), brasilinterfaceapis.WithBaseUrl(…), brasilinterfaceapis.WithTimeout(…), brasilinterfaceapis.WithUserAgent(…))"
+              "signature": "cep.GetAddressInfo(ctx, cep, cep.WithProvider(…), brasilinterfaceapis.WithBaseUrl(…), brasilinterfaceapis.WithTimeout(…), brasilinterfaceapis.WithUserAgent(…))"
             },
             {
               "lang": "rust",
@@ -8965,7 +8965,7 @@
       "proofFile": null,
       "proofUrl": null,
       "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cep/rules.pt-br.md",
-      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/cep.json",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/cep.core.json",
       "functions": [
         {
           "id": "cep.isValid",

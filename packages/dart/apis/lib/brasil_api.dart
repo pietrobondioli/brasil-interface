@@ -364,7 +364,7 @@ Future<List<Rate>> rates({
     timeout: timeout,
     userAgent: userAgent,
   );
-  final body = await getJson(client, '/api/taxas/v1');
+  final body = await getJson(client, '/api/taxas/v1', keepNumbers: true);
   return listOf(fn, body, _rateOf)..sort((a, b) => a.name.compareTo(b.name));
 }
 

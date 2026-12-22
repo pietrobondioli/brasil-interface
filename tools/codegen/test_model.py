@@ -115,6 +115,22 @@ def test_a_domain_spanning_core_and_apis_is_one_domain_per_package(
     assert apis.types == {"Address": {"uf": "string"}}
 
 
+def test_a_split_domain_with_data_tables_is_refused(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    row = {"status": "ship", "doc": "written", "provenance": "official"}
+    fake_spec(
+        tmp_path,
+        [{"id": "demo.check", "kind": "predicate", **row}, {"id": "demo.fetch", "kind": "network", **row}],
+        {"check": CONTRACT_FN, "fetch": NET_FN},
+    )
+    contract_path = tmp_path / "spec/domains/demo/contract.json"
+    contract = json.loads(contract_path.read_text())
+    contract["data"] = {"table": {"rule": "demo.R1", "values": ["a"]}}
+    contract_path.write_text(json.dumps(contract))
+    point_model_at(monkeypatch, tmp_path)
+    with pytest.raises(SystemExit, match="cannot have data tables"):
+        model.load()
+
+
 def test_cases_come_sorted_by_id(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     fake_spec(tmp_path, [], {})
     point_model_at(monkeypatch, tmp_path)

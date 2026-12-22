@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import * as cep from "../src/domains/cep.js";
 import type { BrasilInterfaceApiError } from "../src/errors.js";
+import { numbersAsText } from "../src/http.js";
 import { Item } from "../src/reply.js";
+
+/** A reply with one field `v`, whose number is `json` as the reply writes it. */
+function numberItem(json: string): Item {
+  return new Item("x.y", JSON.parse(numbersAsText(`{"v": ${json}}`)));
+}
 
 /** The kind of the error a call raises, or undefined when it does not raise. */
 function kindOf(run: () => unknown): string | undefined {
@@ -20,6 +26,28 @@ describe("reply shapes", () => {
 
   it("refuses a decimal that is not a JSON number (brasilApi.R18)", () => {
     expect(kindOf(() => new Item("x.y", { v: "13.75" }).decimal("v"))).toBe("upstream");
+  });
+
+  it("keeps the digits of a decimal, and refuses an exponent (brasilApi.R18)", () => {
+    expect(numberItem("0.0000001").decimal("v")).toBe("0.0000001");
+    expect(numberItem("13.75").decimal("v")).toBe("13.75");
+    expect(numberItem("13.50").decimal("v")).toBe("13.5");
+    expect(numberItem("13.0").decimal("v")).toBe("13");
+    expect(numberItem("-2").decimal("v")).toBe("-2");
+    expect(kindOf(() => numberItem("1e-3").decimal("v"))).toBe("upstream");
+    expect(kindOf(() => numberItem("[1]").decimal("v"))).toBe("upstream");
+    expect(kindOf(() => numberItem("null").decimal("v"))).toBe("upstream");
+  });
+
+  it("leaves a number inside a string alone", () => {
+    expect(JSON.parse(numbersAsText('{"v": "1e-3 and 2"}'))).toEqual({ v: "1e-3 and 2" });
+  });
+
+  it("refuses a value that is an object but not a number marker", () => {
+    expect(kindOf(() => new Item("x.y", { v: { "\u0001": "1", extra: 2 } }).decimal("v"))).toBe(
+      "upstream",
+    );
+    expect(kindOf(() => new Item("x.y", { v: { "\u0001": 1 } }).decimal("v"))).toBe("upstream");
   });
 });
 

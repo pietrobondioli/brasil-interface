@@ -50,28 +50,52 @@ func clientOpts(o map[string]any) ([]apis.Option, error) {
 	return opts, nil
 }
 
-// The keys of the options that are not timeouts. Named here, so goconst does not count them as repeated text.
+// cepOpts are the options of cep.getAddressInfo: its provider, and the client options.
+func cepOpts(o map[string]any) ([]cep.GetAddressInfoOption, error) {
+	var opts []cep.GetAddressInfoOption
+	for key, v := range o {
+		opt, err := cepOpt(key, v)
+		if err != nil {
+			return nil, err
+		}
+		opts = append(opts, opt)
+	}
+	return opts, nil
+}
+
+// cepOpt is one option of cep.getAddressInfo: the provider, or a client option.
+func cepOpt(key string, v any) (cep.GetAddressInfoOption, error) {
+	if key != providerKey {
+		return clientOpt(key, v)
+	}
+	s, ok := v.(string)
+	if !ok {
+		return nil, invalidArgError{field: key, rule: optionRule, message: "option is not a string"}
+	}
+	return cep.WithProvider(s), nil
+}
+
+// The keys of the options that are not timeouts, and the rule an option of the wrong type breaks. Named here, so
+// goconst does not count them as repeated text.
 const (
 	baseURLKey   = "baseUrl"
 	userAgentKey = "userAgent"
 	providerKey  = "provider"
+	optionRule   = "C-OPT-2"
 )
 
 // clientOpt is one option as an apis option: baseUrl and userAgent are strings, timeout a number of seconds
-// (C-NET-2). provider is cep.getAddressInfo's string option. The default is timeout, the one other client option
-// (C-NET-5).
+// (C-NET-2). The default is timeout, the one other client option (C-NET-5).
 func clientOpt(key string, v any) (apis.Option, error) {
 	switch key {
 	case baseURLKey:
 		return stringOpt(key, v, apis.WithBaseUrl)
 	case userAgentKey:
 		return stringOpt(key, v, apis.WithUserAgent)
-	case providerKey:
-		return stringOpt(key, v, cep.WithProvider)
 	default:
 		secs, ok := v.(float64)
 		if !ok {
-			return nil, invalidArgError{field: key, rule: "C-OPT-2", message: "option is not a number"}
+			return nil, invalidArgError{field: key, rule: optionRule, message: "option is not a number"}
 		}
 		return apis.WithTimeout(seconds(secs)), nil
 	}
@@ -81,7 +105,7 @@ func clientOpt(key string, v any) (apis.Option, error) {
 func stringOpt(key string, v any, with func(string) apis.Option) (apis.Option, error) {
 	s, ok := v.(string)
 	if !ok {
-		return nil, invalidArgError{field: key, rule: "C-OPT-2", message: "option is not a string"}
+		return nil, invalidArgError{field: key, rule: optionRule, message: "option is not a string"}
 	}
 	return with(s), nil
 }

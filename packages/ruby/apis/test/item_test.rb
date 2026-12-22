@@ -24,17 +24,25 @@ class ApisItemTest < Minitest::Test
   end
 
   def test_a_decimal_is_the_short_text_of_the_number
-    item = Item.new("f", {"whole" => 13, "short" => 13.75})
+    item = Item.new("f", {"whole" => {"\u0001" => "13"}, "trailing" => {"\u0001" => "13.0"}, "short" => {"\u0001" => "13.75"}})
 
     assert_equal "13", item.decimal("whole")
+    assert_equal "13", item.decimal("trailing")
     assert_equal "13.75", item.decimal("short")
   end
 
-  def test_a_decimal_that_is_text_or_has_an_exponent_is_upstream
-    item = Item.new("f", {"text" => "13.75", "exponent" => 1.0e-5})
+  def test_a_decimal_that_is_text_or_a_bare_number_is_upstream
+    item = Item.new("f", {"text" => "13.75", "bare" => 13.75})
 
     assert_equal :upstream, upstream { item.decimal("text") }
+    assert_equal :upstream, upstream { item.decimal("bare") }
+  end
+
+  def test_a_decimal_with_an_exponent_or_an_odd_marker_is_upstream
+    item = Item.new("f", {"exponent" => {"\u0001" => "1e-5"}, "marked" => {"\u0001" => 1}})
+
     assert_equal :upstream, upstream { item.decimal("exponent") }
+    assert_equal :upstream, upstream { item.decimal("marked") }
   end
 
   def upstream(&block)

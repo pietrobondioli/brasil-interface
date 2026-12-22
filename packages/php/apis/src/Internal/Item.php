@@ -79,16 +79,29 @@ final readonly class Item
         return $value;
     }
 
-    /** A JSON number in its short decimal form, with no exponent: `13.75`. Anything else is upstream (brasilApi.R18). */
+    /**
+     * A JSON number in its short decimal form, with no exponent: `13.75`, and `13` for `13.0`. Anything else is
+     * upstream (brasilApi.R18).
+     */
     public function decimal(string $name): string
     {
-        $value = $this->field($name);
-        $text = (\is_int($value) || \is_float($value)) ? (string) \json_encode($value) : '';
-        if (\preg_match(self::DECIMAL, $text) !== 1) {
+        $text = self::numberText($this->field($name));
+        if ($text === null || \preg_match(self::DECIMAL, $text) !== 1) {
             throw Http::upstream($this->fn, 'the reply has an unknown shape');
         }
 
-        return $text;
+        return \str_contains($text, '.') ? \rtrim(\rtrim($text, '0'), '.') : $text;
+    }
+
+    /** The text of a number that keeps its text (Http::numbersAsText), or null for any other value. */
+    private static function numberText(mixed $value): ?string
+    {
+        if (!$value instanceof \stdClass) {
+            return null;
+        }
+        $fields = \get_object_vars($value);
+
+        return \count($fields) === 1 && \is_string($fields["\u{1}"] ?? null) ? $fields["\u{1}"] : null;
     }
 
     /** One field of an object. A value that is not an object is upstream. */

@@ -2,16 +2,18 @@ package brasilinterfaceapis
 
 import "time"
 
-// Option sets one option of a call (C-NET-2).
+// Option sets one client option of a call (C-NET-2). Apply lets a function's own option take it too (C-NET-5):
+// cep.GetAddressInfoOption accepts an Option.
 type Option func(*Config)
 
-// Config holds what the options set. A nil field keeps the default. Provider is read only by cep.GetAddressInfo
-// (cep.WithProvider); the other functions ignore it.
+// Apply sets the client option in c.
+func (o Option) Apply(c *Config) { o(c) }
+
+// Config holds the client options the options set. A nil field keeps the default.
 type Config struct {
 	BaseURL   *string
 	Timeout   *time.Duration
 	UserAgent *string
-	Provider  *string
 }
 
 // Kind is the kind of an error (C-ERR-2).

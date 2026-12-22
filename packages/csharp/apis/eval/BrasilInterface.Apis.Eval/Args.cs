@@ -30,7 +30,7 @@ internal static class Args
     {
         string? text = Option(request, name) switch
         {
-            null => fallback,
+            null or { ValueKind: JsonValueKind.Null } => fallback,
             { ValueKind: JsonValueKind.String } value => value.GetString(),
             _ => throw WrongType(request, name),
         };
