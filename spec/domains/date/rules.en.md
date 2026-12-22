@@ -1,6 +1,6 @@
 # Dates and holidays (`date`)
 
-> Catalog (generated, do not edit): family `calendar` · `date.addBusinessDays` (consensus, cited, no contract yet), `date.convertToWords` (pending), `date.differenceInBusinessDays` (consensus, cited, no contract yet), `date.getHolidays` (consensus, cited), `date.isBusinessDay` (consensus, cited, no contract yet), `date.isHoliday` (consensus, cited), `date.subBusinessDays` (consensus, cited, no contract yet)
+> Catalog (generated, do not edit): family `calendar` · `date.addBusinessDays` (consensus, cited, no contract yet), `date.convertToWords` (convention, no contract yet), `date.differenceInBusinessDays` (consensus, cited, no contract yet), `date.getHolidays` (consensus, cited), `date.isBusinessDay` (consensus, cited, no contract yet), `date.isHoliday` (consensus, cited), `date.subBusinessDays` (consensus, cited, no contract yet)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -44,7 +44,7 @@ Wrong citations, do not re-add:
 | `date.addBusinessDays` | calendar | `(date: date, n: int, options?) -> date` | `uf?: uf` | `invalid_input` (bad date); `invalid_argument` (`n` negative, R18); `out_of_range` (R18); for `uf`, as `isHoliday` |
 | `date.subBusinessDays` | calendar | `(date: date, n: int, options?) -> date` | `uf?: uf` | as `addBusinessDays` (R19) |
 | `date.differenceInBusinessDays` | calendar | `(startDate: date, endDate: date, options?) -> int` | `uf?: uf` | `invalid_input` (bad date); for `uf`, as `isHoliday` (R20) |
-| `date.convertToWords` | convert · **pending** | not defined here; built on `number.convertToWords` (number R4 to R9) | - | Stays in this domain (DEC-146, open point 10) |
+| `date.convertToWords` | convert | `(value: string) -> string` | - | `invalid_input` (R21). Built on `number.convertToWords` (R22); DEC-146, DEC-154 |
 
 `date` is an ISO string `YYYY-MM-DD` in every language (C-SIG-10, DEC-71). `uf` is an option, not a positional argument (C-SIG-9, DEC-72). Return types follow the kind table in section 1 of `conventions.md` (C-SIG).
 
@@ -71,7 +71,7 @@ With `uf`, `getHolidays` returns the national ones (`scope` `BR`) and the UF's o
 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `date.R1` | The function checks one calendar day. Time and time zone do not count. The caller reduces the instant to the local day first | all functions with a date | Convention (no source) | convention | - |
+| `date.R1` | The function checks one calendar day. Time and time zone do not count. The caller reduces the instant to the local day first | all functions with a date | DEC-150 | convention | - |
 | `date.R2` | A string that is not a real date (`2026-02-30`, `2026-2-3`, `2026-12-25T00:00`) is a bad value: `isHoliday` returns `false`; the other functions with a date raise `invalid_input` | isHoliday; other functions with a date | C-SIG-1; C-SIG-10 | convention | - |
 | `date.R3` | Fixed national holidays: 1/1, 21/4, 1/5, 7/9, 12/10, 2/11, 15/11, 20/11 and 25/12. National scope (no `uf`), and also with `uf` (R6). 20/11 applies from 2023-12-22 (R14) | isHoliday, getHolidays (and isBusinessDay, addBusinessDays, subBusinessDays, differenceInBusinessDays) | `lei-662-1949` art. 1 (1/1, 21/4, 1/5, 7/9, 2/11, 15/11, 25/12; as worded by Lei 10.607/2002); `lei-6802-1980` art. 1 (12/10); `lei-14759-2023` art. 1 (20/11) and art. 2 (in force) | official | read |
 | `date.R4` | Good Friday is a national holiday: Easter minus 2 days. Basis: federal practice (the 2026 calendar of Portaria MGI 11.460/2025 art. 1 V and day counting in the CPC), per `dr-partc` C1 and C2. The portaria is an administrative act, not a law: `lei-9093-1995` art. 2 treats it as a municipal religious holiday. Pending decision (open point 1) | isHoliday, getHolidays (and isBusinessDay, addBusinessDays, subBusinessDays, differenceInBusinessDays) | `mgi-portaria-11460-2025` art. 1 V (`read`); `dr-partc` C1 and C2 (03/04/2026); `lei-9093-1995` art. 2 (to the contrary) | consensus | cited |
@@ -91,8 +91,10 @@ With `uf`, `getHolidays` returns the national ones (`scope` `BR`) and the UF's o
 | `date.R18` | `addBusinessDays(date, n)` returns the n-th business day strictly after `date`. With `n` = 0 it returns `date` unchanged, whatever its weekday. A negative `n` raises `invalid_argument`. A result before 0001-01-01 or after 9999-12-31 raises `out_of_range` | addBusinessDays | DEC-142; R17 | convention | - |
 | `date.R19` | `subBusinessDays(date, n)` returns the n-th business day strictly before `date`, with the same limits and errors as R18 | subBusinessDays | DEC-142; R17 | convention | - |
 | `date.R20` | `differenceInBusinessDays(startDate, endDate)` counts the business days d with `startDate` < d ≤ `endDate`. If `endDate` is before `startDate`, the result is the negative of the count of business days d with `endDate` < d ≤ `startDate`. Equal dates give 0. Round trip (C-SIG-3): `differenceInBusinessDays(d, addBusinessDays(d, n))` = n for n ≥ 0 | differenceInBusinessDays | DEC-142; R17, R18 | convention | - |
+| `date.R21` | `convertToWords(value)` takes an ISO date `YYYY-MM-DD` that exists (C-SIG-10). Any other value raises `invalid_input`, including an impossible date such as `2024-04-31`, a value not zero-padded such as `2024-2-3`, and a year outside 1 to 9999 (R16) | convertToWords | C-SIG-10 | convention | - |
+| `date.R22` | The result is `<day> de <month> de <year>`, in lower case. The day is "primeiro" for 1 and otherwise `number.convertToWords` of the day (number R4 to R9, masculine). The month is its lower-case name, janeiro to dezembro. The year is `number.convertToWords` of the year, so 2024 is "dois mil e vinte e quatro". The form is our own convention (DEC-154): the first day takes the ordinal and every other number is a cardinal. No outside source is cited for it | convertToWords | `number.convertToWords`, DEC-154 | convention | - |
 
-Each rule above has a case in `contract.json`, except R1 (`docOnly`: no input exercises it).
+Each rule above has a case in `contract.json`, except R1 (`docOnly`: no input exercises it). `date.convertToWords` has no case yet: its contract cases come with the implementation.
 
 ## Holiday data table (DEC-73, DEC-74, R14)
 
@@ -255,6 +257,9 @@ The full cases, with source and rules for each, are in `contract.json` (field `c
 | `getHolidays(2026, { uf: "ES" })` | getHolidays | unsupported | R7 | convention | DEC-57 |
 | `getHolidays(0)` | getHolidays | invalid_argument | R16 | convention | C-SIG-10 |
 | `getHolidays(0, { uf: "ES" })` | getHolidays | unsupported | R7, R16 | convention | C-SIG-12 |
+| `"2024-01-01"` | convertToWords | `"primeiro de janeiro de dois mil e vinte e quatro"` | R22 | convention | DEC-154 |
+| `"2024-03-02"` | convertToWords | `"dois de março de dois mil e vinte e quatro"` | R22 | convention | DEC-154 |
+| `"2024-04-31"` | convertToWords | error `invalid_input` | R21 | convention | C-SIG-10 |
 
 Case source kinds: `official` is a Tier 1 law text read in `spec/evidence`. `secondary` is the `dr-partc` compilation (Tier 2), or a law it cites. `derived` was computed from the rules (R11, R12, R13). `convention` is a choice of this spec (C-PROV-3). No case relies on a partial text as its only source.
 
@@ -271,6 +276,6 @@ Each decision gives the recommendation, which is what this document already appl
 7. **Rows left out, and the state 20/11 laws. Pending decision (DEC-88).** Left out: AC 20/01, DF Corpus Christi, MA 08/03, AP 15/05 (listed above). And the state 20/11 laws of AM, AP, RJ and SP, which coincide with the national holiday from 2024. **Recommendation:** leave these out until the text is read. The effect: before 2024, `isHoliday("2023-11-20", { uf: "RJ" })` gives `false`, although Lei 4.007/2002 (RJ, `dr-partc` C3) may give `true`. That gap is recorded.
 8. **Lei 11.002/2025 (RJ, Corpus Christi). Pending decision (DEC-88).** ADI 7898 (`read`) quotes art. 2 ("in force on publication"), but does not give the publication date, so `validFrom` remains empty. The ementa says "11.002/2015" by typo; the body says 22/10/2025. Art. 1 says "primeira quinta-feira após decorridos sessenta dias do Domingo de Páscoa": in 2026, Easter + 60 is a Thursday (4 June), so "the first Thursday after 60 days have elapsed" could mean 4 June or 11 June (Easter + 67). Needs a human decision. Until then, Easter + 60 is kept.
 9. **Easter algorithm (R11). Open point, no decision.** No source read defines Easter. The algorithm is our choice. It matches 03/04/2026 and 04/06/2026 (`dr-partc` C2) and the Easter Sundays of 2024 to 2027 (known dates, no source read). A citable source or test vectors from an official document are still missing.
-10. **`date.convertToWords` (DEC-146). Open point.** It stays in `date` and is built on `number.convertToWords`: the words come from the number domain (number R4 to R9). No source here gives the date form (which parts of the date are written in words, and in what order), so the function stays pending and claims no provenance.
+10. **`date.convertToWords` (DEC-146, DEC-154).** Written as a convention helper (DEC-150), built on `number.convertToWords` (R21, R22). It takes an ISO date (C-SIG-10, DEC-71). The form is our own convention, and no outside source settles it, so it claims no provenance beyond convention. Its contract cases come with the implementation. If a source is found that prints the form, the helper can be re-labelled.
 11. **Provenance of `isHoliday` and `getHolidays`.** `consensus`, with status `cited`: the weakest of the normative rules (C-PROV-1, DEC-49). The RJ and Good Friday rows are the reason. When the `consensus` rows are read, the function can move up.
 12. **States on hold (DEC-57, DEC-48).** ES, MS, RN, RS, RR, SE and TO have held rows (leads). AM, CE and PE are held by their conflict rows. None enters the engine while the hold lasts. Resolving a conflict releases its UF.
