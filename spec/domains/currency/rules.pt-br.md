@@ -1,6 +1,6 @@
 # Moeda (`currency`)
 
-> Catálogo (gerado, não editar): família `words-and-text` · `currency.convertToWords` (consensus, cited), `currency.format` (consensus, cited), `currency.parse` (pendente)
+> Catálogo (gerado, não editar): família `words-and-text` · `currency.convertToWords` (consensus, cited), `currency.format` (consensus, cited), `currency.parse` (consensus, cited, ainda sem contrato)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Os dois textos têm os mesmos ids de regra.
 
@@ -31,7 +31,7 @@ Citações erradas: nenhuma para esta função. Não use Lei 9.069/1995 como fon
 |---|---|---|---|---|
 | `currency.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `currency.convertToWords` | convert | `(value: decimal, options?) -> string` | `fourteen: "quatorze" \| "catorze" = "quatorze"` (R13) | `invalid_input` (R1, R2, R19), `out_of_range` (R16), `invalid_argument` (opção com valor errado ou chave desconhecida, C-OPT-1, C-OPT-2) |
-| `currency.parse` | parse · **pendente** | `(value: string) -> string` | nenhuma | não especificada (sem doc de comportamento ainda) |
+| `currency.parse` | parse | `(value: string) -> string` | nenhuma | `invalid_input` (R20, R23) |
 
 `decimal` é a string decimal de contract-format §5 (`"1234.56"`). Não é número de ponto flutuante.
 
@@ -50,7 +50,7 @@ Citações erradas: nenhuma para esta função. Não use Lei 9.069/1995 como fon
 |---|---|---|---|---|---|
 | `currency.R1` | A entrada é string decimal: dígitos ASCII, um ponto opcional e uma ou duas casas depois dele (`1234`, `1234.5`, `1234.56`). Vírgula decimal, ponto de milhar e outros caracteres são inválidos | format, convertToWords | C-NORM-2, C-NORM-4; tipo `decimal` (contract-format §5) | convention | - |
 | `currency.R2` | Entrada vazia, de forma errada ou com mais de duas casas levanta `invalid_input`. Nada é arredondado | format, convertToWords | C-ERR-1 (`invalid_input`); ponto em aberto 10 | convention | - |
-| `currency.R3` | `format` escreve `R$ ` seguido do valor com vírgula decimal e dois dígitos: `100` vira `R$ 100,00`; `3.41` vira `R$ 3,41` | format | `res-cmn-5071-2023` (exemplos), via `dr-a18` | consensus | cited |
+| `currency.R3` | `format` escreve `R$ ` seguido do valor com vírgula decimal e dois dígitos: `100` vira `R$ 100,00`; `3.41` vira `R$ 3,41` | format, parse | `lc-214-2025` art. 537, § 4 (impresso `R$ 34,33` e `R$ 157,87`, com espaço depois de `R$`), via `dr-a18` | consensus | cited |
 | `currency.R4` | Milhar com `.` a cada três dígitos (`1.234,56`). Um espaço (U+0020) entre `R$` e o número | format | Convenção. Ponto de milhar impresso em `lc-214-2025` ("R$ 1.000.000,00"); tipo do espaço: ponto em aberto 5 | convention | - |
 | `currency.R5` | Um real tem 100 centavos. O centavo é a centésima parte do real | convertToWords | `lei-9069-1995` art. 1º, § 2º | official | read |
 | `currency.R6` | `convertToWords` escreve a parte inteira por extenso, seguida de "real" (valor inteiro 1) ou "reais" (demais valores). Se houver centavos (1 a 99), junta " e " e o número por extenso com "centavo" (1) ou "centavos" (demais). Sem parte inteira, só os centavos: "cinquenta centavos" | convertToWords | `res-cmn-5071-2023` art. 10, § 1º, I e art. 18, caput (exemplos impressos); `lc-214-2025` art. 537, § 4º; `lei-7357-1985` art. 12 (só precedência, não forma) | consensus | cited |
@@ -67,6 +67,10 @@ Citações erradas: nenhuma para esta função. Não use Lei 9.069/1995 como fon
 | `currency.R17` | Forma: tudo em minúsculas; palavras separadas por um espaço (U+0020); sem vírgula, sem hífen, sem espaço no começo ou no fim. A forma segue o cheque (`res-cmn-5071-2023` art. 10, § 1º, I), sem a vírgula que `lei-15321-2025` art. 2º, § 1º põe entre classes (ponto em aberto 12) | convertToWords | Convenção, com referência ao modelo de cheque | convention | - |
 | `currency.R18` | Não há flexão feminina em valor monetário: "real" e "centavo" são masculinos, e o numeral que conta reais fica no masculino ("dois mil reais", "duzentos mil reais"). Formas femininas ("duas mil", "duzentas") ficam com `number.convertToWords`, pendente (ponto em aberto 6) | convertToWords | Convenção. `dr-a18` cita a flexão feminina em geral, não para moeda | convention | - |
 | `currency.R19` | A parte inteira precisa de pelo menos um dígito: `.50` é inválido e `0.50` é válido. Zeros à esquerda não mudam o valor: `0100.00` é `100.00` | format, convertToWords | C-NORM-2, C-NORM-4; convenção | convention | - |
+| `currency.R20` | `parse` aceita a forma que `format` escreve (R3, R4): um `R$` opcional seguido de um espaço (U+0020), depois a parte inteira, depois vírgula decimal e exatamente dois dígitos. `R$ 1.234,56`, `1.234,56`, `1234,56` e `0,50` são válidos. Qualquer outro texto levanta `invalid_input` | parse | R3, R4; `lc-214-2025` art. 259 (forma impressa "R$ 100.000,00", com espaço depois de `R$`); DEC-138 (`R$` opcional e vírgula sem pontos) | convention | - |
+| `currency.R21` | Pontos de milhar, quando existem, agrupam os dígitos de três em três (`1.234`, `12.345.678`). `1.23,45`, `1234.5,00` e `1.2345,00` são inválidos. Zeros à esquerda na parte inteira são aceitos (`0.100,00` é `100.00`) | parse | R4; DEC-138 | convention | - |
+| `currency.R22` | `parse` devolve string decimal com duas casas e ponto, sem separador de milhar e sem zero à esquerda além de um `0` antes do ponto: `1234.56`, `0.50`, `100.00`. Um real são 100 centavos (R5) | parse | R5 (`lei-9069-1995` art. 1 §2); DEC-138 | convention | - |
+| `currency.R23` | `parse` nunca arredonda e nunca confere limite: os dígitos que lê são os dígitos que devolve. Não aceita sinal: `-R$ 1,00` é inválido. Valor com mais de 256 caracteres levanta `invalid_input` (C-NORM-8) | parse | C-NORM-8; DEC-138 | convention | - |
 
 ### Algoritmo de `convertToWords`
 
@@ -206,6 +210,14 @@ Os casos completos, com ids `currency.<função>.NNNN`, estão em `contract.json
 | 0007 | `0100` | format | `R$ 100,00` | R19 | convention | Convenção: R19 |
 | 0008 | `0000` | format | `R$ 0,00` | R19 | convention | Convenção: R19 |
 | 0009 | `.50` | format | error `invalid_input` | R19 | convention | Convenção: R19 |
+| 0072 | `R$ 1.234,56` | parse | `1234.56` | R20, R21, R22 | convention | Convenção: R20 a R22 |
+| 0073 | `1234,56` | parse | `1234.56` | R20, R22 | convention | Convenção: R20 |
+| 0074 | `0,50` | parse | `0.50` | R20, R22 | convention | Convenção: R22 |
+| 0075 | `R$100,00` | parse | error `invalid_input` | R20 | convention | Convenção: R20 (sem espaço depois de `R$`) |
+| 0076 | `1234,5` | parse | error `invalid_input` | R20 | convention | Convenção: R20 (duas casas) |
+| 0077 | `1234.56` | parse | error `invalid_input` | R20 | convention | Convenção: R20 (só vírgula decimal) |
+| 0078 | `1.23,45` | parse | error `invalid_input` | R21 | convention | Convenção: R21 |
+| 0079 | `-R$ 1,00` | parse | error `invalid_input` | R23 | convention | Convenção: R23 |
 
 Tipos de caso (C-PROV-3): `official` vem de texto impresso em fonte Tier 1 (o texto em PT é a fonte). `secondary` vem de fonte Tier 2 ou de exemplo impresso em lei que não foi lido por inteiro. `derived` foi calculado pelo script de conferência a partir da regra citada. `convention` segue a convenção indicada. Nenhum caso é `model`.
 
@@ -218,11 +230,11 @@ Diferença de pontuação: a Lei 15.321/2025 imprime vírgula entre classes (cas
 3. **Singular (R8).** "um centavo" é impresso em `lei-9069-1995` art. 25, § 2º, com "de REAL". Adotamos "um centavo", como no modelo de cheque (sem "de" na unidade). "um real" não tem fonte lida. Em aberto: qual gramática citável dá "um real"? E confirmar que o "de" da lei fica de fora.
 4. **Negativo e zero (R14, R15). Decisão pendente DEC-87.** Recomendação: `-12.30` levanta `invalid_input`; zero vira "zero reais". Alternativa para zero: `invalid_input`, já que cheque não tem valor zero. Em aberto: confirmar as duas regras. Para `format`, a proposta antiga (`-R$ 12,30`) continua em aberto, à parte.
 5. **Milhar e espaço (R4).** Ponto em aberto da função `format`, sem mudança. `lc-214-2025` imprime "R$ 1.000.000,00", o que confirma o ponto de milhar. O tipo de espaço segue em aberto.
-6. **Flexão feminina (R18).** Para moeda não se aplica: reais e centavos são masculinos. Em aberto: confirmar que a flexão fica fora de `currency`. `number.convertToWords` segue pendente.
+6. **Flexão feminina (R18).** Para moeda não se aplica: reais e centavos são masculinos. Em aberto: confirmar que a flexão fica fora de `currency`. As formas femininas dos numerais estão em `number.convertToWords` (opção `gender`, DEC-137).
 7. **Opção `fourteen` (R13).** Nome proposto `fourteen`, valores `quatorze` (padrão) e `catorze`. Em aberto: confirmar o nome. `catorze` aparece impresso em `bcb-manual-dict` ("catorze dias"), fora de valor monetário.
 8. **Fonte da gramática (R9 a R13).** `dr-a18` cita "ABL / Gramática normativa" sem título nem página. Os exemplos impressos em atos (`lc-214-2025`, `lei-15321-2025`, `res-cmn-5071-2023`) confirmam as formas, mas não enunciam as regras. R9 a R13 ficam `consensus` com status `cited` até haver citação exata.
 9. **Textos lidos nesta revisão.** Lei 9.069/1995 art. 1º, §§ 1º, 2º e 5º, e art. 25, § 2º; Lei 7.357/1985 art. 12; Resolução CMN 5.071/2023 art. 2º, V, art. 3º, art. 6º, art. 10, § 1º, I, e art. 18; Decreto 12.002/2024 art. 11, item 2.3; LC 214/2025 e Lei 15.321/2025 (só os exemplos impressos). Nenhum enuncia o algoritmo. A Lei 7.357 art. 12 só diz que o extenso prevalece em caso de divergência.
 10. **Casas decimais acima de duas (R2). Decisão pendente DEC-87.** Recomendação: `invalid_input`, sem arredondamento. A Lei 9.069/1995 art. 1º, § 5º, deixa desprezar frações abaixo do centavo só em mercados de valores, câmbio, UFIR e cálculos específicos, "ao final dos cálculos". Não é regra para escrever um valor. Em aberto: confirmar.
-11. **`currency.parse`.** Sem doc de comportamento. Em aberto: confirmar a saída canônica (string decimal com duas casas, como `1234.50`) ao escrever `parse`.
+11. **`currency.parse` (DEC-138).** A saída é string decimal com duas casas (`1234.50`, R22). A entrada é a forma de exibição de `format` (R20), com `R$` opcional e pontos de milhar opcionais. Em aberto: confirmar que `R$1.234,56` (sem espaço) continua inválido, e que a forma sem pontos `1234,56` é aceita.
 12. **Vírgula entre classes (R17). Convenção.** A Lei 15.321/2025 art. 2º, § 1º, escreve "sessenta e oito bilhões, quinhentos e vinte e nove milhões, duzentos e sete mil e trinta e sete reais". Nossa forma não usa vírgula. As palavras são as mesmas. Em aberto: confirmar a forma sem vírgula.
 13. **Dispensa de centavos no cheque. Nota, sem decisão.** A Res. CMN 5.071/2023, art. 3º, dispensa o extenso dos centavos em cheque com "e centavos acima" ou com o valor integral em algarismos. Essa regra é do formulário do cheque. Esta função escreve os centavos quando há. Quem monta o cheque decide.

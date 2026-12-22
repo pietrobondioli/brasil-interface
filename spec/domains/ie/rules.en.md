@@ -1,6 +1,6 @@
 # State registration (`ie`)
 
-> Catalog (generated, do not edit): family `ie` · `ie.format` (consensus, read), `ie.generate` (pending), `ie.isValid` (consensus, read), `ie.parse` (consensus, read)
+> Catalog (generated, do not edit): family `ie` · `ie.format` (consensus, read), `ie.generate` (consensus, read, no contract yet), `ie.isValid` (consensus, read), `ie.parse` (consensus, read)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 >
@@ -29,7 +29,7 @@ Wrong citations, do not re-add: the rural example of Portaria CAT 17/2003 (`P-04
 | `ie.isValid` | predicate | `(value: string, uf: uf, options?) -> bool` | `mode: permissive \| strict`, default `permissive` (R8) | `invalid_argument` and `unsupported` for the UF (R1); none for the value (returns `false`) |
 | `ie.format` | format | `(value: string, uf: uf) -> string` | none | `invalid_input` (shape); `invalid_argument` and `unsupported` for the UF (R1) |
 | `ie.parse` | parse | `(value: string, uf: uf) -> string` | none | `invalid_input` (shape); `invalid_argument` and `unsupported` for the UF (R1) |
-| `ie.generate` | generate · **pending** | | | |
+| `ie.generate` | generate | `(uf: uf, options?) -> string` | `formatted: bool = false` | `invalid_argument` (bad UF or option); `unsupported` (UF other than SP, R1, R10) |
 
 `uf` is a required argument (C-SIG-9): without the UF the registration has no meaning. `format` and `parse` take no options, because they accept every variant in use (C-MODE-1).
 
@@ -50,13 +50,14 @@ Wrong citations, do not re-add: the rural example of Portaria CAT 17/2003 (`P-04
 |---|---|---|---|---|---|
 | `ie.R1` | UF (C-NORM-9): two ASCII letters, case-insensitive, edge spaces removed. A code that is not one of the 27: `invalid_argument`. The other 26 codes: `unsupported` (pending, see Open points). The UF is checked before the value, in every function (C-SIG-12). | `isValid`, `format`, `parse` | `C-NORM-9`, `C-SIG-9`, `DEC-70` | convention | n/a |
 | `ie.R2` | Shape (SP). After normalisation the value has one of two forms: (a) commercial or industrial: 12 digits; (b) rural producer: `P` followed by 12 digits (13 characters). Any other length or character, or a `P` outside position 1, makes the value invalid. | all | `sintegra-roteiros-2023`, SP items I and II (Format field); `dr-partb`, Part B, SP | consensus | read |
-| `ie.R3` | Commercial DV1, position 9 (12 characters only). Weights 1, 3, 4, 5, 6, 7, 8, 10 on positions 1 to 8; s1 = sum; r1 = s1 mod 11; DV1 = r1 mod 10 (r1 = 10 gives 0). | `isValid` | `sintegra-roteiros-2023`, SP item I, step a; `dr-partb`, Part B, SP; `ie-comparison`, section 2 | consensus | read |
-| `ie.R4` | Commercial DV2, position 12 (12 characters only). Weights 3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2 on positions 1 to 11, with DV1 at position 9; s2 = sum; r2 = s2 mod 11; DV2 = r2 mod 10 (r2 = 10 gives 0). | `isValid` | `sintegra-roteiros-2023`, SP item I, step b; `dr-partb`, Part B, SP; `ie-comparison`, section 2 | consensus | read |
+| `ie.R3` | Commercial DV1, position 9 (12 characters only). Weights 1, 3, 4, 5, 6, 7, 8, 10 on positions 1 to 8; s1 = sum; r1 = s1 mod 11; DV1 = r1 mod 10 (r1 = 10 gives 0). | `isValid`, `generate` | `sintegra-roteiros-2023`, SP item I, step a; `dr-partb`, Part B, SP; `ie-comparison`, section 2 | consensus | read |
+| `ie.R4` | Commercial DV2, position 12 (12 characters only). Weights 3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2 on positions 1 to 11, with DV1 at position 9; s2 = sum; r2 = s2 mod 11; DV2 = r2 mod 10 (r2 = 10 gives 0). | `isValid`, `generate` | `sintegra-roteiros-2023`, SP item I, step b; `dr-partb`, Part B, SP; `ie-comparison`, section 2 | consensus | read |
 | `ie.R5` | Rural producer DV, position 10 of 13 (13 characters only). The `P` has no weight. Weights 1, 3, 4, 5, 6, 7, 8, 10 on positions 2 to 9; s = sum; r = s mod 11; DV = r mod 10 (r = 10 gives 0). Positions 11 to 13 are not in the sum. | `isValid` | `sintegra-roteiros-2023`, SP item II (calculation); `dr-partb`, Part B, SP rural; `ie-comparison`, section 4 | consensus | read |
 | `ie.R6` | Canonical form (`parse`, `format`): no separators, upper case, 12 digits or `P` + 12 digits. A lower-case `p` becomes `P`. | `format`, `parse` | `C-NORM-5`, `C-NORM-6` | convention | n/a |
 | `ie.R7` | Mask (`format`): commercial `ddd.ddd.ddd.ddd`; rural `P-dddddddd.d/ddd`, with the printed examples `110.042.490.114` and `P-01100424.3/002`. | `format` | `sintegra-roteiros-2023`, examples printed in items I and II | consensus | read |
 | `ie.R8` | Mode (`mode`, C-MODE-1). For SP, `permissive` and `strict` give the same answer: both forms come out of the current roteiro (items I and II), so `strict` accepts both. If a source shows the rural form is no longer issued, `strict` starts to refuse it: that is a rule change with its own DEC. | `isValid` | C-MODE-1, `DEC-65`, `DEC-59`, `sintegra-roteiros-2023` | convention | n/a |
 | `ie.R9` | `format` and `parse` check the shape only (C-SIG-2). They do not check DV1, DV2 or the rural DV. | `format`, `parse` | `C-SIG-2`, `DEC-4` | convention | n/a |
+| `ie.R10` | `generate` takes a UF and the option `formatted` (default `false`). For `SP` it returns a commercial value: 8 base digits (positions 1 to 8) drawn uniformly, then DV1 at position 9 (R3), then positions 10 and 11 drawn uniformly, then DV2 at position 12 (R4). The roteiro does not say what positions 10 and 11 are; they are part of the number and of the DV2 sum, so drawing them uniformly is our choice. The value passes `isValid` in both modes. Canonical form (12 digits) unless `formatted: true`, which gives the R7 mask. Only the commercial form is generated. Other UFs give `unsupported` (R1) | generate | R3, R4, R7; C-SIG-5 (test data, may be a real register) | convention | n/a |
 
 ### Algorithm, step by step
 
@@ -170,7 +171,7 @@ Each row is one case in `contract.json`, with its id. The "Case kind" column fol
 | `ie.parse.0009` | 257 × `1`, `XX` | parse | `invalid_argument` | R1 | convention | C-SIG-12 |
 | `ie.parse.0010` | `null`, `MG` | parse | `unsupported` | R1 | convention | C-SIG-12 |
 
-Round-trip properties (C-SIG-3), which the cases above already cover for each input: `parse(format(x)) == parse(x)`, and `isValid(x) == isValid(parse(x)) == isValid(format(parse(x)))`. For example, `ie.format.0003` and `ie.parse.0002` together show `format(parse("P-01100424.3/002")) = "P-01100424.3/002"`. The properties as `property` cases (`formatParseRoundTrip`, `generateIsValid`) need `ie.generate`, which is pending.
+Round-trip properties (C-SIG-3), which the cases above already cover for each input: `parse(format(x)) == parse(x)`, and `isValid(x) == isValid(parse(x)) == isValid(format(parse(x)))`. For example, `ie.format.0003` and `ie.parse.0002` together show `format(parse("P-01100424.3/002")) = "P-01100424.3/002"`. The properties as `property` cases (`formatParseRoundTrip`, `generateIsValid`) need contract cases, which this change does not add (open point 7).
 
 ## Open points
 
@@ -180,5 +181,5 @@ Round-trip properties (C-SIG-3), which the cases above already cover for each in
 4. **Mode in SP.** `strict` and `permissive` give the same answer (R8), because the current roteiro issues both forms. The rural form rests only on the 2023 printed roteiro. If CAT 153/2011 (not read) says the producer register is no longer issued, R8 changes, with a DEC.
 5. **Official SP source.** The SP rule is `consensus` (DEC-59). To become `official`, a SEFAZ-SP act has to be read: CAT 141/2010, CAT 153/2011, or the SEFAZ-SP consistency routine (`portal.fazenda.sp.gov.br/servicos/icms/Paginas/sintegra-rotina-consistencia.aspx`), cited in `ie-comparison` but without an id in `sources.json`. This document does not create the id: see the pilot report.
 6. **Printing errors.** Step b of item I says `118` (the sum is 125). The last line of item II says `P-011000424.3/002`, with one extra zero. Neither is a test case.
-7. **`ie.generate`** is pending. When it is written, the `property` round-trip cases and the "every generated value is valid" cases go here.
+7. **`ie.generate` (R10) is written.** The `property` cases (every generated value is valid; `formatParseRoundTrip`) go into contract cases in a later change. This document adds no contract case.
 8. **Mask with `d` in place of `P`** is a contract format choice (see R7 and Normalisation). The printed mask is `P-dddddddd.d/ddd`.

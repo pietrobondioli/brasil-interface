@@ -1,6 +1,6 @@
 # Número Único de Processo CNJ (`legalProcess`)
 
-> Catálogo (gerado, não editar): família `legal-and-registries` · `legalProcess.format` (consensus, cited), `legalProcess.generate` (consensus, cited), `legalProcess.getInfo` (pendente), `legalProcess.isValid` (consensus, cited), `legalProcess.parse` (pendente)
+> Catálogo (gerado, não editar): família `legal-and-registries` · `legalProcess.format` (consensus, cited), `legalProcess.generate` (consensus, cited), `legalProcess.getInfo` (consensus, cited, ainda sem contrato), `legalProcess.isValid` (consensus, cited), `legalProcess.parse` (consensus, cited, ainda sem contrato)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -27,8 +27,8 @@ Errado, não usar: a validação "== 117" de `dr-a19` (parágrafo do §2). Um re
 | `legalProcess.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
 | `legalProcess.format` | format | `(value: string) -> string` | nenhuma informada | `invalid_input` |
 | `legalProcess.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (só opção ruim) |
-| `legalProcess.parse` | parse · **pendente** | `(value: string) -> string` | nenhuma informada | `invalid_input`. Sem doc de comportamento ainda |
-| `legalProcess.getInfo` | inspect · **pendente** | `(value: string) -> Record` | nenhuma informada | `invalid_input`, `invalid_check_digit`. Sem doc de comportamento ainda. Campos não informados em nenhuma fonte (ponto em aberto 1) |
+| `legalProcess.parse` | parse | `(value: string) -> string` | nenhuma informada | `invalid_input` (R10) |
+| `legalProcess.getInfo` | inspect | `(value: string) -> Record` | nenhuma informada | `invalid_input` (R12), `invalid_check_digit` (R12). Registro `{sequence, checkDigits, year, branch, court, unit}` (R11, DEC-140) |
 
 ## Normalização
 
@@ -52,6 +52,10 @@ Errado, não usar: a validação "== 117" de `dr-a19` (parágrafo do §2). Um re
 | `legalProcess.R7` | Tabela de segmentos (dado de referência, não usada por R4 nem por R8). J é o segmento do Judiciário, TR o código do tribunal, OOOO a unidade de origem. Tabela abaixo. | nenhuma ainda | `dr-a19` (Tier 2, citando anexos da Resolução; J = 7 incompleto) | consensus | cited |
 | `legalProcess.R8` | `format` devolve a máscara `NNNNNNN-DD.AAAA.J.TR.OOOO` para um valor que cumpre R1 e R2. Não roda R4 (C-SIG-2). | format | C-SIG-2; `dr-a19` (máscara) | consensus | cited |
 | `legalProcess.R9` | `generate` devolve um valor de 20 dígitos que cumpre R1, R3 e R4. Vem na forma canônica salvo `formatted: true`, quando usa a máscara (R8). Os campos NNNNNNN, AAAA, J, TR, OOOO são escolhidos por uma regra ainda não decidida (ponto em aberto 3). Só para teste: um número gerado pode coincidir com um processo real. | generate | C-SIG-5 | convention | - |
+| `legalProcess.R10` | `parse` devolve a forma canônica (C-NORM-6): os 20 dígitos de NNNNNNN, DD, AAAA, J, TR, OOOO, sem separadores, quando R1 e R2 valem. Não roda R4 (C-SIG-2). Caso contrário, `invalid_input` | parse | C-SIG-2, C-NORM-6; R1, R2 | convention | - |
+| `legalProcess.R11` | `getInfo` devolve `{sequence, checkDigits, year, branch, court, unit}`, tudo como texto: as partes da forma canônica na ordem da R1 (7, 2, 4, 1, 2, 4 dígitos), com zeros à esquerda. Os nomes dos campos são nossos (DEC-140). Lê só o layout: não procura segmento nem tribunal (R13) | getInfo | `res-cnj-65-2008` art. 1 §2 (layout, lido); DEC-140 | convention | - |
+| `legalProcess.R12` | `getInfo` levanta `invalid_input` quando R1 ou R2 falha. Quando R1 e R2 valem e R4 falha, levanta `invalid_check_digit` (C-SIG-6: funções inspect precisam de valor válido) | getInfo | C-SIG-6, C-ERR-1; R4 | convention | - |
+| `legalProcess.R13` | `parse` e `getInfo` não decidem se J, TR ou OOOO existem (ponto em aberto 1). Um valor cujo segmento não está na tabela da R7 continua passando R10 e R11 quando R4 vale | parse, getInfo | ponto em aberto 1; R6 | convention | - |
 
 Mapa de restos de R3 (mapa completo, 97 valores, sem padrão). Leia r na primeira coluna mais o deslocamento da coluna:
 
@@ -138,12 +142,16 @@ Todos os valores foram conferidos rodando os passos de R3 e R4 (mod 97) em Pytho
 | `0122386/69.2025.1.00.0000` | format | erro `invalid_input` | R2 | convention | C-NORM-3 |
 | sem opções | generate | 20 dígitos, canônico, `isValid` true | R3, R4, R9 | model | Propriedade (oráculo) |
 | `{formatted: true}` | generate | casa com `^\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}$`, `isValid` true | R8, R9 | model | Propriedade (oráculo) |
+| `1000046-01.2025.8.26.0000` | parse | `10000460120258260000` | R10 | derived | forma canônica |
+| `1000046-01.2025.8.26.0000` | getInfo | `{sequence: "1000046", checkDigits: "01", year: "2025", branch: "8", court: "26", unit: "0000"}` | R11 | derived | R4 passa com DD 01 (ponto em aberto 2) |
+| `00000000000000000000` | getInfo | erro `invalid_check_digit` | R12 | derived | N mod 97 é 0, não 1 |
+| `0122386-69.2025.1.00.000` (19 dígitos) | parse | erro `invalid_input` | R10 | convention | C-NORM-7 |
 
 Ida e volta (C-SIG-3, quando `parse` tiver doc): para todo `x` em que `parse(x)` dá certo, `parse(format(parse(x))) == parse(x)` e `isValid(x) == isValid(format(parse(x)))`.
 
 ## Pontos em aberto
 
-1. **Conferência de segmentos no `isValid`.** `dr-a19` traz uma tabela de segmentos com o título "Códigos TR Válidos", mas o único teste de validação citado em alguma fonte é o mod 97. Hoje o `isValid` confere só os dígitos verificadores (R6). Em aberto: `isValid` deve também conferir J (1 a 9), TR por J e OOOO por J? Se sim, os exemplos e a tabela de TR viram normativos, e J = 0 vira inválido. Os campos de `getInfo` também dependem dessa resposta.
+1. **Conferência de segmentos no `isValid`.** `dr-a19` traz uma tabela de segmentos com o título "Códigos TR Válidos", mas o único teste de validação citado em alguma fonte é o mod 97. Hoje o `isValid` confere só os dígitos verificadores (R6). Em aberto: `isValid` deve também conferir J (1 a 9), TR por J e OOOO por J? Se sim, os exemplos e a tabela de TR viram normativos, e J = 0 vira inválido. `getInfo` devolve só as partes (R11), então não depende dessa resposta.
 2. **Dois DD passam para r = 0, 1 e 96 (R5).** A geração nunca dá 00, 01 ou 99. Decidido pela DEC-40: `isValid` aplica o teste literal e aceita. Exemplo: `1000046-01.2025.8.26.0000` é `true`.
 3. **Como o `generate` escolhe NNNNNNN, AAAA, J, TR e OOOO.** Em aberto: como o `generate` deve escolher esses campos? Dígitos aleatórios podem gerar segmentos que não existem. Valores fixos ou válidos pela tabela dão números plausíveis. Até lá só R4 é garantido.
 4. **Ordem de TR para J = 6, 8 e 9.** `dr-a19` chama a ordem de "ordem alfabética UF", mas a lista dele (AC, AL, AP, AM, ...) não é ordenada pelo código da UF. Bate com a ordem pelo nome completo, exceto que SE e SP estão trocados (SE é 25, SP é 26). Em aberto: qual é a ordem do anexo da Res. 65/2008? Para qualquer busca de TR use essa ordem, não esta lista.

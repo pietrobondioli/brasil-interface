@@ -1,6 +1,6 @@
 # Boleto (`boleto`)
 
-> Catálogo (gerado, não editar): família `payments` · `boleto.format` (pendente), `boleto.generate` (pendente), `boleto.getInfo` (consensus, unconfirmed), `boleto.isValid` (consensus, unconfirmed), `boleto.parse` (consensus, read)
+> Catálogo (gerado, não editar): família `payments` · `boleto.format` (consensus, unconfirmed, ainda sem contrato), `boleto.generate` (consensus, cited, ainda sem contrato), `boleto.getInfo` (consensus, unconfirmed), `boleto.isValid` (consensus, unconfirmed), `boleto.parse` (consensus, read)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -13,7 +13,7 @@ Boleto é a cobrança impressa com código de barras. Há dois tipos, com regras
 
 `isValid` confere forma e DVs. `parse` devolve o código de barras de 44 dígitos. `getInfo` lê os campos de um boleto válido (ver "Campos do retorno de getInfo"). Nenhuma função confere se o banco existe, se o valor é devido ou se a moeda é a esperada.
 
-`format` e `generate` continuam pendentes.
+`format` (R24, R25) e `generate` (R26) são especificados aqui. Os dois saem dos layouts já descritos nas regras abaixo.
 
 ## Fontes
 
@@ -41,9 +41,9 @@ Não são fontes destas regras:
 | Id | Tipo | Assinatura (canônica) | Opções | Erros | Doc |
 |---|---|---|---|---|---|
 | `boleto.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) | este documento |
-| `boleto.format` | format · **pendente** | `(value: string) -> string` (código de barras de 44 dígitos para LD com máscara; proposta) | nenhuma | `invalid_input` | sem behaviour doc ainda |
+| `boleto.format` | format | `(value: string) -> string` (código de barras de 44 dígitos para LD com máscara, R24, R25) | nenhuma | `invalid_input` (R24) |
 | `boleto.parse` | parse | `(value: string) -> string` (código de barras canônico de 44 dígitos; só código de barras, DEC-47) | nenhuma | `invalid_input` | este documento (R15) |
-| `boleto.generate` | generate · **pendente** | `(options?) -> string` | a definir (ponto 9) | `invalid_argument` | sem behaviour doc ainda (usa R13) |
+| `boleto.generate` | generate | `(options?) -> string` | `formatted: bool = false` (R26) | `invalid_argument` (só opção inválida) |
 | `boleto.getInfo` | inspect | `(value: string, options?) -> BoletoInfo` | `asOf` (data ISO, R23) | `invalid_input`, `invalid_check_digit`, `invalid_argument`, `unsupported` | este documento |
 
 `isValid` está na core 40 da brazilian-utils (catálogo). `getInfo` aceita LD e código de barras, como `isValid` (C-SIG-6). `parse` aceita só o código de barras (DEC-47).
@@ -105,6 +105,9 @@ Situação 2 (código de banco 988) dá `unsupported` em `getInfo` (R17, ponto 1
 | `boleto.R21` | Campos da arrecadação (getInfo): segmento = posição 2; identificador = posição 3; empresa = posições 16 a 19 (4 caracteres) ou, no segmento 6 (CNPJ numérico), posições 16 a 23 (8 dígitos); campo livre = posições 20 a 44, ou 24 a 44 no segmento 6. Valor (identificador 6 e 8) ou referência (7 e 9) = posições 5 a 15. O campo livre é devolvido cru; a data de vencimento que ele pode trazer não é lida. | getInfo | `febraban-arrecadacao-v8` [pages 6 a 8], itens 05 (identificação do segmento, campos 16 a 44) e 08 | consensus | read |
 | `boleto.R22` | Valor da arrecadação (identificador 6 e 8): 11 posições, dado como texto decimal com 2 casas ('143.59'). O layout diz "em reais" e 11 posições, mas não diz as casas decimais. Não confirmado (ponto 4). | getInfo | `febraban-arrecadacao-v8` [page 5], item E ("em reais"; 11 posições) | consensus | unconfirmed |
 | `boleto.R23` | Opção `asOf` (data ISO `YYYY-MM-DD`). Data inexistente ou fora do formato: `invalid_argument` (C-OPT-2). Opção desconhecida: `invalid_argument` (C-OPT-1). As opções são checadas antes do valor. | getInfo | convenção (C-NORM, DEC-47) | convention | n/a |
+| `boleto.R24` | `format` recebe o código de barras de 44 dígitos depois da R2. Uma LD de 47 ou 48 dígitos levanta `invalid_input` (R15). Confere só a forma, não os DVs (C-SIG-2). Código de barras bancário (primeiro dígito diferente de 8) dá a LD de 47 dígitos da R25; código de barras de arrecadação (primeiro dígito 8) dá a LD de 48 dígitos em quatro blocos, cada um com o DV da R10 e da R11 (módulo pelo identificador, R8) | format | `febraban-fb-0061-2021` anexo V item 2.3.4 (campos e DVs, lido); `febraban-arrecadacao-v8` páginas 5 e 14-16 (lido); C-SIG-2 | consensus | unconfirmed |
+| `boleto.R25` | Máscara da LD bancária: `AAAAA.AAAAA BBBBB.BBBBBB CCCCC.CCCCCC D EEEEEEEEEEEEEE`. Os campos 1 a 3 são os campos bancários da R6 com seus DVs, e um ponto depois do 5º dígito; o campo 4 é a posição 5 do código de barras (o DAC); o campo 5 são as posições 6 a 19 (fator e valor). Máscara da LD de arrecadação: cada bloco de 11 dígitos, um hífen, o seu DV, e um espaço entre blocos (`84670000001-7 43590024020-9 02405000243-5 84221010811-9`) | format, generate | `dr-a14` seção A14 (LDs impressas, secundária); R6; R10 | consensus | cited |
+| `boleto.R26` | `generate` devolve um código de barras bancário aleatório de 44 dígitos: código do banco (3 dígitos), moeda 9, fator (4 dígitos) e valor (10 dígitos) aleatórios, campo livre (25 dígitos) aleatório. O primeiro dígito não é 8. O DAC (R4) é calculado. Com `formatted: true` devolve a LD da R25. Só dado de teste (C-SIG-5). Opção `formatted` (padrão `false`) | generate | R4 (DAC); C-SIG-5; C-SIG-8 (generate é a única aleatoriedade) | convention | - |
 
 ## Algoritmos e mapas
 
@@ -311,6 +314,9 @@ Todos os exemplos foram conferidos por script independente do texto (vetores em 
 | `84680000001435900240200240500024384221010811` | getInfo | `invalid_check_digit` | R14 | derived | derivado de `boleto.R9` |
 | `85880000002-4 50000064202-0 61220000000-5 00000123456-0` | getInfo | `invalid_check_digit` | R14 | derived | derivado de `boleto.R10` |
 | `858800000025000006420261220000000000001234569` | getInfo | `invalid_input` | R14 | derived | derivado de `boleto.R1` |
+| `00196100000000123450000001234567890123456789` | format | `00190.00009 01234.567897 01234.567897 6 10000000012345` | R24, R25 | secondary | `dr-a14` (LD impressa do mesmo exemplo); campos recalculados e conferidos |
+| `84670000001435900240200240500024384221010811` | format | `84670000001-7 43590024020-9 02405000243-5 84221010811-9` | R24, R25 | secondary | `dr-a14` (LD de arrecadação impressa); DVs recalculados e conferidos (R10, R11) |
+| `00190000090123456789701234567897610000000012345` (LD de 47 dígitos) | format | erro `invalid_input` | R24 | derived | é preciso um código de barras de 44 dígitos. LD é recusada, como na R15 |
 
 Ida e volta (C-SIG-3): vale para as formas em que `parse` tem sucesso (código de barras de 44 dígitos). Para LD, ver ponto 1.
 

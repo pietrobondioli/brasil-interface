@@ -86,9 +86,9 @@
    "title": "Manual Operacional do DICT v8.5 (IN BCB 766/2026)",
    "issuer": "BCB",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras/X_ManualOperacionaldoDICT-versao8-5.pdf",
-   "note": ""
+   "note": "Read: archived text of v8.5 (spec/evidence/bcb-manual-dict.txt), table of key formats (pixKey)."
   },
   {
    "id": "bcb-manual-iniciacao-pix",
@@ -131,9 +131,9 @@
    "title": "CNJ acts on certidão models and matrícula",
    "issuer": "CNJ",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://atos.cnj.jus.br/atos/detalhar/5243",
-   "note": "Which act is in force (149/2023 vs 2/2009, 3/2009) unconfirmed."
+   "note": "Read: consolidated Provimento 149/2023 as amended to Provimento 242 (21/07/2026). Arts. 330-333 used (certidao). Which act is in force is unconfirmed (certidao open point 2)."
   },
   {
    "id": "cnj-res-477-2022",
@@ -185,18 +185,18 @@
    "title": "Busca CEP (Correios lookup page)",
    "issuer": "Correios",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://buscacepinter.correios.com.br/app/faixa_cep_uf_localidade/index.php",
-   "note": "Interactive lookup of ranges by UF and locality; no bulk list."
+   "note": "Read: the lookup page (static HTML, 2026-12-20; rendered in headless Chromium 2026-12-22, same page, results need a CAPTCHA and are not archived) and the Sobre page, whose usage notice says: 'O uso deste aplicativo é restrito a consultas individuais de CEP, destinadas a endereçamentos de objetos de correspondências a serem postadas nos Correios. Para outras finalidades consulte o e-DNE.' The notice says nothing about the UF range table as a dataset (DEC-135)."
   },
   {
    "id": "correios-edne-basica",
    "title": "Correios e-DNE Básica (CEP database)",
    "issuer": "Correios",
    "tier": 1,
-   "status": "unconfirmed",
+   "status": "read",
    "url": "https://www.correios.com.br/comprar/loja-online/dne",
-   "note": "Claim rests on secondary notes."
+   "note": "Read: archived product page (spec/evidence/correios-edne-basica.txt). It says the e-DNE is a licensed product with use limits, that the Basico and Master bases are paid, and that the free e-DNE-GU covers only own addresses and Correios postings. It does not mention the UF range table (DEC-135)."
   },
   {
    "id": "correios-guia-enderecamento",
@@ -212,9 +212,9 @@
    "title": "Manual API Busca CEP",
    "issuer": "Correios",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.correios.com.br/atendimento/developers/manuais/manual-api-busca-cep",
-   "note": "Not read. The official API needs contract credentials (per `dr-parte`)."
+   "note": "Read (archived). Section 1.2: the API 'tem o escopo exclusivo de consulta aos dados de endereçamento pelos clientes detentores de contratos comerciais'. Section 1.3 needs a commercial contract with service code 86738. GET /v1/ufs 'Lista todas as UFs e suas respectivas faixas de CEP'. Section 1.2 limits the API's data to clients with commercial contracts, which appears to cover GET /v1/ufs too. The manual prints no separate use limit on the ranges."
   },
   {
    "id": "correios-tudo-sobre-cep",
@@ -761,9 +761,9 @@
    "title": "NF-e NT 2026.002 (Reforma Tributária; SUFRAMA field)",
    "issuer": "ENCAT/Receita",
    "tier": 1,
-   "status": "cited",
+   "status": "unconfirmed",
    "url": null,
-   "note": ""
+   "note": "Not found (evidence entry missing). dr-a12 names it for the SUFRAMA field and Rejeicao 1186. No rule in suframa depends on it."
   },
   {
    "id": "nfe-ntcj-2025-001",
@@ -1034,6 +1034,24 @@
    "status": "read",
    "url": "https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address",
    "note": "Fetched 2026-12-20 through a summarising fetch; check the regex character by character before freeze. Regex checked against the evidence text (identical); live page not yet compared."
+  },
+  {
+   "id": "iso-7064",
+   "title": "ISO 7064:2003, check character systems (MOD 97-10)",
+   "issuer": "ISO",
+   "tier": 2,
+   "status": "cited",
+   "url": null,
+   "note": "Named by cnj-provimento-certidoes art. 330 section 2 for the CNM check digits. Not read; no copy in evidence. Standards bodies are consensus (DEC-21)."
+  },
+  {
+   "id": "lei-6015-1973",
+   "title": "Lei 6.015/1973 (registros publicos), art. 235-A and art. 176",
+   "issuer": "Presidencia da Republica",
+   "tier": 1,
+   "status": "cited",
+   "url": null,
+   "note": "Named by cnj-provimento-certidoes art. 330. Not read; not in evidence."
   }
  ]
 }
