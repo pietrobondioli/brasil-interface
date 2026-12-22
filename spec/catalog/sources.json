@@ -727,7 +727,7 @@
    "tier": 1,
    "status": "read",
    "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos",
-   "note": "NBS page, fetched 2026-12-20. The archived text names Portaria Conjunta RFB / SCS nº 2000, de 18/12/2018, as the current version (line 828). It has no '2.0' version text and no code panel. Page updated 09/11/2026. Site footer: CC BY-ND 3.0 (the site, not the annex)."
+   "note": "NBS page, fetched 2026-12-20. The archived text says the current NBS and NEBS versions can be obtained at the link below (line 826); the link is Portaria Conjunta RFB / SCS nº 2000, de 18/12/2018 (line 828). It has no '2.0' text and no code panel. Page updated 09/11/2026. Site footer: CC BY-ND 3.0 for the site content."
   },
   {
    "id": "mgi-portaria-11460-2025",

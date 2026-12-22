@@ -6,13 +6,13 @@
 
 ## What it is
 
-The legal nature code (natureza jurídica) says what kind of entity a company or organisation is. IBGE and CONCLA publish the Tabela de Natureza Jurídica 2021 (TNJ 2021): 92 codes in five categories. Each code is printed as three digits, a hyphen and one check digit, for example `206-2` (Sociedade Empresária Limitada). The canonical form is the four digits, `2062`.
+The legal nature code (natureza jurídica) says what kind of entity a company or organisation is. IBGE and CONCLA publish the Tabela de Natureza Jurídica 2021 (TNJ 2021): 92 codes in five categories. Each code is printed as three digits, a hyphen and the last printed digit, for example `206-2` (Sociedade Empresária Limitada). The canonical form is the four digits, `2062`.
 
 ## Sources
 
 | Id | Source | Tier | Locator | Status | Notes |
 |---|---|---|---|---|---|
-| `concla-natureza-juridica` | IBGE/CONCLA, Tabela de Natureza Jurídica 2021, estrutura detalhada | 1 | p. 1-2: codes and names | read | Read from the PDF text layer. Creation date in the PDF metadata: 2022-05-24. The text gives no check-digit formula |
+| `concla-natureza-juridica` | IBGE/CONCLA, Tabela de Natureza Jurídica 2021, estrutura detalhada | 1 | p. 1-2: codes and names | read | Read from the PDF text layer. Creation date in the PDF metadata: 2022-05-24. The text gives no formula for the last digit |
 | `dr-partd` | Secondary research compilation (Dec 2026), Part D, CONCLA entry | 2 | Part D, CONCLA entry | read | Says "92 códigos vigentes em 5 grupos". Our count of the PDF is also 92. Not used as data |
 
 Data: licence not stated in the archived copy (DEC-133). Version: TNJ 2021. dataVersion: 2021, the year the table describes (DEC-132). Fetched 2026-12-20.

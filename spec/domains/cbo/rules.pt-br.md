@@ -18,21 +18,21 @@ A CBO 2002 (Classificação Brasileira de Ocupações) dá a cada ocupação um 
 | `cc-by-nd-3.0` | Creative Commons Attribution-NoDerivs 3.0 Unported, código legal | 1 | seções 1, 3, 4 | read | Lido em 2026-12-22. Análise abaixo |
 | `lei-9610-1998` | Lei 9.610/1998, art. 8 | 1 | incisos IV e V | read | Lida em 2026-12-22 no Planalto. Análise abaixo |
 
-Dados: licença CC BY-ND 3.0 pelo rodapé do site (análise abaixo). Não se admitem derivações, então `get` e `isValid` ficam em espera (DEC-121). Versão: CBO 2002, nome próprio da tabela. dataVersion: CBO 2002, com a data da coleta 2026-12-22, porque nenhuma data de publicação é declarada (DEC-132).
+Dados: licença CC BY-ND 3.0 pelo rodapé do site (análise abaixo). Pela leitura da seção 1, a licença não cobre adaptações, então `get` e `isValid` ficam em espera (DEC-121). Versão: CBO 2002, nome próprio da tabela. dataVersion: CBO 2002, com a data da coleta 2026-12-22, porque nenhuma data de publicação é declarada (DEC-132).
 
-O que as fontes não resolvem: o ato que aprova a CBO 2002 (Portaria MTb 397/2002, citada pelo MTE, não lida); a licença que vale para o CSV além do rodapé; e os livros 2 e 3 do MTE, que estas regras não usam.
+O que as fontes não resolvem: o ato que aprova a CBO 2002, não lido; a licença que vale para o CSV além do rodapé; e os livros 2 e 3 do MTE, que estas regras não usam.
 
 ## Licença (análise para DEC-121)
 
 Esta é a leitura do texto, não parecer jurídico. A decisão é de Pietro.
 
 1. **O que o rodapé diz.** "Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada." O CSV está em uma página desse site (`cbo2002-ocupacao.csv`, na lista de downloads). Pela letra, o rodapé cobre o CSV. A página não cita o arquivo, e o CSV não traz aviso de licença próprio (o cabeçalho é `CODIGO;TITULO`).
-2. **Copiar e distribuir com crédito, sem mudar nada.** Permitido. A seção 3 dá o direito de reproduzir e distribuir a obra. A seção 4 exige: incluir o código da licença ou a URI "with every copy of the Work You Distribute"; manter os avisos ("keep intact all notices that refer to this License"); e a seção 4(b) exige o nome do autor original ou da parte indicada ("Attribution Parties"), o título e a URI, "in any reasonable manner". A seção 4(b) também proíbe sugerir apoio ou vínculo com o MTE.
-3. **Mudar só o formato (CSV para outro formato, mesmo conteúdo).** A seção 3, último parágrafo, diz: "The above rights include the right to make such modifications as are technically necessary to exercise the rights in other media and formats." Uma conversão de formato sem mudar uma linha do conteúdo parece caber nessa frase. Não é certo: a seção 1 define Adaptação como "any form in which the Work may be recast, transformed, or adapted ... in any form recognizably derived from the original". Mudar a ordem, as colunas, o esquema ou acrescentar campos é adaptação, e a licença não dá esse direito.
+2. **Copiar e distribuir com crédito, sem mudar nada.** Pela nossa leitura, permitido. A seção 3 dá o direito de reproduzir e distribuir a obra. A seção 4 exige: incluir o código da licença ou a URI "with every copy of the Work You Distribute"; manter os avisos ("keep intact all notices that refer to this License"); e a seção 4(b) exige o nome do autor original ou da parte indicada ("Attribution Parties"), o título e a URI, "in any reasonable manner". A seção 4(b) também proíbe sugerir apoio ou vínculo com o MTE.
+3. **Mudar só o formato (CSV para outro formato, mesmo conteúdo).** A seção 3, último parágrafo, diz: "The above rights include the right to make such modifications as are technically necessary to exercise the rights in other media and formats." Uma conversão de formato sem mudar uma linha do conteúdo parece caber nessa frase. Não é certo: a seção 1 define Adaptação como um trabalho baseado na obra, que inclui "any other form in which the Work may be recast, transformed, or adapted including in any form recognizably derived from the original". Mudar a ordem, as colunas ou o esquema, ou acrescentar campos, provavelmente é adaptação, e não vemos esse direito na seção 3.
 4. **Tabela completa dentro de um pacote de software.** A seção 1 não trata como adaptação uma "Collection", em que "the Work is included in its entirety in unmodified form along with one or more other contributions". Um pacote com código e dados pode caber, mas o texto não diz; é a leitura mais fraca.
-5. **Base alternativa que não foi lida.** A Lei 9.610/1998, art. 8, IV, exclui de proteção "os textos de ... leis, decretos, regulamentos, decisões judiciais e demais atos oficiais". O art. 8, V, exclui as "informações de uso comum tais como calendários, agendas, cadastros ou legendas". A CBO é aprovada por portaria, então pode caber em IV ou V. Não se decide aqui sem ler a Portaria MTb 397/2002 e sem a opinião de Pietro.
+5. **Base alternativa que não foi lida.** A Lei 9.610/1998, art. 8, IV, exclui de proteção "os textos de ... leis, decretos, regulamentos, decisões judiciais e demais atos oficiais". O art. 8, V, exclui as "informações de uso comum tais como calendários, agendas, cadastros ou legendas". Se a tabela é ato oficial (IV) ou informação de uso comum (V) depende do ato que a aprova, que não foi lido. Não se decide aqui sem esse texto e sem a opinião de Pietro.
 
-Conclusão: a cópia integral, sem mudança, com crédito e aviso, é permitida pela licença. A conversão de formato sem mudança de conteúdo é provavelmente permitida pela seção 3. Qualquer outra mudança não é. `cbo.get` e `cbo.isValid` ficam em espera até Pietro decidir (DEC-121).
+Conclusão, pela nossa leitura: a cópia integral, sem mudança, com crédito e aviso, é permitida pela licença. A conversão de formato sem mudança de conteúdo é provavelmente permitida pela seção 3. Qualquer outra mudança fica fora da licença, pela leitura das seções 1 e 3. `cbo.get` e `cbo.isValid` ficam em espera até Pietro decidir (DEC-121).
 
 ## Funções
 
@@ -83,6 +83,6 @@ Conclusão: a cópia integral, sem mudança, com crédito e aviso, é permitida 
 
 ## Pontos em aberto
 
-1. **Licença.** A tabela não pode ser entregue até a DEC-121 ser decidida. Ver a análise acima. A pergunta para Pietro: aceitar a leitura da seção 3 (formato) e da Collection, ou esperar a Portaria MTb 397/2002 e a resposta do MTE.
+1. **Licença.** A tabela não pode ser entregue até a DEC-121 ser decidida. Ver a análise acima. A pergunta para Pietro: aceitar a leitura da seção 3 (formato) e da Collection, ou esperar o ato que aprova a CBO 2002 e a resposta do MTE.
 2. **Data.** O CSV não traz data, e a página do MTE deixa vazias as datas de atualização. O dataVersion é a data da coleta até o MTE declarar uma (DEC-132).
-3. **Não lidos.** Os livros 2 e 3 em PDF do MTE e a Portaria MTb 397/2002, que aprova a CBO 2002.
+3. **Não lidos.** Os livros 2 e 3 em PDF do MTE e o ato que aprova a CBO 2002.

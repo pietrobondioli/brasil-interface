@@ -6,13 +6,13 @@
 
 ## O que é
 
-O código de natureza jurídica diz que tipo de entidade é uma empresa ou organização. O IBGE e a CONCLA publicam a Tabela de Natureza Jurídica 2021 (TNJ 2021): 92 códigos em cinco categorias. Cada código aparece impresso com três dígitos, um hífen e um dígito verificador, por exemplo `206-2` (Sociedade Empresária Limitada). A forma canônica são os quatro dígitos, `2062`.
+O código de natureza jurídica diz que tipo de entidade é uma empresa ou organização. O IBGE e a CONCLA publicam a Tabela de Natureza Jurídica 2021 (TNJ 2021): 92 códigos em cinco categorias. Cada código aparece impresso com três dígitos, um hífen e o último dígito impresso, por exemplo `206-2` (Sociedade Empresária Limitada). A forma canônica são os quatro dígitos, `2062`.
 
 ## Fontes
 
 | Id | Fonte | Tier | Localização | Status | Notas |
 |---|---|---|---|---|---|
-| `concla-natureza-juridica` | IBGE/CONCLA, Tabela de Natureza Jurídica 2021, estrutura detalhada | 1 | p. 1-2: códigos e denominações | read | Lida pela camada de texto do PDF. Data de criação nos metadados do PDF: 2022-05-24. O texto não dá fórmula do dígito verificador |
+| `concla-natureza-juridica` | IBGE/CONCLA, Tabela de Natureza Jurídica 2021, estrutura detalhada | 1 | p. 1-2: códigos e denominações | read | Lida pela camada de texto do PDF. Data de criação nos metadados do PDF: 2022-05-24. O texto não dá fórmula para o último dígito |
 | `dr-partd` | Compilação secundária de pesquisa (dez. 2026), parte D, entrada CONCLA | 2 | parte D, entrada CONCLA | read | Diz "92 códigos vigentes em 5 grupos". Nossa contagem do PDF também dá 92. Não usada como dado |
 
 Dados: licença não declarada na cópia arquivada (DEC-133). Versão: TNJ 2021. dataVersion: 2021, o ano que a tabela descreve (DEC-132). Obtida em 2026-12-20.

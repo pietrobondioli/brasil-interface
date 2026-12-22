@@ -2619,7 +2619,7 @@
    "status": "hold",
    "hold": {
     "decision": "DEC-121",
-    "reason": "The MTE site footer says all site content is CC BY-ND 3.0, which covers the CSV on its face. CC BY-ND 3.0 allows an unchanged copy with credit and a technically necessary format change, not an adaptation. Lei 9.610 art. 8 IV and V may apply and are unread (Portaria MTb 397/2002). Held until Pietro decides (spec/domains/cbo)."
+    "reason": "The MTE site footer says all site content is CC BY-ND 3.0, which covers the CSV on its face. On our reading, CC BY-ND 3.0 allows an unchanged copy with credit and a technically necessary format change, not an adaptation. Lei 9.610 art. 8 IV and V may apply and are unread (the act that approves CBO 2002 is not read). Held until Pietro decides (spec/domains/cbo)."
    },
    "partialHolds": [],
    "doc": "pending",
@@ -2645,7 +2645,7 @@
    "status": "hold",
    "hold": {
     "decision": "DEC-121",
-    "reason": "The MTE site footer says all site content is CC BY-ND 3.0, which covers the CSV on its face. CC BY-ND 3.0 allows an unchanged copy with credit and a technically necessary format change, not an adaptation. Lei 9.610 art. 8 IV and V may apply and are unread (Portaria MTb 397/2002). Held until Pietro decides (spec/domains/cbo)."
+    "reason": "The MTE site footer says all site content is CC BY-ND 3.0, which covers the CSV on its face. On our reading, CC BY-ND 3.0 allows an unchanged copy with credit and a technically necessary format change, not an adaptation. Lei 9.610 art. 8 IV and V may apply and are unread (the act that approves CBO 2002 is not read). Held until Pietro decides (spec/domains/cbo)."
    },
    "partialHolds": [],
    "doc": "pending",
@@ -4800,7 +4800,7 @@
     "siscomex-ncm",
     "svrs-cclasstrib"
    ],
-   "licence": "Public acts (NCM Resolução Gecex 948/2026 file; NBS Anexo I of Portaria Conjunta RFB/SCS 2.000/2018, a legal act under Lei 9.610/1998 art. 8 IV; LC 116/2003; CONFAZ conventions). SVRS portal: no licence stated. MDIC site footer: CC BY-ND 3.0 for the site, not the annex",
+   "licence": "Public acts (NCM Resolução Gecex 948/2026 file; NBS Anexo I of Portaria Conjunta RFB/SCS 2.000/2018, a legal act under Lei 9.610/1998 art. 8 IV; LC 116/2003; CONFAZ conventions). SVRS portal: no licence stated. MDIC site footer: CC BY-ND 3.0 for the site content",
    "usedBy": [
     "ncm.*",
     "nbs.*",
