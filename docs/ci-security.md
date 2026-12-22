@@ -99,16 +99,22 @@ The first release is manual for npm, crates.io, pub.dev and Hex: trusted publish
 
 ### Who can start one
 
-Anyone who can push a tag matching `*-v*` starts `release.yml`, and the workflow, guard script and allowlist that run are the ones in the tagged commit. **The guard file is a safety catch against mistakes, not protection from someone with write access**: a writer can tag a commit whose `release/allowed.json` or `release.yml` they changed. What stops them is outside the repo files: the tag ruleset, the environment's required reviewer and tag policy, and trusted publishers bound to the environment. Pietro must check, when he approves, that the run is for a tag he pushed. Today two collaborators (`hewmoreira`, `victordomoto`) have write access, and no ruleset protects tags.
+Only Pietro. A tag matching `*-v*` starts `release.yml`, and the ruleset below lets only the repository admin role create, move or delete such a tag. No other collaborator has access to the repository. The workflow, guard script and allowlist that run are the ones in the tagged commit, so **the guard file is a safety catch against mistakes, not protection from someone with write access**: anyone who can push a tag can also change `release/allowed.json` or `release.yml` in the commit they tag. What stops a release is outside the repo files: the tag ruleset, the environment's required reviewer and tag rule, and trusted publishers bound to the environment. When he approves, Pietro checks that the run is for a tag he pushed.
 
-### Settings the release needs (Pietro decides; this PR changes none)
+### Settings the release needs
 
-- **Tag ruleset**, target tags, include `refs/tags/*-v*` and `refs/tags/packages/go/**` (Go releases), rules: restrict creations, restrict updates, restrict deletions, block force pushes. Bypass list: repository admin only (Pietro). Without it any writer can push a release tag.
-- **Environment `release`**: required reviewer Pietro; "Allow administrators to bypass configured protection rules" off; deployment branches and tags: selected, with the single tag rule `*-v*` and no branch rule. Today its only rule is `v*`, which matches none of these tags, so every publish job would be refused. Secrets: `GPG_PRIVATE_KEY`, `MAVEN_GPG_PASSPHRASE`, `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD` (Central Portal user token), `PHP_MIRROR_TOKEN` (fine-grained token, contents read and write on `brasil-interface-php` and `brasil-interface-php-apis` only).
-- **Environment `release-apis`**: the same reviewer and admin-bypass settings, with the single tag rule `python-apis-v*`, and no secrets. **It does not exist yet. Create it before anything else**: GitHub creates a missing environment with no protection the first time any workflow names it, and the PyPI pending publisher for `brasil-interface-apis` already trusts it, so today any writer's branch workflow named `release.yml` could take that name on PyPI.
+In place (checked through the API on 2026-12-22):
+
+- **Tag ruleset "Release tags: owner only"**, active, target tags, include `refs/tags/*-v*`, `refs/tags/v*` and `refs/tags/packages/go/**` (Go releases). Rules: creation, update, deletion, non-fast-forward. Bypass: the repository admin role only.
+- **Environment `release-apis`**: required reviewer Pietro, admin bypass off, the single tag rule `python-apis-v*`, no branch rule, no secrets.
+- **Environment `release`**: required reviewer Pietro.
+- **Collaborators**: only Pietro (admin).
+
+To change when this PR merges, before the first tag:
+
+- **Environment `release`**: replace the tag rule `v*` with `*-v*` (no branch rule); `v*` matches none of the release tags, so every publish job would be refused. Turn "Allow administrators to bypass configured protection rules" off. Secrets: `GPG_PRIVATE_KEY`, `MAVEN_GPG_PASSPHRASE`, `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD` (Central Portal user token), `PHP_MIRROR_TOKEN` (fine-grained token, contents read and write on `brasil-interface-php` and `brasil-interface-php-apis` only).
 - **Repository variables**: `NUGET_USER` (the nuget.org account of the trusted publishing policy) and `RUBYGEMS_OWNER_ID` (the RubyGems account ID from the pending publishers page; needed only for a gem's first push, delete it after).
-- **Collaborators**: with the ruleset and environments above, write access cannot publish. Without them, it can.
-- **Trusted publishers**: every one names repository `pietrobondioli/brasil-interface`, workflow `release.yml` and an environment. Without the environment, a writer's branch workflow named `release.yml` gets a token the registry accepts.
+- **Trusted publishers**: every one names repository `pietrobondioli/brasil-interface`, workflow `release.yml` and an environment. Without the environment, any workflow named `release.yml` on any branch gets a token the registry accepts.
 
 | Registry | Package | Environment | Also |
 |---|---|---|---|
