@@ -200,9 +200,10 @@ export function getDomain(domainId: string): DomainData {
 }
 
 export function getFunction(domainId: string, op: string): { domain: DomainData; fn: FunctionData } {
-  const domain = getDomain(domainId);
-  const fn = domain.functions.find((f) => f.op === op);
-  if (!fn) {
+  // A split domain (DEC-3) has one entry per package with the same id: take the entry that has the function.
+  const domain = catalog.find((d) => d.id === domainId && d.functions.some((f) => f.op === op));
+  const fn = domain?.functions.find((f) => f.op === op);
+  if (!domain || !fn) {
     throw new Error(`Unknown function in catalog.json: ${domainId}.${op}`);
   }
   return { domain, fn };

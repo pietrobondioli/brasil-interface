@@ -41,7 +41,8 @@ List<Map<String, Object?>> _loadCases() {
           .where((f) => f.path.endsWith('.json'))
           .where(
             (f) =>
-                (jsonDecode(f.readAsStringSync()) as Map<String, Object?>)['package'] ==
+                (jsonDecode(f.readAsStringSync())
+                    as Map<String, Object?>)['package'] ==
                 'core',
           )
           .toList()

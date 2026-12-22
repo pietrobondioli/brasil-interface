@@ -151,13 +151,26 @@ def argument(d: Domain, f: Function, i: int) -> str:
     t, var = f.params[i]["type"], names.snake(f.params[i]["name"])
     name = record_name(t)
     if name is not None:
-        return f"let {var} = &{rust.module_of(d)}_{names.snake(name)}(&request.record({i})?)?;"
+        return f"let {var} = &{ident(d)}_{names.snake(name)}(&request.record({i})?)?;"
     return f"let {var} = request.{'int' if t == 'int' else 'text'}({i})?;"
+
+
+def ident(d: Domain) -> str:
+    """Return a domain's module name as an identifier. The apis half of a split domain (DEC-3) has its own."""
+    return f"{rust.module_of(d)}_apis" if d.split == "apis" else rust.module_of(d)
+
+
+def by_id(domains: list[Domain]) -> list[list[Domain]]:
+    """Return the domains grouped by id: a split domain has one half per package, and one dispatch serves both."""
+    groups: dict[str, list[Domain]] = {}
+    for d in domains:
+        groups.setdefault(d.id, []).append(d)
+    return list(groups.values())
 
 
 def call_fn(d: Domain, f: Function) -> str:
     """Return the name of the fn that runs one function of a domain."""
-    return f"call_{rust.module_of(d)}_{names.snake(f.op)}"
+    return f"call_{ident(d)}_{names.snake(f.op)}"
 
 
 def fallible(f: Function) -> bool:
@@ -172,18 +185,18 @@ def arm_call(d: Domain, f: Function) -> str:
 
 def op_fn_lines(d: Domain, f: Function) -> list[str]:
     """Return the fn that runs one function: one short statement per step, so rustfmt never wraps one."""
-    m = rust.module_of(d)
+    m = rust.path_of(d)
     args = [names.snake(p["name"]) for p in f.params]
     body = [argument(d, f, i) for i in range(len(args))]
     target = f"{m}::{names.snake(f.op)}"
     if f.options:
         fields = [names.snake(o.name) for o in f.options]
         body += [line for o in f.options for line in option_value(m, f, o)]
-        body += rust.fit(f"let options = {rust.options_type(d, f)} {{", fields, "};", STRUCT_WIDTH, " ")
+        body += rust.fit(f"let options = {rust.options_type(d, f, m)} {{", fields, "};", STRUCT_WIDTH, " ")
         target += "_with"
         args.append("options")
     body.append(f"let result = {target}({', '.join(args)}){'?' if f.can_fail else ''};")
-    value = json_of(f.returns, "result", m)
+    value = json_of(f.returns, "result", ident(d))
     if fallible(f):
         return [
             f"fn {call_fn(d, f)}(request: &Request) -> Result<Value, Failure> {{",
@@ -195,41 +208,40 @@ def op_fn_lines(d: Domain, f: Function) -> list[str]:
     return [f"fn {call_fn(d, f)}() -> Value {{", *["    " + line for line in [*body, value]], "}", ""]
 
 
-def domain_lines(d: Domain) -> list[str]:
-    """Return the call fn of one domain, one arm per function, then one fn per function (clippy's too_many_lines)."""
+def domain_lines(halves: list[Domain]) -> list[str]:
+    """Return the call fn of one domain id, one arm per function of each half, then one fn per function (clippy's too_many_lines)."""
     out = [
-        f"fn call_{rust.module_of(d)}(op: &str, request: &Request) -> Result<Value, Failure> {{",
+        f"fn call_{rust.module_of(halves[0])}(op: &str, request: &Request) -> Result<Value, Failure> {{",
         "    match op {",
-        *(f'        "{f.op}" => {arm_call(d, f)},' for f in d.functions),
+        *(f'        "{f.op}" => {arm_call(d, f)},' for d in halves for f in d.functions),
         "        _ => Err(request.unknown()),",
         "    }",
         "}",
         "",
     ]
-    for f in d.functions:
-        out += op_fn_lines(d, f)
+    for d in halves:
+        for f in d.functions:
+            out += op_fn_lines(d, f)
     return out
 
 
 def to_json_fn(d: Domain, record: str) -> list[str]:
     """Return the fn that writes a returned record as JSON, with the spec's field names (C-NAME-5)."""
-    m = rust.module_of(d)
-    out = [f"fn {m}_{names.snake(record)}(item: &{m}::{record}) -> Value {{", "    json!({"]
+    out = [f"fn {ident(d)}_{names.snake(record)}(item: &{rust.path_of(d)}::{record}) -> Value {{", "    json!({"]
     for name, t in d.types[record].items():
         field = f"item.{rust.field(name)}"
-        value = json_of(t, field, m)
+        value = json_of(t, field, ident(d))
         out.append(f'        "{name}": {field if value.startswith("Value::from") else value},')
     return [*out, "    })", "}", ""]
 
 
 def from_json_fn(d: Domain, record: str) -> list[str]:
     """Return the fn that reads a record argument. A field the record does not have is refused (C-OPT-1)."""
-    m = rust.module_of(d)
     fields = d.types[record]
     out = [
-        f"fn {m}_{names.snake(record)}(fields: &Fields) -> Result<{m}::{record}, Failure> {{",
+        f"fn {ident(d)}_{names.snake(record)}(fields: &Fields) -> Result<{rust.path_of(d)}::{record}, Failure> {{",
         *("    " + line for line in rust.fit("fields.only(&[", [f'"{n}"' for n in fields], "])?;", ARRAY_WIDTH)),
-        f"    Ok({m}::{record} {{",
+        f"    Ok({rust.path_of(d)}::{record} {{",
     ]
     for name, t in fields.items():
         read = "optional" if inner(t, "optional") is not None else "required"
@@ -311,7 +323,7 @@ def header_lines(domains: list[Domain]) -> list[str]:
 def domains_table(domains: list[Domain]) -> list[str]:
     """Return the DOMAINS table."""
     out = ["pub const DOMAINS: &[DomainSpec] = &["]
-    for d in domains:
+    for [d, *_] in by_id(domains):
         out += [
             "    DomainSpec {",
             f"        cli_domain: {rs(names.kebab(d.id))},",
@@ -337,7 +349,7 @@ def call_lines(domains: list[Domain]) -> list[str]:
         "    let (domain, op) = request.id.split_once('.').unwrap_or((request.id, \"\"));",
         "    match domain {",
     ]
-    out.extend(f'        "{d.id}" => call_{rust.module_of(d)}(op, request),' for d in domains)
+    out.extend(f'        "{halves[0].id}" => call_{rust.module_of(halves[0])}(op, request),' for halves in by_id(domains))
     return [*out, "        _ => Err(request.unknown()),", "    }", "}", ""]
 
 
@@ -354,8 +366,8 @@ def render(domains: list[Domain]) -> dict[str, str]:
     ]
     out = header_lines(domains) + domains_table(domains) + commands_table(rows) + mcp_tools_table(rows)
     out += call_lines(domains)
-    for d in domains:
-        out += domain_lines(d)
+    for halves in by_id(domains):
+        out += domain_lines(halves)
     for d in domains:
         out += record_lines(d)
     return {OUT: "\n".join(out).rstrip("\n") + "\n"}

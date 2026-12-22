@@ -108,6 +108,23 @@ void main() {
     }
   });
 
+  test('an enum option outside its choices is invalid_argument naming it', () {
+    expect(
+      respond(
+        '{"fn": "licensePlate.generate", "options": {"plateFormat": "nope"}}',
+      ),
+      {
+        'error': {
+          'kind': 'invalid_argument',
+          'function': 'licensePlate.generate',
+          'message': isNotEmpty,
+          'rule': 'licensePlate.R13',
+          'field': 'plateFormat',
+        },
+      },
+    );
+  });
+
   test('null means absent for an option whose type is nullable', () {
     expect(
       respond(

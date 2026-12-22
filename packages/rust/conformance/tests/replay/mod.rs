@@ -25,11 +25,19 @@ pub fn cases(dir: &str) -> Result<Vec<Value>, Box<dyn Error>> {
     for entry in fs::read_dir(repo_root().join(dir))? {
         let doc: Value = serde_json::from_str(&fs::read_to_string(entry?.path())?)?;
         let package = get(&doc, "package").clone();
-        all.extend(get(&doc, "cases").as_array().ok_or("cases")?.iter().map(|case| {
-            let mut case = case.clone();
-            case["package"] = package.clone(); // core or apis: a split domain has both (DEC-3)
-            case
-        }));
+        all.extend(
+            get(&doc, "cases")
+                .as_array()
+                .ok_or("cases")?
+                .iter()
+                .map(|case| {
+                    let mut case = case.clone();
+                    if let Some(map) = case.as_object_mut() {
+                        map.insert("package".to_string(), package.clone()); // core or apis: a split domain has both (DEC-3)
+                    }
+                    case
+                }),
+        );
     }
     all.retain(|case| {
         let tags = get(case, "tags").as_array();

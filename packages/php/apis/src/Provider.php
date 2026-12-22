@@ -18,9 +18,9 @@ final readonly class Provider
         }
     }
 
-    /** The provider called `$name`; the generated registry reads the option this way. */
-    public static function from(string $name): self
+    /** The provider called `$name`, or null for any other name; the generated registry reads the option this way. */
+    public static function tryFrom(string $name): ?self
     {
-        return new self($name);
+        return $name === 'viaCep' || $name === 'brasilApi' ? new self($name) : null;
     }
 }

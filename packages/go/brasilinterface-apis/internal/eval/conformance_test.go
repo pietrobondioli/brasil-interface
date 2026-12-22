@@ -168,7 +168,7 @@ func casesIn(t *testing.T, root, dir string) []replayCase {
 	out := make([]replayCase, 0, len(files))
 	for _, f := range files {
 		var doc struct {
-			Package string        `json:"package"`
+			Package string       `json:"package"`
 			Cases   []replayCase `json:"cases"`
 		}
 		b, err := fs.ReadFile(fsys, f)

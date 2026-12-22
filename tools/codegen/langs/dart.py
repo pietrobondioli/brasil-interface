@@ -83,7 +83,7 @@ def option_lines(d: model.Domain, f: model.Function, o: model.Option) -> list[st
         typ = option_type(d, o)
         return [
             f"final {name}Name = o.read('{o.name}', '{o.default}');",
-            f"if (!{typ}.values.any((v) => v.name == {name}Name)) {{",
+            *fit(f"if (!{typ}.values.any(", [f"(v) => v.name == {name}Name"], ")) {", WIDTH - ENTRY_INDENT),
             "  throw badArgument(",
             f"    '{f.id}',",
             f"    '{o.name}',",
@@ -190,12 +190,16 @@ def declared(domains: list[model.Domain]) -> list[str]:
 def json_helper(d: model.Domain, record: str) -> list[str]:
     """Return the record -> JSON map helper, with the spec's field names (C-NAME-5).
 
-    A head too wide for one line takes its parameter on a line of its own, as dart format lays it out.
+    As dart format lays it out: a head that fits with the `{` stays on one line. Otherwise the map moves
+    to the line after `=>` when the head up to `=>` fits. Otherwise the parameter takes a line of its own.
     """
     items = [f"'{k}': {to_json(t, f'r.{names.camel(k)}')}" for k, t in d.types[record].items()]
-    head = f"Map<String, Object?> _json{record}({alias(d)}.{record} r) => {{"
-    if len(head) <= WIDTH:
-        return fit(head, items, "};")
+    arrow = f"Map<String, Object?> _json{record}({alias(d)}.{record} r) =>"
+    if len(f"{arrow} {{") <= WIDTH:
+        return fit(f"{arrow} {{", items, "};")
+    body = f"    {{{', '.join(items)}}};"
+    if len(arrow) <= WIDTH and len(body) <= WIDTH:
+        return [arrow, body]
     return [
         f"Map<String, Object?> _json{record}(",
         f"  {alias(d)}.{record} r,",

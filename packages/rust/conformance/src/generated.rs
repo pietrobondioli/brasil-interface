@@ -5,7 +5,7 @@ use brasil_interface::{
     Error, boleto, cep, cnh, cnpj, cpf, currency, date, email, ie, legal_process, license_plate,
     municipality, phone, pis, pix_code, renavam, voter_id,
 };
-use brasil_interface_apis::{ApiError, ClientOptions, bcb_sgs, brasil_api, cep, ibge};
+use brasil_interface_apis::{ApiError, ClientOptions, bcb_sgs, brasil_api, ibge};
 
 type Called<T> = Result<T, ApiError>;
 
@@ -42,12 +42,22 @@ const _: fn(ClientOptions) -> Called<Vec<brasil_api::Rate>> = brasil_api::rates_
 const _: fn(i64) -> Called<Option<brasil_api::CptecForecast>> = brasil_api::cptec;
 const _: fn(i64, ClientOptions) -> Called<Option<brasil_api::CptecForecast>> =
     brasil_api::cptec_with;
-const _: fn(&str) -> Called<Option<cep::CepAddress>> = cep::get_address_info;
-const _: fn(&str, cep::GetAddressInfoOptions) -> Called<Option<cep::CepAddress>> =
-    cep::get_address_info_with;
-const _: fn(&str, &str, &str) -> Called<Vec<cep::CepAddress>> = cep::get_info_by_address;
-const _: fn(&str, &str, &str, ClientOptions) -> Called<Vec<cep::CepAddress>> =
-    cep::get_info_by_address_with;
+const _: fn(&str) -> Called<Option<brasil_interface_apis::cep::CepAddress>> =
+    brasil_interface_apis::cep::get_address_info;
+const _: fn(
+    &str,
+    brasil_interface_apis::cep::GetAddressInfoOptions,
+) -> Called<Option<brasil_interface_apis::cep::CepAddress>> =
+    brasil_interface_apis::cep::get_address_info_with;
+const _: fn(&str, &str, &str) -> Called<Vec<brasil_interface_apis::cep::CepAddress>> =
+    brasil_interface_apis::cep::get_info_by_address;
+const _: fn(
+    &str,
+    &str,
+    &str,
+    ClientOptions,
+) -> Called<Vec<brasil_interface_apis::cep::CepAddress>> =
+    brasil_interface_apis::cep::get_info_by_address_with;
 const _: fn(&str) -> bool = cep::is_valid;
 const _: fn(&str) -> Result<String, Error> = cep::format;
 const _: fn() -> String = cep::generate;

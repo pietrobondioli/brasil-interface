@@ -57,7 +57,7 @@ module BrasilInterface
 
     # The UTF-8 bytes of a term, percent-encoded as encodeURIComponent does (R21).
     def encode(term)
-      term.b.gsub(ENCODED) { |byte| format("%%%02X", byte.ord) }
+      term.b.gsub(ENCODED) { |byte| "%%%02X" % byte.ord } # not format: Cep.format is a different method
     end
 
     # ViaCEP answers 200 with `erro` set when it does not have the CEP (R19).

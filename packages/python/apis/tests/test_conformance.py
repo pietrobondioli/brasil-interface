@@ -18,7 +18,12 @@ import pytest
 
 from brasil_interface_apis._eval import respond
 
-SPEC_STEMS: tuple[str, ...] = ("bcbSgs", "brasilApi", "cep.apis", "ibge")  # cep.apis: the split apis half (DEC-3)
+SPEC_STEMS: tuple[str, ...] = (
+    "bcbSgs",
+    "brasilApi",
+    "cep.apis",
+    "ibge",
+)  # cep.apis: the split apis half (DEC-3)
 REPLAY_STEMS: tuple[str, ...] = ("bcbSgs", "brasilApi", "cep", "ibge")
 RETRY_SLACK: Final = 2  # seconds a retryAfter may differ from the spec's value
 

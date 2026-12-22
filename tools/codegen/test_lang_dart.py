@@ -264,6 +264,12 @@ def test_json_helper_wraps_a_long_record_one_field_per_line() -> None:
     assert lines[-1] == "};"
 
 
+def test_json_helper_moves_the_map_after_the_arrow_when_only_the_brace_is_too_wide() -> None:
+    record = "A" * 21  # the head up to `=>` is 80 columns, the brace makes it 82
+    lines = dart.json_helper(make_domain([], {record: {"uf": "string"}}), record)
+    assert lines == [f"Map<String, Object?> _json{record}(demo.{record} r) =>", "    {'uf': r.uf};"]
+
+
 def test_json_helper_puts_a_parameter_of_a_long_head_on_its_own_line() -> None:
     record = "AVeryLongRecordNameForTheHelperHead"
     domain = make_domain([], {record: {"uf": "string"}})

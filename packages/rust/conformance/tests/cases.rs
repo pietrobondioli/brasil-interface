@@ -13,7 +13,7 @@ use regex::Regex;
 use serde_json::{Value, json};
 
 use brasil_interface_conformance::{respond, respond_with, serve};
-use replay::{Replay, cases, domain, get};
+use replay::{Replay, cases, get};
 
 type TestResult = Result<(), Box<dyn Error>>;
 
@@ -62,7 +62,9 @@ fn assert_none(failures: &[String]) {
 #[test]
 fn every_core_case_passes() -> TestResult {
     let mut core = cases("spec/cases")?;
-    core.retain(|c| get(c, "package").as_str() == Some("core") && c["expect"].get("property").is_none());
+    core.retain(|c| {
+        get(c, "package").as_str() == Some("core") && c["expect"].get("property").is_none()
+    });
     assert!(core.len() > 600, "only {} cases", core.len());
     let failures: Vec<String> = core
         .iter()

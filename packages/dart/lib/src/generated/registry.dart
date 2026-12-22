@@ -325,7 +325,9 @@ final Map<String, Entry> registry = {
   'licensePlate.generate': (a, o) {
     final formatted = o.read('formatted', false);
     final plateFormatName = o.read('plateFormat', 'mercosul');
-    if (!license_plate.PlateFormat.values.any((v) => v.name == plateFormatName)) {
+    if (!license_plate.PlateFormat.values.any(
+      (v) => v.name == plateFormatName,
+    )) {
       throw badArgument(
         'licensePlate.generate',
         'plateFormat',

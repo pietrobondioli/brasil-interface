@@ -4,7 +4,7 @@ use brasil_interface::{
     boleto, cep, cnh, cnpj, cpf, currency, date, email, ie, legal_process, license_plate,
     municipality, phone, pis, pix_code, renavam, voter_id,
 };
-use brasil_interface_apis::{ClientOptions, bcb_sgs, brasil_api, cep, ibge};
+use brasil_interface_apis::{ClientOptions, bcb_sgs, brasil_api, ibge};
 use serde_json::{Value, json};
 
 use crate::call::{Failure, Fields, Request, array};
@@ -69,10 +69,6 @@ pub const DOMAINS: &[DomainSpec] = &[
     DomainSpec {
         cli_domain: "brasil-api",
         summary: "Network client (apis) for BrasilAPI: CNPJ, banks, area codes (DDD), holidays, FIPE brands, ISBN, NCM, Pix participants, .br domain availability, rates and CPTEC forecast. No key.",
-    },
-    DomainSpec {
-        cli_domain: "cep",
-        summary: "CEP: 8 digits, shown as 00000-000. Only the shape is checked offline. Addresses by CEP, and by UF, city and street: ViaCEP and BrasilAPI. No key.",
     },
     DomainSpec {
         cli_domain: "cep",
@@ -1620,7 +1616,6 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "boleto" => call_boleto(op, request),
         "brasilApi" => call_brasil_api(op, request),
         "cep" => call_cep(op, request),
-        "cep" => call_cep(op, request),
         "cnh" => call_cnh(op, request),
         "cnpj" => call_cnpj(op, request),
         "cpf" => call_cpf(op, request),
@@ -1862,33 +1857,36 @@ fn call_brasil_api_cptec(request: &Request) -> Result<Value, Failure> {
 
 fn call_cep(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "getAddressInfo" => call_cep_get_address_info(request),
-        "getInfoByAddress" => call_cep_get_info_by_address(request),
+        "getAddressInfo" => call_cep_apis_get_address_info(request),
+        "getInfoByAddress" => call_cep_apis_get_info_by_address(request),
+        "isValid" => call_cep_is_valid(request),
+        "format" => call_cep_format(request),
+        "generate" => call_cep_generate(request),
         _ => Err(request.unknown()),
     }
 }
 
-fn call_cep_get_address_info(request: &Request) -> Result<Value, Failure> {
+fn call_cep_apis_get_address_info(request: &Request) -> Result<Value, Failure> {
     let cep = request.text(0)?;
     let provider = match request.choice("provider", "viaCep")? {
-        "viaCep" => cep::Provider::ViaCep,
-        "brasilApi" => cep::Provider::BrasilApi,
+        "viaCep" => brasil_interface_apis::cep::Provider::ViaCep,
+        "brasilApi" => brasil_interface_apis::cep::Provider::BrasilApi,
         other => return Err(request.bad_choice("provider", other)),
     };
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
-    let options = cep::GetAddressInfoOptions {
+    let options = brasil_interface_apis::cep::GetAddressInfoOptions {
         provider,
         base_url,
         timeout,
         user_agent,
     };
-    let result = cep::get_address_info_with(cep, options)?;
-    Ok(result.as_ref().map(cep_cep_address).into())
+    let result = brasil_interface_apis::cep::get_address_info_with(cep, options)?;
+    Ok(result.as_ref().map(cep_apis_cep_address).into())
 }
 
-fn call_cep_get_info_by_address(request: &Request) -> Result<Value, Failure> {
+fn call_cep_apis_get_info_by_address(request: &Request) -> Result<Value, Failure> {
     let uf = request.text(0)?;
     let city = request.text(1)?;
     let street = request.text(2)?;
@@ -1900,17 +1898,8 @@ fn call_cep_get_info_by_address(request: &Request) -> Result<Value, Failure> {
         timeout,
         user_agent,
     };
-    let result = cep::get_info_by_address_with(uf, city, street, options)?;
-    Ok(array(result.iter().map(cep_cep_address)))
-}
-
-fn call_cep(op: &str, request: &Request) -> Result<Value, Failure> {
-    match op {
-        "isValid" => call_cep_is_valid(request),
-        "format" => call_cep_format(request),
-        "generate" => call_cep_generate(request),
-        _ => Err(request.unknown()),
-    }
+    let result = brasil_interface_apis::cep::get_info_by_address_with(uf, city, street, options)?;
+    Ok(array(result.iter().map(cep_apis_cep_address)))
 }
 
 fn call_cep_is_valid(request: &Request) -> Result<Value, Failure> {
@@ -2598,7 +2587,7 @@ fn brasil_api_cptec_forecast(item: &brasil_api::CptecForecast) -> Value {
     })
 }
 
-fn cep_cep_address(item: &cep::CepAddress) -> Value {
+fn cep_apis_cep_address(item: &brasil_interface_apis::cep::CepAddress) -> Value {
     json!({
         "cep": item.cep,
         "uf": item.uf,
