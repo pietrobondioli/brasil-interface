@@ -39,3 +39,15 @@ func TestErrorReturnsTheMessage(t *testing.T) {
 		t.Fatalf("Error() = %q, want the message", got)
 	}
 }
+
+func TestIsIgnoresNilErrors(t *testing.T) {
+	t.Parallel()
+	var nilErr *brasilinterface.Error
+	var err error = &brasilinterface.Error{Kind: brasilinterface.KindInvalidInput, Function: fn}
+	if errors.Is(err, nilErr) {
+		t.Fatal("errors.Is(err, typed nil) = true, want false")
+	}
+	if errors.Is(nilErr, brasilinterface.ErrInvalidInput) {
+		t.Fatal("errors.Is(typed nil, ErrInvalidInput) = true, want false")
+	}
+}

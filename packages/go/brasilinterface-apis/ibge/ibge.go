@@ -157,7 +157,7 @@ func ListMunicipalities(ctx context.Context, uf string, opts ...apis.Option) ([]
 	}
 	code, ok := ufOf(client.Trim(uf))
 	if !ok {
-		return nil, client.Refuse(function, client.KindInvalidArgument, "uf", "uf is not one of the 27 codes")
+		return nil, client.Refuse(function, apis.KindInvalidArgument, "uf", "uf is not one of the 27 codes")
 	}
 	body, err := c.Body(ctx, "/api/v1/localidades/estados/"+code+"/municipios")
 	if err != nil {
@@ -184,7 +184,7 @@ func GetMunicipality(ctx context.Context, code string, opts ...apis.Option) (*Mu
 	}
 	id := client.Trim(code)
 	if !sevenDigits.MatchString(id) {
-		return nil, client.Refuse(function, client.KindInvalidArgument, "code", "code is not 7 digits")
+		return nil, client.Refuse(function, apis.KindInvalidArgument, "code", "code is not 7 digits")
 	}
 	body, err := c.Body(ctx, "/api/v1/localidades/municipios/"+id)
 	if err != nil {
@@ -208,7 +208,7 @@ func GetCnae(ctx context.Context, code string, opts ...apis.Option) (*CnaeSubcla
 	}
 	id := client.Trim(code)
 	if !sevenDigits.MatchString(id) {
-		return nil, client.Refuse(function, client.KindInvalidArgument, "code", "code is not 7 digits")
+		return nil, client.Refuse(function, apis.KindInvalidArgument, "code", "code is not 7 digits")
 	}
 	body, err := c.Body(ctx, "/api/v2/cnae/subclasses/"+id)
 	if err != nil {

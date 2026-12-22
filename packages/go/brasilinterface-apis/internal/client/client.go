@@ -15,6 +15,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
 )
 
 const (
@@ -29,64 +31,6 @@ var transport = &http.Transport{Proxy: http.ProxyFromEnvironment, DisableKeepAli
 
 // waits are the pauses before the first and the second retry (C-NET-3).
 var waits = [...]time.Duration{time.Second, 2 * time.Second}
-
-// Kind is the kind of an error (C-ERR-2).
-type Kind string
-
-// The error kinds. The values are the spec's kind names.
-const (
-	KindNetwork         Kind = "network"
-	KindTimeout         Kind = "timeout"
-	KindNotFound        Kind = "not_found"
-	KindRateLimited     Kind = "rate_limited"
-	KindUpstream        Kind = "upstream"
-	KindInvalidArgument Kind = "invalid_argument"
-	KindInvalidInput    Kind = "invalid_input"
-)
-
-// Error is the failure of a call (C-ERR-3). Function is the spec id, such as ibge.listStates. Field names the
-// argument or option of invalid_argument and invalid_input. Rule and Field are "" when the error does not say.
-// RetryAfter is set on rate_limited when the API says how long to wait.
-type Error struct {
-	Kind       Kind
-	Function   string
-	Message    string
-	Rule       string
-	Field      string
-	RetryAfter *time.Duration
-}
-
-// Error returns the message in English.
-func (e *Error) Error() string {
-	return e.Message
-}
-
-// Is reports whether target is an *Error of the same kind, so errors.Is(err, ErrNotFound) works.
-func (e *Error) Is(target error) bool {
-	t, ok := target.(*Error)
-	return ok && t.Kind == e.Kind
-}
-
-// Sentinels for errors.Is. They match every error of their kind.
-var (
-	ErrNetwork         = &Error{Kind: KindNetwork}
-	ErrTimeout         = &Error{Kind: KindTimeout}
-	ErrNotFound        = &Error{Kind: KindNotFound}
-	ErrRateLimited     = &Error{Kind: KindRateLimited}
-	ErrUpstream        = &Error{Kind: KindUpstream}
-	ErrInvalidArgument = &Error{Kind: KindInvalidArgument}
-	ErrInvalidInput    = &Error{Kind: KindInvalidInput}
-)
-
-// Config holds what the options set. A nil field keeps the default.
-type Config struct {
-	BaseURL   *string
-	Timeout   *time.Duration
-	UserAgent *string
-}
-
-// Option sets one field of Config (C-NET-2).
-type Option func(*Config)
 
 // Client is the settings and HTTP client of one call. function is the spec id its errors carry.
 type Client struct {
@@ -104,32 +48,33 @@ type Reply struct {
 
 // New is the client of one call, with the options applied. A nil ctx and a timeout of 0 or less are
 // invalid_argument; a timeout longer than a year is cut to a year.
-func New(ctx context.Context, function, defaultBaseURL string, opts []Option) (*Client, error) {
+func New(ctx context.Context, function, defaultBaseURL string, opts []apis.Option) (*Client, error) {
 	if ctx == nil {
-		return nil, Refuse(function, KindInvalidArgument, "ctx", "ctx is nil")
+		return nil, Refuse(function, apis.KindInvalidArgument, "ctx", "ctx is nil")
 	}
-	var cfg Config
+	var cfg apis.Config
 	for _, opt := range opts {
 		if opt != nil {
 			opt(&cfg)
 		}
 	}
-	return cfg.client(function, defaultBaseURL)
+	return newClient(cfg, function, defaultBaseURL)
 }
 
-// client is the client the options describe. Each option is checked here.
-func (cfg *Config) client(function, defaultBaseURL string) (*Client, error) {
+// newClient is the client the options describe. Each option is checked here.
+func newClient(cfg apis.Config, function, defaultBaseURL string) (*Client, error) {
 	timeout := valueOr(cfg.Timeout, defaultTimeout)
 	if timeout <= 0 {
-		return nil, Refuse(function, KindInvalidArgument, "timeout", "timeout must be above 0")
+		return nil, Refuse(function, apis.KindInvalidArgument, "timeout", "timeout must be above 0")
 	}
 	base := valueOr(cfg.BaseURL, defaultBaseURL)
 	if !absoluteHTTP(base) {
-		return nil, Refuse(function, KindInvalidArgument, "baseUrl", "baseUrl must be an absolute http or https URL")
+		return nil, Refuse(function, apis.KindInvalidArgument, "baseUrl",
+			"baseUrl must be an absolute http or https URL")
 	}
 	agent := valueOr(cfg.UserAgent, userAgent)
 	if strings.Trim(agent, " ") == "" || !asciiFrom(' ', agent) {
-		return nil, Refuse(function, KindInvalidArgument, "userAgent", "userAgent must be printable ASCII")
+		return nil, Refuse(function, apis.KindInvalidArgument, "userAgent", "userAgent must be printable ASCII")
 	}
 	return &Client{
 		function:  function,
@@ -176,18 +121,18 @@ func asciiFrom(first byte, v string) bool {
 }
 
 // Refuse is the error of a bad argument or option, found before any request.
-func Refuse(function string, kind Kind, field, message string) *Error {
-	return &Error{Kind: kind, Function: function, Message: message, Field: field}
+func Refuse(function string, kind apis.Kind, field, message string) *apis.Error {
+	return &apis.Error{Kind: kind, Function: function, Message: message, Field: field}
 }
 
 // Error is an error of this call.
-func (c *Client) Error(kind Kind, message string) *Error {
-	return &Error{Kind: kind, Function: c.function, Message: message}
+func (c *Client) Error(kind apis.Kind, message string) *apis.Error {
+	return &apis.Error{Kind: kind, Function: c.function, Message: message}
 }
 
 // Shape is the upstream error of a reply that does not have the expected shape.
-func (c *Client) Shape() *Error {
-	return c.Error(KindUpstream, "the reply has an unknown shape")
+func (c *Client) Shape() *apis.Error {
+	return c.Error(apis.KindUpstream, "the reply has an unknown shape")
 }
 
 // Get sends GET path, retrying as C-NET-3 says. A cancelled context is not retried.
@@ -234,7 +179,7 @@ func (c *Client) reply(resp *http.Response) (Reply, bool, error) {
 	status := resp.StatusCode
 	switch {
 	case status == http.StatusTooManyRequests:
-		e := c.Error(KindRateLimited, "HTTP 429")
+		e := c.Error(apis.KindRateLimited, "HTTP 429")
 		e.RetryAfter = retryAfter(resp.Header.Get("Retry-After"))
 		return Reply{}, false, e
 	case status == http.StatusNotFound || (status >= 200 && status < 300):
@@ -246,17 +191,17 @@ func (c *Client) reply(resp *http.Response) (Reply, bool, error) {
 	default:
 		retry := status == http.StatusBadGateway || status == http.StatusServiceUnavailable ||
 			status == http.StatusGatewayTimeout
-		return Reply{}, retry, c.Error(KindUpstream, fmt.Sprintf("HTTP %d", status))
+		return Reply{}, retry, c.Error(apis.KindUpstream, fmt.Sprintf("HTTP %d", status))
 	}
 }
 
 // noReply is the error of a request that got no reply: timeout when the time ran out, else network.
-func (c *Client) noReply(err error) *Error {
+func (c *Client) noReply(err error) *apis.Error {
 	var netErr net.Error
 	if errors.As(err, &netErr) && netErr.Timeout() {
-		return c.Error(KindTimeout, err.Error())
+		return c.Error(apis.KindTimeout, err.Error())
 	}
-	return c.Error(KindNetwork, err.Error())
+	return c.Error(apis.KindNetwork, err.Error())
 }
 
 // Body is the body of a 2xx reply. A 404 is not_found.
@@ -266,7 +211,7 @@ func (c *Client) Body(ctx context.Context, path string) ([]byte, error) {
 		return nil, err
 	}
 	if reply.NotFound {
-		return nil, c.Error(KindNotFound, "HTTP 404")
+		return nil, c.Error(apis.KindNotFound, "HTTP 404")
 	}
 	return reply.Body, nil
 }
