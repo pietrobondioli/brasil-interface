@@ -7,6 +7,7 @@ Writes spec/catalog/catalog.md and line 3 (the catalog line) of every behaviour 
 Stdlib only.
 """
 
+import functools
 import hashlib
 import json
 import re
@@ -16,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 type Row = dict[str, Any]
-type RuleRow = tuple[str, set[str], str, str]
+type RuleRow = tuple[str, set[str], str, str, tuple[str, ...]]  # ..., citations a convention rule may not make
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = ROOT / "spec"
@@ -38,7 +39,7 @@ KINDS = {
     "network",
     "build",
 }
-PROVENANCE = {"official", "consensus", "none", "unverified"}
+PROVENANCE = {"official", "consensus", "convention", "none", "unverified"}
 SOURCE_STATUS = {"read", "cited", "unconfirmed"}
 STATUS = {"ship", "hold"}
 DOC = {"written", "uncontracted", "pending"}
@@ -104,10 +105,36 @@ def parameter_name_errors() -> list[str]:
     ]
 
 
-def rule_rows(domain: str, ops: list[str]) -> list[RuleRow]:
-    """Rule rows of the EN doc: (rule, ops it applies to, provenance, status)."""
+CONVENTION_ITEM = re.compile(r"C-[A-Z0-9-]+|DEC-\d+")  # a C-* or DEC-* id, the only ids a convention basis may hold
+
+
+@functools.cache
+def function_ids() -> frozenset[str]:
+    """Return the function ids of the catalog, as `domain.op`."""
+    return frozenset(f["id"] for f in json.loads(CATALOG.read_text())["functions"])
+
+
+def outside_cites(cell: str) -> tuple[str, ...]:
+    """Return the items of a convention rule's basis cell that break DEC-150.
+
+    The whole cell must be a list of C-* ids, DEC-* ids and backticked catalog function names, separated by
+    commas or semicolons. Each item is matched in full; anything else (prose, a trailing period, a source id,
+    an unknown function) is returned. An empty tuple means the cell is allowed.
+    """
+    bad: list[str] = []
+    for item in (x.strip() for x in re.split(r"[,;]", cell)):
+        if CONVENTION_ITEM.fullmatch(item):
+            continue
+        if item.startswith("`") and item.endswith("`") and item[1:-1] in function_ids():
+            continue
+        bad.append(item or "(empty)")
+    return tuple(bad)
+
+
+def rule_rows(domain: str, ops: list[str], lang: str) -> list[RuleRow]:
+    """Return the rule rows of one language's doc: (rule, ops, provenance, status, refused citations)."""
     rows: list[RuleRow] = []
-    for line in doc_path(domain, "en").read_text().splitlines():
+    for line in doc_path(domain, lang).read_text().splitlines():
         m = RULE_ROW.match(line)
         if not m:
             continue
@@ -118,7 +145,7 @@ def rule_rows(domain: str, ops: list[str]) -> list[RuleRow]:
         prov = cells[-2].split()[0] if cells[-2] else ""
         named = re.findall(r"\b(read|cited|unconfirmed)\b", cells[-1])  # the weakest status named in the cell counts
         status = max(named, key=RANK.__getitem__) if named else ""
-        rows.append((m.group(2), hit, prov, status))
+        rows.append((m.group(2), hit, prov, status, outside_cites(cells[-3])))
     return rows
 
 
@@ -126,7 +153,9 @@ def computed(rows: list[RuleRow], op: str) -> tuple[str, str | None]:
     """C-PROV-1: function provenance and source status from its normative rules."""
     norm = [r for r in rows if op in r[1] and r[2] in ("official", "consensus")]
     if not norm:
-        return "none", None
+        # DEC-150: a helper whose rules are all our conventions, citing no source, is `convention`.
+        own = [r for r in rows if op in r[1]]
+        return ("convention", None) if own and all(r[2] == "convention" and not r[4] for r in own) else ("none", None)
     prov = "official" if all(r[2] == "official" and r[3] == "read" for r in norm) else "consensus"
     status = max((r[3] for r in norm), key=lambda s: RANK.get(s, 2))
     return prov, status if status in RANK else "unconfirmed"
@@ -142,7 +171,8 @@ def header(fs: list[Row], lang: str) -> str:
         if f["doc"] == "pending":
             return f"`{f['id']}` ({'pending' if lang == 'en' else 'pendente'})"
         gap = "" if f["doc"] == "written" else ", no contract yet" if lang == "en" else ", ainda sem contrato"
-        return f"`{f['id']}` ({f['provenance']}, {f['sourceStatus']}{gap})"
+        status = f["provenance"] if f["sourceStatus"] is None else f"{f['provenance']}, {f['sourceStatus']}"
+        return f"`{f['id']}` ({status}{gap})"
 
     items = ", ".join(item(f) for f in fs)
     if lang == "en":
@@ -223,10 +253,15 @@ def written_errors(written: list[Row], rows: list[RuleRow]) -> list[str]:
     for f in written:
         prov, status = computed(rows, f["op"])
         if prov == "none":
-            errs.append(
-                f"{f['id']}: written, but no official or consensus rule row names it "
-                f"(check the rule ids are `{f['domain']}.Rn`)"
-            )
+            cited = sorted({t for r in rows if f["op"] in r[1] and r[2] == "convention" for t in r[4]})
+            if cited:
+                errs.append(
+                    f"{f['id']}: a convention rule cites {', '.join(cited)}. A helper's convention rules may cite only "
+                    "C-* ids, DEC-* ids and function names (C-PROV-1, DEC-150). Move the citation to an official or "
+                    "consensus rule, or drop it"
+                )
+            else:
+                errs.append(f"{f['id']}: written, but no rule row names it (check the rule ids are `{f['domain']}.Rn`)")
         if (f["provenance"], f["sourceStatus"]) != (prov, status):
             errs.append(
                 f"{f['id']}: catalog says {f['provenance']}/{f['sourceStatus']}, "
@@ -293,7 +328,14 @@ def domain_errors(d: str, dfs: list[Row], src: set[str], *, write: bool) -> list
         errs.append(f"{d}: rule ids differ between pt-br and en: {sorted(a ^ b)}")
     if not a:
         errs.append(f"{d}: no rule ids found")
-    errs += written_errors(written, rule_rows(d, [f["op"] for f in dfs]))
+    ops = [f["op"] for f in dfs]
+    rows = {lang: rule_rows(d, ops, lang) for lang in LANGS}
+    errs += written_errors(written, rows["en"])
+    # C-DOC-1: pt-br is normative, so its provenance and source status must match the EN mirror too.
+    keys = {lang: {(r[0], r[2], r[3], bool(r[4])) for r in rows[lang]} for lang in LANGS}
+    if keys["pt-br"] != keys["en"]:
+        diff = sorted(keys["pt-br"] ^ keys["en"])
+        errs.append(f"{d}: provenance or status of rules differ between pt-br and en: {diff}")
     for lang in LANGS:
         errs += doc_errors(dfs, lang, texts[lang], src, write=write)
     return errs
@@ -328,7 +370,8 @@ def contract_errors(cat: Row) -> list[str]:
         cased = {r for k in c["cases"] for r in k["rules"]}
         # A rule that only a held or pending function follows cannot have a case yet.
         follows = {
-            f"{d}.{n}": ops for n, ops, _, _ in rule_rows(d, [f["op"] for f in cat["functions"] if f["domain"] == d])
+            f"{d}.{n}": ops
+            for n, ops, _, _, _ in rule_rows(d, [f["op"] for f in cat["functions"] if f["domain"] == d], "en")
         }
         for r in c["rules"]:
             waits = follows.get(r["id"]) and not follows[r["id"]] & set(c["functions"])

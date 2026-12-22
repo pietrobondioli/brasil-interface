@@ -1,6 +1,6 @@
 # CNPJ (`cnpj`)
 
-> Catálogo (gerado, não editar): família `check-digit-documents` · `cnpj.format` (consensus, read), `cnpj.generate` (consensus, cited), `cnpj.getInfo` (pendente), `cnpj.isValid` (consensus, cited), `cnpj.parse` (consensus, read)
+> Catálogo (gerado, não editar): família `check-digit-documents` · `cnpj.format` (consensus, read), `cnpj.generate` (consensus, cited), `cnpj.getInfo` (consensus, cited, ainda sem contrato), `cnpj.isValid` (consensus, cited), `cnpj.parse` (consensus, read)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -28,7 +28,7 @@ Citações erradas, não readicionar: `manual-dv-cnpj.pdf` (não encontrado nas 
 | `cnpj.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `cnpj.parse` | parse | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `cnpj.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (só opção ruim) |
-| `cnpj.getInfo` | inspect · **pendente** | `(value: string) -> { root: string, branch: string, checkDigits: string }` (proposta, ver Pontos em aberto 6) | nenhuma | `invalid_input`, `invalid_check_digit` |
+| `cnpj.getInfo` | inspect | `(value: string) -> record<CnpjInfo>`, onde `CnpjInfo = { root: string, branch: string, checkDigits: string }` (nomes dos campos são proposta, ver Pontos em aberto 6) | nenhuma | `invalid_input`, `invalid_check_digit` |
 
 ## Normalização
 
@@ -55,7 +55,7 @@ Citações erradas, não readicionar: `manual-dv-cnpj.pdf` (não encontrado nas 
 | `cnpj.R9` | `format` devolve `AA.AAA.AAA/AAAA-DD` para um valor que cumpre R1 e R2. Não confere R5 e R6 (C-SIG-2) | format | `rfb-faq-cnpj-alfa` Q2 (máscara); C-SIG-2 | consensus | read |
 | `cnpj.R10` | `parse` devolve a forma canônica de um valor que cumpre R1 e R2. Não confere R5 e R6 | parse | C-SIG-2, C-NORM-6 | convention | n/a |
 | `cnpj.R11` | `generate` devolve um valor que cumpre R1, R3, R5 e R6, na forma canônica salvo `formatted: true`. Só para teste: um CNPJ gerado pode pertencer a uma empresa real. A distribuição das posições 1-12 está em aberto (Pontos em aberto 7) | generate | C-SIG-5, DEC-6 | convention | n/a |
-| `cnpj.R12` | `getInfo` separa um valor válido em `root` (posições 1-8), `branch` (posições 9-12) e `checkDigits` (posições 13-14). Raiz e ordem podem ter letras. O resultado não tem campo de UF nem de natureza jurídica | getInfo | `rfb-faq-cnpj-alfa` Q18, Q23, Q24; C-SIG-6 | consensus | read |
+| `cnpj.R12` | `getInfo` separa um valor válido em `root` (posições 1-8), `branch` (posições 9-12) e `checkDigits` (posições 13-14). Raiz e ordem podem ter letras. O resultado não tem campo de UF nem de natureza jurídica. Valor que falha R1-R3 dá `invalid_input`; DV errado dá `invalid_check_digit` (C-SIG-6) | getInfo | `rfb-faq-cnpj-alfa` Q18, Q23, Q24; C-SIG-6 | consensus | read |
 | `cnpj.R13` | Limite conhecido: dois caracteres cujos valores (R4) diferem de um múltiplo de 11 dão o mesmo DV1 e o mesmo DV2 em qualquer posição 1-12, porque cada peso vezes 11 é 0 mod 11. As classes são {0,F,Q}, {1,G,R}, {2,H,S}, {3,I,T}, {4,J,U}, {5,K,V}, {6,A,L,W}, {7,B,M,X}, {8,C,N,Y}, {9,D,O,Z}, {E,P} (43 pares). `isValid` não detecta uma troca dentro de uma classe, por exemplo `6` ↔ `A` ou `0` ↔ `F` | docs, isValid | `dr-a1` (enunciado para a posição 1); aritmética de R4-R6, conferida por script | consensus | cited |
 
 Mapa de restos de R5 e R6, completo (sem mapa padrão assumido):

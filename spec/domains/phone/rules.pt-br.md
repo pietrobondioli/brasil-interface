@@ -1,6 +1,6 @@
 # Telefone (`phone`)
 
-> Catálogo (gerado, não editar): família `contact` · `phone.format` (consensus, cited), `phone.generate` (consensus, cited), `phone.isValid` (consensus, cited), `phone.isValidLandline` (pendente), `phone.isValidMobile` (pendente), `phone.isValidService` (pendente), `phone.parse` (pendente), `phone.removeInternationalDialingCode` (consensus, cited)
+> Catálogo (gerado, não editar): família `contact` · `phone.format` (consensus, cited), `phone.generate` (consensus, cited), `phone.isValid` (consensus, cited), `phone.isValidLandline` (consensus, cited, ainda sem contrato), `phone.isValidMobile` (consensus, cited, ainda sem contrato), `phone.isValidService` (consensus, unconfirmed, ainda sem contrato), `phone.parse` (consensus, cited, ainda sem contrato), `phone.removeInternationalDialingCode` (consensus, cited)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -15,7 +15,7 @@ O número de telefone brasileiro, pelo plano de numeração da ANATEL. Um númer
 | `anatel-res-749-2022` | Resolução Anatel 749, de 15/03/2022 (Regulamento de Numeração) | 1 | arts. 9 II, 11, 12, 13-14, 18, 28 | read | Texto lido em 21/12/2026 (`spec/evidence`). Art. 11 I a): fixo `2` a `6` (STFC/SCM). Art. 12 I a): móvel `7`, `8` e `9` (SMP; `700` SMGS). Art. 18 e 28: CNG (`300`, `303`, `500`, `800`, `900`, 10 dígitos; 11 com `0` nacional). Art. 9 II e arts. 13-14: SUP de 3 dígitos. Não contém lista de DDDs nem a data de 06/11/2016. O art. 11 II (`"57"`) foi revogado pela Res. 768/2024. |
 | `anatel-res-777-2025` | Resolução Anatel 777, de 28/04/2025 (RGST) | 1 | arts. 21-23 | read | Texto lido em 21/12/2026 (`spec/evidence`). Os arts. 21-23 alteram os arts. 11, 12 e 21 da Res. 749, com vigência em **01/03/2027** (Acórdão 202/2025): fixo `2` a `5` (STFC), móvel `8` e `9` (SMP) e `6` (SCM), além de `700` (SMGS/SMP por satélite). |
 | `dr-a11` | Compilação secundária de pesquisa (dez. 2026), seção A11 (Telefones e 67 DDDs) | 2 | seção A11 | read | Fonte da tabela de DDDs e da data de 06/11/2016 (citada a site secundário). Nossa conferência: os 67 códigos da tabela são internamente consistentes (27 UFs, total 67, igual a 11 a 99 menos os 8 códigos que terminam em 0 menos as 14 exclusões listadas). Isso confere a compilação, não a Anatel. |
-| `anatel-pgcn` | Anatel `pgcn.zip` (município para CN) | 1 | coluna `CN` (DDD) | read (só cabeçalho) | Cabeçalho conferido. Dados não lidos. Pode confirmar a lista de 67 DDDs quando os dados forem lidos. |
+| `anatel-pgcn` | Anatel `pgcn.zip` (município para CN) | 1 | coluna `CN` (DDD) | read | Lido por inteiro em 2026-12-20 (`spec/evidence`). Os 67 códigos `CN` vigentes são iguais à tabela abaixo, e os códigos de município são iguais ao DTB 2025. Ver `areaCode`. |
 | `dr-a15` | Compilação secundária de pesquisa (dez. 2026), seção A15 (Pix), chave de telefone E.164 | 2 | forma E.164 | read | Fonte da forma E.164 `+55`. O padrão de chave Pix que ela imprime é de chave Pix, não desta função. |
 | `anatel-res-794-2026` | Resolução Anatel 794, de 06/11/2026 | 1 | art. 1 | read | Texto lido em 21/12/2026 (`spec/evidence`). Altera só o RGST (Res. 777) para incluir os arts. 179-A a 179-C sobre Usuários Visitantes. Nenhuma regra de numeração depende dela. |
 
@@ -36,10 +36,10 @@ Citações erradas, revogadas ou sem apoio, não readicionar:
 | `phone.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `phone.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (só opção ruim) |
 | `phone.removeInternationalDialingCode` | convert | `(value: string) -> string` | nenhuma | `invalid_input` |
-| `phone.isValidLandline` | predicate (sem doc de comportamento ainda) · **pendente** | `(value: string) -> bool` | nenhuma | nenhum |
-| `phone.isValidMobile` | predicate (sem doc de comportamento ainda) · **pendente** | `(value: string) -> bool` | nenhuma | nenhum |
-| `phone.isValidService` | predicate (sem doc de comportamento ainda) · **pendente** | `(value: string) -> bool` | nenhuma | nenhum |
-| `phone.parse` | parse (sem doc de comportamento ainda) · **pendente** | `(value: string) -> string` | nenhuma | `invalid_input` |
+| `phone.isValidLandline` | predicate | `(value: string) -> bool` | nenhuma | nenhum (devolve `false`) |
+| `phone.isValidMobile` | predicate | `(value: string) -> bool` | nenhuma | nenhum (devolve `false`) |
+| `phone.isValidService` | predicate | `(value: string) -> bool` | nenhuma | nenhum (devolve `false`) |
+| `phone.parse` | parse | `(value: string) -> string` | nenhuma | `invalid_input` (R11) |
 
 As linhas sem doc de comportamento ainda estão aqui para o conjunto ficar completo. R6 e R7 dizem as regras que elas precisam.
 
@@ -58,16 +58,21 @@ As linhas sem doc de comportamento ainda estão aqui para o conjunto ficar compl
 |---|---|---|---|---|---|
 | `phone.R1` | Depois da normalização, o valor tem 10 dígitos (fixo) ou 11 dígitos (móvel): um DDD de 2 dígitos e um número de assinante. Qualquer outro tamanho é inválido | todos | `dr-a11` (8 e 9 dígitos depois do DDD), C-NORM-7 | consensus | cited |
 | `phone.R2` | Separadores são `(`, `)`, `-` e espaço, em qualquer posição, quantas vezes for. O `+` não é separador: só é aceito como o `+55` inicial removido pela R9. Qualquer outro `+` torna o valor inválido para `isValid`, `format` e `parse` | todos | C-NORM-3 (ver Ponto em aberto 2) | convention | n/a |
-| `phone.R3` | O DDD (os 2 primeiros dígitos da forma canônica) tem de ser um dos 67 códigos da tabela abaixo | isValid | `dr-a11` (a Res. 749 não contém lista de DDDs) | consensus | cited |
+| `phone.R3` | O DDD (os 2 primeiros dígitos da forma canônica) tem de ser um dos 67 códigos da tabela abaixo | isValid, isValidLandline, isValidMobile | `anatel-pgcn` (coluna `CN` das linhas vigentes, lido em 2026-12-20; ver `areaCode.R1`); `dr-a11` (mesmos 67 códigos; a Res. 749 não contém lista de DDDs) | official | read |
 | `phone.R4` | Assinante móvel: 9 dígitos. Hoje (Res. 749/2022 art. 12 I a): primeiro dígito `7`, `8` ou `9` (SMP; `700` SMGS). A partir de 01/03/2027 (Res. 777/2025 art. 22): `8` ou `9` (SMP) e `6` (SCM); `700` SMGS/SMP satélite. A data de 06/11/2016 (nono dígito em todo o país) vem de site secundário via `dr-a11`, não da Res. 749 | isValid, format, generate | `anatel-res-749-2022` art. 12 I a; `anatel-res-777-2025` art. 22; `dr-a11` (data de 2016) | official | cited (data de 2016) |
 | `phone.R5` | Assinante fixo: 8 dígitos. Hoje (Res. 749/2022 art. 11 I a): primeiro dígito `2` a `6` (STFC/SCM). A partir de 01/03/2027 (Res. 777/2025 art. 21): primeiro dígito `2` a `5` (STFC) | isValid, format | `anatel-res-749-2022` art. 11 I a; `anatel-res-777-2025` art. 21 | official | read |
 | `phone.R6` | `isValid` é verdadeiro quando valem R1, R2 e R3 e o número do assinante cumpre R4 (9 dígitos) ou R5 (8 dígitos). Um valor de 10 dígitos com assinante no formato móvel, ou de 11 dígitos com assinante no formato fixo, é inválido. `isValid` não aceita números de serviço | isValid | R1-R5; exclusão de serviço é convenção | convention | n/a |
-| `phone.R7` | Números de serviço (sem doc de comportamento ainda, `isValidService`): CNG tem séries `300`, `303`, `500`, `800` e `900` em 10 dígitos (11 dígitos com o prefixo nacional `0`, art. 28). Códigos de utilidade pública (SUP) têm 3 dígitos (`1N2N1`), com possíveis dígitos de extensão (art. 14 §3). A lista de códigos de utilidade válidos é deixada a atos específicos da Anatel (art. 14) | isValidService (sem doc de comportamento ainda) | `anatel-res-749-2022` art. 9 II, arts. 13-14, 18, 28 | official | read (lista de códigos de utilidade: unconfirmed) |
+| `phone.R7` | Números de serviço (`isValidService`, ver R15 e R16): CNG tem séries `300`, `303`, `500`, `800` e `900` em 10 dígitos (11 dígitos com o prefixo nacional `0`, art. 28). Códigos de utilidade pública (SUP) têm 3 dígitos (`1N2N1`), com possíveis dígitos de extensão (art. 14 §3). A lista de códigos de utilidade válidos é deixada a atos específicos da Anatel (art. 14) | isValidService | `anatel-res-749-2022` art. 9 II, arts. 13-14, 18, 28 | official | read (lista de códigos de utilidade: unconfirmed) |
 | `phone.R8` | A checagem de DDD é sempre ligada (DEC-18). `phone.isValid` não recebe `mode`. O modo estrito/permissivo da DEC-65 vale só para chaves Pix (`pixKey`) | isValid | DEC-18; DEC-65 | convention | n/a |
 | `phone.R9` | `removeInternationalDialingCode`: depois do trim, um `+55` inicial é removido e o resto do valor volta sem mudança (separadores mantidos). Um `55` sem `+` não é removido. Valor sem prefixo `+55` volta sem mudança. Valor vazio, ou sem nada depois da remoção, lança `invalid_input` (C-ERR-1) | removeInternationalDialingCode | forma `+55`: `dr-a15` (forma E.164). `55` sem `+` não é removido: DDD 55 está na tabela (RS) | convention | cited (só a forma `+55`) |
 | `phone.R10` | `format` confere R1 e a regra do assinante (R4 ou R5). Não confere R3 (C-SIG-2: só forma). Devolve `DD NNNN-NNNN` (fixo) ou `DD NNNNN-NNNN` (móvel) | format | C-SIG-2; máscara dos exemplos de `dr-a11` | convention | cited (exemplos) |
-| `phone.R11` | `parse` devolve a forma canônica (C-NORM-6) de um valor que passa as checagens de forma da R10. Não confere R3 | parse (sem doc de comportamento ainda) | C-SIG-2, C-NORM-6 | convention | n/a |
+| `phone.R11` | `parse` devolve a forma canônica (C-NORM-6) de um valor que passa as checagens de forma da R10. Não confere R3 | parse | C-SIG-2, C-NORM-6 | convention | n/a |
 | `phone.R12` | `generate` devolve um número móvel válido: DDD escolhido entre os 67 códigos, assinante com 9 dígitos começando por `9`. Sai na forma canônica, a menos que `formatted: true`. Só dados de teste: um número gerado pode pertencer a uma pessoa real | generate | C-SIG-5, C-MODE-3 | convention | n/a |
+
+| `phone.R13` | `isValidLandline` devolve verdadeiro quando R1, R2 e R3 valem e o número de assinante atende a R5 (8 dígitos, primeiro dígito de 2 a 6 hoje). Número móvel ou de serviço dá falso | isValidLandline | R1-R3, R5; `anatel-res-749-2022` art. 11 I a | convention | - |
+| `phone.R14` | `isValidMobile` devolve verdadeiro quando R1, R2 e R3 valem e o número de assinante atende a R4 (9 dígitos, primeiro dígito 7, 8 ou 9 hoje). Número fixo ou de serviço dá falso | isValidMobile | R1-R4; `anatel-res-749-2022` art. 12 I a | convention | - |
+| `phone.R15` | `isValidService` devolve verdadeiro para um valor com exatamente 10 dígitos depois do trim e dos separadores (R2), cujos três primeiros dígitos são `300`, `303`, `500`, `800` ou `900` (as séries CNG do art. 18 I a V). Sem conferência de DDD: CNG não tem DDD. Valor com `0` no início (os 11 dígitos discados do art. 28) dá falso: o prefixo nacional não é tratado | isValidService | `anatel-res-749-2022` art. 18 I a V, art. 28 | official | read |
+| `phone.R16` | `isValidService` dá falso para os códigos de utilidade pública de 3 dígitos (SUP, arts. 9 II e 13-14). A lista de códigos SUP válidos fica a cargo de atos específicos da Anatel (art. 14, ponto em aberto 8), então a função ainda não aceita nenhum código SUP | isValidService | `anatel-res-749-2022` art. 14 (lista deixada a atos); escolha de escopo | convention | - |
 
 ### Os 67 DDDs
 
@@ -154,6 +159,15 @@ Exclusões (`dr-a11`): os candidatos são 11 a 99 (89 códigos). Ficam de fora t
 | `011 99999-9999` | isValid | false | R1 | derived | 12 dígitos |
 | `generate()` | generate | 11 dígitos, móvel, `isValid` true | R12 | model | propriedade (oráculo) |
 | `{formatted: true}` | generate | casa com `^\d{2} \d{5}-\d{4}$` e `isValid` true | R12 | model | propriedade |
+| `1133333333` | isValidLandline | verdadeiro | R13 | derived | assinante fixo do exemplo `dr-a11` |
+| `11 99999-9999` | isValidLandline | falso | R13 | derived | assinante móvel |
+| `11999999999` | isValidMobile | verdadeiro | R14 | derived | assinante móvel do exemplo `dr-a11` |
+| `1133333333` | isValidMobile | falso | R14 | derived | assinante fixo |
+| `3001234567` | isValidService | verdadeiro | R15 | derived | série CNG 300 |
+| `8001234567` | isValidService | verdadeiro | R15 | derived | série CNG 800 |
+| `1001234567` | isValidService | falso | R15 | derived | série 100 não é série CNG |
+| `190` | isValidService | falso | R16 | derived | código SUP de 3 dígitos, ainda não aceito |
+| `11 3333-3333` | parse | `1133333333` | R11 | convention | C-NORM-6 |
 
 Propriedades de ida e volta (C-SIG-3): para todo `x` em que `parse(x)` funciona, `parse(format(parse(x))) == parse(x)`, e `isValid(x) == isValid(format(parse(x)))`. `isValid(generate()) == true` para todo sorteio.
 
@@ -165,7 +179,7 @@ Propriedades de ida e volta (C-SIG-3): para todo `x` em que `parse(x)` funciona,
 4. **Zero de tronco e códigos de operadora.** A discagem de longa distância (`0` mais código de operadora mais DDD) não está em nenhuma fonte que temos. Esses valores são inválidos hoje. Em aberto: a v1 precisa disso? Se precisar, falta uma fonte.
 5. **Escopo do `isValid`.** A R6 faz `isValid` = fixo ou móvel, e rejeita números de serviço. Isso é convenção. Em aberto: confirmar esse escopo.
 6. **Máscara de exibição.** A R10 usa a forma com espaço dos exemplos do `dr-a11`. A forma com parênteses `(11) 99999-9999` é comum, mas nenhuma fonte que temos a imprime. Em aberto: qual máscara o `format` deve usar? Até lá, a máscara é convenção.
-7. **Anatel lida, lacuna de DDDs.** `anatel-res-749-2022` e `anatel-res-777-2025` estão em `read` (`spec/evidence`), mas a Res. 749 não tem lista de DDDs nem a data de 06/11/2016. Confirmar os 67 códigos contra a coluna `CN` do `pgcn.zip` quando os dados forem processados. Até lá, `phone.R3` fica `consensus`/`cited`.
+7. **Anatel lida, lacuna de DDDs.** `anatel-res-749-2022` e `anatel-res-777-2025` estão em `read` (`spec/evidence`), mas a Res. 749 não tem lista de DDDs nem a data de 06/11/2016. Os 67 códigos foram conferidos contra a coluna `CN` do `pgcn.zip` em 2026-12-22 (`areaCode.R1`), então `phone.R3` é `official`.
 8. **Códigos de utilidade.** A R7 dá a estrutura (3 dígitos, possíveis extensões), mas o art. 14 delega a lista de códigos válidos a atos específicos da Anatel. Em aberto: quais códigos de utilidade são válidos? Precisa existir antes de `isValidService` ter doc.
 9. **Res. 777/2025 e 794/2026.** Os arts. 21-23 da Res. 777 alteram os arts. 11, 12 e 21 da Res. 749 a partir de **01/03/2027** (fixo `2`-`5`, móvel `8`-`9`, SCM `6`). A Res. 794 altera só Usuários Visitantes (arts. 179-A a 179-C do RGST). **Decisão para este contrato:** `isValid`, `format` e `generate` seguem as faixas da Res. 749 vigentes hoje (R4, R5). Regras não levam data (C-SIG-11), então as faixas de 2027 precisam de novos ids de regra, ou de uma linha de dados com `validFrom`, antes de **01/03/2027**. Ainda não estão codificadas. Uma decisão é necessária antes dessa data.
 10. **Registros de fonte (resolvido).** `sources.json` já registra o status `read` e as lacunas de `anatel-res-749-2022`, `anatel-res-777-2025`, `anatel-res-794-2026` e a revogação de `anatel-res-755-2022`.

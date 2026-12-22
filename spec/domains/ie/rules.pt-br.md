@@ -1,6 +1,6 @@
 # Inscrição estadual (`ie`)
 
-> Catálogo (gerado, não editar): família `ie` · `ie.format` (consensus, read), `ie.generate` (pendente), `ie.isValid` (consensus, read), `ie.parse` (consensus, read)
+> Catálogo (gerado, não editar): família `ie` · `ie.format` (consensus, read), `ie.generate` (consensus, read, ainda sem contrato), `ie.isValid` (consensus, read), `ie.parse` (consensus, read)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 >
@@ -29,7 +29,7 @@ Citações erradas, não readicionar: o exemplo rural da Portaria CAT 17/2003 (`
 | `ie.isValid` | predicate | `(value: string, uf: uf, options?) -> bool` | `mode: permissive \| strict`, padrão `permissive` (R8) | `invalid_argument` e `unsupported` para a UF (R1); nenhum para o valor (retorna `false`) |
 | `ie.format` | format | `(value: string, uf: uf) -> string` | nenhuma | `invalid_input` (forma); `invalid_argument` e `unsupported` para a UF (R1) |
 | `ie.parse` | parse | `(value: string, uf: uf) -> string` | nenhuma | `invalid_input` (forma); `invalid_argument` e `unsupported` para a UF (R1) |
-| `ie.generate` | generate · **pendente** | | | |
+| `ie.generate` | generate | `(uf: uf, options?) -> string` | `formatted: bool = false` | `invalid_argument` (UF ou opção inválida); `unsupported` (UF diferente de SP, R1, R10) |
 
 `uf` é argumento obrigatório (C-SIG-9): sem a UF, a inscrição não tem significado. `format` e `parse` não têm opções, porque aceitam todas as variantes em uso (C-MODE-1).
 
@@ -48,15 +48,16 @@ Citações erradas, não readicionar: o exemplo rural da Portaria CAT 17/2003 (`
 
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `ie.R1` | UF (C-NORM-9): duas letras ASCII, sem diferença de caixa, espaços da borda removidos. Código que não está entre os 27: `invalid_argument`. Os outros 26 códigos: `unsupported` (pendente, ver Pontos em aberto). A UF é checada antes do valor, em todas as funções (C-SIG-12). | `isValid`, `format`, `parse` | `C-NORM-9`, `C-SIG-9`, `DEC-70` | convenção | n/a |
-| `ie.R2` | Forma (SP). Depois da normalização, o valor tem uma de duas formas: (a) comercial ou industrial: 12 dígitos; (b) produtor rural: `P` seguido de 12 dígitos (13 caracteres). Qualquer outro tamanho ou caractere, ou um `P` fora da posição 1, torna o valor inválido. | todas | `sintegra-roteiros-2023`, SP itens I e II (campo Formato); `dr-partb`, Parte B, SP | consenso | read |
-| `ie.R3` | DV1 comercial, posição 9 (só 12 caracteres). Pesos 1, 3, 4, 5, 6, 7, 8, 10 nas posições 1 a 8; s1 = soma; r1 = s1 mod 11; DV1 = r1 mod 10 (r1 = 10 dá 0). | `isValid` | `sintegra-roteiros-2023`, SP item I, alínea a; `dr-partb`, Parte B, SP; `ie-comparison`, seção 2 | consenso | read |
-| `ie.R4` | DV2 comercial, posição 12 (só 12 caracteres). Pesos 3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2 nas posições 1 a 11, com o DV1 na posição 9; s2 = soma; r2 = s2 mod 11; DV2 = r2 mod 10 (r2 = 10 dá 0). | `isValid` | `sintegra-roteiros-2023`, SP item I, alínea b; `dr-partb`, Parte B, SP; `ie-comparison`, seção 2 | consenso | read |
-| `ie.R5` | DV do produtor rural, posição 10 de 13 (só 13 caracteres). O `P` não tem peso. Pesos 1, 3, 4, 5, 6, 7, 8, 10 nas posições 2 a 9; s = soma; r = s mod 11; DV = r mod 10 (r = 10 dá 0). As posições 11 a 13 não entram no cálculo. | `isValid` | `sintegra-roteiros-2023`, SP item II (cálculo); `dr-partb`, Parte B, SP rural; `ie-comparison`, seção 4 | consenso | read |
-| `ie.R6` | Forma canônica (`parse`, `format`): sem separadores e em maiúsculas, 12 dígitos ou `P` + 12 dígitos. `p` minúsculo vira `P`. | `format`, `parse` | `C-NORM-5`, `C-NORM-6` | convenção | n/a |
-| `ie.R7` | Máscara (`format`): comercial `ddd.ddd.ddd.ddd`; rural `P-dddddddd.d/ddd`, com os exemplos impressos `110.042.490.114` e `P-01100424.3/002`. | `format` | `sintegra-roteiros-2023`, exemplos impressos nos itens I e II | consenso | read |
-| `ie.R8` | Modo (`mode`, C-MODE-1). Para SP, `permissive` e `strict` dão o mesmo resultado: as duas formas saem no roteiro vigente (itens I e II), então `strict` aceita as duas. Se uma fonte mostrar que a forma rural deixou de ser emitida, `strict` passa a recusá-la: é mudança de regra, com DEC próprio. | `isValid` | C-MODE-1, `DEC-65`, `DEC-59`, `sintegra-roteiros-2023` | convenção | n/a |
-| `ie.R9` | `format` e `parse` checam só a forma (C-SIG-2). Não conferem DV1, DV2 nem o DV rural. | `format`, `parse` | `C-SIG-2`, `DEC-4` | convenção | n/a |
+| `ie.R1` | UF (C-NORM-9): duas letras ASCII, sem diferença de caixa, espaços da borda removidos. Código que não está entre os 27: `invalid_argument`. Os outros 26 códigos: `unsupported` (pendente, ver Pontos em aberto). A UF é checada antes do valor, em todas as funções (C-SIG-12). | `isValid`, `format`, `parse` | `C-NORM-9`, `C-SIG-9`, `DEC-70` | convention | n/a |
+| `ie.R2` | Forma (SP). Depois da normalização, o valor tem uma de duas formas: (a) comercial ou industrial: 12 dígitos; (b) produtor rural: `P` seguido de 12 dígitos (13 caracteres). Qualquer outro tamanho ou caractere, ou um `P` fora da posição 1, torna o valor inválido. | todas | `sintegra-roteiros-2023`, SP itens I e II (campo Formato); `dr-partb`, Parte B, SP | consensus | read |
+| `ie.R3` | DV1 comercial, posição 9 (só 12 caracteres). Pesos 1, 3, 4, 5, 6, 7, 8, 10 nas posições 1 a 8; s1 = soma; r1 = s1 mod 11; DV1 = r1 mod 10 (r1 = 10 dá 0). | `isValid`, `generate` | `sintegra-roteiros-2023`, SP item I, alínea a; `dr-partb`, Parte B, SP; `ie-comparison`, seção 2 | consensus | read |
+| `ie.R4` | DV2 comercial, posição 12 (só 12 caracteres). Pesos 3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2 nas posições 1 a 11, com o DV1 na posição 9; s2 = soma; r2 = s2 mod 11; DV2 = r2 mod 10 (r2 = 10 dá 0). | `isValid`, `generate` | `sintegra-roteiros-2023`, SP item I, alínea b; `dr-partb`, Parte B, SP; `ie-comparison`, seção 2 | consensus | read |
+| `ie.R5` | DV do produtor rural, posição 10 de 13 (só 13 caracteres). O `P` não tem peso. Pesos 1, 3, 4, 5, 6, 7, 8, 10 nas posições 2 a 9; s = soma; r = s mod 11; DV = r mod 10 (r = 10 dá 0). As posições 11 a 13 não entram no cálculo. | `isValid` | `sintegra-roteiros-2023`, SP item II (cálculo); `dr-partb`, Parte B, SP rural; `ie-comparison`, seção 4 | consensus | read |
+| `ie.R6` | Forma canônica (`parse`, `format`): sem separadores e em maiúsculas, 12 dígitos ou `P` + 12 dígitos. `p` minúsculo vira `P`. | `format`, `parse` | `C-NORM-5`, `C-NORM-6` | convention | n/a |
+| `ie.R7` | Máscara (`format`): comercial `ddd.ddd.ddd.ddd`; rural `P-dddddddd.d/ddd`, com os exemplos impressos `110.042.490.114` e `P-01100424.3/002`. | `format` | `sintegra-roteiros-2023`, exemplos impressos nos itens I e II | consensus | read |
+| `ie.R8` | Modo (`mode`, C-MODE-1). Para SP, `permissive` e `strict` dão o mesmo resultado: as duas formas saem no roteiro vigente (itens I e II), então `strict` aceita as duas. Se uma fonte mostrar que a forma rural deixou de ser emitida, `strict` passa a recusá-la: é mudança de regra, com DEC próprio. | `isValid` | C-MODE-1, `DEC-65`, `DEC-59`, `sintegra-roteiros-2023` | convention | n/a |
+| `ie.R9` | `format` e `parse` checam só a forma (C-SIG-2). Não conferem DV1, DV2 nem o DV rural. | `format`, `parse` | `C-SIG-2`, `DEC-4` | convention | n/a |
+| `ie.R10` | `generate` recebe a UF e a opção `formatted` (padrão `false`). Para `SP` devolve um valor comercial: 8 dígitos-base (posições 1 a 8) sorteados de forma uniforme, depois DV1 na posição 9 (R3), depois as posições 10 e 11 sorteadas de forma uniforme, depois DV2 na posição 12 (R4). O roteiro não diz o que são as posições 10 e 11; elas fazem parte do número e da soma do DV2, então sorteá-las de forma uniforme é escolha nossa. O valor passa em `isValid` nos dois modos. Forma canônica (12 dígitos), salvo `formatted: true`, que dá a máscara de R7. Só a forma comercial é gerada. Outras UFs dão `unsupported` (R1) | generate | R3, R4, R7; C-SIG-5 (dado de teste, pode ser um cadastro real) | convention | n/a |
 
 ### Algoritmo, passo a passo
 
@@ -170,7 +171,7 @@ Cada linha é um caso em `contract.json`, com o id dele. A coluna "Tipo de caso"
 | `ie.parse.0009` | 257 × `1`, `XX` | parse | `invalid_argument` | R1 | convention | C-SIG-12 |
 | `ie.parse.0010` | `null`, `MG` | parse | `unsupported` | R1 | convention | C-SIG-12 |
 
-Propriedades de ida e volta (C-SIG-3), que os casos acima já cobrem para cada entrada: `parse(format(x)) == parse(x)`, e `isValid(x) == isValid(parse(x)) == isValid(format(parse(x)))`. Por exemplo, `ie.format.0003` e `ie.parse.0002` juntos mostram `format(parse("P-01100424.3/002")) = "P-01100424.3/002"`. As propriedades como casos `property` (`formatParseRoundTrip`, `generateIsValid`) esperam `ie.generate`, que está pendente.
+Propriedades de ida e volta (C-SIG-3), que os casos acima já cobrem para cada entrada: `parse(format(x)) == parse(x)`, e `isValid(x) == isValid(parse(x)) == isValid(format(parse(x)))`. Por exemplo, `ie.format.0003` e `ie.parse.0002` juntos mostram `format(parse("P-01100424.3/002")) = "P-01100424.3/002"`. As propriedades como casos `property` (`formatParseRoundTrip`, `generateIsValid`) precisam de casos de contrato, que esta mudança não acrescenta (item 7).
 
 ## Pontos em aberto
 
@@ -180,5 +181,5 @@ Propriedades de ida e volta (C-SIG-3), que os casos acima já cobrem para cada e
 4. **Modo em SP.** `strict` e `permissive` dão o mesmo resultado (R8), porque o roteiro vigente emite as duas formas. A forma rural depende só do roteiro impresso de 2023. Se a CAT 153/2011 (não lida) disser que o cadastro de produtor deixou de ser emitido, R8 muda, com DEC.
 5. **Fonte oficial de SP.** A regra de SP é `consensus` (DEC-59). Para virar `official`, é preciso ler um ato da SEFAZ-SP: CAT 141/2010, CAT 153/2011, ou a rotina de consistência da SEFAZ-SP (`portal.fazenda.sp.gov.br/servicos/icms/Paginas/sintegra-rotina-consistencia.aspx`), citada em `ie-comparison` mas sem id em `sources.json`. Este documento não cria o id: ver o relatório do piloto.
 6. **Erros de impressão.** O passo b do item I diz `118` (a soma é 125). A última linha do item II diz `P-011000424.3/002`, com um zero a mais. Nenhum dos dois é caso de teste.
-7. **`ie.generate`** está pendente. Quando for escrito, os casos `property` de round trip e de "todo valor gerado é válido" entram aqui.
+7. **`ie.generate` (R10) escrito.** Os casos `property` (todo valor gerado é válido; `formatParseRoundTrip`) entram como casos de contrato numa mudança posterior. Este documento não acrescenta caso de contrato.
 8. **Máscara com `d` no lugar de `P`** é uma escolha de formato do contrato (ver R7 e Normalização). A máscara impressa é `P-dddddddd.d/ddd`.
