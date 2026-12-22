@@ -3394,6 +3394,96 @@
       "citedBy": []
     },
     {
+      "id": "cep-go-xutils",
+      "title": "go-xutils, cep_const.go (CEP ranges as CSV, state and city rows)",
+      "issuer": "thiagozs/go-xutils (MIT, Thiago Zilli Sarmento)",
+      "tier": 2,
+      "status": "read",
+      "url": "https://github.com/thiagozs/go-xutils/blob/91f42d4b1ca65e7a8b016ac7da4d17260dbb497b/cep/cep_const.go",
+      "note": "Read at commit 91f42d4 (2026-08-27). Fetched 2026-12-22, sha256 948829017be7a6d8ec8179fa7b35d27ee6c9fcda4c67e7c7c84ab9586336ec73. The code file is not bundled: it embeds the tamnil gist CSV (no licence). Comparison only (DEC-151); not a basis of the table.",
+      "citedBy": []
+    },
+    {
+      "id": "cep-brazilian-utils",
+      "title": "brazilian-utils, CEP_RANGES (state ranges)",
+      "issuer": "brazilian-utils/javascript (MIT, Hyan Mandian)",
+      "tier": 2,
+      "status": "read",
+      "url": "https://github.com/brazilian-utils/javascript/blob/0f0f9a1539d7263a08e245e9b03f8f7dffc7cd9e/src/_internals/constants/cep-ranges.ts",
+      "note": "Read at commit 0f0f9a1 (2026-10-09). Fetched 2026-12-22, sha256 a80bbcebe2acf4fbe62efafb87ba49624e5ba50c7917c2b65dda1ba2ffab6a9. Its header says the ranges are based on the tamnil gist. Not bundled. Comparison only (DEC-151); not a basis of the table.",
+      "citedBy": []
+    },
+    {
+      "id": "cep-massa-br",
+      "title": "massa-br, UFS table (CEP ranges per UF, test data generator)",
+      "issuer": "oazevedolucas/massa-br (MIT)",
+      "tier": 2,
+      "status": "read",
+      "url": "https://github.com/oazevedolucas/massa-br/blob/af5c55c5f02ccb9a25b5216c528b02e5132f1241/index.js",
+      "note": "Read at commit af5c55c (2026-07-15). Fetched 2026-12-22, sha256 120b58792acead064a7c6ae4f3ff0e6952ba41477c491321049dc57e1081b709. A test data generator. Its table has one range for AM, DF and GO where the other lists have two, and RR ends at 69389999. Its package.json says MIT; the author field is a placeholder. Not bundled. Comparison only (DEC-151); not a basis of the table.",
+      "citedBy": []
+    },
+    {
+      "id": "cep-kennyaires",
+      "title": "faixas-de-cep-cidades-do-brasil (CEP ranges per city, JSON lines)",
+      "issuer": "kennyaires (MIT, Kenny Aires)",
+      "tier": 2,
+      "status": "read",
+      "url": "https://github.com/kennyaires/faixas-de-cep-cidades-do-brasil/blob/161bb8671e582c299227c0280e7222f8cc85541a/faixas-de-cep.jl",
+      "note": "Read at commit 161bb86 (2021-12-24). Fetched 2026-12-22, sha256 3117d0fbebf5f0a4e6e251afbf61be26554e769b6223b4575bafc8226bb88305. City rows only. Not bundled. Comparison only (DEC-151); not a basis of the table.",
+      "citedBy": []
+    },
+    {
+      "id": "cep-tamnil-gist",
+      "title": "tamnil gist, ceps.csv (CEP ranges per city and state)",
+      "issuer": "tamnil (GitHub gist)",
+      "tier": 2,
+      "status": "read",
+      "url": "https://gist.github.com/tamnil/792a6a66f6df9fc028041587cfca0c3d",
+      "note": "Read via the GitHub API (updated 2026-12-08). Fetched 2026-12-22, sha256 bbbe5b69ca012af52183064117f0972cb204a6bdfbd45e2cbcf5ef8c58e63aee. No licence stated, so the file is not bundled and not a licence basis. It is the origin of cep-go-xutils and cep-brazilian-utils. Comparison only (DEC-151); not a basis of the table.",
+      "citedBy": []
+    },
+    {
+      "id": "cep-crosscheck-sites",
+      "title": "Official tribunal and government site pages naming one CEP per state (cross-check)",
+      "issuer": "Various (TJ, TRE, TRF, CNJ, Diário Oficial AC)",
+      "tier": 1,
+      "status": "cited",
+      "url": "https://www.cnj.jus.br/poder-judiciario/tribunais/",
+      "note": "One CEP per state, printed on an official site (URLs in spec/data/cep-ranges.json, crossCheck). Read as search results only, not fetched or archived. Two states use archived documents instead (DF: stf-adi-3940; RJ: obmep-cpf). Checks block membership only.",
+      "citedBy": []
+    },
+    {
+      "id": "receita-cnpj-estabelecimentos",
+      "title": "Receita Federal, CNPJ open data: Estabelecimentos (CEP and UF of each establishment)",
+      "issuer": "Receita Federal do Brasil",
+      "tier": 2,
+      "status": "read",
+      "url": "https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9",
+      "note": "Read: Estabelecimentos1.zip in folder 2026-12 (file dated 2026-12-13), sha256 1fe1f3991a319e81ba7fbe0f01931b5b3d1956737391d9aae85ba3193fb3fd2b. CEP is field 19 and UF field 20 of the layout (checked on sample rows). Only totals per CEP block and UF are committed (spec/evidence/cep-receita/). The licence on the dataset page did not render; see receita-dados-publicos-cnpj.",
+      "citedBy": []
+    },
+    {
+      "id": "receita-dados-publicos-cnpj",
+      "title": "Receita Federal, Dados Públicos CNPJ page (footer licence)",
+      "issuer": "Receita Federal do Brasil",
+      "tier": 2,
+      "status": "read",
+      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/cadastros/consultas/dados-publicos-cnpj",
+      "note": "Read (archived). The footer says all content is published under Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (CC BY-ND 3.0). The dataset text did not render, so the licence of the CNPJ files themselves is not confirmed.",
+      "citedBy": []
+    },
+    {
+      "id": "cnes-base-dados",
+      "title": "DATASUS, CNES base de dados (health establishments: CEP and municipality code)",
+      "issuer": "DATASUS, Ministério da Saúde",
+      "tier": 2,
+      "status": "read",
+      "url": "ftp://ftp.datasus.gov.br/cnes/BASE_DE_DADOS_CNES_202611.ZIP",
+      "note": "Read: BASE_DE_DADOS_CNES_202611.ZIP (751,666,022 bytes, sha256 195da42e5fc708ce6939f6d939d79a26f2dfec8d3824a8ae6105a4bd49695e44). Table tbEstabelecimento202611.csv: CO_CEP is the CEP; the first two digits of CO_UNIDADE give the UF (a 6-digit municipality code follows). Only totals per CEP block and UF are committed (spec/evidence/cep-receita/). Licence not found on the DATASUS pages checked.",
+      "citedBy": []
+    },
+    {
       "id": "mte-cbo-ocupacao",
       "title": "MTE CBO 2002 ocupações (CSV)",
       "issuer": "MTE",
