@@ -10,7 +10,7 @@ The repo is public and will use self-hosted runners. The rule: **code from a pul
 | `pull_request` from a branch in this repo | GitHub-hosted only | read-only | none |
 | `push` to `main` | self-hosted when `vars.TRUSTED_RUNNER_LABEL` is set, else GitHub-hosted | `contents: read` | none |
 | `schedule`, `workflow_dispatch` on `main` (mutation) | self-hosted when the label is set | `contents: read`; the issue job adds `issues: write` | none |
-| release (future) | self-hosted or GitHub-hosted | widened per job | only in the `release` environment, after a required review |
+| release (`release.yml`, tags `<id>-v<version>`) | GitHub-hosted only | widened per job | only in the `release` or `release-apis` environment, after a required review |
 
 Same-repo pull requests stay on GitHub-hosted runners on purpose. The runner group can only allow or deny by workflow ref, and a fork pull request and a same-repo pull request share the same ref shape (`refs/pull/N/merge`). Allowing one would allow the other. Members lose nothing: the same checks run on GitHub-hosted runners.
 
@@ -28,7 +28,7 @@ A fork can edit any workflow file in its pull request, so no single line in a wo
 6. **No secrets in pull request workflows.** None of `ci.yml`, `codeql.yml`, `spec.yml` reads a secret. Fork pull requests get no secrets from GitHub anyway; the rule keeps same-repo pull requests the same.
 7. **Release secrets behind a reviewer.** Publishing credentials (npm, crates.io, PyPI, Maven Central, NuGet, Packagist, RubyGems, pub.dev, Hex) will live only in the `release` environment, which requires Pietro's review and deploys only from tags. Prefer OIDC trusted publishing where the registry supports it (npm, PyPI, crates.io, RubyGems, NuGet), so there is no long-lived secret at all.
 
-Until that job exists, every package manifest refuses to publish: `private` (npm), `publish = false` (Cargo), `Private :: Do Not Upload` (PyPI), `maven.deploy.skip`, `IsPackable` false (NuGet), an `allowed_push_host` that is not a URL (RubyGems), `publish_to: none` (pub.dev), and no description or licence (Hex). `composer.json` has no such field, because Packagist reads the public repository: **do not register the PHP packages on Packagist before a release decision.** Go has no manifest field either: a version tag is the release.
+`release.yml` runs the release. Its guard job (`scripts/release_guard.py`) refuses a tag unless its id is in `release/allowed.json` and the manifest guard below is gone. Until then every package manifest refuses to publish: `private` (npm), `publish = false` (Cargo), `Private :: Do Not Upload` (PyPI), `maven.deploy.skip`, `IsPackable` false (NuGet), an `allowed_push_host` that is not a URL (RubyGems), `publish_to: none` (pub.dev), and no description or licence (Hex). `composer.json` has no such field, because Packagist reads the public repository: **do not register the PHP packages on Packagist before a release decision.** Go has no manifest field either: a version tag is the release.
 
 ## 3. Supply chain
 

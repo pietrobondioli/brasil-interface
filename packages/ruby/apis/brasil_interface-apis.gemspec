@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = "brasil_interface-apis"
-  spec.version = "0.1.0"
+  spec.version = "0.1.0" # x-release-please-version
   spec.summary = "Network clients for Brazilian public data: BCB SGS and IBGE."
   spec.authors = ["Pietro Bondioli"]
   spec.required_ruby_version = ">= 3.2"

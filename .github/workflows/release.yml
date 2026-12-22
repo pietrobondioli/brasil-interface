@@ -1,0 +1,411 @@
+# Release: a tag `<id>-v<version>` publishes one package (docs/ci-security.md).
+#
+# Trust model:
+# - Only a tag starts this workflow. Pull requests never run it, so no fork reaches a secret.
+# - The guard job holds no secret. It refuses the release unless the id is in release/allowed.json and the
+#   publish guard in the manifest is gone. While the guards are on, nothing publishes.
+# - Each publish job runs in the `release` environment. A required reviewer approves it, and only then do its
+#   secrets exist. Each job runs on a GitHub-hosted runner, never the self-hosted one.
+# - Each job widens the token only for its own steps. Publishing uses OIDC where the registry supports it.
+# - Every action is pinned to a full commit SHA.
+# - Each job builds the package, writes an SBOM, attests the build with a provenance statement, then publishes.
+#
+# Hex has no trusted publishing and uses HEX_API_KEY. Packagist is reached by pushing a split mirror repo.
+name: Release
+
+on:
+  push:
+    tags:
+      - "*-v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    name: Guard
+    runs-on: ubuntu-latest
+    outputs:
+      id: ${{ steps.guard.outputs.id }}
+      registry: ${{ steps.guard.outputs.registry }}
+      dir: ${{ steps.guard.outputs.dir }}
+      version: ${{ steps.guard.outputs.version }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: guard
+        env:
+          TAG: ${{ github.ref_name }}
+        run: python3 -I scripts/release_guard.py "$TAG" >> "$GITHUB_OUTPUT"
+
+  npm:
+    name: npm
+    needs: guard
+    if: needs.guard.outputs.registry == 'npm'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read # read the tagged source
+      id-token: write # OIDC token for trusted publishing
+      attestations: write # store the build provenance attestation
+    env:
+      DIST: ${{ github.workspace }}/dist
+      DIR: ${{ needs.guard.outputs.dir }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      # Trusted publishing needs npm 11.5.1 or later. Node 24 ships a newer npm; fail if it does not.
+      - run: npm --version | awk -F. '{ exit !($1 > 11 || ($1 == 11 && $2 >= 5)) }'
+      - run: npm ci && npm run build
+        working-directory: packages/ts
+      - run: mkdir -p "$DIST" && npm pack --pack-destination "$DIST" --silent
+        working-directory: ${{ env.DIR }}
+      - uses: anchore/sbom-action@e11c554f704a0b820cbf8c51673f6945e0731532 # v0.20.0
+        with:
+          path: ${{ env.DIST }}
+          format: cyclonedx-json
+          output-file: ${{ runner.temp }}/sbom.cdx.json
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3.0.0
+        with:
+          subject-path: ${{ env.DIST }}/*.tgz
+      - name: Publish with trusted publishing
+        run: npm publish "$DIST"/*.tgz --provenance --access public
+        working-directory: ${{ env.DIR }}
+
+  pypi:
+    name: PyPI
+    needs: guard
+    if: needs.guard.outputs.registry == 'pypi'
+    runs-on: ubuntu-latest
+    # PyPI allows one pending publisher per environment name, so the apis package has its own environment.
+    # Both environments need the same protection: Pietro as required reviewer, tags only.
+    environment: ${{ needs.guard.outputs.id == 'python-apis' && 'release-apis' || 'release' }}
+    permissions:
+      contents: read # read the tagged source
+      id-token: write # OIDC token for trusted publishing
+      attestations: write # store the build provenance attestation
+    env:
+      DIST: ${{ github.workspace }}/dist
+      DIR: ${{ needs.guard.outputs.dir }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: false
+      - run: uv build --out-dir "$DIST"
+        working-directory: ${{ env.DIR }}
+      - uses: anchore/sbom-action@e11c554f704a0b820cbf8c51673f6945e0731532 # v0.20.0
+        with:
+          path: ${{ env.DIST }}
+          format: cyclonedx-json
+          output-file: ${{ runner.temp }}/sbom.cdx.json
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3.0.0
+        with:
+          subject-path: ${{ env.DIST }}/*
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: ${{ env.DIST }}
+
+  crates:
+    name: crates.io
+    needs: guard
+    if: needs.guard.outputs.registry == 'crates'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read # read the tagged source
+      id-token: write # OIDC token for trusted publishing
+      attestations: write # store the build provenance attestation
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/cargo-target
+      DIR: ${{ needs.guard.outputs.dir }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: rust-lang/crates-io-auth-action@63a7064947ceca9989005e118db3a5fecdc9259f # v1.0.0
+        id: auth
+      - run: cargo package --locked
+        working-directory: ${{ env.DIR }}
+      - uses: anchore/sbom-action@e11c554f704a0b820cbf8c51673f6945e0731532 # v0.20.0
+        with:
+          path: ${{ env.CARGO_TARGET_DIR }}/package
+          format: cyclonedx-json
+          output-file: ${{ runner.temp }}/sbom.cdx.json
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3.0.0
+        with:
+          subject-path: ${{ env.CARGO_TARGET_DIR }}/package/*.crate
+      - name: Publish
+        run: cargo publish --locked
+        working-directory: ${{ env.DIR }}
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+  rubygems:
+    name: RubyGems
+    needs: guard
+    if: needs.guard.outputs.registry == 'rubygems'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read # read the tagged source
+      id-token: write # OIDC token for trusted publishing
+      attestations: write # store the build provenance attestation
+    env:
+      DIST: ${{ github.workspace }}/dist
+      DIR: ${{ needs.guard.outputs.dir }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: rubygems/configure-rubygems-credentials@bc6dd217f8a4f919d6835fcfefd470ef821f5c44 # v1.0.0
+        with:
+          role-to-assume: ${{ vars.RUBYGEMS_ROLE }}
+      - run: mkdir -p "$DIST" && gem build ./*.gemspec && mv ./*.gem "$DIST"/
+        working-directory: ${{ env.DIR }}
+      - uses: anchore/sbom-action@e11c554f704a0b820cbf8c51673f6945e0731532 # v0.20.0
+        with:
+          path: ${{ env.DIST }}
+          format: cyclonedx-json
+          output-file: ${{ runner.temp }}/sbom.cdx.json
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3.0.0
+        with:
+          subject-path: ${{ env.DIST }}/*.gem
+      - name: Publish
+        run: for gem in "$DIST"/*.gem; do gem push "$gem"; done
+        working-directory: ${{ env.DIR }}
+
+  nuget:
+    name: NuGet
+    needs: guard
+    if: needs.guard.outputs.registry == 'nuget'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read # read the tagged source
+      id-token: write # OIDC token for trusted publishing
+      attestations: write # store the build provenance attestation
+    env:
+      DIST: ${{ github.workspace }}/dist
+      DIR: ${{ needs.guard.outputs.dir }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d # v5.0.0
+        with:
+          dotnet-version: 10.0.x
+      - id: login
+        uses: NuGet/login@ebc737b6fc418a6ca0073cf116ec8dc156d8b81e # v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - run: dotnet restore --locked-mode && dotnet pack --no-restore -c Release -o "$DIST"
+        working-directory: ${{ env.DIR }}
+      - uses: anchore/sbom-action@e11c554f704a0b820cbf8c51673f6945e0731532 # v0.20.0
+        with:
+          path: ${{ env.DIST }}
+          format: cyclonedx-json
+          output-file: ${{ runner.temp }}/sbom.cdx.json
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3.0.0
+        with:
+          subject-path: ${{ env.DIST }}/*.nupkg
+      - name: Publish
+        run: dotnet nuget push "$DIST"/*.nupkg --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json
+        working-directory: ${{ env.DIR }}
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+
+  maven:
+    name: Maven Central
+    needs: guard
+    if: needs.guard.outputs.registry == 'maven'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read # read the tagged source
+      id-token: write # OIDC token for trusted publishing
+      attestations: write # store the build provenance attestation
+    env:
+      DIR: ${{ needs.guard.outputs.dir }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
+        with:
+          distribution: temurin
+          java-version: 21
+          server-id: central
+          server-username: MAVEN_CENTRAL_USERNAME
+          server-password: MAVEN_CENTRAL_PASSWORD
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+      # The parent pom is a dependency of both Java artifacts. It is released once, with java, before java-apis.
+      - name: Release the parent pom
+        if: needs.guard.outputs.id == 'java'
+        run: mvn -q -B -Prelease deploy
+        working-directory: packages/java/parent
+      - name: Publish
+        run: mvn -q -B -Prelease deploy
+        working-directory: ${{ env.DIR }}
+      - uses: anchore/sbom-action@e11c554f704a0b820cbf8c51673f6945e0731532 # v0.20.0
+        with:
+          path: ${{ env.DIR }}/target
+          format: cyclonedx-json
+          output-file: ${{ runner.temp }}/sbom.cdx.json
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3.0.0
+        with:
+          subject-path: ${{ env.DIR }}/target/*.jar
+
+  pub:
+    name: pub.dev
+    needs: guard
+    if: needs.guard.outputs.registry == 'pub'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read # read the tagged source
+      id-token: write # OIDC token for trusted publishing
+      attestations: write # store the build provenance attestation
+    env:
+      DIST: ${{ github.workspace }}/dist
+      DIR: ${{ needs.guard.outputs.dir }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@e51d8e571e22473a2ddebf0ef8a2123f0ab2c02c # v1.7.1
+        with:
+          sdk: stable
+      # Publish from a copy outside the checkout. The .pubignore in packages/dart hides apis/ from the core
+      # package, and apis/ inherits the same file, so its pubspec and README are missing from the checkout.
+      # A copy in $RUNNER_TEMP has no inherited ignore rules, so both packages publish from it.
+      - name: Copy the package out of the checkout
+        run: cp -R "$DIR" "$RUNNER_TEMP/publish"
+      - name: Dry run
+        run: dart pub publish --dry-run
+        working-directory: ${{ runner.temp }}/publish
+      - run: mkdir -p "$DIST" && tar -czf "$DIST/package.tar.gz" -C "$RUNNER_TEMP/publish" .
+      - uses: anchore/sbom-action@e11c554f704a0b820cbf8c51673f6945e0731532 # v0.20.0
+        with:
+          path: ${{ env.DIST }}
+          format: cyclonedx-json
+          output-file: ${{ runner.temp }}/sbom.cdx.json
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3.0.0
+        with:
+          subject-path: ${{ env.DIST }}/package.tar.gz
+      - name: Publish with automated publishing
+        run: dart pub publish --force
+        working-directory: ${{ runner.temp }}/publish
+
+  hex:
+    name: Hex
+    needs: guard
+    if: needs.guard.outputs.registry == 'hex'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read # read the tagged source
+      attestations: write # store the build provenance attestation
+    env:
+      DIST: ${{ github.workspace }}/dist
+      DIR: ${{ needs.guard.outputs.dir }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
+        with:
+          elixir-version: "1.18"
+          otp-version: "27"
+      - run: mix deps.get && mkdir -p "$DIST" && mix hex.build && mv ./*.tar "$DIST"/
+        working-directory: ${{ env.DIR }}
+      - uses: anchore/sbom-action@e11c554f704a0b820cbf8c51673f6945e0731532 # v0.20.0
+        with:
+          path: ${{ env.DIST }}
+          format: cyclonedx-json
+          output-file: ${{ runner.temp }}/sbom.cdx.json
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3.0.0
+        with:
+          subject-path: ${{ env.DIST }}/*.tar
+      - name: Publish with the Hex key
+        run: mix hex.publish --yes
+        working-directory: ${{ env.DIR }}
+        env:
+          HEX_API_KEY: ${{ secrets.HEX_API_KEY }}
+
+  packagist:
+    name: Packagist mirror
+    needs: guard
+    if: needs.guard.outputs.registry == 'packagist'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read # read the tagged source
+    env:
+      ID: ${{ needs.guard.outputs.id }}
+      VERSION: ${{ needs.guard.outputs.version }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # Packagist reads a repo whose root holds composer.json. The split commit moves the package folder to the root
+      # of a mirror repo, and the version tag is pushed there without the id prefix.
+      - name: Split the package and push the mirror
+        env:
+          MIRROR_TOKEN: ${{ secrets.PHP_MIRROR_TOKEN }}
+        run: |
+          set -euo pipefail
+          case "$ID" in
+            php) prefix=packages/php; mirror=brasil-interface-php ;;
+            php-apis) prefix=packages/php/apis; mirror=brasil-interface-php-apis ;;
+          esac
+          split=$(git subtree split --prefix="$prefix")
+          git cat-file -e "$split:composer.json"
+          auth=$(printf 'x-access-token:%s' "$MIRROR_TOKEN" | base64 -w0)
+          remote="https://github.com/pietrobondioli/$mirror.git"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" push "$remote" "$split:refs/heads/main"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" push "$remote" "$split:refs/tags/v$VERSION"

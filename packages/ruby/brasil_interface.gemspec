@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = "brasil_interface"
-  spec.version = "0.1.0"
+  spec.version = "0.1.0" # x-release-please-version
   spec.summary = "Brazilian document validators: CPF family (CPF, CNPJ, PIS, CNH, voter ID, RENAVAM)."
   spec.authors = ["Pietro Bondioli"]
   spec.required_ruby_version = ">= 3.2"
