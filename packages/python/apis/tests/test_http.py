@@ -1,6 +1,7 @@
 # Copyright 2023-2026 Pietro Bondioli
 """The client's HTTP: options, Retry-After forms, retries, redirects and the whole-reply timeout."""
 
+import calendar
 import email.utils
 import socket
 import time
@@ -44,7 +45,7 @@ def failure(call: Callable[[], object]) -> BrasilInterfaceApiError:
 
 @pytest.mark.parametrize(
     ("header", "expected"),
-    [("30", 30), ("0", 0), ("soon", None), ("", None), (None, None)],
+    [("30", 30), ("0", 0), ("soon", None), ("", None), (None, None), ("\n30", None), ("x7", None)],
 )
 def test_retry_after_seconds_and_garbage(header: str | None, expected: int | None) -> None:
     """Seconds are read as a whole number; anything else in neither form gives no wait."""
@@ -104,6 +105,7 @@ def test_each_http_date_form_in_the_past_gives_zero(form: int) -> None:
         ("Sun, 06 Nov 1994 08:49:37 GMT", 0),
         ("Sun Nov  6 08:49:37 1994", 0),
         ("\t Sun, 06 Nov 1994 08:49:37 GMT \t", 0),  # spaces and tabs around are not part of it
+        ("\n7", None),  # only spaces and tabs are trimmed, not a line break
         (" \t30 \t", 30),
         ("99999999999999999999", None),  # more than 18 digits is no wait at all
         ("Sun, 31 Feb 2027 08:49:37 GMT", None),  # no such day
@@ -154,6 +156,31 @@ def test_each_request_names_the_user_agent(serve: Serve) -> None:
     base, recorder = serve([Answer(200, "{}")])
     get(client(base), "/x?a=1&b=2")
     assert recorder.requests == [("/x?a=1&b=2", f"brasil-interface/{http.VERSION}")]
+
+
+def test_each_request_asks_for_json(serve: Serve) -> None:
+    """The request sends Accept: application/json."""
+    base, recorder = serve([Answer(200, "{}")])
+    get(client(base), "/x")
+    assert recorder.accepts == ["application/json"]
+
+
+def test_a_body_that_is_not_utf8_is_read_with_replacement_characters(serve: Serve) -> None:
+    """A reply body is decoded as UTF-8 with replacements, never a network failure."""
+    base, _ = serve([Answer(200, b'["\xff"]')])
+    assert get(client(base), "/x").text == '["\ufffd"]'
+
+
+@pytest.mark.parametrize(("years", "ahead"), [(50, True), (51, False)])
+def test_a_two_digit_year_is_ahead_for_fifty_years_and_no_more(years: int, *, ahead: bool) -> None:
+    """A two-digit year is ahead up to 50 years on, and reads as 100 years back beyond that."""
+    instant = calendar.timegm((time.gmtime().tm_year + years, 1, 1, 0, 0, 0))
+    wait = http.retry_after(http_dates(instant)[1])
+    if ahead:
+        assert wait is not None
+        assert abs(wait - (instant - time.time())) <= SKEW
+    else:
+        assert wait == 0
 
 
 def test_a_redirect_is_not_followed(serve: Serve) -> None:
@@ -240,20 +267,26 @@ def test_a_base_url_that_is_not_absolute_http_is_refused(base_url: str) -> None:
         ({"base_url": "http://h?"}, "baseUrl", "C-NET-2"),
         ({"base_url": 1}, "baseUrl", "C-OPT-2"),
         ({"user_agent": ""}, "userAgent", "C-NET-2"),
+        ({"user_agent": 2}, "userAgent", "C-OPT-2"),
         ({"timeout": 0}, "timeout", "C-NET-2"),
     ],
 )
 def test_a_bad_option_names_its_spec_field(options: dict[str, Any], field: str, rule: str) -> None:
-    """The error of a bad option names the option by its spec (lowerCamel) name (C-ERR-3)."""
+    """A bad option's error names the option by its spec (lowerCamel) name, and its function."""
     kwargs: dict[str, Any] = {"base_url": None, "timeout": 10, "user_agent": None, **options}
     err = failure(lambda: client_of("test.fn", "http://x", **kwargs))
-    assert (err.kind, err.field, err.rule) == (ApiErrorKind.INVALID_ARGUMENT, field, rule)
+    assert (err.kind, err.function, err.field, err.rule) == (
+        ApiErrorKind.INVALID_ARGUMENT,
+        "test.fn",
+        field,
+        rule,
+    )
 
 
 @pytest.mark.usefixtures("no_waits")
 def test_a_reply_slower_than_the_timeout_is_a_timeout(serve: Serve) -> None:
     """The timeout covers the reply, so a server slow to answer times out."""
-    base, _ = serve([Answer(200, "[]", delay=1.0)])
+    base, _ = serve([Answer(200, "[]", delay=1.5)])
     started = time.monotonic()
     assert failure(lambda: get(client(base, timeout=0.2), "/x")).kind is ApiErrorKind.TIMEOUT
     assert time.monotonic() - started < MAX_SECONDS

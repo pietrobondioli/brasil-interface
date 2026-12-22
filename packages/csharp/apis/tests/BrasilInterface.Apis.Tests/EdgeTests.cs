@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Sockets;
+using System.Text;
 using System.Text.Json.Nodes;
 using BrasilInterface.Apis.Eval;
 using Xunit;
@@ -210,6 +211,36 @@ public class EdgeTests
         }
 
         Assert.Empty(script.Uris);
+    }
+
+    [Fact]
+    public async Task AConnectionIsClosedOnceItsReplyIsRead()
+    {
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        Task<bool> sawClose = Task.Run(async () =>
+        {
+            using TcpClient peer = await listener.AcceptTcpClientAsync().ConfigureAwait(true);
+            using NetworkStream stream = peer.GetStream();
+            var buffer = new byte[4096];
+            _ = await stream.ReadAsync(buffer).ConfigureAwait(true);
+            byte[] reply = Encoding.ASCII.GetBytes("HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n[]");
+            await stream.WriteAsync(reply).ConfigureAwait(true);
+
+            // The client keeps a kept-alive socket until the call ends: its close reaches the peer as end of stream.
+            using var patience = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+            try
+            {
+                return await stream.ReadAsync(buffer, patience.Token).ConfigureAwait(true) == 0;
+            }
+            catch (OperationCanceledException)
+            {
+                return false;
+            }
+        });
+
+        Assert.Empty(await Ibge.ListRegionsAsync(new ClientOptions { BaseUrl = new Uri($"http://127.0.0.1:{Port(listener)}/") }));
+        Assert.True(await sawClose.ConfigureAwait(true));
     }
 
     private static int Port(TcpListener listener) => ((IPEndPoint)listener.LocalEndpoint).Port;

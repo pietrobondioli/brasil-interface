@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 using System.Net;
 using System.Net.Sockets;
@@ -394,5 +395,77 @@ public class ClientTests
             Assert.Equal(ApiErrorKind.Upstream, error.Kind);
             Assert.Equal(1, await server.ConfigureAwait(true));
         }
+    }
+
+    [Fact]
+    public async Task TheRequestAsksForJson()
+    {
+        using var script = new Script(Script.Reply(200, "[]"));
+        await Ibge.ListRegionsAsync(null, script.Http);
+        Assert.Equal("application/json", script.Accepts.Single());
+    }
+
+    [Theory]
+    [InlineData(200)]
+    [InlineData(299)]
+    public async Task AnyTwoHundredIsASuccess(int status)
+    {
+        using var script = new Script(Script.Reply(status, "[]"));
+        Assert.Empty(await Ibge.ListRegionsAsync(null, script.Http));
+        Assert.Single(script.Uris);
+    }
+
+    [Fact]
+    public async Task A300IsAnUpstreamErrorAtOnce()
+    {
+        using var script = new Script(Script.Reply(300, "[]"));
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.ListRegionsAsync(null, script.Http));
+        Assert.Equal(ApiErrorKind.Upstream, error.Kind);
+        Assert.Single(script.Uris);
+    }
+
+    [Fact]
+    public async Task TheRetriesWaitOneSecondThenTwo()
+    {
+        using var script = new Script(Script.Reply(503, ""), Script.Reply(503, ""), Script.Reply(200, "[]"));
+        var clock = Stopwatch.StartNew();
+        Assert.Empty(await Ibge.ListRegionsAsync(null, script.Http));
+        Assert.True(clock.Elapsed >= TimeSpan.FromSeconds(2.9), $"waited {clock.Elapsed}");
+        Assert.Equal(3, script.Uris.Count);
+    }
+
+    [Fact]
+    public async Task TheCallersCancellationIsNotATimeout()
+    {
+        using var cancel = new CancellationTokenSource();
+        using var script = new Script(
+            Script.Fail(new HttpRequestException("refused")),
+            Script.Fail(new HttpRequestException("refused")),
+            async (_, token) =>
+            {
+                await cancel.CancelAsync().ConfigureAwait(true);
+                throw new OperationCanceledException(token);
+            });
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Ibge.ListRegionsAsync(null, script.Http, cancel.Token));
+        Assert.Equal(3, script.Uris.Count);
+    }
+
+    [Fact]
+    public void EveryMonthNameIsReadInAnHttpDate()
+    {
+        for (int month = 1; month <= 12; month++)
+        {
+            string text = new DateTime(1994, month, 6, 8, 49, 37).ToString("ddd, dd MMM yyyy HH:mm:ss 'GMT'", CultureInfo.InvariantCulture);
+            Assert.Equal(TimeSpan.Zero, Http.RetryAfterOf(text));
+        }
+    }
+
+    [Fact]
+    public void ATwoDigitYearFiftyYearsAheadIsStillAhead()
+    {
+        // Fifty years on is the last year the two-digit rule reads as ahead. One more reads as fifty years back (C-NET-3).
+        string fiftyYearsOn = DateTime.UtcNow.AddYears(50).ToString("dddd, dd-MMM-yy HH:mm:ss 'GMT'", CultureInfo.InvariantCulture);
+        TimeSpan? wait = Http.RetryAfterOf(fiftyYearsOn);
+        Assert.True(wait is { } span && span > TimeSpan.FromDays(49 * 365), $"wait was {wait}");
     }
 }
