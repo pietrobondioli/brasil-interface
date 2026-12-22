@@ -2676,7 +2676,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "official",
    "sourceStatus": "read",
    "sources": [
@@ -2701,7 +2701,7 @@
    "sources": [
     "conv-icms-142-2018"
    ],
-   "note": "Code list after parsing annexes."
+   "note": "Blocked: cest.R5/R6 need the item data table of the Convênio ICMS 142/2018 (rules.en.md open point 1). Not contracted in this wave."
   },
   {
    "id": "cest.isValid",
@@ -2720,7 +2720,7 @@
    "sources": [
     "conv-icms-142-2018"
    ],
-   "note": "Code list after parsing annexes."
+   "note": "Blocked: cest.R5/R6 need the item data table of the Convênio ICMS 142/2018 (rules.en.md open point 1). Not contracted in this wave."
   },
   {
    "id": "cest.parse",
@@ -2733,7 +2733,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "official",
    "sourceStatus": "read",
    "sources": [
@@ -2752,7 +2752,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "official",
    "sourceStatus": "read",
    "sources": [
@@ -2772,7 +2772,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "official",
    "sourceStatus": "read",
    "sources": [
@@ -2792,7 +2792,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "official",
    "sourceStatus": "read",
    "sources": [
@@ -2812,7 +2812,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "official",
    "sourceStatus": "read",
    "sources": [
@@ -3024,7 +3024,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "official",
    "sourceStatus": "read",
    "sources": [
@@ -3043,7 +3043,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "official",
    "sourceStatus": "read",
    "sources": [
@@ -4658,6 +4658,22 @@
    "usedBy": [
     "municipality.*",
     "areaCode.*"
+   ],
+   "partialHolds": [],
+   "status": "ship",
+   "hold": null,
+   "doc": "written",
+   "provenance": "official"
+  },
+  {
+   "id": "data.cfop",
+   "table": "CFOP codes (619 rows: printed code, wording in force, direction and destination)",
+   "sources": [
+    "confaz-cfop-1-6-24"
+   ],
+   "licence": "Public normative text (CONFAZ), licence not stated in the file",
+   "usedBy": [
+    "cfop.*"
    ],
    "partialHolds": [],
    "status": "ship",

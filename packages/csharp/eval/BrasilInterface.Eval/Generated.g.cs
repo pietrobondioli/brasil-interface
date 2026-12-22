@@ -24,6 +24,12 @@ internal delegate bool PinCepIsValid(string? value);
 internal delegate string PinCepFormat(string? value);
 internal delegate string PinCepGenerate();
 internal delegate string PinCepGenerateWithOptions(Cep.GenerateOptions? options);
+internal delegate string PinCestFormat(string? value);
+internal delegate string PinCestParse(string? value);
+internal delegate bool PinCfopIsValid(string? value);
+internal delegate string PinCfopFormat(string? value);
+internal delegate string PinCfopParse(string? value);
+internal delegate CfopInfo? PinCfopGet(string? value);
 internal delegate bool PinCnhIsValid(string? value);
 internal delegate string PinCnhParse(string? value);
 internal delegate string PinCnhGenerate();
@@ -42,6 +48,8 @@ internal delegate string PinCpfParse(string? value);
 internal delegate string PinCpfGenerate();
 internal delegate string PinCpfGenerateWithOptions(Cpf.GenerateOptions? options);
 internal delegate CpfInfo PinCpfGetInfo(string? value);
+internal delegate bool PinCsosnIsValid(string? value);
+internal delegate bool PinCstIsValid(string? value);
 internal delegate string PinCurrencyFormat(string? value);
 internal delegate string PinCurrencyConvertToWords(string? value);
 internal delegate string PinCurrencyConvertToWordsWithOptions(string? value, Currency.ConvertToWordsOptions? options);
@@ -116,6 +124,12 @@ internal static class Pins
     internal static readonly PinCepFormat CepFormat = Cep.Format;
     internal static readonly PinCepGenerate CepGenerate = Cep.Generate;
     internal static readonly PinCepGenerateWithOptions CepGenerateWithOptions = Cep.Generate;
+    internal static readonly PinCestFormat CestFormat = Cest.Format;
+    internal static readonly PinCestParse CestParse = Cest.Parse;
+    internal static readonly PinCfopIsValid CfopIsValid = Cfop.IsValid;
+    internal static readonly PinCfopFormat CfopFormat = Cfop.Format;
+    internal static readonly PinCfopParse CfopParse = Cfop.Parse;
+    internal static readonly PinCfopGet CfopGet = Cfop.Get;
     internal static readonly PinCnhIsValid CnhIsValid = Cnh.IsValid;
     internal static readonly PinCnhParse CnhParse = Cnh.Parse;
     internal static readonly PinCnhGenerate CnhGenerate = Cnh.Generate;
@@ -134,6 +148,8 @@ internal static class Pins
     internal static readonly PinCpfGenerate CpfGenerate = Cpf.Generate;
     internal static readonly PinCpfGenerateWithOptions CpfGenerateWithOptions = Cpf.Generate;
     internal static readonly PinCpfGetInfo CpfGetInfo = Cpf.GetInfo;
+    internal static readonly PinCsosnIsValid CsosnIsValid = Csosn.IsValid;
+    internal static readonly PinCstIsValid CstIsValid = Cst.IsValid;
     internal static readonly PinCurrencyFormat CurrencyFormat = Currency.Format;
     internal static readonly PinCurrencyConvertToWords CurrencyConvertToWords = Currency.ConvertToWords;
     internal static readonly PinCurrencyConvertToWordsWithOptions CurrencyConvertToWordsWithOptions = Currency.ConvertToWords;
@@ -212,6 +228,12 @@ internal static class Registry
             ["cep.format"] = [],
             ["cep.generate"] = ["formatted"],
             ["cep.isValid"] = [],
+            ["cest.format"] = [],
+            ["cest.parse"] = [],
+            ["cfop.format"] = [],
+            ["cfop.get"] = [],
+            ["cfop.isValid"] = [],
+            ["cfop.parse"] = [],
             ["cnh.generate"] = [],
             ["cnh.isValid"] = [],
             ["cnh.parse"] = [],
@@ -227,6 +249,8 @@ internal static class Registry
             ["cpf.getInfo"] = [],
             ["cpf.isValid"] = [],
             ["cpf.parse"] = [],
+            ["csosn.isValid"] = [],
+            ["cst.isValid"] = [],
             ["currency.convertToWords"] = ["fourteen"],
             ["currency.format"] = [],
             ["date.getHolidays"] = ["uf"],
@@ -290,6 +314,12 @@ internal static class Registry
             ["cep.isValid"] = r => Cep.IsValid(Args.Str(r, 0)),
             ["cep.format"] = r => Cep.Format(Args.Str(r, 0)),
             ["cep.generate"] = r => Cep.Generate(new Cep.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
+            ["cest.format"] = r => Cest.Format(Args.Str(r, 0)),
+            ["cest.parse"] = r => Cest.Parse(Args.Str(r, 0)),
+            ["cfop.isValid"] = r => Cfop.IsValid(Args.Str(r, 0)),
+            ["cfop.format"] = r => Cfop.Format(Args.Str(r, 0)),
+            ["cfop.parse"] = r => Cfop.Parse(Args.Str(r, 0)),
+            ["cfop.get"] = r => Cfop.Get(Args.Str(r, 0)),
             ["cnh.isValid"] = r => Cnh.IsValid(Args.Str(r, 0)),
             ["cnh.parse"] = r => Cnh.Parse(Args.Str(r, 0)),
             ["cnh.generate"] = r => Cnh.Generate(),
@@ -305,6 +335,8 @@ internal static class Registry
             ["cpf.parse"] = r => Cpf.Parse(Args.Str(r, 0)),
             ["cpf.generate"] = r => Cpf.Generate(new Cpf.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
             ["cpf.getInfo"] = r => Cpf.GetInfo(Args.Str(r, 0)),
+            ["csosn.isValid"] = r => Csosn.IsValid(Args.Str(r, 0)),
+            ["cst.isValid"] = r => Cst.IsValid(Args.Str(r, 0)),
             ["currency.format"] = r => Currency.Format(Args.Str(r, 0)),
             ["currency.convertToWords"] = r => Currency.ConvertToWords(Args.Str(r, 0), new Currency.ConvertToWordsOptions { Fourteen = Args.Choice<Fourteen>(r, "fourteen", "quatorze") }),
             ["date.isHoliday"] = r => BrDate.IsHoliday(Args.Str(r, 0), new BrDate.IsHolidayOptions { Uf = Args.Text(r, "uf") }),

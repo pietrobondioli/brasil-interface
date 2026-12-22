@@ -1,6 +1,6 @@
 # CEST (`cest`)
 
-> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `cest.format` (official, read, ainda sem contrato), `cest.get` (official, read, ainda sem contrato), `cest.isValid` (official, read, ainda sem contrato), `cest.parse` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `cest.format` (official, read), `cest.get` (official, read, ainda sem contrato), `cest.isValid` (official, read, ainda sem contrato), `cest.parse` (official, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

@@ -1,6 +1,6 @@
 # CFOP (`cfop`)
 
-> Catalog (generated, do not edit): family `tax-and-classification-tables` · `cfop.format` (official, read, no contract yet), `cfop.get` (official, read, no contract yet), `cfop.isValid` (official, read, no contract yet), `cfop.parse` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `tax-and-classification-tables` · `cfop.format` (official, read), `cfop.get` (official, read), `cfop.isValid` (official, read), `cfop.parse` (official, read)
 
 > The PT-BR text is normative (C-DOC-1). This text must carry the same rule ids as `rules.pt-br.md`.
 

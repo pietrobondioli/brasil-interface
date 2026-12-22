@@ -310,6 +310,7 @@ FOLDS: dict[str | None, Callable[[str], str]] = {
     "C-NORM-9": norm_uf,
     "C-NORM-10": fold,
     "municipality.R3": lambda v: fold(collapse(v)),
+    "cfop.R2": lambda v: trim(v).replace(".", "").replace(" ", ""),
 }
 
 

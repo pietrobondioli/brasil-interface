@@ -1,6 +1,6 @@
 # ICMS CST (`cst`)
 
-> Catalog (generated, do not edit): family `tax-and-classification-tables` · `cst.isValid` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `tax-and-classification-tables` · `cst.isValid` (official, read)
 
 > The PT-BR text is normative (C-DOC-1). This text must carry the same rule ids as `rules.pt-br.md`.
 

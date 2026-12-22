@@ -2,8 +2,9 @@
 // Signature pins: the public API must match the spec signatures.
 
 use brasil_interface::{
-    Error, boleto, caepf, cei, cep, cnh, cno, cnpj, cpf, currency, date, email, ie, legal_process,
-    license_plate, municipality, nfe_key, nfse_key, phone, pis, pix_code, renavam, rg, voter_id,
+    Error, boleto, caepf, cei, cep, cest, cfop, cnh, cno, cnpj, cpf, csosn, cst, currency, date,
+    email, ie, legal_process, license_plate, municipality, nfe_key, nfse_key, phone, pis, pix_code,
+    renavam, rg, voter_id,
 };
 use brasil_interface_apis::{ApiError, ClientOptions, bcb_sgs, ibge};
 
@@ -27,6 +28,12 @@ const _: fn(&str) -> bool = cep::is_valid;
 const _: fn(&str) -> Result<String, Error> = cep::format;
 const _: fn() -> String = cep::generate;
 const _: fn(cep::GenerateOptions) -> String = cep::generate_with;
+const _: fn(&str) -> Result<String, Error> = cest::format;
+const _: fn(&str) -> Result<String, Error> = cest::parse;
+const _: fn(&str) -> bool = cfop::is_valid;
+const _: fn(&str) -> Result<String, Error> = cfop::format;
+const _: fn(&str) -> Result<String, Error> = cfop::parse;
+const _: fn(&str) -> Option<cfop::CfopInfo> = cfop::get;
 const _: fn(&str) -> bool = cnh::is_valid;
 const _: fn(&str) -> Result<String, Error> = cnh::parse;
 const _: fn() -> String = cnh::generate;
@@ -45,6 +52,8 @@ const _: fn(&str) -> Result<String, Error> = cpf::parse;
 const _: fn() -> String = cpf::generate;
 const _: fn(cpf::GenerateOptions) -> String = cpf::generate_with;
 const _: fn(&str) -> Result<cpf::CpfInfo, Error> = cpf::get_info;
+const _: fn(&str) -> bool = csosn::is_valid;
+const _: fn(&str) -> bool = cst::is_valid;
 const _: fn(&str) -> Result<String, Error> = currency::format;
 const _: fn(&str) -> Result<String, Error> = currency::convert_to_words;
 const _: fn(&str, currency::ConvertToWordsOptions) -> Result<String, Error> =

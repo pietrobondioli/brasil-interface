@@ -5813,6 +5813,1786 @@
       ]
     },
     {
+      "id": "cest",
+      "package": "core",
+      "title": {
+        "pt-BR": "CEST",
+        "en": "CEST"
+      },
+      "summary": {
+        "pt-BR": "CEST: 7 dígitos, exibido como SS.III.SS. Formata e normaliza a forma; a validade do item depende da tabela de itens em vigor, que ainda não foi construída.",
+        "en": "CEST: 7 digits, shown as SS.III.SS. Formats and normalises the shape; whether an item is valid depends on the table of items in force, which is not built yet."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cest/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/cest.json",
+      "functions": [
+        {
+          "id": "cest.format",
+          "domain": "cest",
+          "op": "format",
+          "slug": "cest/format",
+          "kind": "format",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "format",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Formata como SS.III.SS.",
+            "en": "Formats as SS.III.SS."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "conv-icms-142-2018",
+              "title": "Convênio ICMS 142/2018 (CEST)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cest.R1",
+              "anchor": "cest-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 7 dígitos ASCII",
+                "en": "After normalisation the value has 7 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "conv-icms-142-2018",
+                  "locator": "cláusula sexta, IV: \"composto por 7 (sete) dígitos\"",
+                  "status": "read",
+                  "title": "Convênio ICMS 142/2018 (CEST)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cest.R2",
+              "anchor": "cest-r2",
+              "text": {
+                "pt-BR": "Posições 1 e 2: segmento do bem. Posições 3 a 5: item dentro do segmento. Posições 6 e 7: especificação do item",
+                "en": "Positions 1 and 2: segment of the good. Positions 3 to 5: item within the segment. Positions 6 and 7: specification of the item"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "conv-icms-142-2018",
+                  "locator": "cláusula sexta, IV, alíneas a a c",
+                  "status": "read",
+                  "title": "Convênio ICMS 142/2018 (CEST)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cest.R3",
+              "anchor": "cest-r3",
+              "text": {
+                "pt-BR": "Os separadores são o ponto e o espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are the dot and the ASCII space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cest.R7",
+              "anchor": "cest-r7",
+              "text": {
+                "pt-BR": "`format` devolve `SS.III.SS` a partir de um valor que satisfaz R1 e R3. Não confere a lista de segmentos nem os itens em vigor (C-SIG-2)",
+                "en": "`format` returns `SS.III.SS` from a value that satisfies R1 and R3. It does not check the list of segments or the items in force (C-SIG-2)"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "conv-icms-142-2018",
+                  "locator": "forma `01.001.00` nos anexos",
+                  "status": "read",
+                  "title": "Convênio ICMS 142/2018 (CEST)",
+                  "tier": 1
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cest.format(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cest.format(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cest.format(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cest::format($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cest.Format(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cest.Format(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cest::format(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cest.format(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cest.format(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cest.format(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cest format <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cest } from \"@brasil-interface/core\";\n\ncest.format(\"0100100\"); // \"01.001.00\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cest\n\ncest.format(\"0100100\")  # \"01.001.00\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cest;\n\nCest.format(\"0100100\"); // \"01.001.00\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cest;\n\nCest::format(\"0100100\"); // \"01.001.00\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCest.Format(\"0100100\"); // \"01.001.00\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cest\"\n\ncest.Format(\"0100100\")  // \"01.001.00\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cest;\n\ncest::format(\"0100100\")  // \"01.001.00\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cest.format(\"0100100\")  # => \"01.001.00\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cest.dart' as cest;\n\ncest.format(\"0100100\"); // \"01.001.00\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cest\n\nCest.format(\"0100100\")  # \"01.001.00\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cest format 0100100 --json\n# \"01.001.00\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"0100100\""
+              ],
+              "options": null,
+              "result": "\"01.001.00\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\" 01 001 00 \""
+              ],
+              "options": null,
+              "result": "\"01.001.00\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"99.999.99\""
+              ],
+              "options": null,
+              "result": "\"99.999.99\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"01.001.0\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"01.001.0A\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"０１.００１.００\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "cest.parse",
+          "domain": "cest",
+          "op": "parse",
+          "slug": "cest/parse",
+          "kind": "parse",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "parse",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Devolve a forma canônica de 7 dígitos.",
+            "en": "Returns the 7-digit canonical form."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "conv-icms-142-2018",
+              "title": "Convênio ICMS 142/2018 (CEST)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cest.R1",
+              "anchor": "cest-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 7 dígitos ASCII",
+                "en": "After normalisation the value has 7 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "conv-icms-142-2018",
+                  "locator": "cláusula sexta, IV: \"composto por 7 (sete) dígitos\"",
+                  "status": "read",
+                  "title": "Convênio ICMS 142/2018 (CEST)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cest.R2",
+              "anchor": "cest-r2",
+              "text": {
+                "pt-BR": "Posições 1 e 2: segmento do bem. Posições 3 a 5: item dentro do segmento. Posições 6 e 7: especificação do item",
+                "en": "Positions 1 and 2: segment of the good. Positions 3 to 5: item within the segment. Positions 6 and 7: specification of the item"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "conv-icms-142-2018",
+                  "locator": "cláusula sexta, IV, alíneas a a c",
+                  "status": "read",
+                  "title": "Convênio ICMS 142/2018 (CEST)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cest.R3",
+              "anchor": "cest-r3",
+              "text": {
+                "pt-BR": "Os separadores são o ponto e o espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are the dot and the ASCII space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cest.R8",
+              "anchor": "cest-r8",
+              "text": {
+                "pt-BR": "`parse` devolve a forma canônica (7 dígitos) de um valor que satisfaz R1 e R3. Não confere a lista de segmentos nem os itens em vigor (C-SIG-2)",
+                "en": "`parse` returns the canonical form (7 digits) of a value that satisfies R1 and R3. It does not check the list of segments or the items in force (C-SIG-2)"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cest.parse(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cest.parse(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cest.parse(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cest::parse($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cest.Parse(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cest.Parse(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cest::parse(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cest.parse(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cest.parse(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cest.parse(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cest parse <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cest } from \"@brasil-interface/core\";\n\ncest.parse(\"0100100\"); // \"0100100\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cest\n\ncest.parse(\"0100100\")  # \"0100100\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cest;\n\nCest.parse(\"0100100\"); // \"0100100\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cest;\n\nCest::parse(\"0100100\"); // \"0100100\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCest.Parse(\"0100100\"); // \"0100100\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cest\"\n\ncest.Parse(\"0100100\")  // \"0100100\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cest;\n\ncest::parse(\"0100100\")  // \"0100100\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cest.parse(\"0100100\")  # => \"0100100\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cest.dart' as cest;\n\ncest.parse(\"0100100\"); // \"0100100\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cest\n\nCest.parse(\"0100100\")  # \"0100100\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cest parse 0100100 --json\n# \"0100100\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"01.001.00\""
+              ],
+              "options": null,
+              "result": "\"0100100\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"0100100\""
+              ],
+              "options": null,
+              "result": "\"0100100\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\" 01 001 00 \""
+              ],
+              "options": null,
+              "result": "\"0100100\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"27.000.00\""
+              ],
+              "options": null,
+              "result": "\"2700000\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"01.001.0\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cfop",
+      "package": "core",
+      "title": {
+        "pt-BR": "CFOP",
+        "en": "CFOP"
+      },
+      "summary": {
+        "pt-BR": "CFOP: código fiscal de operações e prestações, 4 dígitos, exibido como X.XXX. Os 619 códigos do Anexo II do Convênio s/nº de 15/12/1970 (CONFAZ).",
+        "en": "CFOP: fiscal code for operations and services, 4 digits, shown as X.XXX. The 619 codes of Annex II of the Convênio s/nº of 15/12/1970 (CONFAZ)."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cfop/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/cfop.json",
+      "functions": [
+        {
+          "id": "cfop.isValid",
+          "domain": "cfop",
+          "op": "isValid",
+          "slug": "cfop/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor é um dos 619 códigos do CFOP.",
+            "en": "Tells whether the value is one of the 619 CFOP codes."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "confaz-cfop-1-6-24",
+              "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cfop.R1",
+              "anchor": "cfop-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 4 dígitos ASCII",
+                "en": "After normalisation the value has 4 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cfop-1-6-24",
+                  "locator": "Anexo II (códigos `X.XXX`)",
+                  "status": "read",
+                  "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cfop.R2",
+              "anchor": "cfop-r2",
+              "text": {
+                "pt-BR": "Os separadores são o ponto e o espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are the dot and the ASCII space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cfop.R3",
+              "anchor": "cfop-r3",
+              "text": {
+                "pt-BR": "Um valor é válido quando, depois de R1 e R2, é um dos 619 códigos da tabela, isto é, uma linha com nota de código (\"Classificam-se neste código\"). As 76 linhas de grupo (por exemplo `1.100` e `5.900`, com nota \"Classificam-se neste grupo\") não são códigos (DEC-112)",
+                "en": "A value is valid when, after R1 and R2, it is one of the 619 codes of the table, that is a row with a code note (\"Classificam-se neste código\"). The 76 group rows (for example `1.100` and `5.900`, with the note \"Classificam-se neste grupo\") are not codes (DEC-112)"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cfop-1-6-24",
+                  "locator": "Anexo II, nota sob cada linha",
+                  "status": "read",
+                  "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+                  "tier": 1
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cfop.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cfop.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cfop.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cfop::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cfop.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cfop.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cfop::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cfop.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cfop.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cfop.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cfop is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cfop } from \"@brasil-interface/core\";\n\ncfop.isValid(\"5102\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cfop\n\ncfop.is_valid(\"5102\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cfop;\n\nCfop.isValid(\"5102\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cfop;\n\nCfop::isValid(\"5102\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCfop.IsValid(\"5102\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cfop\"\n\ncfop.IsValid(\"5102\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cfop;\n\ncfop::is_valid(\"5102\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cfop.valid?(\"5102\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cfop.dart' as cfop;\n\ncfop.isValid(\"5102\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cfop\n\nCfop.valid?(\"5102\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cfop is-valid 5102 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"5.102\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1.101\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"5.949\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1.255\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1.100\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"5.900\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"4.102\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"9.102\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"5.99\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"5.9999\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"5102\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\" 5 102 \""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"5,102\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"５.１０２\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        },
+        {
+          "id": "cfop.format",
+          "domain": "cfop",
+          "op": "format",
+          "slug": "cfop/format",
+          "kind": "format",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "format",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Formata como X.XXX.",
+            "en": "Formats as X.XXX."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "confaz-cfop-1-6-24",
+              "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cfop.R1",
+              "anchor": "cfop-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 4 dígitos ASCII",
+                "en": "After normalisation the value has 4 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cfop-1-6-24",
+                  "locator": "Anexo II (códigos `X.XXX`)",
+                  "status": "read",
+                  "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cfop.R2",
+              "anchor": "cfop-r2",
+              "text": {
+                "pt-BR": "Os separadores são o ponto e o espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are the dot and the ASCII space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cfop.R6",
+              "anchor": "cfop-r6",
+              "text": {
+                "pt-BR": "`format` devolve `X.XXX` a partir de um valor que satisfaz R1 e R2. Não confere R3 (C-SIG-2)",
+                "en": "`format` returns `X.XXX` from a value that satisfies R1 and R2. It does not check R3 (C-SIG-2)"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cfop-1-6-24",
+                  "locator": "forma de exibição `X.XXX`",
+                  "status": "read",
+                  "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+                  "tier": 1
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cfop.format(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cfop.format(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cfop.format(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cfop::format($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cfop.Format(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cfop.Format(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cfop::format(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cfop.format(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cfop.format(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cfop.format(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cfop format <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cfop } from \"@brasil-interface/core\";\n\ncfop.format(\"5102\"); // \"5.102\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cfop\n\ncfop.format(\"5102\")  # \"5.102\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cfop;\n\nCfop.format(\"5102\"); // \"5.102\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cfop;\n\nCfop::format(\"5102\"); // \"5.102\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCfop.Format(\"5102\"); // \"5.102\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cfop\"\n\ncfop.Format(\"5102\")  // \"5.102\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cfop;\n\ncfop::format(\"5102\")  // \"5.102\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cfop.format(\"5102\")  # => \"5.102\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cfop.dart' as cfop;\n\ncfop.format(\"5102\"); // \"5.102\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cfop\n\nCfop.format(\"5102\")  # \"5.102\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cfop format 5102 --json\n# \"5.102\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"5102\""
+              ],
+              "options": null,
+              "result": "\"5.102\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\" 5 102 \""
+              ],
+              "options": null,
+              "result": "\"5.102\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"9102\""
+              ],
+              "options": null,
+              "result": "\"9.102\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"510\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"5x02\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "cfop.parse",
+          "domain": "cfop",
+          "op": "parse",
+          "slug": "cfop/parse",
+          "kind": "parse",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "parse",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Devolve a forma canônica de 4 dígitos.",
+            "en": "Returns the 4-digit canonical form."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "confaz-cfop-1-6-24",
+              "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cfop.R1",
+              "anchor": "cfop-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 4 dígitos ASCII",
+                "en": "After normalisation the value has 4 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cfop-1-6-24",
+                  "locator": "Anexo II (códigos `X.XXX`)",
+                  "status": "read",
+                  "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cfop.R2",
+              "anchor": "cfop-r2",
+              "text": {
+                "pt-BR": "Os separadores são o ponto e o espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are the dot and the ASCII space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cfop.R7",
+              "anchor": "cfop-r7",
+              "text": {
+                "pt-BR": "`parse` devolve a forma canônica (4 dígitos) de um valor que satisfaz R1 e R2. Não confere R3 (C-SIG-2)",
+                "en": "`parse` returns the canonical form (4 digits) of a value that satisfies R1 and R2. It does not check R3 (C-SIG-2)"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cfop.parse(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cfop.parse(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cfop.parse(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cfop::parse($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cfop.Parse(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cfop.Parse(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cfop::parse(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cfop.parse(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cfop.parse(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cfop.parse(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cfop parse <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cfop } from \"@brasil-interface/core\";\n\ncfop.parse(\"5.102\"); // \"5102\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cfop\n\ncfop.parse(\"5.102\")  # \"5102\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cfop;\n\nCfop.parse(\"5.102\"); // \"5102\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cfop;\n\nCfop::parse(\"5.102\"); // \"5102\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCfop.Parse(\"5.102\"); // \"5102\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cfop\"\n\ncfop.Parse(\"5.102\")  // \"5102\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cfop;\n\ncfop::parse(\"5.102\")  // \"5102\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cfop.parse(\"5.102\")  # => \"5102\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cfop.dart' as cfop;\n\ncfop.parse(\"5.102\"); // \"5102\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cfop\n\nCfop.parse(\"5.102\")  # \"5102\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cfop parse 5.102 --json\n# \"5102\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"5.102\""
+              ],
+              "options": null,
+              "result": "\"5102\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"9.102\""
+              ],
+              "options": null,
+              "result": "\"9102\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"5.9999\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "cfop.get",
+          "domain": "cfop",
+          "op": "get",
+          "slug": "cfop/get",
+          "kind": "lookup",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "lookup",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Registro do código CFOP: forma X.XXX, descrição em vigor, sentido (entrada ou saída) e destino. none se a chave não é um dos 619 códigos.",
+            "en": "CFOP code record: X.XXX form, wording in force, direction (in or out) and destination. none if the key is not one of the 619 codes."
+          },
+          "returns": "optional<record<CfopInfo>>",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "confaz-cfop-1-6-24",
+              "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cfop.R1",
+              "anchor": "cfop-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 4 dígitos ASCII",
+                "en": "After normalisation the value has 4 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cfop-1-6-24",
+                  "locator": "Anexo II (códigos `X.XXX`)",
+                  "status": "read",
+                  "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cfop.R2",
+              "anchor": "cfop-r2",
+              "text": {
+                "pt-BR": "Os separadores são o ponto e o espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are the dot and the ASCII space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cfop.R3",
+              "anchor": "cfop-r3",
+              "text": {
+                "pt-BR": "Um valor é válido quando, depois de R1 e R2, é um dos 619 códigos da tabela, isto é, uma linha com nota de código (\"Classificam-se neste código\"). As 76 linhas de grupo (por exemplo `1.100` e `5.900`, com nota \"Classificam-se neste grupo\") não são códigos (DEC-112)",
+                "en": "A value is valid when, after R1 and R2, it is one of the 619 codes of the table, that is a row with a code note (\"Classificam-se neste código\"). The 76 group rows (for example `1.100` and `5.900`, with the note \"Classificam-se neste grupo\") are not codes (DEC-112)"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cfop-1-6-24",
+                  "locator": "Anexo II, nota sob cada linha",
+                  "status": "read",
+                  "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cfop.R4",
+              "anchor": "cfop-r4",
+              "text": {
+                "pt-BR": "`get` devolve o registro do código: `code` na forma `X.XXX`, `description` (a redação em vigor), `direction` (`inbound` ou `outbound`, pelo primeiro dígito: 1, 2 e 3 entram; 5, 6 e 7 saem) e `destination` (`state`, `otherStates` ou `abroad`, pelo primeiro dígito: 1 e 5 para o Estado; 2 e 6 para outros Estados; 3 e 7 para o exterior). Devolve `none` quando R3 não vale (C-NULL-1)",
+                "en": "`get` returns the code's record: `code` in the `X.XXX` form, `description` (the wording in force), `direction` (`inbound` or `outbound`, from the first digit: 1, 2 and 3 come in; 5, 6 and 7 go out) and `destination` (`state`, `otherStates` or `abroad`, from the first digit: 1 and 5 within the State; 2 and 6 other States; 3 and 7 abroad). It returns `none` when R3 does not hold (C-NULL-1)"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cfop-1-6-24",
+                  "locator": "títulos de grupo `1.000`, `2.000`, `3.000`, `5.000`, `6.000`, `7.000`",
+                  "status": "read",
+                  "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cfop.R5",
+              "anchor": "cfop-r5",
+              "text": {
+                "pt-BR": "Quando um código tem duas redações, vale a em vigor. Hoje isso ocorre com o `7.667`: a redação do Ajuste SINIEF 39/25, a partir de 01.02.26, é \"Saída de combustíveis ou lubrificantes a consumidor ou usuário final\"",
+                "en": "When a code has two wordings, the one in force counts. Today this applies to `7.667`: the wording of Ajuste SINIEF 39/25, effective 01.02.26, is \"Saída de combustíveis ou lubrificantes a consumidor ou usuário final\""
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cfop-1-6-24",
+                  "locator": "nota de alteração do `7.667` (Ajuste SINIEF 39/25)",
+                  "status": "read",
+                  "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+                  "tier": 1
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cfop.get(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cfop.get(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cfop.get(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cfop::get($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cfop.Get(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cfop.Get(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cfop::get(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cfop.get(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cfop.get(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cfop.get(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cfop get <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cfop } from \"@brasil-interface/core\";\n\ncfop.get(\"\"); // null"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cfop\n\ncfop.get(\"\")  # null"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cfop;\n\nCfop.get(\"\"); // null"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cfop;\n\nCfop::get(\"\"); // null"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCfop.Get(\"\"); // null"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cfop\"\n\ncfop.Get(\"\")  // null"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cfop;\n\ncfop::get(\"\")  // null"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cfop.get(\"\")  # => null"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cfop.dart' as cfop;\n\ncfop.get(\"\"); // null"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cfop\n\nCfop.get(\"\")  # null"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cfop get \"\" --json\n# null"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"1.101\""
+              ],
+              "options": null,
+              "result": "{\"code\": \"1.101\", \"description\": \"Compra para industrialização ou produção rural.\", \"direction\": \"inbound\", \"destination\": \"state\"}",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"5102\""
+              ],
+              "options": null,
+              "result": "{\"code\": \"5.102\", \"description\": \"Venda de mercadoria adquirida ou recebida de terceiros, ou qualquer venda de mercadoria efetuada pelo MEI com exceção das saídas classificadas nos códigos 5.501, 5.502, 5.504 e 5.505.\", \"direction\": \"outbound\", \"destination\": \"state\"}",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"7.667\""
+              ],
+              "options": null,
+              "result": "{\"code\": \"7.667\", \"description\": \"Saída de combustíveis ou lubrificantes a consumidor ou usuário final.\", \"direction\": \"outbound\", \"destination\": \"abroad\"}",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1.100\""
+              ],
+              "options": null,
+              "result": "null",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"4102\""
+              ],
+              "options": null,
+              "result": "null",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "null",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "cnh",
       "package": "core",
       "title": {
@@ -10771,6 +12551,794 @@
               ],
               "options": null,
               "result": "{\"fiscalRegion\": \"8\", \"states\": []}",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "csosn",
+      "package": "core",
+      "title": {
+        "pt-BR": "CSOSN",
+        "en": "Simples Nacional CSOSN"
+      },
+      "summary": {
+        "pt-BR": "CSOSN: código de situação da operação no Simples Nacional, 3 dígitos. Confere se o código é um dos 10 do Anexo III-A.",
+        "en": "CSOSN: operation code for Simples Nacional, 3 digits. Checks whether the code is one of the 10 of Annex III-A."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/csosn/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/csosn.json",
+      "functions": [
+        {
+          "id": "csosn.isValid",
+          "domain": "csosn",
+          "op": "isValid",
+          "slug": "csosn/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor é um dos 10 códigos CSOSN do Anexo III-A.",
+            "en": "Tells whether the value is one of the 10 CSOSN codes of Annex III-A."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "confaz-cvsn-1970",
+              "title": "Convênio s/nº de 15/12/1970 (consolidated)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "csosn.R1",
+              "anchor": "csosn-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 3 dígitos ASCII",
+                "en": "After normalisation the value has 3 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cvsn-1970",
+                  "locator": "Anexo III-A, código de 3 dígitos",
+                  "status": "read",
+                  "title": "Convênio s/nº de 15/12/1970 (consolidated)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "csosn.R2",
+              "anchor": "csosn-r2",
+              "text": {
+                "pt-BR": "Só o espaço ASCII nas pontas é aparado (C-NORM-2). Qualquer outro caractere, inclusive espaço no meio, torna o valor inválido",
+                "en": "Only the ASCII space at the ends is trimmed (C-NORM-2). Any other character, including a space inside the value, makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "csosn.R3",
+              "anchor": "csosn-r3",
+              "text": {
+                "pt-BR": "O valor é um dos 10 códigos do Anexo III-A: 101, 102, 103, 201, 202, 203, 300, 400, 500, 900",
+                "en": "The value is one of the 10 codes of Annex III-A: 101, 102, 103, 201, 202, 203, 300, 400, 500, 900"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cvsn-1970",
+                  "locator": "Anexo III-A, tabela de códigos",
+                  "status": "read",
+                  "title": "Convênio s/nº de 15/12/1970 (consolidated)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "csosn.R5",
+              "anchor": "csosn-r5",
+              "text": {
+                "pt-BR": "`isValid` é verdadeiro quando R1 a R3 valem. R4 é regra de uso, fora de `isValid`",
+                "en": "`isValid` is true when R1 to R3 hold. R4 is a use rule, outside `isValid`"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "csosn.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "csosn.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Csosn.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Csosn::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Csosn.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "csosn.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "csosn::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Csosn.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "csosn.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Csosn.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili csosn is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { csosn } from \"@brasil-interface/core\";\n\ncsosn.isValid(\"101\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import csosn\n\ncsosn.is_valid(\"101\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Csosn;\n\nCsosn.isValid(\"101\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Csosn;\n\nCsosn::isValid(\"101\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCsosn.IsValid(\"101\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/csosn\"\n\ncsosn.IsValid(\"101\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::csosn;\n\ncsosn::is_valid(\"101\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Csosn.valid?(\"101\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/csosn.dart' as csosn;\n\ncsosn.isValid(\"101\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Csosn\n\nCsosn.valid?(\"101\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili csosn is-valid 101 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"101\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"900\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"500\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"102\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"104\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"000\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"012\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1001\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"10\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"A01\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1 01\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\" 101 \""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cst",
+      "package": "core",
+      "title": {
+        "pt-BR": "CST do ICMS",
+        "en": "ICMS CST"
+      },
+      "summary": {
+        "pt-BR": "CST do ICMS: 3 dígitos na forma ABB (origem, da Tabela A, e tributação, da Tabela B). Confere a forma e as duas tabelas em vigor.",
+        "en": "ICMS CST: 3 digits in the form ABB (origin, from Table A, and taxation, from Table B). Checks the shape and the two tables in force."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cst/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/cst.json",
+      "functions": [
+        {
+          "id": "cst.isValid",
+          "domain": "cst",
+          "op": "isValid",
+          "slug": "cst/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor é um CST do ICMS válido: origem da Tabela A e tributação da Tabela B em vigor.",
+            "en": "Tells whether the value is a valid ICMS CST: an origin from Table A and a taxation from Table B in force."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "confaz-cvsn-1970",
+              "title": "Convênio s/nº de 15/12/1970 (consolidated)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cst.R1",
+              "anchor": "cst-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 3 dígitos ASCII",
+                "en": "After normalisation the value has 3 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cvsn-1970",
+                  "locator": "Anexo I, Nota Explicativa 1: \"três dígitos na forma ABB\"",
+                  "status": "read",
+                  "title": "Convênio s/nº de 15/12/1970 (consolidated)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cst.R2",
+              "anchor": "cst-r2",
+              "text": {
+                "pt-BR": "Só o espaço ASCII nas pontas é aparado (C-NORM-2). Qualquer outro caractere, inclusive espaço no meio, torna o valor inválido",
+                "en": "Only the ASCII space at the ends is trimmed (C-NORM-2). Any other character, including a space inside the value, makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cst.R3",
+              "anchor": "cst-r3",
+              "text": {
+                "pt-BR": "O primeiro dígito (A) é de 0 a 8, pela Tabela A em vigor: 0 nacional, exceto os códigos 3, 4, 5 e 8; 1 estrangeira, importação direta, exceto a do código 6; 2 estrangeira, adquirida no mercado interno, exceto a do código 7; 3 nacional, conteúdo de importação acima de 40% e até 70%; 4 nacional, produzida por processos produtivos básicos; 5 nacional, conteúdo de importação até 40%; 6 estrangeira, importação direta, sem similar nacional, constante em lista da CAMEX; 7 estrangeira, adquirida no mercado interno, sem similar nacional, constante em lista da CAMEX; 8 nacional, conteúdo de importação acima de 70%",
+                "en": "The first digit (A) is from 0 to 8, by Table A in force: 0 national, except those in codes 3, 4, 5 and 8; 1 foreign, direct import, except the one in code 6; 2 foreign, bought in the domestic market, except the one in code 7; 3 national, import content above 40% and up to 70%; 4 national, made under the basic production processes; 5 national, import content up to 40%; 6 foreign, direct import, without domestic similar, on the CAMEX list; 7 foreign, bought in the domestic market, without domestic similar, on the CAMEX list; 8 national, import content above 70%"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cvsn-1970",
+                  "locator": "Anexo I, Tabela A (redação dada pelo Ajuste SINIEF 15/13 e posteriores)",
+                  "status": "read",
+                  "title": "Convênio s/nº de 15/12/1970 (consolidated)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cst.R4",
+              "anchor": "cst-r4",
+              "text": {
+                "pt-BR": "Os dois últimos dígitos (BB) são um dos 15 códigos da Tabela B em vigor: 00, 02, 10, 15, 20, 30, 40, 41, 50, 51, 53, 60, 61, 70, 90. Os códigos 12, 13, 52, 72 e 74 foram revogados pelo Ajuste SINIEF 20/24, a partir de 09.07.24. As cópias \"sem efeitos\" e o bloco do Ajuste SINIEF 11/19 \"sem efeitos\" não entram",
+                "en": "The last two digits (BB) are one of the 15 codes of Table B in force: 00, 02, 10, 15, 20, 30, 40, 41, 50, 51, 53, 60, 61, 70, 90. Codes 12, 13, 52, 72 and 74 were revoked by Ajuste SINIEF 20/24, from 09.07.24. The \"sem efeitos\" copies and the Ajuste SINIEF 11/19 block marked \"sem efeitos\" do not count"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cvsn-1970",
+                  "locator": "Anexo I, Tabela B (redação dada pelo Ajuste SINIEF 39/23, efeitos a partir de 01.12.23, e notas de revogação)",
+                  "status": "read",
+                  "title": "Convênio s/nº de 15/12/1970 (consolidated)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cst.R5",
+              "anchor": "cst-r5",
+              "text": {
+                "pt-BR": "`isValid` é verdadeiro quando R1 a R4 valem. Não há outra regra de validade para o CST",
+                "en": "`isValid` is true when R1 to R4 hold. There is no other validity rule for the CST"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cst.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cst.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cst.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cst::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cst.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cst.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cst::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cst.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cst.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cst.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cst is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cst } from \"@brasil-interface/core\";\n\ncst.isValid(\"000\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cst\n\ncst.is_valid(\"000\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cst;\n\nCst.isValid(\"000\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cst;\n\nCst::isValid(\"000\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCst.IsValid(\"000\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cst\"\n\ncst.IsValid(\"000\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cst;\n\ncst::is_valid(\"000\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cst.valid?(\"000\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cst.dart' as cst;\n\ncst.isValid(\"000\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cst\n\nCst.valid?(\"000\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cst is-valid 000 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"000\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"102\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"590\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"500\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"051\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"012\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"052\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"074\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"101\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"900\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"930\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"00\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"0000\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"A00\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"0 00\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\" 590 \""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
               "isError": false,
               "sourceKind": "convention",
               "curated": false

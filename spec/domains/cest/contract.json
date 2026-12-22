@@ -1,0 +1,367 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "cest",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "$comment": "Partial contract. Only format and parse are contracted: they need shape only (R1, R2, R3, R7, R8). isValid (R4, R5) and get (R4, R5, R6) wait for the item data table of the Convênio ICMS 142/2018 (open point 1 of rules.en.md); they stay uncontracted in spec/catalog/catalog.json.",
+  "title": {
+    "pt-BR": "CEST",
+    "en": "CEST"
+  },
+  "summary": {
+    "pt-BR": "CEST: 7 dígitos, exibido como SS.III.SS. Formata e normaliza a forma; a validade do item depende da tabela de itens em vigor, que ainda não foi construída.",
+    "en": "CEST: 7 digits, shown as SS.III.SS. Formats and normalises the shape; whether an item is valid depends on the table of items in force, which is not built yet."
+  },
+  "normalisation": {
+    "separators": [
+      ".",
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      7
+    ],
+    "padding": null,
+    "mask": "dd.ddd.dd"
+  },
+  "rules": [
+    {
+      "id": "cest.R1",
+      "text": {
+        "pt-BR": "Depois da normalização, o valor tem 7 dígitos ASCII",
+        "en": "After normalisation the value has 7 ASCII digits"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "conv-icms-142-2018",
+          "locator": "cláusula sexta, IV: \"composto por 7 (sete) dígitos\"",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cest.R2",
+      "text": {
+        "pt-BR": "Posições 1 e 2: segmento do bem. Posições 3 a 5: item dentro do segmento. Posições 6 e 7: especificação do item",
+        "en": "Positions 1 and 2: segment of the good. Positions 3 to 5: item within the segment. Positions 6 and 7: specification of the item"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "conv-icms-142-2018",
+          "locator": "cláusula sexta, IV, alíneas a a c",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cest.R3",
+      "text": {
+        "pt-BR": "Os separadores são o ponto e o espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+        "en": "The separators are the dot and the ASCII space, at any position. Any other character makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cest.R7",
+      "text": {
+        "pt-BR": "`format` devolve `SS.III.SS` a partir de um valor que satisfaz R1 e R3. Não confere a lista de segmentos nem os itens em vigor (C-SIG-2)",
+        "en": "`format` returns `SS.III.SS` from a value that satisfies R1 and R3. It does not check the list of segments or the items in force (C-SIG-2)"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "conv-icms-142-2018",
+          "locator": "forma `01.001.00` nos anexos",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cest.R8",
+      "text": {
+        "pt-BR": "`parse` devolve a forma canônica (7 dígitos) de um valor que satisfaz R1 e R3. Não confere a lista de segmentos nem os itens em vigor (C-SIG-2)",
+        "en": "`parse` returns the canonical form (7 digits) of a value that satisfies R1 and R3. It does not check the list of segments or the items in force (C-SIG-2)"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Formata como SS.III.SS.",
+        "en": "Formats as SS.III.SS."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R2",
+        "cest.R3",
+        "cest.R7"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "parse": {
+      "kind": "parse",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de 7 dígitos.",
+        "en": "Returns the 7-digit canonical form."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R2",
+        "cest.R3",
+        "cest.R8"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "cest.format.0001",
+      "fn": "cest.format",
+      "args": [
+        "0100100"
+      ],
+      "expect": {
+        "returns": "01.001.00"
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cest.R7"
+      }
+    },
+    {
+      "id": "cest.format.0002",
+      "fn": "cest.format",
+      "args": [
+        " 01 001 00 "
+      ],
+      "expect": {
+        "returns": "01.001.00"
+      },
+      "rules": [
+        "cest.R3",
+        "cest.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cest.format.0003",
+      "fn": "cest.format",
+      "args": [
+        "99.999.99"
+      ],
+      "expect": {
+        "returns": "99.999.99"
+      },
+      "rules": [
+        "cest.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "cest.format.0004",
+      "fn": "cest.format",
+      "args": [
+        "01.001.0"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cest.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cest.format.0005",
+      "fn": "cest.format",
+      "args": [
+        "01.001.0A"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cest.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cest.R1"
+      }
+    },
+    {
+      "id": "cest.format.0006",
+      "fn": "cest.format",
+      "args": [
+        "０１.００１.００"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cest.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "cest.format.0007",
+      "fn": "cest.format",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cest.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cest.parse.0001",
+      "fn": "cest.parse",
+      "args": [
+        "01.001.00"
+      ],
+      "expect": {
+        "returns": "0100100"
+      },
+      "rules": [
+        "cest.R3",
+        "cest.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      }
+    },
+    {
+      "id": "cest.parse.0002",
+      "fn": "cest.parse",
+      "args": [
+        "0100100"
+      ],
+      "expect": {
+        "returns": "0100100"
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R8",
+        "cest.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      }
+    },
+    {
+      "id": "cest.parse.0003",
+      "fn": "cest.parse",
+      "args": [
+        " 01 001 00 "
+      ],
+      "expect": {
+        "returns": "0100100"
+      },
+      "rules": [
+        "cest.R3",
+        "cest.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cest.parse.0004",
+      "fn": "cest.parse",
+      "args": [
+        "27.000.00"
+      ],
+      "expect": {
+        "returns": "2700000"
+      },
+      "rules": [
+        "cest.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "cest.parse.0005",
+      "fn": "cest.parse",
+      "args": [
+        "01.001.0"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cest.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cest.R1"
+      }
+    }
+  ]
+}
