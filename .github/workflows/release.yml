@@ -304,15 +304,40 @@ jobs:
         with:
           name: dist
           path: dist
-      # A rerun after Central published the version ends here, green, instead of failing at upload.
-      - name: Stop if this version is already on Maven Central
+      # A rerun after Central published these exact files ends here, green. repo1 answers per file: 404 means not
+      # published, 200 must hold our SHA-1, and anything else fails rather than guess.
+      - name: Stop if these files are already on Maven Central
         id: central
         run: |
-          pom=$(cd dist && find . -name '*.pom' ! -name 'parent-*' | sed 's|^\./||')
-          code=$(curl -sS -o /dev/null -w '%{http_code}' "https://repo1.maven.org/maven2/$pom") || code=000
-          if [ "$code" = 200 ]; then
-            echo "::notice::$NAME is already on Maven Central ($pom); nothing to upload."
+          set -euo pipefail
+          mapfile -t files < <(cd dist && find . -type f | sed 's|^\./||' | sort)
+          if ! printf '%s\n' "${files[@]}" | grep -v '/parent-' | grep -q '\.pom$'; then
+            echo "::error::The bundle has no package pom."
+            exit 1
+          fi
+          found=() missing=()
+          for file in "${files[@]}"; do
+            code=$(curl -sS --max-time 30 -o "$RUNNER_TEMP/remote.sha1" -w '%{http_code}' \
+              "https://repo1.maven.org/maven2/$file.sha1") || code=000
+            case "$code" in
+              404) missing+=("$file") ;;
+              200)
+                if [ "$(cut -d' ' -f1 "$RUNNER_TEMP/remote.sha1")" != "$(sha1sum "dist/$file" | cut -d' ' -f1)" ]; then
+                  echo "::error::$file is on Maven Central with different content. This version was published from other files."
+                  exit 1
+                fi
+                found+=("$file") ;;
+              *)
+                echo "::error::repo1.maven.org answered $code for $file.sha1. Not guessing; rerun later."
+                exit 1 ;;
+            esac
+          done
+          if [ "${#missing[@]}" -eq 0 ]; then
+            echo "::notice::$NAME is already on Maven Central with the same files; nothing to upload."
             echo "published=true" >> "$GITHUB_OUTPUT"
+          elif [ "${#found[@]}" -gt 0 ]; then
+            echo "::error::Only part of $NAME is on Maven Central (missing: ${missing[*]}). Check the Central Portal."
+            exit 1
           fi
       - name: Sign and checksum every file
         if: steps.central.outputs.published != 'true'
@@ -345,13 +370,13 @@ jobs:
           set -euo pipefail
           auth="Authorization: Bearer $(printf '%s:%s' "$MAVEN_CENTRAL_USERNAME" "$MAVEN_CENTRAL_PASSWORD" | base64 -w0)"
           api=https://central.sonatype.com/api/v1/publisher
-          id=$(curl -fsS -H "$auth" -F "bundle=@$RUNNER_TEMP/bundle.zip" \
+          id=$(curl -fsS --max-time 600 -H "$auth" -F "bundle=@$RUNNER_TEMP/bundle.zip" \
             "$api/upload?publishingType=AUTOMATIC&name=$NAME")
           echo "deployment $id"
           state=UNKNOWN
           for _ in $(seq 90); do
             sleep 10
-            status=$(curl -fsS -X POST -H "$auth" "$api/status?id=$id") || status='{}'
+            status=$(curl -fsS --max-time 30 -X POST -H "$auth" "$api/status?id=$id") || status='{}'
             state=$(jq -r '.deploymentState // "UNKNOWN"' <<<"$status" 2>/dev/null) || state=UNKNOWN
             echo "$state"
             case "$state" in
