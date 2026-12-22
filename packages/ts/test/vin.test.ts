@@ -1,0 +1,30 @@
+import { describe, expect, it } from "vitest";
+import { vin } from "../src/index.js";
+import { thrown } from "./helpers.js";
+
+describe("vin", () => {
+  it("accepts a VIN in permissive mode, which is the default", () => {
+    expect(vin.isValid("5GZCZ43D13S812715")).toBe(true);
+    expect(vin.isValid("5GZCZ43D13S812715", { mode: "permissive" })).toBe(true);
+    expect(vin.isValid("SGZCZ43D13S812715", { mode: "permissive" })).toBe(true);
+  });
+
+  it("checks the 9th-position check digit only in strict mode", () => {
+    expect(vin.isValid("1M8GDM9AXKP042788", { mode: "strict" })).toBe(true);
+    expect(vin.isValid("1M8GDM9A0KP042788")).toBe(true);
+    expect(vin.isValid("1M8GDM9A0KP042788", { mode: "strict" })).toBe(false);
+  });
+
+  it("normalises case and spaces, and rejects I, O, Q and U in position 10", () => {
+    expect(vin.isValid("1m8gdm9axkp042788", { mode: "strict" })).toBe(true);
+    expect(vin.isValid("1M8GDM9AXKP04278")).toBe(false);
+    expect(vin.isValid("1M8GDM9AIKP042788")).toBe(false);
+    expect(vin.isValid("1M8GDM9AXUP042788")).toBe(false);
+  });
+
+  it("throws invalid_argument for an unknown mode", () => {
+    expect(
+      thrown(() => vin.isValid("1M8GDM9AXKP042788", { mode: "loose" as never })),
+    ).toMatchObject({ kind: "invalid_argument" });
+  });
+});

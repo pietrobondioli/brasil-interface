@@ -4,12 +4,14 @@ defmodule BrasilInterface.RegistryNewTest do
   alias BrasilInterface.Bank
   alias BrasilInterface.Cid10
   alias BrasilInterface.Cns
+  alias BrasilInterface.CreditCard
   alias BrasilInterface.Iban
   alias BrasilInterface.Passport
   alias BrasilInterface.Registry
   alias BrasilInterface.State
+  alias BrasilInterface.Vin
 
-  test "registry: bank, cid10, cns, iban, passport and state call their domain" do
+  test "registry: bank, cid10, cns, creditCard, iban, passport, state and vin call their domain" do
     valid = "BR1800360305000010009795493C1"
 
     checks = [
@@ -33,6 +35,8 @@ defmodule BrasilInterface.RegistryNewTest do
       {"cns.isValid", ["123456789010000"], Cns.valid?("123456789010000")},
       {"cns.format", ["123456789010000"], Cns.format("123456789010000")},
       {"cns.parse", ["123456789010000"], Cns.parse("123456789010000")},
+      {"creditCard.isValid", ["4242424242424242"], CreditCard.valid?("4242424242424242")},
+      {"vin.isValid", ["1M8GDM9AXKP042788"], Vin.valid?("1M8GDM9AXKP042788")},
       {"iban.isValid", [valid], Iban.valid?(valid)},
       {"iban.format", [valid], Iban.format(valid)},
       {"iban.parse", [valid], Iban.parse(valid)},
@@ -52,5 +56,7 @@ defmodule BrasilInterface.RegistryNewTest do
 
     assert Registry.fetch("passport.nope") == :error
     assert Registry.fetch("state.nope") == :error
+    assert Registry.fetch("creditCard.nope") == :error
+    assert Registry.fetch("vin.nope") == :error
   end
 end

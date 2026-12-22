@@ -1,0 +1,5 @@
+module BrasilInterface
+  module CreditCard
+    def self?.valid?: (value value) -> bool
+  end
+end

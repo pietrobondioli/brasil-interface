@@ -117,8 +117,8 @@
     {
       "id": "vin.R4",
       "text": {
-        "pt-BR": "Os códigos de ano aceitos na 10.ª posição são `A`-`H`, `J`-`N`, `P`, `R`-`Y` e `1`-`9` (30 códigos). U, Z e 0 não são códigos de ano",
-        "en": "Model year codes accepted in the 10th position are `A`-`H`, `J`-`N`, `P`, `R`-`Y` and `1`-`9` (30 codes). U, Z and 0 are not model year codes"
+        "pt-BR": "Os códigos de ano aceitos na 10.ª posição são `A`-`H`, `J`-`N`, `P`, `R`-`T`, `V`-`Y` e `1`-`9` (30 códigos). U, Z e 0 não são códigos de ano",
+        "en": "Model year codes accepted in the 10th position are `A`-`H`, `J`-`N`, `P`, `R`-`T`, `V`-`Y` and `1`-`9` (30 codes). U, Z and 0 are not model year codes"
       },
       "provenance": "consensus",
       "sources": [
@@ -593,11 +593,14 @@
       ],
       "source": {
         "kind": "convention",
-        "rule": "vin.R5"
+        "rule": "C-OPT-2"
       },
       "options": {
         "mode": "loose"
-      }
+      },
+      "tags": [
+        "bad-option-value"
+      ]
     }
   ]
 }

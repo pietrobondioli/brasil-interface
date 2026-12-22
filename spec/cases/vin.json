@@ -342,11 +342,14 @@
    ],
    "source": {
     "kind": "convention",
-    "rule": "vin.R5"
+    "rule": "C-OPT-2"
    },
    "options": {
     "mode": "loose"
-   }
+   },
+   "tags": [
+    "bad-option-value"
+   ]
   }
  ]
 }
