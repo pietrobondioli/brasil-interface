@@ -15,7 +15,7 @@ interface Case {
 }
 
 const FILES = ["spec/cases", "tools/replay/cases"].flatMap((dir) =>
-  ["bcbSgs", "ibge"].map((domain) => `${dir}/${domain}.json`),
+  ["bcbSgs", "brasilApi", "cep", "ibge"].map((domain) => `${dir}/${domain}.json`),
 );
 const cases = FILES.flatMap(
   (f) => (JSON.parse(readFileSync(new URL(f, repoRoot()), "utf8")) as { cases: Case[] }).cases,

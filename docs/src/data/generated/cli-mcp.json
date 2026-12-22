@@ -136,6 +136,629 @@
       ]
     },
     {
+      "id": "brasilApi.cnpj",
+      "domain": "brasilApi",
+      "op": "cnpj",
+      "slug": "brasilapi/cnpj",
+      "cliDomain": "brasil-api",
+      "cliOp": "cnpj",
+      "usage": "brasili brasil-api cnpj <cnpj> [--base-url <base-url>] [--timeout <timeout>] [--user-agent <user-agent>]",
+      "summary": {
+        "pt-BR": "Um CNPJ no cadastro da Receita, pelo número de 14 dígitos.",
+        "en": "One CNPJ in the Receita register, by its 14 digits."
+      },
+      "package": "apis",
+      "kind": "network",
+      "mcpTool": "api_call",
+      "params": [
+        {
+          "name": "cnpj",
+          "type": "string"
+        }
+      ],
+      "options": [
+        {
+          "name": "baseUrl",
+          "flag": "--base-url",
+          "type": "string",
+          "default": "https://brasilapi.com.br",
+          "choices": [],
+          "mcpAllowed": false
+        },
+        {
+          "name": "timeout",
+          "flag": "--timeout",
+          "type": "int",
+          "default": 10,
+          "choices": [],
+          "mcpAllowed": true
+        },
+        {
+          "name": "userAgent",
+          "flag": "--user-agent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "choices": [],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
+      "id": "brasilApi.banks",
+      "domain": "brasilApi",
+      "op": "banks",
+      "slug": "brasilapi/banks",
+      "cliDomain": "brasil-api",
+      "cliOp": "banks",
+      "usage": "brasili brasil-api banks [--base-url <base-url>] [--timeout <timeout>] [--user-agent <user-agent>]",
+      "summary": {
+        "pt-BR": "Os bancos e instituições de pagamento com ISPB, por ISPB.",
+        "en": "The banks and payment institutions with ISPB, by ISPB."
+      },
+      "package": "apis",
+      "kind": "network",
+      "mcpTool": "api_call",
+      "params": [],
+      "options": [
+        {
+          "name": "baseUrl",
+          "flag": "--base-url",
+          "type": "string",
+          "default": "https://brasilapi.com.br",
+          "choices": [],
+          "mcpAllowed": false
+        },
+        {
+          "name": "timeout",
+          "flag": "--timeout",
+          "type": "int",
+          "default": 10,
+          "choices": [],
+          "mcpAllowed": true
+        },
+        {
+          "name": "userAgent",
+          "flag": "--user-agent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "choices": [],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
+      "id": "brasilApi.ddd",
+      "domain": "brasilApi",
+      "op": "ddd",
+      "slug": "brasilapi/ddd",
+      "cliDomain": "brasil-api",
+      "cliOp": "ddd",
+      "usage": "brasili brasil-api ddd <ddd> [--base-url <base-url>] [--timeout <timeout>] [--user-agent <user-agent>]",
+      "summary": {
+        "pt-BR": "A UF e as cidades de um DDD.",
+        "en": "The state and the cities of an area code (DDD)."
+      },
+      "package": "apis",
+      "kind": "network",
+      "mcpTool": "api_call",
+      "params": [
+        {
+          "name": "ddd",
+          "type": "string"
+        }
+      ],
+      "options": [
+        {
+          "name": "baseUrl",
+          "flag": "--base-url",
+          "type": "string",
+          "default": "https://brasilapi.com.br",
+          "choices": [],
+          "mcpAllowed": false
+        },
+        {
+          "name": "timeout",
+          "flag": "--timeout",
+          "type": "int",
+          "default": 10,
+          "choices": [],
+          "mcpAllowed": true
+        },
+        {
+          "name": "userAgent",
+          "flag": "--user-agent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "choices": [],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
+      "id": "brasilApi.holidays",
+      "domain": "brasilApi",
+      "op": "holidays",
+      "slug": "brasilapi/holidays",
+      "cliDomain": "brasil-api",
+      "cliOp": "holidays",
+      "usage": "brasili brasil-api holidays <year> [--base-url <base-url>] [--timeout <timeout>] [--user-agent <user-agent>]",
+      "summary": {
+        "pt-BR": "Os feriados nacionais de um ano, de 1900 a 2199.",
+        "en": "The national holidays of one year, from 1900 to 2199."
+      },
+      "package": "apis",
+      "kind": "network",
+      "mcpTool": "api_call",
+      "params": [
+        {
+          "name": "year",
+          "type": "int"
+        }
+      ],
+      "options": [
+        {
+          "name": "baseUrl",
+          "flag": "--base-url",
+          "type": "string",
+          "default": "https://brasilapi.com.br",
+          "choices": [],
+          "mcpAllowed": false
+        },
+        {
+          "name": "timeout",
+          "flag": "--timeout",
+          "type": "int",
+          "default": 10,
+          "choices": [],
+          "mcpAllowed": true
+        },
+        {
+          "name": "userAgent",
+          "flag": "--user-agent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "choices": [],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
+      "id": "brasilApi.fipe",
+      "domain": "brasilApi",
+      "op": "fipe",
+      "slug": "brasilapi/fipe",
+      "cliDomain": "brasil-api",
+      "cliOp": "fipe",
+      "usage": "brasili brasil-api fipe [--base-url <base-url>] [--timeout <timeout>] [--user-agent <user-agent>]",
+      "summary": {
+        "pt-BR": "As marcas de carro da tabela FIPE, por código.",
+        "en": "The car brands of the FIPE table, by code."
+      },
+      "package": "apis",
+      "kind": "network",
+      "mcpTool": "api_call",
+      "params": [],
+      "options": [
+        {
+          "name": "baseUrl",
+          "flag": "--base-url",
+          "type": "string",
+          "default": "https://brasilapi.com.br",
+          "choices": [],
+          "mcpAllowed": false
+        },
+        {
+          "name": "timeout",
+          "flag": "--timeout",
+          "type": "int",
+          "default": 10,
+          "choices": [],
+          "mcpAllowed": true
+        },
+        {
+          "name": "userAgent",
+          "flag": "--user-agent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "choices": [],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
+      "id": "brasilApi.isbn",
+      "domain": "brasilApi",
+      "op": "isbn",
+      "slug": "brasilapi/isbn",
+      "cliDomain": "brasil-api",
+      "cliOp": "isbn",
+      "usage": "brasili brasil-api isbn <isbn> [--base-url <base-url>] [--timeout <timeout>] [--user-agent <user-agent>]",
+      "summary": {
+        "pt-BR": "Um livro pelo ISBN de 10 ou 13 dígitos.",
+        "en": "One book by its 10- or 13-digit ISBN."
+      },
+      "package": "apis",
+      "kind": "network",
+      "mcpTool": "api_call",
+      "params": [
+        {
+          "name": "isbn",
+          "type": "string"
+        }
+      ],
+      "options": [
+        {
+          "name": "baseUrl",
+          "flag": "--base-url",
+          "type": "string",
+          "default": "https://brasilapi.com.br",
+          "choices": [],
+          "mcpAllowed": false
+        },
+        {
+          "name": "timeout",
+          "flag": "--timeout",
+          "type": "int",
+          "default": 10,
+          "choices": [],
+          "mcpAllowed": true
+        },
+        {
+          "name": "userAgent",
+          "flag": "--user-agent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "choices": [],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
+      "id": "brasilApi.ncm",
+      "domain": "brasilApi",
+      "op": "ncm",
+      "slug": "brasilapi/ncm",
+      "cliDomain": "brasil-api",
+      "cliOp": "ncm",
+      "usage": "brasili brasil-api ncm <code> [--base-url <base-url>] [--timeout <timeout>] [--user-agent <user-agent>]",
+      "summary": {
+        "pt-BR": "Um código NCM (Nomenclatura Comum do Mercosul), com 8 dígitos.",
+        "en": "One NCM (Mercosur Common Nomenclature) code, with 8 digits."
+      },
+      "package": "apis",
+      "kind": "network",
+      "mcpTool": "api_call",
+      "params": [
+        {
+          "name": "code",
+          "type": "string"
+        }
+      ],
+      "options": [
+        {
+          "name": "baseUrl",
+          "flag": "--base-url",
+          "type": "string",
+          "default": "https://brasilapi.com.br",
+          "choices": [],
+          "mcpAllowed": false
+        },
+        {
+          "name": "timeout",
+          "flag": "--timeout",
+          "type": "int",
+          "default": 10,
+          "choices": [],
+          "mcpAllowed": true
+        },
+        {
+          "name": "userAgent",
+          "flag": "--user-agent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "choices": [],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
+      "id": "brasilApi.pixParticipants",
+      "domain": "brasilApi",
+      "op": "pixParticipants",
+      "slug": "brasilapi/pixparticipants",
+      "cliDomain": "brasil-api",
+      "cliOp": "pix-participants",
+      "usage": "brasili brasil-api pix-participants [--base-url <base-url>] [--timeout <timeout>] [--user-agent <user-agent>]",
+      "summary": {
+        "pt-BR": "As instituições que participam do Pix, por ISPB.",
+        "en": "The institutions that take part in Pix, by ISPB."
+      },
+      "package": "apis",
+      "kind": "network",
+      "mcpTool": "api_call",
+      "params": [],
+      "options": [
+        {
+          "name": "baseUrl",
+          "flag": "--base-url",
+          "type": "string",
+          "default": "https://brasilapi.com.br",
+          "choices": [],
+          "mcpAllowed": false
+        },
+        {
+          "name": "timeout",
+          "flag": "--timeout",
+          "type": "int",
+          "default": 10,
+          "choices": [],
+          "mcpAllowed": true
+        },
+        {
+          "name": "userAgent",
+          "flag": "--user-agent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "choices": [],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
+      "id": "brasilApi.registroBrAvailability",
+      "domain": "brasilApi",
+      "op": "registroBrAvailability",
+      "slug": "brasilapi/registrobravailability",
+      "cliDomain": "brasil-api",
+      "cliOp": "registro-br-availability",
+      "usage": "brasili brasil-api registro-br-availability <domain> [--base-url <base-url>] [--timeout <timeout>] [--user-agent <user-agent>]",
+      "summary": {
+        "pt-BR": "Se um domínio .br está livre para registro, pela consulta do Registro.br.",
+        "en": "Whether a .br domain is free to register, by the Registro.br lookup."
+      },
+      "package": "apis",
+      "kind": "network",
+      "mcpTool": "api_call",
+      "params": [
+        {
+          "name": "domain",
+          "type": "string"
+        }
+      ],
+      "options": [
+        {
+          "name": "baseUrl",
+          "flag": "--base-url",
+          "type": "string",
+          "default": "https://brasilapi.com.br",
+          "choices": [],
+          "mcpAllowed": false
+        },
+        {
+          "name": "timeout",
+          "flag": "--timeout",
+          "type": "int",
+          "default": 10,
+          "choices": [],
+          "mcpAllowed": true
+        },
+        {
+          "name": "userAgent",
+          "flag": "--user-agent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "choices": [],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
+      "id": "brasilApi.rates",
+      "domain": "brasilApi",
+      "op": "rates",
+      "slug": "brasilapi/rates",
+      "cliDomain": "brasil-api",
+      "cliOp": "rates",
+      "usage": "brasili brasil-api rates [--base-url <base-url>] [--timeout <timeout>] [--user-agent <user-agent>]",
+      "summary": {
+        "pt-BR": "As taxas e índices de referência, como Selic, CDI e IPCA.",
+        "en": "The reference rates and indexes, such as Selic, CDI and IPCA."
+      },
+      "package": "apis",
+      "kind": "network",
+      "mcpTool": "api_call",
+      "params": [],
+      "options": [
+        {
+          "name": "baseUrl",
+          "flag": "--base-url",
+          "type": "string",
+          "default": "https://brasilapi.com.br",
+          "choices": [],
+          "mcpAllowed": false
+        },
+        {
+          "name": "timeout",
+          "flag": "--timeout",
+          "type": "int",
+          "default": 10,
+          "choices": [],
+          "mcpAllowed": true
+        },
+        {
+          "name": "userAgent",
+          "flag": "--user-agent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "choices": [],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
+      "id": "brasilApi.cptec",
+      "domain": "brasilApi",
+      "op": "cptec",
+      "slug": "brasilapi/cptec",
+      "cliDomain": "brasil-api",
+      "cliOp": "cptec",
+      "usage": "brasili brasil-api cptec <cityId> [--base-url <base-url>] [--timeout <timeout>] [--user-agent <user-agent>]",
+      "summary": {
+        "pt-BR": "A previsão do tempo de uma cidade do CPTEC, pelo código da cidade.",
+        "en": "The weather forecast of a city of CPTEC, by its city code."
+      },
+      "package": "apis",
+      "kind": "network",
+      "mcpTool": "api_call",
+      "params": [
+        {
+          "name": "cityId",
+          "type": "int"
+        }
+      ],
+      "options": [
+        {
+          "name": "baseUrl",
+          "flag": "--base-url",
+          "type": "string",
+          "default": "https://brasilapi.com.br",
+          "choices": [],
+          "mcpAllowed": false
+        },
+        {
+          "name": "timeout",
+          "flag": "--timeout",
+          "type": "int",
+          "default": 10,
+          "choices": [],
+          "mcpAllowed": true
+        },
+        {
+          "name": "userAgent",
+          "flag": "--user-agent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "choices": [],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
+      "id": "cep.getAddressInfo",
+      "domain": "cep",
+      "op": "getAddressInfo",
+      "slug": "cep/getaddressinfo",
+      "cliDomain": "cep",
+      "cliOp": "get-address-info",
+      "usage": "brasili cep get-address-info <cep> [--provider <viaCep|brasilApi>] [--base-url <base-url>] [--timeout <timeout>] [--user-agent <user-agent>]",
+      "summary": {
+        "pt-BR": "O endereço de um CEP, pelo ViaCEP (padrão) ou pelo BrasilAPI.",
+        "en": "The address of a CEP, from ViaCEP (default) or BrasilAPI."
+      },
+      "package": "apis",
+      "kind": "network",
+      "mcpTool": "api_call",
+      "params": [
+        {
+          "name": "cep",
+          "type": "string"
+        }
+      ],
+      "options": [
+        {
+          "name": "provider",
+          "flag": "--provider",
+          "type": "enum<viaCep,brasilApi>",
+          "default": "viaCep",
+          "choices": [
+            "viaCep",
+            "brasilApi"
+          ],
+          "mcpAllowed": true
+        },
+        {
+          "name": "baseUrl",
+          "flag": "--base-url",
+          "type": "string",
+          "default": "https://viacep.com.br",
+          "choices": [],
+          "mcpAllowed": false
+        },
+        {
+          "name": "timeout",
+          "flag": "--timeout",
+          "type": "int",
+          "default": 10,
+          "choices": [],
+          "mcpAllowed": true
+        },
+        {
+          "name": "userAgent",
+          "flag": "--user-agent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "choices": [],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
+      "id": "cep.getInfoByAddress",
+      "domain": "cep",
+      "op": "getInfoByAddress",
+      "slug": "cep/getinfobyaddress",
+      "cliDomain": "cep",
+      "cliOp": "get-info-by-address",
+      "usage": "brasili cep get-info-by-address <uf> <city> <street> [--base-url <base-url>] [--timeout <timeout>] [--user-agent <user-agent>]",
+      "summary": {
+        "pt-BR": "Os endereços de uma UF, cidade e logradouro, pelo ViaCEP (até 50).",
+        "en": "The addresses of a UF, city and street, from ViaCEP (up to 50)."
+      },
+      "package": "apis",
+      "kind": "network",
+      "mcpTool": "api_call",
+      "params": [
+        {
+          "name": "uf",
+          "type": "uf"
+        },
+        {
+          "name": "city",
+          "type": "string"
+        },
+        {
+          "name": "street",
+          "type": "string"
+        }
+      ],
+      "options": [
+        {
+          "name": "baseUrl",
+          "flag": "--base-url",
+          "type": "string",
+          "default": "https://viacep.com.br",
+          "choices": [],
+          "mcpAllowed": false
+        },
+        {
+          "name": "timeout",
+          "flag": "--timeout",
+          "type": "int",
+          "default": 10,
+          "choices": [],
+          "mcpAllowed": true
+        },
+        {
+          "name": "userAgent",
+          "flag": "--user-agent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "choices": [],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
       "id": "cnh.isValid",
       "domain": "cnh",
       "op": "isValid",
@@ -1542,6 +2165,84 @@
           "domain": "bcbSgs",
           "op": "getSeries",
           "slug": "bcbsgs/getseries"
+        },
+        {
+          "id": "brasilApi.cnpj",
+          "domain": "brasilApi",
+          "op": "cnpj",
+          "slug": "brasilapi/cnpj"
+        },
+        {
+          "id": "brasilApi.banks",
+          "domain": "brasilApi",
+          "op": "banks",
+          "slug": "brasilapi/banks"
+        },
+        {
+          "id": "brasilApi.ddd",
+          "domain": "brasilApi",
+          "op": "ddd",
+          "slug": "brasilapi/ddd"
+        },
+        {
+          "id": "brasilApi.holidays",
+          "domain": "brasilApi",
+          "op": "holidays",
+          "slug": "brasilapi/holidays"
+        },
+        {
+          "id": "brasilApi.fipe",
+          "domain": "brasilApi",
+          "op": "fipe",
+          "slug": "brasilapi/fipe"
+        },
+        {
+          "id": "brasilApi.isbn",
+          "domain": "brasilApi",
+          "op": "isbn",
+          "slug": "brasilapi/isbn"
+        },
+        {
+          "id": "brasilApi.ncm",
+          "domain": "brasilApi",
+          "op": "ncm",
+          "slug": "brasilapi/ncm"
+        },
+        {
+          "id": "brasilApi.pixParticipants",
+          "domain": "brasilApi",
+          "op": "pixParticipants",
+          "slug": "brasilapi/pixparticipants"
+        },
+        {
+          "id": "brasilApi.registroBrAvailability",
+          "domain": "brasilApi",
+          "op": "registroBrAvailability",
+          "slug": "brasilapi/registrobravailability"
+        },
+        {
+          "id": "brasilApi.rates",
+          "domain": "brasilApi",
+          "op": "rates",
+          "slug": "brasilapi/rates"
+        },
+        {
+          "id": "brasilApi.cptec",
+          "domain": "brasilApi",
+          "op": "cptec",
+          "slug": "brasilapi/cptec"
+        },
+        {
+          "id": "cep.getAddressInfo",
+          "domain": "cep",
+          "op": "getAddressInfo",
+          "slug": "cep/getaddressinfo"
+        },
+        {
+          "id": "cep.getInfoByAddress",
+          "domain": "cep",
+          "op": "getInfoByAddress",
+          "slug": "cep/getinfobyaddress"
         },
         {
           "id": "ibge.listStates",

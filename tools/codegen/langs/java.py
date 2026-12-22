@@ -47,9 +47,23 @@ def cls(d: model.Domain) -> str:
     return names.module("java", d.id)
 
 
+CLIENT_KEYS = {"baseUrl", "timeout", "userAgent"}
+
+
+def own_options(d: model.Domain, f: model.Function) -> list[model.Option]:
+    """Return the options a function takes beyond the client options, which every apis call takes (C-NET-5)."""
+    return [o for o in f.options if d.package != "apis" or o.name not in CLIENT_KEYS]
+
+
 def options_cls(d: model.Domain, f: model.Function) -> str:
-    """Return the options type of a function: nested in its domain class, or the one all clients share (C-NET-5)."""
-    return "ClientOptions" if d.package == "apis" else f"{cls(d)}.{names.pascal(f.op)}Options"
+    """Return the options type of a function.
+
+    Core nests it in its domain class. An apis call with an option of its own has its own top-level type,
+    which holds the client options too; the others share ClientOptions (C-NET-5).
+    """
+    if d.package != "apis":
+        return f"{cls(d)}.{names.pascal(f.op)}Options"
+    return f"{names.pascal(f.op)}Options" if own_options(d, f) else "ClientOptions"
 
 
 def java_type(d: model.Domain, t: str) -> str:
@@ -72,9 +86,11 @@ def imports(p: Package, types: set[str], extra: list[str]) -> list[str]:
 
 
 def shared_types(domains: list[model.Domain]) -> set[str]:
-    """Return the classes of the library the two test files name."""
+    """Return the classes of the library the two test files name: the clients, and the options types."""
     out = {cls(d) for d in domains}
-    return out | {"ClientOptions"} if any(d.package == "apis" for d in domains) else out
+    if any(d.package == "apis" for d in domains):
+        out |= {options_cls(d, f) for d in domains for f in d.functions if f.options}
+    return out
 
 
 def option_line(o: model.Option, fn: str) -> str:
@@ -87,10 +103,13 @@ def option_line(o: model.Option, fn: str) -> str:
 
 def options_lines(d: model.Domain, f: model.Function) -> list[str]:
     """Return the statements that read the options into `options`."""
-    if d.package == "apis":
+    own = own_options(d, f)
+    if d.package == "apis" and not own:
         return [f'var options = Adapter.clientOptions("{f.id}", o);']
-    lines = [f"var b = {options_cls(d, f)}.builder();", *(option_line(o, f.id) for o in f.options)]
-    return [*lines, "var options = b.build();"]
+    lines = [f"var b = {options_cls(d, f)}.builder();"]
+    if d.package == "apis":
+        lines.append(f'b.clientOptions(Adapter.clientOptions("{f.id}", o));')
+    return [*lines, *(option_line(o, f.id) for o in own), "var options = b.build();"]
 
 
 def argument(t: str, i: int, fn: str) -> str:
@@ -193,8 +212,9 @@ def dispatch_file(p: Package, domains: list[model.Domain]) -> str:
             body += record_input(d, name)
         for name in model.records_in(d, [f.returns for f in d.functions]):
             body += record_json(d, name)
-    # The clients' own types are named only by Adapter.
-    types = {cls(d) for d in domains} | enums
+    # The apis calls with an option of their own name their options type; the others use ClientOptions via Adapter.
+    own = {options_cls(d, f) for d, f in funcs if d.package == "apis" and own_options(d, f)}
+    types = {cls(d) for d in domains} | enums | own
     extra = [
         "java.util.LinkedHashMap",
         "java.util.List",

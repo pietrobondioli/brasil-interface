@@ -28,11 +28,20 @@ module BrasilInterface
         def self.new: (fn: String, base_url: String, timeout: Numeric, user_agent: String) -> instance
       end
 
+      class Refusal < Data
+        attr_reader field: String
+        attr_reader rule: String
+
+        def self.new: (field: String, rule: String) -> instance
+      end
+
       def self?.text: (untyped value) -> String?
       def self?.absolute_http?: (untyped value) -> bool
       def self?.client: (String fn, String default_url, ?base_url: untyped, ?timeout: untyped, ?user_agent: untyped) -> Client
-      def self?.get: (Client client, String path, ?Integer attempt) -> Reply
-      def self?.get_json: (Client client, String path) -> untyped
+      def self?.get: (Client client, String path, ?attempt: Integer, ?refusal: Refusal?) -> Reply
+      def self?.status_error: (String fn, Integer status, Refusal? refusal) -> ApiError
+      def self?.get_json: (Client client, String path, ?refusal: Refusal?) -> untyped
+      def self?.record_or_404: [T] (Client client, String path, ?refusal: Refusal?) { (Apis::Item) -> T } -> T?
       def self?.json_of: (String body) -> untyped
       def self?.mismatch: (String fn) -> ApiError
       def self?.fetch: (Client client, String path) -> Reply

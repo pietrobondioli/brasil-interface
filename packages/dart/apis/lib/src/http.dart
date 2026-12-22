@@ -183,6 +183,10 @@ BrasilInterfaceApiException mismatch(String fn) {
   );
 }
 
+/// A 400 the service sends for the value: the field and the rule it refuses
+/// (brasilApi.R2).
+typedef Refusal = ({String field, String rule});
+
 /// One request, with no retry. A 429 raises here; any other status comes back.
 Future<Reply> _request(Client c, String path) async {
   final http = HttpClient();
@@ -224,8 +228,8 @@ Future<Reply> _exchange(HttpClient http, Client c, String path) async {
 }
 
 /// GET with the C-NET-3 retries. Gives a 2xx or 404 reply, and raises for
-/// anything else.
-Future<Reply> get(Client c, String path) async {
+/// anything else. A 400 with a [refusal] is `invalid_input` for its field.
+Future<Reply> get(Client c, String path, {Refusal? refusal}) async {
   var attempt = 0;
   while (true) {
     BrasilInterfaceApiException failure;
@@ -234,12 +238,15 @@ Future<Reply> get(Client c, String path) async {
       if ((reply.status >= 200 && reply.status < 300) || reply.status == 404) {
         return reply;
       }
-      failure = _error(
-        ErrorKind.upstream,
-        c.fn,
-        'C-ERR-2',
-        'HTTP ${reply.status}',
-      );
+      failure = reply.status == 400 && refusal != null
+          ? BrasilInterfaceApiException(
+              ErrorKind.invalidInput,
+              c.fn,
+              '${c.fn}: refused by the service',
+              rule: refusal.rule,
+              field: refusal.field,
+            )
+          : _error(ErrorKind.upstream, c.fn, 'C-ERR-2', 'HTTP ${reply.status}');
       if (!_retryStatus.contains(reply.status)) throw failure;
     } on BrasilInterfaceApiException catch (e) {
       if (e.kind != ErrorKind.network && e.kind != ErrorKind.timeout) rethrow;
@@ -261,8 +268,8 @@ Object? jsonOf(String text) {
 }
 
 /// The JSON of a 2xx reply. A 404 raises `not_found`.
-Future<Object?> getJson(Client c, String path) async {
-  final reply = await get(c, path);
+Future<Object?> getJson(Client c, String path, {Refusal? refusal}) async {
+  final reply = await get(c, path, refusal: refusal);
   if (reply.status == 404) {
     throw _error(ErrorKind.notFound, c.fn, 'C-ERR-2', 'HTTP 404');
   }

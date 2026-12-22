@@ -99,7 +99,16 @@ def test_options_lines_read_a_core_builder_and_an_apis_client_options() -> None:
         "var options = b.build();",
     ]
     apis = make_domain(network=True)
-    assert java.options_lines(apis, make_fn(options=opts)) == ['var options = Adapter.clientOptions("demo.check", o);']
+    assert java.options_lines(apis, make_fn(options=opts)) == [
+        "var b = CheckOptions.builder();",
+        'b.clientOptions(Adapter.clientOptions("demo.check", o));',
+        'Adapter.flag("demo.check", o, "formatted").ifPresent(b::formatted);',
+        "var options = b.build();",
+    ]
+    client = [model.Option("timeout", "int", default=10)]
+    assert java.options_lines(apis, make_fn(options=client)) == [
+        'var options = Adapter.clientOptions("demo.check", o);'
+    ]
 
 
 def test_argument_reads_a_record_an_integer_or_text() -> None:
@@ -211,10 +220,22 @@ def test_dispatch_file_imports_an_enum_option_from_the_library() -> None:
 
 
 def test_dispatch_file_reads_apis_options_from_client_options() -> None:
-    fn = make_fn(options=[model.Option("base_url", "string", None)])
+    fn = make_fn(options=[model.Option("baseUrl", "string", None)])
     out = java.dispatch_file(java.PACKAGES["apis"], [make_domain([fn], network=True)])
     assert 'var options = Adapter.clientOptions("demo.check", o);' in out
     assert "import br.com.brasilinterface.apis.Demo;" in out
+    assert "ClientOptions" not in out.split("final class Generated")[0]
+
+
+def test_dispatch_file_wires_an_apis_option_of_its_own_with_the_client_options() -> None:
+    provider = model.Option("provider", "enum<viaCep,brasilApi>", "viaCep")
+    fn = make_fn(options=[provider, model.Option("baseUrl", "string", None)])
+    out = java.dispatch_file(java.PACKAGES["apis"], [make_domain([fn], network=True)])
+    assert "import br.com.brasilinterface.apis.CheckOptions;" in out
+    assert "import br.com.brasilinterface.apis.Provider;" in out
+    assert 'b.clientOptions(Adapter.clientOptions("demo.check", o));' in out
+    assert 'Adapter.choice("demo.check", o, "provider", Provider.class).ifPresent(b::provider);' in out
+    assert "var options = b.build();" in out
 
 
 def test_pin_field_stays_on_one_line_when_it_fits() -> None:
@@ -276,7 +297,8 @@ def test_pin_file_imports_the_java_types_it_uses_and_wider_interfaces() -> None:
     apis = make_domain([fn], network=True)
     out = java.pin_file(java.PACKAGES["apis"], [apis])
     assert "import java.util.Optional;" in out
-    assert "import br.com.brasilinterface.apis.ClientOptions;" in out
+    assert "import br.com.brasilinterface.apis.CheckOptions;" in out
+    assert "ClientOptions" not in out
     assert "  interface Function3<A, B, C, R> {" in out
     assert "    R apply(A a, B b, C c);" in out
     assert "interface Function4" not in out

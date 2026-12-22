@@ -1,0 +1,217 @@
+//! The records of `BrasilAPI` replies, and the serde readers of their fields (`brasilApi.R4`-`brasilApi.R20`).
+
+use serde::{Deserialize, Deserializer};
+
+/// A field the reply sends as a value or as null (`optional<...>`). Unlike `Option`'s own rule, a
+/// missing field is an error, so it is `upstream` (C-ERR-2).
+fn nullable<'de, T, D>(deserializer: D) -> Result<Option<T>, D::Error>
+where
+    T: Deserialize<'de>,
+    D: Deserializer<'de>,
+{
+    Option::deserialize(deserializer)
+}
+
+/// A JSON number in its short decimal form, with no exponent (`brasilApi.R18`): `13.75` gives
+/// `"13.75"`. An exponent is a body outside the shape (`upstream`).
+fn decimal<'de, D: Deserializer<'de>>(deserializer: D) -> Result<String, D::Error> {
+    let text = serde_json::Number::deserialize(deserializer)?.to_string();
+    if text.contains(['e', 'E']) {
+        return Err(serde::de::Error::custom("the value has an exponent"));
+    }
+    // A whole number comes out as `10.0`, and the reference writes `10`.
+    let whole = text.strip_suffix(".0").map(str::to_owned);
+    Ok(whole.unwrap_or(text))
+}
+
+/// The NCM code without its dots (`brasilApi.R14`).
+fn without_dots<'de, D: Deserializer<'de>>(deserializer: D) -> Result<String, D::Error> {
+    String::deserialize(deserializer).map(|code| code.replace('.', ""))
+}
+
+/// A bank or payment institution (`brasilApi.R5`).
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Bank {
+    /// The ISPB, eight digits.
+    pub ispb: String,
+    /// The name.
+    pub name: String,
+    /// The COMPE code, or `None` for an institution that has none.
+    #[serde(deserialize_with = "nullable")]
+    pub code: Option<i64>,
+    /// The full name.
+    pub full_name: String,
+}
+
+/// The state and the cities of an area code (`brasilApi.R7`).
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+pub struct DddInfo {
+    /// The UF, such as `SP`.
+    pub state: String,
+    /// The city names, in the order of the reply.
+    pub cities: Vec<String>,
+}
+
+/// A national holiday (`brasilApi.R9`).
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+pub struct Holiday {
+    /// The ISO date, `YYYY-MM-DD`.
+    pub date: String,
+    /// The name.
+    pub name: String,
+    /// The kind, such as `national`.
+    #[serde(rename = "type")]
+    pub category: String,
+}
+
+/// A car brand of the FIPE table (`brasilApi.R10`).
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+pub struct FipeBrand {
+    /// The FIPE brand code, as text.
+    #[serde(rename = "valor")]
+    pub code: String,
+    /// The name.
+    #[serde(rename = "nome")]
+    pub name: String,
+}
+
+/// A company in the CNPJ register (`brasilApi.R4`).
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+pub struct CnpjInfo {
+    /// The 14 digits.
+    pub cnpj: String,
+    /// The legal name.
+    #[serde(rename = "razao_social")]
+    pub legal_name: String,
+    /// The trade name, empty when there is none.
+    #[serde(rename = "nome_fantasia")]
+    pub trade_name: String,
+    /// The registration status, such as `ATIVA`.
+    #[serde(rename = "descricao_situacao_cadastral")]
+    pub status: String,
+    /// The ISO date the activity started, or `None`.
+    #[serde(rename = "data_inicio_atividade", deserialize_with = "nullable")]
+    pub opened_on: Option<String>,
+    /// The city.
+    #[serde(rename = "municipio")]
+    pub city: String,
+    /// The UF.
+    pub uf: String,
+    /// The CEP, eight digits.
+    #[serde(rename = "cep")]
+    pub zip_code: String,
+}
+
+/// A book, by its ISBN-13 (`brasilApi.R12`).
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+pub struct IsbnBook {
+    /// The ISBN-13, 13 digits.
+    pub isbn: String,
+    /// The title.
+    pub title: String,
+    /// The subtitle, or `None`.
+    #[serde(deserialize_with = "nullable")]
+    pub subtitle: Option<String>,
+    /// The authors, in the order of the reply.
+    pub authors: Vec<String>,
+    /// The publisher, or `None`.
+    #[serde(deserialize_with = "nullable")]
+    pub publisher: Option<String>,
+    /// The year, or `None`.
+    #[serde(deserialize_with = "nullable")]
+    pub year: Option<i64>,
+}
+
+/// An NCM code, with its validity (`brasilApi.R14`).
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+pub struct NcmCode {
+    /// The eight digits, without the dots.
+    #[serde(rename = "codigo", deserialize_with = "without_dots")]
+    pub code: String,
+    /// The description, with the HTML markup the service sends.
+    #[serde(rename = "descricao")]
+    pub description: String,
+    /// The ISO date the code starts.
+    #[serde(rename = "data_inicio")]
+    pub start_date: String,
+    /// The ISO date the code ends, `9999-12-31` when it has no end.
+    #[serde(rename = "data_fim")]
+    pub end_date: String,
+}
+
+/// An institution that takes part in Pix (`brasilApi.R15`).
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+pub struct PixParticipant {
+    /// The ISPB, eight digits.
+    pub ispb: String,
+    /// The name.
+    #[serde(rename = "nome")]
+    pub name: String,
+    /// The short name.
+    #[serde(rename = "nome_reduzido")]
+    pub short_name: String,
+    /// The modality of taking part.
+    #[serde(rename = "modalidade_participacao")]
+    pub modality: String,
+    /// The type of taking part.
+    #[serde(rename = "tipo_participacao")]
+    pub participation_type: String,
+    /// The ISO date the operation started, or `None`.
+    #[serde(rename = "inicio_operacao", deserialize_with = "nullable")]
+    pub started_on: Option<String>,
+}
+
+/// Whether a `.br` domain is free to register (`brasilApi.R17`). It is not RDAP (DEC-66).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DomainAvailability {
+    /// The domain, in lower case.
+    pub domain: String,
+    /// `true` when the domain is free.
+    pub available: bool,
+}
+
+/// A reference rate or index (`brasilApi.R18`).
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+pub struct Rate {
+    /// The name, such as `Selic`.
+    #[serde(rename = "nome")]
+    pub name: String,
+    /// The rate as a decimal string, such as `13.75`.
+    #[serde(rename = "valor", deserialize_with = "decimal")]
+    pub value: String,
+}
+
+/// One day of a CPTEC forecast (`brasilApi.R20`).
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+pub struct CptecDay {
+    /// The ISO date.
+    #[serde(rename = "data")]
+    pub date: String,
+    /// The condition, in words.
+    #[serde(rename = "condicao_desc")]
+    pub condition: String,
+    /// The lowest temperature, or `None`.
+    #[serde(deserialize_with = "nullable")]
+    pub min: Option<i64>,
+    /// The highest temperature, or `None`.
+    #[serde(deserialize_with = "nullable")]
+    pub max: Option<i64>,
+}
+
+/// The forecast of a CPTEC city (`brasilApi.R20`).
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+pub struct CptecForecast {
+    /// The city.
+    #[serde(rename = "cidade")]
+    pub city: String,
+    /// The state, such as `SP`.
+    #[serde(rename = "estado")]
+    pub state: String,
+    /// The ISO date the forecast was updated.
+    #[serde(rename = "atualizado_em")]
+    pub updated_on: String,
+    /// The days, in the order of the reply.
+    #[serde(rename = "clima")]
+    pub days: Vec<CptecDay>,
+}

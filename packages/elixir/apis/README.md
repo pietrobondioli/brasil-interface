@@ -4,6 +4,8 @@ Network clients for the Brazilian public APIs, for Elixir. Core rules live in th
 
 - `BrasilInterface.BcbSgs`: time series of the Banco Central do Brasil SGS (`get_series/4`, `get_series!/4`).
 - `BrasilInterface.Ibge`: states, regions, municipalities and CNAE subclasses from IBGE.
+- `BrasilInterface.BrasilApi`: CNPJ, banks, DDD, holidays, FIPE brands, ISBN, NCM, Pix participants, `.br` availability, rates and CPTEC forecasts from BrasilAPI.
+- `BrasilInterface.Cep`: addresses by CEP (`get_address_info/2`, with `provider: :viaCep` or `:brasilApi`) and the ViaCEP search by UF, city and street.
 
 Each function takes its options as a keyword list: `base_url`, `timeout` (milliseconds, default 10 000), `user_agent`. Unknown options are `invalid_argument`.
 

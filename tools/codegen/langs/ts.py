@@ -47,9 +47,17 @@ def ns(d: model.Domain) -> str:
     return names.camel(d.id)
 
 
+CLIENT_KEYS = {"baseUrl", "timeout", "userAgent"}
+
+
 def options_type(d: model.Domain, f: model.Function) -> str:
-    """Return the TypeScript type of a function's options. All clients share one (C-NET-5)."""
-    if d.package == "apis":
+    """Return the TypeScript type of a function's options.
+
+    The clients share ClientOptions. A client call with an option of its own has its own type,
+    which extends it (C-NET-5).
+    """
+    own = {o.name for o in f.options} - CLIENT_KEYS
+    if d.package == "apis" and not own:
         return "ClientOptions"
     return f"{ns(d)}.{names.pascal(f.op)}Options"
 

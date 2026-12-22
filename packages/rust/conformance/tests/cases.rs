@@ -6,6 +6,7 @@ mod replay;
 use std::error::Error;
 use std::io::{self, Write};
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::thread;
 
 use regex::Regex;
@@ -28,10 +29,12 @@ fn verdict(case: &Value, got: &Value) -> Result<Option<String>, Box<dyn Error>> 
         let reply = get(got, "error");
         let plain = json!({ "kind": get(reply, "kind"), "function": get(reply, "function") });
         let waited = get(reply, "retryAfter").as_f64();
-        // A Retry-After date is read a moment after the server wrote it.
-        let ok = match (get(error, "retryAfter").as_f64(), waited) {
+        // A Retry-After date is read a moment after the server wrote it. Only a case that names
+        // retryAfter is judged on it.
+        let named = get(error, "retryAfter");
+        let ok = match (named.as_f64(), waited) {
             (Some(want), Some(got)) => (want - got).abs() <= 2.0,
-            (want, got) => want.is_none() && got.is_none(),
+            _ => named.is_null(),
         };
         return Ok((plain != want || !ok).then(|| format!("want {error}, got {got}")));
     }
@@ -88,12 +91,17 @@ fn every_network_case_passes() -> TestResult {
         let requests = (!unmet.is_empty()).then(|| format!("{}: {unmet}", case["id"]));
         failure(case, &got).or(requests)
     };
+    // At most 32 cases at once. More connections than the replay server's listen queue (128) get
+    // their SYNs dropped, and the retry takes a second, which is the whole timeout of a timeout case.
     let failures = Mutex::new(Vec::new());
+    let next = AtomicUsize::new(0);
     thread::scope(|scope| {
-        for case in &network {
+        for _ in 0..32 {
             scope.spawn(|| {
-                let failure = run(case);
-                failures.lock().unwrap().extend(failure);
+                while let Some(case) = network.get(next.fetch_add(1, Ordering::Relaxed)) {
+                    let failure = run(case);
+                    failures.lock().unwrap().extend(failure);
+                }
             });
         }
     });

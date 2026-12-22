@@ -465,7 +465,85 @@
       "status": "read",
       "url": "https://brasilapi.com.br/",
       "note": "Bars crawling and exhaustive loops.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R4",
+          "fnIds": [
+            "brasilApi.cnpj"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R5",
+          "fnIds": [
+            "brasilApi.banks"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R7",
+          "fnIds": [
+            "brasilApi.ddd"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R9",
+          "fnIds": [
+            "brasilApi.holidays"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R10",
+          "fnIds": [
+            "brasilApi.fipe"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R12",
+          "fnIds": [
+            "brasilApi.isbn"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R14",
+          "fnIds": [
+            "brasilApi.ncm"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R15",
+          "fnIds": [
+            "brasilApi.pixParticipants"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R17",
+          "fnIds": [
+            "brasilApi.registroBrAvailability"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R18",
+          "fnIds": [
+            "brasilApi.rates"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R20",
+          "fnIds": [
+            "brasilApi.cptec"
+          ]
+        }
+      ]
     },
     {
       "id": "cnj-provimento-certidoes",
@@ -545,7 +623,16 @@
       "status": "cited",
       "url": "https://www.correios.com.br/enviar/precisa-de-ajuda/guia-de-enderecamento/guia-de-enderecamento",
       "note": "Title read only.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "cep",
+          "ruleId": "cep.R1",
+          "fnIds": [
+            "cep.getAddressInfo",
+            "cep.getInfoByAddress"
+          ]
+        }
+      ]
     },
     {
       "id": "correios-manual-api-busca-cep",
@@ -1229,6 +1316,21 @@
           "ruleId": "bcbSgs.R7",
           "fnIds": [
             "bcbSgs.getSeries"
+          ]
+        },
+        {
+          "domain": "cep",
+          "ruleId": "cep.R10",
+          "fnIds": [
+            "cep.getAddressInfo"
+          ]
+        },
+        {
+          "domain": "cep",
+          "ruleId": "cep.R15",
+          "fnIds": [
+            "cep.getAddressInfo",
+            "cep.getInfoByAddress"
           ]
         }
       ]

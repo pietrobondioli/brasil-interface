@@ -1,0 +1,19 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://brasilapi.com.br/api/ddd/v1/10"
+    },
+    "response": {
+      "status": 404,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "message": "DDD não encontrado",
+        "type": "ddd_error",
+        "name": "DDD_NOT_FOUND"
+      }
+    }
+  }
+]

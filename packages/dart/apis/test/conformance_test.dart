@@ -36,7 +36,7 @@ List<Map<String, Object?>> _loadCases() {
   final naTags = _naTags();
   final out = <Map<String, Object?>>[];
   for (final dir in ['spec/cases', 'tools/replay/cases']) {
-    for (final domain in ['bcbSgs', 'ibge']) {
+    for (final domain in ['bcbSgs', 'brasilApi', 'cep', 'ibge']) {
       final file = File('${_root().path}/$dir/$domain.json');
       final doc = jsonDecode(file.readAsStringSync()) as Map<String, Object?>;
       for (final c in doc['cases']! as List<Object?>) {
@@ -70,11 +70,14 @@ void _expectSame(Map<String, Object?> got, Map<String, Object?> c) {
         _ => isNull,
       }),
     );
-    final wait = want['retryAfter'];
-    if (wait is num) {
-      expect(err['retryAfter']! as num, closeTo(wait, 2));
-    } else {
-      expect(err.containsKey('retryAfter'), isFalse);
+    // retryAfter counts only when the case names it (tools/conformance/run.py).
+    if (want.containsKey('retryAfter')) {
+      final wait = want['retryAfter'];
+      if (wait is num) {
+        expect(err['retryAfter']! as num, closeTo(wait, 2));
+      } else {
+        expect(err.containsKey('retryAfter'), isFalse);
+      }
     }
   } else {
     expect(got, equals({'returns': exp['returns']}));

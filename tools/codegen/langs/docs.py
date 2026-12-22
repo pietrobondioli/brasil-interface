@@ -136,6 +136,9 @@ STEPS: dict[str, Callable[[str], str]] = {
 }
 
 
+CLIENT_KEYS = {"baseUrl", "timeout", "userAgent"}
+
+
 def fill(tpl: str, domain: str, op: str) -> str:
     """Expand naming.json placeholders such as {op:strip-is:snake}."""
     vals = {"domain": domain, "op": op}
@@ -179,7 +182,8 @@ def option_args(lang: str, d: model.Domain, fn: model.Function) -> str:
     """Return the options argument in the language's style; each value is an ellipsis."""
     keys = [local_name(lang, o.name) for o in fn.options]
     own = f"{namespace(lang, d.id)}{SEPARATOR.get(lang, '.')}{names.pascal(fn.op)}Options"
-    typ = "ClientOptions" if d.package == "apis" else own
+    client_only = all(o.name in CLIENT_KEYS for o in fn.options)
+    typ = "ClientOptions" if d.package == "apis" and client_only else own
     styles: dict[str, Callable[[], str]] = {
         "ts": lambda: "{ " + ", ".join(f"{k}: …" for k in keys) + " }",
         "python": lambda: ", ".join(f"{k}=…" for k in keys),

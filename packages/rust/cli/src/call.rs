@@ -248,3 +248,9 @@ pub fn value_of(kind: Kind, text: &str) -> Value {
     };
     parsed.unwrap_or_else(|| Value::String(text.to_owned()))
 }
+
+/// The JSON array of some items. The generated dispatch calls it, so a list fits one line.
+#[must_use]
+pub fn array(items: impl Iterator<Item = Value>) -> Value {
+    items.collect()
+}

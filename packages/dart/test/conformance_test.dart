@@ -33,13 +33,14 @@ Set<String> _naTags() {
 /// Every case the unit runs: not a property case, not tagged as n/a.
 List<Map<String, Object?>> _loadCases() {
   final naTags = _naTags();
+  // The network domains are the apis package's (conformance.json).
+  const network = ['bcbSgs', 'ibge', 'brasilApi', 'cep'];
   final files =
       _casesDir()
           .listSync()
           .whereType<File>()
           .where((f) => f.path.endsWith('.json'))
-          // The network domains are the apis package's (conformance.json).
-          .where((f) => !f.path.contains('bcbSgs') && !f.path.contains('ibge'))
+          .where((f) => !network.any(f.path.contains))
           .toList()
         ..sort((a, b) => a.path.compareTo(b.path));
   return [
@@ -89,5 +90,40 @@ void main() {
         expect(respond(request), equals(_wanted(c)));
       });
     }
+  });
+
+  // Bad enum values are tagged bad-option-value, which this unit skips, so
+  // these two run in process.
+  test('an enum option outside its choices is invalid_argument', () {
+    expect(
+      respond(
+        '{"fn": "ie.isValid", "args": ["123", "SP"], '
+        '"options": {"mode": "x"}}',
+      ),
+      {
+        'error': {
+          'kind': 'invalid_argument',
+          'function': 'ie.isValid',
+          'message': isNotEmpty,
+          'rule': 'ie.R8',
+          'field': 'mode',
+        },
+      },
+    );
+    expect(
+      respond(
+        '{"fn": "currency.convertToWords", "args": ["1"], '
+        '"options": {"fourteen": "x"}}',
+      ),
+      {
+        'error': {
+          'kind': 'invalid_argument',
+          'function': 'currency.convertToWords',
+          'message': isNotEmpty,
+          'rule': 'currency.R13',
+          'field': 'fourteen',
+        },
+      },
+    );
   });
 }

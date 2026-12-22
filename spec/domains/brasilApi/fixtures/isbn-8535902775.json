@@ -1,0 +1,31 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://brasilapi.com.br/api/isbn/v1/8535902775"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "isbn": "9788535902778",
+        "title": "AS ILUSOES ARMADAS - A DITADURA ENVERGONHADA",
+        "subtitle": null,
+        "authors": [],
+        "publisher": "Companhia das Letras",
+        "synopsis": null,
+        "dimensions": null,
+        "year": null,
+        "format": "DIGITAL",
+        "page_count": 0,
+        "subjects": [],
+        "location": null,
+        "retail_price": null,
+        "cover_url": null,
+        "provider": "cbl"
+      }
+    }
+  }
+]

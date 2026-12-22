@@ -1,0 +1,16 @@
+module BrasilInterface
+  module Cep
+    class CepAddress < Data
+      attr_reader cep: String
+      attr_reader uf: String
+      attr_reader city: String
+      attr_reader neighborhood: String
+      attr_reader street: String
+
+      def self.new: (cep: String, uf: String, city: String, neighborhood: String, street: String) -> instance
+    end
+
+    def self?.get_address_info: (untyped value, ?provider: String, ?base_url: String, ?timeout: Numeric, ?user_agent: String) -> CepAddress?
+    def self?.get_info_by_address: (untyped uf, untyped city, untyped street, ?base_url: String, ?timeout: Numeric, ?user_agent: String) -> Array[CepAddress]
+  end
+end

@@ -5,7 +5,7 @@ use brasil_interface::{
     Error, boleto, cnh, cnpj, cpf, currency, date, ie, municipality, pis, pix_code, renavam,
     voter_id,
 };
-use brasil_interface_apis::{ApiError, ClientOptions, bcb_sgs, ibge};
+use brasil_interface_apis::{ApiError, ClientOptions, bcb_sgs, brasil_api, cep, ibge};
 
 type Called<T> = Result<T, ApiError>;
 
@@ -17,6 +17,37 @@ const _: fn(&str) -> Result<String, Error> = boleto::parse;
 const _: fn(&str) -> Result<boleto::BoletoInfo, Error> = boleto::get_info;
 const _: fn(&str, boleto::GetInfoOptions) -> Result<boleto::BoletoInfo, Error> =
     boleto::get_info_with;
+const _: fn(&str) -> Called<brasil_api::CnpjInfo> = brasil_api::cnpj;
+const _: fn(&str, ClientOptions) -> Called<brasil_api::CnpjInfo> = brasil_api::cnpj_with;
+const _: fn() -> Called<Vec<brasil_api::Bank>> = brasil_api::banks;
+const _: fn(ClientOptions) -> Called<Vec<brasil_api::Bank>> = brasil_api::banks_with;
+const _: fn(&str) -> Called<Option<brasil_api::DddInfo>> = brasil_api::ddd;
+const _: fn(&str, ClientOptions) -> Called<Option<brasil_api::DddInfo>> = brasil_api::ddd_with;
+const _: fn(i64) -> Called<Vec<brasil_api::Holiday>> = brasil_api::holidays;
+const _: fn(i64, ClientOptions) -> Called<Vec<brasil_api::Holiday>> = brasil_api::holidays_with;
+const _: fn() -> Called<Vec<brasil_api::FipeBrand>> = brasil_api::fipe;
+const _: fn(ClientOptions) -> Called<Vec<brasil_api::FipeBrand>> = brasil_api::fipe_with;
+const _: fn(&str) -> Called<brasil_api::IsbnBook> = brasil_api::isbn;
+const _: fn(&str, ClientOptions) -> Called<brasil_api::IsbnBook> = brasil_api::isbn_with;
+const _: fn(&str) -> Called<Option<brasil_api::NcmCode>> = brasil_api::ncm;
+const _: fn(&str, ClientOptions) -> Called<Option<brasil_api::NcmCode>> = brasil_api::ncm_with;
+const _: fn() -> Called<Vec<brasil_api::PixParticipant>> = brasil_api::pix_participants;
+const _: fn(ClientOptions) -> Called<Vec<brasil_api::PixParticipant>> =
+    brasil_api::pix_participants_with;
+const _: fn(&str) -> Called<brasil_api::DomainAvailability> = brasil_api::registro_br_availability;
+const _: fn(&str, ClientOptions) -> Called<brasil_api::DomainAvailability> =
+    brasil_api::registro_br_availability_with;
+const _: fn() -> Called<Vec<brasil_api::Rate>> = brasil_api::rates;
+const _: fn(ClientOptions) -> Called<Vec<brasil_api::Rate>> = brasil_api::rates_with;
+const _: fn(i64) -> Called<Option<brasil_api::CptecForecast>> = brasil_api::cptec;
+const _: fn(i64, ClientOptions) -> Called<Option<brasil_api::CptecForecast>> =
+    brasil_api::cptec_with;
+const _: fn(&str) -> Called<Option<cep::CepAddress>> = cep::get_address_info;
+const _: fn(&str, cep::GetAddressInfoOptions) -> Called<Option<cep::CepAddress>> =
+    cep::get_address_info_with;
+const _: fn(&str, &str, &str) -> Called<Vec<cep::CepAddress>> = cep::get_info_by_address;
+const _: fn(&str, &str, &str, ClientOptions) -> Called<Vec<cep::CepAddress>> =
+    cep::get_info_by_address_with;
 const _: fn(&str) -> bool = cnh::is_valid;
 const _: fn(&str) -> Result<String, Error> = cnh::parse;
 const _: fn() -> String = cnh::generate;

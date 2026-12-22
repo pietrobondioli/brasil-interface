@@ -214,6 +214,14 @@ final Map<String, Entry> registry = {
   'currency.convertToWords': (a, o) {
     final arg0 = a[0]! as String;
     final fourteenName = o.read('fourteen', 'quatorze');
+    if (!currency.Fourteen.values.any((v) => v.name == fourteenName)) {
+      throw badArgument(
+        'currency.convertToWords',
+        'fourteen',
+        'currency.R13',
+        'fourteen is not quatorze or catorze',
+      );
+    }
     final fourteen = currency.Fourteen.values.byName(fourteenName);
     return currency.convertToWords(arg0, fourteen: fourteen);
   },
@@ -232,6 +240,14 @@ final Map<String, Entry> registry = {
     final arg0 = a[0]! as String;
     final arg1 = a[1]! as String;
     final modeName = o.read('mode', 'permissive');
+    if (!ie.Mode.values.any((v) => v.name == modeName)) {
+      throw badArgument(
+        'ie.isValid',
+        'mode',
+        'ie.R8',
+        'mode is not permissive or strict',
+      );
+    }
     final mode = ie.Mode.values.byName(modeName);
     return ie.isValid(arg0, arg1, mode: mode);
   },
@@ -292,6 +308,14 @@ final Map<String, Entry> registry = {
   'voterId.isValid': (a, o) {
     final arg0 = a[0]! as String;
     final modeName = o.read('mode', 'permissive');
+    if (!voter_id.Mode.values.any((v) => v.name == modeName)) {
+      throw badArgument(
+        'voterId.isValid',
+        'mode',
+        'voterId.R7',
+        'mode is not permissive or strict',
+      );
+    }
     final mode = voter_id.Mode.values.byName(modeName);
     return voter_id.isValid(arg0, mode: mode);
   },

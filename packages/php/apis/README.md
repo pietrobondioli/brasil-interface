@@ -1,7 +1,10 @@
 # brasil-interface/apis (PHP)
 
-Clients for two public Brazilian APIs: the Banco Central time series (`BcbSgs::getSeries`) and IBGE
-localities and CNAE (`Ibge::listStates`, `listRegions`, `listMunicipalities`, `getMunicipality`, `getCnae`).
+Clients for public Brazilian APIs: the Banco Central time series (`BcbSgs::getSeries`), IBGE localities and
+CNAE (`Ibge::listStates`, `listRegions`, `listMunicipalities`, `getMunicipality`, `getCnae`), BrasilAPI
+(`BrasilApi::cnpj`, `banks`, `ddd`, `holidays`, `fipe`, `isbn`, `ncm`, `pixParticipants`,
+`registroBrAvailability`, `rates`, `cptec`) and CEP lookups (`Cep::getAddressInfo`, which takes a `provider`
+option, and `Cep::getInfoByAddress`).
 The package does not depend on `brasil-interface/core`.
 
 ```php

@@ -18,7 +18,7 @@ import pytest
 
 from brasil_interface_apis._eval import respond
 
-DOMAINS: tuple[str, ...] = ("bcbSgs", "ibge")
+DOMAINS: tuple[str, ...] = ("bcbSgs", "brasilApi", "cep", "ibge")
 RETRY_SLACK: Final = 2  # seconds a retryAfter may differ from the spec's value
 
 
@@ -120,8 +120,9 @@ def test_case(index: int, results: list[tuple[dict[str, object], str]]) -> None:
         if isinstance(want, int):
             assert wait is not None
             assert abs(wait - want) <= RETRY_SLACK, got
-        else:
-            assert wait is None, got
+        elif "retryAfter" in expect["error"]:
+            assert wait == want, got
+        # A case that does not name retryAfter does not judge it, as tools/conformance/run.py does.
     assert unmet == ""
 
 

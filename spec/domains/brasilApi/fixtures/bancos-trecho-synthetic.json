@@ -1,0 +1,71 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://brasilapi.com.br/api/banks/v1"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": [
+        {
+          "ispb": "00000000",
+          "name": "BCO DO BRASIL S.A.",
+          "code": 1,
+          "fullName": "Banco do Brasil S.A.",
+          "localizacao_sede": "SBS Quadra 1, Bloco A, Edifício Sede I, Asa Sul, Brasília-DF",
+          "cnpj": null,
+          "headquarters_address": {
+            "street": "SAUN QUADRA 5  BLOCO B  TORRE SUL  4  ANDAR",
+            "number": null,
+            "complement": "EDIFICIO BANCO DO BRASIL",
+            "district": "ASA NORTE",
+            "city": "BRASÍLIA",
+            "state": "DF",
+            "zipCode": "70040-912"
+          },
+          "address_source": "bcb_sedes_exact_match",
+          "address_last_sync": "2026-12-21T04:00:11.684Z",
+          "address_confidence": "high",
+          "logo_url": "https://cdn.jsdelivr.net/npm/logos-bancos-br@0/logos/svg/00000000.svg"
+        },
+        {
+          "ispb": "00000208",
+          "name": "BRB - BCO DE BRASILIA S.A.",
+          "code": 70,
+          "fullName": "BRB - BANCO DE BRASILIA S.A.",
+          "localizacao_sede": "SCS Quadra 1, Bloco A, Edifício Brasília Trade Center, Asa Sul, Brasília-DF",
+          "cnpj": null,
+          "headquarters_address": {
+            "street": "CENTRO EMPRESARIAL CNC   ST SAUN QUADRA 5",
+            "number": null,
+            "complement": "LOTE C BLOCO B",
+            "district": "ASA NORTE",
+            "city": "BRASÍLIA",
+            "state": "DF",
+            "zipCode": "70040-250"
+          },
+          "address_source": "bcb_sedes_exact_match",
+          "address_last_sync": "2026-12-21T04:00:11.684Z",
+          "address_confidence": "high",
+          "logo_url": "https://cdn.jsdelivr.net/npm/logos-bancos-br@0/logos/svg/00000208.svg"
+        },
+        {
+          "ispb": "00038121",
+          "name": "Selic",
+          "code": null,
+          "fullName": "Banco Central do Brasil - Selic",
+          "localizacao_sede": "SBS Quadra 3, Bloco B, Edifício Sede, Brasília-DF",
+          "cnpj": null,
+          "headquarters_address": null,
+          "address_source": null,
+          "address_last_sync": "2026-12-21T04:00:11.684Z",
+          "address_confidence": "none",
+          "logo_url": null
+        }
+      ]
+    }
+  }
+]

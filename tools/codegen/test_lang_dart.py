@@ -45,7 +45,7 @@ def make_domain(
         "title": {"en": "Demo"},
         "summary": {"en": "Demo."},
         "rules": [],
-        "functions": {"demo.x": function},
+        "functions": {"check": function},
         "cases": [],
     }
     if data is not None:
@@ -118,34 +118,41 @@ def test_fit_puts_each_item_on_its_own_line_when_too_wide() -> None:
     ]
 
 
-def test_option_lines_read_an_enum_by_name() -> None:
+def test_option_lines_check_an_enum_against_its_choices_then_read_it() -> None:
     d = make_domain([])
     opt = model.Option("mode", "enum<permissive,strict>", "permissive")
-    assert dart.option_lines(d, opt) == [
+    rule: model.ContractOption = {"name": "mode", "type": opt.type, "default": "permissive", "rule": "demo.R7"}
+    d.contract["functions"]["check"]["options"] = [rule]
+    assert dart.option_lines(d, make_fn(options=[opt]), opt) == [
         "final modeName = o.read('mode', 'permissive');",
+        "if (!demo.Mode.values.any((v) => v.name == modeName)) {",
+        "  throw badArgument(",
+        "    'demo.check',",
+        "    'mode',",
+        "    'demo.R7',",
+        "    'mode is not permissive or strict',",
+        "  );",
+        "}",
         "final mode = demo.Mode.values.byName(modeName);",
     ]
 
 
 def test_option_lines_read_a_bool_with_its_default() -> None:
     opt = model.Option("obfuscate", "bool", default=False)
-    assert dart.option_lines(make_domain([]), opt) == [
-        "final obfuscate = o.read('obfuscate', false);",
-    ]
+    lines = dart.option_lines(make_domain([]), make_fn(options=[opt]), opt)
+    assert lines == ["final obfuscate = o.read('obfuscate', false);"]
 
 
 def test_option_lines_read_a_time_in_seconds_as_a_duration() -> None:
     opt = model.Option("timeout", "int", default=10)
-    assert dart.option_lines(make_domain([]), opt) == [
-        "final timeout = Duration(seconds: o.read('timeout', 10));",
-    ]
+    lines = dart.option_lines(make_domain([]), make_fn(options=[opt]), opt)
+    assert lines == ["final timeout = Duration(seconds: o.read('timeout', 10));"]
 
 
 def test_option_lines_read_any_other_option_as_a_nullable_string() -> None:
     opt = model.Option("baseUrl", "string", "https://x")
-    assert dart.option_lines(make_domain([]), opt) == [
-        "final baseUrl = o.read<String?>('baseUrl', null);",
-    ]
+    lines = dart.option_lines(make_domain([]), make_fn(options=[opt]), opt)
+    assert lines == ["final baseUrl = o.read<String?>('baseUrl', null);"]
 
 
 def test_argument_line_reads_a_scalar() -> None:
@@ -257,6 +264,13 @@ def test_json_helper_wraps_a_long_record_one_field_per_line() -> None:
     assert lines[-1] == "};"
 
 
+def test_json_helper_moves_a_map_after_the_arrow_when_its_header_is_too_wide() -> None:
+    record = "NameOfAVeryLongRecordTypeThatOverflowsTheHeaderLine"
+    head = f"Map<String, Object?> _json{record}(demo.{record} r) =>"
+    lines = dart.json_helper(make_domain([], {record: {"uf": "string"}}), record)
+    assert lines == [head, "    {'uf': r.uf};"]
+
+
 def test_record_helper_checks_each_key_and_keeps_a_short_helper_on_one_line() -> None:
     domain = make_domain([], {"Info": {"uf": "optional<string>"}})
     assert dart.record_helper(domain, "Info") == [
@@ -359,6 +373,14 @@ def test_pin_wraps_a_long_signature_with_parameters_only() -> None:
     assert lines[-3] == "  String p7,"
     assert lines[-2] == ");"
     assert lines[-1] == "const PinDemoCheck pinDemoCheck = demo.check;"
+
+
+def test_pin_moves_a_typedef_too_wide_for_one_line_after_the_equals_sign() -> None:
+    op = "checkSomethingVeryLongForTheTypedefHeaderLineThatOverflows"
+    options = [model.Option("obfuscate", "bool", default=False)]
+    lines = dart.pin(CORE, make_domain([]), make_fn(op=op, params=[], options=options))
+    assert lines[0].endswith(" =")
+    assert lines[1:4] == ["    bool Function({", "      bool obfuscate,", "    });"]
 
 
 def test_pin_breaks_a_long_const_after_the_equals_sign() -> None:

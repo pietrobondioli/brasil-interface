@@ -12,6 +12,7 @@ from typing import cast
 
 from tools.codegen import names
 from tools.codegen.langs import rust
+from tools.codegen.langs._rust_cli_mcp import Row, mcp_tools_table
 from tools.codegen.model import (
     HEADER,
     ROOT,
@@ -30,49 +31,8 @@ OUT = "packages/rust/cli/src/generated.rs"
 ARRAY_WIDTH = 60
 STRUCT_WIDTH = 18
 
-# Intro of each grouped MCP tool. The function lines are added from the spec.
-MCP_INTRO = {
-    "validate": "Checks whether a Brazilian document number is valid, check digits included, or whether a date is "
-    "a holiday. A bad value gives false, not an error.",
-    "format": "Formats a value the way it is displayed. Checks the shape only, not the check digits.",
-    "parse": "Gives the canonical form of a value. Checks the shape only, not the check digits.",
-    "generate": "Generates a random valid value. Test data only: never use the output as a real person's "
-    "or company's document.",
-    "inspect": "Gives details of a valid value. A value that is not valid gives an error, never partial details.",
-    "lookup": "Finds records in the tables the library ships. A key that is not in the table gives null.",
-    "convert": "Rewrites a value in another form.",
-    "build": "Assembles a payload from its fields, given as one JSON object.",
-    "api_call": "Calls a public Brazilian API over the network. "
-    "Offered only when brasili mcp runs with --allow-network.",
-}
-# (idempotent, open_world); every tool is read-only and non-destructive.
-MCP_ANNOTATIONS = {
-    "validate": (True, False),
-    "format": (True, False),
-    "parse": (True, False),
-    "generate": (False, False),
-    "inspect": (True, False),
-    "lookup": (True, False),
-    "convert": (True, False),
-    "build": (True, False),
-    "api_call": (True, True),
-}
-# The option api_call strips from MCP input schemas; mcp.rs also refuses it at runtime.
-STRIPPED_MCP_OPTION = "baseUrl"
-# Scalar JSON Schema types by contract type.
-JSON_TYPES = {
-    "string": "string",
-    "date": "string",
-    "decimal": "string",
-    "uf": "string",
-    "bool": "boolean",
-    "int": "integer",
-}
 # What a parameter or an option takes, by contract type. Every other type is text.
 KINDS = {"bool": "Flag", "int": "Int"}
-
-# (spec domain, spec function, CLI domain, CLI op, provenance text)
-Row = tuple[Domain, Function, str, str, str]
 
 
 def rs(text: str) -> str:
@@ -175,7 +135,10 @@ def json_of(t: str, expr: str, m: str) -> str:
     name = record_name(t)
     if name is not None:
         return f"{m}_{names.snake(name)}(&{expr})"
-    for wrapper, form in (("list", "{0}.iter().map({1}).collect()"), ("optional", "{0}.as_ref().map({1}).into()")):
+    for wrapper, form in (
+        ("list", "array({0}.iter().map({1}))"),
+        ("optional", "{0}.as_ref().map({1}).into()"),
+    ):
         item = inner(t, wrapper)
         name = record_name(item) if item is not None else None
         if name is not None:
@@ -192,8 +155,23 @@ def argument(d: Domain, f: Function, i: int) -> str:
     return f"let {var} = request.{'int' if t == 'int' else 'text'}({i})?;"
 
 
-def arm_lines(d: Domain, f: Function) -> list[str]:
-    """Return one match arm of a domain dispatch fn: one short statement per step, so rustfmt never wraps one."""
+def call_fn(d: Domain, f: Function) -> str:
+    """Return the name of the fn that runs one function of a domain."""
+    return f"call_{rust.module_of(d)}_{names.snake(f.op)}"
+
+
+def fallible(f: Function) -> bool:
+    """Return whether the fn that runs a function reads its request or can fail."""
+    return bool(f.params or f.options or f.can_fail)
+
+
+def arm_call(d: Domain, f: Function) -> str:
+    """Return the expression of a domain's match arm that runs one function."""
+    return f"{call_fn(d, f)}(request)" if fallible(f) else f"Ok({call_fn(d, f)}())"
+
+
+def op_fn_lines(d: Domain, f: Function) -> list[str]:
+    """Return the fn that runs one function: one short statement per step, so rustfmt never wraps one."""
     m = rust.module_of(d)
     args = [names.snake(p["name"]) for p in f.params]
     body = [argument(d, f, i) for i in range(len(args))]
@@ -205,19 +183,32 @@ def arm_lines(d: Domain, f: Function) -> list[str]:
         target += "_with"
         args.append("options")
     body.append(f"let result = {target}({', '.join(args)}){'?' if f.can_fail else ''};")
-    body.append(f"Ok({json_of(f.returns, 'result', m)})")
-    return [f'        "{f.op}" => {{', *["            " + line for line in body], "        }"]
+    value = json_of(f.returns, "result", m)
+    if fallible(f):
+        return [
+            f"fn {call_fn(d, f)}(request: &Request) -> Result<Value, Failure> {{",
+            *["    " + line for line in [*body, f"Ok({value})"]],
+            "}",
+            "",
+        ]
+    # Nothing here can fail, so the fn does not return a Result (clippy's unnecessary_wraps).
+    return [f"fn {call_fn(d, f)}() -> Value {{", *["    " + line for line in [*body, value]], "}", ""]
 
 
 def domain_lines(d: Domain) -> list[str]:
-    """Return the call fn of one domain: one arm per function."""
+    """Return the call fn of one domain, one arm per function, then one fn per function (clippy's too_many_lines)."""
     out = [
         f"fn call_{rust.module_of(d)}(op: &str, request: &Request) -> Result<Value, Failure> {{",
         "    match op {",
+        *(f'        "{f.op}" => {arm_call(d, f)},' for f in d.functions),
+        "        _ => Err(request.unknown()),",
+        "    }",
+        "}",
+        "",
     ]
     for f in d.functions:
-        out += arm_lines(d, f)
-    return [*out, "        _ => Err(request.unknown()),", "    }", "}", ""]
+        out += op_fn_lines(d, f)
+    return out
 
 
 def to_json_fn(d: Domain, record: str) -> list[str]:
@@ -264,7 +255,7 @@ def header_lines(domains: list[Domain]) -> list[str]:
         *rust.imports(domains, errors=False),
         "use serde_json::{Value, json};",
         "",
-        "use crate::call::{Failure, Fields, Request};",
+        "use crate::call::{Failure, Fields, Request, array};",
         "",
         "/// What an argument or an option takes.",
         "#[derive(Clone, Copy, PartialEq, Eq)]",
@@ -335,112 +326,6 @@ def commands_table(rows: list[Row]) -> list[str]:
     out = ["pub const COMMANDS: &[CommandSpec] = &["]
     for _, f, cli_domain, cli_op, prov in rows:
         out += command_lines(f, cli_domain, cli_op, prov)
-    return [*out, "];", ""]
-
-
-def json_schema(t: str, d: Domain, *, is_output: bool) -> dict[str, object]:
-    """Return the JSON Schema Draft 2020-12 object for a contract type."""
-    if t in JSON_TYPES:
-        return {"type": JSON_TYPES[t]}
-    item = inner(t, "list")
-    if item is not None:
-        return {"type": "array", "items": json_schema(item, d, is_output=is_output)}
-    item = inner(t, "optional")
-    if item is not None:
-        sub = json_schema(item, d, is_output=is_output)
-        return {**sub, "type": [sub["type"], "null"]}
-    name = record_name(t)
-    fields = d.types[name or t]
-    # Returned records always emit every field (as null when None); input records allow omitting optionals.
-    required = list(fields) if is_output else [k for k, v in fields.items() if inner(v, "optional") is None]
-    return {
-        "type": "object",
-        "properties": {k: json_schema(v, d, is_output=is_output) for k, v in fields.items()},
-        "required": required,
-        "additionalProperties": False,
-    }
-
-
-def option_json_schema(o: Option, d: Domain) -> dict[str, object]:
-    """Return the JSON Schema for one option."""
-    if o.enum_values:
-        return {"type": "string", "enum": o.enum_values}
-    return json_schema(o.type, d, is_output=False)
-
-
-def mcp_input_variant(d: Domain, f: Function) -> dict[str, object]:
-    """Return the discriminated input schema branch for one (domain, op)."""
-    if f.params:
-        args_schema: dict[str, object] = {
-            "type": "array",
-            "prefixItems": [json_schema(p["type"], d, is_output=False) for p in f.params],
-            "items": False,
-            "minItems": len(f.params),
-            "maxItems": len(f.params),
-        }
-    else:
-        args_schema = {"type": "array", "maxItems": 0}
-    options = {names.camel(o.name): option_json_schema(o, d) for o in f.options if o.name != STRIPPED_MCP_OPTION}
-    return {
-        "type": "object",
-        "properties": {
-            "domain": {"type": "string", "const": f.domain},
-            "op": {"type": "string", "const": f.op},
-            "args": args_schema,
-            "options": {"type": "object", "properties": options, "additionalProperties": False},
-        },
-        "required": ["domain", "op", "args"],
-        "additionalProperties": False,
-    }
-
-
-def mcp_output_schema(members: list[tuple[Domain, Function, str]]) -> dict[str, object]:
-    """Return the outputSchema for one MCP tool."""
-    schemas: list[dict[str, object]] = []
-    for d, f, _ in members:
-        candidate = json_schema(f.returns, d, is_output=True)
-        if candidate not in schemas:
-            schemas.append(candidate)
-    if len(schemas) == 1:
-        return schemas[0]
-    if all(s.get("type") == "object" for s in schemas):
-        return {"type": "object", "oneOf": schemas}
-    return {"oneOf": schemas}
-
-
-def compact_json(value: dict[str, object]) -> str:
-    """Serialize a JSON schema compactly as a Rust string literal."""
-    return rs(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
-
-
-def mcp_tool_lines(tool: str, rows: list[Row]) -> list[str]:
-    """Return the McpTool literal of one tool: its intro, functions, annotations and schemas."""
-    members = [(d, f, prov) for d, f, _, _, prov in rows if f.mcp_tool == tool]
-    lines = [MCP_INTRO[tool], "", "Functions:"]
-    for _, f, prov in members:
-        args = ", ".join(p["name"] for p in f.params)
-        lines.append(f"- {f.id}({args}): {f.summary['en']} Provenance: {prov}.")
-    description = "\n".join(lines)
-    idempotent, open_world = MCP_ANNOTATIONS[tool]
-    input_schema: dict[str, object] = {"type": "object", "oneOf": [mcp_input_variant(d, f) for d, f, _ in members]}
-    output_schema = mcp_output_schema(members)
-    return [
-        "    McpTool {",
-        f"        name: {rs(tool)},",
-        f"        description: {rs(description)},",
-        f"        idempotent: {str(idempotent).lower()},",
-        f"        open_world: {str(open_world).lower()},",
-        f"        input_schema: {compact_json(input_schema)},",
-        f"        output_schema: {compact_json(output_schema)},",
-        "    },",
-    ]
-
-
-def mcp_tools_table(rows: list[Row]) -> list[str]:
-    """Return the MCP_TOOLS table."""
-    out = ["pub const MCP_TOOLS: &[McpTool] = &["]
-    for tool in MCP_INTRO:
-        out += mcp_tool_lines(tool, rows)
     return [*out, "];", ""]
 
 

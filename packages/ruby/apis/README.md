@@ -7,6 +7,10 @@ Network clients for Brazilian public APIs, in Ruby. The gem stands alone: it doe
   time series (SGS), split into windows of at most ten years.
 - `BrasilInterface::Ibge`: `list_states`, `list_regions`, `list_municipalities(uf)`,
   `get_municipality(code)`, `get_cnae(code)`.
+- `BrasilInterface::BrasilApi`: `cnpj(cnpj)`, `banks`, `ddd(ddd)`, `holidays(year)`, `fipe`, `isbn(isbn)`,
+  `ncm(code)`, `pix_participants`, `registro_br_availability(domain)`, `rates`, `cptec(city_id)`.
+- `BrasilInterface::Cep`: `get_address_info(cep, provider: "viaCep")` (or `"brasilApi"`) and
+  `get_info_by_address(uf, city, street)`, which searches ViaCEP.
 - Every error is `BrasilInterface::ApiError`, with `kind`, `function` and, for `rate_limited`,
   `retry_after` in seconds. Kinds follow the spec (`invalid_argument`, `invalid_input`, `not_found`,
   `rate_limited`, `timeout`, `network`, `upstream`).

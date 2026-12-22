@@ -6,6 +6,7 @@ import (
 	"time"
 
 	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/cep"
 )
 
 // The argument readers return a plain error, never an apis error: a bad argument type is a crash, because Go
@@ -49,14 +50,24 @@ func clientOpts(o map[string]any) ([]apis.Option, error) {
 	return opts, nil
 }
 
-// clientOpt is one client option as an apis option: baseUrl and userAgent are strings, timeout a number of
-// seconds (C-NET-2). The default is timeout, the only other client option (C-NET-5).
+// The keys of the options that are not timeouts. Named here, so goconst does not count them as repeated text.
+const (
+	baseURLKey   = "baseUrl"
+	userAgentKey = "userAgent"
+	providerKey  = "provider"
+)
+
+// clientOpt is one option as an apis option: baseUrl and userAgent are strings, timeout a number of seconds
+// (C-NET-2). provider is cep.getAddressInfo's string option. The default is timeout, the one other client option
+// (C-NET-5).
 func clientOpt(key string, v any) (apis.Option, error) {
 	switch key {
-	case "baseUrl":
+	case baseURLKey:
 		return stringOpt(key, v, apis.WithBaseUrl)
-	case "userAgent":
+	case userAgentKey:
 		return stringOpt(key, v, apis.WithUserAgent)
+	case providerKey:
+		return stringOpt(key, v, cep.WithProvider)
 	default:
 		secs, ok := v.(float64)
 		if !ok {

@@ -10,7 +10,7 @@ use std::process::{Child, Command, Stdio};
 use serde_json::Value;
 
 /// The domains with recorded requests.
-pub const NETWORK: [&str; 2] = ["bcbSgs", "ibge"];
+pub const NETWORK: [&str; 4] = ["bcbSgs", "brasilApi", "cep", "ibge"];
 
 /// The repo root. Mutation tests run in a copy of the workspace, so they name it.
 pub fn repo_root() -> PathBuf {

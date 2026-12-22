@@ -124,7 +124,15 @@ void main() {
         '{"fn": "voterId.isValid", "args": ["102345670388"], '
         '"options": {"mode": "STRICT"}}',
       ),
-      {'crash': isA<String>()},
+      {
+        'error': {
+          'kind': 'invalid_argument',
+          'function': 'voterId.isValid',
+          'message': isNotEmpty,
+          'rule': 'voterId.R7',
+          'field': 'mode',
+        },
+      },
     );
   });
 

@@ -57,6 +57,8 @@ defmodule BrasilInterface.Apis.ClientsTest do
   test "an unknown function id is :error, in every domain" do
     assert Registry.fetch("ibge.nope") == :error
     assert Registry.fetch("bcbSgs.nope") == :error
+    assert Registry.fetch("brasilApi.nope") == :error
+    assert Registry.fetch("cep.nope") == :error
     assert Registry.fetch("nope.listStates") == :error
   end
 

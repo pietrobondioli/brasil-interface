@@ -154,10 +154,11 @@ def option_keys(domains: list[model.Domain]) -> list[str]:
     for d in domains:
         for f in d.functions:
             keys = sorted(o.name for o in f.options)
-            if d.package == "apis" and keys != CLIENT_OPTIONS:
-                msg = f"go backend: {f.id} declares {keys}, not the client options (C-NET-5)"
+            if d.package == "apis" and not set(CLIENT_OPTIONS) <= set(keys):
+                msg = f"go backend: {f.id} declares {keys}, without the client options (C-NET-5)"
                 raise SystemExit(msg)
-            rows.append((f.id, "clientOptionKeys" if d.package == "apis" else go_value(keys)))
+            shared = d.package == "apis" and keys == CLIENT_OPTIONS
+            rows.append((f.id, "clientOptionKeys" if shared else go_value(keys)))
     rows.sort()
     width = max((len(json.dumps(fid)) for fid, _ in rows), default=0) + 1
     body = [f"{(json.dumps(fid) + ':').ljust(width)} {value}," for fid, value in rows]

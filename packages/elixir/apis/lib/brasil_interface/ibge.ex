@@ -10,6 +10,7 @@ defmodule BrasilInterface.Ibge do
   alias BrasilInterface.Apis.Error
   alias BrasilInterface.Apis.Http
   alias BrasilInterface.Apis.Shape
+  alias BrasilInterface.Apis.Text
 
   defmodule Region do
     @moduledoc "A region of Brazil (ibge.R3)."
@@ -95,7 +96,7 @@ defmodule BrasilInterface.Ibge do
     fun = "ibge.listMunicipalities"
 
     with {:ok, client} <- Http.client(fun, @base_url, opts),
-         {:ok, uf} <- uf_arg(fun, uf),
+         {:ok, uf} <- Text.uf(fun, uf),
          {:ok, body} <- Http.get_json(client, "/api/v1/localidades/estados/#{uf}/municipios") do
       Http.shaped(fun, fn ->
         body
@@ -218,48 +219,14 @@ defmodule BrasilInterface.Ibge do
     }
   end
 
-  # The canonical UF, or invalid_argument (C-NORM-9).
-  defp uf_arg(function, value) do
-    code = trim(value)
-    uf = String.upcase(code)
-
-    if Regex.match?(~r/\A[A-Za-z]{2}\z/, code) and
-         uf in ~w(AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO),
-       do: {:ok, uf},
-       else:
-         {:error,
-          Error.bad_argument(
-            function,
-            "uf",
-            "C-NORM-9",
-            "#{function}: uf is not one of the 27 codes"
-          )}
-  end
-
   # A code of seven ASCII digits, or invalid_argument (ibge.R2).
   defp code_arg(function, value) do
-    code = trim(value)
+    code = Text.trim(value)
 
-    if Regex.match?(~r/\A[0-9]{7}\z/, code),
+    if String.match?(code, ~r/\A[0-9]{7}\z/),
       do: {:ok, code},
       else:
         {:error,
          Error.bad_argument(function, "code", "ibge.R2", "#{function}: code is not 7 digits")}
   end
-
-  # C-NORM-2: the White_Space set, listed on purpose (String.trim/1 also strips U+FEFF).
-  # Text that is not valid UTF-8 is not text: it comes back unchanged (C-ERR-6). The lookbehind starts a
-  # trailing run at its first space only: without it a long run inside the text takes quadratic time.
-  defp trim(value) when is_binary(value) do
-    if String.valid?(value),
-      do:
-        Regex.replace(
-          ~r/\A[\t-\r \x{85}\x{A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}]+|(?<![\t-\r \x{85}\x{A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}])[\t-\r \x{85}\x{A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}]+\z/u,
-          value,
-          ""
-        ),
-      else: value
-  end
-
-  defp trim(_value), do: ""
 end

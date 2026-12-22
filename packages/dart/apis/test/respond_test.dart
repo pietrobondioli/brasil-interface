@@ -88,6 +88,24 @@ void main() {
     expect(await respond('not json'), {'crash': startsWith('FormatException')});
   });
 
+  test('a provider outside its choices is invalid_argument', () async {
+    expect(
+      await respond(
+        '{"fn": "cep.getAddressInfo", "args": ["01001000"], '
+        '"options": {"provider": "cepAberto"}}',
+      ),
+      {
+        'error': {
+          'kind': 'invalid_argument',
+          'function': 'cep.getAddressInfo',
+          'message': isNotEmpty,
+          'rule': 'cep.R16',
+          'field': 'provider',
+        },
+      },
+    );
+  });
+
   test('an error names its kind in protocol form', () {
     const e = BrasilInterfaceApiException(
       ErrorKind.invalidArgument,

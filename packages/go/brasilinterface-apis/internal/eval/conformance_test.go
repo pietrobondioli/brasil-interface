@@ -19,7 +19,7 @@ import (
 )
 
 // networkDomains are the domains with recorded requests (tools/replay).
-var networkDomains = map[string]bool{"bcbSgs": true, "ibge": true}
+var networkDomains = map[string]bool{"bcbSgs": true, "brasilApi": true, "cep": true, "ibge": true}
 
 // retrySlack is how far a retryAfter may differ from the case's, in seconds: a Retry-After date is read a moment
 // after the server wrote it.

@@ -10,6 +10,7 @@ import socket
 import threading
 import time
 import urllib.parse
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Final, cast
@@ -23,6 +24,7 @@ MAX_TIMEOUT: Final = 1e8
 WAITS: Final = (1, 2)  # seconds before the first and the second retry (C-NET-3)
 RETRY_STATUS: Final = (502, 503, 504)
 SUCCESS: Final = range(200, 300)
+BAD_REQUEST_STATUS: Final = 400
 NOT_FOUND_STATUS: Final = 404
 RATE_LIMIT_STATUS: Final = 429
 # Printable ASCII and not only spaces: a line break would start another header (C-NET-2).
@@ -60,6 +62,14 @@ class Reply:
     status: int
     text: str
     retry_after: int | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class Refusal:
+    """The field and rule of a value the service refuses with 400: invalid_input (brasilApi.R2)."""
+
+    field: str
+    rule: str
 
 
 def _option(fn: str, name: str, value: object, default: str) -> str:
@@ -199,8 +209,11 @@ def _send(client: Client, path: str) -> Reply:
             connection.close()
 
 
-def get(client: Client, path: str, attempt: int = 0) -> Reply:
-    """GET with the C-NET-3 retries. Gives a 2xx or 404 reply, and raises for anything else."""
+def get(client: Client, path: str, refusal: Refusal | None = None, attempt: int = 0) -> Reply:
+    """GET with the C-NET-3 retries. Gives a 2xx or 404 reply, and raises for anything else.
+
+    A 400 with a `refusal` is the service refusing the caller's value: invalid_input (brasilApi.R2).
+    """
     try:
         reply = _send(client, path)
     except BrasilInterfaceApiError as error:  # network or timeout, always retried
@@ -217,35 +230,64 @@ def get(client: Client, path: str, attempt: int = 0) -> Reply:
                 rule="C-ERR-2",
                 retry_after=reply.retry_after,
             )
-        failure = BrasilInterfaceApiError(
-            ApiErrorKind.UPSTREAM,
-            client.fn,
-            f"{client.fn}: HTTP {reply.status}",
-            rule="C-ERR-2",
-        )
+        if reply.status == BAD_REQUEST_STATUS and refusal is not None:
+            failure = BrasilInterfaceApiError(
+                ApiErrorKind.INVALID_INPUT,
+                client.fn,
+                f"{client.fn}: refused by the service",
+                rule=refusal.rule,
+                field=refusal.field,
+            )
+        else:
+            failure = BrasilInterfaceApiError(
+                ApiErrorKind.UPSTREAM,
+                client.fn,
+                f"{client.fn}: HTTP {reply.status}",
+                rule="C-ERR-2",
+            )
         if reply.status not in RETRY_STATUS:
             raise failure
     if attempt == len(WAITS):
         raise failure
     time.sleep(WAITS[attempt])
-    return get(client, path, attempt + 1)
+    return get(client, path, refusal, attempt + 1)
+
+
+@dataclass(frozen=True, slots=True)
+class JsonNumber:
+    """A JSON number that is not an integer, as the text it was written in (`1e-7` stays `1e-7`)."""
+
+    text: str
 
 
 def json_of(text: str) -> object:
     """Return the JSON of a reply body, or None when it is not JSON. No reply shape accepts None."""
     try:
-        return cast("object", json.loads(text))
+        return cast("object", json.loads(text, parse_float=JsonNumber))
     except (ValueError, RecursionError):
         return None
 
 
-def get_json(client: Client, path: str) -> object:
+def get_json(client: Client, path: str, refusal: Refusal | None = None) -> object:
     """Return the JSON of a 2xx reply. A 404 raises not_found."""
-    reply = get(client, path)
+    reply = get(client, path, refusal)
     if reply.status == NOT_FOUND_STATUS:
         msg = f"{client.fn}: HTTP 404"
         raise BrasilInterfaceApiError(ApiErrorKind.NOT_FOUND, client.fn, msg, rule="C-ERR-2")
     return json_of(reply.text)
+
+
+def record_or_none[T](
+    client: Client,
+    path: str,
+    read: Callable[[str, dict[str, object]], T],
+    refusal: Refusal | None = None,
+) -> T | None:
+    """Return the record of a 2xx reply, or None for a 404 reply (C-NULL-1)."""
+    reply = get(client, path, refusal)
+    if reply.status == NOT_FOUND_STATUS:
+        return None
+    return read(client.fn, object_of(client.fn, json_of(reply.text)))
 
 
 def mismatch(fn: str) -> BrasilInterfaceApiError:
@@ -266,3 +308,41 @@ def items_of(fn: str, value: object) -> list[object]:
     if not isinstance(value, list):
         raise mismatch(fn)
     return cast("list[object]", value)
+
+
+def field_of(fn: str, raw: dict[str, object], name: str) -> object:
+    """Return a field of a reply object. A field the reply does not send is upstream."""
+    if name not in raw:
+        raise mismatch(fn)
+    return raw[name]
+
+
+def text_field(fn: str, raw: dict[str, object], name: str) -> str:
+    """Return a text field of a reply object, or raise upstream."""
+    value = field_of(fn, raw, name)
+    if not isinstance(value, str):
+        raise mismatch(fn)
+    return value
+
+
+def text_or_null(fn: str, raw: dict[str, object], name: str) -> str | None:
+    """Return a text field of a reply object, or None when the reply sends null."""
+    return None if field_of(fn, raw, name) is None else text_field(fn, raw, name)
+
+
+def int_or_null(fn: str, raw: dict[str, object], name: str) -> int | None:
+    """Return an integer field of a reply object, or None when the reply sends null."""
+    value = field_of(fn, raw, name)
+    if value is None:
+        return None
+    if type(value) is not int:
+        raise mismatch(fn)
+    return value
+
+
+def texts_field(fn: str, raw: dict[str, object], name: str) -> tuple[str, ...]:
+    """Return a list of text in a field of a reply object, or raise upstream."""
+    items = items_of(fn, field_of(fn, raw, name))
+    if not all(isinstance(item, str) for item in items):
+        raise mismatch(fn)
+    return tuple(cast("list[str]", items))

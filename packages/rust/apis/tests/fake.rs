@@ -10,7 +10,10 @@ use std::sync::mpsc;
 use std::thread;
 use std::time::Duration;
 
-use brasil_interface_apis::{ApiError, ApiErrorKind, ClientOptions, bcb_sgs, ibge};
+use brasil_interface_apis::cep::{GetAddressInfoOptions, Provider};
+use brasil_interface_apis::{
+    ApiError, ApiErrorKind, ClientOptions, bcb_sgs, brasil_api, cep, ibge,
+};
 
 type TestResult = Result<(), Box<dyn Error>>;
 
@@ -88,10 +91,55 @@ fn a_timeout_of_0_is_refused_by_every_function() {
         ibge::list_municipalities_with("SP", zero()).err(),
         ibge::get_municipality_with("3550308", zero()).err(),
         ibge::get_cnae_with("4929902", zero()).err(),
+        brasil_api::cnpj_with("00000000000191", zero()).err(),
+        brasil_api::banks_with(zero()).err(),
+        brasil_api::ddd_with("11", zero()).err(),
+        brasil_api::holidays_with(2026, zero()).err(),
+        brasil_api::fipe_with(zero()).err(),
+        brasil_api::isbn_with("9788535902778", zero()).err(),
+        brasil_api::ncm_with("84713012", zero()).err(),
+        brasil_api::pix_participants_with(zero()).err(),
+        brasil_api::registro_br_availability_with("exemplo.com.br", zero()).err(),
+        brasil_api::rates_with(zero()).err(),
+        brasil_api::cptec_with(244, zero()).err(),
+        cep::get_address_info_with("01001000", zero()).err(),
+        cep::get_info_by_address_with("SP", "São Paulo", "Paulista", zero()).err(),
     ] {
         let kind = error.map(|e| e.kind);
         assert_eq!(kind, Some(ApiErrorKind::InvalidArgument));
     }
+}
+
+#[test]
+fn a_malformed_argument_is_refused_before_any_request() -> TestResult {
+    let error = brasil_api::ncm("123").err().ok_or("ncm")?;
+    assert_eq!(
+        (error.kind, error.field),
+        (ApiErrorKind::InvalidArgument, Some("code"))
+    );
+    Ok(())
+}
+
+#[test]
+fn a_reply_outside_the_shape_is_upstream() -> TestResult {
+    const EMPTY: &str = "HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n{}";
+    let (address, _) = fake(EMPTY)?;
+    let error = brasil_api::registro_br_availability_with("exemplo.com.br", at(address))
+        .err()
+        .ok_or("registro")?;
+    assert_eq!(error.kind, ApiErrorKind::Upstream);
+    let (address, _) = fake(EMPTY)?;
+    let error = cep::get_address_info_with("01001000", at(address))
+        .err()
+        .ok_or("viacep")?;
+    assert_eq!(error.kind, ApiErrorKind::Upstream);
+    let (address, _) = fake(EMPTY)?;
+    let brasil = cep_at(address, Provider::BrasilApi);
+    let error = cep::get_address_info_with("01001000", brasil)
+        .err()
+        .ok_or("brasilApi cep")?;
+    assert_eq!(error.kind, ApiErrorKind::Upstream);
+    Ok(())
 }
 
 #[test]
@@ -108,6 +156,130 @@ fn an_error_displays_its_function_kind_and_message() {
         .map(|(_, message)| format!("ibge.listRegions (invalid_argument): {message}"));
     assert!(want.is_some());
     assert_eq!(shown.map(|(text, _)| text), want);
+}
+
+#[test]
+fn a_cep_reply_that_is_not_json_or_has_a_bad_cep_is_upstream() -> TestResult {
+    let (address, _) = fake("HTTP/1.1 200 OK\r\nConnection: close\r\n\r\nnot json")?;
+    let error = cep::get_address_info_with("01001000", at(address))
+        .err()
+        .ok_or("text")?;
+    assert_eq!(error.kind, ApiErrorKind::Upstream);
+    let body = r#"{"cep": "1234", "state": "SP", "city": "a", "neighborhood": "", "street": ""}"#;
+    let reply = format!("HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n{body}");
+    let (address, _) = fake(Box::leak(reply.into_boxed_str()))?;
+    let brasil = cep_at(address, Provider::BrasilApi);
+    let error = cep::get_address_info_with("01001000", brasil)
+        .err()
+        .ok_or("bad cep")?;
+    assert_eq!(error.kind, ApiErrorKind::Upstream);
+    Ok(())
+}
+
+#[test]
+fn a_viacep_404_is_not_found_and_a_cep_of_the_wrong_length_never_asks() -> TestResult {
+    let (address, _) = fake("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n\r\n")?;
+    let error = cep::get_address_info_with("01001000", at(address))
+        .err()
+        .ok_or("viacep")?;
+    assert_eq!(error.kind, ApiErrorKind::NotFound);
+    let error = cep::get_address_info("1310100").err().ok_or("short")?;
+    assert_eq!(error.kind, ApiErrorKind::InvalidInput);
+    Ok(())
+}
+
+#[test]
+fn a_viacep_reply_of_the_wrong_shape_or_a_bad_base_url_fails_a_call_with_provider_options()
+-> TestResult {
+    let (address, _) = fake("HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n{}")?;
+    let error = cep::get_address_info_with("01001000", cep_at(address, Provider::ViaCep))
+        .err()
+        .ok_or("shape")?;
+    assert_eq!(error.kind, ApiErrorKind::Upstream);
+    let options = GetAddressInfoOptions {
+        base_url: Some("ftp://127.0.0.1:9".to_owned()),
+        ..GetAddressInfoOptions::default()
+    };
+    let error = cep::get_address_info_with("01001000", options)
+        .err()
+        .ok_or("base url")?;
+    assert_eq!(error.kind, ApiErrorKind::InvalidArgument);
+    Ok(())
+}
+
+#[test]
+fn a_cep_search_or_brasil_api_reply_that_is_not_json_is_upstream() -> TestResult {
+    let (address, _) = fake("HTTP/1.1 200 OK\r\nConnection: close\r\n\r\nnot json")?;
+    let error = cep::get_address_info_with("01001000", cep_at(address, Provider::BrasilApi))
+        .err()
+        .ok_or("brasil api")?;
+    assert_eq!(error.kind, ApiErrorKind::Upstream);
+    let (address, _) = fake("HTTP/1.1 200 OK\r\nConnection: close\r\n\r\nnot json")?;
+    let error = cep::get_info_by_address_with("SP", "São Paulo", "Paulista", at(address))
+        .err()
+        .ok_or("search")?;
+    assert_eq!(error.kind, ApiErrorKind::Upstream);
+    Ok(())
+}
+
+/// The options that send a CEP call to `address`, for one provider.
+fn cep_at(address: SocketAddr, provider: Provider) -> GetAddressInfoOptions {
+    GetAddressInfoOptions {
+        provider,
+        base_url: Some(format!("http://{address}")),
+        ..GetAddressInfoOptions::default()
+    }
+}
+
+#[test]
+fn a_400_that_refuses_the_value_is_invalid_input_with_its_field_and_rule() -> TestResult {
+    let (address, _) = fake("HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\n\r\n")?;
+    let error = brasil_api::ddd_with("00", at(address)).err().ok_or("ddd")?;
+    assert_eq!(error.kind, ApiErrorKind::InvalidInput);
+    assert_eq!((error.field, error.rule), (Some("ddd"), "brasilApi.R6"));
+    Ok(())
+}
+
+#[test]
+fn a_404_is_none_for_a_ddd_and_not_found_for_a_list() -> TestResult {
+    let (address, _) = fake("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n\r\n")?;
+    assert!(brasil_api::ddd_with("11", at(address))?.is_none());
+    let error = brasil_api::banks_with(at(address)).err().ok_or("banks")?;
+    assert_eq!(error.kind, ApiErrorKind::NotFound);
+    Ok(())
+}
+
+#[test]
+fn a_404_is_none_for_a_brasil_api_cep_and_erro_is_none_for_viacep() -> TestResult {
+    let (address, _) = fake("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n\r\n")?;
+    let brasil = cep_at(address, Provider::BrasilApi);
+    assert!(cep::get_address_info_with("01001000", brasil)?.is_none());
+    let (address, _) = fake("HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n{\"erro\": true}")?;
+    assert!(cep::get_address_info_with("01001000", at(address))?.is_none());
+    Ok(())
+}
+
+#[test]
+fn a_429_is_rate_limited_with_its_wait() -> TestResult {
+    let (address, _) =
+        fake("HTTP/1.1 429 Too Many Requests\r\nRetry-After: 30\r\nContent-Length: 0\r\n\r\n")?;
+    let error = brasil_api::banks_with(at(address)).err().ok_or("banks")?;
+    assert_eq!(error.kind, ApiErrorKind::RateLimited);
+    assert_eq!(error.retry_after, Some(Duration::from_secs(30)));
+    Ok(())
+}
+
+#[test]
+fn a_viacep_cep_that_is_not_8_digits_is_upstream() -> TestResult {
+    let body = r#"{"cep": "1234", "uf": "SP", "localidade": "a", "bairro": "", "logradouro": ""}"#;
+    let (address, _) = fake(Box::leak(
+        format!("HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n{body}").into_boxed_str(),
+    ))?;
+    let error = cep::get_address_info_with("01001000", at(address))
+        .err()
+        .ok_or("cep")?;
+    assert_eq!(error.kind, ApiErrorKind::Upstream);
+    Ok(())
 }
 
 /// Each function that takes no options calls the public host. A child process runs them behind a
@@ -128,7 +300,9 @@ fn the_default_host_is_the_public_one() -> TestResult {
         hosts,
         [
             "CONNECT api.bcb.gov.br:443 HTTP/1.1\r\n",
-            "CONNECT servicodados.ibge.gov.br:443 HTTP/1.1\r\n"
+            "CONNECT brasilapi.com.br:443 HTTP/1.1\r\n",
+            "CONNECT servicodados.ibge.gov.br:443 HTTP/1.1\r\n",
+            "CONNECT viacep.com.br:443 HTTP/1.1\r\n"
         ]
     );
     Ok(())
@@ -139,20 +313,33 @@ fn the_default_host_is_the_public_one() -> TestResult {
 fn calls_without_options() {
     // Without the proxy these would reach the live services.
     assert!(std::env::var_os("ALL_PROXY").is_some());
-    let calls: [fn() -> Option<ApiError>; 6] = [
+    let calls: [fn() -> Option<ApiError>; 19] = [
         || bcb_sgs::get_series(433, "2024-01-01", "2024-01-01").err(),
         || ibge::list_regions().err(),
         || ibge::list_states().err(),
         || ibge::list_municipalities("SP").err(),
         || ibge::get_municipality("3550308").err(),
         || ibge::get_cnae("4929902").err(),
+        || brasil_api::cnpj("00000000000191").err(),
+        || brasil_api::banks().err(),
+        || brasil_api::ddd("11").err(),
+        || brasil_api::holidays(2026).err(),
+        || brasil_api::fipe().err(),
+        || brasil_api::isbn("9788535902778").err(),
+        || brasil_api::ncm("84713012").err(),
+        || brasil_api::pix_participants().err(),
+        || brasil_api::registro_br_availability("exemplo.com.br").err(),
+        || brasil_api::rates().err(),
+        || brasil_api::cptec(244).err(),
+        || cep::get_address_info("01001000").err(),
+        || cep::get_info_by_address("SP", "São Paulo", "Paulista").err(),
     ];
     let kinds: Vec<_> = calls
         .map(thread::spawn)
         .into_iter()
         .map(|call| call.join().ok().flatten().map(|error| error.kind))
         .collect();
-    assert_eq!(kinds, [Some(ApiErrorKind::Network); 6]);
+    assert_eq!(kinds, [Some(ApiErrorKind::Network); 19]);
 }
 
 #[test]

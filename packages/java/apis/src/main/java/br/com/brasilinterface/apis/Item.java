@@ -1,9 +1,11 @@
 package br.com.brasilinterface.apis;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 
 /**
  * One object of a reply, read field by field. A field that is missing or has the wrong type is
@@ -11,6 +13,9 @@ import java.util.Optional;
  */
 final class Item {
   private static final double MAX_SAFE = 9_007_199_254_740_991.0;
+  // A JSON number outside these bounds is written with an exponent by JavaScript (brasilApi.R18).
+  private static final double SHORTEST_DECIMAL = 1e-6;
+  private static final double LONGEST_DECIMAL = 1e21;
   private final String fn;
   private final Map<?, ?> fields;
 
@@ -23,14 +28,57 @@ final class Item {
     this.fields = map;
   }
 
+  /** The records of a list reply. Anything but a JSON array is {@code upstream} (C-ERR-2). */
+  static <T> List<T> listOf(String fn, Object body, Function<Item, T> read) {
+    if (!(body instanceof List<?> items)) {
+      throw Http.mismatch(fn);
+    }
+    List<T> out = new ArrayList<>();
+    for (Object raw : items) {
+      out.add(read.apply(new Item(fn, raw)));
+    }
+    return out;
+  }
+
   /** The object field {@code name}. */
   Item item(String name) {
     return new Item(fn, field(name));
   }
 
+  /** The list of object field {@code name}. */
+  List<Item> items(String name) {
+    if (!(field(name) instanceof List<?> items)) {
+      throw Http.mismatch(fn);
+    }
+    List<Item> out = new ArrayList<>();
+    for (Object item : items) {
+      out.add(new Item(fn, item));
+    }
+    return out;
+  }
+
   /** The text field {@code name}. */
   String text(String name) {
     return textOf(fn, field(name));
+  }
+
+  /** The text field {@code name}, or empty when the reply sends null. */
+  Optional<String> optText(String name) {
+    return nullField(name) ? Optional.empty() : Optional.of(text(name));
+  }
+
+  /** The whole-number field {@code name}, or empty when the reply sends null. */
+  Optional<Long> optLong(String name) {
+    return nullField(name) ? Optional.empty() : Optional.of(longOf(fn, field(name)));
+  }
+
+  /** The number field {@code name} as its short decimal text: {@code 13.75}, never an exponent. */
+  String decimal(String name) {
+    Object value = field(name);
+    if (!(value instanceof Double d) || !shortDecimal(d)) {
+      throw Http.mismatch(fn);
+    }
+    return BigDecimal.valueOf(d).stripTrailingZeros().toPlainString();
   }
 
   /** The list of text field {@code name}. */
@@ -59,10 +107,30 @@ final class Item {
     return Optional.<Object>ofNullable(fields.get(name)).orElse(Json.NONE);
   }
 
+  /** Whether the field is null. A field the object does not have is upstream (C-ERR-2). */
+  private boolean nullField(String name) {
+    if (!fields.containsKey(name)) {
+      throw Http.mismatch(fn);
+    }
+    return field(name) == Json.NONE;
+  }
+
   private static String textOf(String fn, Object value) {
     if (value instanceof String s) {
       return s;
     }
     throw Http.mismatch(fn);
+  }
+
+  private static long longOf(String fn, Object value) {
+    if (value instanceof Double d && d == Math.rint(d) && Math.abs(d) <= MAX_SAFE) {
+      return d.longValue();
+    }
+    throw Http.mismatch(fn);
+  }
+
+  /** Zero, or a number that JavaScript writes without an exponent. */
+  private static boolean shortDecimal(double d) {
+    return d == 0 || (Math.abs(d) >= SHORTEST_DECIMAL && Math.abs(d) < LONGEST_DECIMAL);
   }
 }

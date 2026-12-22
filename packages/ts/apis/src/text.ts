@@ -12,7 +12,7 @@ const TWO_LETTERS = /^[A-Za-z]{2}$/u;
 const SEVEN_DIGITS = /^[0-9]{7}$/u;
 
 /** `value` without the C-NORM-2 spaces at its ends, or an empty string when it is not a string. */
-function trimmed(value: unknown): string {
+export function trimmed(value: unknown): string {
   return typeof value === "string" ? value.replace(TRIM, "") : "";
 }
 

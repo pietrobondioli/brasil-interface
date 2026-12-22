@@ -1,6 +1,6 @@
 # CEP (`cep`)
 
-> Catálogo (gerado, não editar): família `territory` · `cep.format` (consensus, unconfirmed, ainda sem contrato), `cep.generate` (consensus, unconfirmed, ainda sem contrato), `cep.getAddressInfo` (pendente), `cep.getInfoByAddress` (pendente), `cep.getState` (pendente), `cep.isValid` (consensus, unconfirmed, ainda sem contrato), `cep.parse` (pendente)
+> Catálogo (gerado, não editar): família `territory` · `cep.format` (consensus, unconfirmed, ainda sem contrato), `cep.generate` (consensus, unconfirmed, ainda sem contrato), `cep.getAddressInfo` (consensus, unconfirmed), `cep.getInfoByAddress` (consensus, unconfirmed), `cep.getState` (pendente), `cep.isValid` (consensus, unconfirmed, ainda sem contrato), `cep.parse` (pendente)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -20,8 +20,8 @@ Não há checagem de existência offline. Nenhuma fonte lida traz dígito verifi
 | `correios-manual-api-busca-cep` | Manual API Busca CEP, Correios | 1 | Nota 245 de `dr-parte` | cited | Não lido. O `dr-parte` diz que a API oficial usa credenciais contratuais. |
 | `correios-edne-basica` | e-DNE Básica, Correios | 1 | Tabela e notas 246 e 247 de `dr-parte` | unconfirmed | O `dr-parte` diz que existe versão Básica gratuita. A afirmação vem de notas secundárias (blog e Reddit), não do site dos Correios. |
 | `dr-parte` | Compilação secundária de pesquisa (dez 2026), Parte E, APIs públicas | 2 | Parte E, notas 243-249 | read | Limites e termos de ViaCEP, BrasilAPI e CepAberto. Não fixa tamanho nem máscara. |
-| `viacep` | ViaCEP | 2 | Página inicial; sonda com `01310100` (HTTP 200) | read | Sem SLA. Caminho `/ws/{cep}/json/`. Busca com mínimo de 3 caracteres e até 50 resultados (texto da home). Nenhum caso de "não encontrado" foi lido. |
-| `brasilapi` | BrasilAPI | 2 | Página do serviço; sonda do CEP v2 com `01310100` (HTTP 200) | read | Comunitária, em beta. Sem número de limite. O handler v1 devolve 429 a um cliente Go. Sondamos o CEP v2. Não é fonte de regra (DEC-53). |
+| `viacep` | ViaCEP | 2 | Página inicial; respostas gravadas em `spec/domains/cep/fixtures` (2026-12-22) | read | Sem SLA. Caminho `/ws/{cep}/json/`. Busca com mínimo de 3 caracteres e até 50 resultados (texto da home, confirmado pelas sondas). CEP inexistente: 200 com `{"erro": "true"}` (R19). Não é fonte de regra (DEC-53). |
+| `brasilapi` | BrasilAPI | 2 | CEP v2, respostas gravadas em `spec/domains/cep/fixtures` (2026-12-22) | read | Comunitária, em beta. Sem número de limite. O 404 mistura "não existe" e "serviço fora" (R20). Não é fonte de regra (DEC-53). |
 
 O que as fontes **não** resolvem: o tamanho e a máscara do CEP (corpo do guia não lido), as faixas por UF (`data.cepRanges`), e qualquer checagem de existência. ViaCEP e BrasilAPI não são fonte de regra (DEC-53). Não citar esses dois para uma regra.
 
@@ -34,8 +34,8 @@ Não reusar: `correios-busca-cep` como base de dados (é consulta interativa), n
 | `cep.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (devolve `false`) |
 | `cep.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `cep.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (só opção inválida) |
-| `cep.getAddressInfo` | network (`apis`) · **pendente** | `(cep: string, options?) -> Record \| none` | `provider: "viaCep" \| "brasilApi"` (padrão a decidir, ver Pontos em aberto) | `invalid_input`; `network`, `timeout`, `rate_limited`, `upstream` (C-ERR-2) |
-| `cep.getInfoByAddress` | network (`apis`) · **pendente** | `(uf: string, city: string, street: string, options?) -> Record[]` | nenhuma | `invalid_argument` (UF); `invalid_input` (cidade ou rua com menos de 3 caracteres); `network`, `timeout`, `rate_limited`, `upstream` |
+| `cep.getAddressInfo` | network (`apis`) | `(cep: string, options?) -> CepAddress \| none` | `provider: "viaCep" \| "brasilApi"` (padrão `viaCep`, R16); opções de cliente (`baseUrl`, `timeout`, `userAgent`) | `invalid_argument` (provider, opções); `invalid_input` (CEP); `network`, `timeout`, `rate_limited`, `upstream` (C-ERR-2) |
+| `cep.getInfoByAddress` | network (`apis`) | `(uf: string, city: string, street: string, options?) -> list<CepAddress>` | opções de cliente (`baseUrl`, `timeout`, `userAgent`) | `invalid_argument` (UF, opções); `invalid_input` (cidade ou rua com menos de 3 caracteres); `network`, `timeout`, `rate_limited`, `upstream` |
 | `cep.parse` | parse · **pendente** | `(value: string) -> string` | nenhuma | sem doc de comportamento ainda |
 | `cep.getState` | inspect · **pendente** | `(value: string) -> Record` | nenhuma | sem doc de comportamento ainda (depende de `data.cepRanges`, não lido) |
 
@@ -66,11 +66,17 @@ Valem C-NORM-1 a C-NORM-8. C-NORM-9 vale para a UF em `getInfoByAddress`.
 | `cep.R8` | `generate` escolhe o número dentro de uma faixa de UF conhecida. Hoje isso não é garantido, porque `data.cepRanges` não foi lido. Até lá, a única garantia é R7 | generate | catálogo (nota de `cep.generate`); `correios-guia-enderecamento` (faixas não lidas) | consensus | unconfirmed |
 | `cep.R9` | `getAddressInfo` normaliza o valor (R1-R3) antes de qualquer chamada de rede. Valor inválido devolve `invalid_input` sem rede | getAddressInfo | C-NORM-1 a C-NORM-8; C-NET-4 | convention | - |
 | `cep.R10` | ViaCEP e BrasilAPI são provedores opcionais. Nenhum é fonte de regra. O resultado de um provedor não prova regra nem existência oficial | getAddressInfo, getInfoByAddress | DEC-53; páginas de serviço do ViaCEP e do BrasilAPI | consensus | read |
-| `cep.R11` | Se o provedor não acha um CEP bem formado, `getAddressInfo` devolve `none`. Erro de rede nunca vira `none` | getAddressInfo | C-NULL-1; C-ERR-2 (cita `{"erro": true}` do ViaCEP como exemplo) | convention | unconfirmed |
-| `cep.R12` | Erros de rede usam C-ERR-2: `network`, `timeout`, `rate_limited` (429, com `retryAfter` quando vier), `upstream` (5xx ou corpo fora do esquema). `auth` não se aplica, porque nenhum dos dois provedores pede chave. Repetição: no máximo 2 tentativas, só em `network`, `timeout`, 502, 503 e 504, com recuo | getAddressInfo, getInfoByAddress | C-ERR-2; C-NET-3; ViaCEP e BrasilAPI (sem auth) | convention | - |
-| `cep.R13` | `getInfoByAddress` recebe a UF (C-NORM-9). Cidade e logradouro, depois de `trim`, devem ter pelo menos 3 caracteres. Se não, `invalid_input` | getInfoByAddress | Página inicial do ViaCEP ("minimum 3 characters"); C-NORM-9 | consensus | read |
-| `cep.R14` | `getInfoByAddress` devolve no máximo 50 resultados. Sem resultado, devolve lista vazia, não `none` (C-NULL-2) | getInfoByAddress | Página inicial do ViaCEP ("at most 50 results"); C-NULL-2 | consensus | read |
+| `cep.R11` | Se o provedor não acha um CEP bem formado, `getAddressInfo` devolve `none` (R19 para o ViaCEP, R20 para o BrasilAPI). Erro de rede nunca vira `none` | getAddressInfo | C-NULL-1; C-ERR-2 | convention | - |
+| `cep.R12` | Erros de rede usam C-ERR-2: `network`, `timeout`, `rate_limited` (429, com `retryAfter` quando vier), `upstream` (5xx ou corpo fora do esquema) e `not_found` (404 do provedor, quando a função não devolve `none`). `auth` não se aplica, porque nenhum dos dois provedores pede chave. Repetição: no máximo 2 tentativas, só em `network`, `timeout`, 502, 503 e 504, com recuo | getAddressInfo, getInfoByAddress | C-ERR-2; C-NET-3; ViaCEP e BrasilAPI (sem auth) | convention | - |
+| `cep.R13` | `getInfoByAddress` recebe a UF (C-NORM-9). Cidade e logradouro, depois de `trim`, devem ter pelo menos 3 caracteres. Se não, `invalid_input`. A regra vale para os dois campos: as sondas com cidade `Sa` e com rua `Pa` deram 400 | getInfoByAddress | C-NORM-9; sondas do ViaCEP (400 com 2 caracteres) | convention | - |
+| `cep.R14` | `getInfoByAddress` devolve no máximo 50 resultados (a busca de `Paulista` devolveu 50). Sem resultado, devolve lista vazia, não `none` (C-NULL-2) | getInfoByAddress | C-NULL-2; sonda do ViaCEP | convention | - |
 | `cep.R15` | A biblioteca não varre CEPs. Uso em massa contraria os termos: BrasilAPI proíbe crawling e loops exaustivos; ViaCEP pode bloquear o acesso por tempo indeterminado | getAddressInfo, getInfoByAddress | `dr-parte`, nota 243; página inicial do ViaCEP | consensus | cited |
+| `cep.R16` | `getAddressInfo` tem a opção `provider`: `viaCep` (padrão) ou `brasilApi`. Outro valor lança `invalid_argument` (campo `provider`) antes de qualquer rede (C-OPT-2). A base padrão depende do provedor: `https://viacep.com.br` para `viaCep` e `https://brasilapi.com.br` para `brasilApi`. Um `baseUrl` dado vale para o provedor escolhido (C-NET-2). | getAddressInfo | C-OPT-2; C-NET-2; DEC-102 | convention | - |
+| `cep.R17` | O registro `CepAddress` tem só os campos que os dois provedores dão: `cep` (8 dígitos, sem traço), `uf`, `city` (cidade), `neighborhood` (bairro) e `street` (logradouro). Campo vazio do provedor vira texto vazio. Complemento, código IBGE, DDD e coordenadas ficam de fora (DEC-103). | getAddressInfo, getInfoByAddress | DEC-103; respostas gravadas do ViaCEP e do BrasilAPI | convention | - |
+| `cep.R18` | Mapeamento da resposta. ViaCEP: `cep` (`01001-000`, sem o traço), `uf` vai para `uf`, `localidade` vai para `city`, `bairro` vai para `neighborhood` e `logradouro` vai para `street`. BrasilAPI (`/api/cep/v2/{cep}`): `state` vai para `uf`; `cep`, `city`, `neighborhood` e `street` iguais. Corpo sem esses campos, ou `cep` sem 8 dígitos, é `upstream`. | getAddressInfo, getInfoByAddress | respostas gravadas viacep-01001000 e brasilapi-cep-01001000 | convention | - |
+| `cep.R19` | Com `provider: viaCep`, um CEP bem formado que o ViaCEP não tem responde 200 com `{"erro": "true"}` (texto, como foi gravado; `true` booleano também conta). `getAddressInfo` devolve `none` (C-NULL-1). Esta é a única forma de não encontrado do ViaCEP que a biblioteca trata. | getAddressInfo | resposta gravada viacep-99999999-inexistente | convention | - |
+| `cep.R20` | Com `provider: brasilApi`, uma resposta 404 devolve `none`. O BrasilAPI usa o mesmo 404 quando nenhum serviço acha o CEP e quando um serviço não responde: o corpo lista os erros por serviço e não separa os dois casos. A biblioteca não separa, então este caso é limitação do provedor (DEC-104). Para uma resposta exata, use `viaCep`. | getAddressInfo | resposta gravada brasilapi-cep-inexistente (404, service_error); DEC-104 | convention | - |
+| `cep.R21` | `getInfoByAddress` faz GET em `{baseUrl}/ws/{UF}/{cidade}/{logradouro}/json/`, com a UF em maiúsculas e cidade e logradouro codificados em UTF-8 (percent-encoding). A resposta é uma lista de até 50 itens (R14), e cada item vira `CepAddress` (R17, R18). A lista sai na ordem do ViaCEP, sem reordenar. Lista vazia é lista vazia. | getInfoByAddress | respostas gravadas viacep-busca-sp-sao-paulo-paulista (50 itens) e viacep-busca-vazia | convention | - |
 
 Sem algoritmo de dígito: não há soma nem mapa de restos para mostrar.
 
@@ -87,6 +93,7 @@ Sem algoritmo de dígito: não há soma nem mapa de restos para mostrar.
 - `"00000000"`: cumpre R1-R3, então `isValid` dá `true`. Isso mostra que `isValid` não checa existência (R4, R5). Convenção.
 - Zeros à esquerda contam: `"01310100"` e `"1310100"` são valores diferentes (C-NORM-1).
 - `getInfoByAddress` com cidade ou rua de 1 ou 2 caracteres: `invalid_input` (R13). Convenção (ver Pontos em aberto, item 9).
+- `getAddressInfo("99999999")` com ViaCEP: `none` (R19). Com BrasilAPI: `none` pelo 404, com a limitação de R20.
 
 ## Exemplos
 
@@ -107,7 +114,7 @@ Sem algoritmo de dígito: não há soma nem mapa de restos para mostrar.
 | `getInfoByAddress("XX", "Sao Paulo", "Paulista")` | getInfoByAddress | erro `invalid_argument` | R13 | convention | C-NORM-9 |
 | `getInfoByAddress("SP", "Sao", "Pa")` | getInfoByAddress | erro `invalid_input` (rua com 2 caracteres) | R13 | convention | Regra de 3 caracteres (página inicial do ViaCEP) |
 
-Pendentes, sem resultado verificado: `getAddressInfo("01310100")` (resposta do ViaCEP com o endereço) e `getInfoByAddress("SP", "Sao Paulo", "Paulista")` (lista). Nenhum dos dois foi rodado, porque o corpo das respostas não foi capturado. Em aberto: rodar os dois e registrar as respostas.
+Os resultados desta tabela vêm das respostas gravadas em `spec/domains/cep/fixtures` (2026-12-22), não de testes contra a rede. Os casos de `getAddressInfo` e `getInfoByAddress` estão em `spec/domains/cep/contract.json`.
 
 ## Pontos em aberto
 
@@ -115,11 +122,11 @@ Pendentes, sem resultado verificado: `getAddressInfo("01310100")` (resposta do V
 2. **Máscara `00000-000` (R6) sem fonte.** `cep.format` continua `consensus` no catálogo, porque convenção não rebaixa o selo (C-PROV-1). Em aberto: aceitar isso, ou esperar a leitura do guia?
 3. **Faixas por UF (`data.cepRanges`, licença desconhecida).** Sem a tabela, `generate` só garante R7 e `isValid` só checa forma. `cep.getState` (sem doc de comportamento ainda) depende dela. Em aberto: a tabela entra, e de qual fonte (faixas dos Correios ou e-DNE)?
 4. **Conflito com C-NULL-2 em `getInfoByAddress`.** Uma proposta anterior previa `none` sem resultado. A família `network` aceita `none`, mas C-NULL-2 manda lista vazia para lista. A doc segue C-NULL-2 (R14). Em aberto: confirmar esta leitura. Não mudamos a convenção.
-5. **`provider` em `getAddressInfo`.** Em aberto: (a) qual é o padrão? Nenhuma fonte dá um. Proposta: `viaCep`, que é o endpoint sondado com 200. (b) `provider` é opção da operação (C-SIG-7) ou configuração do cliente (C-NET-2)? Proposta: opção da operação.
-6. **Campos de `Record` de `getAddressInfo`.** Nenhuma fonte lista os campos da resposta. O v1 do repo tem um tipo com dez campos (`packages/sdks/src/core/via-cep/via-cep.types.ts`). Esse código não é fonte. Em aberto: fechar a lista com uma resposta real.
-7. **Resposta de "não encontrado" do ViaCEP não lida.** C-ERR-2 cita `{"erro": true}`, mas nenhuma fonte leu esse corpo nem o código HTTP. O cliente v1 do repo só checa o status HTTP e devolve o JSON, sem olhar `erro`. Em aberto: o que o ViaCEP responde para um CEP bem formado e sem uso? Até testar, R11 segue `unconfirmed`.
+5. **`provider` em `getAddressInfo`. Resolvido (DEC-102).** Padrão `viaCep`. `provider` é opção da operação (C-SIG-7), e a base de cada provedor é o padrão dele (R16).
+6. **Campos de `CepAddress`. Resolvido (DEC-103).** Os campos são os que os dois provedores dão (R17), lidos das respostas gravadas. O tipo do v1 do repo não é fonte.
+7. **Resposta de "não encontrado" do ViaCEP. Resolvido (R19).** Para um CEP bem formado e sem uso, o ViaCEP responde 200 com `{"erro": "true"}` (texto). O C-ERR-2 cita a mesma resposta com booleano.
 8. **Resposta de bloqueio por uso em massa não lida.** Em aberto: o ViaCEP responde 429, 403 ou outro código ao bloquear? Isso decide se vira `rate_limited` ou `upstream`.
-9. **Mínimo de 3 caracteres: por campo ou só na rua?** O texto da home diz "minimum 3 characters" sem dizer qual campo. R13 aplica aos dois (cidade e logradouro). Em aberto: confirmar esta leitura.
+9. **Mínimo de 3 caracteres. Resolvido (R13).** As sondas com cidade `Sa` e com rua `Pa` deram 400. O mínimo vale para os dois campos.
 10. **e-DNE Básica.** O `dr-parte` diz que existe versão Básica gratuita. A fonte são notas secundárias (246 e 247). A nota 245 diz que a API oficial usa credenciais contratuais. `correios-edne-basica` fica `unconfirmed` até o texto dos Correios ser lido.
 11. **Sem doc de comportamento ainda.** `cep.parse` e `cep.getState` ficam sem regras nesta doc. `cep.getState` depende do item 3.
 13. **`cepAberto`** (`apis`, hold para v1.1, token) não entra nesta doc. Ver catálogo.

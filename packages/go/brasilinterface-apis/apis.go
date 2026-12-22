@@ -5,11 +5,13 @@ import "time"
 // Option sets one option of a call (C-NET-2).
 type Option func(*Config)
 
-// Config holds what the options set. A nil field keeps the default.
+// Config holds what the options set. A nil field keeps the default. Provider is read only by cep.GetAddressInfo
+// (cep.WithProvider); the other functions ignore it.
 type Config struct {
 	BaseURL   *string
 	Timeout   *time.Duration
 	UserAgent *string
+	Provider  *string
 }
 
 // Kind is the kind of an error (C-ERR-2).

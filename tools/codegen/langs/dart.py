@@ -66,13 +66,31 @@ def fit(head: str, items: list[str], tail: str) -> list[str]:
     return [head, *(f"{indent}  {x}," for x in items), f"{indent}{tail}"]
 
 
-def option_lines(d: model.Domain, o: model.Option) -> list[str]:
-    """Return the statements that read one option, or its default when absent, into a variable."""
+def option_rule(d: model.Domain, f: model.Function, o: model.Option) -> str:
+    """Return the id of the contract rule that governs an option, such as `cep.R16`."""
+    options = d.contract["functions"][f.op].get("options", [])
+    return next(x["rule"] for x in options if x["name"] == o.name and "rule" in x)
+
+
+def option_lines(d: model.Domain, f: model.Function, o: model.Option) -> list[str]:
+    """Return the statements that read one option, or its default when absent, into a variable.
+
+    An enum value that is not one of its choices is invalid_argument, raised before the call (C-OPT-2).
+    """
     name = names.camel(o.name)
     if o.enum_values:
+        typ = option_type(d, o)
         return [
             f"final {name}Name = o.read('{o.name}', '{o.default}');",
-            f"final {name} = {option_type(d, o)}.values.byName({name}Name);",
+            f"if (!{typ}.values.any((v) => v.name == {name}Name)) {{",
+            "  throw badArgument(",
+            f"    '{f.id}',",
+            f"    '{o.name}',",
+            f"    '{option_rule(d, f, o)}',",
+            f"    '{o.name} is not {' or '.join(o.enum_values)}',",
+            "  );",
+            "}",
+            f"final {name} = {typ}.values.byName({name}Name);",
         ]
     if o.type == "bool":
         return [f"final {name} = o.read('{o.name}', {str(o.default).lower()});"]
@@ -132,7 +150,7 @@ def to_json(t: str, expr: str) -> str:
 def registry_entry(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     """Return one map entry: a statement per argument and option, then the call."""
     lines = [argument_line(f.id, x, i) for i, x in enumerate(f.params)]
-    lines += [line for o in f.options for line in option_lines(d, o)]
+    lines += [line for o in f.options for line in option_lines(d, f, o)]
     args = [f"arg{i}" for i in range(len(f.params))] + [
         f"{names.camel(o.name)}: {names.camel(o.name)}" for o in f.options
     ]
@@ -169,8 +187,12 @@ def declared(domains: list[model.Domain]) -> list[str]:
 
 def json_helper(d: model.Domain, record: str) -> list[str]:
     """Return the record -> JSON map helper, with the spec's field names (C-NAME-5)."""
-    head = f"Map<String, Object?> _json{record}({alias(d)}.{record} r) => {{"
-    return fit(head, [f"'{k}': {to_json(t, f'r.{names.camel(k)}')}" for k, t in d.types[record].items()], "};")
+    head = f"Map<String, Object?> _json{record}({alias(d)}.{record} r) =>"
+    fields = [f"'{k}': {to_json(t, f'r.{names.camel(k)}')}" for k, t in d.types[record].items()]
+    one = f"    {{{', '.join(fields)}}};"
+    if len(f"{head} {{") > WIDTH and len(one) <= WIDTH:
+        return [head, one]  # dart format puts a map whose header is too wide on the line after `=>`
+    return fit(f"{head} {{", fields, "};")
 
 
 def record_helper(d: model.Domain, record: str) -> list[str]:
@@ -243,7 +265,12 @@ def pin(p: Package, d: model.Domain, f: model.Function) -> list[str]:
         opened = [*params[:-1], f"{params[-1]}, {{"] if params and options else params
         body = [f"  {x}{'' if x.endswith('{') else ','}" for x in [*opened, *options]]
         opening = "{" if options and not params else ""
-        typedef = [f"typedef Pin{stem} = {head}{opening}", *body, "});" if options else ");"]
+        closing = "});" if options else ");"
+        first = f"typedef Pin{stem} = {head}{opening}"
+        if len(first) <= WIDTH:
+            typedef = [first, *body, closing]
+        else:  # dart format breaks after `=` and indents the signature by four
+            typedef = [f"typedef Pin{stem} =", f"    {head}{opening}", *(f"    {x}" for x in body), f"    {closing}"]
     const = f"const Pin{stem} pin{stem} = {alias(d)}.{names.camel(f.op)};"
     if len(const) > WIDTH:
         const = const.replace(" = ", " =\n    ")

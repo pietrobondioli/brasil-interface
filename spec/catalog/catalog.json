@@ -3374,14 +3374,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "unconfirmed",
    "sources": [
     "viacep",
     "brasilapi"
    ],
-   "note": "DEC-53: ViaCEP/BrasilAPI as optional providers; moved from core to apis (C-NET-4, DEC-3). Format from Correios guide (title read); CEP ranges per UF not read."
+   "note": "Provider option viaCep (default) or brasilApi (DEC-102). Record CepAddress (DEC-103). Unknown CEP gives none (R19 ViaCEP, R20 BrasilAPI 404, DEC-104)."
   },
   {
    "id": "cep.getInfoByAddress",
@@ -3394,13 +3394,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "unconfirmed",
    "sources": [
     "viacep"
    ],
-   "note": "DEC-53: ViaCEP search by UF/city/street; moved to apis (DEC-3). Format from Correios guide (title read); CEP ranges per UF not read."
+   "note": "ViaCEP search by UF, city and street; at least 3 characters for city and street (R13); up to 50 results (R14)."
   },
   {
    "id": "cep.getState",
@@ -4202,13 +4202,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53."
+   "note": "DEC-53, DEC-101, DEC-106. Returns the record; 404 is not_found (not confirmed)."
   },
   {
    "id": "brasilApi.banks",
@@ -4221,13 +4221,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53."
+   "note": "DEC-53, DEC-101. Sorted by ispb."
   },
   {
    "id": "brasilApi.ddd",
@@ -4240,13 +4240,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53."
+   "note": "DEC-53, DEC-101, DEC-106. 404 gives none."
   },
   {
    "id": "brasilApi.holidays",
@@ -4259,13 +4259,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53."
+   "note": "DEC-53, DEC-101. Years 1900 to 2199 (the service range)."
   },
   {
    "id": "brasilApi.fipe",
@@ -4278,13 +4278,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53."
+   "note": "DEC-53, DEC-101, DEC-105. Lists the FIPE brands; the price lookup is not specified."
   },
   {
    "id": "brasilApi.isbn",
@@ -4297,13 +4297,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53."
+   "note": "DEC-53, DEC-101, DEC-106. ISBN-10 or ISBN-13 with hyphens and spaces removed."
   },
   {
    "id": "brasilApi.ncm",
@@ -4316,13 +4316,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53."
+   "note": "DEC-53, DEC-101. 404 (NCM_CODE_NOT_FOUND) gives none."
   },
   {
    "id": "brasilApi.pixParticipants",
@@ -4335,13 +4335,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53."
+   "note": "DEC-53, DEC-101. Sorted by ispb."
   },
   {
    "id": "brasilApi.registroBrAvailability",
@@ -4354,13 +4354,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53. Availability lookup, not RDAP (RDAP terms bar redistribution, DEC-66)."
+   "note": "DEC-53, DEC-66, DEC-101, DEC-107. Availability lookup, not RDAP."
   },
   {
    "id": "brasilApi.rates",
@@ -4373,13 +4373,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53."
+   "note": "DEC-53, DEC-101, DEC-109. Values are decimal."
   },
   {
    "id": "brasilApi.cptec",
@@ -4392,13 +4392,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "written",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53."
+   "note": "DEC-53, DEC-101, DEC-108. Forecast by city id (not a city search). 404 gives none."
   },
   {
    "id": "transparencia.sanctions",

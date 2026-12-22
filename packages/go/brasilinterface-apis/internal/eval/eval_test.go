@@ -74,12 +74,25 @@ func TestUnknownAndBadLines(t *testing.T) {
 func TestEveryFunctionRefusesABadOption(t *testing.T) {
 	t.Parallel()
 	for fn, args := range map[string][]any{
-		bcbSgs:                    {433, day, day},
-		listStates:                nil,
-		"ibge.listRegions":        nil,
-		"ibge.listMunicipalities": {"SP"},
-		"ibge.getMunicipality":    {"3550308"},
-		"ibge.getCnae":            {"6201501"},
+		bcbSgs:                             {433, day, day},
+		listStates:                         nil,
+		"ibge.listRegions":                 nil,
+		"ibge.listMunicipalities":          {"SP"},
+		"ibge.getMunicipality":             {"3550308"},
+		"ibge.getCnae":                     {"6201501"},
+		"brasilApi.banks":                  nil,
+		"brasilApi.cnpj":                   {"00000000000191"},
+		"brasilApi.ddd":                    {"11"},
+		"brasilApi.holidays":               {2026},
+		"brasilApi.fipe":                   nil,
+		"brasilApi.isbn":                   {"9788535902778"},
+		"brasilApi.ncm":                    {"84713012"},
+		"brasilApi.pixParticipants":        nil,
+		"brasilApi.registroBrAvailability": {"exemplo.com.br"},
+		"brasilApi.rates":                  nil,
+		"brasilApi.cptec":                  {244},
+		"cep.getAddressInfo":               {"01001000"},
+		"cep.getInfoByAddress":             {"SP", "São Paulo", "Paulista"},
 	} {
 		got := answer(t, request(t, fn, args, `{"baseUrl":1}`))
 		if fmt.Sprint(got) != fmt.Sprint(apiError(fn, "baseUrl", "C-OPT-2", "option is not a string")) {
@@ -223,12 +236,25 @@ func TestSeriesCallUsesTheOptions(t *testing.T) {
 func TestEveryEntryChecksItsArguments(t *testing.T) {
 	t.Parallel()
 	entries := map[string][]any{
-		bcbSgs:                    {433, "2024-01-01", "2024-01-02"},
-		listStates:                {},
-		"ibge.listRegions":        {},
-		"ibge.listMunicipalities": {"SP"},
-		"ibge.getMunicipality":    {"1302603"},
-		"ibge.getCnae":            {"4929902"},
+		bcbSgs:                             {433, "2024-01-01", "2024-01-02"},
+		listStates:                         {},
+		"ibge.listRegions":                 {},
+		"ibge.listMunicipalities":          {"SP"},
+		"ibge.getMunicipality":             {"1302603"},
+		"ibge.getCnae":                     {"4929902"},
+		"brasilApi.banks":                  {},
+		"brasilApi.cnpj":                   {"00000000000191"},
+		"brasilApi.ddd":                    {"11"},
+		"brasilApi.holidays":               {2026},
+		"brasilApi.fipe":                   {},
+		"brasilApi.isbn":                   {"9788535902778"},
+		"brasilApi.ncm":                    {"84713012"},
+		"brasilApi.pixParticipants":        {},
+		"brasilApi.registroBrAvailability": {"exemplo.com.br"},
+		"brasilApi.rates":                  {},
+		"brasilApi.cptec":                  {244},
+		"cep.getAddressInfo":               {"01001000"},
+		"cep.getInfoByAddress":             {"SP", "São Paulo", "Paulista"},
 	}
 	for fn, args := range entries {
 		for i := range args {

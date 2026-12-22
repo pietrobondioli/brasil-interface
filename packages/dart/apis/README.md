@@ -4,6 +4,8 @@ Network clients for two public APIs. It is a separate package: it does not impor
 
 - `bcb_sgs.dart`: `getSeries`, a value series of the Central Bank (SGS) between two ISO dates, in windows of at most ten years.
 - `ibge.dart`: `listStates`, `listRegions`, `listMunicipalities`, `getMunicipality`, `getCnae`.
+- `brasil_api.dart`: `cnpj`, `banks`, `ddd`, `holidays`, `fipe`, `isbn`, `ncm`, `pixParticipants`, `registroBrAvailability`, `rates`, `cptec` (BrasilAPI, no key).
+- `cep.dart`: `getAddressInfo` (ViaCEP by default, or `provider: Provider.brasilApi`) and `getInfoByAddress` (ViaCEP search by UF, city and street).
 
 ```dart
 import 'package:brasil_interface_apis/bcb_sgs.dart' as bcb_sgs;

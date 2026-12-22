@@ -1,0 +1,107 @@
+/// Reading a reply body: one object, its fields as text, numbers and lists, and
+/// the lists of such objects. A field that is missing or of the wrong type is
+/// `upstream` (C-ERR-2).
+library;
+
+import 'package:brasil_interface_apis/src/http.dart';
+
+const int _maxSafe = 9007199254740991;
+final RegExp _decimal = RegExp(r'^-?[0-9]+(?:\.[0-9]+)?$');
+
+/// One object of a reply. Its fields are read for the function that owns it.
+final class Item {
+  /// Reads [value], which must be an object.
+  new(this._fn, Object? value) : _fields = _mapOf(_fn, value);
+
+  final String _fn;
+  final Map<String, Object?> _fields;
+
+  /// The object at [name].
+  Item item(String name) => Item(_fn, _fields[name]);
+
+  /// The text at [name].
+  String text(String name) => _textOf(_fn, _fields[name]);
+
+  /// The text at [name], or null when the reply sends null.
+  String? optText(String name) {
+    final value = _fields[name];
+    return value == null ? null : _textOf(_fn, value);
+  }
+
+  /// The texts of the list at [name].
+  List<String> texts(String name) => [
+    for (final t in _arrayOf(_fn, _fields[name])) _textOf(_fn, t),
+  ];
+
+  /// The items of the list at [name], not read yet.
+  List<Object?> array(String name) => _arrayOf(_fn, _fields[name]);
+
+  /// The number at [name] in short decimal form, with no exponent: `13.75`
+  /// (brasilApi.R18). A whole number has no `.0`, as in the TypeScript package.
+  String decimal(String name) {
+    final value = _fields[name];
+    if (value is! num) throw mismatch(_fn);
+    final whole =
+        value is double &&
+        value == value.truncateToDouble() &&
+        value.abs() <= _maxSafe;
+    final text = whole ? '${value.toInt()}' : '$value';
+    if (!_decimal.hasMatch(text)) throw mismatch(_fn);
+    return text;
+  }
+
+  /// The whole number at [name], or null when the reply sends null.
+  int? optInt(String name) {
+    final value = _fields[name];
+    return value == null ? null : _intOf(_fn, value);
+  }
+
+  /// The `id`, as text. The API writes it as a number or as text.
+  String id() {
+    final value = _fields['id'];
+    if (value is num && value.abs() <= _maxSafe && value == value.truncate()) {
+      return '${value.toInt()}';
+    }
+    return _textOf(_fn, value);
+  }
+}
+
+Map<String, Object?> _mapOf(String fn, Object? value) {
+  if (value is Map<String, Object?>) return value;
+  throw mismatch(fn);
+}
+
+String _textOf(String fn, Object? value) {
+  if (value is String) return value;
+  throw mismatch(fn);
+}
+
+int _intOf(String fn, Object value) {
+  if (value is num && value.abs() <= _maxSafe && value == value.truncate()) {
+    return value.toInt();
+  }
+  throw mismatch(fn);
+}
+
+List<Object?> _arrayOf(String fn, Object? value) {
+  if (value is List<Object?>) return value;
+  throw mismatch(fn);
+}
+
+/// Each item of a list reply, read by [read]. A body that is not a list is
+/// `upstream`.
+List<T> listOf<T>(String fn, Object? body, T Function(Item) read) => [
+  for (final item in _arrayOf(fn, body)) read(Item(fn, item)),
+];
+
+/// The record of a 2xx reply, or null for a 404 reply (C-NULL-1). Any other
+/// status raises. [refusal] names the field a 400 refuses (brasilApi.R2).
+Future<T?> recordOr404<T>(
+  Client c,
+  String path,
+  T Function(Item) read, {
+  Refusal? refusal,
+}) async {
+  final reply = await get(c, path, refusal: refusal);
+  return reply.status == 404 ? null : read(Item(c.fn, jsonOf(reply.text)));
+}

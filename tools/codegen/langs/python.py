@@ -41,6 +41,13 @@ def fit(head: str, items: list[str], tail: str, *, parens: bool = False) -> list
     return [head + opening, *(f"{indent}    {x}," for x in items), f"{indent}{closing}{tail}"]
 
 
+def assign(head: str, value: str) -> list[str]:
+    """Return `head value` on one line, or the value in parentheses on its own line, as ruff format writes it."""
+    if len(head + value) <= LINE_LENGTH:
+        return [head + value]
+    return [f"{head}(", f"    {value}", ")"]
+
+
 def static_type(o: model.Option) -> str:
     """Return the signature type of an option. Only a bool, an enum and a time have a default of their own."""
     if o.type == "bool":
@@ -144,7 +151,7 @@ def pin(d: model.Domain, f: model.Function) -> list[str]:
         "        ...",
         "",
         "",
-        f"pin_{name}: Pin{stem} = {module(d)}.{names.snake(f.op)}",
+        *assign(f"pin_{name}: Pin{stem} = ", f"{module(d)}.{names.snake(f.op)}"),
         "",
         "",
     ]

@@ -48,6 +48,44 @@ defmodule BrasilInterface.Apis.Shape do
     end
   end
 
+  @doc "The text under `key`, or nil when the reply sends null."
+  @spec optional_text(String.t(), map(), String.t()) :: String.t() | nil
+  def optional_text(function, map, key) do
+    if Map.get(map, key) == nil, do: nil, else: text(function, map, key)
+  end
+
+  @doc "The whole number under `key`, or nil when the reply sends null."
+  @spec optional_int(String.t(), map(), String.t()) :: integer() | nil
+  def optional_int(function, map, key) do
+    case Map.get(map, key) do
+      nil -> nil
+      value when is_integer(value) -> value
+      _other -> raise mismatch(function)
+    end
+  end
+
+  @doc "The JSON number under `key` as short decimal text, with no exponent: `13.75`, not `1.375e1` (brasilApi.R18)."
+  @spec decimal(String.t(), map(), String.t()) :: String.t()
+  def decimal(function, map, key) do
+    text =
+      case Map.get(map, key) do
+        value when is_integer(value) ->
+          Integer.to_string(value)
+
+        value when is_float(value) ->
+          value
+          |> Float.to_string()
+          |> String.replace_suffix(".0", "")
+
+        _other ->
+          ""
+      end
+
+    if Regex.match?(~r/\A-?[0-9]+(?:\.[0-9]+)?\z/, text),
+      do: text,
+      else: raise(mismatch(function))
+  end
+
   @doc "The texts of the list under `key`."
   @spec texts(String.t(), map(), String.t()) :: [String.t()]
   def texts(function, map, key) do

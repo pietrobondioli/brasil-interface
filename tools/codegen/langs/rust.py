@@ -57,9 +57,19 @@ def pin(params: list[str], returns: str, target: str) -> list[str]:
     return ["const _: fn(", *(f"    {p}," for p in params), f") -> {returns} = {target};"]
 
 
+CLIENT_KEYS = {"baseUrl", "timeout", "userAgent"}
+
+
 def options_type(d: Domain, f: Function) -> str:
-    """Return the options type of a function. All clients share one (C-NET-5)."""
-    return "ClientOptions" if d.package == "apis" else f"{module_of(d)}::{names.pascal(f.op)}Options"
+    """Return the options type of a function.
+
+    The clients share ClientOptions. A call with an option of its own has its own type, which holds the client options
+    too (C-NET-5).
+    """
+    own = {o.name for o in f.options} - CLIENT_KEYS
+    if d.package == "apis" and not own:
+        return "ClientOptions"
+    return f"{module_of(d)}::{names.pascal(f.op)}Options"
 
 
 def pins(d: Domain) -> list[str]:

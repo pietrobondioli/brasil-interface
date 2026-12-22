@@ -6,7 +6,7 @@ defmodule BrasilInterface.Apis.ConformanceTest do
 
   alias BrasilInterface.Apis.Eval
 
-  @domains ["bcbSgs", "ibge"]
+  @domains ["bcbSgs", "brasilApi", "cep", "ibge"]
   @dirs ["spec/cases", "tools/replay/cases"]
 
   test "every network case passes against the replay server" do
