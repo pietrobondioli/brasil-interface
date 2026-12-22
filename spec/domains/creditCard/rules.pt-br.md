@@ -38,14 +38,14 @@ O que as fontes **não** resolvem: os passos exatos do Luhn (dobrar cada segundo
 | `creditCard.R1` | Depois da normalização, o valor tem de 12 a 19 dígitos ASCII | isValid | `dr-a17` (A17: "PANs de 12 a 19 dígitos"); `iso-iec-7812-1` (citada por `dr-a17`) | consensus | cited |
 | `creditCard.R2` | Só o espaço ASCII é separador. Qualquer outro caractere torna o valor inválido | isValid | C-NORM-3 | convention | n/a |
 | `creditCard.R3` | O último dígito é o verificador. O valor passa quando a soma S de Luhn (R4) é divisível por 10 (S mod 10 = 0) | isValid | `dr-a17` (A17: "último dígito pelo Algoritmo de Luhn (Módulo 10)"); `iso-iec-7812-1` (citada) | consensus | cited |
-| `creditCard.R4` | Passos de Luhn. Começando pelo dígito mais à direita, dobra-se cada segundo dígito (o penúltimo, o antepenúltimo, e assim por diante). Se o dobro passa de 9, subtrai-se 9. S = soma de todos os dígitos depois dessa conta | isValid | Nenhuma fonte lida descreve os passos. Leitura nossa do método de Luhn | consensus | unconfirmed |
-| `creditCard.R5` | Um valor só de zeros, com tamanho válido, passa (S = 0). Nenhuma regra o rejeita | isValid | convention | n/a |
+| `creditCard.R4` | Passos de Luhn. Começando pelo dígito mais à direita, dobra-se o segundo, o quarto, o sexto dígito, e assim por diante, sempre contando da direita. Se o dobro passa de 9, subtrai-se 9. S = soma de todos os dígitos depois dessa conta | isValid | Nenhuma fonte lida descreve os passos. Leitura nossa do método de Luhn | consensus | unconfirmed |
+| `creditCard.R5` | Um valor só de zeros, com tamanho válido, passa (S = 0). Nenhuma regra o rejeita | isValid | Convenção deste documento (sem fonte) | convention | n/a |
 | `creditCard.R6` | Não há checagem de bandeira, BIN, IIN nem emissor (DEC-117). Um número que passa no Luhn pode não existir | isValid | DEC-117; `dr-a17` (a detecção offline serve só à experiência do usuário) | convention | n/a |
 | `creditCard.R7` | `isValid` devolve `true` quando R1 a R4 valem, e `false` caso contrário. Um valor ruim nunca levanta erro (C-SIG-1) | isValid | C-SIG-1 | convention | n/a |
 
 Exemplo trabalhado (`4111111111111111`, 16 dígitos):
 
-- Dígitos dobrados: os 7 `1` nas posições pares contadas da direita (cada um vira 2) e o `4` da esquerda (vira 8).
+- Dígitos dobrados: os 7 `1` nas posições 2, 4, ..., 14 contadas da direita (a posição 1 é o último dígito; cada `1` vira 2), e o `4` na posição 16 (vira 8).
 - Dígitos sem dobrar: os 8 `1` restantes.
 - S = 7 × 2 + 8 + 8 × 1 = 30. S mod 10 = 0, então R3 vale.
 
@@ -70,7 +70,7 @@ Exemplo trabalhado (`4111111111111111`, 16 dígitos):
 | `5555555555554444` | isValid | true | R1-R4 | derived | soma 60 |
 | `378282246310005` | isValid | true | R1-R4 | derived | 15 dígitos, soma 60 |
 | `411111111117` | isValid | true | R1, R3 | derived | 12 dígitos, soma 30 |
-| `411111111111` | isValid | false | R3 | derived | 12 dígitos, soma 31 |
+| `411111111111` | isValid | false | R3 | derived | 12 dígitos, soma 24 |
 | `41111111111` | isValid | false | R1 | derived | 11 dígitos |
 | `4111-1111-1111-1111` | isValid | false | R2 | derived | hífen |
 | `0000000000000000` | isValid | true | R5 | derived | soma 0 |

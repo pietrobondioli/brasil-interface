@@ -38,14 +38,14 @@ What the sources do **not** settle: the exact Luhn steps (doubling every second 
 | `creditCard.R1` | After normalisation the value has 12 to 19 ASCII digits | isValid | `dr-a17` (A17: "PANs de 12 a 19 dígitos"); `iso-iec-7812-1` (cited by `dr-a17`) | consensus | cited |
 | `creditCard.R2` | Only the ASCII space is a separator. Any other character makes the value invalid | isValid | C-NORM-3 | convention | n/a |
 | `creditCard.R3` | The last digit is the check digit. The value passes when the Luhn sum S (R4) is divisible by 10 (S mod 10 = 0) | isValid | `dr-a17` (A17: "last digit by the Luhn algorithm (modulus 10)"); `iso-iec-7812-1` (cited) | consensus | cited |
-| `creditCard.R4` | Luhn steps. Starting from the rightmost digit, double every second digit (the second from the right, the fourth, and so on). If a doubled value is above 9, subtract 9. S = sum of all the digits after that step | isValid | No source we read describes the steps. Our reading of the Luhn method | consensus | unconfirmed |
-| `creditCard.R5` | An all-zero value of valid length passes (S = 0). No rule rejects it | isValid | convention | n/a |
+| `creditCard.R4` | Luhn steps. Starting from the rightmost digit, double the second, fourth, sixth digit and so on, always counting from the right. If a doubled value is above 9, subtract 9. S = sum of all the digits after that step | isValid | No source we read describes the steps. Our reading of the Luhn method | consensus | unconfirmed |
+| `creditCard.R5` | An all-zero value of valid length passes (S = 0). No rule rejects it | isValid | This document's convention (no source) | convention | n/a |
 | `creditCard.R6` | No check of brand, BIN, IIN or issuer (DEC-117). A number that passes Luhn may not exist | isValid | DEC-117; `dr-a17` (offline detection is for user experience only) | convention | n/a |
 | `creditCard.R7` | `isValid` returns `true` when R1 to R4 hold, and `false` otherwise. A bad value never raises an error (C-SIG-1) | isValid | C-SIG-1 | convention | n/a |
 
 Worked example (`4111111111111111`, 16 digits):
 
-- Doubled digits: the seven `1` in the odd positions counted from the right (each becomes 2), and the leftmost `4` (it becomes 8).
+- Doubled digits: the seven `1` in positions 2, 4, ..., 14 counted from the right (position 1 is the last digit; each `1` becomes 2), and the `4` in position 16 (it becomes 8).
 - Digits not doubled: the eight remaining `1`.
 - S = 7 × 2 + 8 + 8 × 1 = 30. S mod 10 = 0, so R3 holds.
 
@@ -70,7 +70,7 @@ Worked example (`4111111111111111`, 16 digits):
 | `5555555555554444` | isValid | true | R1-R4 | derived | sum 60 |
 | `378282246310005` | isValid | true | R1-R4 | derived | 15 digits, sum 60 |
 | `411111111117` | isValid | true | R1, R3 | derived | 12 digits, sum 30 |
-| `411111111111` | isValid | false | R3 | derived | 12 digits, sum 31 |
+| `411111111111` | isValid | false | R3 | derived | 12 digits, sum 24 |
 | `41111111111` | isValid | false | R1 | derived | 11 digits |
 | `4111-1111-1111-1111` | isValid | false | R2 | derived | hyphen |
 | `0000000000000000` | isValid | true | R5 | derived | sum 0 |
