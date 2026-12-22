@@ -9,10 +9,17 @@ defmodule BrasilInterface.MixProject do
       elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
-      # Hex refuses a package with no description and no licences, and both are left out on purpose: nothing is
-      # published before the release job exists (docs/ci-security.md). The licence is MIT (LICENSE at the repo root).
-      # The eval program of the conformance runner is not part of the library.
-      package: [exclude_patterns: [~r"/brasil_interface/(eval|registry)\.ex$", ~r"/mix/"]],
+      # The eval program of the conformance runner is not part of the library. Not published yet (docs/ci-security.md).
+      package: [
+        description:
+          "Brazilian documents, municipalities, holidays, amounts in words, Pix codes and boletos, from one cited spec. Test data only for generate().",
+        licenses: ["MIT"],
+        links: %{
+          "GitHub" =>
+            "https://github.com/pietrobondioli/brasil-interface/tree/main/packages/elixir"
+        },
+        exclude_patterns: [~r"/brasil_interface/(eval|registry)\.ex$", ~r"/mix/"]
+      ],
       test_coverage: [summary: [threshold: 100]],
       docs: [main: "readme", extras: ["README.md"], source_ref: "main"],
       dialyzer: [
