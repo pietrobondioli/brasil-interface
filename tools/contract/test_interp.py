@@ -215,12 +215,21 @@ def test_require_valid_reasons() -> None:
 
 def test_pick_mask_named_single_and_missing() -> None:
     """A mask is chosen by name from a dict, or taken as the one string; a missing mask raises."""
-    assert interp.pick_mask({"mask": {"default": "dd", "obf": "d*"}}, "obf") == "d*"
-    assert interp.pick_mask({"mask": "dd"}) == "dd"
+    assert interp.pick_mask({"mask": {"default": "dd", "obf": "d*"}}, "12", "obf") == "d*"
+    assert interp.pick_mask({"mask": "dd"}, "12") == "dd"
     with pytest.raises(interp.NotInContractError, match="no mask"):
-        interp.pick_mask({"mask": {"default": "dd"}}, "nope")
+        interp.pick_mask({"mask": {"default": "dd"}}, "12", "nope")
     with pytest.raises(interp.NotInContractError):
-        interp.pick_mask({})
+        interp.pick_mask({}, "12")
+
+
+def test_pick_mask_position_class_follows_the_canonical_char() -> None:
+    """A position-class selector picks `digit` or `letter` by the char at `position`; a bad position raises."""
+    n = {"mask": {"position": 5, "digit": "ddd-dddd", "letter": "ddddddd"}}
+    assert interp.pick_mask(n, "ABC1D23") == "ddddddd"  # 5th char is D: letter
+    assert interp.pick_mask(n, "AAA1234") == "ddd-dddd"  # 5th char is 2: digit
+    with pytest.raises(ValueError, match="outside the canonical length"):
+        interp.pick_mask({"mask": {"position": 9, "digit": "d", "letter": "d"}}, "ABC1D23")
 
 
 def test_apply_mask_prints_digits_and_consumes_for_stars() -> None:

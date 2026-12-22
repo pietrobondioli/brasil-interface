@@ -1,0 +1,946 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "email",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "E-mail",
+    "en": "E-mail"
+  },
+  "summary": {
+    "pt-BR": "Endereço de e-mail: parte local, um `@` e domínio. Só a sintaxe do WHATWG. Não checa se o domínio ou a caixa postal existem.",
+    "en": "E-mail address: local part, one `@` and a domain. WHATWG syntax only. It does not check that the domain or the mailbox exists."
+  },
+  "normalisation": {
+    "separators": [],
+    "case": "none"
+  },
+  "types": {},
+  "rules": [
+    {
+      "id": "email.R1",
+      "text": {
+        "pt-BR": "O valor é aparado (C-NORM-2) depois do teto de R2 e antes de qualquer outra checagem. A limpeza de campo de entrada do WHATWG também tira espaços ASCII, mas isso não faz parte da validade",
+        "en": "After the R2 cap, the value is trimmed (C-NORM-2) before any other check. WHATWG input-field cleaning also strips ASCII spaces, but that is not part of validity"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "email.R2",
+      "text": {
+        "pt-BR": "Valor bruto com mais de 256 pontos de código Unicode é `false`, sem mais nada. A conta é feita antes do trim (C-NORM-8)",
+        "en": "A raw value of more than 256 Unicode code points is `false`, with no further work. The count is made before the trim (C-NORM-8)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "email.R3",
+      "text": {
+        "pt-BR": "O valor é válido quando casa com a produção `email` do WHATWG: um `@`, uma parte local de um ou mais caracteres de `atext` ou `.`, e um domínio de um ou mais rótulos unidos por `.`. Expressão regular como na fonte: ^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$",
+        "en": "The value is valid when it matches the WHATWG `email` production: one `@`, a local part of one or more characters from `atext` or `.`, and a domain of one or more labels joined by `.`. Regular expression as in the source: ^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "whatwg-html-email",
+          "locator": "4.10.5.1.5 Email state (type=email): produção `email` (ABNF) e expressão regular",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "email.R4",
+      "text": {
+        "pt-BR": "Cada rótulo do domínio tem de 1 a 63 caracteres: letras, dígitos e hífens ASCII, sem começar nem terminar com hífen",
+        "en": "Each domain label is 1 to 63 characters: ASCII letters, digits and hyphens, not starting or ending with a hyphen"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "whatwg-html-email",
+          "locator": "gramática `label`; 63 caracteres pela RFC 1034 seção 3.5, citada no comentário da gramática",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "email.R5",
+      "text": {
+        "pt-BR": "O domínio pode ser um rótulo só (`a@b`, `user@localhost`) ou só dígitos (`user@192.168.0.1`). Não há checagem do domínio de topo",
+        "en": "The domain may be a single label (`a@b`, `user@localhost`) or all digits (`user@192.168.0.1`). The top-level domain is not checked"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "whatwg-html-email",
+          "locator": "gramática `label`; sem regra de domínio de topo",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "email.R6",
+      "text": {
+        "pt-BR": "Pontos são permitidos em qualquer lugar da parte local: no início, no fim ou repetidos (`.a@example.com`, `a..b@example.com`). Segue a gramática do WHATWG `1*( atext / \".\" )`. A RFC 5322 proíbe",
+        "en": "Dots are allowed anywhere in the local part: first, last or repeated (`.a@example.com`, `a..b@example.com`). This follows the WHATWG grammar `1*( atext / \".\" )`. RFC 5322 forbids it"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "whatwg-html-email",
+          "locator": "gramática `email`: `1*( atext / \".\" )`",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "email.R7",
+      "text": {
+        "pt-BR": "Caixa não é significativa. Nada vira minúsculo, e `USER@EXAMPLE.COM` é válido",
+        "en": "Letter case is not significant. Nothing is lower-cased, and `USER@EXAMPLE.COM` is valid"
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "whatwg-html-email",
+          "locator": "expressão regular aceita a-z e A-Z; C-NORM-5 (a fonte não tem regra de caixa)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "email.R8",
+      "text": {
+        "pt-BR": "Só caracteres ASCII são aceitos. Letras não ASCII na parte local ou no domínio tornam o valor inválido. Rótulos punycode (`xn--...`) passam, por serem ASCII. A prosa do WHATWG diz que o conjunto de caracteres é Unicode, mas a expressão regular é só ASCII. Seguimos a expressão",
+        "en": "Only ASCII characters are accepted. Non-ASCII letters in the local part or the domain make the value invalid. Punycode labels (`xn--...`) pass, as ASCII. The WHATWG prose says the character set is Unicode, but the regular expression is ASCII only. We follow the expression"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "whatwg-html-email",
+          "locator": "expressão regular (só ASCII); prosa: \"the character set for which is Unicode\"",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "email.R9",
+      "text": {
+        "pt-BR": "Sem parte local entre aspas, sem endereço IP entre colchetes, sem espaços, sem segundo `@`. A gramática e a expressão impõem isso",
+        "en": "No quoted local parts, no bracketed IP literals, no spaces, no second `@`. The grammar and the expression enforce this"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "whatwg-html-email",
+          "locator": "gramática `email` e expressão regular (sem aspas, colchetes, espaços nem segundo `@`)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "email.R10",
+      "text": {
+        "pt-BR": "`email.isValid` não recebe opções e não tem `mode`",
+        "en": "`email.isValid` takes no options and has no `mode`"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "email.R11",
+      "text": {
+        "pt-BR": "Valor que não é texto, ou vazio, é `false`",
+        "en": "A value that is not text, or is empty, is `false`"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "email.R12",
+      "text": {
+        "pt-BR": "A checagem é só de sintaxe. Não consulta DNS, registros MX nem caixas postais",
+        "en": "The check is syntax only. It does not query DNS, MX records or mailboxes"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor é um endereço de e-mail válido pela sintaxe do WHATWG.",
+        "en": "Tells whether the value is a valid e-mail address under the WHATWG syntax."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "email.R1",
+        "email.R2",
+        "email.R3",
+        "email.R4",
+        "email.R5",
+        "email.R6",
+        "email.R7",
+        "email.R8",
+        "email.R9",
+        "email.R10",
+        "email.R11",
+        "email.R12"
+      ],
+      "errors": []
+    }
+  },
+  "cases": [
+    {
+      "id": "email.isValid.0001",
+      "fn": "email.isValid",
+      "args": [
+        "pietro@example.com"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R3"
+      }
+    },
+    {
+      "id": "email.isValid.0002",
+      "fn": "email.isValid",
+      "args": [
+        "a@b"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R3",
+        "email.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R5"
+      }
+    },
+    {
+      "id": "email.isValid.0003",
+      "fn": "email.isValid",
+      "args": [
+        "user@192.168.0.1"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R5"
+      }
+    },
+    {
+      "id": "email.isValid.0004",
+      "fn": "email.isValid",
+      "args": [
+        "user@localhost"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R5"
+      }
+    },
+    {
+      "id": "email.isValid.0005",
+      "fn": "email.isValid",
+      "args": [
+        "user@example.invalid"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R5",
+        "email.R12"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R12"
+      }
+    },
+    {
+      "id": "email.isValid.0006",
+      "fn": "email.isValid",
+      "args": [
+        "a..b@example.com"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R6"
+      }
+    },
+    {
+      "id": "email.isValid.0007",
+      "fn": "email.isValid",
+      "args": [
+        ".a@example.com"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R6"
+      }
+    },
+    {
+      "id": "email.isValid.0008",
+      "fn": "email.isValid",
+      "args": [
+        "a.@example.com"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R6"
+      }
+    },
+    {
+      "id": "email.isValid.0009",
+      "fn": "email.isValid",
+      "args": [
+        "USER@EXAMPLE.COM"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R7"
+      }
+    },
+    {
+      "id": "email.isValid.0010",
+      "fn": "email.isValid",
+      "args": [
+        "user@exemplo.com.br"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R3"
+      }
+    },
+    {
+      "id": "email.isValid.0011",
+      "fn": "email.isValid",
+      "args": [
+        "user@xn--exemplo-9ta.com.br"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R8"
+      }
+    },
+    {
+      "id": "email.isValid.0012",
+      "fn": "email.isValid",
+      "args": [
+        "user@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R4"
+      }
+    },
+    {
+      "id": "email.isValid.0013",
+      "fn": "email.isValid",
+      "args": [
+        "a@b.c"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R4"
+      }
+    },
+    {
+      "id": "email.isValid.0014",
+      "fn": "email.isValid",
+      "args": [
+        "user@ex-ample.com"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R4"
+      }
+    },
+    {
+      "id": "email.isValid.0015",
+      "fn": "email.isValid",
+      "args": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R3"
+      }
+    },
+    {
+      "id": "email.isValid.0016",
+      "fn": "email.isValid",
+      "args": [
+        "a!#$%&'*+/=?^_`{|}~-b@example.com"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R3"
+      }
+    },
+    {
+      "id": "email.isValid.0017",
+      "fn": "email.isValid",
+      "args": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R2",
+        "email.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R2"
+      }
+    },
+    {
+      "id": "email.isValid.0018",
+      "fn": "email.isValid",
+      "args": [
+        "user@example.com "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "email.R1"
+      }
+    },
+    {
+      "id": "email.isValid.0019",
+      "fn": "email.isValid",
+      "args": [
+        "\tuser@example.com "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "email.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "email.isValid.0020",
+      "fn": "email.isValid",
+      "args": [
+        "user@-example.com"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R4"
+      }
+    },
+    {
+      "id": "email.isValid.0021",
+      "fn": "email.isValid",
+      "args": [
+        "user@example-.com"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R4"
+      }
+    },
+    {
+      "id": "email.isValid.0022",
+      "fn": "email.isValid",
+      "args": [
+        "user@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R4"
+      }
+    },
+    {
+      "id": "email.isValid.0023",
+      "fn": "email.isValid",
+      "args": [
+        "user@exa_mple.com"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R3"
+      }
+    },
+    {
+      "id": "email.isValid.0024",
+      "fn": "email.isValid",
+      "args": [
+        "user@example.com."
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R3"
+      }
+    },
+    {
+      "id": "email.isValid.0025",
+      "fn": "email.isValid",
+      "args": [
+        "user@example..com"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R3"
+      }
+    },
+    {
+      "id": "email.isValid.0026",
+      "fn": "email.isValid",
+      "args": [
+        "user@.example.com"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R3"
+      }
+    },
+    {
+      "id": "email.isValid.0027",
+      "fn": "email.isValid",
+      "args": [
+        "@example.com"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R3"
+      }
+    },
+    {
+      "id": "email.isValid.0028",
+      "fn": "email.isValid",
+      "args": [
+        "user@"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R3"
+      }
+    },
+    {
+      "id": "email.isValid.0029",
+      "fn": "email.isValid",
+      "args": [
+        "user name@example.com"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R9"
+      }
+    },
+    {
+      "id": "email.isValid.0030",
+      "fn": "email.isValid",
+      "args": [
+        "\"a b\"@example.com"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R9"
+      }
+    },
+    {
+      "id": "email.isValid.0031",
+      "fn": "email.isValid",
+      "args": [
+        "user@@example.com"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R9"
+      }
+    },
+    {
+      "id": "email.isValid.0032",
+      "fn": "email.isValid",
+      "args": [
+        "a@b@c"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R9"
+      }
+    },
+    {
+      "id": "email.isValid.0033",
+      "fn": "email.isValid",
+      "args": [
+        "userexample.com"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R9"
+      }
+    },
+    {
+      "id": "email.isValid.0034",
+      "fn": "email.isValid",
+      "args": [
+        "user@[192.168.0.1]"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R9"
+      }
+    },
+    {
+      "id": "email.isValid.0035",
+      "fn": "email.isValid",
+      "args": [
+        "usuário@exemplo.com.br"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R8"
+      }
+    },
+    {
+      "id": "email.isValid.0036",
+      "fn": "email.isValid",
+      "args": [
+        "user@exemplo.çom"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R8"
+      }
+    },
+    {
+      "id": "email.isValid.0037",
+      "fn": "email.isValid",
+      "args": [
+        "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "email.R8"
+      }
+    },
+    {
+      "id": "email.isValid.0038",
+      "fn": "email.isValid",
+      "args": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "email.R2"
+      }
+    },
+    {
+      "id": "email.isValid.0039",
+      "fn": "email.isValid",
+      "args": [
+        " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "email.R2"
+      }
+    },
+    {
+      "id": "email.isValid.0040",
+      "fn": "email.isValid",
+      "args": [
+        "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "email.R2"
+      }
+    },
+    {
+      "id": "email.isValid.0041",
+      "fn": "email.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R11"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "email.R11"
+      }
+    },
+    {
+      "id": "email.isValid.0042",
+      "fn": "email.isValid",
+      "args": [
+        "   "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "email.R1",
+        "email.R11"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "email.R1"
+      }
+    },
+    {
+      "id": "email.isValid.0043",
+      "fn": "email.isValid",
+      "args": [
+        "user@example.com"
+      ],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "email.R10"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "email.R10"
+      }
+    }
+  ]
+}

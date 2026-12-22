@@ -14,6 +14,10 @@ internal delegate bool PinBoletoIsValid(string? value);
 internal delegate string PinBoletoParse(string? value);
 internal delegate BoletoInfo PinBoletoGetInfo(string? value);
 internal delegate BoletoInfo PinBoletoGetInfoWithOptions(string? value, Boleto.GetInfoOptions? options);
+internal delegate bool PinCepIsValid(string? value);
+internal delegate string PinCepFormat(string? value);
+internal delegate string PinCepGenerate();
+internal delegate string PinCepGenerateWithOptions(Cep.GenerateOptions? options);
 internal delegate bool PinCnhIsValid(string? value);
 internal delegate string PinCnhParse(string? value);
 internal delegate string PinCnhGenerate();
@@ -36,10 +40,17 @@ internal delegate bool PinBrDateIsHoliday(string? date);
 internal delegate bool PinBrDateIsHolidayWithOptions(string? date, BrDate.IsHolidayOptions? options);
 internal delegate IReadOnlyList<Holiday> PinBrDateGetHolidays(long year);
 internal delegate IReadOnlyList<Holiday> PinBrDateGetHolidaysWithOptions(long year, BrDate.GetHolidaysOptions? options);
+internal delegate bool PinEmailIsValid(string? value);
 internal delegate bool PinIeIsValid(string? value, string? uf);
 internal delegate bool PinIeIsValidWithOptions(string? value, string? uf, Ie.IsValidOptions? options);
 internal delegate string PinIeFormat(string? value, string? uf);
 internal delegate string PinIeParse(string? value, string? uf);
+internal delegate bool PinLicensePlateIsValid(string? value);
+internal delegate string PinLicensePlateFormat(string? value);
+internal delegate string PinLicensePlateGenerate();
+internal delegate string PinLicensePlateGenerateWithOptions(LicensePlate.GenerateOptions? options);
+internal delegate LicensePlateFormat PinLicensePlateGetFormat(string? value);
+internal delegate string PinLicensePlateConvertToMercosul(string? value);
 internal delegate MunicipalityInfo? PinMunicipalityGetByCode(string? code);
 internal delegate string? PinMunicipalityGetCodeByName(string? name, string? uf);
 internal delegate bool PinPisIsValid(string? value);
@@ -64,6 +75,10 @@ internal static class Pins
     internal static readonly PinBoletoParse BoletoParse = Boleto.Parse;
     internal static readonly PinBoletoGetInfo BoletoGetInfo = Boleto.GetInfo;
     internal static readonly PinBoletoGetInfoWithOptions BoletoGetInfoWithOptions = Boleto.GetInfo;
+    internal static readonly PinCepIsValid CepIsValid = Cep.IsValid;
+    internal static readonly PinCepFormat CepFormat = Cep.Format;
+    internal static readonly PinCepGenerate CepGenerate = Cep.Generate;
+    internal static readonly PinCepGenerateWithOptions CepGenerateWithOptions = Cep.Generate;
     internal static readonly PinCnhIsValid CnhIsValid = Cnh.IsValid;
     internal static readonly PinCnhParse CnhParse = Cnh.Parse;
     internal static readonly PinCnhGenerate CnhGenerate = Cnh.Generate;
@@ -86,10 +101,17 @@ internal static class Pins
     internal static readonly PinBrDateIsHolidayWithOptions BrDateIsHolidayWithOptions = BrDate.IsHoliday;
     internal static readonly PinBrDateGetHolidays BrDateGetHolidays = BrDate.GetHolidays;
     internal static readonly PinBrDateGetHolidaysWithOptions BrDateGetHolidaysWithOptions = BrDate.GetHolidays;
+    internal static readonly PinEmailIsValid EmailIsValid = Email.IsValid;
     internal static readonly PinIeIsValid IeIsValid = Ie.IsValid;
     internal static readonly PinIeIsValidWithOptions IeIsValidWithOptions = Ie.IsValid;
     internal static readonly PinIeFormat IeFormat = Ie.Format;
     internal static readonly PinIeParse IeParse = Ie.Parse;
+    internal static readonly PinLicensePlateIsValid LicensePlateIsValid = LicensePlate.IsValid;
+    internal static readonly PinLicensePlateFormat LicensePlateFormat = LicensePlate.Format;
+    internal static readonly PinLicensePlateGenerate LicensePlateGenerate = LicensePlate.Generate;
+    internal static readonly PinLicensePlateGenerateWithOptions LicensePlateGenerateWithOptions = LicensePlate.Generate;
+    internal static readonly PinLicensePlateGetFormat LicensePlateGetFormat = LicensePlate.GetFormat;
+    internal static readonly PinLicensePlateConvertToMercosul LicensePlateConvertToMercosul = LicensePlate.ConvertToMercosul;
     internal static readonly PinMunicipalityGetByCode MunicipalityGetByCode = Municipality.GetByCode;
     internal static readonly PinMunicipalityGetCodeByName MunicipalityGetCodeByName = Municipality.GetCodeByName;
     internal static readonly PinPisIsValid PisIsValid = Pis.IsValid;
@@ -119,6 +141,9 @@ internal static class Registry
             ["boleto.getInfo"] = ["asOf"],
             ["boleto.isValid"] = [],
             ["boleto.parse"] = [],
+            ["cep.format"] = [],
+            ["cep.generate"] = ["formatted"],
+            ["cep.isValid"] = [],
             ["cnh.generate"] = [],
             ["cnh.isValid"] = [],
             ["cnh.parse"] = [],
@@ -135,9 +160,15 @@ internal static class Registry
             ["currency.format"] = [],
             ["date.getHolidays"] = ["uf"],
             ["date.isHoliday"] = ["uf"],
+            ["email.isValid"] = [],
             ["ie.format"] = [],
             ["ie.isValid"] = ["mode"],
             ["ie.parse"] = [],
+            ["licensePlate.convertToMercosul"] = [],
+            ["licensePlate.format"] = [],
+            ["licensePlate.generate"] = ["formatted", "plateFormat"],
+            ["licensePlate.getFormat"] = [],
+            ["licensePlate.isValid"] = [],
             ["municipality.getByCode"] = [],
             ["municipality.getCodeByName"] = [],
             ["pis.format"] = [],
@@ -161,6 +192,9 @@ internal static class Registry
             ["boleto.isValid"] = r => Boleto.IsValid(Args.Str(r, 0)),
             ["boleto.parse"] = r => Boleto.Parse(Args.Str(r, 0)),
             ["boleto.getInfo"] = r => Boleto.GetInfo(Args.Str(r, 0), new Boleto.GetInfoOptions { AsOf = Args.Text(r, "asOf") }),
+            ["cep.isValid"] = r => Cep.IsValid(Args.Str(r, 0)),
+            ["cep.format"] = r => Cep.Format(Args.Str(r, 0)),
+            ["cep.generate"] = r => Cep.Generate(new Cep.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
             ["cnh.isValid"] = r => Cnh.IsValid(Args.Str(r, 0)),
             ["cnh.parse"] = r => Cnh.Parse(Args.Str(r, 0)),
             ["cnh.generate"] = r => Cnh.Generate(),
@@ -177,9 +211,15 @@ internal static class Registry
             ["currency.convertToWords"] = r => Currency.ConvertToWords(Args.Str(r, 0), new Currency.ConvertToWordsOptions { Fourteen = Args.Choice<Fourteen>(r, "fourteen", "quatorze") }),
             ["date.isHoliday"] = r => BrDate.IsHoliday(Args.Str(r, 0), new BrDate.IsHolidayOptions { Uf = Args.Text(r, "uf") }),
             ["date.getHolidays"] = r => BrDate.GetHolidays(Args.Whole(r, 0), new BrDate.GetHolidaysOptions { Uf = Args.Text(r, "uf") }),
+            ["email.isValid"] = r => Email.IsValid(Args.Str(r, 0)),
             ["ie.isValid"] = r => Ie.IsValid(Args.Str(r, 0), Args.Str(r, 1), new Ie.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
             ["ie.format"] = r => Ie.Format(Args.Str(r, 0), Args.Str(r, 1)),
             ["ie.parse"] = r => Ie.Parse(Args.Str(r, 0), Args.Str(r, 1)),
+            ["licensePlate.isValid"] = r => LicensePlate.IsValid(Args.Str(r, 0)),
+            ["licensePlate.format"] = r => LicensePlate.Format(Args.Str(r, 0)),
+            ["licensePlate.generate"] = r => LicensePlate.Generate(new LicensePlate.GenerateOptions { Formatted = Args.Flag(r, "formatted", false), PlateFormat = Args.Choice<PlateFormat>(r, "plateFormat", "mercosul") }),
+            ["licensePlate.getFormat"] = r => LicensePlate.GetFormat(Args.Str(r, 0)),
+            ["licensePlate.convertToMercosul"] = r => LicensePlate.ConvertToMercosul(Args.Str(r, 0)),
             ["municipality.getByCode"] = r => Municipality.GetByCode(Args.Str(r, 0)),
             ["municipality.getCodeByName"] = r => Municipality.GetCodeByName(Args.Str(r, 0), Args.Str(r, 1)),
             ["pis.isValid"] = r => Pis.IsValid(Args.Str(r, 0)),

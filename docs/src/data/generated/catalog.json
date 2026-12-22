@@ -2994,6 +2994,1030 @@
       ]
     },
     {
+      "id": "cep",
+      "package": "core",
+      "title": {
+        "pt-BR": "CEP",
+        "en": "CEP"
+      },
+      "summary": {
+        "pt-BR": "CEP: 8 dígitos, exibido como 00000-000. Só a forma é checada offline.",
+        "en": "CEP: 8 digits, shown as 00000-000. Only the shape is checked offline."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cep/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/cep.json",
+      "functions": [
+        {
+          "id": "cep.isValid",
+          "domain": "cep",
+          "op": "isValid",
+          "slug": "cep/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor tem a forma de um CEP: 8 dígitos depois da normalização.",
+            "en": "Tells whether the value has the shape of a CEP: 8 digits after normalisation."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "correios-guia-enderecamento",
+              "title": "Guia de Endereçamento",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "correios-tudo-sobre-cep",
+              "title": "Tudo sobre CEP",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "correios-busca-cep",
+              "title": "Busca CEP (Correios lookup page)",
+              "tier": 1,
+              "status": "cited"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cep.R1",
+              "anchor": "cep-r1",
+              "text": {
+                "pt-BR": "Depois da normalização o valor tem exatamente 8 dígitos ASCII. Forma canônica `01310100`",
+                "en": "After normalisation the value has exactly 8 ASCII digits. Canonical form `01310100`"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "correios-guia-enderecamento",
+                  "locator": "Guia de Endereçamento, definição de CEP: \"conjunto numérico de oito dígitos\"; exemplo 01311-000",
+                  "status": "read",
+                  "title": "Guia de Endereçamento",
+                  "tier": 1
+                },
+                {
+                  "id": "correios-tudo-sobre-cep",
+                  "locator": "Tudo sobre CEP, definição de CEP: \"constituído de oito algarismos\"",
+                  "status": "read",
+                  "title": "Tudo sobre CEP",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cep.R2",
+              "anchor": "cep-r2",
+              "text": {
+                "pt-BR": "Os separadores são `.`, `-` e espaço ASCII, em qualquer posição e quantidade. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are `.`, `-` and the ASCII space, at any position and in any number. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cep.R3",
+              "anchor": "cep-r3",
+              "text": {
+                "pt-BR": "Só dígitos ASCII `0`-`9`. Letras, dígitos de outro alfabeto e largura total são inválidos",
+                "en": "Only ASCII digits `0`-`9`. Letters, digits from other scripts and full-width digits are invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cep.R4",
+              "anchor": "cep-r4",
+              "text": {
+                "pt-BR": "Não há checagem de existência offline. O CEP não tem dígito verificador próprio. O guia traz um \"Validador do CEP Destino\" de 1 dígito, calculado com os 8 dígitos, mas ele é campo da etiqueta e não valida o CEP. Um valor de 8 dígitos que cumpre R1-R3 pode não existir",
+                "en": "There is no existence check offline. The CEP has no check digit of its own. The guide shows a \"Validador do CEP Destino\" of 1 digit, computed from the 8 digits, but it is a label field and does not validate the CEP. An 8-digit value that meets R1-R3 may not exist"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "correios-guia-enderecamento",
+                  "locator": "Guia de Endereçamento, \"Validador do CEP Destino\" (linha de dados da etiqueta): campo da etiqueta, não dígito do CEP",
+                  "status": "read",
+                  "title": "Guia de Endereçamento",
+                  "tier": 1
+                },
+                {
+                  "id": "correios-busca-cep",
+                  "locator": "Busca CEP: consulta por CEP, sem lista em massa",
+                  "status": "cited",
+                  "title": "Busca CEP (Correios lookup page)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cep.R5",
+              "anchor": "cep-r5",
+              "text": {
+                "pt-BR": "`isValid` devolve `true` se e só se o valor cumpre R1-R3. Nunca lança erro por causa do valor. Checagem de faixa por UF só entra depois que `data.cepRanges` for lido",
+                "en": "`isValid` returns `true` if and only if the value meets R1-R3. It never raises an error because of the value. A check against UF ranges only comes in after `data.cepRanges` is read"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cep.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cep.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cep.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cep::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cep.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cep.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cep::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cep.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cep.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cep.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cep is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cep } from \"@brasil-interface/core\";\n\ncep.isValid(\"01311000\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cep\n\ncep.is_valid(\"01311000\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cep;\n\nCep.isValid(\"01311000\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cep;\n\nCep::isValid(\"01311000\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCep.IsValid(\"01311000\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cep\"\n\ncep.IsValid(\"01311000\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cep;\n\ncep::is_valid(\"01311000\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cep.valid?(\"01311000\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cep.dart' as cep;\n\ncep.isValid(\"01311000\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cep\n\nCep.valid?(\"01311000\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cep is-valid 01311000 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"01311-000\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"01311000\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\" 01310-100 \""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"01310 100\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1310100\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"013101000\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"01310-10a\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"０１３１０１００\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"01310/100\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"00000000\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"   \""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"01311-000                                                  … (258 chars)"
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"01311-000                                                  … (259 chars)"
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"01311-000                                                  … (258 chars)"
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"01311-000                                                  … (259 chars)"
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        },
+        {
+          "id": "cep.format",
+          "domain": "cep",
+          "op": "format",
+          "slug": "cep/format",
+          "kind": "format",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "format",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Formata como 00000-000.",
+            "en": "Formats as 00000-000."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "correios-guia-enderecamento",
+              "title": "Guia de Endereçamento",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "correios-tudo-sobre-cep",
+              "title": "Tudo sobre CEP",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cep.R1",
+              "anchor": "cep-r1",
+              "text": {
+                "pt-BR": "Depois da normalização o valor tem exatamente 8 dígitos ASCII. Forma canônica `01310100`",
+                "en": "After normalisation the value has exactly 8 ASCII digits. Canonical form `01310100`"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "correios-guia-enderecamento",
+                  "locator": "Guia de Endereçamento, definição de CEP: \"conjunto numérico de oito dígitos\"; exemplo 01311-000",
+                  "status": "read",
+                  "title": "Guia de Endereçamento",
+                  "tier": 1
+                },
+                {
+                  "id": "correios-tudo-sobre-cep",
+                  "locator": "Tudo sobre CEP, definição de CEP: \"constituído de oito algarismos\"",
+                  "status": "read",
+                  "title": "Tudo sobre CEP",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cep.R2",
+              "anchor": "cep-r2",
+              "text": {
+                "pt-BR": "Os separadores são `.`, `-` e espaço ASCII, em qualquer posição e quantidade. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are `.`, `-` and the ASCII space, at any position and in any number. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cep.R3",
+              "anchor": "cep-r3",
+              "text": {
+                "pt-BR": "Só dígitos ASCII `0`-`9`. Letras, dígitos de outro alfabeto e largura total são inválidos",
+                "en": "Only ASCII digits `0`-`9`. Letters, digits from other scripts and full-width digits are invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cep.R6",
+              "anchor": "cep-r6",
+              "text": {
+                "pt-BR": "`format` devolve `00000-000` para um valor que cumpre R1-R3. Outro valor lança `invalid_input`. Não há máscara parcial",
+                "en": "`format` returns `00000-000` for a value that meets R1-R3. Any other value raises `invalid_input`. There is no partial mask"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "correios-guia-enderecamento",
+                  "locator": "Guia de Endereçamento, definição de CEP, exemplo 01311-000 (máscara só no exemplo)",
+                  "status": "read",
+                  "title": "Guia de Endereçamento",
+                  "tier": 1
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cep.format(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cep.format(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cep.format(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cep::format($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cep.Format(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cep.Format(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cep::format(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cep.format(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cep.format(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cep.format(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cep format <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cep } from \"@brasil-interface/core\";\n\ncep.format(\"01311000\"); // \"01311-000\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cep\n\ncep.format(\"01311000\")  # \"01311-000\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cep;\n\nCep.format(\"01311000\"); // \"01311-000\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cep;\n\nCep::format(\"01311000\"); // \"01311-000\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCep.Format(\"01311000\"); // \"01311-000\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cep\"\n\ncep.Format(\"01311000\")  // \"01311-000\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cep;\n\ncep::format(\"01311000\")  // \"01311-000\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cep.format(\"01311000\")  # => \"01311-000\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cep.dart' as cep;\n\ncep.format(\"01311000\"); // \"01311-000\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cep\n\nCep.format(\"01311000\")  # \"01311-000\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cep format 01311000 --json\n# \"01311-000\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"01311000\""
+              ],
+              "options": null,
+              "result": "\"01311-000\"",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"01310100\""
+              ],
+              "options": null,
+              "result": "\"01310-100\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\" 01310-100 \""
+              ],
+              "options": null,
+              "result": "\"01310-100\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"   \""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1310100\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"013101000\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"01310/100\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"01310-10a\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"０１３１０１００\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"01311-000                                                  … (258 chars)"
+              ],
+              "options": null,
+              "result": "\"01311-000\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"01311-000                                                  … (259 chars)"
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        },
+        {
+          "id": "cep.generate",
+          "domain": "cep",
+          "op": "generate",
+          "slug": "cep/generate",
+          "kind": "generate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "generate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Gera um CEP de 8 dígitos. Só para dados de teste.",
+            "en": "Generates an 8-digit CEP. Test data only."
+          },
+          "returns": "string",
+          "params": [],
+          "options": [
+            {
+              "name": "formatted",
+              "type": "bool",
+              "default": false,
+              "rule": null
+            }
+          ],
+          "errors": [
+            {
+              "kind": "invalid_argument",
+              "description": {
+                "pt-BR": "um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.",
+                "en": "a parameter other than the value (option, UF, date) is wrong. It is a programming error.",
+                "es": "un parámetro distinto del valor (opción, UF, fecha) es incorrecto. Es un error de programación."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "correios-guia-enderecamento",
+              "title": "Guia de Endereçamento",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cep.R6",
+              "anchor": "cep-r6",
+              "text": {
+                "pt-BR": "`format` devolve `00000-000` para um valor que cumpre R1-R3. Outro valor lança `invalid_input`. Não há máscara parcial",
+                "en": "`format` returns `00000-000` for a value that meets R1-R3. Any other value raises `invalid_input`. There is no partial mask"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "correios-guia-enderecamento",
+                  "locator": "Guia de Endereçamento, definição de CEP, exemplo 01311-000 (máscara só no exemplo)",
+                  "status": "read",
+                  "title": "Guia de Endereçamento",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cep.R7",
+              "anchor": "cep-r7",
+              "text": {
+                "pt-BR": "`generate` devolve um valor que cumpre R1-R3, na forma canônica, salvo `formatted: true`. O valor é só para teste: pode ser um CEP em uso (C-SIG-5)",
+                "en": "`generate` returns a value that meets R1-R3, in canonical form unless `formatted: true`. `isValid` returns `true` for it. The value is for testing only: it may be a CEP in use (C-SIG-5)"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cep.R8",
+              "anchor": "cep-r8",
+              "text": {
+                "pt-BR": "`generate` escolhe o número dentro de uma faixa de UF conhecida. Hoje isso não é garantido, porque `data.cepRanges` não foi lido. Até lá, a única garantia é R7",
+                "en": "`generate` picks a number inside a range of a known UF. This is not guaranteed today, because `data.cepRanges` was not read. Until then, the only guarantee is R7"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "correios-guia-enderecamento",
+                  "locator": "Guia de Endereçamento, corpo lido: sem faixas por UF",
+                  "status": "read",
+                  "title": "Guia de Endereçamento",
+                  "tier": 1
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cep.generate({ formatted: … })"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cep.generate(formatted=…)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cep.generate(Cep.GenerateOptions.builder().formatted(…).build())"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cep::generate(formatted: …)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cep.Generate(new Cep.GenerateOptions { Formatted = … })"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cep.Generate(cep.WithFormatted(…))"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cep::generate_with(cep::GenerateOptions { formatted: …, ..Default::default() })"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cep.generate(formatted: …)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cep.generate(formatted: …)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cep.generate(formatted: …)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cep generate [--formatted]"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cep } from \"@brasil-interface/core\";\n\ncep.generate(); // test data only"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cep\n\ncep.generate()  # test data only"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cep;\n\nCep.generate(); // test data only"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cep;\n\nCep::generate(); // test data only"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCep.Generate(); // test data only"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cep\"\n\ncep.Generate()  // test data only"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cep;\n\ncep::generate()  // test data only"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cep.generate()  # => test data only"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cep.dart' as cep;\n\ncep.generate(); // test data only"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cep\n\nCep.generate()  # test data only"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cep generate --json\n# test data only"
+            }
+          ],
+          "examples": [
+            {
+              "args": [],
+              "options": "{\"formatted\": \"yes\"}",
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [],
+              "options": "{\"obfusc\": true}",
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "cnh",
       "package": "core",
       "title": {
@@ -10318,6 +11342,791 @@
       ]
     },
     {
+      "id": "email",
+      "package": "core",
+      "title": {
+        "pt-BR": "E-mail",
+        "en": "E-mail"
+      },
+      "summary": {
+        "pt-BR": "Endereço de e-mail: parte local, um `@` e domínio. Só a sintaxe do WHATWG. Não checa se o domínio ou a caixa postal existem.",
+        "en": "E-mail address: local part, one `@` and a domain. WHATWG syntax only. It does not check that the domain or the mailbox exists."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/email/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/email.json",
+      "functions": [
+        {
+          "id": "email.isValid",
+          "domain": "email",
+          "op": "isValid",
+          "slug": "email/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor é um endereço de e-mail válido pela sintaxe do WHATWG.",
+            "en": "Tells whether the value is a valid e-mail address under the WHATWG syntax."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "whatwg-html-email",
+              "title": "WHATWG HTML: valid e-mail address",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "email.R1",
+              "anchor": "email-r1",
+              "text": {
+                "pt-BR": "O valor é aparado (C-NORM-2) depois do teto de R2 e antes de qualquer outra checagem. A limpeza de campo de entrada do WHATWG também tira espaços ASCII, mas isso não faz parte da validade",
+                "en": "After the R2 cap, the value is trimmed (C-NORM-2) before any other check. WHATWG input-field cleaning also strips ASCII spaces, but that is not part of validity"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "email.R2",
+              "anchor": "email-r2",
+              "text": {
+                "pt-BR": "Valor bruto com mais de 256 pontos de código Unicode é `false`, sem mais nada. A conta é feita antes do trim (C-NORM-8)",
+                "en": "A raw value of more than 256 Unicode code points is `false`, with no further work. The count is made before the trim (C-NORM-8)"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "email.R3",
+              "anchor": "email-r3",
+              "text": {
+                "pt-BR": "O valor é válido quando casa com a produção `email` do WHATWG: um `@`, uma parte local de um ou mais caracteres de `atext` ou `.`, e um domínio de um ou mais rótulos unidos por `.`. Expressão regular como na fonte: ^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$",
+                "en": "The value is valid when it matches the WHATWG `email` production: one `@`, a local part of one or more characters from `atext` or `.`, and a domain of one or more labels joined by `.`. Regular expression as in the source: ^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "whatwg-html-email",
+                  "locator": "4.10.5.1.5 Email state (type=email): produção `email` (ABNF) e expressão regular",
+                  "status": "read",
+                  "title": "WHATWG HTML: valid e-mail address",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "email.R4",
+              "anchor": "email-r4",
+              "text": {
+                "pt-BR": "Cada rótulo do domínio tem de 1 a 63 caracteres: letras, dígitos e hífens ASCII, sem começar nem terminar com hífen",
+                "en": "Each domain label is 1 to 63 characters: ASCII letters, digits and hyphens, not starting or ending with a hyphen"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "whatwg-html-email",
+                  "locator": "gramática `label`; 63 caracteres pela RFC 1034 seção 3.5, citada no comentário da gramática",
+                  "status": "read",
+                  "title": "WHATWG HTML: valid e-mail address",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "email.R5",
+              "anchor": "email-r5",
+              "text": {
+                "pt-BR": "O domínio pode ser um rótulo só (`a@b`, `user@localhost`) ou só dígitos (`user@192.168.0.1`). Não há checagem do domínio de topo",
+                "en": "The domain may be a single label (`a@b`, `user@localhost`) or all digits (`user@192.168.0.1`). The top-level domain is not checked"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "whatwg-html-email",
+                  "locator": "gramática `label`; sem regra de domínio de topo",
+                  "status": "read",
+                  "title": "WHATWG HTML: valid e-mail address",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "email.R6",
+              "anchor": "email-r6",
+              "text": {
+                "pt-BR": "Pontos são permitidos em qualquer lugar da parte local: no início, no fim ou repetidos (`.a@example.com`, `a..b@example.com`). Segue a gramática do WHATWG `1*( atext / \".\" )`. A RFC 5322 proíbe",
+                "en": "Dots are allowed anywhere in the local part: first, last or repeated (`.a@example.com`, `a..b@example.com`). This follows the WHATWG grammar `1*( atext / \".\" )`. RFC 5322 forbids it"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "whatwg-html-email",
+                  "locator": "gramática `email`: `1*( atext / \".\" )`",
+                  "status": "read",
+                  "title": "WHATWG HTML: valid e-mail address",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "email.R7",
+              "anchor": "email-r7",
+              "text": {
+                "pt-BR": "Caixa não é significativa. Nada vira minúsculo, e `USER@EXAMPLE.COM` é válido",
+                "en": "Letter case is not significant. Nothing is lower-cased, and `USER@EXAMPLE.COM` is valid"
+              },
+              "provenance": "convention",
+              "sources": [
+                {
+                  "id": "whatwg-html-email",
+                  "locator": "expressão regular aceita a-z e A-Z; C-NORM-5 (a fonte não tem regra de caixa)",
+                  "status": "read",
+                  "title": "WHATWG HTML: valid e-mail address",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "email.R8",
+              "anchor": "email-r8",
+              "text": {
+                "pt-BR": "Só caracteres ASCII são aceitos. Letras não ASCII na parte local ou no domínio tornam o valor inválido. Rótulos punycode (`xn--...`) passam, por serem ASCII. A prosa do WHATWG diz que o conjunto de caracteres é Unicode, mas a expressão regular é só ASCII. Seguimos a expressão",
+                "en": "Only ASCII characters are accepted. Non-ASCII letters in the local part or the domain make the value invalid. Punycode labels (`xn--...`) pass, as ASCII. The WHATWG prose says the character set is Unicode, but the regular expression is ASCII only. We follow the expression"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "whatwg-html-email",
+                  "locator": "expressão regular (só ASCII); prosa: \"the character set for which is Unicode\"",
+                  "status": "read",
+                  "title": "WHATWG HTML: valid e-mail address",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "email.R9",
+              "anchor": "email-r9",
+              "text": {
+                "pt-BR": "Sem parte local entre aspas, sem endereço IP entre colchetes, sem espaços, sem segundo `@`. A gramática e a expressão impõem isso",
+                "en": "No quoted local parts, no bracketed IP literals, no spaces, no second `@`. The grammar and the expression enforce this"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "whatwg-html-email",
+                  "locator": "gramática `email` e expressão regular (sem aspas, colchetes, espaços nem segundo `@`)",
+                  "status": "read",
+                  "title": "WHATWG HTML: valid e-mail address",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "email.R10",
+              "anchor": "email-r10",
+              "text": {
+                "pt-BR": "`email.isValid` não recebe opções e não tem `mode`",
+                "en": "`email.isValid` takes no options and has no `mode`"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "email.R11",
+              "anchor": "email-r11",
+              "text": {
+                "pt-BR": "Valor que não é texto, ou vazio, é `false`",
+                "en": "A value that is not text, or is empty, is `false`"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "email.R12",
+              "anchor": "email-r12",
+              "text": {
+                "pt-BR": "A checagem é só de sintaxe. Não consulta DNS, registros MX nem caixas postais",
+                "en": "The check is syntax only. It does not query DNS, MX records or mailboxes"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "email.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "email.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Email.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Email::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Email.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "email.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "email::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Email.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "email.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Email.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili email is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { email } from \"@brasil-interface/core\";\n\nemail.isValid(\"a@b\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import email\n\nemail.is_valid(\"a@b\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Email;\n\nEmail.isValid(\"a@b\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Email;\n\nEmail::isValid(\"a@b\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nEmail.IsValid(\"a@b\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/email\"\n\nemail.IsValid(\"a@b\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::email;\n\nemail::is_valid(\"a@b\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Email.valid?(\"a@b\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/email.dart' as email;\n\nemail.isValid(\"a@b\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Email\n\nEmail.valid?(\"a@b\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili email is-valid a@b --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"pietro@example.com\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"a@b\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"user@192.168.0.1\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"user@localhost\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"user@example.invalid\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"a..b@example.com\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\".a@example.com\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"a.@example.com\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"USER@EXAMPLE.COM\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"user@exemplo.com.br\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"user@xn--exemplo-9ta.com.br\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"user@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"a@b.c\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"user@ex-ample.com\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa… (114 chars)"
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"a!#$%&'*+/=?^_`{|}~-b@example.com\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa… (258 chars)"
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"user@example.com \""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\\tuser@example.com \""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"user@-example.com\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"user@example-.com\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"user@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"user@exa_mple.com\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"user@example.com.\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"user@example..com\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"user@.example.com\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"@example.com\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"user@\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"user name@example.com\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\\\"a b\\\"@example.com\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"user@@example.com\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"a@b@c\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"userexample.com\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"user@[192.168.0.1]\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"usuário@exemplo.com.br\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"user@exemplo.çom\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀… (258 chars)"
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa… (259 chars)"
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\" aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa… (259 chars)"
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀… (259 chars)"
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"   \""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"user@example.com\""
+              ],
+              "options": "{\"mode\": \"strict\"}",
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "ibge",
       "package": "apis",
       "title": {
@@ -13651,6 +15460,1901 @@
               "result": "unsupported",
               "isError": true,
               "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "licensePlate",
+      "package": "core",
+      "title": {
+        "pt-BR": "Placa de veículo",
+        "en": "Vehicle plate"
+      },
+      "summary": {
+        "pt-BR": "Placa de identificação veicular (PIV): 7 caracteres, formato Mercosul `LLLNLNN` ou antigo `LLLNNNN`. Sem dígito verificador.",
+        "en": "Vehicle identification plate (PIV): 7 characters, Mercosul `LLLNLNN` or old `LLLNNNN`. No check digit."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/licensePlate/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/licensePlate.json",
+      "functions": [
+        {
+          "id": "licensePlate.isValid",
+          "domain": "licensePlate",
+          "op": "isValid",
+          "slug": "licenseplate/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor é uma placa válida, no padrão Mercosul ou no antigo.",
+            "en": "Tells whether the value is a valid plate, Mercosul or old format."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "res-contran-969-2022",
+              "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "dr-a10",
+              "title": "Secondary research compilation (Dec 2026), A10 plates and VIN",
+              "tier": 2,
+              "status": "read"
+            },
+            {
+              "id": "res-contran-231-2007",
+              "title": "Resolução CONTRAN 231/2007 (legacy plates)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "licensePlate.R1",
+              "anchor": "licenseplate-r1",
+              "text": {
+                "pt-BR": "Depois da normalização o valor tem 7 caracteres ASCII, letras maiúsculas e dígitos, sem separador",
+                "en": "After normalisation the value has 7 ASCII characters, upper-case letters and digits, no separator"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "licensePlate.R2",
+              "anchor": "licenseplate-r2",
+              "text": {
+                "pt-BR": "Os separadores são `-` e espaço, em qualquer posição e quantidade. Outro caractere torna o valor inválido",
+                "en": "Separators are `-` and space, at any position and any number of times. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": [
+                {
+                  "id": "res-contran-969-2022",
+                  "locator": "Art. 2 §3 (grafia `AAA-1111`)",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "licensePlate.R3",
+              "anchor": "licenseplate-r3",
+              "text": {
+                "pt-BR": "Letras ASCII `a`-`z` viram maiúsculas antes de qualquer outra checagem, depois de tirados os separadores. Outras letras são inválidas. `format` devolve maiúsculas",
+                "en": "ASCII letters `a`-`z` are upper-cased before any other check, after separators are removed. Other letters are invalid. `format` returns upper case"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "licensePlate.R4",
+              "anchor": "licenseplate-r4",
+              "text": {
+                "pt-BR": "Formato Mercosul `LLLNLNN`: posições 1-3 letras `A`-`Z`; posição 4 dígito; posição 5 letra `A`-`Z`; posições 6-7 dígitos",
+                "en": "Mercosul format `LLLNLNN`: positions 1-3 letters `A`-`Z`; position 4 digit; position 5 letter `A`-`Z`; positions 6-7 digits"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a10",
+                  "locator": "A10",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A10 plates and VIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "licensePlate.R5",
+              "anchor": "licenseplate-r5",
+              "text": {
+                "pt-BR": "Formato antigo `LLLNNNN`: posições 1-3 letras `A`-`Z`; posições 4-7 dígitos",
+                "en": "Old format `LLLNNNN`: positions 1-3 letters `A`-`Z`; positions 4-7 digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "res-contran-969-2022",
+                  "locator": "Art. 2 §3 (três caracteres alfabéticos e quatro numéricos)",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+                  "tier": 1
+                },
+                {
+                  "id": "res-contran-231-2007",
+                  "locator": "Art. 1",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 231/2007 (legacy plates)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "licensePlate.R6",
+              "anchor": "licenseplate-r6",
+              "text": {
+                "pt-BR": "`isValid` é verdadeiro se o valor, depois de R1 a R3, casa com R4 ou com R5. Placa no padrão antigo continua válida",
+                "en": "`isValid` is true if the value, after R1 to R3, matches R4 or R5. An old-format plate stays valid"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "res-contran-969-2022",
+                  "locator": "Art. 2 §3 e art. 57",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "licensePlate.R7",
+              "anchor": "licenseplate-r7",
+              "text": {
+                "pt-BR": "A placa não tem dígito verificador. Nenhuma conta sobre os dígitos entra em `isValid` (C-SIG-2)",
+                "en": "The plate has no check digit. No arithmetic on the digits enters `isValid` (C-SIG-2)"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a10",
+                  "locator": "A10 (\"ambos sem dígito verificador\")",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A10 plates and VIN",
+                  "tier": 2
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "licensePlate.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "license_plate.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "LicensePlate.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "LicensePlate::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "LicensePlate.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "licenseplate.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "license_plate::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "LicensePlate.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "license_plate.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "LicensePlate.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili license-plate is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { licensePlate } from \"@brasil-interface/core\";\n\nlicensePlate.isValid(\"ABC1234\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import license_plate\n\nlicense_plate.is_valid(\"ABC1234\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.LicensePlate;\n\nLicensePlate.isValid(\"ABC1234\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\LicensePlate;\n\nLicensePlate::isValid(\"ABC1234\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nLicensePlate.IsValid(\"ABC1234\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/licenseplate\"\n\nlicenseplate.IsValid(\"ABC1234\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::license_plate;\n\nlicense_plate::is_valid(\"ABC1234\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::LicensePlate.valid?(\"ABC1234\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/license_plate.dart' as license_plate;\n\nlicense_plate.isValid(\"ABC1234\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.LicensePlate\n\nLicensePlate.valid?(\"ABC1234\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili license-plate is-valid ABC1234 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"ABC١D23\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"   \""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"AB1C234\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC.1234\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC12345\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"ABC-1234\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC1234\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC1DE3\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"abc1d23\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC1D23\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"ABC1D24\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"ABC1Ç23\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC… (261 chars)"
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"ABC123\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"ABC/1234\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\" ABC1D23 \""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        },
+        {
+          "id": "licensePlate.format",
+          "domain": "licensePlate",
+          "op": "format",
+          "slug": "licenseplate/format",
+          "kind": "format",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "format",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Formata como `AAA-1111` (antigo) ou `AAA1A11` (Mercosul).",
+            "en": "Formats as `AAA-1111` (old) or `AAA1A11` (Mercosul)."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "res-contran-969-2022",
+              "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "dr-a10",
+              "title": "Secondary research compilation (Dec 2026), A10 plates and VIN",
+              "tier": 2,
+              "status": "read"
+            },
+            {
+              "id": "res-contran-231-2007",
+              "title": "Resolução CONTRAN 231/2007 (legacy plates)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "licensePlate.R1",
+              "anchor": "licenseplate-r1",
+              "text": {
+                "pt-BR": "Depois da normalização o valor tem 7 caracteres ASCII, letras maiúsculas e dígitos, sem separador",
+                "en": "After normalisation the value has 7 ASCII characters, upper-case letters and digits, no separator"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "licensePlate.R2",
+              "anchor": "licenseplate-r2",
+              "text": {
+                "pt-BR": "Os separadores são `-` e espaço, em qualquer posição e quantidade. Outro caractere torna o valor inválido",
+                "en": "Separators are `-` and space, at any position and any number of times. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": [
+                {
+                  "id": "res-contran-969-2022",
+                  "locator": "Art. 2 §3 (grafia `AAA-1111`)",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "licensePlate.R3",
+              "anchor": "licenseplate-r3",
+              "text": {
+                "pt-BR": "Letras ASCII `a`-`z` viram maiúsculas antes de qualquer outra checagem, depois de tirados os separadores. Outras letras são inválidas. `format` devolve maiúsculas",
+                "en": "ASCII letters `a`-`z` are upper-cased before any other check, after separators are removed. Other letters are invalid. `format` returns upper case"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "licensePlate.R4",
+              "anchor": "licenseplate-r4",
+              "text": {
+                "pt-BR": "Formato Mercosul `LLLNLNN`: posições 1-3 letras `A`-`Z`; posição 4 dígito; posição 5 letra `A`-`Z`; posições 6-7 dígitos",
+                "en": "Mercosul format `LLLNLNN`: positions 1-3 letters `A`-`Z`; position 4 digit; position 5 letter `A`-`Z`; positions 6-7 digits"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a10",
+                  "locator": "A10",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A10 plates and VIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "licensePlate.R5",
+              "anchor": "licenseplate-r5",
+              "text": {
+                "pt-BR": "Formato antigo `LLLNNNN`: posições 1-3 letras `A`-`Z`; posições 4-7 dígitos",
+                "en": "Old format `LLLNNNN`: positions 1-3 letters `A`-`Z`; positions 4-7 digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "res-contran-969-2022",
+                  "locator": "Art. 2 §3 (três caracteres alfabéticos e quatro numéricos)",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+                  "tier": 1
+                },
+                {
+                  "id": "res-contran-231-2007",
+                  "locator": "Art. 1",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 231/2007 (legacy plates)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "licensePlate.R8",
+              "anchor": "licenseplate-r8",
+              "text": {
+                "pt-BR": "`format` devolve a máscara do formato: antigo `AAA-1111`; Mercosul `AAA1A11`. Antes checa R4 ou R5; se falhar, `invalid_input`. A máscara do antigo vem da grafia do Art. 2 §3. A do Mercosul é escolha desta biblioteca",
+                "en": "`format` returns the mask of the format: old `AAA-1111`; Mercosul `AAA1A11`. It first checks R4 or R5; if that fails, `invalid_input`. The old mask comes from the spelling in Art. 2 §3. The Mercosul mask is this library's choice"
+              },
+              "provenance": "convention",
+              "sources": [
+                {
+                  "id": "res-contran-969-2022",
+                  "locator": "Art. 2 §3 (antigo)",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+                  "tier": 1
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "licensePlate.format(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "license_plate.format(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "LicensePlate.format(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "LicensePlate::format($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "LicensePlate.Format(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "licenseplate.Format(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "license_plate::format(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "LicensePlate.format(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "license_plate.format(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "LicensePlate.format(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili license-plate format <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { licensePlate } from \"@brasil-interface/core\";\n\nlicensePlate.format(\"ABC1234\"); // \"ABC-1234\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import license_plate\n\nlicense_plate.format(\"ABC1234\")  # \"ABC-1234\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.LicensePlate;\n\nLicensePlate.format(\"ABC1234\"); // \"ABC-1234\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\LicensePlate;\n\nLicensePlate::format(\"ABC1234\"); // \"ABC-1234\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nLicensePlate.Format(\"ABC1234\"); // \"ABC-1234\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/licenseplate\"\n\nlicenseplate.Format(\"ABC1234\")  // \"ABC-1234\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::license_plate;\n\nlicense_plate::format(\"ABC1234\")  // \"ABC-1234\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::LicensePlate.format(\"ABC1234\")  # => \"ABC-1234\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/license_plate.dart' as license_plate;\n\nlicense_plate.format(\"ABC1234\"); // \"ABC-1234\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.LicensePlate\n\nLicensePlate.format(\"ABC1234\")  # \"ABC-1234\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili license-plate format ABC1234 --json\n# \"ABC-1234\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"AB1C234\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC1234\""
+              ],
+              "options": null,
+              "result": "\"ABC-1234\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC1DE3\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"abc1d23\""
+              ],
+              "options": null,
+              "result": "\"ABC1D23\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC1D23\""
+              ],
+              "options": null,
+              "result": "\"ABC1D23\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC/1234\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC 1234\""
+              ],
+              "options": null,
+              "result": "\"ABC-1234\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC123\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        },
+        {
+          "id": "licensePlate.generate",
+          "domain": "licensePlate",
+          "op": "generate",
+          "slug": "licenseplate/generate",
+          "kind": "generate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "generate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Gera uma placa válida no formato escolhido. Só para dados de teste.",
+            "en": "Generates a valid plate in the chosen format. Test data only."
+          },
+          "returns": "string",
+          "params": [],
+          "options": [
+            {
+              "name": "formatted",
+              "type": "bool",
+              "default": false,
+              "rule": "licensePlate.R8"
+            },
+            {
+              "name": "plateFormat",
+              "type": "enum<mercosul,legacy>",
+              "default": "mercosul",
+              "rule": "licensePlate.R13"
+            }
+          ],
+          "errors": [
+            {
+              "kind": "invalid_argument",
+              "description": {
+                "pt-BR": "um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.",
+                "en": "a parameter other than the value (option, UF, date) is wrong. It is a programming error.",
+                "es": "un parámetro distinto del valor (opción, UF, fecha) es incorrecto. Es un error de programación."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "dr-a10",
+              "title": "Secondary research compilation (Dec 2026), A10 plates and VIN",
+              "tier": 2,
+              "status": "read"
+            },
+            {
+              "id": "res-contran-969-2022",
+              "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "res-contran-231-2007",
+              "title": "Resolução CONTRAN 231/2007 (legacy plates)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "licensePlate.R1",
+              "anchor": "licenseplate-r1",
+              "text": {
+                "pt-BR": "Depois da normalização o valor tem 7 caracteres ASCII, letras maiúsculas e dígitos, sem separador",
+                "en": "After normalisation the value has 7 ASCII characters, upper-case letters and digits, no separator"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "licensePlate.R4",
+              "anchor": "licenseplate-r4",
+              "text": {
+                "pt-BR": "Formato Mercosul `LLLNLNN`: posições 1-3 letras `A`-`Z`; posição 4 dígito; posição 5 letra `A`-`Z`; posições 6-7 dígitos",
+                "en": "Mercosul format `LLLNLNN`: positions 1-3 letters `A`-`Z`; position 4 digit; position 5 letter `A`-`Z`; positions 6-7 digits"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a10",
+                  "locator": "A10",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A10 plates and VIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "licensePlate.R5",
+              "anchor": "licenseplate-r5",
+              "text": {
+                "pt-BR": "Formato antigo `LLLNNNN`: posições 1-3 letras `A`-`Z`; posições 4-7 dígitos",
+                "en": "Old format `LLLNNNN`: positions 1-3 letters `A`-`Z`; positions 4-7 digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "res-contran-969-2022",
+                  "locator": "Art. 2 §3 (três caracteres alfabéticos e quatro numéricos)",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+                  "tier": 1
+                },
+                {
+                  "id": "res-contran-231-2007",
+                  "locator": "Art. 1",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 231/2007 (legacy plates)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "licensePlate.R7",
+              "anchor": "licenseplate-r7",
+              "text": {
+                "pt-BR": "A placa não tem dígito verificador. Nenhuma conta sobre os dígitos entra em `isValid` (C-SIG-2)",
+                "en": "The plate has no check digit. No arithmetic on the digits enters `isValid` (C-SIG-2)"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a10",
+                  "locator": "A10 (\"ambos sem dígito verificador\")",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A10 plates and VIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "licensePlate.R8",
+              "anchor": "licenseplate-r8",
+              "text": {
+                "pt-BR": "`format` devolve a máscara do formato: antigo `AAA-1111`; Mercosul `AAA1A11`. Antes checa R4 ou R5; se falhar, `invalid_input`. A máscara do antigo vem da grafia do Art. 2 §3. A do Mercosul é escolha desta biblioteca",
+                "en": "`format` returns the mask of the format: old `AAA-1111`; Mercosul `AAA1A11`. It first checks R4 or R5; if that fails, `invalid_input`. The old mask comes from the spelling in Art. 2 §3. The Mercosul mask is this library's choice"
+              },
+              "provenance": "convention",
+              "sources": [
+                {
+                  "id": "res-contran-969-2022",
+                  "locator": "Art. 2 §3 (antigo)",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "licensePlate.R13",
+              "anchor": "licenseplate-r13",
+              "text": {
+                "pt-BR": "`generate` devolve uma placa que cumpre R4 (`plateFormat` padrão `\"mercosul\"`) ou R5 (`plateFormat: \"legacy\"`). Cada caractere é sorteado uniformemente na sua classe (letra ou dígito). Forma canônica, salvo `formatted: true` (máscara de R8)",
+                "en": "`generate` returns a plate that matches R4 (`plateFormat` default `\"mercosul\"`) or R5 (`plateFormat: \"legacy\"`). Each character is drawn uniformly from its class (letter or digit). Canonical form, unless `formatted: true` (R8 mask)"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "licensePlate.generate({ formatted: …, plateFormat: … })"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "license_plate.generate(formatted=…, plate_format=…)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "LicensePlate.generate(LicensePlate.GenerateOptions.builder().formatted(…).plateFormat(…).build())"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "LicensePlate::generate(formatted: …, plateFormat: …)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "LicensePlate.Generate(new LicensePlate.GenerateOptions { Formatted = …, PlateFormat = … })"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "licenseplate.Generate(licenseplate.WithFormatted(…), licenseplate.WithPlateFormat(…))"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "license_plate::generate_with(license_plate::GenerateOptions { formatted: …, plate_format: …, ..Default::default() })"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "LicensePlate.generate(formatted: …, plate_format: …)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "license_plate.generate(formatted: …, plateFormat: …)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "LicensePlate.generate(formatted: …, plate_format: …)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili license-plate generate [--formatted] [--plate-format <mercosul|legacy>]"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { licensePlate } from \"@brasil-interface/core\";\n\nlicensePlate.generate(); // test data only"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import license_plate\n\nlicense_plate.generate()  # test data only"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.LicensePlate;\n\nLicensePlate.generate(); // test data only"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\LicensePlate;\n\nLicensePlate::generate(); // test data only"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nLicensePlate.Generate(); // test data only"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/licenseplate\"\n\nlicenseplate.Generate()  // test data only"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::license_plate;\n\nlicense_plate::generate()  // test data only"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::LicensePlate.generate()  # => test data only"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/license_plate.dart' as license_plate;\n\nlicense_plate.generate(); // test data only"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.LicensePlate\n\nLicensePlate.generate()  # test data only"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili license-plate generate --json\n# test data only"
+            }
+          ],
+          "examples": [
+            {
+              "args": [],
+              "options": "{\"formatted\": \"yes\"}",
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [],
+              "options": "{\"plateFormat\": \"mercosu\"}",
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "licensePlate.getFormat",
+          "domain": "licensePlate",
+          "op": "getFormat",
+          "slug": "licenseplate/getformat",
+          "kind": "inspect",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "inspect",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Formato de uma placa válida: `mercosul` ou `legacy`.",
+            "en": "Format of a valid plate: `mercosul` or `legacy`."
+          },
+          "returns": "record<LicensePlateFormat>",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "res-contran-969-2022",
+              "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "dr-a10",
+              "title": "Secondary research compilation (Dec 2026), A10 plates and VIN",
+              "tier": 2,
+              "status": "read"
+            },
+            {
+              "id": "res-contran-231-2007",
+              "title": "Resolução CONTRAN 231/2007 (legacy plates)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "licensePlate.R1",
+              "anchor": "licenseplate-r1",
+              "text": {
+                "pt-BR": "Depois da normalização o valor tem 7 caracteres ASCII, letras maiúsculas e dígitos, sem separador",
+                "en": "After normalisation the value has 7 ASCII characters, upper-case letters and digits, no separator"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "licensePlate.R2",
+              "anchor": "licenseplate-r2",
+              "text": {
+                "pt-BR": "Os separadores são `-` e espaço, em qualquer posição e quantidade. Outro caractere torna o valor inválido",
+                "en": "Separators are `-` and space, at any position and any number of times. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": [
+                {
+                  "id": "res-contran-969-2022",
+                  "locator": "Art. 2 §3 (grafia `AAA-1111`)",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "licensePlate.R3",
+              "anchor": "licenseplate-r3",
+              "text": {
+                "pt-BR": "Letras ASCII `a`-`z` viram maiúsculas antes de qualquer outra checagem, depois de tirados os separadores. Outras letras são inválidas. `format` devolve maiúsculas",
+                "en": "ASCII letters `a`-`z` are upper-cased before any other check, after separators are removed. Other letters are invalid. `format` returns upper case"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "licensePlate.R4",
+              "anchor": "licenseplate-r4",
+              "text": {
+                "pt-BR": "Formato Mercosul `LLLNLNN`: posições 1-3 letras `A`-`Z`; posição 4 dígito; posição 5 letra `A`-`Z`; posições 6-7 dígitos",
+                "en": "Mercosul format `LLLNLNN`: positions 1-3 letters `A`-`Z`; position 4 digit; position 5 letter `A`-`Z`; positions 6-7 digits"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a10",
+                  "locator": "A10",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A10 plates and VIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "licensePlate.R5",
+              "anchor": "licenseplate-r5",
+              "text": {
+                "pt-BR": "Formato antigo `LLLNNNN`: posições 1-3 letras `A`-`Z`; posições 4-7 dígitos",
+                "en": "Old format `LLLNNNN`: positions 1-3 letters `A`-`Z`; positions 4-7 digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "res-contran-969-2022",
+                  "locator": "Art. 2 §3 (três caracteres alfabéticos e quatro numéricos)",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+                  "tier": 1
+                },
+                {
+                  "id": "res-contran-231-2007",
+                  "locator": "Art. 1",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 231/2007 (legacy plates)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "licensePlate.R9",
+              "anchor": "licenseplate-r9",
+              "text": {
+                "pt-BR": "`getFormat` devolve `{ format: \"mercosul\" }` ou `{ format: \"legacy\" }` para valor que cumpre R4 ou R5. Outro valor: `invalid_input` (C-SIG-6). Tipo de retorno: DEC-25",
+                "en": "`getFormat` returns `{ format: \"mercosul\" }` or `{ format: \"legacy\" }` for a value that matches R4 or R5. Any other value: `invalid_input` (C-SIG-6). Return type: DEC-25"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "licensePlate.getFormat(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "license_plate.get_format(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "LicensePlate.getFormat(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "LicensePlate::getFormat($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "LicensePlate.GetFormat(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "licenseplate.GetFormat(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "license_plate::get_format(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "LicensePlate.get_format(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "license_plate.getFormat(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "LicensePlate.get_format(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili license-plate get-format <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { licensePlate } from \"@brasil-interface/core\";\n\nlicensePlate.getFormat(\"ABC1234\"); // {\"format\": \"legacy\"}"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import license_plate\n\nlicense_plate.get_format(\"ABC1234\")  # {\"format\": \"legacy\"}"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.LicensePlate;\n\nLicensePlate.getFormat(\"ABC1234\"); // {\"format\": \"legacy\"}"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\LicensePlate;\n\nLicensePlate::getFormat(\"ABC1234\"); // {\"format\": \"legacy\"}"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nLicensePlate.GetFormat(\"ABC1234\"); // {\"format\": \"legacy\"}"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/licenseplate\"\n\nlicenseplate.GetFormat(\"ABC1234\")  // {\"format\": \"legacy\"}"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::license_plate;\n\nlicense_plate::get_format(\"ABC1234\")  // {\"format\": \"legacy\"}"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::LicensePlate.get_format(\"ABC1234\")  # => {\"format\": \"legacy\"}"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/license_plate.dart' as license_plate;\n\nlicense_plate.getFormat(\"ABC1234\"); // {\"format\": \"legacy\"}"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.LicensePlate\n\nLicensePlate.get_format(\"ABC1234\")  # {\"format\": \"legacy\"}"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili license-plate get-format ABC1234 --json\n# {\"format\": \"legacy\"}"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC-1234\""
+              ],
+              "options": null,
+              "result": "{\"format\": \"legacy\"}",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC1234\""
+              ],
+              "options": null,
+              "result": "{\"format\": \"legacy\"}",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC1DE3\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"abc1d23\""
+              ],
+              "options": null,
+              "result": "{\"format\": \"mercosul\"}",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC1D23\""
+              ],
+              "options": null,
+              "result": "{\"format\": \"mercosul\"}",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC123\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "licensePlate.convertToMercosul",
+          "domain": "licensePlate",
+          "op": "convertToMercosul",
+          "slug": "licenseplate/converttomercosul",
+          "kind": "convert",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "convert",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Converte uma placa antiga para a forma Mercosul (o 2.º dígito vira letra).",
+            "en": "Converts an old-format plate to the Mercosul form (the 2nd digit becomes a letter)."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "res-contran-969-2022",
+              "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "dr-a10",
+              "title": "Secondary research compilation (Dec 2026), A10 plates and VIN",
+              "tier": 2,
+              "status": "read"
+            },
+            {
+              "id": "res-contran-231-2007",
+              "title": "Resolução CONTRAN 231/2007 (legacy plates)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "licensePlate.R1",
+              "anchor": "licenseplate-r1",
+              "text": {
+                "pt-BR": "Depois da normalização o valor tem 7 caracteres ASCII, letras maiúsculas e dígitos, sem separador",
+                "en": "After normalisation the value has 7 ASCII characters, upper-case letters and digits, no separator"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "licensePlate.R2",
+              "anchor": "licenseplate-r2",
+              "text": {
+                "pt-BR": "Os separadores são `-` e espaço, em qualquer posição e quantidade. Outro caractere torna o valor inválido",
+                "en": "Separators are `-` and space, at any position and any number of times. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": [
+                {
+                  "id": "res-contran-969-2022",
+                  "locator": "Art. 2 §3 (grafia `AAA-1111`)",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "licensePlate.R3",
+              "anchor": "licenseplate-r3",
+              "text": {
+                "pt-BR": "Letras ASCII `a`-`z` viram maiúsculas antes de qualquer outra checagem, depois de tirados os separadores. Outras letras são inválidas. `format` devolve maiúsculas",
+                "en": "ASCII letters `a`-`z` are upper-cased before any other check, after separators are removed. Other letters are invalid. `format` returns upper case"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "licensePlate.R4",
+              "anchor": "licenseplate-r4",
+              "text": {
+                "pt-BR": "Formato Mercosul `LLLNLNN`: posições 1-3 letras `A`-`Z`; posição 4 dígito; posição 5 letra `A`-`Z`; posições 6-7 dígitos",
+                "en": "Mercosul format `LLLNLNN`: positions 1-3 letters `A`-`Z`; position 4 digit; position 5 letter `A`-`Z`; positions 6-7 digits"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a10",
+                  "locator": "A10",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A10 plates and VIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "licensePlate.R5",
+              "anchor": "licenseplate-r5",
+              "text": {
+                "pt-BR": "Formato antigo `LLLNNNN`: posições 1-3 letras `A`-`Z`; posições 4-7 dígitos",
+                "en": "Old format `LLLNNNN`: positions 1-3 letters `A`-`Z`; positions 4-7 digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "res-contran-969-2022",
+                  "locator": "Art. 2 §3 (três caracteres alfabéticos e quatro numéricos)",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+                  "tier": 1
+                },
+                {
+                  "id": "res-contran-231-2007",
+                  "locator": "Art. 1",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 231/2007 (legacy plates)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "licensePlate.R10",
+              "anchor": "licenseplate-r10",
+              "text": {
+                "pt-BR": "`convertToMercosul` de placa antiga (R5 depois de R1 a R3) devolve a forma Mercosul: a posição 5 (o 2.º dígito) vira letra pelo mapa 0→A, 1→B, 2→C, 3→D, 4→E, 5→F, 6→G, 7→H, 8→I, 9→J; as outras posições ficam",
+                "en": "`convertToMercosul` of an old-format plate (R5 after R1 to R3) returns the Mercosul form: position 5 (the 2nd digit) becomes a letter by the map 0→A, 1→B, 2→C, 3→D, 4→E, 5→F, 6→G, 7→H, 8→I, 9→J; the other positions stay"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a10",
+                  "locator": "A10 (Tier 2)",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A10 plates and VIN",
+                  "tier": 2
+                },
+                {
+                  "id": "res-contran-969-2022",
+                  "locator": "Art. 2 §4 e Anexo II (mapa não lido; só via dr-a10)",
+                  "status": "cited",
+                  "title": "Resolução CONTRAN 969/2022 (PIV plates)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "licensePlate.R11",
+              "anchor": "licenseplate-r11",
+              "text": {
+                "pt-BR": "`convertToMercosul` de placa Mercosul devolve a forma canônica, sem mudar a placa (idempotente)",
+                "en": "`convertToMercosul` of a Mercosul plate returns the canonical form, the plate unchanged (idempotent)"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "licensePlate.R12",
+              "anchor": "licenseplate-r12",
+              "text": {
+                "pt-BR": "`convertToMercosul` de valor fora de R4 e R5: `invalid_input`",
+                "en": "`convertToMercosul` of a value outside R4 and R5: `invalid_input`"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "licensePlate.convertToMercosul(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "license_plate.convert_to_mercosul(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "LicensePlate.convertToMercosul(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "LicensePlate::convertToMercosul($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "LicensePlate.ConvertToMercosul(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "licenseplate.ConvertToMercosul(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "license_plate::convert_to_mercosul(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "LicensePlate.convert_to_mercosul(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "license_plate.convertToMercosul(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "LicensePlate.convert_to_mercosul(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili license-plate convert-to-mercosul <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { licensePlate } from \"@brasil-interface/core\";\n\nlicensePlate.convertToMercosul(\"ABC1234\"); // \"ABC1C34\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import license_plate\n\nlicense_plate.convert_to_mercosul(\"ABC1234\")  # \"ABC1C34\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.LicensePlate;\n\nLicensePlate.convertToMercosul(\"ABC1234\"); // \"ABC1C34\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\LicensePlate;\n\nLicensePlate::convertToMercosul(\"ABC1234\"); // \"ABC1C34\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nLicensePlate.ConvertToMercosul(\"ABC1234\"); // \"ABC1C34\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/licenseplate\"\n\nlicenseplate.ConvertToMercosul(\"ABC1234\")  // \"ABC1C34\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::license_plate;\n\nlicense_plate::convert_to_mercosul(\"ABC1234\")  // \"ABC1C34\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::LicensePlate.convert_to_mercosul(\"ABC1234\")  # => \"ABC1C34\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/license_plate.dart' as license_plate;\n\nlicense_plate.convertToMercosul(\"ABC1234\"); // \"ABC1C34\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.LicensePlate\n\nLicensePlate.convert_to_mercosul(\"ABC1234\")  # \"ABC1C34\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili license-plate convert-to-mercosul ABC1234 --json\n# \"ABC1C34\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC-1234\""
+              ],
+              "options": null,
+              "result": "\"ABC1C34\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC1234\""
+              ],
+              "options": null,
+              "result": "\"ABC1C34\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC1DE3\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"abc1234\""
+              ],
+              "options": null,
+              "result": "\"ABC1C34\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC1D23\""
+              ],
+              "options": null,
+              "result": "\"ABC1D23\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC1934\""
+              ],
+              "options": null,
+              "result": "\"ABC1J34\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC123\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ABC1034\""
+              ],
+              "options": null,
+              "result": "\"ABC1A34\"",
+              "isError": false,
+              "sourceKind": "derived",
               "curated": false
             }
           ]

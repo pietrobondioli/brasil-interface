@@ -1,0 +1,1318 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "licensePlate",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "Placa de veículo",
+    "en": "Vehicle plate"
+  },
+  "summary": {
+    "pt-BR": "Placa de identificação veicular (PIV): 7 caracteres, formato Mercosul `LLLNLNN` ou antigo `LLLNNNN`. Sem dígito verificador.",
+    "en": "Vehicle identification plate (PIV): 7 characters, Mercosul `LLLNLNN` or old `LLLNNNN`. No check digit."
+  },
+  "normalisation": {
+    "separators": [
+      "-",
+      " "
+    ],
+    "alphabet": "alnum-upper",
+    "positionAlphabet": {
+      "1-3": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z"
+      ],
+      "4": "digits",
+      "6-7": "digits"
+    },
+    "case": "upper",
+    "length": [
+      7
+    ],
+    "padding": null,
+    "mask": {
+      "position": 5,
+      "digit": "ddd-dddd",
+      "letter": "ddddddd"
+    }
+  },
+  "$comment": "Position 5 is a letter in Mercosul (R4) and a digit in the old format (R5), so the positionAlphabet keeps only the shape both formats share. R4 and R5 decide position 5.",
+  "types": {
+    "LicensePlateFormat": {
+      "format": "string"
+    }
+  },
+  "rules": [
+    {
+      "id": "licensePlate.R1",
+      "text": {
+        "pt-BR": "Depois da normalização o valor tem 7 caracteres ASCII, letras maiúsculas e dígitos, sem separador",
+        "en": "After normalisation the value has 7 ASCII characters, upper-case letters and digits, no separator"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "licensePlate.R2",
+      "text": {
+        "pt-BR": "Os separadores são `-` e espaço, em qualquer posição e quantidade. Outro caractere torna o valor inválido",
+        "en": "Separators are `-` and space, at any position and any number of times. Any other character makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "res-contran-969-2022",
+          "locator": "Art. 2 §3 (grafia `AAA-1111`)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "licensePlate.R3",
+      "text": {
+        "pt-BR": "Letras ASCII `a`-`z` viram maiúsculas antes de qualquer outra checagem, depois de tirados os separadores. Outras letras são inválidas. `format` devolve maiúsculas",
+        "en": "ASCII letters `a`-`z` are upper-cased before any other check, after separators are removed. Other letters are invalid. `format` returns upper case"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "licensePlate.R4",
+      "text": {
+        "pt-BR": "Formato Mercosul `LLLNLNN`: posições 1-3 letras `A`-`Z`; posição 4 dígito; posição 5 letra `A`-`Z`; posições 6-7 dígitos",
+        "en": "Mercosul format `LLLNLNN`: positions 1-3 letters `A`-`Z`; position 4 digit; position 5 letter `A`-`Z`; positions 6-7 digits"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a10",
+          "locator": "A10",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "licensePlate.R5",
+      "text": {
+        "pt-BR": "Formato antigo `LLLNNNN`: posições 1-3 letras `A`-`Z`; posições 4-7 dígitos",
+        "en": "Old format `LLLNNNN`: positions 1-3 letters `A`-`Z`; positions 4-7 digits"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "res-contran-969-2022",
+          "locator": "Art. 2 §3 (três caracteres alfabéticos e quatro numéricos)",
+          "status": "read"
+        },
+        {
+          "id": "res-contran-231-2007",
+          "locator": "Art. 1",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "licensePlate.R6",
+      "text": {
+        "pt-BR": "`isValid` é verdadeiro se o valor, depois de R1 a R3, casa com R4 ou com R5. Placa no padrão antigo continua válida",
+        "en": "`isValid` is true if the value, after R1 to R3, matches R4 or R5. An old-format plate stays valid"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "res-contran-969-2022",
+          "locator": "Art. 2 §3 e art. 57",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "licensePlate.R7",
+      "text": {
+        "pt-BR": "A placa não tem dígito verificador. Nenhuma conta sobre os dígitos entra em `isValid` (C-SIG-2)",
+        "en": "The plate has no check digit. No arithmetic on the digits enters `isValid` (C-SIG-2)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a10",
+          "locator": "A10 (\"ambos sem dígito verificador\")",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "licensePlate.R8",
+      "text": {
+        "pt-BR": "`format` devolve a máscara do formato: antigo `AAA-1111`; Mercosul `AAA1A11`. Antes checa R4 ou R5; se falhar, `invalid_input`. A máscara do antigo vem da grafia do Art. 2 §3. A do Mercosul é escolha desta biblioteca",
+        "en": "`format` returns the mask of the format: old `AAA-1111`; Mercosul `AAA1A11`. It first checks R4 or R5; if that fails, `invalid_input`. The old mask comes from the spelling in Art. 2 §3. The Mercosul mask is this library's choice"
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "res-contran-969-2022",
+          "locator": "Art. 2 §3 (antigo)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "licensePlate.R9",
+      "text": {
+        "pt-BR": "`getFormat` devolve `{ format: \"mercosul\" }` ou `{ format: \"legacy\" }` para valor que cumpre R4 ou R5. Outro valor: `invalid_input` (C-SIG-6). Tipo de retorno: DEC-25",
+        "en": "`getFormat` returns `{ format: \"mercosul\" }` or `{ format: \"legacy\" }` for a value that matches R4 or R5. Any other value: `invalid_input` (C-SIG-6). Return type: DEC-25"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "licensePlate.R10",
+      "text": {
+        "pt-BR": "`convertToMercosul` de placa antiga (R5 depois de R1 a R3) devolve a forma Mercosul: a posição 5 (o 2.º dígito) vira letra pelo mapa 0→A, 1→B, 2→C, 3→D, 4→E, 5→F, 6→G, 7→H, 8→I, 9→J; as outras posições ficam",
+        "en": "`convertToMercosul` of an old-format plate (R5 after R1 to R3) returns the Mercosul form: position 5 (the 2nd digit) becomes a letter by the map 0→A, 1→B, 2→C, 3→D, 4→E, 5→F, 6→G, 7→H, 8→I, 9→J; the other positions stay"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a10",
+          "locator": "A10 (Tier 2)",
+          "status": "read"
+        },
+        {
+          "id": "res-contran-969-2022",
+          "locator": "Art. 2 §4 e Anexo II (mapa não lido; só via dr-a10)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "licensePlate.R11",
+      "text": {
+        "pt-BR": "`convertToMercosul` de placa Mercosul devolve a forma canônica, sem mudar a placa (idempotente)",
+        "en": "`convertToMercosul` of a Mercosul plate returns the canonical form, the plate unchanged (idempotent)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "licensePlate.R12",
+      "text": {
+        "pt-BR": "`convertToMercosul` de valor fora de R4 e R5: `invalid_input`",
+        "en": "`convertToMercosul` of a value outside R4 and R5: `invalid_input`"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "licensePlate.R13",
+      "text": {
+        "pt-BR": "`generate` devolve uma placa que cumpre R4 (`plateFormat` padrão `\"mercosul\"`) ou R5 (`plateFormat: \"legacy\"`). Cada caractere é sorteado uniformemente na sua classe (letra ou dígito). Forma canônica, salvo `formatted: true` (máscara de R8)",
+        "en": "`generate` returns a plate that matches R4 (`plateFormat` default `\"mercosul\"`) or R5 (`plateFormat: \"legacy\"`). Each character is drawn uniformly from its class (letter or digit). Canonical form, unless `formatted: true` (R8 mask)"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor é uma placa válida, no padrão Mercosul ou no antigo.",
+        "en": "Tells whether the value is a valid plate, Mercosul or old format."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "licensePlate.R1",
+        "licensePlate.R2",
+        "licensePlate.R3",
+        "licensePlate.R4",
+        "licensePlate.R5",
+        "licensePlate.R6",
+        "licensePlate.R7"
+      ],
+      "errors": []
+    },
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Formata como `AAA-1111` (antigo) ou `AAA1A11` (Mercosul).",
+        "en": "Formats as `AAA-1111` (old) or `AAA1A11` (Mercosul)."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "licensePlate.R1",
+        "licensePlate.R2",
+        "licensePlate.R3",
+        "licensePlate.R4",
+        "licensePlate.R5",
+        "licensePlate.R8"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "generate": {
+      "kind": "generate",
+      "summary": {
+        "pt-BR": "Gera uma placa válida no formato escolhido. Só para dados de teste.",
+        "en": "Generates a valid plate in the chosen format. Test data only."
+      },
+      "params": [],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "licensePlate.R1",
+        "licensePlate.R4",
+        "licensePlate.R5",
+        "licensePlate.R7",
+        "licensePlate.R8",
+        "licensePlate.R13"
+      ],
+      "errors": [
+        "invalid_argument"
+      ],
+      "options": [
+        {
+          "name": "formatted",
+          "type": "bool",
+          "default": false,
+          "rule": "licensePlate.R8"
+        },
+        {
+          "name": "plateFormat",
+          "type": "enum<mercosul,legacy>",
+          "default": "mercosul",
+          "rule": "licensePlate.R13"
+        }
+      ]
+    },
+    "getFormat": {
+      "kind": "inspect",
+      "summary": {
+        "pt-BR": "Formato de uma placa válida: `mercosul` ou `legacy`.",
+        "en": "Format of a valid plate: `mercosul` or `legacy`."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "record<LicensePlateFormat>"
+      },
+      "rules": [
+        "licensePlate.R1",
+        "licensePlate.R2",
+        "licensePlate.R3",
+        "licensePlate.R4",
+        "licensePlate.R5",
+        "licensePlate.R9"
+      ],
+      "errors": [
+        "invalid_input"
+      ],
+      "validity": "isValid"
+    },
+    "convertToMercosul": {
+      "kind": "convert",
+      "summary": {
+        "pt-BR": "Converte uma placa antiga para a forma Mercosul (o 2.º dígito vira letra).",
+        "en": "Converts an old-format plate to the Mercosul form (the 2nd digit becomes a letter)."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "licensePlate.R1",
+        "licensePlate.R2",
+        "licensePlate.R3",
+        "licensePlate.R4",
+        "licensePlate.R5",
+        "licensePlate.R10",
+        "licensePlate.R11",
+        "licensePlate.R12"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "licensePlate.isValid.mercosul-valid",
+      "fn": "licensePlate.isValid",
+      "args": [
+        "ABC1D23"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.isValid.legacy-valid",
+      "fn": "licensePlate.isValid",
+      "args": [
+        "ABC1234"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "licensePlate.R5",
+        "licensePlate.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "licensePlate.R5"
+      }
+    },
+    {
+      "id": "licensePlate.isValid.no-check-digit",
+      "fn": "licensePlate.isValid",
+      "args": [
+        "ABC1D24"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "licensePlate.R4",
+        "licensePlate.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "licensePlate.R7"
+      }
+    },
+    {
+      "id": "licensePlate.isValid.lowercase-folds",
+      "fn": "licensePlate.isValid",
+      "args": [
+        "abc1d23"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "licensePlate.R3",
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-5"
+      }
+    },
+    {
+      "id": "licensePlate.isValid.hyphen-legacy",
+      "fn": "licensePlate.isValid",
+      "args": [
+        "ABC-1234"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "licensePlate.R2",
+        "licensePlate.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "licensePlate.isValid.trim-and-space",
+      "fn": "licensePlate.isValid",
+      "args": [
+        " ABC1D23 "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "licensePlate.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "licensePlate.isValid.slash-invalid",
+      "fn": "licensePlate.isValid",
+      "args": [
+        "ABC/1234"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "licensePlate.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "licensePlate.isValid.dot-invalid",
+      "fn": "licensePlate.isValid",
+      "args": [
+        "ABC.1234"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "licensePlate.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "licensePlate.isValid.empty",
+      "fn": "licensePlate.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "licensePlate.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R1"
+      }
+    },
+    {
+      "id": "licensePlate.isValid.blank",
+      "fn": "licensePlate.isValid",
+      "args": [
+        "   "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "licensePlate.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R1"
+      }
+    },
+    {
+      "id": "licensePlate.isValid.six-chars",
+      "fn": "licensePlate.isValid",
+      "args": [
+        "ABC123"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "licensePlate.R1",
+        "licensePlate.R4",
+        "licensePlate.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "licensePlate.isValid.eight-chars",
+      "fn": "licensePlate.isValid",
+      "args": [
+        "ABC12345"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "licensePlate.R1",
+        "licensePlate.R4",
+        "licensePlate.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "licensePlate.R1"
+      }
+    },
+    {
+      "id": "licensePlate.isValid.letter-in-digit-position",
+      "fn": "licensePlate.isValid",
+      "args": [
+        "ABC1DE3"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.isValid.digit-in-letter-position",
+      "fn": "licensePlate.isValid",
+      "args": [
+        "AB1C234"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "licensePlate.R4",
+        "licensePlate.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "licensePlate.R5"
+      }
+    },
+    {
+      "id": "licensePlate.isValid.arabic-indic-digit",
+      "fn": "licensePlate.isValid",
+      "args": [
+        "ABC١D23"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "licensePlate.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "licensePlate.isValid.non-ascii-letter",
+      "fn": "licensePlate.isValid",
+      "args": [
+        "ABC1Ç23"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "licensePlate.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-5"
+      }
+    },
+    {
+      "id": "licensePlate.isValid.over-256-chars",
+      "fn": "licensePlate.isValid",
+      "args": [
+        "ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23ABC1D23"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "licensePlate.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "licensePlate.format.mercosul-mask",
+      "fn": "licensePlate.format",
+      "args": [
+        "ABC1D23"
+      ],
+      "expect": {
+        "returns": "ABC1D23"
+      },
+      "rules": [
+        "licensePlate.R4",
+        "licensePlate.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R8"
+      }
+    },
+    {
+      "id": "licensePlate.format.lowercase-folds",
+      "fn": "licensePlate.format",
+      "args": [
+        "abc1d23"
+      ],
+      "expect": {
+        "returns": "ABC1D23"
+      },
+      "rules": [
+        "licensePlate.R3",
+        "licensePlate.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-5"
+      }
+    },
+    {
+      "id": "licensePlate.format.legacy-mask",
+      "fn": "licensePlate.format",
+      "args": [
+        "ABC1234"
+      ],
+      "expect": {
+        "returns": "ABC-1234"
+      },
+      "rules": [
+        "licensePlate.R5",
+        "licensePlate.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "licensePlate.R8"
+      }
+    },
+    {
+      "id": "licensePlate.format.space-input",
+      "fn": "licensePlate.format",
+      "args": [
+        "ABC 1234"
+      ],
+      "expect": {
+        "returns": "ABC-1234"
+      },
+      "rules": [
+        "licensePlate.R2",
+        "licensePlate.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "licensePlate.format.slash-error",
+      "fn": "licensePlate.format",
+      "args": [
+        "ABC/1234"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "licensePlate.format.empty-error",
+      "fn": "licensePlate.format",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R1"
+      }
+    },
+    {
+      "id": "licensePlate.format.wrong-length-error",
+      "fn": "licensePlate.format",
+      "args": [
+        "ABC123"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R1",
+        "licensePlate.R4",
+        "licensePlate.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "licensePlate.format.letter-in-digit-error",
+      "fn": "licensePlate.format",
+      "args": [
+        "ABC1DE3"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.format.digit-in-letter-error",
+      "fn": "licensePlate.format",
+      "args": [
+        "AB1C234"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4",
+        "licensePlate.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "licensePlate.R5"
+      }
+    },
+    {
+      "id": "licensePlate.generate.default-valid",
+      "fn": "licensePlate.generate",
+      "args": [],
+      "expect": {
+        "property": {
+          "name": "generateIsValid"
+        }
+      },
+      "rules": [
+        "licensePlate.R4",
+        "licensePlate.R13"
+      ],
+      "source": {
+        "kind": "model",
+        "generator": "property oracle: generateIsValid (no Lean model for plates yet)"
+      }
+    },
+    {
+      "id": "licensePlate.generate.default-shape",
+      "fn": "licensePlate.generate",
+      "args": [],
+      "expect": {
+        "matches": "^[A-Z]{3}[0-9][A-Z][0-9]{2}$"
+      },
+      "rules": [
+        "licensePlate.R1",
+        "licensePlate.R4",
+        "licensePlate.R13"
+      ],
+      "source": {
+        "kind": "model",
+        "generator": "property oracle: generateIsValid (no Lean model for plates yet)"
+      }
+    },
+    {
+      "id": "licensePlate.generate.legacy-shape",
+      "fn": "licensePlate.generate",
+      "args": [],
+      "options": {
+        "plateFormat": "legacy"
+      },
+      "expect": {
+        "matches": "^[A-Z]{3}[0-9]{4}$"
+      },
+      "rules": [
+        "licensePlate.R5",
+        "licensePlate.R13"
+      ],
+      "source": {
+        "kind": "model",
+        "generator": "property oracle: generateIsValid (no Lean model for plates yet)"
+      }
+    },
+    {
+      "id": "licensePlate.generate.legacy-valid",
+      "fn": "licensePlate.generate",
+      "args": [],
+      "options": {
+        "plateFormat": "legacy"
+      },
+      "expect": {
+        "property": {
+          "name": "generateIsValid"
+        }
+      },
+      "rules": [
+        "licensePlate.R5",
+        "licensePlate.R7",
+        "licensePlate.R13"
+      ],
+      "source": {
+        "kind": "model",
+        "generator": "property oracle: generateIsValid (no Lean model for plates yet)"
+      }
+    },
+    {
+      "id": "licensePlate.generate.formatted-mercosul",
+      "fn": "licensePlate.generate",
+      "args": [],
+      "options": {
+        "formatted": true
+      },
+      "expect": {
+        "matches": "^[A-Z]{3}[0-9][A-Z][0-9]{2}$"
+      },
+      "rules": [
+        "licensePlate.R8",
+        "licensePlate.R13"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R8"
+      }
+    },
+    {
+      "id": "licensePlate.generate.formatted-legacy",
+      "fn": "licensePlate.generate",
+      "args": [],
+      "options": {
+        "formatted": true,
+        "plateFormat": "legacy"
+      },
+      "expect": {
+        "matches": "^[A-Z]{3}-[0-9]{4}$"
+      },
+      "rules": [
+        "licensePlate.R5",
+        "licensePlate.R8",
+        "licensePlate.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "licensePlate.R8"
+      }
+    },
+    {
+      "id": "licensePlate.generate.bad-plate-format",
+      "fn": "licensePlate.generate",
+      "args": [],
+      "options": {
+        "plateFormat": "mercosu"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "licensePlate.R13"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-2"
+      }
+    },
+    {
+      "id": "licensePlate.generate.bad-formatted-type",
+      "fn": "licensePlate.generate",
+      "args": [],
+      "options": {
+        "formatted": "yes"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "licensePlate.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-2"
+      }
+    },
+    {
+      "id": "licensePlate.getFormat.mercosul",
+      "fn": "licensePlate.getFormat",
+      "args": [
+        "ABC1D23"
+      ],
+      "expect": {
+        "returns": {
+          "format": "mercosul"
+        }
+      },
+      "rules": [
+        "licensePlate.R4",
+        "licensePlate.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R9"
+      }
+    },
+    {
+      "id": "licensePlate.getFormat.legacy",
+      "fn": "licensePlate.getFormat",
+      "args": [
+        "ABC1234"
+      ],
+      "expect": {
+        "returns": {
+          "format": "legacy"
+        }
+      },
+      "rules": [
+        "licensePlate.R5",
+        "licensePlate.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R9"
+      }
+    },
+    {
+      "id": "licensePlate.getFormat.lowercase-folds",
+      "fn": "licensePlate.getFormat",
+      "args": [
+        "abc1d23"
+      ],
+      "expect": {
+        "returns": {
+          "format": "mercosul"
+        }
+      },
+      "rules": [
+        "licensePlate.R3",
+        "licensePlate.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-5"
+      }
+    },
+    {
+      "id": "licensePlate.getFormat.hyphen-legacy",
+      "fn": "licensePlate.getFormat",
+      "args": [
+        "ABC-1234"
+      ],
+      "expect": {
+        "returns": {
+          "format": "legacy"
+        }
+      },
+      "rules": [
+        "licensePlate.R2",
+        "licensePlate.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "licensePlate.getFormat.wrong-length-error",
+      "fn": "licensePlate.getFormat",
+      "args": [
+        "ABC123"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R1",
+        "licensePlate.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-6"
+      }
+    },
+    {
+      "id": "licensePlate.getFormat.empty-error",
+      "fn": "licensePlate.getFormat",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R1"
+      }
+    },
+    {
+      "id": "licensePlate.getFormat.letter-in-digit-error",
+      "fn": "licensePlate.getFormat",
+      "args": [
+        "ABC1DE3"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4",
+        "licensePlate.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-6"
+      }
+    },
+    {
+      "id": "licensePlate.convertToMercosul.legacy-converts",
+      "fn": "licensePlate.convertToMercosul",
+      "args": [
+        "ABC1234"
+      ],
+      "expect": {
+        "returns": "ABC1C34"
+      },
+      "rules": [
+        "licensePlate.R5",
+        "licensePlate.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "licensePlate.R10"
+      }
+    },
+    {
+      "id": "licensePlate.convertToMercosul.zero-to-a",
+      "fn": "licensePlate.convertToMercosul",
+      "args": [
+        "ABC1034"
+      ],
+      "expect": {
+        "returns": "ABC1A34"
+      },
+      "rules": [
+        "licensePlate.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "licensePlate.R10"
+      }
+    },
+    {
+      "id": "licensePlate.convertToMercosul.nine-to-j",
+      "fn": "licensePlate.convertToMercosul",
+      "args": [
+        "ABC1934"
+      ],
+      "expect": {
+        "returns": "ABC1J34"
+      },
+      "rules": [
+        "licensePlate.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "licensePlate.R10"
+      }
+    },
+    {
+      "id": "licensePlate.convertToMercosul.hyphen-normalised",
+      "fn": "licensePlate.convertToMercosul",
+      "args": [
+        "ABC-1234"
+      ],
+      "expect": {
+        "returns": "ABC1C34"
+      },
+      "rules": [
+        "licensePlate.R2",
+        "licensePlate.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "licensePlate.R10"
+      }
+    },
+    {
+      "id": "licensePlate.convertToMercosul.lowercase-folds",
+      "fn": "licensePlate.convertToMercosul",
+      "args": [
+        "abc1234"
+      ],
+      "expect": {
+        "returns": "ABC1C34"
+      },
+      "rules": [
+        "licensePlate.R3",
+        "licensePlate.R10"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "licensePlate.R10"
+      }
+    },
+    {
+      "id": "licensePlate.convertToMercosul.mercosul-unchanged",
+      "fn": "licensePlate.convertToMercosul",
+      "args": [
+        "ABC1D23"
+      ],
+      "expect": {
+        "returns": "ABC1D23"
+      },
+      "rules": [
+        "licensePlate.R4",
+        "licensePlate.R11"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R11"
+      }
+    },
+    {
+      "id": "licensePlate.convertToMercosul.wrong-length-error",
+      "fn": "licensePlate.convertToMercosul",
+      "args": [
+        "ABC123"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R1",
+        "licensePlate.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R12"
+      }
+    },
+    {
+      "id": "licensePlate.convertToMercosul.letter-in-digit-error",
+      "fn": "licensePlate.convertToMercosul",
+      "args": [
+        "ABC1DE3"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4",
+        "licensePlate.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R12"
+      }
+    },
+    {
+      "id": "licensePlate.convertToMercosul.empty-error",
+      "fn": "licensePlate.convertToMercosul",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R1"
+      }
+    }
+  ]
+}

@@ -5,10 +5,13 @@ package br.com.brasilinterface.conformance;
 import br.com.brasilinterface.Boleto;
 import br.com.brasilinterface.BrCurrency;
 import br.com.brasilinterface.BrDate;
+import br.com.brasilinterface.Cep;
 import br.com.brasilinterface.Cnh;
 import br.com.brasilinterface.Cnpj;
 import br.com.brasilinterface.Cpf;
+import br.com.brasilinterface.Email;
 import br.com.brasilinterface.Ie;
+import br.com.brasilinterface.LicensePlate;
 import br.com.brasilinterface.Municipality;
 import br.com.brasilinterface.Pis;
 import br.com.brasilinterface.PixCode;
@@ -33,6 +36,10 @@ final class Pins {
   static final Function<String, Boleto.BoletoInfo> BOLETO_GET_INFO = Boleto::getInfo;
   static final BiFunction<String, Boleto.GetInfoOptions, Boleto.BoletoInfo>
       BOLETO_GET_INFO_WITH_OPTIONS = Boleto::getInfo;
+  static final Function<String, Boolean> CEP_IS_VALID = Cep::isValid;
+  static final Function<String, String> CEP_FORMAT = Cep::format;
+  static final Supplier<String> CEP_GENERATE = Cep::generate;
+  static final Function<Cep.GenerateOptions, String> CEP_GENERATE_WITH_OPTIONS = Cep::generate;
   static final Function<String, Boolean> CNH_IS_VALID = Cnh::isValid;
   static final Function<String, String> CNH_PARSE = Cnh::parse;
   static final Supplier<String> CNH_GENERATE = Cnh::generate;
@@ -58,11 +65,21 @@ final class Pins {
   static final Function<Long, List<BrDate.Holiday>> DATE_GET_HOLIDAYS = BrDate::getHolidays;
   static final BiFunction<Long, BrDate.GetHolidaysOptions, List<BrDate.Holiday>>
       DATE_GET_HOLIDAYS_WITH_OPTIONS = BrDate::getHolidays;
+  static final Function<String, Boolean> EMAIL_IS_VALID = Email::isValid;
   static final BiFunction<String, String, Boolean> IE_IS_VALID = Ie::isValid;
   static final Function3<String, String, Ie.IsValidOptions, Boolean> IE_IS_VALID_WITH_OPTIONS =
       Ie::isValid;
   static final BiFunction<String, String, String> IE_FORMAT = Ie::format;
   static final BiFunction<String, String, String> IE_PARSE = Ie::parse;
+  static final Function<String, Boolean> LICENSE_PLATE_IS_VALID = LicensePlate::isValid;
+  static final Function<String, String> LICENSE_PLATE_FORMAT = LicensePlate::format;
+  static final Supplier<String> LICENSE_PLATE_GENERATE = LicensePlate::generate;
+  static final Function<LicensePlate.GenerateOptions, String> LICENSE_PLATE_GENERATE_WITH_OPTIONS =
+      LicensePlate::generate;
+  static final Function<String, LicensePlate.LicensePlateFormat> LICENSE_PLATE_GET_FORMAT =
+      LicensePlate::getFormat;
+  static final Function<String, String> LICENSE_PLATE_CONVERT_TO_MERCOSUL =
+      LicensePlate::convertToMercosul;
   static final Function<String, Optional<Municipality.MunicipalityInfo>> MUNICIPALITY_GET_BY_CODE =
       Municipality::getByCode;
   static final BiFunction<String, String, Optional<String>> MUNICIPALITY_GET_CODE_BY_NAME =

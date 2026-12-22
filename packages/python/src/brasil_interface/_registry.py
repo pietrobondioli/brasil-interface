@@ -8,12 +8,15 @@ from typing import Any, Final
 
 from brasil_interface import (
     boleto,
+    cep,
     cnh,
     cnpj,
     cpf,
     currency,
     date,
+    email,
     ie,
+    license_plate,
     municipality,
     pis,
     pix_code,
@@ -43,6 +46,18 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     "boleto.getInfo": Entry(
         lambda a, o: boleto.get_info(a[0], **o),
         ("asOf",),
+    ),
+    "cep.isValid": Entry(
+        lambda a, _o: cep.is_valid(a[0]),
+        (),
+    ),
+    "cep.format": Entry(
+        lambda a, _o: cep.format(a[0]),
+        (),
+    ),
+    "cep.generate": Entry(
+        lambda _a, o: cep.generate(**o),
+        ("formatted",),
     ),
     "cnh.isValid": Entry(
         lambda a, _o: cnh.is_valid(a[0]),
@@ -108,6 +123,10 @@ REGISTRY: Final[Mapping[str, Entry]] = {
         lambda a, o: date.get_holidays(a[0], **o),
         ("uf",),
     ),
+    "email.isValid": Entry(
+        lambda a, _o: email.is_valid(a[0]),
+        (),
+    ),
     "ie.isValid": Entry(
         lambda a, o: ie.is_valid(a[0], a[1], **o),
         ("mode",),
@@ -118,6 +137,26 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     ),
     "ie.parse": Entry(
         lambda a, _o: ie.parse(a[0], a[1]),
+        (),
+    ),
+    "licensePlate.isValid": Entry(
+        lambda a, _o: license_plate.is_valid(a[0]),
+        (),
+    ),
+    "licensePlate.format": Entry(
+        lambda a, _o: license_plate.format(a[0]),
+        (),
+    ),
+    "licensePlate.generate": Entry(
+        lambda _a, o: license_plate.generate(**o),
+        ("formatted", "plateFormat"),
+    ),
+    "licensePlate.getFormat": Entry(
+        lambda a, _o: license_plate.get_format(a[0]),
+        (),
+    ),
+    "licensePlate.convertToMercosul": Entry(
+        lambda a, _o: license_plate.convert_to_mercosul(a[0]),
         (),
     ),
     "municipality.getByCode": Entry(

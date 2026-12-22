@@ -285,6 +285,28 @@
          }
         }
        }
+      },
+      {
+       "type": "object",
+       "required": [
+        "position",
+        "digit",
+        "letter"
+       ],
+       "additionalProperties": false,
+       "description": "mask follows the class of the canonical char at position: digit or letter (DEC-101)",
+       "properties": {
+        "position": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "digit": {
+         "type": "string"
+        },
+        "letter": {
+         "type": "string"
+        }
+       }
       }
      ]
     },

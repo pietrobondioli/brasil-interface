@@ -91,24 +91,27 @@ def with_name(d: model.Domain, f: model.Function, o: model.Option) -> str:
 
 
 def option_lines(d: model.Domain, f: model.Function) -> list[str]:
-    """Return the statements that read the options into opts and return on an error."""
+    """Return the statements that read the options into opts and return on an error. Each option is read in turn."""
     fail = ["if err != nil {", "return nil, err", "}"]
     if d.package == "apis":
         return ["opts, err := clientOpts(o)", *fail]
-    if len(f.options) > 1:
-        msg = f"go backend: {f.id} has more than one option; the adapter reads one"
-        raise SystemExit(msg)
-    opt = f.options[0]
-    make = with_name(d, f, opt)
-    if opt.type == "bool":
-        return [f'opts, err := boolOpts(o, "{opt.name}", {make})', *fail]
-    if not opt.enum_values:
-        return [f'opts, err := stringOpts(o, "{opt.name}", {make})', *fail]
-    typ = f"{pkg(d)}.{names.pascal(opt.name)}"
-    keys = [f'"{v}":' for v in opt.enum_values]
-    width = max(len(k) for k in keys)
-    pairs = [f"{k.ljust(width)} {typ}{names.pascal(v)}," for k, v in zip(keys, opt.enum_values, strict=True)]
-    return [f'opts, err := enumOpts(o, "{opt.name}", map[string]{typ}{{', *pairs, f"}}, {make})", *fail]
+    out: list[str] = []
+    for i, opt in enumerate(f.options):
+        var = "opts" if i == 0 else f"opts{i}"
+        make = with_name(d, f, opt)
+        if opt.type == "bool":
+            out += [f'{var}, err := boolOpts(o, "{opt.name}", {make})', *fail]
+        elif not opt.enum_values:
+            out += [f'{var}, err := stringOpts(o, "{opt.name}", {make})', *fail]
+        else:
+            typ = f"{pkg(d)}.{names.pascal(opt.name)}"
+            keys = [f'"{v}":' for v in opt.enum_values]
+            width = max(len(k) for k in keys)
+            pairs = [f"{k.ljust(width)} {typ}{names.pascal(v)}," for k, v in zip(keys, opt.enum_values, strict=True)]
+            out += [f'{var}, err := enumOpts(o, "{opt.name}", map[string]{typ}{{', *pairs, f"}}, {make})", *fail]
+        if i:
+            out.append(f"opts = append(opts, {var}...)")
+    return out
 
 
 def adapter(d: model.Domain, f: model.Function) -> list[str]:

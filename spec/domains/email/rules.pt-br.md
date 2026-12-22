@@ -1,19 +1,19 @@
 # E-mail (`email`)
 
-> Catálogo (gerado, não editar): família `contact` · `email.isValid` (consensus, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `contact` · `email.isValid` (consensus, read)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
 ## O que é
 
-Um endereço de e-mail como texto: parte local, um `@` e um domínio. Nenhum órgão do governo emite nem define endereço de e-mail, então não há regra oficial. Adotamos a definição "valid e-mail address" do WHATWG (DEC-60), que é a sintaxe que o HTML usa em `<input type="email">`. A checagem é só de sintaxe. Não testa se o domínio existe nem se a caixa postal existe.
+Um endereço de e-mail como texto: parte local, um `@` e um domínio. Nenhum órgão do governo emite nem define endereço de e-mail, então não há regra oficial (DEC-60). Adotamos a definição "valid e-mail address" do WHATWG (DEC-46), que é a sintaxe que o HTML usa em `<input type="email">`. A checagem é só de sintaxe. Não testa se o domínio existe nem se a caixa postal existe.
 
 ## Fontes
 
 | Id | Fonte | Tier | Localização | Status | Notas |
 |---|---|---|---|---|---|
 | `whatwg-html-email` | WHATWG HTML Living Standard, "valid e-mail address" | 2 | `https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address`, lido em 20/12/2026 | read | A única fonte das regras abaixo. Não é fonte do governo. A definição é uma gramática ABNF mais uma expressão regular. Lemos um resumo da página, então a expressão regular precisa ser conferida com a página antes de a especificação ser final (Ponto em aberto 1). A página não põe limite de tamanho total. O limite de 63 caracteres por rótulo é citado à RFC 1034 seção 3.5, no comentário da gramática. |
-| `ietf-rfc5322` | IETF RFC 5322, seções 3.2.3 e 3.4.1 | 2 | `https://www.rfc-editor.org/rfc/rfc5322` | não usada | Buscada em 19/05/2026. Nenhuma regra a usa: a DEC-60 escolhe o WHATWG. Sua gramática `addr-spec` é mais ampla (strings entre aspas, comentários, dobras). Não está em `sources.json`. |
+| `ietf-rfc5322` | IETF RFC 5322, seções 3.2.3 e 3.4.1 | 2 | `https://www.rfc-editor.org/rfc/rfc5322` | não usada | Buscada em 19/05/2026. Nenhuma regra a usa: a DEC-46 escolhe o WHATWG. Sua gramática `addr-spec` é mais ampla (strings entre aspas, comentários, dobras). |
 
 O que as fontes **não** resolvem: um limite de tamanho total (a RFC 5321 dá 64 caracteres para a parte local e 254 para o endereço; não lemos a RFC 5321), endereços IDN e Unicode (Ponto em aberto 3), e se um ponto pode começar, terminar ou se repetir na parte local (o WHATWG diz que sim; a RFC 5322 diz que não).
 
@@ -25,18 +25,18 @@ O que as fontes **não** resolvem: um limite de tamanho total (a RFC 5321 dá 64
 
 ## Normalização
 
-- C-NORM-2 (trim) vale antes de tudo (R1).
+- C-NORM-8 (teto de 256, R2) vale antes de tudo e conta o valor bruto. Depois vem o trim (C-NORM-2, R1).
 - C-NORM-3 não vale: não há conjunto de separadores. Espaços e outros caracteres tornam o valor inválido.
 - Caixa: a fonte não define regra de caixa. A expressão regular aceita as duas (C-NORM-5, R7). Nada vira minúsculo.
-- Tamanho: sem preenchimento. Limite C-NORM-8 de 256 caracteres (R2).
+- Tamanho: sem preenchimento. Limite C-NORM-8 de 256 pontos de código Unicode, contados antes do trim (R2).
 - Forma canônica: nenhuma. A função devolve só verdadeiro ou falso. Não existe `format` nem `parse` para este domínio.
 
 ## Regras
 
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `email.R1` | O valor é aparado (C-NORM-2) antes de qualquer outra checagem. A limpeza de campo de entrada do WHATWG também tira espaços ASCII do início e do fim, mas isso não faz parte da definição de validade | isValid | C-NORM-2 | convention | n/a |
-| `email.R2` | Valor bruto com mais de 256 caracteres é `false`, sem mais nada | isValid | C-NORM-8 | convention | n/a |
+| `email.R1` | O valor é aparado (C-NORM-2) depois do teto de R2 e antes de qualquer outra checagem. A limpeza de campo de entrada do WHATWG também tira espaços ASCII do início e do fim, mas isso não faz parte da definição de validade | isValid | C-NORM-2 | convention | n/a |
+| `email.R2` | Valor bruto com mais de 256 pontos de código Unicode é `false`, sem mais nada. A conta é feita antes do trim (C-NORM-8) | isValid | C-NORM-8 | convention | n/a |
 | `email.R3` | O valor é válido quando casa com a produção `email` do WHATWG: um `@`, uma parte local de um ou mais caracteres de `atext` ou `.`, e um domínio de um ou mais rótulos unidos por `.`. Expressão regular como na fonte: `^[a-zA-Z0-9.!#$%&'*+/=?^_`{\|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$` | isValid | `whatwg-html-email`, "valid e-mail address" | consensus | read |
 | `email.R4` | Cada rótulo do domínio tem de 1 a 63 caracteres: letras, dígitos e hífens ASCII, sem começar nem terminar com hífen | isValid | `whatwg-html-email` (gramática; 63 pela RFC 1034 seção 3.5, como citada lá) | consensus | read |
 | `email.R5` | O domínio pode ser um rótulo só (`a@b`, `user@localhost`) ou só dígitos (`user@192.168.0.1`). Não há checagem do domínio de topo | isValid | `whatwg-html-email` (sem regra de TLD) | consensus | read |
@@ -48,7 +48,7 @@ O que as fontes **não** resolvem: um limite de tamanho total (a RFC 5321 dá 64
 | `email.R11` | Valor que não é texto, ou vazio, é `false` | isValid | C-SIG-1 | convention | n/a |
 | `email.R12` | A checagem é só de sintaxe. Não consulta DNS, registros MX nem caixas postais | isValid | DEC-60 | convention | n/a |
 
-Algoritmo (R1-R9, nesta ordem): aparar (R1); se tiver mais de 256 caracteres, falso (R2); se o valor não tiver exatamente um `@`, falso (R9); conferir a parte local contra o conjunto de `atext` e pontos (R3, R6); conferir cada rótulo do domínio (R4, R5, R8); verdadeiro se todas as checagens passarem; senão, falso.
+Algoritmo (nesta ordem): se o valor bruto tiver mais de 256 pontos de código, falso (R2); aparar (R1); se o valor não tiver exatamente um `@`, falso (R9); conferir a parte local contra o conjunto de `atext` e pontos (R3, R6); conferir cada rótulo do domínio (R4, R5, R8); verdadeiro se todas as checagens passarem; senão, falso.
 
 ## Casos de borda
 
@@ -69,7 +69,8 @@ Algoritmo (R1-R9, nesta ordem): aparar (R1); se tiver mais de 256 caracteres, fa
 - `"user@"` + 63 `a` + `".com"`: `true`. O mesmo com 64 `a`: `false` (R4).
 - 100 `a` na parte local: `true`. O WHATWG não põe limite na parte local. O 64 da RFC 5321 não é aplicado (Ponto em aberto 4).
 - `"user@example.com "` (espaço no fim): `true` depois do trim (R1). Sem o trim, `false`.
-- Valor com mais de 256 caracteres: `false` (R2).
+- Espaço no início antes de 256 caracteres válidos (257 no total): `false`. O teto conta o valor bruto (R2).
+- 244 `a` + `"@example.com"` (256 caracteres): `true`. Com um caractere a mais: `false` (R2).
 
 ## Exemplos
 
@@ -95,16 +96,14 @@ Algoritmo (R1-R9, nesta ordem): aparar (R1); se tiver mais de 256 caracteres, fa
 | `""` | isValid | false | R11 | convention | C-SIG-1 |
 | 257 caracteres | isValid | false | R2 | convention | C-NORM-8 |
 
-Todos os resultados derivados foram conferidos com a expressão da R3 sobre 33 valores (nenhum divergiu).
+Os resultados derivados foram conferidos com a expressão da R3, contra o texto de `spec/evidence/whatwg-html-email.txt`. Nenhum divergiu.
 
 ## Pontos em aberto
 
-## Pontos em aberto
-
-1. **Expressão regular a conferir.** A expressão da R3 veio de um resumo da página. Em aberto: comparar caractere por caractere com a página da especificação WHATWG antes de a especificação ser final, e depois marcar `whatwg-html-email` como `read` no `sources.json` (data 20/12/2026). Em aberto: confirmar o WHATWG como regra do produto (DEC-60).
-2. **Pontos na parte local (R6).** O WHATWG aceita `.a`, `a.` e `a..b`. A RFC 5322 não. Em aberto: manter o WHATWG (como diz a DEC-60), ou rejeitar pontos no início, no fim e repetidos. Manter significa que o `isValid` aceita alguns endereços que servidores de e-mail recusam.
-3. **Unicode e IDN (R8).** A prosa do WHATWG diz que o conjunto de caracteres é Unicode, mas a expressão é ASCII. Comportamento atual: só ASCII. Opções: manter; aceitar domínios IDN como punycode `xn--` (já é assim); aceitar partes locais não ASCII (SMTPUTF8). Nenhuma delas tem fonte além da expressão. Em aberto: qual opção adotar.
-4. **Limites de tamanho.** Não aplicados: o 64 (parte local) e o 254 (endereço) da RFC 5321. Não lemos a RFC 5321. Os únicos limites são o rótulo de 63 (R4) e o teto de 256 (R2, C-NORM-8). Em aberto: manter esses limites fora, ou acrescentar 64 e 254 depois de ler a RFC 5321.
+1. **Expressão regular a conferir.** A expressão da R3 foi comparada caractere por caractere com o texto em `spec/evidence/whatwg-html-email.txt` (seção 4.10.5.1.5). É a mesma, a menos dos escapes `\/` e `\|` da sintaxe de regex literal e de tabela Markdown. Em aberto: conferir com a página viva antes de a especificação ser final. `whatwg-html-email` já está `read` em `sources.json`. WHATWG como regra do produto: DEC-46.
+2. **Pontos na parte local (R6).** O WHATWG aceita `.a`, `a.` e `a..b`. A RFC 5322 não. Decidido pela DEC-46: seguir o WHATWG, então os pontos ficam. Custo: o `isValid` aceita alguns endereços que servidores de e-mail recusam.
+3. **Unicode e IDN (R8).** Decidido pela DEC-46: só ASCII. Domínios IDN entram como punycode `xn--`, que é ASCII. Partes locais não ASCII (SMTPUTF8) ficam de fora.
+4. **Limites de tamanho.** Decidido pela DEC-46: sem limite além do teto de 256 (R2, C-NORM-8). Não aplicados: o 64 (parte local) e o 254 (endereço) da RFC 5321, que não lemos. O único outro limite é o rótulo de 63 (R4).
 5. **Trim (R1).** Convenção pela C-NORM-2. Em aberto: confirmar.
 6. **Contraste com a chave de e-mail Pix (fora desta função).** A compilação secundária (`dr-a15`, seção Pix; Tier 2, citando o br-validators) dá a chave Pix de e-mail como minúscula, com máximo de 77 caracteres. É o domínio `pixKey`. O `email.isValid` não a aplica: não põe em minúsculas e não tem o teto de 77. O doc do `pixKey` precisa decidir.
-7. **RFC 5322 do IETF.** Não usada. Id proposto `ietf-rfc5322`, registrado como "não usada".
+7. **RFC 5322 do IETF.** Não usada. O id `ietf-rfc5322` já está em `sources.json` (status `read`, nota "not used by any rule"). Nenhuma regra o cita.

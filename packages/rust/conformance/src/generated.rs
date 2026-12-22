@@ -2,8 +2,8 @@
 // Signature pins: the public API must match the spec signatures.
 
 use brasil_interface::{
-    Error, boleto, cnh, cnpj, cpf, currency, date, ie, municipality, pis, pix_code, renavam,
-    voter_id,
+    Error, boleto, cep, cnh, cnpj, cpf, currency, date, email, ie, license_plate, municipality, pis,
+    pix_code, renavam, voter_id,
 };
 use brasil_interface_apis::{ApiError, ClientOptions, bcb_sgs, ibge};
 
@@ -17,6 +17,10 @@ const _: fn(&str) -> Result<String, Error> = boleto::parse;
 const _: fn(&str) -> Result<boleto::BoletoInfo, Error> = boleto::get_info;
 const _: fn(&str, boleto::GetInfoOptions) -> Result<boleto::BoletoInfo, Error> =
     boleto::get_info_with;
+const _: fn(&str) -> bool = cep::is_valid;
+const _: fn(&str) -> Result<String, Error> = cep::format;
+const _: fn() -> String = cep::generate;
+const _: fn(cep::GenerateOptions) -> String = cep::generate_with;
 const _: fn(&str) -> bool = cnh::is_valid;
 const _: fn(&str) -> Result<String, Error> = cnh::parse;
 const _: fn() -> String = cnh::generate;
@@ -41,6 +45,7 @@ const _: fn(&str, date::IsHolidayOptions) -> Result<bool, Error> = date::is_holi
 const _: fn(i64) -> Result<Vec<date::Holiday>, Error> = date::get_holidays;
 const _: fn(i64, date::GetHolidaysOptions) -> Result<Vec<date::Holiday>, Error> =
     date::get_holidays_with;
+const _: fn(&str) -> bool = email::is_valid;
 const _: fn() -> Called<Vec<ibge::State>> = ibge::list_states;
 const _: fn(ClientOptions) -> Called<Vec<ibge::State>> = ibge::list_states_with;
 const _: fn() -> Called<Vec<ibge::Region>> = ibge::list_regions;
@@ -57,6 +62,12 @@ const _: fn(&str, &str) -> Result<bool, Error> = ie::is_valid;
 const _: fn(&str, &str, ie::IsValidOptions) -> Result<bool, Error> = ie::is_valid_with;
 const _: fn(&str, &str) -> Result<String, Error> = ie::format;
 const _: fn(&str, &str) -> Result<String, Error> = ie::parse;
+const _: fn(&str) -> bool = license_plate::is_valid;
+const _: fn(&str) -> Result<String, Error> = license_plate::format;
+const _: fn() -> String = license_plate::generate;
+const _: fn(license_plate::GenerateOptions) -> String = license_plate::generate_with;
+const _: fn(&str) -> Result<license_plate::LicensePlateFormat, Error> = license_plate::get_format;
+const _: fn(&str) -> Result<String, Error> = license_plate::convert_to_mercosul;
 const _: fn(&str) -> Option<municipality::MunicipalityInfo> = municipality::get_by_code;
 const _: fn(&str, &str) -> Result<Option<String>, Error> = municipality::get_code_by_name;
 const _: fn(&str) -> bool = pis::is_valid;

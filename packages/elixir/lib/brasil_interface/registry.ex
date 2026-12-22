@@ -10,12 +10,15 @@ defmodule BrasilInterface.Registry do
   # Domain id to the module below that holds its calls.
   @names %{
     "boleto" => "Boleto",
+    "cep" => "Cep",
     "cnh" => "Cnh",
     "cnpj" => "Cnpj",
     "cpf" => "Cpf",
     "currency" => "Currency",
     "date" => "BrDate",
+    "email" => "Email",
     "ie" => "Ie",
+    "licensePlate" => "LicensePlate",
     "municipality" => "Municipality",
     "pis" => "Pis",
     "pixCode" => "PixCode",
@@ -54,6 +57,30 @@ defmodule BrasilInterface.Registry.Boleto do
   def fetch("boleto.getInfo") do
     call = fn [value], o -> Boleto.get_info(value, o) end
     {:ok, {call, [as_of: :string]}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Cep do
+  @moduledoc false
+
+  alias BrasilInterface.Cep
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("cep.isValid") do
+    call = fn [value], _o -> Cep.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cep.format") do
+    call = fn [value], _o -> Cep.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cep.generate") do
+    call = fn [], o -> Cep.generate(o) end
+    {:ok, {call, [formatted: :boolean]}}
   end
 
   def fetch(_id), do: :error
@@ -184,6 +211,20 @@ defmodule BrasilInterface.Registry.BrDate do
   def fetch(_id), do: :error
 end
 
+defmodule BrasilInterface.Registry.Email do
+  @moduledoc false
+
+  alias BrasilInterface.Email
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("email.isValid") do
+    call = fn [value], _o -> Email.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
 defmodule BrasilInterface.Registry.Ie do
   @moduledoc false
 
@@ -202,6 +243,40 @@ defmodule BrasilInterface.Registry.Ie do
 
   def fetch("ie.parse") do
     call = fn [value, uf], _o -> Ie.parse(value, uf) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.LicensePlate do
+  @moduledoc false
+
+  alias BrasilInterface.LicensePlate
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("licensePlate.isValid") do
+    call = fn [value], _o -> LicensePlate.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("licensePlate.format") do
+    call = fn [value], _o -> LicensePlate.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("licensePlate.generate") do
+    call = fn [], o -> LicensePlate.generate(o) end
+    {:ok, {call, [formatted: :boolean, plate_format: [:mercosul, :legacy]]}}
+  end
+
+  def fetch("licensePlate.getFormat") do
+    call = fn [value], _o -> LicensePlate.get_format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("licensePlate.convertToMercosul") do
+    call = fn [value], _o -> LicensePlate.convert_to_mercosul(value) end
     {:ok, {call, []}}
   end
 

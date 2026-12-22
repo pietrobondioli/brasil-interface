@@ -7,12 +7,15 @@ declare(strict_types=1);
 namespace BrasilInterface\Generated;
 
 use BrasilInterface\Boleto;
+use BrasilInterface\Cep;
 use BrasilInterface\Cnh;
 use BrasilInterface\Cnpj;
 use BrasilInterface\Cpf;
 use BrasilInterface\Currency;
 use BrasilInterface\Date;
+use BrasilInterface\Email;
 use BrasilInterface\Ie;
+use BrasilInterface\LicensePlate;
 use BrasilInterface\Municipality;
 use BrasilInterface\Pis;
 use BrasilInterface\PixCode;
@@ -31,6 +34,12 @@ final class Pins
         $boletoParse = Boleto::parse(...);
         /** @var \Closure(string, ?string=): (\BrasilInterface\BoletoInfo) $boletoGetInfo */
         $boletoGetInfo = Boleto::getInfo(...);
+        /** @var \Closure(string): (bool) $cepIsValid */
+        $cepIsValid = Cep::isValid(...);
+        /** @var \Closure(string): (string) $cepFormat */
+        $cepFormat = Cep::format(...);
+        /** @var \Closure(bool=): (string) $cepGenerate */
+        $cepGenerate = Cep::generate(...);
         /** @var \Closure(string): (bool) $cnhIsValid */
         $cnhIsValid = Cnh::isValid(...);
         /** @var \Closure(string): (string) $cnhParse */
@@ -63,12 +72,24 @@ final class Pins
         $dateIsHoliday = Date::isHoliday(...);
         /** @var \Closure(mixed, ?string=): (list<\BrasilInterface\Holiday>) $dateGetHolidays */
         $dateGetHolidays = Date::getHolidays(...);
+        /** @var \Closure(string): (bool) $emailIsValid */
+        $emailIsValid = Email::isValid(...);
         /** @var \Closure(string, string, \BrasilInterface\Mode=): (bool) $ieIsValid */
         $ieIsValid = Ie::isValid(...);
         /** @var \Closure(string, string): (string) $ieFormat */
         $ieFormat = Ie::format(...);
         /** @var \Closure(string, string): (string) $ieParse */
         $ieParse = Ie::parse(...);
+        /** @var \Closure(string): (bool) $licensePlateIsValid */
+        $licensePlateIsValid = LicensePlate::isValid(...);
+        /** @var \Closure(string): (string) $licensePlateFormat */
+        $licensePlateFormat = LicensePlate::format(...);
+        /** @var \Closure(bool=, \BrasilInterface\PlateFormat=): (string) $licensePlateGenerate */
+        $licensePlateGenerate = LicensePlate::generate(...);
+        /** @var \Closure(string): (\BrasilInterface\LicensePlateFormat) $licensePlateGetFormat */
+        $licensePlateGetFormat = LicensePlate::getFormat(...);
+        /** @var \Closure(string): (string) $licensePlateConvertToMercosul */
+        $licensePlateConvertToMercosul = LicensePlate::convertToMercosul(...);
         /** @var \Closure(string): (\BrasilInterface\MunicipalityInfo|null) $municipalityGetByCode */
         $municipalityGetByCode = Municipality::getByCode(...);
         /** @var \Closure(string, string): (string|null) $municipalityGetCodeByName */
@@ -103,6 +124,9 @@ final class Pins
             $boletoIsValid,
             $boletoParse,
             $boletoGetInfo,
+            $cepIsValid,
+            $cepFormat,
+            $cepGenerate,
             $cnhIsValid,
             $cnhParse,
             $cnhGenerate,
@@ -119,9 +143,15 @@ final class Pins
             $currencyConvertToWords,
             $dateIsHoliday,
             $dateGetHolidays,
+            $emailIsValid,
             $ieIsValid,
             $ieFormat,
             $ieParse,
+            $licensePlateIsValid,
+            $licensePlateFormat,
+            $licensePlateGenerate,
+            $licensePlateGetFormat,
+            $licensePlateConvertToMercosul,
             $municipalityGetByCode,
             $municipalityGetCodeByName,
             $pisIsValid,

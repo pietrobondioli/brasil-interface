@@ -7,12 +7,15 @@ declare(strict_types=1);
 namespace BrasilInterface\Generated;
 
 use BrasilInterface\Boleto;
+use BrasilInterface\Cep;
 use BrasilInterface\Cnh;
 use BrasilInterface\Cnpj;
 use BrasilInterface\Cpf;
 use BrasilInterface\Currency;
 use BrasilInterface\Date;
+use BrasilInterface\Email;
 use BrasilInterface\Ie;
+use BrasilInterface\LicensePlate;
 use BrasilInterface\Municipality;
 use BrasilInterface\Pis;
 use BrasilInterface\PixCode;
@@ -31,6 +34,9 @@ final class Registry
             'boleto.isValid' => Boleto::isValid(self::argText('boleto.isValid', 'value', $args[0])),
             'boleto.parse' => Boleto::parse(self::argText('boleto.parse', 'value', $args[0])),
             'boleto.getInfo' => Boleto::getInfo(self::argText('boleto.getInfo', 'value', $args[0]), asOf: self::optionalText('boleto.getInfo', $options, 'asOf', null)),
+            'cep.isValid' => Cep::isValid(self::argText('cep.isValid', 'value', $args[0])),
+            'cep.format' => Cep::format(self::argText('cep.format', 'value', $args[0])),
+            'cep.generate' => Cep::generate(formatted: self::flag('cep.generate', $options, 'formatted', false)),
             'cnh.isValid' => Cnh::isValid(self::argText('cnh.isValid', 'value', $args[0])),
             'cnh.parse' => Cnh::parse(self::argText('cnh.parse', 'value', $args[0])),
             'cnh.generate' => Cnh::generate(),
@@ -47,9 +53,15 @@ final class Registry
             'currency.convertToWords' => Currency::convertToWords(self::argText('currency.convertToWords', 'value', $args[0]), fourteen: \BrasilInterface\Fourteen::from(self::text('currency.convertToWords', $options, 'fourteen', 'quatorze'))),
             'date.isHoliday' => Date::isHoliday(self::argText('date.isHoliday', 'date', $args[0]), uf: self::optionalText('date.isHoliday', $options, 'uf', null)),
             'date.getHolidays' => Date::getHolidays($args[0], uf: self::optionalText('date.getHolidays', $options, 'uf', null)),
+            'email.isValid' => Email::isValid(self::argText('email.isValid', 'value', $args[0])),
             'ie.isValid' => Ie::isValid(self::argText('ie.isValid', 'value', $args[0]), self::argText('ie.isValid', 'uf', $args[1]), mode: \BrasilInterface\Mode::from(self::text('ie.isValid', $options, 'mode', 'permissive'))),
             'ie.format' => Ie::format(self::argText('ie.format', 'value', $args[0]), self::argText('ie.format', 'uf', $args[1])),
             'ie.parse' => Ie::parse(self::argText('ie.parse', 'value', $args[0]), self::argText('ie.parse', 'uf', $args[1])),
+            'licensePlate.isValid' => LicensePlate::isValid(self::argText('licensePlate.isValid', 'value', $args[0])),
+            'licensePlate.format' => LicensePlate::format(self::argText('licensePlate.format', 'value', $args[0])),
+            'licensePlate.generate' => LicensePlate::generate(formatted: self::flag('licensePlate.generate', $options, 'formatted', false), plateFormat: \BrasilInterface\PlateFormat::from(self::text('licensePlate.generate', $options, 'plateFormat', 'mercosul'))),
+            'licensePlate.getFormat' => LicensePlate::getFormat(self::argText('licensePlate.getFormat', 'value', $args[0])),
+            'licensePlate.convertToMercosul' => LicensePlate::convertToMercosul(self::argText('licensePlate.convertToMercosul', 'value', $args[0])),
             'municipality.getByCode' => Municipality::getByCode(self::argText('municipality.getByCode', 'code', $args[0])),
             'municipality.getCodeByName' => Municipality::getCodeByName(self::argText('municipality.getCodeByName', 'name', $args[0]), self::argText('municipality.getCodeByName', 'uf', $args[1])),
             'pis.isValid' => Pis::isValid(self::argText('pis.isValid', 'value', $args[0])),
@@ -74,6 +86,9 @@ final class Registry
         'boleto.getInfo' => ['asOf'],
         'boleto.isValid' => [],
         'boleto.parse' => [],
+        'cep.format' => [],
+        'cep.generate' => ['formatted'],
+        'cep.isValid' => [],
         'cnh.generate' => [],
         'cnh.isValid' => [],
         'cnh.parse' => [],
@@ -90,9 +105,15 @@ final class Registry
         'currency.format' => [],
         'date.getHolidays' => ['uf'],
         'date.isHoliday' => ['uf'],
+        'email.isValid' => [],
         'ie.format' => [],
         'ie.isValid' => ['mode'],
         'ie.parse' => [],
+        'licensePlate.convertToMercosul' => [],
+        'licensePlate.format' => [],
+        'licensePlate.generate' => ['formatted', 'plateFormat'],
+        'licensePlate.getFormat' => [],
+        'licensePlate.isValid' => [],
         'municipality.getByCode' => [],
         'municipality.getCodeByName' => [],
         'pis.format' => [],

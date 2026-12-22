@@ -194,9 +194,9 @@
    "title": "Guia de Endereçamento",
    "issuer": "Correios",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.correios.com.br/enviar/precisa-de-ajuda/guia-de-enderecamento/guia-de-enderecamento",
-   "note": "Title read only."
+   "note": "Body read: CEP is 'um conjunto numerico de oito digitos' and the printed example is 01311-000 (evidence txt, Tier 1). Validador do CEP Destino is a label barcode field, not a CEP check digit."
   },
   {
    "id": "correios-manual-api-busca-cep",
@@ -212,9 +212,9 @@
    "title": "Tudo sobre CEP",
    "issuer": "Correios",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://www.correios.com.br/enviar/precisa-de-ajuda/tudo-sobre-cep",
-   "note": "Title only."
+   "note": "Body read: CEP is 'constituido de oito algarismos' (evidence txt, Tier 1)."
   },
   {
    "id": "datasus-cid10",
@@ -871,7 +871,7 @@
    "tier": 1,
    "status": "read",
    "url": "https://www.gov.br/transportes/pt-br/centrais-de-conteudo/resolucao-231-pdf/@@download/file",
-   "note": "Art. 1: LLLNNNN."
+   "note": "Art. 1: LLLNNNN. Revoked by res. 969/2022 art. 64, VI."
   },
   {
    "id": "res-contran-886-2021",
@@ -898,7 +898,7 @@
    "tier": 1,
    "status": "read",
    "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022.pdf/@@download/file",
-   "note": "Anexo I read; Anexo II (conversion) not extracted."
+   "note": "Body read (art. 2 §3, art. 57, art. 64 VI, art. 65). Anexo I and Anexo II not in evidence (art. 63 points to SENATRAN). LLLNLNN not verified against the annex."
   },
   {
    "id": "res-tse-20132-1998",
@@ -1024,7 +1024,7 @@
    "tier": 2,
    "status": "read",
    "url": "https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address",
-   "note": "Fetched 2026-12-20 through a summarising fetch; check the regex character by character before freeze."
+   "note": "Fetched 2026-12-20 through a summarising fetch; check the regex character by character before freeze. Regex checked against the evidence text (identical); live page not yet compared."
   }
  ]
 }

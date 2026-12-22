@@ -197,10 +197,16 @@ def is_valid(c: Obj, value: object, mode: str = "permissive") -> bool:
     return True
 
 
-def pick_mask(n: Obj, name: str = "default") -> str:
-    """Return the mask named `name`; `normalisation.mask` is one mask or named masks (`default`, `obfuscated`, ...)."""
+def pick_mask(n: Obj, s: str, name: str = "default") -> str:
+    """Return the mask for canonical `s`: a string, named masks, or a class selector (DEC-101)."""
     m = n.get("mask")
-    if isinstance(m, dict):
+    if isinstance(m, dict) and "position" in m:
+        p = m["position"]
+        if not 1 <= p <= len(s):
+            msg = f"mask position {p} is outside the canonical length {len(s)}"
+            raise ValueError(msg)
+        m = m["digit"] if "0" <= s[p - 1] <= "9" else m["letter"]
+    elif isinstance(m, dict):
         m = cast("dict[str, str]", m).get(name)
     if not m:
         msg = f"no mask {name!r}"
@@ -236,14 +242,18 @@ def generate(c: Obj, opts: Obj) -> str:
         out = "".join(s)
         if is_valid(c, out, "strict"):
             break
-    return apply_mask(pick_mask(n), out) if opts.get("formatted") else out
+    return apply_mask(pick_mask(n, out), out) if opts.get("formatted") else out
 
 
 def format_value(c: Obj, fn: Obj, opts: Obj, value: object) -> str:
     """Format a value with the mask named by the option that is set, else the default mask."""
+    s = normalise(c["normalisation"], value)
+    mask = c["normalisation"].get("mask")
+    if isinstance(mask, dict) and "position" in mask and any(o.get("mask") for o in fn.get("options", [])):
+        msg = "a position-class mask cannot combine with named option masks (DEC-101)"
+        raise ValueError(msg)
     chosen = [o["mask"] for o in fn.get("options", []) if o.get("mask") and opts.get(o["name"])]
-    mask = pick_mask(c["normalisation"], chosen[0] if chosen else "default")
-    return apply_mask(mask, normalise(c["normalisation"], value))
+    return apply_mask(pick_mask(c["normalisation"], s, chosen[0] if chosen else "default"), s)
 
 
 def lookup(c: Obj, lk: Obj, value: object) -> Obj:

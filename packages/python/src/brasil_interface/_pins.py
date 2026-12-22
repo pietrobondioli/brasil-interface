@@ -6,12 +6,15 @@ from typing import Literal, Protocol
 
 from brasil_interface import (
     boleto,
+    cep,
     cnh,
     cnpj,
     cpf,
     currency,
     date,
+    email,
     ie,
+    license_plate,
     municipality,
     pis,
     pix_code,
@@ -51,6 +54,39 @@ class PinBoletoGetInfo(Protocol):
 
 
 pin_boleto_get_info: PinBoletoGetInfo = boleto.get_info
+
+
+class PinCepIsValid(Protocol):
+    """Signature of cep.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_cep_is_valid: PinCepIsValid = cep.is_valid
+
+
+class PinCepFormat(Protocol):
+    """Signature of cep.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cep_format: PinCepFormat = cep.format
+
+
+class PinCepGenerate(Protocol):
+    """Signature of cep.generate. pyright checks the library against it."""
+
+    def __call__(self, *, formatted: bool = False) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cep_generate: PinCepGenerate = cep.generate
 
 
 class PinCnhIsValid(Protocol):
@@ -235,6 +271,17 @@ class PinDateGetHolidays(Protocol):
 pin_date_get_holidays: PinDateGetHolidays = date.get_holidays
 
 
+class PinEmailIsValid(Protocol):
+    """Signature of email.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_email_is_valid: PinEmailIsValid = email.is_valid
+
+
 class PinIeIsValid(Protocol):
     """Signature of ie.isValid. pyright checks the library against it."""
 
@@ -273,6 +320,66 @@ class PinIeParse(Protocol):
 
 
 pin_ie_parse: PinIeParse = ie.parse
+
+
+class PinLicensePlateIsValid(Protocol):
+    """Signature of licensePlate.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_license_plate_is_valid: PinLicensePlateIsValid = license_plate.is_valid
+
+
+class PinLicensePlateFormat(Protocol):
+    """Signature of licensePlate.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_license_plate_format: PinLicensePlateFormat = license_plate.format
+
+
+class PinLicensePlateGenerate(Protocol):
+    """Signature of licensePlate.generate. pyright checks the library against it."""
+
+    def __call__(
+        self,
+        *,
+        formatted: bool = False,
+        plate_format: Literal["mercosul", "legacy"] = "mercosul",
+    ) -> str:
+        """Call the function."""
+        ...
+
+
+pin_license_plate_generate: PinLicensePlateGenerate = license_plate.generate
+
+
+class PinLicensePlateGetFormat(Protocol):
+    """Signature of licensePlate.getFormat. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> license_plate.LicensePlateFormat:
+        """Call the function."""
+        ...
+
+
+pin_license_plate_get_format: PinLicensePlateGetFormat = license_plate.get_format
+
+
+class PinLicensePlateConvertToMercosul(Protocol):
+    """Signature of licensePlate.convertToMercosul. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_license_plate_convert_to_mercosul: PinLicensePlateConvertToMercosul = license_plate.convert_to_mercosul
 
 
 class PinMunicipalityGetByCode(Protocol):
