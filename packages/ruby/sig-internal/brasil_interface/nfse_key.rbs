@@ -1,0 +1,13 @@
+module BrasilInterface
+  module NfseKey
+    private def self.broken_rule: (value value) -> String
+    private def broken_rule: (value value) -> String
+    private def self.federal_id_ok?: (String s) -> bool
+    private def federal_id_ok?: (String s) -> bool
+    private def self.check_digit_ok?: (String s) -> bool
+    private def check_digit_ok?: (String s) -> bool
+    private def self.canonical_key!: (String fn, value value) -> String
+    private def canonical_key!: (String fn, value value) -> String
+    SHAPE: Normalise::Shape
+  end
+end

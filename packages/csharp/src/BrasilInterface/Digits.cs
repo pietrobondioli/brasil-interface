@@ -33,6 +33,21 @@ internal static class Digits
         return r < 2 ? 0 : 11 - r;
     }
 
+    /// <summary>Weights 2 to 9 cycling from the right, as NF-e and NFS-e keys use (R5, R8): the last character gets 2.</summary>
+    internal static int[] WeightsFromRight(int n)
+    {
+        var weights = new int[n];
+        for (int i = 0; i < n; i++)
+        {
+            weights[i] = (n - 1 - i) % 8 + 2;
+        }
+
+        return weights;
+    }
+
+    /// <summary>The check digit of a key body (NF-e R5, NFS-e R8): mod 11 of the weighted sum, as a digit.</summary>
+    internal static char KeyCheckDigit(string body) => Digit(Mod11(WeightedSum(body, WeightsFromRight(body.Length))));
+
     internal static bool AllSame(string s) => s.AsSpan().IndexOfAnyExcept(s[0]) < 0;
 
     internal static char Digit(int value) => (char)('0' + value);

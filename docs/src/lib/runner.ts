@@ -11,7 +11,7 @@ import * as pis from '@brasil-interface/core/pis';
 import * as pixCode from '@brasil-interface/core/pix-code';
 import * as renavam from '@brasil-interface/core/renavam';
 import * as voterId from '@brasil-interface/core/voter-id';
-import { BrasilInterfaceError, caepf, cei, cep, cno, email, licensePlate, rg } from '@brasil-interface/core';
+import { BrasilInterfaceError, caepf, cei, cep, cno, email, licensePlate, nfeKey, nfseKey, rg } from '@brasil-interface/core';
 
 export interface RunInput {
   value: string;
@@ -56,6 +56,8 @@ export const OFFLINE_DOMAINS = new Set([
   'cei',
   'cno',
   'rg',
+  'nfeKey',
+  'nfseKey',
 ]);
 
 async function runCore(domain: string, op: string, i: RunInput): Promise<unknown> {
@@ -190,6 +192,20 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       return i.uf.trim()
         ? rg.generate({ uf: i.uf.trim().toUpperCase(), formatted: i.formatted })
         : rg.generate({ formatted: i.formatted });
+    case 'nfeKey.isValid':
+      return nfeKey.isValid(i.value);
+    case 'nfeKey.format':
+      return nfeKey.format(i.value);
+    case 'nfeKey.parse':
+      return nfeKey.parse(i.value);
+    case 'nfeKey.getInfo':
+      return nfeKey.getInfo(i.value);
+    case 'nfseKey.isValid':
+      return nfseKey.isValid(i.value);
+    case 'nfseKey.parse':
+      return nfseKey.parse(i.value);
+    case 'nfseKey.getInfo':
+      return nfseKey.getInfo(i.value);
     case 'cep.isValid':
       return cep.isValid(i.value);
     case 'cep.format':

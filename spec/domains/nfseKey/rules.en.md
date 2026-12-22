@@ -1,6 +1,6 @@
 # NFS-e access key (`nfseKey`)
 
-> Catalog (generated, do not edit): family `fiscal-keys` · `nfseKey.getInfo` (consensus, cited, no contract yet), `nfseKey.isValid` (consensus, cited, no contract yet), `nfseKey.parse` (consensus, cited, no contract yet)
+> Catalog (generated, do not edit): family `fiscal-keys` · `nfseKey.getInfo` (consensus, cited), `nfseKey.isValid` (consensus, cited), `nfseKey.parse` (consensus, cited)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 

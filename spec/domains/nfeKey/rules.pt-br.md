@@ -1,6 +1,6 @@
 # Chave de acesso da NF-e (`nfeKey`)
 
-> Catálogo (gerado, não editar): família `fiscal-keys` · `nfeKey.format` (official, read, ainda sem contrato), `nfeKey.getInfo` (official, read, ainda sem contrato), `nfeKey.isValid` (official, read, ainda sem contrato), `nfeKey.parse` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `fiscal-keys` · `nfeKey.format` (official, read), `nfeKey.getInfo` (official, read), `nfeKey.isValid` (official, read), `nfeKey.parse` (official, read)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

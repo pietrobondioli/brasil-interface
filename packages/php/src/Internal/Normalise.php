@@ -82,10 +82,10 @@ final class Normalise
 
     /**
      * The first check a value that did not normalise fails: 'length' (not text, longer than 256 code points, or the
-     * wrong count), 'mark' (the first character outside `$alphabet` that is not a letter or digit of any script),
-     * 'letter' (the first such character when it is a letter or digit of any script), else 'shape'. Characters are
-     * checked before the count, so `01310/100` is a mark and not a length. `$alphabet` is a character class body, e.g.
-     * `0-9`. Only call it when `canonical` returned null.
+     * wrong count), 'mark' (a character that is neither a letter nor a number of any script, anywhere in the value),
+     * 'letter' (a letter or digit outside `$alphabet`), else 'shape'. Marks are checked before letters, as the
+     * TypeScript steps do, and characters before the count, so `01310/100` is a mark and not a length. `$alphabet` is
+     * a character class body, e.g. `0-9`. Only call it when `canonical` returned null.
      */
     public static function failedCheck(string $value, string $separators, string $alphabet, int $length, bool $upper = false): string
     {
@@ -97,8 +97,11 @@ final class Normalise
         if ($upper) {
             $bare = \strtoupper($bare);
         }
-        if (\preg_match("/[^{$alphabet}]/u", $bare, $found) === 1) {
-            return \preg_match('/[\p{L}\p{Nd}]/u', $found[0]) === 1 ? 'letter' : 'mark';
+        if (\preg_match('/[^\p{L}\p{N}]/u', $bare) === 1) {
+            return 'mark';
+        }
+        if (\preg_match("/[^{$alphabet}]/u", $bare) === 1) {
+            return 'letter';
         }
 
         return \strlen($bare) === $length ? 'shape' : 'length';

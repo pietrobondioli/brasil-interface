@@ -14,6 +14,8 @@ import * as ie from "../domains/ie.js";
 import * as legalProcess from "../domains/legalProcess.js";
 import * as licensePlate from "../domains/licensePlate.js";
 import * as municipality from "../domains/municipality.js";
+import * as nfeKey from "../domains/nfeKey.js";
+import * as nfseKey from "../domains/nfseKey.js";
 import * as phone from "../domains/phone.js";
 import * as pis from "../domains/pis.js";
 import * as pixCode from "../domains/pixCode.js";
@@ -207,6 +209,34 @@ export const registry: Readonly<Record<string, Entry>> = {
   "municipality.getCodeByName": {
     options: [],
     call: (a) => municipality.getCodeByName(a[0] as string, a[1] as string),
+  },
+  "nfeKey.isValid": {
+    options: [],
+    call: (a) => nfeKey.isValid(a[0] as string),
+  },
+  "nfeKey.format": {
+    options: [],
+    call: (a) => nfeKey.format(a[0] as string),
+  },
+  "nfeKey.parse": {
+    options: [],
+    call: (a) => nfeKey.parse(a[0] as string),
+  },
+  "nfeKey.getInfo": {
+    options: [],
+    call: (a) => nfeKey.getInfo(a[0] as string),
+  },
+  "nfseKey.isValid": {
+    options: [],
+    call: (a) => nfseKey.isValid(a[0] as string),
+  },
+  "nfseKey.parse": {
+    options: [],
+    call: (a) => nfseKey.parse(a[0] as string),
+  },
+  "nfseKey.getInfo": {
+    options: [],
+    call: (a) => nfseKey.getInfo(a[0] as string),
   },
   "phone.isValid": {
     options: [],

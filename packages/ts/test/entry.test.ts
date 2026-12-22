@@ -24,6 +24,8 @@ describe("package entry", () => {
         "licensePlate",
         "legalProcess",
         "municipality",
+        "nfeKey",
+        "nfseKey",
         "phone",
         "pis",
         "pixCode",

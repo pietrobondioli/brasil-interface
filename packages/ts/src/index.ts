@@ -19,6 +19,8 @@ export * as caepf from "./domains/caepf.js";
 export * as cei from "./domains/cei.js";
 export * as cno from "./domains/cno.js";
 export * as rg from "./domains/rg.js";
+export * as nfeKey from "./domains/nfeKey.js";
+export * as nfseKey from "./domains/nfseKey.js";
 export { BrasilInterfaceError, type ErrorKind } from "./errors.js";
 export type { Mode } from "./options.js";
 

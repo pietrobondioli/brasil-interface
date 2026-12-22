@@ -1,6 +1,6 @@
 # NF-e access key (`nfeKey`)
 
-> Catalog (generated, do not edit): family `fiscal-keys` · `nfeKey.format` (official, read, no contract yet), `nfeKey.getInfo` (official, read, no contract yet), `nfeKey.isValid` (official, read, no contract yet), `nfeKey.parse` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `fiscal-keys` · `nfeKey.format` (official, read), `nfeKey.getInfo` (official, read), `nfeKey.isValid` (official, read), `nfeKey.parse` (official, read)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
