@@ -47,3 +47,13 @@ reads: "Todo o conteúdo deste site está publicado sob a licença Creative Comm
 Atribuição-SemDerivações 3.0 Não Adaptada" (CC BY-ND 3.0). The dataset page did not
 render, so the licence of the CNPJ files was not read. No licence text was found for
 the CNES files. The owner accepted the licence risk on 2026-12-22 (DEC-135).
+
+---
+
+data.cbo (spec/data/cbo.json)
+
+Título: Classificação Brasileira de Ocupações (CBO 2002), lista de ocupações
+Autor: Ministério do Trabalho e Emprego (MTE)
+Fonte: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/cbo2002-ocupacao.csv
+Licença: Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (CC BY-ND 3.0), https://creativecommons.org/licenses/by-nd/3.0/legalcode
+Alterações: nenhuma no conteúdo; só o formato (UTF-8, LF, uma linha JSON por registro). Aviso completo em spec/data/cbo.NOTICE.md. Este projeto não tem apoio nem vínculo com o MTE.
