@@ -657,7 +657,7 @@
       "tier": 1,
       "status": "read",
       "url": "https://concla.ibge.gov.br/images/concla/documentacao/CONCLA-TNJ2021-EstruturaDetalhada.pdf",
-      "note": "",
+      "note": "TNJ 2021, estrutura detalhada: 92 codes in 5 categories, read from the PDF text layer (pdftotext). PDF metadata creation date 2022-05-24. No licence statement in the file.",
       "citedBy": []
     },
     {
@@ -2066,7 +2066,7 @@
       "tier": 1,
       "status": "read",
       "url": "https://servicodados.ibge.gov.br/api/v2/cnae/subclasses",
-      "note": "",
+      "note": "1,332 subclass records served on 2026-12-20. The response gives no version, so the catalog note \"CNAE 2.3\" is not confirmed by the archive. No licence statement in the response.",
       "citedBy": [
         {
           "domain": "ibge",
@@ -2332,9 +2332,9 @@
       "title": "Lei Complementar 116/2003 (service list)",
       "issuer": "Presidência",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm",
-      "note": "",
+      "note": "Planalto consolidated text, read 2026-12-20. It prints some items twice: the 2003 wording and the wording given by LC 157/2016. The LC 157/2016 wording is in force. 200 unique item codes in 40 items.",
       "citedBy": []
     },
     {
@@ -2342,9 +2342,9 @@
       "title": "Lei Complementar 214/2025",
       "issuer": "Presidência",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
-      "note": "",
+      "note": "Planalto consolidated text, read 2026-12-20, with the LC 227/2026 amendments. Art. 508 amends LC 116 (art. 8º-B). The text does not refer to the LC 116 list. Annex NBS codes: 84 distinct codes, all present in nbs-anexo-i-2.0.",
       "citedBy": [
         {
           "domain": "currency",
@@ -2550,9 +2550,9 @@
       "title": "MDIC NBS page",
       "issuer": "MDIC",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos",
-      "note": "",
+      "note": "NBS page, fetched 2026-12-20. The archived text says the current NBS and NEBS versions can be obtained at the link below (line 826); the link is Portaria Conjunta RFB / SCS nº 2000, de 18/12/2018 (line 828). It has no '2.0' text and no code panel. Page updated 09/11/2026. Site footer: CC BY-ND 3.0 for the site content.",
       "citedBy": []
     },
     {
@@ -2579,9 +2579,9 @@
       "title": "MTE CBO downloads",
       "issuer": "MTE",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads",
-      "note": "",
+      "note": "Index page, fetched 2026-12-20. Its footer states Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (CC BY-ND 3.0) for the site content. Read for that licence; the table is mte-cbo-ocupacao.",
       "citedBy": []
     },
     {
@@ -3229,7 +3229,7 @@
       "tier": 1,
       "status": "read",
       "url": "https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json",
-      "note": "",
+      "note": "Header \"Vigente em 20/12/2026\"; Ato Resolução Gecex 948/2026; 10,516 eight-digit items written NNNN.NN.NN. No licence statement in the file.",
       "citedBy": []
     },
     {
@@ -3266,10 +3266,10 @@
       "id": "svrs-cclasstrib",
       "title": "SVRS cClassTrib / CST IBS-CBS tables (Informe Técnico 2025.002)",
       "issuer": "SVRS (state consortium)",
-      "tier": 1,
-      "status": "cited",
+      "tier": 2,
+      "status": "read",
       "url": "https://dfe-portal.svrs.rs.gov.br/DFE/TabelaClassificacaoTributaria",
-      "note": "Pin version v1.70/v1.71.",
+      "note": "Portal page snapshot, fetched 2026-12-20: 18 CST codes and 173 cClassTrib codes read. The page states no Informe Técnico version. No licence statement. The Informe is svrs-informe-tecnico (not archived).",
       "citedBy": []
     },
     {
@@ -3391,6 +3391,106 @@
       "status": "cited",
       "url": null,
       "note": "Named by cnj-provimento-certidoes art. 330. Not read; not in evidence.",
+      "citedBy": []
+    },
+    {
+      "id": "mte-cbo-ocupacao",
+      "title": "MTE CBO 2002 ocupações (CSV)",
+      "issuer": "MTE",
+      "tier": 1,
+      "status": "read",
+      "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/cbo2002-ocupacao.csv",
+      "note": "2,694 six-digit occupation codes, fetched 2026-12-22 from the MTE downloads page, latin-1 encoded. Same site licence as mte-cbo (CC BY-ND 3.0), so not bundled until DEC-121 is decided. No version or date in the file.",
+      "citedBy": []
+    },
+    {
+      "id": "nbs-anexo-i-2.0",
+      "title": "NBS 2.0 Anexo I (MDIC repository)",
+      "issuer": "MDIC",
+      "tier": 1,
+      "status": "read",
+      "url": "https://www.gov.br/mdic/pt-br/images/REPOSITORIO/scs/decos/NBS/Anexoa_Ia_NBSa_2.0.pdf",
+      "note": "Anexo I of NBS 2.0 from the MDIC repository, fetched 2026-12-22 (68 pages, 920 leaf codes, text by pdftotext). Its page footers cite Portaria Conjunta RFB/SCS 1.429/2018. Differs from the Receita copy (rfb-scs-2000-2018-anexo-i) in two codes and four titles; not checked against the DOU text of Portaria 2.000/2018.",
+      "citedBy": []
+    },
+    {
+      "id": "rfb-scs-2000-2018",
+      "title": "Portaria Conjunta RFB/SCS nº 2.000, de 18/12/2018 (NBS 2.0)",
+      "issuer": "RFB/SCS",
+      "tier": 1,
+      "status": "read",
+      "url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/97484",
+      "note": "Act text read (Art. 1 and 2 and the annex list) in the Orca browser on the Receita norms page, 2026-12-22. Art. 1: Annexes I and II replace the annexes of Portaria Conjunta RFB/SCS 1.429/2018, which approved NBS 2.0. LC 214 cites it as \"RFB/SECEX\"; MDIC cites \"RFB / SCS\". The DOU text is not read. Archived page print: rfb-scs-2000-2018.",
+      "citedBy": []
+    },
+    {
+      "id": "rfb-scs-2000-2018-anexo-i",
+      "title": "Anexo I da Portaria Conjunta RFB/SCS nº 2.000, de 18/12/2018 (NBS 2.0, copy from the Receita site)",
+      "issuer": "RFB/SCS",
+      "tier": 1,
+      "status": "read",
+      "url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/97484",
+      "note": "Anexo I.pdf from the act page, 2026-12-22 (Word 2013 file; 920 leaf codes). Its footers cite Portaria Conjunta RFB/SCS 1.429/2018. Not the DOU text. Differs from nbs-anexo-i-2.0: codes 1.0402.11.10 and .90 here (.11 and .19 in the MDIC copy), and titles of 1.0402.11.x, 1.0501.24.22, 1.0505.10.00 and 1.1404.49.00. Which copy is in force is not settled.",
+      "citedBy": []
+    },
+    {
+      "id": "svrs-informe-tecnico",
+      "title": "Informe Técnico 2025.002 v1.71: tabelas CST, cClassTrib e crédito presumido",
+      "issuer": "Comitê Gestor / SVRS",
+      "tier": 1,
+      "status": "read",
+      "url": "https://www.reformatributaria.com/wp-content/uploads/2026/10/IT-2025.002-v.1.71-Tabelas-de-Classificacao-do-IBS-e-da-CBS.pdf",
+      "note": "v1.71, October 2026, read 2026-12-22 from a third-party host (reformatributaria.com), not the SVRS or Portal Nacional site. The Informe gives the SVRS table pages as the official location. Its changelog lists the cClassTrib codes created in v1.70 (000006, 200055, 200056, 400003, 400004, 550026 to 550029) and the indDIR change in v1.71 (410003, 410999). The tables are in a spreadsheet, not in the PDF. The archived SVRS page contains every v1.70 code, so it is v1.70 or later; its indicator fields are absent, so v1.70 and v1.71 are not told apart.",
+      "citedBy": []
+    },
+    {
+      "id": "cc-by-nd-3.0",
+      "title": "Creative Commons Attribution-NoDerivs 3.0 Unported, legal code",
+      "issuer": "Creative Commons",
+      "tier": 1,
+      "status": "read",
+      "url": "https://creativecommons.org/licenses/by-nd/3.0/legalcode",
+      "note": "Read 2026-12-22. Sections 1 (Adaptation, Collection), 3 (grant, last paragraph: technical modifications for other media and formats), 4(a) and 4(b) (copies keep the licence notice; credit). No derivative right is granted.",
+      "citedBy": []
+    },
+    {
+      "id": "lei-9610-1998",
+      "title": "Lei 9.610/1998 (direitos autorais), art. 8",
+      "issuer": "Presidência da República",
+      "tier": 1,
+      "status": "read",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+      "note": "Read 2026-12-22 from the Planalto page (Orca browser). Art. 8 IV: texts of laws, decrees, regulations, court decisions and other official acts are not protected. Art. 8 V: common-use information such as calendars, agendas, registers (cadastros) or legends.",
+      "citedBy": []
+    },
+    {
+      "id": "portaria-me-413-2019",
+      "title": "Portaria ME nº 413, de 19/08/2019 (normas complementares à NBS e NEBS)",
+      "issuer": "Ministério da Economia",
+      "tier": 1,
+      "status": "read",
+      "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos/normativo/2019-08-19-portaria-me-413-comissao-nbs.pdf",
+      "note": "DOU 21/08/2019, seção 1, p. 38 (copy from the MDIC site). Art. 10: version 2.0 is the one in Annexes I and II of Portaria Conjunta RFB/SCS 2.000/2018. Art. 11 II: revokes Portaria Conjunta RFB/SCS 1.429/2018.",
+      "citedBy": []
+    },
+    {
+      "id": "ibge-cnae-v23-livro",
+      "title": "CNAE-Subclasses para Uso da Administração Pública, Versão 2.3 (IBGE/CONCLA)",
+      "issuer": "IBGE / CONCLA",
+      "tier": 1,
+      "status": "read",
+      "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv101721.pdf",
+      "note": "Book read 2026-12-22 (608 pages). Confirms version 2.3 and the counts (21 sections, 87 divisions, 285 groups, 673 classes, 1,332 subclasses). Subclass printed NNNN-N/NN (for example 0111-3/01) and class printed NN.NN-N (for example 01.11-3). Section 1.6 gives the code structure.",
+      "citedBy": []
+    },
+    {
+      "id": "mte-cbo-lista",
+      "title": "CBO 2002: relatório de títulos (MTE)",
+      "issuer": "MTE",
+      "tier": 1,
+      "status": "read",
+      "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/cbo2002_lista.pdf",
+      "note": "Read 2026-12-22 (428 pages; report dated 22/06/2023). Prints codes as NNNN-NN (for example 6125-10). Its 2,694 codes are the same set as mte-cbo-ocupacao. Same site footer as mte-cbo (CC BY-ND 3.0).",
       "citedBy": []
     }
   ]

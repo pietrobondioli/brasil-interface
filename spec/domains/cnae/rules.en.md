@@ -1,0 +1,76 @@
+# CNAE subclasses (`cnae`)
+
+> Catalog (generated, do not edit): family `tax-and-classification-tables` · `cnae.format` (official, read, no contract yet), `cnae.get` (official, read, no contract yet), `cnae.isValid` (official, read, no contract yet), `cnae.parse` (official, read, no contract yet)
+
+> This PT-BR text is the normative one (C-DOC-1). It must carry the same rule ids as `rules.pt-br.md`. This English text is a translation.
+
+## What it is
+
+CNAE (Classificação Nacional de Atividades Econômicas) classifies the economic activity of a company. Its finest level is the subclass, a seven-digit code such as `4929902`, printed `NNNN-N/NN` (`4929-9/02`) in the IBGE/CONCLA book for CNAE-Subclasses 2.3. The IBGE API gives 1,332 subclasses, and every id has seven digits.
+
+## Sources
+
+| Id | Source | Tier | Locator | Status | Notes |
+|---|---|---|---|---|---|
+| `ibge-cnae-v23-livro` | IBGE/CONCLA, CNAE-Subclasses for Public Administration use, version 2.3 | 1 | section 1.6 (structure and codes); section 2.2 (codes and titles) | read | Read 2026-12-22 (608 pages). States that Resolução CONCLA 02/2018 was published in the DOU on 20/11/2018 and took effect on 01/01/2019. Prints the subclass as `0111-3/01` |
+| `ibge-cnae-api` | IBGE, CNAE subclasses (API v2, `cnae/subclasses`) | 1 | fields `id` and `descricao` of each record | read | Read 2026-12-20. The response gives no version and no licence |
+
+Data: neither the book nor the API states a licence (DEC-133). Version: CNAE-Subclasses 2.3, with 21 sections, 87 divisions, 285 groups, 673 classes and 1,332 subclasses, the same count as the API. dataVersion: 2018-11-20, the publication date of Resolução CONCLA 02/2018 that approved the version (DEC-132).
+
+What the sources do not settle: the list was not checked line by line against the book. The book agrees on the counts (21, 87, 285, 673 and 1,332).
+
+## Functions
+
+| Spec id | Kind | Signature (canonical) | Options | Errors |
+|---|---|---|---|---|
+| `cnae.format` | format | `(value: string) -> string` | none | `invalid_input` |
+| `cnae.parse` | parse | `(value: string) -> string` | none | `invalid_input` |
+| `cnae.get` | lookup | `(value: string) -> record or none` | none | none (C-NULL-1) |
+| `cnae.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) |
+
+A record is `{code, description}`: the seven-digit code and the `descricao` text as served.
+
+## Normalisation
+
+- C-NORM-1, C-NORM-2, C-NORM-4 and C-NORM-7 apply.
+- Separators (C-NORM-3): the hyphen and the slash only in the printed form `NNNN-N/NN`, and spaces at the ends (DEC-123). Spaces at the start and end are removed.
+- Canonical form: seven ASCII digits, for example `4929902`.
+- Display mask (`format`): `NNNN-N/NN`, as the book prints it, for example `4929-9/02`.
+
+## Rules
+
+| Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
+|---|---|---|---|---|---|
+| `cnae.R1` | A subclass code has seven digits. All 1,332 records have a seven-digit id, and no id repeats | parse, get, isValid | `ibge-cnae-api`, field `id`; `ibge-cnae-v23-livro`, section 1.6 | official | read |
+| `cnae.R2` | A code is valid when it is one of the 1,332 subclass ids the API served on 2026-12-20 (DEC-124) | get, isValid | `ibge-cnae-api`, field `id` | official | read |
+| `cnae.R3` | `parse` returns the seven digits. It accepts the printed form `NNNN-N/NN` and returns its seven digits. Another mask, such as `NN.NN-N-NN`, is refused (DEC-123) | parse | `ibge-cnae-v23-livro`, section 2.2 (printed form) | official | read |
+| `cnae.R4` | `get` returns the id and the `descricao` text as served, with case and accents unchanged | get | `ibge-cnae-api`, field `descricao` | convention | n/a |
+| `cnae.R5` | `format` returns `NNNN-N/NN` for seven digits. It does not check the table (C-SIG-2) | format | `ibge-cnae-v23-livro`, sections 1.6 and 2.2 (example `0111-3/01`) | official | read |
+
+## Edge cases
+
+- `""`: `parse` raises `invalid_input`. `isValid` is `false`.
+- `"4929902"`: valid. `get` returns the record with its description (R2).
+- `" 4929902 "`: valid once the spaces are removed.
+- `"4929-9/02"`: `parse` returns `4929902` (R3). `isValid` is `true`.
+- `"49.29-9-02"`: `parse` raises `invalid_input` (R3). `isValid` is `false`. The book does not print this form.
+- `"492990"` (six digits): `parse` raises `invalid_input`; so does `format` (R5).
+- `"0000000"`: `isValid` is `false` and `get` returns nothing. Not a row.
+- Full-width digits: invalid (C-NORM-4).
+
+## Examples
+
+| Input | Function | Result | Rules | Source type of the case | Source |
+|---|---|---|---|---|---|
+| `4929902` | get | record with `descricao` `TRANSPORTE RODOVIÁRIO COLETIVO DE PASSAGEIROS, SOB REGIME DE FRETAMENTO, INTERMUNICIPAL, INTERESTADUAL E INTERNACIONAL` | R2, R4 | official | `ibge-cnae-api`, id `4929902` |
+| `1610204` | get | `descricao` `SERRARIAS SEM DESDOBRAMENTO DE MADEIRA EM BRUTO - RESSERRAGEM` | R2, R4 | official | `ibge-cnae-api`, id `1610204` |
+| `4929903` | isValid | true | R2 | official | `ibge-cnae-api`, id `4929903` |
+| `4929902` | format | `4929-9/02` | R5 | official | `ibge-cnae-v23-livro`, printed form |
+| `4929-9/02` | parse | `4929902` | R3 | official | `ibge-cnae-v23-livro`, printed form |
+| `49.29-9-02` | parse | `invalid_input` | R3 | derived | other mask, refused (DEC-123) |
+| `0000000` | isValid | false | R2 | derived | not a row |
+
+## Open points
+
+1. **Label.** The rules are labelled `official` because the IBGE/CONCLA book and the IBGE API are publications of the responsible body. The API is the data; the book confirms the version and the mask (DEC-124). Pietro may prefer `consensus` for the list.
+2. **Licence.** Neither the book nor the API states a licence (DEC-133). Without a stated licence, the table is not presumed open.

@@ -1,3 +1,5 @@
+![brasil-interface cover: Brazilian documents and data, the same in 10 languages. A grid of cream diamonds on green.](docs/public/brand/cover.png)
+
 # brasil-interface
 
 Brazilian documents and data (CPF, CNPJ, PIS, CNH, título de eleitor, RENAVAM and more) in 10 languages, from one spec that cites its sources.
