@@ -11,7 +11,26 @@ import * as pis from '@brasil-interface/core/pis';
 import * as pixCode from '@brasil-interface/core/pix-code';
 import * as renavam from '@brasil-interface/core/renavam';
 import * as voterId from '@brasil-interface/core/voter-id';
-import { BrasilInterfaceError, bank, caepf, cei, cep, cid10, cno, cns, email, iban, licensePlate, rg } from '@brasil-interface/core';
+import {
+  BrasilInterfaceError,
+  bank,
+  caepf,
+  cei,
+  cep,
+  cest,
+  cfop,
+  cid10,
+  cno,
+  cns,
+  cst,
+  csosn,
+  email,
+  iban,
+  licensePlate,
+  nfeKey,
+  nfseKey,
+  rg,
+} from '@brasil-interface/core';
 
 export interface RunInput {
   value: string;
@@ -60,6 +79,12 @@ export const OFFLINE_DOMAINS = new Set([
   'cid10',
   'iban',
   'bank',
+  'nfeKey',
+  'nfseKey',
+  'cfop',
+  'cest',
+  'cst',
+  'csosn',
 ]);
 
 async function runCore(domain: string, op: string, i: RunInput): Promise<unknown> {
@@ -222,6 +247,36 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       return bank.getByIspb(i.value);
     case 'bank.list':
       return bank.list();
+    case 'nfeKey.isValid':
+      return nfeKey.isValid(i.value);
+    case 'nfeKey.format':
+      return nfeKey.format(i.value);
+    case 'nfeKey.parse':
+      return nfeKey.parse(i.value);
+    case 'nfeKey.getInfo':
+      return nfeKey.getInfo(i.value);
+    case 'nfseKey.isValid':
+      return nfseKey.isValid(i.value);
+    case 'nfseKey.parse':
+      return nfseKey.parse(i.value);
+    case 'nfseKey.getInfo':
+      return nfseKey.getInfo(i.value);
+    case 'cfop.isValid':
+      return cfop.isValid(i.value);
+    case 'cfop.format':
+      return cfop.format(i.value);
+    case 'cfop.parse':
+      return cfop.parse(i.value);
+    case 'cfop.get':
+      return cfop.get(i.value);
+    case 'cest.format':
+      return cest.format(i.value);
+    case 'cest.parse':
+      return cest.parse(i.value);
+    case 'cst.isValid':
+      return cst.isValid(i.value);
+    case 'csosn.isValid':
+      return csosn.isValid(i.value);
     case 'cep.isValid':
       return cep.isValid(i.value);
     case 'cep.format':

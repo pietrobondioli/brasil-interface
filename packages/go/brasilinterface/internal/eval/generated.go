@@ -9,12 +9,16 @@ import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/caepf"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cei"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cep"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cest"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cfop"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cid10"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cnh"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cno"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cnpj"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cns"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cpf"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/csosn"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cst"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/currency"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/date"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/email"
@@ -23,6 +27,8 @@ import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/legalprocess"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/licenseplate"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/municipality"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/nfekey"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/nfsekey"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/phone"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/pis"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/pixcode"
@@ -144,6 +150,52 @@ var registry = map[string]entry{
 			return nil, err
 		}
 		return cep.Generate(opts...), nil
+	},
+	"cest.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cest.Format(v0)
+	},
+	"cest.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cest.Parse(v0)
+	},
+	"cfop.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cfop.IsValid(v0), nil
+	},
+	"cfop.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cfop.Format(v0)
+	},
+	"cfop.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cfop.Parse(v0)
+	},
+	"cfop.get": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		v, ok := cfop.Get(v0)
+		if !ok {
+			return nil, nil
+		}
+		return v, nil
 	},
 	"cid10.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
@@ -302,6 +354,20 @@ var registry = map[string]entry{
 			return nil, err
 		}
 		return cpf.GetInfo(v0)
+	},
+	"csosn.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return csosn.IsValid(v0), nil
+	},
+	"cst.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cst.IsValid(v0), nil
 	},
 	"currency.format": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
@@ -507,6 +573,55 @@ var registry = map[string]entry{
 		}
 		return municipality.GetCodeByName(v0, v1)
 	},
+	"nfeKey.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return nfekey.IsValid(v0), nil
+	},
+	"nfeKey.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return nfekey.Format(v0)
+	},
+	"nfeKey.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return nfekey.Parse(v0)
+	},
+	"nfeKey.getInfo": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return nfekey.GetInfo(v0)
+	},
+	"nfseKey.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return nfsekey.IsValid(v0), nil
+	},
+	"nfseKey.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return nfsekey.Parse(v0)
+	},
+	"nfseKey.getInfo": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return nfsekey.GetInfo(v0)
+	},
 	"phone.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
@@ -693,6 +808,12 @@ var optionKeys = map[string][]string{
 	"cep.format":                           {},
 	"cep.generate":                         {"formatted"},
 	"cep.isValid":                          {},
+	"cest.format":                          {},
+	"cest.parse":                           {},
+	"cfop.format":                          {},
+	"cfop.get":                             {},
+	"cfop.isValid":                         {},
+	"cfop.parse":                           {},
 	"cid10.format":                         {},
 	"cid10.get":                            {},
 	"cid10.isValid":                        {},
@@ -715,6 +836,8 @@ var optionKeys = map[string][]string{
 	"cpf.getInfo":                          {},
 	"cpf.isValid":                          {},
 	"cpf.parse":                            {},
+	"csosn.isValid":                        {},
+	"cst.isValid":                          {},
 	"currency.convertToWords":              {"fourteen"},
 	"currency.format":                      {},
 	"date.getHolidays":                     {"uf"},
@@ -737,6 +860,13 @@ var optionKeys = map[string][]string{
 	"licensePlate.isValid":                 {},
 	"municipality.getByCode":               {},
 	"municipality.getCodeByName":           {},
+	"nfeKey.format":                        {},
+	"nfeKey.getInfo":                       {},
+	"nfeKey.isValid":                       {},
+	"nfeKey.parse":                         {},
+	"nfseKey.getInfo":                      {},
+	"nfseKey.isValid":                      {},
+	"nfseKey.parse":                        {},
 	"phone.format":                         {},
 	"phone.generate":                       {"formatted"},
 	"phone.isValid":                        {},
@@ -777,6 +907,12 @@ var (
 	_ func(string) bool                                              = cep.IsValid
 	_ func(string) (string, error)                                   = cep.Format
 	_ func(...cep.GenerateOption) string                             = cep.Generate
+	_ func(string) (string, error)                                   = cest.Format
+	_ func(string) (string, error)                                   = cest.Parse
+	_ func(string) bool                                              = cfop.IsValid
+	_ func(string) (string, error)                                   = cfop.Format
+	_ func(string) (string, error)                                   = cfop.Parse
+	_ func(string) (cfop.Info, bool)                                 = cfop.Get
 	_ func(string) bool                                              = cid10.IsValid
 	_ func(string) (string, error)                                   = cid10.Format
 	_ func(string) (string, error)                                   = cid10.Parse
@@ -799,6 +935,8 @@ var (
 	_ func(string) (string, error)                                   = cpf.Parse
 	_ func(...cpf.GenerateOption) string                             = cpf.Generate
 	_ func(string) (cpf.Info, error)                                 = cpf.GetInfo
+	_ func(string) bool                                              = csosn.IsValid
+	_ func(string) bool                                              = cst.IsValid
 	_ func(string) (string, error)                                   = currency.Format
 	_ func(string, ...currency.ConvertToWordsOption) (string, error) = currency.ConvertToWords
 	_ func(string, ...date.IsHolidayOption) (bool, error)            = date.IsHoliday
@@ -821,6 +959,13 @@ var (
 	_ func(string) (string, error)                                   = licenseplate.ConvertToMercosul
 	_ func(string) (municipality.Info, bool)                         = municipality.GetByCode
 	_ func(string, string) (*string, error)                          = municipality.GetCodeByName
+	_ func(string) bool                                              = nfekey.IsValid
+	_ func(string) (string, error)                                   = nfekey.Format
+	_ func(string) (string, error)                                   = nfekey.Parse
+	_ func(string) (nfekey.Info, error)                              = nfekey.GetInfo
+	_ func(string) bool                                              = nfsekey.IsValid
+	_ func(string) (string, error)                                   = nfsekey.Parse
+	_ func(string) (nfsekey.Info, error)                             = nfsekey.GetInfo
 	_ func(string) bool                                              = phone.IsValid
 	_ func(string) (string, error)                                   = phone.Format
 	_ func(...phone.GenerateOption) string                           = phone.Generate

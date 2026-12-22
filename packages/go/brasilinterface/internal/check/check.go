@@ -35,6 +35,20 @@ func Mod11(sum int) int {
 	return 11 - r
 }
 
+// WeightsFromRight returns n weights, 2 to 9 cycling from the right, so the last one is 2 (nfeKey.R5, nfseKey.R8).
+func WeightsFromRight(n int) []int {
+	w := make([]int, n)
+	for i := range w {
+		w[i] = (n-1-i)%8 + 2
+	}
+	return w
+}
+
+// KeyCheckDigit is the check digit of an access key body: Mod11 of the weighted sum with WeightsFromRight.
+func KeyCheckDigit(body string) int {
+	return Mod11(WeightedSum(body, WeightsFromRight(len(body))))
+}
+
 // AllSame reports whether every byte of s is the same. s is never empty here.
 func AllSame(s string) bool {
 	return strings.Count(s, s[:1]) == len(s)

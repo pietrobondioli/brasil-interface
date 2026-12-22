@@ -41,6 +41,12 @@ pub fn all_same(d: &[u32]) -> bool {
     d.first().is_some_and(|first| d.iter().all(|x| x == first))
 }
 
+/// Character values of an upper-case alphanumeric string: the code minus 48, so `0`-`9` give 0-9
+/// and `A`-`Z` give 17-42 (NF-e R5, NFS-e R8). Callers check the alphabet first.
+pub fn alnum_values(s: &str) -> Vec<u32> {
+    s.bytes().map(|b| u32::from(b - b'0')).collect()
+}
+
 /// Decimal digits of a canonical string. Callers check the alphabet first.
 pub fn digits(s: &str) -> Vec<u32> {
     s.chars().filter_map(|c| c.to_digit(10)).collect()

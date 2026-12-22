@@ -60,8 +60,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('A051', 'Botulismo', null, null, null),
   (
     'A052',
-    'Intoxicação alimentar devida a Clostridium perfringens '
-        '[Clostridium welchii]',
+    'Intoxicação alimentar devida a Clostridium perfringens [Clostridium '
+        'welchii]',
     null,
     null,
     null,
@@ -174,8 +174,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'A155',
-    'Tuberculose da laringe, da traquéia e dos brônquios, com '
-        'confirmação bacteriológica e histológica',
+    'Tuberculose da laringe, da traquéia e dos brônquios, com confirmação '
+        'bacteriológica e histológica',
     null,
     null,
     null,
@@ -197,16 +197,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'A158',
-    'Outras formas de tuberculose das vias respiratórias, com '
-        'confirmação bacteriológica e histológica',
+    'Outras formas de tuberculose das vias respiratórias, com confirmação '
+        'bacteriológica e histológica',
     null,
     null,
     null,
   ),
   (
     'A159',
-    'Tuberculose não especificada das vias respiratórias, com '
-        'confirmação bacteriológica e histológica',
+    'Tuberculose não especificada das vias respiratórias, com confirmação '
+        'bacteriológica e histológica',
     null,
     null,
     null,
@@ -628,8 +628,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('A599', 'Tricomoníase não especificada', null, null, null),
   (
     'A600',
-    'Infecção dos órgãos genitais e do trato geniturinário pelo vírus '
-        'do herpes',
+    'Infecção dos órgãos genitais e do trato geniturinário pelo vírus do '
+        'herpes',
     null,
     null,
     'N',
@@ -1140,8 +1140,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'B213',
-    'Doença pelo HIV resultando em outras neoplasias malignas dos '
-        'tecidos linfático, hematopoético e correlatos',
+    'Doença pelo HIV resultando em outras neoplasias malignas dos tecidos '
+        'linfático, hematopoético e correlatos',
     null,
     null,
     null,
@@ -1201,8 +1201,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'B232',
-    'Doença pelo HIV resultando em anomalias hematológicas e '
-        'imunológicas não classificadas em outra parte',
+    'Doença pelo HIV resultando em anomalias hematológicas e imunológicas '
+        'não classificadas em outra parte',
     null,
     null,
     null,
@@ -1628,8 +1628,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'B676',
-    'Infecções por Echinococcus multilocularis, outras e de '
-        'localizações múltiplas',
+    'Infecções por Echinococcus multilocularis, outras e de localizações '
+        'múltiplas',
     null,
     null,
     null,
@@ -1809,8 +1809,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'B954',
-    'Outros estreptococos, como causa de doenças classificadas em '
-        'outros capítulos',
+    'Outros estreptococos, como causa de doenças classificadas em outros '
+        'capítulos',
     null,
     null,
     null,
@@ -1825,8 +1825,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'B956',
-    'Staphylococcus aureus, como causa de doenças classificadas em '
-        'outros capítulos',
+    'Staphylococcus aureus, como causa de doenças classificadas em outros '
+        'capítulos',
     null,
     null,
     null,
@@ -1881,8 +1881,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'B964',
-    'Proteus (mirabilis) (morganii), como causa de doenças '
-        'classificadas em outros capítulos',
+    'Proteus (mirabilis) (morganii), como causa de doenças classificadas '
+        'em outros capítulos',
     null,
     null,
     null,
@@ -1897,8 +1897,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'B966',
-    'Bacillus fragilis [B. fragilis], como causa de doenças '
-        'classificadas em outros capítulos',
+    'Bacillus fragilis [B. fragilis], como causa de doenças classificadas '
+        'em outros capítulos',
     null,
     null,
     null,
@@ -1949,8 +1949,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'B974',
-    'Vírus sincicial respiratório, como causa de doenças classificadas '
-        'em outros capítulos',
+    'Vírus sincicial respiratório, como causa de doenças classificadas em '
+        'outros capítulos',
     null,
     null,
     null,
@@ -1978,8 +1978,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'B978',
-    'Outros agentes virais, como causa de doenças classificadas em '
-        'outros capítulos',
+    'Outros agentes virais, como causa de doenças classificadas em outros '
+        'capítulos',
     null,
     null,
     null,
@@ -2068,8 +2068,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('C062', 'Neoplasia maligna da área retromolar', null, null, null),
   (
     'C068',
-    'Neoplasia maligna de outras partes e de partes não especificadas '
-        'da boca com lesão invasiva',
+    'Neoplasia maligna de outras partes e de partes não especificadas da '
+        'boca com lesão invasiva',
     null,
     null,
     null,
@@ -2498,8 +2498,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'C400',
-    'Neoplasia maligna da omoplata [escápula] e ossos longos dos '
-        'membros superiores',
+    'Neoplasia maligna da omoplata [escápula] e ossos longos dos membros '
+        'superiores',
     null,
     null,
     null,
@@ -2535,8 +2535,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'C409',
-    'Neoplasia maligna dos ossos e cartilagens articulares de membro '
-        'não especificado',
+    'Neoplasia maligna dos ossos e cartilagens articulares de membro não '
+        'especificado',
     null,
     null,
     null,
@@ -2560,8 +2560,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'C418',
-    'Neoplasia maligna dos ossos e das cartilagens articulares com '
-        'lesão invasiva',
+    'Neoplasia maligna dos ossos e das cartilagens articulares com lesão '
+        'invasiva',
     null,
     null,
     null,
@@ -2733,8 +2733,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'C479',
-    'Neoplasia maligna dos nervos periféricos e sistema nervoso '
-        'autônomo, não especificados',
+    'Neoplasia maligna dos nervos periféricos e sistema nervoso autônomo, '
+        'não especificados',
     null,
     null,
     null,
@@ -2750,8 +2750,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('C482', 'Neoplasia maligna do peritônio', null, null, null),
   (
     'C488',
-    'Neoplasia maligna dos tecidos moles do retroperitônio e do '
-        'peritônio com lesão invasiva',
+    'Neoplasia maligna dos tecidos moles do retroperitônio e do peritônio '
+        'com lesão invasiva',
     null,
     null,
     null,
@@ -2810,8 +2810,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'C498',
-    'Neoplasia maligna do tecido conjuntivo e dos tecidos moles com '
-        'lesão invasiva',
+    'Neoplasia maligna do tecido conjuntivo e dos tecidos moles com lesão '
+        'invasiva',
     null,
     null,
     null,
@@ -2911,8 +2911,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('C574', 'Neoplasia maligna dos anexos uterinos', null, 'F', null),
   (
     'C577',
-    'Neoplasia maligna de outras partes especificadas dos órgãos '
-        'genitais femininos',
+    'Neoplasia maligna de outras partes especificadas dos órgãos genitais '
+        'femininos',
     null,
     'F',
     null,
@@ -3060,8 +3060,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'C728',
-    'Neoplasia maligna do encéfalo e de outras partes do sistema '
-        'nervoso central com lesão invasiva',
+    'Neoplasia maligna do encéfalo e de outras partes do sistema nervoso '
+        'central com lesão invasiva',
     null,
     null,
     null,
@@ -3317,8 +3317,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'C821',
-    'Linfoma não-Hodgkin, misto, de pequenas e grandes células '
-        'clivadas, folicular',
+    'Linfoma não-Hodgkin, misto, de pequenas e grandes células clivadas, '
+        'folicular',
     null,
     null,
     null,
@@ -3819,8 +3819,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'D160',
-    'Neoplasia benigna da omoplata [escápula] e ossos longos dos '
-        'membros superiores',
+    'Neoplasia benigna da omoplata [escápula] e ossos longos dos membros '
+        'superiores',
     null,
     null,
     null,
@@ -4214,8 +4214,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('D334', 'Neoplasia benigna da medula espinhal', null, null, null),
   (
     'D337',
-    'Neoplasia benigna de outras partes especificadas do sistema '
-        'nervoso central',
+    'Neoplasia benigna de outras partes especificadas do sistema nervoso '
+        'central',
     null,
     null,
     null,
@@ -4355,8 +4355,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'D377',
-    'Neoplasia de comportamento incerto ou desconhecido de outros '
-        'órgãos digestivos',
+    'Neoplasia de comportamento incerto ou desconhecido de outros órgãos '
+        'digestivos',
     null,
     null,
     null,
@@ -4407,8 +4407,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'D385',
-    'Neoplasia de comportamento incerto ou desconhecido de outros '
-        'órgãos respiratórios',
+    'Neoplasia de comportamento incerto ou desconhecido de outros órgãos '
+        'respiratórios',
     null,
     null,
     null,
@@ -4444,16 +4444,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'D397',
-    'Neoplasia de comportamento incerto ou desconhecido de outros '
-        'órgãos genitais femininos',
+    'Neoplasia de comportamento incerto ou desconhecido de outros órgãos '
+        'genitais femininos',
     null,
     'F',
     null,
   ),
   (
     'D399',
-    'Neoplasia de comportamento incerto ou desconhecido de órgão '
-        'genital feminino, não especificado',
+    'Neoplasia de comportamento incerto ou desconhecido de órgão genital '
+        'feminino, não especificado',
     null,
     'F',
     null,
@@ -4474,16 +4474,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'D407',
-    'Neoplasia de comportamento incerto ou desconhecido de outros '
-        'órgãos genitais masculinos',
+    'Neoplasia de comportamento incerto ou desconhecido de outros órgãos '
+        'genitais masculinos',
     null,
     'M',
     null,
   ),
   (
     'D409',
-    'Neoplasia de comportamento incerto ou desconhecido de órgão '
-        'genital masculino, não especificado',
+    'Neoplasia de comportamento incerto ou desconhecido de órgão genital '
+        'masculino, não especificado',
     null,
     'M',
     null,
@@ -4525,8 +4525,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'D417',
-    'Neoplasia de comportamento incerto ou desconhecido de outros '
-        'órgãos urinários',
+    'Neoplasia de comportamento incerto ou desconhecido de outros órgãos '
+        'urinários',
     null,
     null,
     null,
@@ -4579,8 +4579,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'D432',
-    'Neoplasia de comportamento incerto ou desconhecido do encéfalo, '
-        'não especificado',
+    'Neoplasia de comportamento incerto ou desconhecido do encéfalo, não '
+        'especificado',
     null,
     null,
     null,
@@ -4601,8 +4601,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'D437',
-    'Neoplasia de comportamento incerto ou desconhecido de outras '
-        'partes do sistema nervoso central',
+    'Neoplasia de comportamento incerto ou desconhecido de outras partes '
+        'do sistema nervoso central',
     null,
     null,
     null,
@@ -4820,16 +4820,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'D510',
-    'Anemia por deficiência de vitamina B12 devida à deficiência de '
-        'fator intrínseco',
+    'Anemia por deficiência de vitamina B12 devida à deficiência de fator '
+        'intrínseco',
     null,
     null,
     null,
   ),
   (
     'D511',
-    'Anemia por deficiência de vitamina B12 devida à má-absorção '
-        'seletiva de vitamina B12 com proteinúria',
+    'Anemia por deficiência de vitamina B12 devida à má-absorção seletiva '
+        'de vitamina B12 com proteinúria',
     null,
     null,
     null,
@@ -5132,8 +5132,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('D763', 'Outras síndromes histiocíticas', null, null, null),
   (
     'D77',
-    'Outros transtornos do sangue e dos órgãos hematopoéticos em '
-        'doenças classificadas em outra parte',
+    'Outros transtornos do sangue e dos órgãos hematopoéticos em doenças '
+        'classificadas em outra parte',
     '*',
     null,
     null,
@@ -5158,8 +5158,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'D806',
-    'Deficiência de anticorpos com imunoglobulinas próximas do normal '
-        'ou com hiperimunoglobulinemia',
+    'Deficiência de anticorpos com imunoglobulinas próximas do normal ou '
+        'com hiperimunoglobulinemia',
     null,
     null,
     null,
@@ -5382,8 +5382,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'E018',
-    'Outros transtornos tireoidianos e afecções associadas, '
-        'relacionados com a deficiência de iodo',
+    'Outros transtornos tireoidianos e afecções associadas, relacionados '
+        'com a deficiência de iodo',
     null,
     null,
     null,
@@ -5563,8 +5563,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'E116',
-    'Diabetes mellitus não-insulino-dependente - com outras '
-        'complicações especificadas',
+    'Diabetes mellitus não-insulino-dependente - com outras complicações '
+        'especificadas',
     null,
     null,
     null,
@@ -5774,8 +5774,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'E145',
-    'Diabetes mellitus não especificado - com complicações '
-        'circulatórias periféricas',
+    'Diabetes mellitus não especificado - com complicações circulatórias '
+        'periféricas',
     null,
     null,
     null,
@@ -5972,8 +5972,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'E358',
-    'Transtornos de outras glândulas endócrinas em doenças '
-        'classificadas em outra parte',
+    'Transtornos de outras glândulas endócrinas em doenças classificadas '
+        'em outra parte',
     '*',
     null,
     null,
@@ -6379,8 +6379,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('E877', 'Sobrecarga de líquidos', null, null, null),
   (
     'E878',
-    'Outros transtornos do equilíbrio hidroeletrolítico não '
-        'classificados em outra parte',
+    'Outros transtornos do equilíbrio hidroeletrolítico não classificados '
+        'em outra parte',
     null,
     null,
     null,
@@ -6563,8 +6563,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'F101',
-    'Transtornos mentais e comportamentais devidos ao uso de álcool - '
-        'uso nocivo para a saúde',
+    'Transtornos mentais e comportamentais devidos ao uso de álcool - uso '
+        'nocivo para a saúde',
     null,
     null,
     null,
@@ -6715,162 +6715,160 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'F120',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'canabinóides - intoxicação aguda',
+    'Transtornos mentais e comportamentais devidos ao uso de canabinóides '
+        '- intoxicação aguda',
     null,
     null,
     null,
   ),
   (
     'F121',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'canabinóides - uso nocivo para a saúde',
+    'Transtornos mentais e comportamentais devidos ao uso de canabinóides '
+        '- uso nocivo para a saúde',
     null,
     null,
     null,
   ),
   (
     'F122',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'canabinóides - síndrome de dependência',
+    'Transtornos mentais e comportamentais devidos ao uso de canabinóides '
+        '- síndrome de dependência',
     null,
     null,
     null,
   ),
   (
     'F123',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'canabinóides - síndrome [estado] de abstinência',
+    'Transtornos mentais e comportamentais devidos ao uso de canabinóides '
+        '- síndrome [estado] de abstinência',
     null,
     null,
     null,
   ),
   (
     'F124',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'canabinóides - síndrome de abstinência com delirium',
+    'Transtornos mentais e comportamentais devidos ao uso de canabinóides '
+        '- síndrome de abstinência com delirium',
     null,
     null,
     null,
   ),
   (
     'F125',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'canabinóides - transtorno psicótico',
+    'Transtornos mentais e comportamentais devidos ao uso de canabinóides '
+        '- transtorno psicótico',
     null,
     null,
     null,
   ),
   (
     'F126',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'canabinóides - síndrome amnésica',
+    'Transtornos mentais e comportamentais devidos ao uso de canabinóides '
+        '- síndrome amnésica',
     null,
     null,
     null,
   ),
   (
     'F127',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'canabinóides - transtorno psicótico residual ou de instalação '
-        'tardia',
+    'Transtornos mentais e comportamentais devidos ao uso de canabinóides '
+        '- transtorno psicótico residual ou de instalação tardia',
     null,
     null,
     null,
   ),
   (
     'F128',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'canabinóides - outros transtornos mentais ou comportamentais',
+    'Transtornos mentais e comportamentais devidos ao uso de canabinóides '
+        '- outros transtornos mentais ou comportamentais',
     null,
     null,
     null,
   ),
   (
     'F129',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'canabinóides - transtorno mental ou comportamental não especificado',
+    'Transtornos mentais e comportamentais devidos ao uso de canabinóides '
+        '- transtorno mental ou comportamental não especificado',
     null,
     null,
     null,
   ),
   (
     'F130',
-    'Transtornos mentais e comportamentais devidos ao uso de sedativos '
-        'e hipnóticos - intoxicação aguda',
+    'Transtornos mentais e comportamentais devidos ao uso de sedativos e '
+        'hipnóticos - intoxicação aguda',
     null,
     null,
     null,
   ),
   (
     'F131',
-    'Transtornos mentais e comportamentais devidos ao uso de sedativos '
-        'e hipnóticos - uso nocivo para a saúde',
+    'Transtornos mentais e comportamentais devidos ao uso de sedativos e '
+        'hipnóticos - uso nocivo para a saúde',
     null,
     null,
     null,
   ),
   (
     'F132',
-    'Transtornos mentais e comportamentais devidos ao uso de sedativos '
-        'e hipnóticos - síndrome de dependência',
+    'Transtornos mentais e comportamentais devidos ao uso de sedativos e '
+        'hipnóticos - síndrome de dependência',
     null,
     null,
     null,
   ),
   (
     'F133',
-    'Transtornos mentais e comportamentais devidos ao uso de sedativos '
-        'e hipnóticos - síndrome [estado] de abstinência',
+    'Transtornos mentais e comportamentais devidos ao uso de sedativos e '
+        'hipnóticos - síndrome [estado] de abstinência',
     null,
     null,
     null,
   ),
   (
     'F134',
-    'Transtornos mentais e comportamentais devidos ao uso de sedativos '
-        'e hipnóticos - síndrome de abstinência com delirium',
+    'Transtornos mentais e comportamentais devidos ao uso de sedativos e '
+        'hipnóticos - síndrome de abstinência com delirium',
     null,
     null,
     null,
   ),
   (
     'F135',
-    'Transtornos mentais e comportamentais devidos ao uso de sedativos '
-        'e hipnóticos - transtorno psicótico',
+    'Transtornos mentais e comportamentais devidos ao uso de sedativos e '
+        'hipnóticos - transtorno psicótico',
     null,
     null,
     null,
   ),
   (
     'F136',
-    'Transtornos mentais e comportamentais devidos ao uso de sedativos '
-        'e hipnóticos - síndrome amnésica',
+    'Transtornos mentais e comportamentais devidos ao uso de sedativos e '
+        'hipnóticos - síndrome amnésica',
     null,
     null,
     null,
   ),
   (
     'F137',
-    'Transtornos mentais e comportamentais devidos ao uso de sedativos '
-        'e hipnóticos - transtorno psicótico residual ou de instalação '
-        'tardia',
+    'Transtornos mentais e comportamentais devidos ao uso de sedativos e '
+        'hipnóticos - transtorno psicótico residual ou de instalação tardia',
     null,
     null,
     null,
   ),
   (
     'F138',
-    'Transtornos mentais e comportamentais devidos ao uso de sedativos '
-        'e hipnóticos - outros transtornos mentais ou comportamentais',
+    'Transtornos mentais e comportamentais devidos ao uso de sedativos e '
+        'hipnóticos - outros transtornos mentais ou comportamentais',
     null,
     null,
     null,
   ),
   (
     'F139',
-    'Transtornos mentais e comportamentais devidos ao uso de sedativos '
-        'e hipnóticos - transtorno mental ou comportamental não especificado',
+    'Transtornos mentais e comportamentais devidos ao uso de sedativos e '
+        'hipnóticos - transtorno mental ou comportamental não especificado',
     null,
     null,
     null,
@@ -6982,8 +6980,7 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'F153',
     'Transtornos mentais e comportamentais devidos ao uso de outros '
-        'estimulantes, inclusive a cafeína - síndrome [estado] de '
-        'abstinência',
+        'estimulantes, inclusive a cafeína - síndrome [estado] de abstinência',
     null,
     null,
     null,
@@ -7016,8 +7013,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'F157',
     'Transtornos mentais e comportamentais devidos ao uso de outros '
-        'estimulantes, inclusive a cafeína - transtorno psicótico residual '
-        'ou de instalação tardia',
+        'estimulantes, inclusive a cafeína - transtorno psicótico residual ou '
+        'de instalação tardia',
     null,
     null,
     null,
@@ -7042,81 +7039,80 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'F160',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'alucinógenos - intoxicação aguda',
+    'Transtornos mentais e comportamentais devidos ao uso de alucinógenos '
+        '- intoxicação aguda',
     null,
     null,
     null,
   ),
   (
     'F161',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'alucinógenos - uso nocivo para a saúde',
+    'Transtornos mentais e comportamentais devidos ao uso de alucinógenos '
+        '- uso nocivo para a saúde',
     null,
     null,
     null,
   ),
   (
     'F162',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'alucinógenos - síndrome de dependência',
+    'Transtornos mentais e comportamentais devidos ao uso de alucinógenos '
+        '- síndrome de dependência',
     null,
     null,
     null,
   ),
   (
     'F163',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'alucinógenos - síndrome [estado] de abstinência',
+    'Transtornos mentais e comportamentais devidos ao uso de alucinógenos '
+        '- síndrome [estado] de abstinência',
     null,
     null,
     null,
   ),
   (
     'F164',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'alucinógenos - síndrome de abstinência com delirium',
+    'Transtornos mentais e comportamentais devidos ao uso de alucinógenos '
+        '- síndrome de abstinência com delirium',
     null,
     null,
     null,
   ),
   (
     'F165',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'alucinógenos - transtorno psicótico',
+    'Transtornos mentais e comportamentais devidos ao uso de alucinógenos '
+        '- transtorno psicótico',
     null,
     null,
     null,
   ),
   (
     'F166',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'alucinógenos - síndrome amnésica',
+    'Transtornos mentais e comportamentais devidos ao uso de alucinógenos '
+        '- síndrome amnésica',
     null,
     null,
     null,
   ),
   (
     'F167',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'alucinógenos - transtorno psicótico residual ou de instalação '
-        'tardia',
+    'Transtornos mentais e comportamentais devidos ao uso de alucinógenos '
+        '- transtorno psicótico residual ou de instalação tardia',
     null,
     null,
     null,
   ),
   (
     'F168',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'alucinógenos - outros transtornos mentais ou comportamentais',
+    'Transtornos mentais e comportamentais devidos ao uso de alucinógenos '
+        '- outros transtornos mentais ou comportamentais',
     null,
     null,
     null,
   ),
   (
     'F169',
-    'Transtornos mentais e comportamentais devidos ao uso de '
-        'alucinógenos - transtorno mental ou comportamental não especificado',
+    'Transtornos mentais e comportamentais devidos ao uso de alucinógenos '
+        '- transtorno mental ou comportamental não especificado',
     null,
     null,
     null,
@@ -7284,8 +7280,7 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'F190',
     'Transtornos mentais e comportamentais devidos ao uso de múltiplas '
-        'drogas e ao uso de outras substâncias psicoativas - intoxicação '
-        'aguda',
+        'drogas e ao uso de outras substâncias psicoativas - intoxicação aguda',
     null,
     null,
     null,
@@ -7293,8 +7288,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'F191',
     'Transtornos mentais e comportamentais devidos ao uso de múltiplas '
-        'drogas e ao uso de outras substâncias psicoativas - uso nocivo '
-        'para a saúde',
+        'drogas e ao uso de outras substâncias psicoativas - uso nocivo para '
+        'a saúde',
     null,
     null,
     null,
@@ -7338,8 +7333,7 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'F196',
     'Transtornos mentais e comportamentais devidos ao uso de múltiplas '
-        'drogas e ao uso de outras substâncias psicoativas - síndrome '
-        'amnésica',
+        'drogas e ao uso de outras substâncias psicoativas - síndrome amnésica',
     null,
     null,
     null,
@@ -7541,16 +7535,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'F332',
-    'Transtorno depressivo recorrente, episódio atual grave sem '
-        'sintomas psicóticos',
+    'Transtorno depressivo recorrente, episódio atual grave sem sintomas '
+        'psicóticos',
     null,
     null,
     null,
   ),
   (
     'F333',
-    'Transtorno depressivo recorrente, episódio atual grave com '
-        'sintomas psicóticos',
+    'Transtorno depressivo recorrente, episódio atual grave com sintomas '
+        'psicóticos',
     null,
     null,
     null,
@@ -7629,16 +7623,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'F421',
-    'Transtorno obsessivo-compulsivo com predominância de '
-        'comportamentos compulsivos [rituais obsessivos]',
+    'Transtorno obsessivo-compulsivo com predominância de comportamentos '
+        'compulsivos [rituais obsessivos]',
     null,
     null,
     null,
   ),
   (
     'F422',
-    'Transtorno obsessivo-compulsivo, forma mista, com idéias '
-        'obsessivas e comportamentos compulsivos',
+    'Transtorno obsessivo-compulsivo, forma mista, com idéias obsessivas '
+        'e comportamentos compulsivos',
     null,
     null,
     null,
@@ -7754,24 +7748,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'F530',
-    'Transtornos mentais e comportamentais leves associados ao '
-        'puerpério não classificados em outra parte',
+    'Transtornos mentais e comportamentais leves associados ao puerpério '
+        'não classificados em outra parte',
     null,
     'F',
     null,
   ),
   (
     'F531',
-    'Transtornos mentais e comportamentais graves associados ao '
-        'puerpério não classificados em outra parte',
+    'Transtornos mentais e comportamentais graves associados ao puerpério '
+        'não classificados em outra parte',
     null,
     'F',
     null,
   ),
   (
     'F538',
-    'Outros transtornos mentais e comportamentais associados ao '
-        'puerpério não classificados em outra parte',
+    'Outros transtornos mentais e comportamentais associados ao puerpério '
+        'não classificados em outra parte',
     null,
     'F',
     null,
@@ -7918,8 +7912,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'F688',
-    'Outros transtornos especificados da personalidade e do '
-        'comportamento do adulto',
+    'Outros transtornos especificados da personalidade e do comportamento '
+        'do adulto',
     null,
     null,
     'N',
@@ -8269,8 +8263,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('F951', 'Tique motor ou vocal crônico', null, null, 'N'),
   (
     'F952',
-    'Tiques vocais e motores múltiplos combinados [doença de Gilles de '
-        'la Tourette]',
+    'Tiques vocais e motores múltiplos combinados [doença de Gilles de la '
+        'Tourette]',
     null,
     null,
     'N',
@@ -8330,8 +8324,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('G021', 'Meningite em micoses', '*', null, null),
   (
     'G028',
-    'Meningite em outras doenças infecciosas e parasitárias '
-        'classificadas em outra parte',
+    'Meningite em outras doenças infecciosas e parasitárias classificadas '
+        'em outra parte',
     '*',
     null,
     null,
@@ -8345,8 +8339,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('G041', 'Paraplegia espástica tropical', null, null, null),
   (
     'G042',
-    'Meningoencefalite e meningomielite bacterianas não classificadas '
-        'em outra parte',
+    'Meningoencefalite e meningomielite bacterianas não classificadas em '
+        'outra parte',
     null,
     null,
     null,
@@ -8377,8 +8371,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'G052',
-    'Encefalite, mielite e encefalomielite em outras doenças '
-        'infecciosas e parasitárias classificadas em outra parte',
+    'Encefalite, mielite e encefalomielite em outras doenças infecciosas '
+        'e parasitárias classificadas em outra parte',
     '*',
     null,
     null,
@@ -8470,16 +8464,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'G132',
-    'Atrofia sistêmica que afeta primariamente o sistema nervoso '
-        'central no mixedema',
+    'Atrofia sistêmica que afeta primariamente o sistema nervoso central '
+        'no mixedema',
     '*',
     null,
     null,
   ),
   (
     'G138',
-    'Atrofia sistêmica que afeta primariamente o sistema nervoso '
-        'central em outras doenças classificadas em outra parte',
+    'Atrofia sistêmica que afeta primariamente o sistema nervoso central '
+        'em outras doenças classificadas em outra parte',
     '*',
     null,
     null,
@@ -8614,8 +8608,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'G328',
-    'Outros transtornos degenerativos especificados do sistema nervoso '
-        'em doenças classificadas em outra parte',
+    'Outros transtornos degenerativos especificados do sistema nervoso em '
+        'doenças classificadas em outra parte',
     '*',
     null,
     null,
@@ -9170,8 +9164,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('G939', 'Transtorno não especificado do encéfalo', null, null, null),
   (
     'G940',
-    'Hidrocefalia em doenças infecciosas e parasitárias classificadas '
-        'em outra parte',
+    'Hidrocefalia em doenças infecciosas e parasitárias classificadas em '
+        'outra parte',
     '*',
     null,
     null,
@@ -9315,8 +9309,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('H029', 'Transtorno não especificado da pálpebra', null, null, 'N'),
   (
     'H030',
-    'Infestação parasitária da pálpebra em doenças classificadas em '
-        'outra parte',
+    'Infestação parasitária da pálpebra em doenças classificadas em outra '
+        'parte',
     '*',
     null,
     null,
@@ -9359,8 +9353,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('H054', 'Enoftalmia', null, null, null),
   (
     'H055',
-    'Corpo estranho (antigo) retido conseqüente a ferimento perfurante '
-        'da órbita',
+    'Corpo estranho (antigo) retido conseqüente a ferimento perfurante da '
+        'órbita',
     null,
     null,
     null,
@@ -9413,8 +9407,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('H130', 'Infestação por filárias na conjuntiva', '*', null, null),
   (
     'H131',
-    'Conjuntivite em doenças infecciosas e parasitárias classificadas '
-        'em outra parte',
+    'Conjuntivite em doenças infecciosas e parasitárias classificadas em '
+        'outra parte',
     '*',
     null,
     null,
@@ -9542,8 +9536,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'H220',
-    'Iridociclite em doenças infecciosas e parasitárias classificadas '
-        'em outra parte',
+    'Iridociclite em doenças infecciosas e parasitárias classificadas em '
+        'outra parte',
     '*',
     null,
     null,
@@ -10231,16 +10225,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('H939', 'Transtorno não especificado do ouvido', null, null, 'N'),
   (
     'H940',
-    'Neurite acústica em doenças infecciosas e parasitárias '
-        'classificadas em outra parte',
+    'Neurite acústica em doenças infecciosas e parasitárias classificadas '
+        'em outra parte',
     '*',
     null,
     null,
   ),
   (
     'H948',
-    'Outros transtornos especificados do ouvido em doenças '
-        'classificadas em outra parte',
+    'Outros transtornos especificados do ouvido em doenças classificadas '
+        'em outra parte',
     '*',
     null,
     null,
@@ -10530,8 +10524,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'I235',
-    'Ruptura de músculos papilares como complicação atual subseqüente '
-        'ao infarto agudo do miocárdio',
+    'Ruptura de músculos papilares como complicação atual subseqüente ao '
+        'infarto agudo do miocárdio',
     null,
     null,
     null,
@@ -10763,8 +10757,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'I398',
-    'Endocardite, de valva não especificada, em doenças classificadas '
-        'em outra parte',
+    'Endocardite, de valva não especificada, em doenças classificadas em '
+        'outra parte',
     '*',
     null,
     null,
@@ -11538,8 +11532,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'I988',
-    'Outros transtornos especificados do aparelho circulatório em '
-        'doenças classificadas em outra parte',
+    'Outros transtornos especificados do aparelho circulatório em doenças '
+        'classificadas em outra parte',
     '*',
     null,
     null,
@@ -11987,8 +11981,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'J680',
-    'Bronquite e pneumonite devida a produtos químicos, gases, fumaças '
-        'e vapores',
+    'Bronquite e pneumonite devida a produtos químicos, gases, fumaças e '
+        'vapores',
     null,
     null,
     null,
@@ -12010,16 +12004,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'J683',
-    'Outras afecções respiratórias agudas e subagudas devidas a '
-        'produtos químicos, gases, fumaças e vapores',
+    'Outras afecções respiratórias agudas e subagudas devidas a produtos '
+        'químicos, gases, fumaças e vapores',
     null,
     null,
     null,
   ),
   (
     'J684',
-    'Afecções respiratórias crônicas devidas a produtos químicos, '
-        'gases, fumaças e vapores',
+    'Afecções respiratórias crônicas devidas a produtos químicos, gases, '
+        'fumaças e vapores',
     null,
     null,
     null,
@@ -12377,8 +12371,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'K089',
-    'Transtorno dos dentes e de suas estruturas de sustentação, sem '
-        'outra especificação',
+    'Transtorno dos dentes e de suas estruturas de sustentação, sem outra '
+        'especificação',
     null,
     null,
     'N',
@@ -12694,8 +12688,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'K286',
-    'Úlcera gastrojejunal - crônica ou não especificada com hemorragia '
-        'e perfuração',
+    'Úlcera gastrojejunal - crônica ou não especificada com hemorragia e '
+        'perfuração',
     null,
     null,
     null,
@@ -12986,16 +12980,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'K574',
-    'Doença diverticular concomitante dos intestinos delgado e grosso '
-        'com perfuração e abscesso',
+    'Doença diverticular concomitante dos intestinos delgado e grosso com '
+        'perfuração e abscesso',
     null,
     null,
     null,
   ),
   (
     'K575',
-    'Doença diverticular concomitante dos intestinos delgado e grosso '
-        'sem perfuração ou abscesso',
+    'Doença diverticular concomitante dos intestinos delgado e grosso sem '
+        'perfuração ou abscesso',
     null,
     null,
     null,
@@ -13091,8 +13085,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('K673', 'Peritonite tuberculosa', '*', null, null),
   (
     'K678',
-    'Outras formas de comprometimento do peritônio em doenças '
-        'infecciosas classificadas em outra parte',
+    'Outras formas de comprometimento do peritônio em doenças infecciosas '
+        'classificadas em outra parte',
     '*',
     null,
     null,
@@ -13677,8 +13671,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'L251',
-    'Dermatite de contato não especificada devida a drogas em contato '
-        'com a pele',
+    'Dermatite de contato não especificada devida a drogas em contato com '
+        'a pele',
     null,
     null,
     'N',
@@ -13699,8 +13693,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'L254',
-    'Dermatite de contato não especificada devida a alimentos em '
-        'contato com a pele',
+    'Dermatite de contato não especificada devida a alimentos em contato '
+        'com a pele',
     null,
     null,
     'N',
@@ -13925,8 +13919,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'L599',
-    'Afecções da pele e do tecido subcutâneo relacionadas com a '
-        'radiação, não especificadas',
+    'Afecções da pele e do tecido subcutâneo relacionadas com a radiação, '
+        'não especificadas',
     null,
     null,
     'N',
@@ -13966,8 +13960,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('L652', 'Alopécia mucinosa', null, null, 'N'),
   (
     'L658',
-    'Outras formas, especificadas, não cicatriciais, de perda de '
-        'cabelos ou pêlos',
+    'Outras formas, especificadas, não cicatriciais, de perda de cabelos '
+        'ou pêlos',
     null,
     null,
     'N',
@@ -14310,8 +14304,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('M031', 'Artropatia pós-infecciosa na sífilis', '*', null, null),
   (
     'M032',
-    'Outras artropatias pós-infecciosas em doenças classificadas em '
-        'outra parte',
+    'Outras artropatias pós-infecciosas em doenças classificadas em outra '
+        'parte',
     '*',
     null,
     null,
@@ -14970,8 +14964,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('M601', 'Miosite intersticial', null, null, 'N'),
   (
     'M602',
-    'Granuloma de corpo estranho no tecido mole não classificado em '
-        'outra parte',
+    'Granuloma de corpo estranho no tecido mole não classificado em outra '
+        'parte',
     null,
     null,
     'N',
@@ -15027,8 +15021,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'M631',
-    'Miosite em doenças infecciosas causadas por protozoários e '
-        'parasitas classificadas em outra parte',
+    'Miosite em doenças infecciosas causadas por protozoários e parasitas '
+        'classificadas em outra parte',
     '*',
     null,
     null,
@@ -15096,8 +15090,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'M688',
-    'Outros transtornos de sinóvias e de tendões em doenças '
-        'classificadas em outra parte',
+    'Outros transtornos de sinóvias e de tendões em doenças classificadas '
+        'em outra parte',
     '*',
     null,
     null,
@@ -15145,8 +15139,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('M731', 'Bursite sifilítica', '*', null, null),
   (
     'M738',
-    'Outros transtornos dos tecidos moles em outras doenças '
-        'classificadas em outra parte',
+    'Outros transtornos dos tecidos moles em outras doenças classificadas '
+        'em outra parte',
     '*',
     null,
     null,
@@ -15496,8 +15490,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('M965', 'Escoliose pós-radiação', null, null, null),
   (
     'M966',
-    'Fratura de osso subsequente a implante ortopédico, prótese '
-        'articular ou placa óssea',
+    'Fratura de osso subsequente a implante ortopédico, prótese articular '
+        'ou placa óssea',
     null,
     null,
     null,
@@ -15567,8 +15561,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'N003',
-    'Síndrome nefrítica aguda - glomerulonefrite proliferativa '
-        'mesangial difusa',
+    'Síndrome nefrítica aguda - glomerulonefrite proliferativa mesangial '
+        'difusa',
     null,
     null,
     null,
@@ -15606,8 +15600,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('N009', 'Síndrome nefrítica aguda - não especificada', null, null, null),
   (
     'N010',
-    'Síndrome nefrítica rapidamente progressiva - anormalidade '
-        'glomerular minor',
+    'Síndrome nefrítica rapidamente progressiva - anormalidade glomerular '
+        'minor',
     null,
     null,
     null,
@@ -15661,8 +15655,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'N017',
-    'Síndrome nefrítica rapidamente progressiva - glomerulonefrite '
-        'difusa em crescente',
+    'Síndrome nefrítica rapidamente progressiva - glomerulonefrite difusa '
+        'em crescente',
     null,
     null,
     null,
@@ -15705,16 +15699,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'N023',
-    'Hematúria recidivante e persistente - glomerulonefrite '
-        'proliferativa mesangial difusa',
+    'Hematúria recidivante e persistente - glomerulonefrite proliferativa '
+        'mesangial difusa',
     null,
     null,
     null,
   ),
   (
     'N024',
-    'Hematúria recidivante e persistente - glomerulonefrite '
-        'proliferativa endocapilar difusa',
+    'Hematúria recidivante e persistente - glomerulonefrite proliferativa '
+        'endocapilar difusa',
     null,
     null,
     null,
@@ -15886,16 +15880,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'N053',
-    'Síndrome nefrítica não especificada - glomerulonefrite '
-        'proliferativa mesangial difusa',
+    'Síndrome nefrítica não especificada - glomerulonefrite proliferativa '
+        'mesangial difusa',
     null,
     null,
     null,
   ),
   (
     'N054',
-    'Síndrome nefrítica não especificada - glomerulonefrite '
-        'proliferativa endocapilar difusa',
+    'Síndrome nefrítica não especificada - glomerulonefrite proliferativa '
+        'endocapilar difusa',
     null,
     null,
     null,
@@ -16321,8 +16315,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'N228',
-    'Calculose do trato urinário em outras doenças classificadas em '
-        'outra parte',
+    'Calculose do trato urinário em outras doenças classificadas em outra '
+        'parte',
     '*',
     null,
     null,
@@ -16584,8 +16578,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'N511',
-    'Transtornos do testículo e do epidídimo em doenças classificadas '
-        'em outra parte',
+    'Transtornos do testículo e do epidídimo em doenças classificadas em '
+        'outra parte',
     '*',
     'M',
     null,
@@ -16658,8 +16652,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('N744', 'Infecção pélvica feminina por clamídia', '*', 'F', null),
   (
     'N748',
-    'Inflamação pélvica feminina em outras doenças classificadas em '
-        'outra parte',
+    'Inflamação pélvica feminina em outras doenças classificadas em outra '
+        'parte',
     '*',
     'F',
     null,
@@ -16700,8 +16694,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'N778',
-    'Ulceração e inflamação vulvovaginais em outras doenças '
-        'classificadas em outra parte',
+    'Ulceração e inflamação vulvovaginais em outras doenças classificadas '
+        'em outra parte',
     '*',
     'F',
     null,
@@ -16766,8 +16760,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('N837', 'Hematoma do ligamento largo', null, 'F', null),
   (
     'N838',
-    'Outros transtornos não-inflamatórios do ovário, da trompa de '
-        'Falópio e do ligamento largo',
+    'Outros transtornos não-inflamatórios do ovário, da trompa de Falópio '
+        'e do ligamento largo',
     null,
     'F',
     null,
@@ -17086,8 +17080,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O031',
-    'Aborto espontâneo - incompleto, complicado por hemorragia '
-        'excessiva ou tardia',
+    'Aborto espontâneo - incompleto, complicado por hemorragia excessiva '
+        'ou tardia',
     null,
     'F',
     null,
@@ -17249,8 +17243,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O053',
-    'Outros tipos de aborto - incompleto, com outras complicações ou '
-        'com complicações não especificadas',
+    'Outros tipos de aborto - incompleto, com outras complicações ou com '
+        'complicações não especificadas',
     null,
     'F',
     null,
@@ -17326,8 +17320,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O063',
-    'Aborto não especificado - incompleto, com outras complicações ou '
-        'com complicações não especificadas',
+    'Aborto não especificado - incompleto, com outras complicações ou com '
+        'complicações não especificadas',
     null,
     'F',
     null,
@@ -17419,8 +17413,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'O075',
     'Outras formas, e as não especificadas, de falha na provocação de '
-        'aborto, complicadas por infecção do trato genital e por infecção '
-        'dos órgãos pélvicos',
+        'aborto, complicadas por infecção do trato genital e por infecção dos '
+        'órgãos pélvicos',
     null,
     'F',
     null,
@@ -17444,8 +17438,7 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'O078',
     'Outras formas, e as não especificadas, de falha na provocação de '
-        'aborto, com outras complicações ou com complicações não '
-        'especificadas',
+        'aborto, com outras complicações ou com complicações não especificadas',
     null,
     'F',
     null,
@@ -17460,8 +17453,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O080',
-    'Infecção do trato genital e dos órgãos pélvicos conseqüente a '
-        'aborto e gravidez ectópica e molar',
+    'Infecção do trato genital e dos órgãos pélvicos conseqüente a aborto '
+        'e gravidez ectópica e molar',
     null,
     'F',
     null,
@@ -17497,8 +17490,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O085',
-    'Distúrbios metabólicos conseqüentes a aborto e a gravidez ectópica '
-        'e molar',
+    'Distúrbios metabólicos conseqüentes a aborto e a gravidez ectópica e '
+        'molar',
     null,
     'F',
     null,
@@ -17528,24 +17521,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O089',
-    'Complicações conseqüentes a aborto e gravidez ectópica e molar, '
-        'não especificadas',
+    'Complicações conseqüentes a aborto e gravidez ectópica e molar, não '
+        'especificadas',
     null,
     'F',
     null,
   ),
   (
     'O100',
-    'Hipertensão essencial pré-existente complicando a gravidez, o '
-        'parto e o puerpério',
+    'Hipertensão essencial pré-existente complicando a gravidez, o parto '
+        'e o puerpério',
     null,
     'F',
     null,
   ),
   (
     'O101',
-    'Doença cardíaca hipertensiva pré-existente complicando a gravidez, '
-        'o parto e o puerpério',
+    'Doença cardíaca hipertensiva pré-existente complicando a gravidez, o '
+        'parto e o puerpério',
     null,
     'F',
     null,
@@ -17568,16 +17561,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O104',
-    'Hipertensão secundária pré-existente complicando a gravidez, o '
-        'parto e o puerpério',
+    'Hipertensão secundária pré-existente complicando a gravidez, o parto '
+        'e o puerpério',
     null,
     'F',
     null,
   ),
   (
     'O109',
-    'Hipertensão pré-existente não especificada, complicando a '
-        'gravidez, o parto e o puerpério',
+    'Hipertensão pré-existente não especificada, complicando a gravidez, '
+        'o parto e o puerpério',
     null,
     'F',
     null,
@@ -17742,16 +17735,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O281',
-    'Achados bioquímicos anormais do rastreamento ["screening"] '
-        'antenatal da mãe',
+    'Achados bioquímicos anormais do rastreamento ["screening"] antenatal '
+        'da mãe',
     null,
     'F',
     null,
   ),
   (
     'O282',
-    'Achados citológicos anormais do rastreamento ["screening"] '
-        'antenatal da mãe',
+    'Achados citológicos anormais do rastreamento ["screening"] antenatal '
+        'da mãe',
     null,
     'F',
     null,
@@ -17789,8 +17782,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O289',
-    'Achados anormais do rastreamento ["screening"] antenatal da mãe, '
-        'não especificados',
+    'Achados anormais do rastreamento ["screening"] antenatal da mãe, não '
+        'especificados',
     null,
     'F',
     null,
@@ -17826,8 +17819,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O294',
-    'Cefaléia causada por anestesia raquidiana ou peridural '
-        'administradas durante a gravidez',
+    'Cefaléia causada por anestesia raquidiana ou peridural administradas '
+        'durante a gravidez',
     null,
     'F',
     null,
@@ -17940,8 +17933,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O328',
-    'Assistência prestada à mãe por outras formas de apresentação '
-        'anormal do feto',
+    'Assistência prestada à mãe por outras formas de apresentação anormal '
+        'do feto',
     null,
     'F',
     null,
@@ -17956,8 +17949,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O330',
-    'Assistência prestada à mãe por uma desproporção devida à '
-        'deformidade da pelve óssea materna',
+    'Assistência prestada à mãe por uma desproporção devida à deformidade '
+        'da pelve óssea materna',
     null,
     'F',
     null,
@@ -18098,8 +18091,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O349',
-    'Assistência prestada à mãe por anormalidade de órgãos pélvicos, '
-        'não especificada',
+    'Assistência prestada à mãe por anormalidade de órgãos pélvicos, não '
+        'especificada',
     null,
     'F',
     null,
@@ -18129,8 +18122,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O353',
-    'Assistência prestada à mãe por lesão fetal (suspeitada) causada '
-        'por doença viral materna',
+    'Assistência prestada à mãe por lesão fetal (suspeitada) causada por '
+        'doença viral materna',
     null,
     'F',
     null,
@@ -18145,32 +18138,32 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O355',
-    'Assistência prestada à mãe por lesão fetal (suspeitada) causada '
-        'por drogas',
+    'Assistência prestada à mãe por lesão fetal (suspeitada) causada por '
+        'drogas',
     null,
     'F',
     null,
   ),
   (
     'O356',
-    'Assistência prestada à mãe por lesão fetal (suspeitada) causada '
-        'por radiação',
+    'Assistência prestada à mãe por lesão fetal (suspeitada) causada por '
+        'radiação',
     null,
     'F',
     null,
   ),
   (
     'O357',
-    'Assistência prestada à mãe por lesão fetal (suspeitada) causada '
-        'por outros procedimentos médicos',
+    'Assistência prestada à mãe por lesão fetal (suspeitada) causada por '
+        'outros procedimentos médicos',
     null,
     'F',
     null,
   ),
   (
     'O358',
-    'Assistência prestada à mãe por outras anormalidades ou lesões '
-        'fetais (suspeitadas)',
+    'Assistência prestada à mãe por outras anormalidades ou lesões fetais '
+        '(suspeitadas)',
     null,
     'F',
     null,
@@ -18276,8 +18269,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O422',
-    'Ruptura prematura de membranas, com trabalho de parto retardado '
-        'por terapêutica',
+    'Ruptura prematura de membranas, com trabalho de parto retardado por '
+        'terapêutica',
     null,
     'F',
     null,
@@ -18564,8 +18557,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('O679', 'Hemorragia intraparto não especificada', null, 'F', null),
   (
     'O680',
-    'Trabalho de parto e parto complicados por anormalidade da '
-        'freqüência cardíaca fetal',
+    'Trabalho de parto e parto complicados por anormalidade da freqüência '
+        'cardíaca fetal',
     null,
     'F',
     null,
@@ -18579,16 +18572,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O682',
-    'Trabalho de parto e parto complicados por anormalidade na '
-        'freqüência cardíaca fetal com mecônio no líquido amniótico',
+    'Trabalho de parto e parto complicados por anormalidade na freqüência '
+        'cardíaca fetal com mecônio no líquido amniótico',
     null,
     'F',
     null,
   ),
   (
     'O683',
-    'Trabalho de parto e parto complicados por evidências bioquímicas '
-        'de sofrimento fetal',
+    'Trabalho de parto e parto complicados por evidências bioquímicas de '
+        'sofrimento fetal',
     null,
     'F',
     null,
@@ -18744,8 +18737,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O740',
-    'Pneumonite aspirativa devida a anestesia durante o trabalho de '
-        'parto e o parto',
+    'Pneumonite aspirativa devida a anestesia durante o trabalho de parto '
+        'e o parto',
     null,
     'F',
     null,
@@ -18768,8 +18761,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O743',
-    'Complicações do sistema nervoso central devidas a anestesia '
-        'durante o trabalho de parto e no parto',
+    'Complicações do sistema nervoso central devidas a anestesia durante '
+        'o trabalho de parto e no parto',
     null,
     'F',
     null,
@@ -18783,16 +18776,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O745',
-    'Cefaléia pós-anestesia raquidiana e peridural, durante o trabalho '
-        'de parto e parto',
+    'Cefaléia pós-anestesia raquidiana e peridural, durante o trabalho de '
+        'parto e parto',
     null,
     'F',
     null,
   ),
   (
     'O746',
-    'Outras complicações de anestesia raquidiana ou peridural, durante '
-        'o trabalho de parto e parto',
+    'Outras complicações de anestesia raquidiana ou peridural, durante o '
+        'trabalho de parto e parto',
     null,
     'F',
     null,
@@ -19027,8 +19020,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O895',
-    'Outras complicações de anestesia raquidiana ou peridural, durante '
-        'o puerpério',
+    'Outras complicações de anestesia raquidiana ou peridural, durante o '
+        'puerpério',
     null,
     'F',
     null,
@@ -19153,8 +19146,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O986',
-    'Doenças causadas por protozoários complicando a gravidez, o parto '
-        'e o puerpério',
+    'Doenças causadas por protozoários complicando a gravidez, o parto e '
+        'o puerpério',
     null,
     'F',
     null,
@@ -19209,16 +19202,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'O994',
-    'Doenças do aparelho circulatório complicando a gravidez, o parto e '
-        'o puerpério',
+    'Doenças do aparelho circulatório complicando a gravidez, o parto e o '
+        'puerpério',
     null,
     'F',
     null,
   ),
   (
     'O995',
-    'Doenças do aparelho respiratório complicando a gravidez, o parto e '
-        'o puerpério',
+    'Doenças do aparelho respiratório complicando a gravidez, o parto e o '
+        'puerpério',
     null,
     'F',
     null,
@@ -19256,16 +19249,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'P001',
-    'Feto e recém-nascido afetados por doenças maternas renais e das '
-        'vias urinárias',
+    'Feto e recém-nascido afetados por doenças maternas renais e das vias '
+        'urinárias',
     null,
     null,
     null,
   ),
   (
     'P002',
-    'Feto e recém-nascido afetados por doenças infecciosas e '
-        'parasitárias da mãe',
+    'Feto e recém-nascido afetados por doenças infecciosas e parasitárias '
+        'da mãe',
     null,
     null,
     null,
@@ -19376,8 +19369,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'P019',
-    'Feto e recém-nascido afetados por afecções maternas da gravidez, '
-        'não especificadas',
+    'Feto e recém-nascido afetados por afecções maternas da gravidez, não '
+        'especificadas',
     null,
     null,
     null,
@@ -19399,8 +19392,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'P022',
-    'Feto e recém-nascido afetados por outras anormalidades '
-        'morfológicas e funcionais da placenta e as não especificadas',
+    'Feto e recém-nascido afetados por outras anormalidades morfológicas '
+        'e funcionais da placenta e as não especificadas',
     null,
     null,
     null,
@@ -19450,8 +19443,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'P029',
-    'Feto e recém-nascido afetados por anormalidade não especificada '
-        'das membranas',
+    'Feto e recém-nascido afetados por anormalidade não especificada das '
+        'membranas',
     null,
     null,
     null,
@@ -19508,16 +19501,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'P038',
-    'Feto e recém-nascido afetados por outras complicações '
-        'especificadas do trabalho de parto e do parto',
+    'Feto e recém-nascido afetados por outras complicações especificadas '
+        'do trabalho de parto e do parto',
     null,
     null,
     null,
   ),
   (
     'P039',
-    'Feto e recém-nascido afetados por complicações não especificadas '
-        'do trabalho de parto e do parto',
+    'Feto e recém-nascido afetados por complicações não especificadas do '
+        'trabalho de parto e do parto',
     null,
     null,
     null,
@@ -19657,8 +19650,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('P104', 'Ruptura tentorial devida a traumatismo de parto', null, null, null),
   (
     'P108',
-    'Outras lacerações e hemorragias intracranianas devidas a '
-        'traumatismo de parto',
+    'Outras lacerações e hemorragias intracranianas devidas a traumatismo '
+        'de parto',
     null,
     null,
     null,
@@ -19800,8 +19793,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'P148',
-    'Outras lesões de outras partes do sistema nervoso periférico '
-        'devidas a traumatismo de parto',
+    'Outras lesões de outras partes do sistema nervoso periférico devidas '
+        'a traumatismo de parto',
     null,
     null,
     null,
@@ -19926,8 +19919,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('P253', 'Pneumopericárdio originado no período perinatal', null, null, null),
   (
     'P258',
-    'Outras afecções relacionadas com o enfisema intersticial '
-        'originadas no período perinatal',
+    'Outras afecções relacionadas com o enfisema intersticial originadas '
+        'no período perinatal',
     null,
     null,
     null,
@@ -20029,8 +20022,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'P299',
-    'Transtornos cardiovasculares não especificados originados no '
-        'período perinatal',
+    'Transtornos cardiovasculares não especificados originados no período '
+        'perinatal',
     null,
     null,
     null,
@@ -20056,8 +20049,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'P361',
-    'Septicemia do recém-nascido devida a outros estreptococos e aos '
-        'não especificados',
+    'Septicemia do recém-nascido devida a outros estreptococos e aos não '
+        'especificados',
     null,
     null,
     null,
@@ -20071,8 +20064,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'P363',
-    'Septicemia do recém-nascido devida a outros estafilococos e aos '
-        'não especificados',
+    'Septicemia do recém-nascido devida a outros estafilococos e aos não '
+        'especificados',
     null,
     null,
     null,
@@ -20294,8 +20287,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('P583', 'Icterícia neonatal devida a policitemia', null, null, null),
   (
     'P584',
-    'Icterícia neonatal devida a drogas ou toxinas transmitidas pela '
-        'mãe ou administradas ao recém-nascido',
+    'Icterícia neonatal devida a drogas ou toxinas transmitidas pela mãe '
+        'ou administradas ao recém-nascido',
     null,
     null,
     null,
@@ -20440,8 +20433,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'P719',
-    'Transtornos transitórios não especificados do metabolismo do '
-        'cálcio e do magnésio do período neonatal',
+    'Transtornos transitórios não especificados do metabolismo do cálcio '
+        'e do magnésio do período neonatal',
     null,
     null,
     null,
@@ -21617,8 +21610,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('Q553', 'Atresia do canal deferente', null, 'M', null),
   (
     'Q554',
-    'Outras malformações congênitas do canal deferente, do epidídimo, '
-        'das vesículas seminais e da próstata',
+    'Outras malformações congênitas do canal deferente, do epidídimo, das '
+        'vesículas seminais e da próstata',
     null,
     'M',
     null,
@@ -21893,8 +21886,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Q740',
-    'Outras malformações congênitas do(s) membro(s) superiores, '
-        'inclusive da cintura escapular',
+    'Outras malformações congênitas do(s) membro(s) superiores, inclusive '
+        'da cintura escapular',
     null,
     null,
     'N',
@@ -21902,8 +21895,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('Q741', 'Malformação congênita do joelho', null, null, 'N'),
   (
     'Q742',
-    'Outras malformações congênitas do(s) membro(s) inferiores, '
-        'inclusive da cintura pélvica',
+    'Outras malformações congênitas do(s) membro(s) inferiores, inclusive '
+        'da cintura pélvica',
     null,
     null,
     'N',
@@ -21989,8 +21982,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('Q777', 'Displasia espondiloepifisária', null, null, null),
   (
     'Q778',
-    'Outras osteocondrodisplasias com anomalias do crescimento dos '
-        'ossos longos e da coluna vertebral',
+    'Outras osteocondrodisplasias com anomalias do crescimento dos ossos '
+        'longos e da coluna vertebral',
     null,
     null,
     null,
@@ -22086,8 +22079,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('Q840', 'Alopécia congênita', null, null, 'N'),
   (
     'Q841',
-    'Alterações morfológicas congênitas dos cabelos não classificadas '
-        'em outra parte',
+    'Alterações morfológicas congênitas dos cabelos não classificadas em '
+        'outra parte',
     null,
     null,
     'N',
@@ -22150,8 +22143,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Q872',
-    'Síndromes com malformações congênitas afetando predominantemente '
-        'os membros',
+    'Síndromes com malformações congênitas afetando predominantemente os '
+        'membros',
     null,
     null,
     null,
@@ -23093,8 +23086,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'R834',
-    'Achados anormais no líquido cefalorraquidiano - achados '
-        'imunológicos anormais',
+    'Achados anormais no líquido cefalorraquidiano - achados imunológicos '
+        'anormais',
     null,
     null,
     null,
@@ -23109,16 +23102,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'R836',
-    'Achados anormais no líquido cefalorraquidiano - achados '
-        'citológicos anormais',
+    'Achados anormais no líquido cefalorraquidiano - achados citológicos '
+        'anormais',
     null,
     null,
     null,
   ),
   (
     'R837',
-    'Achados anormais no líquido cefalorraquidiano - achados '
-        'histológicos anormais',
+    'Achados anormais no líquido cefalorraquidiano - achados histológicos '
+        'anormais',
     null,
     null,
     null,
@@ -23140,24 +23133,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'R840',
-    'Achados anormais de material proveniente dos órgãos respiratórios '
-        'e do tórax - nível enzimático anormal',
+    'Achados anormais de material proveniente dos órgãos respiratórios e '
+        'do tórax - nível enzimático anormal',
     null,
     null,
     null,
   ),
   (
     'R841',
-    'Achados anormais de material proveniente dos órgãos respiratórios '
-        'e do tórax - nível hormonal anormal',
+    'Achados anormais de material proveniente dos órgãos respiratórios e '
+        'do tórax - nível hormonal anormal',
     null,
     null,
     null,
   ),
   (
     'R842',
-    'Achados anormais de material proveniente dos órgãos respiratórios '
-        'e do tórax - nível anormal de outras drogas, medicamentos e '
+    'Achados anormais de material proveniente dos órgãos respiratórios e '
+        'do tórax - nível anormal de outras drogas, medicamentos e '
         'substâncias biológicas',
     null,
     null,
@@ -23165,90 +23158,90 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'R843',
-    'Achados anormais de material proveniente dos órgãos respiratórios '
-        'e do tórax - nível anormal de substâncias cuja origem é '
-        'essencialmente não medicinal',
+    'Achados anormais de material proveniente dos órgãos respiratórios e '
+        'do tórax - nível anormal de substâncias cuja origem é essencialmente '
+        'não medicinal',
     null,
     null,
     null,
   ),
   (
     'R844',
-    'Achados anormais de material proveniente dos órgãos respiratórios '
-        'e do tórax - achados imunológicos anormais',
+    'Achados anormais de material proveniente dos órgãos respiratórios e '
+        'do tórax - achados imunológicos anormais',
     null,
     null,
     null,
   ),
   (
     'R845',
-    'Achados anormais de material proveniente dos órgãos respiratórios '
-        'e do tórax - achados microbiológicos anormais',
+    'Achados anormais de material proveniente dos órgãos respiratórios e '
+        'do tórax - achados microbiológicos anormais',
     null,
     null,
     null,
   ),
   (
     'R846',
-    'Achados anormais de material proveniente dos órgãos respiratórios '
-        'e do tórax - achados citológicos anormais',
+    'Achados anormais de material proveniente dos órgãos respiratórios e '
+        'do tórax - achados citológicos anormais',
     null,
     null,
     null,
   ),
   (
     'R847',
-    'Achados anormais de material proveniente dos órgãos respiratórios '
-        'e do tórax - achados histológicos anormais',
+    'Achados anormais de material proveniente dos órgãos respiratórios e '
+        'do tórax - achados histológicos anormais',
     null,
     null,
     null,
   ),
   (
     'R848',
-    'Achados anormais de material proveniente dos órgãos respiratórios '
-        'e do tórax - outros achados anormais',
+    'Achados anormais de material proveniente dos órgãos respiratórios e '
+        'do tórax - outros achados anormais',
     null,
     null,
     null,
   ),
   (
     'R849',
-    'Achados anormais de material proveniente dos órgãos respiratórios '
-        'e do tórax - achado anormal não especificado',
+    'Achados anormais de material proveniente dos órgãos respiratórios e '
+        'do tórax - achado anormal não especificado',
     null,
     null,
     null,
   ),
   (
     'R850',
-    'Achados anormais de material proveniente dos órgãos digestivos e '
-        'da cavidade abdominal - nível enzimático anormal',
+    'Achados anormais de material proveniente dos órgãos digestivos e da '
+        'cavidade abdominal - nível enzimático anormal',
     null,
     null,
     null,
   ),
   (
     'R851',
-    'Achados anormais de material proveniente dos órgãos digestivos e '
-        'da cavidade abdominal - nível hormonal anormal',
+    'Achados anormais de material proveniente dos órgãos digestivos e da '
+        'cavidade abdominal - nível hormonal anormal',
     null,
     null,
     null,
   ),
   (
     'R852',
-    'Achados anormais de material proveniente dos órgãos digestivos e '
-        'da cavidade abdominal - nível anormal de outras drogas, '
-        'medicamentos e substâncias biológicas',
+    'Achados anormais de material proveniente dos órgãos digestivos e da '
+        'cavidade abdominal - nível anormal de outras drogas, medicamentos e '
+        'substâncias biológicas',
     null,
     null,
     null,
   ),
   (
     'R853',
-    'Achados anormais de material proveniente dos órgãos digestivos e '
-        'da cavidade abdominal - nível anormal de substâncias cuja origem é '
+    'Achados anormais de material proveniente dos órgãos digestivos e da '
+        'cavidade abdominal - nível anormal de substâncias cuja origem é '
         'essencialmente não medicinal',
     null,
     null,
@@ -23256,48 +23249,48 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'R854',
-    'Achados anormais de material proveniente dos órgãos digestivos e '
-        'da cavidade abdominal - achados imunológicos anormais',
+    'Achados anormais de material proveniente dos órgãos digestivos e da '
+        'cavidade abdominal - achados imunológicos anormais',
     null,
     null,
     null,
   ),
   (
     'R855',
-    'Achados anormais de material proveniente dos órgãos digestivos e '
-        'da cavidade abdominal - achados microbiológicos anormais',
+    'Achados anormais de material proveniente dos órgãos digestivos e da '
+        'cavidade abdominal - achados microbiológicos anormais',
     null,
     null,
     null,
   ),
   (
     'R856',
-    'Achados anormais de material proveniente dos órgãos digestivos e '
-        'da cavidade abdominal - achados citológicos anormais',
+    'Achados anormais de material proveniente dos órgãos digestivos e da '
+        'cavidade abdominal - achados citológicos anormais',
     null,
     null,
     null,
   ),
   (
     'R857',
-    'Achados anormais de material proveniente dos órgãos digestivos e '
-        'da cavidade abdominal - achados histológicos anormais',
+    'Achados anormais de material proveniente dos órgãos digestivos e da '
+        'cavidade abdominal - achados histológicos anormais',
     null,
     null,
     null,
   ),
   (
     'R858',
-    'Achados anormais de material proveniente dos órgãos digestivos e '
-        'da cavidade abdominal - outros achados anormais',
+    'Achados anormais de material proveniente dos órgãos digestivos e da '
+        'cavidade abdominal - outros achados anormais',
     null,
     null,
     null,
   ),
   (
     'R859',
-    'Achados anormais de material proveniente dos órgãos digestivos e '
-        'da cavidade abdominal - achado anormal não especificado',
+    'Achados anormais de material proveniente dos órgãos digestivos e da '
+        'cavidade abdominal - achado anormal não especificado',
     null,
     null,
     null,
@@ -23551,8 +23544,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('R900', 'Lesão intracraniana ocupando espaço', null, null, null),
   (
     'R908',
-    'Outros resultados anormais de exames para diagnóstico por imagem '
-        'do sistema nervoso central',
+    'Outros resultados anormais de exames para diagnóstico por imagem do '
+        'sistema nervoso central',
     null,
     null,
     null,
@@ -23581,8 +23574,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'R931',
-    'Achados anormais de exames para diagnóstico por imagem do coração '
-        'e da circulação coronariana',
+    'Achados anormais de exames para diagnóstico por imagem do coração e '
+        'da circulação coronariana',
     null,
     null,
     null,
@@ -23695,8 +23688,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'R948',
-    'Resultados anormais de estudos de função de outros órgãos, '
-        'aparelhos e sistemas',
+    'Resultados anormais de estudos de função de outros órgãos, aparelhos '
+        'e sistemas',
     null,
     null,
     null,
@@ -24306,8 +24299,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'S333',
-    'Luxação de outras partes e das não especificadas da coluna lombar '
-        'e da pelve',
+    'Luxação de outras partes e das não especificadas da coluna lombar e '
+        'da pelve',
     null,
     null,
     null,
@@ -24371,8 +24364,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'S358',
-    'Traumatismo de outros vasos sangüíneos ao nível do abdome, do '
-        'dorso e da pelve',
+    'Traumatismo de outros vasos sangüíneos ao nível do abdome, do dorso '
+        'e da pelve',
     null,
     null,
     null,
@@ -24426,8 +24419,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'S381',
-    'Lesão por esmagamento de outras partes e de partes não '
-        'especificadas do abdome, do dorso e da pelve',
+    'Lesão por esmagamento de outras partes e de partes não especificadas '
+        'do abdome, do dorso e da pelve',
     null,
     null,
     null,
@@ -24441,8 +24434,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'S383',
-    'Amputação traumática de outras partes e de partes não '
-        'especificadas do abdome, do dorso e da pelve',
+    'Amputação traumática de outras partes e de partes não especificadas '
+        'do abdome, do dorso e da pelve',
     null,
     null,
     null,
@@ -24509,8 +24502,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('S417', 'Ferimentos múltiplos do ombro e do braço', null, null, null),
   (
     'S418',
-    'Ferimento de outras partes e de partes não especificadas da '
-        'cintura escapular',
+    'Ferimento de outras partes e de partes não especificadas da cintura '
+        'escapular',
     null,
     null,
     null,
@@ -24677,8 +24670,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'S469',
-    'Traumatismo de músculo e tendão não especificado ao nível do ombro '
-        'e do braço',
+    'Traumatismo de músculo e tendão não especificado ao nível do ombro e '
+        'do braço',
     null,
     null,
     null,
@@ -24874,8 +24867,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'S561',
-    'Traumatismo do músculo flexor e tendão de outro(s) dedo(s) ao '
-        'nível do antebraço',
+    'Traumatismo do músculo flexor e tendão de outro(s) dedo(s) ao nível '
+        'do antebraço',
     null,
     null,
     null,
@@ -24889,8 +24882,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'S563',
-    'Traumatismo dos músculos extensor ou abdutor e tendões do polegar '
-        'ao nível do antebraço',
+    'Traumatismo dos músculos extensor ou abdutor e tendões do polegar ao '
+        'nível do antebraço',
     null,
     null,
     null,
@@ -24919,8 +24912,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'S568',
-    'Traumatismo de outros músculos e tendões e dos não especificados '
-        'ao nível do antebraço',
+    'Traumatismo de outros músculos e tendões e dos não especificados ao '
+        'nível do antebraço',
     null,
     null,
     null,
@@ -25126,8 +25119,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'S660',
-    'Traumatismo do músculo flexor longo e tendão do polegar ao nível '
-        'do punho e da mão',
+    'Traumatismo do músculo flexor longo e tendão do polegar ao nível do '
+        'punho e da mão',
     null,
     null,
     null,
@@ -25166,8 +25159,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'S665',
-    'Traumatismo do músculo intrínseco e tendão de outro dedo ao nível '
-        'do punho e da mão',
+    'Traumatismo do músculo intrínseco e tendão de outro dedo ao nível do '
+        'punho e da mão',
     null,
     null,
     null,
@@ -25197,8 +25190,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'S669',
-    'Traumatismo de músculo e tendão não especificado ao nível do punho '
-        'e da mão',
+    'Traumatismo de músculo e tendão não especificado ao nível do punho e '
+        'da mão',
     null,
     null,
     null,
@@ -25387,8 +25380,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'S759',
-    'Traumatismo de vaso sangüíneo não especificado ao nível do quadril '
-        'e da coxa',
+    'Traumatismo de vaso sangüíneo não especificado ao nível do quadril e '
+        'da coxa',
     null,
     null,
     null,
@@ -25410,8 +25403,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'S763',
-    'Traumatismo do músculo e do tendão dos músculos posteriores ao '
-        'nível da coxa',
+    'Traumatismo do músculo e do tendão dos músculos posteriores ao nível '
+        'da coxa',
     null,
     null,
     null,
@@ -25744,8 +25737,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('S941', 'Traumatismo do nervo plantar interno (medial)', null, null, null),
   (
     'S942',
-    'Traumatismo nervo peronial [fibular] profundo ao nível do '
-        'tornozelo e do pé',
+    'Traumatismo nervo peronial [fibular] profundo ao nível do tornozelo '
+        'e do pé',
     null,
     null,
     null,
@@ -25797,8 +25790,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'S959',
-    'Traumatismo de vaso sangüíneo não especificado ao nível do '
-        'tornozelo e do pé',
+    'Traumatismo de vaso sangüíneo não especificado ao nível do tornozelo '
+        'e do pé',
     null,
     null,
     null,
@@ -25945,8 +25938,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('T010', 'Ferimentos envolvendo a cabeça com o pescoço', null, null, null),
   (
     'T011',
-    'Ferimentos envolvendo o tórax com o abdome, parte inferior do '
-        'dorso e da pelve',
+    'Ferimentos envolvendo o tórax com o abdome, parte inferior do dorso '
+        'e da pelve',
     null,
     null,
     null,
@@ -25967,8 +25960,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T016',
-    'Ferimentos envolvendo regiões múltiplas do(s) membro(s) '
-        'superior(es) com membro(s) inferior(es)',
+    'Ferimentos envolvendo regiões múltiplas do(s) membro(s) superior(es) '
+        'com membro(s) inferior(es)',
     null,
     null,
     null,
@@ -26050,8 +26043,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T031',
-    'Luxações, entorses e distensões envolvendo tórax com parte '
-        'inferior do dorso e da pelve',
+    'Luxações, entorses e distensões envolvendo tórax com parte inferior '
+        'do dorso e da pelve',
     null,
     null,
     null,
@@ -26160,8 +26153,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('T050', 'Amputação traumática de ambas as mãos', null, null, null),
   (
     'T051',
-    'Amputação traumática de uma mão e de um outro braço [qualquer '
-        'nível, exceto mão]',
+    'Amputação traumática de uma mão e de um outro braço [qualquer nível, '
+        'exceto mão]',
     null,
     null,
     null,
@@ -26250,8 +26243,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T065',
-    'Traumatismos de órgãos intratorácicos com órgãos intra-abdominais '
-        'e pélvicos',
+    'Traumatismos de órgãos intratorácicos com órgãos intra-abdominais e '
+        'pélvicos',
     null,
     null,
     null,
@@ -26290,8 +26283,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T094',
-    'Traumatismo de nervos, de raízes de nervos espinhais e de plexos '
-        'não especificados do tronco',
+    'Traumatismo de nervos, de raízes de nervos espinhais e de plexos não '
+        'especificados do tronco',
     null,
     null,
     null,
@@ -26355,24 +26348,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T113',
-    'Traumatismo de nervo não especificado do membro superior, nível '
-        'não especificado',
+    'Traumatismo de nervo não especificado do membro superior, nível não '
+        'especificado',
     null,
     null,
     null,
   ),
   (
     'T114',
-    'Traumatismo de vaso sangüíneo não especificado, do membro '
-        'superior, nível não especificado',
+    'Traumatismo de vaso sangüíneo não especificado, do membro superior, '
+        'nível não especificado',
     null,
     null,
     null,
   ),
   (
     'T115',
-    'Traumatismo de músculo e tendão não especificado do membro '
-        'superior, nível não especificado',
+    'Traumatismo de músculo e tendão não especificado do membro superior, '
+        'nível não especificado',
     null,
     null,
     null,
@@ -26430,8 +26423,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T133',
-    'Traumatismo de nervo não especificado de membro inferior, nível '
-        'não especificado',
+    'Traumatismo de nervo não especificado de membro inferior, nível não '
+        'especificado',
     null,
     null,
     null,
@@ -26446,8 +26439,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T135',
-    'Traumatismo de músculo e tendão não especificado de membro '
-        'inferior, nível não especificado',
+    'Traumatismo de músculo e tendão não especificado de membro inferior, '
+        'nível não especificado',
     null,
     null,
     null,
@@ -26695,8 +26688,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T224',
-    'Corrosão do ombro e do membro superior, exceto punho e mão, grau '
-        'não especificado',
+    'Corrosão do ombro e do membro superior, exceto punho e mão, grau não '
+        'especificado',
     null,
     null,
     null,
@@ -26711,8 +26704,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T226',
-    'Corrosão de segundo grau do ombro e do membro superior, exceto '
-        'punho e mão',
+    'Corrosão de segundo grau do ombro e do membro superior, exceto punho '
+        'e mão',
     null,
     null,
     null,
@@ -26755,8 +26748,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T241',
-    'Queimadura de primeiro grau do quadril e do membro inferior, '
-        'exceto tornozelo e do pé',
+    'Queimadura de primeiro grau do quadril e do membro inferior, exceto '
+        'tornozelo e do pé',
     null,
     null,
     'N',
@@ -26771,16 +26764,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T243',
-    'Queimadura de terceiro grau do quadril e do membro inferior, '
-        'exceto tornozelo e do pé',
+    'Queimadura de terceiro grau do quadril e do membro inferior, exceto '
+        'tornozelo e do pé',
     null,
     null,
     null,
   ),
   (
     'T244',
-    'Corrosão do quadril e do membro inferior, exceto tornozelo e do '
-        'pé, grau não especificado',
+    'Corrosão do quadril e do membro inferior, exceto tornozelo e do pé, '
+        'grau não especificado',
     null,
     null,
     null,
@@ -27173,8 +27166,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('T332', 'Geladura superficial do tórax', null, null, null),
   (
     'T333',
-    'Geladura superficial da parede abdominal, parte inferior do dorso '
-        'e da pelve',
+    'Geladura superficial da parede abdominal, parte inferior do dorso e '
+        'da pelve',
     null,
     null,
     null,
@@ -27261,8 +27254,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T353',
-    'Geladura, de grau não especificado, do tórax, abdome, parte '
-        'inferior do dorso e da pelve',
+    'Geladura, de grau não especificado, do tórax, abdome, parte inferior '
+        'do dorso e da pelve',
     null,
     null,
     null,
@@ -27405,8 +27398,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T388',
-    'Intoxicação por outros hormônios e substitutos sintéticos, e os '
-        'não especificados',
+    'Intoxicação por outros hormônios e substitutos sintéticos, e os não '
+        'especificados',
     null,
     null,
     null,
@@ -27437,8 +27430,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T398',
-    'Intoxicação por outros analgésicos não opiáceos e antipiréticos '
-        'não classificados em outra parte',
+    'Intoxicação por outros analgésicos não opiáceos e antipiréticos não '
+        'classificados em outra parte',
     null,
     null,
     null,
@@ -27573,8 +27566,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T436',
-    'Intoxicação por psicoestimulantes que potencialmente podem '
-        'provocar dependência',
+    'Intoxicação por psicoestimulantes que potencialmente podem provocar '
+        'dependência',
     null,
     null,
     null,
@@ -27604,8 +27597,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T442',
-    'Intoxicação por bloqueadores ganglionares não classificados em '
-        'outra parte',
+    'Intoxicação por bloqueadores ganglionares não classificados em outra '
+        'parte',
     null,
     null,
     null,
@@ -27620,16 +27613,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T444',
-    'Intoxicação por agonistas principalmente alfa-adrenorreceptores '
-        'não classificados em outra parte',
+    'Intoxicação por agonistas principalmente alfa-adrenorreceptores não '
+        'classificados em outra parte',
     null,
     null,
     null,
   ),
   (
     'T445',
-    'Intoxicação por agonistas principalmente beta-adrenorreceptores '
-        'não classificados em outra parte',
+    'Intoxicação por agonistas principalmente beta-adrenorreceptores não '
+        'classificados em outra parte',
     null,
     null,
     null,
@@ -27723,8 +27716,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T460',
-    'Intoxicação por glicosídeos estimulantes do coração e substâncias '
-        'de ação semelhante',
+    'Intoxicação por glicosídeos estimulantes do coração e substâncias de '
+        'ação semelhante',
     null,
     null,
     null,
@@ -27837,8 +27830,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T482',
-    'Intoxicação por outras substâncias e as não especificadas que '
-        'atuam sobre os músculos',
+    'Intoxicação por outras substâncias e as não especificadas que atuam '
+        'sobre os músculos',
     null,
     null,
     null,
@@ -27855,16 +27848,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T487',
-    'Intoxicação por outras substâncias e as não especificadas que '
-        'atuam primariamente sobre o aparelho respiratório',
+    'Intoxicação por outras substâncias e as não especificadas que atuam '
+        'primariamente sobre o aparelho respiratório',
     null,
     null,
     null,
   ),
   (
     'T490',
-    'Intoxicação por antifúngicos, antiinfecciosos e antiinflamatórios '
-        'de uso tópico, não classificados em outra parte',
+    'Intoxicação por antifúngicos, antiinfecciosos e antiinflamatórios de '
+        'uso tópico, não classificados em outra parte',
     null,
     null,
     null,
@@ -27964,8 +27957,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('T508', 'Intoxicação por agentes de diagnóstico', null, null, null),
   (
     'T509',
-    'Intoxicação por outras drogas, medicamentos e substâncias '
-        'biológicas e as não especificadas',
+    'Intoxicação por outras drogas, medicamentos e substâncias biológicas '
+        'e as não especificadas',
     null,
     null,
     null,
@@ -28012,8 +28005,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T539',
-    'Efeito tóxico de derivados halogênicos de hidrocarbonetos '
-        'alifáticos e aromáticos não especificados',
+    'Efeito tóxico de derivados halogênicos de hidrocarbonetos alifáticos '
+        'e aromáticos não especificados',
     null,
     null,
     null,
@@ -28188,8 +28181,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T64',
-    'Efeito tóxico da aflatoxina e de outras micotoxinas contaminantes '
-        'de alimentos',
+    'Efeito tóxico da aflatoxina e de outras micotoxinas contaminantes de '
+        'alimentos',
     null,
     null,
     null,
@@ -28350,8 +28343,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T801',
-    'Complicações vasculares subseqüentes à infusão, transfusão e '
-        'injeção terapêutica',
+    'Complicações vasculares subseqüentes à infusão, transfusão e injeção '
+        'terapêutica',
     null,
     null,
     null,
@@ -28431,8 +28424,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T816',
-    'Reação aguda à substância estranha deixada acidentalmente durante '
-        'um procedimento',
+    'Reação aguda à substância estranha deixada acidentalmente durante um '
+        'procedimento',
     null,
     null,
     null,
@@ -28513,8 +28506,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T828',
-    'Outras complicações de dispositivos protéticos, implantes e '
-        'enxertos cardíacos e vasculares',
+    'Outras complicações de dispositivos protéticos, implantes e enxertos '
+        'cardíacos e vasculares',
     null,
     null,
     null,
@@ -28557,8 +28550,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T834',
-    'Complicação mecânica de outros dispositivos protéticos, implantes '
-        'e enxertos do trato genital',
+    'Complicação mecânica de outros dispositivos protéticos, implantes e '
+        'enxertos do trato genital',
     null,
     null,
     null,
@@ -28581,8 +28574,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T838',
-    'Outras complicações de dispositivos protéticos, implantes e '
-        'enxertos geniturinários',
+    'Outras complicações de dispositivos protéticos, implantes e enxertos '
+        'geniturinários',
     null,
     null,
     null,
@@ -28604,8 +28597,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T841',
-    'Complicação mecânica de dispositivo de fixação interna de ossos '
-        'dos membros',
+    'Complicação mecânica de dispositivo de fixação interna de ossos dos '
+        'membros',
     null,
     null,
     null,
@@ -28657,8 +28650,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T848',
-    'Outras complicações de dispositivos protéticos, implantes e '
-        'enxertos ortopédicos internos',
+    'Outras complicações de dispositivos protéticos, implantes e enxertos '
+        'ortopédicos internos',
     null,
     null,
     null,
@@ -28680,8 +28673,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T851',
-    'Complicação mecânica de estimulador eletrônico implantado no '
-        'sistema nervoso',
+    'Complicação mecânica de estimulador eletrônico implantado no sistema '
+        'nervoso',
     null,
     null,
     null,
@@ -28689,8 +28682,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('T852', 'Complicação mecânica de lente intraocular', null, null, null),
   (
     'T853',
-    'Complicações mecânicas de outros dispositivos protéticos, '
-        'implantes e enxertos oculares',
+    'Complicações mecânicas de outros dispositivos protéticos, implantes '
+        'e enxertos oculares',
     null,
     null,
     null,
@@ -28704,16 +28697,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T855',
-    'Complicação mecânica de dispositivos protéticos, implante e '
-        'enxerto gastrointestinais',
+    'Complicação mecânica de dispositivos protéticos, implante e enxerto '
+        'gastrointestinais',
     null,
     null,
     null,
   ),
   (
     'T856',
-    'Complicação mecânica de outros dispositivos protéticos, implantes '
-        'e enxertos internos especificados',
+    'Complicação mecânica de outros dispositivos protéticos, implantes e '
+        'enxertos internos especificados',
     null,
     null,
     null,
@@ -28728,8 +28721,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'T858',
-    'Outras complicações de dispositivos protéticos, implantes e '
-        'enxertos internos não classificados em outra parte',
+    'Outras complicações de dispositivos protéticos, implantes e enxertos '
+        'internos não classificados em outra parte',
     null,
     null,
     null,
@@ -29197,50 +29190,50 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V030',
-    'Pedestre traumatizado em colisão com um automóvel [carro], "pick '
-        'up" ou caminhonete - acidente não-de-trânsito',
+    'Pedestre traumatizado em colisão com um automóvel [carro], "pick up" '
+        'ou caminhonete - acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V031',
-    'Pedestre traumatizado em colisão com um automóvel [carro], "pick '
-        'up" ou caminhonete - acidente de trânsito',
+    'Pedestre traumatizado em colisão com um automóvel [carro], "pick up" '
+        'ou caminhonete - acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V039',
-    'Pedestre traumatizado em colisão com um automóvel [carro], "pick '
-        'up" ou caminhonete - acidente não especificado se de trânsito ou '
-        'não de trânsito',
+    'Pedestre traumatizado em colisão com um automóvel [carro], "pick up" '
+        'ou caminhonete - acidente não especificado se de trânsito ou não de '
+        'trânsito',
     null,
     null,
     null,
   ),
   (
     'V040',
-    'Pedestre traumatizado em colisão com um veículo de transporte '
-        'pesado ou com um ônibus - acidente não-de-trânsito',
+    'Pedestre traumatizado em colisão com um veículo de transporte pesado '
+        'ou com um ônibus - acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V041',
-    'Pedestre traumatizado em colisão com um veículo de transporte '
-        'pesado ou com um ônibus - acidente de trânsito',
+    'Pedestre traumatizado em colisão com um veículo de transporte pesado '
+        'ou com um ônibus - acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V049',
-    'Pedestre traumatizado em colisão com um veículo de transporte '
-        'pesado ou com um ônibus - acidente não especificado se de trânsito '
-        'ou não de trânsito',
+    'Pedestre traumatizado em colisão com um veículo de transporte pesado '
+        'ou com um ônibus - acidente não especificado se de trânsito ou não '
+        'de trânsito',
     null,
     null,
     null,
@@ -29272,24 +29265,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V060',
-    'Pedestre traumatizado em colisão com outro veículo não-motorizado '
-        '- acidente não-de-trânsito',
+    'Pedestre traumatizado em colisão com outro veículo não-motorizado - '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V061',
-    'Pedestre traumatizado em colisão com outro veículo não-motorizado '
-        '- acidente de trânsito',
+    'Pedestre traumatizado em colisão com outro veículo não-motorizado - '
+        'acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V069',
-    'Pedestre traumatizado em colisão com outro veículo não-motorizado '
-        '- acidente não especificado se de trânsito ou não de trânsito',
+    'Pedestre traumatizado em colisão com outro veículo não-motorizado - '
+        'acidente não especificado se de trânsito ou não de trânsito',
     null,
     null,
     null,
@@ -29413,8 +29406,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V113',
-    'Ciclista traumatizado em colisão com outro veículo a pedal - '
-        'pessoa traumatizada ao subir ou descer do veículo',
+    'Ciclista traumatizado em colisão com outro veículo a pedal - pessoa '
+        'traumatizada ao subir ou descer do veículo',
     null,
     null,
     null,
@@ -29553,71 +29546,66 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V139',
     'Ciclista traumatizado em colisão com um automóvel, "pick up" ou '
-        'caminhonete - ciclista não especificado traumatizado em um '
-        'acidente de trânsito',
+        'caminhonete - ciclista não especificado traumatizado em um acidente '
+        'de trânsito',
     null,
     null,
     null,
   ),
   (
     'V140',
-    'Ciclista traumatizado em colisão com um veículo de transporte '
-        'pesado ou um ônibus - condutor traumatizado em acidente '
-        'não-de-trânsito',
+    'Ciclista traumatizado em colisão com um veículo de transporte pesado '
+        'ou um ônibus - condutor traumatizado em acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V141',
-    'Ciclista traumatizado em colisão com um veículo de transporte '
-        'pesado ou um ônibus - passageiro traumatizado em acidente '
-        'não-de-trânsito',
+    'Ciclista traumatizado em colisão com um veículo de transporte pesado '
+        'ou um ônibus - passageiro traumatizado em acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V142',
-    'Ciclista traumatizado em colisão com um veículo de transporte '
-        'pesado ou um ônibus - ciclista não especificado traumatizado em '
-        'acidente não-de-trânsito',
+    'Ciclista traumatizado em colisão com um veículo de transporte pesado '
+        'ou um ônibus - ciclista não especificado traumatizado em acidente '
+        'não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V143',
-    'Ciclista traumatizado em colisão com um veículo de transporte '
-        'pesado ou um ônibus - pessoa traumatizada ao subir ou descer do '
-        'veículo',
+    'Ciclista traumatizado em colisão com um veículo de transporte pesado '
+        'ou um ônibus - pessoa traumatizada ao subir ou descer do veículo',
     null,
     null,
     null,
   ),
   (
     'V144',
-    'Ciclista traumatizado em colisão com um veículo de transporte '
-        'pesado ou um ônibus - condutor traumatizado em um acidente de '
-        'trânsito',
+    'Ciclista traumatizado em colisão com um veículo de transporte pesado '
+        'ou um ônibus - condutor traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V145',
-    'Ciclista traumatizado em colisão com um veículo de transporte '
-        'pesado ou um ônibus - passageiro traumatizado em um acidente de '
-        'trânsito',
+    'Ciclista traumatizado em colisão com um veículo de transporte pesado '
+        'ou um ônibus - passageiro traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V149',
-    'Ciclista traumatizado em colisão com um veículo de transporte '
-        'pesado ou um ônibus - ciclista não especificado traumatizado em um '
-        'acidente de trânsito',
+    'Ciclista traumatizado em colisão com um veículo de transporte pesado '
+        'ou um ônibus - ciclista não especificado traumatizado em um acidente '
+        'de trânsito',
     null,
     null,
     null,
@@ -29674,65 +29662,64 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V159',
     'Ciclista traumatizado em colisão com um trem ou um veículo '
-        'ferroviário - ciclista não especificado traumatizado em um '
-        'acidente de trânsito',
+        'ferroviário - ciclista não especificado traumatizado em um acidente '
+        'de trânsito',
     null,
     null,
     null,
   ),
   (
     'V160',
-    'Ciclista traumatizado em colisão com outro veículo não-motorizado '
-        '- condutor traumatizado em acidente não-de-trânsito',
+    'Ciclista traumatizado em colisão com outro veículo não-motorizado - '
+        'condutor traumatizado em acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V161',
-    'Ciclista traumatizado em colisão com outro veículo não-motorizado '
-        '- passageiro traumatizado em acidente não-de-trânsito',
+    'Ciclista traumatizado em colisão com outro veículo não-motorizado - '
+        'passageiro traumatizado em acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V162',
-    'Ciclista traumatizado em colisão com outro veículo não-motorizado '
-        '- ciclista não especificado traumatizado em acidente '
-        'não-de-trânsito',
+    'Ciclista traumatizado em colisão com outro veículo não-motorizado - '
+        'ciclista não especificado traumatizado em acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V163',
-    'Ciclista traumatizado em colisão com outro veículo não-motorizado '
-        '- pessoa traumatizada ao subir ou descer do veículo',
+    'Ciclista traumatizado em colisão com outro veículo não-motorizado - '
+        'pessoa traumatizada ao subir ou descer do veículo',
     null,
     null,
     null,
   ),
   (
     'V164',
-    'Ciclista traumatizado em colisão com outro veículo não-motorizado '
-        '- condutor traumatizado em um acidente de trânsito',
+    'Ciclista traumatizado em colisão com outro veículo não-motorizado - '
+        'condutor traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V165',
-    'Ciclista traumatizado em colisão com outro veículo não-motorizado '
-        '- passageiro traumatizado em um acidente de trânsito',
+    'Ciclista traumatizado em colisão com outro veículo não-motorizado - '
+        'passageiro traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V169',
-    'Ciclista traumatizado em colisão com outro veículo não-motorizado '
-        '- ciclista não especificado traumatizado em um acidente de trânsito',
+    'Ciclista traumatizado em colisão com outro veículo não-motorizado - '
+        'ciclista não especificado traumatizado em um acidente de trânsito',
     null,
     null,
     null,
@@ -29851,16 +29838,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V190',
-    'Condutor traumatizado em colisão com outros veículos e com '
-        'veículos não especificados, a motor, em um acidente não-de-trânsito',
+    'Condutor traumatizado em colisão com outros veículos e com veículos '
+        'não especificados, a motor, em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V191',
-    'Passageiro traumatizado em colisão com outro veículos e com '
-        'veículos não especificados, a motor, em um acidente não-de-trânsito',
+    'Passageiro traumatizado em colisão com outro veículos e com veículos '
+        'não especificados, a motor, em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -29884,8 +29871,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V194',
-    'Condutor traumatizado em colisão com outros veículos e com '
-        'veículos não especificados, a motor, em um acidente de trânsito',
+    'Condutor traumatizado em colisão com outros veículos e com veículos '
+        'não especificados, a motor, em um acidente de trânsito',
     null,
     null,
     null,
@@ -29925,24 +29912,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V200',
-    'Motociclista traumatizado em colisão com um pedestre ou um animal '
-        '- condutor traumatizado em acidente não-de-trânsito',
+    'Motociclista traumatizado em colisão com um pedestre ou um animal - '
+        'condutor traumatizado em acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V201',
-    'Motociclista traumatizado em colisão com um pedestre ou um animal '
-        '- passageiro traumatizado em acidente não-de-trânsito',
+    'Motociclista traumatizado em colisão com um pedestre ou um animal - '
+        'passageiro traumatizado em acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V202',
-    'Motociclista traumatizado em colisão com um pedestre ou um animal '
-        '- motociclista não especificado traumatizado em acidente '
+    'Motociclista traumatizado em colisão com um pedestre ou um animal - '
+        'motociclista não especificado traumatizado em acidente '
         'não-de-trânsito',
     null,
     null,
@@ -29950,33 +29937,32 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V203',
-    'Motociclista traumatizado em colisão com um pedestre ou um animal '
-        '- pessoa traumatizado ao subir ou descer do veículo',
+    'Motociclista traumatizado em colisão com um pedestre ou um animal - '
+        'pessoa traumatizado ao subir ou descer do veículo',
     null,
     null,
     null,
   ),
   (
     'V204',
-    'Motociclista traumatizado em colisão com um pedestre ou um animal '
-        '- condutor traumatizado em um acidente de trânsito',
+    'Motociclista traumatizado em colisão com um pedestre ou um animal - '
+        'condutor traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V205',
-    'Motociclista traumatizado em colisão com um pedestre ou um animal '
-        '- passageiro traumatizado em um acidente de trânsito',
+    'Motociclista traumatizado em colisão com um pedestre ou um animal - '
+        'passageiro traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V209',
-    'Motociclista traumatizado em colisão com um pedestre ou um animal '
-        '- motociclista não especificado traumatizado em um acidente de '
-        'trânsito',
+    'Motociclista traumatizado em colisão com um pedestre ou um animal - '
+        'motociclista não especificado traumatizado em um acidente de trânsito',
     null,
     null,
     null,
@@ -30008,8 +29994,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V213',
-    'Motociclista traumatizado em colisão com um veículo a pedal - '
-        'pessoa traumatizado ao subir ou descer do veículo',
+    'Motociclista traumatizado em colisão com um veículo a pedal - pessoa '
+        'traumatizado ao subir ou descer do veículo',
     null,
     null,
     null,
@@ -30033,34 +30019,31 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V219',
     'Motociclista traumatizado em colisão com um veículo a pedal - '
-        'motociclista não especificado traumatizado em um acidente de '
-        'trânsito',
+        'motociclista não especificado traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V220',
-    'Motociclista traumatizado em colisão com um veículo a motor de '
-        'duas ou três rodas - condutor traumatizado em acidente '
-        'não-de-trânsito',
+    'Motociclista traumatizado em colisão com um veículo a motor de duas '
+        'ou três rodas - condutor traumatizado em acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V221',
-    'Motociclista traumatizado em colisão com um veículo a motor de '
-        'duas ou três rodas - passageiro traumatizado em acidente '
-        'não-de-trânsito',
+    'Motociclista traumatizado em colisão com um veículo a motor de duas '
+        'ou três rodas - passageiro traumatizado em acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V222',
-    'Motociclista traumatizado em colisão com um veículo a motor de '
-        'duas ou três rodas - motociclista não especificado traumatizado em '
+    'Motociclista traumatizado em colisão com um veículo a motor de duas '
+        'ou três rodas - motociclista não especificado traumatizado em '
         'acidente não-de-trânsito',
     null,
     null,
@@ -30068,44 +30051,41 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V223',
-    'Motociclista traumatizado em colisão com um veículo a motor de '
-        'duas ou três rodas - pessoa traumatizado ao subir ou descer do '
-        'veículo',
+    'Motociclista traumatizado em colisão com um veículo a motor de duas '
+        'ou três rodas - pessoa traumatizado ao subir ou descer do veículo',
     null,
     null,
     null,
   ),
   (
     'V224',
-    'Motociclista traumatizado em colisão com um veículo a motor de '
-        'duas ou três rodas - condutor traumatizado em um acidente de '
-        'trânsito',
+    'Motociclista traumatizado em colisão com um veículo a motor de duas '
+        'ou três rodas - condutor traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V225',
-    'Motociclista traumatizado em colisão com um veículo a motor de '
-        'duas ou três rodas - passageiro traumatizado em um acidente de '
-        'trânsito',
+    'Motociclista traumatizado em colisão com um veículo a motor de duas '
+        'ou três rodas - passageiro traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V229',
-    'Motociclista traumatizado em colisão com um veículo a motor de '
-        'duas ou três rodas - motociclista não especificado traumatizado em '
-        'um acidente de trânsito',
+    'Motociclista traumatizado em colisão com um veículo a motor de duas '
+        'ou três rodas - motociclista não especificado traumatizado em um '
+        'acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V230',
-    'Motociclista traumatizado em colisão com um automóvel [carro], '
-        '"pick up" ou caminhonete - condutor traumatizado em acidente '
+    'Motociclista traumatizado em colisão com um automóvel [carro], "pick '
+        'up" ou caminhonete - condutor traumatizado em acidente '
         'não-de-trânsito',
     null,
     null,
@@ -30113,8 +30093,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V231',
-    'Motociclista traumatizado em colisão com um automóvel [carro], '
-        '"pick up" ou caminhonete - passageiro traumatizado em acidente '
+    'Motociclista traumatizado em colisão com um automóvel [carro], "pick '
+        'up" ou caminhonete - passageiro traumatizado em acidente '
         'não-de-trânsito',
     null,
     null,
@@ -30122,45 +30102,44 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V232',
-    'Motociclista traumatizado em colisão com um automóvel [carro], '
-        '"pick up" ou caminhonete - motociclista não especificado '
-        'traumatizado em acidente não-de-trânsito',
+    'Motociclista traumatizado em colisão com um automóvel [carro], "pick '
+        'up" ou caminhonete - motociclista não especificado traumatizado em '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V233',
-    'Motociclista traumatizado em colisão com um automóvel [carro], '
-        '"pick up" ou caminhonete - pessoa traumatizado ao subir ou descer '
-        'do veículo',
+    'Motociclista traumatizado em colisão com um automóvel [carro], "pick '
+        'up" ou caminhonete - pessoa traumatizado ao subir ou descer do '
+        'veículo',
     null,
     null,
     null,
   ),
   (
     'V234',
-    'Motociclista traumatizado em colisão com um automóvel [carro], '
-        '"pick up" ou caminhonete - condutor traumatizado em um acidente de '
-        'trânsito',
+    'Motociclista traumatizado em colisão com um automóvel [carro], "pick '
+        'up" ou caminhonete - condutor traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V235',
-    'Motociclista traumatizado em colisão com um automóvel [carro], '
-        '"pick up" ou caminhonete - passageiro traumatizado em um acidente '
-        'de trânsito',
+    'Motociclista traumatizado em colisão com um automóvel [carro], "pick '
+        'up" ou caminhonete - passageiro traumatizado em um acidente de '
+        'trânsito',
     null,
     null,
     null,
   ),
   (
     'V239',
-    'Motociclista traumatizado em colisão com um automóvel [carro], '
-        '"pick up" ou caminhonete - motociclista não especificado '
-        'traumatizado em um acidente de trânsito',
+    'Motociclista traumatizado em colisão com um automóvel [carro], "pick '
+        'up" ou caminhonete - motociclista não especificado traumatizado em '
+        'um acidente de trânsito',
     null,
     null,
     null,
@@ -30186,8 +30165,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V242',
     'Motociclista traumatizado em colisão com um veículo de transporte '
-        'pesado ou um ônibus - motociclista não especificado traumatizado '
-        'em acidente não-de-trânsito',
+        'pesado ou um ônibus - motociclista não especificado traumatizado em '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
@@ -30222,8 +30201,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V249',
     'Motociclista traumatizado em colisão com um veículo de transporte '
-        'pesado ou um ônibus - motociclista não especificado traumatizado '
-        'em um acidente de trânsito',
+        'pesado ou um ônibus - motociclista não especificado traumatizado em '
+        'um acidente de trânsito',
     null,
     null,
     null,
@@ -30247,8 +30226,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V252',
     'Motociclista traumatizado em colisão com um trem ou um veículo '
-        'ferroviário - motociclista não especificado traumatizado em '
-        'acidente não-de-trânsito',
+        'ferroviário - motociclista não especificado traumatizado em acidente '
+        'não-de-trânsito',
     null,
     null,
     null,
@@ -30297,8 +30276,7 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V261',
     'Motociclista traumatizado em colisão com outro veículo '
-        'não-motorizado - passageiro traumatizado em acidente '
-        'não-de-trânsito',
+        'não-motorizado - passageiro traumatizado em acidente não-de-trânsito',
     null,
     null,
     null,
@@ -30347,24 +30325,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V270',
-    'Motociclista traumatizado em colisão com um objeto fixo ou parado '
-        '- condutor traumatizado em acidente não-de-trânsito',
+    'Motociclista traumatizado em colisão com um objeto fixo ou parado - '
+        'condutor traumatizado em acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V271',
-    'Motociclista traumatizado em colisão com um objeto fixo ou parado '
-        '- passageiro traumatizado em acidente não-de-trânsito',
+    'Motociclista traumatizado em colisão com um objeto fixo ou parado - '
+        'passageiro traumatizado em acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V272',
-    'Motociclista traumatizado em colisão com um objeto fixo ou parado '
-        '- motociclista não especificado traumatizado em acidente '
+    'Motociclista traumatizado em colisão com um objeto fixo ou parado - '
+        'motociclista não especificado traumatizado em acidente '
         'não-de-trânsito',
     null,
     null,
@@ -30372,57 +30350,56 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V273',
-    'Motociclista traumatizado em colisão com um objeto fixo ou parado '
-        '- pessoa traumatizado ao subir ou descer do veículo',
+    'Motociclista traumatizado em colisão com um objeto fixo ou parado - '
+        'pessoa traumatizado ao subir ou descer do veículo',
     null,
     null,
     null,
   ),
   (
     'V274',
-    'Motociclista traumatizado em colisão com um objeto fixo ou parado '
-        '- condutor traumatizado em um acidente de trânsito',
+    'Motociclista traumatizado em colisão com um objeto fixo ou parado - '
+        'condutor traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V275',
-    'Motociclista traumatizado em colisão com um objeto fixo ou parado '
-        '- passageiro traumatizado em um acidente de trânsito',
+    'Motociclista traumatizado em colisão com um objeto fixo ou parado - '
+        'passageiro traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V279',
-    'Motociclista traumatizado em colisão com um objeto fixo ou parado '
-        '- motociclista não especificado traumatizado em um acidente de '
-        'trânsito',
+    'Motociclista traumatizado em colisão com um objeto fixo ou parado - '
+        'motociclista não especificado traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V280',
-    'Motociclista traumatizado em um acidente de transporte sem colisão '
-        '- condutor traumatizado em acidente não-de-trânsito',
+    'Motociclista traumatizado em um acidente de transporte sem colisão - '
+        'condutor traumatizado em acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V281',
-    'Motociclista traumatizado em um acidente de transporte sem colisão '
-        '- passageiro traumatizado em acidente não-de-trânsito',
+    'Motociclista traumatizado em um acidente de transporte sem colisão - '
+        'passageiro traumatizado em acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V282',
-    'Motociclista traumatizado em um acidente de transporte sem colisão '
-        '- motociclista não especificado traumatizado em acidente '
+    'Motociclista traumatizado em um acidente de transporte sem colisão - '
+        'motociclista não especificado traumatizado em acidente '
         'não-de-trânsito',
     null,
     null,
@@ -30430,49 +30407,48 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V283',
-    'Motociclista traumatizado em um acidente de transporte sem colisão '
-        '- pessoa traumatizado ao subir ou descer do veículo',
+    'Motociclista traumatizado em um acidente de transporte sem colisão - '
+        'pessoa traumatizado ao subir ou descer do veículo',
     null,
     null,
     null,
   ),
   (
     'V284',
-    'Motociclista traumatizado em um acidente de transporte sem colisão '
-        '- condutor traumatizado em um acidente de trânsito',
+    'Motociclista traumatizado em um acidente de transporte sem colisão - '
+        'condutor traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V285',
-    'Motociclista traumatizado em um acidente de transporte sem colisão '
-        '- passageiro traumatizado em um acidente de trânsito',
+    'Motociclista traumatizado em um acidente de transporte sem colisão - '
+        'passageiro traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V289',
-    'Motociclista traumatizado em um acidente de transporte sem colisão '
-        '- motociclista não especificado traumatizado em um acidente de '
-        'trânsito',
+    'Motociclista traumatizado em um acidente de transporte sem colisão - '
+        'motociclista não especificado traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V290',
-    'Condutor traumatizado em colisão com outros veículos e com '
-        'veículos não especificados, a motor, em um acidente não-de-trânsito',
+    'Condutor traumatizado em colisão com outros veículos e com veículos '
+        'não especificados, a motor, em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V291',
-    'Passageiro traumatizado em colisão com outros veículos com '
-        'veículos não especificados, a motor, em um acidente não-de-trânsito',
+    'Passageiro traumatizado em colisão com outros veículos com veículos '
+        'não especificados, a motor, em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -30496,8 +30472,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V294',
-    'Condutor traumatizado em colisão com outros veículos e com '
-        'veículos não especificados, a motor, em um acidente de trânsito',
+    'Condutor traumatizado em colisão com outros veículos e com veículos '
+        'não especificados, a motor, em um acidente de trânsito',
     null,
     null,
     null,
@@ -30513,8 +30489,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V296',
     'Motociclista não especificado traumatizado em colisão com outros '
-        'veículos e com veículos não especificados, a motor em um acidente '
-        'de trânsito',
+        'veículos e com veículos não especificados, a motor em um acidente de '
+        'trânsito',
     null,
     null,
     null,
@@ -30529,8 +30505,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V299',
-    'Motociclista [qualquer] traumatizado em um acidente de trânsito '
-        'não especificado',
+    'Motociclista [qualquer] traumatizado em um acidente de trânsito não '
+        'especificado',
     null,
     null,
     null,
@@ -30627,8 +30603,7 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V311',
     'Ocupante de um triciclo motorizado traumatizado em colisão com um '
-        'veículo a pedal - passageiro traumatizado em acidente '
-        'não-de-trânsito',
+        'veículo a pedal - passageiro traumatizado em acidente não-de-trânsito',
     null,
     null,
     null,
@@ -30670,8 +30645,7 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V316',
     'Ocupante de um triciclo motorizado traumatizado em colisão com um '
-        'veículo a pedal - passageiro traumatizado em um acidente de '
-        'trânsito',
+        'veículo a pedal - passageiro traumatizado em um acidente de trânsito',
     null,
     null,
     null,
@@ -30696,83 +30670,81 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V320',
-    'Ocupante de um triciclo motorizado traumatizado em colisão com '
-        'outro veículo a motor de duas ou três rodas - condutor '
-        'traumatizado em acidente não-de-trânsito',
+    'Ocupante de um triciclo motorizado traumatizado em colisão com outro '
+        'veículo a motor de duas ou três rodas - condutor traumatizado em '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V321',
-    'Ocupante de um triciclo motorizado traumatizado em colisão com '
-        'outro veículo a motor de duas ou três rodas - passageiro '
-        'traumatizado em acidente não-de-trânsito',
+    'Ocupante de um triciclo motorizado traumatizado em colisão com outro '
+        'veículo a motor de duas ou três rodas - passageiro traumatizado em '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V322',
-    'Ocupante de um triciclo motorizado traumatizado em colisão com '
-        'outro veículo a motor de duas ou três rodas - pessoa viajando no '
-        'exterior do veículo traumatizada em um acidente não-de-trânsito',
+    'Ocupante de um triciclo motorizado traumatizado em colisão com outro '
+        'veículo a motor de duas ou três rodas - pessoa viajando no exterior '
+        'do veículo traumatizada em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V323',
-    'Ocupante de um triciclo motorizado traumatizado em colisão com '
-        'outro veículo a motor de duas ou três rodas - ocupante não '
-        'especificado de um triciclo motorizado traumatizado em acidente '
-        'não-de-trânsito',
+    'Ocupante de um triciclo motorizado traumatizado em colisão com outro '
+        'veículo a motor de duas ou três rodas - ocupante não especificado de '
+        'um triciclo motorizado traumatizado em acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V324',
-    'Ocupante de um triciclo motorizado traumatizado em colisão com '
-        'outro veículo a motor de duas ou três rodas - pessoa traumatizada '
-        'ao subir ou descer do veículo',
+    'Ocupante de um triciclo motorizado traumatizado em colisão com outro '
+        'veículo a motor de duas ou três rodas - pessoa traumatizada ao subir '
+        'ou descer do veículo',
     null,
     null,
     null,
   ),
   (
     'V325',
-    'Ocupante de um triciclo motorizado traumatizado em colisão com '
-        'outro veículo a motor de duas ou três rodas - condutor '
-        'traumatizado em um acidente de trânsito',
+    'Ocupante de um triciclo motorizado traumatizado em colisão com outro '
+        'veículo a motor de duas ou três rodas - condutor traumatizado em um '
+        'acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V326',
-    'Ocupante de um triciclo motorizado traumatizado em colisão com '
-        'outro veículo a motor de duas ou três rodas - passageiro '
-        'traumatizado em um acidente de trânsito',
+    'Ocupante de um triciclo motorizado traumatizado em colisão com outro '
+        'veículo a motor de duas ou três rodas - passageiro traumatizado em '
+        'um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V327',
-    'Ocupante de um triciclo motorizado traumatizado em colisão com '
-        'outro veículo a motor de duas ou três rodas - pessoa viajando no '
-        'exterior do veículo traumatizada em um acidente de trânsito',
+    'Ocupante de um triciclo motorizado traumatizado em colisão com outro '
+        'veículo a motor de duas ou três rodas - pessoa viajando no exterior '
+        'do veículo traumatizada em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V329',
-    'Ocupante de um triciclo motorizado traumatizado em colisão com '
-        'outro veículo a motor de duas ou três rodas - ocupante não '
-        'especificado de um triciclo motorizado traumatizado em um acidente '
-        'de trânsito',
+    'Ocupante de um triciclo motorizado traumatizado em colisão com outro '
+        'veículo a motor de duas ou três rodas - ocupante não especificado de '
+        'um triciclo motorizado traumatizado em um acidente de trânsito',
     null,
     null,
     null,
@@ -30798,8 +30770,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V332',
     'Ocupante de um triciclo motorizado traumatizado em colisão com um '
-        'automóvel, "pick up" ou caminhonete - pessoa viajando no exterior '
-        'do veículo traumatizada em um acidente não-de-trânsito',
+        'automóvel, "pick up" ou caminhonete - pessoa viajando no exterior do '
+        'veículo traumatizada em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -30834,8 +30806,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V336',
     'Ocupante de um triciclo motorizado traumatizado em colisão com um '
-        'automóvel, "pick up" ou caminhonete - passageiro traumatizado em '
-        'um acidente de trânsito',
+        'automóvel, "pick up" ou caminhonete - passageiro traumatizado em um '
+        'acidente de trânsito',
     null,
     null,
     null,
@@ -30843,8 +30815,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V337',
     'Ocupante de um triciclo motorizado traumatizado em colisão com um '
-        'automóvel, "pick up" ou caminhonete - pessoa viajando no exterior '
-        'do veículo traumatizada em um acidente de trânsito',
+        'automóvel, "pick up" ou caminhonete - pessoa viajando no exterior do '
+        'veículo traumatizada em um acidente de trânsito',
     null,
     null,
     null,
@@ -30861,8 +30833,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V340',
     'Ocupante de um triciclo motorizado traumatizado em colisão com um '
-        'veículo de transporte pesado ou um ônibus - condutor traumatizado '
-        'em acidente não-de-trânsito',
+        'veículo de transporte pesado ou um ônibus - condutor traumatizado em '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
@@ -30870,8 +30842,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V341',
     'Ocupante de um triciclo motorizado traumatizado em colisão com um '
-        'veículo de transporte pesado ou um ônibus - passageiro '
-        'traumatizado em acidente não-de-trânsito',
+        'veículo de transporte pesado ou um ônibus - passageiro traumatizado '
+        'em acidente não-de-trânsito',
     null,
     null,
     null,
@@ -30907,8 +30879,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V345',
     'Ocupante de um triciclo motorizado traumatizado em colisão com um '
-        'veículo de transporte pesado ou um ônibus - condutor traumatizado '
-        'em um acidente de trânsito',
+        'veículo de transporte pesado ou um ônibus - condutor traumatizado em '
+        'um acidente de trânsito',
     null,
     null,
     null,
@@ -30916,8 +30888,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V346',
     'Ocupante de um triciclo motorizado traumatizado em colisão com um '
-        'veículo de transporte pesado ou um ônibus - passageiro '
-        'traumatizado em um acidente de trânsito',
+        'veículo de transporte pesado ou um ônibus - passageiro traumatizado '
+        'em um acidente de trânsito',
     null,
     null,
     null,
@@ -30944,8 +30916,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V350',
     'Ocupante de um triciclo motorizado traumatizado em colisão com um '
-        'trem [comboio] ou um veículo ferroviário - condutor traumatizado '
-        'em acidente não-de-trânsito',
+        'trem [comboio] ou um veículo ferroviário - condutor traumatizado em '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
@@ -30971,9 +30943,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V353',
     'Ocupante de um triciclo motorizado traumatizado em colisão com um '
-        'trem [comboio] ou um veículo ferroviário - ocupante não '
-        'especificado de um triciclo motorizado traumatizado em acidente '
-        'não-de-trânsito',
+        'trem [comboio] ou um veículo ferroviário - ocupante não especificado '
+        'de um triciclo motorizado traumatizado em acidente não-de-trânsito',
     null,
     null,
     null,
@@ -30990,8 +30961,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V355',
     'Ocupante de um triciclo motorizado traumatizado em colisão com um '
-        'trem [comboio] ou um veículo ferroviário - condutor traumatizado '
-        'em um acidente de trânsito',
+        'trem [comboio] ou um veículo ferroviário - condutor traumatizado em '
+        'um acidente de trânsito',
     null,
     null,
     null,
@@ -31017,17 +30988,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V359',
     'Ocupante de um triciclo motorizado traumatizado em colisão com um '
-        'trem [comboio] ou um veículo ferroviário - ocupante não '
-        'especificado de um triciclo motorizado traumatizado em um acidente '
-        'de trânsito',
+        'trem [comboio] ou um veículo ferroviário - ocupante não especificado '
+        'de um triciclo motorizado traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V360',
-    'Ocupante de um triciclo motorizado traumatizado em colisão com '
-        'outro veículo não-motorizado - condutor traumatizado em acidente '
+    'Ocupante de um triciclo motorizado traumatizado em colisão com outro '
+        'veículo não-motorizado - condutor traumatizado em acidente '
         'não-de-trânsito',
     null,
     null,
@@ -31035,8 +31005,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V361',
-    'Ocupante de um triciclo motorizado traumatizado em colisão com '
-        'outro veículo não-motorizado - passageiro traumatizado em acidente '
+    'Ocupante de um triciclo motorizado traumatizado em colisão com outro '
+        'veículo não-motorizado - passageiro traumatizado em acidente '
         'não-de-trânsito',
     null,
     null,
@@ -31044,63 +31014,63 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V362',
-    'Ocupante de um triciclo motorizado traumatizado em colisão com '
-        'outro veículo não-motorizado - pessoa viajando no exterior do '
-        'veículo traumatizada em um acidente não-de-trânsito',
+    'Ocupante de um triciclo motorizado traumatizado em colisão com outro '
+        'veículo não-motorizado - pessoa viajando no exterior do veículo '
+        'traumatizada em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V363',
-    'Ocupante de um triciclo motorizado traumatizado em colisão com '
-        'outro veículo não-motorizado - ocupante não especificado de um '
-        'triciclo motorizado traumatizado em acidente não-de-trânsito',
+    'Ocupante de um triciclo motorizado traumatizado em colisão com outro '
+        'veículo não-motorizado - ocupante não especificado de um triciclo '
+        'motorizado traumatizado em acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V364',
-    'Ocupante de um triciclo motorizado traumatizado em colisão com '
-        'outro veículo não-motorizado - pessoa traumatizada ao subir ou '
-        'descer do veículo',
+    'Ocupante de um triciclo motorizado traumatizado em colisão com outro '
+        'veículo não-motorizado - pessoa traumatizada ao subir ou descer do '
+        'veículo',
     null,
     null,
     null,
   ),
   (
     'V365',
-    'Ocupante de um triciclo motorizado traumatizado em colisão com '
-        'outro veículo não-motorizado - condutor traumatizado em um '
-        'acidente de trânsito',
+    'Ocupante de um triciclo motorizado traumatizado em colisão com outro '
+        'veículo não-motorizado - condutor traumatizado em um acidente de '
+        'trânsito',
     null,
     null,
     null,
   ),
   (
     'V366',
-    'Ocupante de um triciclo motorizado traumatizado em colisão com '
-        'outro veículo não-motorizado - passageiro traumatizado em um '
-        'acidente de trânsito',
+    'Ocupante de um triciclo motorizado traumatizado em colisão com outro '
+        'veículo não-motorizado - passageiro traumatizado em um acidente de '
+        'trânsito',
     null,
     null,
     null,
   ),
   (
     'V367',
-    'Ocupante de um triciclo motorizado traumatizado em colisão com '
-        'outro veículo não-motorizado - pessoa viajando no exterior do '
-        'veículo traumatizada em um acidente de trânsito',
+    'Ocupante de um triciclo motorizado traumatizado em colisão com outro '
+        'veículo não-motorizado - pessoa viajando no exterior do veículo '
+        'traumatizada em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V369',
-    'Ocupante de um triciclo motorizado traumatizado em colisão com '
-        'outro veículo não-motorizado - ocupante não especificado de um '
-        'triciclo motorizado traumatizado em um acidente de trânsito',
+    'Ocupante de um triciclo motorizado traumatizado em colisão com outro '
+        'veículo não-motorizado - ocupante não especificado de um triciclo '
+        'motorizado traumatizado em um acidente de trânsito',
     null,
     null,
     null,
@@ -31269,8 +31239,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V390',
-    'Condutor traumatizado em colisão com outros veículos e com '
-        'veículos não especificados, a motor, em um acidente não-de-trânsito',
+    'Condutor traumatizado em colisão com outros veículos e com veículos '
+        'não especificados, a motor, em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -31285,8 +31255,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V392',
-    'Ocupante não especificado de um triciclo motorizado traumatizado '
-        'em colisão com outros veículos e com veículos não especificados, a '
+    'Ocupante não especificado de um triciclo motorizado traumatizado em '
+        'colisão com outros veículos e com veículos não especificados, a '
         'motor, em um acidente não-de-trânsito',
     null,
     null,
@@ -31302,8 +31272,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V394',
-    'Condutor traumatizado em colisão com outros veículos e com '
-        'veículos não especificados, a motor, em um acidente de trânsito',
+    'Condutor traumatizado em colisão com outros veículos e com veículos '
+        'não especificados, a motor, em um acidente de trânsito',
     null,
     null,
     null,
@@ -31318,8 +31288,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V396',
-    'Ocupante não especificado de um triciclo motorizado traumatizado '
-        'em colisão com outros veículos e com veículos não especificados, a '
+    'Ocupante não especificado de um triciclo motorizado traumatizado em '
+        'colisão com outros veículos e com veículos não especificados, a '
         'motor, em um acidente de trânsito',
     null,
     null,
@@ -31327,8 +31297,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V398',
-    'Ocupante [qualquer] de um triciclo motorizado traumatizado em '
-        'outros acidentes de trânsito especificados',
+    'Ocupante [qualquer] de um triciclo motorizado traumatizado em outros '
+        'acidentes de trânsito especificados',
     null,
     null,
     null,
@@ -31452,8 +31422,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V413',
     'Ocupante de um automóvel [carro] traumatizado em colisão com um '
-        'veículo a pedal - ocupante não especificado de um automóvel '
-        '[carro] traumatizado em um acidente não-de-trânsito',
+        'veículo a pedal - ocupante não especificado de um automóvel [carro] '
+        'traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -31478,8 +31448,7 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V416',
     'Ocupante de um automóvel [carro] traumatizado em colisão com um '
-        'veículo a pedal - passageiro traumatizado em um acidente de '
-        'trânsito',
+        'veículo a pedal - passageiro traumatizado em um acidente de trânsito',
     null,
     null,
     null,
@@ -31496,8 +31465,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V419',
     'Ocupante de um automóvel [carro] traumatizado em colisão com um '
-        'veículo a pedal - ocupante não especificado de um automóvel '
-        '[carro] traumatizado em um acidente de trânsito',
+        'veículo a pedal - ocupante não especificado de um automóvel [carro] '
+        'traumatizado em um acidente de trânsito',
     null,
     null,
     null,
@@ -31523,8 +31492,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V422',
     'Ocupante de um automóvel [carro] traumatizado em colisão com outro '
-        'veículo a motor de duas ou três rodas - pessoa viajando no '
-        'exterior do veículo traumatizada em um acidente não-de-trânsito',
+        'veículo a motor de duas ou três rodas - pessoa viajando no exterior '
+        'do veículo traumatizada em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -31532,8 +31501,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V423',
     'Ocupante de um automóvel [carro] traumatizado em colisão com outro '
-        'veículo a motor de duas ou três rodas - ocupante não especificado '
-        'de um automóvel [carro] traumatizado em um acidente não-de-trânsito',
+        'veículo a motor de duas ou três rodas - ocupante não especificado de '
+        'um automóvel [carro] traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -31541,8 +31510,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V424',
     'Ocupante de um automóvel [carro] traumatizado em colisão com outro '
-        'veículo a motor de duas ou três rodas - pessoa traumatizada ao '
-        'subir ou descer do veículo',
+        'veículo a motor de duas ou três rodas - pessoa traumatizada ao subir '
+        'ou descer do veículo',
     null,
     null,
     null,
@@ -31568,8 +31537,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V427',
     'Ocupante de um automóvel [carro] traumatizado em colisão com outro '
-        'veículo a motor de duas ou três rodas - pessoa viajando no '
-        'exterior do veículo traumatizada em um acidente de trânsito',
+        'veículo a motor de duas ou três rodas - pessoa viajando no exterior '
+        'do veículo traumatizada em um acidente de trânsito',
     null,
     null,
     null,
@@ -31577,8 +31546,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V429',
     'Ocupante de um automóvel [carro] traumatizado em colisão com outro '
-        'veículo a motor de duas ou três rodas - ocupante não especificado '
-        'de um automóvel [carro] traumatizado em um acidente de trânsito',
+        'veículo a motor de duas ou três rodas - ocupante não especificado de '
+        'um automóvel [carro] traumatizado em um acidente de trânsito',
     null,
     null,
     null,
@@ -31623,8 +31592,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V434',
     'Ocupante de um automóvel [carro] traumatizado em colisão com um '
-        'automóvel [carro], "pick up" ou caminhonete - pessoa traumatizada '
-        'ao subir ou descer do veículo',
+        'automóvel [carro], "pick up" ou caminhonete - pessoa traumatizada ao '
+        'subir ou descer do veículo',
     null,
     null,
     null,
@@ -31660,8 +31629,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'V439',
     'Ocupante de um automóvel [carro] traumatizado em colisão com um '
         'automóvel [carro], "pick up" ou caminhonete - ocupante não '
-        'especificado de um automóvel [carro] traumatizado em um acidente '
-        'de trânsito',
+        'especificado de um automóvel [carro] traumatizado em um acidente de '
+        'trânsito',
     null,
     null,
     null,
@@ -31678,8 +31647,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V441',
     'Ocupante de um automóvel [carro] traumatizado em colisão com um '
-        'veículo de transporte pesado ou um ônibus - passageiro '
-        'traumatizado em um acidente não-de-trânsito',
+        'veículo de transporte pesado ou um ônibus - passageiro traumatizado '
+        'em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -31724,8 +31693,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V446',
     'Ocupante de um automóvel [carro] traumatizado em colisão com um '
-        'veículo de transporte pesado ou um ônibus - passageiro '
-        'traumatizado em um acidente de trânsito',
+        'veículo de transporte pesado ou um ônibus - passageiro traumatizado '
+        'em um acidente de trânsito',
     null,
     null,
     null,
@@ -31743,16 +31712,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'V449',
     'Ocupante de um automóvel [carro] traumatizado em colisão com um '
         'veículo de transporte pesado ou um ônibus - ocupante não '
-        'especificado de um automóvel [carro] traumatizado em um acidente '
-        'de trânsito',
+        'especificado de um automóvel [carro] traumatizado em um acidente de '
+        'trânsito',
     null,
     null,
     null,
   ),
   (
     'V450',
-    'Ocupante de um automóvel [carro] traumatizado em colisão com um '
-        'trem [comboio] ou um veículo ferroviário - condutor [motorista] '
+    'Ocupante de um automóvel [carro] traumatizado em colisão com um trem '
+        '[comboio] ou um veículo ferroviário - condutor [motorista] '
         'traumatizado em um acidente não-de-trânsito',
     null,
     null,
@@ -31760,45 +31729,44 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V451',
-    'Ocupante de um automóvel [carro] traumatizado em colisão com um '
-        'trem [comboio] ou um veículo ferroviário - passageiro traumatizado '
-        'em um acidente não-de-trânsito',
+    'Ocupante de um automóvel [carro] traumatizado em colisão com um trem '
+        '[comboio] ou um veículo ferroviário - passageiro traumatizado em um '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V452',
-    'Ocupante de um automóvel [carro] traumatizado em colisão com um '
-        'trem [comboio] ou um veículo ferroviário - pessoa viajando no '
-        'exterior do veículo traumatizada em um acidente não-de-trânsito',
+    'Ocupante de um automóvel [carro] traumatizado em colisão com um trem '
+        '[comboio] ou um veículo ferroviário - pessoa viajando no exterior do '
+        'veículo traumatizada em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V453',
-    'Ocupante de um automóvel [carro] traumatizado em colisão com um '
-        'trem [comboio] ou um veículo ferroviário - ocupante não '
-        'especificado de um automóvel [carro] traumatizado em um acidente '
-        'não-de-trânsito',
+    'Ocupante de um automóvel [carro] traumatizado em colisão com um trem '
+        '[comboio] ou um veículo ferroviário - ocupante não especificado de '
+        'um automóvel [carro] traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V454',
-    'Ocupante de um automóvel [carro] traumatizado em colisão com um '
-        'trem [comboio] ou um veículo ferroviário - pessoa traumatizada ao '
-        'subir ou descer do veículo',
+    'Ocupante de um automóvel [carro] traumatizado em colisão com um trem '
+        '[comboio] ou um veículo ferroviário - pessoa traumatizada ao subir '
+        'ou descer do veículo',
     null,
     null,
     null,
   ),
   (
     'V455',
-    'Ocupante de um automóvel [carro] traumatizado em colisão com um '
-        'trem [comboio] ou um veículo ferroviário - condutor [motorista] '
+    'Ocupante de um automóvel [carro] traumatizado em colisão com um trem '
+        '[comboio] ou um veículo ferroviário - condutor [motorista] '
         'traumatizado em um acidente de trânsito',
     null,
     null,
@@ -31806,28 +31774,27 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V456',
-    'Ocupante de um automóvel [carro] traumatizado em colisão com um '
-        'trem [comboio] ou um veículo ferroviário - passageiro traumatizado '
-        'em um acidente de trânsito',
+    'Ocupante de um automóvel [carro] traumatizado em colisão com um trem '
+        '[comboio] ou um veículo ferroviário - passageiro traumatizado em um '
+        'acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V457',
-    'Ocupante de um automóvel [carro] traumatizado em colisão com um '
-        'trem [comboio] ou um veículo ferroviário - pessoa viajando no '
-        'exterior do veículo traumatizada em um acidente de trânsito',
+    'Ocupante de um automóvel [carro] traumatizado em colisão com um trem '
+        '[comboio] ou um veículo ferroviário - pessoa viajando no exterior do '
+        'veículo traumatizada em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V459',
-    'Ocupante de um automóvel [carro] traumatizado em colisão com um '
-        'trem [comboio] ou um veículo ferroviário - ocupante não '
-        'especificado de um automóvel [carro] traumatizado em um acidente '
-        'de trânsito',
+    'Ocupante de um automóvel [carro] traumatizado em colisão com um trem '
+        '[comboio] ou um veículo ferroviário - ocupante não especificado de '
+        'um automóvel [carro] traumatizado em um acidente de trânsito',
     null,
     null,
     null,
@@ -32152,89 +32119,86 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V500',
-    'Ocupante de uma caminhonete traumatizado em colisão com um '
-        'pedestre ou um animal - condutor [motorista] traumatizado em um '
-        'acidente não-de-trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V501',
-    'Ocupante de uma caminhonete traumatizado em colisão com um '
-        'pedestre ou um animal - passageiro traumatizado em um acidente '
+    'Ocupante de uma caminhonete traumatizado em colisão com um pedestre '
+        'ou um animal - condutor [motorista] traumatizado em um acidente '
         'não-de-trânsito',
     null,
     null,
     null,
   ),
   (
+    'V501',
+    'Ocupante de uma caminhonete traumatizado em colisão com um pedestre '
+        'ou um animal - passageiro traumatizado em um acidente não-de-trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
     'V502',
-    'Ocupante de uma caminhonete traumatizado em colisão com um '
-        'pedestre ou um animal - pessoa viajando no exterior do veículo '
-        'traumatizada em um acidente não-de-trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um pedestre '
+        'ou um animal - pessoa viajando no exterior do veículo traumatizada '
+        'em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V503',
-    'Ocupante de uma caminhonete traumatizado em colisão com um '
-        'pedestre ou um animal - ocupante não especificado de uma '
-        'caminhonete traumatizado em um acidente não-de-trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um pedestre '
+        'ou um animal - ocupante não especificado de uma caminhonete '
+        'traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V504',
-    'Ocupante de uma caminhonete traumatizado em colisão com um '
-        'pedestre ou um animal - pessoa traumatizado ao subir ou descer do '
-        'veículo',
+    'Ocupante de uma caminhonete traumatizado em colisão com um pedestre '
+        'ou um animal - pessoa traumatizado ao subir ou descer do veículo',
     null,
     null,
     null,
   ),
   (
     'V505',
-    'Ocupante de uma caminhonete traumatizado em colisão com um '
-        'pedestre ou um animal - condutor [motorista] traumatizado em um '
-        'acidente de trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V506',
-    'Ocupante de uma caminhonete traumatizado em colisão com um '
-        'pedestre ou um animal - passageiro traumatizado em um acidente de '
+    'Ocupante de uma caminhonete traumatizado em colisão com um pedestre '
+        'ou um animal - condutor [motorista] traumatizado em um acidente de '
         'trânsito',
     null,
     null,
     null,
   ),
   (
+    'V506',
+    'Ocupante de uma caminhonete traumatizado em colisão com um pedestre '
+        'ou um animal - passageiro traumatizado em um acidente de trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
     'V507',
-    'Ocupante de uma caminhonete traumatizado em colisão com um '
-        'pedestre ou um animal - pessoa viajando no exterior do veículo '
-        'traumatizada em um acidente de trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um pedestre '
+        'ou um animal - pessoa viajando no exterior do veículo traumatizada '
+        'em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V509',
-    'Ocupante de uma caminhonete traumatizado em colisão com um '
-        'pedestre ou um animal - ocupante não especificado de uma '
-        'caminhonete traumatizado em um acidente de trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um pedestre '
+        'ou um animal - ocupante não especificado de uma caminhonete '
+        'traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V510',
-    'Ocupante de uma caminhonete traumatizado em colisão com um veículo '
-        'a pedal - condutor [motorista] traumatizado em um acidente '
+    'Ocupante de uma caminhonete traumatizado em colisão com um veículo a '
+        'pedal - condutor [motorista] traumatizado em um acidente '
         'não-de-trânsito',
     null,
     null,
@@ -32242,69 +32206,68 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V511',
-    'Ocupante de uma caminhonete traumatizado em colisão com um veículo '
-        'a pedal - passageiro traumatizado em um acidente não-de-trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um veículo a '
+        'pedal - passageiro traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V512',
-    'Ocupante de uma caminhonete traumatizado em colisão com um veículo '
-        'a pedal - pessoa viajando no exterior do veículo traumatizada em '
-        'um acidente não-de-trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um veículo a '
+        'pedal - pessoa viajando no exterior do veículo traumatizada em um '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V513',
-    'Ocupante de uma caminhonete traumatizado em colisão com um veículo '
-        'a pedal - ocupante não especificado de uma caminhonete '
-        'traumatizado em um acidente não-de-trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um veículo a '
+        'pedal - ocupante não especificado de uma caminhonete traumatizado em '
+        'um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V514',
-    'Ocupante de uma caminhonete traumatizado em colisão com um veículo '
-        'a pedal - pessoa traumatizado ao subir ou descer do veículo',
+    'Ocupante de uma caminhonete traumatizado em colisão com um veículo a '
+        'pedal - pessoa traumatizado ao subir ou descer do veículo',
     null,
     null,
     null,
   ),
   (
     'V515',
-    'Ocupante de uma caminhonete traumatizado em colisão com um veículo '
-        'a pedal - condutor [motorista] traumatizado em um acidente de '
-        'trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um veículo a '
+        'pedal - condutor [motorista] traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V516',
-    'Ocupante de uma caminhonete traumatizado em colisão com um veículo '
-        'a pedal - passageiro traumatizado em um acidente de trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um veículo a '
+        'pedal - passageiro traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V517',
-    'Ocupante de uma caminhonete traumatizado em colisão com um veículo '
-        'a pedal - pessoa viajando no exterior do veículo traumatizada em '
-        'um acidente de trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um veículo a '
+        'pedal - pessoa viajando no exterior do veículo traumatizada em um '
+        'acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V519',
-    'Ocupante de uma caminhonete traumatizado em colisão com um veículo '
-        'a pedal - ocupante não especificado de uma caminhonete '
-        'traumatizado em um acidente de trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um veículo a '
+        'pedal - ocupante não especificado de uma caminhonete traumatizado em '
+        'um acidente de trânsito',
     null,
     null,
     null,
@@ -32321,8 +32284,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V521',
     'Ocupante de uma caminhonete traumatizado em colisão com veículo a '
-        'motor de duas ou três rodas - passageiro traumatizado em um '
-        'acidente não-de-trânsito',
+        'motor de duas ou três rodas - passageiro traumatizado em um acidente '
+        'não-de-trânsito',
     null,
     null,
     null,
@@ -32330,8 +32293,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V522',
     'Ocupante de uma caminhonete traumatizado em colisão com veículo a '
-        'motor de duas ou três rodas - pessoa viajando no exterior do '
-        'veículo traumatizada em um acidente não-de-trânsito',
+        'motor de duas ou três rodas - pessoa viajando no exterior do veículo '
+        'traumatizada em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -32348,8 +32311,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V524',
     'Ocupante de uma caminhonete traumatizado em colisão com veículo a '
-        'motor de duas ou três rodas - pessoa traumatizado ao subir ou '
-        'descer do veículo',
+        'motor de duas ou três rodas - pessoa traumatizado ao subir ou descer '
+        'do veículo',
     null,
     null,
     null,
@@ -32366,8 +32329,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V526',
     'Ocupante de uma caminhonete traumatizado em colisão com veículo a '
-        'motor de duas ou três rodas - passageiro traumatizado em um '
-        'acidente de trânsito',
+        'motor de duas ou três rodas - passageiro traumatizado em um acidente '
+        'de trânsito',
     null,
     null,
     null,
@@ -32375,8 +32338,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V527',
     'Ocupante de uma caminhonete traumatizado em colisão com veículo a '
-        'motor de duas ou três rodas - pessoa viajando no exterior do '
-        'veículo traumatizada em um acidente de trânsito',
+        'motor de duas ou três rodas - pessoa viajando no exterior do veículo '
+        'traumatizada em um acidente de trânsito',
     null,
     null,
     null,
@@ -32392,81 +32355,81 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V530',
-    'Ocupante de uma caminhonete traumatizado em colisão com um '
-        'automóvel [carro] ou uma caminhonete - condutor [motorista] '
-        'traumatizado em um acidente não-de-trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um automóvel '
+        '[carro] ou uma caminhonete - condutor [motorista] traumatizado em um '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V531',
-    'Ocupante de uma caminhonete traumatizado em colisão com um '
-        'automóvel [carro] ou uma caminhonete - passageiro traumatizado em '
-        'um acidente não-de-trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um automóvel '
+        '[carro] ou uma caminhonete - passageiro traumatizado em um acidente '
+        'não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V532',
-    'Ocupante de uma caminhonete traumatizado em colisão com um '
-        'automóvel [carro] ou uma caminhonete - pessoa viajando no exterior '
-        'do veículo traumatizada em um acidente não-de-trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um automóvel '
+        '[carro] ou uma caminhonete - pessoa viajando no exterior do veículo '
+        'traumatizada em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V533',
-    'Ocupante de uma caminhonete traumatizado em colisão com um '
-        'automóvel [carro] ou uma caminhonete - ocupante não especificado '
-        'de uma caminhonete traumatizado em um acidente não-de-trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um automóvel '
+        '[carro] ou uma caminhonete - ocupante não especificado de uma '
+        'caminhonete traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V534',
-    'Ocupante de uma caminhonete traumatizado em colisão com um '
-        'automóvel [carro] ou uma caminhonete - pessoa traumatizado ao '
-        'subir ou descer do veículo',
+    'Ocupante de uma caminhonete traumatizado em colisão com um automóvel '
+        '[carro] ou uma caminhonete - pessoa traumatizado ao subir ou descer '
+        'do veículo',
     null,
     null,
     null,
   ),
   (
     'V535',
-    'Ocupante de uma caminhonete traumatizado em colisão com um '
-        'automóvel [carro] ou uma caminhonete - condutor [motorista] '
-        'traumatizado em um acidente de trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um automóvel '
+        '[carro] ou uma caminhonete - condutor [motorista] traumatizado em um '
+        'acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V536',
-    'Ocupante de uma caminhonete traumatizado em colisão com um '
-        'automóvel [carro] ou uma caminhonete - passageiro traumatizado em '
-        'um acidente de trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um automóvel '
+        '[carro] ou uma caminhonete - passageiro traumatizado em um acidente '
+        'de trânsito',
     null,
     null,
     null,
   ),
   (
     'V537',
-    'Ocupante de uma caminhonete traumatizado em colisão com um '
-        'automóvel [carro] ou uma caminhonete - pessoa viajando no exterior '
-        'do veículo traumatizada em um acidente de trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um automóvel '
+        '[carro] ou uma caminhonete - pessoa viajando no exterior do veículo '
+        'traumatizada em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V539',
-    'Ocupante de uma caminhonete traumatizado em colisão com um '
-        'automóvel [carro] ou uma caminhonete - ocupante não especificado '
-        'de uma caminhonete traumatizado em um acidente de trânsito',
+    'Ocupante de uma caminhonete traumatizado em colisão com um automóvel '
+        '[carro] ou uma caminhonete - ocupante não especificado de uma '
+        'caminhonete traumatizado em um acidente de trânsito',
     null,
     null,
     null,
@@ -32501,8 +32464,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V543',
     'Ocupante de uma caminhonete traumatizado em colisão com um veículo '
-        'de transporte pesado ou um ônibus - ocupante não especificado de '
-        'uma caminhonete traumatizado em um acidente não-de-trânsito',
+        'de transporte pesado ou um ônibus - ocupante não especificado de uma '
+        'caminhonete traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -32510,8 +32473,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V544',
     'Ocupante de uma caminhonete traumatizado em colisão com um veículo '
-        'de transporte pesado ou um ônibus - pessoa traumatizado ao subir '
-        'ou descer do veículo',
+        'de transporte pesado ou um ônibus - pessoa traumatizado ao subir ou '
+        'descer do veículo',
     null,
     null,
     null,
@@ -32546,8 +32509,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V549',
     'Ocupante de uma caminhonete traumatizado em colisão com um veículo '
-        'de transporte pesado ou um ônibus - ocupante não especificado de '
-        'uma caminhonete traumatizado em um acidente de trânsito',
+        'de transporte pesado ou um ônibus - ocupante não especificado de uma '
+        'caminhonete traumatizado em um acidente de trânsito',
     null,
     null,
     null,
@@ -32555,8 +32518,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V550',
     'Ocupante de uma caminhonete traumatizado em colisão com um trem '
-        '[comboio] ou veículo ferroviário - condutor [motorista] '
-        'traumatizado em um acidente não-de-trânsito',
+        '[comboio] ou veículo ferroviário - condutor [motorista] traumatizado '
+        'em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -32582,8 +32545,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V553',
     'Ocupante de uma caminhonete traumatizado em colisão com um trem '
-        '[comboio] ou veículo ferroviário - ocupante não especificado de '
-        'uma caminhonete traumatizado em um acidente não-de-trânsito',
+        '[comboio] ou veículo ferroviário - ocupante não especificado de uma '
+        'caminhonete traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -32600,8 +32563,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V555',
     'Ocupante de uma caminhonete traumatizado em colisão com um trem '
-        '[comboio] ou veículo ferroviário - condutor [motorista] '
-        'traumatizado em um acidente de trânsito',
+        '[comboio] ou veículo ferroviário - condutor [motorista] traumatizado '
+        'em um acidente de trânsito',
     null,
     null,
     null,
@@ -32627,8 +32590,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V559',
     'Ocupante de uma caminhonete traumatizado em colisão com um trem '
-        '[comboio] ou veículo ferroviário - ocupante não especificado de '
-        'uma caminhonete traumatizado em um acidente de trânsito',
+        '[comboio] ou veículo ferroviário - ocupante não especificado de uma '
+        'caminhonete traumatizado em um acidente de trânsito',
     null,
     null,
     null,
@@ -32735,8 +32698,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V572',
     'Ocupante de uma caminhonete traumatizado em colisão com um objeto '
-        'fixo ou parado - pessoa viajando no exterior do veículo '
-        'traumatizada em um acidente não-de-trânsito',
+        'fixo ou parado - pessoa viajando no exterior do veículo traumatizada '
+        'em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -32761,8 +32724,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V575',
     'Ocupante de uma caminhonete traumatizado em colisão com um objeto '
-        'fixo ou parado - condutor [motorista] traumatizado em um acidente '
-        'de trânsito',
+        'fixo ou parado - condutor [motorista] traumatizado em um acidente de '
+        'trânsito',
     null,
     null,
     null,
@@ -32778,8 +32741,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V577',
     'Ocupante de uma caminhonete traumatizado em colisão com um objeto '
-        'fixo ou parado - pessoa viajando no exterior do veículo '
-        'traumatizada em um acidente de trânsito',
+        'fixo ou parado - pessoa viajando no exterior do veículo traumatizada '
+        'em um acidente de trânsito',
     null,
     null,
     null,
@@ -32893,9 +32856,9 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V592',
-    'Ocupante não especificado de uma caminhonete traumatizado em '
-        'colisão com outros veículos e com veículos não especificados, a '
-        'motor, em um acidente não-de-trânsito',
+    'Ocupante não especificado de uma caminhonete traumatizado em colisão '
+        'com outros veículos e com veículos não especificados, a motor, em um '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
@@ -32927,9 +32890,9 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V596',
-    'Ocupante não especificado de uma caminhonete traumatizado em '
-        'colisão com outros veículos e com veículos não especificados, a '
-        'motor, em um acidente de trânsito',
+    'Ocupante não especificado de uma caminhonete traumatizado em colisão '
+        'com outros veículos e com veículos não especificados, a motor, em um '
+        'acidente de trânsito',
     null,
     null,
     null,
@@ -32952,118 +32915,35 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V600',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um pedestre ou um animal - condutor [motorista] '
-        'traumatizado em um acidente não-de-trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V601',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um pedestre ou um animal - passageiro traumatizado em '
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um pedestre ou um animal - condutor [motorista] traumatizado em '
         'um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
-    'V602',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um pedestre ou um animal - pessoa viajando no exterior '
-        'do veículo traumatizada em um acidente não-de-trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V603',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um pedestre ou um animal - ocupante não especificado '
-        'de um veículo de transporte pesado traumatizado em um acidente '
-        'não-de-trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V604',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um pedestre ou um animal - pessoa traumatizado ao '
-        'subir ou descer do veículo',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V605',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um pedestre ou um animal - condutor [motorista] '
-        'traumatizado em um acidente de trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V606',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um pedestre ou um animal - passageiro traumatizado em '
-        'um acidente de trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V607',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um pedestre ou um animal - pessoa viajando no exterior '
-        'do veículo traumatizada em um acidente de trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V609',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um pedestre ou um animal - ocupante não especificado '
-        'de um veículo de transporte pesado traumatizado em um acidente de '
-        'trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V610',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um veículo a pedal - condutor [motorista] traumatizado '
-        'em um acidente não-de-trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V611',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um veículo a pedal - passageiro traumatizado em um '
+    'V601',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um pedestre ou um animal - passageiro traumatizado em um '
         'acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
-    'V612',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um veículo a pedal - pessoa viajando no exterior do '
+    'V602',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um pedestre ou um animal - pessoa viajando no exterior do '
         'veículo traumatizada em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
-    'V613',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um veículo a pedal - ocupante não especificado de um '
+    'V603',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um pedestre ou um animal - ocupante não especificado de um '
         'veículo de transporte pesado traumatizado em um acidente '
         'não-de-trânsito',
     null,
@@ -33071,64 +32951,144 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     null,
   ),
   (
-    'V614',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um veículo a pedal - pessoa traumatizado ao subir ou '
+    'V604',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um pedestre ou um animal - pessoa traumatizado ao subir ou '
         'descer do veículo',
     null,
     null,
     null,
   ),
   (
-    'V615',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um veículo a pedal - condutor [motorista] traumatizado '
-        'em um acidente de trânsito',
+    'V605',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um pedestre ou um animal - condutor [motorista] traumatizado em '
+        'um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
-    'V616',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um veículo a pedal - passageiro traumatizado em um '
+    'V606',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um pedestre ou um animal - passageiro traumatizado em um '
         'acidente de trânsito',
     null,
     null,
     null,
   ),
   (
-    'V617',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um veículo a pedal - pessoa viajando no exterior do '
+    'V607',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um pedestre ou um animal - pessoa viajando no exterior do '
         'veículo traumatizada em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
-    'V619',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um veículo a pedal - ocupante não especificado de um '
-        'veículo de transporte pesado traumatizado em um acidente de '
+    'V609',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um pedestre ou um animal - ocupante não especificado de um '
+        'veículo de transporte pesado traumatizado em um acidente de trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
+    'V610',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um veículo a pedal - condutor [motorista] traumatizado em um '
+        'acidente não-de-trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
+    'V611',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um veículo a pedal - passageiro traumatizado em um acidente '
+        'não-de-trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
+    'V612',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um veículo a pedal - pessoa viajando no exterior do veículo '
+        'traumatizada em um acidente não-de-trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
+    'V613',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um veículo a pedal - ocupante não especificado de um veículo de '
+        'transporte pesado traumatizado em um acidente não-de-trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
+    'V614',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um veículo a pedal - pessoa traumatizado ao subir ou descer do '
+        'veículo',
+    null,
+    null,
+    null,
+  ),
+  (
+    'V615',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um veículo a pedal - condutor [motorista] traumatizado em um '
+        'acidente de trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
+    'V616',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um veículo a pedal - passageiro traumatizado em um acidente de '
         'trânsito',
     null,
     null,
     null,
   ),
   (
+    'V617',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um veículo a pedal - pessoa viajando no exterior do veículo '
+        'traumatizada em um acidente de trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
+    'V619',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um veículo a pedal - ocupante não especificado de um veículo de '
+        'transporte pesado traumatizado em um acidente de trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
     'V620',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um veículo a motor de duas ou três rodas - condutor '
-        '[motorista] traumatizado em um acidente não-de-trânsito',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um veículo a motor de duas ou três rodas - condutor [motorista] '
+        'traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V621',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um veículo a motor de duas ou três rodas - passageiro '
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um veículo a motor de duas ou três rodas - passageiro '
         'traumatizado em um acidente não-de-trânsito',
     null,
     null,
@@ -33136,46 +33096,45 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V622',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um veículo a motor de duas ou três rodas - pessoa '
-        'viajando no exterior do veículo traumatizada em um acidente '
-        'não-de-trânsito',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um veículo a motor de duas ou três rodas - pessoa viajando no '
+        'exterior do veículo traumatizada em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V623',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um veículo a motor de duas ou três rodas - ocupante '
-        'não especificado de um veículo de transporte pesado traumatizado '
-        'em um acidente não-de-trânsito',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um veículo a motor de duas ou três rodas - ocupante não '
+        'especificado de um veículo de transporte pesado traumatizado em um '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V624',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um veículo a motor de duas ou três rodas - pessoa '
-        'traumatizado ao subir ou descer do veículo',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um veículo a motor de duas ou três rodas - pessoa traumatizado '
+        'ao subir ou descer do veículo',
     null,
     null,
     null,
   ),
   (
     'V625',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um veículo a motor de duas ou três rodas - condutor '
-        '[motorista] traumatizado em um acidente de trânsito',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um veículo a motor de duas ou três rodas - condutor [motorista] '
+        'traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V626',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um veículo a motor de duas ou três rodas - passageiro '
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um veículo a motor de duas ou três rodas - passageiro '
         'traumatizado em um acidente de trânsito',
     null,
     null,
@@ -33183,37 +33142,36 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V627',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um veículo a motor de duas ou três rodas - pessoa '
-        'viajando no exterior do veículo traumatizada em um acidente de '
-        'trânsito',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um veículo a motor de duas ou três rodas - pessoa viajando no '
+        'exterior do veículo traumatizada em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V629',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um veículo a motor de duas ou três rodas - ocupante '
-        'não especificado de um veículo de transporte pesado traumatizado '
-        'em um acidente de trânsito',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um veículo a motor de duas ou três rodas - ocupante não '
+        'especificado de um veículo de transporte pesado traumatizado em um '
+        'acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V630',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um automóvel [carro] ou uma caminhonete - condutor '
-        '[motorista] traumatizado em um acidente não-de-trânsito',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um automóvel [carro] ou uma caminhonete - condutor [motorista] '
+        'traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V631',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um automóvel [carro] ou uma caminhonete - passageiro '
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um automóvel [carro] ou uma caminhonete - passageiro '
         'traumatizado em um acidente não-de-trânsito',
     null,
     null,
@@ -33221,18 +33179,17 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V632',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um automóvel [carro] ou uma caminhonete - pessoa '
-        'viajando no exterior do veículo traumatizada em um acidente '
-        'não-de-trânsito',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um automóvel [carro] ou uma caminhonete - pessoa viajando no '
+        'exterior do veículo traumatizada em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V633',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um automóvel [carro] ou uma caminhonete - ocupante não '
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um automóvel [carro] ou uma caminhonete - ocupante não '
         'especificado de um veículo de transporte pesado traumatizado em um '
         'acidente não-de-trânsito',
     null,
@@ -33241,26 +33198,26 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V634',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um automóvel [carro] ou uma caminhonete - pessoa '
-        'traumatizado ao subir ou descer do veículo',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um automóvel [carro] ou uma caminhonete - pessoa traumatizado ao '
+        'subir ou descer do veículo',
     null,
     null,
     null,
   ),
   (
     'V635',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um automóvel [carro] ou uma caminhonete - condutor '
-        '[motorista] traumatizado em um acidente de trânsito',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um automóvel [carro] ou uma caminhonete - condutor [motorista] '
+        'traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V636',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um automóvel [carro] ou uma caminhonete - passageiro '
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um automóvel [carro] ou uma caminhonete - passageiro '
         'traumatizado em um acidente de trânsito',
     null,
     null,
@@ -33268,18 +33225,17 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V637',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um automóvel [carro] ou uma caminhonete - pessoa '
-        'viajando no exterior do veículo traumatizada em um acidente de '
-        'trânsito',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um automóvel [carro] ou uma caminhonete - pessoa viajando no '
+        'exterior do veículo traumatizada em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V639',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um automóvel [carro] ou uma caminhonete - ocupante não '
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um automóvel [carro] ou uma caminhonete - ocupante não '
         'especificado de um veículo de transporte pesado traumatizado em um '
         'acidente de trânsito',
     null,
@@ -33288,111 +33244,26 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V640',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um outro veículo de transporte pesado ou um ônibus - '
-        'condutor [motorista] traumatizado em um acidente não-de-trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V641',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um outro veículo de transporte pesado ou um ônibus - '
-        'passageiro traumatizado em um acidente não-de-trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V642',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um outro veículo de transporte pesado ou um ônibus - '
-        'pessoa viajando no exterior do veículo traumatizada em um acidente '
-        'não-de-trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V643',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um outro veículo de transporte pesado ou um ônibus - '
-        'ocupante não especificado de um veículo de transporte pesado '
-        'traumatizado em um acidente não-de-trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V644',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um outro veículo de transporte pesado ou um ônibus - '
-        'pessoa traumatizado ao subir ou descer do veículo',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V645',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um outro veículo de transporte pesado ou um ônibus - '
-        'condutor [motorista] traumatizado em um acidente de trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V646',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um outro veículo de transporte pesado ou um ônibus - '
-        'passageiro traumatizado em um acidente de trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V647',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um outro veículo de transporte pesado ou um ônibus - '
-        'pessoa viajando no exterior do veículo traumatizada em um acidente '
-        'de trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V649',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um outro veículo de transporte pesado ou um ônibus - '
-        'ocupante não especificado de um veículo de transporte pesado '
-        'traumatizado em um acidente de trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V650',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um trem [comboio] ou um veículo ferroviário - condutor '
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um outro veículo de transporte pesado ou um ônibus - condutor '
         '[motorista] traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
-    'V651',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um trem [comboio] ou um veículo ferroviário - '
-        'passageiro traumatizado em um acidente não-de-trânsito',
+    'V641',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um outro veículo de transporte pesado ou um ônibus - passageiro '
+        'traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
-    'V652',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um trem [comboio] ou um veículo ferroviário - pessoa '
+    'V642',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um outro veículo de transporte pesado ou um ônibus - pessoa '
         'viajando no exterior do veículo traumatizada em um acidente '
         'não-de-trânsito',
     null,
@@ -33400,46 +33271,46 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     null,
   ),
   (
-    'V653',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um trem [comboio] ou um veículo ferroviário - ocupante '
-        'não especificado de um veículo de transporte pesado traumatizado '
-        'em um acidente não-de-trânsito',
+    'V643',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um outro veículo de transporte pesado ou um ônibus - ocupante '
+        'não especificado de um veículo de transporte pesado traumatizado em '
+        'um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
-    'V654',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um trem [comboio] ou um veículo ferroviário - pessoa '
+    'V644',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um outro veículo de transporte pesado ou um ônibus - pessoa '
         'traumatizado ao subir ou descer do veículo',
     null,
     null,
     null,
   ),
   (
-    'V655',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um trem [comboio] ou um veículo ferroviário - condutor '
+    'V645',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um outro veículo de transporte pesado ou um ônibus - condutor '
         '[motorista] traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
-    'V656',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um trem [comboio] ou um veículo ferroviário - '
-        'passageiro traumatizado em um acidente de trânsito',
+    'V646',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um outro veículo de transporte pesado ou um ônibus - passageiro '
+        'traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
-    'V657',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um trem [comboio] ou um veículo ferroviário - pessoa '
+    'V647',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um outro veículo de transporte pesado ou um ônibus - pessoa '
         'viajando no exterior do veículo traumatizada em um acidente de '
         'trânsito',
     null,
@@ -33447,46 +33318,46 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     null,
   ),
   (
-    'V659',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um trem [comboio] ou um veículo ferroviário - ocupante '
-        'não especificado de um veículo de transporte pesado traumatizado '
-        'em um acidente de trânsito',
+    'V649',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um outro veículo de transporte pesado ou um ônibus - ocupante '
+        'não especificado de um veículo de transporte pesado traumatizado em '
+        'um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
-    'V660',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um outro veículo não-motorizado - condutor [motorista] '
+    'V650',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um trem [comboio] ou um veículo ferroviário - condutor '
+        '[motorista] traumatizado em um acidente não-de-trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
+    'V651',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um trem [comboio] ou um veículo ferroviário - passageiro '
         'traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
-    'V661',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um outro veículo não-motorizado - passageiro '
-        'traumatizado em um acidente não-de-trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V662',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um outro veículo não-motorizado - pessoa viajando no '
+    'V652',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um trem [comboio] ou um veículo ferroviário - pessoa viajando no '
         'exterior do veículo traumatizada em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
-    'V663',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um outro veículo não-motorizado - ocupante não '
+    'V653',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um trem [comboio] ou um veículo ferroviário - ocupante não '
         'especificado de um veículo de transporte pesado traumatizado em um '
         'acidente não-de-trânsito',
     null,
@@ -33494,45 +33365,45 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     null,
   ),
   (
-    'V664',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um outro veículo não-motorizado - pessoa traumatizado '
-        'ao subir ou descer do veículo',
+    'V654',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um trem [comboio] ou um veículo ferroviário - pessoa '
+        'traumatizado ao subir ou descer do veículo',
     null,
     null,
     null,
   ),
   (
-    'V665',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um outro veículo não-motorizado - condutor [motorista] '
+    'V655',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um trem [comboio] ou um veículo ferroviário - condutor '
+        '[motorista] traumatizado em um acidente de trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
+    'V656',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um trem [comboio] ou um veículo ferroviário - passageiro '
         'traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
-    'V666',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um outro veículo não-motorizado - passageiro '
-        'traumatizado em um acidente de trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V667',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um outro veículo não-motorizado - pessoa viajando no '
+    'V657',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um trem [comboio] ou um veículo ferroviário - pessoa viajando no '
         'exterior do veículo traumatizada em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
-    'V669',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um outro veículo não-motorizado - ocupante não '
+    'V659',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um trem [comboio] ou um veículo ferroviário - ocupante não '
         'especificado de um veículo de transporte pesado traumatizado em um '
         'acidente de trânsito',
     null,
@@ -33540,37 +33411,120 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     null,
   ),
   (
-    'V670',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um objeto fixo ou parado - condutor [motorista] '
+    'V660',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um outro veículo não-motorizado - condutor [motorista] '
         'traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
-    'V671',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um objeto fixo ou parado - passageiro traumatizado em '
+    'V661',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um outro veículo não-motorizado - passageiro traumatizado em um '
+        'acidente não-de-trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
+    'V662',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um outro veículo não-motorizado - pessoa viajando no exterior do '
+        'veículo traumatizada em um acidente não-de-trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
+    'V663',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um outro veículo não-motorizado - ocupante não especificado de '
+        'um veículo de transporte pesado traumatizado em um acidente '
+        'não-de-trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
+    'V664',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um outro veículo não-motorizado - pessoa traumatizado ao subir '
+        'ou descer do veículo',
+    null,
+    null,
+    null,
+  ),
+  (
+    'V665',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um outro veículo não-motorizado - condutor [motorista] '
+        'traumatizado em um acidente de trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
+    'V666',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um outro veículo não-motorizado - passageiro traumatizado em um '
+        'acidente de trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
+    'V667',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um outro veículo não-motorizado - pessoa viajando no exterior do '
+        'veículo traumatizada em um acidente de trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
+    'V669',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um outro veículo não-motorizado - ocupante não especificado de '
+        'um veículo de transporte pesado traumatizado em um acidente de '
+        'trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
+    'V670',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um objeto fixo ou parado - condutor [motorista] traumatizado em '
         'um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
+    'V671',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um objeto fixo ou parado - passageiro traumatizado em um '
+        'acidente não-de-trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
     'V672',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um objeto fixo ou parado - pessoa viajando no exterior '
-        'do veículo traumatizada em um acidente não-de-trânsito',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um objeto fixo ou parado - pessoa viajando no exterior do '
+        'veículo traumatizada em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V673',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um objeto fixo ou parado - ocupante não especificado '
-        'de um veículo de transporte pesado traumatizado em um acidente '
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um objeto fixo ou parado - ocupante não especificado de um '
+        'veículo de transporte pesado traumatizado em um acidente '
         'não-de-trânsito',
     null,
     null,
@@ -33578,46 +33532,45 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V674',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um objeto fixo ou parado - pessoa traumatizado ao '
-        'subir ou descer do veículo',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um objeto fixo ou parado - pessoa traumatizado ao subir ou '
+        'descer do veículo',
     null,
     null,
     null,
   ),
   (
     'V675',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um objeto fixo ou parado - condutor [motorista] '
-        'traumatizado em um acidente de trânsito',
-    null,
-    null,
-    null,
-  ),
-  (
-    'V676',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um objeto fixo ou parado - passageiro traumatizado em '
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um objeto fixo ou parado - condutor [motorista] traumatizado em '
         'um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
+    'V676',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um objeto fixo ou parado - passageiro traumatizado em um '
+        'acidente de trânsito',
+    null,
+    null,
+    null,
+  ),
+  (
     'V677',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um objeto fixo ou parado - pessoa viajando no exterior '
-        'do veículo traumatizada em um acidente de trânsito',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um objeto fixo ou parado - pessoa viajando no exterior do '
+        'veículo traumatizada em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V679',
-    'Ocupante de um veículo de transporte pesado traumatizado em '
-        'colisão com um objeto fixo ou parado - ocupante não especificado '
-        'de um veículo de transporte pesado traumatizado em um acidente de '
-        'trânsito',
+    'Ocupante de um veículo de transporte pesado traumatizado em colisão '
+        'com um objeto fixo ou parado - ocupante não especificado de um '
+        'veículo de transporte pesado traumatizado em um acidente de trânsito',
     null,
     null,
     null,
@@ -33643,8 +33596,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V682',
     'Ocupante de um veículo de transporte pesado traumatizado em um '
-        'acidente de transporte sem colisão - pessoa viajando no exterior '
-        'do veículo traumatizada em um acidente não-de-trânsito',
+        'acidente de transporte sem colisão - pessoa viajando no exterior do '
+        'veículo traumatizada em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -33652,8 +33605,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V683',
     'Ocupante de um veículo de transporte pesado traumatizado em um '
-        'acidente de transporte sem colisão - ocupante não especificado de '
-        'um veículo de transporte pesado traumatizado em um acidente '
+        'acidente de transporte sem colisão - ocupante não especificado de um '
+        'veículo de transporte pesado traumatizado em um acidente '
         'não-de-trânsito',
     null,
     null,
@@ -33662,8 +33615,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V684',
     'Ocupante de um veículo de transporte pesado traumatizado em um '
-        'acidente de transporte sem colisão - pessoa traumatizado ao subir '
-        'ou descer do veículo',
+        'acidente de transporte sem colisão - pessoa traumatizado ao subir ou '
+        'descer do veículo',
     null,
     null,
     null,
@@ -33689,8 +33642,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V687',
     'Ocupante de um veículo de transporte pesado traumatizado em um '
-        'acidente de transporte sem colisão - pessoa viajando no exterior '
-        'do veículo traumatizada em um acidente de trânsito',
+        'acidente de transporte sem colisão - pessoa viajando no exterior do '
+        'veículo traumatizada em um acidente de trânsito',
     null,
     null,
     null,
@@ -33698,9 +33651,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V689',
     'Ocupante de um veículo de transporte pesado traumatizado em um '
-        'acidente de transporte sem colisão - ocupante não especificado de '
-        'um veículo de transporte pesado traumatizado em um acidente de '
-        'trânsito',
+        'acidente de transporte sem colisão - ocupante não especificado de um '
+        'veículo de transporte pesado traumatizado em um acidente de trânsito',
     null,
     null,
     null,
@@ -33733,8 +33685,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V693',
-    'Ocupante [qualquer] de um veículo de transporte pesado '
-        'traumatizado em um acidente não especificado e não-de-trânsito',
+    'Ocupante [qualquer] de um veículo de transporte pesado traumatizado '
+        'em um acidente não especificado e não-de-trânsito',
     null,
     null,
     null,
@@ -33766,24 +33718,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V698',
-    'Ocupante [qualquer] de um veículo de transporte pesado '
-        'traumatizado em outros acidentes de transporte especificados',
+    'Ocupante [qualquer] de um veículo de transporte pesado traumatizado '
+        'em outros acidentes de transporte especificados',
     null,
     null,
     null,
   ),
   (
     'V699',
-    'Ocupante [qualquer] de um veículo de transporte pesado '
-        'traumatizado em um acidente de trânsito não especificado',
+    'Ocupante [qualquer] de um veículo de transporte pesado traumatizado '
+        'em um acidente de trânsito não especificado',
     null,
     null,
     null,
   ),
   (
     'V700',
-    'Ocupante de um ônibus traumatizado em colisão com um pedestre ou '
-        'um animal - condutor [motorista] traumatizado em um acidente '
+    'Ocupante de um ônibus traumatizado em colisão com um pedestre ou um '
+        'animal - condutor [motorista] traumatizado em um acidente '
         'não-de-trânsito',
     null,
     null,
@@ -33791,228 +33743,225 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V701',
-    'Ocupante de um ônibus traumatizado em colisão com um pedestre ou '
-        'um animal - passageiro traumatizado em um acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um pedestre ou um '
+        'animal - passageiro traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V702',
-    'Ocupante de um ônibus traumatizado em colisão com um pedestre ou '
-        'um animal - pessoa viajando no exterior do veículo traumatizada em '
-        'um acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um pedestre ou um '
+        'animal - pessoa viajando no exterior do veículo traumatizada em um '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V703',
-    'Ocupante de um ônibus traumatizado em colisão com um pedestre ou '
-        'um animal - ocupante não especificado de um ônibus traumatizado em '
-        'um acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um pedestre ou um '
+        'animal - ocupante não especificado de um ônibus traumatizado em um '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V704',
-    'Ocupante de um ônibus traumatizado em colisão com um pedestre ou '
-        'um animal - pessoa traumatizado ao subir ou descer do veículo',
+    'Ocupante de um ônibus traumatizado em colisão com um pedestre ou um '
+        'animal - pessoa traumatizado ao subir ou descer do veículo',
     null,
     null,
     null,
   ),
   (
     'V705',
-    'Ocupante de um ônibus traumatizado em colisão com um pedestre ou '
-        'um animal - condutor [motorista] traumatizado em um acidente de '
-        'trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um pedestre ou um '
+        'animal - condutor [motorista] traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V706',
-    'Ocupante de um ônibus traumatizado em colisão com um pedestre ou '
-        'um animal - passageiro traumatizado em um acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um pedestre ou um '
+        'animal - passageiro traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V707',
-    'Ocupante de um ônibus traumatizado em colisão com um pedestre ou '
-        'um animal - pessoa viajando no exterior do veículo traumatizada em '
-        'um acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um pedestre ou um '
+        'animal - pessoa viajando no exterior do veículo traumatizada em um '
+        'acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V709',
-    'Ocupante de um ônibus traumatizado em colisão com um pedestre ou '
-        'um animal - ocupante não especificado de um ônibus traumatizado em '
-        'um acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um pedestre ou um '
+        'animal - ocupante não especificado de um ônibus traumatizado em um '
+        'acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V710',
-    'Ocupante de um ônibus traumatizado em colisão com um veículo a '
-        'pedal - condutor [motorista] traumatizado em um acidente '
-        'não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um veículo a pedal '
+        '- condutor [motorista] traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V711',
-    'Ocupante de um ônibus traumatizado em colisão com um veículo a '
-        'pedal - passageiro traumatizado em um acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um veículo a pedal '
+        '- passageiro traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V712',
-    'Ocupante de um ônibus traumatizado em colisão com um veículo a '
-        'pedal - pessoa viajando no exterior do veículo traumatizada em um '
-        'acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um veículo a pedal '
+        '- pessoa viajando no exterior do veículo traumatizada em um acidente '
+        'não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V713',
-    'Ocupante de um ônibus traumatizado em colisão com um veículo a '
-        'pedal - ocupante não especificado de um ônibus traumatizado em um '
-        'acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um veículo a pedal '
+        '- ocupante não especificado de um ônibus traumatizado em um acidente '
+        'não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V714',
-    'Ocupante de um ônibus traumatizado em colisão com um veículo a '
-        'pedal - pessoa traumatizado ao subir ou descer do veículo',
+    'Ocupante de um ônibus traumatizado em colisão com um veículo a pedal '
+        '- pessoa traumatizado ao subir ou descer do veículo',
     null,
     null,
     null,
   ),
   (
     'V715',
-    'Ocupante de um ônibus traumatizado em colisão com um veículo a '
-        'pedal - condutor [motorista] traumatizado em um acidente de '
-        'trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um veículo a pedal '
+        '- condutor [motorista] traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V716',
-    'Ocupante de um ônibus traumatizado em colisão com um veículo a '
-        'pedal - passageiro traumatizado em um acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um veículo a pedal '
+        '- passageiro traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V717',
-    'Ocupante de um ônibus traumatizado em colisão com um veículo a '
-        'pedal - pessoa viajando no exterior do veículo traumatizada em um '
-        'acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um veículo a pedal '
+        '- pessoa viajando no exterior do veículo traumatizada em um acidente '
+        'de trânsito',
     null,
     null,
     null,
   ),
   (
     'V719',
-    'Ocupante de um ônibus traumatizado em colisão com um veículo a '
-        'pedal - ocupante não especificado de um ônibus traumatizado em um '
-        'acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um veículo a pedal '
+        '- ocupante não especificado de um ônibus traumatizado em um acidente '
+        'de trânsito',
     null,
     null,
     null,
   ),
   (
     'V720',
-    'Ocupante de um ônibus traumatizado em colisão com um outro veículo '
-        'a motor de duas ou três rodas - condutor [motorista] traumatizado '
-        'em um acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um outro veículo a '
+        'motor de duas ou três rodas - condutor [motorista] traumatizado em '
+        'um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V721',
-    'Ocupante de um ônibus traumatizado em colisão com um outro veículo '
-        'a motor de duas ou três rodas - passageiro traumatizado em um '
-        'acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um outro veículo a '
+        'motor de duas ou três rodas - passageiro traumatizado em um acidente '
+        'não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V722',
-    'Ocupante de um ônibus traumatizado em colisão com um outro veículo '
-        'a motor de duas ou três rodas - pessoa viajando no exterior do '
-        'veículo traumatizada em um acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um outro veículo a '
+        'motor de duas ou três rodas - pessoa viajando no exterior do veículo '
+        'traumatizada em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V723',
-    'Ocupante de um ônibus traumatizado em colisão com um outro veículo '
-        'a motor de duas ou três rodas - ocupante não especificado de um '
-        'ônibus traumatizado em um acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um outro veículo a '
+        'motor de duas ou três rodas - ocupante não especificado de um ônibus '
+        'traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V724',
-    'Ocupante de um ônibus traumatizado em colisão com um outro veículo '
-        'a motor de duas ou três rodas - pessoa traumatizado ao subir ou '
-        'descer do veículo',
+    'Ocupante de um ônibus traumatizado em colisão com um outro veículo a '
+        'motor de duas ou três rodas - pessoa traumatizado ao subir ou descer '
+        'do veículo',
     null,
     null,
     null,
   ),
   (
     'V725',
-    'Ocupante de um ônibus traumatizado em colisão com um outro veículo '
-        'a motor de duas ou três rodas - condutor [motorista] traumatizado '
-        'em um acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um outro veículo a '
+        'motor de duas ou três rodas - condutor [motorista] traumatizado em '
+        'um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V726',
-    'Ocupante de um ônibus traumatizado em colisão com um outro veículo '
-        'a motor de duas ou três rodas - passageiro traumatizado em um '
-        'acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um outro veículo a '
+        'motor de duas ou três rodas - passageiro traumatizado em um acidente '
+        'de trânsito',
     null,
     null,
     null,
   ),
   (
     'V727',
-    'Ocupante de um ônibus traumatizado em colisão com um outro veículo '
-        'a motor de duas ou três rodas - pessoa viajando no exterior do '
-        'veículo traumatizada em um acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um outro veículo a '
+        'motor de duas ou três rodas - pessoa viajando no exterior do veículo '
+        'traumatizada em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V729',
-    'Ocupante de um ônibus traumatizado em colisão com um outro veículo '
-        'a motor de duas ou três rodas - ocupante não especificado de um '
-        'ônibus traumatizado em um acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um outro veículo a '
+        'motor de duas ou três rodas - ocupante não especificado de um ônibus '
+        'traumatizado em um acidente de trânsito',
     null,
     null,
     null,
@@ -34020,8 +33969,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V730',
     'Ocupante de um ônibus traumatizado em colisão com um automóvel '
-        '[carro] ou uma caminhonete - condutor [motorista] traumatizado em '
-        'um acidente não-de-trânsito',
+        '[carro] ou uma caminhonete - condutor [motorista] traumatizado em um '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
@@ -34029,8 +33978,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V731',
     'Ocupante de um ônibus traumatizado em colisão com um automóvel '
-        '[carro] ou uma caminhonete - passageiro traumatizado em um '
-        'acidente não-de-trânsito',
+        '[carro] ou uma caminhonete - passageiro traumatizado em um acidente '
+        'não-de-trânsito',
     null,
     null,
     null,
@@ -34038,8 +33987,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V732',
     'Ocupante de um ônibus traumatizado em colisão com um automóvel '
-        '[carro] ou uma caminhonete - pessoa viajando no exterior do '
-        'veículo traumatizada em um acidente não-de-trânsito',
+        '[carro] ou uma caminhonete - pessoa viajando no exterior do veículo '
+        'traumatizada em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -34047,8 +33996,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V733',
     'Ocupante de um ônibus traumatizado em colisão com um automóvel '
-        '[carro] ou uma caminhonete - ocupante não especificado de um '
-        'ônibus traumatizado em um acidente não-de-trânsito',
+        '[carro] ou uma caminhonete - ocupante não especificado de um ônibus '
+        'traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -34056,8 +34005,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V734',
     'Ocupante de um ônibus traumatizado em colisão com um automóvel '
-        '[carro] ou uma caminhonete - pessoa traumatizado ao subir ou '
-        'descer do veículo',
+        '[carro] ou uma caminhonete - pessoa traumatizado ao subir ou descer '
+        'do veículo',
     null,
     null,
     null,
@@ -34065,8 +34014,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V735',
     'Ocupante de um ônibus traumatizado em colisão com um automóvel '
-        '[carro] ou uma caminhonete - condutor [motorista] traumatizado em '
-        'um acidente de trânsito',
+        '[carro] ou uma caminhonete - condutor [motorista] traumatizado em um '
+        'acidente de trânsito',
     null,
     null,
     null,
@@ -34074,8 +34023,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V736',
     'Ocupante de um ônibus traumatizado em colisão com um automóvel '
-        '[carro] ou uma caminhonete - passageiro traumatizado em um '
-        'acidente de trânsito',
+        '[carro] ou uma caminhonete - passageiro traumatizado em um acidente '
+        'de trânsito',
     null,
     null,
     null,
@@ -34083,8 +34032,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V737',
     'Ocupante de um ônibus traumatizado em colisão com um automóvel '
-        '[carro] ou uma caminhonete - pessoa viajando no exterior do '
-        'veículo traumatizada em um acidente de trânsito',
+        '[carro] ou uma caminhonete - pessoa viajando no exterior do veículo '
+        'traumatizada em um acidente de trânsito',
     null,
     null,
     null,
@@ -34092,8 +34041,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V739',
     'Ocupante de um ônibus traumatizado em colisão com um automóvel '
-        '[carro] ou uma caminhonete - ocupante não especificado de um '
-        'ônibus traumatizado em um acidente de trânsito',
+        '[carro] ou uma caminhonete - ocupante não especificado de um ônibus '
+        'traumatizado em um acidente de trânsito',
     null,
     null,
     null,
@@ -34181,81 +34130,81 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V750',
-    'Ocupante de um ônibus traumatizado em colisão com um trem '
-        '[comboio] ou um veículo ferroviário - condutor [motorista] '
-        'traumatizado em um acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um trem [comboio] '
+        'ou um veículo ferroviário - condutor [motorista] traumatizado em um '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V751',
-    'Ocupante de um ônibus traumatizado em colisão com um trem '
-        '[comboio] ou um veículo ferroviário - passageiro traumatizado em '
-        'um acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um trem [comboio] '
+        'ou um veículo ferroviário - passageiro traumatizado em um acidente '
+        'não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V752',
-    'Ocupante de um ônibus traumatizado em colisão com um trem '
-        '[comboio] ou um veículo ferroviário - pessoa viajando no exterior '
-        'do veículo traumatizada em um acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um trem [comboio] '
+        'ou um veículo ferroviário - pessoa viajando no exterior do veículo '
+        'traumatizada em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V753',
-    'Ocupante de um ônibus traumatizado em colisão com um trem '
-        '[comboio] ou um veículo ferroviário - ocupante não especificado de '
-        'um ônibus traumatizado em um acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um trem [comboio] '
+        'ou um veículo ferroviário - ocupante não especificado de um ônibus '
+        'traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V754',
-    'Ocupante de um ônibus traumatizado em colisão com um trem '
-        '[comboio] ou um veículo ferroviário - pessoa traumatizado ao subir '
-        'ou descer do veículo',
+    'Ocupante de um ônibus traumatizado em colisão com um trem [comboio] '
+        'ou um veículo ferroviário - pessoa traumatizado ao subir ou descer '
+        'do veículo',
     null,
     null,
     null,
   ),
   (
     'V755',
-    'Ocupante de um ônibus traumatizado em colisão com um trem '
-        '[comboio] ou um veículo ferroviário - condutor [motorista] '
-        'traumatizado em um acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um trem [comboio] '
+        'ou um veículo ferroviário - condutor [motorista] traumatizado em um '
+        'acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V756',
-    'Ocupante de um ônibus traumatizado em colisão com um trem '
-        '[comboio] ou um veículo ferroviário - passageiro traumatizado em '
-        'um acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um trem [comboio] '
+        'ou um veículo ferroviário - passageiro traumatizado em um acidente '
+        'de trânsito',
     null,
     null,
     null,
   ),
   (
     'V757',
-    'Ocupante de um ônibus traumatizado em colisão com um trem '
-        '[comboio] ou um veículo ferroviário - pessoa viajando no exterior '
-        'do veículo traumatizada em um acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um trem [comboio] '
+        'ou um veículo ferroviário - pessoa viajando no exterior do veículo '
+        'traumatizada em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V759',
-    'Ocupante de um ônibus traumatizado em colisão com um trem '
-        '[comboio] ou um veículo ferroviário - ocupante não especificado de '
-        'um ônibus traumatizado em um acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um trem [comboio] '
+        'ou um veículo ferroviário - ocupante não especificado de um ônibus '
+        'traumatizado em um acidente de trânsito',
     null,
     null,
     null,
@@ -34281,8 +34230,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V762',
     'Ocupante de um ônibus traumatizado em colisão com outro veículo '
-        'não-motorizado - pessoa viajando no exterior do veículo '
-        'traumatizada em um acidente não-de-trânsito',
+        'não-motorizado - pessoa viajando no exterior do veículo traumatizada '
+        'em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -34290,8 +34239,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V763',
     'Ocupante de um ônibus traumatizado em colisão com outro veículo '
-        'não-motorizado - ocupante não especificado de um ônibus '
-        'traumatizado em um acidente não-de-trânsito',
+        'não-motorizado - ocupante não especificado de um ônibus traumatizado '
+        'em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -34307,8 +34256,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V765',
     'Ocupante de um ônibus traumatizado em colisão com outro veículo '
-        'não-motorizado - condutor [motorista] traumatizado em um acidente '
-        'de trânsito',
+        'não-motorizado - condutor [motorista] traumatizado em um acidente de '
+        'trânsito',
     null,
     null,
     null,
@@ -34324,8 +34273,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V767',
     'Ocupante de um ônibus traumatizado em colisão com outro veículo '
-        'não-motorizado - pessoa viajando no exterior do veículo '
-        'traumatizada em um acidente de trânsito',
+        'não-motorizado - pessoa viajando no exterior do veículo traumatizada '
+        'em um acidente de trânsito',
     null,
     null,
     null,
@@ -34333,16 +34282,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V769',
     'Ocupante de um ônibus traumatizado em colisão com outro veículo '
-        'não-motorizado - ocupante não especificado de um ônibus '
-        'traumatizado em um acidente de trânsito',
+        'não-motorizado - ocupante não especificado de um ônibus traumatizado '
+        'em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V770',
-    'Ocupante de um ônibus traumatizado em colisão com um objeto fixo '
-        'ou parado - condutor [motorista] traumatizado em um acidente '
+    'Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou '
+        'parado - condutor [motorista] traumatizado em um acidente '
         'não-de-trânsito',
     null,
     null,
@@ -34350,77 +34299,76 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V771',
-    'Ocupante de um ônibus traumatizado em colisão com um objeto fixo '
-        'ou parado - passageiro traumatizado em um acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou '
+        'parado - passageiro traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V772',
-    'Ocupante de um ônibus traumatizado em colisão com um objeto fixo '
-        'ou parado - pessoa viajando no exterior do veículo traumatizada em '
-        'um acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou '
+        'parado - pessoa viajando no exterior do veículo traumatizada em um '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V773',
-    'Ocupante de um ônibus traumatizado em colisão com um objeto fixo '
-        'ou parado - ocupante não especificado de um ônibus traumatizado em '
-        'um acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou '
+        'parado - ocupante não especificado de um ônibus traumatizado em um '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V774',
-    'Ocupante de um ônibus traumatizado em colisão com um objeto fixo '
-        'ou parado - pessoa traumatizado ao subir ou descer do veículo',
+    'Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou '
+        'parado - pessoa traumatizado ao subir ou descer do veículo',
     null,
     null,
     null,
   ),
   (
     'V775',
-    'Ocupante de um ônibus traumatizado em colisão com um objeto fixo '
-        'ou parado - condutor [motorista] traumatizado em um acidente de '
-        'trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou '
+        'parado - condutor [motorista] traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V776',
-    'Ocupante de um ônibus traumatizado em colisão com um objeto fixo '
-        'ou parado - passageiro traumatizado em um acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou '
+        'parado - passageiro traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V777',
-    'Ocupante de um ônibus traumatizado em colisão com um objeto fixo '
-        'ou parado - pessoa viajando no exterior do veículo traumatizada em '
-        'um acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou '
+        'parado - pessoa viajando no exterior do veículo traumatizada em um '
+        'acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V779',
-    'Ocupante de um ônibus traumatizado em colisão com um objeto fixo '
-        'ou parado - ocupante não especificado de um ônibus traumatizado em '
-        'um acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou '
+        'parado - ocupante não especificado de um ônibus traumatizado em um '
+        'acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V780',
-    'Ocupante de um ônibus traumatizado em um acidente de transporte '
-        'sem colisão - condutor [motorista] traumatizado em um acidente '
+    'Ocupante de um ônibus traumatizado em um acidente de transporte sem '
+        'colisão - condutor [motorista] traumatizado em um acidente '
         'não-de-trânsito',
     null,
     null,
@@ -34428,43 +34376,42 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V781',
-    'Ocupante de um ônibus traumatizado em um acidente de transporte '
-        'sem colisão - passageiro traumatizado em um acidente '
-        'não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em um acidente de transporte sem '
+        'colisão - passageiro traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V782',
-    'Ocupante de um ônibus traumatizado em um acidente de transporte '
-        'sem colisão - pessoa viajando no exterior do veículo traumatizada '
-        'em um acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em um acidente de transporte sem '
+        'colisão - pessoa viajando no exterior do veículo traumatizada em um '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V783',
-    'Ocupante de um ônibus traumatizado em um acidente de transporte '
-        'sem colisão - ocupante não especificado de um ônibus traumatizado '
-        'em um acidente não-de-trânsito',
+    'Ocupante de um ônibus traumatizado em um acidente de transporte sem '
+        'colisão - ocupante não especificado de um ônibus traumatizado em um '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V784',
-    'Ocupante de um ônibus traumatizado em um acidente de transporte '
-        'sem colisão - pessoa traumatizado ao subir ou descer do veículo',
+    'Ocupante de um ônibus traumatizado em um acidente de transporte sem '
+        'colisão - pessoa traumatizado ao subir ou descer do veículo',
     null,
     null,
     null,
   ),
   (
     'V785',
-    'Ocupante de um ônibus traumatizado em um acidente de transporte '
-        'sem colisão - condutor [motorista] traumatizado em um acidente de '
+    'Ocupante de um ônibus traumatizado em um acidente de transporte sem '
+        'colisão - condutor [motorista] traumatizado em um acidente de '
         'trânsito',
     null,
     null,
@@ -34472,26 +34419,26 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V786',
-    'Ocupante de um ônibus traumatizado em um acidente de transporte '
-        'sem colisão - passageiro traumatizado em um acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em um acidente de transporte sem '
+        'colisão - passageiro traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V787',
-    'Ocupante de um ônibus traumatizado em um acidente de transporte '
-        'sem colisão - pessoa viajando no exterior do veículo traumatizada '
-        'em um acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em um acidente de transporte sem '
+        'colisão - pessoa viajando no exterior do veículo traumatizada em um '
+        'acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V789',
-    'Ocupante de um ônibus traumatizado em um acidente de transporte '
-        'sem colisão - ocupante não especificado de um ônibus traumatizado '
-        'em um acidente de trânsito',
+    'Ocupante de um ônibus traumatizado em um acidente de transporte sem '
+        'colisão - ocupante não especificado de um ônibus traumatizado em um '
+        'acidente de trânsito',
     null,
     null,
     null,
@@ -34516,8 +34463,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V792',
     'Ocupante não especificado de um ônibus traumatizado em colisão com '
-        'outros veículos e com um veículos não especificados, a motor, em '
-        'um acidente não-de-trânsito',
+        'outros veículos e com um veículos não especificados, a motor, em um '
+        'acidente não-de-trânsito',
     null,
     null,
     null,
@@ -34549,8 +34496,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V796',
     'Ocupante não especificado de um ônibus traumatizado em colisão com '
-        'um outros veículos e com um veículos não especificados, a motor, '
-        'em um acidente de trânsito',
+        'um outros veículos e com um veículos não especificados, a motor, em '
+        'um acidente de trânsito',
     null,
     null,
     null,
@@ -34598,8 +34545,7 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V803',
     'Pessoa montada em animal ou ocupante de um veículo a tração animal '
-        'traumatizado em colisão com um veículo a motor de duas ou três '
-        'rodas',
+        'traumatizado em colisão com um veículo a motor de duas ou três rodas',
     null,
     null,
     null,
@@ -34691,8 +34637,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V814',
-    'Pessoa traumatizada ao subir ou descer de um trem [comboio] ou de '
-        'um veículo ferroviário',
+    'Pessoa traumatizada ao subir ou descer de um trem [comboio] ou de um '
+        'veículo ferroviário',
     null,
     null,
     null,
@@ -34716,8 +34662,7 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'V817',
     'Ocupante de um trem [comboio] ou de um veículo ferroviário '
-        'traumatizado em razão de um descarrilhamento sem colisão '
-        'antecedente',
+        'traumatizado em razão de um descarrilhamento sem colisão antecedente',
     null,
     null,
     null,
@@ -34811,8 +34756,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V829',
-    'Ocupante de um bonde [carro elétrico] traumatizado em um acidente '
-        'de trânsito não especificado',
+    'Ocupante de um bonde [carro elétrico] traumatizado em um acidente de '
+        'trânsito não especificado',
     null,
     null,
     null,
@@ -35041,17 +34986,17 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V860',
-    'Condutor [motorista] de um veículo especial para qualquer terreno '
-        'ou de outro veículo a motor projetado essencialmente para uso não '
-        'em via pública, traumatizado em um acidente de trânsito',
+    'Condutor [motorista] de um veículo especial para qualquer terreno ou '
+        'de outro veículo a motor projetado essencialmente para uso não em '
+        'via pública, traumatizado em um acidente de trânsito',
     null,
     null,
     null,
   ),
   (
     'V861',
-    'Passageiro de um veículo especial para qualquer terreno ou de '
-        'outro veículo a motor projetado essencialmente para uso não em via '
+    'Passageiro de um veículo especial para qualquer terreno ou de outro '
+        'veículo a motor projetado essencialmente para uso não em via '
         'pública, traumatizado em um acidente de trânsito',
     null,
     null,
@@ -35086,18 +35031,18 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V865',
-    'Condutor [motorista] de um veículo especial para qualquer terreno '
-        'ou de outro veículo a motor projetado essencialmente para uso não '
-        'em via pública traumatizado em um acidente não-de-trânsito',
+    'Condutor [motorista] de um veículo especial para qualquer terreno ou '
+        'de outro veículo a motor projetado essencialmente para uso não em '
+        'via pública traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V866',
-    'Passageiro de um veículo especial para qualquer terreno ou de '
-        'outro veículo a motor projetado essencialmente para uso não em via '
-        'pública traumatizado em um acidente não-de-trânsito',
+    'Passageiro de um veículo especial para qualquer terreno ou de outro '
+        'veículo a motor projetado essencialmente para uso não em via pública '
+        'traumatizado em um acidente não-de-trânsito',
     null,
     null,
     null,
@@ -35130,16 +35075,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V871',
-    'Pessoa traumatizada em uma colisão entre outro veículo a motor e '
-        'um veículo a motor de duas ou três rodas (acidente de trânsito)',
+    'Pessoa traumatizada em uma colisão entre outro veículo a motor e um '
+        'veículo a motor de duas ou três rodas (acidente de trânsito)',
     null,
     null,
     null,
   ),
   (
     'V872',
-    'Pessoa traumatizada em uma colisão entre um automóvel [carro] e '
-        'uma caminhonete (acidente de trânsito)',
+    'Pessoa traumatizada em uma colisão entre um automóvel [carro] e uma '
+        'caminhonete (acidente de trânsito)',
     null,
     null,
     null,
@@ -35186,18 +35131,17 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V878',
-    'Pessoa traumatizada em outros acidentes de transporte '
-        'especificados com veículo a motor, sem colisão (acidente de '
-        'trânsito)',
+    'Pessoa traumatizada em outros acidentes de transporte especificados '
+        'com veículo a motor, sem colisão (acidente de trânsito)',
     null,
     null,
     null,
   ),
   (
     'V879',
-    'Pessoa traumatizada em outros acidentes de transporte '
-        'especificados (com colisão) (sem colisão) envolvendo um veículo '
-        'não-motorizado (acidente de trânsito)',
+    'Pessoa traumatizada em outros acidentes de transporte especificados '
+        '(com colisão) (sem colisão) envolvendo um veículo não-motorizado '
+        '(acidente de trânsito)',
     null,
     null,
     null,
@@ -35212,16 +35156,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V881',
-    'Pessoa traumatizada em uma colisão entre outro veículo a motor e '
-        'um veículo a motor de duas ou três rodas, não-de-trânsito',
+    'Pessoa traumatizada em uma colisão entre outro veículo a motor e um '
+        'veículo a motor de duas ou três rodas, não-de-trânsito',
     null,
     null,
     null,
   ),
   (
     'V882',
-    'Pessoa traumatizada em uma colisão entre um automóvel [carro] e '
-        'uma caminhonete, não-de-trânsito',
+    'Pessoa traumatizada em uma colisão entre um automóvel [carro] e uma '
+        'caminhonete, não-de-trânsito',
     null,
     null,
     null,
@@ -35268,8 +35212,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V888',
-    'Pessoa traumatizada em outros acidentes de transporte '
-        'especificados, com um veículo a motor, sem colisão, não-de-trânsito',
+    'Pessoa traumatizada em outros acidentes de transporte especificados, '
+        'com um veículo a motor, sem colisão, não-de-trânsito',
     null,
     null,
     null,
@@ -35361,8 +35305,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V905',
-    'Acidente com embarcação causando afogamento e submersão - caiaque '
-        'ou canoa',
+    'Acidente com embarcação causando afogamento e submersão - caiaque ou '
+        'canoa',
     null,
     null,
     null,
@@ -35392,8 +35336,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V909',
-    'Acidente com embarcação causando afogamento e submersão - '
-        'embarcação não especificada',
+    'Acidente com embarcação causando afogamento e submersão - embarcação '
+        'não especificada',
     null,
     null,
     null,
@@ -35424,8 +35368,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V913',
-    'Acidente com embarcação causando outro tipo de traumatismo - '
-        'outras embarcações a motor',
+    'Acidente com embarcação causando outro tipo de traumatismo - outras '
+        'embarcações a motor',
     null,
     null,
     null,
@@ -35439,8 +35383,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V915',
-    'Acidente com embarcação causando outro tipo de traumatismo - '
-        'caiaque ou canoa',
+    'Acidente com embarcação causando outro tipo de traumatismo - caiaque '
+        'ou canoa',
     null,
     null,
     null,
@@ -35463,8 +35407,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V918',
-    'Acidente com embarcação causando outro tipo de traumatismo - '
-        'outras embarcações sem motor',
+    'Acidente com embarcação causando outro tipo de traumatismo - outras '
+        'embarcações sem motor',
     null,
     null,
     null,
@@ -35559,80 +35503,80 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V930',
-    'Acidente a bordo de uma embarcação, sem acidente da embarcação e '
-        'não causando afogamento ou submersão - navio mercante',
+    'Acidente a bordo de uma embarcação, sem acidente da embarcação e não '
+        'causando afogamento ou submersão - navio mercante',
     null,
     null,
     null,
   ),
   (
     'V931',
-    'Acidente a bordo de uma embarcação, sem acidente da embarcação e '
-        'não causando afogamento ou submersão - navio de passageiros',
+    'Acidente a bordo de uma embarcação, sem acidente da embarcação e não '
+        'causando afogamento ou submersão - navio de passageiros',
     null,
     null,
     null,
   ),
   (
     'V932',
-    'Acidente a bordo de uma embarcação, sem acidente da embarcação e '
-        'não causando afogamento ou submersão - barco de pesca',
+    'Acidente a bordo de uma embarcação, sem acidente da embarcação e não '
+        'causando afogamento ou submersão - barco de pesca',
     null,
     null,
     null,
   ),
   (
     'V933',
-    'Acidente a bordo de uma embarcação, sem acidente da embarcação e '
-        'não causando afogamento ou submersão - outras embarcações a motor',
+    'Acidente a bordo de uma embarcação, sem acidente da embarcação e não '
+        'causando afogamento ou submersão - outras embarcações a motor',
     null,
     null,
     null,
   ),
   (
     'V934',
-    'Acidente a bordo de uma embarcação, sem acidente da embarcação e '
-        'não causando afogamento ou submersão - barco a vela',
+    'Acidente a bordo de uma embarcação, sem acidente da embarcação e não '
+        'causando afogamento ou submersão - barco a vela',
     null,
     null,
     null,
   ),
   (
     'V935',
-    'Acidente a bordo de uma embarcação, sem acidente da embarcação e '
-        'não causando afogamento ou submersão - caiaque ou canoa',
+    'Acidente a bordo de uma embarcação, sem acidente da embarcação e não '
+        'causando afogamento ou submersão - caiaque ou canoa',
     null,
     null,
     null,
   ),
   (
     'V936',
-    'Acidente a bordo de uma embarcação, sem acidente da embarcação e '
-        'não causando afogamento ou submersão - bote inflável (sem motor)',
+    'Acidente a bordo de uma embarcação, sem acidente da embarcação e não '
+        'causando afogamento ou submersão - bote inflável (sem motor)',
     null,
     null,
     null,
   ),
   (
     'V937',
-    'Acidente a bordo de uma embarcação, sem acidente da embarcação e '
-        'não causando afogamento ou submersão - esqui aquático',
+    'Acidente a bordo de uma embarcação, sem acidente da embarcação e não '
+        'causando afogamento ou submersão - esqui aquático',
     null,
     null,
     null,
   ),
   (
     'V938',
-    'Acidente a bordo de uma embarcação, sem acidente da embarcação e '
-        'não causando afogamento ou submersão - outras embarcações sem motor',
+    'Acidente a bordo de uma embarcação, sem acidente da embarcação e não '
+        'causando afogamento ou submersão - outras embarcações sem motor',
     null,
     null,
     null,
   ),
   (
     'V939',
-    'Acidente a bordo de uma embarcação, sem acidente da embarcação e '
-        'não causando afogamento ou submersão - embarcação não especificada',
+    'Acidente a bordo de uma embarcação, sem acidente da embarcação e não '
+        'causando afogamento ou submersão - embarcação não especificada',
     null,
     null,
     null,
@@ -35792,8 +35736,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'V968',
-    'Outros acidentes de aeronaves não-motorizadas causando traumatismo '
-        'a ocupante',
+    'Outros acidentes de aeronaves não-motorizadas causando traumatismo a '
+        'ocupante',
     null,
     null,
     null,
@@ -35868,8 +35812,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W003',
-    'Queda no mesmo nível envolvendo gelo e neve - área para a prática '
-        'de esportes e atletismo',
+    'Queda no mesmo nível envolvendo gelo e neve - área para a prática de '
+        'esportes e atletismo',
     null,
     null,
     null,
@@ -35883,16 +35827,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W005',
-    'Queda no mesmo nível envolvendo gelo e neve - áreas de comércio e '
-        'de serviços',
+    'Queda no mesmo nível envolvendo gelo e neve - áreas de comércio e de '
+        'serviços',
     null,
     null,
     null,
   ),
   (
     'W006',
-    'Queda no mesmo nível envolvendo gelo e neve - áreas industriais e '
-        'em construção',
+    'Queda no mesmo nível envolvendo gelo e neve - áreas industriais e em '
+        'construção',
     null,
     null,
     null,
@@ -36001,81 +35945,80 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W020',
-    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas '
-        'de rodas - residência',
+    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de '
+        'rodas - residência',
     null,
     null,
     null,
   ),
   (
     'W021',
-    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas '
-        'de rodas - habitação coletiva',
+    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de '
+        'rodas - habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'W022',
-    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas '
-        'de rodas - escolas, outras instituições e áreas de administração '
-        'pública',
+    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de '
+        'rodas - escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'W023',
-    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas '
-        'de rodas - área para a prática de esportes e atletismo',
+    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de '
+        'rodas - área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'W024',
-    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas '
-        'de rodas - rua e estrada',
+    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de '
+        'rodas - rua e estrada',
     null,
     null,
     null,
   ),
   (
     'W025',
-    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas '
-        'de rodas - áreas de comércio e de serviços',
+    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de '
+        'rodas - áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'W026',
-    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas '
-        'de rodas - áreas industriais e em construção',
+    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de '
+        'rodas - áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'W027',
-    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas '
-        'de rodas - fazenda',
+    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de '
+        'rodas - fazenda',
     null,
     null,
     null,
   ),
   (
     'W028',
-    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas '
-        'de rodas - outros locais especificados',
+    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de '
+        'rodas - outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'W029',
-    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas '
-        'de rodas - local não especificado',
+    'Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de '
+        'rodas - local não especificado',
     null,
     null,
     null,
@@ -36258,8 +36201,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W052',
-    'Queda envolvendo uma cadeira de rodas - escolas, outras '
-        'instituições e áreas de administração pública',
+    'Queda envolvendo uma cadeira de rodas - escolas, outras instituições '
+        'e áreas de administração pública',
     null,
     null,
     null,
@@ -36531,8 +36474,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W103',
-    'Queda em ou de escadas ou degraus - área para a prática de '
-        'esportes e atletismo',
+    'Queda em ou de escadas ou degraus - área para a prática de esportes '
+        'e atletismo',
     null,
     null,
     null,
@@ -36583,8 +36526,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W112',
-    'Queda em ou de escadas de mão - escolas, outras instituições e '
-        'áreas de administração pública',
+    'Queda em ou de escadas de mão - escolas, outras instituições e áreas '
+        'de administração pública',
     null,
     null,
     null,
@@ -36631,8 +36574,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('W121', 'Queda em ou de um andaime - habitação coletiva', null, null, null),
   (
     'W122',
-    'Queda em ou de um andaime - escolas, outras instituições e áreas '
-        'de administração pública',
+    'Queda em ou de um andaime - escolas, outras instituições e áreas de '
+        'administração pública',
     null,
     null,
     null,
@@ -36683,8 +36626,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W131',
-    'Queda de ou para fora de edifícios ou outras estruturas - '
-        'habitação coletiva',
+    'Queda de ou para fora de edifícios ou outras estruturas - habitação '
+        'coletiva',
     null,
     null,
     null,
@@ -36699,8 +36642,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W133',
-    'Queda de ou para fora de edifícios ou outras estruturas - área '
-        'para a prática de esportes e atletismo',
+    'Queda de ou para fora de edifícios ou outras estruturas - área para '
+        'a prática de esportes e atletismo',
     null,
     null,
     null,
@@ -36745,8 +36688,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W139',
-    'Queda de ou para fora de edifícios ou outras estruturas - local '
-        'não especificado',
+    'Queda de ou para fora de edifícios ou outras estruturas - local não '
+        'especificado',
     null,
     null,
     null,
@@ -36849,8 +36792,7 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'W163',
     'Mergulho ou pulo na água causando outro traumatismo que não '
-        'afogamento ou submersão - área para a prática de esportes e '
-        'atletismo',
+        'afogamento ou submersão - área para a prática de esportes e atletismo',
     null,
     null,
     null,
@@ -36921,8 +36863,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W173',
-    'Outras quedas de um nível a outro - área para a prática de '
-        'esportes e atletismo',
+    'Outras quedas de um nível a outro - área para a prática de esportes '
+        'e atletismo',
     null,
     null,
     null,
@@ -36973,8 +36915,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W182',
-    'Outras quedas no mesmo nível - escolas, outras instituições e '
-        'áreas de administração pública',
+    'Outras quedas no mesmo nível - escolas, outras instituições e áreas '
+        'de administração pública',
     null,
     null,
     null,
@@ -37081,8 +37023,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W202',
-    'Impacto causado por objeto lançado, projetado ou em queda - '
-        'escolas, outras instituições e áreas de administração pública',
+    'Impacto causado por objeto lançado, projetado ou em queda - escolas, '
+        'outras instituições e áreas de administração pública',
     null,
     null,
     null,
@@ -37104,8 +37046,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W205',
-    'Impacto causado por objeto lançado, projetado ou em queda - áreas '
-        'de comércio e de serviços',
+    'Impacto causado por objeto lançado, projetado ou em queda - áreas de '
+        'comércio e de serviços',
     null,
     null,
     null,
@@ -37143,81 +37085,80 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W210',
-    'Impacto acidental ativo ou passivo causado por equipamento '
-        'esportivo - residência',
+    'Impacto acidental ativo ou passivo causado por equipamento esportivo '
+        '- residência',
     null,
     null,
     null,
   ),
   (
     'W211',
-    'Impacto acidental ativo ou passivo causado por equipamento '
-        'esportivo - habitação coletiva',
+    'Impacto acidental ativo ou passivo causado por equipamento esportivo '
+        '- habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'W212',
-    'Impacto acidental ativo ou passivo causado por equipamento '
-        'esportivo - escolas, outras instituições e áreas de administração '
-        'pública',
+    'Impacto acidental ativo ou passivo causado por equipamento esportivo '
+        '- escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'W213',
-    'Impacto acidental ativo ou passivo causado por equipamento '
-        'esportivo - área para a prática de esportes e atletismo',
+    'Impacto acidental ativo ou passivo causado por equipamento esportivo '
+        '- área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'W214',
-    'Impacto acidental ativo ou passivo causado por equipamento '
-        'esportivo - rua e estrada',
+    'Impacto acidental ativo ou passivo causado por equipamento esportivo '
+        '- rua e estrada',
     null,
     null,
     null,
   ),
   (
     'W215',
-    'Impacto acidental ativo ou passivo causado por equipamento '
-        'esportivo - áreas de comércio e de serviços',
+    'Impacto acidental ativo ou passivo causado por equipamento esportivo '
+        '- áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'W216',
-    'Impacto acidental ativo ou passivo causado por equipamento '
-        'esportivo - áreas industriais e em construção',
+    'Impacto acidental ativo ou passivo causado por equipamento esportivo '
+        '- áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'W217',
-    'Impacto acidental ativo ou passivo causado por equipamento '
-        'esportivo - fazenda',
+    'Impacto acidental ativo ou passivo causado por equipamento esportivo '
+        '- fazenda',
     null,
     null,
     null,
   ),
   (
     'W218',
-    'Impacto acidental ativo ou passivo causado por equipamento '
-        'esportivo - outros locais especificados',
+    'Impacto acidental ativo ou passivo causado por equipamento esportivo '
+        '- outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'W219',
-    'Impacto acidental ativo ou passivo causado por equipamento '
-        'esportivo - local não especificado',
+    'Impacto acidental ativo ou passivo causado por equipamento esportivo '
+        '- local não especificado',
     null,
     null,
     null,
@@ -37248,16 +37189,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W223',
-    'Impacto acidental ativo ou passivo causado por outros objetos - '
-        'área para a prática de esportes e atletismo',
+    'Impacto acidental ativo ou passivo causado por outros objetos - área '
+        'para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'W224',
-    'Impacto acidental ativo ou passivo causado por outros objetos - '
-        'rua e estrada',
+    'Impacto acidental ativo ou passivo causado por outros objetos - rua '
+        'e estrada',
     null,
     null,
     null,
@@ -37303,81 +37244,80 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W230',
-    'Apertado, colhido, comprimido ou esmagado dentro de ou entre '
-        'objetos - residência',
+    'Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos '
+        '- residência',
     null,
     null,
     null,
   ),
   (
     'W231',
-    'Apertado, colhido, comprimido ou esmagado dentro de ou entre '
-        'objetos - habitação coletiva',
+    'Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos '
+        '- habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'W232',
-    'Apertado, colhido, comprimido ou esmagado dentro de ou entre '
-        'objetos - escolas, outras instituições e áreas de administração '
-        'pública',
+    'Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos '
+        '- escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'W233',
-    'Apertado, colhido, comprimido ou esmagado dentro de ou entre '
-        'objetos - área para a prática de esportes e atletismo',
+    'Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos '
+        '- área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'W234',
-    'Apertado, colhido, comprimido ou esmagado dentro de ou entre '
-        'objetos - rua e estrada',
+    'Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos '
+        '- rua e estrada',
     null,
     null,
     null,
   ),
   (
     'W235',
-    'Apertado, colhido, comprimido ou esmagado dentro de ou entre '
-        'objetos - áreas de comércio e de serviços',
+    'Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos '
+        '- áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'W236',
-    'Apertado, colhido, comprimido ou esmagado dentro de ou entre '
-        'objetos - áreas industriais e em construção',
+    'Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos '
+        '- áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'W237',
-    'Apertado, colhido, comprimido ou esmagado dentro de ou entre '
-        'objetos - fazenda',
+    'Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos '
+        '- fazenda',
     null,
     null,
     null,
   ),
   (
     'W238',
-    'Apertado, colhido, comprimido ou esmagado dentro de ou entre '
-        'objetos - outros locais especificados',
+    'Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos '
+        '- outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'W239',
-    'Apertado, colhido, comprimido ou esmagado dentro de ou entre '
-        'objetos - local não especificado',
+    'Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos '
+        '- local não especificado',
     null,
     null,
     null,
@@ -37401,8 +37341,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'W242',
     'Contato com elevadores e instrumentos de transmissão, não '
-        'classificados em outra parte - escolas, outras instituições e '
-        'áreas de administração pública',
+        'classificados em outra parte - escolas, outras instituições e áreas '
+        'de administração pública',
     null,
     null,
     null,
@@ -37468,8 +37408,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('W251', 'Contato com vidro cortante - habitação coletiva', null, null, null),
   (
     'W252',
-    'Contato com vidro cortante - escolas, outras instituições e áreas '
-        'de administração pública',
+    'Contato com vidro cortante - escolas, outras instituições e áreas de '
+        'administração pública',
     null,
     null,
     null,
@@ -37529,8 +37469,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W263',
-    'Contato com faca, espada e punhal - área para a prática de '
-        'esportes e atletismo',
+    'Contato com faca, espada e punhal - área para a prática de esportes '
+        'e atletismo',
     null,
     null,
     null,
@@ -37679,8 +37619,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W284',
-    'Contato com segadeira motorizada para cortar ou aparar a grama - '
-        'rua e estrada',
+    'Contato com segadeira motorizada para cortar ou aparar a grama - rua '
+        'e estrada',
     null,
     null,
     null,
@@ -37823,8 +37763,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W303',
-    'Contato com maquinaria agrícola - área para a prática de esportes '
-        'e atletismo',
+    'Contato com maquinaria agrícola - área para a prática de esportes e '
+        'atletismo',
     null,
     null,
     null,
@@ -37884,8 +37824,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W313',
-    'Contato com outras máquinas e com as não especificadas - área para '
-        'a prática de esportes e atletismo',
+    'Contato com outras máquinas e com as não especificadas - área para a '
+        'prática de esportes e atletismo',
     null,
     null,
     null,
@@ -37993,8 +37933,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W332',
-    'Rifle, espingarda e armas de fogo de maior tamanho - escolas, '
-        'outras instituições e áreas de administração pública',
+    'Rifle, espingarda e armas de fogo de maior tamanho - escolas, outras '
+        'instituições e áreas de administração pública',
     null,
     null,
     null,
@@ -38070,8 +38010,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W342',
-    'Projéteis de outras armas de fogo e das não especificadas - '
-        'escolas, outras instituições e áreas de administração pública',
+    'Projéteis de outras armas de fogo e das não especificadas - escolas, '
+        'outras instituições e áreas de administração pública',
     null,
     null,
     null,
@@ -38093,8 +38033,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W345',
-    'Projéteis de outras armas de fogo e das não especificadas - áreas '
-        'de comércio e de serviços',
+    'Projéteis de outras armas de fogo e das não especificadas - áreas de '
+        'comércio e de serviços',
     null,
     null,
     null,
@@ -38148,8 +38088,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W353',
-    'Explosão ou ruptura de caldeira - área para a prática de esportes '
-        'e atletismo',
+    'Explosão ou ruptura de caldeira - área para a prática de esportes e '
+        'atletismo',
     null,
     null,
     null,
@@ -38340,81 +38280,80 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W380',
-    'Explosão ou ruptura de outros aparelhos pressurizados '
-        'especificados - residência',
+    'Explosão ou ruptura de outros aparelhos pressurizados especificados '
+        '- residência',
     null,
     null,
     null,
   ),
   (
     'W381',
-    'Explosão ou ruptura de outros aparelhos pressurizados '
-        'especificados - habitação coletiva',
+    'Explosão ou ruptura de outros aparelhos pressurizados especificados '
+        '- habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'W382',
-    'Explosão ou ruptura de outros aparelhos pressurizados '
-        'especificados - escolas, outras instituições e áreas de '
-        'administração pública',
+    'Explosão ou ruptura de outros aparelhos pressurizados especificados '
+        '- escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'W383',
-    'Explosão ou ruptura de outros aparelhos pressurizados '
-        'especificados - área para a prática de esportes e atletismo',
+    'Explosão ou ruptura de outros aparelhos pressurizados especificados '
+        '- área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'W384',
-    'Explosão ou ruptura de outros aparelhos pressurizados '
-        'especificados - rua e estrada',
+    'Explosão ou ruptura de outros aparelhos pressurizados especificados '
+        '- rua e estrada',
     null,
     null,
     null,
   ),
   (
     'W385',
-    'Explosão ou ruptura de outros aparelhos pressurizados '
-        'especificados - áreas de comércio e de serviços',
+    'Explosão ou ruptura de outros aparelhos pressurizados especificados '
+        '- áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'W386',
-    'Explosão ou ruptura de outros aparelhos pressurizados '
-        'especificados - áreas industriais e em construção',
+    'Explosão ou ruptura de outros aparelhos pressurizados especificados '
+        '- áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'W387',
-    'Explosão ou ruptura de outros aparelhos pressurizados '
-        'especificados - fazenda',
+    'Explosão ou ruptura de outros aparelhos pressurizados especificados '
+        '- fazenda',
     null,
     null,
     null,
   ),
   (
     'W388',
-    'Explosão ou ruptura de outros aparelhos pressurizados '
-        'especificados - outros locais especificados',
+    'Explosão ou ruptura de outros aparelhos pressurizados especificados '
+        '- outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'W389',
-    'Explosão ou ruptura de outros aparelhos pressurizados '
-        'especificados - local não especificado',
+    'Explosão ou ruptura de outros aparelhos pressurizados especificados '
+        '- local não especificado',
     null,
     null,
     null,
@@ -38429,8 +38368,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W392',
-    'Queima de fogos de artifício - escolas, outras instituições e '
-        'áreas de administração pública',
+    'Queima de fogos de artifício - escolas, outras instituições e áreas '
+        'de administração pública',
     null,
     null,
     null,
@@ -38483,8 +38422,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W402',
-    'Explosão de outros materiais - escolas, outras instituições e '
-        'áreas de administração pública',
+    'Explosão de outros materiais - escolas, outras instituições e áreas '
+        'de administração pública',
     null,
     null,
     null,
@@ -38543,8 +38482,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W412',
-    'Exposição a um jato de alta pressão - escolas, outras instituições '
-        'e áreas de administração pública',
+    'Exposição a um jato de alta pressão - escolas, outras instituições e '
+        'áreas de administração pública',
     null,
     null,
     null,
@@ -38781,8 +38720,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W453',
-    'Penetração de corpo ou objeto estranho através da pele - área para '
-        'a prática de esportes e atletismo',
+    'Penetração de corpo ou objeto estranho através da pele - área para a '
+        'prática de esportes e atletismo',
     null,
     null,
     null,
@@ -38987,8 +38926,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'W502',
     'Golpe, pancada, pontapé, mordedura ou escoriação infligidos por '
-        'outra pessoa - escolas, outras instituições e áreas de '
-        'administração pública',
+        'outra pessoa - escolas, outras instituições e áreas de administração '
+        'pública',
     null,
     null,
     null,
@@ -39053,8 +38992,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('W511', 'Colisão entre duas pessoas - habitação coletiva', null, null, null),
   (
     'W512',
-    'Colisão entre duas pessoas - escolas, outras instituições e áreas '
-        'de administração pública',
+    'Colisão entre duas pessoas - escolas, outras instituições e áreas de '
+        'administração pública',
     null,
     null,
     null,
@@ -39098,81 +39037,81 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W520',
-    'Esmagado, empurrado ou pisoteado por multidão ou debandada em '
-        'massa de pessoas - residência',
+    'Esmagado, empurrado ou pisoteado por multidão ou debandada em massa '
+        'de pessoas - residência',
     null,
     null,
     null,
   ),
   (
     'W521',
-    'Esmagado, empurrado ou pisoteado por multidão ou debandada em '
-        'massa de pessoas - habitação coletiva',
+    'Esmagado, empurrado ou pisoteado por multidão ou debandada em massa '
+        'de pessoas - habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'W522',
-    'Esmagado, empurrado ou pisoteado por multidão ou debandada em '
-        'massa de pessoas - escolas, outras instituições e áreas de '
-        'administração pública',
+    'Esmagado, empurrado ou pisoteado por multidão ou debandada em massa '
+        'de pessoas - escolas, outras instituições e áreas de administração '
+        'pública',
     null,
     null,
     null,
   ),
   (
     'W523',
-    'Esmagado, empurrado ou pisoteado por multidão ou debandada em '
-        'massa de pessoas - área para a prática de esportes e atletismo',
+    'Esmagado, empurrado ou pisoteado por multidão ou debandada em massa '
+        'de pessoas - área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'W524',
-    'Esmagado, empurrado ou pisoteado por multidão ou debandada em '
-        'massa de pessoas - rua e estrada',
+    'Esmagado, empurrado ou pisoteado por multidão ou debandada em massa '
+        'de pessoas - rua e estrada',
     null,
     null,
     null,
   ),
   (
     'W525',
-    'Esmagado, empurrado ou pisoteado por multidão ou debandada em '
-        'massa de pessoas - áreas de comércio e de serviços',
+    'Esmagado, empurrado ou pisoteado por multidão ou debandada em massa '
+        'de pessoas - áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'W526',
-    'Esmagado, empurrado ou pisoteado por multidão ou debandada em '
-        'massa de pessoas - áreas industriais e em construção',
+    'Esmagado, empurrado ou pisoteado por multidão ou debandada em massa '
+        'de pessoas - áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'W527',
-    'Esmagado, empurrado ou pisoteado por multidão ou debandada em '
-        'massa de pessoas - fazenda',
+    'Esmagado, empurrado ou pisoteado por multidão ou debandada em massa '
+        'de pessoas - fazenda',
     null,
     null,
     null,
   ),
   (
     'W528',
-    'Esmagado, empurrado ou pisoteado por multidão ou debandada em '
-        'massa de pessoas - outros locais especificados',
+    'Esmagado, empurrado ou pisoteado por multidão ou debandada em massa '
+        'de pessoas - outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'W529',
-    'Esmagado, empurrado ou pisoteado por multidão ou debandada em '
-        'massa de pessoas - local não especificado',
+    'Esmagado, empurrado ou pisoteado por multidão ou debandada em massa '
+        'de pessoas - local não especificado',
     null,
     null,
     null,
@@ -39228,8 +39167,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W542',
-    'Mordedura ou golpe provocado por cão - escolas, outras '
-        'instituições e áreas de administração pública',
+    'Mordedura ou golpe provocado por cão - escolas, outras instituições '
+        'e áreas de administração pública',
     null,
     null,
     null,
@@ -39295,8 +39234,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W552',
-    'Mordedura ou golpe provocado por outros animais mamíferos - '
-        'escolas, outras instituições e áreas de administração pública',
+    'Mordedura ou golpe provocado por outros animais mamíferos - escolas, '
+        'outras instituições e áreas de administração pública',
     null,
     null,
     null,
@@ -39318,8 +39257,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W555',
-    'Mordedura ou golpe provocado por outros animais mamíferos - áreas '
-        'de comércio e de serviços',
+    'Mordedura ou golpe provocado por outros animais mamíferos - áreas de '
+        'comércio e de serviços',
     null,
     null,
     null,
@@ -39365,8 +39304,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W562',
-    'Contato com animais marinhos - escolas, outras instituições e '
-        'áreas de administração pública',
+    'Contato com animais marinhos - escolas, outras instituições e áreas '
+        'de administração pública',
     null,
     null,
     null,
@@ -39411,81 +39350,80 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W570',
-    'Mordeduras e picadas de inseto e de outros artrópodes, '
-        'não-venenosos - residência',
+    'Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos '
+        '- residência',
     null,
     null,
     null,
   ),
   (
     'W571',
-    'Mordeduras e picadas de inseto e de outros artrópodes, '
-        'não-venenosos - habitação coletiva',
+    'Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos '
+        '- habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'W572',
-    'Mordeduras e picadas de inseto e de outros artrópodes, '
-        'não-venenosos - escolas, outras instituições e áreas de '
-        'administração pública',
+    'Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos '
+        '- escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'W573',
-    'Mordeduras e picadas de inseto e de outros artrópodes, '
-        'não-venenosos - área para a prática de esportes e atletismo',
+    'Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos '
+        '- área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'W574',
-    'Mordeduras e picadas de inseto e de outros artrópodes, '
-        'não-venenosos - rua e estrada',
+    'Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos '
+        '- rua e estrada',
     null,
     null,
     null,
   ),
   (
     'W575',
-    'Mordeduras e picadas de inseto e de outros artrópodes, '
-        'não-venenosos - áreas de comércio e de serviços',
+    'Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos '
+        '- áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'W576',
-    'Mordeduras e picadas de inseto e de outros artrópodes, '
-        'não-venenosos - áreas industriais e em construção',
+    'Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos '
+        '- áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'W577',
-    'Mordeduras e picadas de inseto e de outros artrópodes, '
-        'não-venenosos - fazenda',
+    'Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos '
+        '- fazenda',
     null,
     null,
     null,
   ),
   (
     'W578',
-    'Mordeduras e picadas de inseto e de outros artrópodes, '
-        'não-venenosos - outros locais especificados',
+    'Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos '
+        '- outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'W579',
-    'Mordeduras e picadas de inseto e de outros artrópodes, '
-        'não-venenosos - local não especificado',
+    'Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos '
+        '- local não especificado',
     null,
     null,
     null,
@@ -39515,8 +39453,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W583',
-    'Mordedura ou golpe provocado por crocodilo ou aligátor - área para '
-        'a prática de esportes e atletismo',
+    'Mordedura ou golpe provocado por crocodilo ou aligátor - área para a '
+        'prática de esportes e atletismo',
     null,
     null,
     null,
@@ -39592,8 +39530,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W593',
-    'Mordedura ou esmagamento provocado por outros répteis - área para '
-        'a prática de esportes e atletismo',
+    'Mordedura ou esmagamento provocado por outros répteis - área para a '
+        'prática de esportes e atletismo',
     null,
     null,
     null,
@@ -39669,8 +39607,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W603',
-    'Contato com espinhos de plantas ou com folhas aguçadas - área para '
-        'a prática de esportes e atletismo',
+    'Contato com espinhos de plantas ou com folhas aguçadas - área para a '
+        'prática de esportes e atletismo',
     null,
     null,
     null,
@@ -39723,81 +39661,80 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W640',
-    'Exposição a outras forças mecânicas animadas e às não '
-        'especificadas - residência',
+    'Exposição a outras forças mecânicas animadas e às não especificadas '
+        '- residência',
     null,
     null,
     null,
   ),
   (
     'W641',
-    'Exposição a outras forças mecânicas animadas e às não '
-        'especificadas - habitação coletiva',
+    'Exposição a outras forças mecânicas animadas e às não especificadas '
+        '- habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'W642',
-    'Exposição a outras forças mecânicas animadas e às não '
-        'especificadas - escolas, outras instituições e áreas de '
-        'administração pública',
+    'Exposição a outras forças mecânicas animadas e às não especificadas '
+        '- escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'W643',
-    'Exposição a outras forças mecânicas animadas e às não '
-        'especificadas - área para a prática de esportes e atletismo',
+    'Exposição a outras forças mecânicas animadas e às não especificadas '
+        '- área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'W644',
-    'Exposição a outras forças mecânicas animadas e às não '
-        'especificadas - rua e estrada',
+    'Exposição a outras forças mecânicas animadas e às não especificadas '
+        '- rua e estrada',
     null,
     null,
     null,
   ),
   (
     'W645',
-    'Exposição a outras forças mecânicas animadas e às não '
-        'especificadas - áreas de comércio e de serviços',
+    'Exposição a outras forças mecânicas animadas e às não especificadas '
+        '- áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'W646',
-    'Exposição a outras forças mecânicas animadas e às não '
-        'especificadas - áreas industriais e em construção',
+    'Exposição a outras forças mecânicas animadas e às não especificadas '
+        '- áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'W647',
-    'Exposição a outras forças mecânicas animadas e às não '
-        'especificadas - fazenda',
+    'Exposição a outras forças mecânicas animadas e às não especificadas '
+        '- fazenda',
     null,
     null,
     null,
   ),
   (
     'W648',
-    'Exposição a outras forças mecânicas animadas e às não '
-        'especificadas - outros locais especificados',
+    'Exposição a outras forças mecânicas animadas e às não especificadas '
+        '- outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'W649',
-    'Exposição a outras forças mecânicas animadas e às não '
-        'especificadas - local não especificado',
+    'Exposição a outras forças mecânicas animadas e às não especificadas '
+        '- local não especificado',
     null,
     null,
     null,
@@ -39841,16 +39778,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W655',
-    'Afogamento e submersão durante banho em banheira - áreas de '
-        'comércio e de serviços',
+    'Afogamento e submersão durante banho em banheira - áreas de comércio '
+        'e de serviços',
     null,
     null,
     null,
   ),
   (
     'W656',
-    'Afogamento e submersão durante banho em banheira - áreas '
-        'industriais e em construção',
+    'Afogamento e submersão durante banho em banheira - áreas industriais '
+        'e em construção',
     null,
     null,
     null,
@@ -39879,80 +39816,80 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W660',
-    'Afogamento e submersão consecutiva a queda dentro de uma banheira '
-        '- residência',
+    'Afogamento e submersão consecutiva a queda dentro de uma banheira - '
+        'residência',
     null,
     null,
     null,
   ),
   (
     'W661',
-    'Afogamento e submersão consecutiva a queda dentro de uma banheira '
-        '- habitação coletiva',
+    'Afogamento e submersão consecutiva a queda dentro de uma banheira - '
+        'habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'W662',
-    'Afogamento e submersão consecutiva a queda dentro de uma banheira '
-        '- escolas, outras instituições e áreas de administração pública',
+    'Afogamento e submersão consecutiva a queda dentro de uma banheira - '
+        'escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'W663',
-    'Afogamento e submersão consecutiva a queda dentro de uma banheira '
-        '- área para a prática de esportes e atletismo',
+    'Afogamento e submersão consecutiva a queda dentro de uma banheira - '
+        'área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'W664',
-    'Afogamento e submersão consecutiva a queda dentro de uma banheira '
-        '- rua e estrada',
+    'Afogamento e submersão consecutiva a queda dentro de uma banheira - '
+        'rua e estrada',
     null,
     null,
     null,
   ),
   (
     'W665',
-    'Afogamento e submersão consecutiva a queda dentro de uma banheira '
-        '- áreas de comércio e de serviços',
+    'Afogamento e submersão consecutiva a queda dentro de uma banheira - '
+        'áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'W666',
-    'Afogamento e submersão consecutiva a queda dentro de uma banheira '
-        '- áreas industriais e em construção',
+    'Afogamento e submersão consecutiva a queda dentro de uma banheira - '
+        'áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'W667',
-    'Afogamento e submersão consecutiva a queda dentro de uma banheira '
-        '- fazenda',
+    'Afogamento e submersão consecutiva a queda dentro de uma banheira - '
+        'fazenda',
     null,
     null,
     null,
   ),
   (
     'W668',
-    'Afogamento e submersão consecutiva a queda dentro de uma banheira '
-        '- outros locais especificados',
+    'Afogamento e submersão consecutiva a queda dentro de uma banheira - '
+        'outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'W669',
-    'Afogamento e submersão consecutiva a queda dentro de uma banheira '
-        '- local não especificado',
+    'Afogamento e submersão consecutiva a queda dentro de uma banheira - '
+        'local não especificado',
     null,
     null,
     null,
@@ -39975,8 +39912,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W673',
-    'Afogamento e submersão em piscina - área para a prática de '
-        'esportes e atletismo',
+    'Afogamento e submersão em piscina - área para a prática de esportes '
+        'e atletismo',
     null,
     null,
     null,
@@ -40173,81 +40110,80 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W700',
-    'Afogamento e submersão conseqüentes a queda dentro de águas '
-        'naturais - residência',
+    'Afogamento e submersão conseqüentes a queda dentro de águas naturais '
+        '- residência',
     null,
     null,
     null,
   ),
   (
     'W701',
-    'Afogamento e submersão conseqüentes a queda dentro de águas '
-        'naturais - habitação coletiva',
+    'Afogamento e submersão conseqüentes a queda dentro de águas naturais '
+        '- habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'W702',
-    'Afogamento e submersão conseqüentes a queda dentro de águas '
-        'naturais - escolas, outras instituições e áreas de administração '
-        'pública',
+    'Afogamento e submersão conseqüentes a queda dentro de águas naturais '
+        '- escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'W703',
-    'Afogamento e submersão conseqüentes a queda dentro de águas '
-        'naturais - área para a prática de esportes e atletismo',
+    'Afogamento e submersão conseqüentes a queda dentro de águas naturais '
+        '- área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'W704',
-    'Afogamento e submersão conseqüentes a queda dentro de águas '
-        'naturais - rua e estrada',
+    'Afogamento e submersão conseqüentes a queda dentro de águas naturais '
+        '- rua e estrada',
     null,
     null,
     null,
   ),
   (
     'W705',
-    'Afogamento e submersão conseqüentes a queda dentro de águas '
-        'naturais - áreas de comércio e de serviços',
+    'Afogamento e submersão conseqüentes a queda dentro de águas naturais '
+        '- áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'W706',
-    'Afogamento e submersão conseqüentes a queda dentro de águas '
-        'naturais - áreas industriais e em construção',
+    'Afogamento e submersão conseqüentes a queda dentro de águas naturais '
+        '- áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'W707',
-    'Afogamento e submersão conseqüentes a queda dentro de águas '
-        'naturais - fazenda',
+    'Afogamento e submersão conseqüentes a queda dentro de águas naturais '
+        '- fazenda',
     null,
     null,
     null,
   ),
   (
     'W708',
-    'Afogamento e submersão conseqüentes a queda dentro de águas '
-        'naturais - outros locais especificados',
+    'Afogamento e submersão conseqüentes a queda dentro de águas naturais '
+        '- outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'W709',
-    'Afogamento e submersão conseqüentes a queda dentro de águas '
-        'naturais - local não especificado',
+    'Afogamento e submersão conseqüentes a queda dentro de águas naturais '
+        '- local não especificado',
     null,
     null,
     null,
@@ -40425,8 +40361,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W753',
-    'Sufocação e estrangulamento acidental na cama - área para a '
-        'prática de esportes e atletismo',
+    'Sufocação e estrangulamento acidental na cama - área para a prática '
+        'de esportes e atletismo',
     null,
     null,
     null,
@@ -40440,16 +40376,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W755',
-    'Sufocação e estrangulamento acidental na cama - áreas de comércio '
-        'e de serviços',
+    'Sufocação e estrangulamento acidental na cama - áreas de comércio e '
+        'de serviços',
     null,
     null,
     null,
   ),
   (
     'W756',
-    'Sufocação e estrangulamento acidental na cama - áreas industriais '
-        'e em construção',
+    'Sufocação e estrangulamento acidental na cama - áreas industriais e '
+        'em construção',
     null,
     null,
     null,
@@ -40500,8 +40436,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W763',
-    'Outro enforcamento e estrangulamento acidental - área para a '
-        'prática de esportes e atletismo',
+    'Outro enforcamento e estrangulamento acidental - área para a prática '
+        'de esportes e atletismo',
     null,
     null,
     null,
@@ -40515,16 +40451,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W765',
-    'Outro enforcamento e estrangulamento acidental - áreas de comércio '
-        'e de serviços',
+    'Outro enforcamento e estrangulamento acidental - áreas de comércio e '
+        'de serviços',
     null,
     null,
     null,
   ),
   (
     'W766',
-    'Outro enforcamento e estrangulamento acidental - áreas industriais '
-        'e em construção',
+    'Outro enforcamento e estrangulamento acidental - áreas industriais e '
+        'em construção',
     null,
     null,
     null,
@@ -40642,8 +40578,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W782',
-    'Inalação do conteúdo gástrico - escolas, outras instituições e '
-        'áreas de administração pública',
+    'Inalação do conteúdo gástrico - escolas, outras instituições e áreas '
+        'de administração pública',
     null,
     null,
     null,
@@ -40705,8 +40641,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'W792',
     'Inalação e ingestão de alimentos causando obstrução do trato '
-        'respiratório - escolas, outras instituições e áreas de '
-        'administração pública',
+        'respiratório - escolas, outras instituições e áreas de administração '
+        'pública',
     null,
     null,
     null,
@@ -40786,8 +40722,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'W802',
     'Inalação e ingestão de outros objetos causando obstrução do trato '
-        'respiratório - escolas, outras instituições e áreas de '
-        'administração pública',
+        'respiratório - escolas, outras instituições e áreas de administração '
+        'pública',
     null,
     null,
     null,
@@ -40865,8 +40801,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W812',
-    'Confinado ou aprisionado em um ambiente pobre em oxigênio - '
-        'escolas, outras instituições e áreas de administração pública',
+    'Confinado ou aprisionado em um ambiente pobre em oxigênio - escolas, '
+        'outras instituições e áreas de administração pública',
     null,
     null,
     null,
@@ -40888,8 +40824,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W815',
-    'Confinado ou aprisionado em um ambiente pobre em oxigênio - áreas '
-        'de comércio e de serviços',
+    'Confinado ou aprisionado em um ambiente pobre em oxigênio - áreas de '
+        'comércio e de serviços',
     null,
     null,
     null,
@@ -41015,8 +40951,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W842',
-    'Riscos não especificados à respiração - escolas, outras '
-        'instituições e áreas de administração pública',
+    'Riscos não especificados à respiração - escolas, outras instituições '
+        'e áreas de administração pública',
     null,
     null,
     null,
@@ -41090,8 +41026,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W853',
-    'Exposição a linhas de transmissão de corrente elétrica - área para '
-        'a prática de esportes e atletismo',
+    'Exposição a linhas de transmissão de corrente elétrica - área para a '
+        'prática de esportes e atletismo',
     null,
     null,
     null,
@@ -41181,16 +41117,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W865',
-    'Exposição a outra corrente elétrica especificada - áreas de '
-        'comércio e de serviços',
+    'Exposição a outra corrente elétrica especificada - áreas de comércio '
+        'e de serviços',
     null,
     null,
     null,
   ),
   (
     'W866',
-    'Exposição a outra corrente elétrica especificada - áreas '
-        'industriais e em construção',
+    'Exposição a outra corrente elétrica especificada - áreas industriais '
+        'e em construção',
     null,
     null,
     null,
@@ -41241,8 +41177,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W873',
-    'Exposição a corrente elétrica não especificada - área para a '
-        'prática de esportes e atletismo',
+    'Exposição a corrente elétrica não especificada - área para a prática '
+        'de esportes e atletismo',
     null,
     null,
     null,
@@ -41256,16 +41192,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W875',
-    'Exposição a corrente elétrica não especificada - áreas de comércio '
-        'e de serviços',
+    'Exposição a corrente elétrica não especificada - áreas de comércio e '
+        'de serviços',
     null,
     null,
     null,
   ),
   (
     'W876',
-    'Exposição a corrente elétrica não especificada - áreas industriais '
-        'e em construção',
+    'Exposição a corrente elétrica não especificada - áreas industriais e '
+        'em construção',
     null,
     null,
     null,
@@ -41365,8 +41301,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'W892',
     'Exposição a fontes luminosas artificiais visíveis ou à luz '
-        'ultravioleta - escolas, outras instituições e áreas de '
-        'administração pública',
+        'ultravioleta - escolas, outras instituições e áreas de administração '
+        'pública',
     null,
     null,
     null,
@@ -41443,8 +41379,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W902',
-    'Exposição a outros tipos de radiação não-ionizante - escolas, '
-        'outras instituições e áreas de administração pública',
+    'Exposição a outros tipos de radiação não-ionizante - escolas, outras '
+        'instituições e áreas de administração pública',
     null,
     null,
     null,
@@ -41527,8 +41463,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W913',
-    'Exposição a tipo não especificado de radiação - área para a '
-        'prática de esportes e atletismo',
+    'Exposição a tipo não especificado de radiação - área para a prática '
+        'de esportes e atletismo',
     null,
     null,
     null,
@@ -41542,16 +41478,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W915',
-    'Exposição a tipo não especificado de radiação - áreas de comércio '
-        'e de serviços',
+    'Exposição a tipo não especificado de radiação - áreas de comércio e '
+        'de serviços',
     null,
     null,
     null,
   ),
   (
     'W916',
-    'Exposição a tipo não especificado de radiação - áreas industriais '
-        'e em construção',
+    'Exposição a tipo não especificado de radiação - áreas industriais e '
+        'em construção',
     null,
     null,
     null,
@@ -41640,8 +41576,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W928',
-    'Exposição a um calor excessivo de origem artificial - outros '
-        'locais especificados',
+    'Exposição a um calor excessivo de origem artificial - outros locais '
+        'especificados',
     null,
     null,
     null,
@@ -41670,8 +41606,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W932',
-    'Exposição a um frio excessivo de origem artificial - escolas, '
-        'outras instituições e áreas de administração pública',
+    'Exposição a um frio excessivo de origem artificial - escolas, outras '
+        'instituições e áreas de administração pública',
     null,
     null,
     null,
@@ -41755,32 +41691,32 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W943',
-    'Exposição a alta, baixa e a variações da pressão atmosférica - '
-        'área para a prática de esportes e atletismo',
+    'Exposição a alta, baixa e a variações da pressão atmosférica - área '
+        'para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'W944',
-    'Exposição a alta, baixa e a variações da pressão atmosférica - rua '
-        'e estrada',
+    'Exposição a alta, baixa e a variações da pressão atmosférica - rua e '
+        'estrada',
     null,
     null,
     null,
   ),
   (
     'W945',
-    'Exposição a alta, baixa e a variações da pressão atmosférica - '
-        'áreas de comércio e de serviços',
+    'Exposição a alta, baixa e a variações da pressão atmosférica - áreas '
+        'de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'W946',
-    'Exposição a alta, baixa e a variações da pressão atmosférica - '
-        'áreas industriais e em construção',
+    'Exposição a alta, baixa e a variações da pressão atmosférica - áreas '
+        'industriais e em construção',
     null,
     null,
     null,
@@ -41802,8 +41738,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'W949',
-    'Exposição a alta, baixa e a variações da pressão atmosférica - '
-        'local não especificado',
+    'Exposição a alta, baixa e a variações da pressão atmosférica - local '
+        'não especificado',
     null,
     null,
     null,
@@ -41972,24 +41908,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X010',
-    'Exposição a fogo não-controlado fora de um edifício ou de outro '
-        'tipo de construção - residência',
+    'Exposição a fogo não-controlado fora de um edifício ou de outro tipo '
+        'de construção - residência',
     null,
     null,
     null,
   ),
   (
     'X011',
-    'Exposição a fogo não-controlado fora de um edifício ou de outro '
-        'tipo de construção - habitação coletiva',
+    'Exposição a fogo não-controlado fora de um edifício ou de outro tipo '
+        'de construção - habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'X012',
-    'Exposição a fogo não-controlado fora de um edifício ou de outro '
-        'tipo de construção - escolas, outras instituições e áreas de '
+    'Exposição a fogo não-controlado fora de um edifício ou de outro tipo '
+        'de construção - escolas, outras instituições e áreas de '
         'administração pública',
     null,
     null,
@@ -41997,56 +41933,56 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X013',
-    'Exposição a fogo não-controlado fora de um edifício ou de outro '
-        'tipo de construção - área para a prática de esportes e atletismo',
+    'Exposição a fogo não-controlado fora de um edifício ou de outro tipo '
+        'de construção - área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'X014',
-    'Exposição a fogo não-controlado fora de um edifício ou de outro '
-        'tipo de construção - rua e estrada',
+    'Exposição a fogo não-controlado fora de um edifício ou de outro tipo '
+        'de construção - rua e estrada',
     null,
     null,
     null,
   ),
   (
     'X015',
-    'Exposição a fogo não-controlado fora de um edifício ou de outro '
-        'tipo de construção - áreas de comércio e de serviços',
+    'Exposição a fogo não-controlado fora de um edifício ou de outro tipo '
+        'de construção - áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X016',
-    'Exposição a fogo não-controlado fora de um edifício ou de outro '
-        'tipo de construção - áreas industriais e em construção',
+    'Exposição a fogo não-controlado fora de um edifício ou de outro tipo '
+        'de construção - áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'X017',
-    'Exposição a fogo não-controlado fora de um edifício ou de outro '
-        'tipo de construção - fazenda',
+    'Exposição a fogo não-controlado fora de um edifício ou de outro tipo '
+        'de construção - fazenda',
     null,
     null,
     null,
   ),
   (
     'X018',
-    'Exposição a fogo não-controlado fora de um edifício ou de outro '
-        'tipo de construção - outros locais especificados',
+    'Exposição a fogo não-controlado fora de um edifício ou de outro tipo '
+        'de construção - outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'X019',
-    'Exposição a fogo não-controlado fora de um edifício ou de outro '
-        'tipo de construção - local não especificado',
+    'Exposição a fogo não-controlado fora de um edifício ou de outro tipo '
+        'de construção - local não especificado',
     null,
     null,
     null,
@@ -42134,81 +42070,81 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X030',
-    'Exposição a fogo controlado fora de um edifício ou de outro tipo '
-        'de construção - residência',
+    'Exposição a fogo controlado fora de um edifício ou de outro tipo de '
+        'construção - residência',
     null,
     null,
     null,
   ),
   (
     'X031',
-    'Exposição a fogo controlado fora de um edifício ou de outro tipo '
-        'de construção - habitação coletiva',
+    'Exposição a fogo controlado fora de um edifício ou de outro tipo de '
+        'construção - habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'X032',
-    'Exposição a fogo controlado fora de um edifício ou de outro tipo '
-        'de construção - escolas, outras instituições e áreas de '
-        'administração pública',
+    'Exposição a fogo controlado fora de um edifício ou de outro tipo de '
+        'construção - escolas, outras instituições e áreas de administração '
+        'pública',
     null,
     null,
     null,
   ),
   (
     'X033',
-    'Exposição a fogo controlado fora de um edifício ou de outro tipo '
-        'de construção - área para a prática de esportes e atletismo',
+    'Exposição a fogo controlado fora de um edifício ou de outro tipo de '
+        'construção - área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'X034',
-    'Exposição a fogo controlado fora de um edifício ou de outro tipo '
-        'de construção - rua e estrada',
+    'Exposição a fogo controlado fora de um edifício ou de outro tipo de '
+        'construção - rua e estrada',
     null,
     null,
     null,
   ),
   (
     'X035',
-    'Exposição a fogo controlado fora de um edifício ou de outro tipo '
-        'de construção - áreas de comércio e de serviços',
+    'Exposição a fogo controlado fora de um edifício ou de outro tipo de '
+        'construção - áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X036',
-    'Exposição a fogo controlado fora de um edifício ou de outro tipo '
-        'de construção - áreas industriais e em construção',
+    'Exposição a fogo controlado fora de um edifício ou de outro tipo de '
+        'construção - áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'X037',
-    'Exposição a fogo controlado fora de um edifício ou de outro tipo '
-        'de construção - fazenda',
+    'Exposição a fogo controlado fora de um edifício ou de outro tipo de '
+        'construção - fazenda',
     null,
     null,
     null,
   ),
   (
     'X038',
-    'Exposição a fogo controlado fora de um edifício ou de outro tipo '
-        'de construção - outros locais especificados',
+    'Exposição a fogo controlado fora de um edifício ou de outro tipo de '
+        'construção - outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'X039',
-    'Exposição a fogo controlado fora de um edifício ou de outro tipo '
-        'de construção - local não especificado',
+    'Exposição a fogo controlado fora de um edifício ou de outro tipo de '
+        'construção - local não especificado',
     null,
     null,
     null,
@@ -42275,8 +42211,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X048',
-    'Exposição a combustão de substância muito inflamável - outros '
-        'locais especificados',
+    'Exposição a combustão de substância muito inflamável - outros locais '
+        'especificados',
     null,
     null,
     null,
@@ -42389,16 +42325,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X063',
-    'Exposição a combustão de outro tipo de roupa ou de acessórios - '
-        'área para a prática de esportes e atletismo',
+    'Exposição a combustão de outro tipo de roupa ou de acessórios - área '
+        'para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'X064',
-    'Exposição a combustão de outro tipo de roupa ou de acessórios - '
-        'rua e estrada',
+    'Exposição a combustão de outro tipo de roupa ou de acessórios - rua '
+        'e estrada',
     null,
     null,
     null,
@@ -42468,16 +42404,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X083',
-    'Exposição a outro tipo especificado de fumaça, fogo ou chamas - '
-        'área para a prática de esportes e atletismo',
+    'Exposição a outro tipo especificado de fumaça, fogo ou chamas - área '
+        'para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'X084',
-    'Exposição a outro tipo especificado de fumaça, fogo ou chamas - '
-        'rua e estrada',
+    'Exposição a outro tipo especificado de fumaça, fogo ou chamas - rua '
+        'e estrada',
     null,
     null,
     null,
@@ -42554,24 +42490,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X094',
-    'Exposição a tipo não especificado de fumaça, fogo ou chamas - rua '
-        'e estrada',
+    'Exposição a tipo não especificado de fumaça, fogo ou chamas - rua e '
+        'estrada',
     null,
     null,
     null,
   ),
   (
     'X095',
-    'Exposição a tipo não especificado de fumaça, fogo ou chamas - '
-        'áreas de comércio e de serviços',
+    'Exposição a tipo não especificado de fumaça, fogo ou chamas - áreas '
+        'de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X096',
-    'Exposição a tipo não especificado de fumaça, fogo ou chamas - '
-        'áreas industriais e em construção',
+    'Exposição a tipo não especificado de fumaça, fogo ou chamas - áreas '
+        'industriais e em construção',
     null,
     null,
     null,
@@ -42585,96 +42521,96 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X098',
-    'Exposição a tipo não especificado de fumaça, fogo ou chamas - '
-        'outros locais especificados',
+    'Exposição a tipo não especificado de fumaça, fogo ou chamas - outros '
+        'locais especificados',
     null,
     null,
     null,
   ),
   (
     'X099',
-    'Exposição a tipo não especificado de fumaça, fogo ou chamas - '
-        'local não especificado',
+    'Exposição a tipo não especificado de fumaça, fogo ou chamas - local '
+        'não especificado',
     null,
     null,
     null,
   ),
   (
     'X100',
-    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes '
-        '- residência',
+    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - '
+        'residência',
     null,
     null,
     null,
   ),
   (
     'X101',
-    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes '
-        '- habitação coletiva',
+    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - '
+        'habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'X102',
-    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes '
-        '- escolas, outras instituições e áreas de administração pública',
+    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - '
+        'escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'X103',
-    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes '
-        '- área para a prática de esportes e atletismo',
+    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - '
+        'área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'X104',
-    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes '
-        '- rua e estrada',
+    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - '
+        'rua e estrada',
     null,
     null,
     null,
   ),
   (
     'X105',
-    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes '
-        '- áreas de comércio e de serviços',
+    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - '
+        'áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X106',
-    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes '
-        '- áreas industriais e em construção',
+    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - '
+        'áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'X107',
-    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes '
-        '- fazenda',
+    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - '
+        'fazenda',
     null,
     null,
     null,
   ),
   (
     'X108',
-    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes '
-        '- outros locais especificados',
+    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - '
+        'outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'X109',
-    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes '
-        '- local não especificado',
+    'Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - '
+        'local não especificado',
     null,
     null,
     null,
@@ -42770,8 +42706,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X122',
-    'Contato com outros líquidos quentes - escolas, outras instituições '
-        'e áreas de administração pública',
+    'Contato com outros líquidos quentes - escolas, outras instituições e '
+        'áreas de administração pública',
     null,
     null,
     null,
@@ -42844,8 +42780,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X133',
-    "Contato com vapor d'água e com vapores quentes - área para a "
-        'prática de esportes e atletismo',
+    "Contato com vapor d'água e com vapores quentes - área para a prática "
+        'de esportes e atletismo',
     null,
     null,
     null,
@@ -42859,16 +42795,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X135',
-    "Contato com vapor d'água e com vapores quentes - áreas de comércio "
-        'e de serviços',
+    "Contato com vapor d'água e com vapores quentes - áreas de comércio e "
+        'de serviços',
     null,
     null,
     null,
   ),
   (
     'X136',
-    "Contato com vapor d'água e com vapores quentes - áreas industriais "
-        'e em construção',
+    "Contato com vapor d'água e com vapores quentes - áreas industriais e "
+        'em construção',
     null,
     null,
     null,
@@ -43062,16 +42998,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X165',
-    'Contato com aquecedores, radiadores e tubulação - áreas de '
-        'comércio e de serviços',
+    'Contato com aquecedores, radiadores e tubulação - áreas de comércio '
+        'e de serviços',
     null,
     null,
     null,
   ),
   (
     'X166',
-    'Contato com aquecedores, radiadores e tubulação - áreas '
-        'industriais e em construção',
+    'Contato com aquecedores, radiadores e tubulação - áreas industriais '
+        'e em construção',
     null,
     null,
     null,
@@ -43160,8 +43096,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X178',
-    'Contato com motores, máquinas e ferramentas quentes - outros '
-        'locais especificados',
+    'Contato com motores, máquinas e ferramentas quentes - outros locais '
+        'especificados',
     null,
     null,
     null,
@@ -43192,8 +43128,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X183',
-    'Contato com outros metais quentes - área para a prática de '
-        'esportes e atletismo',
+    'Contato com outros metais quentes - área para a prática de esportes '
+        'e atletismo',
     null,
     null,
     null,
@@ -43339,8 +43275,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X203',
-    'Contato com serpentes e lagartos venenosos - área para a prática '
-        'de esportes e atletismo',
+    'Contato com serpentes e lagartos venenosos - área para a prática de '
+        'esportes e atletismo',
     null,
     null,
     null,
@@ -43354,16 +43290,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X205',
-    'Contato com serpentes e lagartos venenosos - áreas de comércio e '
-        'de serviços',
+    'Contato com serpentes e lagartos venenosos - áreas de comércio e de '
+        'serviços',
     null,
     null,
     null,
   ),
   (
     'X206',
-    'Contato com serpentes e lagartos venenosos - áreas industriais e '
-        'em construção',
+    'Contato com serpentes e lagartos venenosos - áreas industriais e em '
+        'construção',
     null,
     null,
     null,
@@ -43399,8 +43335,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X212',
-    'Contato com aranhas venenosas - escolas, outras instituições e '
-        'áreas de administração pública',
+    'Contato com aranhas venenosas - escolas, outras instituições e áreas '
+        'de administração pública',
     null,
     null,
     null,
@@ -43500,8 +43436,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X232',
-    'Contato com abelhas, vespas e vespões - escolas, outras '
-        'instituições e áreas de administração pública',
+    'Contato com abelhas, vespas e vespões - escolas, outras instituições '
+        'e áreas de administração pública',
     null,
     null,
     null,
@@ -43567,8 +43503,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X242',
-    'Contato com centopéias e miriápodes venenosas (tropicais) - '
-        'escolas, outras instituições e áreas de administração pública',
+    'Contato com centopéias e miriápodes venenosas (tropicais) - escolas, '
+        'outras instituições e áreas de administração pública',
     null,
     null,
     null,
@@ -43590,8 +43526,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X245',
-    'Contato com centopéias e miriápodes venenosas (tropicais) - áreas '
-        'de comércio e de serviços',
+    'Contato com centopéias e miriápodes venenosas (tropicais) - áreas de '
+        'comércio e de serviços',
     null,
     null,
     null,
@@ -43739,16 +43675,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X265',
-    'Contato com animais e plantas marinhos venenosos - áreas de '
-        'comércio e de serviços',
+    'Contato com animais e plantas marinhos venenosos - áreas de comércio '
+        'e de serviços',
     null,
     null,
     null,
   ),
   (
     'X266',
-    'Contato com animais e plantas marinhos venenosos - áreas '
-        'industriais e em construção',
+    'Contato com animais e plantas marinhos venenosos - áreas industriais '
+        'e em construção',
     null,
     null,
     null,
@@ -43791,8 +43727,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X272',
-    'Contato com outros animais venenosos especificados - escolas, '
-        'outras instituições e áreas de administração pública',
+    'Contato com outros animais venenosos especificados - escolas, outras '
+        'instituições e áreas de administração pública',
     null,
     null,
     null,
@@ -43867,8 +43803,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X282',
-    'Contato com outras plantas venenosas especificadas - escolas, '
-        'outras instituições e áreas de administração pública',
+    'Contato com outras plantas venenosas especificadas - escolas, outras '
+        'instituições e áreas de administração pública',
     null,
     null,
     null,
@@ -43960,24 +43896,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X294',
-    'Contato com animais ou plantas venenosos, sem especificação - rua '
-        'e estrada',
+    'Contato com animais ou plantas venenosos, sem especificação - rua e '
+        'estrada',
     null,
     null,
     null,
   ),
   (
     'X295',
-    'Contato com animais ou plantas venenosos, sem especificação - '
-        'áreas de comércio e de serviços',
+    'Contato com animais ou plantas venenosos, sem especificação - áreas '
+        'de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X296',
-    'Contato com animais ou plantas venenosos, sem especificação - '
-        'áreas industriais e em construção',
+    'Contato com animais ou plantas venenosos, sem especificação - áreas '
+        'industriais e em construção',
     null,
     null,
     null,
@@ -43991,16 +43927,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X298',
-    'Contato com animais ou plantas venenosos, sem especificação - '
-        'outros locais especificados',
+    'Contato com animais ou plantas venenosos, sem especificação - outros '
+        'locais especificados',
     null,
     null,
     null,
   ),
   (
     'X299',
-    'Contato com animais ou plantas venenosos, sem especificação - '
-        'local não especificado',
+    'Contato com animais ou plantas venenosos, sem especificação - local '
+        'não especificado',
     null,
     null,
     null,
@@ -44021,8 +43957,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X302',
-    'Exposição a calor natural excessivo - escolas, outras instituições '
-        'e áreas de administração pública',
+    'Exposição a calor natural excessivo - escolas, outras instituições e '
+        'áreas de administração pública',
     null,
     null,
     null,
@@ -44081,16 +44017,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X312',
-    'Exposição a frio natural excessivo - escolas, outras instituições '
-        'e áreas de administração pública',
+    'Exposição a frio natural excessivo - escolas, outras instituições e '
+        'áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'X313',
-    'Exposição a frio natural excessivo - área para a prática de '
-        'esportes e atletismo',
+    'Exposição a frio natural excessivo - área para a prática de esportes '
+        'e atletismo',
     null,
     null,
     null,
@@ -44400,8 +44336,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X373',
-    'Vítima de tempestade cataclísmica - área para a prática de '
-        'esportes e atletismo',
+    'Vítima de tempestade cataclísmica - área para a prática de esportes '
+        'e atletismo',
     null,
     null,
     null,
@@ -44508,32 +44444,32 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X393',
-    'Exposição a outras forças da natureza e às não especificadas - '
-        'área para a prática de esportes e atletismo',
+    'Exposição a outras forças da natureza e às não especificadas - área '
+        'para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'X394',
-    'Exposição a outras forças da natureza e às não especificadas - rua '
-        'e estrada',
+    'Exposição a outras forças da natureza e às não especificadas - rua e '
+        'estrada',
     null,
     null,
     null,
   ),
   (
     'X395',
-    'Exposição a outras forças da natureza e às não especificadas - '
-        'áreas de comércio e de serviços',
+    'Exposição a outras forças da natureza e às não especificadas - áreas '
+        'de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X396',
-    'Exposição a outras forças da natureza e às não especificadas - '
-        'áreas industriais e em construção',
+    'Exposição a outras forças da natureza e às não especificadas - áreas '
+        'industriais e em construção',
     null,
     null,
     null,
@@ -44555,98 +44491,94 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X399',
-    'Exposição a outras forças da natureza e às não especificadas - '
-        'local não especificado',
+    'Exposição a outras forças da natureza e às não especificadas - local '
+        'não especificado',
     null,
     null,
     null,
   ),
   (
     'X400',
-    'Envenenamento [intoxicação] acidental por e exposição a '
-        'analgésicos, antipiréticos e anti-reumáticos, não-opiáceos - '
-        'residência',
+    'Envenenamento [intoxicação] acidental por e exposição a analgésicos, '
+        'antipiréticos e anti-reumáticos, não-opiáceos - residência',
     null,
     null,
     null,
   ),
   (
     'X401',
-    'Envenenamento [intoxicação] acidental por e exposição a '
-        'analgésicos, antipiréticos e anti-reumáticos, não-opiáceos - '
-        'habitação coletiva',
+    'Envenenamento [intoxicação] acidental por e exposição a analgésicos, '
+        'antipiréticos e anti-reumáticos, não-opiáceos - habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'X402',
-    'Envenenamento [intoxicação] acidental por e exposição a '
-        'analgésicos, antipiréticos e anti-reumáticos, não-opiáceos - '
-        'escolas, outras instituições e áreas de administração pública',
+    'Envenenamento [intoxicação] acidental por e exposição a analgésicos, '
+        'antipiréticos e anti-reumáticos, não-opiáceos - escolas, outras '
+        'instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'X403',
-    'Envenenamento [intoxicação] acidental por e exposição a '
-        'analgésicos, antipiréticos e anti-reumáticos, não-opiáceos - área '
-        'para a prática de esportes e atletismo',
+    'Envenenamento [intoxicação] acidental por e exposição a analgésicos, '
+        'antipiréticos e anti-reumáticos, não-opiáceos - área para a prática '
+        'de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'X404',
-    'Envenenamento [intoxicação] acidental por e exposição a '
-        'analgésicos, antipiréticos e anti-reumáticos, não-opiáceos - rua e '
-        'estrada',
+    'Envenenamento [intoxicação] acidental por e exposição a analgésicos, '
+        'antipiréticos e anti-reumáticos, não-opiáceos - rua e estrada',
     null,
     null,
     null,
   ),
   (
     'X405',
-    'Envenenamento [intoxicação] acidental por e exposição a '
-        'analgésicos, antipiréticos e anti-reumáticos, não-opiáceos - áreas '
-        'de comércio e de serviços',
+    'Envenenamento [intoxicação] acidental por e exposição a analgésicos, '
+        'antipiréticos e anti-reumáticos, não-opiáceos - áreas de comércio e '
+        'de serviços',
     null,
     null,
     null,
   ),
   (
     'X406',
-    'Envenenamento [intoxicação] acidental por e exposição a '
-        'analgésicos, antipiréticos e anti-reumáticos, não-opiáceos - áreas '
-        'industriais e em construção',
+    'Envenenamento [intoxicação] acidental por e exposição a analgésicos, '
+        'antipiréticos e anti-reumáticos, não-opiáceos - áreas industriais e '
+        'em construção',
     null,
     null,
     null,
   ),
   (
     'X407',
-    'Envenenamento [intoxicação] acidental por e exposição a '
-        'analgésicos, antipiréticos e anti-reumáticos, não-opiáceos - '
-        'fazenda',
+    'Envenenamento [intoxicação] acidental por e exposição a analgésicos, '
+        'antipiréticos e anti-reumáticos, não-opiáceos - fazenda',
     null,
     null,
     null,
   ),
   (
     'X408',
-    'Envenenamento [intoxicação] acidental por e exposição a '
-        'analgésicos, antipiréticos e anti-reumáticos, não-opiáceos - '
-        'outros locais especificados',
+    'Envenenamento [intoxicação] acidental por e exposição a analgésicos, '
+        'antipiréticos e anti-reumáticos, não-opiáceos - outros locais '
+        'especificados',
     null,
     null,
     null,
   ),
   (
     'X409',
-    'Envenenamento [intoxicação] acidental por e exposição a '
-        'analgésicos, antipiréticos e anti-reumáticos, não-opiáceos - local '
-        'não especificado',
+    'Envenenamento [intoxicação] acidental por e exposição a analgésicos, '
+        'antipiréticos e anti-reumáticos, não-opiáceos - local não '
+        'especificado',
     null,
     null,
     null,
@@ -44655,8 +44587,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X410',
     'Envenenamento [intoxicação] acidental por e exposição a '
         'anticonvulsivantes [antiepilépticos], sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificadas em outra '
-        'parte - residência',
+        'antiparkinsonianos e psicotrópicos não classificadas em outra parte '
+        '- residência',
     null,
     null,
     null,
@@ -44665,8 +44597,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X411',
     'Envenenamento [intoxicação] acidental por e exposição a '
         'anticonvulsivantes [antiepilépticos], sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificadas em outra '
-        'parte - habitação coletiva',
+        'antiparkinsonianos e psicotrópicos não classificadas em outra parte '
+        '- habitação coletiva',
     null,
     null,
     null,
@@ -44675,9 +44607,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X412',
     'Envenenamento [intoxicação] acidental por e exposição a '
         'anticonvulsivantes [antiepilépticos], sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificadas em outra '
-        'parte - escolas, outras instituições e áreas de administração '
-        'pública',
+        'antiparkinsonianos e psicotrópicos não classificadas em outra parte '
+        '- escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
@@ -44686,8 +44617,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X413',
     'Envenenamento [intoxicação] acidental por e exposição a '
         'anticonvulsivantes [antiepilépticos], sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificadas em outra '
-        'parte - área para a prática de esportes e atletismo',
+        'antiparkinsonianos e psicotrópicos não classificadas em outra parte '
+        '- área para a prática de esportes e atletismo',
     null,
     null,
     null,
@@ -44696,8 +44627,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X414',
     'Envenenamento [intoxicação] acidental por e exposição a '
         'anticonvulsivantes [antiepilépticos], sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificadas em outra '
-        'parte - rua e estrada',
+        'antiparkinsonianos e psicotrópicos não classificadas em outra parte '
+        '- rua e estrada',
     null,
     null,
     null,
@@ -44706,8 +44637,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X415',
     'Envenenamento [intoxicação] acidental por e exposição a '
         'anticonvulsivantes [antiepilépticos], sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificadas em outra '
-        'parte - áreas de comércio e de serviços',
+        'antiparkinsonianos e psicotrópicos não classificadas em outra parte '
+        '- áreas de comércio e de serviços',
     null,
     null,
     null,
@@ -44716,8 +44647,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X416',
     'Envenenamento [intoxicação] acidental por e exposição a '
         'anticonvulsivantes [antiepilépticos], sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificadas em outra '
-        'parte - áreas industriais e em construção',
+        'antiparkinsonianos e psicotrópicos não classificadas em outra parte '
+        '- áreas industriais e em construção',
     null,
     null,
     null,
@@ -44726,8 +44657,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X417',
     'Envenenamento [intoxicação] acidental por e exposição a '
         'anticonvulsivantes [antiepilépticos], sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificadas em outra '
-        'parte - fazenda',
+        'antiparkinsonianos e psicotrópicos não classificadas em outra parte '
+        '- fazenda',
     null,
     null,
     null,
@@ -44736,8 +44667,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X418',
     'Envenenamento [intoxicação] acidental por e exposição a '
         'anticonvulsivantes [antiepilépticos], sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificadas em outra '
-        'parte - outros locais especificados',
+        'antiparkinsonianos e psicotrópicos não classificadas em outra parte '
+        '- outros locais especificados',
     null,
     null,
     null,
@@ -44746,98 +44677,98 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X419',
     'Envenenamento [intoxicação] acidental por e exposição a '
         'anticonvulsivantes [antiepilépticos], sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificadas em outra '
-        'parte - local não especificado',
+        'antiparkinsonianos e psicotrópicos não classificadas em outra parte '
+        '- local não especificado',
     null,
     null,
     null,
   ),
   (
     'X420',
-    'Envenenamento [intoxicação] acidental por e exposição a narcóticos '
-        'e psicodislépticos [alucinógenos] não classificados em outra parte '
-        '- residência',
+    'Envenenamento [intoxicação] acidental por e exposição a narcóticos e '
+        'psicodislépticos [alucinógenos] não classificados em outra parte - '
+        'residência',
     null,
     null,
     null,
   ),
   (
     'X421',
-    'Envenenamento [intoxicação] acidental por e exposição a narcóticos '
-        'e psicodislépticos [alucinógenos] não classificados em outra parte '
-        '- habitação coletiva',
+    'Envenenamento [intoxicação] acidental por e exposição a narcóticos e '
+        'psicodislépticos [alucinógenos] não classificados em outra parte - '
+        'habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'X422',
-    'Envenenamento [intoxicação] acidental por e exposição a narcóticos '
-        'e psicodislépticos [alucinógenos] não classificados em outra parte '
-        '- escolas, outras instituições e áreas de administração pública',
+    'Envenenamento [intoxicação] acidental por e exposição a narcóticos e '
+        'psicodislépticos [alucinógenos] não classificados em outra parte - '
+        'escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'X423',
-    'Envenenamento [intoxicação] acidental por e exposição a narcóticos '
-        'e psicodislépticos [alucinógenos] não classificados em outra parte '
-        '- área para a prática de esportes e atletismo',
+    'Envenenamento [intoxicação] acidental por e exposição a narcóticos e '
+        'psicodislépticos [alucinógenos] não classificados em outra parte - '
+        'área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'X424',
-    'Envenenamento [intoxicação] acidental por e exposição a narcóticos '
-        'e psicodislépticos [alucinógenos] não classificados em outra parte '
-        '- rua e estrada',
+    'Envenenamento [intoxicação] acidental por e exposição a narcóticos e '
+        'psicodislépticos [alucinógenos] não classificados em outra parte - '
+        'rua e estrada',
     null,
     null,
     null,
   ),
   (
     'X425',
-    'Envenenamento [intoxicação] acidental por e exposição a narcóticos '
-        'e psicodislépticos [alucinógenos] não classificados em outra parte '
-        '- áreas de comércio e de serviços',
+    'Envenenamento [intoxicação] acidental por e exposição a narcóticos e '
+        'psicodislépticos [alucinógenos] não classificados em outra parte - '
+        'áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X426',
-    'Envenenamento [intoxicação] acidental por e exposição a narcóticos '
-        'e psicodislépticos [alucinógenos] não classificados em outra parte '
-        '- áreas industriais e em construção',
+    'Envenenamento [intoxicação] acidental por e exposição a narcóticos e '
+        'psicodislépticos [alucinógenos] não classificados em outra parte - '
+        'áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'X427',
-    'Envenenamento [intoxicação] acidental por e exposição a narcóticos '
-        'e psicodislépticos [alucinógenos] não classificados em outra parte '
-        '- fazenda',
+    'Envenenamento [intoxicação] acidental por e exposição a narcóticos e '
+        'psicodislépticos [alucinógenos] não classificados em outra parte - '
+        'fazenda',
     null,
     null,
     null,
   ),
   (
     'X428',
-    'Envenenamento [intoxicação] acidental por e exposição a narcóticos '
-        'e psicodislépticos [alucinógenos] não classificados em outra parte '
-        '- outros locais especificados',
+    'Envenenamento [intoxicação] acidental por e exposição a narcóticos e '
+        'psicodislépticos [alucinógenos] não classificados em outra parte - '
+        'outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'X429',
-    'Envenenamento [intoxicação] acidental por e exposição a narcóticos '
-        'e psicodislépticos [alucinógenos] não classificados em outra parte '
-        '- local não especificado',
+    'Envenenamento [intoxicação] acidental por e exposição a narcóticos e '
+        'psicodislépticos [alucinógenos] não classificados em outra parte - '
+        'local não especificado',
     null,
     null,
     null,
@@ -44845,8 +44776,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X430',
     'Envenenamento [intoxicação] acidental por e exposição a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - residência',
+        'substâncias farmacológicas de ação sobre o sistema nervoso autônomo '
+        '- residência',
     null,
     null,
     null,
@@ -44854,8 +44785,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X431',
     'Envenenamento [intoxicação] acidental por e exposição a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - habitação coletiva',
+        'substâncias farmacológicas de ação sobre o sistema nervoso autônomo '
+        '- habitação coletiva',
     null,
     null,
     null,
@@ -44863,9 +44794,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X432',
     'Envenenamento [intoxicação] acidental por e exposição a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - escolas, outras instituições e áreas de administração '
-        'pública',
+        'substâncias farmacológicas de ação sobre o sistema nervoso autônomo '
+        '- escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
@@ -44873,8 +44803,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X433',
     'Envenenamento [intoxicação] acidental por e exposição a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - área para a prática de esportes e atletismo',
+        'substâncias farmacológicas de ação sobre o sistema nervoso autônomo '
+        '- área para a prática de esportes e atletismo',
     null,
     null,
     null,
@@ -44882,8 +44812,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X434',
     'Envenenamento [intoxicação] acidental por e exposição a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - rua e estrada',
+        'substâncias farmacológicas de ação sobre o sistema nervoso autônomo '
+        '- rua e estrada',
     null,
     null,
     null,
@@ -44891,8 +44821,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X435',
     'Envenenamento [intoxicação] acidental por e exposição a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - áreas de comércio e de serviços',
+        'substâncias farmacológicas de ação sobre o sistema nervoso autônomo '
+        '- áreas de comércio e de serviços',
     null,
     null,
     null,
@@ -44900,8 +44830,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X436',
     'Envenenamento [intoxicação] acidental por e exposição a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - áreas industriais e em construção',
+        'substâncias farmacológicas de ação sobre o sistema nervoso autônomo '
+        '- áreas industriais e em construção',
     null,
     null,
     null,
@@ -44909,8 +44839,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X437',
     'Envenenamento [intoxicação] acidental por e exposição a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - fazenda',
+        'substâncias farmacológicas de ação sobre o sistema nervoso autônomo '
+        '- fazenda',
     null,
     null,
     null,
@@ -44918,8 +44848,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X438',
     'Envenenamento [intoxicação] acidental por e exposição a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - outros locais especificados',
+        'substâncias farmacológicas de ação sobre o sistema nervoso autônomo '
+        '- outros locais especificados',
     null,
     null,
     null,
@@ -44927,8 +44857,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X439',
     'Envenenamento [intoxicação] acidental por e exposição a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - local não especificado',
+        'substâncias farmacológicas de ação sobre o sistema nervoso autônomo '
+        '- local não especificado',
     null,
     null,
     null,
@@ -45131,8 +45061,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X463',
     'Envenenamento [intoxicação] acidental por e exposição a solventes '
-        'orgânicos e hidrocarbonetos halogenados e seus vapores - área para '
-        'a prática de esportes e atletismo',
+        'orgânicos e hidrocarbonetos halogenados e seus vapores - área para a '
+        'prática de esportes e atletismo',
     null,
     null,
     null,
@@ -45224,8 +45154,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X474',
-    'Intoxicação acidental por e exposição a outros gases e vapores - '
-        'rua e estrada',
+    'Intoxicação acidental por e exposição a outros gases e vapores - rua '
+        'e estrada',
     null,
     null,
     null,
@@ -45271,80 +45201,80 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X480',
-    'Envenenamento [intoxicação] acidental por e exposição a pesticidas '
-        '- residência',
+    'Envenenamento [intoxicação] acidental por e exposição a pesticidas - '
+        'residência',
     null,
     null,
     null,
   ),
   (
     'X481',
-    'Envenenamento [intoxicação] acidental por e exposição a pesticidas '
-        '- habitação coletiva',
+    'Envenenamento [intoxicação] acidental por e exposição a pesticidas - '
+        'habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'X482',
-    'Envenenamento [intoxicação] acidental por e exposição a pesticidas '
-        '- escolas, outras instituições e áreas de administração pública',
+    'Envenenamento [intoxicação] acidental por e exposição a pesticidas - '
+        'escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'X483',
-    'Envenenamento [intoxicação] acidental por e exposição a pesticidas '
-        '- área para a prática de esportes e atletismo',
+    'Envenenamento [intoxicação] acidental por e exposição a pesticidas - '
+        'área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'X484',
-    'Envenenamento [intoxicação] acidental por e exposição a pesticidas '
-        '- rua e estrada',
+    'Envenenamento [intoxicação] acidental por e exposição a pesticidas - '
+        'rua e estrada',
     null,
     null,
     null,
   ),
   (
     'X485',
-    'Envenenamento [intoxicação] acidental por e exposição a pesticidas '
-        '- áreas de comércio e de serviços',
+    'Envenenamento [intoxicação] acidental por e exposição a pesticidas - '
+        'áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X486',
-    'Envenenamento [intoxicação] acidental por e exposição a pesticidas '
-        '- áreas industriais e em construção',
+    'Envenenamento [intoxicação] acidental por e exposição a pesticidas - '
+        'áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'X487',
-    'Envenenamento [intoxicação] acidental por e exposição a pesticidas '
-        '- fazenda',
+    'Envenenamento [intoxicação] acidental por e exposição a pesticidas - '
+        'fazenda',
     null,
     null,
     null,
   ),
   (
     'X488',
-    'Envenenamento [intoxicação] acidental por e exposição a pesticidas '
-        '- outros locais especificados',
+    'Envenenamento [intoxicação] acidental por e exposição a pesticidas - '
+        'outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'X489',
-    'Envenenamento [intoxicação] acidental por e exposição a pesticidas '
-        '- local não especificado',
+    'Envenenamento [intoxicação] acidental por e exposição a pesticidas - '
+        'local não especificado',
     null,
     null,
     null,
@@ -45421,8 +45351,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X498',
     'Envenenamento [intoxicação] acidental por e exposição a outras '
-        'substâncias químicas nocivas e às não especificadas - outros '
-        'locais especificados',
+        'substâncias químicas nocivas e às não especificadas - outros locais '
+        'especificados',
     null,
     null,
     null,
@@ -45469,24 +45399,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X504',
-    'Excesso de exercícios e movimentos vigorosos ou repetitivos - rua '
-        'e estrada',
+    'Excesso de exercícios e movimentos vigorosos ou repetitivos - rua e '
+        'estrada',
     null,
     null,
     null,
   ),
   (
     'X505',
-    'Excesso de exercícios e movimentos vigorosos ou repetitivos - '
-        'áreas de comércio e de serviços',
+    'Excesso de exercícios e movimentos vigorosos ou repetitivos - áreas '
+        'de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X506',
-    'Excesso de exercícios e movimentos vigorosos ou repetitivos - '
-        'áreas industriais e em construção',
+    'Excesso de exercícios e movimentos vigorosos ou repetitivos - áreas '
+        'industriais e em construção',
     null,
     null,
     null,
@@ -45500,16 +45430,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X508',
-    'Excesso de exercícios e movimentos vigorosos ou repetitivos - '
-        'outros locais especificados',
+    'Excesso de exercícios e movimentos vigorosos ou repetitivos - outros '
+        'locais especificados',
     null,
     null,
     null,
   ),
   (
     'X509',
-    'Excesso de exercícios e movimentos vigorosos ou repetitivos - '
-        'local não especificado',
+    'Excesso de exercícios e movimentos vigorosos ou repetitivos - local '
+        'não especificado',
     null,
     null,
     null,
@@ -45579,8 +45509,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X523',
-    'Estadia prolongada em ambiente agravitacional - área para a '
-        'prática de esportes e atletismo',
+    'Estadia prolongada em ambiente agravitacional - área para a prática '
+        'de esportes e atletismo',
     null,
     null,
     null,
@@ -45594,16 +45524,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X525',
-    'Estadia prolongada em ambiente agravitacional - áreas de comércio '
-        'e de serviços',
+    'Estadia prolongada em ambiente agravitacional - áreas de comércio e '
+        'de serviços',
     null,
     null,
     null,
   ),
   (
     'X526',
-    'Estadia prolongada em ambiente agravitacional - áreas industriais '
-        'e em construção',
+    'Estadia prolongada em ambiente agravitacional - áreas industriais e '
+        'em construção',
     null,
     null,
     null,
@@ -45698,8 +45628,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('X571', 'Privação não especificada - habitação coletiva', null, null, null),
   (
     'X572',
-    'Privação não especificada - escolas, outras instituições e áreas '
-        'de administração pública',
+    'Privação não especificada - escolas, outras instituições e áreas de '
+        'administração pública',
     null,
     null,
     null,
@@ -45858,8 +45788,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X603',
     'Auto-intoxicação por e exposição, intencional, a analgésicos, '
-        'antipiréticos e anti-reumáticos, não-opiáceos - área para a '
-        'prática de esportes e atletismo',
+        'antipiréticos e anti-reumáticos, não-opiáceos - área para a prática '
+        'de esportes e atletismo',
     null,
     null,
     null,
@@ -45875,8 +45805,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X605',
     'Auto-intoxicação por e exposição, intencional, a analgésicos, '
-        'antipiréticos e anti-reumáticos, não-opiáceos - áreas de comércio '
-        'e de serviços',
+        'antipiréticos e anti-reumáticos, não-opiáceos - áreas de comércio e '
+        'de serviços',
     null,
     null,
     null,
@@ -45884,8 +45814,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X606',
     'Auto-intoxicação por e exposição, intencional, a analgésicos, '
-        'antipiréticos e anti-reumáticos, não-opiáceos - áreas industriais '
-        'e em construção',
+        'antipiréticos e anti-reumáticos, não-opiáceos - áreas industriais e '
+        'em construção',
     null,
     null,
     null,
@@ -45920,8 +45850,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X610',
     'Auto-intoxicação por e exposição, intencional, a drogas '
         'anticonvulsivantes [antiepilépticos] sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificados em outra '
-        'parte - residência',
+        'antiparkinsonianos e psicotrópicos não classificados em outra parte '
+        '- residência',
     null,
     null,
     null,
@@ -45930,8 +45860,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X611',
     'Auto-intoxicação por e exposição, intencional, a drogas '
         'anticonvulsivantes [antiepilépticos] sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificados em outra '
-        'parte - habitação coletiva',
+        'antiparkinsonianos e psicotrópicos não classificados em outra parte '
+        '- habitação coletiva',
     null,
     null,
     null,
@@ -45940,9 +45870,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X612',
     'Auto-intoxicação por e exposição, intencional, a drogas '
         'anticonvulsivantes [antiepilépticos] sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificados em outra '
-        'parte - escolas, outras instituições e áreas de administração '
-        'pública',
+        'antiparkinsonianos e psicotrópicos não classificados em outra parte '
+        '- escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
@@ -45951,8 +45880,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X613',
     'Auto-intoxicação por e exposição, intencional, a drogas '
         'anticonvulsivantes [antiepilépticos] sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificados em outra '
-        'parte - área para a prática de esportes e atletismo',
+        'antiparkinsonianos e psicotrópicos não classificados em outra parte '
+        '- área para a prática de esportes e atletismo',
     null,
     null,
     null,
@@ -45961,8 +45890,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X614',
     'Auto-intoxicação por e exposição, intencional, a drogas '
         'anticonvulsivantes [antiepilépticos] sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificados em outra '
-        'parte - rua e estrada',
+        'antiparkinsonianos e psicotrópicos não classificados em outra parte '
+        '- rua e estrada',
     null,
     null,
     null,
@@ -45971,8 +45900,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X615',
     'Auto-intoxicação por e exposição, intencional, a drogas '
         'anticonvulsivantes [antiepilépticos] sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificados em outra '
-        'parte - áreas de comércio e de serviços',
+        'antiparkinsonianos e psicotrópicos não classificados em outra parte '
+        '- áreas de comércio e de serviços',
     null,
     null,
     null,
@@ -45981,8 +45910,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X616',
     'Auto-intoxicação por e exposição, intencional, a drogas '
         'anticonvulsivantes [antiepilépticos] sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificados em outra '
-        'parte - áreas industriais e em construção',
+        'antiparkinsonianos e psicotrópicos não classificados em outra parte '
+        '- áreas industriais e em construção',
     null,
     null,
     null,
@@ -45991,8 +45920,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X617',
     'Auto-intoxicação por e exposição, intencional, a drogas '
         'anticonvulsivantes [antiepilépticos] sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificados em outra '
-        'parte - fazenda',
+        'antiparkinsonianos e psicotrópicos não classificados em outra parte '
+        '- fazenda',
     null,
     null,
     null,
@@ -46001,8 +45930,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X618',
     'Auto-intoxicação por e exposição, intencional, a drogas '
         'anticonvulsivantes [antiepilépticos] sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificados em outra '
-        'parte - outros locais especificados',
+        'antiparkinsonianos e psicotrópicos não classificados em outra parte '
+        '- outros locais especificados',
     null,
     null,
     null,
@@ -46011,8 +45940,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'X619',
     'Auto-intoxicação por e exposição, intencional, a drogas '
         'anticonvulsivantes [antiepilépticos] sedativos, hipnóticos, '
-        'antiparkinsonianos e psicotrópicos não classificados em outra '
-        'parte - local não especificado',
+        'antiparkinsonianos e psicotrópicos não classificados em outra parte '
+        '- local não especificado',
     null,
     null,
     null,
@@ -46109,91 +46038,88 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X630',
-    'Auto-intoxicação por e exposição, intencional, a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - residência',
+    'Auto-intoxicação por e exposição, intencional, a outras substâncias '
+        'farmacológicas de ação sobre o sistema nervoso autônomo - residência',
     null,
     null,
     null,
   ),
   (
     'X631',
-    'Auto-intoxicação por e exposição, intencional, a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - habitação coletiva',
+    'Auto-intoxicação por e exposição, intencional, a outras substâncias '
+        'farmacológicas de ação sobre o sistema nervoso autônomo - habitação '
+        'coletiva',
     null,
     null,
     null,
   ),
   (
     'X632',
-    'Auto-intoxicação por e exposição, intencional, a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - escolas, outras instituições e áreas de administração '
-        'pública',
+    'Auto-intoxicação por e exposição, intencional, a outras substâncias '
+        'farmacológicas de ação sobre o sistema nervoso autônomo - escolas, '
+        'outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'X633',
-    'Auto-intoxicação por e exposição, intencional, a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - área para a prática de esportes e atletismo',
+    'Auto-intoxicação por e exposição, intencional, a outras substâncias '
+        'farmacológicas de ação sobre o sistema nervoso autônomo - área para '
+        'a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'X634',
-    'Auto-intoxicação por e exposição, intencional, a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - rua e estrada',
+    'Auto-intoxicação por e exposição, intencional, a outras substâncias '
+        'farmacológicas de ação sobre o sistema nervoso autônomo - rua e '
+        'estrada',
     null,
     null,
     null,
   ),
   (
     'X635',
-    'Auto-intoxicação por e exposição, intencional, a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - áreas de comércio e de serviços',
+    'Auto-intoxicação por e exposição, intencional, a outras substâncias '
+        'farmacológicas de ação sobre o sistema nervoso autônomo - áreas de '
+        'comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X636',
-    'Auto-intoxicação por e exposição, intencional, a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - áreas industriais e em construção',
+    'Auto-intoxicação por e exposição, intencional, a outras substâncias '
+        'farmacológicas de ação sobre o sistema nervoso autônomo - áreas '
+        'industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'X637',
-    'Auto-intoxicação por e exposição, intencional, a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - fazenda',
+    'Auto-intoxicação por e exposição, intencional, a outras substâncias '
+        'farmacológicas de ação sobre o sistema nervoso autônomo - fazenda',
     null,
     null,
     null,
   ),
   (
     'X638',
-    'Auto-intoxicação por e exposição, intencional, a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - outros locais especificados',
+    'Auto-intoxicação por e exposição, intencional, a outras substâncias '
+        'farmacológicas de ação sobre o sistema nervoso autônomo - outros '
+        'locais especificados',
     null,
     null,
     null,
   ),
   (
     'X639',
-    'Auto-intoxicação por e exposição, intencional, a outras '
-        'substâncias farmacológicas de ação sobre o sistema nervoso '
-        'autônomo - local não especificado',
+    'Auto-intoxicação por e exposição, intencional, a outras substâncias '
+        'farmacológicas de ação sobre o sistema nervoso autônomo - local não '
+        'especificado',
     null,
     null,
     null,
@@ -46228,8 +46154,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X643',
     'Auto-intoxicação por e exposição, intencional, a outras drogas, '
-        'medicamentos e substâncias biológicas e às não especificadas - '
-        'área para a prática de esportes e atletismo',
+        'medicamentos e substâncias biológicas e às não especificadas - área '
+        'para a prática de esportes e atletismo',
     null,
     null,
     null,
@@ -46237,8 +46163,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X644',
     'Auto-intoxicação por e exposição, intencional, a outras drogas, '
-        'medicamentos e substâncias biológicas e às não especificadas - rua '
-        'e estrada',
+        'medicamentos e substâncias biológicas e às não especificadas - rua e '
+        'estrada',
     null,
     null,
     null,
@@ -46246,8 +46172,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X645',
     'Auto-intoxicação por e exposição, intencional, a outras drogas, '
-        'medicamentos e substâncias biológicas e às não especificadas - '
-        'áreas de comércio e de serviços',
+        'medicamentos e substâncias biológicas e às não especificadas - áreas '
+        'de comércio e de serviços',
     null,
     null,
     null,
@@ -46255,8 +46181,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X646',
     'Auto-intoxicação por e exposição, intencional, a outras drogas, '
-        'medicamentos e substâncias biológicas e às não especificadas - '
-        'áreas industriais e em construção',
+        'medicamentos e substâncias biológicas e às não especificadas - áreas '
+        'industriais e em construção',
     null,
     null,
     null,
@@ -46282,8 +46208,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X649',
     'Auto-intoxicação por e exposição, intencional, a outras drogas, '
-        'medicamentos e substâncias biológicas e às não especificadas - '
-        'local não especificado',
+        'medicamentos e substâncias biológicas e às não especificadas - local '
+        'não especificado',
     null,
     null,
     null,
@@ -46389,8 +46315,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X663',
     'Auto-intoxicação intencional por solventes orgânicos, '
-        'hidrocarbonetos halogenados e seus vapores - área para a prática '
-        'de esportes e atletismo',
+        'hidrocarbonetos halogenados e seus vapores - área para a prática de '
+        'esportes e atletismo',
     null,
     null,
     null,
@@ -46406,8 +46332,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X665',
     'Auto-intoxicação intencional por solventes orgânicos, '
-        'hidrocarbonetos halogenados e seus vapores - áreas de comércio e '
-        'de serviços',
+        'hidrocarbonetos halogenados e seus vapores - áreas de comércio e de '
+        'serviços',
     null,
     null,
     null,
@@ -46415,8 +46341,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X666',
     'Auto-intoxicação intencional por solventes orgânicos, '
-        'hidrocarbonetos halogenados e seus vapores - áreas industriais e '
-        'em construção',
+        'hidrocarbonetos halogenados e seus vapores - áreas industriais e em '
+        'construção',
     null,
     null,
     null,
@@ -46455,8 +46381,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X671',
-    'Auto-intoxicação intencional por outros gases e vapores - '
-        'habitação coletiva',
+    'Auto-intoxicação intencional por outros gases e vapores - habitação '
+        'coletiva',
     null,
     null,
     null,
@@ -46471,8 +46397,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X673',
-    'Auto-intoxicação intencional por outros gases e vapores - área '
-        'para a prática de esportes e atletismo',
+    'Auto-intoxicação intencional por outros gases e vapores - área para '
+        'a prática de esportes e atletismo',
     null,
     null,
     null,
@@ -46517,8 +46443,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X679',
-    'Auto-intoxicação intencional por outros gases e vapores - local '
-        'não especificado',
+    'Auto-intoxicação intencional por outros gases e vapores - local não '
+        'especificado',
     null,
     null,
     null,
@@ -46556,24 +46482,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X684',
-    'Auto-intoxicação por e exposição, intencional, a pesticidas - rua '
-        'e estrada',
+    'Auto-intoxicação por e exposição, intencional, a pesticidas - rua e '
+        'estrada',
     null,
     null,
     null,
   ),
   (
     'X685',
-    'Auto-intoxicação por e exposição, intencional, a pesticidas - '
-        'áreas de comércio e de serviços',
+    'Auto-intoxicação por e exposição, intencional, a pesticidas - áreas '
+        'de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X686',
-    'Auto-intoxicação por e exposição, intencional, a pesticidas - '
-        'áreas industriais e em construção',
+    'Auto-intoxicação por e exposição, intencional, a pesticidas - áreas '
+        'industriais e em construção',
     null,
     null,
     null,
@@ -46587,16 +46513,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X688',
-    'Auto-intoxicação por e exposição, intencional, a pesticidas - '
-        'outros locais especificados',
+    'Auto-intoxicação por e exposição, intencional, a pesticidas - outros '
+        'locais especificados',
     null,
     null,
     null,
   ),
   (
     'X689',
-    'Auto-intoxicação por e exposição, intencional, a pesticidas - '
-        'local não especificado',
+    'Auto-intoxicação por e exposição, intencional, a pesticidas - local '
+        'não especificado',
     null,
     null,
     null,
@@ -46612,8 +46538,7 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X691',
     'Auto-intoxicação por e exposição, intencional, a outros produtos '
-        'químicos e substâncias nocivas não especificadas - habitação '
-        'coletiva',
+        'químicos e substâncias nocivas não especificadas - habitação coletiva',
     null,
     null,
     null,
@@ -46647,8 +46572,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X695',
     'Auto-intoxicação por e exposição, intencional, a outros produtos '
-        'químicos e substâncias nocivas não especificadas - áreas de '
-        'comércio e de serviços',
+        'químicos e substâncias nocivas não especificadas - áreas de comércio '
+        'e de serviços',
     null,
     null,
     null,
@@ -46656,8 +46581,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X696',
     'Auto-intoxicação por e exposição, intencional, a outros produtos '
-        'químicos e substâncias nocivas não especificadas - áreas '
-        'industriais e em construção',
+        'químicos e substâncias nocivas não especificadas - áreas industriais '
+        'e em construção',
     null,
     null,
     null,
@@ -46851,81 +46776,80 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X720',
-    'Lesão autoprovocada intencionalmente por disparo de arma de fogo '
-        'de mão - residência',
+    'Lesão autoprovocada intencionalmente por disparo de arma de fogo de '
+        'mão - residência',
     null,
     null,
     null,
   ),
   (
     'X721',
-    'Lesão autoprovocada intencionalmente por disparo de arma de fogo '
-        'de mão - habitação coletiva',
+    'Lesão autoprovocada intencionalmente por disparo de arma de fogo de '
+        'mão - habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'X722',
-    'Lesão autoprovocada intencionalmente por disparo de arma de fogo '
-        'de mão - escolas, outras instituições e áreas de administração '
-        'pública',
+    'Lesão autoprovocada intencionalmente por disparo de arma de fogo de '
+        'mão - escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'X723',
-    'Lesão autoprovocada intencionalmente por disparo de arma de fogo '
-        'de mão - área para a prática de esportes e atletismo',
+    'Lesão autoprovocada intencionalmente por disparo de arma de fogo de '
+        'mão - área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'X724',
-    'Lesão autoprovocada intencionalmente por disparo de arma de fogo '
-        'de mão - rua e estrada',
+    'Lesão autoprovocada intencionalmente por disparo de arma de fogo de '
+        'mão - rua e estrada',
     null,
     null,
     null,
   ),
   (
     'X725',
-    'Lesão autoprovocada intencionalmente por disparo de arma de fogo '
-        'de mão - áreas de comércio e de serviços',
+    'Lesão autoprovocada intencionalmente por disparo de arma de fogo de '
+        'mão - áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X726',
-    'Lesão autoprovocada intencionalmente por disparo de arma de fogo '
-        'de mão - áreas industriais e em construção',
+    'Lesão autoprovocada intencionalmente por disparo de arma de fogo de '
+        'mão - áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'X727',
-    'Lesão autoprovocada intencionalmente por disparo de arma de fogo '
-        'de mão - fazenda',
+    'Lesão autoprovocada intencionalmente por disparo de arma de fogo de '
+        'mão - fazenda',
     null,
     null,
     null,
   ),
   (
     'X728',
-    'Lesão autoprovocada intencionalmente por disparo de arma de fogo '
-        'de mão - outros locais especificados',
+    'Lesão autoprovocada intencionalmente por disparo de arma de fogo de '
+        'mão - outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'X729',
-    'Lesão autoprovocada intencionalmente por disparo de arma de fogo '
-        'de mão - local não especificado',
+    'Lesão autoprovocada intencionalmente por disparo de arma de fogo de '
+        'mão - local não especificado',
     null,
     null,
     null,
@@ -46958,8 +46882,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X733',
     'Lesão autoprovocada intencionalmente por disparo de espingarda, '
-        'carabina, ou arma de fogo de maior calibre - área para a prática '
-        'de esportes e atletismo',
+        'carabina, ou arma de fogo de maior calibre - área para a prática de '
+        'esportes e atletismo',
     null,
     null,
     null,
@@ -46975,8 +46899,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X735',
     'Lesão autoprovocada intencionalmente por disparo de espingarda, '
-        'carabina, ou arma de fogo de maior calibre - áreas de comércio e '
-        'de serviços',
+        'carabina, ou arma de fogo de maior calibre - áreas de comércio e de '
+        'serviços',
     null,
     null,
     null,
@@ -46984,8 +46908,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X736',
     'Lesão autoprovocada intencionalmente por disparo de espingarda, '
-        'carabina, ou arma de fogo de maior calibre - áreas industriais e '
-        'em construção',
+        'carabina, ou arma de fogo de maior calibre - áreas industriais e em '
+        'construção',
     null,
     null,
     null,
@@ -47086,8 +47010,7 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X748',
     'Lesão autoprovocada intencionalmente por disparo de outra arma de '
-        'fogo e de arma de fogo não especificada - outros locais '
-        'especificados',
+        'fogo e de arma de fogo não especificada - outros locais especificados',
     null,
     null,
     null,
@@ -47456,24 +47379,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X794',
-    'Lesão autoprovocada intencionalmente por objeto contundente - rua '
-        'e estrada',
+    'Lesão autoprovocada intencionalmente por objeto contundente - rua e '
+        'estrada',
     null,
     null,
     null,
   ),
   (
     'X795',
-    'Lesão autoprovocada intencionalmente por objeto contundente - '
-        'áreas de comércio e de serviços',
+    'Lesão autoprovocada intencionalmente por objeto contundente - áreas '
+        'de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X796',
-    'Lesão autoprovocada intencionalmente por objeto contundente - '
-        'áreas industriais e em construção',
+    'Lesão autoprovocada intencionalmente por objeto contundente - áreas '
+        'industriais e em construção',
     null,
     null,
     null,
@@ -47487,16 +47410,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X798',
-    'Lesão autoprovocada intencionalmente por objeto contundente - '
-        'outros locais especificados',
+    'Lesão autoprovocada intencionalmente por objeto contundente - outros '
+        'locais especificados',
     null,
     null,
     null,
   ),
   (
     'X799',
-    'Lesão autoprovocada intencionalmente por objeto contundente - '
-        'local não especificado',
+    'Lesão autoprovocada intencionalmente por objeto contundente - local '
+        'não especificado',
     null,
     null,
     null,
@@ -47584,86 +47507,82 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X810',
-    'Lesão autoprovocada intencionalmente por precipitação ou '
-        'permanência diante de um objeto em movimento - residência',
+    'Lesão autoprovocada intencionalmente por precipitação ou permanência '
+        'diante de um objeto em movimento - residência',
     null,
     null,
     null,
   ),
   (
     'X811',
-    'Lesão autoprovocada intencionalmente por precipitação ou '
-        'permanência diante de um objeto em movimento - habitação coletiva',
+    'Lesão autoprovocada intencionalmente por precipitação ou permanência '
+        'diante de um objeto em movimento - habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'X812',
-    'Lesão autoprovocada intencionalmente por precipitação ou '
-        'permanência diante de um objeto em movimento - escolas, outras '
-        'instituições e áreas de administração pública',
+    'Lesão autoprovocada intencionalmente por precipitação ou permanência '
+        'diante de um objeto em movimento - escolas, outras instituições e '
+        'áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'X813',
-    'Lesão autoprovocada intencionalmente por precipitação ou '
-        'permanência diante de um objeto em movimento - área para a prática '
-        'de esportes e atletismo',
+    'Lesão autoprovocada intencionalmente por precipitação ou permanência '
+        'diante de um objeto em movimento - área para a prática de esportes e '
+        'atletismo',
     null,
     null,
     null,
   ),
   (
     'X814',
-    'Lesão autoprovocada intencionalmente por precipitação ou '
-        'permanência diante de um objeto em movimento - rua e estrada',
+    'Lesão autoprovocada intencionalmente por precipitação ou permanência '
+        'diante de um objeto em movimento - rua e estrada',
     null,
     null,
     null,
   ),
   (
     'X815',
-    'Lesão autoprovocada intencionalmente por precipitação ou '
-        'permanência diante de um objeto em movimento - áreas de comércio e '
-        'de serviços',
+    'Lesão autoprovocada intencionalmente por precipitação ou permanência '
+        'diante de um objeto em movimento - áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X816',
-    'Lesão autoprovocada intencionalmente por precipitação ou '
-        'permanência diante de um objeto em movimento - áreas industriais e '
-        'em construção',
+    'Lesão autoprovocada intencionalmente por precipitação ou permanência '
+        'diante de um objeto em movimento - áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'X817',
-    'Lesão autoprovocada intencionalmente por precipitação ou '
-        'permanência diante de um objeto em movimento - fazenda',
+    'Lesão autoprovocada intencionalmente por precipitação ou permanência '
+        'diante de um objeto em movimento - fazenda',
     null,
     null,
     null,
   ),
   (
     'X818',
-    'Lesão autoprovocada intencionalmente por precipitação ou '
-        'permanência diante de um objeto em movimento - outros locais '
-        'especificados',
+    'Lesão autoprovocada intencionalmente por precipitação ou permanência '
+        'diante de um objeto em movimento - outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'X819',
-    'Lesão autoprovocada intencionalmente por precipitação ou '
-        'permanência diante de um objeto em movimento - local não '
-        'especificado',
+    'Lesão autoprovocada intencionalmente por precipitação ou permanência '
+        'diante de um objeto em movimento - local não especificado',
     null,
     null,
     null,
@@ -47687,8 +47606,7 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X822',
     'Lesão autoprovocada intencionalmente por impacto de um veículo a '
-        'motor - escolas, outras instituições e áreas de administração '
-        'pública',
+        'motor - escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
@@ -47751,81 +47669,80 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X830',
-    'Lesão autoprovocada intencionalmente por outros meios '
-        'especificados - residência',
+    'Lesão autoprovocada intencionalmente por outros meios especificados '
+        '- residência',
     null,
     null,
     null,
   ),
   (
     'X831',
-    'Lesão autoprovocada intencionalmente por outros meios '
-        'especificados - habitação coletiva',
+    'Lesão autoprovocada intencionalmente por outros meios especificados '
+        '- habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'X832',
-    'Lesão autoprovocada intencionalmente por outros meios '
-        'especificados - escolas, outras instituições e áreas de '
-        'administração pública',
+    'Lesão autoprovocada intencionalmente por outros meios especificados '
+        '- escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'X833',
-    'Lesão autoprovocada intencionalmente por outros meios '
-        'especificados - área para a prática de esportes e atletismo',
+    'Lesão autoprovocada intencionalmente por outros meios especificados '
+        '- área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'X834',
-    'Lesão autoprovocada intencionalmente por outros meios '
-        'especificados - rua e estrada',
+    'Lesão autoprovocada intencionalmente por outros meios especificados '
+        '- rua e estrada',
     null,
     null,
     null,
   ),
   (
     'X835',
-    'Lesão autoprovocada intencionalmente por outros meios '
-        'especificados - áreas de comércio e de serviços',
+    'Lesão autoprovocada intencionalmente por outros meios especificados '
+        '- áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X836',
-    'Lesão autoprovocada intencionalmente por outros meios '
-        'especificados - áreas industriais e em construção',
+    'Lesão autoprovocada intencionalmente por outros meios especificados '
+        '- áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'X837',
-    'Lesão autoprovocada intencionalmente por outros meios '
-        'especificados - fazenda',
+    'Lesão autoprovocada intencionalmente por outros meios especificados '
+        '- fazenda',
     null,
     null,
     null,
   ),
   (
     'X838',
-    'Lesão autoprovocada intencionalmente por outros meios '
-        'especificados - outros locais especificados',
+    'Lesão autoprovocada intencionalmente por outros meios especificados '
+        '- outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'X839',
-    'Lesão autoprovocada intencionalmente por outros meios '
-        'especificados - local não especificado',
+    'Lesão autoprovocada intencionalmente por outros meios especificados '
+        '- local não especificado',
     null,
     null,
     null,
@@ -47912,80 +47829,80 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X850',
-    'Agressão por meio de drogas, medicamentos e substâncias biológicas '
-        '- residência',
+    'Agressão por meio de drogas, medicamentos e substâncias biológicas - '
+        'residência',
     null,
     null,
     null,
   ),
   (
     'X851',
-    'Agressão por meio de drogas, medicamentos e substâncias biológicas '
-        '- habitação coletiva',
+    'Agressão por meio de drogas, medicamentos e substâncias biológicas - '
+        'habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'X852',
-    'Agressão por meio de drogas, medicamentos e substâncias biológicas '
-        '- escolas, outras instituições e áreas de administração pública',
+    'Agressão por meio de drogas, medicamentos e substâncias biológicas - '
+        'escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'X853',
-    'Agressão por meio de drogas, medicamentos e substâncias biológicas '
-        '- área para a prática de esportes e atletismo',
+    'Agressão por meio de drogas, medicamentos e substâncias biológicas - '
+        'área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'X854',
-    'Agressão por meio de drogas, medicamentos e substâncias biológicas '
-        '- rua e estrada',
+    'Agressão por meio de drogas, medicamentos e substâncias biológicas - '
+        'rua e estrada',
     null,
     null,
     null,
   ),
   (
     'X855',
-    'Agressão por meio de drogas, medicamentos e substâncias biológicas '
-        '- áreas de comércio e de serviços',
+    'Agressão por meio de drogas, medicamentos e substâncias biológicas - '
+        'áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X856',
-    'Agressão por meio de drogas, medicamentos e substâncias biológicas '
-        '- áreas industriais e em construção',
+    'Agressão por meio de drogas, medicamentos e substâncias biológicas - '
+        'áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'X857',
-    'Agressão por meio de drogas, medicamentos e substâncias biológicas '
-        '- fazenda',
+    'Agressão por meio de drogas, medicamentos e substâncias biológicas - '
+        'fazenda',
     null,
     null,
     null,
   ),
   (
     'X858',
-    'Agressão por meio de drogas, medicamentos e substâncias biológicas '
-        '- outros locais especificados',
+    'Agressão por meio de drogas, medicamentos e substâncias biológicas - '
+        'outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'X859',
-    'Agressão por meio de drogas, medicamentos e substâncias biológicas '
-        '- local não especificado',
+    'Agressão por meio de drogas, medicamentos e substâncias biológicas - '
+        'local não especificado',
     null,
     null,
     null,
@@ -48014,8 +47931,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X863',
-    'Agressão por meio de substâncias corrosivas - área para a prática '
-        'de esportes e atletismo',
+    'Agressão por meio de substâncias corrosivas - área para a prática de '
+        'esportes e atletismo',
     null,
     null,
     null,
@@ -48029,16 +47946,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X865',
-    'Agressão por meio de substâncias corrosivas - áreas de comércio e '
-        'de serviços',
+    'Agressão por meio de substâncias corrosivas - áreas de comércio e de '
+        'serviços',
     null,
     null,
     null,
   ),
   (
     'X866',
-    'Agressão por meio de substâncias corrosivas - áreas industriais e '
-        'em construção',
+    'Agressão por meio de substâncias corrosivas - áreas industriais e em '
+        'construção',
     null,
     null,
     null,
@@ -48127,8 +48044,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X882',
-    'Agressão por meio de gases e vapores - escolas, outras '
-        'instituições e áreas de administração pública',
+    'Agressão por meio de gases e vapores - escolas, outras instituições '
+        'e áreas de administração pública',
     null,
     null,
     null,
@@ -48179,24 +48096,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X890',
-    'Agressão por meio de outros produtos químicos e substâncias '
-        'nocivas especificados - residência',
+    'Agressão por meio de outros produtos químicos e substâncias nocivas '
+        'especificados - residência',
     null,
     null,
     null,
   ),
   (
     'X891',
-    'Agressão por meio de outros produtos químicos e substâncias '
-        'nocivas especificados - habitação coletiva',
+    'Agressão por meio de outros produtos químicos e substâncias nocivas '
+        'especificados - habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'X892',
-    'Agressão por meio de outros produtos químicos e substâncias '
-        'nocivas especificados - escolas, outras instituições e áreas de '
+    'Agressão por meio de outros produtos químicos e substâncias nocivas '
+        'especificados - escolas, outras instituições e áreas de '
         'administração pública',
     null,
     null,
@@ -48204,56 +48121,56 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X893',
-    'Agressão por meio de outros produtos químicos e substâncias '
-        'nocivas especificados - área para a prática de esportes e atletismo',
+    'Agressão por meio de outros produtos químicos e substâncias nocivas '
+        'especificados - área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'X894',
-    'Agressão por meio de outros produtos químicos e substâncias '
-        'nocivas especificados - rua e estrada',
+    'Agressão por meio de outros produtos químicos e substâncias nocivas '
+        'especificados - rua e estrada',
     null,
     null,
     null,
   ),
   (
     'X895',
-    'Agressão por meio de outros produtos químicos e substâncias '
-        'nocivas especificados - áreas de comércio e de serviços',
+    'Agressão por meio de outros produtos químicos e substâncias nocivas '
+        'especificados - áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X896',
-    'Agressão por meio de outros produtos químicos e substâncias '
-        'nocivas especificados - áreas industriais e em construção',
+    'Agressão por meio de outros produtos químicos e substâncias nocivas '
+        'especificados - áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'X897',
-    'Agressão por meio de outros produtos químicos e substâncias '
-        'nocivas especificados - fazenda',
+    'Agressão por meio de outros produtos químicos e substâncias nocivas '
+        'especificados - fazenda',
     null,
     null,
     null,
   ),
   (
     'X898',
-    'Agressão por meio de outros produtos químicos e substâncias '
-        'nocivas especificados - outros locais especificados',
+    'Agressão por meio de outros produtos químicos e substâncias nocivas '
+        'especificados - outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'X899',
-    'Agressão por meio de outros produtos químicos e substâncias '
-        'nocivas especificados - local não especificado',
+    'Agressão por meio de outros produtos químicos e substâncias nocivas '
+        'especificados - local não especificado',
     null,
     null,
     null,
@@ -48373,8 +48290,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X914',
-    'Agressão por meio de enforcamento, estrangulamento e sufocação - '
-        'rua e estrada',
+    'Agressão por meio de enforcamento, estrangulamento e sufocação - rua '
+        'e estrada',
     null,
     null,
     null,
@@ -48442,8 +48359,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X923',
-    'Agressão por meio de afogamento e submersão - área para a prática '
-        'de esportes e atletismo',
+    'Agressão por meio de afogamento e submersão - área para a prática de '
+        'esportes e atletismo',
     null,
     null,
     null,
@@ -48457,16 +48374,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X925',
-    'Agressão por meio de afogamento e submersão - áreas de comércio e '
-        'de serviços',
+    'Agressão por meio de afogamento e submersão - áreas de comércio e de '
+        'serviços',
     null,
     null,
     null,
   ),
   (
     'X926',
-    'Agressão por meio de afogamento e submersão - áreas industriais e '
-        'em construção',
+    'Agressão por meio de afogamento e submersão - áreas industriais e em '
+        'construção',
     null,
     null,
     null,
@@ -48554,8 +48471,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X938',
-    'Agressão por meio de disparo de arma de fogo de mão - outros '
-        'locais especificados',
+    'Agressão por meio de disparo de arma de fogo de mão - outros locais '
+        'especificados',
     null,
     null,
     null,
@@ -48570,24 +48487,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X940',
-    'Agressão por meio de disparo de espingarda, carabina ou arma de '
-        'fogo de maior calibre - residência',
+    'Agressão por meio de disparo de espingarda, carabina ou arma de fogo '
+        'de maior calibre - residência',
     null,
     null,
     null,
   ),
   (
     'X941',
-    'Agressão por meio de disparo de espingarda, carabina ou arma de '
-        'fogo de maior calibre - habitação coletiva',
+    'Agressão por meio de disparo de espingarda, carabina ou arma de fogo '
+        'de maior calibre - habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'X942',
-    'Agressão por meio de disparo de espingarda, carabina ou arma de '
-        'fogo de maior calibre - escolas, outras instituições e áreas de '
+    'Agressão por meio de disparo de espingarda, carabina ou arma de fogo '
+        'de maior calibre - escolas, outras instituições e áreas de '
         'administração pública',
     null,
     null,
@@ -48595,56 +48512,56 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X943',
-    'Agressão por meio de disparo de espingarda, carabina ou arma de '
-        'fogo de maior calibre - área para a prática de esportes e atletismo',
+    'Agressão por meio de disparo de espingarda, carabina ou arma de fogo '
+        'de maior calibre - área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'X944',
-    'Agressão por meio de disparo de espingarda, carabina ou arma de '
-        'fogo de maior calibre - rua e estrada',
+    'Agressão por meio de disparo de espingarda, carabina ou arma de fogo '
+        'de maior calibre - rua e estrada',
     null,
     null,
     null,
   ),
   (
     'X945',
-    'Agressão por meio de disparo de espingarda, carabina ou arma de '
-        'fogo de maior calibre - áreas de comércio e de serviços',
+    'Agressão por meio de disparo de espingarda, carabina ou arma de fogo '
+        'de maior calibre - áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X946',
-    'Agressão por meio de disparo de espingarda, carabina ou arma de '
-        'fogo de maior calibre - áreas industriais e em construção',
+    'Agressão por meio de disparo de espingarda, carabina ou arma de fogo '
+        'de maior calibre - áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'X947',
-    'Agressão por meio de disparo de espingarda, carabina ou arma de '
-        'fogo de maior calibre - fazenda',
+    'Agressão por meio de disparo de espingarda, carabina ou arma de fogo '
+        'de maior calibre - fazenda',
     null,
     null,
     null,
   ),
   (
     'X948',
-    'Agressão por meio de disparo de espingarda, carabina ou arma de '
-        'fogo de maior calibre - outros locais especificados',
+    'Agressão por meio de disparo de espingarda, carabina ou arma de fogo '
+        'de maior calibre - outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'X949',
-    'Agressão por meio de disparo de espingarda, carabina ou arma de '
-        'fogo de maior calibre - local não especificado',
+    'Agressão por meio de disparo de espingarda, carabina ou arma de fogo '
+        'de maior calibre - local não especificado',
     null,
     null,
     null,
@@ -48668,8 +48585,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'X952',
     'Agressão por meio de disparo de outra arma de fogo ou de arma não '
-        'especificada - escolas, outras instituições e áreas de '
-        'administração pública',
+        'especificada - escolas, outras instituições e áreas de administração '
+        'pública',
     null,
     null,
     null,
@@ -48827,8 +48744,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X973',
-    'Agressão por meio de fumaça, fogo e chamas - área para a prática '
-        'de esportes e atletismo',
+    'Agressão por meio de fumaça, fogo e chamas - área para a prática de '
+        'esportes e atletismo',
     null,
     null,
     null,
@@ -48842,16 +48759,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X975',
-    'Agressão por meio de fumaça, fogo e chamas - áreas de comércio e '
-        'de serviços',
+    'Agressão por meio de fumaça, fogo e chamas - áreas de comércio e de '
+        'serviços',
     null,
     null,
     null,
   ),
   (
     'X976',
-    'Agressão por meio de fumaça, fogo e chamas - áreas industriais e '
-        'em construção',
+    'Agressão por meio de fumaça, fogo e chamas - áreas industriais e em '
+        'construção',
     null,
     null,
     null,
@@ -48902,32 +48819,32 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X983',
-    'Agressão por meio de vapor de água, gases ou objetos quentes - '
-        'área para a prática de esportes e atletismo',
+    'Agressão por meio de vapor de água, gases ou objetos quentes - área '
+        'para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'X984',
-    'Agressão por meio de vapor de água, gases ou objetos quentes - rua '
-        'e estrada',
+    'Agressão por meio de vapor de água, gases ou objetos quentes - rua e '
+        'estrada',
     null,
     null,
     null,
   ),
   (
     'X985',
-    'Agressão por meio de vapor de água, gases ou objetos quentes - '
-        'áreas de comércio e de serviços',
+    'Agressão por meio de vapor de água, gases ou objetos quentes - áreas '
+        'de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'X986',
-    'Agressão por meio de vapor de água, gases ou objetos quentes - '
-        'áreas industriais e em construção',
+    'Agressão por meio de vapor de água, gases ou objetos quentes - áreas '
+        'industriais e em construção',
     null,
     null,
     null,
@@ -48949,8 +48866,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X989',
-    'Agressão por meio de vapor de água, gases ou objetos quentes - '
-        'local não especificado',
+    'Agressão por meio de vapor de água, gases ou objetos quentes - local '
+        'não especificado',
     null,
     null,
     null,
@@ -48971,8 +48888,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'X992',
-    'Agressão por meio de objeto cortante ou penetrante - escolas, '
-        'outras instituições e áreas de administração pública',
+    'Agressão por meio de objeto cortante ou penetrante - escolas, outras '
+        'instituições e áreas de administração pública',
     null,
     null,
     null,
@@ -49055,8 +48972,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y003',
-    'Agressão por meio de um objeto contundente - área para a prática '
-        'de esportes e atletismo',
+    'Agressão por meio de um objeto contundente - área para a prática de '
+        'esportes e atletismo',
     null,
     null,
     null,
@@ -49070,16 +48987,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y005',
-    'Agressão por meio de um objeto contundente - áreas de comércio e '
-        'de serviços',
+    'Agressão por meio de um objeto contundente - áreas de comércio e de '
+        'serviços',
     null,
     null,
     null,
   ),
   (
     'Y006',
-    'Agressão por meio de um objeto contundente - áreas industriais e '
-        'em construção',
+    'Agressão por meio de um objeto contundente - áreas industriais e em '
+        'construção',
     null,
     null,
     null,
@@ -49121,8 +49038,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y012',
-    'Agressão por meio de projeção de um lugar elevado - escolas, '
-        'outras instituições e áreas de administração pública',
+    'Agressão por meio de projeção de um lugar elevado - escolas, outras '
+        'instituições e áreas de administração pública',
     null,
     null,
     null,
@@ -49278,8 +49195,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y032',
-    'Agressão por meio de impacto de um veículo a motor - escolas, '
-        'outras instituições e áreas de administração pública',
+    'Agressão por meio de impacto de um veículo a motor - escolas, outras '
+        'instituições e áreas de administração pública',
     null,
     null,
     null,
@@ -49354,8 +49271,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y042',
-    'Agressão por meio de força corporal - escolas, outras instituições '
-        'e áreas de administração pública',
+    'Agressão por meio de força corporal - escolas, outras instituições e '
+        'áreas de administração pública',
     null,
     null,
     null,
@@ -49626,8 +49543,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y092',
-    'Agressão por meios não especificados - escolas, outras '
-        'instituições e áreas de administração pública',
+    'Agressão por meios não especificados - escolas, outras instituições '
+        'e áreas de administração pública',
     null,
     null,
     null,
@@ -49698,8 +49615,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'Y102',
     'Envenenamento [intoxicação] por e exposição a analgésicos, '
         'antipiréticos e anti-reumáticos não-opiáceos, intenção não '
-        'determinada - escolas, outras instituições e áreas de '
-        'administração pública',
+        'determinada - escolas, outras instituições e áreas de administração '
+        'pública',
     null,
     null,
     null,
@@ -49792,8 +49709,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
     'Envenenamento [intoxicação] por e exposição a anticonvulsivantes '
         '[antiepilépticos], sedativos, hipnóticos, antiparkinsonianos e '
         'psicotrópicos não classificados em outra parte, intenção não '
-        'determinada - escolas, outras instituições e áreas de '
-        'administração pública',
+        'determinada - escolas, outras instituições e áreas de administração '
+        'pública',
     null,
     null,
     null,
@@ -50145,172 +50062,171 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y150',
-    'Envenenamento [intoxicação] por e exposição ao álcool, intenção '
-        'não determinada - residência',
-    null,
-    null,
-    null,
-  ),
-  (
-    'Y151',
-    'Envenenamento [intoxicação] por e exposição ao álcool, intenção '
-        'não determinada - habitação coletiva',
-    null,
-    null,
-    null,
-  ),
-  (
-    'Y152',
-    'Envenenamento [intoxicação] por e exposição ao álcool, intenção '
-        'não determinada - escolas, outras instituições e áreas de '
-        'administração pública',
-    null,
-    null,
-    null,
-  ),
-  (
-    'Y153',
-    'Envenenamento [intoxicação] por e exposição ao álcool, intenção '
-        'não determinada - área para a prática de esportes e atletismo',
-    null,
-    null,
-    null,
-  ),
-  (
-    'Y154',
-    'Envenenamento [intoxicação] por e exposição ao álcool, intenção '
-        'não determinada - rua e estrada',
-    null,
-    null,
-    null,
-  ),
-  (
-    'Y155',
-    'Envenenamento [intoxicação] por e exposição ao álcool, intenção '
-        'não determinada - áreas de comércio e de serviços',
-    null,
-    null,
-    null,
-  ),
-  (
-    'Y156',
-    'Envenenamento [intoxicação] por e exposição ao álcool, intenção '
-        'não determinada - áreas industriais e em construção',
-    null,
-    null,
-    null,
-  ),
-  (
-    'Y157',
-    'Envenenamento [intoxicação] por e exposição ao álcool, intenção '
-        'não determinada - fazenda',
-    null,
-    null,
-    null,
-  ),
-  (
-    'Y158',
-    'Envenenamento [intoxicação] por e exposição ao álcool, intenção '
-        'não determinada - outros locais especificados',
-    null,
-    null,
-    null,
-  ),
-  (
-    'Y159',
-    'Envenenamento [intoxicação] por e exposição ao álcool, intenção '
-        'não determinada - local não especificado',
-    null,
-    null,
-    null,
-  ),
-  (
-    'Y160',
-    'Envenenamento [intoxicação] por e exposição a solventes orgânicos '
-        'e hidrocarbonetos halogenados e seus vapores, intenção não '
+    'Envenenamento [intoxicação] por e exposição ao álcool, intenção não '
         'determinada - residência',
     null,
     null,
     null,
   ),
   (
-    'Y161',
-    'Envenenamento [intoxicação] por e exposição a solventes orgânicos '
-        'e hidrocarbonetos halogenados e seus vapores, intenção não '
+    'Y151',
+    'Envenenamento [intoxicação] por e exposição ao álcool, intenção não '
         'determinada - habitação coletiva',
     null,
     null,
     null,
   ),
   (
-    'Y162',
-    'Envenenamento [intoxicação] por e exposição a solventes orgânicos '
-        'e hidrocarbonetos halogenados e seus vapores, intenção não '
-        'determinada - escolas, outras instituições e áreas de '
-        'administração pública',
+    'Y152',
+    'Envenenamento [intoxicação] por e exposição ao álcool, intenção não '
+        'determinada - escolas, outras instituições e áreas de administração '
+        'pública',
     null,
     null,
     null,
   ),
   (
-    'Y163',
-    'Envenenamento [intoxicação] por e exposição a solventes orgânicos '
-        'e hidrocarbonetos halogenados e seus vapores, intenção não '
+    'Y153',
+    'Envenenamento [intoxicação] por e exposição ao álcool, intenção não '
         'determinada - área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
-    'Y164',
-    'Envenenamento [intoxicação] por e exposição a solventes orgânicos '
-        'e hidrocarbonetos halogenados e seus vapores, intenção não '
+    'Y154',
+    'Envenenamento [intoxicação] por e exposição ao álcool, intenção não '
         'determinada - rua e estrada',
     null,
     null,
     null,
   ),
   (
-    'Y165',
-    'Envenenamento [intoxicação] por e exposição a solventes orgânicos '
-        'e hidrocarbonetos halogenados e seus vapores, intenção não '
+    'Y155',
+    'Envenenamento [intoxicação] por e exposição ao álcool, intenção não '
         'determinada - áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
-    'Y166',
-    'Envenenamento [intoxicação] por e exposição a solventes orgânicos '
-        'e hidrocarbonetos halogenados e seus vapores, intenção não '
+    'Y156',
+    'Envenenamento [intoxicação] por e exposição ao álcool, intenção não '
         'determinada - áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
-    'Y167',
-    'Envenenamento [intoxicação] por e exposição a solventes orgânicos '
-        'e hidrocarbonetos halogenados e seus vapores, intenção não '
+    'Y157',
+    'Envenenamento [intoxicação] por e exposição ao álcool, intenção não '
         'determinada - fazenda',
     null,
     null,
     null,
   ),
   (
-    'Y168',
-    'Envenenamento [intoxicação] por e exposição a solventes orgânicos '
-        'e hidrocarbonetos halogenados e seus vapores, intenção não '
+    'Y158',
+    'Envenenamento [intoxicação] por e exposição ao álcool, intenção não '
         'determinada - outros locais especificados',
     null,
     null,
     null,
   ),
   (
-    'Y169',
-    'Envenenamento [intoxicação] por e exposição a solventes orgânicos '
-        'e hidrocarbonetos halogenados e seus vapores, intenção não '
+    'Y159',
+    'Envenenamento [intoxicação] por e exposição ao álcool, intenção não '
         'determinada - local não especificado',
+    null,
+    null,
+    null,
+  ),
+  (
+    'Y160',
+    'Envenenamento [intoxicação] por e exposição a solventes orgânicos e '
+        'hidrocarbonetos halogenados e seus vapores, intenção não determinada '
+        '- residência',
+    null,
+    null,
+    null,
+  ),
+  (
+    'Y161',
+    'Envenenamento [intoxicação] por e exposição a solventes orgânicos e '
+        'hidrocarbonetos halogenados e seus vapores, intenção não determinada '
+        '- habitação coletiva',
+    null,
+    null,
+    null,
+  ),
+  (
+    'Y162',
+    'Envenenamento [intoxicação] por e exposição a solventes orgânicos e '
+        'hidrocarbonetos halogenados e seus vapores, intenção não determinada '
+        '- escolas, outras instituições e áreas de administração pública',
+    null,
+    null,
+    null,
+  ),
+  (
+    'Y163',
+    'Envenenamento [intoxicação] por e exposição a solventes orgânicos e '
+        'hidrocarbonetos halogenados e seus vapores, intenção não determinada '
+        '- área para a prática de esportes e atletismo',
+    null,
+    null,
+    null,
+  ),
+  (
+    'Y164',
+    'Envenenamento [intoxicação] por e exposição a solventes orgânicos e '
+        'hidrocarbonetos halogenados e seus vapores, intenção não determinada '
+        '- rua e estrada',
+    null,
+    null,
+    null,
+  ),
+  (
+    'Y165',
+    'Envenenamento [intoxicação] por e exposição a solventes orgânicos e '
+        'hidrocarbonetos halogenados e seus vapores, intenção não determinada '
+        '- áreas de comércio e de serviços',
+    null,
+    null,
+    null,
+  ),
+  (
+    'Y166',
+    'Envenenamento [intoxicação] por e exposição a solventes orgânicos e '
+        'hidrocarbonetos halogenados e seus vapores, intenção não determinada '
+        '- áreas industriais e em construção',
+    null,
+    null,
+    null,
+  ),
+  (
+    'Y167',
+    'Envenenamento [intoxicação] por e exposição a solventes orgânicos e '
+        'hidrocarbonetos halogenados e seus vapores, intenção não determinada '
+        '- fazenda',
+    null,
+    null,
+    null,
+  ),
+  (
+    'Y168',
+    'Envenenamento [intoxicação] por e exposição a solventes orgânicos e '
+        'hidrocarbonetos halogenados e seus vapores, intenção não determinada '
+        '- outros locais especificados',
+    null,
+    null,
+    null,
+  ),
+  (
+    'Y169',
+    'Envenenamento [intoxicação] por e exposição a solventes orgânicos e '
+        'hidrocarbonetos halogenados e seus vapores, intenção não determinada '
+        '- local não especificado',
     null,
     null,
     null,
@@ -50343,8 +50259,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y173',
     'Envenenamento [intoxicação] por e exposição a outros gases e '
-        'vapores, intenção não determinada - área para a prática de '
-        'esportes e atletismo',
+        'vapores, intenção não determinada - área para a prática de esportes '
+        'e atletismo',
     null,
     null,
     null,
@@ -50368,8 +50284,7 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y176',
     'Envenenamento [intoxicação] por e exposição a outros gases e '
-        'vapores, intenção não determinada - áreas industriais e em '
-        'construção',
+        'vapores, intenção não determinada - áreas industriais e em construção',
     null,
     null,
     null,
@@ -50482,8 +50397,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y190',
     'Envenenamento [intoxicação] por e exposição a outros produtos '
-        'químicos e substâncias nocivas e aos não especificados, intenção '
-        'não determinada - residência',
+        'químicos e substâncias nocivas e aos não especificados, intenção não '
+        'determinada - residência',
     null,
     null,
     null,
@@ -50491,8 +50406,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y191',
     'Envenenamento [intoxicação] por e exposição a outros produtos '
-        'químicos e substâncias nocivas e aos não especificados, intenção '
-        'não determinada - habitação coletiva',
+        'químicos e substâncias nocivas e aos não especificados, intenção não '
+        'determinada - habitação coletiva',
     null,
     null,
     null,
@@ -50500,9 +50415,9 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y192',
     'Envenenamento [intoxicação] por e exposição a outros produtos '
-        'químicos e substâncias nocivas e aos não especificados, intenção '
-        'não determinada - escolas, outras instituições e áreas de '
-        'administração pública',
+        'químicos e substâncias nocivas e aos não especificados, intenção não '
+        'determinada - escolas, outras instituições e áreas de administração '
+        'pública',
     null,
     null,
     null,
@@ -50510,8 +50425,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y193',
     'Envenenamento [intoxicação] por e exposição a outros produtos '
-        'químicos e substâncias nocivas e aos não especificados, intenção '
-        'não determinada - área para a prática de esportes e atletismo',
+        'químicos e substâncias nocivas e aos não especificados, intenção não '
+        'determinada - área para a prática de esportes e atletismo',
     null,
     null,
     null,
@@ -50519,8 +50434,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y194',
     'Envenenamento [intoxicação] por e exposição a outros produtos '
-        'químicos e substâncias nocivas e aos não especificados, intenção '
-        'não determinada - rua e estrada',
+        'químicos e substâncias nocivas e aos não especificados, intenção não '
+        'determinada - rua e estrada',
     null,
     null,
     null,
@@ -50528,8 +50443,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y195',
     'Envenenamento [intoxicação] por e exposição a outros produtos '
-        'químicos e substâncias nocivas e aos não especificados, intenção '
-        'não determinada - áreas de comércio e de serviços',
+        'químicos e substâncias nocivas e aos não especificados, intenção não '
+        'determinada - áreas de comércio e de serviços',
     null,
     null,
     null,
@@ -50537,8 +50452,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y196',
     'Envenenamento [intoxicação] por e exposição a outros produtos '
-        'químicos e substâncias nocivas e aos não especificados, intenção '
-        'não determinada - áreas industriais e em construção',
+        'químicos e substâncias nocivas e aos não especificados, intenção não '
+        'determinada - áreas industriais e em construção',
     null,
     null,
     null,
@@ -50546,8 +50461,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y197',
     'Envenenamento [intoxicação] por e exposição a outros produtos '
-        'químicos e substâncias nocivas e aos não especificados, intenção '
-        'não determinada - fazenda',
+        'químicos e substâncias nocivas e aos não especificados, intenção não '
+        'determinada - fazenda',
     null,
     null,
     null,
@@ -50555,8 +50470,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y198',
     'Envenenamento [intoxicação] por e exposição a outros produtos '
-        'químicos e substâncias nocivas e aos não especificados, intenção '
-        'não determinada - outros locais especificados',
+        'químicos e substâncias nocivas e aos não especificados, intenção não '
+        'determinada - outros locais especificados',
     null,
     null,
     null,
@@ -50564,89 +50479,88 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y199',
     'Envenenamento [intoxicação] por e exposição a outros produtos '
-        'químicos e substâncias nocivas e aos não especificados, intenção '
-        'não determinada - local não especificado',
+        'químicos e substâncias nocivas e aos não especificados, intenção não '
+        'determinada - local não especificado',
     null,
     null,
     null,
   ),
   (
     'Y200',
-    'Enforcamento, estrangulamento e sufocação, intenção não '
-        'determinada - residência',
+    'Enforcamento, estrangulamento e sufocação, intenção não determinada '
+        '- residência',
     null,
     null,
     null,
   ),
   (
     'Y201',
-    'Enforcamento, estrangulamento e sufocação, intenção não '
-        'determinada - habitação coletiva',
+    'Enforcamento, estrangulamento e sufocação, intenção não determinada '
+        '- habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'Y202',
-    'Enforcamento, estrangulamento e sufocação, intenção não '
-        'determinada - escolas, outras instituições e áreas de '
-        'administração pública',
+    'Enforcamento, estrangulamento e sufocação, intenção não determinada '
+        '- escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'Y203',
-    'Enforcamento, estrangulamento e sufocação, intenção não '
-        'determinada - área para a prática de esportes e atletismo',
+    'Enforcamento, estrangulamento e sufocação, intenção não determinada '
+        '- área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'Y204',
-    'Enforcamento, estrangulamento e sufocação, intenção não '
-        'determinada - rua e estrada',
+    'Enforcamento, estrangulamento e sufocação, intenção não determinada '
+        '- rua e estrada',
     null,
     null,
     null,
   ),
   (
     'Y205',
-    'Enforcamento, estrangulamento e sufocação, intenção não '
-        'determinada - áreas de comércio e de serviços',
+    'Enforcamento, estrangulamento e sufocação, intenção não determinada '
+        '- áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'Y206',
-    'Enforcamento, estrangulamento e sufocação, intenção não '
-        'determinada - áreas industriais e em construção',
+    'Enforcamento, estrangulamento e sufocação, intenção não determinada '
+        '- áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'Y207',
-    'Enforcamento, estrangulamento e sufocação, intenção não '
-        'determinada - fazenda',
+    'Enforcamento, estrangulamento e sufocação, intenção não determinada '
+        '- fazenda',
     null,
     null,
     null,
   ),
   (
     'Y208',
-    'Enforcamento, estrangulamento e sufocação, intenção não '
-        'determinada - outros locais especificados',
+    'Enforcamento, estrangulamento e sufocação, intenção não determinada '
+        '- outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'Y209',
-    'Enforcamento, estrangulamento e sufocação, intenção não '
-        'determinada - local não especificado',
+    'Enforcamento, estrangulamento e sufocação, intenção não determinada '
+        '- local não especificado',
     null,
     null,
     null,
@@ -50690,16 +50604,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y215',
-    'Afogamento e submersão, intenção não determinada - áreas de '
-        'comércio e de serviços',
+    'Afogamento e submersão, intenção não determinada - áreas de comércio '
+        'e de serviços',
     null,
     null,
     null,
   ),
   (
     'Y216',
-    'Afogamento e submersão, intenção não determinada - áreas '
-        'industriais e em construção',
+    'Afogamento e submersão, intenção não determinada - áreas industriais '
+        'e em construção',
     null,
     null,
     null,
@@ -50803,24 +50717,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y230',
-    'Disparo de fuzil, carabina e arma de fogo de maior calibre, '
-        'intenção não determinada - residência',
+    'Disparo de fuzil, carabina e arma de fogo de maior calibre, intenção '
+        'não determinada - residência',
     null,
     null,
     null,
   ),
   (
     'Y231',
-    'Disparo de fuzil, carabina e arma de fogo de maior calibre, '
-        'intenção não determinada - habitação coletiva',
+    'Disparo de fuzil, carabina e arma de fogo de maior calibre, intenção '
+        'não determinada - habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'Y232',
-    'Disparo de fuzil, carabina e arma de fogo de maior calibre, '
-        'intenção não determinada - escolas, outras instituições e áreas de '
+    'Disparo de fuzil, carabina e arma de fogo de maior calibre, intenção '
+        'não determinada - escolas, outras instituições e áreas de '
         'administração pública',
     null,
     null,
@@ -50828,57 +50742,56 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y233',
-    'Disparo de fuzil, carabina e arma de fogo de maior calibre, '
-        'intenção não determinada - área para a prática de esportes e '
-        'atletismo',
+    'Disparo de fuzil, carabina e arma de fogo de maior calibre, intenção '
+        'não determinada - área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'Y234',
-    'Disparo de fuzil, carabina e arma de fogo de maior calibre, '
-        'intenção não determinada - rua e estrada',
+    'Disparo de fuzil, carabina e arma de fogo de maior calibre, intenção '
+        'não determinada - rua e estrada',
     null,
     null,
     null,
   ),
   (
     'Y235',
-    'Disparo de fuzil, carabina e arma de fogo de maior calibre, '
-        'intenção não determinada - áreas de comércio e de serviços',
+    'Disparo de fuzil, carabina e arma de fogo de maior calibre, intenção '
+        'não determinada - áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'Y236',
-    'Disparo de fuzil, carabina e arma de fogo de maior calibre, '
-        'intenção não determinada - áreas industriais e em construção',
+    'Disparo de fuzil, carabina e arma de fogo de maior calibre, intenção '
+        'não determinada - áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'Y237',
-    'Disparo de fuzil, carabina e arma de fogo de maior calibre, '
-        'intenção não determinada - fazenda',
+    'Disparo de fuzil, carabina e arma de fogo de maior calibre, intenção '
+        'não determinada - fazenda',
     null,
     null,
     null,
   ),
   (
     'Y238',
-    'Disparo de fuzil, carabina e arma de fogo de maior calibre, '
-        'intenção não determinada - outros locais especificados',
+    'Disparo de fuzil, carabina e arma de fogo de maior calibre, intenção '
+        'não determinada - outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'Y239',
-    'Disparo de fuzil, carabina e arma de fogo de maior calibre, '
-        'intenção não determinada - local não especificado',
+    'Disparo de fuzil, carabina e arma de fogo de maior calibre, intenção '
+        'não determinada - local não especificado',
     null,
     null,
     null,
@@ -50974,24 +50887,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y251',
-    'Contato com material explosivo, intenção não determinada - '
-        'habitação coletiva',
+    'Contato com material explosivo, intenção não determinada - habitação '
+        'coletiva',
     null,
     null,
     null,
   ),
   (
     'Y252',
-    'Contato com material explosivo, intenção não determinada - '
-        'escolas, outras instituições e áreas de administração pública',
+    'Contato com material explosivo, intenção não determinada - escolas, '
+        'outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'Y253',
-    'Contato com material explosivo, intenção não determinada - área '
-        'para a prática de esportes e atletismo',
+    'Contato com material explosivo, intenção não determinada - área para '
+        'a prática de esportes e atletismo',
     null,
     null,
     null,
@@ -51005,8 +50918,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y255',
-    'Contato com material explosivo, intenção não determinada - áreas '
-        'de comércio e de serviços',
+    'Contato com material explosivo, intenção não determinada - áreas de '
+        'comércio e de serviços',
     null,
     null,
     null,
@@ -51036,8 +50949,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y259',
-    'Contato com material explosivo, intenção não determinada - local '
-        'não especificado',
+    'Contato com material explosivo, intenção não determinada - local não '
+        'especificado',
     null,
     null,
     null,
@@ -51075,24 +50988,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y264',
-    'Exposição a fumaça, fogo e chamas, intenção não determinada - rua '
-        'e estrada',
+    'Exposição a fumaça, fogo e chamas, intenção não determinada - rua e '
+        'estrada',
     null,
     null,
     null,
   ),
   (
     'Y265',
-    'Exposição a fumaça, fogo e chamas, intenção não determinada - '
-        'áreas de comércio e de serviços',
+    'Exposição a fumaça, fogo e chamas, intenção não determinada - áreas '
+        'de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'Y266',
-    'Exposição a fumaça, fogo e chamas, intenção não determinada - '
-        'áreas industriais e em construção',
+    'Exposição a fumaça, fogo e chamas, intenção não determinada - áreas '
+        'industriais e em construção',
     null,
     null,
     null,
@@ -51106,16 +51019,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y268',
-    'Exposição a fumaça, fogo e chamas, intenção não determinada - '
-        'outros locais especificados',
+    'Exposição a fumaça, fogo e chamas, intenção não determinada - outros '
+        'locais especificados',
     null,
     null,
     null,
   ),
   (
     'Y269',
-    'Exposição a fumaça, fogo e chamas, intenção não determinada - '
-        'local não especificado',
+    'Exposição a fumaça, fogo e chamas, intenção não determinada - local '
+        'não especificado',
     null,
     null,
     null,
@@ -51139,8 +51052,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y272',
     'Exposição a vapor de água, gases ou objetos quentes, intenção não '
-        'determinada - escolas, outras instituições e áreas de '
-        'administração pública',
+        'determinada - escolas, outras instituições e áreas de administração '
+        'pública',
     null,
     null,
     null,
@@ -51203,81 +51116,80 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y280',
-    'Contato com objeto cortante ou penetrante, intenção não '
-        'determinada - residência',
+    'Contato com objeto cortante ou penetrante, intenção não determinada '
+        '- residência',
     null,
     null,
     null,
   ),
   (
     'Y281',
-    'Contato com objeto cortante ou penetrante, intenção não '
-        'determinada - habitação coletiva',
+    'Contato com objeto cortante ou penetrante, intenção não determinada '
+        '- habitação coletiva',
     null,
     null,
     null,
   ),
   (
     'Y282',
-    'Contato com objeto cortante ou penetrante, intenção não '
-        'determinada - escolas, outras instituições e áreas de '
-        'administração pública',
+    'Contato com objeto cortante ou penetrante, intenção não determinada '
+        '- escolas, outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'Y283',
-    'Contato com objeto cortante ou penetrante, intenção não '
-        'determinada - área para a prática de esportes e atletismo',
+    'Contato com objeto cortante ou penetrante, intenção não determinada '
+        '- área para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'Y284',
-    'Contato com objeto cortante ou penetrante, intenção não '
-        'determinada - rua e estrada',
+    'Contato com objeto cortante ou penetrante, intenção não determinada '
+        '- rua e estrada',
     null,
     null,
     null,
   ),
   (
     'Y285',
-    'Contato com objeto cortante ou penetrante, intenção não '
-        'determinada - áreas de comércio e de serviços',
+    'Contato com objeto cortante ou penetrante, intenção não determinada '
+        '- áreas de comércio e de serviços',
     null,
     null,
     null,
   ),
   (
     'Y286',
-    'Contato com objeto cortante ou penetrante, intenção não '
-        'determinada - áreas industriais e em construção',
+    'Contato com objeto cortante ou penetrante, intenção não determinada '
+        '- áreas industriais e em construção',
     null,
     null,
     null,
   ),
   (
     'Y287',
-    'Contato com objeto cortante ou penetrante, intenção não '
-        'determinada - fazenda',
+    'Contato com objeto cortante ou penetrante, intenção não determinada '
+        '- fazenda',
     null,
     null,
     null,
   ),
   (
     'Y288',
-    'Contato com objeto cortante ou penetrante, intenção não '
-        'determinada - outros locais especificados',
+    'Contato com objeto cortante ou penetrante, intenção não determinada '
+        '- outros locais especificados',
     null,
     null,
     null,
   ),
   (
     'Y289',
-    'Contato com objeto cortante ou penetrante, intenção não '
-        'determinada - local não especificado',
+    'Contato com objeto cortante ou penetrante, intenção não determinada '
+        '- local não especificado',
     null,
     null,
     null,
@@ -51291,24 +51203,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y291',
-    'Contato com objeto contundente, intenção não determinada - '
-        'habitação coletiva',
+    'Contato com objeto contundente, intenção não determinada - habitação '
+        'coletiva',
     null,
     null,
     null,
   ),
   (
     'Y292',
-    'Contato com objeto contundente, intenção não determinada - '
-        'escolas, outras instituições e áreas de administração pública',
+    'Contato com objeto contundente, intenção não determinada - escolas, '
+        'outras instituições e áreas de administração pública',
     null,
     null,
     null,
   ),
   (
     'Y293',
-    'Contato com objeto contundente, intenção não determinada - área '
-        'para a prática de esportes e atletismo',
+    'Contato com objeto contundente, intenção não determinada - área para '
+        'a prática de esportes e atletismo',
     null,
     null,
     null,
@@ -51322,8 +51234,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y295',
-    'Contato com objeto contundente, intenção não determinada - áreas '
-        'de comércio e de serviços',
+    'Contato com objeto contundente, intenção não determinada - áreas de '
+        'comércio e de serviços',
     null,
     null,
     null,
@@ -51353,8 +51265,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y299',
-    'Contato com objeto contundente, intenção não determinada - local '
-        'não especificado',
+    'Contato com objeto contundente, intenção não determinada - local não '
+        'especificado',
     null,
     null,
     null,
@@ -51378,8 +51290,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y302',
     'Queda, salto ou empurrado de um lugar elevado, intenção não '
-        'determinada - escolas, outras instituições e áreas de '
-        'administração pública',
+        'determinada - escolas, outras instituições e áreas de administração '
+        'pública',
     null,
     null,
     null,
@@ -51531,8 +51443,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y321',
-    'Impacto de um veículo a motor, intenção não determinada - '
-        'habitação coletiva',
+    'Impacto de um veículo a motor, intenção não determinada - habitação '
+        'coletiva',
     null,
     null,
     null,
@@ -51547,8 +51459,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y323',
-    'Impacto de um veículo a motor, intenção não determinada - área '
-        'para a prática de esportes e atletismo',
+    'Impacto de um veículo a motor, intenção não determinada - área para '
+        'a prática de esportes e atletismo',
     null,
     null,
     null,
@@ -51593,8 +51505,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y329',
-    'Impacto de um veículo a motor, intenção não determinada - local '
-        'não especificado',
+    'Impacto de um veículo a motor, intenção não determinada - local não '
+        'especificado',
     null,
     null,
     null,
@@ -51704,16 +51616,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y343',
-    'Fatos ou eventos não especificados e intenção não determinada - '
-        'área para a prática de esportes e atletismo',
+    'Fatos ou eventos não especificados e intenção não determinada - área '
+        'para a prática de esportes e atletismo',
     null,
     null,
     null,
   ),
   (
     'Y344',
-    'Fatos ou eventos não especificados e intenção não determinada - '
-        'rua e estrada',
+    'Fatos ou eventos não especificados e intenção não determinada - rua '
+        'e estrada',
     null,
     null,
     null,
@@ -51825,8 +51737,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y364',
-    'Operações de guerra envolvendo disparo de armas de fogo e de '
-        'outras formas convencionais de combate',
+    'Operações de guerra envolvendo disparo de armas de fogo e de outras '
+        'formas convencionais de combate',
     null,
     null,
     null,
@@ -51870,8 +51782,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('Y406', 'Efeitos adversos de rifamicinas', null, null, null),
   (
     'Y407',
-    'Efeitos adversos de antibióticos antifúngicos administrados por '
-        'via sistêmica',
+    'Efeitos adversos de antibióticos antifúngicos administrados por via '
+        'sistêmica',
     null,
     null,
     null,
@@ -52044,24 +51956,24 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y439',
-    'Efeitos adversos de substância farmacológica de ação sistêmica, '
-        'não especificada',
+    'Efeitos adversos de substância farmacológica de ação sistêmica, não '
+        'especificada',
     null,
     null,
     null,
   ),
   (
     'Y440',
-    'Efeitos adversos de preparações a base de ferro e outros '
-        'preparações prescritas na anemia hipocrômica',
+    'Efeitos adversos de preparações a base de ferro e outros preparações '
+        'prescritas na anemia hipocrômica',
     null,
     null,
     null,
   ),
   (
     'Y441',
-    'Efeitos adversos da vitamina B12, ácido fólico e outros '
-        'preparações prescritas nas anemias megaloblásticas',
+    'Efeitos adversos da vitamina B12, ácido fólico e outros preparações '
+        'prescritas nas anemias megaloblásticas',
     null,
     null,
     null,
@@ -52077,8 +51989,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y444',
-    'Efeitos adversos de drogas antitrombóticas [inibidores da '
-        'agregação de plaquetas]',
+    'Efeitos adversos de drogas antitrombóticas [inibidores da agregação '
+        'de plaquetas]',
     null,
     null,
     null,
@@ -52147,8 +52059,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('Y465', 'Efeitos adversos do ácido valpróico', null, null, null),
   (
     'Y466',
-    'Efeitos adversos de outros anticonvulsivantes (antiepilépticos) e '
-        'os não especificados',
+    'Efeitos adversos de outros anticonvulsivantes (antiepilépticos) e os '
+        'não especificados',
     null,
     null,
     null,
@@ -52344,9 +52256,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y513',
-    'Efeitos adversos de outros parassimpaticolíticos [anticolinérgicos '
-        'e antimuscarínicos] e espasmolíticos, não classificados em outra '
-        'parte',
+    'Efeitos adversos de outros parassimpaticolíticos [anticolinérgicos e '
+        'antimuscarínicos] e espasmolíticos, não classificados em outra parte',
     null,
     null,
     null,
@@ -52424,8 +52335,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y523',
-    'Efeitos adversos de vasodilatadores coronarianos, não '
-        'classificados em outra parte',
+    'Efeitos adversos de vasodilatadores coronarianos, não classificados '
+        'em outra parte',
     null,
     null,
     null,
@@ -52504,8 +52415,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('Y537', 'Efeitos adversos de eméticos', null, null, null),
   (
     'Y538',
-    'Efeitos adversos de outras substâncias que atuam primariamente '
-        'sobre o aparelho gastrointestinal',
+    'Efeitos adversos de outras substâncias que atuam primariamente sobre '
+        'o aparelho gastrointestinal',
     null,
     null,
     null,
@@ -52583,8 +52494,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y552',
-    'Efeitos adversos de outras substâncias que atuam primariamente '
-        'sobre os músculos e as não especificadas',
+    'Efeitos adversos de outras substâncias que atuam primariamente sobre '
+        'os músculos e as não especificadas',
     null,
     null,
     null,
@@ -52684,8 +52595,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('Y571', 'Efeitos adversos de lipotrópicos', null, null, null),
   (
     'Y572',
-    'Efeitos adversos de antídotos e agentes quelantes, não '
-        'classificados em outra parte',
+    'Efeitos adversos de antídotos e agentes quelantes, não classificados '
+        'em outra parte',
     null,
     null,
     null,
@@ -52868,8 +52779,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y610',
-    'Objeto estranho deixado acidentalmente no corpo durante '
-        'intervenção cirúrgica',
+    'Objeto estranho deixado acidentalmente no corpo durante intervenção '
+        'cirúrgica',
     null,
     null,
     null,
@@ -52884,8 +52795,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y612',
-    'Objeto estranho deixado acidentalmente no corpo durante '
-        'hemodiálise ou outras perfusões',
+    'Objeto estranho deixado acidentalmente no corpo durante hemodiálise '
+        'ou outras perfusões',
     null,
     null,
     null,
@@ -52907,8 +52818,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y615',
-    'Objeto estranho deixado acidentalmente no corpo durante '
-        'cateterismo cardíaco',
+    'Objeto estranho deixado acidentalmente no corpo durante cateterismo '
+        'cardíaco',
     null,
     null,
     null,
@@ -52931,16 +52842,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y618',
-    'Objeto estranho deixado acidentalmente no corpo durante a '
-        'prestação de outro cuidado cirúrgico e médico',
+    'Objeto estranho deixado acidentalmente no corpo durante a prestação '
+        'de outro cuidado cirúrgico e médico',
     null,
     null,
     null,
   ),
   (
     'Y619',
-    'Objeto estranho deixado acidentalmente no corpo durante a '
-        'prestação de cuidado cirúrgico e médico não especificados',
+    'Objeto estranho deixado acidentalmente no corpo durante a prestação '
+        'de cuidado cirúrgico e médico não especificados',
     null,
     null,
     null,
@@ -52991,8 +52902,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y628',
-    'Assepsia insuficiente durante a prestação de outro cuidado '
-        'cirúrgico e médico',
+    'Assepsia insuficiente durante a prestação de outro cuidado cirúrgico '
+        'e médico',
     null,
     null,
     null,
@@ -53029,8 +52940,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y633',
-    'Exposição inadvertida de paciente a radiação durante a prestação '
-        'de cuidado médico',
+    'Exposição inadvertida de paciente a radiação durante a prestação de '
+        'cuidado médico',
     null,
     null,
     null,
@@ -53066,8 +52977,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y639',
-    'Erros de dosagem durante a prestação de cuidados médico e '
-        'cirúrgico, não especificados',
+    'Erros de dosagem durante a prestação de cuidados médico e cirúrgico, '
+        'não especificados',
     null,
     null,
     null,
@@ -53128,8 +53039,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('Y655', 'Realização de uma operação inapropriada', null, null, null),
   (
     'Y658',
-    'Outros acidentes especificados durante a prestação de cuidado '
-        'médico e cirúrgico',
+    'Outros acidentes especificados durante a prestação de cuidado médico '
+        'e cirúrgico',
     null,
     null,
     null,
@@ -53145,45 +53056,45 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y700',
-    'Dispositivos (aparelhos) de anestesiologia, associados a '
-        'incidentes adversos - dispositivos (aparelhos) para fins '
-        'diagnósticos ou de monitorização',
+    'Dispositivos (aparelhos) de anestesiologia, associados a incidentes '
+        'adversos - dispositivos (aparelhos) para fins diagnósticos ou de '
+        'monitorização',
     null,
     null,
     null,
   ),
   (
     'Y701',
-    'Dispositivos (aparelhos) de anestesiologia, associados a '
-        'incidentes adversos - dispositivos (aparelhos) para fins '
-        'terapêuticos (não-cirúrgicos) e aparelhagem de reabilitação',
+    'Dispositivos (aparelhos) de anestesiologia, associados a incidentes '
+        'adversos - dispositivos (aparelhos) para fins terapêuticos '
+        '(não-cirúrgicos) e aparelhagem de reabilitação',
     null,
     null,
     null,
   ),
   (
     'Y702',
-    'Dispositivos (aparelhos) de anestesiologia, associados a '
-        'incidentes adversos - próteses e outros implantes, incluindo '
-        'materiais e acessórios',
+    'Dispositivos (aparelhos) de anestesiologia, associados a incidentes '
+        'adversos - próteses e outros implantes, incluindo materiais e '
+        'acessórios',
     null,
     null,
     null,
   ),
   (
     'Y703',
-    'Dispositivos (aparelhos) de anestesiologia, associados a '
-        'incidentes adversos - instrumentos, materiais e aparelhos '
-        'cirúrgicos (incluindo suturas)',
+    'Dispositivos (aparelhos) de anestesiologia, associados a incidentes '
+        'adversos - instrumentos, materiais e aparelhos cirúrgicos (incluindo '
+        'suturas)',
     null,
     null,
     null,
   ),
   (
     'Y708',
-    'Dispositivos (aparelhos) de anestesiologia, associados a '
-        'incidentes adversos - dispositivos (aparelhos) diversos, inclusive '
-        'combinações, não classificada em outra parte',
+    'Dispositivos (aparelhos) de anestesiologia, associados a incidentes '
+        'adversos - dispositivos (aparelhos) diversos, inclusive combinações, '
+        'não classificada em outra parte',
     null,
     null,
     null,
@@ -53218,8 +53129,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y713',
     'Dispositivos (aparelhos) cardiovasculares, associados a incidentes '
-        'adversos - instrumentos, materiais e aparelhos cirúrgicos '
-        '(incluindo suturas)',
+        'adversos - instrumentos, materiais e aparelhos cirúrgicos (incluindo '
+        'suturas)',
     null,
     null,
     null,
@@ -53227,8 +53138,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y718',
     'Dispositivos (aparelhos) cardiovasculares, associados a incidentes '
-        'adversos - dispositivos (aparelhos) diversos, inclusive '
-        'combinações, não classificada em outra parte',
+        'adversos - dispositivos (aparelhos) diversos, inclusive combinações, '
+        'não classificada em outra parte',
     null,
     null,
     null,
@@ -53280,47 +53191,45 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y730',
-    'Dispositivos (aparelhos) usados em gastroenterologia e em '
-        'urologia, associados a incidentes adversos - dispositivos '
-        '(aparelhos) para fins diagnósticos ou de monitorização',
+    'Dispositivos (aparelhos) usados em gastroenterologia e em urologia, '
+        'associados a incidentes adversos - dispositivos (aparelhos) para '
+        'fins diagnósticos ou de monitorização',
     null,
     null,
     null,
   ),
   (
     'Y731',
-    'Dispositivos (aparelhos) usados em gastroenterologia e em '
-        'urologia, associados a incidentes adversos - dispositivos '
-        '(aparelhos) para fins terapêuticos (não-cirúrgicos) e aparelhagem '
-        'de reabilitação',
+    'Dispositivos (aparelhos) usados em gastroenterologia e em urologia, '
+        'associados a incidentes adversos - dispositivos (aparelhos) para '
+        'fins terapêuticos (não-cirúrgicos) e aparelhagem de reabilitação',
     null,
     null,
     null,
   ),
   (
     'Y732',
-    'Dispositivos (aparelhos) usados em gastroenterologia e em '
-        'urologia, associados a incidentes adversos - próteses e outros '
-        'implantes, incluindo materiais e acessórios',
+    'Dispositivos (aparelhos) usados em gastroenterologia e em urologia, '
+        'associados a incidentes adversos - próteses e outros implantes, '
+        'incluindo materiais e acessórios',
     null,
     null,
     null,
   ),
   (
     'Y733',
-    'Dispositivos (aparelhos) usados em gastroenterologia e em '
-        'urologia, associados a incidentes adversos - instrumentos, '
-        'materiais e aparelhos cirúrgicos (incluindo suturas)',
+    'Dispositivos (aparelhos) usados em gastroenterologia e em urologia, '
+        'associados a incidentes adversos - instrumentos, materiais e '
+        'aparelhos cirúrgicos (incluindo suturas)',
     null,
     null,
     null,
   ),
   (
     'Y738',
-    'Dispositivos (aparelhos) usados em gastroenterologia e em '
-        'urologia, associados a incidentes adversos - dispositivos '
-        '(aparelhos) diversos, inclusive combinações, não classificada em '
-        'outra parte',
+    'Dispositivos (aparelhos) usados em gastroenterologia e em urologia, '
+        'associados a incidentes adversos - dispositivos (aparelhos) '
+        'diversos, inclusive combinações, não classificada em outra parte',
     null,
     null,
     null,
@@ -53400,8 +53309,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y753',
     'Dispositivos (aparelhos) utilizados em neurologia, associados a '
-        'incidentes adversos - instrumentos, materiais e aparelhos '
-        'cirúrgicos (incluindo suturas)',
+        'incidentes adversos - instrumentos, materiais e aparelhos cirúrgicos '
+        '(incluindo suturas)',
     null,
     null,
     null,
@@ -53417,47 +53326,45 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y760',
-    'Dispositivos (aparelhos) utilizados em obstetrícia e em '
-        'ginecologia, associados a incidentes adversos - dispositivos '
-        '(aparelhos) para fins diagnósticos ou de monitorização',
+    'Dispositivos (aparelhos) utilizados em obstetrícia e em ginecologia, '
+        'associados a incidentes adversos - dispositivos (aparelhos) para '
+        'fins diagnósticos ou de monitorização',
     null,
     'F',
     null,
   ),
   (
     'Y761',
-    'Dispositivos (aparelhos) utilizados em obstetrícia e em '
-        'ginecologia, associados a incidentes adversos - dispositivos '
-        '(aparelhos) para fins terapêuticos (não-cirúrgicos) e aparelhagem '
-        'de reabilitação',
+    'Dispositivos (aparelhos) utilizados em obstetrícia e em ginecologia, '
+        'associados a incidentes adversos - dispositivos (aparelhos) para '
+        'fins terapêuticos (não-cirúrgicos) e aparelhagem de reabilitação',
     null,
     'F',
     null,
   ),
   (
     'Y762',
-    'Dispositivos (aparelhos) utilizados em obstetrícia e em '
-        'ginecologia, associados a incidentes adversos - próteses e outros '
-        'implantes, incluindo materiais e acessórios',
+    'Dispositivos (aparelhos) utilizados em obstetrícia e em ginecologia, '
+        'associados a incidentes adversos - próteses e outros implantes, '
+        'incluindo materiais e acessórios',
     null,
     'F',
     null,
   ),
   (
     'Y763',
-    'Dispositivos (aparelhos) utilizados em obstetrícia e em '
-        'ginecologia, associados a incidentes adversos - instrumentos, '
-        'materiais e aparelhos cirúrgicos (incluindo suturas)',
+    'Dispositivos (aparelhos) utilizados em obstetrícia e em ginecologia, '
+        'associados a incidentes adversos - instrumentos, materiais e '
+        'aparelhos cirúrgicos (incluindo suturas)',
     null,
     'F',
     null,
   ),
   (
     'Y768',
-    'Dispositivos (aparelhos) utilizados em obstetrícia e em '
-        'ginecologia, associados a incidentes adversos - dispositivos '
-        '(aparelhos) diversos, inclusive combinações, não classificada em '
-        'outra parte',
+    'Dispositivos (aparelhos) utilizados em obstetrícia e em ginecologia, '
+        'associados a incidentes adversos - dispositivos (aparelhos) '
+        'diversos, inclusive combinações, não classificada em outra parte',
     null,
     'F',
     null,
@@ -53492,8 +53399,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y773',
     'Dispositivos (aparelhos) utilizados em oftalmologia, associados a '
-        'incidentes adversos - instrumentos, materiais e aparelhos '
-        'cirúrgicos (incluindo suturas)',
+        'incidentes adversos - instrumentos, materiais e aparelhos cirúrgicos '
+        '(incluindo suturas)',
     null,
     null,
     null,
@@ -53537,8 +53444,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y783',
     'Dispositivos (aparelhos) utilizados em radiologia, associados a '
-        'incidentes adversos - instrumentos, materiais e aparelhos '
-        'cirúrgicos (incluindo suturas)',
+        'incidentes adversos - instrumentos, materiais e aparelhos cirúrgicos '
+        '(incluindo suturas)',
     null,
     null,
     null,
@@ -53582,8 +53489,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y793',
     'Dispositivos (aparelhos) ortopédicos, associado a incidentes '
-        'adversos - instrumentos, materiais e aparelhos cirúrgicos '
-        '(incluindo suturas)',
+        'adversos - instrumentos, materiais e aparelhos cirúrgicos (incluindo '
+        'suturas)',
     null,
     null,
     null,
@@ -53591,55 +53498,53 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y798',
     'Dispositivos (aparelhos) ortopédicos, associado a incidentes '
-        'adversos - dispositivos (aparelhos) diversos, inclusive '
-        'combinações, não classificada em outra parte',
+        'adversos - dispositivos (aparelhos) diversos, inclusive combinações, '
+        'não classificada em outra parte',
     null,
     null,
     null,
   ),
   (
     'Y800',
-    'Dispositivos (aparelhos) utilizados em medicina física '
-        '(fisiatria), associado a incidentes adversos - dispositivos '
-        '(aparelhos) para fins diagnósticos ou de monitorização',
+    'Dispositivos (aparelhos) utilizados em medicina física (fisiatria), '
+        'associado a incidentes adversos - dispositivos (aparelhos) para fins '
+        'diagnósticos ou de monitorização',
     null,
     null,
     null,
   ),
   (
     'Y801',
-    'Dispositivos (aparelhos) utilizados em medicina física '
-        '(fisiatria), associado a incidentes adversos - dispositivos '
-        '(aparelhos) para fins terapêuticos (não-cirúrgicos) e aparelhagem '
-        'de reabilitação',
+    'Dispositivos (aparelhos) utilizados em medicina física (fisiatria), '
+        'associado a incidentes adversos - dispositivos (aparelhos) para fins '
+        'terapêuticos (não-cirúrgicos) e aparelhagem de reabilitação',
     null,
     null,
     null,
   ),
   (
     'Y802',
-    'Dispositivos (aparelhos) utilizados em medicina física '
-        '(fisiatria), associado a incidentes adversos - próteses e outros '
-        'implantes, incluindo materiais e acessórios',
+    'Dispositivos (aparelhos) utilizados em medicina física (fisiatria), '
+        'associado a incidentes adversos - próteses e outros implantes, '
+        'incluindo materiais e acessórios',
     null,
     null,
     null,
   ),
   (
     'Y803',
-    'Dispositivos (aparelhos) utilizados em medicina física '
-        '(fisiatria), associado a incidentes adversos - instrumentos, '
-        'materiais e aparelhos cirúrgicos (incluindo suturas)',
+    'Dispositivos (aparelhos) utilizados em medicina física (fisiatria), '
+        'associado a incidentes adversos - instrumentos, materiais e '
+        'aparelhos cirúrgicos (incluindo suturas)',
     null,
     null,
     null,
   ),
   (
     'Y808',
-    'Dispositivos (aparelhos) utilizados em medicina física '
-        '(fisiatria), associado a incidentes adversos - dispositivos '
-        '(aparelhos) diversos, inclusive combinações, não classificada em '
-        'outra parte',
+    'Dispositivos (aparelhos) utilizados em medicina física (fisiatria), '
+        'associado a incidentes adversos - dispositivos (aparelhos) diversos, '
+        'inclusive combinações, não classificada em outra parte',
     null,
     null,
     null,
@@ -53647,8 +53552,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y810',
     'Dispositivos (aparelhos) utilizados em cirurgia geral ou cirurgia '
-        'plástica, associados a incidente adversos - dispositivos '
-        '(aparelhos) para fins diagnósticos ou de monitorização',
+        'plástica, associados a incidente adversos - dispositivos (aparelhos) '
+        'para fins diagnósticos ou de monitorização',
     null,
     null,
     null,
@@ -53656,9 +53561,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y811',
     'Dispositivos (aparelhos) utilizados em cirurgia geral ou cirurgia '
-        'plástica, associados a incidente adversos - dispositivos '
-        '(aparelhos) para fins terapêuticos (não-cirúrgicos) e aparelhagem '
-        'de reabilitação',
+        'plástica, associados a incidente adversos - dispositivos (aparelhos) '
+        'para fins terapêuticos (não-cirúrgicos) e aparelhagem de reabilitação',
     null,
     null,
     null,
@@ -53675,8 +53579,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y813',
     'Dispositivos (aparelhos) utilizados em cirurgia geral ou cirurgia '
-        'plástica, associados a incidente adversos - instrumentos, '
-        'materiais e aparelhos cirúrgicos (incluindo suturas)',
+        'plástica, associados a incidente adversos - instrumentos, materiais '
+        'e aparelhos cirúrgicos (incluindo suturas)',
     null,
     null,
     null,
@@ -53684,9 +53588,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y818',
     'Dispositivos (aparelhos) utilizados em cirurgia geral ou cirurgia '
-        'plástica, associados a incidente adversos - dispositivos '
-        '(aparelhos) diversos, inclusive combinações, não classificada em '
-        'outra parte',
+        'plástica, associados a incidente adversos - dispositivos (aparelhos) '
+        'diversos, inclusive combinações, não classificada em outra parte',
     null,
     null,
     null,
@@ -53730,8 +53633,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y828',
     'Outros dispositivos (aparelhos) associados a incidentes adversos e '
-        'os não especificados - dispositivos (aparelhos) diversos, '
-        'inclusive combinações, não classificada em outra parte',
+        'os não especificados - dispositivos (aparelhos) diversos, inclusive '
+        'combinações, não classificada em outra parte',
     null,
     null,
     null,
@@ -53739,8 +53642,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y830',
     'Reação anormal em paciente ou complicação tardia, causadas por '
-        'intervenção cirúrgica com transplante de todo o órgão, sem menção '
-        'de acidente durante a intervenção',
+        'intervenção cirúrgica com transplante de todo o órgão, sem menção de '
+        'acidente durante a intervenção',
     null,
     null,
     null,
@@ -53766,8 +53669,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y833',
     'Reação anormal em paciente ou complicação tardia, causadas por '
-        'intervenção cirúrgica com formação de estoma externo, sem menção '
-        'de acidente durante a intervenção',
+        'intervenção cirúrgica com formação de estoma externo, sem menção de '
+        'acidente durante a intervenção',
     null,
     null,
     null,
@@ -53784,8 +53687,7 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y835',
     'Reação anormal em paciente ou complicação tardia, causadas por '
-        'amputação de membro(s), sem menção de acidente durante a '
-        'intervenção',
+        'amputação de membro(s), sem menção de acidente durante a intervenção',
     null,
     null,
     null,
@@ -53793,8 +53695,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   (
     'Y836',
     'Reação anormal em paciente ou complicação tardia, causadas por '
-        'remoção de um outro órgão (parcial) (total), sem menção de '
-        'acidente durante a intervenção',
+        'remoção de um outro órgão (parcial) (total), sem menção de acidente '
+        'durante a intervenção',
     null,
     null,
     null,
@@ -53942,18 +53844,17 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Y882',
-    'Seqüelas de incidentes adversos associados com o uso de '
-        'dispositivos (aparelhos) médicos durante atos diagnósticos ou '
-        'terapêuticos',
+    'Seqüelas de incidentes adversos associados com o uso de dispositivos '
+        '(aparelhos) médicos durante atos diagnósticos ou terapêuticos',
     null,
     null,
     null,
   ),
   (
     'Y883',
-    'Seqüelas de reação anormal em paciente ou complicação tardia '
-        'causada por procedimento médico e cirúrgico sem menção de acidente '
-        'durante o procedimento',
+    'Seqüelas de reação anormal em paciente ou complicação tardia causada '
+        'por procedimento médico e cirúrgico sem menção de acidente durante o '
+        'procedimento',
     null,
     null,
     null,
@@ -54036,8 +53937,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('Z005', 'Exame de doador potencial de órgão e tecido', null, null, null),
   (
     'Z006',
-    'Exame para comparação ou de controle de normalidade num programa '
-        'de investigação clínica',
+    'Exame para comparação ou de controle de normalidade num programa de '
+        'investigação clínica',
     null,
     null,
     null,
@@ -54314,8 +54215,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Z116',
-    'Exame especial de rastreamento de outras doenças por protozoários '
-        'e por helmintos',
+    'Exame especial de rastreamento de outras doenças por protozoários e '
+        'por helmintos',
     null,
     null,
     null,
@@ -54330,8 +54231,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Z119',
-    'Exame especial de rastreamento para doença infecciosa e '
-        'parasitária não especificada',
+    'Exame especial de rastreamento para doença infecciosa e parasitária '
+        'não especificada',
     null,
     null,
     null,
@@ -54477,8 +54378,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('Z201', 'Contato com e exposição à tuberculose', null, null, null),
   (
     'Z202',
-    'Contato com e exposição a infecções de transmissão '
-        'predominantemente sexual',
+    'Contato com e exposição a infecções de transmissão predominantemente '
+        'sexual',
     null,
     null,
     null,
@@ -54558,8 +54459,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('Z230', 'Necessidade de imunização somente contra cólera', null, null, null),
   (
     'Z231',
-    'Necessidade de imunização somente contra febre tifóide e '
-        'paratifóide [TAB]',
+    'Necessidade de imunização somente contra febre tifóide e paratifóide '
+        '[TAB]',
     null,
     null,
     null,
@@ -54604,8 +54505,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('Z240', 'Necessidade de imunização contra a poliomielite', null, null, null),
   (
     'Z241',
-    'Necessidade de imunização contra a encefalite viral transmitida '
-        'por artrópodes',
+    'Necessidade de imunização contra a encefalite viral transmitida por '
+        'artrópodes',
     null,
     null,
     null,
@@ -54735,8 +54636,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('Z280', 'Imunização não realizada por contra-indicação', null, null, null),
   (
     'Z281',
-    'Imunização não realizada por decisão do paciente devida à crença '
-        'ou a grupo de pressão',
+    'Imunização não realizada por decisão do paciente devida à crença ou '
+        'a grupo de pressão',
     null,
     null,
     null,
@@ -54860,8 +54761,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('Z362', 'Outros rastreamentos pré-natais por amniocentese', null, 'F', null),
   (
     'Z363',
-    'Rastreamento pré-natal de malformações por ultrassom e outros '
-        'meios físicos',
+    'Rastreamento pré-natal de malformações por ultrassom e outros meios '
+        'físicos',
     null,
     'F',
     null,
@@ -55225,8 +55126,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Z514',
-    'Cuidado preparatório para tratamento subsequente não classificado '
-        'em outra parte',
+    'Cuidado preparatório para tratamento subsequente não classificado em '
+        'outra parte',
     null,
     null,
     null,
@@ -55586,8 +55487,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Z638',
-    'Outros problemas especificados relacionados com o grupo primário '
-        'de suporte',
+    'Outros problemas especificados relacionados com o grupo primário de '
+        'suporte',
     null,
     null,
     null,
@@ -55617,8 +55518,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Z643',
-    'Procura e aceitação de intervenções comportamentais ou '
-        'psicológicas conhecidas como perigosas ou nocivas',
+    'Procura e aceitação de intervenções comportamentais ou psicológicas '
+        'conhecidas como perigosas ou nocivas',
     null,
     null,
     null,
@@ -55679,8 +55580,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Z702',
-    'Aconselhamento relativo ao comportamento e à orientação sexual de '
-        'um terceiro',
+    'Aconselhamento relativo ao comportamento e à orientação sexual de um '
+        'terceiro',
     null,
     null,
     null,
@@ -55812,8 +55713,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Z742',
-    'Necessidade de assistência a domicílio, sendo que nenhuma pessoa '
-        'do lar é capaz de assegurar os cuidados',
+    'Necessidade de assistência a domicílio, sendo que nenhuma pessoa do '
+        'lar é capaz de assegurar os cuidados',
     null,
     null,
     null,
@@ -55844,8 +55745,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Z751',
-    'Pessoa esperando ser admitida em estabelecimento médico adequado '
-        'em outra parte',
+    'Pessoa esperando ser admitida em estabelecimento médico adequado em '
+        'outra parte',
     null,
     null,
     null,
@@ -55888,8 +55789,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Z759',
-    'Problema não especificado relacionado com facilidades médicas e '
-        'com outros cuidados de saúde',
+    'Problema não especificado relacionado com facilidades médicas e com '
+        'outros cuidados de saúde',
     null,
     null,
     null,
@@ -55904,8 +55805,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Z762',
-    'Supervisão de cuidado de saúde de outras crianças ou '
-        'recém-nascidos sadios',
+    'Supervisão de cuidado de saúde de outras crianças ou recém-nascidos '
+        'sadios',
     null,
     null,
     null,
@@ -56030,16 +55931,16 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('Z823', 'História familiar de acidente vascular cerebral', null, null, null),
   (
     'Z824',
-    'História familiar de doença isquêmica do coração e outras doenças '
-        'do aparelho circulatório',
+    'História familiar de doença isquêmica do coração e outras doenças do '
+        'aparelho circulatório',
     null,
     null,
     null,
   ),
   (
     'Z825',
-    'História familiar de asma e outras doenças respiratórias '
-        'inferiores crônicas',
+    'História familiar de asma e outras doenças respiratórias inferiores '
+        'crônicas',
     null,
     null,
     null,
@@ -56084,8 +55985,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Z832',
-    'História familiar de doenças do sangue e dos órgãos hematopoéticos '
-        'e alguns transtornos imunitários',
+    'História familiar de doenças do sangue e dos órgãos hematopoéticos e '
+        'alguns transtornos imunitários',
     null,
     null,
     null,
@@ -56165,8 +56066,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Z852',
-    'História pessoal de neoplasia maligna de outros órgãos '
-        'respiratórios e intratorácicos',
+    'História pessoal de neoplasia maligna de outros órgãos respiratórios '
+        'e intratorácicos',
     null,
     null,
     null,
@@ -56189,8 +56090,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ('Z856', 'História pessoal de leucemia', null, null, null),
   (
     'Z857',
-    'História pessoal de outras neoplasias malignas do tecido '
-        'linfático, hematopoético e tecidos correlatos',
+    'História pessoal de outras neoplasias malignas do tecido linfático, '
+        'hematopoético e tecidos correlatos',
     null,
     null,
     null,
@@ -56219,8 +56120,8 @@ const List<(String, String, String?, String?, String?)> cid10Cid10 = [
   ),
   (
     'Z862',
-    'História pessoal de doenças do sangue e dos órgãos hematopoéticos '
-        'e alguns transtornos imunitários',
+    'História pessoal de doenças do sangue e dos órgãos hematopoéticos e '
+        'alguns transtornos imunitários',
     null,
     null,
     null,

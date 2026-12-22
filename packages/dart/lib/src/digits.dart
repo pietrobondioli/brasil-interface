@@ -33,6 +33,17 @@ int mod11(int sum) {
   return r < 2 ? 0 : 11 - r;
 }
 
+/// Weights 2 to 9 cycling from the right, as NF-e and NFS-e keys use (R5, R8):
+/// the last character weighs 2.
+List<int> weightsFromRight(int n) => [
+  for (var i = 0; i < n; i++) (n - 1 - i) % 8 + 2,
+];
+
+/// The check digit of a key body (NF-e R5, NFS-e R8): mod 11 of the weighted
+/// sum, with [weightsFromRight].
+int keyCheckDigit(String body) =>
+    mod11(weightedSum(body, weightsFromRight(body.length)));
+
 /// Whether every character of [s] is the same.
 bool allSame(String s) => s.codeUnits.toSet().length == 1;
 

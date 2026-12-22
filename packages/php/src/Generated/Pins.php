@@ -11,12 +11,16 @@ use BrasilInterface\Boleto;
 use BrasilInterface\Caepf;
 use BrasilInterface\Cei;
 use BrasilInterface\Cep;
+use BrasilInterface\Cest;
+use BrasilInterface\Cfop;
 use BrasilInterface\Cid10;
 use BrasilInterface\Cnh;
 use BrasilInterface\Cno;
 use BrasilInterface\Cnpj;
 use BrasilInterface\Cns;
 use BrasilInterface\Cpf;
+use BrasilInterface\Csosn;
+use BrasilInterface\Cst;
 use BrasilInterface\Currency;
 use BrasilInterface\Date;
 use BrasilInterface\Email;
@@ -25,6 +29,8 @@ use BrasilInterface\Ie;
 use BrasilInterface\LegalProcess;
 use BrasilInterface\LicensePlate;
 use BrasilInterface\Municipality;
+use BrasilInterface\NfeKey;
+use BrasilInterface\NfseKey;
 use BrasilInterface\Phone;
 use BrasilInterface\Pis;
 use BrasilInterface\PixCode;
@@ -68,6 +74,18 @@ final class Pins
         $cepFormat = Cep::format(...);
         /** @var \Closure(bool=): (string) $cepGenerate */
         $cepGenerate = Cep::generate(...);
+        /** @var \Closure(string): (string) $cestFormat */
+        $cestFormat = Cest::format(...);
+        /** @var \Closure(string): (string) $cestParse */
+        $cestParse = Cest::parse(...);
+        /** @var \Closure(string): (bool) $cfopIsValid */
+        $cfopIsValid = Cfop::isValid(...);
+        /** @var \Closure(string): (string) $cfopFormat */
+        $cfopFormat = Cfop::format(...);
+        /** @var \Closure(string): (string) $cfopParse */
+        $cfopParse = Cfop::parse(...);
+        /** @var \Closure(string): (\BrasilInterface\CfopInfo|null) $cfopGet */
+        $cfopGet = Cfop::get(...);
         /** @var \Closure(string): (bool) $cid10IsValid */
         $cid10IsValid = Cid10::isValid(...);
         /** @var \Closure(string): (string) $cid10Format */
@@ -112,6 +130,10 @@ final class Pins
         $cpfGenerate = Cpf::generate(...);
         /** @var \Closure(string): (\BrasilInterface\CpfInfo) $cpfGetInfo */
         $cpfGetInfo = Cpf::getInfo(...);
+        /** @var \Closure(string): (bool) $csosnIsValid */
+        $csosnIsValid = Csosn::isValid(...);
+        /** @var \Closure(string): (bool) $cstIsValid */
+        $cstIsValid = Cst::isValid(...);
         /** @var \Closure(string): (string) $currencyFormat */
         $currencyFormat = Currency::format(...);
         /** @var \Closure(string, \BrasilInterface\Fourteen=): (string) $currencyConvertToWords */
@@ -156,6 +178,20 @@ final class Pins
         $municipalityGetByCode = Municipality::getByCode(...);
         /** @var \Closure(string, string): (string|null) $municipalityGetCodeByName */
         $municipalityGetCodeByName = Municipality::getCodeByName(...);
+        /** @var \Closure(string): (bool) $nfeKeyIsValid */
+        $nfeKeyIsValid = NfeKey::isValid(...);
+        /** @var \Closure(string): (string) $nfeKeyFormat */
+        $nfeKeyFormat = NfeKey::format(...);
+        /** @var \Closure(string): (string) $nfeKeyParse */
+        $nfeKeyParse = NfeKey::parse(...);
+        /** @var \Closure(string): (\BrasilInterface\NfeKeyInfo) $nfeKeyGetInfo */
+        $nfeKeyGetInfo = NfeKey::getInfo(...);
+        /** @var \Closure(string): (bool) $nfseKeyIsValid */
+        $nfseKeyIsValid = NfseKey::isValid(...);
+        /** @var \Closure(string): (string) $nfseKeyParse */
+        $nfseKeyParse = NfseKey::parse(...);
+        /** @var \Closure(string): (\BrasilInterface\NfseKeyInfo) $nfseKeyGetInfo */
+        $nfseKeyGetInfo = NfseKey::getInfo(...);
         /** @var \Closure(string): (bool) $phoneIsValid */
         $phoneIsValid = Phone::isValid(...);
         /** @var \Closure(string): (string) $phoneFormat */
@@ -214,6 +250,12 @@ final class Pins
             $cepIsValid,
             $cepFormat,
             $cepGenerate,
+            $cestFormat,
+            $cestParse,
+            $cfopIsValid,
+            $cfopFormat,
+            $cfopParse,
+            $cfopGet,
             $cid10IsValid,
             $cid10Format,
             $cid10Parse,
@@ -236,6 +278,8 @@ final class Pins
             $cpfParse,
             $cpfGenerate,
             $cpfGetInfo,
+            $csosnIsValid,
+            $cstIsValid,
             $currencyFormat,
             $currencyConvertToWords,
             $dateIsHoliday,
@@ -258,6 +302,13 @@ final class Pins
             $licensePlateConvertToMercosul,
             $municipalityGetByCode,
             $municipalityGetCodeByName,
+            $nfeKeyIsValid,
+            $nfeKeyFormat,
+            $nfeKeyParse,
+            $nfeKeyGetInfo,
+            $nfseKeyIsValid,
+            $nfseKeyParse,
+            $nfseKeyGetInfo,
             $phoneIsValid,
             $phoneFormat,
             $phoneGenerate,

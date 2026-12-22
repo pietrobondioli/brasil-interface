@@ -668,7 +668,47 @@
       "status": "read",
       "url": "https://www.confaz.fazenda.gov.br/legislacao/ajustes/sinief/cfop_cvsn_1-6.24",
       "note": "695 codes. Includes the amendment by Ajuste SINIEF 39/25 (effective 01.02.26). The page has no date of its own.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "cfop",
+          "ruleId": "cfop.R1",
+          "fnIds": [
+            "cfop.isValid",
+            "cfop.format",
+            "cfop.parse",
+            "cfop.get"
+          ]
+        },
+        {
+          "domain": "cfop",
+          "ruleId": "cfop.R3",
+          "fnIds": [
+            "cfop.isValid",
+            "cfop.get"
+          ]
+        },
+        {
+          "domain": "cfop",
+          "ruleId": "cfop.R4",
+          "fnIds": [
+            "cfop.get"
+          ]
+        },
+        {
+          "domain": "cfop",
+          "ruleId": "cfop.R5",
+          "fnIds": [
+            "cfop.get"
+          ]
+        },
+        {
+          "domain": "cfop",
+          "ruleId": "cfop.R6",
+          "fnIds": [
+            "cfop.format"
+          ]
+        }
+      ]
     },
     {
       "id": "confaz-cvsn-1970",
@@ -678,7 +718,48 @@
       "status": "read",
       "url": "https://www.confaz.fazenda.gov.br/legislacao/ajustes/sinief/cvsn_70",
       "note": "",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "csosn",
+          "ruleId": "csosn.R1",
+          "fnIds": [
+            "csosn.isValid"
+          ]
+        },
+        {
+          "domain": "csosn",
+          "ruleId": "csosn.R3",
+          "fnIds": [
+            "csosn.isValid"
+          ]
+        },
+        {
+          "domain": "csosn",
+          "ruleId": "csosn.R4",
+          "fnIds": []
+        },
+        {
+          "domain": "cst",
+          "ruleId": "cst.R1",
+          "fnIds": [
+            "cst.isValid"
+          ]
+        },
+        {
+          "domain": "cst",
+          "ruleId": "cst.R3",
+          "fnIds": [
+            "cst.isValid"
+          ]
+        },
+        {
+          "domain": "cst",
+          "ruleId": "cst.R4",
+          "fnIds": [
+            "cst.isValid"
+          ]
+        }
+      ]
     },
     {
       "id": "conv-icms-142-2018",
@@ -688,7 +769,31 @@
       "status": "read",
       "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2018/CV142_18",
       "note": "",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "cest",
+          "ruleId": "cest.R1",
+          "fnIds": [
+            "cest.format",
+            "cest.parse"
+          ]
+        },
+        {
+          "domain": "cest",
+          "ruleId": "cest.R2",
+          "fnIds": [
+            "cest.format",
+            "cest.parse"
+          ]
+        },
+        {
+          "domain": "cest",
+          "ruleId": "cest.R7",
+          "fnIds": [
+            "cest.format"
+          ]
+        }
+      ]
     },
     {
       "id": "correios-busca-cep",
@@ -1109,6 +1214,23 @@
           "fnIds": [
             "municipality.getByCode",
             "municipality.getCodeByName"
+          ]
+        },
+        {
+          "domain": "nfseKey",
+          "ruleId": "nfseKey.R5",
+          "fnIds": [
+            "nfseKey.isValid",
+            "nfseKey.parse",
+            "nfseKey.getInfo"
+          ]
+        },
+        {
+          "domain": "nfseKey",
+          "ruleId": "nfseKey.R8",
+          "fnIds": [
+            "nfseKey.isValid",
+            "nfseKey.getInfo"
           ]
         }
       ]
@@ -2490,7 +2612,60 @@
       "status": "read",
       "url": "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=5ZkvIZt10mQ%3D",
       "note": "Body read 2026-12-22 on the archived text: §4 CNPJ regex, §5 key layout and check digit, Anexo I and Anexo II. Letters I, O, U, Q, F exclusion not confirmed (DEC-102).",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "nfeKey",
+          "ruleId": "nfeKey.R1",
+          "fnIds": [
+            "nfeKey.isValid",
+            "nfeKey.format",
+            "nfeKey.parse",
+            "nfeKey.getInfo"
+          ]
+        },
+        {
+          "domain": "nfeKey",
+          "ruleId": "nfeKey.R4",
+          "fnIds": [
+            "nfeKey.isValid",
+            "nfeKey.format",
+            "nfeKey.parse",
+            "nfeKey.getInfo"
+          ]
+        },
+        {
+          "domain": "nfeKey",
+          "ruleId": "nfeKey.R5",
+          "fnIds": [
+            "nfeKey.isValid",
+            "nfeKey.getInfo"
+          ]
+        },
+        {
+          "domain": "nfeKey",
+          "ruleId": "nfeKey.R6",
+          "fnIds": [
+            "nfeKey.getInfo"
+          ]
+        },
+        {
+          "domain": "nfseKey",
+          "ruleId": "nfseKey.R5",
+          "fnIds": [
+            "nfseKey.isValid",
+            "nfseKey.parse",
+            "nfseKey.getInfo"
+          ]
+        },
+        {
+          "domain": "nfseKey",
+          "ruleId": "nfseKey.R8",
+          "fnIds": [
+            "nfseKey.isValid",
+            "nfseKey.getInfo"
+          ]
+        }
+      ]
     },
     {
       "id": "nfse-nt-008-2026",
@@ -2500,7 +2675,17 @@
       "status": "cited",
       "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-008-se-cgnfse-danfse-20260714-v1-02.pdf/@@download/file",
       "note": "",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "nfseKey",
+          "ruleId": "nfseKey.R1",
+          "fnIds": [
+            "nfseKey.isValid",
+            "nfseKey.parse",
+            "nfseKey.getInfo"
+          ]
+        }
+      ]
     },
     {
       "id": "nfse-nt-009-2026",
@@ -2510,7 +2695,40 @@
       "status": "read",
       "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc",
       "note": "",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "nfseKey",
+          "ruleId": "nfseKey.R1",
+          "fnIds": [
+            "nfseKey.isValid",
+            "nfseKey.parse",
+            "nfseKey.getInfo"
+          ]
+        },
+        {
+          "domain": "nfseKey",
+          "ruleId": "nfseKey.R5",
+          "fnIds": [
+            "nfseKey.isValid",
+            "nfseKey.parse",
+            "nfseKey.getInfo"
+          ]
+        },
+        {
+          "domain": "nfseKey",
+          "ruleId": "nfseKey.R6",
+          "fnIds": [
+            "nfseKey.getInfo"
+          ]
+        },
+        {
+          "domain": "nfseKey",
+          "ruleId": "nfseKey.R9",
+          "fnIds": [
+            "nfseKey.getInfo"
+          ]
+        }
+      ]
     },
     {
       "id": "obmep-cpf",

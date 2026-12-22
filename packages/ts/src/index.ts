@@ -23,6 +23,12 @@ export * as cns from "./domains/cns.js";
 export * as cid10 from "./domains/cid10.js";
 export * as iban from "./domains/iban.js";
 export * as bank from "./domains/bank.js";
+export * as nfeKey from "./domains/nfeKey.js";
+export * as nfseKey from "./domains/nfseKey.js";
+export * as cfop from "./domains/cfop.js";
+export * as cest from "./domains/cest.js";
+export * as cst from "./domains/cst.js";
+export * as csosn from "./domains/csosn.js";
 export { BrasilInterfaceError, type ErrorKind } from "./errors.js";
 export type { Mode } from "./options.js";
 

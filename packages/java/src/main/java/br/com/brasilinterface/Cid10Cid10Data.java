@@ -76,29 +76,29 @@ final class Cid10Cid10Data {
           A151|Tuberculose pulmonar, com confirmação somente por cultura|||
           A152|Tuberculose pulmonar, com confirmação histológica|||
           A153|Tuberculose pulmonar, com confirmação por meio não especificado|||
-          A154|Tuberculose dos gânglios intratorácicos, com confirmação bacteriológica e histológic\
-          a|||
-          A155|Tuberculose da laringe, da traquéia e dos brônquios, com confirmação bacteriológica \
-          e histológica|||
+          A154|Tuberculose dos gânglios intratorácicos, com confirmação bacteriológica e\
+           histológica|||
+          A155|Tuberculose da laringe, da traquéia e dos brônquios, com confirmação bacteriológica\
+           e histológica|||
           A156|Pleuris tuberculoso, com confirmação bacteriológica e histológica|||
-          A157|Tuberculose primária das vias respiratórias, com confirmação bacteriológica e histol\
-          ógica|||
-          A158|Outras formas de tuberculose das vias respiratórias, com confirmação bacteriológica \
-          e histológica|||
-          A159|Tuberculose não especificada das vias respiratórias, com confirmação bacteriológica \
-          e histológica|||
+          A157|Tuberculose primária das vias respiratórias, com confirmação bacteriológica e\
+           histológica|||
+          A158|Outras formas de tuberculose das vias respiratórias, com confirmação bacteriológica\
+           e histológica|||
+          A159|Tuberculose não especificada das vias respiratórias, com confirmação bacteriológica\
+           e histológica|||
           A160|Tuberculose pulmonar com exames bacteriológico e histológico negativos|||
           A161|Tuberculose pulmonar, sem realização de exame bacteriológico ou histológico|||
           A162|Tuberculose pulmonar, sem menção de confirmação bacteriológica ou histológica|||
           A163|Tuberculose dos gânglios intratorácicos, sem menção de confirmação bacteriológica ou\
            histológica|||
-          A164|Tuberculose da laringe, da traquéia e dos brônquios, sem menção de confirmação bacte\
-          riológica ou histológica|||
+          A164|Tuberculose da laringe, da traquéia e dos brônquios, sem menção de confirmação\
+           bacteriológica ou histológica|||
           A165|Pleurisia tuberculosa, sem menção de confirmação bacteriológica ou histológica|||
-          A167|Tuberculosa respiratória primária sem menção de confirmação bacteriológica ou histol\
-          ógica|||
-          A168|Outras formas de tuberculose das vias respiratórias, sem menção de confirmação bacte\
-          riológica ou histológica|||
+          A167|Tuberculosa respiratória primária sem menção de confirmação bacteriológica ou\
+           histológica|||
+          A168|Outras formas de tuberculose das vias respiratórias, sem menção de confirmação\
+           bacteriológica ou histológica|||
           A169|Tuberculose respiratória, não especificada, sem menção de confirmação bacteriológica\
            ou histológica|||
           A170|Meningite tuberculosa|+||
@@ -163,8 +163,8 @@ final class Cid10Cid10Data {
           A280|Pasteurelose|||
           A281|Doença por arranhadura do gato|||
           A282|Yersiniose extra-intestinal|||
-          A288|Outras doenças bacterianas zoonóticas especificadas não classificadas em outra parte\
-          |||
+          A288|Outras doenças bacterianas zoonóticas especificadas não classificadas em outra\
+           parte|||
           A289|Doença bacteriana zoonótica não especificada|||
           A300|Hanseníase [lepra] indeterminada|||
           A301|Hanseníase [lepra] tuberculóide|||
@@ -458,10 +458,10 @@ final class Cid10Cid10Data {
           B083|Eritema infeccioso [quinta doença]|||
           B084|Estomatite vesicular devida a enterovírus com exantema|||
           B085|Faringite vesicular devida a enterovírus|||
-          B088|Outras infecções virais especificadas caracterizadas por lesões de pele e das membra\
-          nas mucosas|||N
-          B09|Infecção viral não especificada caracterizada por lesões da pele e membranas mucosas|\
-          ||
+          B088|Outras infecções virais especificadas caracterizadas por lesões de pele e das\
+           membranas mucosas|||N
+          B09|Infecção viral não especificada caracterizada por lesões da pele e membranas\
+           mucosas|||
           B150|Hepatite A com coma hepático|||
           B159|Hepatite A sem coma hepático|||
           B160|Hepatite aguda B com agente Delta (co-infecção), com coma hepático|||
@@ -492,8 +492,8 @@ final class Cid10Cid10Data {
           B210|Doença pelo HIV resultando em sarcoma de Kaposi|||
           B211|Doença pelo HIV resultando em linfoma de Burkitt|||
           B212|Doença pelo HIV resultando em outros tipos de linfoma não-Hodgkin|||
-          B213|Doença pelo HIV resultando em outras neoplasias malignas dos tecidos linfático, hema\
-          topoético e correlatos|||
+          B213|Doença pelo HIV resultando em outras neoplasias malignas dos tecidos linfático,\
+           hematopoético e correlatos|||
           B217|Doença pelo HIV resultando em múltiplas neoplasias malignas|||
           B218|Doença pelo HIV resultando em outras neoplasias malignas|||
           B219|Doença pelo HIV resultando em neoplasia maligna não especificada|||
@@ -503,8 +503,8 @@ final class Cid10Cid10Data {
           B227|Doença pelo HIV resultando em doenças múltiplas classificadas em outra parte|||
           B230|Síndrome de infecção aguda pelo HIV|||
           B231|Doença pelo HIV resultando em linfadenopatias generalizadas (persistentes)|||
-          B232|Doença pelo HIV resultando em anomalias hematológicas e imunológicas não classificad\
-          as em outra parte|||
+          B232|Doença pelo HIV resultando em anomalias hematológicas e imunológicas não\
+           classificadas em outra parte|||
           B238|Doença pelo HIV resultando em outra afecções especificadas|||
           B24|Doença pelo vírus da imunodeficiência humana [HIV] não especificada|||
           B250|Pneumonite por citomegalovírus|+||
@@ -785,36 +785,36 @@ final class Cid10Cid10Data {
           B952|Estreptococo do grupo D, como causa de doenças classificadas em outros capítulos|||
           B953|Streptococcus pneumoniae, como causa de doenças classificadas em outros capítulos|||
           B954|Outros estreptococos, como causa de doenças classificadas em outros capítulos|||
-          B955|Estreptococo não especificado, como causa de doenças classificadas em outros capítul\
-          os|||
+          B955|Estreptococo não especificado, como causa de doenças classificadas em outros\
+           capítulos|||
           B956|Staphylococcus aureus, como causa de doenças classificadas em outros capítulos|||
           B957|Outros estafilococos como causa de doenças classificadas em outros capítulos|||
-          B958|Estafilococo não especificado, como causa de doenças classificadas em outros capítul\
-          os|||
+          B958|Estafilococo não especificado, como causa de doenças classificadas em outros\
+           capítulos|||
           B960|Mycoplasma pneumoniae [M. pneumoniae], como causa de doenças classificadas em outros\
            capítulos|||
           B961|Klebsiella pneumoniae [M. pneumoniae], como causa de doenças classificadas em outros\
            capítulos|||
-          B962|Escherichia coli [E. Coli], como causa de doenças classificadas em outros capítulos|\
-          ||
-          B963|Haemophilus influenzae [H. influenzae], como causa de doenças classificadas em outro\
-          s capítulos|||
-          B964|Proteus (mirabilis) (morganii), como causa de doenças classificadas em outros capítu\
-          los|||
-          B965|Pseudomonas (aeruginosa) (mallei) (pseudomallei), como causa de doenças classificada\
-          s em outros capítulos|||
-          B966|Bacillus fragilis [B. fragilis], como causa de doenças classificadas em outros capít\
-          ulos|||
-          B967|Clostridium perfringens [C. perfringens], como causa de doenças classificadas em out\
-          ros capítulos|||
-          B968|Outros agentes bacterianos especificados, como causa de doenças classificadas em out\
-          ros capítulos|||
+          B962|Escherichia coli [E. Coli], como causa de doenças classificadas em outros\
+           capítulos|||
+          B963|Haemophilus influenzae [H. influenzae], como causa de doenças classificadas em\
+           outros capítulos|||
+          B964|Proteus (mirabilis) (morganii), como causa de doenças classificadas em outros\
+           capítulos|||
+          B965|Pseudomonas (aeruginosa) (mallei) (pseudomallei), como causa de doenças\
+           classificadas em outros capítulos|||
+          B966|Bacillus fragilis [B. fragilis], como causa de doenças classificadas em outros\
+           capítulos|||
+          B967|Clostridium perfringens [C. perfringens], como causa de doenças classificadas em\
+           outros capítulos|||
+          B968|Outros agentes bacterianos especificados, como causa de doenças classificadas em\
+           outros capítulos|||
           B970|Adenovírus, como causa de doenças classificadas em outros capítulos|||
           B971|Enterovírus, como causa de doenças classificadas em outros capítulos|||
           B972|Coronavírus, como causa de doenças classificadas em outros capítulos|||
           B973|Retrovírus, como causa de doenças classificadas em outros capítulos|||
-          B974|Vírus sincicial respiratório, como causa de doenças classificadas em outros capítulo\
-          s|||
+          B974|Vírus sincicial respiratório, como causa de doenças classificadas em outros\
+           capítulos|||
           B975|Reovírus, como causa de doenças classificadas em outros capítulos|||
           B976|Parvovírus, como causa de doenças classificadas em outros capítulos|||
           B977|Papilomavírus, como causa de doenças classificadas em outros capítulos|||
@@ -852,8 +852,8 @@ final class Cid10Cid10Data {
           C060|Neoplasia maligna da mucosa oral|||
           C061|Neoplasia maligna do vestíbulo da boca|||
           C062|Neoplasia maligna da área retromolar|||
-          C068|Neoplasia maligna de outras partes e de partes não especificadas da boca com lesão i\
-          nvasiva|||
+          C068|Neoplasia maligna de outras partes e de partes não especificadas da boca com lesão\
+           invasiva|||
           C069|Neoplasia maligna da boca, não especificada|||
           C07|Neoplasia maligna da glândula parótida|||
           C080|Neoplasia maligna da glândula submandibular|||
@@ -978,15 +978,15 @@ final class Cid10Cid10Data {
           C384|Neoplasia maligna da pleura|||
           C388|Neoplasia maligna do coração, mediastino e pleura com lesão invasiva|||
           C390|Neoplasia maligna do trato respiratório superior, porção não especificada|||
-          C398|Neoplasia maligna do aparelho respiratório e dos órgãos intratorácicos com lesão inv\
-          asiva|||
+          C398|Neoplasia maligna do aparelho respiratório e dos órgãos intratorácicos com lesão\
+           invasiva|||
           C399|Neoplasia maligna de localizações mal definidas do aparelho respiratório|||
           C400|Neoplasia maligna da omoplata [escápula] e ossos longos dos membros superiores|||
           C401|Neoplasia maligna dos ossos curtos dos membros superiores|||
           C402|Neoplasia maligna dos ossos longos dos membros inferiores|||
           C403|Neoplasia maligna dos ossos curtos dos membros inferiores|||
-          C408|Neoplasia maligna dos ossos e cartilagens articulares dos membros com lesão invasiva\
-          |||
+          C408|Neoplasia maligna dos ossos e cartilagens articulares dos membros com lesão\
+           invasiva|||
           C409|Neoplasia maligna dos ossos e cartilagens articulares de membro não especificado|||
           C410|Neoplasia maligna dos ossos do crânio e da face|||
           C411|Neoplasia maligna da mandíbula|||
@@ -1029,25 +1029,26 @@ final class Cid10Cid10Data {
           C469|Sarcoma de Kaposi, não especificado|||
           C470|Neoplasia maligna dos nervos periféricos da cabeça, face e pescoço|||
           C471|Neoplasia maligna dos nervos periféricos dos membros superiores, incluindo ombro|||
-          C472|Neoplasia maligna dos nervos periféricos dos membros inferiores, incluindo quadril|||
+          C472|Neoplasia maligna dos nervos periféricos dos membros inferiores, incluindo\
+           quadril|||
           C473|Neoplasia maligna dos nervos periféricos do tórax|||
           C474|Neoplasia maligna dos nervos periféricos do abdome|||
           C475|Neoplasia maligna dos nervos periféricos da pelve|||
           C476|Neoplasia maligna dos nervos periféricos do tronco|||
-          C478|Neoplasia maligna dos nervos periféricos e do sistema nervoso autônomo com lesão inv\
-          asiva|||
-          C479|Neoplasia maligna dos nervos periféricos e sistema nervoso autônomo, não especificad\
-          os|||
+          C478|Neoplasia maligna dos nervos periféricos e do sistema nervoso autônomo com lesão\
+           invasiva|||
+          C479|Neoplasia maligna dos nervos periféricos e sistema nervoso autônomo, não\
+           especificados|||
           C480|Neoplasia maligna do retroperitônio|||
           C481|Neoplasia maligna de partes especificadas do peritônio|||
           C482|Neoplasia maligna do peritônio|||
-          C488|Neoplasia maligna dos tecidos moles do retroperitônio e do peritônio com lesão invas\
-          iva|||
+          C488|Neoplasia maligna dos tecidos moles do retroperitônio e do peritônio com lesão\
+           invasiva|||
           C490|Neoplasia maligna do tecido conjuntivo e tecidos moles da cabeça, face e pescoço|||
-          C491|Neoplasia maligna do tecido conjuntivo e tecidos moles dos membros superiores, inclu\
-          indo ombro|||
-          C492|Neoplasia maligna do tecido conjuntivo e tecidos moles dos membros inferiores, inclu\
-          indo quadril|||
+          C491|Neoplasia maligna do tecido conjuntivo e tecidos moles dos membros superiores,\
+           incluindo ombro|||
+          C492|Neoplasia maligna do tecido conjuntivo e tecidos moles dos membros inferiores,\
+           incluindo quadril|||
           C493|Neoplasia maligna do tecido conjuntivo e tecidos moles do tórax|||
           C494|Neoplasia maligna do tecido conjuntivo e tecidos moles do abdome|||
           C495|Neoplasia maligna do tecido conjuntivo e tecidos moles da pelve|||
@@ -1150,8 +1151,8 @@ final class Cid10Cid10Data {
           C723|Neoplasia maligna do nervo óptico|||
           C724|Neoplasia maligna do nervo acústico|||
           C725|Neoplasia maligna de outros nervos cranianos e os não especificados|||
-          C728|Neoplasia maligna do encéfalo e de outras partes do sistema nervoso central com lesã\
-          o invasiva|||
+          C728|Neoplasia maligna do encéfalo e de outras partes do sistema nervoso central com\
+           lesão invasiva|||
           C729|Neoplasia maligna do sistema nervoso central, não especificado|||
           C73|Neoplasia maligna da glândula tireóide|||
           C740|Neoplasia maligna do córtex da supra-renal|||
@@ -1173,22 +1174,22 @@ final class Cid10Cid10Data {
           C765|Neoplasia maligna do membro inferior|||
           C767|Neoplasia maligna de outras localizações mal definidas|||
           C768|Neoplasia maligna de outras localizações e das mal definidas com lesão invasiva|||
-          C770|Neoplasia maligna secundária e não especificada dos gânglios linfáticos da cabeça, f\
-          ace e pescoço|||
-          C771|Neoplasia maligna secundária e não especificada dos gânglios linfáticos intratorácic\
-          os|||
-          C772|Neoplasia maligna secundária e não especificada dos gânglios linfáticos intra-abdomi\
-          nais|||
-          C773|Neoplasia maligna secundária e não especificada dos gânglios linfáticos axilares e d\
-          os membros superiores|||
-          C774|Neoplasia maligna secundária e não especificada dos gânglios linfáticos inguinais e \
-          dos membros inferiores|||
-          C775|Neoplasia maligna secundária e não especificada dos gânglios linfáticos intrapélvico\
-          s|||
+          C770|Neoplasia maligna secundária e não especificada dos gânglios linfáticos da cabeça,\
+           face e pescoço|||
+          C771|Neoplasia maligna secundária e não especificada dos gânglios linfáticos\
+           intratorácicos|||
+          C772|Neoplasia maligna secundária e não especificada dos gânglios linfáticos\
+           intra-abdominais|||
+          C773|Neoplasia maligna secundária e não especificada dos gânglios linfáticos axilares e\
+           dos membros superiores|||
+          C774|Neoplasia maligna secundária e não especificada dos gânglios linfáticos inguinais e\
+           dos membros inferiores|||
+          C775|Neoplasia maligna secundária e não especificada dos gânglios linfáticos\
+           intrapélvicos|||
           C778|Neoplasia maligna secundária e não especificada dos gânglios linfáticos de múltiplas\
            regiões|||
-          C779|Neoplasia maligna secundária e não especificada de gânglio linfático, não especifica\
-          do|||
+          C779|Neoplasia maligna secundária e não especificada de gânglio linfático, não\
+           especificado|||
           C780|Neoplasia maligna secundária dos pulmões|||
           C781|Neoplasia maligna secundária do mediastino|||
           C782|Neoplasia maligna secundária da pleura|||
@@ -1199,11 +1200,12 @@ final class Cid10Cid10Data {
           C787|Neoplasia maligna secundária do fígado|||
           C788|Neoplasia maligna secundária de outros órgãos digestivos e não especificados|||
           C790|Neoplasia maligna secundária do rim e da pelve renal|||
-          C791|Neoplasia maligna secundária da bexiga, de outro órgão urinário e não especificado|||
+          C791|Neoplasia maligna secundária da bexiga, de outro órgão urinário e não\
+           especificado|||
           C792|Neoplasia maligna secundária da pele|||
           C793|Neoplasia maligna secundária do encéfalo e das meninges cerebrais|||
-          C794|Neoplasia maligna secundária de outras partes do sistema nervoso e não especificadas\
-          |||
+          C794|Neoplasia maligna secundária de outras partes do sistema nervoso e não\
+           especificadas|||
           C795|Neoplasia maligna secundária dos ossos e da medula óssea|||
           C796|Neoplasia maligna secundária do ovário||F|
           C797|Neoplasia maligna secundária das glândulas supra-renais (adrenais)|||
@@ -1288,10 +1290,10 @@ final class Cid10Cid10Data {
           C961|Histiocitose maligna|||
           C962|Tumor maligno de mastócitos|||
           C963|Linfoma histiocítico verdadeiro|||
-          C967|Outras neoplasias malignas especificadas dos tecidos linfático, hematopoético e teci\
-          dos correlatos|||
-          C969|Neoplasia maligna dos tecidos linfático, hematopoético e tecidos correlatos, não esp\
-          ecificada|||
+          C967|Outras neoplasias malignas especificadas dos tecidos linfático, hematopoético e\
+           tecidos correlatos|||
+          C969|Neoplasia maligna dos tecidos linfático, hematopoético e tecidos correlatos, não\
+           especificada|||
           C97|Neoplasias malignas de localizações múltiplas independentes (primárias)|||
           D000|Carcinoma in situ dos lábios, cavidade oral e faringe|||
           D001|Carcinoma in situ do esôfago|||
@@ -1375,7 +1377,8 @@ final class Cid10Cid10Data {
           D130|Neoplasia benigna do esôfago|||
           D131|Neoplasia benigna do estômago|||
           D132|Neoplasia benigna do duodeno|||
-          D133|Neoplasia benigna de outras partes e partes não especificadas do intestino delgado|||
+          D133|Neoplasia benigna de outras partes e partes não especificadas do intestino\
+           delgado|||
           D134|Neoplasia benigna do fígado|||
           D135|Neoplasia benigna das vias biliares extra-hepáticas|||
           D136|Neoplasia benigna do pâncreas|||
@@ -1401,8 +1404,8 @@ final class Cid10Cid10Data {
           D167|Neoplasia benigna das costelas, do esterno e da clavícula|||
           D168|Neoplasia benigna dos ossos pélvicos, sacro e cóccix|||
           D169|Neoplasia benigna do osso e cartilagem articular, não especificado|||
-          D170|Neoplasia lipomatosa benigna da pele e do tecido subcutâneo da cabeça, face e pescoç\
-          o|||
+          D170|Neoplasia lipomatosa benigna da pele e do tecido subcutâneo da cabeça, face e\
+           pescoço|||
           D171|Neoplasia lipomatosa benigna da pele e tecido subcutâneo do tronco|||
           D172|Neoplasia lipomatosa benigna da pele e tecido subcutâneo dos membros|||
           D173|Neoplasia lipomatosa benigna da pele e tecido subcutâneo de outras localizações e de\
@@ -1420,19 +1423,19 @@ final class Cid10Cid10Data {
           D199|Neoplasia benigna do tecido mesotelial, não especificado|||
           D200|Neoplasia benigna do retroperitônio|||
           D201|Neoplasia benigna do peritônio|||
-          D210|Neoplasia benigna do tecido conjuntivo e outros tecidos moles da cabeça, face e pesc\
-          oço|||
-          D211|Neoplasia benigna do tecido conjuntivo e outros tecidos moles dos membros superiores\
-          , incluindo ombro|||
-          D212|Neoplasia benigna do tecido conjuntivo e outros tecidos moles dos membros inferiores\
-          , incluindo quadril|||
+          D210|Neoplasia benigna do tecido conjuntivo e outros tecidos moles da cabeça, face e\
+           pescoço|||
+          D211|Neoplasia benigna do tecido conjuntivo e outros tecidos moles dos membros\
+           superiores, incluindo ombro|||
+          D212|Neoplasia benigna do tecido conjuntivo e outros tecidos moles dos membros\
+           inferiores, incluindo quadril|||
           D213|Neoplasia benigna do tecido conjuntivo e outros tecidos moles do tórax|||
           D214|Neoplasia benigna do tecido conjuntivo e outros tecidos moles do abdome|||
           D215|Neoplasia benigna do tecido conjuntivo e outros tecidos moles da pelve|||
-          D216|Neoplasia benigna do tecido conjuntivo e outros tecidos moles do tronco, não especif\
-          icado|||
-          D219|Neoplasia benigna do tecido conjuntivo e outros tecidos moles, sem outra especificaç\
-          ão|||
+          D216|Neoplasia benigna do tecido conjuntivo e outros tecidos moles do tronco, não\
+           especificado|||
+          D219|Neoplasia benigna do tecido conjuntivo e outros tecidos moles, sem outra\
+           especificação|||
           D220|Nevo melanocítico do lábio|||
           D221|Nevo melanocítico da pálpebra, incluindo o canto|||
           D222|Nevo melanocítico da orelha e do conduto auditivo externo|||
@@ -1513,8 +1516,8 @@ final class Cid10Cid10Data {
           D361|Neoplasia benigna dos nervos periféricos e sistema nervoso autônomo|||
           D367|Neoplasia benigna de outras localizações especificadas|||
           D369|Neoplasia benigna de localização não especificada|||
-          D370|Neoplasia de comportamento incerto ou desconhecido do lábio, cavidade oral e faringe\
-          |||
+          D370|Neoplasia de comportamento incerto ou desconhecido do lábio, cavidade oral e\
+           faringe|||
           D371|Neoplasia de comportamento incerto ou desconhecido do estômago|||
           D372|Neoplasia de comportamento incerto ou desconhecido do intestino delgado|||
           D373|Neoplasia de comportamento incerto ou desconhecido do apêndice|||
@@ -1523,37 +1526,38 @@ final class Cid10Cid10Data {
           D376|Neoplasia de comportamento incerto ou desconhecido do fígado, vesícula biliar e vias\
            biliares|||
           D377|Neoplasia de comportamento incerto ou desconhecido de outros órgãos digestivos|||
-          D379|Neoplasia de comportamento incerto ou desconhecido de órgão digestivo, não especific\
-          ado|||
+          D379|Neoplasia de comportamento incerto ou desconhecido de órgão digestivo, não\
+           especificado|||
           D380|Neoplasia de comportamento incerto ou desconhecido da laringe|||
-          D381|Neoplasia de comportamento incerto ou desconhecido da traquéia, brônquios e pulmão|||
+          D381|Neoplasia de comportamento incerto ou desconhecido da traquéia, brônquios e\
+           pulmão|||
           D382|Neoplasia de comportamento incerto ou desconhecido da pleura|||
           D383|Neoplasia de comportamento incerto ou desconhecido do mediastino|||
           D384|Neoplasia de comportamento incerto ou desconhecido do timo|||
           D385|Neoplasia de comportamento incerto ou desconhecido de outros órgãos respiratórios|||
-          D386|Neoplasia de comportamento incerto ou desconhecido de órgão respiratório, não especi\
-          ficado|||
+          D386|Neoplasia de comportamento incerto ou desconhecido de órgão respiratório, não\
+           especificado|||
           D390|Neoplasia de comportamento incerto ou desconhecido do útero||F|
           D391|Neoplasia de comportamento incerto ou desconhecido do ovário||F|
           D392|Neoplasia de comportamento incerto ou desconhecido da placenta||F|
-          D397|Neoplasia de comportamento incerto ou desconhecido de outros órgãos genitais feminin\
-          os||F|
-          D399|Neoplasia de comportamento incerto ou desconhecido de órgão genital feminino, não es\
-          pecificado||F|
+          D397|Neoplasia de comportamento incerto ou desconhecido de outros órgãos genitais\
+           femininos||F|
+          D399|Neoplasia de comportamento incerto ou desconhecido de órgão genital feminino, não\
+           especificado||F|
           D400|Neoplasia de comportamento incerto ou desconhecido da próstata||M|
           D401|Neoplasia de comportamento incerto ou desconhecido do testículo||M|
-          D407|Neoplasia de comportamento incerto ou desconhecido de outros órgãos genitais masculi\
-          nos||M|
-          D409|Neoplasia de comportamento incerto ou desconhecido de órgão genital masculino, não e\
-          specificado||M|
+          D407|Neoplasia de comportamento incerto ou desconhecido de outros órgãos genitais\
+           masculinos||M|
+          D409|Neoplasia de comportamento incerto ou desconhecido de órgão genital masculino, não\
+           especificado||M|
           D410|Neoplasia de comportamento incerto ou desconhecido do rim|||
           D411|Neoplasia de comportamento incerto ou desconhecido da pelve renal|||
           D412|Neoplasia de comportamento incerto ou desconhecido do ureter|||
           D413|Neoplasia de comportamento incerto ou desconhecido da uretra|||
           D414|Neoplasia de comportamento incerto ou desconhecido da bexiga|||
           D417|Neoplasia de comportamento incerto ou desconhecido de outros órgãos urinários|||
-          D419|Neoplasia de comportamento incerto ou desconhecido de órgão urinário, não especifica\
-          do|||
+          D419|Neoplasia de comportamento incerto ou desconhecido de órgão urinário, não\
+           especificado|||
           D420|Neoplasia de comportamento incerto ou desconhecido das meninges cerebrais|||
           D421|Neoplasia de comportamento incerto ou desconhecido das meninges espinhais|||
           D429|Neoplasia de comportamento incerto ou desconhecido de meninges não especificadas|||
@@ -1562,25 +1566,25 @@ final class Cid10Cid10Data {
           D432|Neoplasia de comportamento incerto ou desconhecido do encéfalo, não especificado|||
           D433|Neoplasia de comportamento incerto ou desconhecido dos nervos cranianos|||
           D434|Neoplasia de comportamento incerto ou desconhecido da medula espinhal|||
-          D437|Neoplasia de comportamento incerto ou desconhecido de outras partes do sistema nervo\
-          so central|||
-          D439|Neoplasia de comportamento incerto ou desconhecido do sistema nervoso central, não e\
-          specificado|||
+          D437|Neoplasia de comportamento incerto ou desconhecido de outras partes do sistema\
+           nervoso central|||
+          D439|Neoplasia de comportamento incerto ou desconhecido do sistema nervoso central, não\
+           especificado|||
           D440|Neoplasia de comportamento incerto ou desconhecido da glândula tireóide|||
-          D441|Neoplasia de comportamento incerto ou desconhecido da glândula supra-renal (adrenal)\
-          |||
+          D441|Neoplasia de comportamento incerto ou desconhecido da glândula supra-renal\
+           (adrenal)|||
           D442|Neoplasia de comportamento incerto ou desconhecido da glândula paratireóide|||
-          D443|Neoplasia de comportamento incerto ou desconhecido da glândula hipófise (pituitária)\
-          |||
+          D443|Neoplasia de comportamento incerto ou desconhecido da glândula hipófise\
+           (pituitária)|||
           D444|Neoplasia de comportamento incerto ou desconhecido do conduto craniofaríngeo|||
           D445|Neoplasia de comportamento incerto ou desconhecido da glândula pineal|||
           D446|Neoplasia de comportamento incerto ou desconhecido do corpo carotídeo|||
-          D447|Neoplasia de comportamento incerto ou desconhecido dos corpos aórticos e outros para\
-          gânglios|||
-          D448|Neoplasia de comportamento incerto ou desconhecido com comprometimento pluriglandula\
-          r|||
-          D449|Neoplasia de comportamento incerto ou desconhecido de glândula endócrina, não especi\
-          ficada|||
+          D447|Neoplasia de comportamento incerto ou desconhecido dos corpos aórticos e outros\
+           paragânglios|||
+          D448|Neoplasia de comportamento incerto ou desconhecido com comprometimento\
+           pluriglandular|||
+          D449|Neoplasia de comportamento incerto ou desconhecido de glândula endócrina, não\
+           especificada|||
           D45|Policitemia vera|||
           D460|Anemia refratária sem sideroblastos|||
           D461|Anemia refratária com sideroblastos|||
@@ -1589,27 +1593,27 @@ final class Cid10Cid10Data {
           D464|Anemia refratária, não especificada|||
           D467|Outras síndromes mielodisplásicas|||
           D469|Síndrome mielodisplásica, não especificada|||
-          D470|Tumores de comportamento incerto ou desconhecido de mastócitos e células histiocític\
-          as|||
+          D470|Tumores de comportamento incerto ou desconhecido de mastócitos e células\
+           histiocíticas|||
           D471|Doença mieloproliferativa crônica|||
           D472|Gamopatia monoclonal|||
           D473|Trombocitemia essencial (hemorrágica)|||
           D477|Outras neoplasias especificadas de comportamento incerto ou desconhecido dos tecidos\
            linfático, hematopoético e tecidos relacionados|||
-          D479|Neoplasia de comportamento incerto ou desconhecido dos tecidos linfático, hematopoét\
-          ico e tecidos correlatos, não especificada|||
-          D480|Neoplasia de comportamento incerto ou desconhecido dos ossos e cartilagens articular\
-          es|||
-          D481|Neoplasia de comportamento incerto ou desconhecido do tecido conjuntivo e outros tec\
-          idos moles|||
-          D482|Neoplasia de comportamento incerto ou desconhecido dos nervos periféricos e do siste\
-          ma nervoso periférico|||
+          D479|Neoplasia de comportamento incerto ou desconhecido dos tecidos linfático,\
+           hematopoético e tecidos correlatos, não especificada|||
+          D480|Neoplasia de comportamento incerto ou desconhecido dos ossos e cartilagens\
+           articulares|||
+          D481|Neoplasia de comportamento incerto ou desconhecido do tecido conjuntivo e outros\
+           tecidos moles|||
+          D482|Neoplasia de comportamento incerto ou desconhecido dos nervos periféricos e do\
+           sistema nervoso periférico|||
           D483|Neoplasia de comportamento incerto ou desconhecido do retroperitônio|||
           D484|Neoplasia de comportamento incerto ou desconhecido do peritônio|||
           D485|Neoplasia de comportamento incerto ou desconhecido da pele|||
           D486|Neoplasia de comportamento incerto ou desconhecido da mama|||
-          D487|Neoplasia de comportamento incerto ou desconhecido de outras localizações especifica\
-          das|||
+          D487|Neoplasia de comportamento incerto ou desconhecido de outras localizações\
+           especificadas|||
           D489|Neoplasia de comportamento incerto ou desconhecido sem outra especificação|||
           D500|Anemia por deficiência de ferro secundária à perda de sangue (crônica)|||
           D501|Disfagia sideropênica|||
@@ -1728,22 +1732,23 @@ final class Cid10Cid10Data {
           D761|Linfohistiocitose hemofagocítica|||
           D762|Síndrome hematofagocítica associada à infecção|||
           D763|Outras síndromes histiocíticas|||
-          D77|Outros transtornos do sangue e dos órgãos hematopoéticos em doenças classificadas em \
-          outra parte|*||
+          D77|Outros transtornos do sangue e dos órgãos hematopoéticos em doenças classificadas em\
+           outra parte|*||
           D800|Hipogamaglobulinemia hereditária|||
           D801|Hipogamaglobulinemia não familiar|||
           D802|Deficiência seletiva de imunoglobulina A [IgA]|||
           D803|Deficiência seletiva de subclasses de imunoglobulina G [IgG]|||
           D804|Deficiência seletiva de imunoglobulina M [IgM]|||
           D805|Imunodeficiência com aumento de imunoglobulina M [IgM]|||
-          D806|Deficiência de anticorpos com imunoglobulinas próximas do normal ou com hiperimunogl\
-          obulinemia|||
+          D806|Deficiência de anticorpos com imunoglobulinas próximas do normal ou com\
+           hiperimunoglobulinemia|||
           D807|Hipogamaglobulinemia transitória da infância|||
           D808|Outras imunodeficiências com predominância de defeitos de anticorpos|||
           D809|Imunodeficiência não especificada com predominância de defeitos de anticorpos|||
           D810|Imunodeficiência combinada grave [SCID] com disgenesia reticular|||
           D811|Imunodeficiência combinada grave [SCID] com números baixos de células T e B|||
-          D812|Imunodeficiência combinada grave [SCID] com números baixos ou normais de células B|||
+          D812|Imunodeficiência combinada grave [SCID] com números baixos ou normais de células\
+           B|||
           D813|Deficiência de adenosina-deaminase [ADA]|||
           D814|Síndrome de Nezelof|||
           D815|Deficiência de purina-nucleosídeo fosforilase [PNP]|||
@@ -1754,15 +1759,15 @@ final class Cid10Cid10Data {
           D820|Síndrome de Wiskott-Aldrich|||
           D821|Síndrome de Di George|||
           D822|Imunodeficiência com encurtamento de membros|||
-          D823|Imunodeficiência que se segue à resposta hereditária defeituosa ao vírus de Epstein-\
-          Barr (EB)|||
+          D823|Imunodeficiência que se segue à resposta hereditária defeituosa ao vírus de\
+           Epstein-Barr (EB)|||
           D824|Síndrome da hiperimunoglobulina E [IgE]|||
           D828|Imunodeficiências associadas com outros defeitos "major" especificados|||
           D829|Imunodeficiência associada com defeitos "major" não especificados|||
-          D830|Imunodeficiência comum variável com predominância de anormalidades do número e da fu\
-          nção das células B|||
-          D831|Imunodeficiência comum variável com predominância de transtornos imunorregulatórios \
-          de células T|||
+          D830|Imunodeficiência comum variável com predominância de anormalidades do número e da\
+           função das células B|||
+          D831|Imunodeficiência comum variável com predominância de transtornos imunorregulatórios\
+           de células T|||
           D832|Imunodeficiência comum variável com auto-anticorpos às células B ou T|||
           D838|Outras imunodeficiências comuns variáveis|||
           D839|Imunodeficiência comum variável não especificada|||
@@ -1779,8 +1784,8 @@ final class Cid10Cid10Data {
           D890|Hipergamaglobulinemia policlonal|||
           D891|Crioglobulinemia|||
           D892|Hipergamaglobulinemia não especificada|||
-          D898|Outros transtornos especificados que comprometem o mecanismo imunitário não classifi\
-          cados em outra parte|||
+          D898|Outros transtornos especificados que comprometem o mecanismo imunitário não\
+           classificados em outra parte|||
           D899|Transtornos não especificados que comprometem o mecanismo imunitário|||
           E000|Síndrome da deficiência congênita de iodo do tipo neurológico|||
           E001|Síndrome da deficiência congênita de iodo do tipo mixedematoso|||
@@ -1789,8 +1794,8 @@ final class Cid10Cid10Data {
           E010|Bócio (endêmico) difuso por deficiência de iodo|||
           E011|Bócio (endêmico) multinodular por deficiência de iodo|||
           E012|Bócio (endêmico) não especificado, por deficiência de iodo|||
-          E018|Outros transtornos tireoidianos e afecções associadas, relacionados com a deficiênci\
-          a de iodo|||
+          E018|Outros transtornos tireoidianos e afecções associadas, relacionados com a\
+           deficiência de iodo|||
           E02|Hipotireoidismo subclínico por deficiência de iodo|||
           E030|Hipotireoidismo congênito com bócio difuso|||
           E031|Hipotireoidismo congênito sem bócio|||
@@ -1829,7 +1834,8 @@ final class Cid10Cid10Data {
           E102|Diabetes mellitus insulino-dependente - com complicações renais|+||
           E103|Diabetes mellitus insulino-dependente - com complicações oftálmicas|+||
           E104|Diabetes mellitus insulino-dependente - com complicações neurológicas|+||
-          E105|Diabetes mellitus insulino-dependente - com complicações circulatórias periféricas|||
+          E105|Diabetes mellitus insulino-dependente - com complicações circulatórias\
+           periféricas|||
           E106|Diabetes mellitus insulino-dependente - com outras complicações especificadas|||
           E107|Diabetes mellitus insulino-dependente - com complicações múltiplas|||
           E108|Diabetes mellitus insulino-dependente - com complicações não especificadas|||
@@ -1839,8 +1845,8 @@ final class Cid10Cid10Data {
           E112|Diabetes mellitus não-insulino-dependente - com complicações renais|+||
           E113|Diabetes mellitus não-insulino-dependente - com complicações oftálmicas|+||
           E114|Diabetes mellitus não-insulino-dependente - com complicações neurológicas|+||
-          E115|Diabetes mellitus não-insulino-dependente - com complicações circulatórias periféric\
-          as|||
+          E115|Diabetes mellitus não-insulino-dependente - com complicações circulatórias\
+           periféricas|||
           E116|Diabetes mellitus não-insulino-dependente - com outras complicações especificadas|||
           E117|Diabetes mellitus não-insulino-dependente - com complicações múltiplas|||
           E118|Diabetes mellitus não-insulino-dependente - com complicações não especificadas|||
@@ -1850,26 +1856,26 @@ final class Cid10Cid10Data {
           E122|Diabetes mellitus relacionado com a desnutrição - com complicações renais|+||
           E123|Diabetes mellitus relacionado com a desnutrição - com complicações oftálmicas|+||
           E124|Diabetes mellitus relacionado com a desnutrição - com complicações neurológicas|+||
-          E125|Diabetes mellitus relacionado com a desnutrição - com complicações circulatórias per\
-          iféricas|||
-          E126|Diabetes mellitus relacionado com a desnutrição - com outras complicações especifica\
-          das|||
+          E125|Diabetes mellitus relacionado com a desnutrição - com complicações circulatórias\
+           periféricas|||
+          E126|Diabetes mellitus relacionado com a desnutrição - com outras complicações\
+           especificadas|||
           E127|Diabetes mellitus relacionado com a desnutrição - com complicações múltiplas|||
-          E128|Diabetes mellitus relacionado com a desnutrição - com complicações não especificadas\
-          |||
+          E128|Diabetes mellitus relacionado com a desnutrição - com complicações não\
+           especificadas|||
           E129|Diabetes mellitus relacionado com a desnutrição - sem complicações|||
           E130|Outros tipos especificados de diabetes mellitus - com coma|||
           E131|Outros tipos especificados de diabetes mellitus - com cetoacidose|||
           E132|Outros tipos especificados de diabetes mellitus - com complicações renais|+||
           E133|Outros tipos especificados de diabetes mellitus - com complicações oftálmicas|+||
           E134|Outros tipos especificados de diabetes mellitus - com complicações neurológicas|+||
-          E135|Outros tipos especificados de diabetes mellitus - com complicações circulatórias per\
-          iféricas|||
-          E136|Outros tipos especificados de diabetes mellitus - com outras complicações especifica\
-          das|||
+          E135|Outros tipos especificados de diabetes mellitus - com complicações circulatórias\
+           periféricas|||
+          E136|Outros tipos especificados de diabetes mellitus - com outras complicações\
+           especificadas|||
           E137|Outros tipos especificados de diabetes mellitus - com complicações múltiplas|||
-          E138|Outros tipos especificados de diabetes mellitus - com complicações não especificadas\
-          |||
+          E138|Outros tipos especificados de diabetes mellitus - com complicações não\
+           especificadas|||
           E139|Outros tipos especificados de diabetes mellitus - sem complicações|||
           E140|Diabetes mellitus não especificado - com coma|||
           E141|Diabetes mellitus não especificado - com cetoacidose|||
@@ -1964,8 +1970,8 @@ final class Cid10Cid10Data {
           E349|Transtorno endócrino não especificado|||
           E350|Transtornos da glândula tireóide em doenças classificadas em outra parte|*||
           E351|Transtornos das supra-renais em doenças classificadas em outra parte|*||
-          E358|Transtornos de outras glândulas endócrinas em doenças classificadas em outra parte|*\
-          ||
+          E358|Transtornos de outras glândulas endócrinas em doenças classificadas em outra\
+           parte|*||
           E40|Kwashiorkor|||
           E41|Marasmo nutricional|||
           E42|Kwashiorkor marasmático|||
@@ -2130,10 +2136,10 @@ final class Cid10Cid10Data {
           E875|Hiperpotassemia|||
           E876|Hipopotassemia|||
           E877|Sobrecarga de líquidos|||
-          E878|Outros transtornos do equilíbrio hidroeletrolítico não classificados em outra parte|\
-          ||
-          E880|Distúrbios do metabolismo das proteínas plasmáticas não classificados em outra parte\
-          |||
+          E878|Outros transtornos do equilíbrio hidroeletrolítico não classificados em outra\
+           parte|||
+          E880|Distúrbios do metabolismo das proteínas plasmáticas não classificados em outra\
+           parte|||
           E881|Lipodistrofia não classificada em outra parte|||
           E882|Lipomatose não classificada em outra parte|||
           E888|Outros distúrbios especificados do metabolismo|||
@@ -2165,8 +2171,8 @@ final class Cid10Cid10Data {
           F024|Demência na doença pelo vírus da imunodeficiência humana [HIV]|*||
           F028|Demência em outras doenças especificadas classificadas em outra parte|*||
           F03|Demência não especificada|||
-          F04|Síndrome amnésica orgânica não induzida pelo álcool ou por outras substâncias psicoat\
-          ivas|||
+          F04|Síndrome amnésica orgânica não induzida pelo álcool ou por outras substâncias\
+           psicoativas|||
           F050|Delirium não superposto a uma demência, assim descrito|||
           F051|Delirium superposto a uma demência|||
           F058|Outro delirium|||
@@ -2179,196 +2185,198 @@ final class Cid10Cid10Data {
           F065|Transtorno dissociativo orgânico|||
           F066|Transtorno de labilidade emocional [astênico] orgânico|||
           F067|Transtorno cognitivo leve|||
-          F068|Outros transtornos mentais especificados devidos a uma lesão e disfunção cerebral e \
-          a uma doença física|||
-          F069|Transtorno mental não especificado devido a uma lesão e disfunção cerebral e a uma d\
-          oença física|||
+          F068|Outros transtornos mentais especificados devidos a uma lesão e disfunção cerebral e\
+           a uma doença física|||
+          F069|Transtorno mental não especificado devido a uma lesão e disfunção cerebral e a uma\
+           doença física|||
           F070|Transtorno orgânico da personalidade|||
           F071|Síndrome pós-encefalítica|||
           F072|Síndrome pós-traumática|||
-          F078|Outros transtornos orgânicos da personalidade e do comportamento devidos a doença ce\
-          rebral, lesão e disfunção|||
-          F079|Transtorno orgânico não especificado da personalidade e do comportamento devido a do\
-          ença cerebral, lesão e disfunção|||
+          F078|Outros transtornos orgânicos da personalidade e do comportamento devidos a doença\
+           cerebral, lesão e disfunção|||
+          F079|Transtorno orgânico não especificado da personalidade e do comportamento devido a\
+           doença cerebral, lesão e disfunção|||
           F09|Transtorno mental orgânico ou sintomático não especificado|||
-          F100|Transtornos mentais e comportamentais devidos ao uso de álcool - intoxicação aguda|||
-          F101|Transtornos mentais e comportamentais devidos ao uso de álcool - uso nocivo para a s\
-          aúde|||
-          F102|Transtornos mentais e comportamentais devidos ao uso de álcool - síndrome de dependê\
-          ncia|||
-          F103|Transtornos mentais e comportamentais devidos ao uso de álcool - síndrome [estado] d\
-          e abstinência|||
-          F104|Transtornos mentais e comportamentais devidos ao uso de álcool - síndrome de abstinê\
-          ncia com delirium|||
-          F105|Transtornos mentais e comportamentais devidos ao uso de álcool - transtorno psicótic\
-          o|||
-          F106|Transtornos mentais e comportamentais devidos ao uso de álcool - síndrome amnésica|||
-          F107|Transtornos mentais e comportamentais devidos ao uso de álcool - transtorno psicótic\
-          o residual ou de instalação tardia|||
-          F108|Transtornos mentais e comportamentais devidos ao uso de álcool - outros transtornos \
-          mentais ou comportamentais|||
-          F109|Transtornos mentais e comportamentais devidos ao uso de álcool - transtorno mental o\
-          u comportamental não especificado|||
-          F110|Transtornos mentais e comportamentais devidos ao uso de opiáceos - intoxicação aguda\
-          |||
+          F100|Transtornos mentais e comportamentais devidos ao uso de álcool - intoxicação\
+           aguda|||
+          F101|Transtornos mentais e comportamentais devidos ao uso de álcool - uso nocivo para a\
+           saúde|||
+          F102|Transtornos mentais e comportamentais devidos ao uso de álcool - síndrome de\
+           dependência|||
+          F103|Transtornos mentais e comportamentais devidos ao uso de álcool - síndrome [estado]\
+           de abstinência|||
+          F104|Transtornos mentais e comportamentais devidos ao uso de álcool - síndrome de\
+           abstinência com delirium|||
+          F105|Transtornos mentais e comportamentais devidos ao uso de álcool - transtorno\
+           psicótico|||
+          F106|Transtornos mentais e comportamentais devidos ao uso de álcool - síndrome\
+           amnésica|||
+          F107|Transtornos mentais e comportamentais devidos ao uso de álcool - transtorno\
+           psicótico residual ou de instalação tardia|||
+          F108|Transtornos mentais e comportamentais devidos ao uso de álcool - outros transtornos\
+           mentais ou comportamentais|||
+          F109|Transtornos mentais e comportamentais devidos ao uso de álcool - transtorno mental\
+           ou comportamental não especificado|||
+          F110|Transtornos mentais e comportamentais devidos ao uso de opiáceos - intoxicação\
+           aguda|||
           F111|Transtornos mentais e comportamentais devidos ao uso de opiáceos - uso nocivo para a\
            saúde|||
-          F112|Transtornos mentais e comportamentais devidos ao uso de opiáceos - síndrome de depen\
-          dência|||
+          F112|Transtornos mentais e comportamentais devidos ao uso de opiáceos - síndrome de\
+           dependência|||
           F113|Transtornos mentais e comportamentais devidos ao uso de opiáceos - síndrome [estado]\
            de abstinência|||
-          F114|Transtornos mentais e comportamentais devidos ao uso de opiáceos - síndrome de absti\
-          nência com delirium|||
-          F115|Transtornos mentais e comportamentais devidos ao uso de opiáceos - transtorno psicót\
-          ico|||
-          F116|Transtornos mentais e comportamentais devidos ao uso de opiáceos - síndrome amnésica\
-          |||
-          F117|Transtornos mentais e comportamentais devidos ao uso de opiáceos - transtorno psicót\
-          ico residual ou de instalação tardia|||
-          F118|Transtornos mentais e comportamentais devidos ao uso de opiáceos - outros transtorno\
-          s mentais ou comportamentais|||
+          F114|Transtornos mentais e comportamentais devidos ao uso de opiáceos - síndrome de\
+           abstinência com delirium|||
+          F115|Transtornos mentais e comportamentais devidos ao uso de opiáceos - transtorno\
+           psicótico|||
+          F116|Transtornos mentais e comportamentais devidos ao uso de opiáceos - síndrome\
+           amnésica|||
+          F117|Transtornos mentais e comportamentais devidos ao uso de opiáceos - transtorno\
+           psicótico residual ou de instalação tardia|||
+          F118|Transtornos mentais e comportamentais devidos ao uso de opiáceos - outros\
+           transtornos mentais ou comportamentais|||
           F119|Transtornos mentais e comportamentais devidos ao uso de opiáceos - transtorno mental\
            ou comportamental não especificado|||
-          F120|Transtornos mentais e comportamentais devidos ao uso de canabinóides - intoxicação a\
-          guda|||
-          F121|Transtornos mentais e comportamentais devidos ao uso de canabinóides - uso nocivo pa\
-          ra a saúde|||
-          F122|Transtornos mentais e comportamentais devidos ao uso de canabinóides - síndrome de d\
-          ependência|||
-          F123|Transtornos mentais e comportamentais devidos ao uso de canabinóides - síndrome [est\
-          ado] de abstinência|||
-          F124|Transtornos mentais e comportamentais devidos ao uso de canabinóides - síndrome de a\
-          bstinência com delirium|||
-          F125|Transtornos mentais e comportamentais devidos ao uso de canabinóides - transtorno ps\
-          icótico|||
-          F126|Transtornos mentais e comportamentais devidos ao uso de canabinóides - síndrome amné\
-          sica|||
-          F127|Transtornos mentais e comportamentais devidos ao uso de canabinóides - transtorno ps\
-          icótico residual ou de instalação tardia|||
-          F128|Transtornos mentais e comportamentais devidos ao uso de canabinóides - outros transt\
-          ornos mentais ou comportamentais|||
-          F129|Transtornos mentais e comportamentais devidos ao uso de canabinóides - transtorno me\
-          ntal ou comportamental não especificado|||
-          F130|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos - int\
-          oxicação aguda|||
+          F120|Transtornos mentais e comportamentais devidos ao uso de canabinóides - intoxicação\
+           aguda|||
+          F121|Transtornos mentais e comportamentais devidos ao uso de canabinóides - uso nocivo\
+           para a saúde|||
+          F122|Transtornos mentais e comportamentais devidos ao uso de canabinóides - síndrome de\
+           dependência|||
+          F123|Transtornos mentais e comportamentais devidos ao uso de canabinóides - síndrome\
+           [estado] de abstinência|||
+          F124|Transtornos mentais e comportamentais devidos ao uso de canabinóides - síndrome de\
+           abstinência com delirium|||
+          F125|Transtornos mentais e comportamentais devidos ao uso de canabinóides - transtorno\
+           psicótico|||
+          F126|Transtornos mentais e comportamentais devidos ao uso de canabinóides - síndrome\
+           amnésica|||
+          F127|Transtornos mentais e comportamentais devidos ao uso de canabinóides - transtorno\
+           psicótico residual ou de instalação tardia|||
+          F128|Transtornos mentais e comportamentais devidos ao uso de canabinóides - outros\
+           transtornos mentais ou comportamentais|||
+          F129|Transtornos mentais e comportamentais devidos ao uso de canabinóides - transtorno\
+           mental ou comportamental não especificado|||
+          F130|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos -\
+           intoxicação aguda|||
           F131|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos - uso\
            nocivo para a saúde|||
-          F132|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos - sín\
-          drome de dependência|||
-          F133|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos - sín\
-          drome [estado] de abstinência|||
-          F134|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos - sín\
-          drome de abstinência com delirium|||
-          F135|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos - tra\
-          nstorno psicótico|||
-          F136|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos - sín\
-          drome amnésica|||
-          F137|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos - tra\
-          nstorno psicótico residual ou de instalação tardia|||
-          F138|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos - out\
-          ros transtornos mentais ou comportamentais|||
-          F139|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos - tra\
-          nstorno mental ou comportamental não especificado|||
-          F140|Transtornos mentais e comportamentais devidos ao uso da cocaína - intoxicação aguda|\
-          ||
-          F141|Transtornos mentais e comportamentais devidos ao uso da cocaína - uso nocivo para a \
-          saúde|||
-          F142|Transtornos mentais e comportamentais devidos ao uso da cocaína - síndrome de depend\
-          ência|||
-          F143|Transtornos mentais e comportamentais devidos ao uso da cocaína - síndrome [estado] \
-          de abstinência|||
-          F144|Transtornos mentais e comportamentais devidos ao uso da cocaína - síndrome de abstin\
-          ência com delirium|||
-          F145|Transtornos mentais e comportamentais devidos ao uso da cocaína - transtorno psicóti\
-          co|||
-          F146|Transtornos mentais e comportamentais devidos ao uso da cocaína - síndrome amnésica|\
-          ||
-          F147|Transtornos mentais e comportamentais devidos ao uso da cocaína - transtorno psicóti\
-          co residual ou de instalação tardia|||
+          F132|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos -\
+           síndrome de dependência|||
+          F133|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos -\
+           síndrome [estado] de abstinência|||
+          F134|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos -\
+           síndrome de abstinência com delirium|||
+          F135|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos -\
+           transtorno psicótico|||
+          F136|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos -\
+           síndrome amnésica|||
+          F137|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos -\
+           transtorno psicótico residual ou de instalação tardia|||
+          F138|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos -\
+           outros transtornos mentais ou comportamentais|||
+          F139|Transtornos mentais e comportamentais devidos ao uso de sedativos e hipnóticos -\
+           transtorno mental ou comportamental não especificado|||
+          F140|Transtornos mentais e comportamentais devidos ao uso da cocaína - intoxicação\
+           aguda|||
+          F141|Transtornos mentais e comportamentais devidos ao uso da cocaína - uso nocivo para a\
+           saúde|||
+          F142|Transtornos mentais e comportamentais devidos ao uso da cocaína - síndrome de\
+           dependência|||
+          F143|Transtornos mentais e comportamentais devidos ao uso da cocaína - síndrome [estado]\
+           de abstinência|||
+          F144|Transtornos mentais e comportamentais devidos ao uso da cocaína - síndrome de\
+           abstinência com delirium|||
+          F145|Transtornos mentais e comportamentais devidos ao uso da cocaína - transtorno\
+           psicótico|||
+          F146|Transtornos mentais e comportamentais devidos ao uso da cocaína - síndrome\
+           amnésica|||
+          F147|Transtornos mentais e comportamentais devidos ao uso da cocaína - transtorno\
+           psicótico residual ou de instalação tardia|||
           F148|Transtornos mentais e comportamentais devidos ao uso da cocaína - outros transtornos\
            mentais ou comportamentais|||
-          F149|Transtornos mentais e comportamentais devidos ao uso da cocaína - transtorno mental \
-          ou comportamental não especificado|||
-          F150|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes, inclusi\
-          ve a cafeína - intoxicação aguda|||
-          F151|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes, inclusi\
-          ve a cafeína - uso nocivo para a saúde|||
-          F152|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes, inclusi\
-          ve a cafeína - síndrome de dependência|||
-          F153|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes, inclusi\
-          ve a cafeína - síndrome [estado] de abstinência|||
-          F154|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes, inclusi\
-          ve a cafeína - síndrome de abstinência com delirium|||
-          F155|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes, inclusi\
-          ve a cafeína - transtorno psicótico|||
-          F156|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes, inclusi\
-          ve a cafeína - síndrome amnésica|||
-          F157|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes, inclusi\
-          ve a cafeína - transtorno psicótico residual ou de instalação tardia|||
-          F158|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes, inclusi\
-          ve a cafeína - outros transtornos mentais ou comportamentais|||
-          F159|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes, inclusi\
-          ve a cafeína - transtorno mental ou comportamental não especificado|||
-          F160|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - intoxicação a\
-          guda|||
-          F161|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - uso nocivo pa\
-          ra a saúde|||
-          F162|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - síndrome de d\
-          ependência|||
-          F163|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - síndrome [est\
-          ado] de abstinência|||
-          F164|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - síndrome de a\
-          bstinência com delirium|||
-          F165|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - transtorno ps\
-          icótico|||
-          F166|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - síndrome amné\
-          sica|||
-          F167|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - transtorno ps\
-          icótico residual ou de instalação tardia|||
-          F168|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - outros transt\
-          ornos mentais ou comportamentais|||
-          F169|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - transtorno me\
-          ntal ou comportamental não especificado|||
+          F149|Transtornos mentais e comportamentais devidos ao uso da cocaína - transtorno mental\
+           ou comportamental não especificado|||
+          F150|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes,\
+           inclusive a cafeína - intoxicação aguda|||
+          F151|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes,\
+           inclusive a cafeína - uso nocivo para a saúde|||
+          F152|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes,\
+           inclusive a cafeína - síndrome de dependência|||
+          F153|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes,\
+           inclusive a cafeína - síndrome [estado] de abstinência|||
+          F154|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes,\
+           inclusive a cafeína - síndrome de abstinência com delirium|||
+          F155|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes,\
+           inclusive a cafeína - transtorno psicótico|||
+          F156|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes,\
+           inclusive a cafeína - síndrome amnésica|||
+          F157|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes,\
+           inclusive a cafeína - transtorno psicótico residual ou de instalação tardia|||
+          F158|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes,\
+           inclusive a cafeína - outros transtornos mentais ou comportamentais|||
+          F159|Transtornos mentais e comportamentais devidos ao uso de outros estimulantes,\
+           inclusive a cafeína - transtorno mental ou comportamental não especificado|||
+          F160|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - intoxicação\
+           aguda|||
+          F161|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - uso nocivo\
+           para a saúde|||
+          F162|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - síndrome de\
+           dependência|||
+          F163|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - síndrome\
+           [estado] de abstinência|||
+          F164|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - síndrome de\
+           abstinência com delirium|||
+          F165|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - transtorno\
+           psicótico|||
+          F166|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - síndrome\
+           amnésica|||
+          F167|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - transtorno\
+           psicótico residual ou de instalação tardia|||
+          F168|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - outros\
+           transtornos mentais ou comportamentais|||
+          F169|Transtornos mentais e comportamentais devidos ao uso de alucinógenos - transtorno\
+           mental ou comportamental não especificado|||
           F170|Transtornos mentais e comportamentais devidos ao uso de fumo - intoxicação aguda|||
-          F171|Transtornos mentais e comportamentais devidos ao uso de fumo - uso nocivo para a saú\
-          de|||
-          F172|Transtornos mentais e comportamentais devidos ao uso de fumo - síndrome de dependênc\
-          ia|||
-          F173|Transtornos mentais e comportamentais devidos ao uso de fumo - síndrome [estado] de \
-          abstinência|||
-          F174|Transtornos mentais e comportamentais devidos ao uso de fumo - síndrome de abstinênc\
-          ia com delirium|||
-          F175|Transtornos mentais e comportamentais devidos ao uso de fumo - transtorno psicótico|\
-          ||
+          F171|Transtornos mentais e comportamentais devidos ao uso de fumo - uso nocivo para a\
+           saúde|||
+          F172|Transtornos mentais e comportamentais devidos ao uso de fumo - síndrome de\
+           dependência|||
+          F173|Transtornos mentais e comportamentais devidos ao uso de fumo - síndrome [estado] de\
+           abstinência|||
+          F174|Transtornos mentais e comportamentais devidos ao uso de fumo - síndrome de\
+           abstinência com delirium|||
+          F175|Transtornos mentais e comportamentais devidos ao uso de fumo - transtorno\
+           psicótico|||
           F176|Transtornos mentais e comportamentais devidos ao uso de fumo - síndrome amnésica|||
-          F177|Transtornos mentais e comportamentais devidos ao uso de fumo - transtorno psicótico \
-          residual ou de instalação tardia|||
-          F178|Transtornos mentais e comportamentais devidos ao uso de fumo - outros transtornos me\
-          ntais ou comportamentais|||
-          F179|Transtornos mentais e comportamentais devidos ao uso de fumo - transtorno mental ou \
-          comportamental não especificado|||
-          F180|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis - intoxic\
-          ação aguda|||
+          F177|Transtornos mentais e comportamentais devidos ao uso de fumo - transtorno psicótico\
+           residual ou de instalação tardia|||
+          F178|Transtornos mentais e comportamentais devidos ao uso de fumo - outros transtornos\
+           mentais ou comportamentais|||
+          F179|Transtornos mentais e comportamentais devidos ao uso de fumo - transtorno mental ou\
+           comportamental não especificado|||
+          F180|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis -\
+           intoxicação aguda|||
           """,
           """
-          F181|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis - uso noc\
-          ivo para a saúde|||
-          F182|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis - síndrom\
-          e de dependência|||
-          F183|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis - síndrom\
-          e [estado] de abstinência|||
-          F184|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis - síndrom\
-          e de abstinência com delirium|||
-          F185|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis - transto\
-          rno psicótico|||
-          F186|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis - síndrom\
-          e amnésica|||
-          F187|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis - transto\
-          rno psicótico residual ou de instalação tardia|||
-          F188|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis - outros \
-          transtornos mentais ou comportamentais|||
-          F189|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis - transto\
-          rno mental ou comportamental não especificado|||
+          F181|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis - uso\
+           nocivo para a saúde|||
+          F182|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis -\
+           síndrome de dependência|||
+          F183|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis -\
+           síndrome [estado] de abstinência|||
+          F184|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis -\
+           síndrome de abstinência com delirium|||
+          F185|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis -\
+           transtorno psicótico|||
+          F186|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis -\
+           síndrome amnésica|||
+          F187|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis -\
+           transtorno psicótico residual ou de instalação tardia|||
+          F188|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis - outros\
+           transtornos mentais ou comportamentais|||
+          F189|Transtornos mentais e comportamentais devidos ao uso de solventes voláteis -\
+           transtorno mental ou comportamental não especificado|||
           F190|Transtornos mentais e comportamentais devidos ao uso de múltiplas drogas e ao uso de\
            outras substâncias psicoativas - intoxicação aguda|||
           F191|Transtornos mentais e comportamentais devidos ao uso de múltiplas drogas e ao uso de\
@@ -2384,8 +2392,8 @@ final class Cid10Cid10Data {
           F196|Transtornos mentais e comportamentais devidos ao uso de múltiplas drogas e ao uso de\
            outras substâncias psicoativas - síndrome amnésica|||
           F197|Transtornos mentais e comportamentais devidos ao uso de múltiplas drogas e ao uso de\
-           outras substâncias psicoativas - transtorno psicótico residual ou de instalação tardia||\
-          |
+           outras substâncias psicoativas - transtorno psicótico residual ou de instalação\
+           tardia|||
           F198|Transtornos mentais e comportamentais devidos ao uso de múltiplas drogas e ao uso de\
            outras substâncias psicoativas - outros transtornos mentais ou comportamentais|||
           F199|Transtornos mentais e comportamentais devidos ao uso de múltiplas drogas e ao uso de\
@@ -2426,10 +2434,10 @@ final class Cid10Cid10Data {
           F311|Transtorno afetivo bipolar, episódio atual maníaco sem sintomas psicóticos|||
           F312|Transtorno afetivo bipolar, episódio atual maníaco com sintomas psicóticos|||
           F313|Transtorno afetivo bipolar, episódio atual depressivo leve ou moderado|||
-          F314|Transtorno afetivo bipolar, episódio atual depressivo grave sem sintomas psicóticos|\
-          ||
-          F315|Transtorno afetivo bipolar, episódio atual depressivo grave com sintomas psicóticos|\
-          ||
+          F314|Transtorno afetivo bipolar, episódio atual depressivo grave sem sintomas\
+           psicóticos|||
+          F315|Transtorno afetivo bipolar, episódio atual depressivo grave com sintomas\
+           psicóticos|||
           F316|Transtorno afetivo bipolar, episódio atual misto|||
           F317|Transtorno afetivo bipolar, atualmente em remissão|||
           F318|Outros transtornos afetivos bipolares|||
@@ -2466,10 +2474,10 @@ final class Cid10Cid10Data {
           F413|Outros transtornos ansiosos mistos|||
           F418|Outros transtornos ansiosos especificados|||
           F419|Transtorno ansioso não especificado|||
-          F420|Transtorno obsessivo-compulsivo com predominância de idéias ou de ruminações obsessi\
-          vas|||
-          F421|Transtorno obsessivo-compulsivo com predominância de comportamentos compulsivos [rit\
-          uais obsessivos]|||
+          F420|Transtorno obsessivo-compulsivo com predominância de idéias ou de ruminações\
+           obsessivas|||
+          F421|Transtorno obsessivo-compulsivo com predominância de comportamentos compulsivos\
+           [rituais obsessivos]|||
           F422|Transtorno obsessivo-compulsivo, forma mista, com idéias obsessivas e comportamentos\
            compulsivos|||
           F428|Outros transtornos obsessivo-compulsivos|||
@@ -2526,18 +2534,18 @@ final class Cid10Cid10Data {
           F527|Apetite sexual excessivo|||N
           F528|Outras disfunções sexuais não devidas a transtorno ou à doença orgânica|||N
           F529|Disfunção sexual não devida a transtorno ou à doença orgânica, não especificada|||N
-          F530|Transtornos mentais e comportamentais leves associados ao puerpério não classificado\
-          s em outra parte||F|
-          F531|Transtornos mentais e comportamentais graves associados ao puerpério não classificad\
-          os em outra parte||F|
-          F538|Outros transtornos mentais e comportamentais associados ao puerpério não classificad\
-          os em outra parte||F|
+          F530|Transtornos mentais e comportamentais leves associados ao puerpério não\
+           classificados em outra parte||F|
+          F531|Transtornos mentais e comportamentais graves associados ao puerpério não\
+           classificados em outra parte||F|
+          F538|Outros transtornos mentais e comportamentais associados ao puerpério não\
+           classificados em outra parte||F|
           F539|Transtorno mental e comportamental associado ao puerpério, não especificado||F|
-          F54|Fatores psicológicos ou comportamentais associados a doença ou a transtornos classifi\
-          cados em outra parte|||
+          F54|Fatores psicológicos ou comportamentais associados a doença ou a transtornos\
+           classificados em outra parte|||
           F55|Abuso de substâncias que não produzem dependência|||
-          F59|Síndromes comportamentais associados a transtornos das funções fisiológicas e a fator\
-          es físicos, não especificadas|||
+          F59|Síndromes comportamentais associados a transtornos das funções fisiológicas e a\
+           fatores físicos, não especificadas|||
           F600|Personalidade paranóica|||N
           F601|Personalidade esquizóide|||N
           F602|Personalidade dissocial|||N
@@ -2579,44 +2587,44 @@ final class Cid10Cid10Data {
           F668|Outros transtornos do desenvolvimento psicossexual|||N
           F669|Transtorno do desenvolvimento sexual, não especificado|||N
           F680|Sintomas físicos aumentados por fatores psicológicos|||N
-          F681|Produção deliberada ou simulação de sintomas ou de incapacidades, físicas ou psicoló\
-          gicas [transtorno fictício]|||N
+          F681|Produção deliberada ou simulação de sintomas ou de incapacidades, físicas ou\
+           psicológicas [transtorno fictício]|||N
           F688|Outros transtornos especificados da personalidade e do comportamento do adulto|||N
           F69|Transtorno da personalidade e do comportamento do adulto, não especificado|||N
-          F700|Retardo mental leve - menção de ausência de ou de comprometimento mínimo do comporta\
-          mento|||
-          F701|Retardo mental leve - comprometimento significativo do comportamento, requerendo vig\
-          ilância ou tratamento|||
+          F700|Retardo mental leve - menção de ausência de ou de comprometimento mínimo do\
+           comportamento|||
+          F701|Retardo mental leve - comprometimento significativo do comportamento, requerendo\
+           vigilância ou tratamento|||
           F708|Retardo mental leve - outros comprometimentos do comportamento|||
           F709|Retardo mental leve - sem menção de comprometimento do comportamento|||
-          F710|Retardo mental moderado - menção de ausência de ou de comprometimento mínimo do comp\
-          ortamento|||
+          F710|Retardo mental moderado - menção de ausência de ou de comprometimento mínimo do\
+           comportamento|||
           F711|Retardo mental moderado - comprometimento significativo do comportamento, requerendo\
            vigilância ou tratamento|||
           F718|Retardo mental moderado - outros comprometimentos do comportamento|||
           F719|Retardo mental moderado - sem menção de comprometimento do comportamento|||
-          F720|Retardo mental grave - menção de ausência de ou de comprometimento mínimo do comport\
-          amento|||
-          F721|Retardo mental grave - comprometimento significativo do comportamento, requerendo vi\
-          gilância ou tratamento|||
+          F720|Retardo mental grave - menção de ausência de ou de comprometimento mínimo do\
+           comportamento|||
+          F721|Retardo mental grave - comprometimento significativo do comportamento, requerendo\
+           vigilância ou tratamento|||
           F728|Retardo mental grave - outros comprometimentos do comportamento|||
           F729|Retardo mental grave - sem menção de comprometimento do comportamento|||
-          F730|Retardo mental profundo - menção de ausência de ou de comprometimento mínimo do comp\
-          ortamento|||
+          F730|Retardo mental profundo - menção de ausência de ou de comprometimento mínimo do\
+           comportamento|||
           F731|Retardo mental profundo - comprometimento significativo do comportamento, requerendo\
            vigilância ou tratamento|||
           F738|Retardo mental profundo - outros comprometimentos do comportamento|||
           F739|Retardo mental profundo - sem menção de comprometimento do comportamento|||
-          F780|Outro retardo mental - menção de ausência de ou de comprometimento mínimo do comport\
-          amento|||
-          F781|Outro retardo mental - comprometimento significativo do comportamento, requerendo vi\
-          gilância ou tratamento|||
+          F780|Outro retardo mental - menção de ausência de ou de comprometimento mínimo do\
+           comportamento|||
+          F781|Outro retardo mental - comprometimento significativo do comportamento, requerendo\
+           vigilância ou tratamento|||
           F788|Outro retardo mental - outros comprometimentos do comportamento|||
           F789|Outro retardo mental - sem menção de comprometimento do comportamento|||
           F790|Retardo mental não especificado - menção de ausência de ou de comprometimento mínimo\
            do comportamento|||
-          F791|Retardo mental não especificado - comprometimento significativo do comportamento, re\
-          querendo vigilância ou tratamento|||
+          F791|Retardo mental não especificado - comprometimento significativo do comportamento,\
+           requerendo vigilância ou tratamento|||
           F798|Retardo mental não especificado - outros comprometimentos do comportamento|||
           F799|Retardo mental não especificado - sem menção de comprometimento do comportamento|||
           F800|Transtorno específico da articulação da fala|||
@@ -2637,8 +2645,8 @@ final class Cid10Cid10Data {
           F841|Autismo atípico|||
           F842|Síndrome de Rett|||
           F843|Outro transtorno desintegrativo da infância|||
-          F844|Transtorno com hipercinesia associada a retardo mental e a movimentos estereotipados\
-          |||
+          F844|Transtorno com hipercinesia associada a retardo mental e a movimentos\
+           estereotipados|||
           F845|Síndrome de Asperger|||
           F848|Outros transtornos globais do desenvolvimento|||
           F849|Transtornos globais não especificados do desenvolvimento|||
@@ -2680,10 +2688,10 @@ final class Cid10Cid10Data {
           F984|Estereotipias motoras|||N
           F985|Gagueira [tartamudez]|||N
           F986|Linguagem precipitada|||N
-          F988|Outros transtornos comportamentais e emocionais especificados com início habitualmen\
-          te na infância ou adolescência|||N
-          F989|Transtornos comportamentais e emocionais não especificados com início habitualmente \
-          na infância ou adolescência|||N
+          F988|Outros transtornos comportamentais e emocionais especificados com início\
+           habitualmente na infância ou adolescência|||N
+          F989|Transtornos comportamentais e emocionais não especificados com início habitualmente\
+           na infância ou adolescência|||N
           F99|Transtorno mental não especificado em outra parte|||
           G000|Meningite por Haemophilus|||
           G001|Meningite pneumocócica|||
@@ -2694,8 +2702,8 @@ final class Cid10Cid10Data {
           G01|Meningite em doenças bacterianas classificadas em outra parte|*||
           G020|Meningite em doenças virais classificadas em outra parte|*||
           G021|Meningite em micoses|*||
-          G028|Meningite em outras doenças infecciosas e parasitárias classificadas em outra parte|\
-          *||
+          G028|Meningite em outras doenças infecciosas e parasitárias classificadas em outra\
+           parte|*||
           G030|Meningite não-piogênica|||
           G031|Meningite crônica|||
           G032|Meningite recorrente benigna [Mollaret]|||
@@ -2706,19 +2714,19 @@ final class Cid10Cid10Data {
           G042|Meningoencefalite e meningomielite bacterianas não classificadas em outra parte|||
           G048|Outras encefalites, mielites e encefalomielites|||
           G049|Encefalite, mielite e encefalomielite não especificada|||
-          G050|Encefalite, mielite e encefalomielite em doenças bacterianas classificadas em outra \
-          parte|*||
-          G051|Encefalite, mielite e encefalomielite em doenças virais classificadas em outra parte\
-          |*||
-          G052|Encefalite, mielite e encefalomielite em outras doenças infecciosas e parasitárias c\
-          lassificadas em outra parte|*||
-          G058|Encefalite, mielite e encefalomielite em outras doenças classificadas em outra parte\
-          |*||
+          G050|Encefalite, mielite e encefalomielite em doenças bacterianas classificadas em outra\
+           parte|*||
+          G051|Encefalite, mielite e encefalomielite em doenças virais classificadas em outra\
+           parte|*||
+          G052|Encefalite, mielite e encefalomielite em outras doenças infecciosas e parasitárias\
+           classificadas em outra parte|*||
+          G058|Encefalite, mielite e encefalomielite em outras doenças classificadas em outra\
+           parte|*||
           G060|Abscesso e granuloma intracranianos|||
           G061|Abscesso e granuloma intra-raquidianos|||
           G062|Abscesso extradural e subdural não especificados|||
-          G07|Abscesso e granuloma intracranianos e intraspinais em doenças classificadas em outra \
-          parte|*||
+          G07|Abscesso e granuloma intracranianos e intraspinais em doenças classificadas em outra\
+           parte|*||
           G08|Flebite e tromboflebite intracranianas e intra-raquidianas|||
           G09|Seqüelas de doenças inflamatórias do sistema nervoso central|||
           G10|Doença de Huntington|||
@@ -2738,8 +2746,8 @@ final class Cid10Cid10Data {
           G131|Outra atrofia sistêmica que afeta primariamente o sistema nervoso central em doenças\
            neoplásicas|*||
           G132|Atrofia sistêmica que afeta primariamente o sistema nervoso central no mixedema|*||
-          G138|Atrofia sistêmica que afeta primariamente o sistema nervoso central em outras doença\
-          s classificadas em outra parte|*||
+          G138|Atrofia sistêmica que afeta primariamente o sistema nervoso central em outras\
+           doenças classificadas em outra parte|*||
           G20|Doença de Parkinson|||
           G210|Síndrome maligna dos neurolépticos|||
           G211|Outras formas de parkinsonismo secundário induzido por drogas|||
@@ -2770,8 +2778,8 @@ final class Cid10Cid10Data {
           G256|Tiques induzidos por droga e outros tipos de origem orgânica|||
           G258|Outras doenças extrapiramidais e transtornos dos movimentos, especificados|||
           G259|Doenças extrapiramidais e transtornos dos movimentos, não especificados|||
-          G26|Doenças extrapiramidais e transtornos dos movimentos em doenças classificadas em outr\
-          a parte|*||
+          G26|Doenças extrapiramidais e transtornos dos movimentos em doenças classificadas em\
+           outra parte|*||
           G300|Doença de Alzheimer de início precoce|||
           G301|Doença de Alzheimer de início tardio|||
           G308|Outras formas de doença de Alzheimer|||
@@ -2781,10 +2789,10 @@ final class Cid10Cid10Data {
           G312|Degeneração do sistema nervoso devida ao álcool|||
           G318|Outras doenças degenerativas especificadas do sistema nervoso|||
           G319|Doença degenerativa do sistema nervoso, não especificada|||
-          G320|Degeneração combinada subaguda da medula espinal em doenças classificadas em outra p\
-          arte|*||
-          G328|Outros transtornos degenerativos especificados do sistema nervoso em doenças classif\
-          icadas em outra parte|*||
+          G320|Degeneração combinada subaguda da medula espinal em doenças classificadas em outra\
+           parte|*||
+          G328|Outros transtornos degenerativos especificados do sistema nervoso em doenças\
+           classificadas em outra parte|*||
           G35|Esclerose múltipla|||
           G360|Neuromielite óptica [doença de Devic]|||
           G361|Leucoencefalite hemorrágica aguda e subaguda [Hurst]|||
@@ -2798,8 +2806,8 @@ final class Cid10Cid10Data {
           G375|Esclerose concêntrica [Baló]|||
           G378|Outras doenças desmielinizantes especificadas do sistema nervoso central|||
           G379|Doença desmielinizante do sistema nervoso central, não especificada|||
-          G400|Epilepsia e síndromes epilépticas idiopáticas definidas por sua localização (focal) \
-          (parcial) com crises de início focal|||
+          G400|Epilepsia e síndromes epilépticas idiopáticas definidas por sua localização (focal)\
+           (parcial) com crises de início focal|||
           G401|Epilepsia e síndromes epilépticas sintomáticas definidas por sua localização (focal)\
            (parcial) com crises parciais simples|||
           G402|Epilepsia e síndromes epilépticas sintomáticas definidas por sua localização (focal)\
@@ -2870,12 +2878,12 @@ final class Cid10Cid10Data {
           G528|Transtornos de outros nervos cranianos especificados|||
           G529|Transtorno de nervo craniano não especificado|||
           G530|Nevralgia pós-zoster|*||
-          G531|Paralisias de múltiplos nervos cranianos em doenças infecciosas e parasitárias class\
-          ificadas em outra parte|*||
+          G531|Paralisias de múltiplos nervos cranianos em doenças infecciosas e parasitárias\
+           classificadas em outra parte|*||
           G532|Paralisias de múltiplos nervos cranianos na sarcoidose|*||
           G533|Paralisias de múltiplos nervos cranianos em doenças neoplásicas|*||
-          G538|Outros transtornos de nervos cranianos em outras doenças classificadas em outra part\
-          e|*||
+          G538|Outros transtornos de nervos cranianos em outras doenças classificadas em outra\
+           parte|*||
           G540|Transtornos do plexo braquial|||N
           G541|Transtornos do plexo lombossacral|||N
           G542|Transtornos das raízes cervicais não classificadas em outra parte|||N
@@ -2887,12 +2895,12 @@ final class Cid10Cid10Data {
           G548|Outros transtornos das raízes e dos plexos nervosos|||N
           G549|Transtorno não especificado das raízes e dos plexos nervosos|||N
           G550|Compressões das raízes e dos plexos nervosos em doenças neoplásicas|*||
-          G551|Compressões das raízes e dos plexos nervosos em transtornos dos discos intervertebra\
-          is|*||
+          G551|Compressões das raízes e dos plexos nervosos em transtornos dos discos\
+           intervertebrais|*||
           G552|Compressões das raízes e dos plexos nervosos na espondilose|*||
           G553|Compressões das raízes e dos plexos nervosos em outras dorsopatias|*||
-          G558|Compressões das raízes e dos plexos nervosos em outras doenças classificadas em outr\
-          a parte|*||
+          G558|Compressões das raízes e dos plexos nervosos em outras doenças classificadas em\
+           outra parte|*||
           G560|Síndrome do túnel do carpo|||N
           G561|Outras lesões do nervo mediano|||N
           G562|Lesões do nervo cubital [ulnar]|||N
@@ -2930,7 +2938,8 @@ final class Cid10Cid10Data {
           G622|Polineuropatia devida a outros agentes tóxicos|||
           G628|Outras polineuropatias especificadas|||
           G629|Polineuropatia não especificada|||
-          G630|Polineuropatia em doenças infecciosas e parasitárias classificadas em outra parte|*||
+          G630|Polineuropatia em doenças infecciosas e parasitárias classificadas em outra\
+           parte|*||
           G631|Polineuropatia em doenças neoplásicas|*||
           G632|Polineuropatia diabética|*||
           G633|Polineuropatia em outras doenças endócrinas e metabólicas|*||
@@ -3015,8 +3024,8 @@ final class Cid10Cid10Data {
           G940|Hidrocefalia em doenças infecciosas e parasitárias classificadas em outra parte|*||
           G941|Hidrocefalia em doenças neoplásicas|*||
           G942|Hidrocefalia em outras doenças classificadas em outra parte|*||
-          G948|Outros transtornos encefálicos especificados em doenças classificadas em outra parte\
-          |*||
+          G948|Outros transtornos encefálicos especificados em doenças classificadas em outra\
+           parte|*||
           G950|Siringomielia e siringobulbia|||
           G951|Mielopatias vasculares|||
           G952|Compressão não especificada de medula espinal|||
@@ -3033,11 +3042,11 @@ final class Cid10Cid10Data {
           G979|Transtorno pós-procedimento do sistema nervoso, não especificado|||
           G98|Outros transtornos do sistema nervoso não classificados em outra parte|||
           G990|Neuropatia autonômica em doenças endócrinas e metabólicas|*||
-          G991|Outros transtornos do sistema nervoso autônomo em doenças classificadas em outra par\
-          te|*||
+          G991|Outros transtornos do sistema nervoso autônomo em doenças classificadas em outra\
+           parte|*||
           G992|Mielopatia em doenças classificadas em outra parte|*||
-          G998|Outros transtornos especificados do sistema nervoso em doenças classificadas em outr\
-          a parte|*||
+          G998|Outros transtornos especificados do sistema nervoso em doenças classificadas em\
+           outra parte|*||
           H000|Hordéolo e outras inflamações profundas das pálpebras|||N
           H001|Calázio|||N
           H010|Blefarite|||N
@@ -3055,8 +3064,8 @@ final class Cid10Cid10Data {
           H028|Outros transtornos especificados das pálpebras|||N
           H029|Transtorno não especificado da pálpebra|||N
           H030|Infestação parasitária da pálpebra em doenças classificadas em outra parte|*||
-          H031|Comprometimento da pálpebra em outras doenças infecciosas classificadas em outra par\
-          te|*||
+          H031|Comprometimento da pálpebra em outras doenças infecciosas classificadas em outra\
+           parte|*||
           H038|Comprometimento da pálpebra em outras doenças classificadas em outras partes|*||
           H040|Dacrioadenite|||N
           H041|Outros transtornos da glândula lacrimal|||N
@@ -3126,11 +3135,11 @@ final class Cid10Cid10Data {
           H189|Transtorno não especificado da córnea|||N
           H190|Esclerite e episclerite em doenças classificadas em outra parte|*||
           H191|Ceratite e ceratoconjuntivite pelo vírus do herpes simples|*||
-          H192|Ceratite e ceratoconjuntivite em outras doenças infecciosas e parasitárias classific\
-          adas em outra parte|*||
+          H192|Ceratite e ceratoconjuntivite em outras doenças infecciosas e parasitárias\
+           classificadas em outra parte|*||
           H193|Ceratite e ceratoconjuntivite em outras doenças classificadas em outra parte|*||
-          H198|Outros transtornos de esclerótica e da córnea em doenças classificadas em outra part\
-          e|*||
+          H198|Outros transtornos de esclerótica e da córnea em doenças classificadas em outra\
+           parte|*||
           H200|Iridociclite aguda e subaguda|||N
           H201|Iridociclite crônica|||N
           H202|Iridociclite induzida pelo cristalino|||N
@@ -3146,8 +3155,8 @@ final class Cid10Cid10Data {
           H219|Transtorno não especificado da íris e do corpo ciliar|||N
           H220|Iridociclite em doenças infecciosas e parasitárias classificadas em outra parte|*||
           H221|Iridociclite em outras doenças classificadas em outra parte|*||
-          H228|Outros transtornos da íris e do corpo ciliar em doenças classificadas em outra parte\
-          |*||
+          H228|Outros transtornos da íris e do corpo ciliar em doenças classificadas em outra\
+           parte|*||
           H250|Catarata senil incipiente|||N
           H251|Catarata senil nuclear|||N
           H252|Catarata senil tipo Morgagni|||N
@@ -3180,8 +3189,8 @@ final class Cid10Cid10Data {
           H314|Descolamento da coróide|||N
           H318|Outros transtornos especificados da coróide|||N
           H319|Transtorno não especificado da coróide|||N
-          H320|Inflamação coriorretiniana em doenças infecciosas e parasitárias classificadas em ou\
-          tra parte|*||
+          H320|Inflamação coriorretiniana em doenças infecciosas e parasitárias classificadas em\
+           outra parte|*||
           H328|Outros transtornos coriorretinianos em doenças classificadas em outra parte|*||
           H330|Descolamento da retina com defeito retiniano|||N
           H331|Retinosquise e cistos da retina|||N
@@ -3215,8 +3224,8 @@ final class Cid10Cid10Data {
           H406|Glaucoma secundário a drogas|||N
           H408|Outro glaucoma|||N
           H409|Glaucoma não especificado|||N
-          H420|Glaucoma em doenças endócrinas, nutricionais e metabólicas classificadas em outra pa\
-          rte|*||
+          H420|Glaucoma em doenças endócrinas, nutricionais e metabólicas classificadas em outra\
+           parte|*||
           H428|Glaucoma em outras doenças classificadas em outra parte|*||
           H430|Prolapso do humor vítreo|||N
           H431|Hemorragia do humor vítreo|||N
@@ -3236,8 +3245,8 @@ final class Cid10Cid10Data {
           H449|Transtorno não especificado do globo ocular|||
           H450|Hemorragia vítrea em doenças classificadas em outra parte|*||
           H451|Endoftalmite em doenças classificadas em outra parte|*||
-          H458|Outros transtornos do humor vítreo e do globo ocular em doenças classificadas em out\
-          ra parte|*||
+          H458|Outros transtornos do humor vítreo e do globo ocular em doenças classificadas em\
+           outra parte|*||
           H46|Neurite óptica|||N
           H470|Transtornos do nervo óptico não classificados em outra parte|||N
           H471|Papiledema não especificado|||N
@@ -3249,8 +3258,8 @@ final class Cid10Cid10Data {
           H477|Transtornos não especificados das vias ópticas|||N
           H480|Atrofia óptica em doenças classificadas em outra parte|*||
           H481|Neurite retrobulbar em doenças classificadas em outra parte|*||
-          H488|Outros transtornos do nervo óptico e das vias ópticas em doenças classificadas em ou\
-          tra parte|*||
+          H488|Outros transtornos do nervo óptico e das vias ópticas em doenças classificadas em\
+           outra parte|*||
           H490|Paralisia do terceiro par [oculomotor]|||N
           H491|Paralisia do quarto par [troclear]|||N
           H492|Paralisia do sexto par [abducente]|||N
@@ -3304,8 +3313,8 @@ final class Cid10Cid10Data {
           H579|Transtorno não especificado do olho e anexos|||N
           H580|Anomalias da função pupilar em doenças classificadas em outra parte|*||
           H581|Distúrbios visuais em doenças classificadas em outra parte|*||
-          H588|Outros transtornos especificados do olho e anexos em doenças classificadas em outra \
-          parte|*||
+          H588|Outros transtornos especificados do olho e anexos em doenças classificadas em outra\
+           parte|*||
           H590|Ceropatia (bolhosa afácica) subseqüente a cirurgia de catarata|||
           H598|Outros transtornos do olho e anexos pós-procedimentos|||
           H599|Transtorno não especificado do olho e anexos pós-procedimento|||
@@ -3326,8 +3335,8 @@ final class Cid10Cid10Data {
           H620|Otite externa em doenças bacterianas classificadas em outra parte|*||
           H621|Otite externa em doenças virais classificadas em outra parte|*||
           H622|Otite externa em micoses|*||
-          H623|Otite externa em outras doenças infecciosas e parasitárias classificadas em outra pa\
-          rte|*||
+          H623|Otite externa em outras doenças infecciosas e parasitárias classificadas em outra\
+           parte|*||
           H624|Otite externa em outras doenças classificadas em outra parte|*||
           H628|Outros transtornos do ouvido externo em doenças classificadas em outra parte|*||
           H650|Otite média aguda serosa|||
@@ -3373,8 +3382,8 @@ final class Cid10Cid10Data {
           H748|Outros transtornos especificados do ouvido médio e da mastóide|||
           H749|Transtorno não especificado do ouvido médio e da mastóide|||
           H750|Mastoidite em doenças infecciosas e parasitárias classificadas em outra parte|*||
-          H758|Outros transtornos especificados do ouvido médio e da mastóide em doenças classifica\
-          das em outra parte|*||
+          H758|Outros transtornos especificados do ouvido médio e da mastóide em doenças\
+           classificadas em outra parte|*||
           H800|Otosclerose que compromete a janela oval, não-obliterante|||N
           H801|Otosclerose que compromete a janela oval, obliterante|||N
           H802|Otosclerose da cóclea|||N
@@ -3395,16 +3404,16 @@ final class Cid10Cid10Data {
           H838|Outros transtornos especificados do ouvido interno|||N
           H839|Transtorno não especificado do ouvido interno|||N
           H900|Perda de audição bilateral devida a transtorno de condução|||N
-          H901|Perda de audição unilateral por transtorno de condução, sem restrição de audição con\
-          tralateral|||N
+          H901|Perda de audição unilateral por transtorno de condução, sem restrição de audição\
+           contralateral|||N
           H902|Perda não especificada de audição devida a transtorno de condução|||N
           H903|Perda de audição bilateral neuro-sensorial|||N
-          H904|Perda de audição unilateral neuro-sensorial, sem restrição de audição contralateral|\
-          ||N
+          H904|Perda de audição unilateral neuro-sensorial, sem restrição de audição\
+           contralateral|||N
           H905|Perda de audição neuro-sensorial não especificada|||N
           H906|Perda de audição bilateral mista, de condução e neuro-sensorial|||N
-          H907|Perda de audição unilateral mista, de condução e neuro-sensorial, sem restrição de a\
-          udição contralateral|||N
+          H907|Perda de audição unilateral mista, de condução e neuro-sensorial, sem restrição de\
+           audição contralateral|||N
           H908|Perda de audição mista, de condução e neuro-sensorial, não especificada|||N
           H910|Perda de audição ototóxica|||N
           H911|Presbiacusia|||N
@@ -3421,10 +3430,10 @@ final class Cid10Cid10Data {
           H933|Transtornos do nervo acústico|||N
           H938|Outros transtornos especificados do ouvido|||N
           H939|Transtorno não especificado do ouvido|||N
-          H940|Neurite acústica em doenças infecciosas e parasitárias classificadas em outra parte|\
-          *||
-          H948|Outros transtornos especificados do ouvido em doenças classificadas em outra parte|*\
-          ||
+          H940|Neurite acústica em doenças infecciosas e parasitárias classificadas em outra\
+           parte|*||
+          H948|Outros transtornos especificados do ouvido em doenças classificadas em outra\
+           parte|*||
           H950|Colesteatoma recorrente da cavidade pós-mastoidectomia|||
           H951|Outros transtornos conseqüentes à mastoidectomia|||
           H958|Outros transtornos do ouvido e da apófise mastóide pós-procedimento|||
@@ -3470,8 +3479,8 @@ final class Cid10Cid10Data {
           I129|Doença renal hipertensiva sem insuficiência renal|||
           I130|Doença cardíaca e renal hipertensiva com insuficiência cardíaca (congestiva)|||
           I131|Doença cardíaca e renal hipertensiva com insuficiência renal|||
-          I132|Doença cardíaca e renal hipertensiva com insuficiência cardíaca (congestiva) e insuf\
-          iciência renal|||
+          I132|Doença cardíaca e renal hipertensiva com insuficiência cardíaca (congestiva) e\
+           insuficiência renal|||
           I139|Doença cardíaca e renal hipertensiva, não especificada|||
           I150|Hipertensão renovascular|||
           I151|Hipertensão secundária a outras afecções renais|||
@@ -3493,18 +3502,18 @@ final class Cid10Cid10Data {
           I228|Infarto do miocárdio recorrente de outras localizações|||
           I229|Infarto do miocárdio recorrente de localização não especificada|||
           I230|Hemopericárdio como complicação atual subseqüente ao infarto agudo do miocárdio|||
-          I231|Comunicação interatrial como complicação atual subseqüente ao infarto agudo do miocá\
-          rdio|||
-          I232|Comunicação interventricular como complicação atual subseqüente ao infarto agudo do \
-          miocárdio|||
+          I231|Comunicação interatrial como complicação atual subseqüente ao infarto agudo do\
+           miocárdio|||
+          I232|Comunicação interventricular como complicação atual subseqüente ao infarto agudo do\
+           miocárdio|||
           I233|Ruptura da parede do coração sem ocorrência de hemopericárdio como complicação atual\
            subseqüente ao infarto agudo do miocárdio|||
-          I234|Ruptura de cordoalhas tendíneas como complicação atual subseqüente ao infarto agudo \
-          do miocárdio|||
+          I234|Ruptura de cordoalhas tendíneas como complicação atual subseqüente ao infarto agudo\
+           do miocárdio|||
           I235|Ruptura de músculos papilares como complicação atual subseqüente ao infarto agudo do\
            miocárdio|||
-          I236|Trombose de átrio, aurícula e ventrículo como complicação atual subseqüente ao infar\
-          to agudo do miocárdio|||
+          I236|Trombose de átrio, aurícula e ventrículo como complicação atual subseqüente ao\
+           infarto agudo do miocárdio|||
           I238|Outras complicações atuais subseqüentes ao infarto agudo do miocárdio|||
           I240|Trombose coronária que não resulta em infarto do miocárdio|||
           I241|Síndrome de Dressler|||
@@ -3541,8 +3550,8 @@ final class Cid10Cid10Data {
           I318|Outras doenças especificadas do pericárdio|||
           I319|Doença não especificada do pericárdio|||
           I320|Pericardite em doenças bacterianas classificadas em outra parte|*||
-          I321|Pericardite em outras doenças infecciosas e parasitárias classificadas em outra part\
-          e|*||
+          I321|Pericardite em outras doenças infecciosas e parasitárias classificadas em outra\
+           parte|*||
           I328|Pericardite em outras doenças classificadas em outra parte|*||
           I330|Endocardite infecciosa aguda e subaguda|||
           """,
@@ -3581,8 +3590,8 @@ final class Cid10Cid10Data {
           I409|Miocardite aguda não especificada|||
           I410|Miocardite em doenças bacterianas classificadas em outra parte|*||
           I411|Miocardite em doenças virais classificadas em outra parte|*||
-          I412|Miocardite em outras doenças infecciosas e parasitárias classificadas em outra parte\
-          |*||
+          I412|Miocardite em outras doenças infecciosas e parasitárias classificadas em outra\
+           parte|*||
           I418|Miocardite em outras doenças classificadas em outra parte|*||
           I420|Cardiomiopatia dilatada|||
           I421|Cardiomiopatia obstrutiva hipertrófica|||
@@ -3594,7 +3603,8 @@ final class Cid10Cid10Data {
           I427|Cardiomiopatia devida a drogas e outros agentes externos|||
           I428|Outras cardiomiopatias|||
           I429|Cardiomiopatia não especificada|||
-          I430|Cardiomiopatia em doenças infecciosas e parasitárias classificadas em outra parte|*||
+          I430|Cardiomiopatia em doenças infecciosas e parasitárias classificadas em outra\
+           parte|*||
           I431|Cardiomiopatia em doenças metabólicas|*||
           I432|Cardiomiopatia em doenças nutricionais|*||
           I438|Cardiomiopatia em outras doenças classificadas em outra parte|*||
@@ -3672,12 +3682,12 @@ final class Cid10Cid10Data {
           I629|Hemorragia intracraniana (não-traumática) não especificada|||
           I630|Infarto cerebral devido a trombose de artérias pré-cerebrais|||
           I631|Infarto cerebral devido a embolia de artérias pré-cerebrais|||
-          I632|Infarto cerebral devido a oclusão ou estenose não especificadas de artérias pré-cere\
-          brais|||
+          I632|Infarto cerebral devido a oclusão ou estenose não especificadas de artérias\
+           pré-cerebrais|||
           I633|Infarto cerebral devido a trombose de artérias cerebrais|||
           I634|Infarto cerebral devido a embolia de artérias cerebrais|||
-          I635|Infarto cerebral devido a oclusão ou estenose não especificadas de artérias cerebrai\
-          s|||
+          I635|Infarto cerebral devido a oclusão ou estenose não especificadas de artérias\
+           cerebrais|||
           I636|Infarto cerebral devido a trombose venosa cerebral não-piogênica|||
           I638|Outros infartos cerebrais|||
           I639|Infarto cerebral não especificado|||
@@ -3713,8 +3723,8 @@ final class Cid10Cid10Data {
           I691|Seqüelas de hemorragia intracerebral|||
           I692|Seqüelas de outras hemorragias intracranianas não traumáticas|||
           I693|Seqüelas de infarto cerebral|||
-          I694|Seqüelas de acidente vascular cerebral não especificado como hemorrágico ou isquêmic\
-          o|||
+          I694|Seqüelas de acidente vascular cerebral não especificado como hemorrágico ou\
+           isquêmico|||
           I698|Seqüelas de outras doenças cerebrovasculares e das não especificadas|||
           I700|Aterosclerose da aorta|||
           I701|Aterosclerose da artéria renal|||
@@ -3765,8 +3775,8 @@ final class Cid10Cid10Data {
           I790|Aneurisma da aorta em doenças classificadas em outra parte|*||
           I791|Aortite em doenças classificadas em outra parte|*||
           I792|Angiopatia periférica em doenças classificadas em outra parte|*||
-          I798|Outros transtornos das artérias, das arteríolas e dos capilares em doenças classific\
-          adas em outra parte|*||
+          I798|Outros transtornos das artérias, das arteríolas e dos capilares em doenças\
+           classificadas em outra parte|*||
           I800|Flebite e tromboflebite dos vasos superficiais dos membros inferiores|||
           I801|Flebite e tromboflebite da veia femural|||
           I802|Flebite e tromboflebite de outros vasos profundos dos membros inferiores|||
@@ -3813,10 +3823,10 @@ final class Cid10Cid10Data {
           I889|Linfadenite não especificada|||
           I890|Linfedema não classificado em outra parte|||
           I891|Linfangite|||
-          I898|Outros transtornos não-infecciosos, especificados, dos vasos linfáticos e dos gângli\
-          os linfáticos|||
-          I899|Transtornos não-infecciosos dos vasos linfáticos e dos gânglios linfáticos, não espe\
-          cificados|||
+          I898|Outros transtornos não-infecciosos, especificados, dos vasos linfáticos e dos\
+           gânglios linfáticos|||
+          I899|Transtornos não-infecciosos dos vasos linfáticos e dos gânglios linfáticos, não\
+           especificados|||
           I950|Hipotensão idiopática|||
           I951|Hipotensão ortostática|||
           I952|Hipotensão devida a drogas|||
@@ -3825,15 +3835,16 @@ final class Cid10Cid10Data {
           I970|Síndrome pós-cardiotomia|||
           I971|Outros distúrbios funcionais subseqüentes à cirurgia cardíaca|||
           I972|Síndrome do linfedema pós-mastectomia|||
-          I978|Outros transtornos do aparelho circulatório subseqüentes a procedimentos não classif\
-          icados em outra parte|||
-          I979|Transtornos do aparelho circulatório, subseqüentes a procedimento não especificado|||
+          I978|Outros transtornos do aparelho circulatório subseqüentes a procedimentos não\
+           classificados em outra parte|||
+          I979|Transtornos do aparelho circulatório, subseqüentes a procedimento não\
+           especificado|||
           I980|Sífilis cardiovascular|*||
-          I981|Transtornos cardiovasculares em outras doenças infecciosas e parasitárias classifica\
-          das em outra parte|*||
+          I981|Transtornos cardiovasculares em outras doenças infecciosas e parasitárias\
+           classificadas em outra parte|*||
           I982|Varizes esofagianas em doenças classificadas em outra parte|*||
-          I988|Outros transtornos especificados do aparelho circulatório em doenças classificadas e\
-          m outra parte|*||
+          I988|Outros transtornos especificados do aparelho circulatório em doenças classificadas\
+           em outra parte|*||
           I99|Outros transtornos do aparelho circulatório e os não especificados|||
           J00|Nasofaringite aguda [resfriado comum]|||N
           J010|Sinusite maxilar aguda|||
@@ -3859,13 +3870,13 @@ final class Cid10Cid10Data {
           J069|Infecção aguda das vias aéreas superiores não especificada|||N
           J09|Influenza [gripe] devida a vírus identificado da gripe aviária|||
           J100|Influenza com pneumonia devida a outro vírus da influenza [gripe] identificado|||
-          J101|Influenza com outras manifestações respiratórias, devida a outro vírus da influenza \
-          [gripe] identificado|||
-          J108|Influenza com outras manifestações, devida a outro vírus da influenza [gripe] identi\
-          ficado|||
+          J101|Influenza com outras manifestações respiratórias, devida a outro vírus da influenza\
+           [gripe] identificado|||
+          J108|Influenza com outras manifestações, devida a outro vírus da influenza [gripe]\
+           identificado|||
           J110|Influenza [gripe] com pneumonia, devida a vírus não identificado|||
-          J111|Influenza [gripe] com outras manifestações respiratórias, devida a vírus não identif\
-          icado|||
+          J111|Influenza [gripe] com outras manifestações respiratórias, devida a vírus não\
+           identificado|||
           J118|Influenza [gripe] com outras manifestações, devida a vírus não identificado|||
           J120|Pneumonia devida a adenovírus|||
           J121|Pneumonia devida a vírus respiratório sincicial|||
@@ -3954,8 +3965,8 @@ final class Cid10Cid10Data {
           J390|Abscesso retrofaríngeo e parafaríngeo|||
           J391|Outros abscessos da faringe|||
           J392|Outras doenças da faringe|||
-          J393|Reação de hipersensibilidade das vias aéreas superiores de localização não especific\
-          ada|||
+          J393|Reação de hipersensibilidade das vias aéreas superiores de localização não\
+           especificada|||
           J398|Outras doenças especificadas das vias aéreas superiores|||
           J399|Doença não especificada das vias aéreas superiores|||
           J40|Bronquite não especificada como aguda ou crônica|||
@@ -3968,8 +3979,8 @@ final class Cid10Cid10Data {
           J432|Enfisema centrolobular|||
           J438|Outras formas de enfisema|||
           J439|Enfisema não especificado|||
-          J440|Doença pulmonar obstrutiva crônica com infecção respiratória aguda do trato respirat\
-          ório inferior|||
+          J440|Doença pulmonar obstrutiva crônica com infecção respiratória aguda do trato\
+           respiratório inferior|||
           J441|Doença pulmonar obstrutiva crônica com exacerbação aguda não especificada|||
           J448|Outras formas especificadas de doença pulmonar obstrutiva crônica|||
           J449|Doença pulmonar obstrutiva crônica não especificada|||
@@ -4008,15 +4019,16 @@ final class Cid10Cid10Data {
           J679|Pneumonite de hipersensibilidade devida a poeira orgânica não especificada|||
           J680|Bronquite e pneumonite devida a produtos químicos, gases, fumaças e vapores|||
           J681|Edema pulmonar devido a produtos químicos, gases, fumaças e vapores|||
-          J682|Inflamação das vias aéreas superiores devida a produtos químicos, gases, fumaças e v\
-          apores, não classificada em outra parte|||
+          J682|Inflamação das vias aéreas superiores devida a produtos químicos, gases, fumaças e\
+           vapores, não classificada em outra parte|||
           J683|Outras afecções respiratórias agudas e subagudas devidas a produtos químicos, gases,\
            fumaças e vapores|||
-          J684|Afecções respiratórias crônicas devidas a produtos químicos, gases, fumaças e vapore\
-          s|||
-          J688|Outras afecções respiratórias devida a produtos químicos, gases, fumaças e vapores|||
-          J689|Afecção respiratória não especificada devida a produtos químicos, gases, fumaça e va\
-          pores|||
+          J684|Afecções respiratórias crônicas devidas a produtos químicos, gases, fumaças e\
+           vapores|||
+          J688|Outras afecções respiratórias devida a produtos químicos, gases, fumaças e\
+           vapores|||
+          J689|Afecção respiratória não especificada devida a produtos químicos, gases, fumaça e\
+           vapores|||
           J690|Pneumonite devida a alimento ou vômito|||
           J691|Pneumonite devida a óleos e essências|||
           J698|Pneumonite devida a outros sólidos e líquidos|||
@@ -4074,8 +4086,8 @@ final class Cid10Cid10Data {
           J988|Outros transtornos respiratórios especificados|||
           J989|Transtorno respiratório não especificados|||
           J990|Doença pulmonar reumatóide|*||
-          J991|Transtornos respiratórios em outras doenças sistêmicas do tecido conjuntivo classifi\
-          cadas em outra parte|*||
+          J991|Transtornos respiratórios em outras doenças sistêmicas do tecido conjuntivo\
+           classificadas em outra parte|*||
           J998|Transtornos respiratórios em outras doenças classificadas em outra parte|*||
           K000|Anodontia|||N
           K001|Dentes supranumerários|||N
@@ -4138,12 +4150,13 @@ final class Cid10Cid10Data {
           K078|Outras anomalias dentofaciais|||N
           K079|Anomalia dentofacial, sem outra especificação|||N
           K080|Exfoliação dos dentes devida a causas sistêmicas|||N
-          K081|Perda de dentes devida a acidente, extração ou a doenças periodontais localizadas|||N
+          K081|Perda de dentes devida a acidente, extração ou a doenças periodontais\
+           localizadas|||N
           K082|Atrofia do rebordo alveolar sem dentes|||N
           K083|Raiz dentária retida|||N
           K088|Outros transtornos especificados dos dentes e das estruturas de sustentação|||N
-          K089|Transtorno dos dentes e de suas estruturas de sustentação, sem outra especificação||\
-          |N
+          K089|Transtorno dos dentes e de suas estruturas de sustentação, sem outra\
+           especificação|||N
           K090|Cistos odontogênicos de desenvolvimento|||N
           K091|Cistos de desenvolvimento (não-odontogênicos) da região bucal|||N
           K092|Outros cistos das mandíbulas|||N
@@ -4209,8 +4222,8 @@ final class Cid10Cid10Data {
           K255|Úlcera gástrica - crônica ou não especificada com perfuração|||
           K256|Úlcera gástrica - crônica ou não especificada com hemorragia e perfuração|||
           K257|Úlcera gástrica - crônica sem hemorragia ou perfuração|||
-          K259|Úlcera gástrica - não especificada como aguda ou crônica, sem hemorragia ou perfuraç\
-          ão|||
+          K259|Úlcera gástrica - não especificada como aguda ou crônica, sem hemorragia ou\
+           perfuração|||
           K260|Úlcera duodenal - aguda com hemorragia|||
           K261|Úlcera duodenal - aguda com perfuração|||
           K262|Úlcera duodenal - aguda com hemorragia e perfuração|||
@@ -4219,23 +4232,24 @@ final class Cid10Cid10Data {
           K265|Úlcera duodenal - crônica ou não especificada com perfuração|||
           K266|Úlcera duodenal - crônica ou não especificada com hemorragia e perfuração|||
           K267|Úlcera duodenal - crônica sem hemorragia ou perfuração|||
-          K269|Úlcera duodenal - não especificada como aguda ou crônica, sem hemorragia ou perfuraç\
-          ão|||
+          K269|Úlcera duodenal - não especificada como aguda ou crônica, sem hemorragia ou\
+           perfuração|||
           K270|Úlcera péptica de localização não especificada - aguda com hemorragia|||
           K271|Úlcera péptica de localização não especificada - aguda com perfuração|||
-          K272|Úlcera péptica de localização não especificada - aguda com hemorragia e perfuração|||
-          K273|Úlcera péptica de localização não especificada - aguda sem hemorragia ou perfuração|\
-          ||
-          K274|Úlcera péptica de localização não especificada - crônica ou não especificada com hem\
-          orragia|||
-          K275|Úlcera péptica de localização não especificada - crônica ou não especificada com per\
-          furação|||
-          K276|Úlcera péptica de localização não especificada - crônica ou não especificada com hem\
-          orragia e perfuração|||
-          K277|Úlcera péptica de localização não especificada - crônica sem hemorragia ou perfuraçã\
-          o|||
-          K279|Úlcera péptica de localização não especificada - não especificada como aguda ou crôn\
-          ica, sem hemorragia ou perfuração|||
+          K272|Úlcera péptica de localização não especificada - aguda com hemorragia e\
+           perfuração|||
+          K273|Úlcera péptica de localização não especificada - aguda sem hemorragia ou\
+           perfuração|||
+          K274|Úlcera péptica de localização não especificada - crônica ou não especificada com\
+           hemorragia|||
+          K275|Úlcera péptica de localização não especificada - crônica ou não especificada com\
+           perfuração|||
+          K276|Úlcera péptica de localização não especificada - crônica ou não especificada com\
+           hemorragia e perfuração|||
+          K277|Úlcera péptica de localização não especificada - crônica sem hemorragia ou\
+           perfuração|||
+          K279|Úlcera péptica de localização não especificada - não especificada como aguda ou\
+           crônica, sem hemorragia ou perfuração|||
           K280|Úlcera gastrojejunal - aguda com hemorragia|||
           K281|Úlcera gastrojejunal - aguda com perfuração|||
           K282|Úlcera gastrojejunal - aguda com hemorragia e perfuração|||
@@ -4244,8 +4258,8 @@ final class Cid10Cid10Data {
           K285|Úlcera gastrojejunal - crônica ou não especificada com perfuração|||
           K286|Úlcera gastrojejunal - crônica ou não especificada com hemorragia e perfuração|||
           K287|Úlcera gastrojejunal - crônica sem hemorragia ou perfuração|||
-          K289|Úlcera gastrojejunal - não especificada como aguda ou crônica, sem hemorragia ou per\
-          furação|||
+          K289|Úlcera gastrojejunal - não especificada como aguda ou crônica, sem hemorragia ou\
+           perfuração|||
           K290|Gastrite hemorrágica aguda|||
           K291|Outras gastrites agudas|||
           K292|Gastrite alcoólica|||
@@ -4339,12 +4353,12 @@ final class Cid10Cid10Data {
           K571|Doença diverticular do intestino delgado sem perfuração ou abscesso|||
           K572|Doença diverticular do intestino grosso com perfuração e abscesso|||
           K573|Doença diverticular do intestino grosso sem perfuração ou abscesso|||
-          K574|Doença diverticular concomitante dos intestinos delgado e grosso com perfuração e ab\
-          scesso|||
-          K575|Doença diverticular concomitante dos intestinos delgado e grosso sem perfuração ou a\
-          bscesso|||
-          K578|Doença diverticular do intestino, de localização não especificada, com perfuração e \
-          abscesso|||
+          K574|Doença diverticular concomitante dos intestinos delgado e grosso com perfuração e\
+           abscesso|||
+          K575|Doença diverticular concomitante dos intestinos delgado e grosso sem perfuração ou\
+           abscesso|||
+          K578|Doença diverticular do intestino, de localização não especificada, com perfuração e\
+           abscesso|||
           K579|Doença diverticular do intestino, de localização não especificada, sem perfuração ou\
            abscesso|||
           K580|Síndrome do cólon irritável com diarréia|||
@@ -4396,8 +4410,8 @@ final class Cid10Cid10Data {
           K671|Peritonite gonocócica|*||
           K672|Peritonite sifilítica|*||
           K673|Peritonite tuberculosa|*||
-          K678|Outras formas de comprometimento do peritônio em doenças infecciosas classificadas e\
-          m outra parte|*||
+          K678|Outras formas de comprometimento do peritônio em doenças infecciosas classificadas\
+           em outra parte|*||
           K700|Fígado gorduroso alcoólico|||
           K701|Hepatite alcoólica|||
           K702|Fibrose e esclerose alcoólicas do fígado|||
@@ -4446,8 +4460,8 @@ final class Cid10Cid10Data {
           K767|Síndrome hepatorrenal|||
           K768|Outras doenças especificadas do fígado|||
           K769|Doença hepática, sem outra especificação|||
-          K770|Transtornos hepáticos em doenças infecciosas e parasitárias classificadas em outra p\
-          arte|*||
+          K770|Transtornos hepáticos em doenças infecciosas e parasitárias classificadas em outra\
+           parte|*||
           K778|Transtornos hepáticos em outras doenças classificadas em outra parte|*||
           K800|Calculose da vesícula biliar com colicistite aguda|||
           K801|Calculose da vesícula biliar com outras formas de colecistite|||
@@ -4511,11 +4525,11 @@ final class Cid10Cid10Data {
           K922|Hemorragia gastrointestinal, sem outra especificação|||
           K928|Outras doenças especificadas do aparelho digestivo|||
           K929|Doença do aparelho digestivo, sem outra especificação|||
-          K930|Transtornos devido a tuberculose do intestino, do peritônio e dos gânglios do mesent\
-          ério|*||
+          K930|Transtornos devido a tuberculose do intestino, do peritônio e dos gânglios do\
+           mesentério|*||
           K931|Megacólon na doença de Chagas|*||
-          K938|Transtornos de outros órgãos digestivos especificados em doenças classificadas em ou\
-          tra parte|*||
+          K938|Transtornos de outros órgãos digestivos especificados em doenças classificadas em\
+           outra parte|*||
           L00|Síndrome da pele escaldada estafilocócica do recém-nascido|||
           L010|Impetigo [qualquer localização] [qualquer microorganismo]|||N
           L011|Impetiginização de outras dermatoses|||N
@@ -4699,16 +4713,16 @@ final class Cid10Cid10Data {
           L574|Cútis laxa senil|||N
           L575|Granuloma actínico|||N
           L578|Outras alterações da pele devidas a exposição crônica à radiação não-ionizante|||N
-          L579|Alterações da pele devidas a exposição crônica a radiação não-ionizante, não especif\
-          icadas|||N
+          L579|Alterações da pele devidas a exposição crônica a radiação não-ionizante, não\
+           especificadas|||N
           L580|Radiodermatite aguda|||N
           L581|Radiodermatite crônica|||N
           L589|Radiodermatite, não especificada|||N
           L590|Eritema devido ao calor ou ao fogo [dermatite ab igne]|||N
-          L598|Outras afecções especificadas da pele e do tecido subcutâneo relacionadas com a radi\
-          ação|||N
-          L599|Afecções da pele e do tecido subcutâneo relacionadas com a radiação, não especificad\
-          as|||N
+          L598|Outras afecções especificadas da pele e do tecido subcutâneo relacionadas com a\
+           radiação|||N
+          L599|Afecções da pele e do tecido subcutâneo relacionadas com a radiação, não\
+           especificadas|||N
           L600|Unha encravada|||N
           L601|Onicólise|||N
           L602|Onicogrifose|||N
@@ -4858,8 +4872,8 @@ final class Cid10Cid10Data {
           L988|Outras afecções especificadas da pele e do tecido subcutâneo|||N
           L989|Afecções da pele e do tecido subcutâneo, não especificados|||N
           L990|Amiloidose cutânea|*||
-          L998|Outras afecções especificadas da pele e do tecido subcutâneo em doenças classificada\
-          s em outra parte|*||
+          L998|Outras afecções especificadas da pele e do tecido subcutâneo em doenças\
+           classificadas em outra parte|*||
           M000|Artrite e pioliartrite estafilocócicas|||
           M001|Artrite e poliartrite pneumocócicas|||
           M002|Outras artrites e poliartrites estreptocócicas|||
@@ -4872,7 +4886,8 @@ final class Cid10Cid10Data {
           M014|Artrite na rubéola|*||
           M015|Artrite em outras doenças virais classificadas em outra parte|*||
           M016|Artrite em micoses|*||
-          M018|Artrite em outras doenças infecciosas e parasitárias classificadas em outra parte|*||
+          M018|Artrite em outras doenças infecciosas e parasitárias classificadas em outra\
+           parte|*||
           M020|Artropatia pós-derivação intestinal|||
           M021|Artropatia pós-desintérica|||
           M022|Artropatia pós-imunização|||
@@ -4937,8 +4952,8 @@ final class Cid10Cid10Data {
           M138|Outras artrites especificadas|||
           M139|Artrite não especificada|||
           M140|Artropatia gotosa devida a defeitos enzimáticos e a outras doenças hereditárias|*||
-          M141|Artropatia por depósito de cristais em outras doenças metabólicas classificadas em o\
-          utra parte|*||
+          M141|Artropatia por depósito de cristais em outras doenças metabólicas classificadas em\
+           outra parte|*||
           M142|Artropatia diabética|*||
           M143|Dermatoartrite lipóide|*||
           M144|Artropatia na amiloidose|*||
@@ -4972,8 +4987,8 @@ final class Cid10Cid10Data {
           M181|Outras artroses primárias da primeira articulação carpometacarpiana|||
           M182|Artrose pós-traumática bilateral da primeira articulação carpometacarpiana|||
           M183|Outras artroses pós-traumáticas da primeira articulação carpometacarpiana|||
-          M184|Outras cartroses secundárias bilaterais das primeiras articulações carpometacarpiana\
-          s|||
+          M184|Outras cartroses secundárias bilaterais das primeiras articulações\
+           carpometacarpianas|||
           M185|Outras artroses secundárias da primeira articulação carpometacarpiana|||
           M189|Artrose não especificada da primeira articulação carpometacarpiana|||
           M190|Artrose primária de outras articulações|||
@@ -5017,8 +5032,8 @@ final class Cid10Cid10Data {
           M240|Corpo flutuante em articulação|||N
           M241|Outros transtornos das cartilagens articulares|||N
           M242|Transtornos de ligamentos|||N
-          M243|Deslocamento e subluxação patológicas de articulação, não classificada em outra part\
-          e|||N
+          M243|Deslocamento e subluxação patológicas de articulação, não classificada em outra\
+           parte|||N
           M244|Deslocamento e subluxação de articulação recidivantes|||N
           M245|Contratura articular|||N
           M246|Ancilose articular|||N
@@ -5051,8 +5066,8 @@ final class Cid10Cid10Data {
           M318|Outras vasculopatias necrotizantes especificadas|||
           M319|Vasculopatia necrotizante não especificada|||
           M320|Lúpus eritematoso disseminado [sistêmico] induzido por drogas|||
-          M321|Lúpus eritematoso disseminado [sistêmico] com comprometimento de outros órgãos e sis\
-          temas|+||
+          M321|Lúpus eritematoso disseminado [sistêmico] com comprometimento de outros órgãos e\
+           sistemas|+||
           M328|Outras formas de lúpus eritematoso disseminado [sistêmico]|||
           M329|Lúpus eritematoso disseminado [sistêmico] não especificado|||
           M330|Dermatomiosite juvenil|||
@@ -5078,9 +5093,10 @@ final class Cid10Cid10Data {
           M361|Artropatia em doenças neoplásicas classificadas|*||
           M362|Artropatia hemofílica|*||
           M363|Artropatias em outras doenças hematológicas|*||
-          M364|Artropatia associada a reações de hipersensibilidade classificadas em outra parte|*||
-          M368|Doenças sistêmicas do tecido conjuntivo em outras doenças classificadas em outra par\
-          te|*||
+          M364|Artropatia associada a reações de hipersensibilidade classificadas em outra\
+           parte|*||
+          M368|Doenças sistêmicas do tecido conjuntivo em outras doenças classificadas em outra\
+           parte|*||
           M400|Cifose postural|||N
           M401|Outras cifoses secundárias|||N
           M402|Outras cifoses e as não especificadas|||N
@@ -5132,8 +5148,8 @@ final class Cid10Cid10Data {
           M490|Tuberculose da coluna vertebral|*||
           M491|Espondilite por Brucella|*||
           M492|Espondilite por enterobactérias|*||
-          M493|Espondilopatia em outras doenças infeciosas e parasitárias classificadas em outra pa\
-          rte|*||
+          M493|Espondilopatia em outras doenças infeciosas e parasitárias classificadas em outra\
+           parte|*||
           M494|Espondilopatia neuropática|*||
           M495|Vértebra colapsada em doenças classificadas em outra parte|*||
           M498|Espondilopatia em outras doenças classificadas em outra parte|*||
@@ -5144,8 +5160,8 @@ final class Cid10Cid10Data {
           M508|Outros transtornos de discos cervicais|||
           M509|Transtorno não especificado de disco cervical|||
           M510|Transtornos de discos lombares e de outros discos intervertebrais com mielopatia|+||
-          M511|Transtornos de discos lombares e de outros discos intervertebrais com radiculopatia|\
-          +||
+          M511|Transtornos de discos lombares e de outros discos intervertebrais com\
+           radiculopatia|+||
           M512|Outros deslocamentos discais intervertebrais especificados|||
           M513|Outra degeneração especificada de disco intervertebral|||
           M514|Nódulos de Schmorl|||
@@ -5188,8 +5204,8 @@ final class Cid10Cid10Data {
           M628|Outros transtornos musculares especificados|||
           M629|Transtorno muscular não especificado|||
           M630|Miosite em doenças bacterianas classificadas em outra parte|*||
-          M631|Miosite em doenças infecciosas causadas por protozoários e parasitas classificadas e\
-          m outra parte|*||
+          M631|Miosite em doenças infecciosas causadas por protozoários e parasitas classificadas\
+           em outra parte|*||
           M632|Miosite em outras doenças infecciosas classificadas em outra parte|*||
           M633|Miosite na sarcoidose|*||
           M638|Outros transtornos musculares em doenças classificadas em outra parte|*||
@@ -5214,8 +5230,8 @@ final class Cid10Cid10Data {
           M678|Outros transtornos especificados da sinóvia e do tendão|||N
           M679|Transtorno não especificado da sinóvia e do tendão|||N
           M680|Sinovite e tenossinovite em doenças bacterianas classificadas em outra parte|*||
-          M688|Outros transtornos de sinóvias e de tendões em doenças classificadas em outra parte|\
-          *||
+          M688|Outros transtornos de sinóvias e de tendões em doenças classificadas em outra\
+           parte|*||
           M700|Sinovite crepitante crônica da mão e do punho|||N
           M701|Bursite da mão|||N
           M702|Bursite do olécrano|||N
@@ -5224,10 +5240,10 @@ final class Cid10Cid10Data {
           M705|Outras bursites do joelho|||N
           M706|Bursite trocantérica|||N
           M707|Outras bursites do quadril|||N
-          M708|Outros transtornos dos tecidos moles relacionados com o uso, uso excessivo e pressão\
-          |||N
-          M709|Transtorno não especificado dos tecidos moles relacionados com o uso, uso excessivo \
-          e pressão|||N
+          M708|Outros transtornos dos tecidos moles relacionados com o uso, uso excessivo e\
+           pressão|||N
+          M709|Transtorno não especificado dos tecidos moles relacionados com o uso, uso excessivo\
+           e pressão|||N
           M710|Abscesso de bolsa sinovial|||N
           M711|Outras bursites infecciosas|||N
           M712|Cisto sinovial do espaço poplíteo [Baker]|||N
@@ -5245,8 +5261,8 @@ final class Cid10Cid10Data {
           M729|Transtorno fibroblástico não especificado|||
           M730|Bursite gonocócica|*||
           M731|Bursite sifilítica|*||
-          M738|Outros transtornos dos tecidos moles em outras doenças classificadas em outra parte|\
-          *||
+          M738|Outros transtornos dos tecidos moles em outras doenças classificadas em outra\
+           parte|*||
           M750|Capsulite adesiva do ombro|||N
           M751|Síndrome do manguito rotador|||N
           M752|Tendinite bicepital|||N
@@ -5404,8 +5420,8 @@ final class Cid10Cid10Data {
           M963|Cifose pós-laminectomia|||
           M964|Lordose pós-cirúrgica|||
           M965|Escoliose pós-radiação|||
-          M966|Fratura de osso subsequente a implante ortopédico, prótese articular ou placa óssea|\
-          ||
+          M966|Fratura de osso subsequente a implante ortopédico, prótese articular ou placa\
+           óssea|||
           M968|Outros transtornos osteomusculares pós-procedimentos|||
           M969|Transtorno osteomuscular não especificado pós-procedimento|||
           M990|Disfunção segmentar e somática|||N
@@ -5429,15 +5445,15 @@ final class Cid10Cid10Data {
           N008|Síndrome nefrítica aguda - outras|||
           N009|Síndrome nefrítica aguda - não especificada|||
           N010|Síndrome nefrítica rapidamente progressiva - anormalidade glomerular minor|||
-          N011|Síndrome nefrítica rapidamente progressiva - lesões glomerulares focais e segmentare\
-          s|||
+          N011|Síndrome nefrítica rapidamente progressiva - lesões glomerulares focais e\
+           segmentares|||
           N012|Síndrome nefrítica rapidamente progressiva - glomerulonefrite membranosa difusa|||
-          N013|Síndrome nefrítica rapidamente progressiva - glomerulonefrite proliferativa mesangia\
-          l difusa|||
-          N014|Síndrome nefrítica rapidamente progressiva - glomerulonefrite proliferativa endocapi\
-          lar difusa|||
-          N015|Síndrome nefrítica rapidamente progressiva - glomerulonefrite mesangiocapilar difusa\
-          |||
+          N013|Síndrome nefrítica rapidamente progressiva - glomerulonefrite proliferativa\
+           mesangial difusa|||
+          N014|Síndrome nefrítica rapidamente progressiva - glomerulonefrite proliferativa\
+           endocapilar difusa|||
+          N015|Síndrome nefrítica rapidamente progressiva - glomerulonefrite mesangiocapilar\
+           difusa|||
           N016|Síndrome nefrítica rapidamente progressiva - doença de depósito denso|||
           N017|Síndrome nefrítica rapidamente progressiva - glomerulonefrite difusa em crescente|||
           N018|Síndrome nefrítica rapidamente progressiva - outras|||
@@ -5445,10 +5461,10 @@ final class Cid10Cid10Data {
           N020|Hematúria recidivante e persistente - anormalidade glomerular minor|||
           N021|Hematúria recidivante e persistente - lesões glomerulares focais e segmentares|||
           N022|Hematúria recidivante e persistente - glomerulonefrite membranosa difusa|||
-          N023|Hematúria recidivante e persistente - glomerulonefrite proliferativa mesangial difus\
-          a|||
-          N024|Hematúria recidivante e persistente - glomerulonefrite proliferativa endocapilar dif\
-          usa|||
+          N023|Hematúria recidivante e persistente - glomerulonefrite proliferativa mesangial\
+           difusa|||
+          N024|Hematúria recidivante e persistente - glomerulonefrite proliferativa endocapilar\
+           difusa|||
           N025|Hematúria recidivante e persistente - glomerulonefrite mesangiocapilar difusa|||
           N026|Hematúria recidivante e persistente - doença de depósito denso|||
           N027|Hematúria recidivante e persistente - glomerulonefrite difusa em crescente|||
@@ -5477,51 +5493,51 @@ final class Cid10Cid10Data {
           N050|Síndrome nefrítica não especificada - anormalidade glomerular minor|||
           N051|Síndrome nefrítica não especificada - lesões glomerulares focais e segmentares|||
           N052|Síndrome nefrítica não especificada - glomerulonefrite membranosa difusa|||
-          N053|Síndrome nefrítica não especificada - glomerulonefrite proliferativa mesangial difus\
-          a|||
-          N054|Síndrome nefrítica não especificada - glomerulonefrite proliferativa endocapilar dif\
-          usa|||
+          N053|Síndrome nefrítica não especificada - glomerulonefrite proliferativa mesangial\
+           difusa|||
+          N054|Síndrome nefrítica não especificada - glomerulonefrite proliferativa endocapilar\
+           difusa|||
           N055|Síndrome nefrítica não especificada - glomerulonefrite mesangiocapilar difusa|||
           N056|Síndrome nefrítica não especificada - doença de depósito denso|||
           N057|Síndrome nefrítica não especificada - glomerulonefrite difusa em crescente|||
           N058|Síndrome nefrítica não especificada - outras|||
           N059|Síndrome nefrítica não especificada - não especificada|||
-          N060|Proteinúria isolada com lesão morfológica especificada - anormalidade glomerular min\
-          or|||
-          N061|Proteinúria isolada com lesão morfológica especificada - lesões glomerulares focais \
-          e segmentares|||
+          N060|Proteinúria isolada com lesão morfológica especificada - anormalidade glomerular\
+           minor|||
+          N061|Proteinúria isolada com lesão morfológica especificada - lesões glomerulares focais\
+           e segmentares|||
           N062|Proteinúria isolada com lesão morfológica especificada - glomerulonefrite membranosa\
            difusa|||
-          N063|Proteinúria isolada com lesão morfológica especificada - glomerulonefrite proliferat\
-          iva mesangial difusa|||
-          N064|Proteinúria isolada com lesão morfológica especificada - glomerulonefrite proliferat\
-          iva endocapilar difusa|||
-          N065|Proteinúria isolada com lesão morfológica especificada - glomerulonefrite mesangioca\
-          pilar difusa|||
+          N063|Proteinúria isolada com lesão morfológica especificada - glomerulonefrite\
+           proliferativa mesangial difusa|||
+          N064|Proteinúria isolada com lesão morfológica especificada - glomerulonefrite\
+           proliferativa endocapilar difusa|||
+          N065|Proteinúria isolada com lesão morfológica especificada - glomerulonefrite\
+           mesangiocapilar difusa|||
           N066|Proteinúria isolada com lesão morfológica especificada - doença de depósito denso|||
-          N067|Proteinúria isolada com lesão morfológica especificada - glomerulonefrite difusa em \
-          crescente|||
+          N067|Proteinúria isolada com lesão morfológica especificada - glomerulonefrite difusa em\
+           crescente|||
           N068|Proteinúria isolada com lesão morfológica especificada - outras|||
           N069|Proteinúria isolada com lesão morfológica especificada - não especificada|||
-          N070|Nefropatia hereditária não classificada em outra parte - anormalidade glomerular min\
-          or|||
-          N071|Nefropatia hereditária não classificada em outra parte - lesões glomerulares focais \
-          e segmentares|||
+          N070|Nefropatia hereditária não classificada em outra parte - anormalidade glomerular\
+           minor|||
+          N071|Nefropatia hereditária não classificada em outra parte - lesões glomerulares focais\
+           e segmentares|||
           N072|Nefropatia hereditária não classificada em outra parte - glomerulonefrite membranosa\
            difusa|||
-          N073|Nefropatia hereditária não classificada em outra parte - glomerulonefrite proliferat\
-          iva mesangial difusa|||
-          N074|Nefropatia hereditária não classificada em outra parte - glomerulonefrite proliferat\
-          iva endocapilar difusa|||
-          N075|Nefropatia hereditária não classificada em outra parte - glomerulonefrite mesangioca\
-          pilar difusa|||
+          N073|Nefropatia hereditária não classificada em outra parte - glomerulonefrite\
+           proliferativa mesangial difusa|||
+          N074|Nefropatia hereditária não classificada em outra parte - glomerulonefrite\
+           proliferativa endocapilar difusa|||
+          N075|Nefropatia hereditária não classificada em outra parte - glomerulonefrite\
+           mesangiocapilar difusa|||
           N076|Nefropatia hereditária não classificada em outra parte - doença de depósito denso|||
-          N077|Nefropatia hereditária não classificada em outra parte - glomerulonefrite difusa em \
-          crescente|||
+          N077|Nefropatia hereditária não classificada em outra parte - glomerulonefrite difusa em\
+           crescente|||
           N078|Nefropatia hereditária não classificada em outra parte - outras|||
           N079|Nefropatia hereditária não classificada em outra parte - não especificada|||
-          N080|Transtornos glomerulares em doenças infecciosas e parasitárias classificadas em outr\
-          a parte|*||
+          N080|Transtornos glomerulares em doenças infecciosas e parasitárias classificadas em\
+           outra parte|*||
           N081|Transtornos glomerulares em doenças neoplásicas|*||
           N082|Transtornos glomerulares em doenças do sangue e transtornos imunitários|*||
           N083|Transtornos glomerulares no diabetes mellitus|*||
@@ -5546,24 +5562,24 @@ final class Cid10Cid10Data {
           N139|Uropatia obstrutiva e por refluxo não especificada|||
           N140|Nefropatia induzida por analgésico|||
           N141|Nefropatia induzida por outras drogas, medicamentos e substâncias biológicas|||
-          N142|Nefropatia induzida por drogas, medicamentos e substâncias biológicas não especifica\
-          das|||
+          N142|Nefropatia induzida por drogas, medicamentos e substâncias biológicas não\
+           especificadas|||
           N143|Nefropatia induzida por metais pesados|||
           N144|Nefropatia tóxica não classificada em outra parte|||
           N150|Nefropatia dos Bálcãs|||
           N151|Abscesso renal e perinefrético|||
           N158|Outras doenças renais túbulo-intersticiais especificadas|||
           N159|Doença renal túbulo-intersticial não especificada|||
-          N160|Transtornos renais túbulo-intersticiais em doenças infecciosas e parasitárias classi\
-          ficadas em outra parte|*||
+          N160|Transtornos renais túbulo-intersticiais em doenças infecciosas e parasitárias\
+           classificadas em outra parte|*||
           N161|Transtornos renais túbulo-intersticiais em doenças neoplásicas|*||
-          N162|Transtornos renais túbulo-intersticiais em doenças do sangue e transtornos imunitári\
-          os|*||
+          N162|Transtornos renais túbulo-intersticiais em doenças do sangue e transtornos\
+           imunitários|*||
           N163|Transtornos renais túbulo-intersticiais em doenças metabólicas|*||
           N164|Transtornos renais túbulo-intersticiais em doenças do tecido conjuntivo|*||
           N165|Transtornos renais túbulo-intersticiais em rejeição a transplantes|*||
-          N168|Transtornos renais túbulo-intersticiais em outras doenças classificadas em outra par\
-          te|*||
+          N168|Transtornos renais túbulo-intersticiais em outras doenças classificadas em outra\
+           parte|*||
           N170|Insuficiência renal aguda com necrose tubular|||
           N171|Insuficiência renal aguda com necrose cortical aguda|||
           N172|Insuficiência renal aguda com necrose medular|||
@@ -5597,10 +5613,10 @@ final class Cid10Cid10Data {
           N288|Outros transtornos especificados do rim e do ureter|||
           N289|Transtorno não especificado do rim e do ureter|||
           N290|Sífilis tardia renal|*||
-          N291|Outros transtornos do rim e do ureter em doenças infecciosas e parasitárias classifi\
-          cadas em outra parte|*||
-          N298|Outros transtornos do rim e do ureter em outras doenças classificadas em outra parte\
-          |*||
+          N291|Outros transtornos do rim e do ureter em doenças infecciosas e parasitárias\
+           classificadas em outra parte|*||
+          N298|Outros transtornos do rim e do ureter em outras doenças classificadas em outra\
+           parte|*||
           N300|Cistite aguda|||
           N301|Cistite intersticial (crônica)|||
           N302|Outras cistites crônicas|||
@@ -5677,8 +5693,8 @@ final class Cid10Cid10Data {
           N488|Outros transtornos especificados do pênis||M|
           N489|Transtorno não especificado do pênis||M|
           N490|Transtornos inflamatórios da vesícula seminal||M|
-          N491|Transtornos inflamatórios do cordão espermático, túnica vaginal e vasos deferentes||\
-          M|
+          N491|Transtornos inflamatórios do cordão espermático, túnica vaginal e vasos\
+           deferentes||M|
           N492|Transtorno inflamatório do escroto||M|
           N498|Transtornos inflamatórios de outros órgãos genitais masculinos especificados||M|
           N499|Transtorno inflamatório de órgão genital masculino, não especificado||M|
@@ -5689,8 +5705,8 @@ final class Cid10Cid10Data {
           N510|Transtornos da próstata em doenças classificadas em outra parte|*|M|
           N511|Transtornos do testículo e do epidídimo em doenças classificadas em outra parte|*|M|
           N512|Balanite em doenças classificadas em outra parte|*|M|
-          N518|Outros transtornos dos órgãos genitais masculinos em doenças classificadas em outra \
-          parte|*|M|
+          N518|Outros transtornos dos órgãos genitais masculinos em doenças classificadas em outra\
+           parte|*|M|
           N600|Cisto solitário da mama|||N
           N601|Mastopatia cística difusa|||N
           N602|Fibroadenose da mama|||N
@@ -5743,12 +5759,12 @@ final class Cid10Cid10Data {
           N765|Ulceração vaginal||F|
           N766|Ulceração vulvar||F|
           N768|Outras inflamações especificadas da vagina e da vulva||F|
-          N770|Ulceração da vulva em doenças infecciosas e parasitárias classificadas em outra part\
-          e|*|F|
-          N771|Vaginite, vulvite e vulvovaginite em doenças infecciosas e parasitárias classificada\
-          s em outra parte|*|F|
-          N778|Ulceração e inflamação vulvovaginais em outras doenças classificadas em outra parte|\
-          *|F|
+          N770|Ulceração da vulva em doenças infecciosas e parasitárias classificadas em outra\
+           parte|*|F|
+          N771|Vaginite, vulvite e vulvovaginite em doenças infecciosas e parasitárias\
+           classificadas em outra parte|*|F|
+          N778|Ulceração e inflamação vulvovaginais em outras doenças classificadas em outra\
+           parte|*|F|
           N800|Endometriose do útero||F|
           N801|Endometriose do ovário||F|
           N802|Endometriose da trompa de Falópio||F|
@@ -5783,10 +5799,10 @@ final class Cid10Cid10Data {
           N835|Torção do ovário, do pedículo ovariano e da trompa de Falópio||F|
           N836|Hematossalpinge||F|
           N837|Hematoma do ligamento largo||F|
-          N838|Outros transtornos não-inflamatórios do ovário, da trompa de Falópio e do ligamento \
-          largo||F|
-          N839|Transtornos não-inflamatórios do ovário, da trompa de Falópio e do ligamento largo, \
-          não especificados||F|
+          N838|Outros transtornos não-inflamatórios do ovário, da trompa de Falópio e do ligamento\
+           largo||F|
+          N839|Transtornos não-inflamatórios do ovário, da trompa de Falópio e do ligamento largo,\
+           não especificados||F|
           N840|Pólipo do corpo do útero||F|N
           N841|Pólipo do colo do útero||F|N
           N842|Pólipo da vagina||F|N
@@ -5858,8 +5874,8 @@ final class Cid10Cid10Data {
           N944|Dismenorréia primária||F|N
           N945|Dismenorréia secundária||F|N
           N946|Dismenorréia não especificada||F|N
-          N948|Outras afecções especificadas associadas com os órgãos genitais femininos e com o ci\
-          clo menstrual||F|N
+          N948|Outras afecções especificadas associadas com os órgãos genitais femininos e com o\
+           ciclo menstrual||F|N
           N949|Afecções não especificadas associadas com os órgãos genitais femininos e com o ciclo\
            menstrual||F|N
           N950|Sangramento pós-menopausa||F|
@@ -5878,8 +5894,8 @@ final class Cid10Cid10Data {
           N979|Infertilidade feminina não especificada||F|N
           N980|Infecção associada à inseminação artificial||F|
           N981|Hiperestimulação dos ovários||F|
-          N982|Complicações relacionadas com a tentativa de introdução do óvulo fecundado artificia\
-          lmente (in vitro)||F|
+          N982|Complicações relacionadas com a tentativa de introdução do óvulo fecundado\
+           artificialmente (in vitro)||F|
           N983|Complicações relacionadas com a tentativa de transferência do embrião||F|
           N988|Outras complicações associadas à fecundação artificial||F|
           N989|Complicações não especificadas associadas à fecundação artificial||F|
@@ -5903,78 +5919,78 @@ final class Cid10Cid10Data {
           O021|Aborto retido||F|
           O028|Outros produtos anormais da concepção especificados||F|
           O029|Produto anormal da concepção, não especificado||F|
-          O030|Aborto espontâneo - incompleto, complicado por infecção do trato genital ou dos órgã\
-          os pélvicos||F|
+          O030|Aborto espontâneo - incompleto, complicado por infecção do trato genital ou dos\
+           órgãos pélvicos||F|
           O031|Aborto espontâneo - incompleto, complicado por hemorragia excessiva ou tardia||F|
           O032|Aborto espontâneo - incompleto, complicado por embolia||F|
-          O033|Aborto espontâneo - incompleto, com outras complicações ou com complicações não espe\
-          cificadas||F|
+          O033|Aborto espontâneo - incompleto, com outras complicações ou com complicações não\
+           especificadas||F|
           O034|Aborto espontâneo - incompleto, sem complicações||F|
-          O035|Aborto espontâneo - completo ou não especificado, complicado por infecções do trato \
-          genital ou dos órgãos pélvicos||F|
-          O036|Aborto espontâneo - completo ou não especificado, complicado por hemorragia excessiv\
-          a ou tardia||F|
+          O035|Aborto espontâneo - completo ou não especificado, complicado por infecções do trato\
+           genital ou dos órgãos pélvicos||F|
+          O036|Aborto espontâneo - completo ou não especificado, complicado por hemorragia\
+           excessiva ou tardia||F|
           O037|Aborto espontâneo - completo ou não especificado, complicado por embolia||F|
-          O038|Aborto espontâneo - completo ou não especificado, com outras complicações ou com com\
-          plicações não especificadas||F|
+          O038|Aborto espontâneo - completo ou não especificado, com outras complicações ou com\
+           complicações não especificadas||F|
           O039|Aborto espontâneo - completo ou não especificado, sem complicações||F|
-          O040|Aborto por razões médicas e legais - incompleto, complicado por infecção do trato ge\
-          nital ou dos órgãos pélvicos||F|
+          O040|Aborto por razões médicas e legais - incompleto, complicado por infecção do trato\
+           genital ou dos órgãos pélvicos||F|
           O041|Aborto por razões médicas e legais - incompleto, complicado por hemorragia excessiva\
            ou tardia||F|
           O042|Aborto por razões médicas e legais - incompleto, complicado por embolia||F|
-          O043|Aborto por razões médicas e legais - incompleto, com outras complicações ou com comp\
-          licações não especificadas||F|
+          O043|Aborto por razões médicas e legais - incompleto, com outras complicações ou com\
+           complicações não especificadas||F|
           O044|Aborto por razões médicas e legais - incompleto, sem complicações||F|
-          O045|Aborto por razões médicas e legais - completo ou não especificado, complicado por in\
-          fecções do trato genital ou dos órgãos pélvicos||F|
-          O046|Aborto por razões médicas e legais - completo ou não especificado, complicado por he\
-          morragia excessiva ou tardia||F|
-          O047|Aborto por razões médicas e legais - completo ou não especificado, complicado por em\
-          bolia||F|
-          O048|Aborto por razões médicas e legais - completo ou não especificado, com outras compli\
-          cações ou com complicações não especificadas||F|
-          O049|Aborto por razões médicas e legais - completo ou não especificado, sem complicações|\
-          |F|
+          O045|Aborto por razões médicas e legais - completo ou não especificado, complicado por\
+           infecções do trato genital ou dos órgãos pélvicos||F|
+          O046|Aborto por razões médicas e legais - completo ou não especificado, complicado por\
+           hemorragia excessiva ou tardia||F|
+          O047|Aborto por razões médicas e legais - completo ou não especificado, complicado por\
+           embolia||F|
+          O048|Aborto por razões médicas e legais - completo ou não especificado, com outras\
+           complicações ou com complicações não especificadas||F|
+          O049|Aborto por razões médicas e legais - completo ou não especificado, sem\
+           complicações||F|
           O050|Outros tipos de aborto - incompleto, complicado por infecção do trato genital ou dos\
            órgãos pélvicos||F|
-          O051|Outros tipos de aborto - incompleto, complicado por hemorragia excessiva ou tardia||\
-          F|
+          O051|Outros tipos de aborto - incompleto, complicado por hemorragia excessiva ou\
+           tardia||F|
           O052|Outros tipos de aborto - incompleto, complicado por embolia||F|
           O053|Outros tipos de aborto - incompleto, com outras complicações ou com complicações não\
            especificadas||F|
           O054|Outros tipos de aborto - incompleto, sem complicações||F|
-          O055|Outros tipos de aborto - completo ou não especificado, complicado por infecções do t\
-          rato genital ou dos órgãos pélvicos||F|
-          O056|Outros tipos de aborto - completo ou não especificado, complicado por hemorragia exc\
-          essiva ou tardia||F|
+          O055|Outros tipos de aborto - completo ou não especificado, complicado por infecções do\
+           trato genital ou dos órgãos pélvicos||F|
+          O056|Outros tipos de aborto - completo ou não especificado, complicado por hemorragia\
+           excessiva ou tardia||F|
           O057|Outros tipos de aborto - completo ou não especificado, complicado por embolia||F|
-          O058|Outros tipos de aborto - completo ou não especificado, com outras complicações ou co\
-          m complicações não especificadas||F|
+          O058|Outros tipos de aborto - completo ou não especificado, com outras complicações ou\
+           com complicações não especificadas||F|
           O059|Outros tipos de aborto - completo ou não especificado, sem complicações||F|
-          O060|Aborto não especificado - incompleto, complicado por infecção do trato genital ou do\
-          s órgãos pélvicos||F|
-          O061|Aborto não especificado - incompleto, complicado por hemorragia excessiva ou tardia|\
-          |F|
+          O060|Aborto não especificado - incompleto, complicado por infecção do trato genital ou\
+           dos órgãos pélvicos||F|
+          O061|Aborto não especificado - incompleto, complicado por hemorragia excessiva ou\
+           tardia||F|
           O062|Aborto não especificado - incompleto, complicado por embolia||F|
-          O063|Aborto não especificado - incompleto, com outras complicações ou com complicações nã\
-          o especificadas||F|
+          O063|Aborto não especificado - incompleto, com outras complicações ou com complicações\
+           não especificadas||F|
           O064|Aborto não especificado - incompleto, sem complicações||F|
-          O065|Aborto não especificado - completo ou não especificado, complicado por infecções do \
-          trato genital ou dos órgãos pélvicos||F|
-          O066|Aborto não especificado - completo ou não especificado, complicado por hemorragia ex\
-          cessiva ou tardia||F|
+          O065|Aborto não especificado - completo ou não especificado, complicado por infecções do\
+           trato genital ou dos órgãos pélvicos||F|
+          O066|Aborto não especificado - completo ou não especificado, complicado por hemorragia\
+           excessiva ou tardia||F|
           O067|Aborto não especificado - completo ou não especificado, complicado por embolia||F|
-          O068|Aborto não especificado - completo ou não especificado, com outras complicações ou c\
-          om complicações não especificadas||F|
+          O068|Aborto não especificado - completo ou não especificado, com outras complicações ou\
+           com complicações não especificadas||F|
           O069|Aborto não especificado - completo ou não especificado, sem complicações||F|
-          O070|Falha de aborto provocado por razões médicas, complicado por infecção do trato genit\
-          al ou dos órgãos pélvicos||F|
-          O071|Falha de aborto provocado por razões médicas, complicado por hemorragia tardia ou ex\
-          cessiva||F|
+          O070|Falha de aborto provocado por razões médicas, complicado por infecção do trato\
+           genital ou dos órgãos pélvicos||F|
+          O071|Falha de aborto provocado por razões médicas, complicado por hemorragia tardia ou\
+           excessiva||F|
           O072|Falha de aborto provocado por razões médicas, complicado por embolia||F|
-          O073|Falha de aborto provocado por razões médicas, com outras complicações ou com complic\
-          ações não especificadas||F|
+          O073|Falha de aborto provocado por razões médicas, com outras complicações ou com\
+           complicações não especificadas||F|
           O074|Falha de aborto provocado por razões médicas, sem complicações||F|
           O075|Outras formas, e as não especificadas, de falha na provocação de aborto, complicadas\
            por infecção do trato genital e por infecção dos órgãos pélvicos||F|
@@ -5982,35 +5998,38 @@ final class Cid10Cid10Data {
            por hemorragia tardia ou excessiva||F|
           O077|Outras formas, e as não especificadas, de falha na provocação de aborto, complicadas\
            por embolia||F|
-          O078|Outras formas, e as não especificadas, de falha na provocação de aborto, com outras \
-          complicações ou com complicações não especificadas||F|
-          O079|Outras formas, e as não especificadas, de falha na provocação de aborto, sem complic\
-          ação||F|
-          O080|Infecção do trato genital e dos órgãos pélvicos conseqüente a aborto e gravidez ectó\
-          pica e molar||F|
-          O081|Hemorragia tardia ou excessiva conseqüente a aborto e a gravidez ectópica e molar||F|
+          O078|Outras formas, e as não especificadas, de falha na provocação de aborto, com outras\
+           complicações ou com complicações não especificadas||F|
+          O079|Outras formas, e as não especificadas, de falha na provocação de aborto, sem\
+           complicação||F|
+          O080|Infecção do trato genital e dos órgãos pélvicos conseqüente a aborto e gravidez\
+           ectópica e molar||F|
+          O081|Hemorragia tardia ou excessiva conseqüente a aborto e a gravidez ectópica e\
+           molar||F|
           O082|Embolia conseqüente a aborto e a gravidez ectópica e molar||F|
           O083|Choque conseqüente a aborto e a gravidez ectópica e molar||F|
           O084|Insuficiência renal conseqüente a aborto e a gravidez ectópica e molar||F|
           """,
           """
           O085|Distúrbios metabólicos conseqüentes a aborto e a gravidez ectópica e molar||F|
-          O086|Lesão a órgãos e a tecidos pélvicos conseqüentes a aborto e a gravidez ectópica e mo\
-          lar||F|
+          O086|Lesão a órgãos e a tecidos pélvicos conseqüentes a aborto e a gravidez ectópica e\
+           molar||F|
           O087|Outras complicações venosas conseqüentes a aborto e a gravidez ectópica e molar||F|
           O088|Outras complicações conseqüentes a aborto e a gravidez ectópica e molar||F|
-          O089|Complicações conseqüentes a aborto e gravidez ectópica e molar, não especificadas||F|
-          O100|Hipertensão essencial pré-existente complicando a gravidez, o parto e o puerpério||F|
-          O101|Doença cardíaca hipertensiva pré-existente complicando a gravidez, o parto e o puerp\
-          ério||F|
-          O102|Doença renal hipertensiva pré-existente complicando a gravidez, o parto e o puerpéri\
-          o||F|
+          O089|Complicações conseqüentes a aborto e gravidez ectópica e molar, não\
+           especificadas||F|
+          O100|Hipertensão essencial pré-existente complicando a gravidez, o parto e o\
+           puerpério||F|
+          O101|Doença cardíaca hipertensiva pré-existente complicando a gravidez, o parto e o\
+           puerpério||F|
+          O102|Doença renal hipertensiva pré-existente complicando a gravidez, o parto e o\
+           puerpério||F|
           O103|Doença cardíaca e renal hipertensiva pré-existente complicando a gravidez, o parto e\
            o puerpério||F|
-          O104|Hipertensão secundária pré-existente complicando a gravidez, o parto e o puerpério||\
-          F|
-          O109|Hipertensão pré-existente não especificada, complicando a gravidez, o parto e o puer\
-          pério||F|
+          O104|Hipertensão secundária pré-existente complicando a gravidez, o parto e o\
+           puerpério||F|
+          O109|Hipertensão pré-existente não especificada, complicando a gravidez, o parto e o\
+           puerpério||F|
           O11|Distúrbio hipertensivo pré-existente com proteinúria superposta||F|
           O120|Edema gestacional||F|
           O121|Proteinúria gestacional||F|
@@ -6067,23 +6086,23 @@ final class Cid10Cid10Data {
           O280|Achados hematológicos anormais do rastreamento ["screening"] antenatal da mãe||F|
           O281|Achados bioquímicos anormais do rastreamento ["screening"] antenatal da mãe||F|
           O282|Achados citológicos anormais do rastreamento ["screening"] antenatal da mãe||F|
-          O283|Achados ultrassonográficos anormais do rastreamento ["screening"] antenatal da mãe||\
-          F|
+          O283|Achados ultrassonográficos anormais do rastreamento ["screening"] antenatal da\
+           mãe||F|
           O284|Achados radiológicos anormais do rastreamento ["screening"] antenatal da mãe||F|
-          O285|Achados cromossômicos e genéticos anormais do rastreamento ["screening"] antenatal d\
-          a mãe||F|
+          O285|Achados cromossômicos e genéticos anormais do rastreamento ["screening"] antenatal\
+           da mãe||F|
           O288|Outros achados anormais do rastreamento ["screening"] antenatal da mãe||F|
-          O289|Achados anormais do rastreamento ["screening"] antenatal da mãe, não especificados||\
-          F|
+          O289|Achados anormais do rastreamento ["screening"] antenatal da mãe, não\
+           especificados||F|
           O290|Complicações pulmonares de anestesia administrada durante a gravidez||F|
           O291|Complicações cardíacas de anestesia administrada durante a gravidez||F|
-          O292|Complicações relativas ao sistema nervoso central devidas a anestesia administrada d\
-          urante a gravidez||F|
+          O292|Complicações relativas ao sistema nervoso central devidas a anestesia administrada\
+           durante a gravidez||F|
           O293|Reação tóxica causada por anestesia local administrada durante a gravidez||F|
-          O294|Cefaléia causada por anestesia raquidiana ou peridural administradas durante a gravi\
-          dez||F|
-          O295|Outras complicações de anestesia raquidiana ou peridural administradas durante a gra\
-          videz||F|
+          O294|Cefaléia causada por anestesia raquidiana ou peridural administradas durante a\
+           gravidez||F|
+          O295|Outras complicações de anestesia raquidiana ou peridural administradas durante a\
+           gravidez||F|
           O296|Falha ou dificuldade na entubação durante a gravidez||F|
           O298|Outras complicações de anestesia durante a gravidez||F|
           O299|Complicações de anestesia durante a gravidez, não especificadas||F|
@@ -6101,24 +6120,25 @@ final class Cid10Cid10Data {
           O322|Assistência prestada à mãe por posição fetal transversa e oblíqua||F|
           O323|Assistência prestada à mãe por apresentação de face, mento e fronte||F|
           O324|Assistência prestada à mãe por polo cefálico alto em gestação a termo||F|
-          O325|Assistência prestada à mãe por gestação múltipla com apresentação anormal de um ou m\
-          ais fetos||F|
+          O325|Assistência prestada à mãe por gestação múltipla com apresentação anormal de um ou\
+           mais fetos||F|
           O326|Assistência prestada à mãe por apresentação composta||F|
           O328|Assistência prestada à mãe por outras formas de apresentação anormal do feto||F|
           O329|Assistência prestada à mãe por apresentação anormal do feto, não especificada||F|
-          O330|Assistência prestada à mãe por uma desproporção devida à deformidade da pelve óssea \
-          materna||F|
-          O331|Assistência prestada à mãe por uma desproporção devida à contração geral da pelve||F|
-          O332|Assistência prestada à mãe por uma desproporção devida à contração do estreito super\
-          ior da pelve||F|
-          O333|Assistência prestada à mãe por uma desproporção devida à contração do estreito infer\
-          ior da pelve||F|
+          O330|Assistência prestada à mãe por uma desproporção devida à deformidade da pelve óssea\
+           materna||F|
+          O331|Assistência prestada à mãe por uma desproporção devida à contração geral da\
+           pelve||F|
+          O332|Assistência prestada à mãe por uma desproporção devida à contração do estreito\
+           superior da pelve||F|
+          O333|Assistência prestada à mãe por uma desproporção devida à contração do estreito\
+           inferior da pelve||F|
           O334|Assistência prestada à mãe por uma desproporção de origem mista, materna e fetal||F|
-          O335|Assistência prestada à mãe por uma desproporção devida a feto excepcionalmente grand\
-          e||F|
+          O335|Assistência prestada à mãe por uma desproporção devida a feto excepcionalmente\
+           grande||F|
           O336|Assistência prestada à mãe por uma desproporção devida a feto hidrocefálico||F|
-          O337|Assistência prestada à mãe por uma desproporção devida a outras deformidades fetais|\
-          |F|
+          O337|Assistência prestada à mãe por uma desproporção devida a outras deformidades\
+           fetais||F|
           O338|Assistência prestada à mãe por uma desproporção de outra origem||F|
           O339|Assistência prestada à mãe por uma desproporção, não especificada||F|
           O340|Assistência à mãe por malformação congênita do útero||F|
@@ -6131,22 +6151,22 @@ final class Cid10Cid10Data {
           O347|Assistência prestada à mãe por anormalidade da vulva e do períneo||F|
           O348|Assistência prestada à mãe por outras anormalidades dos órgãos pélvicos||F|
           O349|Assistência prestada à mãe por anormalidade de órgãos pélvicos, não especificada||F|
-          O350|Assistência prestada à mãe por malformação do sistema nervoso central do feto (suspe\
-          itada)||F|
+          O350|Assistência prestada à mãe por malformação do sistema nervoso central do feto\
+           (suspeitada)||F|
           O351|Assistência prestada à mãe por anormalidade cromossômica (suspeitada) do feto||F|
           O352|Assistência prestada à mãe por doença hereditária (suspeitada) do feto||F|
-          O353|Assistência prestada à mãe por lesão fetal (suspeitada) causada por doença viral mat\
-          erna||F|
-          O354|Assistência prestada à mãe por lesão (suspeitada) causada ao feto por alcoolismo mat\
-          erno||F|
+          O353|Assistência prestada à mãe por lesão fetal (suspeitada) causada por doença viral\
+           materna||F|
+          O354|Assistência prestada à mãe por lesão (suspeitada) causada ao feto por alcoolismo\
+           materno||F|
           O355|Assistência prestada à mãe por lesão fetal (suspeitada) causada por drogas||F|
           O356|Assistência prestada à mãe por lesão fetal (suspeitada) causada por radiação||F|
-          O357|Assistência prestada à mãe por lesão fetal (suspeitada) causada por outros procedime\
-          ntos médicos||F|
-          O358|Assistência prestada à mãe por outras anormalidades ou lesões fetais (suspeitadas)||\
-          F|
-          O359|Assistência prestada à mãe por lesão ou anormalidade fetais (suspeitadas), não espec\
-          ificadas||F|
+          O357|Assistência prestada à mãe por lesão fetal (suspeitada) causada por outros\
+           procedimentos médicos||F|
+          O358|Assistência prestada à mãe por outras anormalidades ou lesões fetais\
+           (suspeitadas)||F|
+          O359|Assistência prestada à mãe por lesão ou anormalidade fetais (suspeitadas), não\
+           especificadas||F|
           O360|Assistência prestada à mãe por isoimunização Rh||F|
           O361|Assistência prestada à mãe por outros tipos de isoimunização||F|
           O362|Assistência prestada à mãe por hidropsia fetal||F|
@@ -6162,8 +6182,8 @@ final class Cid10Cid10Data {
           O411|Infecção do saco amniótico e das membranas||F|
           O418|Outros transtornos especificados do líquido amniótico e das membranas||F|
           O419|Transtornos do líquido amniótico e das membranas não especificados||F|
-          O420|Ruptura prematura de membranas, com início do trabalho de parto dentro de 24 horas||\
-          F|
+          O420|Ruptura prematura de membranas, com início do trabalho de parto dentro de 24\
+           horas||F|
           O421|Ruptura prematura de membranas, com início do trabalho de parto depois das primeiras\
            24 horas||F|
           O422|Ruptura prematura de membranas, com trabalho de parto retardado por terapêutica||F|
@@ -6202,27 +6222,29 @@ final class Cid10Cid10Data {
           O631|Prolongamento do segundo período (expulsão)||F|
           O632|Parto retardado do segundo gêmeo, do terceiro gêmeo etc||F|
           O639|Trabalho de parto prolongado, não especificado||F|
-          O640|Obstrução do trabalho de parto devida à rotação incompleta do polo cefálico fetal||F|
+          O640|Obstrução do trabalho de parto devida à rotação incompleta do polo cefálico\
+           fetal||F|
           O641|Obstrução do trabalho de parto devida à apresentação pélvica||F|
           O642|Obstrução do trabalho de parto devida à apresentação de face||F|
           O643|Obstrução do trabalho de parto devida à apresentação de fronte||F|
           O644|Obstrução do trabalho de parto devida à apresentação de ombro||F|
           O645|Obstrução do trabalho de parto devida à apresentação complexa||F|
-          O648|Obstrução do trabalho de parto devida a outras formas de má-apresentação e má-posiçã\
-          o||F|
-          O649|Obstrução do trabalho de parto devida a má-posição ou má-apresentação, não especific\
-          adas||F|
+          O648|Obstrução do trabalho de parto devida a outras formas de má-apresentação e\
+           má-posição||F|
+          O649|Obstrução do trabalho de parto devida a má-posição ou má-apresentação, não\
+           especificadas||F|
           O650|Obstrução do trabalho de parto devida a deformidade pélvica||F|
           O651|Obstrução do trabalho de parto devida à contração geral da pelve||F|
           O652|Obstrução do trabalho de parto devida à contração do estreito superior||F|
-          O653|Obstrução do trabalho de parto devida à contração do estreito inferior ou da cavidad\
-          e mediana||F|
-          O654|Obstrução do trabalho de parto devida a desproporção feto-pélvica, não especificada|\
-          |F|
-          O655|Obstrução do trabalho de parto devida a anormalidade dos órgãos pélvicos maternos||F|
+          O653|Obstrução do trabalho de parto devida à contração do estreito inferior ou da\
+           cavidade mediana||F|
+          O654|Obstrução do trabalho de parto devida a desproporção feto-pélvica, não\
+           especificada||F|
+          O655|Obstrução do trabalho de parto devida a anormalidade dos órgãos pélvicos\
+           maternos||F|
           O658|Obstrução do trabalho de parto devida a outras anormalidades pélvicas maternas||F|
-          O659|Obstrução do trabalho de parto devida a anormalidades pélvicas maternas não especifi\
-          cadas||F|
+          O659|Obstrução do trabalho de parto devida a anormalidades pélvicas maternas não\
+           especificadas||F|
           O660|Obstrução do trabalho de parto devido a distócia de ombro||F|
           O661|Obstrução do trabalho de parto por colisão de gêmeos||F|
           O662|Obstrução do trabalho de parto por feto excepcionalmente grande||F|
@@ -6234,13 +6256,13 @@ final class Cid10Cid10Data {
           O670|Hemorragia intraparto com deficiência de coagulação||F|
           O678|Outras hemorragias intraparto||F|
           O679|Hemorragia intraparto não especificada||F|
-          O680|Trabalho de parto e parto complicados por anormalidade da freqüência cardíaca fetal|\
-          |F|
+          O680|Trabalho de parto e parto complicados por anormalidade da freqüência cardíaca\
+           fetal||F|
           O681|Trabalho de parto e parto complicados por mecônio no líquido amniótico||F|
-          O682|Trabalho de parto e parto complicados por anormalidade na freqüência cardíaca fetal \
-          com mecônio no líquido amniótico||F|
-          O683|Trabalho de parto e parto complicados por evidências bioquímicas de sofrimento fetal\
-          ||F|
+          O682|Trabalho de parto e parto complicados por anormalidade na freqüência cardíaca fetal\
+           com mecônio no líquido amniótico||F|
+          O683|Trabalho de parto e parto complicados por evidências bioquímicas de sofrimento\
+           fetal||F|
           O688|Trabalho de parto e parto complicados por outras evidências de sofrimento fetal||F|
           O689|Trabalho de parto e parto complicados por sofrimento fetal, não especificado||F|
           O690|Trabalho de parto e parto complicados por prolapso do cordão||F|
@@ -6250,8 +6272,8 @@ final class Cid10Cid10Data {
           O694|Trabalho de parto e parto complicados por vasa praevia||F|
           O695|Trabalho de parto e parto complicados por lesão vascular do cordão||F|
           O698|Trabalho de parto e parto complicados por outras complicações do cordão||F|
-          O699|Trabalho de parto e parto complicados por complicações do cordão, não especificadas|\
-          |F|
+          O699|Trabalho de parto e parto complicados por complicações do cordão, não\
+           especificadas||F|
           O700|Laceração de períneo de primeiro grau durante o parto||F|
           O701|Laceração de períneo de segundo grau durante o parto||F|
           O702|Laceração de períneo de terceiro grau durante o parto||F|
@@ -6274,16 +6296,17 @@ final class Cid10Cid10Data {
           O730|Retenção da placenta sem hemorragia||F|
           O731|Retenção de partes da placenta ou das membranas, sem hemorragia||F|
           O740|Pneumonite aspirativa devida a anestesia durante o trabalho de parto e o parto||F|
-          O741|Outras complicações pulmonares devidas a anestesia durante o trabalho de parto e no \
-          parto||F|
-          O742|Complicações cardíacas devidas a anestesia durante o trabalho de parto e no parto||F|
-          O743|Complicações do sistema nervoso central devidas a anestesia durante o trabalho de pa\
-          rto e no parto||F|
+          O741|Outras complicações pulmonares devidas a anestesia durante o trabalho de parto e no\
+           parto||F|
+          O742|Complicações cardíacas devidas a anestesia durante o trabalho de parto e no\
+           parto||F|
+          O743|Complicações do sistema nervoso central devidas a anestesia durante o trabalho de\
+           parto e no parto||F|
           O744|Reação tóxica a anestesia local durante trabalho de parto e o parto||F|
-          O745|Cefaléia pós-anestesia raquidiana e peridural, durante o trabalho de parto e parto||\
-          F|
-          O746|Outras complicações de anestesia raquidiana ou peridural, durante o trabalho de part\
-          o e parto||F|
+          O745|Cefaléia pós-anestesia raquidiana e peridural, durante o trabalho de parto e\
+           parto||F|
+          O746|Outras complicações de anestesia raquidiana ou peridural, durante o trabalho de\
+           parto e parto||F|
           O747|Falha ou dificuldade de entubação durante o trabalho de parto e parto||F|
           O748|Outras complicações de anestesia durante o trabalho de parto e parto||F|
           O749|Complicações de anestesia durante o trabalho de parto e parto, não especificadas||F|
@@ -6344,10 +6367,11 @@ final class Cid10Cid10Data {
           O888|Outras embolias de origem obstétrica||F|
           O890|Complicações pulmonares da anestesia durante o puerpério||F|
           O891|Complicações cardíacas devidas a anestesia durante o puerpério||F|
-          O892|Complicações relativas ao sistema nervoso central devidas a anestesia durante o puer\
-          pério||F|
+          O892|Complicações relativas ao sistema nervoso central devidas a anestesia durante o\
+           puerpério||F|
           O893|Reação tóxica a uma anestesia local durante o puerpério||F|
-          O894|Cefaléia provocada por uma anestesia raquidiana ou peridural, durante o puerpério||F|
+          O894|Cefaléia provocada por uma anestesia raquidiana ou peridural, durante o\
+           puerpério||F|
           O895|Outras complicações de anestesia raquidiana ou peridural, durante o puerpério||F|
           O896|Falha na ou dificuldade de entubação, durante o puerpério||F|
           O898|Outras complicações da anestesia durante o puerpério||F|
@@ -6386,32 +6410,32 @@ final class Cid10Cid10Data {
           O986|Doenças causadas por protozoários complicando a gravidez, o parto e o puerpério||F|
           O988|Outras doenças infecciosas e parasitárias maternas complicando a gravidez, o parto e\
            o puerpério||F|
-          O989|Doenças infecciosas e parasitárias maternas, não especificadas, complicando a gravid\
-          ez, o parto e o puerpério||F|
+          O989|Doenças infecciosas e parasitárias maternas, não especificadas, complicando a\
+           gravidez, o parto e o puerpério||F|
           O990|Anemia complicando a gravidez, o parto e o puerpério||F|
-          O991|Outras doenças do sangue e dos órgãos hematopoéticos e alguns transtornos que compro\
-          metem o sistema imunológico, complicando a gravidez, o parto e o puerpério||F|
-          O992|Doenças endócrinas, nutricionais e metabólicas complicando a gravidez, o parto e o p\
-          uerpério||F|
+          O991|Outras doenças do sangue e dos órgãos hematopoéticos e alguns transtornos que\
+           comprometem o sistema imunológico, complicando a gravidez, o parto e o puerpério||F|
+          O992|Doenças endócrinas, nutricionais e metabólicas complicando a gravidez, o parto e o\
+           puerpério||F|
           O993|Transtornos mentais e doenças do sistema nervoso complicando a gravidez, o parto e o\
            puerpério||F|
           O994|Doenças do aparelho circulatório complicando a gravidez, o parto e o puerpério||F|
           O995|Doenças do aparelho respiratório complicando a gravidez, o parto e o puerpério||F|
           O996|Doenças do aparelho digestivo complicando a gravidez, o parto e o puerpério||F|
-          O997|Doenças da pele e do tecido subcutâneo complicando a gravidez, o parto e o puerpério\
-          ||F|
-          O998|Outras doenças e afecções especificadas complicando a gravidez, o parto e o puerpéri\
-          o||F|
+          O997|Doenças da pele e do tecido subcutâneo complicando a gravidez, o parto e o\
+           puerpério||F|
+          O998|Outras doenças e afecções especificadas complicando a gravidez, o parto e o\
+           puerpério||F|
           P000|Feto e recém-nascido afetados por transtornos maternos hipertensivos|||
           P001|Feto e recém-nascido afetados por doenças maternas renais e das vias urinárias|||
           P002|Feto e recém-nascido afetados por doenças infecciosas e parasitárias da mãe|||
-          P003|Feto e recém-nascido afetados por outras doenças circulatórias e respiratórias mater\
-          nas|||
+          P003|Feto e recém-nascido afetados por outras doenças circulatórias e respiratórias\
+           maternas|||
           P004|Feto e recém-nascido afetados por transtornos nutricionais maternos|||
           P005|Feto e recém-nascido afetados por traumatismo materno|||
           P006|Feto e recém-nascido afetados por intervenção cirúrgica na mãe|||
-          P007|Feto e recém-nascido afetados por outros procedimentos médicos na mãe, não classific\
-          ados em outra parte|||
+          P007|Feto e recém-nascido afetados por outros procedimentos médicos na mãe, não\
+           classificados em outra parte|||
           P008|Feto e recém-nascido afetados por outras afecções maternas|||
           P009|Feto e recém-nascido afetados por afecção materna não especificada|||
           P010|Feto e recém-nascido afetados por incompetência do colo uterino|||
@@ -6423,47 +6447,49 @@ final class Cid10Cid10Data {
           P016|Feto e recém-nascido afetados por morte materna|||
           P017|Feto e recém-nascido afetados por apresentação anormal antes do trabalho de parto|||
           P018|Feto e recém-nascido afetados por outras complicações maternas da gravidez|||
-          P019|Feto e recém-nascido afetados por afecções maternas da gravidez, não especificadas|||
+          P019|Feto e recém-nascido afetados por afecções maternas da gravidez, não\
+           especificadas|||
           P020|Feto e recém-nascido afetados por placenta prévia|||
-          P021|Feto e recém-nascido afetados por outras formas de descolamento da placenta e hemorr\
-          agia|||
-          P022|Feto e recém-nascido afetados por outras anormalidades morfológicas e funcionais da \
-          placenta e as não especificadas|||
+          P021|Feto e recém-nascido afetados por outras formas de descolamento da placenta e\
+           hemorragia|||
+          P022|Feto e recém-nascido afetados por outras anormalidades morfológicas e funcionais da\
+           placenta e as não especificadas|||
           P023|Feto e recém-nascido afetados por síndromes de transfusão placentária|||
           P024|Feto e recém-nascido afetados por prolapso de cordão umbilical|||
           P025|Feto e recém-nascido afetados por outras compressões do cordão umbilical|||
-          P026|Feto e recém-nascido afetados por outras afecções do cordão umbilical e as não espec\
-          ificadas|||
+          P026|Feto e recém-nascido afetados por outras afecções do cordão umbilical e as não\
+           especificadas|||
           P027|Feto e recém-nascido afetados por corioamnionite|||
           P028|Feto e recém-nascido afetados por outras anormalidades das membranas|||
           P029|Feto e recém-nascido afetados por anormalidade não especificada das membranas|||
           P030|Feto e recém-nascido afetados por parto e extração pélvicas|||
-          P031|Feto e recém-nascido afetados por outras apresentações anormais, má-posições e despr\
-          oporções durante o trabalho de parto e o parto|||
+          P031|Feto e recém-nascido afetados por outras apresentações anormais, má-posições e\
+           desproporções durante o trabalho de parto e o parto|||
           P032|Feto e recém-nascido afetados por parto por fórceps|||
           P033|Feto e recém-nascido afetados por parto por vácuo-extrator [ventosa]|||
           P034|Feto e recém-nascido afetados por parto por cesariana|||
           P035|Feto e recém-nascido afetados por parto precipitado|||
           P036|Feto e recém-nascido afetados por contrações uterinas anormais|||
-          P038|Feto e recém-nascido afetados por outras complicações especificadas do trabalho de p\
-          arto e do parto|||
-          P039|Feto e recém-nascido afetados por complicações não especificadas do trabalho de part\
-          o e do parto|||
-          P040|Feto e recém-nascido afetados por anestesia e analgesia materna durante a gravidez, \
-          trabalho de parto e parto|||
+          P038|Feto e recém-nascido afetados por outras complicações especificadas do trabalho de\
+           parto e do parto|||
+          P039|Feto e recém-nascido afetados por complicações não especificadas do trabalho de\
+           parto e do parto|||
+          P040|Feto e recém-nascido afetados por anestesia e analgesia materna durante a gravidez,\
+           trabalho de parto e parto|||
           P041|Feto e recém-nascido afetados por outros medicamentos utilizados pela mãe|||
           P042|Feto e recém-nascido afetados pelo uso de fumo pela mãe|||
           P043|Feto e recém-nascido afetados pelo uso de álcool pela mãe|||
           P044|Feto e recém-nascido afetados pelo uso de drogas que causam dependência pela mãe|||
-          P045|Feto e recém-nascido afetados por uso materno de substâncias químicas dos alimentos|\
-          ||
-          P046|Feto e recém-nascido afetados pela exposição da mãe a substâncias químicas do meio a\
-          mbiente|||
+          P045|Feto e recém-nascido afetados por uso materno de substâncias químicas dos\
+           alimentos|||
+          P046|Feto e recém-nascido afetados pela exposição da mãe a substâncias químicas do meio\
+           ambiente|||
           P048|Feto e recém-nascido afetados por outras influências nocivas maternas|||
           P049|Feto e recém-nascido afetados por influências nocivas maternas não especificadas|||
           P050|Recém-nascido de baixo peso para a idade gestacional|||
           P051|Pequeno para a idade gestacional|||
-          P052|Desnutrição fetal sem menção de peso e comprimento baixos para a idade gestacional|||
+          P052|Desnutrição fetal sem menção de peso e comprimento baixos para a idade\
+           gestacional|||
           P059|Retardo não especificado do crescimento fetal|||
           P070|Recém-nascido com peso muito baixo|||
           P071|Outros recém-nascidos de peso baixo|||
@@ -6478,8 +6504,8 @@ final class Cid10Cid10Data {
           P103|Hemorragia subaracnoídea devida a traumatismo de parto|||
           P104|Ruptura tentorial devida a traumatismo de parto|||
           P108|Outras lacerações e hemorragias intracranianas devidas a traumatismo de parto|||
-          P109|Laceração e hemorragia intracranianas não especificadas devidas a traumatismo de par\
-          to|||
+          P109|Laceração e hemorragia intracranianas não especificadas devidas a traumatismo de\
+           parto|||
           P110|Edema cerebral devido a traumatismo de parto|||
           P111|Outras lesões cerebrais especificadas devidas a traumatismo de parto|||
           P112|Lesão cerebral não especificada devida a traumatismo de parto|||
@@ -6505,9 +6531,10 @@ final class Cid10Cid10Data {
           P141|Paralisia de Klumpke devida a traumatismo de parto|||
           P142|Paralisia do nervo frênico devida a traumatismo de parto|||
           P143|Outras lesões do plexo braquial devidas a traumatismo de parto|||
-          P148|Outras lesões de outras partes do sistema nervoso periférico devidas a traumatismo d\
-          e parto|||
-          P149|Lesão não especificada do sistema nervoso periférico devida a traumatismo de parto|||
+          P148|Outras lesões de outras partes do sistema nervoso periférico devidas a traumatismo\
+           de parto|||
+          P149|Lesão não especificada do sistema nervoso periférico devida a traumatismo de\
+           parto|||
           P150|Lesão do fígado devida a traumatismo de parto|||
           P151|Lesão do baço devida a traumatismo de parto|||
           P152|Lesão do esternomastóide devida a traumatismo de parto|||
@@ -6546,8 +6573,8 @@ final class Cid10Cid10Data {
           P251|Pneumotórax originado no período perinatal|||
           P252|Pneumomediastino originado no período perinatal|||
           P253|Pneumopericárdio originado no período perinatal|||
-          P258|Outras afecções relacionadas com o enfisema intersticial originadas no período perin\
-          atal|||
+          P258|Outras afecções relacionadas com o enfisema intersticial originadas no período\
+           perinatal|||
           P260|Hemorragia traqueobrônquica originada no período perinatal|||
           P261|Hemorragia pulmonar maciça originada no período perinatal|||
           P268|Outras hemorragias pulmonares originadas no período perinatal|||
@@ -6615,15 +6642,15 @@ final class Cid10Cid10Data {
           P520|Hemorragia intraventricular (não-traumática) grau 1, do feto e do recém-nascido|||
           P521|Hemorragia intraventricular (não-traumática) grau 2, do feto e do recém-nascido|||
           P522|Hemorragia intraventricular (não-traumática) grau 3, do feto e do recém-nascido|||
-          P523|Hemorragia intraventricular (não-traumática) não especificada, do feto ou do recém-n\
-          ascido|||
+          P523|Hemorragia intraventricular (não-traumática) não especificada, do feto ou do\
+           recém-nascido|||
           P524|Hemorragia intracerebral (não-traumática) do feto e do recém-nascido|||
           P525|Hemorragia subaracnoídea (não-traumática) do feto e do recém-nascido|||
-          P526|Hemorragia cerebelar (não-traumática) e da fossa posterior do feto ou recém-nascido|\
-          ||
+          P526|Hemorragia cerebelar (não-traumática) e da fossa posterior do feto ou\
+           recém-nascido|||
           P528|Outras hemorragias intracranianas (não-traumáticas) do feto e do recém-nascido|||
-          P529|Hemorragia intracraniana (não-traumática) do feto e do recém-nascido, não especifica\
-          da|||
+          P529|Hemorragia intracraniana (não-traumática) do feto e do recém-nascido, não\
+           especificada|||
           P53|Doença hemorrágica do feto e do recém-nascido|||
           P540|Hematêmese neonatal|||
           P541|Melena neonatal|||
@@ -6673,8 +6700,8 @@ final class Cid10Cid10Data {
           P702|Diabetes mellitus neonatal|||
           P703|Hipoglicemia neonatal iatrogênica|||
           P704|Outras hipoglicemias neonatais|||
-          P708|Outros transtornos transitórios do metabolismo dos carboidratos do feto e do recém-n\
-          ascido|||
+          P708|Outros transtornos transitórios do metabolismo dos carboidratos do feto e do\
+           recém-nascido|||
           P709|Transtorno transitório não especificado do metabolismo dos carboidratos do feto e do\
            recém-nascido|||
           P710|Hipocalcemia do recém-nascido pelo uso de leite de vaca|||
@@ -6682,14 +6709,14 @@ final class Cid10Cid10Data {
           P712|Hipomagnesemia neonatal|||
           P713|Tetania neonatal sem deficiência de cálcio ou magnésio|||
           P714|Hipoparatiroidismo neonatal transitório|||
-          P718|Outros transtornos transitórios do metabolismo do cálcio e do magnésio do período ne\
-          onatal|||
+          P718|Outros transtornos transitórios do metabolismo do cálcio e do magnésio do período\
+           neonatal|||
           P719|Transtornos transitórios não especificados do metabolismo do cálcio e do magnésio do\
            período neonatal|||
           P720|Bócio neonatal, não classificado em outra parte|||
           P721|Hipotireoidismo neonatal transitório|||
-          P722|Outros transtornos transitórios da função de tireóide não classificados em outra par\
-          te|||
+          P722|Outros transtornos transitórios da função de tireóide não classificados em outra\
+           parte|||
           P728|Outros transtornos endócrinos transitórios e especificados do período neonatal|||
           P729|Transtorno endócrino neonatal transitório não especificado|||
           P740|Acidose metabólica tardia do recém-nascido|||
@@ -6845,8 +6872,8 @@ final class Cid10Cid10Data {
           Q163|Malformação congênita dos ossículos do ouvido|||N
           Q164|Outras malformações congênitas do ouvido médio|||N
           Q165|Malformação congênita do ouvido interno|||N
-          Q169|Malformação congênita do ouvido não especificada causando comprometimento da audição\
-          |||N
+          Q169|Malformação congênita do ouvido não especificada causando comprometimento da\
+           audição|||N
           Q170|Pavilhão supranumerário|||N
           Q171|Macrotia|||N
           Q172|Microtia|||N
@@ -7012,18 +7039,18 @@ final class Cid10Cid10Data {
           Q410|Ausência, atresia e estenose congênita do duodeno|||
           Q411|Ausência, atresia e estenose congênita do jejuno|||
           Q412|Ausência, atresia e estenose congênita do íleo|||
-          Q418|Ausência, atresia e estenose congênita de outras partes especificadas do intestino d\
-          elgado|||
-          Q419|Ausência, atresia e estenose congênita do intestino delgado, sem especificação de lo\
-          calização|||
+          Q418|Ausência, atresia e estenose congênita de outras partes especificadas do intestino\
+           delgado|||
+          Q419|Ausência, atresia e estenose congênita do intestino delgado, sem especificação de\
+           localização|||
           Q420|Ausência, atresia e estenose congênita do reto, com fístula|||
           Q421|Ausência, atresia e estenose congênita do reto, sem fístula|||
           Q422|Ausência, atresia e estenose congênita do ânus, com fístula|||
           Q423|Ausência, atresia e estenose congênita do ânus, sem fístula|||
-          Q428|Ausência, atresia e estenose congênita de outras partes do cólon (intestino grosso)|\
-          ||
-          Q429|Ausência, atresia e estenose congênita de partes não especificadas do cólon (intesti\
-          no grosso)|||
+          Q428|Ausência, atresia e estenose congênita de outras partes do cólon (intestino\
+           grosso)|||
+          Q429|Ausência, atresia e estenose congênita de partes não especificadas do cólon\
+           (intestino grosso)|||
           Q430|Divertículo de Meckel|||
           Q431|Doença de Hirschsprung|||
           Q432|Outros transtornos funcionais congênitos do cólon|||
@@ -7092,8 +7119,8 @@ final class Cid10Cid10Data {
           Q551|Hipoplasia do(s) testículo(s) e do escroto||M|
           Q552|Outras malformações congênitas do(s) testículo(s) e do escroto||M|
           Q553|Atresia do canal deferente||M|
-          Q554|Outras malformações congênitas do canal deferente, do epidídimo, das vesículas semin\
-          ais e da próstata||M|
+          Q554|Outras malformações congênitas do canal deferente, do epidídimo, das vesículas\
+           seminais e da próstata||M|
           Q555|Ausência e aplasia congênitas do pênis||M|
           Q556|Outras malformações congênitas do pênis||M|
           Q558|Outras malformações congênitas especificadas dos órgãos genitais masculinos||M|
@@ -7210,11 +7237,11 @@ final class Cid10Cid10Data {
           Q730|Ausência congênita de membro(s) não especificado(s)|||N
           Q731|Focomelia, membro(s) não especificado(s)|||N
           Q738|Outros defeitos por redução de membro(s) não especificado(s)|||N
-          Q740|Outras malformações congênitas do(s) membro(s) superiores, inclusive da cintura esca\
-          pular|||N
+          Q740|Outras malformações congênitas do(s) membro(s) superiores, inclusive da cintura\
+           escapular|||N
           Q741|Malformação congênita do joelho|||N
-          Q742|Outras malformações congênitas do(s) membro(s) inferiores, inclusive da cintura pélv\
-          ica|||N
+          Q742|Outras malformações congênitas do(s) membro(s) inferiores, inclusive da cintura\
+           pélvica|||N
           Q743|Artrogripose congênita múltipla|||N
           Q748|Outras malformações congênitas especificadas de membro(s)|||N
           Q749|Malformações congênitas não especificadas de membro(s)|||N
@@ -7244,10 +7271,10 @@ final class Cid10Cid10Data {
           Q775|Displasia diastrófica|||
           Q776|Displasia condroectodérmica|||
           Q777|Displasia espondiloepifisária|||
-          Q778|Outras osteocondrodisplasias com anomalias do crescimento dos ossos longos e da colu\
-          na vertebral|||
-          Q779|Osteocondrodisplasia não especificada com anomalias do crescimento dos ossos longos \
-          e da coluna vertebral|||
+          Q778|Outras osteocondrodisplasias com anomalias do crescimento dos ossos longos e da\
+           coluna vertebral|||
+          Q779|Osteocondrodisplasia não especificada com anomalias do crescimento dos ossos longos\
+           e da coluna vertebral|||
           Q780|Osteogênese imperfeita|||
           Q781|Displasia poliostótica fibrosa|||
           Q782|Osteopetrose|||
@@ -7309,14 +7336,15 @@ final class Cid10Cid10Data {
           Q861|Síndrome fetal devida à hidantoína|||
           Q862|Dismorfismo devido ao Warfarin|||
           Q868|Outras síndromes com malformações congênitas devidas a causas exógenas conhecidas|||
-          Q870|Síndromes com malformações congênitas afetando predominantemente o aspecto da face|||
+          Q870|Síndromes com malformações congênitas afetando predominantemente o aspecto da\
+           face|||
           Q871|Síndromes com malformações congênitas associadas predominantemente com nanismo|||
           Q872|Síndromes com malformações congênitas afetando predominantemente os membros|||
           Q873|Síndromes com malformações congênitas com hipercrescimento precoce|||
           Q874|Síndrome de Marfan|||
           Q875|Outras síndromes com malformações congênitas com outras alterações do esqueleto|||
-          Q878|Outras síndromes com malformações congênitas especificadas, não classificadas em out\
-          ra parte|||
+          Q878|Outras síndromes com malformações congênitas especificadas, não classificadas em\
+           outra parte|||
           Q890|Malformações congênitas do baço|||
           Q891|Malformações congênitas das supra-renais|||
           Q892|Malformações congênitas de outras glândulas endócrinas|||
@@ -7338,8 +7366,8 @@ final class Cid10Cid10Data {
           Q916|Trissomia 13, translocação|||
           Q917|Síndrome de Patau não especificada|||
           Q920|Trissomia de um cromossomo inteiro, não-disjunção meiótica|||
-          Q921|Trissomia de um cromossomo inteiro, mosaicismo cromossômico (não-disjunção mitótica)\
-          |||
+          Q921|Trissomia de um cromossomo inteiro, mosaicismo cromossômico (não-disjunção\
+           mitótica)|||
           Q922|Trissomia parcial major|||
           Q923|Trissomia parcial minor|||
           Q924|Duplicações vistas somente na prometáfase|||
@@ -7349,7 +7377,8 @@ final class Cid10Cid10Data {
           Q928|Outras trissomias especificadas e trissomias parciais dos autossomos|||
           Q929|Trissomia e trissomia parcial não especificada dos autossomos|||
           Q930|Monossomia de cromossomo inteiro, não-disjunção meiótica|||
-          Q931|Monossomia de cromossomo inteiro, mosaicismo cromossômico (não-disjunção mitótica)|||
+          Q931|Monossomia de cromossomo inteiro, mosaicismo cromossômico (não-disjunção\
+           mitótica)|||
           Q932|Cromossomo substituído por anel ou dicêntrico|||
           Q933|Deleção do braço curto do cromossomo 4|||
           Q934|Deleção do braço curto do cromossomo 5|||
@@ -7370,8 +7399,8 @@ final class Cid10Cid10Data {
           Q961|Cariótipo 46, X iso (Xq)|||
           Q962|Cariótipo 46, X com cromossomo sexual anormal, salvo iso (Xq)|||
           Q963|Mosaicismo cromossômico, 45, X/46, XX ou XY|||
-          Q964|Mosaicismo cromossômico, 45, X/outra(s) linhagens celular(es) com cromossomo sexual \
-          anormal|||
+          Q964|Mosaicismo cromossômico, 45, X/outra(s) linhagens celular(es) com cromossomo sexual\
+           anormal|||
           Q968|Outras variantes da síndrome de Turner|||
           Q969|Síndrome de Turner não especificada|||
           Q970|Cariótipo 47, XXX|||
@@ -7429,8 +7458,8 @@ final class Cid10Cid10Data {
           R091|Pleurisia|||
           R092|Parada respiratória|||
           R093|Escarro anormal|||
-          R098|Outros sintomas e sinais especificados relativos aos aparelhos circulatório e respir\
-          atório|||
+          R098|Outros sintomas e sinais especificados relativos aos aparelhos circulatório e\
+           respiratório|||
           R100|Abdome agudo|||
           R101|Dor localizada no abdome superior|||
           R102|Dor pélvica e perineal|||
@@ -7453,7 +7482,8 @@ final class Cid10Cid10Data {
           R194|Alteração do hábito intestinal|||
           R195|Outras anormalidades fecais|||
           R196|Halitose|||
-          R198|Outros sintomas e sinais especificados relativos ao aparelho digestivo e ao abdome|||
+          R198|Outros sintomas e sinais especificados relativos ao aparelho digestivo e ao\
+           abdome|||
           R200|Anestesia cutânea|||
           R201|Hipoestesia cutânea|||
           R202|Parestesias cutâneas|||
@@ -7490,8 +7520,8 @@ final class Cid10Cid10Data {
           R293|Postura anormal|||
           R294|Quadril estalante|||
           R296|Tendência a queda, não classificada em outra parte|||
-          R298|Outros sintomas e sinais relativos aos sistemas nervoso e osteomuscular e os não esp\
-          ecificados|||
+          R298|Outros sintomas e sinais relativos aos sistemas nervoso e osteomuscular e os não\
+           especificados|||
           R300|Disúria|||
           R301|Tenesmo vesical|||
           R309|Micção dolorosa, não especificada|||
@@ -7512,8 +7542,8 @@ final class Cid10Cid10Data {
           R411|Amnésia anterógrada|||
           R412|Amnésia retrógrada|||
           R413|Outra amnésia|||
-          R418|Outros sintomas e sinais especificados relativos às funções cognitivas e à consciênc\
-          ia|||
+          R418|Outros sintomas e sinais especificados relativos às funções cognitivas e à\
+           consciência|||
           R42|Tontura e instabilidade|||
           R430|Anosmia|||
           R431|Parosmia|||
@@ -7625,7 +7655,8 @@ final class Cid10Cid10Data {
           R785|Presença de droga psicotrópica no sangue|||
           R786|Presença de agente esteróide no sangue|||
           R787|Presença de nível anormal de metais pesados no sangue|||
-          R788|Presença de outras substâncias especificadas não normalmente encontradas no sangue|||
+          R788|Presença de outras substâncias especificadas não normalmente encontradas no\
+           sangue|||
           R789|Presença de substância não especificada normalmente não encontrada no sangue|||
           R790|Anormalidade do nível de elementos minerais no sangue|||
           R798|Outros achados anormais especificados de exames químicos do sangue|||
@@ -7638,17 +7669,17 @@ final class Cid10Cid10Data {
           R823|Hemoglobinúria|||
           R824|Acetonúria|||
           R825|Níveis urinários elevados de drogas, medicamentos e substâncias biológicas|||
-          R826|Níveis urinários anormais de substâncias cuja origem é essencialmente não-medicinal|\
-          ||
+          R826|Níveis urinários anormais de substâncias cuja origem é essencialmente\
+           não-medicinal|||
           R827|Achados anormais ao exame microbiológico da urina|||
           R828|Achados anormais ao exame citológico e histológico da urina|||
           R829|Outros achados anormais na urina e os não especificados|||
           R830|Achados anormais no líquido cefalorraquidiano - nível enzimático anormal|||
           R831|Achados anormais no líquido cefalorraquidiano - nível hormonal anormal|||
-          R832|Achados anormais no líquido cefalorraquidiano - nível anormal de outras drogas, medi\
-          camentos e substâncias biológicas|||
-          R833|Achados anormais no líquido cefalorraquidiano - nível anormal de substâncias cuja or\
-          igem é essencialmente não medicinal|||
+          R832|Achados anormais no líquido cefalorraquidiano - nível anormal de outras drogas,\
+           medicamentos e substâncias biológicas|||
+          R833|Achados anormais no líquido cefalorraquidiano - nível anormal de substâncias cuja\
+           origem é essencialmente não medicinal|||
           R834|Achados anormais no líquido cefalorraquidiano - achados imunológicos anormais|||
           R835|Achados anormais no líquido cefalorraquidiano - achados microbiológicos anormais|||
           R836|Achados anormais no líquido cefalorraquidiano - achados citológicos anormais|||
@@ -7663,122 +7694,122 @@ final class Cid10Cid10Data {
            anormal de outras drogas, medicamentos e substâncias biológicas|||
           R843|Achados anormais de material proveniente dos órgãos respiratórios e do tórax - nível\
            anormal de substâncias cuja origem é essencialmente não medicinal|||
-          R844|Achados anormais de material proveniente dos órgãos respiratórios e do tórax - achad\
-          os imunológicos anormais|||
-          R845|Achados anormais de material proveniente dos órgãos respiratórios e do tórax - achad\
-          os microbiológicos anormais|||
-          R846|Achados anormais de material proveniente dos órgãos respiratórios e do tórax - achad\
-          os citológicos anormais|||
-          R847|Achados anormais de material proveniente dos órgãos respiratórios e do tórax - achad\
-          os histológicos anormais|||
-          R848|Achados anormais de material proveniente dos órgãos respiratórios e do tórax - outro\
-          s achados anormais|||
-          R849|Achados anormais de material proveniente dos órgãos respiratórios e do tórax - achad\
-          o anormal não especificado|||
-          R850|Achados anormais de material proveniente dos órgãos digestivos e da cavidade abdomin\
-          al - nível enzimático anormal|||
-          R851|Achados anormais de material proveniente dos órgãos digestivos e da cavidade abdomin\
-          al - nível hormonal anormal|||
-          R852|Achados anormais de material proveniente dos órgãos digestivos e da cavidade abdomin\
-          al - nível anormal de outras drogas, medicamentos e substâncias biológicas|||
-          R853|Achados anormais de material proveniente dos órgãos digestivos e da cavidade abdomin\
-          al - nível anormal de substâncias cuja origem é essencialmente não medicinal|||
-          R854|Achados anormais de material proveniente dos órgãos digestivos e da cavidade abdomin\
-          al - achados imunológicos anormais|||
-          R855|Achados anormais de material proveniente dos órgãos digestivos e da cavidade abdomin\
-          al - achados microbiológicos anormais|||
-          R856|Achados anormais de material proveniente dos órgãos digestivos e da cavidade abdomin\
-          al - achados citológicos anormais|||
-          R857|Achados anormais de material proveniente dos órgãos digestivos e da cavidade abdomin\
-          al - achados histológicos anormais|||
-          R858|Achados anormais de material proveniente dos órgãos digestivos e da cavidade abdomin\
-          al - outros achados anormais|||
-          R859|Achados anormais de material proveniente dos órgãos digestivos e da cavidade abdomin\
-          al - achado anormal não especificado|||
-          R860|Achados anormais de material proveniente dos órgãos genitais masculinos - nível enzi\
-          mático anormal||M|
-          R861|Achados anormais de material proveniente dos órgãos genitais masculinos - nível horm\
-          onal anormal||M|
-          R862|Achados anormais de material proveniente dos órgãos genitais masculinos - nível anor\
-          mal de outras drogas, medicamentos e substâncias biológicas||M|
-          R863|Achados anormais de material proveniente dos órgãos genitais masculinos - nível anor\
-          mal de substâncias cuja origem é essencialmente não medicinal||M|
-          R864|Achados anormais de material proveniente dos órgãos genitais masculinos - achados im\
-          unológicos anormais||M|
-          R865|Achados anormais de material proveniente dos órgãos genitais masculinos - achados mi\
-          crobiológicos anormais||M|
-          R866|Achados anormais de material proveniente dos órgãos genitais masculinos - achados ci\
-          tológicos anormais||M|
-          R867|Achados anormais de material proveniente dos órgãos genitais masculinos - achados hi\
-          stológicos anormais||M|
-          R868|Achados anormais de material proveniente dos órgãos genitais masculinos - outros ach\
-          ados anormais||M|
-          R869|Achados anormais de material proveniente dos órgãos genitais masculinos - achado ano\
-          rmal não especificado||M|
-          R870|Achados anormais de material proveniente dos órgãos genitais femininos - nível enzim\
-          ático anormal||F|
-          R871|Achados anormais de material proveniente dos órgãos genitais femininos - nível hormo\
-          nal anormal||F|
-          R872|Achados anormais de material proveniente dos órgãos genitais femininos - nível anorm\
-          al de outras drogas, medicamentos e substâncias biológicas||F|
-          R873|Achados anormais de material proveniente dos órgãos genitais femininos - nível anorm\
-          al de substâncias cuja origem é essencialmente não medicinal||F|
-          R874|Achados anormais de material proveniente dos órgãos genitais femininos - achados imu\
-          nológicos anormais||F|
-          R875|Achados anormais de material proveniente dos órgãos genitais femininos - achados mic\
-          robiológicos anormais||F|
-          R876|Achados anormais de material proveniente dos órgãos genitais femininos - achados cit\
-          ológicos anormais||F|
-          R877|Achados anormais de material proveniente dos órgãos genitais femininos - achados his\
-          tológicos anormais||F|
-          R878|Achados anormais de material proveniente dos órgãos genitais femininos - outros acha\
-          dos anormais||F|
-          R879|Achados anormais de material proveniente dos órgãos genitais femininos - achado anor\
-          mal não especificado||F|
-          R890|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e tec\
-          idos - nível enzimático anormal|||
-          R891|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e tec\
-          idos - nível hormonal anormal|||
-          R892|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e tec\
-          idos - nível anormal de outras drogas, medicamentos e substâncias biológicas|||
-          R893|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e tec\
-          idos - nível anormal de substâncias cuja origem é essencialmente não medicinal|||
-          R894|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e tec\
-          idos - achados imunológicos anormais|||
-          R895|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e tec\
-          idos - achados microbiológicos anormais|||
-          R896|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e tec\
-          idos - achados citológicos anormais|||
-          R897|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e tec\
-          idos - achados histológicos anormais|||
-          R898|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e tec\
-          idos - outros achados anormais|||
-          R899|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e tec\
-          idos - achado anormal não especificado|||
+          R844|Achados anormais de material proveniente dos órgãos respiratórios e do tórax -\
+           achados imunológicos anormais|||
+          R845|Achados anormais de material proveniente dos órgãos respiratórios e do tórax -\
+           achados microbiológicos anormais|||
+          R846|Achados anormais de material proveniente dos órgãos respiratórios e do tórax -\
+           achados citológicos anormais|||
+          R847|Achados anormais de material proveniente dos órgãos respiratórios e do tórax -\
+           achados histológicos anormais|||
+          R848|Achados anormais de material proveniente dos órgãos respiratórios e do tórax -\
+           outros achados anormais|||
+          R849|Achados anormais de material proveniente dos órgãos respiratórios e do tórax -\
+           achado anormal não especificado|||
+          R850|Achados anormais de material proveniente dos órgãos digestivos e da cavidade\
+           abdominal - nível enzimático anormal|||
+          R851|Achados anormais de material proveniente dos órgãos digestivos e da cavidade\
+           abdominal - nível hormonal anormal|||
+          R852|Achados anormais de material proveniente dos órgãos digestivos e da cavidade\
+           abdominal - nível anormal de outras drogas, medicamentos e substâncias biológicas|||
+          R853|Achados anormais de material proveniente dos órgãos digestivos e da cavidade\
+           abdominal - nível anormal de substâncias cuja origem é essencialmente não medicinal|||
+          R854|Achados anormais de material proveniente dos órgãos digestivos e da cavidade\
+           abdominal - achados imunológicos anormais|||
+          R855|Achados anormais de material proveniente dos órgãos digestivos e da cavidade\
+           abdominal - achados microbiológicos anormais|||
+          R856|Achados anormais de material proveniente dos órgãos digestivos e da cavidade\
+           abdominal - achados citológicos anormais|||
+          R857|Achados anormais de material proveniente dos órgãos digestivos e da cavidade\
+           abdominal - achados histológicos anormais|||
+          R858|Achados anormais de material proveniente dos órgãos digestivos e da cavidade\
+           abdominal - outros achados anormais|||
+          R859|Achados anormais de material proveniente dos órgãos digestivos e da cavidade\
+           abdominal - achado anormal não especificado|||
+          R860|Achados anormais de material proveniente dos órgãos genitais masculinos - nível\
+           enzimático anormal||M|
+          R861|Achados anormais de material proveniente dos órgãos genitais masculinos - nível\
+           hormonal anormal||M|
+          R862|Achados anormais de material proveniente dos órgãos genitais masculinos - nível\
+           anormal de outras drogas, medicamentos e substâncias biológicas||M|
+          R863|Achados anormais de material proveniente dos órgãos genitais masculinos - nível\
+           anormal de substâncias cuja origem é essencialmente não medicinal||M|
+          R864|Achados anormais de material proveniente dos órgãos genitais masculinos - achados\
+           imunológicos anormais||M|
+          R865|Achados anormais de material proveniente dos órgãos genitais masculinos - achados\
+           microbiológicos anormais||M|
+          R866|Achados anormais de material proveniente dos órgãos genitais masculinos - achados\
+           citológicos anormais||M|
+          R867|Achados anormais de material proveniente dos órgãos genitais masculinos - achados\
+           histológicos anormais||M|
+          R868|Achados anormais de material proveniente dos órgãos genitais masculinos - outros\
+           achados anormais||M|
+          R869|Achados anormais de material proveniente dos órgãos genitais masculinos - achado\
+           anormal não especificado||M|
+          R870|Achados anormais de material proveniente dos órgãos genitais femininos - nível\
+           enzimático anormal||F|
+          R871|Achados anormais de material proveniente dos órgãos genitais femininos - nível\
+           hormonal anormal||F|
+          R872|Achados anormais de material proveniente dos órgãos genitais femininos - nível\
+           anormal de outras drogas, medicamentos e substâncias biológicas||F|
+          R873|Achados anormais de material proveniente dos órgãos genitais femininos - nível\
+           anormal de substâncias cuja origem é essencialmente não medicinal||F|
+          R874|Achados anormais de material proveniente dos órgãos genitais femininos - achados\
+           imunológicos anormais||F|
+          R875|Achados anormais de material proveniente dos órgãos genitais femininos - achados\
+           microbiológicos anormais||F|
+          R876|Achados anormais de material proveniente dos órgãos genitais femininos - achados\
+           citológicos anormais||F|
+          R877|Achados anormais de material proveniente dos órgãos genitais femininos - achados\
+           histológicos anormais||F|
+          R878|Achados anormais de material proveniente dos órgãos genitais femininos - outros\
+           achados anormais||F|
+          R879|Achados anormais de material proveniente dos órgãos genitais femininos - achado\
+           anormal não especificado||F|
+          R890|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e\
+           tecidos - nível enzimático anormal|||
+          R891|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e\
+           tecidos - nível hormonal anormal|||
+          R892|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e\
+           tecidos - nível anormal de outras drogas, medicamentos e substâncias biológicas|||
+          R893|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e\
+           tecidos - nível anormal de substâncias cuja origem é essencialmente não medicinal|||
+          R894|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e\
+           tecidos - achados imunológicos anormais|||
+          R895|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e\
+           tecidos - achados microbiológicos anormais|||
+          R896|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e\
+           tecidos - achados citológicos anormais|||
+          R897|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e\
+           tecidos - achados histológicos anormais|||
+          R898|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e\
+           tecidos - outros achados anormais|||
+          R899|Achados anormais de material proveniente de outros órgãos, aparelhos, sistemas e\
+           tecidos - achado anormal não especificado|||
           R900|Lesão intracraniana ocupando espaço|||
-          R908|Outros resultados anormais de exames para diagnóstico por imagem do sistema nervoso \
-          central|||
+          R908|Outros resultados anormais de exames para diagnóstico por imagem do sistema nervoso\
+           central|||
           R91|Achados anormais, de exames para diagnóstico por imagem, do pulmão|||
           R92|Achados anormais, de exames para diagnóstico por imagem, da mama|||
-          R930|Achados anormais de exames para diagnóstico por imagem do crânio e da cabeça não cla\
-          ssificados em outra parte|||
-          R931|Achados anormais de exames para diagnóstico por imagem do coração e da circulação co\
-          ronariana|||
-          R932|Achados anormais de exames para diagnóstico por imagem do fígado e das vias biliares\
-          |||
-          R933|Achados anormais de exames para diagnóstico por imagem de outras partes do tubo dige\
-          stivo|||
+          R930|Achados anormais de exames para diagnóstico por imagem do crânio e da cabeça não\
+           classificados em outra parte|||
+          R931|Achados anormais de exames para diagnóstico por imagem do coração e da circulação\
+           coronariana|||
+          R932|Achados anormais de exames para diagnóstico por imagem do fígado e das vias\
+           biliares|||
+          R933|Achados anormais de exames para diagnóstico por imagem de outras partes do tubo\
+           digestivo|||
           R934|Achados anormais de exames para diagnóstico por imagem dos órgãos urinários|||
-          R935|Achados anormais de exames para diagnóstico por imagem de outras regiões do abdome, \
-          incluindo o retroperitônio|||
+          R935|Achados anormais de exames para diagnóstico por imagem de outras regiões do abdome,\
+           incluindo o retroperitônio|||
           R936|Achados anormais de exames para diagnóstico por imagem dos membros|||
-          R937|Achados anormais de exames para diagnóstico por imagem de outras partes do sistema o\
-          steomuscular|||
-          R938|Achados anormais de exames diagnósticos por imagem de outras estruturas somáticas es\
-          pecificadas|||
+          R937|Achados anormais de exames para diagnóstico por imagem de outras partes do sistema\
+           osteomuscular|||
+          R938|Achados anormais de exames diagnósticos por imagem de outras estruturas somáticas\
+           especificadas|||
           R940|Resultados anormais de estudos de função do sistema nervoso central|||
-          R941|Resultados anormais de estudos de função do sistema nervoso periférico e dos órgãos \
-          dos sentidos|||
+          R941|Resultados anormais de estudos de função do sistema nervoso periférico e dos órgãos\
+           dos sentidos|||
           R942|Resultados anormais de estudos da função pulmonar|||
           R943|Resultados anormais de estudos da função cardiovascular|||
           R944|Resultados anormais de estudos de função renal|||
@@ -7788,8 +7819,8 @@ final class Cid10Cid10Data {
           R948|Resultados anormais de estudos de função de outros órgãos, aparelhos e sistemas|||
           R95|Síndrome da morte súbita na infância|||
           R960|Morte instantânea|||
-          R961|Morte que ocorre em menos de 24 horas após o início dos sintomas, que não pode ser e\
-          xplicada|||
+          R961|Morte que ocorre em menos de 24 horas após o início dos sintomas, que não pode ser\
+           explicada|||
           R98|Morte sem assistência|||
           R99|Outras causas mal definidas e as não especificadas de mortalidade|||
           S000|Traumatismo superficial do couro cabeludo|||N
@@ -7825,8 +7856,8 @@ final class Cid10Cid10Data {
           S032|Luxação dentária|||
           S033|Luxação de outras partes da cabeça e das não especificadas|||
           S034|Entorse e distensão do maxilar|||
-          S035|Entorse e distensão da articulações e dos ligamentos de outras localizações e de loc\
-          alizações não especificadas da cabeça|||
+          S035|Entorse e distensão da articulações e dos ligamentos de outras localizações e de\
+           localizações não especificadas da cabeça|||
           S040|Traumatismo do nervo e das vias ópticas|||
           S041|Traumatismo do nervo oculomotor|||
           S042|Traumatismo do nervo troclear|||
@@ -7924,8 +7955,8 @@ final class Cid10Cid10Data {
           S203|Outros traumatismos superficiais da parede anterior do tórax|||N
           S204|Outros traumatismos superficiais da parede posterior do tórax|||N
           S207|Traumatismos superficiais múltiplos do tórax|||N
-          S208|Traumatismo superficial de outras partes especificadas do tórax e das não especifica\
-          das|||N
+          S208|Traumatismo superficial de outras partes especificadas do tórax e das não\
+           especificadas|||N
           S210|Ferimento da mama|||
           S211|Ferimento da parede anterior do tórax|||
           S212|Ferimento da parede posterior do tórax|||
@@ -8002,8 +8033,8 @@ final class Cid10Cid10Data {
           S324|Fratura do acetábulo|||
           S325|Fratura do púbis|||
           S327|Fraturas múltiplas de coluna lombar e da pelve|||
-          S328|Fratura de outras partes da coluna lombossacra e da pelve e de partes não especifica\
-          das|||
+          S328|Fratura de outras partes da coluna lombossacra e da pelve e de partes não\
+           especificadas|||
           S330|Ruptura traumática do disco intervertebral lombar|||
           S331|Luxação da vértebra lombar|||
           S332|Luxação das articulações sacroilíaca e sacrococcígea|||
@@ -8011,8 +8042,8 @@ final class Cid10Cid10Data {
           S334|Ruptura traumática da sínfise púbica|||
           S335|Entorse e distensão da coluna lombar|||
           S336|Entorse e distensão da articulação sacroilíaca|||
-          S337|Entorse e distensão de outras partes e das não especificadas da coluna lombar e da p\
-          elve|||
+          S337|Entorse e distensão de outras partes e das não especificadas da coluna lombar e da\
+           pelve|||
           S340|Concussão e edema da medula lombar|||
           S341|Outro traumatismo da medula lombar|||
           S342|Traumatismo de raiz nervosa da medula lombar e sacra|||
@@ -8020,8 +8051,8 @@ final class Cid10Cid10Data {
           S344|Traumatismo do plexo lombossacro|||
           S345|Traumatismo de nervos simpáticos lombares, sacros e pélvicos|||
           S346|Traumatismo do(s) nervo(s) periférico(s) do abdome, do dorso e da pelve|||
-          S348|Traumatismo de outros nervos e dos não especificados ao nível do abdome, do dorso e \
-          da pelve|||
+          S348|Traumatismo de outros nervos e dos não especificados ao nível do abdome, do dorso e\
+           da pelve|||
           S350|Traumatismo da aorta abdominal|||
           S351|Traumatismo da veia cava inferior|||
           S352|Traumatismo da artéria celíaca ou mesentérica|||
@@ -8030,8 +8061,8 @@ final class Cid10Cid10Data {
           S355|Traumatismo de vaso sangüíneo ilíaco|||
           S357|Traumatismo de vasos múltiplos ao nível do abdome, do dorso e da pelve|||
           S358|Traumatismo de outros vasos sangüíneos ao nível do abdome, do dorso e da pelve|||
-          S359|Traumatismo de vaso sangüíneo não especificado ao nível do abdome, do dorso e da pel\
-          ve|||
+          S359|Traumatismo de vaso sangüíneo não especificado ao nível do abdome, do dorso e da\
+           pelve|||
           S360|Traumatismo do baço|||
           S361|Traumatismo do fígado ou da vesícula biliar|||
           S362|Traumatismo do pâncreas|||
@@ -8053,11 +8084,11 @@ final class Cid10Cid10Data {
           S378|Traumatismo de outros órgãos pélvicos|||
           S379|Traumatismo de órgão pélvico não especificado|||
           S380|Lesão por esmagamento dos órgãos genitais externos|||
-          S381|Lesão por esmagamento de outras partes e de partes não especificadas do abdome, do d\
-          orso e da pelve|||
+          S381|Lesão por esmagamento de outras partes e de partes não especificadas do abdome, do\
+           dorso e da pelve|||
           S382|Amputação traumática de órgãos genitais externos|||
-          S383|Amputação traumática de outras partes e de partes não especificadas do abdome, do do\
-          rso e da pelve|||
+          S383|Amputação traumática de outras partes e de partes não especificadas do abdome, do\
+           dorso e da pelve|||
           S390|Traumatismo de músculo e de tendão do abdome, do dorso e da pelve|||
           S396|Traumatismo de órgão(s) intra-abdominal(is) com órgão(s) pélvico(s)|||
           S397|Outros traumatismos múltiplos do abdome, do dorso e da pelve|||
@@ -8086,8 +8117,8 @@ final class Cid10Cid10Data {
           S434|Entorse e distensão de articulação do ombro|||
           S435|Entorse e distensão da articulação acromioclavicular|||
           S436|Entorse e distensão da articulação esternoclavicular|||
-          S437|Entorse e distensão de outras partes e de partes não especificadas da cintura escapu\
-          lar|||
+          S437|Entorse e distensão de outras partes e de partes não especificadas da cintura\
+           escapular|||
           S440|Traumatismo do nervo cubital [ulnar] ao nível do braço|||
           S441|Traumatismo do nervo mediano ao nível do braço|||
           S442|Traumatismo do nervo radial ao nível do braço|||
@@ -8158,13 +8189,14 @@ final class Cid10Cid10Data {
           S560|Traumatismo do músculo flexor e tendão do polegar ao nível do antebraço|||
           S561|Traumatismo do músculo flexor e tendão de outro(s) dedo(s) ao nível do antebraço|||
           S562|Traumatismo de outro músculo flexor e tendão ao nível do antebraço|||
-          S563|Traumatismo dos músculos extensor ou abdutor e tendões do polegar ao nível do antebr\
-          aço|||
-          S564|Traumatismo do músculo extensor e tendão de outro(s) dedo(s) ao nível do antebraço|||
+          S563|Traumatismo dos músculos extensor ou abdutor e tendões do polegar ao nível do\
+           antebraço|||
+          S564|Traumatismo do músculo extensor e tendão de outro(s) dedo(s) ao nível do\
+           antebraço|||
           S565|Traumatismo de outros músculos extensores e tendões ao nível do antebraço|||
           S567|Traumatismo de músculos e tendões múltiplos ao nível do antebraço|||
-          S568|Traumatismo de outros músculos e tendões e dos não especificados ao nível do antebra\
-          ço|||
+          S568|Traumatismo de outros músculos e tendões e dos não especificados ao nível do\
+           antebraço|||
           S570|Lesão por esmagamento do cotovelo|||
           S578|Lesão por esmagamento de outras partes do antebraço|||
           S579|Lesão por esmagamento de parte não especificada do antebraço|||
@@ -8198,8 +8230,8 @@ final class Cid10Cid10Data {
           S631|Luxação do dedo|||
           S632|Luxações múltiplas dos dedos|||
           S633|Ruptura traumática de ligamento(s) do punho e do carpo|||
-          S634|Ruptura traumática do ligamento do dedo nas articulações metacarpofalangianas e inte\
-          rfalangianas|||
+          S634|Ruptura traumática do ligamento do dedo nas articulações metacarpofalangianas e\
+           interfalangianas|||
           S635|Entorse e distensão do punho|||
           S636|Entorse e distensão do(s) dedo(s)|||
           S637|Entorse e distensão de outras partes e das não especificadas da mão|||
@@ -8220,13 +8252,14 @@ final class Cid10Cid10Data {
           S657|Traumatismo de vasos sangüíneos múltiplos ao nível de punho e da mão|||
           S658|Traumatismo de outros vasos sangüíneos ao nível do punho e de mão|||
           S659|Traumatismo de vaso sangüíneo não especificado ao nível do punho e da mão|||
-          S660|Traumatismo do músculo flexor longo e tendão do polegar ao nível do punho e da mão|||
+          S660|Traumatismo do músculo flexor longo e tendão do polegar ao nível do punho e da\
+           mão|||
           S661|Traumatismo do músculo flexor e tendão de outro dedo ao nível do punho e da mão|||
           S662|Traumatismo do músculo extensor e tendão do polegar ao nível do punho e da mão|||
           S663|Traumatismo do músculo extensor e tendão de outro dedo ao nível do punho e da mão|||
           S664|Traumatismo do músculo intrínseco e tendão do polegar ao nível do punho e da mão|||
-          S665|Traumatismo do músculo intrínseco e tendão de outro dedo ao nível do punho e da mão|\
-          ||
+          S665|Traumatismo do músculo intrínseco e tendão de outro dedo ao nível do punho e da\
+           mão|||
           """,
           """
           S666|Traumatismo de músculos flexores e tendões múltiplos ao nível do punho e da mão|||
@@ -8238,8 +8271,8 @@ final class Cid10Cid10Data {
           S680|Amputação traumática do polegar (completa) (parcial)|||
           S681|Amputação traumática de um outro dedo apenas (completa) (parcial)|||
           S682|Amputação traumática de dois ou mais dedos somente (completa) (parcial)|||
-          S683|Amputação traumática combinada de (partes de) dedo(s) associada a outras partes do p\
-          unho e da mão|||
+          S683|Amputação traumática combinada de (partes de) dedo(s) associada a outras partes do\
+           punho e da mão|||
           S684|Amputação traumática da mão ao nível do punho|||
           S688|Amputação traumática de outras partes do punho e da mão|||
           S689|Amputação traumática do punho e da mão, nível não especificado|||
@@ -8335,12 +8368,12 @@ final class Cid10Cid10Data {
           S858|Traumatismo de outros vasos sangüíneos ao nível da perna|||
           S859|Traumatismo de vasos sangüíneos não especificados ao nível da perna|||
           S860|Traumatismo do tendão de Aquiles|||
-          S861|Traumatismo de outro(s) músculo(s) e tendão(ões) do grupo muscular posterior ao níve\
-          l da perna|||
-          S862|Traumatismo do(s) músculo(s) e tendão(ões) do grupo muscular anterior ao nível da pe\
-          rna|||
-          S863|Traumatismo do(s) músculo(s) e tendão(ões) do grupo muscular peronial ao nível da pe\
-          rna|||
+          S861|Traumatismo de outro(s) músculo(s) e tendão(ões) do grupo muscular posterior ao\
+           nível da perna|||
+          S862|Traumatismo do(s) músculo(s) e tendão(ões) do grupo muscular anterior ao nível da\
+           perna|||
+          S863|Traumatismo do(s) músculo(s) e tendão(ões) do grupo muscular peronial ao nível da\
+           perna|||
           S867|Traumatismo de múltiplos músculos e tendões ao nível da perna|||
           S868|Traumatismos de outros músculos e tendões ao nível da perna|||
           S869|Traumatismo de músculo e de tendão não especificado ao nível da perna|||
@@ -8394,8 +8427,8 @@ final class Cid10Cid10Data {
           S959|Traumatismo de vaso sangüíneo não especificado ao nível do tornozelo e do pé|||
           S960|Traumatismo do músculo e tendão do músculo flexor longo do(s) artelho(s) ao nível do\
            tornozelo e do pé|||
-          S961|Traumatismo do músculo e tendão do extensor longo do(s) artelho(s) ao nível do torno\
-          zelo e do pé|||
+          S961|Traumatismo do músculo e tendão do extensor longo do(s) artelho(s) ao nível do\
+           tornozelo e do pé|||
           S962|Traumatismo de músculo intrínseco e tendão ao nível do tornozelo e do pé|||
           S967|Traumatismo de múltiplos músculos e tendões ao nível do tornozelo e do pé|||
           S968|Traumatismo de outros tendões e músculos ao nível do tornozelo e do pé|||
@@ -8414,20 +8447,20 @@ final class Cid10Cid10Data {
           T000|Traumatismos superficiais envolvendo a cabeça com o pescoço|||
           T001|Traumatismos superficiais envolvendo o tórax com o abdome, parte inferior do dorso e\
            da pelve|||
-          T002|Traumatismos superficiais envolvendo regiões múltiplas do(s) membro(s) superior(es)|\
-          ||
-          T003|Traumatismos superficiais envolvendo regiões múltiplas do(s) membro(s) inferior(es)|\
-          ||
-          T006|Traumatismos superficiais envolvendo regiões múltiplas dos membros superiores com me\
-          mbro(s) inferiores|||
+          T002|Traumatismos superficiais envolvendo regiões múltiplas do(s) membro(s)\
+           superior(es)|||
+          T003|Traumatismos superficiais envolvendo regiões múltiplas do(s) membro(s)\
+           inferior(es)|||
+          T006|Traumatismos superficiais envolvendo regiões múltiplas dos membros superiores com\
+           membro(s) inferiores|||
           T008|Traumatismos superficiais envolvendo outras combinações de regiões do corpo|||
           T009|Traumatismos superficiais múltiplos não especificados|||
           T010|Ferimentos envolvendo a cabeça com o pescoço|||
           T011|Ferimentos envolvendo o tórax com o abdome, parte inferior do dorso e da pelve|||
           T012|Ferimentos envolvendo regiões múltiplas do(s) membro(s) superior(es)|||
           T013|Ferimentos envolvendo múltiplas regiões do(s) membro(s) inferior(es)|||
-          T016|Ferimentos envolvendo regiões múltiplas do(s) membro(s) superior(es) com membro(s) i\
-          nferior(es)|||
+          T016|Ferimentos envolvendo regiões múltiplas do(s) membro(s) superior(es) com membro(s)\
+           inferior(es)|||
           T018|Ferimentos envolvendo outras combinações de regiões do corpo|||
           T019|Ferimentos múltiplos não especificados|||
           T020|Fraturas envolvendo cabeça com pescoço|||
@@ -8436,33 +8469,33 @@ final class Cid10Cid10Data {
           T023|Fraturas envolvendo regiões múltiplas de um membro inferior|||
           T024|Fraturas envolvendo regiões múltiplas de ambos os membros superiores|||
           T025|Fraturas envolvendo regiões múltiplas de ambos os membros inferiores|||
-          T026|Fraturas envolvendo regiões múltiplas do(s) membro(s) superior(es) com inferior(es)|\
-          ||
+          T026|Fraturas envolvendo regiões múltiplas do(s) membro(s) superior(es) com\
+           inferior(es)|||
           T027|Fraturas envolvendo tórax com parte inferior do dorso e pelve com membro(s)|||
           T028|Fraturas envolvendo outras combinações de regiões do corpo|||
           T029|Fraturas múltiplas não especificadas|||
           T030|Luxações, entorses e distensões envolvendo a cabeça com o pescoço|||
-          T031|Luxações, entorses e distensões envolvendo tórax com parte inferior do dorso e da pe\
-          lve|||
-          T032|Luxações, entorses e distensões envolvendo regiões múltiplas de membro(s) superior(e\
-          s)|||
-          T033|Luxações, entorses e distensões envolvendo regiões múltiplas do(s) membro(s) inferio\
-          r(es)|||
-          T034|Luxações, entorses e distensões envolvendo regiões múltiplas dos membros superiores \
-          com inferiores|||
+          T031|Luxações, entorses e distensões envolvendo tórax com parte inferior do dorso e da\
+           pelve|||
+          T032|Luxações, entorses e distensões envolvendo regiões múltiplas de membro(s)\
+           superior(es)|||
+          T033|Luxações, entorses e distensões envolvendo regiões múltiplas do(s) membro(s)\
+           inferior(es)|||
+          T034|Luxações, entorses e distensões envolvendo regiões múltiplas dos membros superiores\
+           com inferiores|||
           T038|Luxações, entorses e distensões envolvendo outras combinações de regiões do corpo|||
           T039|Luxações, entorses e distensões múltiplas, não especificadas|||
           T040|Traumatismos por esmagamento envolvendo a cabeça com o pescoço|||
-          T041|Traumatismos por esmagamento envolvendo tórax com o abdome, parte inferior do dorso \
-          e da pelve|||
-          T042|Traumatismos por esmagamento envolvendo regiões múltiplas do(s) membro(s) superior(e\
-          s)|||
-          T043|Traumatismos por esmagamento envolvendo regiões múltiplas do(s) membro(s) inferior(e\
-          s)|||
-          T044|Traumatismos por esmagamento envolvendo regiões múltiplas do(s) membro(s) superior(e\
-          s) com inferior(es)|||
-          T047|Traumatismo por esmagamento do tórax com abdome, parte inferior do dorso, pelve e me\
-          mbro(s)|||
+          T041|Traumatismos por esmagamento envolvendo tórax com o abdome, parte inferior do dorso\
+           e da pelve|||
+          T042|Traumatismos por esmagamento envolvendo regiões múltiplas do(s) membro(s)\
+           superior(es)|||
+          T043|Traumatismos por esmagamento envolvendo regiões múltiplas do(s) membro(s)\
+           inferior(es)|||
+          T044|Traumatismos por esmagamento envolvendo regiões múltiplas do(s) membro(s)\
+           superior(es) com inferior(es)|||
+          T047|Traumatismo por esmagamento do tórax com abdome, parte inferior do dorso, pelve e\
+           membro(s)|||
           T048|Traumatismos por esmagamento envolvendo outras combinações de regiões do corpo|||
           T049|Traumatismo múltiplos por esmagamento não especificados|||
           T050|Amputação traumática de ambas as mãos|||
@@ -8471,14 +8504,14 @@ final class Cid10Cid10Data {
           T053|Amputação traumática de ambos os pés|||
           T054|Amputação traumática de um pé e outra perna [qualquer nível, exceto pé]|||
           T055|Amputação traumática de ambas as pernas [qualquer nível]|||
-          T056|Amputação traumática de membros superiores e inferiores, qualquer combinação [qualqu\
-          er nível]|||
+          T056|Amputação traumática de membros superiores e inferiores, qualquer combinação\
+           [qualquer nível]|||
           T058|Amputações traumáticas envolvendo outras combinações de regiões do corpo|||
           T059|Amputações traumáticas múltiplas não especificadas|||
-          T060|Traumatismos de cérebro e nervos cranianos com traumatismos de nervos e da medula es\
-          pinhal ao nível do pescoço|||
-          T061|Traumatismos de nervos e da medula espinhal envolvendo outras regiões múltiplas do c\
-          orpo|||
+          T060|Traumatismos de cérebro e nervos cranianos com traumatismos de nervos e da medula\
+           espinhal ao nível do pescoço|||
+          T061|Traumatismos de nervos e da medula espinhal envolvendo outras regiões múltiplas do\
+           corpo|||
           T062|Traumatismos de nervos envolvendo regiões múltiplas do corpo|||
           T063|Traumatismos de vasos sangüíneos envolvendo regiões múltiplas do corpo|||
           T064|Traumatismos de músculos e de tendões envolvendo regiões múltiplas do corpo|||
@@ -8488,11 +8521,11 @@ final class Cid10Cid10Data {
           T08|Fratura da coluna, nível não especificado|||
           T090|Traumatismo superficial do tronco, nível não especificado|||N
           T091|Ferimento do tronco, nível não especificado|||
-          T092|Luxação, entorse e distensão de articulações e ligamentos não especificados do tronc\
-          o|||
+          T092|Luxação, entorse e distensão de articulações e ligamentos não especificados do\
+           tronco|||
           T093|Traumatismo de medula espinhal, nível não especificado|||
-          T094|Traumatismo de nervos, de raízes de nervos espinhais e de plexos não especificados d\
-          o tronco|||
+          T094|Traumatismo de nervos, de raízes de nervos espinhais e de plexos não especificados\
+           do tronco|||
           T095|Traumatismo de músculo e tendão não especificados do tronco|||
           T096|Amputação traumática do tronco, nível não especificado|||
           T098|Outros traumatismos especificados do tronco, nível não especificado|||
@@ -8500,26 +8533,26 @@ final class Cid10Cid10Data {
           T10|Fratura do membro superior, nível não especificado|||
           T110|Traumatismo superficial do membro superior, nível não especificado|||N
           T111|Ferimento do membro superior, nível não especificado|||
-          T112|Luxação, entorse e distensão de articulação e ligamento não especificados do membro \
-          superior, nível não especificado|||
+          T112|Luxação, entorse e distensão de articulação e ligamento não especificados do membro\
+           superior, nível não especificado|||
           T113|Traumatismo de nervo não especificado do membro superior, nível não especificado|||
-          T114|Traumatismo de vaso sangüíneo não especificado, do membro superior, nível não especi\
-          ficado|||
-          T115|Traumatismo de músculo e tendão não especificado do membro superior, nível não espec\
-          ificado|||
+          T114|Traumatismo de vaso sangüíneo não especificado, do membro superior, nível não\
+           especificado|||
+          T115|Traumatismo de músculo e tendão não especificado do membro superior, nível não\
+           especificado|||
           T116|Amputação traumática do membro superior, nível não especificado|||
           T118|Outros traumatismos especificados do membro superior nível não especificado|||
           T119|Traumatismo não especificado do membro superior nível não especificado|||
           T12|Fratura do membro inferior, nível não especificado|||
           T130|Traumatismo superficial de membro inferior, nível não especificado|||N
           T131|Ferimento de membro inferior, nível não especificado|||
-          T132|Luxação, entorse e distensão de articulação e ligamento não especificados de membro \
-          inferior, nível não especificado|||
+          T132|Luxação, entorse e distensão de articulação e ligamento não especificados de membro\
+           inferior, nível não especificado|||
           T133|Traumatismo de nervo não especificado de membro inferior, nível não especificado|||
-          T134|Traumatismo de vaso sangüíneo não especificado de membro inferior, nível não especif\
-          icado|||
-          T135|Traumatismo de músculo e tendão não especificado de membro inferior, nível não espec\
-          ificado|||
+          T134|Traumatismo de vaso sangüíneo não especificado de membro inferior, nível não\
+           especificado|||
+          T135|Traumatismo de músculo e tendão não especificado de membro inferior, nível não\
+           especificado|||
           T136|Amputação traumática de membro inferior, nível não especificado|||
           T138|Outros traumatismos especificados de membro inferior, nível não especificado|||
           T139|Traumatismo não especificado do membro inferior, nível não especificado|||
@@ -8530,8 +8563,8 @@ final class Cid10Cid10Data {
           T144|Traumatismo de nervo(s) de região não especificada do corpo|||
           T145|Traumatismo de vaso(s) sangüíneo(s) de região não especificada do corpo|||
           T146|Traumatismo de músculos e tendões de região não especificada do corpo|||
-          T147|Traumatismo por esmagamento e amputação traumática de regiões não especificadas do c\
-          orpo|||
+          T147|Traumatismo por esmagamento e amputação traumática de regiões não especificadas do\
+           corpo|||
           T148|Outros traumatismos de região não especificada do corpo|||
           T149|Traumatismo não especificado|||
           T150|Corpo estranho na córnea|||
@@ -8577,8 +8610,8 @@ final class Cid10Cid10Data {
           T215|Corrosão de primeiro grau do tronco|||
           T216|Corrosão de segundo grau do tronco|||
           T217|Corrosão de terceiro grau do tronco|||
-          T220|Queimadura do ombro e do membro superior, exceto punho e mão, grau não especificado|\
-          ||
+          T220|Queimadura do ombro e do membro superior, exceto punho e mão, grau não\
+           especificado|||
           T221|Queimadura de primeiro grau do ombro e do membro superior, exceto punho e mão|||N
           T222|Queimadura de segundo grau do ombro e do membro superior, exceto punho e mão|||
           T223|Queimadura de terceiro grau do ombro e do membro superior, exceto punho e mão|||
@@ -8594,21 +8627,22 @@ final class Cid10Cid10Data {
           T235|Corrosão de primeiro grau do punho e da mão|||
           T236|Corrosão de segundo grau do punho e da mão|||
           T237|Corrosão de terceiro grau do punho e da mão|||
-          T240|Queimadura do quadril e membro inferior, exceto tornozelo e do pé, grau não especifi\
-          cado|||
-          T241|Queimadura de primeiro grau do quadril e do membro inferior, exceto tornozelo e do p\
-          é|||N
-          T242|Queimadura de segundo grau do quadril e do membro inferior, exceto tornozelo e do pé\
-          |||
-          T243|Queimadura de terceiro grau do quadril e do membro inferior, exceto tornozelo e do p\
-          é|||
-          T244|Corrosão do quadril e do membro inferior, exceto tornozelo e do pé, grau não especif\
-          icado|||
-          T245|Corrosão de primeiro grau do quadril e do membro inferior, exceto tornozelo e do pé|\
-          ||
-          T246|Corrosão de segundo grau do quadril e do membro inferior, exceto tornozelo e do pé|||
-          T247|Corrosão de terceiro grau do quadril e do membro inferior, exceto tornozelo e do pé|\
-          ||
+          T240|Queimadura do quadril e membro inferior, exceto tornozelo e do pé, grau não\
+           especificado|||
+          T241|Queimadura de primeiro grau do quadril e do membro inferior, exceto tornozelo e do\
+           pé|||N
+          T242|Queimadura de segundo grau do quadril e do membro inferior, exceto tornozelo e do\
+           pé|||
+          T243|Queimadura de terceiro grau do quadril e do membro inferior, exceto tornozelo e do\
+           pé|||
+          T244|Corrosão do quadril e do membro inferior, exceto tornozelo e do pé, grau não\
+           especificado|||
+          T245|Corrosão de primeiro grau do quadril e do membro inferior, exceto tornozelo e do\
+           pé|||
+          T246|Corrosão de segundo grau do quadril e do membro inferior, exceto tornozelo e do\
+           pé|||
+          T247|Corrosão de terceiro grau do quadril e do membro inferior, exceto tornozelo e do\
+           pé|||
           T250|Queimadura do tornozelo e do pé, grau não especificado|||
           T251|Queimadura de primeiro grau do tornozelo e do pé|||N
           T252|Queimadura de segundo grau do tornozelo e do pé|||
@@ -8694,8 +8728,8 @@ final class Cid10Cid10Data {
           T340|Geladura, com necrose de tecidos, da cabeça|||
           T341|Geladura, com necrose de tecidos, do pescoço|||
           T342|Geladura, com necrose de tecidos, do tórax|||
-          T343|Geladura, com necrose de tecidos, da parede abdominal, parte inferior do dorso e da \
-          pelve|||
+          T343|Geladura, com necrose de tecidos, da parede abdominal, parte inferior do dorso e da\
+           pelve|||
           T344|Geladura, com necrose de tecidos, do braço|||
           T345|Geladura, com necrose de tecidos, do punho e da mão|||
           T346|Geladura, com necrose de tecidos, do quadril e da coxa|||
@@ -8705,8 +8739,8 @@ final class Cid10Cid10Data {
           T350|Geladura superficial envolvendo múltiplas partes do corpo|||
           T351|Geladura, com necrose de tecidos, de múltiplas partes do corpo|||
           T352|Geladura, de grau não especificado, da cabeça e do pescoço|||
-          T353|Geladura, de grau não especificado, do tórax, abdome, parte inferior do dorso e da p\
-          elve|||
+          T353|Geladura, de grau não especificado, do tórax, abdome, parte inferior do dorso e da\
+           pelve|||
           T354|Geladura, de grau não especificado, do membro superior|||
           T355|Geladura, de grau não especificado, do membro inferior|||
           T356|Geladura, de grau não especificado, de múltiplas partes do corpo|||
@@ -8723,14 +8757,14 @@ final class Cid10Cid10Data {
           T369|Intoxicação por antibióticos sistêmicos não especificados|||
           T370|Intoxicação por sulfonamidas|||
           T371|Intoxicação por drogas antimicobacterianas|||
-          T372|Intoxicação por antimaláricos e drogas que atuam sobre outros protozoários do sangue\
-          |||
+          T372|Intoxicação por antimaláricos e drogas que atuam sobre outros protozoários do\
+           sangue|||
           T373|Intoxicação por outros medicamentos antiprotozoários|||
           T374|Intoxicação por anti-helmínticos|||
           T375|Intoxicação por drogas antivirais|||
           T378|Intoxicação por outros agentes antiinfecciosos e antiparasitários especificados|||
-          T379|Intoxicação por agentes antiinfecciosos e antiparasitários sistêmicos não especifica\
-          dos|||
+          T379|Intoxicação por agentes antiinfecciosos e antiparasitários sistêmicos não\
+           especificados|||
           T380|Intoxicação por glicocorticóides e análogos sintéticos|||
           T381|Intoxicação por hormônios tireoidianos e seus derivados|||
           T382|Intoxicação por medicamentos antitireoidianos|||
@@ -8749,8 +8783,8 @@ final class Cid10Cid10Data {
           T394|Intoxicação por anti-reumáticos não classificados em outra parte|||
           T398|Intoxicação por outros analgésicos não opiáceos e antipiréticos não classificados em\
            outra parte|||
-          T399|Intoxicação por analgésico não-opiáceo, antipirético e anti-reumático, não especific\
-          ados|||
+          T399|Intoxicação por analgésico não-opiáceo, antipirético e anti-reumático, não\
+           especificados|||
           T400|Intoxicação por ópio|||
           T401|Intoxicação por heroína|||
           T402|Intoxicação por outros opiáceos|||
@@ -8775,8 +8809,8 @@ final class Cid10Cid10Data {
           T425|Intoxicação por antiepiléticos em associação, não classificados em outra parte|||
           T426|Intoxicação por outras drogas antiepilépticas e sedativos-hipnóticos|||
           T427|Intoxicação por drogas antiepilépticos, sedativos-hipnóticos, não especificados|||
-          T428|Intoxicação por drogas antiparkinsonianos e outros depressores centrais do tônus mus\
-          cular|||
+          T428|Intoxicação por drogas antiparkinsonianos e outros depressores centrais do tônus\
+           muscular|||
           T430|Intoxicação por antidepressivos tricíclicos e tetracíclicos|||
           T431|Intoxicação por antidepressivos inibidores da monoaminooxidase (MAO)|||
           T432|Intoxicação por outros antidepressivos e os não especificados|||
@@ -8795,12 +8829,12 @@ final class Cid10Cid10Data {
            outra parte|||
           T445|Intoxicação por agonistas principalmente beta-adrenorreceptores não classificados em\
            outra parte|||
-          T446|Intoxicação por antagonistas alfa-adrenorreceptores não classificados em outra parte\
-          |||
-          T447|Intoxicação por antagonistas beta-adrenorreceptores não classificados em outra parte\
-          |||
-          T448|Intoxicação por bloqueadores neuronais adrenérgicos e de ação central, não classific\
-          ados em outra parte|||
+          T446|Intoxicação por antagonistas alfa-adrenorreceptores não classificados em outra\
+           parte|||
+          T447|Intoxicação por antagonistas beta-adrenorreceptores não classificados em outra\
+           parte|||
+          T448|Intoxicação por bloqueadores neuronais adrenérgicos e de ação central, não\
+           classificados em outra parte|||
           T449|Intoxicação por outras drogas que afetam principalmente o sistema nervoso autônomo e\
            as não especificadas|||
           T450|Intoxicação por drogas antialérgicas e antieméticas|||
@@ -8810,13 +8844,13 @@ final class Cid10Cid10Data {
           T454|Intoxicação por ferro e seus compostos|||
           T455|Intoxicação por anticoagulantes|||
           T456|Intoxicação por drogas que afetam a fibrinólise|||
-          T457|Intoxicação por antagonistas de anticoagulantes, vitamina K e de outros fatores de c\
-          oagulação|||
+          T457|Intoxicação por antagonistas de anticoagulantes, vitamina K e de outros fatores de\
+           coagulação|||
           T458|Intoxicação por outras substâncias primariamente sistêmicas e hematológicas|||
-          T459|Intoxicação por substância essencialmente sistêmica e hematológica não especificada|\
-          ||
-          T460|Intoxicação por glicosídeos estimulantes do coração e substâncias de ação semelhante\
-          |||
+          T459|Intoxicação por substância essencialmente sistêmica e hematológica não\
+           especificada|||
+          T460|Intoxicação por glicosídeos estimulantes do coração e substâncias de ação\
+           semelhante|||
           T461|Intoxicação por bloqueadores dos canais de cálcio|||
           T462|Intoxicação por outras drogas antidisrítmicas não classificadas em outra parte|||
           T463|Intoxicação por vasodilatadores coronarianos, não classificados em outra parte|||
@@ -8825,8 +8859,8 @@ final class Cid10Cid10Data {
           T466|Intoxicação por drogas antihiperlipêmicas e antiarterioscleróticas|||
           T467|Intoxicação por vasodilatadores periféricos|||
           T468|Intoxicação por drogas antivaricosas, incluindo substâncias esclerosantes|||
-          T469|Intoxicação por outras substâncias e as não especificadas que agem essencialmente so\
-          bre o aparelho circulatório|||
+          T469|Intoxicação por outras substâncias e as não especificadas que agem essencialmente\
+           sobre o aparelho circulatório|||
           T470|Intoxicação por antagonistas dos receptores H2 da histamina|||
           T471|Intoxicação por outros antiácidos e drogas que inibem a secreção gástrica|||
           T472|Intoxicação por laxativos estimulantes|||
@@ -8835,27 +8869,27 @@ final class Cid10Cid10Data {
           T475|Intoxicação por digestivos|||
           T476|Intoxicação por drogas antidiarréicas|||
           T477|Intoxicação por eméticos|||
-          T478|Intoxicação por outras substâncias que atuam primariamente sobre o aparelho gastrint\
-          estinal|||
-          T479|Intoxicação por substância não especificada que atua primariamente sobre o aparelho \
-          gastrointestinal|||
+          T478|Intoxicação por outras substâncias que atuam primariamente sobre o aparelho\
+           gastrintestinal|||
+          T479|Intoxicação por substância não especificada que atua primariamente sobre o aparelho\
+           gastrointestinal|||
           T480|Intoxicação por drogas ocitócicas|||
           T481|Intoxicação por relaxantes musculares esqueléticos [bloqueadores neuromusculares]|||
-          T482|Intoxicação por outras substâncias e as não especificadas que atuam sobre os músculo\
-          s|||
+          T482|Intoxicação por outras substâncias e as não especificadas que atuam sobre os\
+           músculos|||
           T483|Intoxicação por antitussígenos|||
           T484|Intoxicação por expectorantes|||
           T485|Intoxicação por drogas anti-resfriado|||
           T486|Intoxicação por antiasmáticos não classificados em outra parte|||
-          T487|Intoxicação por outras substâncias e as não especificadas que atuam primariamente so\
-          bre o aparelho respiratório|||
+          T487|Intoxicação por outras substâncias e as não especificadas que atuam primariamente\
+           sobre o aparelho respiratório|||
           T490|Intoxicação por antifúngicos, antiinfecciosos e antiinflamatórios de uso tópico, não\
            classificados em outra parte|||
           T491|Intoxicação por antipruriginosos|||
           T492|Intoxicação por adstringentes e detergentes de uso local|||
           T493|Intoxicação por emolientes, demulcentes e protetores|||
-          T494|Intoxicação por ceratolíticos, ceratoplásticos e outras drogas e preparados para o t\
-          ratamento dos cabelos|||
+          T494|Intoxicação por ceratolíticos, ceratoplásticos e outras drogas e preparados para o\
+           tratamento dos cabelos|||
           T495|Intoxicação por drogas e preparações de uso oftalmológico|||
           T496|Intoxicação por drogas e preparações de uso otorrinolaringológico|||
           T497|Intoxicação por drogas dentárias de uso tópico|||
@@ -8863,17 +8897,17 @@ final class Cid10Cid10Data {
           T499|Intoxicação por preparado de uso tópico, não especificado|||
           T500|Intoxicação por mineralocorticóides e seus antagonistas|||
           T501|Intoxicação por diuréticos de alça|||
-          T502|Intoxicação por inibidores da anidrase carbônica, benzotiazidas e outros diuréticos|\
-          ||
-          T503|Intoxicação por produtos que agem sobre o equilíbrio eletrolítico, calórico e hídric\
-          o|||
+          T502|Intoxicação por inibidores da anidrase carbônica, benzotiazidas e outros\
+           diuréticos|||
+          T503|Intoxicação por produtos que agem sobre o equilíbrio eletrolítico, calórico e\
+           hídrico|||
           T504|Intoxicação por drogas que agem sobre o metabolismo do ácido úrico|||
           T505|Intoxicação por inibidores do apetite|||
           T506|Intoxicação por antídotos e quelantes não classificados em outra parte|||
           T507|Intoxicação por analépticos e antagonistas dos receptores de opiáceos|||
           T508|Intoxicação por agentes de diagnóstico|||
-          T509|Intoxicação por outras drogas, medicamentos e substâncias biológicas e as não especi\
-          ficadas|||
+          T509|Intoxicação por outras drogas, medicamentos e substâncias biológicas e as não\
+           especificadas|||
           T510|Efeito tóxico do etanol|||
           T511|Efeito tóxico do metanol|||
           T512|Efeito tóxico do 2-propanol|||
@@ -8895,8 +8929,8 @@ final class Cid10Cid10Data {
           T535|Efeito tóxico do clorofluorcarbono|||
           T536|Efeito tóxico de outros derivados halogênicos de hidrocarbonetos alifáticos|||
           T537|Efeito tóxico de derivados halogênicos de hidrocarbonetos aromáticos|||
-          T539|Efeito tóxico de derivados halogênicos de hidrocarbonetos alifáticos e aromáticos nã\
-          o especificados|||
+          T539|Efeito tóxico de derivados halogênicos de hidrocarbonetos alifáticos e aromáticos\
+           não especificados|||
           T540|Efeito tóxico do fenol e homólogos do fenol|||
           T541|Efeito tóxico de outros compostos corrosivos orgânicos|||
           T542|Efeito tóxico de ácidos corrosivos e substâncias semelhantes|||
@@ -9033,19 +9067,19 @@ final class Cid10Cid10Data {
           T805|Choque anafilático devido a soro|||
           T806|Outras reações ao soro|||
           T808|Outras complicações subseqüentes à infusão, transfusão e injeção terapêutica|||
-          T809|Complicação não especificada subseqüente à infusão, transfusão e injeção terapêutica\
-          |||
+          T809|Complicação não especificada subseqüente à infusão, transfusão e injeção\
+           terapêutica|||
           T810|Hemorragia e hematoma complicando procedimento não classificado em outra parte|||
           T811|Choque durante ou resultante de procedimento não classificado em outra parte|||
-          T812|Perfuração e laceração acidentais durante um procedimento não classificado em outra \
-          parte|||
+          T812|Perfuração e laceração acidentais durante um procedimento não classificado em outra\
+           parte|||
           T813|Deiscência de ferida cirúrgica não classificada em outra parte|||
           T814|Infecção subseqüente a procedimento não classificada em outra parte|||
-          T815|Corpo estranho deixado acidentalmente em cavidade corporal ou em ferida operatória s\
-          ubseqüente a procedimento|||
+          T815|Corpo estranho deixado acidentalmente em cavidade corporal ou em ferida operatória\
+           subseqüente a procedimento|||
           T816|Reação aguda à substância estranha deixada acidentalmente durante um procedimento|||
-          T817|Complicações vasculares subseqüentes a um procedimento não classificado em outra par\
-          te|||
+          T817|Complicações vasculares subseqüentes a um procedimento não classificado em outra\
+           parte|||
           T818|Outras complicações de procedimentos não classificadas em outra parte|||
           T819|Complicação não especificada de procedimento|||
           T820|Complicação mecânica de prótese valvular cardíaca|||
@@ -9055,54 +9089,54 @@ final class Cid10Cid10Data {
           T824|Complicação mecânica de cateter vascular de diálise|||
           T825|Complicações mecânicas de outros dispositivos e implantes cardiovasculares|||
           T826|Infecção e reação inflamatórias devidas à prótese valvular cardíaca|||
-          T827|Infecção e reação inflamatórias devidas a outros dispositivos, implantes e enxertos \
-          cardíacos e vasculares|||
-          T828|Outras complicações de dispositivos protéticos, implantes e enxertos cardíacos e vas\
-          culares|||
+          T827|Infecção e reação inflamatórias devidas a outros dispositivos, implantes e enxertos\
+           cardíacos e vasculares|||
+          T828|Outras complicações de dispositivos protéticos, implantes e enxertos cardíacos e\
+           vasculares|||
           T829|Complicações não especificada de dispositivo protético, implante e enxerto cardíacos\
            e vasculares|||
           T830|Complicação mecânica de cateter (de demora) urinário|||
           T831|Complicação mecânica de outros dispositivos e implantes urinários|||
           T832|Complicação mecânica de enxerto de órgão urinário|||
           T833|Complicação mecânica de dispositivo intra-uterino (anticoncepcional)||F|
-          T834|Complicação mecânica de outros dispositivos protéticos, implantes e enxertos do trat\
-          o genital|||
-          T835|Infecção e reação inflamatória devidas à dispositivo protético, implante e enxerto n\
-          o aparelho urinário|||
-          T836|Infecção e reação inflamatória devidas à dispositivo protético, implante e enxerto n\
-          o trato genital|||
-          T838|Outras complicações de dispositivos protéticos, implantes e enxertos geniturinários|\
-          ||
+          T834|Complicação mecânica de outros dispositivos protéticos, implantes e enxertos do\
+           trato genital|||
+          T835|Infecção e reação inflamatória devidas à dispositivo protético, implante e enxerto\
+           no aparelho urinário|||
+          T836|Infecção e reação inflamatória devidas à dispositivo protético, implante e enxerto\
+           no trato genital|||
+          T838|Outras complicações de dispositivos protéticos, implantes e enxertos\
+           geniturinários|||
           T839|Complicação não especificada de prótese, implante e enxerto geniturinários|||
           T840|Complicação mecânica de prótese articular interna|||
           T841|Complicação mecânica de dispositivo de fixação interna de ossos dos membros|||
           T842|Complicação mecânica de dispositivo de fixação interna de outros ossos|||
           T843|Complicação mecânica de outros dispositivos, implantes e enxertos ósseos|||
-          T844|Complicação mecânica de outros dispositivos, implantes e enxertos ortopédicos intern\
-          os|||
+          T844|Complicação mecânica de outros dispositivos, implantes e enxertos ortopédicos\
+           internos|||
           T845|Infecção e reação inflamatória devidas à prótese articular interna|||
-          T846|Infecção e reação inflamatória devidas a dispositivo de fixação interna [qualquer lo\
-          cal]|||
+          T846|Infecção e reação inflamatória devidas a dispositivo de fixação interna [qualquer\
+           local]|||
           T847|Infecção e reação inflamatória devidas a outros dispositivos protéticos, implantes e\
            enxertos ortopédicos internos|||
-          T848|Outras complicações de dispositivos protéticos, implantes e enxertos ortopédicos int\
-          ernos|||
-          T849|Complicação não especificada de dispositivo protético, implante e enxerto ortopédico\
-          s internos|||
+          T848|Outras complicações de dispositivos protéticos, implantes e enxertos ortopédicos\
+           internos|||
+          T849|Complicação não especificada de dispositivo protético, implante e enxerto\
+           ortopédicos internos|||
           T850|Complicação mecânica de shunt ventricular (comunicação) intracraniano|||
           T851|Complicação mecânica de estimulador eletrônico implantado no sistema nervoso|||
           T852|Complicação mecânica de lente intraocular|||
-          T853|Complicações mecânicas de outros dispositivos protéticos, implantes e enxertos ocula\
-          res|||
+          T853|Complicações mecânicas de outros dispositivos protéticos, implantes e enxertos\
+           oculares|||
           T854|Complicação mecânica de prótese e implante mamários|||
-          T855|Complicação mecânica de dispositivos protéticos, implante e enxerto gastrointestinai\
-          s|||
-          T856|Complicação mecânica de outros dispositivos protéticos, implantes e enxertos interno\
-          s especificados|||
-          T857|Infecção e reação inflamatória devida a outros dispositivos protéticos, implantes e \
-          enxertos internos|||
-          T858|Outras complicações de dispositivos protéticos, implantes e enxertos internos não cl\
-          assificados em outra parte|||
+          T855|Complicação mecânica de dispositivos protéticos, implante e enxerto\
+           gastrointestinais|||
+          T856|Complicação mecânica de outros dispositivos protéticos, implantes e enxertos\
+           internos especificados|||
+          T857|Infecção e reação inflamatória devida a outros dispositivos protéticos, implantes e\
+           enxertos internos|||
+          T858|Outras complicações de dispositivos protéticos, implantes e enxertos internos não\
+           classificados em outra parte|||
           T859|Complicação não especificada de outros dispositivos protéticos, implantes e enxertos\
            internos|||
           T860|Rejeição a transplante de medula óssea|||
@@ -9125,8 +9159,8 @@ final class Cid10Cid10Data {
           T883|Hipertermia maligna devida à anestesia|||
           T884|Entubação falha ou difícil|||
           T885|Outras complicações de anestesia|||
-          T886|Choque anafilático devido a efeito adverso de droga ou medicamento corretos e admini\
-          strados de maneira apropriada|||
+          T886|Choque anafilático devido a efeito adverso de droga ou medicamento corretos e\
+           administrados de maneira apropriada|||
           T887|Efeito adverso não especificado de droga ou medicamento|||
           T888|Outras complicações de cuidados médicos e cirúrgicos especificados não classificados\
            em outra parte|||
@@ -9171,20 +9205,20 @@ final class Cid10Cid10Data {
           T951|Seqüelas de queimadura, corrosão e geladura do tronco|||
           T952|Seqüelas de queimadura, corrosão e geladura do membro superior|||
           T953|Seqüelas de queimadura, corrosão e geladura do membro inferior|||
-          T954|Seqüelas de queimadura e corrosão classificável só de acordo com a extensão da área \
-          corporal envolvida|||
+          T954|Seqüelas de queimadura e corrosão classificável só de acordo com a extensão da área\
+           corporal envolvida|||
           T958|Seqüelas de outra queimadura, corrosões e geladuras especificadas|||
           T959|Seqüelas de queimadura, corrosão e geladura de local não especificado|||
           T96|Seqüelas de intoxicação por drogas, medicamentos e substâncias biológicas|||
-          T97|Seqüelas de efeitos tóxicos de substâncias de origem predominantemente não-medicinal|\
-          ||
+          T97|Seqüelas de efeitos tóxicos de substâncias de origem predominantemente\
+           não-medicinal|||
           T980|Seqüelas dos efeitos da penetração de corpo estranho através de orifício natural|||
           T981|Seqüelas em outros efeitos de causas externas e os não especificados|||
           T982|Seqüelas de algumas complicações precoces de traumatismos|||
-          T983|Seqüelas de complicações dos cuidados médicos e cirúrgicos não classificados em outr\
-          a parte|||
-          U049|Síndrome respiratória aguda grave [Severe acute respiratory syndrome) [SARS], não es\
-          pecificada|||
+          T983|Seqüelas de complicações dos cuidados médicos e cirúrgicos não classificados em\
+           outra parte|||
+          U049|Síndrome respiratória aguda grave [Severe acute respiratory syndrome) [SARS], não\
+           especificada|||
           U800|Agente resistente à penicilina|||
           U801|Agente resistente à meticilina|||
           U808|Agente resistente a outro antibiótico relacionado à penicilina|||
@@ -9194,381 +9228,384 @@ final class Cid10Cid10Data {
           U898|Agente resistente a outro antibiótico especificado único|||
           U899|Agente resistente a antibiótico não especificado|||
           U99|CID 10ª Revisão não disponível|||
-          V010|Pedestre traumatizado em colisão com um veículo a pedal - acidente não-de-trânsito|||
+          V010|Pedestre traumatizado em colisão com um veículo a pedal - acidente\
+           não-de-trânsito|||
           V011|Pedestre traumatizado em colisão com um veículo a pedal - acidente de trânsito|||
-          V019|Pedestre traumatizado em colisão com um veículo a pedal - acidente não especificado \
-          se de trânsito ou não de trânsito|||
-          V020|Pedestre traumatizado em colisão com um veículo a motor de duas ou três rodas - acid\
-          ente não-de-trânsito|||
-          V021|Pedestre traumatizado em colisão com um veículo a motor de duas ou três rodas - acid\
-          ente de trânsito|||
-          V029|Pedestre traumatizado em colisão com um veículo a motor de duas ou três rodas - acid\
-          ente não especificado se de trânsito ou não de trânsito|||
-          V030|Pedestre traumatizado em colisão com um automóvel [carro], "pick up" ou caminhonete \
-          - acidente não-de-trânsito|||
-          V031|Pedestre traumatizado em colisão com um automóvel [carro], "pick up" ou caminhonete \
-          - acidente de trânsito|||
-          V039|Pedestre traumatizado em colisão com um automóvel [carro], "pick up" ou caminhonete \
-          - acidente não especificado se de trânsito ou não de trânsito|||
-          V040|Pedestre traumatizado em colisão com um veículo de transporte pesado ou com um ônibu\
-          s - acidente não-de-trânsito|||
-          V041|Pedestre traumatizado em colisão com um veículo de transporte pesado ou com um ônibu\
-          s - acidente de trânsito|||
-          V049|Pedestre traumatizado em colisão com um veículo de transporte pesado ou com um ônibu\
-          s - acidente não especificado se de trânsito ou não de trânsito|||
-          V050|Pedestre traumatizado em colisão com trem [comboio] ou um veículo ferroviário - acid\
-          ente não-de-trânsito|||
-          V051|Pedestre traumatizado em colisão com trem [comboio] ou um veículo ferroviário - acid\
-          ente de trânsito|||
-          V059|Pedestre traumatizado em colisão com trem [comboio] ou um veículo ferroviário - acid\
-          ente não especificado se de trânsito ou não de trânsito|||
-          V060|Pedestre traumatizado em colisão com outro veículo não-motorizado - acidente não-de-\
-          trânsito|||
-          V061|Pedestre traumatizado em colisão com outro veículo não-motorizado - acidente de trân\
-          sito|||
-          V069|Pedestre traumatizado em colisão com outro veículo não-motorizado - acidente não esp\
-          ecificado se de trânsito ou não de trânsito|||
-          V090|Pedestre traumatizado em um acidente não-de-trânsito, envolvendo outros veículos a m\
-          otor e os não especificados|||
+          V019|Pedestre traumatizado em colisão com um veículo a pedal - acidente não especificado\
+           se de trânsito ou não de trânsito|||
+          V020|Pedestre traumatizado em colisão com um veículo a motor de duas ou três rodas -\
+           acidente não-de-trânsito|||
+          V021|Pedestre traumatizado em colisão com um veículo a motor de duas ou três rodas -\
+           acidente de trânsito|||
+          V029|Pedestre traumatizado em colisão com um veículo a motor de duas ou três rodas -\
+           acidente não especificado se de trânsito ou não de trânsito|||
+          V030|Pedestre traumatizado em colisão com um automóvel [carro], "pick up" ou caminhonete\
+           - acidente não-de-trânsito|||
+          V031|Pedestre traumatizado em colisão com um automóvel [carro], "pick up" ou caminhonete\
+           - acidente de trânsito|||
+          V039|Pedestre traumatizado em colisão com um automóvel [carro], "pick up" ou caminhonete\
+           - acidente não especificado se de trânsito ou não de trânsito|||
+          V040|Pedestre traumatizado em colisão com um veículo de transporte pesado ou com um\
+           ônibus - acidente não-de-trânsito|||
+          V041|Pedestre traumatizado em colisão com um veículo de transporte pesado ou com um\
+           ônibus - acidente de trânsito|||
+          V049|Pedestre traumatizado em colisão com um veículo de transporte pesado ou com um\
+           ônibus - acidente não especificado se de trânsito ou não de trânsito|||
+          V050|Pedestre traumatizado em colisão com trem [comboio] ou um veículo ferroviário -\
+           acidente não-de-trânsito|||
+          V051|Pedestre traumatizado em colisão com trem [comboio] ou um veículo ferroviário -\
+           acidente de trânsito|||
+          V059|Pedestre traumatizado em colisão com trem [comboio] ou um veículo ferroviário -\
+           acidente não especificado se de trânsito ou não de trânsito|||
+          V060|Pedestre traumatizado em colisão com outro veículo não-motorizado - acidente\
+           não-de-trânsito|||
+          V061|Pedestre traumatizado em colisão com outro veículo não-motorizado - acidente de\
+           trânsito|||
+          V069|Pedestre traumatizado em colisão com outro veículo não-motorizado - acidente não\
+           especificado se de trânsito ou não de trânsito|||
+          V090|Pedestre traumatizado em um acidente não-de-trânsito, envolvendo outros veículos a\
+           motor e os não especificados|||
           V091|Pedestre traumatizado em um acidente não-de-trânsito não especificado|||
           V092|Pedestre traumatizado em um acidente de trânsito envolvendo outros veículos e os não\
            especificados, a motor|||
           V093|Pedestre traumatizado em um acidente de trânsito não especificado|||
           V099|Pedestre traumatizado em um acidente de transporte não especificado|||
-          V100|Ciclista traumatizado em colisão com um pedestre ou um animal - condutor traumatizad\
-          o em acidente não-de-trânsito|||
-          V101|Ciclista traumatizado em colisão com um pedestre ou um animal - passageiro traumatiz\
-          ado em acidente não-de-trânsito|||
-          V102|Ciclista traumatizado em colisão com um pedestre ou um animal - ciclista não especif\
-          icado traumatizado em acidente não-de-trânsito|||
-          V103|Ciclista traumatizado em colisão com um pedestre ou um animal - pessoa traumatizada \
-          ao subir ou descer do veículo|||
-          V104|Ciclista traumatizado em colisão com um pedestre ou um animal - condutor traumatizad\
-          o em um acidente de trânsito|||
+          V100|Ciclista traumatizado em colisão com um pedestre ou um animal - condutor\
+           traumatizado em acidente não-de-trânsito|||
+          V101|Ciclista traumatizado em colisão com um pedestre ou um animal - passageiro\
+           traumatizado em acidente não-de-trânsito|||
+          V102|Ciclista traumatizado em colisão com um pedestre ou um animal - ciclista não\
+           especificado traumatizado em acidente não-de-trânsito|||
+          V103|Ciclista traumatizado em colisão com um pedestre ou um animal - pessoa traumatizada\
+           ao subir ou descer do veículo|||
+          V104|Ciclista traumatizado em colisão com um pedestre ou um animal - condutor\
+           traumatizado em um acidente de trânsito|||
           """,
           """
-          V105|Ciclista traumatizado em colisão com um pedestre ou um animal - passageiro traumatiz\
-          ado em um acidente de trânsito|||
-          V109|Ciclista traumatizado em colisão com um pedestre ou um animal - ciclista não especif\
-          icado traumatizado em um acidente de trânsito|||
-          V110|Ciclista traumatizado em colisão com outro veículo a pedal - condutor traumatizado e\
-          m acidente não-de-trânsito|||
+          V105|Ciclista traumatizado em colisão com um pedestre ou um animal - passageiro\
+           traumatizado em um acidente de trânsito|||
+          V109|Ciclista traumatizado em colisão com um pedestre ou um animal - ciclista não\
+           especificado traumatizado em um acidente de trânsito|||
+          V110|Ciclista traumatizado em colisão com outro veículo a pedal - condutor traumatizado\
+           em acidente não-de-trânsito|||
           V111|Ciclista traumatizado em colisão com outro veículo a pedal - passageiro traumatizado\
            em acidente não-de-trânsito|||
-          V112|Ciclista traumatizado em colisão com outro veículo a pedal - ciclista não especifica\
-          do traumatizado em acidente não-de-trânsito|||
-          V113|Ciclista traumatizado em colisão com outro veículo a pedal - pessoa traumatizada ao \
-          subir ou descer do veículo|||
-          V114|Ciclista traumatizado em colisão com outro veículo a pedal - condutor traumatizado e\
-          m um acidente de trânsito|||
+          V112|Ciclista traumatizado em colisão com outro veículo a pedal - ciclista não\
+           especificado traumatizado em acidente não-de-trânsito|||
+          V113|Ciclista traumatizado em colisão com outro veículo a pedal - pessoa traumatizada ao\
+           subir ou descer do veículo|||
+          V114|Ciclista traumatizado em colisão com outro veículo a pedal - condutor traumatizado\
+           em um acidente de trânsito|||
           V115|Ciclista traumatizado em colisão com outro veículo a pedal - passageiro traumatizado\
            em um acidente de trânsito|||
-          V119|Ciclista traumatizado em colisão com outro veículo a pedal - ciclista não especifica\
-          do traumatizado em um acidente de trânsito|||
-          V120|Ciclista traumatizado em colisão com um veículo a motor de duas ou três rodas - cond\
-          utor traumatizado em acidente não-de-trânsito|||
-          V121|Ciclista traumatizado em colisão com um veículo a motor de duas ou três rodas - pass\
-          ageiro traumatizado em acidente não-de-trânsito|||
-          V122|Ciclista traumatizado em colisão com um veículo a motor de duas ou três rodas - cicl\
-          ista não especificado traumatizado em acidente não-de-trânsito|||
-          V123|Ciclista traumatizado em colisão com um veículo a motor de duas ou três rodas - pess\
-          oa traumatizada ao subir ou descer do veículo|||
-          V124|Ciclista traumatizado em colisão com um veículo a motor de duas ou três rodas - cond\
-          utor traumatizado em um acidente de trânsito|||
-          V125|Ciclista traumatizado em colisão com um veículo a motor de duas ou três rodas - pass\
-          ageiro traumatizado em um acidente de trânsito|||
-          V129|Ciclista traumatizado em colisão com um veículo a motor de duas ou três rodas - cicl\
-          ista não especificado traumatizado em um acidente de trânsito|||
-          V130|Ciclista traumatizado em colisão com um automóvel, "pick up" ou caminhonete - condut\
-          or traumatizado em acidente não-de-trânsito|||
-          V131|Ciclista traumatizado em colisão com um automóvel, "pick up" ou caminhonete - passag\
-          eiro traumatizado em acidente não-de-trânsito|||
-          V132|Ciclista traumatizado em colisão com um automóvel, "pick up" ou caminhonete - ciclis\
-          ta não especificado traumatizado em acidente não-de-trânsito|||
+          V119|Ciclista traumatizado em colisão com outro veículo a pedal - ciclista não\
+           especificado traumatizado em um acidente de trânsito|||
+          V120|Ciclista traumatizado em colisão com um veículo a motor de duas ou três rodas -\
+           condutor traumatizado em acidente não-de-trânsito|||
+          V121|Ciclista traumatizado em colisão com um veículo a motor de duas ou três rodas -\
+           passageiro traumatizado em acidente não-de-trânsito|||
+          V122|Ciclista traumatizado em colisão com um veículo a motor de duas ou três rodas -\
+           ciclista não especificado traumatizado em acidente não-de-trânsito|||
+          V123|Ciclista traumatizado em colisão com um veículo a motor de duas ou três rodas -\
+           pessoa traumatizada ao subir ou descer do veículo|||
+          V124|Ciclista traumatizado em colisão com um veículo a motor de duas ou três rodas -\
+           condutor traumatizado em um acidente de trânsito|||
+          V125|Ciclista traumatizado em colisão com um veículo a motor de duas ou três rodas -\
+           passageiro traumatizado em um acidente de trânsito|||
+          V129|Ciclista traumatizado em colisão com um veículo a motor de duas ou três rodas -\
+           ciclista não especificado traumatizado em um acidente de trânsito|||
+          V130|Ciclista traumatizado em colisão com um automóvel, "pick up" ou caminhonete -\
+           condutor traumatizado em acidente não-de-trânsito|||
+          V131|Ciclista traumatizado em colisão com um automóvel, "pick up" ou caminhonete -\
+           passageiro traumatizado em acidente não-de-trânsito|||
+          V132|Ciclista traumatizado em colisão com um automóvel, "pick up" ou caminhonete -\
+           ciclista não especificado traumatizado em acidente não-de-trânsito|||
           V133|Ciclista traumatizado em colisão com um automóvel, "pick up" ou caminhonete - pessoa\
            traumatizada ao subir ou descer do veículo|||
-          V134|Ciclista traumatizado em colisão com um automóvel, "pick up" ou caminhonete - condut\
-          or traumatizado em um acidente de trânsito|||
-          V135|Ciclista traumatizado em colisão com um automóvel, "pick up" ou caminhonete - passag\
-          eiro traumatizado em um acidente de trânsito|||
-          V139|Ciclista traumatizado em colisão com um automóvel, "pick up" ou caminhonete - ciclis\
-          ta não especificado traumatizado em um acidente de trânsito|||
-          V140|Ciclista traumatizado em colisão com um veículo de transporte pesado ou um ônibus - \
-          condutor traumatizado em acidente não-de-trânsito|||
-          V141|Ciclista traumatizado em colisão com um veículo de transporte pesado ou um ônibus - \
-          passageiro traumatizado em acidente não-de-trânsito|||
-          V142|Ciclista traumatizado em colisão com um veículo de transporte pesado ou um ônibus - \
-          ciclista não especificado traumatizado em acidente não-de-trânsito|||
-          V143|Ciclista traumatizado em colisão com um veículo de transporte pesado ou um ônibus - \
-          pessoa traumatizada ao subir ou descer do veículo|||
-          V144|Ciclista traumatizado em colisão com um veículo de transporte pesado ou um ônibus - \
-          condutor traumatizado em um acidente de trânsito|||
-          V145|Ciclista traumatizado em colisão com um veículo de transporte pesado ou um ônibus - \
-          passageiro traumatizado em um acidente de trânsito|||
-          V149|Ciclista traumatizado em colisão com um veículo de transporte pesado ou um ônibus - \
-          ciclista não especificado traumatizado em um acidente de trânsito|||
-          V150|Ciclista traumatizado em colisão com um trem ou um veículo ferroviário - condutor tr\
-          aumatizado em acidente não-de-trânsito|||
-          V151|Ciclista traumatizado em colisão com um trem ou um veículo ferroviário - passageiro \
-          traumatizado em acidente não-de-trânsito|||
-          V152|Ciclista traumatizado em colisão com um trem ou um veículo ferroviário - ciclista nã\
-          o especificado traumatizado em acidente não-de-trânsito|||
-          V153|Ciclista traumatizado em colisão com um trem ou um veículo ferroviário - pessoa trau\
-          matizada ao subir ou descer do veículo|||
-          V154|Ciclista traumatizado em colisão com um trem ou um veículo ferroviário - condutor tr\
-          aumatizado em um acidente de trânsito|||
-          V155|Ciclista traumatizado em colisão com um trem ou um veículo ferroviário - passageiro \
-          traumatizado em um acidente de trânsito|||
-          V159|Ciclista traumatizado em colisão com um trem ou um veículo ferroviário - ciclista nã\
-          o especificado traumatizado em um acidente de trânsito|||
-          V160|Ciclista traumatizado em colisão com outro veículo não-motorizado - condutor traumat\
-          izado em acidente não-de-trânsito|||
-          V161|Ciclista traumatizado em colisão com outro veículo não-motorizado - passageiro traum\
-          atizado em acidente não-de-trânsito|||
-          V162|Ciclista traumatizado em colisão com outro veículo não-motorizado - ciclista não esp\
-          ecificado traumatizado em acidente não-de-trânsito|||
-          V163|Ciclista traumatizado em colisão com outro veículo não-motorizado - pessoa traumatiz\
-          ada ao subir ou descer do veículo|||
-          V164|Ciclista traumatizado em colisão com outro veículo não-motorizado - condutor traumat\
-          izado em um acidente de trânsito|||
-          V165|Ciclista traumatizado em colisão com outro veículo não-motorizado - passageiro traum\
-          atizado em um acidente de trânsito|||
-          V169|Ciclista traumatizado em colisão com outro veículo não-motorizado - ciclista não esp\
-          ecificado traumatizado em um acidente de trânsito|||
-          V170|Ciclista traumatizado em colisão com um objeto fixo ou parado - condutor traumatizad\
-          o em acidente não-de-trânsito|||
-          V171|Ciclista traumatizado em colisão com um objeto fixo ou parado - passageiro traumatiz\
-          ado em acidente não-de-trânsito|||
-          V172|Ciclista traumatizado em colisão com um objeto fixo ou parado - ciclista não especif\
-          icado traumatizado em acidente não-de-trânsito|||
-          V173|Ciclista traumatizado em colisão com um objeto fixo ou parado - pessoa traumatizada \
-          ao subir ou descer do veículo|||
-          V174|Ciclista traumatizado em colisão com um objeto fixo ou parado - condutor traumatizad\
-          o em um acidente de trânsito|||
-          V175|Ciclista traumatizado em colisão com um objeto fixo ou parado - passageiro traumatiz\
-          ado em um acidente de trânsito|||
-          V179|Ciclista traumatizado em colisão com um objeto fixo ou parado - ciclista não especif\
-          icado traumatizado em um acidente de trânsito|||
-          V180|Ciclista traumatizado em um acidente de transporte sem colisão - condutor traumatiza\
-          do em acidente não-de-trânsito|||
-          V181|Ciclista traumatizado em um acidente de transporte sem colisão - passageiro traumati\
-          zado em acidente não-de-trânsito|||
-          V182|Ciclista traumatizado em um acidente de transporte sem colisão - ciclista não especi\
-          ficado traumatizado em acidente não-de-trânsito|||
+          V134|Ciclista traumatizado em colisão com um automóvel, "pick up" ou caminhonete -\
+           condutor traumatizado em um acidente de trânsito|||
+          V135|Ciclista traumatizado em colisão com um automóvel, "pick up" ou caminhonete -\
+           passageiro traumatizado em um acidente de trânsito|||
+          V139|Ciclista traumatizado em colisão com um automóvel, "pick up" ou caminhonete -\
+           ciclista não especificado traumatizado em um acidente de trânsito|||
+          V140|Ciclista traumatizado em colisão com um veículo de transporte pesado ou um ônibus -\
+           condutor traumatizado em acidente não-de-trânsito|||
+          V141|Ciclista traumatizado em colisão com um veículo de transporte pesado ou um ônibus -\
+           passageiro traumatizado em acidente não-de-trânsito|||
+          V142|Ciclista traumatizado em colisão com um veículo de transporte pesado ou um ônibus -\
+           ciclista não especificado traumatizado em acidente não-de-trânsito|||
+          V143|Ciclista traumatizado em colisão com um veículo de transporte pesado ou um ônibus -\
+           pessoa traumatizada ao subir ou descer do veículo|||
+          V144|Ciclista traumatizado em colisão com um veículo de transporte pesado ou um ônibus -\
+           condutor traumatizado em um acidente de trânsito|||
+          V145|Ciclista traumatizado em colisão com um veículo de transporte pesado ou um ônibus -\
+           passageiro traumatizado em um acidente de trânsito|||
+          V149|Ciclista traumatizado em colisão com um veículo de transporte pesado ou um ônibus -\
+           ciclista não especificado traumatizado em um acidente de trânsito|||
+          V150|Ciclista traumatizado em colisão com um trem ou um veículo ferroviário - condutor\
+           traumatizado em acidente não-de-trânsito|||
+          V151|Ciclista traumatizado em colisão com um trem ou um veículo ferroviário - passageiro\
+           traumatizado em acidente não-de-trânsito|||
+          V152|Ciclista traumatizado em colisão com um trem ou um veículo ferroviário - ciclista\
+           não especificado traumatizado em acidente não-de-trânsito|||
+          V153|Ciclista traumatizado em colisão com um trem ou um veículo ferroviário - pessoa\
+           traumatizada ao subir ou descer do veículo|||
+          V154|Ciclista traumatizado em colisão com um trem ou um veículo ferroviário - condutor\
+           traumatizado em um acidente de trânsito|||
+          V155|Ciclista traumatizado em colisão com um trem ou um veículo ferroviário - passageiro\
+           traumatizado em um acidente de trânsito|||
+          V159|Ciclista traumatizado em colisão com um trem ou um veículo ferroviário - ciclista\
+           não especificado traumatizado em um acidente de trânsito|||
+          V160|Ciclista traumatizado em colisão com outro veículo não-motorizado - condutor\
+           traumatizado em acidente não-de-trânsito|||
+          V161|Ciclista traumatizado em colisão com outro veículo não-motorizado - passageiro\
+           traumatizado em acidente não-de-trânsito|||
+          V162|Ciclista traumatizado em colisão com outro veículo não-motorizado - ciclista não\
+           especificado traumatizado em acidente não-de-trânsito|||
+          V163|Ciclista traumatizado em colisão com outro veículo não-motorizado - pessoa\
+           traumatizada ao subir ou descer do veículo|||
+          V164|Ciclista traumatizado em colisão com outro veículo não-motorizado - condutor\
+           traumatizado em um acidente de trânsito|||
+          V165|Ciclista traumatizado em colisão com outro veículo não-motorizado - passageiro\
+           traumatizado em um acidente de trânsito|||
+          V169|Ciclista traumatizado em colisão com outro veículo não-motorizado - ciclista não\
+           especificado traumatizado em um acidente de trânsito|||
+          V170|Ciclista traumatizado em colisão com um objeto fixo ou parado - condutor\
+           traumatizado em acidente não-de-trânsito|||
+          V171|Ciclista traumatizado em colisão com um objeto fixo ou parado - passageiro\
+           traumatizado em acidente não-de-trânsito|||
+          V172|Ciclista traumatizado em colisão com um objeto fixo ou parado - ciclista não\
+           especificado traumatizado em acidente não-de-trânsito|||
+          V173|Ciclista traumatizado em colisão com um objeto fixo ou parado - pessoa traumatizada\
+           ao subir ou descer do veículo|||
+          V174|Ciclista traumatizado em colisão com um objeto fixo ou parado - condutor\
+           traumatizado em um acidente de trânsito|||
+          V175|Ciclista traumatizado em colisão com um objeto fixo ou parado - passageiro\
+           traumatizado em um acidente de trânsito|||
+          V179|Ciclista traumatizado em colisão com um objeto fixo ou parado - ciclista não\
+           especificado traumatizado em um acidente de trânsito|||
+          V180|Ciclista traumatizado em um acidente de transporte sem colisão - condutor\
+           traumatizado em acidente não-de-trânsito|||
+          V181|Ciclista traumatizado em um acidente de transporte sem colisão - passageiro\
+           traumatizado em acidente não-de-trânsito|||
+          V182|Ciclista traumatizado em um acidente de transporte sem colisão - ciclista não\
+           especificado traumatizado em acidente não-de-trânsito|||
           V183|Ciclista traumatizado em um acidente de transporte sem colisão - pessoa traumatizada\
            ao subir ou descer do veículo|||
-          V184|Ciclista traumatizado em um acidente de transporte sem colisão - condutor traumatiza\
-          do em um acidente de trânsito|||
-          V185|Ciclista traumatizado em um acidente de transporte sem colisão - passageiro traumati\
-          zado em um acidente de trânsito|||
-          V189|Ciclista traumatizado em um acidente de transporte sem colisão - ciclista não especi\
-          ficado traumatizado em um acidente de trânsito|||
-          V190|Condutor traumatizado em colisão com outros veículos e com veículos não especificado\
-          s, a motor, em um acidente não-de-trânsito|||
-          V191|Passageiro traumatizado em colisão com outro veículos e com veículos não especificad\
-          os, a motor, em um acidente não-de-trânsito|||
+          V184|Ciclista traumatizado em um acidente de transporte sem colisão - condutor\
+           traumatizado em um acidente de trânsito|||
+          V185|Ciclista traumatizado em um acidente de transporte sem colisão - passageiro\
+           traumatizado em um acidente de trânsito|||
+          V189|Ciclista traumatizado em um acidente de transporte sem colisão - ciclista não\
+           especificado traumatizado em um acidente de trânsito|||
+          V190|Condutor traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente não-de-trânsito|||
+          V191|Passageiro traumatizado em colisão com outro veículos e com veículos não\
+           especificados, a motor, em um acidente não-de-trânsito|||
           V192|Ciclista não especificado traumatizado em colisão com outros veículos e com veículos\
            não especificados, a motor, em um acidente não-de-trânsito|||
-          V193|Ciclista [qualquer] traumatizado em um acidente não especificado e não-de-trânsito|||
-          V194|Condutor traumatizado em colisão com outros veículos e com veículos não especificado\
-          s, a motor, em um acidente de trânsito|||
-          V195|Passageiro traumatizado em colisão com outros veículos e com veículos não especifica\
-          dos, a motor, em um acidente de trânsito|||
+          V193|Ciclista [qualquer] traumatizado em um acidente não especificado e\
+           não-de-trânsito|||
+          V194|Condutor traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente de trânsito|||
+          V195|Passageiro traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente de trânsito|||
           V196|Ciclista não especificado traumatizado em colisão com outros veículos e com veículos\
            não especificados, a motor, em um acidente de trânsito|||
           V198|Ciclista [qualquer] traumatizado em outros acidentes de transporte especificados|||
           V199|Ciclista [qualquer] traumatizado em um acidente de trânsito não especificado|||
-          V200|Motociclista traumatizado em colisão com um pedestre ou um animal - condutor traumat\
-          izado em acidente não-de-trânsito|||
-          V201|Motociclista traumatizado em colisão com um pedestre ou um animal - passageiro traum\
-          atizado em acidente não-de-trânsito|||
+          V200|Motociclista traumatizado em colisão com um pedestre ou um animal - condutor\
+           traumatizado em acidente não-de-trânsito|||
+          V201|Motociclista traumatizado em colisão com um pedestre ou um animal - passageiro\
+           traumatizado em acidente não-de-trânsito|||
           V202|Motociclista traumatizado em colisão com um pedestre ou um animal - motociclista não\
            especificado traumatizado em acidente não-de-trânsito|||
-          V203|Motociclista traumatizado em colisão com um pedestre ou um animal - pessoa traumatiz\
-          ado ao subir ou descer do veículo|||
-          V204|Motociclista traumatizado em colisão com um pedestre ou um animal - condutor traumat\
-          izado em um acidente de trânsito|||
-          V205|Motociclista traumatizado em colisão com um pedestre ou um animal - passageiro traum\
-          atizado em um acidente de trânsito|||
+          V203|Motociclista traumatizado em colisão com um pedestre ou um animal - pessoa\
+           traumatizado ao subir ou descer do veículo|||
+          V204|Motociclista traumatizado em colisão com um pedestre ou um animal - condutor\
+           traumatizado em um acidente de trânsito|||
+          V205|Motociclista traumatizado em colisão com um pedestre ou um animal - passageiro\
+           traumatizado em um acidente de trânsito|||
           V209|Motociclista traumatizado em colisão com um pedestre ou um animal - motociclista não\
            especificado traumatizado em um acidente de trânsito|||
-          V210|Motociclista traumatizado em colisão com um veículo a pedal - condutor traumatizado \
-          em acidente não-de-trânsito|||
-          V211|Motociclista traumatizado em colisão com um veículo a pedal - passageiro traumatizad\
-          o em acidente não-de-trânsito|||
-          V212|Motociclista traumatizado em colisão com um veículo a pedal - motociclista não espec\
-          ificado traumatizado em acidente não-de-trânsito|||
+          V210|Motociclista traumatizado em colisão com um veículo a pedal - condutor traumatizado\
+           em acidente não-de-trânsito|||
+          V211|Motociclista traumatizado em colisão com um veículo a pedal - passageiro\
+           traumatizado em acidente não-de-trânsito|||
+          V212|Motociclista traumatizado em colisão com um veículo a pedal - motociclista não\
+           especificado traumatizado em acidente não-de-trânsito|||
           V213|Motociclista traumatizado em colisão com um veículo a pedal - pessoa traumatizado ao\
            subir ou descer do veículo|||
-          V214|Motociclista traumatizado em colisão com um veículo a pedal - condutor traumatizado \
-          em um acidente de trânsito|||
-          V215|Motociclista traumatizado em colisão com um veículo a pedal - passageiro traumatizad\
-          o em um acidente de trânsito|||
-          V219|Motociclista traumatizado em colisão com um veículo a pedal - motociclista não espec\
-          ificado traumatizado em um acidente de trânsito|||
-          V220|Motociclista traumatizado em colisão com um veículo a motor de duas ou três rodas - \
-          condutor traumatizado em acidente não-de-trânsito|||
-          V221|Motociclista traumatizado em colisão com um veículo a motor de duas ou três rodas - \
-          passageiro traumatizado em acidente não-de-trânsito|||
-          V222|Motociclista traumatizado em colisão com um veículo a motor de duas ou três rodas - \
-          motociclista não especificado traumatizado em acidente não-de-trânsito|||
-          V223|Motociclista traumatizado em colisão com um veículo a motor de duas ou três rodas - \
-          pessoa traumatizado ao subir ou descer do veículo|||
-          V224|Motociclista traumatizado em colisão com um veículo a motor de duas ou três rodas - \
-          condutor traumatizado em um acidente de trânsito|||
-          V225|Motociclista traumatizado em colisão com um veículo a motor de duas ou três rodas - \
-          passageiro traumatizado em um acidente de trânsito|||
-          V229|Motociclista traumatizado em colisão com um veículo a motor de duas ou três rodas - \
-          motociclista não especificado traumatizado em um acidente de trânsito|||
-          V230|Motociclista traumatizado em colisão com um automóvel [carro], "pick up" ou caminhon\
-          ete - condutor traumatizado em acidente não-de-trânsito|||
-          V231|Motociclista traumatizado em colisão com um automóvel [carro], "pick up" ou caminhon\
-          ete - passageiro traumatizado em acidente não-de-trânsito|||
-          V232|Motociclista traumatizado em colisão com um automóvel [carro], "pick up" ou caminhon\
-          ete - motociclista não especificado traumatizado em acidente não-de-trânsito|||
-          V233|Motociclista traumatizado em colisão com um automóvel [carro], "pick up" ou caminhon\
-          ete - pessoa traumatizado ao subir ou descer do veículo|||
-          V234|Motociclista traumatizado em colisão com um automóvel [carro], "pick up" ou caminhon\
-          ete - condutor traumatizado em um acidente de trânsito|||
-          V235|Motociclista traumatizado em colisão com um automóvel [carro], "pick up" ou caminhon\
-          ete - passageiro traumatizado em um acidente de trânsito|||
-          V239|Motociclista traumatizado em colisão com um automóvel [carro], "pick up" ou caminhon\
-          ete - motociclista não especificado traumatizado em um acidente de trânsito|||
-          V240|Motociclista traumatizado em colisão com um veículo de transporte pesado ou um ônibu\
-          s - condutor traumatizado em acidente não-de-trânsito|||
-          V241|Motociclista traumatizado em colisão com um veículo de transporte pesado ou um ônibu\
-          s - passageiro traumatizado em acidente não-de-trânsito|||
-          V242|Motociclista traumatizado em colisão com um veículo de transporte pesado ou um ônibu\
-          s - motociclista não especificado traumatizado em acidente não-de-trânsito|||
-          V243|Motociclista traumatizado em colisão com um veículo de transporte pesado ou um ônibu\
-          s - pessoa traumatizado ao subir ou descer do veículo|||
-          V244|Motociclista traumatizado em colisão com um veículo de transporte pesado ou um ônibu\
-          s - condutor traumatizado em um acidente de trânsito|||
-          V245|Motociclista traumatizado em colisão com um veículo de transporte pesado ou um ônibu\
-          s - passageiro traumatizado em um acidente de trânsito|||
-          V249|Motociclista traumatizado em colisão com um veículo de transporte pesado ou um ônibu\
-          s - motociclista não especificado traumatizado em um acidente de trânsito|||
-          V250|Motociclista traumatizado em colisão com um trem ou um veículo ferroviário - conduto\
-          r traumatizado em acidente não-de-trânsito|||
-          V251|Motociclista traumatizado em colisão com um trem ou um veículo ferroviário - passage\
-          iro traumatizado em acidente não-de-trânsito|||
-          V252|Motociclista traumatizado em colisão com um trem ou um veículo ferroviário - motocic\
-          lista não especificado traumatizado em acidente não-de-trânsito|||
-          V253|Motociclista traumatizado em colisão com um trem ou um veículo ferroviário - pessoa \
-          traumatizado ao subir ou descer do veículo|||
-          V254|Motociclista traumatizado em colisão com um trem ou um veículo ferroviário - conduto\
-          r traumatizado em um acidente de trânsito|||
-          V255|Motociclista traumatizado em colisão com um trem ou um veículo ferroviário - passage\
-          iro traumatizado em um acidente de trânsito|||
-          V259|Motociclista traumatizado em colisão com um trem ou um veículo ferroviário - motocic\
-          lista não especificado traumatizado em um acidente de trânsito|||
-          V260|Motociclista traumatizado em colisão com outro veículo não-motorizado - condutor tra\
-          umatizado em acidente não-de-trânsito|||
-          V261|Motociclista traumatizado em colisão com outro veículo não-motorizado - passageiro t\
-          raumatizado em acidente não-de-trânsito|||
+          V214|Motociclista traumatizado em colisão com um veículo a pedal - condutor traumatizado\
+           em um acidente de trânsito|||
+          V215|Motociclista traumatizado em colisão com um veículo a pedal - passageiro\
+           traumatizado em um acidente de trânsito|||
+          V219|Motociclista traumatizado em colisão com um veículo a pedal - motociclista não\
+           especificado traumatizado em um acidente de trânsito|||
+          V220|Motociclista traumatizado em colisão com um veículo a motor de duas ou três rodas -\
+           condutor traumatizado em acidente não-de-trânsito|||
+          V221|Motociclista traumatizado em colisão com um veículo a motor de duas ou três rodas -\
+           passageiro traumatizado em acidente não-de-trânsito|||
+          V222|Motociclista traumatizado em colisão com um veículo a motor de duas ou três rodas -\
+           motociclista não especificado traumatizado em acidente não-de-trânsito|||
+          V223|Motociclista traumatizado em colisão com um veículo a motor de duas ou três rodas -\
+           pessoa traumatizado ao subir ou descer do veículo|||
+          V224|Motociclista traumatizado em colisão com um veículo a motor de duas ou três rodas -\
+           condutor traumatizado em um acidente de trânsito|||
+          V225|Motociclista traumatizado em colisão com um veículo a motor de duas ou três rodas -\
+           passageiro traumatizado em um acidente de trânsito|||
+          V229|Motociclista traumatizado em colisão com um veículo a motor de duas ou três rodas -\
+           motociclista não especificado traumatizado em um acidente de trânsito|||
+          V230|Motociclista traumatizado em colisão com um automóvel [carro], "pick up" ou\
+           caminhonete - condutor traumatizado em acidente não-de-trânsito|||
+          V231|Motociclista traumatizado em colisão com um automóvel [carro], "pick up" ou\
+           caminhonete - passageiro traumatizado em acidente não-de-trânsito|||
+          V232|Motociclista traumatizado em colisão com um automóvel [carro], "pick up" ou\
+           caminhonete - motociclista não especificado traumatizado em acidente não-de-trânsito|||
+          V233|Motociclista traumatizado em colisão com um automóvel [carro], "pick up" ou\
+           caminhonete - pessoa traumatizado ao subir ou descer do veículo|||
+          V234|Motociclista traumatizado em colisão com um automóvel [carro], "pick up" ou\
+           caminhonete - condutor traumatizado em um acidente de trânsito|||
+          V235|Motociclista traumatizado em colisão com um automóvel [carro], "pick up" ou\
+           caminhonete - passageiro traumatizado em um acidente de trânsito|||
+          V239|Motociclista traumatizado em colisão com um automóvel [carro], "pick up" ou\
+           caminhonete - motociclista não especificado traumatizado em um acidente de trânsito|||
+          V240|Motociclista traumatizado em colisão com um veículo de transporte pesado ou um\
+           ônibus - condutor traumatizado em acidente não-de-trânsito|||
+          V241|Motociclista traumatizado em colisão com um veículo de transporte pesado ou um\
+           ônibus - passageiro traumatizado em acidente não-de-trânsito|||
+          V242|Motociclista traumatizado em colisão com um veículo de transporte pesado ou um\
+           ônibus - motociclista não especificado traumatizado em acidente não-de-trânsito|||
+          V243|Motociclista traumatizado em colisão com um veículo de transporte pesado ou um\
+           ônibus - pessoa traumatizado ao subir ou descer do veículo|||
+          V244|Motociclista traumatizado em colisão com um veículo de transporte pesado ou um\
+           ônibus - condutor traumatizado em um acidente de trânsito|||
+          V245|Motociclista traumatizado em colisão com um veículo de transporte pesado ou um\
+           ônibus - passageiro traumatizado em um acidente de trânsito|||
+          V249|Motociclista traumatizado em colisão com um veículo de transporte pesado ou um\
+           ônibus - motociclista não especificado traumatizado em um acidente de trânsito|||
+          V250|Motociclista traumatizado em colisão com um trem ou um veículo ferroviário -\
+           condutor traumatizado em acidente não-de-trânsito|||
+          V251|Motociclista traumatizado em colisão com um trem ou um veículo ferroviário -\
+           passageiro traumatizado em acidente não-de-trânsito|||
+          V252|Motociclista traumatizado em colisão com um trem ou um veículo ferroviário -\
+           motociclista não especificado traumatizado em acidente não-de-trânsito|||
+          V253|Motociclista traumatizado em colisão com um trem ou um veículo ferroviário - pessoa\
+           traumatizado ao subir ou descer do veículo|||
+          V254|Motociclista traumatizado em colisão com um trem ou um veículo ferroviário -\
+           condutor traumatizado em um acidente de trânsito|||
+          V255|Motociclista traumatizado em colisão com um trem ou um veículo ferroviário -\
+           passageiro traumatizado em um acidente de trânsito|||
+          V259|Motociclista traumatizado em colisão com um trem ou um veículo ferroviário -\
+           motociclista não especificado traumatizado em um acidente de trânsito|||
+          V260|Motociclista traumatizado em colisão com outro veículo não-motorizado - condutor\
+           traumatizado em acidente não-de-trânsito|||
+          V261|Motociclista traumatizado em colisão com outro veículo não-motorizado - passageiro\
+           traumatizado em acidente não-de-trânsito|||
           V262|Motociclista traumatizado em colisão com outro veículo não-motorizado - motociclista\
            não especificado traumatizado em acidente não-de-trânsito|||
-          V263|Motociclista traumatizado em colisão com outro veículo não-motorizado - pessoa traum\
-          atizado ao subir ou descer do veículo|||
-          V264|Motociclista traumatizado em colisão com outro veículo não-motorizado - condutor tra\
-          umatizado em um acidente de trânsito|||
-          V265|Motociclista traumatizado em colisão com outro veículo não-motorizado - passageiro t\
-          raumatizado em um acidente de trânsito|||
+          V263|Motociclista traumatizado em colisão com outro veículo não-motorizado - pessoa\
+           traumatizado ao subir ou descer do veículo|||
+          V264|Motociclista traumatizado em colisão com outro veículo não-motorizado - condutor\
+           traumatizado em um acidente de trânsito|||
+          V265|Motociclista traumatizado em colisão com outro veículo não-motorizado - passageiro\
+           traumatizado em um acidente de trânsito|||
           V269|Motociclista traumatizado em colisão com outro veículo não-motorizado - motociclista\
            não especificado traumatizado em um acidente de trânsito|||
-          V270|Motociclista traumatizado em colisão com um objeto fixo ou parado - condutor traumat\
-          izado em acidente não-de-trânsito|||
-          V271|Motociclista traumatizado em colisão com um objeto fixo ou parado - passageiro traum\
-          atizado em acidente não-de-trânsito|||
+          V270|Motociclista traumatizado em colisão com um objeto fixo ou parado - condutor\
+           traumatizado em acidente não-de-trânsito|||
+          V271|Motociclista traumatizado em colisão com um objeto fixo ou parado - passageiro\
+           traumatizado em acidente não-de-trânsito|||
           V272|Motociclista traumatizado em colisão com um objeto fixo ou parado - motociclista não\
            especificado traumatizado em acidente não-de-trânsito|||
-          V273|Motociclista traumatizado em colisão com um objeto fixo ou parado - pessoa traumatiz\
-          ado ao subir ou descer do veículo|||
-          V274|Motociclista traumatizado em colisão com um objeto fixo ou parado - condutor traumat\
-          izado em um acidente de trânsito|||
-          V275|Motociclista traumatizado em colisão com um objeto fixo ou parado - passageiro traum\
-          atizado em um acidente de trânsito|||
+          V273|Motociclista traumatizado em colisão com um objeto fixo ou parado - pessoa\
+           traumatizado ao subir ou descer do veículo|||
+          V274|Motociclista traumatizado em colisão com um objeto fixo ou parado - condutor\
+           traumatizado em um acidente de trânsito|||
+          V275|Motociclista traumatizado em colisão com um objeto fixo ou parado - passageiro\
+           traumatizado em um acidente de trânsito|||
           V279|Motociclista traumatizado em colisão com um objeto fixo ou parado - motociclista não\
            especificado traumatizado em um acidente de trânsito|||
-          V280|Motociclista traumatizado em um acidente de transporte sem colisão - condutor trauma\
-          tizado em acidente não-de-trânsito|||
-          V281|Motociclista traumatizado em um acidente de transporte sem colisão - passageiro trau\
-          matizado em acidente não-de-trânsito|||
-          V282|Motociclista traumatizado em um acidente de transporte sem colisão - motociclista nã\
-          o especificado traumatizado em acidente não-de-trânsito|||
-          V283|Motociclista traumatizado em um acidente de transporte sem colisão - pessoa traumati\
-          zado ao subir ou descer do veículo|||
-          V284|Motociclista traumatizado em um acidente de transporte sem colisão - condutor trauma\
-          tizado em um acidente de trânsito|||
-          V285|Motociclista traumatizado em um acidente de transporte sem colisão - passageiro trau\
-          matizado em um acidente de trânsito|||
-          V289|Motociclista traumatizado em um acidente de transporte sem colisão - motociclista nã\
-          o especificado traumatizado em um acidente de trânsito|||
-          V290|Condutor traumatizado em colisão com outros veículos e com veículos não especificado\
-          s, a motor, em um acidente não-de-trânsito|||
-          V291|Passageiro traumatizado em colisão com outros veículos com veículos não especificado\
-          s, a motor, em um acidente não-de-trânsito|||
-          V292|Motociclista não especificado traumatizado em colisão com outros veículos e com veíc\
-          ulos não especificados, a motor, em um acidente não-de-trânsito|||
-          V293|Motociclista [qualquer] traumatizado em um acidente não especificado, não-de-trânsit\
-          o|||
-          V294|Condutor traumatizado em colisão com outros veículos e com veículos não especificado\
-          s, a motor, em um acidente de trânsito|||
-          V295|Passageiro traumatizado em colisão com outros veículos e com veículos não especifica\
-          dos, a motor, em um acidente de trânsito|||
-          V296|Motociclista não especificado traumatizado em colisão com outros veículos e com veíc\
-          ulos não especificados, a motor em um acidente de trânsito|||
-          V298|Motociclista [qualquer] traumatizado em outros acidentes de transporte especificados\
-          |||
+          V280|Motociclista traumatizado em um acidente de transporte sem colisão - condutor\
+           traumatizado em acidente não-de-trânsito|||
+          V281|Motociclista traumatizado em um acidente de transporte sem colisão - passageiro\
+           traumatizado em acidente não-de-trânsito|||
+          V282|Motociclista traumatizado em um acidente de transporte sem colisão - motociclista\
+           não especificado traumatizado em acidente não-de-trânsito|||
+          V283|Motociclista traumatizado em um acidente de transporte sem colisão - pessoa\
+           traumatizado ao subir ou descer do veículo|||
+          V284|Motociclista traumatizado em um acidente de transporte sem colisão - condutor\
+           traumatizado em um acidente de trânsito|||
+          V285|Motociclista traumatizado em um acidente de transporte sem colisão - passageiro\
+           traumatizado em um acidente de trânsito|||
+          V289|Motociclista traumatizado em um acidente de transporte sem colisão - motociclista\
+           não especificado traumatizado em um acidente de trânsito|||
+          V290|Condutor traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente não-de-trânsito|||
+          V291|Passageiro traumatizado em colisão com outros veículos com veículos não\
+           especificados, a motor, em um acidente não-de-trânsito|||
+          V292|Motociclista não especificado traumatizado em colisão com outros veículos e com\
+           veículos não especificados, a motor, em um acidente não-de-trânsito|||
+          V293|Motociclista [qualquer] traumatizado em um acidente não especificado,\
+           não-de-trânsito|||
+          V294|Condutor traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente de trânsito|||
+          V295|Passageiro traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente de trânsito|||
+          V296|Motociclista não especificado traumatizado em colisão com outros veículos e com\
+           veículos não especificados, a motor em um acidente de trânsito|||
+          V298|Motociclista [qualquer] traumatizado em outros acidentes de transporte\
+           especificados|||
           V299|Motociclista [qualquer] traumatizado em um acidente de trânsito não especificado|||
-          V300|Ocupante de um triciclo motorizado traumatizado em colisão com um pedestre ou um ani\
-          mal - condutor traumatizado em acidente não-de-trânsito|||
-          V301|Ocupante de um triciclo motorizado traumatizado em colisão com um pedestre ou um ani\
-          mal - passageiro traumatizado em acidente não-de-trânsito|||
-          V302|Ocupante de um triciclo motorizado traumatizado em colisão com um pedestre ou um ani\
-          mal - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|\
-          ||
-          V303|Ocupante de um triciclo motorizado traumatizado em colisão com um pedestre ou um ani\
-          mal - ocupante não especificado de um triciclo motorizado traumatizado em acidente não-de\
-          -trânsito|||
-          V304|Ocupante de um triciclo motorizado traumatizado em colisão com um pedestre ou um ani\
-          mal - pessoa traumatizada ao subir ou descer do veículo|||
-          V305|Ocupante de um triciclo motorizado traumatizado em colisão com um pedestre ou um ani\
-          mal - condutor traumatizado em um acidente de trânsito|||
-          V306|Ocupante de um triciclo motorizado traumatizado em colisão com um pedestre ou um ani\
-          mal - passageiro traumatizado em um acidente de trânsito|||
-          V307|Ocupante de um triciclo motorizado traumatizado em colisão com um pedestre ou um ani\
-          mal - pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
-          V309|Ocupante de um triciclo motorizado traumatizado em colisão com um pedestre ou um ani\
-          mal - ocupante não especificado de um triciclo motorizado traumatizado em um acidente de \
-          trânsito|||
-          V310|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo a pedal - \
-          condutor traumatizado em acidente não-de-trânsito|||
-          V311|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo a pedal - \
-          passageiro traumatizado em acidente não-de-trânsito|||
-          V312|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo a pedal - \
-          pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
-          V313|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo a pedal - \
-          ocupante não especificado de um triciclo motorizado traumatizado em acidente não-de-trâns\
-          ito|||
-          V314|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo a pedal - \
-          pessoa traumatizada ao subir ou descer do veículo|||
-          V315|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo a pedal - \
-          condutor traumatizado em um acidente de trânsito|||
-          V316|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo a pedal - \
-          passageiro traumatizado em um acidente de trânsito|||
-          V317|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo a pedal - \
-          pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
-          V319|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo a pedal - \
-          ocupante não especificado de um triciclo motorizado traumatizado em um acidente de trânsi\
-          to|||
+          V300|Ocupante de um triciclo motorizado traumatizado em colisão com um pedestre ou um\
+           animal - condutor traumatizado em acidente não-de-trânsito|||
+          V301|Ocupante de um triciclo motorizado traumatizado em colisão com um pedestre ou um\
+           animal - passageiro traumatizado em acidente não-de-trânsito|||
+          V302|Ocupante de um triciclo motorizado traumatizado em colisão com um pedestre ou um\
+           animal - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
+          V303|Ocupante de um triciclo motorizado traumatizado em colisão com um pedestre ou um\
+           animal - ocupante não especificado de um triciclo motorizado traumatizado em acidente\
+           não-de-trânsito|||
+          V304|Ocupante de um triciclo motorizado traumatizado em colisão com um pedestre ou um\
+           animal - pessoa traumatizada ao subir ou descer do veículo|||
+          V305|Ocupante de um triciclo motorizado traumatizado em colisão com um pedestre ou um\
+           animal - condutor traumatizado em um acidente de trânsito|||
+          V306|Ocupante de um triciclo motorizado traumatizado em colisão com um pedestre ou um\
+           animal - passageiro traumatizado em um acidente de trânsito|||
+          V307|Ocupante de um triciclo motorizado traumatizado em colisão com um pedestre ou um\
+           animal - pessoa viajando no exterior do veículo traumatizada em um acidente de\
+           trânsito|||
+          V309|Ocupante de um triciclo motorizado traumatizado em colisão com um pedestre ou um\
+           animal - ocupante não especificado de um triciclo motorizado traumatizado em um acidente\
+           de trânsito|||
+          V310|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo a pedal -\
+           condutor traumatizado em acidente não-de-trânsito|||
+          V311|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo a pedal -\
+           passageiro traumatizado em acidente não-de-trânsito|||
+          V312|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo a pedal -\
+           pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
+          V313|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo a pedal -\
+           ocupante não especificado de um triciclo motorizado traumatizado em acidente\
+           não-de-trânsito|||
+          V314|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo a pedal -\
+           pessoa traumatizada ao subir ou descer do veículo|||
+          V315|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo a pedal -\
+           condutor traumatizado em um acidente de trânsito|||
+          V316|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo a pedal -\
+           passageiro traumatizado em um acidente de trânsito|||
+          V317|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo a pedal -\
+           pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
+          V319|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo a pedal -\
+           ocupante não especificado de um triciclo motorizado traumatizado em um acidente de\
+           trânsito|||
           V320|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo a motor\
            de duas ou três rodas - condutor traumatizado em acidente não-de-trânsito|||
           V321|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo a motor\
            de duas ou três rodas - passageiro traumatizado em acidente não-de-trânsito|||
           V322|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo a motor\
-           de duas ou três rodas - pessoa viajando no exterior do veículo traumatizada em um aciden\
-          te não-de-trânsito|||
+           de duas ou três rodas - pessoa viajando no exterior do veículo traumatizada em um\
+           acidente não-de-trânsito|||
           V323|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo a motor\
            de duas ou três rodas - ocupante não especificado de um triciclo motorizado traumatizado\
            em acidente não-de-trânsito|||
@@ -9579,279 +9616,287 @@ final class Cid10Cid10Data {
           V326|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo a motor\
            de duas ou três rodas - passageiro traumatizado em um acidente de trânsito|||
           V327|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo a motor\
-           de duas ou três rodas - pessoa viajando no exterior do veículo traumatizada em um aciden\
-          te de trânsito|||
+           de duas ou três rodas - pessoa viajando no exterior do veículo traumatizada em um\
+           acidente de trânsito|||
           V329|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo a motor\
            de duas ou três rodas - ocupante não especificado de um triciclo motorizado traumatizado\
            em um acidente de trânsito|||
-          V330|Ocupante de um triciclo motorizado traumatizado em colisão com um automóvel, "pick u\
-          p" ou caminhonete - condutor traumatizado em acidente não-de-trânsito|||
-          V331|Ocupante de um triciclo motorizado traumatizado em colisão com um automóvel, "pick u\
-          p" ou caminhonete - passageiro traumatizado em acidente não-de-trânsito|||
-          V332|Ocupante de um triciclo motorizado traumatizado em colisão com um automóvel, "pick u\
-          p" ou caminhonete - pessoa viajando no exterior do veículo traumatizada em um acidente nã\
-          o-de-trânsito|||
-          V333|Ocupante de um triciclo motorizado traumatizado em colisão com um automóvel, "pick u\
-          p" ou caminhonete - ocupante não especificado de um triciclo motorizado traumatizado em a\
-          cidente não-de-trânsito|||
-          V334|Ocupante de um triciclo motorizado traumatizado em colisão com um automóvel, "pick u\
-          p" ou caminhonete - pessoa traumatizada ao subir ou descer do veículo|||
-          V335|Ocupante de um triciclo motorizado traumatizado em colisão com um automóvel, "pick u\
-          p" ou caminhonete - condutor traumatizado em um acidente de trânsito|||
-          V336|Ocupante de um triciclo motorizado traumatizado em colisão com um automóvel, "pick u\
-          p" ou caminhonete - passageiro traumatizado em um acidente de trânsito|||
-          V337|Ocupante de um triciclo motorizado traumatizado em colisão com um automóvel, "pick u\
-          p" ou caminhonete - pessoa viajando no exterior do veículo traumatizada em um acidente de\
-           trânsito|||
-          V339|Ocupante de um triciclo motorizado traumatizado em colisão com um automóvel, "pick u\
-          p" ou caminhonete - ocupante não especificado de um triciclo motorizado traumatizado em u\
-          m acidente de trânsito|||
-          V340|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo de transpo\
-          rte pesado ou um ônibus - condutor traumatizado em acidente não-de-trânsito|||
-          V341|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo de transpo\
-          rte pesado ou um ônibus - passageiro traumatizado em acidente não-de-trânsito|||
-          V342|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo de transpo\
-          rte pesado ou um ônibus - pessoa viajando no exterior do veículo traumatizada em um acide\
-          nte não-de-trânsito|||
-          V343|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo de transpo\
-          rte pesado ou um ônibus - ocupante não especificado de um triciclo motorizado traumatizad\
-          o em acidente não-de-trânsito|||
-          V344|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo de transpo\
-          rte pesado ou um ônibus - pessoa traumatizada ao subir ou descer do veículo|||
-          V345|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo de transpo\
-          rte pesado ou um ônibus - condutor traumatizado em um acidente de trânsito|||
-          V346|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo de transpo\
-          rte pesado ou um ônibus - passageiro traumatizado em um acidente de trânsito|||
-          V347|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo de transpo\
-          rte pesado ou um ônibus - pessoa viajando no exterior do veículo traumatizada em um acide\
-          nte de trânsito|||
-          V349|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo de transpo\
-          rte pesado ou um ônibus - ocupante não especificado de um triciclo motorizado traumatizad\
-          o em um acidente de trânsito|||
-          V350|Ocupante de um triciclo motorizado traumatizado em colisão com um trem [comboio] ou \
-          um veículo ferroviário - condutor traumatizado em acidente não-de-trânsito|||
-          V351|Ocupante de um triciclo motorizado traumatizado em colisão com um trem [comboio] ou \
-          um veículo ferroviário - passageiro traumatizado em acidente não-de-trânsito|||
-          V352|Ocupante de um triciclo motorizado traumatizado em colisão com um trem [comboio] ou \
-          um veículo ferroviário - pessoa viajando no exterior do veículo traumatizada em um aciden\
-          te não-de-trânsito|||
-          V353|Ocupante de um triciclo motorizado traumatizado em colisão com um trem [comboio] ou \
-          um veículo ferroviário - ocupante não especificado de um triciclo motorizado traumatizado\
-           em acidente não-de-trânsito|||
-          V354|Ocupante de um triciclo motorizado traumatizado em colisão com um trem [comboio] ou \
-          um veículo ferroviário - pessoa traumatizada ao subir ou descer do veículo|||
-          V355|Ocupante de um triciclo motorizado traumatizado em colisão com um trem [comboio] ou \
-          um veículo ferroviário - condutor traumatizado em um acidente de trânsito|||
-          V356|Ocupante de um triciclo motorizado traumatizado em colisão com um trem [comboio] ou \
-          um veículo ferroviário - passageiro traumatizado em um acidente de trânsito|||
-          V357|Ocupante de um triciclo motorizado traumatizado em colisão com um trem [comboio] ou \
-          um veículo ferroviário - pessoa viajando no exterior do veículo traumatizada em um aciden\
-          te de trânsito|||
-          V359|Ocupante de um triciclo motorizado traumatizado em colisão com um trem [comboio] ou \
-          um veículo ferroviário - ocupante não especificado de um triciclo motorizado traumatizado\
-           em um acidente de trânsito|||
-          V360|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo não-mot\
-          orizado - condutor traumatizado em acidente não-de-trânsito|||
-          V361|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo não-mot\
-          orizado - passageiro traumatizado em acidente não-de-trânsito|||
-          V362|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo não-mot\
-          orizado - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trâns\
-          ito|||
-          V363|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo não-mot\
-          orizado - ocupante não especificado de um triciclo motorizado traumatizado em acidente nã\
-          o-de-trânsito|||
-          V364|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo não-mot\
-          orizado - pessoa traumatizada ao subir ou descer do veículo|||
-          V365|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo não-mot\
-          orizado - condutor traumatizado em um acidente de trânsito|||
-          V366|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo não-mot\
-          orizado - passageiro traumatizado em um acidente de trânsito|||
-          V367|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo não-mot\
-          orizado - pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito|\
-          ||
-          V369|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo não-mot\
-          orizado - ocupante não especificado de um triciclo motorizado traumatizado em um acidente\
+          V330|Ocupante de um triciclo motorizado traumatizado em colisão com um automóvel, "pick\
+           up" ou caminhonete - condutor traumatizado em acidente não-de-trânsito|||
+          V331|Ocupante de um triciclo motorizado traumatizado em colisão com um automóvel, "pick\
+           up" ou caminhonete - passageiro traumatizado em acidente não-de-trânsito|||
+          V332|Ocupante de um triciclo motorizado traumatizado em colisão com um automóvel, "pick\
+           up" ou caminhonete - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
+          V333|Ocupante de um triciclo motorizado traumatizado em colisão com um automóvel, "pick\
+           up" ou caminhonete - ocupante não especificado de um triciclo motorizado traumatizado em\
+           acidente não-de-trânsito|||
+          V334|Ocupante de um triciclo motorizado traumatizado em colisão com um automóvel, "pick\
+           up" ou caminhonete - pessoa traumatizada ao subir ou descer do veículo|||
+          V335|Ocupante de um triciclo motorizado traumatizado em colisão com um automóvel, "pick\
+           up" ou caminhonete - condutor traumatizado em um acidente de trânsito|||
+          V336|Ocupante de um triciclo motorizado traumatizado em colisão com um automóvel, "pick\
+           up" ou caminhonete - passageiro traumatizado em um acidente de trânsito|||
+          V337|Ocupante de um triciclo motorizado traumatizado em colisão com um automóvel, "pick\
+           up" ou caminhonete - pessoa viajando no exterior do veículo traumatizada em um acidente\
            de trânsito|||
-          V370|Ocupante de um triciclo motorizado traumatizado em colisão com um objeto fixo ou par\
-          ado - condutor traumatizado em acidente não-de-trânsito|||
-          V371|Ocupante de um triciclo motorizado traumatizado em colisão com um objeto fixo ou par\
-          ado - passageiro traumatizado em acidente não-de-trânsito|||
-          V372|Ocupante de um triciclo motorizado traumatizado em colisão com um objeto fixo ou par\
-          ado - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|\
-          ||
-          V373|Ocupante de um triciclo motorizado traumatizado em colisão com um objeto fixo ou par\
-          ado - ocupante não especificado de um triciclo motorizado traumatizado em acidente não-de\
-          -trânsito|||
-          V374|Ocupante de um triciclo motorizado traumatizado em colisão com um objeto fixo ou par\
-          ado - pessoa traumatizada ao subir ou descer do veículo|||
-          V375|Ocupante de um triciclo motorizado traumatizado em colisão com um objeto fixo ou par\
-          ado - condutor traumatizado em um acidente de trânsito|||
-          V376|Ocupante de um triciclo motorizado traumatizado em colisão com um objeto fixo ou par\
-          ado - passageiro traumatizado em um acidente de trânsito|||
-          V377|Ocupante de um triciclo motorizado traumatizado em colisão com um objeto fixo ou par\
-          ado - pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
-          V379|Ocupante de um triciclo motorizado traumatizado em colisão com um objeto fixo ou par\
-          ado - ocupante não especificado de um triciclo motorizado traumatizado em um acidente de \
-          trânsito|||
-          V380|Ocupante de um triciclo motorizado traumatizado em um acidente de transporte sem col\
-          isão - condutor traumatizado em acidente não-de-trânsito|||
-          V381|Ocupante de um triciclo motorizado traumatizado em um acidente de transporte sem col\
-          isão - passageiro traumatizado em acidente não-de-trânsito|||
-          V382|Ocupante de um triciclo motorizado traumatizado em um acidente de transporte sem col\
-          isão - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito\
-          |||
-          V383|Ocupante de um triciclo motorizado traumatizado em um acidente de transporte sem col\
-          isão - ocupante não especificado de um triciclo motorizado traumatizado em acidente não-d\
-          e-trânsito|||
-          V384|Ocupante de um triciclo motorizado traumatizado em um acidente de transporte sem col\
-          isão - pessoa traumatizada ao subir ou descer do veículo|||
-          V385|Ocupante de um triciclo motorizado traumatizado em um acidente de transporte sem col\
-          isão - condutor traumatizado em um acidente de trânsito|||
-          V386|Ocupante de um triciclo motorizado traumatizado em um acidente de transporte sem col\
-          isão - passageiro traumatizado em um acidente de trânsito|||
-          V387|Ocupante de um triciclo motorizado traumatizado em um acidente de transporte sem col\
-          isão - pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
-          V389|Ocupante de um triciclo motorizado traumatizado em um acidente de transporte sem col\
-          isão - ocupante não especificado de um triciclo motorizado traumatizado em um acidente de\
+          V339|Ocupante de um triciclo motorizado traumatizado em colisão com um automóvel, "pick\
+           up" ou caminhonete - ocupante não especificado de um triciclo motorizado traumatizado em\
+           um acidente de trânsito|||
+          V340|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo de\
+           transporte pesado ou um ônibus - condutor traumatizado em acidente não-de-trânsito|||
+          V341|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo de\
+           transporte pesado ou um ônibus - passageiro traumatizado em acidente não-de-trânsito|||
+          V342|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo de\
+           transporte pesado ou um ônibus - pessoa viajando no exterior do veículo traumatizada em\
+           um acidente não-de-trânsito|||
+          V343|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo de\
+           transporte pesado ou um ônibus - ocupante não especificado de um triciclo motorizado\
+           traumatizado em acidente não-de-trânsito|||
+          V344|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo de\
+           transporte pesado ou um ônibus - pessoa traumatizada ao subir ou descer do veículo|||
+          V345|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo de\
+           transporte pesado ou um ônibus - condutor traumatizado em um acidente de trânsito|||
+          V346|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo de\
+           transporte pesado ou um ônibus - passageiro traumatizado em um acidente de trânsito|||
+          V347|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo de\
+           transporte pesado ou um ônibus - pessoa viajando no exterior do veículo traumatizada em\
+           um acidente de trânsito|||
+          V349|Ocupante de um triciclo motorizado traumatizado em colisão com um veículo de\
+           transporte pesado ou um ônibus - ocupante não especificado de um triciclo motorizado\
+           traumatizado em um acidente de trânsito|||
+          V350|Ocupante de um triciclo motorizado traumatizado em colisão com um trem [comboio] ou\
+           um veículo ferroviário - condutor traumatizado em acidente não-de-trânsito|||
+          V351|Ocupante de um triciclo motorizado traumatizado em colisão com um trem [comboio] ou\
+           um veículo ferroviário - passageiro traumatizado em acidente não-de-trânsito|||
+          V352|Ocupante de um triciclo motorizado traumatizado em colisão com um trem [comboio] ou\
+           um veículo ferroviário - pessoa viajando no exterior do veículo traumatizada em um\
+           acidente não-de-trânsito|||
+          V353|Ocupante de um triciclo motorizado traumatizado em colisão com um trem [comboio] ou\
+           um veículo ferroviário - ocupante não especificado de um triciclo motorizado\
+           traumatizado em acidente não-de-trânsito|||
+          V354|Ocupante de um triciclo motorizado traumatizado em colisão com um trem [comboio] ou\
+           um veículo ferroviário - pessoa traumatizada ao subir ou descer do veículo|||
+          V355|Ocupante de um triciclo motorizado traumatizado em colisão com um trem [comboio] ou\
+           um veículo ferroviário - condutor traumatizado em um acidente de trânsito|||
+          V356|Ocupante de um triciclo motorizado traumatizado em colisão com um trem [comboio] ou\
+           um veículo ferroviário - passageiro traumatizado em um acidente de trânsito|||
+          V357|Ocupante de um triciclo motorizado traumatizado em colisão com um trem [comboio] ou\
+           um veículo ferroviário - pessoa viajando no exterior do veículo traumatizada em um\
+           acidente de trânsito|||
+          V359|Ocupante de um triciclo motorizado traumatizado em colisão com um trem [comboio] ou\
+           um veículo ferroviário - ocupante não especificado de um triciclo motorizado\
+           traumatizado em um acidente de trânsito|||
+          V360|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo\
+           não-motorizado - condutor traumatizado em acidente não-de-trânsito|||
+          V361|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo\
+           não-motorizado - passageiro traumatizado em acidente não-de-trânsito|||
+          V362|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo\
+           não-motorizado - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
+          V363|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo\
+           não-motorizado - ocupante não especificado de um triciclo motorizado traumatizado em\
+           acidente não-de-trânsito|||
+          V364|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo\
+           não-motorizado - pessoa traumatizada ao subir ou descer do veículo|||
+          V365|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo\
+           não-motorizado - condutor traumatizado em um acidente de trânsito|||
+          V366|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo\
+           não-motorizado - passageiro traumatizado em um acidente de trânsito|||
+          V367|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo\
+           não-motorizado - pessoa viajando no exterior do veículo traumatizada em um acidente de\
            trânsito|||
-          V390|Condutor traumatizado em colisão com outros veículos e com veículos não especificado\
-          s, a motor, em um acidente não-de-trânsito|||
-          V391|Passageiro traumatizado em colisão com outros veículos e com veículos não especifica\
-          dos, a motor, em um acidente não-de-trânsito|||
-          V392|Ocupante não especificado de um triciclo motorizado traumatizado em colisão com outr\
-          os veículos e com veículos não especificados, a motor, em um acidente não-de-trânsito|||
-          V393|Ocupante [qualquer] de um triciclo motorizado traumatizado em um acidente não especi\
-          ficado e não-de-trânsito|||
-          V394|Condutor traumatizado em colisão com outros veículos e com veículos não especificado\
-          s, a motor, em um acidente de trânsito|||
+          V369|Ocupante de um triciclo motorizado traumatizado em colisão com outro veículo\
+           não-motorizado - ocupante não especificado de um triciclo motorizado traumatizado em um\
+           acidente de trânsito|||
+          V370|Ocupante de um triciclo motorizado traumatizado em colisão com um objeto fixo ou\
+           parado - condutor traumatizado em acidente não-de-trânsito|||
+          V371|Ocupante de um triciclo motorizado traumatizado em colisão com um objeto fixo ou\
+           parado - passageiro traumatizado em acidente não-de-trânsito|||
+          V372|Ocupante de um triciclo motorizado traumatizado em colisão com um objeto fixo ou\
+           parado - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
+          V373|Ocupante de um triciclo motorizado traumatizado em colisão com um objeto fixo ou\
+           parado - ocupante não especificado de um triciclo motorizado traumatizado em acidente\
+           não-de-trânsito|||
+          V374|Ocupante de um triciclo motorizado traumatizado em colisão com um objeto fixo ou\
+           parado - pessoa traumatizada ao subir ou descer do veículo|||
+          V375|Ocupante de um triciclo motorizado traumatizado em colisão com um objeto fixo ou\
+           parado - condutor traumatizado em um acidente de trânsito|||
+          V376|Ocupante de um triciclo motorizado traumatizado em colisão com um objeto fixo ou\
+           parado - passageiro traumatizado em um acidente de trânsito|||
+          V377|Ocupante de um triciclo motorizado traumatizado em colisão com um objeto fixo ou\
+           parado - pessoa viajando no exterior do veículo traumatizada em um acidente de\
+           trânsito|||
+          V379|Ocupante de um triciclo motorizado traumatizado em colisão com um objeto fixo ou\
+           parado - ocupante não especificado de um triciclo motorizado traumatizado em um acidente\
+           de trânsito|||
+          V380|Ocupante de um triciclo motorizado traumatizado em um acidente de transporte sem\
+           colisão - condutor traumatizado em acidente não-de-trânsito|||
+          V381|Ocupante de um triciclo motorizado traumatizado em um acidente de transporte sem\
+           colisão - passageiro traumatizado em acidente não-de-trânsito|||
+          V382|Ocupante de um triciclo motorizado traumatizado em um acidente de transporte sem\
+           colisão - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
+          V383|Ocupante de um triciclo motorizado traumatizado em um acidente de transporte sem\
+           colisão - ocupante não especificado de um triciclo motorizado traumatizado em acidente\
+           não-de-trânsito|||
+          V384|Ocupante de um triciclo motorizado traumatizado em um acidente de transporte sem\
+           colisão - pessoa traumatizada ao subir ou descer do veículo|||
+          V385|Ocupante de um triciclo motorizado traumatizado em um acidente de transporte sem\
+           colisão - condutor traumatizado em um acidente de trânsito|||
+          V386|Ocupante de um triciclo motorizado traumatizado em um acidente de transporte sem\
+           colisão - passageiro traumatizado em um acidente de trânsito|||
+          V387|Ocupante de um triciclo motorizado traumatizado em um acidente de transporte sem\
+           colisão - pessoa viajando no exterior do veículo traumatizada em um acidente de\
+           trânsito|||
+          V389|Ocupante de um triciclo motorizado traumatizado em um acidente de transporte sem\
+           colisão - ocupante não especificado de um triciclo motorizado traumatizado em um\
+           acidente de trânsito|||
+          V390|Condutor traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente não-de-trânsito|||
+          V391|Passageiro traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente não-de-trânsito|||
+          V392|Ocupante não especificado de um triciclo motorizado traumatizado em colisão com\
+           outros veículos e com veículos não especificados, a motor, em um acidente\
+           não-de-trânsito|||
+          V393|Ocupante [qualquer] de um triciclo motorizado traumatizado em um acidente não\
+           especificado e não-de-trânsito|||
+          V394|Condutor traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente de trânsito|||
           V395|Passageiro traumatizado em colisão outros veículos e com veículos não especificados,\
            a motor, em um acidente de trânsito|||
-          V396|Ocupante não especificado de um triciclo motorizado traumatizado em colisão com outr\
-          os veículos e com veículos não especificados, a motor, em um acidente de trânsito|||
-          V398|Ocupante [qualquer] de um triciclo motorizado traumatizado em outros acidentes de tr\
-          ânsito especificados|||
-          V399|Ocupante [qualquer] de um triciclo motorizado, traumatizado em acidente de trânsito \
-          não especificado|||
-          V400|Ocupante de um automóvel [carro] traumatizado em colisão com um pedestre ou um anima\
-          l - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V401|Ocupante de um automóvel [carro] traumatizado em colisão com um pedestre ou um anima\
-          l - passageiro traumatizado em um acidente não-de-trânsito|||
-          V402|Ocupante de um automóvel [carro] traumatizado em colisão com um pedestre ou um anima\
-          l - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
-          V403|Ocupante de um automóvel [carro] traumatizado em colisão com um pedestre ou um anima\
-          l - ocupante não especificado de um automóvel [carro] traumatizado em um acidente não-de-\
-          trânsito|||
-          V404|Ocupante de um automóvel [carro] traumatizado em colisão com um pedestre ou um anima\
-          l - pessoa traumatizada ao subir ou descer do veículo|||
-          V405|Ocupante de um automóvel [carro] traumatizado em colisão com um pedestre ou um anima\
-          l - condutor [motorista] traumatizado em um acidente de trânsito|||
-          V406|Ocupante de um automóvel [carro] traumatizado em colisão com um pedestre ou um anima\
-          l - passageiro traumatizado em um acidente de trânsito|||
-          V407|Ocupante de um automóvel [carro] traumatizado em colisão com um pedestre ou um anima\
-          l - pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
-          V409|Ocupante de um automóvel [carro] traumatizado em colisão com um pedestre ou um anima\
-          l - ocupante não especificado de um automóvel [carro] traumatizado em um acidente de trân\
-          sito|||
-          V410|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo a pedal - co\
-          ndutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V411|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo a pedal - pa\
-          ssageiro traumatizado em um acidente não-de-trânsito|||
-          V412|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo a pedal - pe\
-          ssoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
-          V413|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo a pedal - oc\
-          upante não especificado de um automóvel [carro] traumatizado em um acidente não-de-trânsi\
-          to|||
-          V414|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo a pedal - pe\
-          ssoa traumatizada ao subir ou descer do veículo|||
-          V415|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo a pedal - co\
-          ndutor [motorista] traumatizado em um acidente de trânsito|||
-          V416|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo a pedal - pa\
-          ssageiro traumatizado em um acidente de trânsito|||
-          V417|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo a pedal - pe\
-          ssoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
-          V419|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo a pedal - oc\
-          upante não especificado de um automóvel [carro] traumatizado em um acidente de trânsito||\
-          |
-          V420|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo a motor d\
-          e duas ou três rodas - condutor [motorista] traumatizado em um acidente não-de-trânsito||\
-          |
-          V421|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo a motor d\
-          e duas ou três rodas - passageiro traumatizado em um acidente não-de-trânsito|||
-          V422|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo a motor d\
-          e duas ou três rodas - pessoa viajando no exterior do veículo traumatizada em um acidente\
+          V396|Ocupante não especificado de um triciclo motorizado traumatizado em colisão com\
+           outros veículos e com veículos não especificados, a motor, em um acidente de trânsito|||
+          V398|Ocupante [qualquer] de um triciclo motorizado traumatizado em outros acidentes de\
+           trânsito especificados|||
+          V399|Ocupante [qualquer] de um triciclo motorizado, traumatizado em acidente de trânsito\
+           não especificado|||
+          V400|Ocupante de um automóvel [carro] traumatizado em colisão com um pedestre ou um\
+           animal - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V401|Ocupante de um automóvel [carro] traumatizado em colisão com um pedestre ou um\
+           animal - passageiro traumatizado em um acidente não-de-trânsito|||
+          V402|Ocupante de um automóvel [carro] traumatizado em colisão com um pedestre ou um\
+           animal - pessoa viajando no exterior do veículo traumatizada em um acidente\
            não-de-trânsito|||
-          V423|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo a motor d\
-          e duas ou três rodas - ocupante não especificado de um automóvel [carro] traumatizado em \
-          um acidente não-de-trânsito|||
-          V424|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo a motor d\
-          e duas ou três rodas - pessoa traumatizada ao subir ou descer do veículo|||
-          V425|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo a motor d\
-          e duas ou três rodas - condutor [motorista] traumatizado em um acidente de trânsito|||
-          V426|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo a motor d\
-          e duas ou três rodas - passageiro traumatizado em um acidente de trânsito|||
-          V427|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo a motor d\
-          e duas ou três rodas - pessoa viajando no exterior do veículo traumatizada em um acidente\
+          V403|Ocupante de um automóvel [carro] traumatizado em colisão com um pedestre ou um\
+           animal - ocupante não especificado de um automóvel [carro] traumatizado em um acidente\
+           não-de-trânsito|||
+          V404|Ocupante de um automóvel [carro] traumatizado em colisão com um pedestre ou um\
+           animal - pessoa traumatizada ao subir ou descer do veículo|||
+          V405|Ocupante de um automóvel [carro] traumatizado em colisão com um pedestre ou um\
+           animal - condutor [motorista] traumatizado em um acidente de trânsito|||
+          V406|Ocupante de um automóvel [carro] traumatizado em colisão com um pedestre ou um\
+           animal - passageiro traumatizado em um acidente de trânsito|||
+          V407|Ocupante de um automóvel [carro] traumatizado em colisão com um pedestre ou um\
+           animal - pessoa viajando no exterior do veículo traumatizada em um acidente de\
+           trânsito|||
+          V409|Ocupante de um automóvel [carro] traumatizado em colisão com um pedestre ou um\
+           animal - ocupante não especificado de um automóvel [carro] traumatizado em um acidente\
            de trânsito|||
-          V429|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo a motor d\
-          e duas ou três rodas - ocupante não especificado de um automóvel [carro] traumatizado em \
-          um acidente de trânsito|||
-          V430|Ocupante de um automóvel [carro] traumatizado em colisão com um automóvel [carro], "\
-          pick up" ou caminhonete - condutor [motorista] traumatizado em um acidente não-de-trânsit\
-          o|||
-          V431|Ocupante de um automóvel [carro] traumatizado em colisão com um automóvel [carro], "\
-          pick up" ou caminhonete - passageiro traumatizado em um acidente não-de-trânsito|||
-          V432|Ocupante de um automóvel [carro] traumatizado em colisão com um automóvel [carro], "\
-          pick up" ou caminhonete - pessoa viajando no exterior do veículo traumatizada em um acide\
-          nte não-de-trânsito|||
-          V433|Ocupante de um automóvel [carro] traumatizado em colisão com um automóvel [carro], "\
-          pick up" ou caminhonete - ocupante não especificado de um automóvel [carro] traumatizado \
-          em um acidente não-de-trânsito|||
-          V434|Ocupante de um automóvel [carro] traumatizado em colisão com um automóvel [carro], "\
-          pick up" ou caminhonete - pessoa traumatizada ao subir ou descer do veículo|||
-          V435|Ocupante de um automóvel [carro] traumatizado em colisão com um automóvel [carro], "\
-          pick up" ou caminhonete - condutor [motorista] traumatizado em um acidente de trânsito|||
-          V436|Ocupante de um automóvel [carro] traumatizado em colisão com um automóvel [carro], "\
-          pick up" ou caminhonete - passageiro traumatizado em um acidente de trânsito|||
-          V437|Ocupante de um automóvel [carro] traumatizado em colisão com um automóvel [carro], "\
-          pick up" ou caminhonete - pessoa viajando no exterior do veículo traumatizada em um acide\
-          nte de trânsito|||
-          V439|Ocupante de um automóvel [carro] traumatizado em colisão com um automóvel [carro], "\
-          pick up" ou caminhonete - ocupante não especificado de um automóvel [carro] traumatizado \
-          em um acidente de trânsito|||
-          V440|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo de transport\
-          e pesado ou um ônibus - condutor [motorista] traumatizado em um acidente não-de-trânsito|\
-          ||
-          V441|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo de transport\
-          e pesado ou um ônibus - passageiro traumatizado em um acidente não-de-trânsito|||
-          V442|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo de transport\
-          e pesado ou um ônibus - pessoa viajando no exterior do veículo traumatizada em um acident\
-          e não-de-trânsito|||
-          V443|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo de transport\
-          e pesado ou um ônibus - ocupante não especificado de um automóvel [carro] traumatizado em\
+          V410|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo a pedal -\
+           condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V411|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo a pedal -\
+           passageiro traumatizado em um acidente não-de-trânsito|||
+          V412|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo a pedal -\
+           pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
+          V413|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo a pedal -\
+           ocupante não especificado de um automóvel [carro] traumatizado em um acidente\
+           não-de-trânsito|||
+          V414|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo a pedal -\
+           pessoa traumatizada ao subir ou descer do veículo|||
+          V415|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo a pedal -\
+           condutor [motorista] traumatizado em um acidente de trânsito|||
+          V416|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo a pedal -\
+           passageiro traumatizado em um acidente de trânsito|||
+          V417|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo a pedal -\
+           pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
+          V419|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo a pedal -\
+           ocupante não especificado de um automóvel [carro] traumatizado em um acidente de\
+           trânsito|||
+          V420|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo a motor\
+           de duas ou três rodas - condutor [motorista] traumatizado em um acidente\
+           não-de-trânsito|||
+          V421|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo a motor\
+           de duas ou três rodas - passageiro traumatizado em um acidente não-de-trânsito|||
+          V422|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo a motor\
+           de duas ou três rodas - pessoa viajando no exterior do veículo traumatizada em um\
+           acidente não-de-trânsito|||
+          V423|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo a motor\
+           de duas ou três rodas - ocupante não especificado de um automóvel [carro] traumatizado\
+           em um acidente não-de-trânsito|||
+          V424|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo a motor\
+           de duas ou três rodas - pessoa traumatizada ao subir ou descer do veículo|||
+          V425|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo a motor\
+           de duas ou três rodas - condutor [motorista] traumatizado em um acidente de trânsito|||
+          V426|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo a motor\
+           de duas ou três rodas - passageiro traumatizado em um acidente de trânsito|||
+          V427|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo a motor\
+           de duas ou três rodas - pessoa viajando no exterior do veículo traumatizada em um\
+           acidente de trânsito|||
+          V429|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo a motor\
+           de duas ou três rodas - ocupante não especificado de um automóvel [carro] traumatizado\
+           em um acidente de trânsito|||
+          V430|Ocupante de um automóvel [carro] traumatizado em colisão com um automóvel [carro],\
+           "pick up" ou caminhonete - condutor [motorista] traumatizado em um acidente\
+           não-de-trânsito|||
+          V431|Ocupante de um automóvel [carro] traumatizado em colisão com um automóvel [carro],\
+           "pick up" ou caminhonete - passageiro traumatizado em um acidente não-de-trânsito|||
+          V432|Ocupante de um automóvel [carro] traumatizado em colisão com um automóvel [carro],\
+           "pick up" ou caminhonete - pessoa viajando no exterior do veículo traumatizada em um\
+           acidente não-de-trânsito|||
+          V433|Ocupante de um automóvel [carro] traumatizado em colisão com um automóvel [carro],\
+           "pick up" ou caminhonete - ocupante não especificado de um automóvel [carro]\
+           traumatizado em um acidente não-de-trânsito|||
+          V434|Ocupante de um automóvel [carro] traumatizado em colisão com um automóvel [carro],\
+           "pick up" ou caminhonete - pessoa traumatizada ao subir ou descer do veículo|||
+          V435|Ocupante de um automóvel [carro] traumatizado em colisão com um automóvel [carro],\
+           "pick up" ou caminhonete - condutor [motorista] traumatizado em um acidente de\
+           trânsito|||
+          V436|Ocupante de um automóvel [carro] traumatizado em colisão com um automóvel [carro],\
+           "pick up" ou caminhonete - passageiro traumatizado em um acidente de trânsito|||
+          V437|Ocupante de um automóvel [carro] traumatizado em colisão com um automóvel [carro],\
+           "pick up" ou caminhonete - pessoa viajando no exterior do veículo traumatizada em um\
+           acidente de trânsito|||
+          V439|Ocupante de um automóvel [carro] traumatizado em colisão com um automóvel [carro],\
+           "pick up" ou caminhonete - ocupante não especificado de um automóvel [carro]\
+           traumatizado em um acidente de trânsito|||
+          V440|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo de\
+           transporte pesado ou um ônibus - condutor [motorista] traumatizado em um acidente\
+           não-de-trânsito|||
+          V441|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo de\
+           transporte pesado ou um ônibus - passageiro traumatizado em um acidente\
+           não-de-trânsito|||
+          V442|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo de\
+           transporte pesado ou um ônibus - pessoa viajando no exterior do veículo traumatizada em\
            um acidente não-de-trânsito|||
-          V444|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo de transport\
-          e pesado ou um ônibus - pessoa traumatizada ao subir ou descer do veículo|||
-          V445|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo de transport\
-          e pesado ou um ônibus - condutor [motorista] traumatizado em um acidente de trânsito|||
-          V446|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo de transport\
-          e pesado ou um ônibus - passageiro traumatizado em um acidente de trânsito|||
-          V447|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo de transport\
-          e pesado ou um ônibus - pessoa viajando no exterior do veículo traumatizada em um acident\
-          e de trânsito|||
-          V449|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo de transport\
-          e pesado ou um ônibus - ocupante não especificado de um automóvel [carro] traumatizado em\
+          V443|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo de\
+           transporte pesado ou um ônibus - ocupante não especificado de um automóvel [carro]\
+           traumatizado em um acidente não-de-trânsito|||
+          V444|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo de\
+           transporte pesado ou um ônibus - pessoa traumatizada ao subir ou descer do veículo|||
+          V445|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo de\
+           transporte pesado ou um ônibus - condutor [motorista] traumatizado em um acidente de\
+           trânsito|||
+          V446|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo de\
+           transporte pesado ou um ônibus - passageiro traumatizado em um acidente de trânsito|||
+          V447|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo de\
+           transporte pesado ou um ônibus - pessoa viajando no exterior do veículo traumatizada em\
            um acidente de trânsito|||
+          V449|Ocupante de um automóvel [carro] traumatizado em colisão com um veículo de\
+           transporte pesado ou um ônibus - ocupante não especificado de um automóvel [carro]\
+           traumatizado em um acidente de trânsito|||
           V450|Ocupante de um automóvel [carro] traumatizado em colisão com um trem [comboio] ou um\
-           veículo ferroviário - condutor [motorista] traumatizado em um acidente não-de-trânsito||\
-          |
+           veículo ferroviário - condutor [motorista] traumatizado em um acidente\
+           não-de-trânsito|||
           V451|Ocupante de um automóvel [carro] traumatizado em colisão com um trem [comboio] ou um\
            veículo ferroviário - passageiro traumatizado em um acidente não-de-trânsito|||
           V452|Ocupante de um automóvel [carro] traumatizado em colisão com um trem [comboio] ou um\
            veículo ferroviário - pessoa viajando no exterior do veículo traumatizada em um acidente\
            não-de-trânsito|||
           V453|Ocupante de um automóvel [carro] traumatizado em colisão com um trem [comboio] ou um\
-           veículo ferroviário - ocupante não especificado de um automóvel [carro] traumatizado em \
-          um acidente não-de-trânsito|||
+           veículo ferroviário - ocupante não especificado de um automóvel [carro] traumatizado em\
+           um acidente não-de-trânsito|||
           V454|Ocupante de um automóvel [carro] traumatizado em colisão com um trem [comboio] ou um\
            veículo ferroviário - pessoa traumatizada ao subir ou descer do veículo|||
           V455|Ocupante de um automóvel [carro] traumatizado em colisão com um trem [comboio] ou um\
@@ -9862,201 +9907,207 @@ final class Cid10Cid10Data {
            veículo ferroviário - pessoa viajando no exterior do veículo traumatizada em um acidente\
            de trânsito|||
           V459|Ocupante de um automóvel [carro] traumatizado em colisão com um trem [comboio] ou um\
-           veículo ferroviário - ocupante não especificado de um automóvel [carro] traumatizado em \
-          um acidente de trânsito|||
-          V460|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo não-motor\
-          izado - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V461|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo não-motor\
-          izado - passageiro traumatizado em um acidente não-de-trânsito|||
-          V462|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo não-motor\
-          izado - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsit\
-          o|||
-          V463|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo não-motor\
-          izado - ocupante não especificado de um automóvel [carro] traumatizado em um acidente não\
-          -de-trânsito|||
-          V464|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo não-motor\
-          izado - pessoa traumatizada ao subir ou descer do veículo|||
-          V465|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo não-motor\
-          izado - condutor [motorista] traumatizado em um acidente de trânsito|||
-          V466|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo não-motor\
-          izado - passageiro traumatizado em um acidente de trânsito|||
-          V467|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo não-motor\
-          izado - pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
-          V469|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo não-motor\
-          izado - ocupante não especificado de um automóvel [carro] traumatizado em um acidente de \
-          trânsito|||
-          V470|Ocupante de um automóvel [carro] traumatizado em colisão com um objeto fixo ou parad\
-          o - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V471|Ocupante de um automóvel [carro] traumatizado em colisão com um objeto fixo ou parad\
-          o - passageiro traumatizado em um acidente não-de-trânsito|||
-          V472|Ocupante de um automóvel [carro] traumatizado em colisão com um objeto fixo ou parad\
-          o - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
-          V473|Ocupante de um automóvel [carro] traumatizado em colisão com um objeto fixo ou parad\
-          o - ocupante não especificado de um automóvel [carro] traumatizado em um acidente não-de-\
-          trânsito|||
-          V474|Ocupante de um automóvel [carro] traumatizado em colisão com um objeto fixo ou parad\
-          o - pessoa traumatizada ao subir ou descer do veículo|||
-          V475|Ocupante de um automóvel [carro] traumatizado em colisão com um objeto fixo ou parad\
-          o - condutor [motorista] traumatizado em um acidente de trânsito|||
-          V476|Ocupante de um automóvel [carro] traumatizado em colisão com um objeto fixo ou parad\
-          o - passageiro traumatizado em um acidente de trânsito|||
-          V477|Ocupante de um automóvel [carro] traumatizado em colisão com um objeto fixo ou parad\
-          o - pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
-          V479|Ocupante de um automóvel [carro] traumatizado em colisão com um objeto fixo ou parad\
-          o - ocupante não especificado de um automóvel [carro] traumatizado em um acidente de trân\
-          sito|||
-          V480|Ocupante de um automóvel [carro] traumatizado em um acidente de transporte sem colis\
-          ão - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V481|Ocupante de um automóvel [carro] traumatizado em um acidente de transporte sem colis\
-          ão - passageiro traumatizado em um acidente não-de-trânsito|||
-          V482|Ocupante de um automóvel [carro] traumatizado em um acidente de transporte sem colis\
-          ão - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito||\
-          |
-          V483|Ocupante de um automóvel [carro] traumatizado em um acidente de transporte sem colis\
-          ão - ocupante não especificado de um automóvel [carro] traumatizado em um acidente não-de\
-          -trânsito|||
-          V484|Ocupante de um automóvel [carro] traumatizado em um acidente de transporte sem colis\
-          ão - pessoa traumatizada ao subir ou descer do veículo|||
-          V485|Ocupante de um automóvel [carro] traumatizado em um acidente de transporte sem colis\
-          ão - condutor [motorista] traumatizado em um acidente de trânsito|||
-          V486|Ocupante de um automóvel [carro] traumatizado em um acidente de transporte sem colis\
-          ão - passageiro traumatizado em um acidente de trânsito|||
-          V487|Ocupante de um automóvel [carro] traumatizado em um acidente de transporte sem colis\
-          ão - pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
-          V489|Ocupante de um automóvel [carro] traumatizado em um acidente de transporte sem colis\
-          ão - ocupante não especificado de um automóvel [carro] traumatizado em um acidente de trâ\
-          nsito|||
-          V490|Condutor [motorista] traumatizado em colisão com outros veículos e com veículos não \
-          especificados, a motor em um acidente não-de-trânsito|||
-          V491|Passageiro traumatizado em colisão com outros veículos e com veículos não especifica\
-          dos, a motor, em um acidente não-de-trânsito|||
+           veículo ferroviário - ocupante não especificado de um automóvel [carro] traumatizado em\
+           um acidente de trânsito|||
+          V460|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo\
+           não-motorizado - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V461|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo\
+           não-motorizado - passageiro traumatizado em um acidente não-de-trânsito|||
+          V462|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo\
+           não-motorizado - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
+          V463|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo\
+           não-motorizado - ocupante não especificado de um automóvel [carro] traumatizado em um\
+           acidente não-de-trânsito|||
+          V464|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo\
+           não-motorizado - pessoa traumatizada ao subir ou descer do veículo|||
+          V465|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo\
+           não-motorizado - condutor [motorista] traumatizado em um acidente de trânsito|||
+          V466|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo\
+           não-motorizado - passageiro traumatizado em um acidente de trânsito|||
+          V467|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo\
+           não-motorizado - pessoa viajando no exterior do veículo traumatizada em um acidente de\
+           trânsito|||
+          V469|Ocupante de um automóvel [carro] traumatizado em colisão com outro veículo\
+           não-motorizado - ocupante não especificado de um automóvel [carro] traumatizado em um\
+           acidente de trânsito|||
+          V470|Ocupante de um automóvel [carro] traumatizado em colisão com um objeto fixo ou\
+           parado - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V471|Ocupante de um automóvel [carro] traumatizado em colisão com um objeto fixo ou\
+           parado - passageiro traumatizado em um acidente não-de-trânsito|||
+          V472|Ocupante de um automóvel [carro] traumatizado em colisão com um objeto fixo ou\
+           parado - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
+          V473|Ocupante de um automóvel [carro] traumatizado em colisão com um objeto fixo ou\
+           parado - ocupante não especificado de um automóvel [carro] traumatizado em um acidente\
+           não-de-trânsito|||
+          V474|Ocupante de um automóvel [carro] traumatizado em colisão com um objeto fixo ou\
+           parado - pessoa traumatizada ao subir ou descer do veículo|||
+          V475|Ocupante de um automóvel [carro] traumatizado em colisão com um objeto fixo ou\
+           parado - condutor [motorista] traumatizado em um acidente de trânsito|||
+          V476|Ocupante de um automóvel [carro] traumatizado em colisão com um objeto fixo ou\
+           parado - passageiro traumatizado em um acidente de trânsito|||
+          V477|Ocupante de um automóvel [carro] traumatizado em colisão com um objeto fixo ou\
+           parado - pessoa viajando no exterior do veículo traumatizada em um acidente de\
+           trânsito|||
+          V479|Ocupante de um automóvel [carro] traumatizado em colisão com um objeto fixo ou\
+           parado - ocupante não especificado de um automóvel [carro] traumatizado em um acidente\
+           de trânsito|||
+          V480|Ocupante de um automóvel [carro] traumatizado em um acidente de transporte sem\
+           colisão - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V481|Ocupante de um automóvel [carro] traumatizado em um acidente de transporte sem\
+           colisão - passageiro traumatizado em um acidente não-de-trânsito|||
+          V482|Ocupante de um automóvel [carro] traumatizado em um acidente de transporte sem\
+           colisão - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
+          V483|Ocupante de um automóvel [carro] traumatizado em um acidente de transporte sem\
+           colisão - ocupante não especificado de um automóvel [carro] traumatizado em um acidente\
+           não-de-trânsito|||
+          V484|Ocupante de um automóvel [carro] traumatizado em um acidente de transporte sem\
+           colisão - pessoa traumatizada ao subir ou descer do veículo|||
+          V485|Ocupante de um automóvel [carro] traumatizado em um acidente de transporte sem\
+           colisão - condutor [motorista] traumatizado em um acidente de trânsito|||
+          V486|Ocupante de um automóvel [carro] traumatizado em um acidente de transporte sem\
+           colisão - passageiro traumatizado em um acidente de trânsito|||
+          V487|Ocupante de um automóvel [carro] traumatizado em um acidente de transporte sem\
+           colisão - pessoa viajando no exterior do veículo traumatizada em um acidente de\
+           trânsito|||
+          V489|Ocupante de um automóvel [carro] traumatizado em um acidente de transporte sem\
+           colisão - ocupante não especificado de um automóvel [carro] traumatizado em um acidente\
+           de trânsito|||
+          V490|Condutor [motorista] traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor em um acidente não-de-trânsito|||
+          V491|Passageiro traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente não-de-trânsito|||
           V492|Ocupante não especificado de um automóvel [carro] traumatizado em colisão com outros\
            veículos e com veículos não especificados, a motor, em um acidente não-de-trânsito|||
-          V493|Ocupante [qualquer] de um automóvel [carro] traumatizado em um acidente não especifi\
-          cado e não-de-trânsito|||
-          V494|Condutor [motorista] traumatizado em colisão com outros veículos e com veículos não \
-          especificados, a motor, em um acidente de trânsito|||
-          V495|Passageiro traumatizado em colisão com outros veículos e com veículos não especifica\
-          dos, a motor, em um acidente de trânsito|||
+          V493|Ocupante [qualquer] de um automóvel [carro] traumatizado em um acidente não\
+           especificado e não-de-trânsito|||
+          V494|Condutor [motorista] traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente de trânsito|||
+          V495|Passageiro traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente de trânsito|||
           V496|Ocupante não especificado de um automóvel [carro] traumatizado em colisão com outros\
            veículos e com veículos não especificados, a motor, em um acidente de trânsito|||
-          V498|Ocupante [qualquer] de um automóvel [carro] traumatizado em outros acidentes de tran\
-          sporte especificados|||
+          V498|Ocupante [qualquer] de um automóvel [carro] traumatizado em outros acidentes de\
+           transporte especificados|||
           V499|Ocupante [qualquer] de um automóvel [carro], traumatizado em um acidente de trânsito\
            não especificado|||
-          V500|Ocupante de uma caminhonete traumatizado em colisão com um pedestre ou um animal - c\
-          ondutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V501|Ocupante de uma caminhonete traumatizado em colisão com um pedestre ou um animal - p\
-          assageiro traumatizado em um acidente não-de-trânsito|||
-          V502|Ocupante de uma caminhonete traumatizado em colisão com um pedestre ou um animal - p\
-          essoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
-          V503|Ocupante de uma caminhonete traumatizado em colisão com um pedestre ou um animal - o\
-          cupante não especificado de uma caminhonete traumatizado em um acidente não-de-trânsito||\
-          |
-          V504|Ocupante de uma caminhonete traumatizado em colisão com um pedestre ou um animal - p\
-          essoa traumatizado ao subir ou descer do veículo|||
-          V505|Ocupante de uma caminhonete traumatizado em colisão com um pedestre ou um animal - c\
-          ondutor [motorista] traumatizado em um acidente de trânsito|||
-          V506|Ocupante de uma caminhonete traumatizado em colisão com um pedestre ou um animal - p\
-          assageiro traumatizado em um acidente de trânsito|||
-          V507|Ocupante de uma caminhonete traumatizado em colisão com um pedestre ou um animal - p\
-          essoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
-          V509|Ocupante de uma caminhonete traumatizado em colisão com um pedestre ou um animal - o\
-          cupante não especificado de uma caminhonete traumatizado em um acidente de trânsito|||
-          V510|Ocupante de uma caminhonete traumatizado em colisão com um veículo a pedal - conduto\
-          r [motorista] traumatizado em um acidente não-de-trânsito|||
-          V511|Ocupante de uma caminhonete traumatizado em colisão com um veículo a pedal - passage\
-          iro traumatizado em um acidente não-de-trânsito|||
-          V512|Ocupante de uma caminhonete traumatizado em colisão com um veículo a pedal - pessoa \
-          viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
-          V513|Ocupante de uma caminhonete traumatizado em colisão com um veículo a pedal - ocupant\
-          e não especificado de uma caminhonete traumatizado em um acidente não-de-trânsito|||
-          V514|Ocupante de uma caminhonete traumatizado em colisão com um veículo a pedal - pessoa \
-          traumatizado ao subir ou descer do veículo|||
-          V515|Ocupante de uma caminhonete traumatizado em colisão com um veículo a pedal - conduto\
-          r [motorista] traumatizado em um acidente de trânsito|||
-          V516|Ocupante de uma caminhonete traumatizado em colisão com um veículo a pedal - passage\
-          iro traumatizado em um acidente de trânsito|||
-          V517|Ocupante de uma caminhonete traumatizado em colisão com um veículo a pedal - pessoa \
-          viajando no exterior do veículo traumatizada em um acidente de trânsito|||
-          V519|Ocupante de uma caminhonete traumatizado em colisão com um veículo a pedal - ocupant\
-          e não especificado de uma caminhonete traumatizado em um acidente de trânsito|||
-          V520|Ocupante de uma caminhonete traumatizado em colisão com veículo a motor de duas ou t\
-          rês rodas - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V521|Ocupante de uma caminhonete traumatizado em colisão com veículo a motor de duas ou t\
-          rês rodas - passageiro traumatizado em um acidente não-de-trânsito|||
-          V522|Ocupante de uma caminhonete traumatizado em colisão com veículo a motor de duas ou t\
-          rês rodas - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trâ\
-          nsito|||
-          V523|Ocupante de uma caminhonete traumatizado em colisão com veículo a motor de duas ou t\
-          rês rodas - ocupante não especificado de uma caminhonete traumatizado em um acidente não-\
-          de-trânsito|||
-          V524|Ocupante de uma caminhonete traumatizado em colisão com veículo a motor de duas ou t\
-          rês rodas - pessoa traumatizado ao subir ou descer do veículo|||
-          V525|Ocupante de uma caminhonete traumatizado em colisão com veículo a motor de duas ou t\
-          rês rodas - condutor [motorista] traumatizado em um acidente de trânsito|||
-          V526|Ocupante de uma caminhonete traumatizado em colisão com veículo a motor de duas ou t\
-          rês rodas - passageiro traumatizado em um acidente de trânsito|||
-          V527|Ocupante de uma caminhonete traumatizado em colisão com veículo a motor de duas ou t\
-          rês rodas - pessoa viajando no exterior do veículo traumatizada em um acidente de trânsit\
-          o|||
-          V529|Ocupante de uma caminhonete traumatizado em colisão com veículo a motor de duas ou t\
-          rês rodas - ocupante não especificado de uma caminhonete traumatizado em um acidente de t\
-          rânsito|||
-          V530|Ocupante de uma caminhonete traumatizado em colisão com um automóvel [carro] ou uma \
-          caminhonete - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V531|Ocupante de uma caminhonete traumatizado em colisão com um automóvel [carro] ou uma \
-          caminhonete - passageiro traumatizado em um acidente não-de-trânsito|||
-          V532|Ocupante de uma caminhonete traumatizado em colisão com um automóvel [carro] ou uma \
-          caminhonete - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-t\
-          rânsito|||
-          V533|Ocupante de uma caminhonete traumatizado em colisão com um automóvel [carro] ou uma \
-          caminhonete - ocupante não especificado de uma caminhonete traumatizado em um acidente nã\
-          o-de-trânsito|||
-          V534|Ocupante de uma caminhonete traumatizado em colisão com um automóvel [carro] ou uma \
-          caminhonete - pessoa traumatizado ao subir ou descer do veículo|||
-          V535|Ocupante de uma caminhonete traumatizado em colisão com um automóvel [carro] ou uma \
-          caminhonete - condutor [motorista] traumatizado em um acidente de trânsito|||
-          V536|Ocupante de uma caminhonete traumatizado em colisão com um automóvel [carro] ou uma \
-          caminhonete - passageiro traumatizado em um acidente de trânsito|||
-          V537|Ocupante de uma caminhonete traumatizado em colisão com um automóvel [carro] ou uma \
-          caminhonete - pessoa viajando no exterior do veículo traumatizada em um acidente de trâns\
-          ito|||
-          V539|Ocupante de uma caminhonete traumatizado em colisão com um automóvel [carro] ou uma \
-          caminhonete - ocupante não especificado de uma caminhonete traumatizado em um acidente de\
+          V500|Ocupante de uma caminhonete traumatizado em colisão com um pedestre ou um animal -\
+           condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V501|Ocupante de uma caminhonete traumatizado em colisão com um pedestre ou um animal -\
+           passageiro traumatizado em um acidente não-de-trânsito|||
+          V502|Ocupante de uma caminhonete traumatizado em colisão com um pedestre ou um animal -\
+           pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
+          V503|Ocupante de uma caminhonete traumatizado em colisão com um pedestre ou um animal -\
+           ocupante não especificado de uma caminhonete traumatizado em um acidente\
+           não-de-trânsito|||
+          V504|Ocupante de uma caminhonete traumatizado em colisão com um pedestre ou um animal -\
+           pessoa traumatizado ao subir ou descer do veículo|||
+          V505|Ocupante de uma caminhonete traumatizado em colisão com um pedestre ou um animal -\
+           condutor [motorista] traumatizado em um acidente de trânsito|||
+          V506|Ocupante de uma caminhonete traumatizado em colisão com um pedestre ou um animal -\
+           passageiro traumatizado em um acidente de trânsito|||
+          V507|Ocupante de uma caminhonete traumatizado em colisão com um pedestre ou um animal -\
+           pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
+          V509|Ocupante de uma caminhonete traumatizado em colisão com um pedestre ou um animal -\
+           ocupante não especificado de uma caminhonete traumatizado em um acidente de trânsito|||
+          V510|Ocupante de uma caminhonete traumatizado em colisão com um veículo a pedal -\
+           condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V511|Ocupante de uma caminhonete traumatizado em colisão com um veículo a pedal -\
+           passageiro traumatizado em um acidente não-de-trânsito|||
+          V512|Ocupante de uma caminhonete traumatizado em colisão com um veículo a pedal - pessoa\
+           viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
+          V513|Ocupante de uma caminhonete traumatizado em colisão com um veículo a pedal -\
+           ocupante não especificado de uma caminhonete traumatizado em um acidente\
+           não-de-trânsito|||
+          V514|Ocupante de uma caminhonete traumatizado em colisão com um veículo a pedal - pessoa\
+           traumatizado ao subir ou descer do veículo|||
+          V515|Ocupante de uma caminhonete traumatizado em colisão com um veículo a pedal -\
+           condutor [motorista] traumatizado em um acidente de trânsito|||
+          V516|Ocupante de uma caminhonete traumatizado em colisão com um veículo a pedal -\
+           passageiro traumatizado em um acidente de trânsito|||
+          V517|Ocupante de uma caminhonete traumatizado em colisão com um veículo a pedal - pessoa\
+           viajando no exterior do veículo traumatizada em um acidente de trânsito|||
+          V519|Ocupante de uma caminhonete traumatizado em colisão com um veículo a pedal -\
+           ocupante não especificado de uma caminhonete traumatizado em um acidente de trânsito|||
+          V520|Ocupante de uma caminhonete traumatizado em colisão com veículo a motor de duas ou\
+           três rodas - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V521|Ocupante de uma caminhonete traumatizado em colisão com veículo a motor de duas ou\
+           três rodas - passageiro traumatizado em um acidente não-de-trânsito|||
+          V522|Ocupante de uma caminhonete traumatizado em colisão com veículo a motor de duas ou\
+           três rodas - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
+          V523|Ocupante de uma caminhonete traumatizado em colisão com veículo a motor de duas ou\
+           três rodas - ocupante não especificado de uma caminhonete traumatizado em um acidente\
+           não-de-trânsito|||
+          V524|Ocupante de uma caminhonete traumatizado em colisão com veículo a motor de duas ou\
+           três rodas - pessoa traumatizado ao subir ou descer do veículo|||
+          V525|Ocupante de uma caminhonete traumatizado em colisão com veículo a motor de duas ou\
+           três rodas - condutor [motorista] traumatizado em um acidente de trânsito|||
+          V526|Ocupante de uma caminhonete traumatizado em colisão com veículo a motor de duas ou\
+           três rodas - passageiro traumatizado em um acidente de trânsito|||
+          V527|Ocupante de uma caminhonete traumatizado em colisão com veículo a motor de duas ou\
+           três rodas - pessoa viajando no exterior do veículo traumatizada em um acidente de\
            trânsito|||
-          V540|Ocupante de uma caminhonete traumatizado em colisão com um veículo de transporte pes\
-          ado ou um ônibus - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V541|Ocupante de uma caminhonete traumatizado em colisão com um veículo de transporte pes\
-          ado ou um ônibus - passageiro traumatizado em um acidente não-de-trânsito|||
-          V542|Ocupante de uma caminhonete traumatizado em colisão com um veículo de transporte pes\
-          ado ou um ônibus - pessoa viajando no exterior do veículo traumatizada em um acidente não\
-          -de-trânsito|||
-          V543|Ocupante de uma caminhonete traumatizado em colisão com um veículo de transporte pes\
-          ado ou um ônibus - ocupante não especificado de uma caminhonete traumatizado em um aciden\
-          te não-de-trânsito|||
-          V544|Ocupante de uma caminhonete traumatizado em colisão com um veículo de transporte pes\
-          ado ou um ônibus - pessoa traumatizado ao subir ou descer do veículo|||
-          V545|Ocupante de uma caminhonete traumatizado em colisão com um veículo de transporte pes\
-          ado ou um ônibus - condutor [motorista] traumatizado em um acidente de trânsito|||
-          V546|Ocupante de uma caminhonete traumatizado em colisão com um veículo de transporte pes\
-          ado ou um ônibus - passageiro traumatizado em um acidente de trânsito|||
-          V547|Ocupante de uma caminhonete traumatizado em colisão com um veículo de transporte pes\
-          ado ou um ônibus - pessoa viajando no exterior do veículo traumatizada em um acidente de \
-          trânsito|||
-          V549|Ocupante de uma caminhonete traumatizado em colisão com um veículo de transporte pes\
-          ado ou um ônibus - ocupante não especificado de uma caminhonete traumatizado em um aciden\
-          te de trânsito|||
+          V529|Ocupante de uma caminhonete traumatizado em colisão com veículo a motor de duas ou\
+           três rodas - ocupante não especificado de uma caminhonete traumatizado em um acidente de\
+           trânsito|||
+          V530|Ocupante de uma caminhonete traumatizado em colisão com um automóvel [carro] ou uma\
+           caminhonete - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V531|Ocupante de uma caminhonete traumatizado em colisão com um automóvel [carro] ou uma\
+           caminhonete - passageiro traumatizado em um acidente não-de-trânsito|||
+          V532|Ocupante de uma caminhonete traumatizado em colisão com um automóvel [carro] ou uma\
+           caminhonete - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
+          V533|Ocupante de uma caminhonete traumatizado em colisão com um automóvel [carro] ou uma\
+           caminhonete - ocupante não especificado de uma caminhonete traumatizado em um acidente\
+           não-de-trânsito|||
+          V534|Ocupante de uma caminhonete traumatizado em colisão com um automóvel [carro] ou uma\
+           caminhonete - pessoa traumatizado ao subir ou descer do veículo|||
+          V535|Ocupante de uma caminhonete traumatizado em colisão com um automóvel [carro] ou uma\
+           caminhonete - condutor [motorista] traumatizado em um acidente de trânsito|||
+          V536|Ocupante de uma caminhonete traumatizado em colisão com um automóvel [carro] ou uma\
+           caminhonete - passageiro traumatizado em um acidente de trânsito|||
+          V537|Ocupante de uma caminhonete traumatizado em colisão com um automóvel [carro] ou uma\
+           caminhonete - pessoa viajando no exterior do veículo traumatizada em um acidente de\
+           trânsito|||
+          V539|Ocupante de uma caminhonete traumatizado em colisão com um automóvel [carro] ou uma\
+           caminhonete - ocupante não especificado de uma caminhonete traumatizado em um acidente\
+           de trânsito|||
+          V540|Ocupante de uma caminhonete traumatizado em colisão com um veículo de transporte\
+           pesado ou um ônibus - condutor [motorista] traumatizado em um acidente\
+           não-de-trânsito|||
+          V541|Ocupante de uma caminhonete traumatizado em colisão com um veículo de transporte\
+           pesado ou um ônibus - passageiro traumatizado em um acidente não-de-trânsito|||
+          V542|Ocupante de uma caminhonete traumatizado em colisão com um veículo de transporte\
+           pesado ou um ônibus - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
+          V543|Ocupante de uma caminhonete traumatizado em colisão com um veículo de transporte\
+           pesado ou um ônibus - ocupante não especificado de uma caminhonete traumatizado em um\
+           acidente não-de-trânsito|||
+          V544|Ocupante de uma caminhonete traumatizado em colisão com um veículo de transporte\
+           pesado ou um ônibus - pessoa traumatizado ao subir ou descer do veículo|||
+          V545|Ocupante de uma caminhonete traumatizado em colisão com um veículo de transporte\
+           pesado ou um ônibus - condutor [motorista] traumatizado em um acidente de trânsito|||
+          V546|Ocupante de uma caminhonete traumatizado em colisão com um veículo de transporte\
+           pesado ou um ônibus - passageiro traumatizado em um acidente de trânsito|||
+          V547|Ocupante de uma caminhonete traumatizado em colisão com um veículo de transporte\
+           pesado ou um ônibus - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           de trânsito|||
+          V549|Ocupante de uma caminhonete traumatizado em colisão com um veículo de transporte\
+           pesado ou um ônibus - ocupante não especificado de uma caminhonete traumatizado em um\
+           acidente de trânsito|||
           V550|Ocupante de uma caminhonete traumatizado em colisão com um trem [comboio] ou veículo\
            ferroviário - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
           V551|Ocupante de uma caminhonete traumatizado em colisão com um trem [comboio] ou veículo\
            ferroviário - passageiro traumatizado em um acidente não-de-trânsito|||
           V552|Ocupante de uma caminhonete traumatizado em colisão com um trem [comboio] ou veículo\
-           ferroviário - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-\
-          trânsito|||
+           ferroviário - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
           V553|Ocupante de uma caminhonete traumatizado em colisão com um trem [comboio] ou veículo\
-           ferroviário - ocupante não especificado de uma caminhonete traumatizado em um acidente n\
-          ão-de-trânsito|||
+           ferroviário - ocupante não especificado de uma caminhonete traumatizado em um acidente\
+           não-de-trânsito|||
           V554|Ocupante de uma caminhonete traumatizado em colisão com um trem [comboio] ou veículo\
            ferroviário - pessoa traumatizado ao subir ou descer do veículo|||
           V555|Ocupante de uma caminhonete traumatizado em colisão com um trem [comboio] ou veículo\
@@ -10064,13 +10115,13 @@ final class Cid10Cid10Data {
           V556|Ocupante de uma caminhonete traumatizado em colisão com um trem [comboio] ou veículo\
            ferroviário - passageiro traumatizado em um acidente de trânsito|||
           V557|Ocupante de uma caminhonete traumatizado em colisão com um trem [comboio] ou veículo\
-           ferroviário - pessoa viajando no exterior do veículo traumatizada em um acidente de trân\
-          sito|||
+           ferroviário - pessoa viajando no exterior do veículo traumatizada em um acidente de\
+           trânsito|||
           """,
           """
           V559|Ocupante de uma caminhonete traumatizado em colisão com um trem [comboio] ou veículo\
-           ferroviário - ocupante não especificado de uma caminhonete traumatizado em um acidente d\
-          e trânsito|||
+           ferroviário - ocupante não especificado de uma caminhonete traumatizado em um acidente\
+           de trânsito|||
           V560|Ocupante de uma caminhonete traumatizado em colisão com outro veículo não-motorizado\
            - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
           V561|Ocupante de uma caminhonete traumatizado em colisão com outro veículo não-motorizado\
@@ -10078,8 +10129,8 @@ final class Cid10Cid10Data {
           V562|Ocupante de uma caminhonete traumatizado em colisão com outro veículo não-motorizado\
            - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
           V563|Ocupante de uma caminhonete traumatizado em colisão com outro veículo não-motorizado\
-           - ocupante não especificado de uma caminhonete traumatizado em um acidente não-de-trânsi\
-          to|||
+           - ocupante não especificado de uma caminhonete traumatizado em um acidente\
+           não-de-trânsito|||
           V564|Ocupante de uma caminhonete traumatizado em colisão com outro veículo não-motorizado\
            - pessoa traumatizado ao subir ou descer do veículo|||
           V565|Ocupante de uma caminhonete traumatizado em colisão com outro veículo não-motorizado\
@@ -10089,96 +10140,96 @@ final class Cid10Cid10Data {
           V567|Ocupante de uma caminhonete traumatizado em colisão com outro veículo não-motorizado\
            - pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
           V569|Ocupante de uma caminhonete traumatizado em colisão com outro veículo não-motorizado\
-           - ocupante não especificado de uma caminhonete traumatizado em um acidente de trânsito||\
-          |
-          V570|Ocupante de uma caminhonete traumatizado em colisão com um objeto fixo ou parado - c\
-          ondutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V571|Ocupante de uma caminhonete traumatizado em colisão com um objeto fixo ou parado - p\
-          assageiro traumatizado em um acidente não-de-trânsito|||
-          V572|Ocupante de uma caminhonete traumatizado em colisão com um objeto fixo ou parado - p\
-          essoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
-          V573|Ocupante de uma caminhonete traumatizado em colisão com um objeto fixo ou parado - o\
-          cupante não especificado de uma caminhonete traumatizado em um acidente não-de-trânsito||\
-          |
-          V574|Ocupante de uma caminhonete traumatizado em colisão com um objeto fixo ou parado - p\
-          essoa traumatizado ao subir ou descer do veículo|||
-          V575|Ocupante de uma caminhonete traumatizado em colisão com um objeto fixo ou parado - c\
-          ondutor [motorista] traumatizado em um acidente de trânsito|||
-          V576|Ocupante de uma caminhonete traumatizado em colisão com um objeto fixo ou parado - p\
-          assageiro traumatizado em um acidente de trânsito|||
-          V577|Ocupante de uma caminhonete traumatizado em colisão com um objeto fixo ou parado - p\
-          essoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
-          V579|Ocupante de uma caminhonete traumatizado em colisão com um objeto fixo ou parado - o\
-          cupante não especificado de uma caminhonete traumatizado em um acidente de trânsito|||
-          V580|Ocupante de uma caminhonete traumatizado em um acidente de transporte sem colisão - \
-          condutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V581|Ocupante de uma caminhonete traumatizado em um acidente de transporte sem colisão - \
-          passageiro traumatizado em um acidente não-de-trânsito|||
-          V582|Ocupante de uma caminhonete traumatizado em um acidente de transporte sem colisão - \
-          pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
-          V583|Ocupante de uma caminhonete traumatizado em um acidente de transporte sem colisão - \
-          ocupante não especificado de uma caminhonete traumatizado em um acidente não-de-trânsito|\
-          ||
-          V584|Ocupante de uma caminhonete traumatizado em um acidente de transporte sem colisão - \
-          pessoa traumatizado ao subir ou descer do veículo|||
-          V585|Ocupante de uma caminhonete traumatizado em um acidente de transporte sem colisão - \
-          condutor [motorista] traumatizado em um acidente de trânsito|||
-          V586|Ocupante de uma caminhonete traumatizado em um acidente de transporte sem colisão - \
-          passageiro traumatizado em um acidente de trânsito|||
-          V587|Ocupante de uma caminhonete traumatizado em um acidente de transporte sem colisão - \
-          pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
-          V589|Ocupante de uma caminhonete traumatizado em um acidente de transporte sem colisão - \
-          ocupante não especificado de uma caminhonete traumatizado em um acidente de trânsito|||
-          V590|Condutor [motorista] traumatizado em colisão com outros veículos e com veículos não \
-          especificados, a motor, em um acidente não-de-trânsito|||
-          V591|Passageiro traumatizado em colisão com outros veículos e com veículos não especifica\
-          dos, a motor, em um acidente não-de-trânsito|||
-          V592|Ocupante não especificado de uma caminhonete traumatizado em colisão com outros veíc\
-          ulos e com veículos não especificados, a motor, em um acidente não-de-trânsito|||
-          V593|Ocupante [qualquer] de uma caminhonete traumatizado em um acidente não especificado \
-          e não-de-trânsito|||
-          V594|Condutor [motorista] traumatizado em colisão com outros veículos e com veículos não \
-          especificados, a motor, em um acidente de trânsito|||
-          V595|Passageiro de uma caminhonete traumatizado em colisão com outros veículos e com veíc\
-          ulos não especificados, a motor, em um acidente de trânsito|||
-          V596|Ocupante não especificado de uma caminhonete traumatizado em colisão com outros veíc\
-          ulos e com veículos não especificados, a motor, em um acidente de trânsito|||
-          V598|Ocupante [qualquer] de uma caminhonete traumatizado em outros acidentes de transport\
-          e especificados|||
-          V599|Ocupante [qualquer] de uma caminhonete traumatizado em um acidente de trânsito não e\
-          specificado|||
-          V600|Ocupante de um veículo de transporte pesado traumatizado em colisão com um pedestre \
-          ou um animal - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V601|Ocupante de um veículo de transporte pesado traumatizado em colisão com um pedestre \
-          ou um animal - passageiro traumatizado em um acidente não-de-trânsito|||
-          V602|Ocupante de um veículo de transporte pesado traumatizado em colisão com um pedestre \
-          ou um animal - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-\
-          trânsito|||
-          V603|Ocupante de um veículo de transporte pesado traumatizado em colisão com um pedestre \
-          ou um animal - ocupante não especificado de um veículo de transporte pesado traumatizado \
-          em um acidente não-de-trânsito|||
-          V604|Ocupante de um veículo de transporte pesado traumatizado em colisão com um pedestre \
-          ou um animal - pessoa traumatizado ao subir ou descer do veículo|||
-          V605|Ocupante de um veículo de transporte pesado traumatizado em colisão com um pedestre \
-          ou um animal - condutor [motorista] traumatizado em um acidente de trânsito|||
-          V606|Ocupante de um veículo de transporte pesado traumatizado em colisão com um pedestre \
-          ou um animal - passageiro traumatizado em um acidente de trânsito|||
-          V607|Ocupante de um veículo de transporte pesado traumatizado em colisão com um pedestre \
-          ou um animal - pessoa viajando no exterior do veículo traumatizada em um acidente de trân\
-          sito|||
-          V609|Ocupante de um veículo de transporte pesado traumatizado em colisão com um pedestre \
-          ou um animal - ocupante não especificado de um veículo de transporte pesado traumatizado \
-          em um acidente de trânsito|||
+           - ocupante não especificado de uma caminhonete traumatizado em um acidente de\
+           trânsito|||
+          V570|Ocupante de uma caminhonete traumatizado em colisão com um objeto fixo ou parado -\
+           condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V571|Ocupante de uma caminhonete traumatizado em colisão com um objeto fixo ou parado -\
+           passageiro traumatizado em um acidente não-de-trânsito|||
+          V572|Ocupante de uma caminhonete traumatizado em colisão com um objeto fixo ou parado -\
+           pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
+          V573|Ocupante de uma caminhonete traumatizado em colisão com um objeto fixo ou parado -\
+           ocupante não especificado de uma caminhonete traumatizado em um acidente\
+           não-de-trânsito|||
+          V574|Ocupante de uma caminhonete traumatizado em colisão com um objeto fixo ou parado -\
+           pessoa traumatizado ao subir ou descer do veículo|||
+          V575|Ocupante de uma caminhonete traumatizado em colisão com um objeto fixo ou parado -\
+           condutor [motorista] traumatizado em um acidente de trânsito|||
+          V576|Ocupante de uma caminhonete traumatizado em colisão com um objeto fixo ou parado -\
+           passageiro traumatizado em um acidente de trânsito|||
+          V577|Ocupante de uma caminhonete traumatizado em colisão com um objeto fixo ou parado -\
+           pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
+          V579|Ocupante de uma caminhonete traumatizado em colisão com um objeto fixo ou parado -\
+           ocupante não especificado de uma caminhonete traumatizado em um acidente de trânsito|||
+          V580|Ocupante de uma caminhonete traumatizado em um acidente de transporte sem colisão -\
+           condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V581|Ocupante de uma caminhonete traumatizado em um acidente de transporte sem colisão -\
+           passageiro traumatizado em um acidente não-de-trânsito|||
+          V582|Ocupante de uma caminhonete traumatizado em um acidente de transporte sem colisão -\
+           pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
+          V583|Ocupante de uma caminhonete traumatizado em um acidente de transporte sem colisão -\
+           ocupante não especificado de uma caminhonete traumatizado em um acidente\
+           não-de-trânsito|||
+          V584|Ocupante de uma caminhonete traumatizado em um acidente de transporte sem colisão -\
+           pessoa traumatizado ao subir ou descer do veículo|||
+          V585|Ocupante de uma caminhonete traumatizado em um acidente de transporte sem colisão -\
+           condutor [motorista] traumatizado em um acidente de trânsito|||
+          V586|Ocupante de uma caminhonete traumatizado em um acidente de transporte sem colisão -\
+           passageiro traumatizado em um acidente de trânsito|||
+          V587|Ocupante de uma caminhonete traumatizado em um acidente de transporte sem colisão -\
+           pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
+          V589|Ocupante de uma caminhonete traumatizado em um acidente de transporte sem colisão -\
+           ocupante não especificado de uma caminhonete traumatizado em um acidente de trânsito|||
+          V590|Condutor [motorista] traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente não-de-trânsito|||
+          V591|Passageiro traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente não-de-trânsito|||
+          V592|Ocupante não especificado de uma caminhonete traumatizado em colisão com outros\
+           veículos e com veículos não especificados, a motor, em um acidente não-de-trânsito|||
+          V593|Ocupante [qualquer] de uma caminhonete traumatizado em um acidente não especificado\
+           e não-de-trânsito|||
+          V594|Condutor [motorista] traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente de trânsito|||
+          V595|Passageiro de uma caminhonete traumatizado em colisão com outros veículos e com\
+           veículos não especificados, a motor, em um acidente de trânsito|||
+          V596|Ocupante não especificado de uma caminhonete traumatizado em colisão com outros\
+           veículos e com veículos não especificados, a motor, em um acidente de trânsito|||
+          V598|Ocupante [qualquer] de uma caminhonete traumatizado em outros acidentes de\
+           transporte especificados|||
+          V599|Ocupante [qualquer] de uma caminhonete traumatizado em um acidente de trânsito não\
+           especificado|||
+          V600|Ocupante de um veículo de transporte pesado traumatizado em colisão com um pedestre\
+           ou um animal - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V601|Ocupante de um veículo de transporte pesado traumatizado em colisão com um pedestre\
+           ou um animal - passageiro traumatizado em um acidente não-de-trânsito|||
+          V602|Ocupante de um veículo de transporte pesado traumatizado em colisão com um pedestre\
+           ou um animal - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
+          V603|Ocupante de um veículo de transporte pesado traumatizado em colisão com um pedestre\
+           ou um animal - ocupante não especificado de um veículo de transporte pesado traumatizado\
+           em um acidente não-de-trânsito|||
+          V604|Ocupante de um veículo de transporte pesado traumatizado em colisão com um pedestre\
+           ou um animal - pessoa traumatizado ao subir ou descer do veículo|||
+          V605|Ocupante de um veículo de transporte pesado traumatizado em colisão com um pedestre\
+           ou um animal - condutor [motorista] traumatizado em um acidente de trânsito|||
+          V606|Ocupante de um veículo de transporte pesado traumatizado em colisão com um pedestre\
+           ou um animal - passageiro traumatizado em um acidente de trânsito|||
+          V607|Ocupante de um veículo de transporte pesado traumatizado em colisão com um pedestre\
+           ou um animal - pessoa viajando no exterior do veículo traumatizada em um acidente de\
+           trânsito|||
+          V609|Ocupante de um veículo de transporte pesado traumatizado em colisão com um pedestre\
+           ou um animal - ocupante não especificado de um veículo de transporte pesado traumatizado\
+           em um acidente de trânsito|||
           V610|Ocupante de um veículo de transporte pesado traumatizado em colisão com um veículo a\
            pedal - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
           V611|Ocupante de um veículo de transporte pesado traumatizado em colisão com um veículo a\
            pedal - passageiro traumatizado em um acidente não-de-trânsito|||
           V612|Ocupante de um veículo de transporte pesado traumatizado em colisão com um veículo a\
-           pedal - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsi\
-          to|||
+           pedal - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
           V613|Ocupante de um veículo de transporte pesado traumatizado em colisão com um veículo a\
-           pedal - ocupante não especificado de um veículo de transporte pesado traumatizado em um \
-          acidente não-de-trânsito|||
+           pedal - ocupante não especificado de um veículo de transporte pesado traumatizado em um\
+           acidente não-de-trânsito|||
           V614|Ocupante de um veículo de transporte pesado traumatizado em colisão com um veículo a\
            pedal - pessoa traumatizado ao subir ou descer do veículo|||
           V615|Ocupante de um veículo de transporte pesado traumatizado em colisão com um veículo a\
@@ -10186,285 +10237,291 @@ final class Cid10Cid10Data {
           V616|Ocupante de um veículo de transporte pesado traumatizado em colisão com um veículo a\
            pedal - passageiro traumatizado em um acidente de trânsito|||
           V617|Ocupante de um veículo de transporte pesado traumatizado em colisão com um veículo a\
-           pedal - pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito||\
-          |
+           pedal - pessoa viajando no exterior do veículo traumatizada em um acidente de\
+           trânsito|||
           V619|Ocupante de um veículo de transporte pesado traumatizado em colisão com um veículo a\
-           pedal - ocupante não especificado de um veículo de transporte pesado traumatizado em um \
-          acidente de trânsito|||
+           pedal - ocupante não especificado de um veículo de transporte pesado traumatizado em um\
+           acidente de trânsito|||
           V620|Ocupante de um veículo de transporte pesado traumatizado em colisão com um veículo a\
-           motor de duas ou três rodas - condutor [motorista] traumatizado em um acidente não-de-tr\
-          ânsito|||
+           motor de duas ou três rodas - condutor [motorista] traumatizado em um acidente\
+           não-de-trânsito|||
           V621|Ocupante de um veículo de transporte pesado traumatizado em colisão com um veículo a\
            motor de duas ou três rodas - passageiro traumatizado em um acidente não-de-trânsito|||
           V622|Ocupante de um veículo de transporte pesado traumatizado em colisão com um veículo a\
-           motor de duas ou três rodas - pessoa viajando no exterior do veículo traumatizada em um \
-          acidente não-de-trânsito|||
+           motor de duas ou três rodas - pessoa viajando no exterior do veículo traumatizada em um\
+           acidente não-de-trânsito|||
           V623|Ocupante de um veículo de transporte pesado traumatizado em colisão com um veículo a\
-           motor de duas ou três rodas - ocupante não especificado de um veículo de transporte pesa\
-          do traumatizado em um acidente não-de-trânsito|||
+           motor de duas ou três rodas - ocupante não especificado de um veículo de transporte\
+           pesado traumatizado em um acidente não-de-trânsito|||
           V624|Ocupante de um veículo de transporte pesado traumatizado em colisão com um veículo a\
            motor de duas ou três rodas - pessoa traumatizado ao subir ou descer do veículo|||
           V625|Ocupante de um veículo de transporte pesado traumatizado em colisão com um veículo a\
-           motor de duas ou três rodas - condutor [motorista] traumatizado em um acidente de trânsi\
-          to|||
+           motor de duas ou três rodas - condutor [motorista] traumatizado em um acidente de\
+           trânsito|||
           V626|Ocupante de um veículo de transporte pesado traumatizado em colisão com um veículo a\
            motor de duas ou três rodas - passageiro traumatizado em um acidente de trânsito|||
           V627|Ocupante de um veículo de transporte pesado traumatizado em colisão com um veículo a\
-           motor de duas ou três rodas - pessoa viajando no exterior do veículo traumatizada em um \
-          acidente de trânsito|||
+           motor de duas ou três rodas - pessoa viajando no exterior do veículo traumatizada em um\
+           acidente de trânsito|||
           V629|Ocupante de um veículo de transporte pesado traumatizado em colisão com um veículo a\
-           motor de duas ou três rodas - ocupante não especificado de um veículo de transporte pesa\
-          do traumatizado em um acidente de trânsito|||
+           motor de duas ou três rodas - ocupante não especificado de um veículo de transporte\
+           pesado traumatizado em um acidente de trânsito|||
           V630|Ocupante de um veículo de transporte pesado traumatizado em colisão com um automóvel\
-           [carro] ou uma caminhonete - condutor [motorista] traumatizado em um acidente não-de-trâ\
-          nsito|||
+           [carro] ou uma caminhonete - condutor [motorista] traumatizado em um acidente\
+           não-de-trânsito|||
           V631|Ocupante de um veículo de transporte pesado traumatizado em colisão com um automóvel\
            [carro] ou uma caminhonete - passageiro traumatizado em um acidente não-de-trânsito|||
           V632|Ocupante de um veículo de transporte pesado traumatizado em colisão com um automóvel\
-           [carro] ou uma caminhonete - pessoa viajando no exterior do veículo traumatizada em um a\
-          cidente não-de-trânsito|||
+           [carro] ou uma caminhonete - pessoa viajando no exterior do veículo traumatizada em um\
+           acidente não-de-trânsito|||
           V633|Ocupante de um veículo de transporte pesado traumatizado em colisão com um automóvel\
-           [carro] ou uma caminhonete - ocupante não especificado de um veículo de transporte pesad\
-          o traumatizado em um acidente não-de-trânsito|||
+           [carro] ou uma caminhonete - ocupante não especificado de um veículo de transporte\
+           pesado traumatizado em um acidente não-de-trânsito|||
           V634|Ocupante de um veículo de transporte pesado traumatizado em colisão com um automóvel\
            [carro] ou uma caminhonete - pessoa traumatizado ao subir ou descer do veículo|||
           V635|Ocupante de um veículo de transporte pesado traumatizado em colisão com um automóvel\
-           [carro] ou uma caminhonete - condutor [motorista] traumatizado em um acidente de trânsit\
-          o|||
+           [carro] ou uma caminhonete - condutor [motorista] traumatizado em um acidente de\
+           trânsito|||
           V636|Ocupante de um veículo de transporte pesado traumatizado em colisão com um automóvel\
            [carro] ou uma caminhonete - passageiro traumatizado em um acidente de trânsito|||
           V637|Ocupante de um veículo de transporte pesado traumatizado em colisão com um automóvel\
-           [carro] ou uma caminhonete - pessoa viajando no exterior do veículo traumatizada em um a\
-          cidente de trânsito|||
+           [carro] ou uma caminhonete - pessoa viajando no exterior do veículo traumatizada em um\
+           acidente de trânsito|||
           V639|Ocupante de um veículo de transporte pesado traumatizado em colisão com um automóvel\
-           [carro] ou uma caminhonete - ocupante não especificado de um veículo de transporte pesad\
-          o traumatizado em um acidente de trânsito|||
-          V640|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro veí\
-          culo de transporte pesado ou um ônibus - condutor [motorista] traumatizado em um acidente\
+           [carro] ou uma caminhonete - ocupante não especificado de um veículo de transporte\
+           pesado traumatizado em um acidente de trânsito|||
+          V640|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro\
+           veículo de transporte pesado ou um ônibus - condutor [motorista] traumatizado em um\
+           acidente não-de-trânsito|||
+          V641|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro\
+           veículo de transporte pesado ou um ônibus - passageiro traumatizado em um acidente\
            não-de-trânsito|||
-          V641|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro veí\
-          culo de transporte pesado ou um ônibus - passageiro traumatizado em um acidente não-de-tr\
-          ânsito|||
-          V642|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro veí\
-          culo de transporte pesado ou um ônibus - pessoa viajando no exterior do veículo traumatiz\
-          ada em um acidente não-de-trânsito|||
-          V643|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro veí\
-          culo de transporte pesado ou um ônibus - ocupante não especificado de um veículo de trans\
-          porte pesado traumatizado em um acidente não-de-trânsito|||
-          V644|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro veí\
-          culo de transporte pesado ou um ônibus - pessoa traumatizado ao subir ou descer do veícul\
-          o|||
-          V645|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro veí\
-          culo de transporte pesado ou um ônibus - condutor [motorista] traumatizado em um acidente\
+          V642|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro\
+           veículo de transporte pesado ou um ônibus - pessoa viajando no exterior do veículo\
+           traumatizada em um acidente não-de-trânsito|||
+          V643|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro\
+           veículo de transporte pesado ou um ônibus - ocupante não especificado de um veículo de\
+           transporte pesado traumatizado em um acidente não-de-trânsito|||
+          V644|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro\
+           veículo de transporte pesado ou um ônibus - pessoa traumatizado ao subir ou descer do\
+           veículo|||
+          V645|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro\
+           veículo de transporte pesado ou um ônibus - condutor [motorista] traumatizado em um\
+           acidente de trânsito|||
+          V646|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro\
+           veículo de transporte pesado ou um ônibus - passageiro traumatizado em um acidente de\
+           trânsito|||
+          V647|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro\
+           veículo de transporte pesado ou um ônibus - pessoa viajando no exterior do veículo\
+           traumatizada em um acidente de trânsito|||
+          V649|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro\
+           veículo de transporte pesado ou um ônibus - ocupante não especificado de um veículo de\
+           transporte pesado traumatizado em um acidente de trânsito|||
+          V650|Ocupante de um veículo de transporte pesado traumatizado em colisão com um trem\
+           [comboio] ou um veículo ferroviário - condutor [motorista] traumatizado em um acidente\
+           não-de-trânsito|||
+          V651|Ocupante de um veículo de transporte pesado traumatizado em colisão com um trem\
+           [comboio] ou um veículo ferroviário - passageiro traumatizado em um acidente\
+           não-de-trânsito|||
+          V652|Ocupante de um veículo de transporte pesado traumatizado em colisão com um trem\
+           [comboio] ou um veículo ferroviário - pessoa viajando no exterior do veículo\
+           traumatizada em um acidente não-de-trânsito|||
+          V653|Ocupante de um veículo de transporte pesado traumatizado em colisão com um trem\
+           [comboio] ou um veículo ferroviário - ocupante não especificado de um veículo de\
+           transporte pesado traumatizado em um acidente não-de-trânsito|||
+          V654|Ocupante de um veículo de transporte pesado traumatizado em colisão com um trem\
+           [comboio] ou um veículo ferroviário - pessoa traumatizado ao subir ou descer do\
+           veículo|||
+          V655|Ocupante de um veículo de transporte pesado traumatizado em colisão com um trem\
+           [comboio] ou um veículo ferroviário - condutor [motorista] traumatizado em um acidente\
            de trânsito|||
-          V646|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro veí\
-          culo de transporte pesado ou um ônibus - passageiro traumatizado em um acidente de trânsi\
-          to|||
-          V647|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro veí\
-          culo de transporte pesado ou um ônibus - pessoa viajando no exterior do veículo traumatiz\
-          ada em um acidente de trânsito|||
-          V649|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro veí\
-          culo de transporte pesado ou um ônibus - ocupante não especificado de um veículo de trans\
-          porte pesado traumatizado em um acidente de trânsito|||
-          V650|Ocupante de um veículo de transporte pesado traumatizado em colisão com um trem [com\
-          boio] ou um veículo ferroviário - condutor [motorista] traumatizado em um acidente não-de\
-          -trânsito|||
-          V651|Ocupante de um veículo de transporte pesado traumatizado em colisão com um trem [com\
-          boio] ou um veículo ferroviário - passageiro traumatizado em um acidente não-de-trânsito|\
-          ||
-          V652|Ocupante de um veículo de transporte pesado traumatizado em colisão com um trem [com\
-          boio] ou um veículo ferroviário - pessoa viajando no exterior do veículo traumatizada em \
-          um acidente não-de-trânsito|||
-          V653|Ocupante de um veículo de transporte pesado traumatizado em colisão com um trem [com\
-          boio] ou um veículo ferroviário - ocupante não especificado de um veículo de transporte p\
-          esado traumatizado em um acidente não-de-trânsito|||
-          V654|Ocupante de um veículo de transporte pesado traumatizado em colisão com um trem [com\
-          boio] ou um veículo ferroviário - pessoa traumatizado ao subir ou descer do veículo|||
-          V655|Ocupante de um veículo de transporte pesado traumatizado em colisão com um trem [com\
-          boio] ou um veículo ferroviário - condutor [motorista] traumatizado em um acidente de trâ\
-          nsito|||
-          V656|Ocupante de um veículo de transporte pesado traumatizado em colisão com um trem [com\
-          boio] ou um veículo ferroviário - passageiro traumatizado em um acidente de trânsito|||
-          V657|Ocupante de um veículo de transporte pesado traumatizado em colisão com um trem [com\
-          boio] ou um veículo ferroviário - pessoa viajando no exterior do veículo traumatizada em \
-          um acidente de trânsito|||
-          V659|Ocupante de um veículo de transporte pesado traumatizado em colisão com um trem [com\
-          boio] ou um veículo ferroviário - ocupante não especificado de um veículo de transporte p\
-          esado traumatizado em um acidente de trânsito|||
-          V660|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro veí\
-          culo não-motorizado - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V661|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro veí\
-          culo não-motorizado - passageiro traumatizado em um acidente não-de-trânsito|||
-          V662|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro veí\
-          culo não-motorizado - pessoa viajando no exterior do veículo traumatizada em um acidente \
-          não-de-trânsito|||
-          V663|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro veí\
-          culo não-motorizado - ocupante não especificado de um veículo de transporte pesado trauma\
-          tizado em um acidente não-de-trânsito|||
-          V664|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro veí\
-          culo não-motorizado - pessoa traumatizado ao subir ou descer do veículo|||
-          V665|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro veí\
-          culo não-motorizado - condutor [motorista] traumatizado em um acidente de trânsito|||
-          V666|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro veí\
-          culo não-motorizado - passageiro traumatizado em um acidente de trânsito|||
-          V667|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro veí\
-          culo não-motorizado - pessoa viajando no exterior do veículo traumatizada em um acidente \
-          de trânsito|||
-          V669|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro veí\
-          culo não-motorizado - ocupante não especificado de um veículo de transporte pesado trauma\
-          tizado em um acidente de trânsito|||
-          V670|Ocupante de um veículo de transporte pesado traumatizado em colisão com um objeto fi\
-          xo ou parado - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V671|Ocupante de um veículo de transporte pesado traumatizado em colisão com um objeto fi\
-          xo ou parado - passageiro traumatizado em um acidente não-de-trânsito|||
-          V672|Ocupante de um veículo de transporte pesado traumatizado em colisão com um objeto fi\
-          xo ou parado - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-\
-          trânsito|||
-          V673|Ocupante de um veículo de transporte pesado traumatizado em colisão com um objeto fi\
-          xo ou parado - ocupante não especificado de um veículo de transporte pesado traumatizado \
-          em um acidente não-de-trânsito|||
-          V674|Ocupante de um veículo de transporte pesado traumatizado em colisão com um objeto fi\
-          xo ou parado - pessoa traumatizado ao subir ou descer do veículo|||
-          V675|Ocupante de um veículo de transporte pesado traumatizado em colisão com um objeto fi\
-          xo ou parado - condutor [motorista] traumatizado em um acidente de trânsito|||
-          V676|Ocupante de um veículo de transporte pesado traumatizado em colisão com um objeto fi\
-          xo ou parado - passageiro traumatizado em um acidente de trânsito|||
-          V677|Ocupante de um veículo de transporte pesado traumatizado em colisão com um objeto fi\
-          xo ou parado - pessoa viajando no exterior do veículo traumatizada em um acidente de trân\
-          sito|||
-          V679|Ocupante de um veículo de transporte pesado traumatizado em colisão com um objeto fi\
-          xo ou parado - ocupante não especificado de um veículo de transporte pesado traumatizado \
-          em um acidente de trânsito|||
-          V680|Ocupante de um veículo de transporte pesado traumatizado em um acidente de transport\
-          e sem colisão - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V681|Ocupante de um veículo de transporte pesado traumatizado em um acidente de transport\
-          e sem colisão - passageiro traumatizado em um acidente não-de-trânsito|||
-          V682|Ocupante de um veículo de transporte pesado traumatizado em um acidente de transport\
-          e sem colisão - pessoa viajando no exterior do veículo traumatizada em um acidente não-de\
-          -trânsito|||
-          V683|Ocupante de um veículo de transporte pesado traumatizado em um acidente de transport\
-          e sem colisão - ocupante não especificado de um veículo de transporte pesado traumatizado\
-           em um acidente não-de-trânsito|||
-          V684|Ocupante de um veículo de transporte pesado traumatizado em um acidente de transport\
-          e sem colisão - pessoa traumatizado ao subir ou descer do veículo|||
-          V685|Ocupante de um veículo de transporte pesado traumatizado em um acidente de transport\
-          e sem colisão - condutor [motorista] traumatizado em um acidente de trânsito|||
-          V686|Ocupante de um veículo de transporte pesado traumatizado em um acidente de transport\
-          e sem colisão - passageiro traumatizado em um acidente de trânsito|||
-          V687|Ocupante de um veículo de transporte pesado traumatizado em um acidente de transport\
-          e sem colisão - pessoa viajando no exterior do veículo traumatizada em um acidente de trâ\
-          nsito|||
-          V689|Ocupante de um veículo de transporte pesado traumatizado em um acidente de transport\
-          e sem colisão - ocupante não especificado de um veículo de transporte pesado traumatizado\
-           em um acidente de trânsito|||
-          V690|Condutor [motorista] traumatizado em colisão com outros veículos e com veículos não \
-          especificados, a motor, em um acidente não-de-trânsito|||
-          V691|Passageiro traumatizado em colisão com outros veículos e com veículos não especifica\
-          dos, a motor, em um acidente não-de-trânsito|||
+          V656|Ocupante de um veículo de transporte pesado traumatizado em colisão com um trem\
+           [comboio] ou um veículo ferroviário - passageiro traumatizado em um acidente de\
+           trânsito|||
+          V657|Ocupante de um veículo de transporte pesado traumatizado em colisão com um trem\
+           [comboio] ou um veículo ferroviário - pessoa viajando no exterior do veículo\
+           traumatizada em um acidente de trânsito|||
+          V659|Ocupante de um veículo de transporte pesado traumatizado em colisão com um trem\
+           [comboio] ou um veículo ferroviário - ocupante não especificado de um veículo de\
+           transporte pesado traumatizado em um acidente de trânsito|||
+          V660|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro\
+           veículo não-motorizado - condutor [motorista] traumatizado em um acidente\
+           não-de-trânsito|||
+          V661|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro\
+           veículo não-motorizado - passageiro traumatizado em um acidente não-de-trânsito|||
+          V662|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro\
+           veículo não-motorizado - pessoa viajando no exterior do veículo traumatizada em um\
+           acidente não-de-trânsito|||
+          V663|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro\
+           veículo não-motorizado - ocupante não especificado de um veículo de transporte pesado\
+           traumatizado em um acidente não-de-trânsito|||
+          V664|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro\
+           veículo não-motorizado - pessoa traumatizado ao subir ou descer do veículo|||
+          V665|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro\
+           veículo não-motorizado - condutor [motorista] traumatizado em um acidente de trânsito|||
+          V666|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro\
+           veículo não-motorizado - passageiro traumatizado em um acidente de trânsito|||
+          V667|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro\
+           veículo não-motorizado - pessoa viajando no exterior do veículo traumatizada em um\
+           acidente de trânsito|||
+          V669|Ocupante de um veículo de transporte pesado traumatizado em colisão com um outro\
+           veículo não-motorizado - ocupante não especificado de um veículo de transporte pesado\
+           traumatizado em um acidente de trânsito|||
+          V670|Ocupante de um veículo de transporte pesado traumatizado em colisão com um objeto\
+           fixo ou parado - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V671|Ocupante de um veículo de transporte pesado traumatizado em colisão com um objeto\
+           fixo ou parado - passageiro traumatizado em um acidente não-de-trânsito|||
+          V672|Ocupante de um veículo de transporte pesado traumatizado em colisão com um objeto\
+           fixo ou parado - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
+          V673|Ocupante de um veículo de transporte pesado traumatizado em colisão com um objeto\
+           fixo ou parado - ocupante não especificado de um veículo de transporte pesado\
+           traumatizado em um acidente não-de-trânsito|||
+          V674|Ocupante de um veículo de transporte pesado traumatizado em colisão com um objeto\
+           fixo ou parado - pessoa traumatizado ao subir ou descer do veículo|||
+          V675|Ocupante de um veículo de transporte pesado traumatizado em colisão com um objeto\
+           fixo ou parado - condutor [motorista] traumatizado em um acidente de trânsito|||
+          V676|Ocupante de um veículo de transporte pesado traumatizado em colisão com um objeto\
+           fixo ou parado - passageiro traumatizado em um acidente de trânsito|||
+          V677|Ocupante de um veículo de transporte pesado traumatizado em colisão com um objeto\
+           fixo ou parado - pessoa viajando no exterior do veículo traumatizada em um acidente de\
+           trânsito|||
+          V679|Ocupante de um veículo de transporte pesado traumatizado em colisão com um objeto\
+           fixo ou parado - ocupante não especificado de um veículo de transporte pesado\
+           traumatizado em um acidente de trânsito|||
+          V680|Ocupante de um veículo de transporte pesado traumatizado em um acidente de\
+           transporte sem colisão - condutor [motorista] traumatizado em um acidente\
+           não-de-trânsito|||
+          V681|Ocupante de um veículo de transporte pesado traumatizado em um acidente de\
+           transporte sem colisão - passageiro traumatizado em um acidente não-de-trânsito|||
+          V682|Ocupante de um veículo de transporte pesado traumatizado em um acidente de\
+           transporte sem colisão - pessoa viajando no exterior do veículo traumatizada em um\
+           acidente não-de-trânsito|||
+          V683|Ocupante de um veículo de transporte pesado traumatizado em um acidente de\
+           transporte sem colisão - ocupante não especificado de um veículo de transporte pesado\
+           traumatizado em um acidente não-de-trânsito|||
+          V684|Ocupante de um veículo de transporte pesado traumatizado em um acidente de\
+           transporte sem colisão - pessoa traumatizado ao subir ou descer do veículo|||
+          V685|Ocupante de um veículo de transporte pesado traumatizado em um acidente de\
+           transporte sem colisão - condutor [motorista] traumatizado em um acidente de trânsito|||
+          V686|Ocupante de um veículo de transporte pesado traumatizado em um acidente de\
+           transporte sem colisão - passageiro traumatizado em um acidente de trânsito|||
+          V687|Ocupante de um veículo de transporte pesado traumatizado em um acidente de\
+           transporte sem colisão - pessoa viajando no exterior do veículo traumatizada em um\
+           acidente de trânsito|||
+          V689|Ocupante de um veículo de transporte pesado traumatizado em um acidente de\
+           transporte sem colisão - ocupante não especificado de um veículo de transporte pesado\
+           traumatizado em um acidente de trânsito|||
+          V690|Condutor [motorista] traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente não-de-trânsito|||
+          V691|Passageiro traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente não-de-trânsito|||
           V692|Ocupante não especificado de um veículo de transporte pesado traumatizado em colisão\
-           com outros veículos e com veículos não especificados, a motor, em um acidente não-de-trâ\
-          nsito|||
-          V693|Ocupante [qualquer] de um veículo de transporte pesado traumatizado em um acidente n\
-          ão especificado e não-de-trânsito|||
-          V694|Condutor [motorista] traumatizado em colisão com outros veículos e com veículos não \
-          especificados, a motor, em um acidente de trânsito|||
-          V695|Passageiro traumatizado em colisão com outros veículos e com veículos não especifica\
-          dos, a motor, em um acidente de trânsito|||
+           com outros veículos e com veículos não especificados, a motor, em um acidente\
+           não-de-trânsito|||
+          V693|Ocupante [qualquer] de um veículo de transporte pesado traumatizado em um acidente\
+           não especificado e não-de-trânsito|||
+          V694|Condutor [motorista] traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente de trânsito|||
+          V695|Passageiro traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente de trânsito|||
           V696|Ocupante não especificado de um veículo de transporte pesado traumatizado em colisão\
-           com outros veículos e com veículos não especificados, a motor, em um acidente de trânsit\
-          o|||
-          V698|Ocupante [qualquer] de um veículo de transporte pesado traumatizado em outros aciden\
-          tes de transporte especificados|||
-          V699|Ocupante [qualquer] de um veículo de transporte pesado traumatizado em um acidente d\
-          e trânsito não especificado|||
-          V700|Ocupante de um ônibus traumatizado em colisão com um pedestre ou um animal - conduto\
-          r [motorista] traumatizado em um acidente não-de-trânsito|||
-          V701|Ocupante de um ônibus traumatizado em colisão com um pedestre ou um animal - passage\
-          iro traumatizado em um acidente não-de-trânsito|||
-          V702|Ocupante de um ônibus traumatizado em colisão com um pedestre ou um animal - pessoa \
-          viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
-          V703|Ocupante de um ônibus traumatizado em colisão com um pedestre ou um animal - ocupant\
-          e não especificado de um ônibus traumatizado em um acidente não-de-trânsito|||
-          V704|Ocupante de um ônibus traumatizado em colisão com um pedestre ou um animal - pessoa \
-          traumatizado ao subir ou descer do veículo|||
-          V705|Ocupante de um ônibus traumatizado em colisão com um pedestre ou um animal - conduto\
-          r [motorista] traumatizado em um acidente de trânsito|||
-          V706|Ocupante de um ônibus traumatizado em colisão com um pedestre ou um animal - passage\
-          iro traumatizado em um acidente de trânsito|||
-          V707|Ocupante de um ônibus traumatizado em colisão com um pedestre ou um animal - pessoa \
-          viajando no exterior do veículo traumatizada em um acidente de trânsito|||
-          V709|Ocupante de um ônibus traumatizado em colisão com um pedestre ou um animal - ocupant\
-          e não especificado de um ônibus traumatizado em um acidente de trânsito|||
-          V710|Ocupante de um ônibus traumatizado em colisão com um veículo a pedal - condutor [mot\
-          orista] traumatizado em um acidente não-de-trânsito|||
-          V711|Ocupante de um ônibus traumatizado em colisão com um veículo a pedal - passageiro tr\
-          aumatizado em um acidente não-de-trânsito|||
-          V712|Ocupante de um ônibus traumatizado em colisão com um veículo a pedal - pessoa viajan\
-          do no exterior do veículo traumatizada em um acidente não-de-trânsito|||
-          V713|Ocupante de um ônibus traumatizado em colisão com um veículo a pedal - ocupante não \
-          especificado de um ônibus traumatizado em um acidente não-de-trânsito|||
-          V714|Ocupante de um ônibus traumatizado em colisão com um veículo a pedal - pessoa trauma\
-          tizado ao subir ou descer do veículo|||
-          V715|Ocupante de um ônibus traumatizado em colisão com um veículo a pedal - condutor [mot\
-          orista] traumatizado em um acidente de trânsito|||
-          V716|Ocupante de um ônibus traumatizado em colisão com um veículo a pedal - passageiro tr\
-          aumatizado em um acidente de trânsito|||
-          V717|Ocupante de um ônibus traumatizado em colisão com um veículo a pedal - pessoa viajan\
-          do no exterior do veículo traumatizada em um acidente de trânsito|||
-          V719|Ocupante de um ônibus traumatizado em colisão com um veículo a pedal - ocupante não \
-          especificado de um ônibus traumatizado em um acidente de trânsito|||
-          V720|Ocupante de um ônibus traumatizado em colisão com um outro veículo a motor de duas o\
-          u três rodas - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V721|Ocupante de um ônibus traumatizado em colisão com um outro veículo a motor de duas o\
-          u três rodas - passageiro traumatizado em um acidente não-de-trânsito|||
-          V722|Ocupante de um ônibus traumatizado em colisão com um outro veículo a motor de duas o\
-          u três rodas - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-\
-          trânsito|||
-          V723|Ocupante de um ônibus traumatizado em colisão com um outro veículo a motor de duas o\
-          u três rodas - ocupante não especificado de um ônibus traumatizado em um acidente não-de-\
-          trânsito|||
-          V724|Ocupante de um ônibus traumatizado em colisão com um outro veículo a motor de duas o\
-          u três rodas - pessoa traumatizado ao subir ou descer do veículo|||
-          V725|Ocupante de um ônibus traumatizado em colisão com um outro veículo a motor de duas o\
-          u três rodas - condutor [motorista] traumatizado em um acidente de trânsito|||
-          V726|Ocupante de um ônibus traumatizado em colisão com um outro veículo a motor de duas o\
-          u três rodas - passageiro traumatizado em um acidente de trânsito|||
-          V727|Ocupante de um ônibus traumatizado em colisão com um outro veículo a motor de duas o\
-          u três rodas - pessoa viajando no exterior do veículo traumatizada em um acidente de trân\
-          sito|||
-          V729|Ocupante de um ônibus traumatizado em colisão com um outro veículo a motor de duas o\
-          u três rodas - ocupante não especificado de um ônibus traumatizado em um acidente de trân\
-          sito|||
-          V730|Ocupante de um ônibus traumatizado em colisão com um automóvel [carro] ou uma caminh\
-          onete - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V731|Ocupante de um ônibus traumatizado em colisão com um automóvel [carro] ou uma caminh\
-          onete - passageiro traumatizado em um acidente não-de-trânsito|||
-          V732|Ocupante de um ônibus traumatizado em colisão com um automóvel [carro] ou uma caminh\
-          onete - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsit\
-          o|||
-          V733|Ocupante de um ônibus traumatizado em colisão com um automóvel [carro] ou uma caminh\
-          onete - ocupante não especificado de um ônibus traumatizado em um acidente não-de-trânsit\
-          o|||
-          V734|Ocupante de um ônibus traumatizado em colisão com um automóvel [carro] ou uma caminh\
-          onete - pessoa traumatizado ao subir ou descer do veículo|||
-          V735|Ocupante de um ônibus traumatizado em colisão com um automóvel [carro] ou uma caminh\
-          onete - condutor [motorista] traumatizado em um acidente de trânsito|||
-          V736|Ocupante de um ônibus traumatizado em colisão com um automóvel [carro] ou uma caminh\
-          onete - passageiro traumatizado em um acidente de trânsito|||
-          V737|Ocupante de um ônibus traumatizado em colisão com um automóvel [carro] ou uma caminh\
-          onete - pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
-          V739|Ocupante de um ônibus traumatizado em colisão com um automóvel [carro] ou uma caminh\
-          onete - ocupante não especificado de um ônibus traumatizado em um acidente de trânsito|||
+           com outros veículos e com veículos não especificados, a motor, em um acidente de\
+           trânsito|||
+          V698|Ocupante [qualquer] de um veículo de transporte pesado traumatizado em outros\
+           acidentes de transporte especificados|||
+          V699|Ocupante [qualquer] de um veículo de transporte pesado traumatizado em um acidente\
+           de trânsito não especificado|||
+          V700|Ocupante de um ônibus traumatizado em colisão com um pedestre ou um animal -\
+           condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V701|Ocupante de um ônibus traumatizado em colisão com um pedestre ou um animal -\
+           passageiro traumatizado em um acidente não-de-trânsito|||
+          V702|Ocupante de um ônibus traumatizado em colisão com um pedestre ou um animal - pessoa\
+           viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
+          V703|Ocupante de um ônibus traumatizado em colisão com um pedestre ou um animal -\
+           ocupante não especificado de um ônibus traumatizado em um acidente não-de-trânsito|||
+          V704|Ocupante de um ônibus traumatizado em colisão com um pedestre ou um animal - pessoa\
+           traumatizado ao subir ou descer do veículo|||
+          V705|Ocupante de um ônibus traumatizado em colisão com um pedestre ou um animal -\
+           condutor [motorista] traumatizado em um acidente de trânsito|||
+          V706|Ocupante de um ônibus traumatizado em colisão com um pedestre ou um animal -\
+           passageiro traumatizado em um acidente de trânsito|||
+          V707|Ocupante de um ônibus traumatizado em colisão com um pedestre ou um animal - pessoa\
+           viajando no exterior do veículo traumatizada em um acidente de trânsito|||
+          V709|Ocupante de um ônibus traumatizado em colisão com um pedestre ou um animal -\
+           ocupante não especificado de um ônibus traumatizado em um acidente de trânsito|||
+          V710|Ocupante de um ônibus traumatizado em colisão com um veículo a pedal - condutor\
+           [motorista] traumatizado em um acidente não-de-trânsito|||
+          V711|Ocupante de um ônibus traumatizado em colisão com um veículo a pedal - passageiro\
+           traumatizado em um acidente não-de-trânsito|||
+          V712|Ocupante de um ônibus traumatizado em colisão com um veículo a pedal - pessoa\
+           viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
+          V713|Ocupante de um ônibus traumatizado em colisão com um veículo a pedal - ocupante não\
+           especificado de um ônibus traumatizado em um acidente não-de-trânsito|||
+          V714|Ocupante de um ônibus traumatizado em colisão com um veículo a pedal - pessoa\
+           traumatizado ao subir ou descer do veículo|||
+          V715|Ocupante de um ônibus traumatizado em colisão com um veículo a pedal - condutor\
+           [motorista] traumatizado em um acidente de trânsito|||
+          V716|Ocupante de um ônibus traumatizado em colisão com um veículo a pedal - passageiro\
+           traumatizado em um acidente de trânsito|||
+          V717|Ocupante de um ônibus traumatizado em colisão com um veículo a pedal - pessoa\
+           viajando no exterior do veículo traumatizada em um acidente de trânsito|||
+          V719|Ocupante de um ônibus traumatizado em colisão com um veículo a pedal - ocupante não\
+           especificado de um ônibus traumatizado em um acidente de trânsito|||
+          V720|Ocupante de um ônibus traumatizado em colisão com um outro veículo a motor de duas\
+           ou três rodas - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V721|Ocupante de um ônibus traumatizado em colisão com um outro veículo a motor de duas\
+           ou três rodas - passageiro traumatizado em um acidente não-de-trânsito|||
+          V722|Ocupante de um ônibus traumatizado em colisão com um outro veículo a motor de duas\
+           ou três rodas - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
+          V723|Ocupante de um ônibus traumatizado em colisão com um outro veículo a motor de duas\
+           ou três rodas - ocupante não especificado de um ônibus traumatizado em um acidente\
+           não-de-trânsito|||
+          V724|Ocupante de um ônibus traumatizado em colisão com um outro veículo a motor de duas\
+           ou três rodas - pessoa traumatizado ao subir ou descer do veículo|||
+          V725|Ocupante de um ônibus traumatizado em colisão com um outro veículo a motor de duas\
+           ou três rodas - condutor [motorista] traumatizado em um acidente de trânsito|||
+          V726|Ocupante de um ônibus traumatizado em colisão com um outro veículo a motor de duas\
+           ou três rodas - passageiro traumatizado em um acidente de trânsito|||
+          V727|Ocupante de um ônibus traumatizado em colisão com um outro veículo a motor de duas\
+           ou três rodas - pessoa viajando no exterior do veículo traumatizada em um acidente de\
+           trânsito|||
+          V729|Ocupante de um ônibus traumatizado em colisão com um outro veículo a motor de duas\
+           ou três rodas - ocupante não especificado de um ônibus traumatizado em um acidente de\
+           trânsito|||
+          V730|Ocupante de um ônibus traumatizado em colisão com um automóvel [carro] ou uma\
+           caminhonete - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V731|Ocupante de um ônibus traumatizado em colisão com um automóvel [carro] ou uma\
+           caminhonete - passageiro traumatizado em um acidente não-de-trânsito|||
+          V732|Ocupante de um ônibus traumatizado em colisão com um automóvel [carro] ou uma\
+           caminhonete - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
+          V733|Ocupante de um ônibus traumatizado em colisão com um automóvel [carro] ou uma\
+           caminhonete - ocupante não especificado de um ônibus traumatizado em um acidente\
+           não-de-trânsito|||
+          V734|Ocupante de um ônibus traumatizado em colisão com um automóvel [carro] ou uma\
+           caminhonete - pessoa traumatizado ao subir ou descer do veículo|||
+          V735|Ocupante de um ônibus traumatizado em colisão com um automóvel [carro] ou uma\
+           caminhonete - condutor [motorista] traumatizado em um acidente de trânsito|||
+          V736|Ocupante de um ônibus traumatizado em colisão com um automóvel [carro] ou uma\
+           caminhonete - passageiro traumatizado em um acidente de trânsito|||
+          V737|Ocupante de um ônibus traumatizado em colisão com um automóvel [carro] ou uma\
+           caminhonete - pessoa viajando no exterior do veículo traumatizada em um acidente de\
+           trânsito|||
+          V739|Ocupante de um ônibus traumatizado em colisão com um automóvel [carro] ou uma\
+           caminhonete - ocupante não especificado de um ônibus traumatizado em um acidente de\
+           trânsito|||
           V740|Ocupante de um ônibus traumatizado em colisão com um veículo de transporte pesado ou\
            um ônibus - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
           V741|Ocupante de um ônibus traumatizado em colisão com um veículo de transporte pesado ou\
            um ônibus - passageiro traumatizado em um acidente não-de-trânsito|||
           V742|Ocupante de um ônibus traumatizado em colisão com um veículo de transporte pesado ou\
-           um ônibus - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-tr\
-          ânsito|||
+           um ônibus - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
           V743|Ocupante de um ônibus traumatizado em colisão com um veículo de transporte pesado ou\
-           um ônibus - ocupante não especificado de um ônibus traumatizado em um acidente não-de-tr\
-          ânsito|||
+           um ônibus - ocupante não especificado de um ônibus traumatizado em um acidente\
+           não-de-trânsito|||
           V744|Ocupante de um ônibus traumatizado em colisão com um veículo de transporte pesado ou\
            um ônibus - pessoa traumatizado ao subir ou descer do veículo|||
           V745|Ocupante de um ônibus traumatizado em colisão com um veículo de transporte pesado ou\
@@ -10472,378 +10529,379 @@ final class Cid10Cid10Data {
           V746|Ocupante de um ônibus traumatizado em colisão com um veículo de transporte pesado ou\
            um ônibus - passageiro traumatizado em um acidente de trânsito|||
           V747|Ocupante de um ônibus traumatizado em colisão com um veículo de transporte pesado ou\
-           um ônibus - pessoa viajando no exterior do veículo traumatizada em um acidente de trânsi\
-          to|||
+           um ônibus - pessoa viajando no exterior do veículo traumatizada em um acidente de\
+           trânsito|||
           V749|Ocupante de um ônibus traumatizado em colisão com um veículo de transporte pesado ou\
-           um ônibus - ocupante não especificado de um ônibus traumatizado em um acidente de trânsi\
-          to|||
-          V750|Ocupante de um ônibus traumatizado em colisão com um trem [comboio] ou um veículo fe\
-          rroviário - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V751|Ocupante de um ônibus traumatizado em colisão com um trem [comboio] ou um veículo fe\
-          rroviário - passageiro traumatizado em um acidente não-de-trânsito|||
-          V752|Ocupante de um ônibus traumatizado em colisão com um trem [comboio] ou um veículo fe\
-          rroviário - pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trâ\
-          nsito|||
-          V753|Ocupante de um ônibus traumatizado em colisão com um trem [comboio] ou um veículo fe\
-          rroviário - ocupante não especificado de um ônibus traumatizado em um acidente não-de-trâ\
-          nsito|||
-          V754|Ocupante de um ônibus traumatizado em colisão com um trem [comboio] ou um veículo fe\
-          rroviário - pessoa traumatizado ao subir ou descer do veículo|||
-          V755|Ocupante de um ônibus traumatizado em colisão com um trem [comboio] ou um veículo fe\
-          rroviário - condutor [motorista] traumatizado em um acidente de trânsito|||
-          V756|Ocupante de um ônibus traumatizado em colisão com um trem [comboio] ou um veículo fe\
-          rroviário - passageiro traumatizado em um acidente de trânsito|||
-          V757|Ocupante de um ônibus traumatizado em colisão com um trem [comboio] ou um veículo fe\
-          rroviário - pessoa viajando no exterior do veículo traumatizada em um acidente de trânsit\
-          o|||
-          V759|Ocupante de um ônibus traumatizado em colisão com um trem [comboio] ou um veículo fe\
-          rroviário - ocupante não especificado de um ônibus traumatizado em um acidente de trânsit\
-          o|||
-          V760|Ocupante de um ônibus traumatizado em colisão com outro veículo não-motorizado - con\
-          dutor [motorista] traumatizado em um acidente não-de-trânsito|||
-          V761|Ocupante de um ônibus traumatizado em colisão com outro veículo não-motorizado - pas\
-          sageiro traumatizado em um acidente não-de-trânsito|||
-          V762|Ocupante de um ônibus traumatizado em colisão com outro veículo não-motorizado - pes\
-          soa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
-          V763|Ocupante de um ônibus traumatizado em colisão com outro veículo não-motorizado - ocu\
-          pante não especificado de um ônibus traumatizado em um acidente não-de-trânsito|||
-          V764|Ocupante de um ônibus traumatizado em colisão com outro veículo não-motorizado - pes\
-          soa traumatizado ao subir ou descer do veículo|||
-          V765|Ocupante de um ônibus traumatizado em colisão com outro veículo não-motorizado - con\
-          dutor [motorista] traumatizado em um acidente de trânsito|||
-          V766|Ocupante de um ônibus traumatizado em colisão com outro veículo não-motorizado - pas\
-          sageiro traumatizado em um acidente de trânsito|||
-          V767|Ocupante de um ônibus traumatizado em colisão com outro veículo não-motorizado - pes\
-          soa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
-          V769|Ocupante de um ônibus traumatizado em colisão com outro veículo não-motorizado - ocu\
-          pante não especificado de um ônibus traumatizado em um acidente de trânsito|||
-          V770|Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou parado - conduto\
-          r [motorista] traumatizado em um acidente não-de-trânsito|||
-          V771|Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou parado - passage\
-          iro traumatizado em um acidente não-de-trânsito|||
-          V772|Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou parado - pessoa \
-          viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
-          V773|Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou parado - ocupant\
-          e não especificado de um ônibus traumatizado em um acidente não-de-trânsito|||
-          V774|Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou parado - pessoa \
-          traumatizado ao subir ou descer do veículo|||
-          V775|Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou parado - conduto\
-          r [motorista] traumatizado em um acidente de trânsito|||
-          V776|Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou parado - passage\
-          iro traumatizado em um acidente de trânsito|||
-          V777|Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou parado - pessoa \
-          viajando no exterior do veículo traumatizada em um acidente de trânsito|||
-          V779|Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou parado - ocupant\
-          e não especificado de um ônibus traumatizado em um acidente de trânsito|||
-          V780|Ocupante de um ônibus traumatizado em um acidente de transporte sem colisão - condut\
-          or [motorista] traumatizado em um acidente não-de-trânsito|||
-          V781|Ocupante de um ônibus traumatizado em um acidente de transporte sem colisão - passag\
-          eiro traumatizado em um acidente não-de-trânsito|||
+           um ônibus - ocupante não especificado de um ônibus traumatizado em um acidente de\
+           trânsito|||
+          V750|Ocupante de um ônibus traumatizado em colisão com um trem [comboio] ou um veículo\
+           ferroviário - condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V751|Ocupante de um ônibus traumatizado em colisão com um trem [comboio] ou um veículo\
+           ferroviário - passageiro traumatizado em um acidente não-de-trânsito|||
+          V752|Ocupante de um ônibus traumatizado em colisão com um trem [comboio] ou um veículo\
+           ferroviário - pessoa viajando no exterior do veículo traumatizada em um acidente\
+           não-de-trânsito|||
+          V753|Ocupante de um ônibus traumatizado em colisão com um trem [comboio] ou um veículo\
+           ferroviário - ocupante não especificado de um ônibus traumatizado em um acidente\
+           não-de-trânsito|||
+          V754|Ocupante de um ônibus traumatizado em colisão com um trem [comboio] ou um veículo\
+           ferroviário - pessoa traumatizado ao subir ou descer do veículo|||
+          V755|Ocupante de um ônibus traumatizado em colisão com um trem [comboio] ou um veículo\
+           ferroviário - condutor [motorista] traumatizado em um acidente de trânsito|||
+          V756|Ocupante de um ônibus traumatizado em colisão com um trem [comboio] ou um veículo\
+           ferroviário - passageiro traumatizado em um acidente de trânsito|||
+          V757|Ocupante de um ônibus traumatizado em colisão com um trem [comboio] ou um veículo\
+           ferroviário - pessoa viajando no exterior do veículo traumatizada em um acidente de\
+           trânsito|||
+          V759|Ocupante de um ônibus traumatizado em colisão com um trem [comboio] ou um veículo\
+           ferroviário - ocupante não especificado de um ônibus traumatizado em um acidente de\
+           trânsito|||
+          V760|Ocupante de um ônibus traumatizado em colisão com outro veículo não-motorizado -\
+           condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V761|Ocupante de um ônibus traumatizado em colisão com outro veículo não-motorizado -\
+           passageiro traumatizado em um acidente não-de-trânsito|||
+          V762|Ocupante de um ônibus traumatizado em colisão com outro veículo não-motorizado -\
+           pessoa viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
+          V763|Ocupante de um ônibus traumatizado em colisão com outro veículo não-motorizado -\
+           ocupante não especificado de um ônibus traumatizado em um acidente não-de-trânsito|||
+          V764|Ocupante de um ônibus traumatizado em colisão com outro veículo não-motorizado -\
+           pessoa traumatizado ao subir ou descer do veículo|||
+          V765|Ocupante de um ônibus traumatizado em colisão com outro veículo não-motorizado -\
+           condutor [motorista] traumatizado em um acidente de trânsito|||
+          V766|Ocupante de um ônibus traumatizado em colisão com outro veículo não-motorizado -\
+           passageiro traumatizado em um acidente de trânsito|||
+          V767|Ocupante de um ônibus traumatizado em colisão com outro veículo não-motorizado -\
+           pessoa viajando no exterior do veículo traumatizada em um acidente de trânsito|||
+          V769|Ocupante de um ônibus traumatizado em colisão com outro veículo não-motorizado -\
+           ocupante não especificado de um ônibus traumatizado em um acidente de trânsito|||
+          V770|Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou parado -\
+           condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V771|Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou parado -\
+           passageiro traumatizado em um acidente não-de-trânsito|||
+          V772|Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou parado - pessoa\
+           viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
+          V773|Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou parado -\
+           ocupante não especificado de um ônibus traumatizado em um acidente não-de-trânsito|||
+          V774|Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou parado - pessoa\
+           traumatizado ao subir ou descer do veículo|||
+          V775|Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou parado -\
+           condutor [motorista] traumatizado em um acidente de trânsito|||
+          V776|Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou parado -\
+           passageiro traumatizado em um acidente de trânsito|||
+          V777|Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou parado - pessoa\
+           viajando no exterior do veículo traumatizada em um acidente de trânsito|||
+          V779|Ocupante de um ônibus traumatizado em colisão com um objeto fixo ou parado -\
+           ocupante não especificado de um ônibus traumatizado em um acidente de trânsito|||
+          V780|Ocupante de um ônibus traumatizado em um acidente de transporte sem colisão -\
+           condutor [motorista] traumatizado em um acidente não-de-trânsito|||
+          V781|Ocupante de um ônibus traumatizado em um acidente de transporte sem colisão -\
+           passageiro traumatizado em um acidente não-de-trânsito|||
           V782|Ocupante de um ônibus traumatizado em um acidente de transporte sem colisão - pessoa\
            viajando no exterior do veículo traumatizada em um acidente não-de-trânsito|||
-          V783|Ocupante de um ônibus traumatizado em um acidente de transporte sem colisão - ocupan\
-          te não especificado de um ônibus traumatizado em um acidente não-de-trânsito|||
+          V783|Ocupante de um ônibus traumatizado em um acidente de transporte sem colisão -\
+           ocupante não especificado de um ônibus traumatizado em um acidente não-de-trânsito|||
           V784|Ocupante de um ônibus traumatizado em um acidente de transporte sem colisão - pessoa\
            traumatizado ao subir ou descer do veículo|||
-          V785|Ocupante de um ônibus traumatizado em um acidente de transporte sem colisão - condut\
-          or [motorista] traumatizado em um acidente de trânsito|||
-          V786|Ocupante de um ônibus traumatizado em um acidente de transporte sem colisão - passag\
-          eiro traumatizado em um acidente de trânsito|||
+          V785|Ocupante de um ônibus traumatizado em um acidente de transporte sem colisão -\
+           condutor [motorista] traumatizado em um acidente de trânsito|||
+          V786|Ocupante de um ônibus traumatizado em um acidente de transporte sem colisão -\
+           passageiro traumatizado em um acidente de trânsito|||
           V787|Ocupante de um ônibus traumatizado em um acidente de transporte sem colisão - pessoa\
            viajando no exterior do veículo traumatizada em um acidente de trânsito|||
-          V789|Ocupante de um ônibus traumatizado em um acidente de transporte sem colisão - ocupan\
-          te não especificado de um ônibus traumatizado em um acidente de trânsito|||
-          V790|Condutor [motorista] traumatizado em colisão com outros veículos e com veículos não \
-          especificados, a motor, em um acidente não-de-trânsito|||
-          V791|Passageiro traumatizado em colisão com outros veículos e com veículos não especifica\
-          dos, a motor, em um acidente não-de-trânsito|||
+          V789|Ocupante de um ônibus traumatizado em um acidente de transporte sem colisão -\
+           ocupante não especificado de um ônibus traumatizado em um acidente de trânsito|||
+          V790|Condutor [motorista] traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente não-de-trânsito|||
+          V791|Passageiro traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente não-de-trânsito|||
           V792|Ocupante não especificado de um ônibus traumatizado em colisão com outros veículos e\
            com um veículos não especificados, a motor, em um acidente não-de-trânsito|||
           V793|Ocupante [qualquer] de um ônibus traumatizado em um acidente não-de-trânsito|||
-          V794|Condutor [motorista] traumatizado em colisão com outros veículos e com veículos não \
-          especificados, a motor, em um acidente de trânsito|||
-          V795|Passageiro traumatizado em colisão com outros veículos e com veículos não especifica\
-          dos, a motor, em um acidente de trânsito|||
-          V796|Ocupante não especificado de um ônibus traumatizado em colisão com um outros veículo\
-          s e com um veículos não especificados, a motor, em um acidente de trânsito|||
-          V798|Ocupante [ qualquer] de um ônibus traumatizado em outros acidentes de transporte esp\
-          ecificados|||
-          V799|Ocupante [qualquer] de um ônibus traumatizado em um acidente de trânsito não especif\
-          icado|||
-          V800|Queda ou ejeção de uma pessoa montada em animal ou ocupante de um veículo a tração a\
-          nimal em um acidente sem colisão|||
-          V801|Pessoa montada em animal ou ocupante de um veículo a tração animal traumatizado em c\
-          olisão com um pedestre ou um animal|||
-          V802|Pessoa montada em animal ou ocupante de um veículo a tração animal traumatizado em c\
-          olisão com um veículo a pedal|||
-          V803|Pessoa montada em animal ou ocupante de um veículo a tração animal traumatizado em c\
-          olisão com um veículo a motor de duas ou três rodas|||
-          V804|Pessoa montada em animal ou ocupante de um veículo a tração animal traumatizado em c\
-          olisão com um automóvel [carro], uma caminhonete, um veículo de transporte pesado ou um ô\
-          nibus|||
-          V805|Pessoa montada em animal ou ocupante de um veículo a tração animal traumatizado em c\
-          olisão com um outro veículo a motor especificado|||
-          V806|Pessoa montada em animal ou ocupante de um veículo a tração animal traumatizado em c\
-          olisão com um trem [comboio] ou um veículo ferroviário|||
-          V807|Pessoa montada em animal ou ocupante de um veículo a tração animal traumatizado em c\
-          olisão com um outro veículo não-motorizado|||
-          V808|Pessoa montada em animal ou ocupante de um veículo a tração animal traumatizado em c\
-          olisão com um objeto fixo ou parado|||
-          V809|Pessoa montada em animal ou ocupante de um veículo a tração animal traumatizado em o\
-          utros acidentes de transporte e em acidentes de transporte não especificados|||
-          V810|Ocupante de um trem [comboio] ou de um veículo ferroviário traumatizado em colisão c\
-          om um veículo a motor em um acidente não-de-trânsito|||
-          V811|Ocupante de um trem [comboio] ou de um veículo ferroviário traumatizado em colisão c\
-          om um veículo a motor em um acidente de trânsito|||
-          V812|Ocupante de um trem [comboio] ou de um veículo ferroviário traumatizado em colisão c\
-          om ou atingido por material rodante|||
-          V813|Ocupante de um trem [comboio] ou de um veículo ferroviário traumatizado em colisão c\
-          om outro objeto|||
-          V814|Pessoa traumatizada ao subir ou descer de um trem [comboio] ou de um veículo ferrovi\
-          ário|||
+          V794|Condutor [motorista] traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente de trânsito|||
+          V795|Passageiro traumatizado em colisão com outros veículos e com veículos não\
+           especificados, a motor, em um acidente de trânsito|||
+          V796|Ocupante não especificado de um ônibus traumatizado em colisão com um outros\
+           veículos e com um veículos não especificados, a motor, em um acidente de trânsito|||
+          V798|Ocupante [ qualquer] de um ônibus traumatizado em outros acidentes de transporte\
+           especificados|||
+          V799|Ocupante [qualquer] de um ônibus traumatizado em um acidente de trânsito não\
+           especificado|||
+          V800|Queda ou ejeção de uma pessoa montada em animal ou ocupante de um veículo a tração\
+           animal em um acidente sem colisão|||
+          V801|Pessoa montada em animal ou ocupante de um veículo a tração animal traumatizado em\
+           colisão com um pedestre ou um animal|||
+          V802|Pessoa montada em animal ou ocupante de um veículo a tração animal traumatizado em\
+           colisão com um veículo a pedal|||
+          V803|Pessoa montada em animal ou ocupante de um veículo a tração animal traumatizado em\
+           colisão com um veículo a motor de duas ou três rodas|||
+          V804|Pessoa montada em animal ou ocupante de um veículo a tração animal traumatizado em\
+           colisão com um automóvel [carro], uma caminhonete, um veículo de transporte pesado ou um\
+           ônibus|||
+          V805|Pessoa montada em animal ou ocupante de um veículo a tração animal traumatizado em\
+           colisão com um outro veículo a motor especificado|||
+          V806|Pessoa montada em animal ou ocupante de um veículo a tração animal traumatizado em\
+           colisão com um trem [comboio] ou um veículo ferroviário|||
+          V807|Pessoa montada em animal ou ocupante de um veículo a tração animal traumatizado em\
+           colisão com um outro veículo não-motorizado|||
+          V808|Pessoa montada em animal ou ocupante de um veículo a tração animal traumatizado em\
+           colisão com um objeto fixo ou parado|||
+          V809|Pessoa montada em animal ou ocupante de um veículo a tração animal traumatizado em\
+           outros acidentes de transporte e em acidentes de transporte não especificados|||
+          V810|Ocupante de um trem [comboio] ou de um veículo ferroviário traumatizado em colisão\
+           com um veículo a motor em um acidente não-de-trânsito|||
+          V811|Ocupante de um trem [comboio] ou de um veículo ferroviário traumatizado em colisão\
+           com um veículo a motor em um acidente de trânsito|||
+          V812|Ocupante de um trem [comboio] ou de um veículo ferroviário traumatizado em colisão\
+           com ou atingido por material rodante|||
+          V813|Ocupante de um trem [comboio] ou de um veículo ferroviário traumatizado em colisão\
+           com outro objeto|||
+          V814|Pessoa traumatizada ao subir ou descer de um trem [comboio] ou de um veículo\
+           ferroviário|||
           V815|Ocupante de um trem [comboio] ou de um veículo ferroviário traumatizado devido a uma\
            queda no interior dos mesmos|||
           V816|Ocupante de um trem [comboio] ou de um veículo ferroviário traumatizado devido a uma\
            queda do trem ou do veículo ferroviário|||
-          V817|Ocupante de um trem [comboio] ou de um veículo ferroviário traumatizado em razão de \
-          um descarrilhamento sem colisão antecedente|||
-          V818|Ocupante de um trem [comboio] ou de um veículo ferroviário traumatizado em outro aci\
-          dente ferroviário especificado|||
-          V819|Ocupante de um trem [comboio] ou de um veículo ferroviário traumatizado em um aciden\
-          te ferroviário não especificado|||
-          V820|Ocupante de um bonde [carro elétrico] traumatizado em uma colisão com um veículo a m\
-          otor em um acidente não-de-trânsito|||
-          V821|Ocupante de um bonde [carro elétrico] traumatizado em uma colisão com um veículo a m\
-          otor em um acidente de trânsito|||
-          V822|Ocupante de um bonde [carro elétrico] traumatizado em uma colisão com ou atingido po\
-          r material rodante|||
-          V823|Ocupante de um bonde [carro elétrico] traumatizado em uma colisão com outro objeto|||
+          V817|Ocupante de um trem [comboio] ou de um veículo ferroviário traumatizado em razão de\
+           um descarrilhamento sem colisão antecedente|||
+          V818|Ocupante de um trem [comboio] ou de um veículo ferroviário traumatizado em outro\
+           acidente ferroviário especificado|||
+          V819|Ocupante de um trem [comboio] ou de um veículo ferroviário traumatizado em um\
+           acidente ferroviário não especificado|||
+          V820|Ocupante de um bonde [carro elétrico] traumatizado em uma colisão com um veículo a\
+           motor em um acidente não-de-trânsito|||
+          V821|Ocupante de um bonde [carro elétrico] traumatizado em uma colisão com um veículo a\
+           motor em um acidente de trânsito|||
+          V822|Ocupante de um bonde [carro elétrico] traumatizado em uma colisão com ou atingido\
+           por material rodante|||
+          V823|Ocupante de um bonde [carro elétrico] traumatizado em uma colisão com outro\
+           objeto|||
           V824|Pessoa traumatizada ao subir ou descer de um bonde [carro elétrico]|||
           V825|Ocupante de um bonde [carro elétrico] traumatizado devido a uma queda no interior do\
            mesmo|||
           V826|Ocupante de um bonde [carro elétrico] traumatizado devido a uma queda do mesmo|||
-          V827|Ocupante de um bonde [carro elétrico] traumatizado devido a um descarrilhamento sem \
-          colisão antecedente|||
+          V827|Ocupante de um bonde [carro elétrico] traumatizado devido a um descarrilhamento sem\
+           colisão antecedente|||
           V828|Ocupante de um bonde [carro elétrico] traumatizado em outros acidentes de transporte\
            especificados|||
-          V829|Ocupante de um bonde [carro elétrico] traumatizado em um acidente de trânsito não es\
-          pecificado|||
-          V830|Condutor [motorista] de um veículo especial a motor usado principalmente em áreas in\
-          dustrias traumatizado em um acidente de trânsito|||
-          V831|Passageiro de um veículo especial a motor usado principalmente em áreas industriais \
-          traumatizado em um acidente de trânsito|||
-          V832|Pessoa viajando no exterior de um veículo especial a motor usado principalmente em á\
-          reas industriais traumatizado em um acidente de trânsito|||
-          V833|Ocupante não especificado de um veículo especial a motor usado principalmente em áre\
-          as industriais traumatizado em um acidente de trânsito|||
-          V834|Pessoa traumatizada ao subir ou descer de um veículo especial a motor usado principa\
-          lmente em áreas industriais|||
-          V835|Condutor [motorista] de um veículo especial a motor usado principalmente em áreas in\
-          dustrias traumatizado em um acidente não-de-trânsito|||
-          V836|Passageiro de um veículo especial a motor usado principalmente em áreas industriais \
-          traumatizado em um acidente não-de-trânsito|||
-          V837|Pessoa viajando no exterior de um veículo especial a motor usado principalmente em á\
-          reas industriais traumatizado em um acidente não-de-trânsito|||
-          V839|Ocupante não especificado de um veículo especial a motor usado principalmente em áre\
-          as industriais traumatizado em um acidente não-de-trânsito|||
-          V840|Condutor [motorista] de um veículo especial a motor de uso essencialmente agrícola t\
-          raumatizado em um acidente de trânsito|||
-          V841|Passageiro de um veículo especial a motor de uso essencialmente agrícola traumatizad\
-          o em um acidente de trânsito|||
-          V842|Pessoa viajando no exterior de um veículo especial a motor de uso essencialmente agr\
-          ícola traumatizado em um acidente de trânsito|||
-          V843|Ocupante não especificado de um veículo especial a motor de uso essencialmente agríc\
-          ola traumatizado em um acidente de trânsito|||
-          V844|Pessoa traumatizado ao subir ou descer de um veículo especial a motor de uso essenci\
-          almente agrícola|||
-          V845|Condutor [motorista] de um veículo especial a motor de uso essencialmente agrícola t\
-          raumatizado em um acidente não-de-trânsito|||
-          V846|Passageiro de um veículo especial a motor de uso essencialmente agrícola traumatizad\
-          o em um acidente não-de-trânsito|||
-          V847|Pessoa viajando no exterior de um veículo especial a motor de uso essencialmente agr\
-          ícola traumatizado em um acidente não-de-trânsito|||
-          V849|Ocupante não especificado de um veículo especial a motor de uso essencialmente agríc\
-          ola traumatizada em um acidente não-de-trânsito|||
-          V850|Condutor [motorista] de um veículo a motor especial de construções traumatizado em u\
-          m acidente de trânsito|||
+          V829|Ocupante de um bonde [carro elétrico] traumatizado em um acidente de trânsito não\
+           especificado|||
+          V830|Condutor [motorista] de um veículo especial a motor usado principalmente em áreas\
+           industrias traumatizado em um acidente de trânsito|||
+          V831|Passageiro de um veículo especial a motor usado principalmente em áreas industriais\
+           traumatizado em um acidente de trânsito|||
+          V832|Pessoa viajando no exterior de um veículo especial a motor usado principalmente em\
+           áreas industriais traumatizado em um acidente de trânsito|||
+          V833|Ocupante não especificado de um veículo especial a motor usado principalmente em\
+           áreas industriais traumatizado em um acidente de trânsito|||
+          V834|Pessoa traumatizada ao subir ou descer de um veículo especial a motor usado\
+           principalmente em áreas industriais|||
+          V835|Condutor [motorista] de um veículo especial a motor usado principalmente em áreas\
+           industrias traumatizado em um acidente não-de-trânsito|||
+          V836|Passageiro de um veículo especial a motor usado principalmente em áreas industriais\
+           traumatizado em um acidente não-de-trânsito|||
+          V837|Pessoa viajando no exterior de um veículo especial a motor usado principalmente em\
+           áreas industriais traumatizado em um acidente não-de-trânsito|||
+          V839|Ocupante não especificado de um veículo especial a motor usado principalmente em\
+           áreas industriais traumatizado em um acidente não-de-trânsito|||
+          V840|Condutor [motorista] de um veículo especial a motor de uso essencialmente agrícola\
+           traumatizado em um acidente de trânsito|||
+          V841|Passageiro de um veículo especial a motor de uso essencialmente agrícola\
+           traumatizado em um acidente de trânsito|||
+          V842|Pessoa viajando no exterior de um veículo especial a motor de uso essencialmente\
+           agrícola traumatizado em um acidente de trânsito|||
+          V843|Ocupante não especificado de um veículo especial a motor de uso essencialmente\
+           agrícola traumatizado em um acidente de trânsito|||
+          V844|Pessoa traumatizado ao subir ou descer de um veículo especial a motor de uso\
+           essencialmente agrícola|||
+          V845|Condutor [motorista] de um veículo especial a motor de uso essencialmente agrícola\
+           traumatizado em um acidente não-de-trânsito|||
+          V846|Passageiro de um veículo especial a motor de uso essencialmente agrícola\
+           traumatizado em um acidente não-de-trânsito|||
+          V847|Pessoa viajando no exterior de um veículo especial a motor de uso essencialmente\
+           agrícola traumatizado em um acidente não-de-trânsito|||
+          V849|Ocupante não especificado de um veículo especial a motor de uso essencialmente\
+           agrícola traumatizada em um acidente não-de-trânsito|||
+          V850|Condutor [motorista] de um veículo a motor especial de construções traumatizado em\
+           um acidente de trânsito|||
           V851|Passageiro de um veículo a motor especial de construções traumatizado em um acidente\
            de trânsito|||
-          V852|Pessoa viajando no exterior de um veículo a motor especial de construções traumatiza\
-          do em um acidente de trânsito|||
+          V852|Pessoa viajando no exterior de um veículo a motor especial de construções\
+           traumatizado em um acidente de trânsito|||
           V853|Ocupante não especificado de um veículo a motor especial de construções traumatizado\
            em um acidente de trânsito|||
-          V854|Pessoa traumatizada ao subir ou descer de um veículo a motor especial de construções\
-          |||
-          V855|Condutor [motorista] de um veículo a motor especial de construções traumatizado em u\
-          m acidente não-de-trânsito|||
+          V854|Pessoa traumatizada ao subir ou descer de um veículo a motor especial de\
+           construções|||
+          V855|Condutor [motorista] de um veículo a motor especial de construções traumatizado em\
+           um acidente não-de-trânsito|||
           V856|Passageiro de um veículo a motor especial de construções traumatizado em um acidente\
            não-de-trânsito|||
-          V857|Pessoa viajando no exterior de um veículo a motor especial de construções traumatiza\
-          do em um acidente não-de-trânsito|||
+          V857|Pessoa viajando no exterior de um veículo a motor especial de construções\
+           traumatizado em um acidente não-de-trânsito|||
           V859|Ocupante não especificado de um veículo a motor especial de construções traumatizado\
            em um acidente não-de-trânsito|||
-          V860|Condutor [motorista] de um veículo especial para qualquer terreno ou de outro veícul\
-          o a motor projetado essencialmente para uso não em via pública, traumatizado em um aciden\
-          te de trânsito|||
-          V861|Passageiro de um veículo especial para qualquer terreno ou de outro veículo a motor \
-          projetado essencialmente para uso não em via pública, traumatizado em um acidente de trân\
-          sito|||
+          V860|Condutor [motorista] de um veículo especial para qualquer terreno ou de outro\
+           veículo a motor projetado essencialmente para uso não em via pública, traumatizado em um\
+           acidente de trânsito|||
+          V861|Passageiro de um veículo especial para qualquer terreno ou de outro veículo a motor\
+           projetado essencialmente para uso não em via pública, traumatizado em um acidente de\
+           trânsito|||
           V862|Pessoa viajando no exterior de um veículo especial para qualquer terreno ou de outro\
            veículo a motor projetado essencialmente para uso não em via pública, traumatizado em um\
            acidente de trânsito|||
-          V863|Ocupante não especificado de um veículo especial para qualquer terreno ou de outro v\
-          eículo a motor projetado essencialmente para uso não em via pública traumatizado em um ac\
-          idente de trânsito|||
-          V864|Pessoa traumatizada ao subir ou descer de um veículo especial para qualquer terreno \
-          ou de outro veículo a motor projetado essencialmente para uso não em via pública|||
-          V865|Condutor [motorista] de um veículo especial para qualquer terreno ou de outro veícul\
-          o a motor projetado essencialmente para uso não em via pública traumatizado em um acident\
-          e não-de-trânsito|||
-          V866|Passageiro de um veículo especial para qualquer terreno ou de outro veículo a motor \
-          projetado essencialmente para uso não em via pública traumatizado em um acidente não-de-t\
-          rânsito|||
+          V863|Ocupante não especificado de um veículo especial para qualquer terreno ou de outro\
+           veículo a motor projetado essencialmente para uso não em via pública traumatizado em um\
+           acidente de trânsito|||
+          V864|Pessoa traumatizada ao subir ou descer de um veículo especial para qualquer terreno\
+           ou de outro veículo a motor projetado essencialmente para uso não em via pública|||
+          V865|Condutor [motorista] de um veículo especial para qualquer terreno ou de outro\
+           veículo a motor projetado essencialmente para uso não em via pública traumatizado em um\
+           acidente não-de-trânsito|||
+          V866|Passageiro de um veículo especial para qualquer terreno ou de outro veículo a motor\
+           projetado essencialmente para uso não em via pública traumatizado em um acidente\
+           não-de-trânsito|||
           V867|Pessoa viajando no exterior de um veículo especial para qualquer terreno ou de outro\
-           veículo a motor projetado essencialmente para uso não em via pública traumatizado em um \
-          acidente não-de-trânsito|||
-          V869|Ocupante não especificado de um veículo especial para qualquer terreno ou de outro v\
-          eículo a motor projetado essencialmente para uso não em via pública traumatizado em um ac\
-          idente não-de-trânsito|||
-          V870|Pessoa traumatizada em uma colisão entre um automóvel [carro] e um veículo a motor d\
-          e duas ou três rodas (acidente de trânsito)|||
-          V871|Pessoa traumatizada em uma colisão entre outro veículo a motor e um veículo a motor \
-          de duas ou três rodas (acidente de trânsito)|||
-          V872|Pessoa traumatizada em uma colisão entre um automóvel [carro] e uma caminhonete (aci\
-          dente de trânsito)|||
-          V873|Pessoa traumatizada em uma colisão entre um automóvel [carro] e um ônibus (acidente \
-          de trânsito)|||
-          V874|Pessoa traumatizada em uma colisão entre um automóvel [carro] e um veículo de transp\
-          orte pesado (acidente de trânsito)|||
+           veículo a motor projetado essencialmente para uso não em via pública traumatizado em um\
+           acidente não-de-trânsito|||
+          V869|Ocupante não especificado de um veículo especial para qualquer terreno ou de outro\
+           veículo a motor projetado essencialmente para uso não em via pública traumatizado em um\
+           acidente não-de-trânsito|||
+          V870|Pessoa traumatizada em uma colisão entre um automóvel [carro] e um veículo a motor\
+           de duas ou três rodas (acidente de trânsito)|||
+          V871|Pessoa traumatizada em uma colisão entre outro veículo a motor e um veículo a motor\
+           de duas ou três rodas (acidente de trânsito)|||
+          V872|Pessoa traumatizada em uma colisão entre um automóvel [carro] e uma caminhonete\
+           (acidente de trânsito)|||
+          V873|Pessoa traumatizada em uma colisão entre um automóvel [carro] e um ônibus (acidente\
+           de trânsito)|||
+          V874|Pessoa traumatizada em uma colisão entre um automóvel [carro] e um veículo de\
+           transporte pesado (acidente de trânsito)|||
           V875|Pessoa traumatizada em uma colisão entre um veículo de transporte pesado e um ônibus\
            (acidente de trânsito)|||
-          V876|Pessoa traumatizada em uma colisão entre um trem ou um veículo ferroviário e um auto\
-          móvel [carro] (acidente de trânsito)|||
-          V877|Pessoa traumatizada em uma colisão entre outros veículos a motor especificados (acid\
-          ente de trânsito)|||
-          V878|Pessoa traumatizada em outros acidentes de transporte especificados com veículo a mo\
-          tor, sem colisão (acidente de trânsito)|||
-          V879|Pessoa traumatizada em outros acidentes de transporte especificados (com colisão) (s\
-          em colisão) envolvendo um veículo não-motorizado (acidente de trânsito)|||
-          V880|Pessoa traumatizada em uma colisão entre um automóvel [carro] e um veículo a motor d\
-          e duas ou três rodas, não-de-trânsito|||
-          V881|Pessoa traumatizada em uma colisão entre outro veículo a motor e um veículo a motor \
-          de duas ou três rodas, não-de-trânsito|||
-          V882|Pessoa traumatizada em uma colisão entre um automóvel [carro] e uma caminhonete, não\
-          -de-trânsito|||
-          V883|Pessoa traumatizada em uma colisão entre um automóvel [carro] e um ônibus, não-de-tr\
-          ânsito|||
-          V884|Pessoa traumatizada em uma colisão entre um automóvel [carro] e um veículo de transp\
-          orte pesado, não-de-trânsito|||
-          V885|Pessoa traumatizada em uma colisão entre um veículo de transporte pesado e um ônibus\
-          , não-de-trânsito|||
-          V886|Pessoa traumatizada em uma colisão entre um trem ou um veículo ferroviário e um auto\
-          móvel [carro], não-de-trânsito|||
-          V887|Pessoa traumatizada em uma colisão entre outros veículos a motor especificados, não-\
-          de-trânsito|||
-          V888|Pessoa traumatizada em outros acidentes de transporte especificados, com um veículo \
-          a motor, sem colisão, não-de-trânsito|||
-          V889|Pessoa traumatizada em outros acidente de transporte especificados (com colisão) (se\
-          m colisão), envolvendo um veículo não-motorizado, não-de-trânsito|||
-          V890|Pessoa traumatizada em um acidente com um veículo a motor não especificado, não-de-t\
-          rânsito|||
-          V891|Pessoa traumatizada em um acidente com veículo não-motorizado, não especificado, não\
-          -de-trânsito|||
-          V892|Pessoa traumatizada em um acidente de trânsito com um veículo a motor não especifica\
-          do|||
-          V893|Pessoa traumatizado em um acidente de trânsito com um veículo não-motorizado, não es\
-          pecificado|||
+          V876|Pessoa traumatizada em uma colisão entre um trem ou um veículo ferroviário e um\
+           automóvel [carro] (acidente de trânsito)|||
+          V877|Pessoa traumatizada em uma colisão entre outros veículos a motor especificados\
+           (acidente de trânsito)|||
+          V878|Pessoa traumatizada em outros acidentes de transporte especificados com veículo a\
+           motor, sem colisão (acidente de trânsito)|||
+          V879|Pessoa traumatizada em outros acidentes de transporte especificados (com colisão)\
+           (sem colisão) envolvendo um veículo não-motorizado (acidente de trânsito)|||
+          V880|Pessoa traumatizada em uma colisão entre um automóvel [carro] e um veículo a motor\
+           de duas ou três rodas, não-de-trânsito|||
+          V881|Pessoa traumatizada em uma colisão entre outro veículo a motor e um veículo a motor\
+           de duas ou três rodas, não-de-trânsito|||
+          V882|Pessoa traumatizada em uma colisão entre um automóvel [carro] e uma caminhonete,\
+           não-de-trânsito|||
+          V883|Pessoa traumatizada em uma colisão entre um automóvel [carro] e um ônibus,\
+           não-de-trânsito|||
+          V884|Pessoa traumatizada em uma colisão entre um automóvel [carro] e um veículo de\
+           transporte pesado, não-de-trânsito|||
+          V885|Pessoa traumatizada em uma colisão entre um veículo de transporte pesado e um\
+           ônibus, não-de-trânsito|||
+          V886|Pessoa traumatizada em uma colisão entre um trem ou um veículo ferroviário e um\
+           automóvel [carro], não-de-trânsito|||
+          V887|Pessoa traumatizada em uma colisão entre outros veículos a motor especificados,\
+           não-de-trânsito|||
+          V888|Pessoa traumatizada em outros acidentes de transporte especificados, com um veículo\
+           a motor, sem colisão, não-de-trânsito|||
+          V889|Pessoa traumatizada em outros acidente de transporte especificados (com colisão)\
+           (sem colisão), envolvendo um veículo não-motorizado, não-de-trânsito|||
+          V890|Pessoa traumatizada em um acidente com um veículo a motor não especificado,\
+           não-de-trânsito|||
+          V891|Pessoa traumatizada em um acidente com veículo não-motorizado, não especificado,\
+           não-de-trânsito|||
+          V892|Pessoa traumatizada em um acidente de trânsito com um veículo a motor não\
+           especificado|||
+          V893|Pessoa traumatizado em um acidente de trânsito com um veículo não-motorizado, não\
+           especificado|||
           V899|Pessoa traumatizada em um acidente com um veículo não especificado|||
           V900|Acidente com embarcação causando afogamento e submersão - navio mercante|||
           V901|Acidente com embarcação causando afogamento e submersão - navio de passageiros|||
           V902|Acidente com embarcação causando afogamento e submersão - barco de pesca|||
-          V903|Acidente com embarcação causando afogamento e submersão - outras embarcações a motor\
-          |||
+          V903|Acidente com embarcação causando afogamento e submersão - outras embarcações a\
+           motor|||
           V904|Acidente com embarcação causando afogamento e submersão - barco a vela|||
           V905|Acidente com embarcação causando afogamento e submersão - caiaque ou canoa|||
-          V906|Acidente com embarcação causando afogamento e submersão - bote inflável (sem motor)|\
-          ||
+          V906|Acidente com embarcação causando afogamento e submersão - bote inflável (sem\
+           motor)|||
           V907|Acidente com embarcação causando afogamento e submersão - esqui aquático|||
-          V908|Acidente com embarcação causando afogamento e submersão - outras embarcações sem mot\
-          or|||
-          V909|Acidente com embarcação causando afogamento e submersão - embarcação não especificad\
-          a|||
+          V908|Acidente com embarcação causando afogamento e submersão - outras embarcações sem\
+           motor|||
+          V909|Acidente com embarcação causando afogamento e submersão - embarcação não\
+           especificada|||
           V910|Acidente com embarcação causando outro tipo de traumatismo - navio mercante|||
           V911|Acidente com embarcação causando outro tipo de traumatismo - navio de passageiros|||
           V912|Acidente com embarcação causando outro tipo de traumatismo - barco de pesca|||
-          V913|Acidente com embarcação causando outro tipo de traumatismo - outras embarcações a mo\
-          tor|||
+          V913|Acidente com embarcação causando outro tipo de traumatismo - outras embarcações a\
+           motor|||
           V914|Acidente com embarcação causando outro tipo de traumatismo - barco a vela|||
           V915|Acidente com embarcação causando outro tipo de traumatismo - caiaque ou canoa|||
-          V916|Acidente com embarcação causando outro tipo de traumatismo - bote inflável (sem moto\
-          r)|||
+          V916|Acidente com embarcação causando outro tipo de traumatismo - bote inflável (sem\
+           motor)|||
           V917|Acidente com embarcação causando outro tipo de traumatismo - esqui aquático|||
-          V918|Acidente com embarcação causando outro tipo de traumatismo - outras embarcações sem \
-          motor|||
-          V919|Acidente com embarcação causando outro tipo de traumatismo - embarcação não especifi\
-          cada|||
-          V920|Afogamento e submersão relacionados com transporte por água sem acidente com a embar\
-          cação - navio mercante|||
-          V921|Afogamento e submersão relacionados com transporte por água sem acidente com a embar\
-          cação - navio de passageiros|||
-          V922|Afogamento e submersão relacionados com transporte por água sem acidente com a embar\
-          cação - barco de pesca|||
-          V923|Afogamento e submersão relacionados com transporte por água sem acidente com a embar\
-          cação - outras embarcações a motor|||
-          V924|Afogamento e submersão relacionados com transporte por água sem acidente com a embar\
-          cação - barco a vela|||
-          V925|Afogamento e submersão relacionados com transporte por água sem acidente com a embar\
-          cação - caiaque ou canoa|||
-          V926|Afogamento e submersão relacionados com transporte por água sem acidente com a embar\
-          cação - bote inflável (sem motor)|||
-          V927|Afogamento e submersão relacionados com transporte por água sem acidente com a embar\
-          cação - esqui aquático|||
-          V928|Afogamento e submersão relacionados com transporte por água sem acidente com a embar\
-          cação - outras embarcações sem motor|||
-          V929|Afogamento e submersão relacionados com transporte por água sem acidente com a embar\
-          cação - embarcação não especificada|||
-          V930|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando afogam\
-          ento ou submersão - navio mercante|||
-          V931|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando afogam\
-          ento ou submersão - navio de passageiros|||
-          V932|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando afogam\
-          ento ou submersão - barco de pesca|||
-          V933|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando afogam\
-          ento ou submersão - outras embarcações a motor|||
-          V934|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando afogam\
-          ento ou submersão - barco a vela|||
-          V935|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando afogam\
-          ento ou submersão - caiaque ou canoa|||
-          V936|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando afogam\
-          ento ou submersão - bote inflável (sem motor)|||
-          V937|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando afogam\
-          ento ou submersão - esqui aquático|||
-          V938|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando afogam\
-          ento ou submersão - outras embarcações sem motor|||
-          V939|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando afogam\
-          ento ou submersão - embarcação não especificada|||
+          V918|Acidente com embarcação causando outro tipo de traumatismo - outras embarcações sem\
+           motor|||
+          V919|Acidente com embarcação causando outro tipo de traumatismo - embarcação não\
+           especificada|||
+          V920|Afogamento e submersão relacionados com transporte por água sem acidente com a\
+           embarcação - navio mercante|||
+          V921|Afogamento e submersão relacionados com transporte por água sem acidente com a\
+           embarcação - navio de passageiros|||
+          V922|Afogamento e submersão relacionados com transporte por água sem acidente com a\
+           embarcação - barco de pesca|||
+          V923|Afogamento e submersão relacionados com transporte por água sem acidente com a\
+           embarcação - outras embarcações a motor|||
+          V924|Afogamento e submersão relacionados com transporte por água sem acidente com a\
+           embarcação - barco a vela|||
+          V925|Afogamento e submersão relacionados com transporte por água sem acidente com a\
+           embarcação - caiaque ou canoa|||
+          V926|Afogamento e submersão relacionados com transporte por água sem acidente com a\
+           embarcação - bote inflável (sem motor)|||
+          V927|Afogamento e submersão relacionados com transporte por água sem acidente com a\
+           embarcação - esqui aquático|||
+          V928|Afogamento e submersão relacionados com transporte por água sem acidente com a\
+           embarcação - outras embarcações sem motor|||
+          V929|Afogamento e submersão relacionados com transporte por água sem acidente com a\
+           embarcação - embarcação não especificada|||
+          V930|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando\
+           afogamento ou submersão - navio mercante|||
+          V931|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando\
+           afogamento ou submersão - navio de passageiros|||
+          V932|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando\
+           afogamento ou submersão - barco de pesca|||
+          V933|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando\
+           afogamento ou submersão - outras embarcações a motor|||
+          V934|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando\
+           afogamento ou submersão - barco a vela|||
+          V935|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando\
+           afogamento ou submersão - caiaque ou canoa|||
+          V936|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando\
+           afogamento ou submersão - bote inflável (sem motor)|||
+          V937|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando\
+           afogamento ou submersão - esqui aquático|||
+          V938|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando\
+           afogamento ou submersão - outras embarcações sem motor|||
+          V939|Acidente a bordo de uma embarcação, sem acidente da embarcação e não causando\
+           afogamento ou submersão - embarcação não especificada|||
           V940|Outros acidentes de transporte por água e os não especificados - navio mercante|||
-          V941|Outros acidentes de transporte por água e os não especificados - navio de passageiro\
-          s|||
+          V941|Outros acidentes de transporte por água e os não especificados - navio de\
+           passageiros|||
           V942|Outros acidentes de transporte por água e os não especificados - barco de pesca|||
-          V943|Outros acidentes de transporte por água e os não especificados - outras embarcações \
-          a motor|||
+          V943|Outros acidentes de transporte por água e os não especificados - outras embarcações\
+           a motor|||
           V944|Outros acidentes de transporte por água e os não especificados - barco a vela|||
           V945|Outros acidentes de transporte por água e os não especificados - caiaque ou canoa|||
-          V946|Outros acidentes de transporte por água e os não especificados - bote inflável (sem \
-          motor)|||
+          V946|Outros acidentes de transporte por água e os não especificados - bote inflável (sem\
+           motor)|||
           V947|Outros acidentes de transporte por água e os não especificados - esqui aquático|||
-          V948|Outros acidentes de transporte por água e os não especificados - outras embarcações \
-          sem motor|||
-          V949|Outros acidentes de transporte por água e os não especificados - embarcação não espe\
-          cificada|||
+          V948|Outros acidentes de transporte por água e os não especificados - outras embarcações\
+           sem motor|||
+          V949|Outros acidentes de transporte por água e os não especificados - embarcação não\
+           especificada|||
           V950|Acidente de helicóptero causando traumatismo a ocupante|||
           V951|Acidente de planador motorizado e ultraleve causando traumatismo a ocupante|||
-          V952|Acidente de outra aeronave de asa fixa de uso particular causando traumatismo a ocup\
-          ante|||
+          V952|Acidente de outra aeronave de asa fixa de uso particular causando traumatismo a\
+           ocupante|||
           V953|Acidente de aeronave de asa fixa de uso comercial causando traumatismo a ocupante|||
           V954|Acidente de nave espacial causando traumatismo a ocupante|||
           V958|Outros acidente de aeronaves causando traumatismo a ocupante|||
@@ -10852,10 +10910,10 @@ final class Cid10Cid10Data {
           V961|Acidente de asa delta causando traumatismo a ocupante|||
           V962|Acidente de planador (não-motorizado) causando traumatismo a ocupante|||
           V968|Outros acidentes de aeronaves não-motorizadas causando traumatismo a ocupante|||
-          V969|Acidente não especificado de aeronave não-motorizada causando traumatismo a ocupante\
-          |||
-          V970|Ocupante de uma aeronave traumatizado em outros acidentes de transporte aéreo especi\
-          ficados|||
+          V969|Acidente não especificado de aeronave não-motorizada causando traumatismo a\
+           ocupante|||
+          V970|Ocupante de uma aeronave traumatizado em outros acidentes de transporte aéreo\
+           especificados|||
           V971|Pessoa traumatizada ao embarcar em ou desembarcar de uma aeronave|||
           V972|Paraquedista traumatizado em acidente de transporte aéreo|||
           V973|Pessoa em terra traumatizada em acidente de transporte aéreo|||
@@ -10864,103 +10922,104 @@ final class Cid10Cid10Data {
           V99|Acidente de transporte não especificado|||
           W000|Queda no mesmo nível envolvendo gelo e neve - residência|||
           W001|Queda no mesmo nível envolvendo gelo e neve - habitação coletiva|||
-          W002|Queda no mesmo nível envolvendo gelo e neve - escolas, outras instituições e áreas d\
-          e administração pública|||
-          W003|Queda no mesmo nível envolvendo gelo e neve - área para a prática de esportes e atle\
-          tismo|||
+          W002|Queda no mesmo nível envolvendo gelo e neve - escolas, outras instituições e áreas\
+           de administração pública|||
+          W003|Queda no mesmo nível envolvendo gelo e neve - área para a prática de esportes e\
+           atletismo|||
           W004|Queda no mesmo nível envolvendo gelo e neve - rua e estrada|||
           W005|Queda no mesmo nível envolvendo gelo e neve - áreas de comércio e de serviços|||
           W006|Queda no mesmo nível envolvendo gelo e neve - áreas industriais e em construção|||
           W007|Queda no mesmo nível envolvendo gelo e neve - fazenda|||
           W008|Queda no mesmo nível envolvendo gelo e neve - outros locais especificados|||
           W009|Queda no mesmo nível envolvendo gelo e neve - local não especificado|||
-          W010|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] - residê\
-          ncia|||
-          W011|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] - habita\
-          ção coletiva|||
-          W012|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] - escola\
-          s, outras instituições e áreas de administração pública|||
-          W013|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] - área p\
-          ara a prática de esportes e atletismo|||
-          W014|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] - rua e \
-          estrada|||
-          W015|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] - áreas \
-          de comércio e de serviços|||
-          W016|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] - áreas \
-          industriais e em construção|||
-          W017|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] - fazend\
-          a|||
+          W010|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] -\
+           residência|||
+          W011|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] -\
+           habitação coletiva|||
+          W012|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] -\
+           escolas, outras instituições e áreas de administração pública|||
+          W013|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] - área\
+           para a prática de esportes e atletismo|||
+          W014|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] - rua e\
+           estrada|||
+          W015|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] - áreas\
+           de comércio e de serviços|||
+          W016|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] - áreas\
+           industriais e em construção|||
+          W017|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] -\
+           fazenda|||
           W018|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] - outros\
            locais especificados|||
-          W019|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] - local \
-          não especificado|||
-          W020|Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de rodas - residênc\
-          ia|||
-          W021|Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de rodas - habitaçã\
-          o coletiva|||
+          W019|Queda no mesmo nível por escorregão, tropeção ou passos em falsos [traspés] - local\
+           não especificado|||
+          W020|Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de rodas -\
+           residência|||
+          W021|Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de rodas -\
+           habitação coletiva|||
           W022|Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de rodas - escolas,\
            outras instituições e áreas de administração pública|||
-          W023|Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de rodas - área par\
-          a a prática de esportes e atletismo|||
-          W024|Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de rodas - rua e es\
-          trada|||
+          W023|Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de rodas - área\
+           para a prática de esportes e atletismo|||
+          W024|Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de rodas - rua e\
+           estrada|||
           W025|Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de rodas - áreas de\
            comércio e de serviços|||
-          W026|Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de rodas - áreas in\
-          dustriais e em construção|||
-          W027|Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de rodas - fazenda|\
-          ||
-          W028|Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de rodas - outros l\
-          ocais especificados|||
-          W029|Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de rodas - local nã\
-          o especificado|||
+          W026|Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de rodas - áreas\
+           industriais e em construção|||
+          W027|Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de rodas -\
+           fazenda|||
+          W028|Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de rodas - outros\
+           locais especificados|||
+          W029|Queda envolvendo patins de rodas ou para gelo, esqui ou pranchas de rodas - local\
+           não especificado|||
           """,
           """
-          W030|Outras quedas no mesmo nível por colisão com ou empurrão por outra pessoa - residênc\
-          ia|||
-          W031|Outras quedas no mesmo nível por colisão com ou empurrão por outra pessoa - habitaçã\
-          o coletiva|||
+          W030|Outras quedas no mesmo nível por colisão com ou empurrão por outra pessoa -\
+           residência|||
+          W031|Outras quedas no mesmo nível por colisão com ou empurrão por outra pessoa -\
+           habitação coletiva|||
           W032|Outras quedas no mesmo nível por colisão com ou empurrão por outra pessoa - escolas,\
            outras instituições e áreas de administração pública|||
-          W033|Outras quedas no mesmo nível por colisão com ou empurrão por outra pessoa - área par\
-          a a prática de esportes e atletismo|||
-          W034|Outras quedas no mesmo nível por colisão com ou empurrão por outra pessoa - rua e es\
-          trada|||
+          W033|Outras quedas no mesmo nível por colisão com ou empurrão por outra pessoa - área\
+           para a prática de esportes e atletismo|||
+          W034|Outras quedas no mesmo nível por colisão com ou empurrão por outra pessoa - rua e\
+           estrada|||
           W035|Outras quedas no mesmo nível por colisão com ou empurrão por outra pessoa - áreas de\
            comércio e de serviços|||
-          W036|Outras quedas no mesmo nível por colisão com ou empurrão por outra pessoa - áreas in\
-          dustriais e em construção|||
-          W037|Outras quedas no mesmo nível por colisão com ou empurrão por outra pessoa - fazenda|\
-          ||
-          W038|Outras quedas no mesmo nível por colisão com ou empurrão por outra pessoa - outros l\
-          ocais especificados|||
-          W039|Outras quedas no mesmo nível por colisão com ou empurrão por outra pessoa - local nã\
-          o especificado|||
-          W040|Queda, enquanto estava sendo carregado ou apoiado por outra(s) pessoa(s) - residênci\
-          a|||
+          W036|Outras quedas no mesmo nível por colisão com ou empurrão por outra pessoa - áreas\
+           industriais e em construção|||
+          W037|Outras quedas no mesmo nível por colisão com ou empurrão por outra pessoa -\
+           fazenda|||
+          W038|Outras quedas no mesmo nível por colisão com ou empurrão por outra pessoa - outros\
+           locais especificados|||
+          W039|Outras quedas no mesmo nível por colisão com ou empurrão por outra pessoa - local\
+           não especificado|||
+          W040|Queda, enquanto estava sendo carregado ou apoiado por outra(s) pessoa(s) -\
+           residência|||
           W041|Queda, enquanto estava sendo carregado ou apoiado por outra(s) pessoa(s) - habitação\
            coletiva|||
-          W042|Queda, enquanto estava sendo carregado ou apoiado por outra(s) pessoa(s) - escolas, \
-          outras instituições e áreas de administração pública|||
+          W042|Queda, enquanto estava sendo carregado ou apoiado por outra(s) pessoa(s) - escolas,\
+           outras instituições e áreas de administração pública|||
           W043|Queda, enquanto estava sendo carregado ou apoiado por outra(s) pessoa(s) - área para\
            a prática de esportes e atletismo|||
-          W044|Queda, enquanto estava sendo carregado ou apoiado por outra(s) pessoa(s) - rua e est\
-          rada|||
-          W045|Queda, enquanto estava sendo carregado ou apoiado por outra(s) pessoa(s) - áreas de \
-          comércio e de serviços|||
-          W046|Queda, enquanto estava sendo carregado ou apoiado por outra(s) pessoa(s) - áreas ind\
-          ustriais e em construção|||
-          W047|Queda, enquanto estava sendo carregado ou apoiado por outra(s) pessoa(s) - fazenda|||
-          W048|Queda, enquanto estava sendo carregado ou apoiado por outra(s) pessoa(s) - outros lo\
-          cais especificados|||
+          W044|Queda, enquanto estava sendo carregado ou apoiado por outra(s) pessoa(s) - rua e\
+           estrada|||
+          W045|Queda, enquanto estava sendo carregado ou apoiado por outra(s) pessoa(s) - áreas de\
+           comércio e de serviços|||
+          W046|Queda, enquanto estava sendo carregado ou apoiado por outra(s) pessoa(s) - áreas\
+           industriais e em construção|||
+          W047|Queda, enquanto estava sendo carregado ou apoiado por outra(s) pessoa(s) -\
+           fazenda|||
+          W048|Queda, enquanto estava sendo carregado ou apoiado por outra(s) pessoa(s) - outros\
+           locais especificados|||
           W049|Queda, enquanto estava sendo carregado ou apoiado por outra(s) pessoa(s) - local não\
            especificado|||
           W050|Queda envolvendo uma cadeira de rodas - residência|||
           W051|Queda envolvendo uma cadeira de rodas - habitação coletiva|||
-          W052|Queda envolvendo uma cadeira de rodas - escolas, outras instituições e áreas de admi\
-          nistração pública|||
-          W053|Queda envolvendo uma cadeira de rodas - área para a prática de esportes e atletismo|\
-          ||
+          W052|Queda envolvendo uma cadeira de rodas - escolas, outras instituições e áreas de\
+           administração pública|||
+          W053|Queda envolvendo uma cadeira de rodas - área para a prática de esportes e\
+           atletismo|||
           W054|Queda envolvendo uma cadeira de rodas - rua e estrada|||
           W055|Queda envolvendo uma cadeira de rodas - áreas de comércio e de serviços|||
           W056|Queda envolvendo uma cadeira de rodas - áreas industriais e em construção|||
@@ -10979,8 +11038,8 @@ final class Cid10Cid10Data {
           W069|Queda de um leito - local não especificado|||
           W070|Queda de uma cadeira - residência|||
           W071|Queda de uma cadeira - habitação coletiva|||
-          W072|Queda de uma cadeira - escolas, outras instituições e áreas de administração pública\
-          |||
+          W072|Queda de uma cadeira - escolas, outras instituições e áreas de administração\
+           pública|||
           W073|Queda de uma cadeira - área para a prática de esportes e atletismo|||
           W074|Queda de uma cadeira - rua e estrada|||
           W075|Queda de uma cadeira - áreas de comércio e de serviços|||
@@ -10990,8 +11049,8 @@ final class Cid10Cid10Data {
           W079|Queda de uma cadeira - local não especificado|||
           W080|Queda de outro tipo de mobília - residência|||
           W081|Queda de outro tipo de mobília - habitação coletiva|||
-          W082|Queda de outro tipo de mobília - escolas, outras instituições e áreas de administraç\
-          ão pública|||
+          W082|Queda de outro tipo de mobília - escolas, outras instituições e áreas de\
+           administração pública|||
           W083|Queda de outro tipo de mobília - área para a prática de esportes e atletismo|||
           W084|Queda de outro tipo de mobília - rua e estrada|||
           W085|Queda de outro tipo de mobília - áreas de comércio e de serviços|||
@@ -11001,10 +11060,10 @@ final class Cid10Cid10Data {
           W089|Queda de outro tipo de mobília - local não especificado|||
           W090|Queda envolvendo equipamento de "playground" - residência|||
           W091|Queda envolvendo equipamento de "playground" - habitação coletiva|||
-          W092|Queda envolvendo equipamento de "playground" - escolas, outras instituições e áreas \
-          de administração pública|||
-          W093|Queda envolvendo equipamento de "playground" - área para a prática de esportes e atl\
-          etismo|||
+          W092|Queda envolvendo equipamento de "playground" - escolas, outras instituições e áreas\
+           de administração pública|||
+          W093|Queda envolvendo equipamento de "playground" - área para a prática de esportes e\
+           atletismo|||
           W094|Queda envolvendo equipamento de "playground" - rua e estrada|||
           W095|Queda envolvendo equipamento de "playground" - áreas de comércio e de serviços|||
           W096|Queda envolvendo equipamento de "playground" - áreas industriais e em construção|||
@@ -11013,8 +11072,8 @@ final class Cid10Cid10Data {
           W099|Queda envolvendo equipamento de "playground" - local não especificado|||
           W100|Queda em ou de escadas ou degraus - residência|||
           W101|Queda em ou de escadas ou degraus - habitação coletiva|||
-          W102|Queda em ou de escadas ou degraus - escolas, outras instituições e áreas de administ\
-          ração pública|||
+          W102|Queda em ou de escadas ou degraus - escolas, outras instituições e áreas de\
+           administração pública|||
           W103|Queda em ou de escadas ou degraus - área para a prática de esportes e atletismo|||
           W104|Queda em ou de escadas ou degraus - rua e estrada|||
           W105|Queda em ou de escadas ou degraus - áreas de comércio e de serviços|||
@@ -11024,8 +11083,8 @@ final class Cid10Cid10Data {
           W109|Queda em ou de escadas ou degraus - local não especificado|||
           W110|Queda em ou de escadas de mão - residência|||
           W111|Queda em ou de escadas de mão - habitação coletiva|||
-          W112|Queda em ou de escadas de mão - escolas, outras instituições e áreas de administraçã\
-          o pública|||
+          W112|Queda em ou de escadas de mão - escolas, outras instituições e áreas de\
+           administração pública|||
           W113|Queda em ou de escadas de mão - área para a prática de esportes e atletismo|||
           W114|Queda em ou de escadas de mão - rua e estrada|||
           W115|Queda em ou de escadas de mão - áreas de comércio e de serviços|||
@@ -11035,8 +11094,8 @@ final class Cid10Cid10Data {
           W119|Queda em ou de escadas de mão - local não especificado|||
           W120|Queda em ou de um andaime - residência|||
           W121|Queda em ou de um andaime - habitação coletiva|||
-          W122|Queda em ou de um andaime - escolas, outras instituições e áreas de administração pú\
-          blica|||
+          W122|Queda em ou de um andaime - escolas, outras instituições e áreas de administração\
+           pública|||
           W123|Queda em ou de um andaime - área para a prática de esportes e atletismo|||
           W124|Queda em ou de um andaime - rua e estrada|||
           W125|Queda em ou de um andaime - áreas de comércio e de serviços|||
@@ -11046,18 +11105,18 @@ final class Cid10Cid10Data {
           W129|Queda em ou de um andaime - local não especificado|||
           W130|Queda de ou para fora de edifícios ou outras estruturas - residência|||
           W131|Queda de ou para fora de edifícios ou outras estruturas - habitação coletiva|||
-          W132|Queda de ou para fora de edifícios ou outras estruturas - escolas, outras instituiçõ\
-          es e áreas de administração pública|||
-          W133|Queda de ou para fora de edifícios ou outras estruturas - área para a prática de esp\
-          ortes e atletismo|||
+          W132|Queda de ou para fora de edifícios ou outras estruturas - escolas, outras\
+           instituições e áreas de administração pública|||
+          W133|Queda de ou para fora de edifícios ou outras estruturas - área para a prática de\
+           esportes e atletismo|||
           W134|Queda de ou para fora de edifícios ou outras estruturas - rua e estrada|||
-          W135|Queda de ou para fora de edifícios ou outras estruturas - áreas de comércio e de ser\
-          viços|||
-          W136|Queda de ou para fora de edifícios ou outras estruturas - áreas industriais e em con\
-          strução|||
+          W135|Queda de ou para fora de edifícios ou outras estruturas - áreas de comércio e de\
+           serviços|||
+          W136|Queda de ou para fora de edifícios ou outras estruturas - áreas industriais e em\
+           construção|||
           W137|Queda de ou para fora de edifícios ou outras estruturas - fazenda|||
-          W138|Queda de ou para fora de edifícios ou outras estruturas - outros locais especificado\
-          s|||
+          W138|Queda de ou para fora de edifícios ou outras estruturas - outros locais\
+           especificados|||
           W139|Queda de ou para fora de edifícios ou outras estruturas - local não especificado|||
           W140|Queda de árvore - residência|||
           W141|Queda de árvore - habitação coletiva|||
@@ -11079,30 +11138,30 @@ final class Cid10Cid10Data {
           W157|Queda de penhasco - fazenda|||
           W158|Queda de penhasco - outros locais especificados|||
           W159|Queda de penhasco - local não especificado|||
-          W160|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão \
-          - residência|||
-          W161|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão \
-          - habitação coletiva|||
-          W162|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão \
-          - escolas, outras instituições e áreas de administração pública|||
-          W163|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão \
-          - área para a prática de esportes e atletismo|||
-          W164|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão \
-          - rua e estrada|||
-          W165|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão \
-          - áreas de comércio e de serviços|||
-          W166|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão \
-          - áreas industriais e em construção|||
-          W167|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão \
-          - fazenda|||
-          W168|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão \
-          - outros locais especificados|||
-          W169|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão \
-          - local não especificado|||
+          W160|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão\
+           - residência|||
+          W161|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão\
+           - habitação coletiva|||
+          W162|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão\
+           - escolas, outras instituições e áreas de administração pública|||
+          W163|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão\
+           - área para a prática de esportes e atletismo|||
+          W164|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão\
+           - rua e estrada|||
+          W165|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão\
+           - áreas de comércio e de serviços|||
+          W166|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão\
+           - áreas industriais e em construção|||
+          W167|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão\
+           - fazenda|||
+          W168|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão\
+           - outros locais especificados|||
+          W169|Mergulho ou pulo na água causando outro traumatismo que não afogamento ou submersão\
+           - local não especificado|||
           W170|Outras quedas de um nível a outro - residência|||
           W171|Outras quedas de um nível a outro - habitação coletiva|||
-          W172|Outras quedas de um nível a outro - escolas, outras instituições e áreas de administ\
-          ração pública|||
+          W172|Outras quedas de um nível a outro - escolas, outras instituições e áreas de\
+           administração pública|||
           W173|Outras quedas de um nível a outro - área para a prática de esportes e atletismo|||
           W174|Outras quedas de um nível a outro - rua e estrada|||
           W175|Outras quedas de um nível a outro - áreas de comércio e de serviços|||
@@ -11123,8 +11182,8 @@ final class Cid10Cid10Data {
           W189|Outras quedas no mesmo nível - local não especificado|||
           W190|Queda sem especificação - residência|||
           W191|Queda sem especificação - habitação coletiva|||
-          W192|Queda sem especificação - escolas, outras instituições e áreas de administração públ\
-          ica|||
+          W192|Queda sem especificação - escolas, outras instituições e áreas de administração\
+           pública|||
           W193|Queda sem especificação - área para a prática de esportes e atletismo|||
           W194|Queda sem especificação - rua e estrada|||
           W195|Queda sem especificação - áreas de comércio e de serviços|||
@@ -11134,95 +11193,97 @@ final class Cid10Cid10Data {
           W199|Queda sem especificação - local não especificado|||
           W200|Impacto causado por objeto lançado, projetado ou em queda - residência|||
           W201|Impacto causado por objeto lançado, projetado ou em queda - habitação coletiva|||
-          W202|Impacto causado por objeto lançado, projetado ou em queda - escolas, outras institui\
-          ções e áreas de administração pública|||
-          W203|Impacto causado por objeto lançado, projetado ou em queda - área para a prática de e\
-          sportes e atletismo|||
+          W202|Impacto causado por objeto lançado, projetado ou em queda - escolas, outras\
+           instituições e áreas de administração pública|||
+          W203|Impacto causado por objeto lançado, projetado ou em queda - área para a prática de\
+           esportes e atletismo|||
           W204|Impacto causado por objeto lançado, projetado ou em queda - rua e estrada|||
-          W205|Impacto causado por objeto lançado, projetado ou em queda - áreas de comércio e de s\
-          erviços|||
-          W206|Impacto causado por objeto lançado, projetado ou em queda - áreas industriais e em c\
-          onstrução|||
+          W205|Impacto causado por objeto lançado, projetado ou em queda - áreas de comércio e de\
+           serviços|||
+          W206|Impacto causado por objeto lançado, projetado ou em queda - áreas industriais e em\
+           construção|||
           W207|Impacto causado por objeto lançado, projetado ou em queda - fazenda|||
-          W208|Impacto causado por objeto lançado, projetado ou em queda - outros locais especifica\
-          dos|||
-          W209|Impacto causado por objeto lançado, projetado ou em queda - local não especificado|||
+          W208|Impacto causado por objeto lançado, projetado ou em queda - outros locais\
+           especificados|||
+          W209|Impacto causado por objeto lançado, projetado ou em queda - local não\
+           especificado|||
           W210|Impacto acidental ativo ou passivo causado por equipamento esportivo - residência|||
-          W211|Impacto acidental ativo ou passivo causado por equipamento esportivo - habitação col\
-          etiva|||
-          W212|Impacto acidental ativo ou passivo causado por equipamento esportivo - escolas, outr\
-          as instituições e áreas de administração pública|||
-          W213|Impacto acidental ativo ou passivo causado por equipamento esportivo - área para a p\
-          rática de esportes e atletismo|||
-          W214|Impacto acidental ativo ou passivo causado por equipamento esportivo - rua e estrada\
-          |||
-          W215|Impacto acidental ativo ou passivo causado por equipamento esportivo - áreas de comé\
-          rcio e de serviços|||
-          W216|Impacto acidental ativo ou passivo causado por equipamento esportivo - áreas industr\
-          iais e em construção|||
+          W211|Impacto acidental ativo ou passivo causado por equipamento esportivo - habitação\
+           coletiva|||
+          W212|Impacto acidental ativo ou passivo causado por equipamento esportivo - escolas,\
+           outras instituições e áreas de administração pública|||
+          W213|Impacto acidental ativo ou passivo causado por equipamento esportivo - área para a\
+           prática de esportes e atletismo|||
+          W214|Impacto acidental ativo ou passivo causado por equipamento esportivo - rua e\
+           estrada|||
+          W215|Impacto acidental ativo ou passivo causado por equipamento esportivo - áreas de\
+           comércio e de serviços|||
+          W216|Impacto acidental ativo ou passivo causado por equipamento esportivo - áreas\
+           industriais e em construção|||
           W217|Impacto acidental ativo ou passivo causado por equipamento esportivo - fazenda|||
           W218|Impacto acidental ativo ou passivo causado por equipamento esportivo - outros locais\
            especificados|||
-          W219|Impacto acidental ativo ou passivo causado por equipamento esportivo - local não esp\
-          ecificado|||
+          W219|Impacto acidental ativo ou passivo causado por equipamento esportivo - local não\
+           especificado|||
           W220|Impacto acidental ativo ou passivo causado por outros objetos - residência|||
-          W221|Impacto acidental ativo ou passivo causado por outros objetos - habitação coletiva|||
-          W222|Impacto acidental ativo ou passivo causado por outros objetos - escolas, outras inst\
-          ituições e áreas de administração pública|||
-          W223|Impacto acidental ativo ou passivo causado por outros objetos - área para a prática \
-          de esportes e atletismo|||
+          W221|Impacto acidental ativo ou passivo causado por outros objetos - habitação\
+           coletiva|||
+          W222|Impacto acidental ativo ou passivo causado por outros objetos - escolas, outras\
+           instituições e áreas de administração pública|||
+          W223|Impacto acidental ativo ou passivo causado por outros objetos - área para a prática\
+           de esportes e atletismo|||
           W224|Impacto acidental ativo ou passivo causado por outros objetos - rua e estrada|||
-          W225|Impacto acidental ativo ou passivo causado por outros objetos - áreas de comércio e \
-          de serviços|||
-          W226|Impacto acidental ativo ou passivo causado por outros objetos - áreas industriais e \
-          em construção|||
+          W225|Impacto acidental ativo ou passivo causado por outros objetos - áreas de comércio e\
+           de serviços|||
+          W226|Impacto acidental ativo ou passivo causado por outros objetos - áreas industriais e\
+           em construção|||
           W227|Impacto acidental ativo ou passivo causado por outros objetos - fazenda|||
-          W228|Impacto acidental ativo ou passivo causado por outros objetos - outros locais especi\
-          ficados|||
-          W229|Impacto acidental ativo ou passivo causado por outros objetos - local não especifica\
-          do|||
+          W228|Impacto acidental ativo ou passivo causado por outros objetos - outros locais\
+           especificados|||
+          W229|Impacto acidental ativo ou passivo causado por outros objetos - local não\
+           especificado|||
           W230|Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos - residência|||
-          W231|Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos - habitação col\
-          etiva|||
-          W232|Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos - escolas, outr\
-          as instituições e áreas de administração pública|||
-          W233|Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos - área para a p\
-          rática de esportes e atletismo|||
-          W234|Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos - rua e estrada\
-          |||
-          W235|Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos - áreas de comé\
-          rcio e de serviços|||
-          W236|Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos - áreas industr\
-          iais e em construção|||
+          W231|Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos - habitação\
+           coletiva|||
+          W232|Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos - escolas,\
+           outras instituições e áreas de administração pública|||
+          W233|Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos - área para a\
+           prática de esportes e atletismo|||
+          W234|Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos - rua e\
+           estrada|||
+          W235|Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos - áreas de\
+           comércio e de serviços|||
+          W236|Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos - áreas\
+           industriais e em construção|||
           W237|Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos - fazenda|||
           W238|Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos - outros locais\
            especificados|||
-          W239|Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos - local não esp\
-          ecificado|||
-          W240|Contato com elevadores e instrumentos de transmissão, não classificados em outra par\
-          te - residência|||
-          W241|Contato com elevadores e instrumentos de transmissão, não classificados em outra par\
-          te - habitação coletiva|||
-          W242|Contato com elevadores e instrumentos de transmissão, não classificados em outra par\
-          te - escolas, outras instituições e áreas de administração pública|||
-          W243|Contato com elevadores e instrumentos de transmissão, não classificados em outra par\
-          te - área para a prática de esportes e atletismo|||
-          W244|Contato com elevadores e instrumentos de transmissão, não classificados em outra par\
-          te - rua e estrada|||
-          W245|Contato com elevadores e instrumentos de transmissão, não classificados em outra par\
-          te - áreas de comércio e de serviços|||
-          W246|Contato com elevadores e instrumentos de transmissão, não classificados em outra par\
-          te - áreas industriais e em construção|||
-          W247|Contato com elevadores e instrumentos de transmissão, não classificados em outra par\
-          te - fazenda|||
-          W248|Contato com elevadores e instrumentos de transmissão, não classificados em outra par\
-          te - outros locais especificados|||
-          W249|Contato com elevadores e instrumentos de transmissão, não classificados em outra par\
-          te - local não especificado|||
+          W239|Apertado, colhido, comprimido ou esmagado dentro de ou entre objetos - local não\
+           especificado|||
+          W240|Contato com elevadores e instrumentos de transmissão, não classificados em outra\
+           parte - residência|||
+          W241|Contato com elevadores e instrumentos de transmissão, não classificados em outra\
+           parte - habitação coletiva|||
+          W242|Contato com elevadores e instrumentos de transmissão, não classificados em outra\
+           parte - escolas, outras instituições e áreas de administração pública|||
+          W243|Contato com elevadores e instrumentos de transmissão, não classificados em outra\
+           parte - área para a prática de esportes e atletismo|||
+          W244|Contato com elevadores e instrumentos de transmissão, não classificados em outra\
+           parte - rua e estrada|||
+          W245|Contato com elevadores e instrumentos de transmissão, não classificados em outra\
+           parte - áreas de comércio e de serviços|||
+          W246|Contato com elevadores e instrumentos de transmissão, não classificados em outra\
+           parte - áreas industriais e em construção|||
+          W247|Contato com elevadores e instrumentos de transmissão, não classificados em outra\
+           parte - fazenda|||
+          W248|Contato com elevadores e instrumentos de transmissão, não classificados em outra\
+           parte - outros locais especificados|||
+          W249|Contato com elevadores e instrumentos de transmissão, não classificados em outra\
+           parte - local não especificado|||
           W250|Contato com vidro cortante - residência|||
           W251|Contato com vidro cortante - habitação coletiva|||
-          W252|Contato com vidro cortante - escolas, outras instituições e áreas de administração p\
-          ública|||
+          W252|Contato com vidro cortante - escolas, outras instituições e áreas de administração\
+           pública|||
           W253|Contato com vidro cortante - área para a prática de esportes e atletismo|||
           W254|Contato com vidro cortante - rua e estrada|||
           W255|Contato com vidro cortante - áreas de comércio e de serviços|||
@@ -11232,8 +11293,8 @@ final class Cid10Cid10Data {
           W259|Contato com vidro cortante - local não especificado|||
           W260|Contato com faca, espada e punhal - residência|||
           W261|Contato com faca, espada e punhal - habitação coletiva|||
-          W262|Contato com faca, espada e punhal - escolas, outras instituições e áreas de administ\
-          ração pública|||
+          W262|Contato com faca, espada e punhal - escolas, outras instituições e áreas de\
+           administração pública|||
           W263|Contato com faca, espada e punhal - área para a prática de esportes e atletismo|||
           W264|Contato com faca, espada e punhal - rua e estrada|||
           W265|Contato com faca, espada e punhal - áreas de comércio e de serviços|||
@@ -11243,10 +11304,10 @@ final class Cid10Cid10Data {
           W269|Contato com faca, espada e punhal - local não especificado|||
           W270|Contato com ferramentas manuais sem motor - residência|||
           W271|Contato com ferramentas manuais sem motor - habitação coletiva|||
-          W272|Contato com ferramentas manuais sem motor - escolas, outras instituições e áreas de \
-          administração pública|||
-          W273|Contato com ferramentas manuais sem motor - área para a prática de esportes e atleti\
-          smo|||
+          W272|Contato com ferramentas manuais sem motor - escolas, outras instituições e áreas de\
+           administração pública|||
+          W273|Contato com ferramentas manuais sem motor - área para a prática de esportes e\
+           atletismo|||
           W274|Contato com ferramentas manuais sem motor - rua e estrada|||
           W275|Contato com ferramentas manuais sem motor - áreas de comércio e de serviços|||
           W276|Contato com ferramentas manuais sem motor - áreas industriais e em construção|||
@@ -11254,10 +11315,10 @@ final class Cid10Cid10Data {
           W278|Contato com ferramentas manuais sem motor - outros locais especificados|||
           W279|Contato com ferramentas manuais sem motor - local não especificado|||
           W280|Contato com segadeira motorizada para cortar ou aparar a grama - residência|||
-          W281|Contato com segadeira motorizada para cortar ou aparar a grama - habitação coletiva|\
-          ||
-          W282|Contato com segadeira motorizada para cortar ou aparar a grama - escolas, outras ins\
-          tituições e áreas de administração pública|||
+          W281|Contato com segadeira motorizada para cortar ou aparar a grama - habitação\
+           coletiva|||
+          W282|Contato com segadeira motorizada para cortar ou aparar a grama - escolas, outras\
+           instituições e áreas de administração pública|||
           W283|Contato com segadeira motorizada para cortar ou aparar a grama - área para a prática\
            de esportes e atletismo|||
           W284|Contato com segadeira motorizada para cortar ou aparar a grama - rua e estrada|||
@@ -11266,34 +11327,34 @@ final class Cid10Cid10Data {
           W286|Contato com segadeira motorizada para cortar ou aparar a grama - áreas industriais e\
            em construção|||
           W287|Contato com segadeira motorizada para cortar ou aparar a grama - fazenda|||
-          W288|Contato com segadeira motorizada para cortar ou aparar a grama - outros locais espec\
-          ificados|||
-          W289|Contato com segadeira motorizada para cortar ou aparar a grama - local não especific\
-          ado|||
-          W290|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor - r\
-          esidência|||
-          W291|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor - h\
-          abitação coletiva|||
-          W292|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor - e\
-          scolas, outras instituições e áreas de administração pública|||
-          W293|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor - á\
-          rea para a prática de esportes e atletismo|||
-          W294|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor - r\
-          ua e estrada|||
-          W295|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor - á\
-          reas de comércio e de serviços|||
-          W296|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor - á\
-          reas industriais e em construção|||
-          W297|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor - f\
-          azenda|||
-          W298|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor - o\
-          utros locais especificados|||
-          W299|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor - l\
-          ocal não especificado|||
+          W288|Contato com segadeira motorizada para cortar ou aparar a grama - outros locais\
+           especificados|||
+          W289|Contato com segadeira motorizada para cortar ou aparar a grama - local não\
+           especificado|||
+          W290|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor -\
+           residência|||
+          W291|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor -\
+           habitação coletiva|||
+          W292|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor -\
+           escolas, outras instituições e áreas de administração pública|||
+          W293|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor -\
+           área para a prática de esportes e atletismo|||
+          W294|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor -\
+           rua e estrada|||
+          W295|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor -\
+           áreas de comércio e de serviços|||
+          W296|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor -\
+           áreas industriais e em construção|||
+          W297|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor -\
+           fazenda|||
+          W298|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor -\
+           outros locais especificados|||
+          W299|Contato com outros utensílios manuais e aparelhos domésticos equipados com motor -\
+           local não especificado|||
           W300|Contato com maquinaria agrícola - residência|||
           W301|Contato com maquinaria agrícola - habitação coletiva|||
-          W302|Contato com maquinaria agrícola - escolas, outras instituições e áreas de administra\
-          ção pública|||
+          W302|Contato com maquinaria agrícola - escolas, outras instituições e áreas de\
+           administração pública|||
           W303|Contato com maquinaria agrícola - área para a prática de esportes e atletismo|||
           W304|Contato com maquinaria agrícola - rua e estrada|||
           W305|Contato com maquinaria agrícola - áreas de comércio e de serviços|||
@@ -11303,23 +11364,23 @@ final class Cid10Cid10Data {
           W309|Contato com maquinaria agrícola - local não especificado|||
           W310|Contato com outras máquinas e com as não especificadas - residência|||
           W311|Contato com outras máquinas e com as não especificadas - habitação coletiva|||
-          W312|Contato com outras máquinas e com as não especificadas - escolas, outras instituiçõe\
-          s e áreas de administração pública|||
-          W313|Contato com outras máquinas e com as não especificadas - área para a prática de espo\
-          rtes e atletismo|||
+          W312|Contato com outras máquinas e com as não especificadas - escolas, outras\
+           instituições e áreas de administração pública|||
+          W313|Contato com outras máquinas e com as não especificadas - área para a prática de\
+           esportes e atletismo|||
           W314|Contato com outras máquinas e com as não especificadas - rua e estrada|||
-          W315|Contato com outras máquinas e com as não especificadas - áreas de comércio e de serv\
-          iços|||
-          W316|Contato com outras máquinas e com as não especificadas - áreas industriais e em cons\
-          trução|||
+          W315|Contato com outras máquinas e com as não especificadas - áreas de comércio e de\
+           serviços|||
+          W316|Contato com outras máquinas e com as não especificadas - áreas industriais e em\
+           construção|||
           W317|Contato com outras máquinas e com as não especificadas - fazenda|||
-          W318|Contato com outras máquinas e com as não especificadas - outros locais especificados\
-          |||
+          W318|Contato com outras máquinas e com as não especificadas - outros locais\
+           especificados|||
           W319|Contato com outras máquinas e com as não especificadas - local não especificado|||
           W320|Projétil de revólver - residência|||
           W321|Projétil de revólver - habitação coletiva|||
-          W322|Projétil de revólver - escolas, outras instituições e áreas de administração pública\
-          |||
+          W322|Projétil de revólver - escolas, outras instituições e áreas de administração\
+           pública|||
           W323|Projétil de revólver - área para a prática de esportes e atletismo|||
           W324|Projétil de revólver - rua e estrada|||
           W325|Projétil de revólver - áreas de comércio e de serviços|||
@@ -11329,37 +11390,38 @@ final class Cid10Cid10Data {
           W329|Projétil de revólver - local não especificado|||
           W330|Rifle, espingarda e armas de fogo de maior tamanho - residência|||
           W331|Rifle, espingarda e armas de fogo de maior tamanho - habitação coletiva|||
-          W332|Rifle, espingarda e armas de fogo de maior tamanho - escolas, outras instituições e \
-          áreas de administração pública|||
+          W332|Rifle, espingarda e armas de fogo de maior tamanho - escolas, outras instituições e\
+           áreas de administração pública|||
           W333|Rifle, espingarda e armas de fogo de maior tamanho - área para a prática de esportes\
            e atletismo|||
           W334|Rifle, espingarda e armas de fogo de maior tamanho - rua e estrada|||
-          W335|Rifle, espingarda e armas de fogo de maior tamanho - áreas de comércio e de serviços\
-          |||
-          W336|Rifle, espingarda e armas de fogo de maior tamanho - áreas industriais e em construç\
-          ão|||
+          W335|Rifle, espingarda e armas de fogo de maior tamanho - áreas de comércio e de\
+           serviços|||
+          W336|Rifle, espingarda e armas de fogo de maior tamanho - áreas industriais e em\
+           construção|||
           W337|Rifle, espingarda e armas de fogo de maior tamanho - fazenda|||
           W338|Rifle, espingarda e armas de fogo de maior tamanho - outros locais especificados|||
           W339|Rifle, espingarda e armas de fogo de maior tamanho - local não especificado|||
           W340|Projéteis de outras armas de fogo e das não especificadas - residência|||
           W341|Projéteis de outras armas de fogo e das não especificadas - habitação coletiva|||
-          W342|Projéteis de outras armas de fogo e das não especificadas - escolas, outras institui\
-          ções e áreas de administração pública|||
-          W343|Projéteis de outras armas de fogo e das não especificadas - área para a prática de e\
-          sportes e atletismo|||
+          W342|Projéteis de outras armas de fogo e das não especificadas - escolas, outras\
+           instituições e áreas de administração pública|||
+          W343|Projéteis de outras armas de fogo e das não especificadas - área para a prática de\
+           esportes e atletismo|||
           W344|Projéteis de outras armas de fogo e das não especificadas - rua e estrada|||
-          W345|Projéteis de outras armas de fogo e das não especificadas - áreas de comércio e de s\
-          erviços|||
-          W346|Projéteis de outras armas de fogo e das não especificadas - áreas industriais e em c\
-          onstrução|||
+          W345|Projéteis de outras armas de fogo e das não especificadas - áreas de comércio e de\
+           serviços|||
+          W346|Projéteis de outras armas de fogo e das não especificadas - áreas industriais e em\
+           construção|||
           W347|Projéteis de outras armas de fogo e das não especificadas - fazenda|||
-          W348|Projéteis de outras armas de fogo e das não especificadas - outros locais especifica\
-          dos|||
-          W349|Projéteis de outras armas de fogo e das não especificadas - local não especificado|||
+          W348|Projéteis de outras armas de fogo e das não especificadas - outros locais\
+           especificados|||
+          W349|Projéteis de outras armas de fogo e das não especificadas - local não\
+           especificado|||
           W350|Explosão ou ruptura de caldeira - residência|||
           W351|Explosão ou ruptura de caldeira - habitação coletiva|||
-          W352|Explosão ou ruptura de caldeira - escolas, outras instituições e áreas de administra\
-          ção pública|||
+          W352|Explosão ou ruptura de caldeira - escolas, outras instituições e áreas de\
+           administração pública|||
           W353|Explosão ou ruptura de caldeira - área para a prática de esportes e atletismo|||
           W354|Explosão ou ruptura de caldeira - rua e estrada|||
           W355|Explosão ou ruptura de caldeira - áreas de comércio e de serviços|||
@@ -11369,53 +11431,54 @@ final class Cid10Cid10Data {
           W359|Explosão ou ruptura de caldeira - local não especificado|||
           W360|Explosão ou ruptura de cilindro de gás - residência|||
           W361|Explosão ou ruptura de cilindro de gás - habitação coletiva|||
-          W362|Explosão ou ruptura de cilindro de gás - escolas, outras instituições e áreas de adm\
-          inistração pública|||
-          W363|Explosão ou ruptura de cilindro de gás - área para a prática de esportes e atletismo\
-          |||
+          W362|Explosão ou ruptura de cilindro de gás - escolas, outras instituições e áreas de\
+           administração pública|||
+          W363|Explosão ou ruptura de cilindro de gás - área para a prática de esportes e\
+           atletismo|||
           W364|Explosão ou ruptura de cilindro de gás - rua e estrada|||
           W365|Explosão ou ruptura de cilindro de gás - áreas de comércio e de serviços|||
           W366|Explosão ou ruptura de cilindro de gás - áreas industriais e em construção|||
           W367|Explosão ou ruptura de cilindro de gás - fazenda|||
           W368|Explosão ou ruptura de cilindro de gás - outros locais especificados|||
           W369|Explosão ou ruptura de cilindro de gás - local não especificado|||
-          W370|Explosão ou ruptura de pneumático, tubulação ou mangueira, pressurizados - residênci\
-          a|||
+          W370|Explosão ou ruptura de pneumático, tubulação ou mangueira, pressurizados -\
+           residência|||
           W371|Explosão ou ruptura de pneumático, tubulação ou mangueira, pressurizados - habitação\
            coletiva|||
-          W372|Explosão ou ruptura de pneumático, tubulação ou mangueira, pressurizados - escolas, \
-          outras instituições e áreas de administração pública|||
+          W372|Explosão ou ruptura de pneumático, tubulação ou mangueira, pressurizados - escolas,\
+           outras instituições e áreas de administração pública|||
           W373|Explosão ou ruptura de pneumático, tubulação ou mangueira, pressurizados - área para\
            a prática de esportes e atletismo|||
-          W374|Explosão ou ruptura de pneumático, tubulação ou mangueira, pressurizados - rua e est\
-          rada|||
-          W375|Explosão ou ruptura de pneumático, tubulação ou mangueira, pressurizados - áreas de \
-          comércio e de serviços|||
-          W376|Explosão ou ruptura de pneumático, tubulação ou mangueira, pressurizados - áreas ind\
-          ustriais e em construção|||
-          W377|Explosão ou ruptura de pneumático, tubulação ou mangueira, pressurizados - fazenda|||
-          W378|Explosão ou ruptura de pneumático, tubulação ou mangueira, pressurizados - outros lo\
-          cais especificados|||
+          W374|Explosão ou ruptura de pneumático, tubulação ou mangueira, pressurizados - rua e\
+           estrada|||
+          W375|Explosão ou ruptura de pneumático, tubulação ou mangueira, pressurizados - áreas de\
+           comércio e de serviços|||
+          W376|Explosão ou ruptura de pneumático, tubulação ou mangueira, pressurizados - áreas\
+           industriais e em construção|||
+          W377|Explosão ou ruptura de pneumático, tubulação ou mangueira, pressurizados -\
+           fazenda|||
+          W378|Explosão ou ruptura de pneumático, tubulação ou mangueira, pressurizados - outros\
+           locais especificados|||
           W379|Explosão ou ruptura de pneumático, tubulação ou mangueira, pressurizados - local não\
            especificado|||
           W380|Explosão ou ruptura de outros aparelhos pressurizados especificados - residência|||
-          W381|Explosão ou ruptura de outros aparelhos pressurizados especificados - habitação cole\
-          tiva|||
-          W382|Explosão ou ruptura de outros aparelhos pressurizados especificados - escolas, outra\
-          s instituições e áreas de administração pública|||
-          W383|Explosão ou ruptura de outros aparelhos pressurizados especificados - área para a pr\
-          ática de esportes e atletismo|||
-          W384|Explosão ou ruptura de outros aparelhos pressurizados especificados - rua e estrada|\
-          ||
-          W385|Explosão ou ruptura de outros aparelhos pressurizados especificados - áreas de comér\
-          cio e de serviços|||
-          W386|Explosão ou ruptura de outros aparelhos pressurizados especificados - áreas industri\
-          ais e em construção|||
+          W381|Explosão ou ruptura de outros aparelhos pressurizados especificados - habitação\
+           coletiva|||
+          W382|Explosão ou ruptura de outros aparelhos pressurizados especificados - escolas,\
+           outras instituições e áreas de administração pública|||
+          W383|Explosão ou ruptura de outros aparelhos pressurizados especificados - área para a\
+           prática de esportes e atletismo|||
+          W384|Explosão ou ruptura de outros aparelhos pressurizados especificados - rua e\
+           estrada|||
+          W385|Explosão ou ruptura de outros aparelhos pressurizados especificados - áreas de\
+           comércio e de serviços|||
+          W386|Explosão ou ruptura de outros aparelhos pressurizados especificados - áreas\
+           industriais e em construção|||
           W387|Explosão ou ruptura de outros aparelhos pressurizados especificados - fazenda|||
-          W388|Explosão ou ruptura de outros aparelhos pressurizados especificados - outros locais \
-          especificados|||
-          W389|Explosão ou ruptura de outros aparelhos pressurizados especificados - local não espe\
-          cificado|||
+          W388|Explosão ou ruptura de outros aparelhos pressurizados especificados - outros locais\
+           especificados|||
+          W389|Explosão ou ruptura de outros aparelhos pressurizados especificados - local não\
+           especificado|||
           W390|Queima de fogos de artifício - residência|||
           W391|Queima de fogos de artifício - habitação coletiva|||
           W392|Queima de fogos de artifício - escolas, outras instituições e áreas de administração\
@@ -11440,8 +11503,8 @@ final class Cid10Cid10Data {
           W409|Explosão de outros materiais - local não especificado|||
           W410|Exposição a um jato de alta pressão - residência|||
           W411|Exposição a um jato de alta pressão - habitação coletiva|||
-          W412|Exposição a um jato de alta pressão - escolas, outras instituições e áreas de admini\
-          stração pública|||
+          W412|Exposição a um jato de alta pressão - escolas, outras instituições e áreas de\
+           administração pública|||
           W413|Exposição a um jato de alta pressão - área para a prática de esportes e atletismo|||
           W414|Exposição a um jato de alta pressão - rua e estrada|||
           W415|Exposição a um jato de alta pressão - áreas de comércio e de serviços|||
@@ -11451,7 +11514,8 @@ final class Cid10Cid10Data {
           W419|Exposição a um jato de alta pressão - local não especificado|||
           W420|Exposição ao ruído - residência|||
           W421|Exposição ao ruído - habitação coletiva|||
-          W422|Exposição ao ruído - escolas, outras instituições e áreas de administração pública|||
+          W422|Exposição ao ruído - escolas, outras instituições e áreas de administração\
+           pública|||
           W423|Exposição ao ruído - área para a prática de esportes e atletismo|||
           W424|Exposição ao ruído - rua e estrada|||
           W425|Exposição ao ruído - áreas de comércio e de serviços|||
@@ -11461,8 +11525,8 @@ final class Cid10Cid10Data {
           W429|Exposição ao ruído - local não especificado|||
           W430|Exposição à vibração - residência|||
           W431|Exposição à vibração - habitação coletiva|||
-          W432|Exposição à vibração - escolas, outras instituições e áreas de administração pública\
-          |||
+          W432|Exposição à vibração - escolas, outras instituições e áreas de administração\
+           pública|||
           W433|Exposição à vibração - área para a prática de esportes e atletismo|||
           W434|Exposição à vibração - rua e estrada|||
           W435|Exposição à vibração - áreas de comércio e de serviços|||
@@ -11470,44 +11534,44 @@ final class Cid10Cid10Data {
           W437|Exposição à vibração - fazenda|||
           W438|Exposição à vibração - outros locais especificados|||
           W439|Exposição à vibração - local não especificado|||
-          W440|Penetração de corpo estranho no ou através de olho ou orifício natural - residência|\
-          ||
-          W441|Penetração de corpo estranho no ou através de olho ou orifício natural - habitação c\
-          oletiva|||
-          W442|Penetração de corpo estranho no ou através de olho ou orifício natural - escolas, ou\
-          tras instituições e áreas de administração pública|||
+          W440|Penetração de corpo estranho no ou através de olho ou orifício natural -\
+           residência|||
+          W441|Penetração de corpo estranho no ou através de olho ou orifício natural - habitação\
+           coletiva|||
+          W442|Penetração de corpo estranho no ou através de olho ou orifício natural - escolas,\
+           outras instituições e áreas de administração pública|||
           W443|Penetração de corpo estranho no ou através de olho ou orifício natural - área para a\
            prática de esportes e atletismo|||
-          W444|Penetração de corpo estranho no ou através de olho ou orifício natural - rua e estra\
-          da|||
-          W445|Penetração de corpo estranho no ou através de olho ou orifício natural - áreas de co\
-          mércio e de serviços|||
-          W446|Penetração de corpo estranho no ou através de olho ou orifício natural - áreas indus\
-          triais e em construção|||
+          W444|Penetração de corpo estranho no ou através de olho ou orifício natural - rua e\
+           estrada|||
+          W445|Penetração de corpo estranho no ou através de olho ou orifício natural - áreas de\
+           comércio e de serviços|||
+          W446|Penetração de corpo estranho no ou através de olho ou orifício natural - áreas\
+           industriais e em construção|||
           W447|Penetração de corpo estranho no ou através de olho ou orifício natural - fazenda|||
-          W448|Penetração de corpo estranho no ou através de olho ou orifício natural - outros loca\
-          is especificados|||
-          W449|Penetração de corpo estranho no ou através de olho ou orifício natural - local não e\
-          specificado|||
+          W448|Penetração de corpo estranho no ou através de olho ou orifício natural - outros\
+           locais especificados|||
+          W449|Penetração de corpo estranho no ou através de olho ou orifício natural - local não\
+           especificado|||
           W450|Penetração de corpo ou objeto estranho através da pele - residência|||
           W451|Penetração de corpo ou objeto estranho através da pele - habitação coletiva|||
-          W452|Penetração de corpo ou objeto estranho através da pele - escolas, outras instituiçõe\
-          s e áreas de administração pública|||
-          W453|Penetração de corpo ou objeto estranho através da pele - área para a prática de espo\
-          rtes e atletismo|||
+          W452|Penetração de corpo ou objeto estranho através da pele - escolas, outras\
+           instituições e áreas de administração pública|||
+          W453|Penetração de corpo ou objeto estranho através da pele - área para a prática de\
+           esportes e atletismo|||
           W454|Penetração de corpo ou objeto estranho através da pele - rua e estrada|||
-          W455|Penetração de corpo ou objeto estranho através da pele - áreas de comércio e de serv\
-          iços|||
-          W456|Penetração de corpo ou objeto estranho através da pele - áreas industriais e em cons\
-          trução|||
+          W455|Penetração de corpo ou objeto estranho através da pele - áreas de comércio e de\
+           serviços|||
+          W456|Penetração de corpo ou objeto estranho através da pele - áreas industriais e em\
+           construção|||
           W457|Penetração de corpo ou objeto estranho através da pele - fazenda|||
-          W458|Penetração de corpo ou objeto estranho através da pele - outros locais especificados\
-          |||
+          W458|Penetração de corpo ou objeto estranho através da pele - outros locais\
+           especificados|||
           W459|Penetração de corpo ou objeto estranho através da pele - local não especificado|||
           W460|Contato com agulha hipodérmica - residência|||
           W461|Contato com agulha hipodérmica - habitação coletiva|||
-          W462|Contato com agulha hipodérmica - escolas, outras instituições e áreas de administraç\
-          ão pública|||
+          W462|Contato com agulha hipodérmica - escolas, outras instituições e áreas de\
+           administração pública|||
           W463|Contato com agulha hipodérmica - área para a prática de esportes e atletismo|||
           W464|Contato com agulha hipodérmica - rua e estrada|||
           W465|Contato com agulha hipodérmica - áreas de comércio e de serviços|||
@@ -11515,48 +11579,49 @@ final class Cid10Cid10Data {
           W467|Contato com agulha hipodérmica - fazenda|||
           W468|Contato com agulha hipodérmica - outros locais especificados|||
           W469|Contato com agulha hipodérmica - local não especificado|||
-          W490|Exposição a outras forças mecânicas inanimadas e às não especificadas - residência|||
-          W491|Exposição a outras forças mecânicas inanimadas e às não especificadas - habitação co\
-          letiva|||
-          W492|Exposição a outras forças mecânicas inanimadas e às não especificadas - escolas, out\
-          ras instituições e áreas de administração pública|||
-          W493|Exposição a outras forças mecânicas inanimadas e às não especificadas - área para a \
-          prática de esportes e atletismo|||
-          W494|Exposição a outras forças mecânicas inanimadas e às não especificadas - rua e estrad\
-          a|||
-          W495|Exposição a outras forças mecânicas inanimadas e às não especificadas - áreas de com\
-          ércio e de serviços|||
-          W496|Exposição a outras forças mecânicas inanimadas e às não especificadas - áreas indust\
-          riais e em construção|||
+          W490|Exposição a outras forças mecânicas inanimadas e às não especificadas -\
+           residência|||
+          W491|Exposição a outras forças mecânicas inanimadas e às não especificadas - habitação\
+           coletiva|||
+          W492|Exposição a outras forças mecânicas inanimadas e às não especificadas - escolas,\
+           outras instituições e áreas de administração pública|||
+          W493|Exposição a outras forças mecânicas inanimadas e às não especificadas - área para a\
+           prática de esportes e atletismo|||
+          W494|Exposição a outras forças mecânicas inanimadas e às não especificadas - rua e\
+           estrada|||
+          W495|Exposição a outras forças mecânicas inanimadas e às não especificadas - áreas de\
+           comércio e de serviços|||
+          W496|Exposição a outras forças mecânicas inanimadas e às não especificadas - áreas\
+           industriais e em construção|||
           W497|Exposição a outras forças mecânicas inanimadas e às não especificadas - fazenda|||
-          W498|Exposição a outras forças mecânicas inanimadas e às não especificadas - outros locai\
-          s especificados|||
-          W499|Exposição a outras forças mecânicas inanimadas e às não especificadas - local não es\
-          pecificado|||
-          W500|Golpe, pancada, pontapé, mordedura ou escoriação infligidos por outra pessoa - resid\
-          ência|||
-          W501|Golpe, pancada, pontapé, mordedura ou escoriação infligidos por outra pessoa - habit\
-          ação coletiva|||
-          W502|Golpe, pancada, pontapé, mordedura ou escoriação infligidos por outra pessoa - escol\
-          as, outras instituições e áreas de administração pública|||
-          W503|Golpe, pancada, pontapé, mordedura ou escoriação infligidos por outra pessoa - área \
-          para a prática de esportes e atletismo|||
+          W498|Exposição a outras forças mecânicas inanimadas e às não especificadas - outros\
+           locais especificados|||
+          W499|Exposição a outras forças mecânicas inanimadas e às não especificadas - local não\
+           especificado|||
+          W500|Golpe, pancada, pontapé, mordedura ou escoriação infligidos por outra pessoa -\
+           residência|||
+          W501|Golpe, pancada, pontapé, mordedura ou escoriação infligidos por outra pessoa -\
+           habitação coletiva|||
+          W502|Golpe, pancada, pontapé, mordedura ou escoriação infligidos por outra pessoa -\
+           escolas, outras instituições e áreas de administração pública|||
+          W503|Golpe, pancada, pontapé, mordedura ou escoriação infligidos por outra pessoa - área\
+           para a prática de esportes e atletismo|||
           W504|Golpe, pancada, pontapé, mordedura ou escoriação infligidos por outra pessoa - rua e\
            estrada|||
           W505|Golpe, pancada, pontapé, mordedura ou escoriação infligidos por outra pessoa - áreas\
            de comércio e de serviços|||
           W506|Golpe, pancada, pontapé, mordedura ou escoriação infligidos por outra pessoa - áreas\
            industriais e em construção|||
-          W507|Golpe, pancada, pontapé, mordedura ou escoriação infligidos por outra pessoa - fazen\
-          da|||
-          W508|Golpe, pancada, pontapé, mordedura ou escoriação infligidos por outra pessoa - outro\
-          s locais especificados|||
+          W507|Golpe, pancada, pontapé, mordedura ou escoriação infligidos por outra pessoa -\
+           fazenda|||
+          W508|Golpe, pancada, pontapé, mordedura ou escoriação infligidos por outra pessoa -\
+           outros locais especificados|||
           W509|Golpe, pancada, pontapé, mordedura ou escoriação infligidos por outra pessoa - local\
            não especificado|||
           W510|Colisão entre duas pessoas - residência|||
           W511|Colisão entre duas pessoas - habitação coletiva|||
-          W512|Colisão entre duas pessoas - escolas, outras instituições e áreas de administração p\
-          ública|||
+          W512|Colisão entre duas pessoas - escolas, outras instituições e áreas de administração\
+           pública|||
           W513|Colisão entre duas pessoas - área para a prática de esportes e atletismo|||
           W514|Colisão entre duas pessoas - rua e estrada|||
           W515|Colisão entre duas pessoas - áreas de comércio e de serviços|||
@@ -11564,26 +11629,26 @@ final class Cid10Cid10Data {
           W517|Colisão entre duas pessoas - fazenda|||
           W518|Colisão entre duas pessoas - outros locais especificados|||
           W519|Colisão entre duas pessoas - local não especificado|||
-          W520|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas - res\
-          idência|||
-          W521|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas - hab\
-          itação coletiva|||
-          W522|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas - esc\
-          olas, outras instituições e áreas de administração pública|||
-          W523|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas - áre\
-          a para a prática de esportes e atletismo|||
+          W520|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas -\
+           residência|||
+          W521|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas -\
+           habitação coletiva|||
+          W522|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas -\
+           escolas, outras instituições e áreas de administração pública|||
+          W523|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas -\
+           área para a prática de esportes e atletismo|||
           W524|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas - rua\
            e estrada|||
-          W525|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas - áre\
-          as de comércio e de serviços|||
-          W526|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas - áre\
-          as industriais e em construção|||
-          W527|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas - faz\
-          enda|||
-          W528|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas - out\
-          ros locais especificados|||
-          W529|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas - loc\
-          al não especificado|||
+          W525|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas -\
+           áreas de comércio e de serviços|||
+          W526|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas -\
+           áreas industriais e em construção|||
+          W527|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas -\
+           fazenda|||
+          W528|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas -\
+           outros locais especificados|||
+          W529|Esmagado, empurrado ou pisoteado por multidão ou debandada em massa de pessoas -\
+           local não especificado|||
           W530|Mordedura de rato - residência|||
           W531|Mordedura de rato - habitação coletiva|||
           W532|Mordedura de rato - escolas, outras instituições e áreas de administração pública|||
@@ -11596,9 +11661,10 @@ final class Cid10Cid10Data {
           W539|Mordedura de rato - local não especificado|||
           W540|Mordedura ou golpe provocado por cão - residência|||
           W541|Mordedura ou golpe provocado por cão - habitação coletiva|||
-          W542|Mordedura ou golpe provocado por cão - escolas, outras instituições e áreas de admin\
-          istração pública|||
-          W543|Mordedura ou golpe provocado por cão - área para a prática de esportes e atletismo|||
+          W542|Mordedura ou golpe provocado por cão - escolas, outras instituições e áreas de\
+           administração pública|||
+          W543|Mordedura ou golpe provocado por cão - área para a prática de esportes e\
+           atletismo|||
           W544|Mordedura ou golpe provocado por cão - rua e estrada|||
           W545|Mordedura ou golpe provocado por cão - áreas de comércio e de serviços|||
           W546|Mordedura ou golpe provocado por cão - áreas industriais e em construção|||
@@ -11607,19 +11673,20 @@ final class Cid10Cid10Data {
           W549|Mordedura ou golpe provocado por cão - local não especificado|||
           W550|Mordedura ou golpe provocado por outros animais mamíferos - residência|||
           W551|Mordedura ou golpe provocado por outros animais mamíferos - habitação coletiva|||
-          W552|Mordedura ou golpe provocado por outros animais mamíferos - escolas, outras institui\
-          ções e áreas de administração pública|||
-          W553|Mordedura ou golpe provocado por outros animais mamíferos - área para a prática de e\
-          sportes e atletismo|||
+          W552|Mordedura ou golpe provocado por outros animais mamíferos - escolas, outras\
+           instituições e áreas de administração pública|||
+          W553|Mordedura ou golpe provocado por outros animais mamíferos - área para a prática de\
+           esportes e atletismo|||
           W554|Mordedura ou golpe provocado por outros animais mamíferos - rua e estrada|||
-          W555|Mordedura ou golpe provocado por outros animais mamíferos - áreas de comércio e de s\
-          erviços|||
-          W556|Mordedura ou golpe provocado por outros animais mamíferos - áreas industriais e em c\
-          onstrução|||
+          W555|Mordedura ou golpe provocado por outros animais mamíferos - áreas de comércio e de\
+           serviços|||
+          W556|Mordedura ou golpe provocado por outros animais mamíferos - áreas industriais e em\
+           construção|||
           W557|Mordedura ou golpe provocado por outros animais mamíferos - fazenda|||
-          W558|Mordedura ou golpe provocado por outros animais mamíferos - outros locais especifica\
-          dos|||
-          W559|Mordedura ou golpe provocado por outros animais mamíferos - local não especificado|||
+          W558|Mordedura ou golpe provocado por outros animais mamíferos - outros locais\
+           especificados|||
+          W559|Mordedura ou golpe provocado por outros animais mamíferos - local não\
+           especificado|||
           W560|Contato com animais marinhos - residência|||
           W561|Contato com animais marinhos - habitação coletiva|||
           W562|Contato com animais marinhos - escolas, outras instituições e áreas de administração\
@@ -11632,120 +11699,121 @@ final class Cid10Cid10Data {
           W568|Contato com animais marinhos - outros locais especificados|||
           W569|Contato com animais marinhos - local não especificado|||
           W570|Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos - residência|||
-          W571|Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos - habitação col\
-          etiva|||
-          W572|Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos - escolas, outr\
-          as instituições e áreas de administração pública|||
-          W573|Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos - área para a p\
-          rática de esportes e atletismo|||
-          W574|Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos - rua e estrada\
-          |||
-          W575|Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos - áreas de comé\
-          rcio e de serviços|||
-          W576|Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos - áreas industr\
-          iais e em construção|||
+          W571|Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos - habitação\
+           coletiva|||
+          W572|Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos - escolas,\
+           outras instituições e áreas de administração pública|||
+          W573|Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos - área para a\
+           prática de esportes e atletismo|||
+          W574|Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos - rua e\
+           estrada|||
+          W575|Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos - áreas de\
+           comércio e de serviços|||
+          W576|Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos - áreas\
+           industriais e em construção|||
           W577|Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos - fazenda|||
           W578|Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos - outros locais\
            especificados|||
-          W579|Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos - local não esp\
-          ecificado|||
+          W579|Mordeduras e picadas de inseto e de outros artrópodes, não-venenosos - local não\
+           especificado|||
           W580|Mordedura ou golpe provocado por crocodilo ou aligátor - residência|||
           W581|Mordedura ou golpe provocado por crocodilo ou aligátor - habitação coletiva|||
-          W582|Mordedura ou golpe provocado por crocodilo ou aligátor - escolas, outras instituiçõe\
-          s e áreas de administração pública|||
-          W583|Mordedura ou golpe provocado por crocodilo ou aligátor - área para a prática de espo\
-          rtes e atletismo|||
+          W582|Mordedura ou golpe provocado por crocodilo ou aligátor - escolas, outras\
+           instituições e áreas de administração pública|||
+          W583|Mordedura ou golpe provocado por crocodilo ou aligátor - área para a prática de\
+           esportes e atletismo|||
           W584|Mordedura ou golpe provocado por crocodilo ou aligátor - rua e estrada|||
-          W585|Mordedura ou golpe provocado por crocodilo ou aligátor - áreas de comércio e de serv\
-          iços|||
-          W586|Mordedura ou golpe provocado por crocodilo ou aligátor - áreas industriais e em cons\
-          trução|||
+          W585|Mordedura ou golpe provocado por crocodilo ou aligátor - áreas de comércio e de\
+           serviços|||
+          W586|Mordedura ou golpe provocado por crocodilo ou aligátor - áreas industriais e em\
+           construção|||
           W587|Mordedura ou golpe provocado por crocodilo ou aligátor - fazenda|||
-          W588|Mordedura ou golpe provocado por crocodilo ou aligátor - outros locais especificados\
-          |||
+          W588|Mordedura ou golpe provocado por crocodilo ou aligátor - outros locais\
+           especificados|||
           W589|Mordedura ou golpe provocado por crocodilo ou aligátor - local não especificado|||
           W590|Mordedura ou esmagamento provocado por outros répteis - residência|||
           W591|Mordedura ou esmagamento provocado por outros répteis - habitação coletiva|||
           W592|Mordedura ou esmagamento provocado por outros répteis - escolas, outras instituições\
            e áreas de administração pública|||
-          W593|Mordedura ou esmagamento provocado por outros répteis - área para a prática de espor\
-          tes e atletismo|||
+          W593|Mordedura ou esmagamento provocado por outros répteis - área para a prática de\
+           esportes e atletismo|||
           W594|Mordedura ou esmagamento provocado por outros répteis - rua e estrada|||
-          W595|Mordedura ou esmagamento provocado por outros répteis - áreas de comércio e de servi\
-          ços|||
-          W596|Mordedura ou esmagamento provocado por outros répteis - áreas industriais e em const\
-          rução|||
+          W595|Mordedura ou esmagamento provocado por outros répteis - áreas de comércio e de\
+           serviços|||
+          W596|Mordedura ou esmagamento provocado por outros répteis - áreas industriais e em\
+           construção|||
           W597|Mordedura ou esmagamento provocado por outros répteis - fazenda|||
-          W598|Mordedura ou esmagamento provocado por outros répteis - outros locais especificados|\
-          ||
+          W598|Mordedura ou esmagamento provocado por outros répteis - outros locais\
+           especificados|||
           W599|Mordedura ou esmagamento provocado por outros répteis - local não especificado|||
           W600|Contato com espinhos de plantas ou com folhas aguçadas - residência|||
           W601|Contato com espinhos de plantas ou com folhas aguçadas - habitação coletiva|||
-          W602|Contato com espinhos de plantas ou com folhas aguçadas - escolas, outras instituiçõe\
-          s e áreas de administração pública|||
-          W603|Contato com espinhos de plantas ou com folhas aguçadas - área para a prática de espo\
-          rtes e atletismo|||
+          W602|Contato com espinhos de plantas ou com folhas aguçadas - escolas, outras\
+           instituições e áreas de administração pública|||
+          W603|Contato com espinhos de plantas ou com folhas aguçadas - área para a prática de\
+           esportes e atletismo|||
           W604|Contato com espinhos de plantas ou com folhas aguçadas - rua e estrada|||
-          W605|Contato com espinhos de plantas ou com folhas aguçadas - áreas de comércio e de serv\
-          iços|||
-          W606|Contato com espinhos de plantas ou com folhas aguçadas - áreas industriais e em cons\
-          trução|||
+          W605|Contato com espinhos de plantas ou com folhas aguçadas - áreas de comércio e de\
+           serviços|||
+          W606|Contato com espinhos de plantas ou com folhas aguçadas - áreas industriais e em\
+           construção|||
           W607|Contato com espinhos de plantas ou com folhas aguçadas - fazenda|||
-          W608|Contato com espinhos de plantas ou com folhas aguçadas - outros locais especificados\
-          |||
+          W608|Contato com espinhos de plantas ou com folhas aguçadas - outros locais\
+           especificados|||
           W609|Contato com espinhos de plantas ou com folhas aguçadas - local não especificado|||
           W640|Exposição a outras forças mecânicas animadas e às não especificadas - residência|||
-          W641|Exposição a outras forças mecânicas animadas e às não especificadas - habitação cole\
-          tiva|||
-          W642|Exposição a outras forças mecânicas animadas e às não especificadas - escolas, outra\
-          s instituições e áreas de administração pública|||
-          W643|Exposição a outras forças mecânicas animadas e às não especificadas - área para a pr\
-          ática de esportes e atletismo|||
-          W644|Exposição a outras forças mecânicas animadas e às não especificadas - rua e estrada|\
-          ||
-          W645|Exposição a outras forças mecânicas animadas e às não especificadas - áreas de comér\
-          cio e de serviços|||
-          W646|Exposição a outras forças mecânicas animadas e às não especificadas - áreas industri\
-          ais e em construção|||
+          W641|Exposição a outras forças mecânicas animadas e às não especificadas - habitação\
+           coletiva|||
+          W642|Exposição a outras forças mecânicas animadas e às não especificadas - escolas,\
+           outras instituições e áreas de administração pública|||
+          W643|Exposição a outras forças mecânicas animadas e às não especificadas - área para a\
+           prática de esportes e atletismo|||
+          W644|Exposição a outras forças mecânicas animadas e às não especificadas - rua e\
+           estrada|||
+          W645|Exposição a outras forças mecânicas animadas e às não especificadas - áreas de\
+           comércio e de serviços|||
+          W646|Exposição a outras forças mecânicas animadas e às não especificadas - áreas\
+           industriais e em construção|||
           W647|Exposição a outras forças mecânicas animadas e às não especificadas - fazenda|||
-          W648|Exposição a outras forças mecânicas animadas e às não especificadas - outros locais \
-          especificados|||
-          W649|Exposição a outras forças mecânicas animadas e às não especificadas - local não espe\
-          cificado|||
+          W648|Exposição a outras forças mecânicas animadas e às não especificadas - outros locais\
+           especificados|||
+          W649|Exposição a outras forças mecânicas animadas e às não especificadas - local não\
+           especificado|||
           W650|Afogamento e submersão durante banho em banheira - residência|||
           W651|Afogamento e submersão durante banho em banheira - habitação coletiva|||
-          W652|Afogamento e submersão durante banho em banheira - escolas, outras instituições e ár\
-          eas de administração pública|||
+          W652|Afogamento e submersão durante banho em banheira - escolas, outras instituições e\
+           áreas de administração pública|||
           W653|Afogamento e submersão durante banho em banheira - área para a prática de esportes e\
            atletismo|||
           W654|Afogamento e submersão durante banho em banheira - rua e estrada|||
-          W655|Afogamento e submersão durante banho em banheira - áreas de comércio e de serviços|||
-          W656|Afogamento e submersão durante banho em banheira - áreas industriais e em construção\
-          |||
+          W655|Afogamento e submersão durante banho em banheira - áreas de comércio e de\
+           serviços|||
+          W656|Afogamento e submersão durante banho em banheira - áreas industriais e em\
+           construção|||
           W657|Afogamento e submersão durante banho em banheira - fazenda|||
           W658|Afogamento e submersão durante banho em banheira - outros locais especificados|||
           W659|Afogamento e submersão durante banho em banheira - local não especificado|||
           W660|Afogamento e submersão consecutiva a queda dentro de uma banheira - residência|||
-          W661|Afogamento e submersão consecutiva a queda dentro de uma banheira - habitação coleti\
-          va|||
-          W662|Afogamento e submersão consecutiva a queda dentro de uma banheira - escolas, outras \
-          instituições e áreas de administração pública|||
-          W663|Afogamento e submersão consecutiva a queda dentro de uma banheira - área para a prát\
-          ica de esportes e atletismo|||
+          W661|Afogamento e submersão consecutiva a queda dentro de uma banheira - habitação\
+           coletiva|||
+          W662|Afogamento e submersão consecutiva a queda dentro de uma banheira - escolas, outras\
+           instituições e áreas de administração pública|||
+          W663|Afogamento e submersão consecutiva a queda dentro de uma banheira - área para a\
+           prática de esportes e atletismo|||
           W664|Afogamento e submersão consecutiva a queda dentro de uma banheira - rua e estrada|||
-          W665|Afogamento e submersão consecutiva a queda dentro de uma banheira - áreas de comérci\
-          o e de serviços|||
-          W666|Afogamento e submersão consecutiva a queda dentro de uma banheira - áreas industriai\
-          s e em construção|||
+          W665|Afogamento e submersão consecutiva a queda dentro de uma banheira - áreas de\
+           comércio e de serviços|||
+          W666|Afogamento e submersão consecutiva a queda dentro de uma banheira - áreas\
+           industriais e em construção|||
           W667|Afogamento e submersão consecutiva a queda dentro de uma banheira - fazenda|||
-          W668|Afogamento e submersão consecutiva a queda dentro de uma banheira - outros locais es\
-          pecificados|||
-          W669|Afogamento e submersão consecutiva a queda dentro de uma banheira - local não especi\
-          ficado|||
+          W668|Afogamento e submersão consecutiva a queda dentro de uma banheira - outros locais\
+           especificados|||
+          W669|Afogamento e submersão consecutiva a queda dentro de uma banheira - local não\
+           especificado|||
           W670|Afogamento e submersão em piscina - residência|||
           W671|Afogamento e submersão em piscina - habitação coletiva|||
-          W672|Afogamento e submersão em piscina - escolas, outras instituições e áreas de administ\
-          ração pública|||
+          W672|Afogamento e submersão em piscina - escolas, outras instituições e áreas de\
+           administração pública|||
           W673|Afogamento e submersão em piscina - área para a prática de esportes e atletismo|||
           W674|Afogamento e submersão em piscina - rua e estrada|||
           W675|Afogamento e submersão em piscina - áreas de comércio e de serviços|||
@@ -11754,28 +11822,28 @@ final class Cid10Cid10Data {
           W678|Afogamento e submersão em piscina - outros locais especificados|||
           W679|Afogamento e submersão em piscina - local não especificado|||
           W680|Afogamento e submersão conseqüente a queda dentro de uma piscina - residência|||
-          W681|Afogamento e submersão conseqüente a queda dentro de uma piscina - habitação coletiv\
-          a|||
-          W682|Afogamento e submersão conseqüente a queda dentro de uma piscina - escolas, outras i\
-          nstituições e áreas de administração pública|||
-          W683|Afogamento e submersão conseqüente a queda dentro de uma piscina - área para a práti\
-          ca de esportes e atletismo|||
+          W681|Afogamento e submersão conseqüente a queda dentro de uma piscina - habitação\
+           coletiva|||
+          W682|Afogamento e submersão conseqüente a queda dentro de uma piscina - escolas, outras\
+           instituições e áreas de administração pública|||
+          W683|Afogamento e submersão conseqüente a queda dentro de uma piscina - área para a\
+           prática de esportes e atletismo|||
           W684|Afogamento e submersão conseqüente a queda dentro de uma piscina - rua e estrada|||
           W685|Afogamento e submersão conseqüente a queda dentro de uma piscina - áreas de comércio\
            e de serviços|||
           W686|Afogamento e submersão conseqüente a queda dentro de uma piscina - áreas industriais\
            e em construção|||
           W687|Afogamento e submersão conseqüente a queda dentro de uma piscina - fazenda|||
-          W688|Afogamento e submersão conseqüente a queda dentro de uma piscina - outros locais esp\
-          ecificados|||
-          W689|Afogamento e submersão conseqüente a queda dentro de uma piscina - local não especif\
-          icado|||
+          W688|Afogamento e submersão conseqüente a queda dentro de uma piscina - outros locais\
+           especificados|||
+          W689|Afogamento e submersão conseqüente a queda dentro de uma piscina - local não\
+           especificado|||
           W690|Afogamento e submersão em águas naturais - residência|||
           W691|Afogamento e submersão em águas naturais - habitação coletiva|||
-          W692|Afogamento e submersão em águas naturais - escolas, outras instituições e áreas de a\
-          dministração pública|||
-          W693|Afogamento e submersão em águas naturais - área para a prática de esportes e atletis\
-          mo|||
+          W692|Afogamento e submersão em águas naturais - escolas, outras instituições e áreas de\
+           administração pública|||
+          W693|Afogamento e submersão em águas naturais - área para a prática de esportes e\
+           atletismo|||
           W694|Afogamento e submersão em águas naturais - rua e estrada|||
           W695|Afogamento e submersão em águas naturais - áreas de comércio e de serviços|||
           W696|Afogamento e submersão em águas naturais - áreas industriais e em construção|||
@@ -11783,29 +11851,29 @@ final class Cid10Cid10Data {
           W698|Afogamento e submersão em águas naturais - outros locais especificados|||
           W699|Afogamento e submersão em águas naturais - local não especificado|||
           W700|Afogamento e submersão conseqüentes a queda dentro de águas naturais - residência|||
-          W701|Afogamento e submersão conseqüentes a queda dentro de águas naturais - habitação col\
-          etiva|||
-          W702|Afogamento e submersão conseqüentes a queda dentro de águas naturais - escolas, outr\
-          as instituições e áreas de administração pública|||
-          W703|Afogamento e submersão conseqüentes a queda dentro de águas naturais - área para a p\
-          rática de esportes e atletismo|||
-          W704|Afogamento e submersão conseqüentes a queda dentro de águas naturais - rua e estrada\
-          |||
-          W705|Afogamento e submersão conseqüentes a queda dentro de águas naturais - áreas de comé\
-          rcio e de serviços|||
-          W706|Afogamento e submersão conseqüentes a queda dentro de águas naturais - áreas industr\
-          iais e em construção|||
+          W701|Afogamento e submersão conseqüentes a queda dentro de águas naturais - habitação\
+           coletiva|||
+          W702|Afogamento e submersão conseqüentes a queda dentro de águas naturais - escolas,\
+           outras instituições e áreas de administração pública|||
+          W703|Afogamento e submersão conseqüentes a queda dentro de águas naturais - área para a\
+           prática de esportes e atletismo|||
+          W704|Afogamento e submersão conseqüentes a queda dentro de águas naturais - rua e\
+           estrada|||
+          W705|Afogamento e submersão conseqüentes a queda dentro de águas naturais - áreas de\
+           comércio e de serviços|||
+          W706|Afogamento e submersão conseqüentes a queda dentro de águas naturais - áreas\
+           industriais e em construção|||
           W707|Afogamento e submersão conseqüentes a queda dentro de águas naturais - fazenda|||
           W708|Afogamento e submersão conseqüentes a queda dentro de águas naturais - outros locais\
            especificados|||
-          W709|Afogamento e submersão conseqüentes a queda dentro de águas naturais - local não esp\
-          ecificado|||
+          W709|Afogamento e submersão conseqüentes a queda dentro de águas naturais - local não\
+           especificado|||
           W730|Outros afogamentos e submersão especificados - residência|||
           W731|Outros afogamentos e submersão especificados - habitação coletiva|||
-          W732|Outros afogamentos e submersão especificados - escolas, outras instituições e áreas \
-          de administração pública|||
-          W733|Outros afogamentos e submersão especificados - área para a prática de esportes e atl\
-          etismo|||
+          W732|Outros afogamentos e submersão especificados - escolas, outras instituições e áreas\
+           de administração pública|||
+          W733|Outros afogamentos e submersão especificados - área para a prática de esportes e\
+           atletismo|||
           W734|Outros afogamentos e submersão especificados - rua e estrada|||
           W735|Outros afogamentos e submersão especificados - áreas de comércio e de serviços|||
           W736|Outros afogamentos e submersão especificados - áreas industriais e em construção|||
@@ -11814,10 +11882,10 @@ final class Cid10Cid10Data {
           W739|Outros afogamentos e submersão especificados - local não especificado|||
           W740|Afogamento e submersão não especificados - residência|||
           W741|Afogamento e submersão não especificados - habitação coletiva|||
-          W742|Afogamento e submersão não especificados - escolas, outras instituições e áreas de a\
-          dministração pública|||
-          W743|Afogamento e submersão não especificados - área para a prática de esportes e atletis\
-          mo|||
+          W742|Afogamento e submersão não especificados - escolas, outras instituições e áreas de\
+           administração pública|||
+          W743|Afogamento e submersão não especificados - área para a prática de esportes e\
+           atletismo|||
           W744|Afogamento e submersão não especificados - rua e estrada|||
           W745|Afogamento e submersão não especificados - áreas de comércio e de serviços|||
           W746|Afogamento e submersão não especificados - áreas industriais e em construção|||
@@ -11828,8 +11896,8 @@ final class Cid10Cid10Data {
           W751|Sufocação e estrangulamento acidental na cama - habitação coletiva|||
           W752|Sufocação e estrangulamento acidental na cama - escolas, outras instituições e áreas\
            de administração pública|||
-          W753|Sufocação e estrangulamento acidental na cama - área para a prática de esportes e at\
-          letismo|||
+          W753|Sufocação e estrangulamento acidental na cama - área para a prática de esportes e\
+           atletismo|||
           W754|Sufocação e estrangulamento acidental na cama - rua e estrada|||
           W755|Sufocação e estrangulamento acidental na cama - áreas de comércio e de serviços|||
           W756|Sufocação e estrangulamento acidental na cama - áreas industriais e em construção|||
@@ -11838,13 +11906,14 @@ final class Cid10Cid10Data {
           W759|Sufocação e estrangulamento acidental na cama - local não especificado|||
           W760|Outro enforcamento e estrangulamento acidental - residência|||
           W761|Outro enforcamento e estrangulamento acidental - habitação coletiva|||
-          W762|Outro enforcamento e estrangulamento acidental - escolas, outras instituições e área\
-          s de administração pública|||
-          W763|Outro enforcamento e estrangulamento acidental - área para a prática de esportes e a\
-          tletismo|||
+          W762|Outro enforcamento e estrangulamento acidental - escolas, outras instituições e\
+           áreas de administração pública|||
+          W763|Outro enforcamento e estrangulamento acidental - área para a prática de esportes e\
+           atletismo|||
           W764|Outro enforcamento e estrangulamento acidental - rua e estrada|||
           W765|Outro enforcamento e estrangulamento acidental - áreas de comércio e de serviços|||
-          W766|Outro enforcamento e estrangulamento acidental - áreas industriais e em construção|||
+          W766|Outro enforcamento e estrangulamento acidental - áreas industriais e em\
+           construção|||
           W767|Outro enforcamento e estrangulamento acidental - fazenda|||
           W768|Outro enforcamento e estrangulamento acidental - outros locais especificados|||
           W769|Outro enforcamento e estrangulamento acidental - local não especificado|||
@@ -11872,8 +11941,8 @@ final class Cid10Cid10Data {
            local não especificado|||
           W780|Inalação do conteúdo gástrico - residência|||
           W781|Inalação do conteúdo gástrico - habitação coletiva|||
-          W782|Inalação do conteúdo gástrico - escolas, outras instituições e áreas de administraçã\
-          o pública|||
+          W782|Inalação do conteúdo gástrico - escolas, outras instituições e áreas de\
+           administração pública|||
           W783|Inalação do conteúdo gástrico - área para a prática de esportes e atletismo|||
           W784|Inalação do conteúdo gástrico - rua e estrada|||
           W785|Inalação do conteúdo gástrico - áreas de comércio e de serviços|||
@@ -11881,67 +11950,68 @@ final class Cid10Cid10Data {
           W787|Inalação do conteúdo gástrico - fazenda|||
           W788|Inalação do conteúdo gástrico - outros locais especificados|||
           W789|Inalação do conteúdo gástrico - local não especificado|||
-          W790|Inalação e ingestão de alimentos causando obstrução do trato respiratório - residênc\
-          ia|||
-          W791|Inalação e ingestão de alimentos causando obstrução do trato respiratório - habitaçã\
-          o coletiva|||
+          W790|Inalação e ingestão de alimentos causando obstrução do trato respiratório -\
+           residência|||
+          W791|Inalação e ingestão de alimentos causando obstrução do trato respiratório -\
+           habitação coletiva|||
           W792|Inalação e ingestão de alimentos causando obstrução do trato respiratório - escolas,\
            outras instituições e áreas de administração pública|||
-          W793|Inalação e ingestão de alimentos causando obstrução do trato respiratório - área par\
-          a a prática de esportes e atletismo|||
-          W794|Inalação e ingestão de alimentos causando obstrução do trato respiratório - rua e es\
-          trada|||
+          W793|Inalação e ingestão de alimentos causando obstrução do trato respiratório - área\
+           para a prática de esportes e atletismo|||
+          W794|Inalação e ingestão de alimentos causando obstrução do trato respiratório - rua e\
+           estrada|||
           W795|Inalação e ingestão de alimentos causando obstrução do trato respiratório - áreas de\
            comércio e de serviços|||
-          W796|Inalação e ingestão de alimentos causando obstrução do trato respiratório - áreas in\
-          dustriais e em construção|||
-          W797|Inalação e ingestão de alimentos causando obstrução do trato respiratório - fazenda|\
-          ||
-          W798|Inalação e ingestão de alimentos causando obstrução do trato respiratório - outros l\
-          ocais especificados|||
-          W799|Inalação e ingestão de alimentos causando obstrução do trato respiratório - local nã\
-          o especificado|||
-          W800|Inalação e ingestão de outros objetos causando obstrução do trato respiratório - res\
-          idência|||
-          W801|Inalação e ingestão de outros objetos causando obstrução do trato respiratório - hab\
-          itação coletiva|||
-          W802|Inalação e ingestão de outros objetos causando obstrução do trato respiratório - esc\
-          olas, outras instituições e áreas de administração pública|||
-          W803|Inalação e ingestão de outros objetos causando obstrução do trato respiratório - áre\
-          a para a prática de esportes e atletismo|||
+          W796|Inalação e ingestão de alimentos causando obstrução do trato respiratório - áreas\
+           industriais e em construção|||
+          W797|Inalação e ingestão de alimentos causando obstrução do trato respiratório -\
+           fazenda|||
+          W798|Inalação e ingestão de alimentos causando obstrução do trato respiratório - outros\
+           locais especificados|||
+          W799|Inalação e ingestão de alimentos causando obstrução do trato respiratório - local\
+           não especificado|||
+          W800|Inalação e ingestão de outros objetos causando obstrução do trato respiratório -\
+           residência|||
+          W801|Inalação e ingestão de outros objetos causando obstrução do trato respiratório -\
+           habitação coletiva|||
+          W802|Inalação e ingestão de outros objetos causando obstrução do trato respiratório -\
+           escolas, outras instituições e áreas de administração pública|||
+          W803|Inalação e ingestão de outros objetos causando obstrução do trato respiratório -\
+           área para a prática de esportes e atletismo|||
           W804|Inalação e ingestão de outros objetos causando obstrução do trato respiratório - rua\
            e estrada|||
-          W805|Inalação e ingestão de outros objetos causando obstrução do trato respiratório - áre\
-          as de comércio e de serviços|||
-          W806|Inalação e ingestão de outros objetos causando obstrução do trato respiratório - áre\
-          as industriais e em construção|||
-          W807|Inalação e ingestão de outros objetos causando obstrução do trato respiratório - faz\
-          enda|||
-          W808|Inalação e ingestão de outros objetos causando obstrução do trato respiratório - out\
-          ros locais especificados|||
-          W809|Inalação e ingestão de outros objetos causando obstrução do trato respiratório - loc\
-          al não especificado|||
+          W805|Inalação e ingestão de outros objetos causando obstrução do trato respiratório -\
+           áreas de comércio e de serviços|||
+          W806|Inalação e ingestão de outros objetos causando obstrução do trato respiratório -\
+           áreas industriais e em construção|||
+          W807|Inalação e ingestão de outros objetos causando obstrução do trato respiratório -\
+           fazenda|||
+          W808|Inalação e ingestão de outros objetos causando obstrução do trato respiratório -\
+           outros locais especificados|||
+          W809|Inalação e ingestão de outros objetos causando obstrução do trato respiratório -\
+           local não especificado|||
           W810|Confinado ou aprisionado em um ambiente pobre em oxigênio - residência|||
           W811|Confinado ou aprisionado em um ambiente pobre em oxigênio - habitação coletiva|||
-          W812|Confinado ou aprisionado em um ambiente pobre em oxigênio - escolas, outras institui\
-          ções e áreas de administração pública|||
-          W813|Confinado ou aprisionado em um ambiente pobre em oxigênio - área para a prática de e\
-          sportes e atletismo|||
+          W812|Confinado ou aprisionado em um ambiente pobre em oxigênio - escolas, outras\
+           instituições e áreas de administração pública|||
+          W813|Confinado ou aprisionado em um ambiente pobre em oxigênio - área para a prática de\
+           esportes e atletismo|||
           W814|Confinado ou aprisionado em um ambiente pobre em oxigênio - rua e estrada|||
-          W815|Confinado ou aprisionado em um ambiente pobre em oxigênio - áreas de comércio e de s\
-          erviços|||
-          W816|Confinado ou aprisionado em um ambiente pobre em oxigênio - áreas industriais e em c\
-          onstrução|||
+          W815|Confinado ou aprisionado em um ambiente pobre em oxigênio - áreas de comércio e de\
+           serviços|||
+          W816|Confinado ou aprisionado em um ambiente pobre em oxigênio - áreas industriais e em\
+           construção|||
           W817|Confinado ou aprisionado em um ambiente pobre em oxigênio - fazenda|||
-          W818|Confinado ou aprisionado em um ambiente pobre em oxigênio - outros locais especifica\
-          dos|||
-          W819|Confinado ou aprisionado em um ambiente pobre em oxigênio - local não especificado|||
+          W818|Confinado ou aprisionado em um ambiente pobre em oxigênio - outros locais\
+           especificados|||
+          W819|Confinado ou aprisionado em um ambiente pobre em oxigênio - local não\
+           especificado|||
           W830|Outros riscos especificados à respiração - residência|||
           W831|Outros riscos especificados à respiração - habitação coletiva|||
-          W832|Outros riscos especificados à respiração - escolas, outras instituições e áreas de a\
-          dministração pública|||
-          W833|Outros riscos especificados à respiração - área para a prática de esportes e atletis\
-          mo|||
+          W832|Outros riscos especificados à respiração - escolas, outras instituições e áreas de\
+           administração pública|||
+          W833|Outros riscos especificados à respiração - área para a prática de esportes e\
+           atletismo|||
           W834|Outros riscos especificados à respiração - rua e estrada|||
           W835|Outros riscos especificados à respiração - áreas de comércio e de serviços|||
           W836|Outros riscos especificados à respiração - áreas industriais e em construção|||
@@ -11950,10 +12020,10 @@ final class Cid10Cid10Data {
           W839|Outros riscos especificados à respiração - local não especificado|||
           W840|Riscos não especificados à respiração - residência|||
           W841|Riscos não especificados à respiração - habitação coletiva|||
-          W842|Riscos não especificados à respiração - escolas, outras instituições e áreas de admi\
-          nistração pública|||
-          W843|Riscos não especificados à respiração - área para a prática de esportes e atletismo|\
-          ||
+          W842|Riscos não especificados à respiração - escolas, outras instituições e áreas de\
+           administração pública|||
+          W843|Riscos não especificados à respiração - área para a prática de esportes e\
+           atletismo|||
           W844|Riscos não especificados à respiração - rua e estrada|||
           W845|Riscos não especificados à respiração - áreas de comércio e de serviços|||
           W846|Riscos não especificados à respiração - áreas industriais e em construção|||
@@ -11962,48 +12032,50 @@ final class Cid10Cid10Data {
           W849|Riscos não especificados à respiração - local não especificado|||
           W850|Exposição a linhas de transmissão de corrente elétrica - residência|||
           W851|Exposição a linhas de transmissão de corrente elétrica - habitação coletiva|||
-          W852|Exposição a linhas de transmissão de corrente elétrica - escolas, outras instituiçõe\
-          s e áreas de administração pública|||
-          W853|Exposição a linhas de transmissão de corrente elétrica - área para a prática de espo\
-          rtes e atletismo|||
+          W852|Exposição a linhas de transmissão de corrente elétrica - escolas, outras\
+           instituições e áreas de administração pública|||
+          W853|Exposição a linhas de transmissão de corrente elétrica - área para a prática de\
+           esportes e atletismo|||
           W854|Exposição a linhas de transmissão de corrente elétrica - rua e estrada|||
-          W855|Exposição a linhas de transmissão de corrente elétrica - áreas de comércio e de serv\
-          iços|||
-          W856|Exposição a linhas de transmissão de corrente elétrica - áreas industriais e em cons\
-          trução|||
+          W855|Exposição a linhas de transmissão de corrente elétrica - áreas de comércio e de\
+           serviços|||
+          W856|Exposição a linhas de transmissão de corrente elétrica - áreas industriais e em\
+           construção|||
           W857|Exposição a linhas de transmissão de corrente elétrica - fazenda|||
-          W858|Exposição a linhas de transmissão de corrente elétrica - outros locais especificados\
-          |||
+          W858|Exposição a linhas de transmissão de corrente elétrica - outros locais\
+           especificados|||
           W859|Exposição a linhas de transmissão de corrente elétrica - local não especificado|||
           W860|Exposição a outra corrente elétrica especificada - residência|||
           W861|Exposição a outra corrente elétrica especificada - habitação coletiva|||
-          W862|Exposição a outra corrente elétrica especificada - escolas, outras instituições e ár\
-          eas de administração pública|||
+          W862|Exposição a outra corrente elétrica especificada - escolas, outras instituições e\
+           áreas de administração pública|||
           W863|Exposição a outra corrente elétrica especificada - área para a prática de esportes e\
            atletismo|||
           W864|Exposição a outra corrente elétrica especificada - rua e estrada|||
-          W865|Exposição a outra corrente elétrica especificada - áreas de comércio e de serviços|||
-          W866|Exposição a outra corrente elétrica especificada - áreas industriais e em construção\
-          |||
+          W865|Exposição a outra corrente elétrica especificada - áreas de comércio e de\
+           serviços|||
+          W866|Exposição a outra corrente elétrica especificada - áreas industriais e em\
+           construção|||
           W867|Exposição a outra corrente elétrica especificada - fazenda|||
           W868|Exposição a outra corrente elétrica especificada - outros locais especificados|||
           W869|Exposição a outra corrente elétrica especificada - local não especificado|||
           W870|Exposição a corrente elétrica não especificada - residência|||
           W871|Exposição a corrente elétrica não especificada - habitação coletiva|||
-          W872|Exposição a corrente elétrica não especificada - escolas, outras instituições e área\
-          s de administração pública|||
-          W873|Exposição a corrente elétrica não especificada - área para a prática de esportes e a\
-          tletismo|||
+          W872|Exposição a corrente elétrica não especificada - escolas, outras instituições e\
+           áreas de administração pública|||
+          W873|Exposição a corrente elétrica não especificada - área para a prática de esportes e\
+           atletismo|||
           W874|Exposição a corrente elétrica não especificada - rua e estrada|||
           W875|Exposição a corrente elétrica não especificada - áreas de comércio e de serviços|||
-          W876|Exposição a corrente elétrica não especificada - áreas industriais e em construção|||
+          W876|Exposição a corrente elétrica não especificada - áreas industriais e em\
+           construção|||
           W877|Exposição a corrente elétrica não especificada - fazenda|||
           W878|Exposição a corrente elétrica não especificada - outros locais especificados|||
           W879|Exposição a corrente elétrica não especificada - local não especificado|||
           W880|Exposição a radiação ionizante - residência|||
           W881|Exposição a radiação ionizante - habitação coletiva|||
-          W882|Exposição a radiação ionizante - escolas, outras instituições e áreas de administraç\
-          ão pública|||
+          W882|Exposição a radiação ionizante - escolas, outras instituições e áreas de\
+           administração pública|||
           W883|Exposição a radiação ionizante - área para a prática de esportes e atletismo|||
           W884|Exposição a radiação ionizante - rua e estrada|||
           W885|Exposição a radiação ionizante - áreas de comércio e de serviços|||
@@ -12011,36 +12083,36 @@ final class Cid10Cid10Data {
           W887|Exposição a radiação ionizante - fazenda|||
           W888|Exposição a radiação ionizante - outros locais especificados|||
           W889|Exposição a radiação ionizante - local não especificado|||
-          W890|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta - residência\
-          |||
-          W891|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta - habitação \
-          coletiva|||
-          W892|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta - escolas, o\
-          utras instituições e áreas de administração pública|||
-          W893|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta - área para \
-          a prática de esportes e atletismo|||
-          W894|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta - rua e estr\
-          ada|||
-          W895|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta - áreas de c\
-          omércio e de serviços|||
-          W896|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta - áreas indu\
-          striais e em construção|||
+          W890|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta -\
+           residência|||
+          W891|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta - habitação\
+           coletiva|||
+          W892|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta - escolas,\
+           outras instituições e áreas de administração pública|||
+          W893|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta - área para\
+           a prática de esportes e atletismo|||
+          W894|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta - rua e\
+           estrada|||
+          W895|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta - áreas de\
+           comércio e de serviços|||
+          W896|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta - áreas\
+           industriais e em construção|||
           W897|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta - fazenda|||
-          W898|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta - outros loc\
-          ais especificados|||
-          W899|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta - local não \
-          especificado|||
+          W898|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta - outros\
+           locais especificados|||
+          W899|Exposição a fontes luminosas artificiais visíveis ou à luz ultravioleta - local não\
+           especificado|||
           W900|Exposição a outros tipos de radiação não-ionizante - residência|||
           W901|Exposição a outros tipos de radiação não-ionizante - habitação coletiva|||
-          W902|Exposição a outros tipos de radiação não-ionizante - escolas, outras instituições e \
-          áreas de administração pública|||
+          W902|Exposição a outros tipos de radiação não-ionizante - escolas, outras instituições e\
+           áreas de administração pública|||
           W903|Exposição a outros tipos de radiação não-ionizante - área para a prática de esportes\
            e atletismo|||
           W904|Exposição a outros tipos de radiação não-ionizante - rua e estrada|||
-          W905|Exposição a outros tipos de radiação não-ionizante - áreas de comércio e de serviços\
-          |||
-          W906|Exposição a outros tipos de radiação não-ionizante - áreas industriais e em construç\
-          ão|||
+          W905|Exposição a outros tipos de radiação não-ionizante - áreas de comércio e de\
+           serviços|||
+          W906|Exposição a outros tipos de radiação não-ionizante - áreas industriais e em\
+           construção|||
           W907|Exposição a outros tipos de radiação não-ionizante - fazenda|||
           W908|Exposição a outros tipos de radiação não-ionizante - outros locais especificados|||
           W909|Exposição a outros tipos de radiação não-ionizante - local não especificado|||
@@ -12048,8 +12120,8 @@ final class Cid10Cid10Data {
           W911|Exposição a tipo não especificado de radiação - habitação coletiva|||
           W912|Exposição a tipo não especificado de radiação - escolas, outras instituições e áreas\
            de administração pública|||
-          W913|Exposição a tipo não especificado de radiação - área para a prática de esportes e at\
-          letismo|||
+          W913|Exposição a tipo não especificado de radiação - área para a prática de esportes e\
+           atletismo|||
           W914|Exposição a tipo não especificado de radiação - rua e estrada|||
           W915|Exposição a tipo não especificado de radiação - áreas de comércio e de serviços|||
           W916|Exposição a tipo não especificado de radiação - áreas industriais e em construção|||
@@ -12060,86 +12132,86 @@ final class Cid10Cid10Data {
           W921|Exposição a um calor excessivo de origem artificial - habitação coletiva|||
           W922|Exposição a um calor excessivo de origem artificial - escolas, outras instituições e\
            áreas de administração pública|||
-          W923|Exposição a um calor excessivo de origem artificial - área para a prática de esporte\
-          s e atletismo|||
+          W923|Exposição a um calor excessivo de origem artificial - área para a prática de\
+           esportes e atletismo|||
           W924|Exposição a um calor excessivo de origem artificial - rua e estrada|||
-          W925|Exposição a um calor excessivo de origem artificial - áreas de comércio e de serviço\
-          s|||
-          W926|Exposição a um calor excessivo de origem artificial - áreas industriais e em constru\
-          ção|||
+          W925|Exposição a um calor excessivo de origem artificial - áreas de comércio e de\
+           serviços|||
+          W926|Exposição a um calor excessivo de origem artificial - áreas industriais e em\
+           construção|||
           W927|Exposição a um calor excessivo de origem artificial - fazenda|||
           W928|Exposição a um calor excessivo de origem artificial - outros locais especificados|||
           W929|Exposição a um calor excessivo de origem artificial - local não especificado|||
           W930|Exposição a um frio excessivo de origem artificial - residência|||
           W931|Exposição a um frio excessivo de origem artificial - habitação coletiva|||
-          W932|Exposição a um frio excessivo de origem artificial - escolas, outras instituições e \
-          áreas de administração pública|||
+          W932|Exposição a um frio excessivo de origem artificial - escolas, outras instituições e\
+           áreas de administração pública|||
           W933|Exposição a um frio excessivo de origem artificial - área para a prática de esportes\
            e atletismo|||
           W934|Exposição a um frio excessivo de origem artificial - rua e estrada|||
-          W935|Exposição a um frio excessivo de origem artificial - áreas de comércio e de serviços\
-          |||
-          W936|Exposição a um frio excessivo de origem artificial - áreas industriais e em construç\
-          ão|||
+          W935|Exposição a um frio excessivo de origem artificial - áreas de comércio e de\
+           serviços|||
+          W936|Exposição a um frio excessivo de origem artificial - áreas industriais e em\
+           construção|||
           W937|Exposição a um frio excessivo de origem artificial - fazenda|||
           W938|Exposição a um frio excessivo de origem artificial - outros locais especificados|||
           W939|Exposição a um frio excessivo de origem artificial - local não especificado|||
           W940|Exposição a alta, baixa e a variações da pressão atmosférica - residência|||
           W941|Exposição a alta, baixa e a variações da pressão atmosférica - habitação coletiva|||
-          W942|Exposição a alta, baixa e a variações da pressão atmosférica - escolas, outras insti\
-          tuições e áreas de administração pública|||
-          W943|Exposição a alta, baixa e a variações da pressão atmosférica - área para a prática d\
-          e esportes e atletismo|||
+          W942|Exposição a alta, baixa e a variações da pressão atmosférica - escolas, outras\
+           instituições e áreas de administração pública|||
+          W943|Exposição a alta, baixa e a variações da pressão atmosférica - área para a prática\
+           de esportes e atletismo|||
           W944|Exposição a alta, baixa e a variações da pressão atmosférica - rua e estrada|||
-          W945|Exposição a alta, baixa e a variações da pressão atmosférica - áreas de comércio e d\
-          e serviços|||
-          W946|Exposição a alta, baixa e a variações da pressão atmosférica - áreas industriais e e\
-          m construção|||
+          W945|Exposição a alta, baixa e a variações da pressão atmosférica - áreas de comércio e\
+           de serviços|||
+          W946|Exposição a alta, baixa e a variações da pressão atmosférica - áreas industriais e\
+           em construção|||
           W947|Exposição a alta, baixa e a variações da pressão atmosférica - fazenda|||
-          W948|Exposição a alta, baixa e a variações da pressão atmosférica - outros locais especif\
-          icados|||
-          W949|Exposição a alta, baixa e a variações da pressão atmosférica - local não especificad\
-          o|||
-          W990|Exposição a outros fatores ambientais artificiais e aos não especificados - residênc\
-          ia|||
-          W991|Exposição a outros fatores ambientais artificiais e aos não especificados - habitaçã\
-          o coletiva|||
+          W948|Exposição a alta, baixa e a variações da pressão atmosférica - outros locais\
+           especificados|||
+          W949|Exposição a alta, baixa e a variações da pressão atmosférica - local não\
+           especificado|||
+          W990|Exposição a outros fatores ambientais artificiais e aos não especificados -\
+           residência|||
+          W991|Exposição a outros fatores ambientais artificiais e aos não especificados -\
+           habitação coletiva|||
           W992|Exposição a outros fatores ambientais artificiais e aos não especificados - escolas,\
            outras instituições e áreas de administração pública|||
-          W993|Exposição a outros fatores ambientais artificiais e aos não especificados - área par\
-          a a prática de esportes e atletismo|||
-          W994|Exposição a outros fatores ambientais artificiais e aos não especificados - rua e es\
-          trada|||
+          W993|Exposição a outros fatores ambientais artificiais e aos não especificados - área\
+           para a prática de esportes e atletismo|||
+          W994|Exposição a outros fatores ambientais artificiais e aos não especificados - rua e\
+           estrada|||
           W995|Exposição a outros fatores ambientais artificiais e aos não especificados - áreas de\
            comércio e de serviços|||
-          W996|Exposição a outros fatores ambientais artificiais e aos não especificados - áreas in\
-          dustriais e em construção|||
-          W997|Exposição a outros fatores ambientais artificiais e aos não especificados - fazenda|\
-          ||
-          W998|Exposição a outros fatores ambientais artificiais e aos não especificados - outros l\
-          ocais especificados|||
-          W999|Exposição a outros fatores ambientais artificiais e aos não especificados - local nã\
-          o especificado|||
-          X000|Exposição a fogo não-controlado em um edifício ou outro tipo de construção - residên\
-          cia|||
-          X001|Exposição a fogo não-controlado em um edifício ou outro tipo de construção - habitaç\
-          ão coletiva|||
-          X002|Exposição a fogo não-controlado em um edifício ou outro tipo de construção - escolas\
-          , outras instituições e áreas de administração pública|||
-          X003|Exposição a fogo não-controlado em um edifício ou outro tipo de construção - área pa\
-          ra a prática de esportes e atletismo|||
-          X004|Exposição a fogo não-controlado em um edifício ou outro tipo de construção - rua e e\
-          strada|||
-          X005|Exposição a fogo não-controlado em um edifício ou outro tipo de construção - áreas d\
-          e comércio e de serviços|||
-          X006|Exposição a fogo não-controlado em um edifício ou outro tipo de construção - áreas i\
-          ndustriais e em construção|||
-          X007|Exposição a fogo não-controlado em um edifício ou outro tipo de construção - fazenda\
-          |||
-          X008|Exposição a fogo não-controlado em um edifício ou outro tipo de construção - outros \
-          locais especificados|||
-          X009|Exposição a fogo não-controlado em um edifício ou outro tipo de construção - local n\
-          ão especificado|||
+          W996|Exposição a outros fatores ambientais artificiais e aos não especificados - áreas\
+           industriais e em construção|||
+          W997|Exposição a outros fatores ambientais artificiais e aos não especificados -\
+           fazenda|||
+          W998|Exposição a outros fatores ambientais artificiais e aos não especificados - outros\
+           locais especificados|||
+          W999|Exposição a outros fatores ambientais artificiais e aos não especificados - local\
+           não especificado|||
+          X000|Exposição a fogo não-controlado em um edifício ou outro tipo de construção -\
+           residência|||
+          X001|Exposição a fogo não-controlado em um edifício ou outro tipo de construção -\
+           habitação coletiva|||
+          X002|Exposição a fogo não-controlado em um edifício ou outro tipo de construção -\
+           escolas, outras instituições e áreas de administração pública|||
+          X003|Exposição a fogo não-controlado em um edifício ou outro tipo de construção - área\
+           para a prática de esportes e atletismo|||
+          X004|Exposição a fogo não-controlado em um edifício ou outro tipo de construção - rua e\
+           estrada|||
+          X005|Exposição a fogo não-controlado em um edifício ou outro tipo de construção - áreas\
+           de comércio e de serviços|||
+          X006|Exposição a fogo não-controlado em um edifício ou outro tipo de construção - áreas\
+           industriais e em construção|||
+          X007|Exposição a fogo não-controlado em um edifício ou outro tipo de construção -\
+           fazenda|||
+          X008|Exposição a fogo não-controlado em um edifício ou outro tipo de construção - outros\
+           locais especificados|||
+          X009|Exposição a fogo não-controlado em um edifício ou outro tipo de construção - local\
+           não especificado|||
           X010|Exposição a fogo não-controlado fora de um edifício ou de outro tipo de construção -\
            residência|||
           X011|Exposição a fogo não-controlado fora de um edifício ou de outro tipo de construção -\
@@ -12160,65 +12232,66 @@ final class Cid10Cid10Data {
            outros locais especificados|||
           X019|Exposição a fogo não-controlado fora de um edifício ou de outro tipo de construção -\
            local não especificado|||
-          X020|Exposição a fogo controlado em um edifício ou outro tipo de construção - residência|\
-          ||
-          X021|Exposição a fogo controlado em um edifício ou outro tipo de construção - habitação c\
-          oletiva|||
-          X022|Exposição a fogo controlado em um edifício ou outro tipo de construção - escolas, ou\
-          tras instituições e áreas de administração pública|||
+          X020|Exposição a fogo controlado em um edifício ou outro tipo de construção -\
+           residência|||
+          X021|Exposição a fogo controlado em um edifício ou outro tipo de construção - habitação\
+           coletiva|||
+          X022|Exposição a fogo controlado em um edifício ou outro tipo de construção - escolas,\
+           outras instituições e áreas de administração pública|||
           X023|Exposição a fogo controlado em um edifício ou outro tipo de construção - área para a\
            prática de esportes e atletismo|||
-          X024|Exposição a fogo controlado em um edifício ou outro tipo de construção - rua e estra\
-          da|||
-          X025|Exposição a fogo controlado em um edifício ou outro tipo de construção - áreas de co\
-          mércio e de serviços|||
-          X026|Exposição a fogo controlado em um edifício ou outro tipo de construção - áreas indus\
-          triais e em construção|||
+          X024|Exposição a fogo controlado em um edifício ou outro tipo de construção - rua e\
+           estrada|||
+          X025|Exposição a fogo controlado em um edifício ou outro tipo de construção - áreas de\
+           comércio e de serviços|||
+          X026|Exposição a fogo controlado em um edifício ou outro tipo de construção - áreas\
+           industriais e em construção|||
           X027|Exposição a fogo controlado em um edifício ou outro tipo de construção - fazenda|||
-          X028|Exposição a fogo controlado em um edifício ou outro tipo de construção - outros loca\
-          is especificados|||
-          X029|Exposição a fogo controlado em um edifício ou outro tipo de construção - local não e\
-          specificado|||
-          X030|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção - res\
-          idência|||
-          X031|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção - hab\
-          itação coletiva|||
-          X032|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção - esc\
-          olas, outras instituições e áreas de administração pública|||
-          X033|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção - áre\
-          a para a prática de esportes e atletismo|||
+          X028|Exposição a fogo controlado em um edifício ou outro tipo de construção - outros\
+           locais especificados|||
+          X029|Exposição a fogo controlado em um edifício ou outro tipo de construção - local não\
+           especificado|||
+          X030|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção -\
+           residência|||
+          X031|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção -\
+           habitação coletiva|||
+          X032|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção -\
+           escolas, outras instituições e áreas de administração pública|||
+          X033|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção -\
+           área para a prática de esportes e atletismo|||
           X034|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção - rua\
            e estrada|||
-          X035|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção - áre\
-          as de comércio e de serviços|||
-          X036|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção - áre\
-          as industriais e em construção|||
-          X037|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção - faz\
-          enda|||
-          X038|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção - out\
-          ros locais especificados|||
-          X039|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção - loc\
-          al não especificado|||
+          X035|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção -\
+           áreas de comércio e de serviços|||
+          X036|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção -\
+           áreas industriais e em construção|||
+          X037|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção -\
+           fazenda|||
+          X038|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção -\
+           outros locais especificados|||
+          X039|Exposição a fogo controlado fora de um edifício ou de outro tipo de construção -\
+           local não especificado|||
           X040|Exposição a combustão de substância muito inflamável - residência|||
           X041|Exposição a combustão de substância muito inflamável - habitação coletiva|||
-          X042|Exposição a combustão de substância muito inflamável - escolas, outras instituições \
-          e áreas de administração pública|||
-          X043|Exposição a combustão de substância muito inflamável - área para a prática de esport\
-          es e atletismo|||
+          X042|Exposição a combustão de substância muito inflamável - escolas, outras instituições\
+           e áreas de administração pública|||
+          X043|Exposição a combustão de substância muito inflamável - área para a prática de\
+           esportes e atletismo|||
           X044|Exposição a combustão de substância muito inflamável - rua e estrada|||
-          X045|Exposição a combustão de substância muito inflamável - áreas de comércio e de serviç\
-          os|||
-          X046|Exposição a combustão de substância muito inflamável - áreas industriais e em constr\
-          ução|||
+          X045|Exposição a combustão de substância muito inflamável - áreas de comércio e de\
+           serviços|||
+          X046|Exposição a combustão de substância muito inflamável - áreas industriais e em\
+           construção|||
           X047|Exposição a combustão de substância muito inflamável - fazenda|||
-          X048|Exposição a combustão de substância muito inflamável - outros locais especificados|||
+          X048|Exposição a combustão de substância muito inflamável - outros locais\
+           especificados|||
           X049|Exposição a combustão de substância muito inflamável - local não especificado|||
           X050|Exposição a combustão de roupa de dormir - residência|||
           X051|Exposição a combustão de roupa de dormir - habitação coletiva|||
-          X052|Exposição a combustão de roupa de dormir - escolas, outras instituições e áreas de a\
-          dministração pública|||
-          X053|Exposição a combustão de roupa de dormir - área para a prática de esportes e atletis\
-          mo|||
+          X052|Exposição a combustão de roupa de dormir - escolas, outras instituições e áreas de\
+           administração pública|||
+          X053|Exposição a combustão de roupa de dormir - área para a prática de esportes e\
+           atletismo|||
           X054|Exposição a combustão de roupa de dormir - rua e estrada|||
           X055|Exposição a combustão de roupa de dormir - áreas de comércio e de serviços|||
           X056|Exposição a combustão de roupa de dormir - áreas industriais e em construção|||
@@ -12226,41 +12299,43 @@ final class Cid10Cid10Data {
           X058|Exposição a combustão de roupa de dormir - outros locais especificados|||
           X059|Exposição a combustão de roupa de dormir - local não especificado|||
           X060|Exposição a combustão de outro tipo de roupa ou de acessórios - residência|||
-          X061|Exposição a combustão de outro tipo de roupa ou de acessórios - habitação coletiva|||
-          X062|Exposição a combustão de outro tipo de roupa ou de acessórios - escolas, outras inst\
-          ituições e áreas de administração pública|||
-          X063|Exposição a combustão de outro tipo de roupa ou de acessórios - área para a prática \
-          de esportes e atletismo|||
+          X061|Exposição a combustão de outro tipo de roupa ou de acessórios - habitação\
+           coletiva|||
+          X062|Exposição a combustão de outro tipo de roupa ou de acessórios - escolas, outras\
+           instituições e áreas de administração pública|||
+          X063|Exposição a combustão de outro tipo de roupa ou de acessórios - área para a prática\
+           de esportes e atletismo|||
           X064|Exposição a combustão de outro tipo de roupa ou de acessórios - rua e estrada|||
-          X065|Exposição a combustão de outro tipo de roupa ou de acessórios - áreas de comércio e \
-          de serviços|||
-          X066|Exposição a combustão de outro tipo de roupa ou de acessórios - áreas industriais e \
-          em construção|||
+          X065|Exposição a combustão de outro tipo de roupa ou de acessórios - áreas de comércio e\
+           de serviços|||
+          X066|Exposição a combustão de outro tipo de roupa ou de acessórios - áreas industriais e\
+           em construção|||
           X067|Exposição a combustão de outro tipo de roupa ou de acessórios - fazenda|||
-          X068|Exposição a combustão de outro tipo de roupa ou de acessórios - outros locais especi\
-          ficados|||
-          X069|Exposição a combustão de outro tipo de roupa ou de acessórios - local não especifica\
-          do|||
+          X068|Exposição a combustão de outro tipo de roupa ou de acessórios - outros locais\
+           especificados|||
+          X069|Exposição a combustão de outro tipo de roupa ou de acessórios - local não\
+           especificado|||
           X080|Exposição a outro tipo especificado de fumaça, fogo ou chamas - residência|||
-          X081|Exposição a outro tipo especificado de fumaça, fogo ou chamas - habitação coletiva|||
-          X082|Exposição a outro tipo especificado de fumaça, fogo ou chamas - escolas, outras inst\
-          ituições e áreas de administração pública|||
-          X083|Exposição a outro tipo especificado de fumaça, fogo ou chamas - área para a prática \
-          de esportes e atletismo|||
+          X081|Exposição a outro tipo especificado de fumaça, fogo ou chamas - habitação\
+           coletiva|||
+          X082|Exposição a outro tipo especificado de fumaça, fogo ou chamas - escolas, outras\
+           instituições e áreas de administração pública|||
+          X083|Exposição a outro tipo especificado de fumaça, fogo ou chamas - área para a prática\
+           de esportes e atletismo|||
           X084|Exposição a outro tipo especificado de fumaça, fogo ou chamas - rua e estrada|||
-          X085|Exposição a outro tipo especificado de fumaça, fogo ou chamas - áreas de comércio e \
-          de serviços|||
-          X086|Exposição a outro tipo especificado de fumaça, fogo ou chamas - áreas industriais e \
-          em construção|||
+          X085|Exposição a outro tipo especificado de fumaça, fogo ou chamas - áreas de comércio e\
+           de serviços|||
+          X086|Exposição a outro tipo especificado de fumaça, fogo ou chamas - áreas industriais e\
+           em construção|||
           X087|Exposição a outro tipo especificado de fumaça, fogo ou chamas - fazenda|||
-          X088|Exposição a outro tipo especificado de fumaça, fogo ou chamas - outros locais especi\
-          ficados|||
-          X089|Exposição a outro tipo especificado de fumaça, fogo ou chamas - local não especifica\
-          do|||
+          X088|Exposição a outro tipo especificado de fumaça, fogo ou chamas - outros locais\
+           especificados|||
+          X089|Exposição a outro tipo especificado de fumaça, fogo ou chamas - local não\
+           especificado|||
           X090|Exposição a tipo não especificado de fumaça, fogo ou chamas - residência|||
           X091|Exposição a tipo não especificado de fumaça, fogo ou chamas - habitação coletiva|||
-          X092|Exposição a tipo não especificado de fumaça, fogo ou chamas - escolas, outras instit\
-          uições e áreas de administração pública|||
+          X092|Exposição a tipo não especificado de fumaça, fogo ou chamas - escolas, outras\
+           instituições e áreas de administração pública|||
           X093|Exposição a tipo não especificado de fumaça, fogo ou chamas - área para a prática de\
            esportes e atletismo|||
           X094|Exposição a tipo não especificado de fumaça, fogo ou chamas - rua e estrada|||
@@ -12269,33 +12344,33 @@ final class Cid10Cid10Data {
           X096|Exposição a tipo não especificado de fumaça, fogo ou chamas - áreas industriais e em\
            construção|||
           X097|Exposição a tipo não especificado de fumaça, fogo ou chamas - fazenda|||
-          X098|Exposição a tipo não especificado de fumaça, fogo ou chamas - outros locais especifi\
-          cados|||
-          X099|Exposição a tipo não especificado de fumaça, fogo ou chamas - local não especificado\
-          |||
+          X098|Exposição a tipo não especificado de fumaça, fogo ou chamas - outros locais\
+           especificados|||
+          X099|Exposição a tipo não especificado de fumaça, fogo ou chamas - local não\
+           especificado|||
           X100|Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - residência|||
-          X101|Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - habitação coleti\
-          va|||
-          X102|Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - escolas, outras \
-          instituições e áreas de administração pública|||
-          X103|Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - área para a prát\
-          ica de esportes e atletismo|||
+          X101|Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - habitação\
+           coletiva|||
+          X102|Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - escolas, outras\
+           instituições e áreas de administração pública|||
+          X103|Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - área para a\
+           prática de esportes e atletismo|||
           X104|Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - rua e estrada|||
-          X105|Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - áreas de comérci\
-          o e de serviços|||
-          X106|Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - áreas industriai\
-          s e em construção|||
+          X105|Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - áreas de\
+           comércio e de serviços|||
+          X106|Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - áreas\
+           industriais e em construção|||
           X107|Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - fazenda|||
-          X108|Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - outros locais es\
-          pecificados|||
-          X109|Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - local não especi\
-          ficado|||
+          X108|Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - outros locais\
+           especificados|||
+          X109|Contato com bebidas, alimentos, gordura e óleo de cozinha quentes - local não\
+           especificado|||
           X110|Contato com água corrente quente de torneira - residência|||
           X111|Contato com água corrente quente de torneira - habitação coletiva|||
-          X112|Contato com água corrente quente de torneira - escolas, outras instituições e áreas \
-          de administração pública|||
-          X113|Contato com água corrente quente de torneira - área para a prática de esportes e atl\
-          etismo|||
+          X112|Contato com água corrente quente de torneira - escolas, outras instituições e áreas\
+           de administração pública|||
+          X113|Contato com água corrente quente de torneira - área para a prática de esportes e\
+           atletismo|||
           X114|Contato com água corrente quente de torneira - rua e estrada|||
           X115|Contato com água corrente quente de torneira - áreas de comércio e de serviços|||
           X116|Contato com água corrente quente de torneira - áreas industriais e em construção|||
@@ -12304,8 +12379,8 @@ final class Cid10Cid10Data {
           X119|Contato com água corrente quente de torneira - local não especificado|||
           X120|Contato com outros líquidos quentes - residência|||
           X121|Contato com outros líquidos quentes - habitação coletiva|||
-          X122|Contato com outros líquidos quentes - escolas, outras instituições e áreas de admini\
-          stração pública|||
+          X122|Contato com outros líquidos quentes - escolas, outras instituições e áreas de\
+           administração pública|||
           X123|Contato com outros líquidos quentes - área para a prática de esportes e atletismo|||
           X124|Contato com outros líquidos quentes - rua e estrada|||
           X125|Contato com outros líquidos quentes - áreas de comércio e de serviços|||
@@ -12315,20 +12390,21 @@ final class Cid10Cid10Data {
           X129|Contato com outros líquidos quentes - local não especificado|||
           X130|Contato com vapor d'água e com vapores quentes - residência|||
           X131|Contato com vapor d'água e com vapores quentes - habitação coletiva|||
-          X132|Contato com vapor d'água e com vapores quentes - escolas, outras instituições e área\
-          s de administração pública|||
-          X133|Contato com vapor d'água e com vapores quentes - área para a prática de esportes e a\
-          tletismo|||
+          X132|Contato com vapor d'água e com vapores quentes - escolas, outras instituições e\
+           áreas de administração pública|||
+          X133|Contato com vapor d'água e com vapores quentes - área para a prática de esportes e\
+           atletismo|||
           X134|Contato com vapor d'água e com vapores quentes - rua e estrada|||
           X135|Contato com vapor d'água e com vapores quentes - áreas de comércio e de serviços|||
-          X136|Contato com vapor d'água e com vapores quentes - áreas industriais e em construção|||
+          X136|Contato com vapor d'água e com vapores quentes - áreas industriais e em\
+           construção|||
           X137|Contato com vapor d'água e com vapores quentes - fazenda|||
           X138|Contato com vapor d'água e com vapores quentes - outros locais especificados|||
           X139|Contato com vapor d'água e com vapores quentes - local não especificado|||
           X140|Contato com ar e gases quentes - residência|||
           X141|Contato com ar e gases quentes - habitação coletiva|||
-          X142|Contato com ar e gases quentes - escolas, outras instituições e áreas de administraç\
-          ão pública|||
+          X142|Contato com ar e gases quentes - escolas, outras instituições e áreas de\
+           administração pública|||
           X143|Contato com ar e gases quentes - área para a prática de esportes e atletismo|||
           X144|Contato com ar e gases quentes - rua e estrada|||
           X145|Contato com ar e gases quentes - áreas de comércio e de serviços|||
@@ -12338,10 +12414,10 @@ final class Cid10Cid10Data {
           X149|Contato com ar e gases quentes - local não especificado|||
           X150|Contato com aparelhos domésticos quentes - residência|||
           X151|Contato com aparelhos domésticos quentes - habitação coletiva|||
-          X152|Contato com aparelhos domésticos quentes - escolas, outras instituições e áreas de a\
-          dministração pública|||
-          X153|Contato com aparelhos domésticos quentes - área para a prática de esportes e atletis\
-          mo|||
+          X152|Contato com aparelhos domésticos quentes - escolas, outras instituições e áreas de\
+           administração pública|||
+          X153|Contato com aparelhos domésticos quentes - área para a prática de esportes e\
+           atletismo|||
           X154|Contato com aparelhos domésticos quentes - rua e estrada|||
           X155|Contato com aparelhos domésticos quentes - áreas de comércio e de serviços|||
           X156|Contato com aparelhos domésticos quentes - áreas industriais e em construção|||
@@ -12350,14 +12426,14 @@ final class Cid10Cid10Data {
           X159|Contato com aparelhos domésticos quentes - local não especificado|||
           X160|Contato com aquecedores, radiadores e tubulação - residência|||
           X161|Contato com aquecedores, radiadores e tubulação - habitação coletiva|||
-          X162|Contato com aquecedores, radiadores e tubulação - escolas, outras instituições e áre\
-          as de administração pública|||
-          X163|Contato com aquecedores, radiadores e tubulação - área para a prática de esportes e \
-          atletismo|||
+          X162|Contato com aquecedores, radiadores e tubulação - escolas, outras instituições e\
+           áreas de administração pública|||
+          X163|Contato com aquecedores, radiadores e tubulação - área para a prática de esportes e\
+           atletismo|||
           X164|Contato com aquecedores, radiadores e tubulação - rua e estrada|||
           X165|Contato com aquecedores, radiadores e tubulação - áreas de comércio e de serviços|||
-          X166|Contato com aquecedores, radiadores e tubulação - áreas industriais e em construção|\
-          ||
+          X166|Contato com aquecedores, radiadores e tubulação - áreas industriais e em\
+           construção|||
           X167|Contato com aquecedores, radiadores e tubulação - fazenda|||
           X168|Contato com aquecedores, radiadores e tubulação - outros locais especificados|||
           X169|Contato com aquecedores, radiadores e tubulação - local não especificado|||
@@ -12365,20 +12441,20 @@ final class Cid10Cid10Data {
           X171|Contato com motores, máquinas e ferramentas quentes - habitação coletiva|||
           X172|Contato com motores, máquinas e ferramentas quentes - escolas, outras instituições e\
            áreas de administração pública|||
-          X173|Contato com motores, máquinas e ferramentas quentes - área para a prática de esporte\
-          s e atletismo|||
+          X173|Contato com motores, máquinas e ferramentas quentes - área para a prática de\
+           esportes e atletismo|||
           X174|Contato com motores, máquinas e ferramentas quentes - rua e estrada|||
-          X175|Contato com motores, máquinas e ferramentas quentes - áreas de comércio e de serviço\
-          s|||
-          X176|Contato com motores, máquinas e ferramentas quentes - áreas industriais e em constru\
-          ção|||
+          X175|Contato com motores, máquinas e ferramentas quentes - áreas de comércio e de\
+           serviços|||
+          X176|Contato com motores, máquinas e ferramentas quentes - áreas industriais e em\
+           construção|||
           X177|Contato com motores, máquinas e ferramentas quentes - fazenda|||
           X178|Contato com motores, máquinas e ferramentas quentes - outros locais especificados|||
           X179|Contato com motores, máquinas e ferramentas quentes - local não especificado|||
           X180|Contato com outros metais quentes - residência|||
           X181|Contato com outros metais quentes - habitação coletiva|||
-          X182|Contato com outros metais quentes - escolas, outras instituições e áreas de administ\
-          ração pública|||
+          X182|Contato com outros metais quentes - escolas, outras instituições e áreas de\
+           administração pública|||
           X183|Contato com outros metais quentes - área para a prática de esportes e atletismo|||
           X184|Contato com outros metais quentes - rua e estrada|||
           X185|Contato com outros metais quentes - áreas de comércio e de serviços|||
@@ -12386,32 +12462,32 @@ final class Cid10Cid10Data {
           X187|Contato com outros metais quentes - fazenda|||
           X188|Contato com outros metais quentes - outros locais especificados|||
           X189|Contato com outros metais quentes - local não especificado|||
-          X190|Contato com outras fontes de calor ou com substâncias quentes não especificados - re\
-          sidência|||
-          X191|Contato com outras fontes de calor ou com substâncias quentes não especificados - ha\
-          bitação coletiva|||
-          X192|Contato com outras fontes de calor ou com substâncias quentes não especificados - es\
-          colas, outras instituições e áreas de administração pública|||
-          X193|Contato com outras fontes de calor ou com substâncias quentes não especificados - ár\
-          ea para a prática de esportes e atletismo|||
-          X194|Contato com outras fontes de calor ou com substâncias quentes não especificados - ru\
-          a e estrada|||
-          X195|Contato com outras fontes de calor ou com substâncias quentes não especificados - ár\
-          eas de comércio e de serviços|||
-          X196|Contato com outras fontes de calor ou com substâncias quentes não especificados - ár\
-          eas industriais e em construção|||
-          X197|Contato com outras fontes de calor ou com substâncias quentes não especificados - fa\
-          zenda|||
-          X198|Contato com outras fontes de calor ou com substâncias quentes não especificados - ou\
-          tros locais especificados|||
-          X199|Contato com outras fontes de calor ou com substâncias quentes não especificados - lo\
-          cal não especificado|||
+          X190|Contato com outras fontes de calor ou com substâncias quentes não especificados -\
+           residência|||
+          X191|Contato com outras fontes de calor ou com substâncias quentes não especificados -\
+           habitação coletiva|||
+          X192|Contato com outras fontes de calor ou com substâncias quentes não especificados -\
+           escolas, outras instituições e áreas de administração pública|||
+          X193|Contato com outras fontes de calor ou com substâncias quentes não especificados -\
+           área para a prática de esportes e atletismo|||
+          X194|Contato com outras fontes de calor ou com substâncias quentes não especificados -\
+           rua e estrada|||
+          X195|Contato com outras fontes de calor ou com substâncias quentes não especificados -\
+           áreas de comércio e de serviços|||
+          X196|Contato com outras fontes de calor ou com substâncias quentes não especificados -\
+           áreas industriais e em construção|||
+          X197|Contato com outras fontes de calor ou com substâncias quentes não especificados -\
+           fazenda|||
+          X198|Contato com outras fontes de calor ou com substâncias quentes não especificados -\
+           outros locais especificados|||
+          X199|Contato com outras fontes de calor ou com substâncias quentes não especificados -\
+           local não especificado|||
           X200|Contato com serpentes e lagartos venenosos - residência|||
           X201|Contato com serpentes e lagartos venenosos - habitação coletiva|||
           X202|Contato com serpentes e lagartos venenosos - escolas, outras instituições e áreas de\
            administração pública|||
-          X203|Contato com serpentes e lagartos venenosos - área para a prática de esportes e atlet\
-          ismo|||
+          X203|Contato com serpentes e lagartos venenosos - área para a prática de esportes e\
+           atletismo|||
           X204|Contato com serpentes e lagartos venenosos - rua e estrada|||
           X205|Contato com serpentes e lagartos venenosos - áreas de comércio e de serviços|||
           X206|Contato com serpentes e lagartos venenosos - áreas industriais e em construção|||
@@ -12420,8 +12496,8 @@ final class Cid10Cid10Data {
           X209|Contato com serpentes e lagartos venenosos - local não especificado|||
           X210|Contato com aranhas venenosas - residência|||
           X211|Contato com aranhas venenosas - habitação coletiva|||
-          X212|Contato com aranhas venenosas - escolas, outras instituições e áreas de administraçã\
-          o pública|||
+          X212|Contato com aranhas venenosas - escolas, outras instituições e áreas de\
+           administração pública|||
           X213|Contato com aranhas venenosas - área para a prática de esportes e atletismo|||
           X214|Contato com aranhas venenosas - rua e estrada|||
           X215|Contato com aranhas venenosas - áreas de comércio e de serviços|||
@@ -12431,8 +12507,8 @@ final class Cid10Cid10Data {
           X219|Contato com aranhas venenosas - local não especificado|||
           X220|Contato com escorpiões - residência|||
           X221|Contato com escorpiões - habitação coletiva|||
-          X222|Contato com escorpiões - escolas, outras instituições e áreas de administração públi\
-          ca|||
+          X222|Contato com escorpiões - escolas, outras instituições e áreas de administração\
+           pública|||
           X223|Contato com escorpiões - área para a prática de esportes e atletismo|||
           X224|Contato com escorpiões - rua e estrada|||
           X225|Contato com escorpiões - áreas de comércio e de serviços|||
@@ -12442,10 +12518,10 @@ final class Cid10Cid10Data {
           X229|Contato com escorpiões - local não especificado|||
           X230|Contato com abelhas, vespas e vespões - residência|||
           X231|Contato com abelhas, vespas e vespões - habitação coletiva|||
-          X232|Contato com abelhas, vespas e vespões - escolas, outras instituições e áreas de admi\
-          nistração pública|||
-          X233|Contato com abelhas, vespas e vespões - área para a prática de esportes e atletismo|\
-          ||
+          X232|Contato com abelhas, vespas e vespões - escolas, outras instituições e áreas de\
+           administração pública|||
+          X233|Contato com abelhas, vespas e vespões - área para a prática de esportes e\
+           atletismo|||
           X234|Contato com abelhas, vespas e vespões - rua e estrada|||
           X235|Contato com abelhas, vespas e vespões - áreas de comércio e de serviços|||
           X236|Contato com abelhas, vespas e vespões - áreas industriais e em construção|||
@@ -12454,25 +12530,26 @@ final class Cid10Cid10Data {
           X239|Contato com abelhas, vespas e vespões - local não especificado|||
           X240|Contato com centopéias e miriápodes venenosas (tropicais) - residência|||
           X241|Contato com centopéias e miriápodes venenosas (tropicais) - habitação coletiva|||
-          X242|Contato com centopéias e miriápodes venenosas (tropicais) - escolas, outras institui\
-          ções e áreas de administração pública|||
-          X243|Contato com centopéias e miriápodes venenosas (tropicais) - área para a prática de e\
-          sportes e atletismo|||
+          X242|Contato com centopéias e miriápodes venenosas (tropicais) - escolas, outras\
+           instituições e áreas de administração pública|||
+          X243|Contato com centopéias e miriápodes venenosas (tropicais) - área para a prática de\
+           esportes e atletismo|||
           X244|Contato com centopéias e miriápodes venenosas (tropicais) - rua e estrada|||
-          X245|Contato com centopéias e miriápodes venenosas (tropicais) - áreas de comércio e de s\
-          erviços|||
-          X246|Contato com centopéias e miriápodes venenosas (tropicais) - áreas industriais e em c\
-          onstrução|||
+          X245|Contato com centopéias e miriápodes venenosas (tropicais) - áreas de comércio e de\
+           serviços|||
+          X246|Contato com centopéias e miriápodes venenosas (tropicais) - áreas industriais e em\
+           construção|||
           X247|Contato com centopéias e miriápodes venenosas (tropicais) - fazenda|||
-          X248|Contato com centopéias e miriápodes venenosas (tropicais) - outros locais especifica\
-          dos|||
-          X249|Contato com centopéias e miriápodes venenosas (tropicais) - local não especificado|||
+          X248|Contato com centopéias e miriápodes venenosas (tropicais) - outros locais\
+           especificados|||
+          X249|Contato com centopéias e miriápodes venenosas (tropicais) - local não\
+           especificado|||
           X250|Contato com outros artrópodes venenosos - residência|||
           X251|Contato com outros artrópodes venenosos - habitação coletiva|||
-          X252|Contato com outros artrópodes venenosos - escolas, outras instituições e áreas de ad\
-          ministração pública|||
-          X253|Contato com outros artrópodes venenosos - área para a prática de esportes e atletism\
-          o|||
+          X252|Contato com outros artrópodes venenosos - escolas, outras instituições e áreas de\
+           administração pública|||
+          X253|Contato com outros artrópodes venenosos - área para a prática de esportes e\
+           atletismo|||
           X254|Contato com outros artrópodes venenosos - rua e estrada|||
           X255|Contato com outros artrópodes venenosos - áreas de comércio e de serviços|||
           X256|Contato com outros artrópodes venenosos - áreas industriais e em construção|||
@@ -12481,49 +12558,50 @@ final class Cid10Cid10Data {
           X259|Contato com outros artrópodes venenosos - local não especificado|||
           X260|Contato com animais e plantas marinhos venenosos - residência|||
           X261|Contato com animais e plantas marinhos venenosos - habitação coletiva|||
-          X262|Contato com animais e plantas marinhos venenosos - escolas, outras instituições e ár\
-          eas de administração pública|||
+          X262|Contato com animais e plantas marinhos venenosos - escolas, outras instituições e\
+           áreas de administração pública|||
           X263|Contato com animais e plantas marinhos venenosos - área para a prática de esportes e\
            atletismo|||
           X264|Contato com animais e plantas marinhos venenosos - rua e estrada|||
-          X265|Contato com animais e plantas marinhos venenosos - áreas de comércio e de serviços|||
-          X266|Contato com animais e plantas marinhos venenosos - áreas industriais e em construção\
-          |||
+          X265|Contato com animais e plantas marinhos venenosos - áreas de comércio e de\
+           serviços|||
+          X266|Contato com animais e plantas marinhos venenosos - áreas industriais e em\
+           construção|||
           X267|Contato com animais e plantas marinhos venenosos - fazenda|||
           X268|Contato com animais e plantas marinhos venenosos - outros locais especificados|||
           X269|Contato com animais e plantas marinhos venenosos - local não especificado|||
           X270|Contato com outros animais venenosos especificados - residência|||
           X271|Contato com outros animais venenosos especificados - habitação coletiva|||
-          X272|Contato com outros animais venenosos especificados - escolas, outras instituições e \
-          áreas de administração pública|||
+          X272|Contato com outros animais venenosos especificados - escolas, outras instituições e\
+           áreas de administração pública|||
           X273|Contato com outros animais venenosos especificados - área para a prática de esportes\
            e atletismo|||
           X274|Contato com outros animais venenosos especificados - rua e estrada|||
-          X275|Contato com outros animais venenosos especificados - áreas de comércio e de serviços\
-          |||
-          X276|Contato com outros animais venenosos especificados - áreas industriais e em construç\
-          ão|||
+          X275|Contato com outros animais venenosos especificados - áreas de comércio e de\
+           serviços|||
+          X276|Contato com outros animais venenosos especificados - áreas industriais e em\
+           construção|||
           X277|Contato com outros animais venenosos especificados - fazenda|||
           X278|Contato com outros animais venenosos especificados - outros locais especificados|||
           X279|Contato com outros animais venenosos especificados - local não especificado|||
           X280|Contato com outras plantas venenosas especificadas - residência|||
           X281|Contato com outras plantas venenosas especificadas - habitação coletiva|||
-          X282|Contato com outras plantas venenosas especificadas - escolas, outras instituições e \
-          áreas de administração pública|||
+          X282|Contato com outras plantas venenosas especificadas - escolas, outras instituições e\
+           áreas de administração pública|||
           X283|Contato com outras plantas venenosas especificadas - área para a prática de esportes\
            e atletismo|||
           X284|Contato com outras plantas venenosas especificadas - rua e estrada|||
-          X285|Contato com outras plantas venenosas especificadas - áreas de comércio e de serviços\
-          |||
-          X286|Contato com outras plantas venenosas especificadas - áreas industriais e em construç\
-          ão|||
+          X285|Contato com outras plantas venenosas especificadas - áreas de comércio e de\
+           serviços|||
+          X286|Contato com outras plantas venenosas especificadas - áreas industriais e em\
+           construção|||
           X287|Contato com outras plantas venenosas especificadas - fazenda|||
           X288|Contato com outras plantas venenosas especificadas - outros locais especificados|||
           X289|Contato com outras plantas venenosas especificadas - local não especificado|||
           X290|Contato com animais ou plantas venenosos, sem especificação - residência|||
           X291|Contato com animais ou plantas venenosos, sem especificação - habitação coletiva|||
-          X292|Contato com animais ou plantas venenosos, sem especificação - escolas, outras instit\
-          uições e áreas de administração pública|||
+          X292|Contato com animais ou plantas venenosos, sem especificação - escolas, outras\
+           instituições e áreas de administração pública|||
           X293|Contato com animais ou plantas venenosos, sem especificação - área para a prática de\
            esportes e atletismo|||
           X294|Contato com animais ou plantas venenosos, sem especificação - rua e estrada|||
@@ -12532,14 +12610,14 @@ final class Cid10Cid10Data {
           X296|Contato com animais ou plantas venenosos, sem especificação - áreas industriais e em\
            construção|||
           X297|Contato com animais ou plantas venenosos, sem especificação - fazenda|||
-          X298|Contato com animais ou plantas venenosos, sem especificação - outros locais especifi\
-          cados|||
-          X299|Contato com animais ou plantas venenosos, sem especificação - local não especificado\
-          |||
+          X298|Contato com animais ou plantas venenosos, sem especificação - outros locais\
+           especificados|||
+          X299|Contato com animais ou plantas venenosos, sem especificação - local não\
+           especificado|||
           X300|Exposição a calor natural excessivo - residência|||
           X301|Exposição a calor natural excessivo - habitação coletiva|||
-          X302|Exposição a calor natural excessivo - escolas, outras instituições e áreas de admini\
-          stração pública|||
+          X302|Exposição a calor natural excessivo - escolas, outras instituições e áreas de\
+           administração pública|||
           X303|Exposição a calor natural excessivo - área para a prática de esportes e atletismo|||
           X304|Exposição a calor natural excessivo - rua e estrada|||
           X305|Exposição a calor natural excessivo - áreas de comércio e de serviços|||
@@ -12549,8 +12627,8 @@ final class Cid10Cid10Data {
           X309|Exposição a calor natural excessivo - local não especificado|||
           X310|Exposição a frio natural excessivo - residência|||
           X311|Exposição a frio natural excessivo - habitação coletiva|||
-          X312|Exposição a frio natural excessivo - escolas, outras instituições e áreas de adminis\
-          tração pública|||
+          X312|Exposição a frio natural excessivo - escolas, outras instituições e áreas de\
+           administração pública|||
           X313|Exposição a frio natural excessivo - área para a prática de esportes e atletismo|||
           X314|Exposição a frio natural excessivo - rua e estrada|||
           X315|Exposição a frio natural excessivo - áreas de comércio e de serviços|||
@@ -12560,8 +12638,8 @@ final class Cid10Cid10Data {
           X319|Exposição a frio natural excessivo - local não especificado|||
           X320|Exposição à luz solar - residência|||
           X321|Exposição à luz solar - habitação coletiva|||
-          X322|Exposição à luz solar - escolas, outras instituições e áreas de administração públic\
-          a|||
+          X322|Exposição à luz solar - escolas, outras instituições e áreas de administração\
+           pública|||
           X323|Exposição à luz solar - área para a prática de esportes e atletismo|||
           X324|Exposição à luz solar - rua e estrada|||
           X325|Exposição à luz solar - áreas de comércio e de serviços|||
@@ -12581,8 +12659,8 @@ final class Cid10Cid10Data {
           X339|Vítima de raio - local não especificado|||
           X340|Vítima de terremoto - residência|||
           X341|Vítima de terremoto - habitação coletiva|||
-          X342|Vítima de terremoto - escolas, outras instituições e áreas de administração pública|\
-          ||
+          X342|Vítima de terremoto - escolas, outras instituições e áreas de administração\
+           pública|||
           X343|Vítima de terremoto - área para a prática de esportes e atletismo|||
           X344|Vítima de terremoto - rua e estrada|||
           X345|Vítima de terremoto - áreas de comércio e de serviços|||
@@ -12592,8 +12670,8 @@ final class Cid10Cid10Data {
           X349|Vítima de terremoto - local não especificado|||
           X350|Vítima de erupção vulcânica - residência|||
           X351|Vítima de erupção vulcânica - habitação coletiva|||
-          X352|Vítima de erupção vulcânica - escolas, outras instituições e áreas de administração \
-          pública|||
+          X352|Vítima de erupção vulcânica - escolas, outras instituições e áreas de administração\
+           pública|||
           X353|Vítima de erupção vulcânica - área para a prática de esportes e atletismo|||
           X354|Vítima de erupção vulcânica - rua e estrada|||
           X355|Vítima de erupção vulcânica - áreas de comércio e de serviços|||
@@ -12601,30 +12679,30 @@ final class Cid10Cid10Data {
           X357|Vítima de erupção vulcânica - fazenda|||
           X358|Vítima de erupção vulcânica - outros locais especificados|||
           X359|Vítima de erupção vulcânica - local não especificado|||
-          X360|Vítima de avalanche, desabamento de terra e outros movimentos da superfície terrestr\
-          e - residência|||
-          X361|Vítima de avalanche, desabamento de terra e outros movimentos da superfície terrestr\
-          e - habitação coletiva|||
-          X362|Vítima de avalanche, desabamento de terra e outros movimentos da superfície terrestr\
-          e - escolas, outras instituições e áreas de administração pública|||
-          X363|Vítima de avalanche, desabamento de terra e outros movimentos da superfície terrestr\
-          e - área para a prática de esportes e atletismo|||
-          X364|Vítima de avalanche, desabamento de terra e outros movimentos da superfície terrestr\
-          e - rua e estrada|||
-          X365|Vítima de avalanche, desabamento de terra e outros movimentos da superfície terrestr\
-          e - áreas de comércio e de serviços|||
-          X366|Vítima de avalanche, desabamento de terra e outros movimentos da superfície terrestr\
-          e - áreas industriais e em construção|||
-          X367|Vítima de avalanche, desabamento de terra e outros movimentos da superfície terrestr\
-          e - fazenda|||
-          X368|Vítima de avalanche, desabamento de terra e outros movimentos da superfície terrestr\
-          e - outros locais especificados|||
-          X369|Vítima de avalanche, desabamento de terra e outros movimentos da superfície terrestr\
-          e - local não especificado|||
+          X360|Vítima de avalanche, desabamento de terra e outros movimentos da superfície\
+           terrestre - residência|||
+          X361|Vítima de avalanche, desabamento de terra e outros movimentos da superfície\
+           terrestre - habitação coletiva|||
+          X362|Vítima de avalanche, desabamento de terra e outros movimentos da superfície\
+           terrestre - escolas, outras instituições e áreas de administração pública|||
+          X363|Vítima de avalanche, desabamento de terra e outros movimentos da superfície\
+           terrestre - área para a prática de esportes e atletismo|||
+          X364|Vítima de avalanche, desabamento de terra e outros movimentos da superfície\
+           terrestre - rua e estrada|||
+          X365|Vítima de avalanche, desabamento de terra e outros movimentos da superfície\
+           terrestre - áreas de comércio e de serviços|||
+          X366|Vítima de avalanche, desabamento de terra e outros movimentos da superfície\
+           terrestre - áreas industriais e em construção|||
+          X367|Vítima de avalanche, desabamento de terra e outros movimentos da superfície\
+           terrestre - fazenda|||
+          X368|Vítima de avalanche, desabamento de terra e outros movimentos da superfície\
+           terrestre - outros locais especificados|||
+          X369|Vítima de avalanche, desabamento de terra e outros movimentos da superfície\
+           terrestre - local não especificado|||
           X370|Vítima de tempestade cataclísmica - residência|||
           X371|Vítima de tempestade cataclísmica - habitação coletiva|||
-          X372|Vítima de tempestade cataclísmica - escolas, outras instituições e áreas de administ\
-          ração pública|||
+          X372|Vítima de tempestade cataclísmica - escolas, outras instituições e áreas de\
+           administração pública|||
           X373|Vítima de tempestade cataclísmica - área para a prática de esportes e atletismo|||
           X374|Vítima de tempestade cataclísmica - rua e estrada|||
           X375|Vítima de tempestade cataclísmica - áreas de comércio e de serviços|||
@@ -12634,8 +12712,8 @@ final class Cid10Cid10Data {
           X379|Vítima de tempestade cataclísmica - local não especificado|||
           X380|Vítima de inundação - residência|||
           X381|Vítima de inundação - habitação coletiva|||
-          X382|Vítima de inundação - escolas, outras instituições e áreas de administração pública|\
-          ||
+          X382|Vítima de inundação - escolas, outras instituições e áreas de administração\
+           pública|||
           X383|Vítima de inundação - área para a prática de esportes e atletismo|||
           X384|Vítima de inundação - rua e estrada|||
           X385|Vítima de inundação - áreas de comércio e de serviços|||
@@ -12645,27 +12723,27 @@ final class Cid10Cid10Data {
           X389|Vítima de inundação - local não especificado|||
           X390|Exposição a outras forças da natureza e às não especificadas - residência|||
           X391|Exposição a outras forças da natureza e às não especificadas - habitação coletiva|||
-          X392|Exposição a outras forças da natureza e às não especificadas - escolas, outras insti\
-          tuições e áreas de administração pública|||
-          X393|Exposição a outras forças da natureza e às não especificadas - área para a prática d\
-          e esportes e atletismo|||
+          X392|Exposição a outras forças da natureza e às não especificadas - escolas, outras\
+           instituições e áreas de administração pública|||
+          X393|Exposição a outras forças da natureza e às não especificadas - área para a prática\
+           de esportes e atletismo|||
           X394|Exposição a outras forças da natureza e às não especificadas - rua e estrada|||
-          X395|Exposição a outras forças da natureza e às não especificadas - áreas de comércio e d\
-          e serviços|||
-          X396|Exposição a outras forças da natureza e às não especificadas - áreas industriais e e\
-          m construção|||
+          X395|Exposição a outras forças da natureza e às não especificadas - áreas de comércio e\
+           de serviços|||
+          X396|Exposição a outras forças da natureza e às não especificadas - áreas industriais e\
+           em construção|||
           X397|Exposição a outras forças da natureza e às não especificadas - fazenda|||
-          X398|Exposição a outras forças da natureza e às não especificadas - outros locais especif\
-          icados|||
-          X399|Exposição a outras forças da natureza e às não especificadas - local não especificad\
-          o|||
+          X398|Exposição a outras forças da natureza e às não especificadas - outros locais\
+           especificados|||
+          X399|Exposição a outras forças da natureza e às não especificadas - local não\
+           especificado|||
           X400|Envenenamento [intoxicação] acidental por e exposição a analgésicos, antipiréticos e\
            anti-reumáticos, não-opiáceos - residência|||
           X401|Envenenamento [intoxicação] acidental por e exposição a analgésicos, antipiréticos e\
            anti-reumáticos, não-opiáceos - habitação coletiva|||
           X402|Envenenamento [intoxicação] acidental por e exposição a analgésicos, antipiréticos e\
-           anti-reumáticos, não-opiáceos - escolas, outras instituições e áreas de administração pú\
-          blica|||
+           anti-reumáticos, não-opiáceos - escolas, outras instituições e áreas de administração\
+           pública|||
           X403|Envenenamento [intoxicação] acidental por e exposição a analgésicos, antipiréticos e\
            anti-reumáticos, não-opiáceos - área para a prática de esportes e atletismo|||
           X404|Envenenamento [intoxicação] acidental por e exposição a analgésicos, antipiréticos e\
@@ -12680,147 +12758,155 @@ final class Cid10Cid10Data {
            anti-reumáticos, não-opiáceos - outros locais especificados|||
           X409|Envenenamento [intoxicação] acidental por e exposição a analgésicos, antipiréticos e\
            anti-reumáticos, não-opiáceos - local não especificado|||
-          X410|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes [antiepil\
-          épticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificadas em \
-          outra parte - residência|||
-          X411|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes [antiepil\
-          épticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificadas em \
-          outra parte - habitação coletiva|||
-          X412|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes [antiepil\
-          épticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificadas em \
-          outra parte - escolas, outras instituições e áreas de administração pública|||
-          X413|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes [antiepil\
-          épticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificadas em \
-          outra parte - área para a prática de esportes e atletismo|||
-          X414|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes [antiepil\
-          épticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificadas em \
-          outra parte - rua e estrada|||
-          X415|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes [antiepil\
-          épticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificadas em \
-          outra parte - áreas de comércio e de serviços|||
-          X416|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes [antiepil\
-          épticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificadas em \
-          outra parte - áreas industriais e em construção|||
-          X417|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes [antiepil\
-          épticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificadas em \
-          outra parte - fazenda|||
-          X418|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes [antiepil\
-          épticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificadas em \
-          outra parte - outros locais especificados|||
-          X419|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes [antiepil\
-          épticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificadas em \
-          outra parte - local não especificado|||
-          X420|Envenenamento [intoxicação] acidental por e exposição a narcóticos e psicodisléptico\
-          s [alucinógenos] não classificados em outra parte - residência|||
-          X421|Envenenamento [intoxicação] acidental por e exposição a narcóticos e psicodisléptico\
-          s [alucinógenos] não classificados em outra parte - habitação coletiva|||
-          X422|Envenenamento [intoxicação] acidental por e exposição a narcóticos e psicodisléptico\
-          s [alucinógenos] não classificados em outra parte - escolas, outras instituições e áreas \
-          de administração pública|||
-          X423|Envenenamento [intoxicação] acidental por e exposição a narcóticos e psicodisléptico\
-          s [alucinógenos] não classificados em outra parte - área para a prática de esportes e atl\
-          etismo|||
-          X424|Envenenamento [intoxicação] acidental por e exposição a narcóticos e psicodisléptico\
-          s [alucinógenos] não classificados em outra parte - rua e estrada|||
-          X425|Envenenamento [intoxicação] acidental por e exposição a narcóticos e psicodisléptico\
-          s [alucinógenos] não classificados em outra parte - áreas de comércio e de serviços|||
-          X426|Envenenamento [intoxicação] acidental por e exposição a narcóticos e psicodisléptico\
-          s [alucinógenos] não classificados em outra parte - áreas industriais e em construção|||
-          X427|Envenenamento [intoxicação] acidental por e exposição a narcóticos e psicodisléptico\
-          s [alucinógenos] não classificados em outra parte - fazenda|||
-          X428|Envenenamento [intoxicação] acidental por e exposição a narcóticos e psicodisléptico\
-          s [alucinógenos] não classificados em outra parte - outros locais especificados|||
-          X429|Envenenamento [intoxicação] acidental por e exposição a narcóticos e psicodisléptico\
-          s [alucinógenos] não classificados em outra parte - local não especificado|||
-          X430|Envenenamento [intoxicação] acidental por e exposição a outras substâncias farmacoló\
-          gicas de ação sobre o sistema nervoso autônomo - residência|||
-          X431|Envenenamento [intoxicação] acidental por e exposição a outras substâncias farmacoló\
-          gicas de ação sobre o sistema nervoso autônomo - habitação coletiva|||
-          X432|Envenenamento [intoxicação] acidental por e exposição a outras substâncias farmacoló\
-          gicas de ação sobre o sistema nervoso autônomo - escolas, outras instituições e áreas de \
-          administração pública|||
-          X433|Envenenamento [intoxicação] acidental por e exposição a outras substâncias farmacoló\
-          gicas de ação sobre o sistema nervoso autônomo - área para a prática de esportes e atleti\
-          smo|||
-          X434|Envenenamento [intoxicação] acidental por e exposição a outras substâncias farmacoló\
-          gicas de ação sobre o sistema nervoso autônomo - rua e estrada|||
-          X435|Envenenamento [intoxicação] acidental por e exposição a outras substâncias farmacoló\
-          gicas de ação sobre o sistema nervoso autônomo - áreas de comércio e de serviços|||
-          X436|Envenenamento [intoxicação] acidental por e exposição a outras substâncias farmacoló\
-          gicas de ação sobre o sistema nervoso autônomo - áreas industriais e em construção|||
-          X437|Envenenamento [intoxicação] acidental por e exposição a outras substâncias farmacoló\
-          gicas de ação sobre o sistema nervoso autônomo - fazenda|||
-          X438|Envenenamento [intoxicação] acidental por e exposição a outras substâncias farmacoló\
-          gicas de ação sobre o sistema nervoso autônomo - outros locais especificados|||
-          X439|Envenenamento [intoxicação] acidental por e exposição a outras substâncias farmacoló\
-          gicas de ação sobre o sistema nervoso autônomo - local não especificado|||
-          X440|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos \
-          e substâncias biológicas não especificadas - residência|||
-          X441|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos \
-          e substâncias biológicas não especificadas - habitação coletiva|||
-          X442|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos \
-          e substâncias biológicas não especificadas - escolas, outras instituições e áreas de admi\
-          nistração pública|||
-          X443|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos \
-          e substâncias biológicas não especificadas - área para a prática de esportes e atletismo|\
-          ||
-          X444|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos \
-          e substâncias biológicas não especificadas - rua e estrada|||
+          X410|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes\
+           [antiepilépticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificadas em outra parte - residência|||
+          X411|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes\
+           [antiepilépticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificadas em outra parte - habitação coletiva|||
+          X412|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes\
+           [antiepilépticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificadas em outra parte - escolas, outras instituições e áreas de administração\
+           pública|||
+          X413|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes\
+           [antiepilépticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificadas em outra parte - área para a prática de esportes e atletismo|||
+          X414|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes\
+           [antiepilépticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificadas em outra parte - rua e estrada|||
+          X415|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes\
+           [antiepilépticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificadas em outra parte - áreas de comércio e de serviços|||
+          X416|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes\
+           [antiepilépticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificadas em outra parte - áreas industriais e em construção|||
+          X417|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes\
+           [antiepilépticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificadas em outra parte - fazenda|||
+          X418|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes\
+           [antiepilépticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificadas em outra parte - outros locais especificados|||
+          X419|Envenenamento [intoxicação] acidental por e exposição a anticonvulsivantes\
+           [antiepilépticos], sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificadas em outra parte - local não especificado|||
+          X420|Envenenamento [intoxicação] acidental por e exposição a narcóticos e\
+           psicodislépticos [alucinógenos] não classificados em outra parte - residência|||
+          X421|Envenenamento [intoxicação] acidental por e exposição a narcóticos e\
+           psicodislépticos [alucinógenos] não classificados em outra parte - habitação coletiva|||
+          X422|Envenenamento [intoxicação] acidental por e exposição a narcóticos e\
+           psicodislépticos [alucinógenos] não classificados em outra parte - escolas, outras\
+           instituições e áreas de administração pública|||
+          X423|Envenenamento [intoxicação] acidental por e exposição a narcóticos e\
+           psicodislépticos [alucinógenos] não classificados em outra parte - área para a prática\
+           de esportes e atletismo|||
+          X424|Envenenamento [intoxicação] acidental por e exposição a narcóticos e\
+           psicodislépticos [alucinógenos] não classificados em outra parte - rua e estrada|||
+          X425|Envenenamento [intoxicação] acidental por e exposição a narcóticos e\
+           psicodislépticos [alucinógenos] não classificados em outra parte - áreas de comércio e\
+           de serviços|||
+          X426|Envenenamento [intoxicação] acidental por e exposição a narcóticos e\
+           psicodislépticos [alucinógenos] não classificados em outra parte - áreas industriais e\
+           em construção|||
+          X427|Envenenamento [intoxicação] acidental por e exposição a narcóticos e\
+           psicodislépticos [alucinógenos] não classificados em outra parte - fazenda|||
+          X428|Envenenamento [intoxicação] acidental por e exposição a narcóticos e\
+           psicodislépticos [alucinógenos] não classificados em outra parte - outros locais\
+           especificados|||
+          X429|Envenenamento [intoxicação] acidental por e exposição a narcóticos e\
+           psicodislépticos [alucinógenos] não classificados em outra parte - local não\
+           especificado|||
+          X430|Envenenamento [intoxicação] acidental por e exposição a outras substâncias\
+           farmacológicas de ação sobre o sistema nervoso autônomo - residência|||
+          X431|Envenenamento [intoxicação] acidental por e exposição a outras substâncias\
+           farmacológicas de ação sobre o sistema nervoso autônomo - habitação coletiva|||
+          X432|Envenenamento [intoxicação] acidental por e exposição a outras substâncias\
+           farmacológicas de ação sobre o sistema nervoso autônomo - escolas, outras instituições e\
+           áreas de administração pública|||
+          X433|Envenenamento [intoxicação] acidental por e exposição a outras substâncias\
+           farmacológicas de ação sobre o sistema nervoso autônomo - área para a prática de\
+           esportes e atletismo|||
+          X434|Envenenamento [intoxicação] acidental por e exposição a outras substâncias\
+           farmacológicas de ação sobre o sistema nervoso autônomo - rua e estrada|||
+          X435|Envenenamento [intoxicação] acidental por e exposição a outras substâncias\
+           farmacológicas de ação sobre o sistema nervoso autônomo - áreas de comércio e de\
+           serviços|||
+          X436|Envenenamento [intoxicação] acidental por e exposição a outras substâncias\
+           farmacológicas de ação sobre o sistema nervoso autônomo - áreas industriais e em\
+           construção|||
+          X437|Envenenamento [intoxicação] acidental por e exposição a outras substâncias\
+           farmacológicas de ação sobre o sistema nervoso autônomo - fazenda|||
+          X438|Envenenamento [intoxicação] acidental por e exposição a outras substâncias\
+           farmacológicas de ação sobre o sistema nervoso autônomo - outros locais especificados|||
+          X439|Envenenamento [intoxicação] acidental por e exposição a outras substâncias\
+           farmacológicas de ação sobre o sistema nervoso autônomo - local não especificado|||
+          X440|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos\
+           e substâncias biológicas não especificadas - residência|||
+          X441|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos\
+           e substâncias biológicas não especificadas - habitação coletiva|||
+          X442|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos\
+           e substâncias biológicas não especificadas - escolas, outras instituições e áreas de\
+           administração pública|||
+          X443|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos\
+           e substâncias biológicas não especificadas - área para a prática de esportes e\
+           atletismo|||
+          X444|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos\
+           e substâncias biológicas não especificadas - rua e estrada|||
           """,
           """
-          X445|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos \
-          e substâncias biológicas não especificadas - áreas de comércio e de serviços|||
-          X446|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos \
-          e substâncias biológicas não especificadas - áreas industriais e em construção|||
-          X447|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos \
-          e substâncias biológicas não especificadas - fazenda|||
-          X448|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos \
-          e substâncias biológicas não especificadas - outros locais especificados|||
-          X449|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos \
-          e substâncias biológicas não especificadas - local não especificado|||
+          X445|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos\
+           e substâncias biológicas não especificadas - áreas de comércio e de serviços|||
+          X446|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos\
+           e substâncias biológicas não especificadas - áreas industriais e em construção|||
+          X447|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos\
+           e substâncias biológicas não especificadas - fazenda|||
+          X448|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos\
+           e substâncias biológicas não especificadas - outros locais especificados|||
+          X449|Envenenamento [intoxicação] acidental por e exposição a outras drogas, medicamentos\
+           e substâncias biológicas não especificadas - local não especificado|||
           X450|Envenenamento [intoxicação] acidental por e exposição ao álcool - residência|||
-          X451|Envenenamento [intoxicação] acidental por e exposição ao álcool - habitação coletiva\
-          |||
-          X452|Envenenamento [intoxicação] acidental por e exposição ao álcool - escolas, outras in\
-          stituições e áreas de administração pública|||
-          X453|Envenenamento [intoxicação] acidental por e exposição ao álcool - área para a prátic\
-          a de esportes e atletismo|||
+          X451|Envenenamento [intoxicação] acidental por e exposição ao álcool - habitação\
+           coletiva|||
+          X452|Envenenamento [intoxicação] acidental por e exposição ao álcool - escolas, outras\
+           instituições e áreas de administração pública|||
+          X453|Envenenamento [intoxicação] acidental por e exposição ao álcool - área para a\
+           prática de esportes e atletismo|||
           X454|Envenenamento [intoxicação] acidental por e exposição ao álcool - rua e estrada|||
-          X455|Envenenamento [intoxicação] acidental por e exposição ao álcool - áreas de comércio \
-          e de serviços|||
-          X456|Envenenamento [intoxicação] acidental por e exposição ao álcool - áreas industriais \
-          e em construção|||
+          X455|Envenenamento [intoxicação] acidental por e exposição ao álcool - áreas de comércio\
+           e de serviços|||
+          X456|Envenenamento [intoxicação] acidental por e exposição ao álcool - áreas industriais\
+           e em construção|||
           X457|Envenenamento [intoxicação] acidental por e exposição ao álcool - fazenda|||
-          X458|Envenenamento [intoxicação] acidental por e exposição ao álcool - outros locais espe\
-          cificados|||
-          X459|Envenenamento [intoxicação] acidental por e exposição ao álcool - local não especifi\
-          cado|||
-          X460|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e hidroc\
-          arbonetos halogenados e seus vapores - residência|||
-          X461|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e hidroc\
-          arbonetos halogenados e seus vapores - habitação coletiva|||
-          X462|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e hidroc\
-          arbonetos halogenados e seus vapores - escolas, outras instituições e áreas de administra\
-          ção pública|||
-          X463|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e hidroc\
-          arbonetos halogenados e seus vapores - área para a prática de esportes e atletismo|||
-          X464|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e hidroc\
-          arbonetos halogenados e seus vapores - rua e estrada|||
-          X465|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e hidroc\
-          arbonetos halogenados e seus vapores - áreas de comércio e de serviços|||
-          X466|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e hidroc\
-          arbonetos halogenados e seus vapores - áreas industriais e em construção|||
-          X467|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e hidroc\
-          arbonetos halogenados e seus vapores - fazenda|||
-          X468|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e hidroc\
-          arbonetos halogenados e seus vapores - outros locais especificados|||
-          X469|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e hidroc\
-          arbonetos halogenados e seus vapores - local não especificado|||
+          X458|Envenenamento [intoxicação] acidental por e exposição ao álcool - outros locais\
+           especificados|||
+          X459|Envenenamento [intoxicação] acidental por e exposição ao álcool - local não\
+           especificado|||
+          X460|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e\
+           hidrocarbonetos halogenados e seus vapores - residência|||
+          X461|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e\
+           hidrocarbonetos halogenados e seus vapores - habitação coletiva|||
+          X462|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e\
+           hidrocarbonetos halogenados e seus vapores - escolas, outras instituições e áreas de\
+           administração pública|||
+          X463|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e\
+           hidrocarbonetos halogenados e seus vapores - área para a prática de esportes e\
+           atletismo|||
+          X464|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e\
+           hidrocarbonetos halogenados e seus vapores - rua e estrada|||
+          X465|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e\
+           hidrocarbonetos halogenados e seus vapores - áreas de comércio e de serviços|||
+          X466|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e\
+           hidrocarbonetos halogenados e seus vapores - áreas industriais e em construção|||
+          X467|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e\
+           hidrocarbonetos halogenados e seus vapores - fazenda|||
+          X468|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e\
+           hidrocarbonetos halogenados e seus vapores - outros locais especificados|||
+          X469|Envenenamento [intoxicação] acidental por e exposição a solventes orgânicos e\
+           hidrocarbonetos halogenados e seus vapores - local não especificado|||
           X470|Intoxicação acidental por e exposição a outros gases e vapores - residência|||
-          X471|Intoxicação acidental por e exposição a outros gases e vapores - habitação coletiva|\
-          ||
-          X472|Intoxicação acidental por e exposição a outros gases e vapores - escolas, outras ins\
-          tituições e áreas de administração pública|||
+          X471|Intoxicação acidental por e exposição a outros gases e vapores - habitação\
+           coletiva|||
+          X472|Intoxicação acidental por e exposição a outros gases e vapores - escolas, outras\
+           instituições e áreas de administração pública|||
           X473|Intoxicação acidental por e exposição a outros gases e vapores - área para a prática\
            de esportes e atletismo|||
           X474|Intoxicação acidental por e exposição a outros gases e vapores - rua e estrada|||
@@ -12829,52 +12915,53 @@ final class Cid10Cid10Data {
           X476|Intoxicação acidental por e exposição a outros gases e vapores - áreas industriais e\
            em construção|||
           X477|Intoxicação acidental por e exposição a outros gases e vapores - fazenda|||
-          X478|Intoxicação acidental por e exposição a outros gases e vapores - outros locais espec\
-          ificados|||
-          X479|Intoxicação acidental por e exposição a outros gases e vapores - local não especific\
-          ado|||
+          X478|Intoxicação acidental por e exposição a outros gases e vapores - outros locais\
+           especificados|||
+          X479|Intoxicação acidental por e exposição a outros gases e vapores - local não\
+           especificado|||
           X480|Envenenamento [intoxicação] acidental por e exposição a pesticidas - residência|||
-          X481|Envenenamento [intoxicação] acidental por e exposição a pesticidas - habitação colet\
-          iva|||
+          X481|Envenenamento [intoxicação] acidental por e exposição a pesticidas - habitação\
+           coletiva|||
           X482|Envenenamento [intoxicação] acidental por e exposição a pesticidas - escolas, outras\
            instituições e áreas de administração pública|||
-          X483|Envenenamento [intoxicação] acidental por e exposição a pesticidas - área para a prá\
-          tica de esportes e atletismo|||
-          X484|Envenenamento [intoxicação] acidental por e exposição a pesticidas - rua e estrada|||
-          X485|Envenenamento [intoxicação] acidental por e exposição a pesticidas - áreas de comérc\
-          io e de serviços|||
-          X486|Envenenamento [intoxicação] acidental por e exposição a pesticidas - áreas industria\
-          is e em construção|||
+          X483|Envenenamento [intoxicação] acidental por e exposição a pesticidas - área para a\
+           prática de esportes e atletismo|||
+          X484|Envenenamento [intoxicação] acidental por e exposição a pesticidas - rua e\
+           estrada|||
+          X485|Envenenamento [intoxicação] acidental por e exposição a pesticidas - áreas de\
+           comércio e de serviços|||
+          X486|Envenenamento [intoxicação] acidental por e exposição a pesticidas - áreas\
+           industriais e em construção|||
           X487|Envenenamento [intoxicação] acidental por e exposição a pesticidas - fazenda|||
-          X488|Envenenamento [intoxicação] acidental por e exposição a pesticidas - outros locais e\
-          specificados|||
-          X489|Envenenamento [intoxicação] acidental por e exposição a pesticidas - local não espec\
-          ificado|||
-          X490|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas \
-          nocivas e às não especificadas - residência|||
-          X491|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas \
-          nocivas e às não especificadas - habitação coletiva|||
-          X492|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas \
-          nocivas e às não especificadas - escolas, outras instituições e áreas de administração pú\
-          blica|||
-          X493|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas \
-          nocivas e às não especificadas - área para a prática de esportes e atletismo|||
-          X494|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas \
-          nocivas e às não especificadas - rua e estrada|||
-          X495|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas \
-          nocivas e às não especificadas - áreas de comércio e de serviços|||
-          X496|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas \
-          nocivas e às não especificadas - áreas industriais e em construção|||
-          X497|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas \
-          nocivas e às não especificadas - fazenda|||
-          X498|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas \
-          nocivas e às não especificadas - outros locais especificados|||
-          X499|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas \
-          nocivas e às não especificadas - local não especificado|||
+          X488|Envenenamento [intoxicação] acidental por e exposição a pesticidas - outros locais\
+           especificados|||
+          X489|Envenenamento [intoxicação] acidental por e exposição a pesticidas - local não\
+           especificado|||
+          X490|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas\
+           nocivas e às não especificadas - residência|||
+          X491|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas\
+           nocivas e às não especificadas - habitação coletiva|||
+          X492|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas\
+           nocivas e às não especificadas - escolas, outras instituições e áreas de administração\
+           pública|||
+          X493|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas\
+           nocivas e às não especificadas - área para a prática de esportes e atletismo|||
+          X494|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas\
+           nocivas e às não especificadas - rua e estrada|||
+          X495|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas\
+           nocivas e às não especificadas - áreas de comércio e de serviços|||
+          X496|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas\
+           nocivas e às não especificadas - áreas industriais e em construção|||
+          X497|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas\
+           nocivas e às não especificadas - fazenda|||
+          X498|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas\
+           nocivas e às não especificadas - outros locais especificados|||
+          X499|Envenenamento [intoxicação] acidental por e exposição a outras substâncias químicas\
+           nocivas e às não especificadas - local não especificado|||
           X500|Excesso de exercícios e movimentos vigorosos ou repetitivos - residência|||
           X501|Excesso de exercícios e movimentos vigorosos ou repetitivos - habitação coletiva|||
-          X502|Excesso de exercícios e movimentos vigorosos ou repetitivos - escolas, outras instit\
-          uições e áreas de administração pública|||
+          X502|Excesso de exercícios e movimentos vigorosos ou repetitivos - escolas, outras\
+           instituições e áreas de administração pública|||
           X503|Excesso de exercícios e movimentos vigorosos ou repetitivos - área para a prática de\
            esportes e atletismo|||
           X504|Excesso de exercícios e movimentos vigorosos ou repetitivos - rua e estrada|||
@@ -12883,13 +12970,14 @@ final class Cid10Cid10Data {
           X506|Excesso de exercícios e movimentos vigorosos ou repetitivos - áreas industriais e em\
            construção|||
           X507|Excesso de exercícios e movimentos vigorosos ou repetitivos - fazenda|||
-          X508|Excesso de exercícios e movimentos vigorosos ou repetitivos - outros locais especifi\
-          cados|||
-          X509|Excesso de exercícios e movimentos vigorosos ou repetitivos - local não especificado\
-          |||
+          X508|Excesso de exercícios e movimentos vigorosos ou repetitivos - outros locais\
+           especificados|||
+          X509|Excesso de exercícios e movimentos vigorosos ou repetitivos - local não\
+           especificado|||
           X510|Viagem e movimento - residência|||
           X511|Viagem e movimento - habitação coletiva|||
-          X512|Viagem e movimento - escolas, outras instituições e áreas de administração pública|||
+          X512|Viagem e movimento - escolas, outras instituições e áreas de administração\
+           pública|||
           X513|Viagem e movimento - área para a prática de esportes e atletismo|||
           X514|Viagem e movimento - rua e estrada|||
           X515|Viagem e movimento - áreas de comércio e de serviços|||
@@ -12901,8 +12989,8 @@ final class Cid10Cid10Data {
           X521|Estadia prolongada em ambiente agravitacional - habitação coletiva|||
           X522|Estadia prolongada em ambiente agravitacional - escolas, outras instituições e áreas\
            de administração pública|||
-          X523|Estadia prolongada em ambiente agravitacional - área para a prática de esportes e at\
-          letismo|||
+          X523|Estadia prolongada em ambiente agravitacional - área para a prática de esportes e\
+           atletismo|||
           X524|Estadia prolongada em ambiente agravitacional - rua e estrada|||
           X525|Estadia prolongada em ambiente agravitacional - áreas de comércio e de serviços|||
           X526|Estadia prolongada em ambiente agravitacional - áreas industriais e em construção|||
@@ -12931,8 +13019,8 @@ final class Cid10Cid10Data {
           X549|Falta de água - local não especificado|||
           X570|Privação não especificada - residência|||
           X571|Privação não especificada - habitação coletiva|||
-          X572|Privação não especificada - escolas, outras instituições e áreas de administração pú\
-          blica|||
+          X572|Privação não especificada - escolas, outras instituições e áreas de administração\
+           pública|||
           X573|Privação não especificada - área para a prática de esportes e atletismo|||
           X574|Privação não especificada - rua e estrada|||
           X575|Privação não especificada - áreas de comércio e de serviços|||
@@ -12942,10 +13030,10 @@ final class Cid10Cid10Data {
           X579|Privação não especificada - local não especificado|||
           X580|Exposição a outros fatores especificados - residência|||
           X581|Exposição a outros fatores especificados - habitação coletiva|||
-          X582|Exposição a outros fatores especificados - escolas, outras instituições e áreas de a\
-          dministração pública|||
-          X583|Exposição a outros fatores especificados - área para a prática de esportes e atletis\
-          mo|||
+          X582|Exposição a outros fatores especificados - escolas, outras instituições e áreas de\
+           administração pública|||
+          X583|Exposição a outros fatores especificados - área para a prática de esportes e\
+           atletismo|||
           X584|Exposição a outros fatores especificados - rua e estrada|||
           X585|Exposição a outros fatores especificados - áreas de comércio e de serviços|||
           X586|Exposição a outros fatores especificados - áreas industriais e em construção|||
@@ -12953,174 +13041,177 @@ final class Cid10Cid10Data {
           X588|Exposição a outros fatores especificados - outros locais especificados|||
           X589|Exposição a outros fatores especificados - local não especificado|||
           X590|Exposição a fator não especificado causando fratura|||
-          X599|Exposição a fator não especificado causando outro tr|aumatismo e traumatismo não esp\
-          ecificado|||
-          X600|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e anti-r\
-          eumáticos, não-opiáceos - residência|||
-          X601|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e anti-r\
-          eumáticos, não-opiáceos - habitação coletiva|||
-          X602|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e anti-r\
-          eumáticos, não-opiáceos - escolas, outras instituições e áreas de administração pública||\
-          |
-          X603|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e anti-r\
-          eumáticos, não-opiáceos - área para a prática de esportes e atletismo|||
-          X604|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e anti-r\
-          eumáticos, não-opiáceos - rua e estrada|||
-          X605|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e anti-r\
-          eumáticos, não-opiáceos - áreas de comércio e de serviços|||
-          X606|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e anti-r\
-          eumáticos, não-opiáceos - áreas industriais e em construção|||
-          X607|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e anti-r\
-          eumáticos, não-opiáceos - fazenda|||
-          X608|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e anti-r\
-          eumáticos, não-opiáceos - outros locais especificados|||
-          X609|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e anti-r\
-          eumáticos, não-opiáceos - local não especificado|||
-          X610|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes [antiepil\
-          épticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em o\
-          utra parte - residência|||
-          X611|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes [antiepil\
-          épticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em o\
-          utra parte - habitação coletiva|||
-          X612|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes [antiepil\
-          épticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em o\
-          utra parte - escolas, outras instituições e áreas de administração pública|||
-          X613|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes [antiepil\
-          épticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em o\
-          utra parte - área para a prática de esportes e atletismo|||
-          X614|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes [antiepil\
-          épticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em o\
-          utra parte - rua e estrada|||
-          X615|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes [antiepil\
-          épticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em o\
-          utra parte - áreas de comércio e de serviços|||
-          X616|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes [antiepil\
-          épticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em o\
-          utra parte - áreas industriais e em construção|||
-          X617|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes [antiepil\
-          épticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em o\
-          utra parte - fazenda|||
-          X618|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes [antiepil\
-          épticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em o\
-          utra parte - outros locais especificados|||
-          X619|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes [antiepil\
-          épticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em o\
-          utra parte - local não especificado|||
-          X620|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos [aluc\
-          inógenos] não classificados em outra parte - residência|||
-          X621|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos [aluc\
-          inógenos] não classificados em outra parte - habitação coletiva|||
-          X622|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos [aluc\
-          inógenos] não classificados em outra parte - escolas, outras instituições e áreas de admi\
-          nistração pública|||
-          X623|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos [aluc\
-          inógenos] não classificados em outra parte - área para a prática de esportes e atletismo|\
-          ||
-          X624|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos [aluc\
-          inógenos] não classificados em outra parte - rua e estrada|||
-          X625|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos [aluc\
-          inógenos] não classificados em outra parte - áreas de comércio e de serviços|||
-          X626|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos [aluc\
-          inógenos] não classificados em outra parte - áreas industriais e em construção|||
-          X627|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos [aluc\
-          inógenos] não classificados em outra parte - fazenda|||
-          X628|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos [aluc\
-          inógenos] não classificados em outra parte - outros locais especificados|||
-          X629|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos [aluc\
-          inógenos] não classificados em outra parte - local não especificado|||
-          X630|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas d\
-          e ação sobre o sistema nervoso autônomo - residência|||
-          X631|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas d\
-          e ação sobre o sistema nervoso autônomo - habitação coletiva|||
-          X632|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas d\
-          e ação sobre o sistema nervoso autônomo - escolas, outras instituições e áreas de adminis\
-          tração pública|||
-          X633|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas d\
-          e ação sobre o sistema nervoso autônomo - área para a prática de esportes e atletismo|||
-          X634|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas d\
-          e ação sobre o sistema nervoso autônomo - rua e estrada|||
-          X635|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas d\
-          e ação sobre o sistema nervoso autônomo - áreas de comércio e de serviços|||
-          X636|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas d\
-          e ação sobre o sistema nervoso autônomo - áreas industriais e em construção|||
-          X637|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas d\
-          e ação sobre o sistema nervoso autônomo - fazenda|||
-          X638|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas d\
-          e ação sobre o sistema nervoso autônomo - outros locais especificados|||
-          X639|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas d\
-          e ação sobre o sistema nervoso autônomo - local não especificado|||
-          X640|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e subst\
-          âncias biológicas e às não especificadas - residência|||
-          X641|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e subst\
-          âncias biológicas e às não especificadas - habitação coletiva|||
-          X642|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e subst\
-          âncias biológicas e às não especificadas - escolas, outras instituições e áreas de admini\
-          stração pública|||
-          X643|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e subst\
-          âncias biológicas e às não especificadas - área para a prática de esportes e atletismo|||
-          X644|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e subst\
-          âncias biológicas e às não especificadas - rua e estrada|||
-          X645|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e subst\
-          âncias biológicas e às não especificadas - áreas de comércio e de serviços|||
-          X646|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e subst\
-          âncias biológicas e às não especificadas - áreas industriais e em construção|||
-          X647|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e subst\
-          âncias biológicas e às não especificadas - fazenda|||
-          X648|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e subst\
-          âncias biológicas e às não especificadas - outros locais especificados|||
-          X649|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e subst\
-          âncias biológicas e às não especificadas - local não especificado|||
+          X599|Exposição a fator não especificado causando outro tr|aumatismo e traumatismo não\
+           especificado|||
+          X600|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e\
+           anti-reumáticos, não-opiáceos - residência|||
+          X601|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e\
+           anti-reumáticos, não-opiáceos - habitação coletiva|||
+          X602|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e\
+           anti-reumáticos, não-opiáceos - escolas, outras instituições e áreas de administração\
+           pública|||
+          X603|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e\
+           anti-reumáticos, não-opiáceos - área para a prática de esportes e atletismo|||
+          X604|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e\
+           anti-reumáticos, não-opiáceos - rua e estrada|||
+          X605|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e\
+           anti-reumáticos, não-opiáceos - áreas de comércio e de serviços|||
+          X606|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e\
+           anti-reumáticos, não-opiáceos - áreas industriais e em construção|||
+          X607|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e\
+           anti-reumáticos, não-opiáceos - fazenda|||
+          X608|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e\
+           anti-reumáticos, não-opiáceos - outros locais especificados|||
+          X609|Auto-intoxicação por e exposição, intencional, a analgésicos, antipiréticos e\
+           anti-reumáticos, não-opiáceos - local não especificado|||
+          X610|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes\
+           [antiepilépticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificados em outra parte - residência|||
+          X611|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes\
+           [antiepilépticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificados em outra parte - habitação coletiva|||
+          X612|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes\
+           [antiepilépticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificados em outra parte - escolas, outras instituições e áreas de administração\
+           pública|||
+          X613|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes\
+           [antiepilépticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificados em outra parte - área para a prática de esportes e atletismo|||
+          X614|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes\
+           [antiepilépticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificados em outra parte - rua e estrada|||
+          X615|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes\
+           [antiepilépticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificados em outra parte - áreas de comércio e de serviços|||
+          X616|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes\
+           [antiepilépticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificados em outra parte - áreas industriais e em construção|||
+          X617|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes\
+           [antiepilépticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificados em outra parte - fazenda|||
+          X618|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes\
+           [antiepilépticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificados em outra parte - outros locais especificados|||
+          X619|Auto-intoxicação por e exposição, intencional, a drogas anticonvulsivantes\
+           [antiepilépticos] sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não\
+           classificados em outra parte - local não especificado|||
+          X620|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos\
+           [alucinógenos] não classificados em outra parte - residência|||
+          X621|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos\
+           [alucinógenos] não classificados em outra parte - habitação coletiva|||
+          X622|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos\
+           [alucinógenos] não classificados em outra parte - escolas, outras instituições e áreas\
+           de administração pública|||
+          X623|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos\
+           [alucinógenos] não classificados em outra parte - área para a prática de esportes e\
+           atletismo|||
+          X624|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos\
+           [alucinógenos] não classificados em outra parte - rua e estrada|||
+          X625|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos\
+           [alucinógenos] não classificados em outra parte - áreas de comércio e de serviços|||
+          X626|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos\
+           [alucinógenos] não classificados em outra parte - áreas industriais e em construção|||
+          X627|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos\
+           [alucinógenos] não classificados em outra parte - fazenda|||
+          X628|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos\
+           [alucinógenos] não classificados em outra parte - outros locais especificados|||
+          X629|Auto-intoxicação por e exposição, intencional, a narcóticos e psicodislépticos\
+           [alucinógenos] não classificados em outra parte - local não especificado|||
+          X630|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas\
+           de ação sobre o sistema nervoso autônomo - residência|||
+          X631|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas\
+           de ação sobre o sistema nervoso autônomo - habitação coletiva|||
+          X632|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas\
+           de ação sobre o sistema nervoso autônomo - escolas, outras instituições e áreas de\
+           administração pública|||
+          X633|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas\
+           de ação sobre o sistema nervoso autônomo - área para a prática de esportes e\
+           atletismo|||
+          X634|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas\
+           de ação sobre o sistema nervoso autônomo - rua e estrada|||
+          X635|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas\
+           de ação sobre o sistema nervoso autônomo - áreas de comércio e de serviços|||
+          X636|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas\
+           de ação sobre o sistema nervoso autônomo - áreas industriais e em construção|||
+          X637|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas\
+           de ação sobre o sistema nervoso autônomo - fazenda|||
+          X638|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas\
+           de ação sobre o sistema nervoso autônomo - outros locais especificados|||
+          X639|Auto-intoxicação por e exposição, intencional, a outras substâncias farmacológicas\
+           de ação sobre o sistema nervoso autônomo - local não especificado|||
+          X640|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e\
+           substâncias biológicas e às não especificadas - residência|||
+          X641|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e\
+           substâncias biológicas e às não especificadas - habitação coletiva|||
+          X642|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e\
+           substâncias biológicas e às não especificadas - escolas, outras instituições e áreas de\
+           administração pública|||
+          X643|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e\
+           substâncias biológicas e às não especificadas - área para a prática de esportes e\
+           atletismo|||
+          X644|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e\
+           substâncias biológicas e às não especificadas - rua e estrada|||
+          X645|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e\
+           substâncias biológicas e às não especificadas - áreas de comércio e de serviços|||
+          X646|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e\
+           substâncias biológicas e às não especificadas - áreas industriais e em construção|||
+          X647|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e\
+           substâncias biológicas e às não especificadas - fazenda|||
+          X648|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e\
+           substâncias biológicas e às não especificadas - outros locais especificados|||
+          X649|Auto-intoxicação por e exposição, intencional, a outras drogas, medicamentos e\
+           substâncias biológicas e às não especificadas - local não especificado|||
           X650|Auto-intoxicação voluntária por álcool - residência|||
           X651|Auto-intoxicação voluntária por álcool - habitação coletiva|||
-          X652|Auto-intoxicação voluntária por álcool - escolas, outras instituições e áreas de adm\
-          inistração pública|||
-          X653|Auto-intoxicação voluntária por álcool - área para a prática de esportes e atletismo\
-          |||
+          X652|Auto-intoxicação voluntária por álcool - escolas, outras instituições e áreas de\
+           administração pública|||
+          X653|Auto-intoxicação voluntária por álcool - área para a prática de esportes e\
+           atletismo|||
           X654|Auto-intoxicação voluntária por álcool - rua e estrada|||
           X655|Auto-intoxicação voluntária por álcool - áreas de comércio e de serviços|||
           X656|Auto-intoxicação voluntária por álcool - áreas industriais e em construção|||
           X657|Auto-intoxicação voluntária por álcool - fazenda|||
           X658|Auto-intoxicação voluntária por álcool - outros locais especificados|||
           X659|Auto-intoxicação voluntária por álcool - local não especificado|||
-          X660|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e \
-          seus vapores - residência|||
-          X661|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e \
-          seus vapores - habitação coletiva|||
-          X662|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e \
-          seus vapores - escolas, outras instituições e áreas de administração pública|||
-          X663|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e \
-          seus vapores - área para a prática de esportes e atletismo|||
-          X664|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e \
-          seus vapores - rua e estrada|||
-          X665|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e \
-          seus vapores - áreas de comércio e de serviços|||
-          X666|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e \
-          seus vapores - áreas industriais e em construção|||
-          X667|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e \
-          seus vapores - fazenda|||
-          X668|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e \
-          seus vapores - outros locais especificados|||
-          X669|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e \
-          seus vapores - local não especificado|||
+          X660|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e\
+           seus vapores - residência|||
+          X661|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e\
+           seus vapores - habitação coletiva|||
+          X662|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e\
+           seus vapores - escolas, outras instituições e áreas de administração pública|||
+          X663|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e\
+           seus vapores - área para a prática de esportes e atletismo|||
+          X664|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e\
+           seus vapores - rua e estrada|||
+          X665|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e\
+           seus vapores - áreas de comércio e de serviços|||
+          X666|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e\
+           seus vapores - áreas industriais e em construção|||
+          X667|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e\
+           seus vapores - fazenda|||
+          X668|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e\
+           seus vapores - outros locais especificados|||
+          X669|Auto-intoxicação intencional por solventes orgânicos, hidrocarbonetos halogenados e\
+           seus vapores - local não especificado|||
           X670|Auto-intoxicação intencional por outros gases e vapores - residência|||
           X671|Auto-intoxicação intencional por outros gases e vapores - habitação coletiva|||
-          X672|Auto-intoxicação intencional por outros gases e vapores - escolas, outras instituiçõ\
-          es e áreas de administração pública|||
-          X673|Auto-intoxicação intencional por outros gases e vapores - área para a prática de esp\
-          ortes e atletismo|||
+          X672|Auto-intoxicação intencional por outros gases e vapores - escolas, outras\
+           instituições e áreas de administração pública|||
+          X673|Auto-intoxicação intencional por outros gases e vapores - área para a prática de\
+           esportes e atletismo|||
           X674|Auto-intoxicação intencional por outros gases e vapores - rua e estrada|||
-          X675|Auto-intoxicação intencional por outros gases e vapores - áreas de comércio e de ser\
-          viços|||
-          X676|Auto-intoxicação intencional por outros gases e vapores - áreas industriais e em con\
-          strução|||
+          X675|Auto-intoxicação intencional por outros gases e vapores - áreas de comércio e de\
+           serviços|||
+          X676|Auto-intoxicação intencional por outros gases e vapores - áreas industriais e em\
+           construção|||
           X677|Auto-intoxicação intencional por outros gases e vapores - fazenda|||
-          X678|Auto-intoxicação intencional por outros gases e vapores - outros locais especificado\
-          s|||
+          X678|Auto-intoxicação intencional por outros gases e vapores - outros locais\
+           especificados|||
           X679|Auto-intoxicação intencional por outros gases e vapores - local não especificado|||
           X680|Auto-intoxicação por e exposição, intencional, a pesticidas - residência|||
           X681|Auto-intoxicação por e exposição, intencional, a pesticidas - habitação coletiva|||
-          X682|Auto-intoxicação por e exposição, intencional, a pesticidas - escolas, outras instit\
-          uições e áreas de administração pública|||
+          X682|Auto-intoxicação por e exposição, intencional, a pesticidas - escolas, outras\
+           instituições e áreas de administração pública|||
           X683|Auto-intoxicação por e exposição, intencional, a pesticidas - área para a prática de\
            esportes e atletismo|||
           X684|Auto-intoxicação por e exposição, intencional, a pesticidas - rua e estrada|||
@@ -13129,31 +13220,31 @@ final class Cid10Cid10Data {
           X686|Auto-intoxicação por e exposição, intencional, a pesticidas - áreas industriais e em\
            construção|||
           X687|Auto-intoxicação por e exposição, intencional, a pesticidas - fazenda|||
-          X688|Auto-intoxicação por e exposição, intencional, a pesticidas - outros locais especifi\
-          cados|||
-          X689|Auto-intoxicação por e exposição, intencional, a pesticidas - local não especificado\
-          |||
-          X690|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e substânc\
-          ias nocivas não especificadas - residência|||
-          X691|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e substânc\
-          ias nocivas não especificadas - habitação coletiva|||
-          X692|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e substânc\
-          ias nocivas não especificadas - escolas, outras instituições e áreas de administração púb\
-          lica|||
-          X693|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e substânc\
-          ias nocivas não especificadas - área para a prática de esportes e atletismo|||
-          X694|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e substânc\
-          ias nocivas não especificadas - rua e estrada|||
-          X695|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e substânc\
-          ias nocivas não especificadas - áreas de comércio e de serviços|||
-          X696|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e substânc\
-          ias nocivas não especificadas - áreas industriais e em construção|||
-          X697|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e substânc\
-          ias nocivas não especificadas - fazenda|||
-          X698|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e substânc\
-          ias nocivas não especificadas - outros locais especificados|||
-          X699|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e substânc\
-          ias nocivas não especificadas - local não especificado|||
+          X688|Auto-intoxicação por e exposição, intencional, a pesticidas - outros locais\
+           especificados|||
+          X689|Auto-intoxicação por e exposição, intencional, a pesticidas - local não\
+           especificado|||
+          X690|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e\
+           substâncias nocivas não especificadas - residência|||
+          X691|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e\
+           substâncias nocivas não especificadas - habitação coletiva|||
+          X692|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e\
+           substâncias nocivas não especificadas - escolas, outras instituições e áreas de\
+           administração pública|||
+          X693|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e\
+           substâncias nocivas não especificadas - área para a prática de esportes e atletismo|||
+          X694|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e\
+           substâncias nocivas não especificadas - rua e estrada|||
+          X695|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e\
+           substâncias nocivas não especificadas - áreas de comércio e de serviços|||
+          X696|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e\
+           substâncias nocivas não especificadas - áreas industriais e em construção|||
+          X697|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e\
+           substâncias nocivas não especificadas - fazenda|||
+          X698|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e\
+           substâncias nocivas não especificadas - outros locais especificados|||
+          X699|Auto-intoxicação por e exposição, intencional, a outros produtos químicos e\
+           substâncias nocivas não especificadas - local não especificado|||
           X700|Lesão autoprovocada intencionalmente por enforcamento, estrangulamento e sufocação -\
            residência|||
           X701|Lesão autoprovocada intencionalmente por enforcamento, estrangulamento e sufocação -\
@@ -13175,41 +13266,41 @@ final class Cid10Cid10Data {
           X709|Lesão autoprovocada intencionalmente por enforcamento, estrangulamento e sufocação -\
            local não especificado|||
           X710|Lesão autoprovocada intencionalmente por afogamento e submersão - residência|||
-          X711|Lesão autoprovocada intencionalmente por afogamento e submersão - habitação coletiva\
-          |||
-          X712|Lesão autoprovocada intencionalmente por afogamento e submersão - escolas, outras in\
-          stituições e áreas de administração pública|||
-          X713|Lesão autoprovocada intencionalmente por afogamento e submersão - área para a prátic\
-          a de esportes e atletismo|||
+          X711|Lesão autoprovocada intencionalmente por afogamento e submersão - habitação\
+           coletiva|||
+          X712|Lesão autoprovocada intencionalmente por afogamento e submersão - escolas, outras\
+           instituições e áreas de administração pública|||
+          X713|Lesão autoprovocada intencionalmente por afogamento e submersão - área para a\
+           prática de esportes e atletismo|||
           X714|Lesão autoprovocada intencionalmente por afogamento e submersão - rua e estrada|||
-          X715|Lesão autoprovocada intencionalmente por afogamento e submersão - áreas de comércio \
-          e de serviços|||
-          X716|Lesão autoprovocada intencionalmente por afogamento e submersão - áreas industriais \
-          e em construção|||
+          X715|Lesão autoprovocada intencionalmente por afogamento e submersão - áreas de comércio\
+           e de serviços|||
+          X716|Lesão autoprovocada intencionalmente por afogamento e submersão - áreas industriais\
+           e em construção|||
           X717|Lesão autoprovocada intencionalmente por afogamento e submersão - fazenda|||
-          X718|Lesão autoprovocada intencionalmente por afogamento e submersão - outros locais espe\
-          cificados|||
-          X719|Lesão autoprovocada intencionalmente por afogamento e submersão - local não especifi\
-          cado|||
-          X720|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão - residência\
-          |||
-          X721|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão - habitação \
-          coletiva|||
-          X722|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão - escolas, o\
-          utras instituições e áreas de administração pública|||
-          X723|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão - área para \
-          a prática de esportes e atletismo|||
-          X724|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão - rua e estr\
-          ada|||
-          X725|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão - áreas de c\
-          omércio e de serviços|||
-          X726|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão - áreas indu\
-          striais e em construção|||
+          X718|Lesão autoprovocada intencionalmente por afogamento e submersão - outros locais\
+           especificados|||
+          X719|Lesão autoprovocada intencionalmente por afogamento e submersão - local não\
+           especificado|||
+          X720|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão -\
+           residência|||
+          X721|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão - habitação\
+           coletiva|||
+          X722|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão - escolas,\
+           outras instituições e áreas de administração pública|||
+          X723|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão - área para\
+           a prática de esportes e atletismo|||
+          X724|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão - rua e\
+           estrada|||
+          X725|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão - áreas de\
+           comércio e de serviços|||
+          X726|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão - áreas\
+           industriais e em construção|||
           X727|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão - fazenda|||
-          X728|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão - outros loc\
-          ais especificados|||
-          X729|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão - local não \
-          especificado|||
+          X728|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão - outros\
+           locais especificados|||
+          X729|Lesão autoprovocada intencionalmente por disparo de arma de fogo de mão - local não\
+           especificado|||
           X730|Lesão autoprovocada intencionalmente por disparo de espingarda, carabina, ou arma de\
            fogo de maior calibre - residência|||
           X731|Lesão autoprovocada intencionalmente por disparo de espingarda, carabina, ou arma de\
@@ -13230,105 +13321,106 @@ final class Cid10Cid10Data {
            fogo de maior calibre - outros locais especificados|||
           X739|Lesão autoprovocada intencionalmente por disparo de espingarda, carabina, ou arma de\
            fogo de maior calibre - local não especificado|||
-          X740|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de \
-          fogo não especificada - residência|||
-          X741|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de \
-          fogo não especificada - habitação coletiva|||
-          X742|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de \
-          fogo não especificada - escolas, outras instituições e áreas de administração pública|||
-          X743|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de \
-          fogo não especificada - área para a prática de esportes e atletismo|||
-          X744|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de \
-          fogo não especificada - rua e estrada|||
-          X745|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de \
-          fogo não especificada - áreas de comércio e de serviços|||
-          X746|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de \
-          fogo não especificada - áreas industriais e em construção|||
-          X747|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de \
-          fogo não especificada - fazenda|||
-          X748|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de \
-          fogo não especificada - outros locais especificados|||
-          X749|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de \
-          fogo não especificada - local não especificado|||
+          X740|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de\
+           fogo não especificada - residência|||
+          X741|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de\
+           fogo não especificada - habitação coletiva|||
+          X742|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de\
+           fogo não especificada - escolas, outras instituições e áreas de administração pública|||
+          X743|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de\
+           fogo não especificada - área para a prática de esportes e atletismo|||
+          X744|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de\
+           fogo não especificada - rua e estrada|||
+          X745|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de\
+           fogo não especificada - áreas de comércio e de serviços|||
+          X746|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de\
+           fogo não especificada - áreas industriais e em construção|||
+          X747|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de\
+           fogo não especificada - fazenda|||
+          X748|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de\
+           fogo não especificada - outros locais especificados|||
+          X749|Lesão autoprovocada intencionalmente por disparo de outra arma de fogo e de arma de\
+           fogo não especificada - local não especificado|||
           X750|Lesão autoprovocada intencionalmente por dispositivos explosivos - residência|||
-          X751|Lesão autoprovocada intencionalmente por dispositivos explosivos - habitação coletiv\
-          a|||
-          X752|Lesão autoprovocada intencionalmente por dispositivos explosivos - escolas, outras i\
-          nstituições e áreas de administração pública|||
-          X753|Lesão autoprovocada intencionalmente por dispositivos explosivos - área para a práti\
-          ca de esportes e atletismo|||
+          X751|Lesão autoprovocada intencionalmente por dispositivos explosivos - habitação\
+           coletiva|||
+          X752|Lesão autoprovocada intencionalmente por dispositivos explosivos - escolas, outras\
+           instituições e áreas de administração pública|||
+          X753|Lesão autoprovocada intencionalmente por dispositivos explosivos - área para a\
+           prática de esportes e atletismo|||
           X754|Lesão autoprovocada intencionalmente por dispositivos explosivos - rua e estrada|||
           X755|Lesão autoprovocada intencionalmente por dispositivos explosivos - áreas de comércio\
            e de serviços|||
           X756|Lesão autoprovocada intencionalmente por dispositivos explosivos - áreas industriais\
            e em construção|||
           X757|Lesão autoprovocada intencionalmente por dispositivos explosivos - fazenda|||
-          X758|Lesão autoprovocada intencionalmente por dispositivos explosivos - outros locais esp\
-          ecificados|||
-          X759|Lesão autoprovocada intencionalmente por dispositivos explosivos - local não especif\
-          icado|||
-          X760|Lesão autoprovocada intencionalmente pela fumaça, pelo fogo e por chamas - residênci\
-          a|||
+          X758|Lesão autoprovocada intencionalmente por dispositivos explosivos - outros locais\
+           especificados|||
+          X759|Lesão autoprovocada intencionalmente por dispositivos explosivos - local não\
+           especificado|||
+          X760|Lesão autoprovocada intencionalmente pela fumaça, pelo fogo e por chamas -\
+           residência|||
           X761|Lesão autoprovocada intencionalmente pela fumaça, pelo fogo e por chamas - habitação\
            coletiva|||
-          X762|Lesão autoprovocada intencionalmente pela fumaça, pelo fogo e por chamas - escolas, \
-          outras instituições e áreas de administração pública|||
+          X762|Lesão autoprovocada intencionalmente pela fumaça, pelo fogo e por chamas - escolas,\
+           outras instituições e áreas de administração pública|||
           X763|Lesão autoprovocada intencionalmente pela fumaça, pelo fogo e por chamas - área para\
            a prática de esportes e atletismo|||
-          X764|Lesão autoprovocada intencionalmente pela fumaça, pelo fogo e por chamas - rua e est\
-          rada|||
-          X765|Lesão autoprovocada intencionalmente pela fumaça, pelo fogo e por chamas - áreas de \
-          comércio e de serviços|||
-          X766|Lesão autoprovocada intencionalmente pela fumaça, pelo fogo e por chamas - áreas ind\
-          ustriais e em construção|||
-          X767|Lesão autoprovocada intencionalmente pela fumaça, pelo fogo e por chamas - fazenda|||
-          X768|Lesão autoprovocada intencionalmente pela fumaça, pelo fogo e por chamas - outros lo\
-          cais especificados|||
+          X764|Lesão autoprovocada intencionalmente pela fumaça, pelo fogo e por chamas - rua e\
+           estrada|||
+          X765|Lesão autoprovocada intencionalmente pela fumaça, pelo fogo e por chamas - áreas de\
+           comércio e de serviços|||
+          X766|Lesão autoprovocada intencionalmente pela fumaça, pelo fogo e por chamas - áreas\
+           industriais e em construção|||
+          X767|Lesão autoprovocada intencionalmente pela fumaça, pelo fogo e por chamas -\
+           fazenda|||
+          X768|Lesão autoprovocada intencionalmente pela fumaça, pelo fogo e por chamas - outros\
+           locais especificados|||
           X769|Lesão autoprovocada intencionalmente pela fumaça, pelo fogo e por chamas - local não\
            especificado|||
-          X770|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes - r\
-          esidência|||
-          X771|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes - h\
-          abitação coletiva|||
-          X772|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes - e\
-          scolas, outras instituições e áreas de administração pública|||
-          X773|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes - á\
-          rea para a prática de esportes e atletismo|||
-          X774|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes - r\
-          ua e estrada|||
-          X775|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes - á\
-          reas de comércio e de serviços|||
-          X776|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes - á\
-          reas industriais e em construção|||
-          X777|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes - f\
-          azenda|||
-          X778|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes - o\
-          utros locais especificados|||
-          X779|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes - l\
-          ocal não especificado|||
-          X780|Lesão autoprovocada intencionalmente por objeto cortante ou penetrante - residência|\
-          ||
-          X781|Lesão autoprovocada intencionalmente por objeto cortante ou penetrante - habitação c\
-          oletiva|||
-          X782|Lesão autoprovocada intencionalmente por objeto cortante ou penetrante - escolas, ou\
-          tras instituições e áreas de administração pública|||
+          X770|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes -\
+           residência|||
+          X771|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes -\
+           habitação coletiva|||
+          X772|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes -\
+           escolas, outras instituições e áreas de administração pública|||
+          X773|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes -\
+           área para a prática de esportes e atletismo|||
+          X774|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes -\
+           rua e estrada|||
+          X775|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes -\
+           áreas de comércio e de serviços|||
+          X776|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes -\
+           áreas industriais e em construção|||
+          X777|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes -\
+           fazenda|||
+          X778|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes -\
+           outros locais especificados|||
+          X779|Lesão autoprovocada intencionalmente por vapor de água, gases ou objetos quentes -\
+           local não especificado|||
+          X780|Lesão autoprovocada intencionalmente por objeto cortante ou penetrante -\
+           residência|||
+          X781|Lesão autoprovocada intencionalmente por objeto cortante ou penetrante - habitação\
+           coletiva|||
+          X782|Lesão autoprovocada intencionalmente por objeto cortante ou penetrante - escolas,\
+           outras instituições e áreas de administração pública|||
           X783|Lesão autoprovocada intencionalmente por objeto cortante ou penetrante - área para a\
            prática de esportes e atletismo|||
-          X784|Lesão autoprovocada intencionalmente por objeto cortante ou penetrante - rua e estra\
-          da|||
-          X785|Lesão autoprovocada intencionalmente por objeto cortante ou penetrante - áreas de co\
-          mércio e de serviços|||
-          X786|Lesão autoprovocada intencionalmente por objeto cortante ou penetrante - áreas indus\
-          triais e em construção|||
+          X784|Lesão autoprovocada intencionalmente por objeto cortante ou penetrante - rua e\
+           estrada|||
+          X785|Lesão autoprovocada intencionalmente por objeto cortante ou penetrante - áreas de\
+           comércio e de serviços|||
+          X786|Lesão autoprovocada intencionalmente por objeto cortante ou penetrante - áreas\
+           industriais e em construção|||
           X787|Lesão autoprovocada intencionalmente por objeto cortante ou penetrante - fazenda|||
-          X788|Lesão autoprovocada intencionalmente por objeto cortante ou penetrante - outros loca\
-          is especificados|||
-          X789|Lesão autoprovocada intencionalmente por objeto cortante ou penetrante - local não e\
-          specificado|||
+          X788|Lesão autoprovocada intencionalmente por objeto cortante ou penetrante - outros\
+           locais especificados|||
+          X789|Lesão autoprovocada intencionalmente por objeto cortante ou penetrante - local não\
+           especificado|||
           X790|Lesão autoprovocada intencionalmente por objeto contundente - residência|||
           X791|Lesão autoprovocada intencionalmente por objeto contundente - habitação coletiva|||
-          X792|Lesão autoprovocada intencionalmente por objeto contundente - escolas, outras instit\
-          uições e áreas de administração pública|||
+          X792|Lesão autoprovocada intencionalmente por objeto contundente - escolas, outras\
+           instituições e áreas de administração pública|||
           X793|Lesão autoprovocada intencionalmente por objeto contundente - área para a prática de\
            esportes e atletismo|||
           X794|Lesão autoprovocada intencionalmente por objeto contundente - rua e estrada|||
@@ -13337,127 +13429,128 @@ final class Cid10Cid10Data {
           X796|Lesão autoprovocada intencionalmente por objeto contundente - áreas industriais e em\
            construção|||
           X797|Lesão autoprovocada intencionalmente por objeto contundente - fazenda|||
-          X798|Lesão autoprovocada intencionalmente por objeto contundente - outros locais especifi\
-          cados|||
-          X799|Lesão autoprovocada intencionalmente por objeto contundente - local não especificado\
-          |||
-          X800|Lesão autoprovocada intencionalmente por precipitação de um lugar elevado - residênc\
-          ia|||
-          X801|Lesão autoprovocada intencionalmente por precipitação de um lugar elevado - habitaçã\
-          o coletiva|||
+          X798|Lesão autoprovocada intencionalmente por objeto contundente - outros locais\
+           especificados|||
+          X799|Lesão autoprovocada intencionalmente por objeto contundente - local não\
+           especificado|||
+          X800|Lesão autoprovocada intencionalmente por precipitação de um lugar elevado -\
+           residência|||
+          X801|Lesão autoprovocada intencionalmente por precipitação de um lugar elevado -\
+           habitação coletiva|||
           X802|Lesão autoprovocada intencionalmente por precipitação de um lugar elevado - escolas,\
            outras instituições e áreas de administração pública|||
-          X803|Lesão autoprovocada intencionalmente por precipitação de um lugar elevado - área par\
-          a a prática de esportes e atletismo|||
-          X804|Lesão autoprovocada intencionalmente por precipitação de um lugar elevado - rua e es\
-          trada|||
+          X803|Lesão autoprovocada intencionalmente por precipitação de um lugar elevado - área\
+           para a prática de esportes e atletismo|||
+          X804|Lesão autoprovocada intencionalmente por precipitação de um lugar elevado - rua e\
+           estrada|||
           X805|Lesão autoprovocada intencionalmente por precipitação de um lugar elevado - áreas de\
            comércio e de serviços|||
-          X806|Lesão autoprovocada intencionalmente por precipitação de um lugar elevado - áreas in\
-          dustriais e em construção|||
-          X807|Lesão autoprovocada intencionalmente por precipitação de um lugar elevado - fazenda|\
-          ||
-          X808|Lesão autoprovocada intencionalmente por precipitação de um lugar elevado - outros l\
-          ocais especificados|||
-          X809|Lesão autoprovocada intencionalmente por precipitação de um lugar elevado - local nã\
-          o especificado|||
-          X810|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um ob\
-          jeto em movimento - residência|||
-          X811|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um ob\
-          jeto em movimento - habitação coletiva|||
-          X812|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um ob\
-          jeto em movimento - escolas, outras instituições e áreas de administração pública|||
-          X813|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um ob\
-          jeto em movimento - área para a prática de esportes e atletismo|||
-          X814|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um ob\
-          jeto em movimento - rua e estrada|||
-          X815|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um ob\
-          jeto em movimento - áreas de comércio e de serviços|||
-          X816|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um ob\
-          jeto em movimento - áreas industriais e em construção|||
-          X817|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um ob\
-          jeto em movimento - fazenda|||
-          X818|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um ob\
-          jeto em movimento - outros locais especificados|||
-          X819|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um ob\
-          jeto em movimento - local não especificado|||
-          X820|Lesão autoprovocada intencionalmente por impacto de um veículo a motor - residência|\
-          ||
-          X821|Lesão autoprovocada intencionalmente por impacto de um veículo a motor - habitação c\
-          oletiva|||
-          X822|Lesão autoprovocada intencionalmente por impacto de um veículo a motor - escolas, ou\
-          tras instituições e áreas de administração pública|||
+          X806|Lesão autoprovocada intencionalmente por precipitação de um lugar elevado - áreas\
+           industriais e em construção|||
+          X807|Lesão autoprovocada intencionalmente por precipitação de um lugar elevado -\
+           fazenda|||
+          X808|Lesão autoprovocada intencionalmente por precipitação de um lugar elevado - outros\
+           locais especificados|||
+          X809|Lesão autoprovocada intencionalmente por precipitação de um lugar elevado - local\
+           não especificado|||
+          X810|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um\
+           objeto em movimento - residência|||
+          X811|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um\
+           objeto em movimento - habitação coletiva|||
+          X812|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um\
+           objeto em movimento - escolas, outras instituições e áreas de administração pública|||
+          X813|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um\
+           objeto em movimento - área para a prática de esportes e atletismo|||
+          X814|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um\
+           objeto em movimento - rua e estrada|||
+          X815|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um\
+           objeto em movimento - áreas de comércio e de serviços|||
+          X816|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um\
+           objeto em movimento - áreas industriais e em construção|||
+          X817|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um\
+           objeto em movimento - fazenda|||
+          X818|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um\
+           objeto em movimento - outros locais especificados|||
+          X819|Lesão autoprovocada intencionalmente por precipitação ou permanência diante de um\
+           objeto em movimento - local não especificado|||
+          X820|Lesão autoprovocada intencionalmente por impacto de um veículo a motor -\
+           residência|||
+          X821|Lesão autoprovocada intencionalmente por impacto de um veículo a motor - habitação\
+           coletiva|||
+          X822|Lesão autoprovocada intencionalmente por impacto de um veículo a motor - escolas,\
+           outras instituições e áreas de administração pública|||
           X823|Lesão autoprovocada intencionalmente por impacto de um veículo a motor - área para a\
            prática de esportes e atletismo|||
-          X824|Lesão autoprovocada intencionalmente por impacto de um veículo a motor - rua e estra\
-          da|||
-          X825|Lesão autoprovocada intencionalmente por impacto de um veículo a motor - áreas de co\
-          mércio e de serviços|||
-          X826|Lesão autoprovocada intencionalmente por impacto de um veículo a motor - áreas indus\
-          triais e em construção|||
+          X824|Lesão autoprovocada intencionalmente por impacto de um veículo a motor - rua e\
+           estrada|||
+          X825|Lesão autoprovocada intencionalmente por impacto de um veículo a motor - áreas de\
+           comércio e de serviços|||
+          X826|Lesão autoprovocada intencionalmente por impacto de um veículo a motor - áreas\
+           industriais e em construção|||
           X827|Lesão autoprovocada intencionalmente por impacto de um veículo a motor - fazenda|||
-          X828|Lesão autoprovocada intencionalmente por impacto de um veículo a motor - outros loca\
-          is especificados|||
-          X829|Lesão autoprovocada intencionalmente por impacto de um veículo a motor - local não e\
-          specificado|||
+          X828|Lesão autoprovocada intencionalmente por impacto de um veículo a motor - outros\
+           locais especificados|||
+          X829|Lesão autoprovocada intencionalmente por impacto de um veículo a motor - local não\
+           especificado|||
           X830|Lesão autoprovocada intencionalmente por outros meios especificados - residência|||
-          X831|Lesão autoprovocada intencionalmente por outros meios especificados - habitação cole\
-          tiva|||
-          X832|Lesão autoprovocada intencionalmente por outros meios especificados - escolas, outra\
-          s instituições e áreas de administração pública|||
-          X833|Lesão autoprovocada intencionalmente por outros meios especificados - área para a pr\
-          ática de esportes e atletismo|||
-          X834|Lesão autoprovocada intencionalmente por outros meios especificados - rua e estrada|\
-          ||
-          X835|Lesão autoprovocada intencionalmente por outros meios especificados - áreas de comér\
-          cio e de serviços|||
-          X836|Lesão autoprovocada intencionalmente por outros meios especificados - áreas industri\
-          ais e em construção|||
+          X831|Lesão autoprovocada intencionalmente por outros meios especificados - habitação\
+           coletiva|||
+          X832|Lesão autoprovocada intencionalmente por outros meios especificados - escolas,\
+           outras instituições e áreas de administração pública|||
+          X833|Lesão autoprovocada intencionalmente por outros meios especificados - área para a\
+           prática de esportes e atletismo|||
+          X834|Lesão autoprovocada intencionalmente por outros meios especificados - rua e\
+           estrada|||
+          X835|Lesão autoprovocada intencionalmente por outros meios especificados - áreas de\
+           comércio e de serviços|||
+          X836|Lesão autoprovocada intencionalmente por outros meios especificados - áreas\
+           industriais e em construção|||
           X837|Lesão autoprovocada intencionalmente por outros meios especificados - fazenda|||
-          X838|Lesão autoprovocada intencionalmente por outros meios especificados - outros locais \
-          especificados|||
-          X839|Lesão autoprovocada intencionalmente por outros meios especificados - local não espe\
-          cificado|||
+          X838|Lesão autoprovocada intencionalmente por outros meios especificados - outros locais\
+           especificados|||
+          X839|Lesão autoprovocada intencionalmente por outros meios especificados - local não\
+           especificado|||
           X840|Lesão autoprovocada intencionalmente por meios não especificados - residência|||
-          X841|Lesão autoprovocada intencionalmente por meios não especificados - habitação coletiv\
-          a|||
-          X842|Lesão autoprovocada intencionalmente por meios não especificados - escolas, outras i\
-          nstituições e áreas de administração pública|||
-          X843|Lesão autoprovocada intencionalmente por meios não especificados - área para a práti\
-          ca de esportes e atletismo|||
+          X841|Lesão autoprovocada intencionalmente por meios não especificados - habitação\
+           coletiva|||
+          X842|Lesão autoprovocada intencionalmente por meios não especificados - escolas, outras\
+           instituições e áreas de administração pública|||
+          X843|Lesão autoprovocada intencionalmente por meios não especificados - área para a\
+           prática de esportes e atletismo|||
           X844|Lesão autoprovocada intencionalmente por meios não especificados - rua e estrada|||
           X845|Lesão autoprovocada intencionalmente por meios não especificados - áreas de comércio\
            e de serviços|||
           X846|Lesão autoprovocada intencionalmente por meios não especificados - áreas industriais\
            e em construção|||
           X847|Lesão autoprovocada intencionalmente por meios não especificados - fazenda|||
-          X848|Lesão autoprovocada intencionalmente por meios não especificados - outros locais esp\
-          ecificados|||
-          X849|Lesão autoprovocada intencionalmente por meios não especificados - local não especif\
-          icado|||
+          X848|Lesão autoprovocada intencionalmente por meios não especificados - outros locais\
+           especificados|||
+          X849|Lesão autoprovocada intencionalmente por meios não especificados - local não\
+           especificado|||
           X850|Agressão por meio de drogas, medicamentos e substâncias biológicas - residência|||
-          X851|Agressão por meio de drogas, medicamentos e substâncias biológicas - habitação colet\
-          iva|||
+          X851|Agressão por meio de drogas, medicamentos e substâncias biológicas - habitação\
+           coletiva|||
           X852|Agressão por meio de drogas, medicamentos e substâncias biológicas - escolas, outras\
            instituições e áreas de administração pública|||
-          X853|Agressão por meio de drogas, medicamentos e substâncias biológicas - área para a prá\
-          tica de esportes e atletismo|||
-          X854|Agressão por meio de drogas, medicamentos e substâncias biológicas - rua e estrada|||
-          X855|Agressão por meio de drogas, medicamentos e substâncias biológicas - áreas de comérc\
-          io e de serviços|||
-          X856|Agressão por meio de drogas, medicamentos e substâncias biológicas - áreas industria\
-          is e em construção|||
+          X853|Agressão por meio de drogas, medicamentos e substâncias biológicas - área para a\
+           prática de esportes e atletismo|||
+          X854|Agressão por meio de drogas, medicamentos e substâncias biológicas - rua e\
+           estrada|||
+          X855|Agressão por meio de drogas, medicamentos e substâncias biológicas - áreas de\
+           comércio e de serviços|||
+          X856|Agressão por meio de drogas, medicamentos e substâncias biológicas - áreas\
+           industriais e em construção|||
           X857|Agressão por meio de drogas, medicamentos e substâncias biológicas - fazenda|||
-          X858|Agressão por meio de drogas, medicamentos e substâncias biológicas - outros locais e\
-          specificados|||
-          X859|Agressão por meio de drogas, medicamentos e substâncias biológicas - local não espec\
-          ificado|||
+          X858|Agressão por meio de drogas, medicamentos e substâncias biológicas - outros locais\
+           especificados|||
+          X859|Agressão por meio de drogas, medicamentos e substâncias biológicas - local não\
+           especificado|||
           X860|Agressão por meio de substâncias corrosivas - residência|||
           X861|Agressão por meio de substâncias corrosivas - habitação coletiva|||
-          X862|Agressão por meio de substâncias corrosivas - escolas, outras instituições e áreas d\
-          e administração pública|||
-          X863|Agressão por meio de substâncias corrosivas - área para a prática de esportes e atle\
-          tismo|||
+          X862|Agressão por meio de substâncias corrosivas - escolas, outras instituições e áreas\
+           de administração pública|||
+          X863|Agressão por meio de substâncias corrosivas - área para a prática de esportes e\
+           atletismo|||
           X864|Agressão por meio de substâncias corrosivas - rua e estrada|||
           X865|Agressão por meio de substâncias corrosivas - áreas de comércio e de serviços|||
           X866|Agressão por meio de substâncias corrosivas - áreas industriais e em construção|||
@@ -13466,8 +13559,8 @@ final class Cid10Cid10Data {
           X869|Agressão por meio de substâncias corrosivas - local não especificado|||
           X870|Agressão por pesticidas - residência|||
           X871|Agressão por pesticidas - habitação coletiva|||
-          X872|Agressão por pesticidas - escolas, outras instituições e áreas de administração públ\
-          ica|||
+          X872|Agressão por pesticidas - escolas, outras instituições e áreas de administração\
+           pública|||
           X873|Agressão por pesticidas - área para a prática de esportes e atletismo|||
           X874|Agressão por pesticidas - rua e estrada|||
           X875|Agressão por pesticidas - áreas de comércio e de serviços|||
@@ -13477,60 +13570,61 @@ final class Cid10Cid10Data {
           X879|Agressão por pesticidas - local não especificado|||
           X880|Agressão por meio de gases e vapores - residência|||
           X881|Agressão por meio de gases e vapores - habitação coletiva|||
-          X882|Agressão por meio de gases e vapores - escolas, outras instituições e áreas de admin\
-          istração pública|||
-          X883|Agressão por meio de gases e vapores - área para a prática de esportes e atletismo|||
+          X882|Agressão por meio de gases e vapores - escolas, outras instituições e áreas de\
+           administração pública|||
+          X883|Agressão por meio de gases e vapores - área para a prática de esportes e\
+           atletismo|||
           X884|Agressão por meio de gases e vapores - rua e estrada|||
           X885|Agressão por meio de gases e vapores - áreas de comércio e de serviços|||
           X886|Agressão por meio de gases e vapores - áreas industriais e em construção|||
           X887|Agressão por meio de gases e vapores - fazenda|||
           X888|Agressão por meio de gases e vapores - outros locais especificados|||
           X889|Agressão por meio de gases e vapores - local não especificado|||
-          X890|Agressão por meio de outros produtos químicos e substâncias nocivas especificados - \
-          residência|||
-          X891|Agressão por meio de outros produtos químicos e substâncias nocivas especificados - \
-          habitação coletiva|||
-          X892|Agressão por meio de outros produtos químicos e substâncias nocivas especificados - \
-          escolas, outras instituições e áreas de administração pública|||
-          X893|Agressão por meio de outros produtos químicos e substâncias nocivas especificados - \
-          área para a prática de esportes e atletismo|||
-          X894|Agressão por meio de outros produtos químicos e substâncias nocivas especificados - \
-          rua e estrada|||
-          X895|Agressão por meio de outros produtos químicos e substâncias nocivas especificados - \
-          áreas de comércio e de serviços|||
-          X896|Agressão por meio de outros produtos químicos e substâncias nocivas especificados - \
-          áreas industriais e em construção|||
-          X897|Agressão por meio de outros produtos químicos e substâncias nocivas especificados - \
-          fazenda|||
-          X898|Agressão por meio de outros produtos químicos e substâncias nocivas especificados - \
-          outros locais especificados|||
-          X899|Agressão por meio de outros produtos químicos e substâncias nocivas especificados - \
-          local não especificado|||
-          X900|Agressão por meio de produtos químicos e substâncias nocivas não especificados - res\
-          idência|||
-          X901|Agressão por meio de produtos químicos e substâncias nocivas não especificados - hab\
-          itação coletiva|||
-          X902|Agressão por meio de produtos químicos e substâncias nocivas não especificados - esc\
-          olas, outras instituições e áreas de administração pública|||
-          X903|Agressão por meio de produtos químicos e substâncias nocivas não especificados - áre\
-          a para a prática de esportes e atletismo|||
+          X890|Agressão por meio de outros produtos químicos e substâncias nocivas especificados -\
+           residência|||
+          X891|Agressão por meio de outros produtos químicos e substâncias nocivas especificados -\
+           habitação coletiva|||
+          X892|Agressão por meio de outros produtos químicos e substâncias nocivas especificados -\
+           escolas, outras instituições e áreas de administração pública|||
+          X893|Agressão por meio de outros produtos químicos e substâncias nocivas especificados -\
+           área para a prática de esportes e atletismo|||
+          X894|Agressão por meio de outros produtos químicos e substâncias nocivas especificados -\
+           rua e estrada|||
+          X895|Agressão por meio de outros produtos químicos e substâncias nocivas especificados -\
+           áreas de comércio e de serviços|||
+          X896|Agressão por meio de outros produtos químicos e substâncias nocivas especificados -\
+           áreas industriais e em construção|||
+          X897|Agressão por meio de outros produtos químicos e substâncias nocivas especificados -\
+           fazenda|||
+          X898|Agressão por meio de outros produtos químicos e substâncias nocivas especificados -\
+           outros locais especificados|||
+          X899|Agressão por meio de outros produtos químicos e substâncias nocivas especificados -\
+           local não especificado|||
+          X900|Agressão por meio de produtos químicos e substâncias nocivas não especificados -\
+           residência|||
+          X901|Agressão por meio de produtos químicos e substâncias nocivas não especificados -\
+           habitação coletiva|||
+          X902|Agressão por meio de produtos químicos e substâncias nocivas não especificados -\
+           escolas, outras instituições e áreas de administração pública|||
+          X903|Agressão por meio de produtos químicos e substâncias nocivas não especificados -\
+           área para a prática de esportes e atletismo|||
           X904|Agressão por meio de produtos químicos e substâncias nocivas não especificados - rua\
            e estrada|||
-          X905|Agressão por meio de produtos químicos e substâncias nocivas não especificados - áre\
-          as de comércio e de serviços|||
-          X906|Agressão por meio de produtos químicos e substâncias nocivas não especificados - áre\
-          as industriais e em construção|||
-          X907|Agressão por meio de produtos químicos e substâncias nocivas não especificados - faz\
-          enda|||
-          X908|Agressão por meio de produtos químicos e substâncias nocivas não especificados - out\
-          ros locais especificados|||
-          X909|Agressão por meio de produtos químicos e substâncias nocivas não especificados - loc\
-          al não especificado|||
+          X905|Agressão por meio de produtos químicos e substâncias nocivas não especificados -\
+           áreas de comércio e de serviços|||
+          X906|Agressão por meio de produtos químicos e substâncias nocivas não especificados -\
+           áreas industriais e em construção|||
+          X907|Agressão por meio de produtos químicos e substâncias nocivas não especificados -\
+           fazenda|||
+          X908|Agressão por meio de produtos químicos e substâncias nocivas não especificados -\
+           outros locais especificados|||
+          X909|Agressão por meio de produtos químicos e substâncias nocivas não especificados -\
+           local não especificado|||
           X910|Agressão por meio de enforcamento, estrangulamento e sufocação - residência|||
-          X911|Agressão por meio de enforcamento, estrangulamento e sufocação - habitação coletiva|\
-          ||
-          X912|Agressão por meio de enforcamento, estrangulamento e sufocação - escolas, outras ins\
-          tituições e áreas de administração pública|||
+          X911|Agressão por meio de enforcamento, estrangulamento e sufocação - habitação\
+           coletiva|||
+          X912|Agressão por meio de enforcamento, estrangulamento e sufocação - escolas, outras\
+           instituições e áreas de administração pública|||
           X913|Agressão por meio de enforcamento, estrangulamento e sufocação - área para a prática\
            de esportes e atletismo|||
           X914|Agressão por meio de enforcamento, estrangulamento e sufocação - rua e estrada|||
@@ -13539,16 +13633,16 @@ final class Cid10Cid10Data {
           X916|Agressão por meio de enforcamento, estrangulamento e sufocação - áreas industriais e\
            em construção|||
           X917|Agressão por meio de enforcamento, estrangulamento e sufocação - fazenda|||
-          X918|Agressão por meio de enforcamento, estrangulamento e sufocação - outros locais espec\
-          ificados|||
-          X919|Agressão por meio de enforcamento, estrangulamento e sufocação - local não especific\
-          ado|||
+          X918|Agressão por meio de enforcamento, estrangulamento e sufocação - outros locais\
+           especificados|||
+          X919|Agressão por meio de enforcamento, estrangulamento e sufocação - local não\
+           especificado|||
           X920|Agressão por meio de afogamento e submersão - residência|||
           X921|Agressão por meio de afogamento e submersão - habitação coletiva|||
-          X922|Agressão por meio de afogamento e submersão - escolas, outras instituições e áreas d\
-          e administração pública|||
-          X923|Agressão por meio de afogamento e submersão - área para a prática de esportes e atle\
-          tismo|||
+          X922|Agressão por meio de afogamento e submersão - escolas, outras instituições e áreas\
+           de administração pública|||
+          X923|Agressão por meio de afogamento e submersão - área para a prática de esportes e\
+           atletismo|||
           X924|Agressão por meio de afogamento e submersão - rua e estrada|||
           X925|Agressão por meio de afogamento e submersão - áreas de comércio e de serviços|||
           X926|Agressão por meio de afogamento e submersão - áreas industriais e em construção|||
@@ -13559,62 +13653,62 @@ final class Cid10Cid10Data {
           X931|Agressão por meio de disparo de arma de fogo de mão - habitação coletiva|||
           X932|Agressão por meio de disparo de arma de fogo de mão - escolas, outras instituições e\
            áreas de administração pública|||
-          X933|Agressão por meio de disparo de arma de fogo de mão - área para a prática de esporte\
-          s e atletismo|||
+          X933|Agressão por meio de disparo de arma de fogo de mão - área para a prática de\
+           esportes e atletismo|||
           X934|Agressão por meio de disparo de arma de fogo de mão - rua e estrada|||
-          X935|Agressão por meio de disparo de arma de fogo de mão - áreas de comércio e de serviço\
-          s|||
-          X936|Agressão por meio de disparo de arma de fogo de mão - áreas industriais e em constru\
-          ção|||
+          X935|Agressão por meio de disparo de arma de fogo de mão - áreas de comércio e de\
+           serviços|||
+          X936|Agressão por meio de disparo de arma de fogo de mão - áreas industriais e em\
+           construção|||
           X937|Agressão por meio de disparo de arma de fogo de mão - fazenda|||
           X938|Agressão por meio de disparo de arma de fogo de mão - outros locais especificados|||
           X939|Agressão por meio de disparo de arma de fogo de mão - local não especificado|||
-          X940|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior calibr\
-          e - residência|||
-          X941|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior calibr\
-          e - habitação coletiva|||
-          X942|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior calibr\
-          e - escolas, outras instituições e áreas de administração pública|||
-          X943|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior calibr\
-          e - área para a prática de esportes e atletismo|||
-          X944|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior calibr\
-          e - rua e estrada|||
-          X945|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior calibr\
-          e - áreas de comércio e de serviços|||
-          X946|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior calibr\
-          e - áreas industriais e em construção|||
-          X947|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior calibr\
-          e - fazenda|||
-          X948|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior calibr\
-          e - outros locais especificados|||
-          X949|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior calibr\
-          e - local não especificado|||
-          X950|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada - res\
-          idência|||
-          X951|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada - hab\
-          itação coletiva|||
-          X952|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada - esc\
-          olas, outras instituições e áreas de administração pública|||
-          X953|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada - áre\
-          a para a prática de esportes e atletismo|||
+          X940|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior\
+           calibre - residência|||
+          X941|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior\
+           calibre - habitação coletiva|||
+          X942|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior\
+           calibre - escolas, outras instituições e áreas de administração pública|||
+          X943|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior\
+           calibre - área para a prática de esportes e atletismo|||
+          X944|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior\
+           calibre - rua e estrada|||
+          X945|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior\
+           calibre - áreas de comércio e de serviços|||
+          X946|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior\
+           calibre - áreas industriais e em construção|||
+          X947|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior\
+           calibre - fazenda|||
+          X948|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior\
+           calibre - outros locais especificados|||
+          X949|Agressão por meio de disparo de espingarda, carabina ou arma de fogo de maior\
+           calibre - local não especificado|||
+          X950|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada -\
+           residência|||
+          X951|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada -\
+           habitação coletiva|||
+          X952|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada -\
+           escolas, outras instituições e áreas de administração pública|||
+          X953|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada -\
+           área para a prática de esportes e atletismo|||
           X954|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada - rua\
            e estrada|||
-          X955|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada - áre\
-          as de comércio e de serviços|||
-          X956|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada - áre\
-          as industriais e em construção|||
-          X957|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada - faz\
-          enda|||
-          X958|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada - out\
-          ros locais especificados|||
-          X959|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada - loc\
-          al não especificado|||
+          X955|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada -\
+           áreas de comércio e de serviços|||
+          X956|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada -\
+           áreas industriais e em construção|||
+          X957|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada -\
+           fazenda|||
+          X958|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada -\
+           outros locais especificados|||
+          X959|Agressão por meio de disparo de outra arma de fogo ou de arma não especificada -\
+           local não especificado|||
           X960|Agressão por meio de material explosivo - residência|||
           X961|Agressão por meio de material explosivo - habitação coletiva|||
-          X962|Agressão por meio de material explosivo - escolas, outras instituições e áreas de ad\
-          ministração pública|||
-          X963|Agressão por meio de material explosivo - área para a prática de esportes e atletism\
-          o|||
+          X962|Agressão por meio de material explosivo - escolas, outras instituições e áreas de\
+           administração pública|||
+          X963|Agressão por meio de material explosivo - área para a prática de esportes e\
+           atletismo|||
           X964|Agressão por meio de material explosivo - rua e estrada|||
           X965|Agressão por meio de material explosivo - áreas de comércio e de serviços|||
           X966|Agressão por meio de material explosivo - áreas industriais e em construção|||
@@ -13625,8 +13719,8 @@ final class Cid10Cid10Data {
           X971|Agressão por meio de fumaça, fogo e chamas - habitação coletiva|||
           X972|Agressão por meio de fumaça, fogo e chamas - escolas, outras instituições e áreas de\
            administração pública|||
-          X973|Agressão por meio de fumaça, fogo e chamas - área para a prática de esportes e atlet\
-          ismo|||
+          X973|Agressão por meio de fumaça, fogo e chamas - área para a prática de esportes e\
+           atletismo|||
           X974|Agressão por meio de fumaça, fogo e chamas - rua e estrada|||
           X975|Agressão por meio de fumaça, fogo e chamas - áreas de comércio e de serviços|||
           X976|Agressão por meio de fumaça, fogo e chamas - áreas industriais e em construção|||
@@ -13635,31 +13729,31 @@ final class Cid10Cid10Data {
           X979|Agressão por meio de fumaça, fogo e chamas - local não especificado|||
           X980|Agressão por meio de vapor de água, gases ou objetos quentes - residência|||
           X981|Agressão por meio de vapor de água, gases ou objetos quentes - habitação coletiva|||
-          X982|Agressão por meio de vapor de água, gases ou objetos quentes - escolas, outras insti\
-          tuições e áreas de administração pública|||
-          X983|Agressão por meio de vapor de água, gases ou objetos quentes - área para a prática d\
-          e esportes e atletismo|||
+          X982|Agressão por meio de vapor de água, gases ou objetos quentes - escolas, outras\
+           instituições e áreas de administração pública|||
+          X983|Agressão por meio de vapor de água, gases ou objetos quentes - área para a prática\
+           de esportes e atletismo|||
           X984|Agressão por meio de vapor de água, gases ou objetos quentes - rua e estrada|||
-          X985|Agressão por meio de vapor de água, gases ou objetos quentes - áreas de comércio e d\
-          e serviços|||
-          X986|Agressão por meio de vapor de água, gases ou objetos quentes - áreas industriais e e\
-          m construção|||
+          X985|Agressão por meio de vapor de água, gases ou objetos quentes - áreas de comércio e\
+           de serviços|||
+          X986|Agressão por meio de vapor de água, gases ou objetos quentes - áreas industriais e\
+           em construção|||
           X987|Agressão por meio de vapor de água, gases ou objetos quentes - fazenda|||
-          X988|Agressão por meio de vapor de água, gases ou objetos quentes - outros locais especif\
-          icados|||
-          X989|Agressão por meio de vapor de água, gases ou objetos quentes - local não especificad\
-          o|||
+          X988|Agressão por meio de vapor de água, gases ou objetos quentes - outros locais\
+           especificados|||
+          X989|Agressão por meio de vapor de água, gases ou objetos quentes - local não\
+           especificado|||
           X990|Agressão por meio de objeto cortante ou penetrante - residência|||
           X991|Agressão por meio de objeto cortante ou penetrante - habitação coletiva|||
-          X992|Agressão por meio de objeto cortante ou penetrante - escolas, outras instituições e \
-          áreas de administração pública|||
+          X992|Agressão por meio de objeto cortante ou penetrante - escolas, outras instituições e\
+           áreas de administração pública|||
           X993|Agressão por meio de objeto cortante ou penetrante - área para a prática de esportes\
            e atletismo|||
           X994|Agressão por meio de objeto cortante ou penetrante - rua e estrada|||
-          X995|Agressão por meio de objeto cortante ou penetrante - áreas de comércio e de serviços\
-          |||
-          X996|Agressão por meio de objeto cortante ou penetrante - áreas industriais e em construç\
-          ão|||
+          X995|Agressão por meio de objeto cortante ou penetrante - áreas de comércio e de\
+           serviços|||
+          X996|Agressão por meio de objeto cortante ou penetrante - áreas industriais e em\
+           construção|||
           X997|Agressão por meio de objeto cortante ou penetrante - fazenda|||
           X998|Agressão por meio de objeto cortante ou penetrante - outros locais especificados|||
           """,
@@ -13669,8 +13763,8 @@ final class Cid10Cid10Data {
           Y001|Agressão por meio de um objeto contundente - habitação coletiva|||
           Y002|Agressão por meio de um objeto contundente - escolas, outras instituições e áreas de\
            administração pública|||
-          Y003|Agressão por meio de um objeto contundente - área para a prática de esportes e atlet\
-          ismo|||
+          Y003|Agressão por meio de um objeto contundente - área para a prática de esportes e\
+           atletismo|||
           Y004|Agressão por meio de um objeto contundente - rua e estrada|||
           Y005|Agressão por meio de um objeto contundente - áreas de comércio e de serviços|||
           Y006|Agressão por meio de um objeto contundente - áreas industriais e em construção|||
@@ -13679,56 +13773,56 @@ final class Cid10Cid10Data {
           Y009|Agressão por meio de um objeto contundente - local não especificado|||
           Y010|Agressão por meio de projeção de um lugar elevado - residência|||
           Y011|Agressão por meio de projeção de um lugar elevado - habitação coletiva|||
-          Y012|Agressão por meio de projeção de um lugar elevado - escolas, outras instituições e á\
-          reas de administração pública|||
-          Y013|Agressão por meio de projeção de um lugar elevado - área para a prática de esportes \
-          e atletismo|||
+          Y012|Agressão por meio de projeção de um lugar elevado - escolas, outras instituições e\
+           áreas de administração pública|||
+          Y013|Agressão por meio de projeção de um lugar elevado - área para a prática de esportes\
+           e atletismo|||
           Y014|Agressão por meio de projeção de um lugar elevado - rua e estrada|||
-          Y015|Agressão por meio de projeção de um lugar elevado - áreas de comércio e de serviços|\
-          ||
-          Y016|Agressão por meio de projeção de um lugar elevado - áreas industriais e em construçã\
-          o|||
+          Y015|Agressão por meio de projeção de um lugar elevado - áreas de comércio e de\
+           serviços|||
+          Y016|Agressão por meio de projeção de um lugar elevado - áreas industriais e em\
+           construção|||
           Y017|Agressão por meio de projeção de um lugar elevado - fazenda|||
           Y018|Agressão por meio de projeção de um lugar elevado - outros locais especificados|||
           Y019|Agressão por meio de projeção de um lugar elevado - local não especificado|||
-          Y020|Agressão por meio de projeção ou colocação da vítima diante de um objeto em moviment\
-          o - residência|||
-          Y021|Agressão por meio de projeção ou colocação da vítima diante de um objeto em moviment\
-          o - habitação coletiva|||
-          Y022|Agressão por meio de projeção ou colocação da vítima diante de um objeto em moviment\
-          o - escolas, outras instituições e áreas de administração pública|||
-          Y023|Agressão por meio de projeção ou colocação da vítima diante de um objeto em moviment\
-          o - área para a prática de esportes e atletismo|||
-          Y024|Agressão por meio de projeção ou colocação da vítima diante de um objeto em moviment\
-          o - rua e estrada|||
-          Y025|Agressão por meio de projeção ou colocação da vítima diante de um objeto em moviment\
-          o - áreas de comércio e de serviços|||
-          Y026|Agressão por meio de projeção ou colocação da vítima diante de um objeto em moviment\
-          o - áreas industriais e em construção|||
-          Y027|Agressão por meio de projeção ou colocação da vítima diante de um objeto em moviment\
-          o - fazenda|||
-          Y028|Agressão por meio de projeção ou colocação da vítima diante de um objeto em moviment\
-          o - outros locais especificados|||
-          Y029|Agressão por meio de projeção ou colocação da vítima diante de um objeto em moviment\
-          o - local não especificado|||
+          Y020|Agressão por meio de projeção ou colocação da vítima diante de um objeto em\
+           movimento - residência|||
+          Y021|Agressão por meio de projeção ou colocação da vítima diante de um objeto em\
+           movimento - habitação coletiva|||
+          Y022|Agressão por meio de projeção ou colocação da vítima diante de um objeto em\
+           movimento - escolas, outras instituições e áreas de administração pública|||
+          Y023|Agressão por meio de projeção ou colocação da vítima diante de um objeto em\
+           movimento - área para a prática de esportes e atletismo|||
+          Y024|Agressão por meio de projeção ou colocação da vítima diante de um objeto em\
+           movimento - rua e estrada|||
+          Y025|Agressão por meio de projeção ou colocação da vítima diante de um objeto em\
+           movimento - áreas de comércio e de serviços|||
+          Y026|Agressão por meio de projeção ou colocação da vítima diante de um objeto em\
+           movimento - áreas industriais e em construção|||
+          Y027|Agressão por meio de projeção ou colocação da vítima diante de um objeto em\
+           movimento - fazenda|||
+          Y028|Agressão por meio de projeção ou colocação da vítima diante de um objeto em\
+           movimento - outros locais especificados|||
+          Y029|Agressão por meio de projeção ou colocação da vítima diante de um objeto em\
+           movimento - local não especificado|||
           Y030|Agressão por meio de impacto de um veículo a motor - residência|||
           Y031|Agressão por meio de impacto de um veículo a motor - habitação coletiva|||
-          Y032|Agressão por meio de impacto de um veículo a motor - escolas, outras instituições e \
-          áreas de administração pública|||
+          Y032|Agressão por meio de impacto de um veículo a motor - escolas, outras instituições e\
+           áreas de administração pública|||
           Y033|Agressão por meio de impacto de um veículo a motor - área para a prática de esportes\
            e atletismo|||
           Y034|Agressão por meio de impacto de um veículo a motor - rua e estrada|||
-          Y035|Agressão por meio de impacto de um veículo a motor - áreas de comércio e de serviços\
-          |||
-          Y036|Agressão por meio de impacto de um veículo a motor - áreas industriais e em construç\
-          ão|||
+          Y035|Agressão por meio de impacto de um veículo a motor - áreas de comércio e de\
+           serviços|||
+          Y036|Agressão por meio de impacto de um veículo a motor - áreas industriais e em\
+           construção|||
           Y037|Agressão por meio de impacto de um veículo a motor - fazenda|||
           Y038|Agressão por meio de impacto de um veículo a motor - outros locais especificados|||
           Y039|Agressão por meio de impacto de um veículo a motor - local não especificado|||
           Y040|Agressão por meio de força corporal - residência|||
           Y041|Agressão por meio de força corporal - habitação coletiva|||
-          Y042|Agressão por meio de força corporal - escolas, outras instituições e áreas de admini\
-          stração pública|||
+          Y042|Agressão por meio de força corporal - escolas, outras instituições e áreas de\
+           administração pública|||
           Y043|Agressão por meio de força corporal - área para a prática de esportes e atletismo|||
           Y044|Agressão por meio de força corporal - rua e estrada|||
           Y045|Agressão por meio de força corporal - áreas de comércio e de serviços|||
@@ -13738,10 +13832,10 @@ final class Cid10Cid10Data {
           Y049|Agressão por meio de força corporal - local não especificado|||
           Y050|Agressão sexual por meio de força física - residência|||
           Y051|Agressão sexual por meio de força física - habitação coletiva|||
-          Y052|Agressão sexual por meio de força física - escolas, outras instituições e áreas de a\
-          dministração pública|||
-          Y053|Agressão sexual por meio de força física - área para a prática de esportes e atletis\
-          mo|||
+          Y052|Agressão sexual por meio de força física - escolas, outras instituições e áreas de\
+           administração pública|||
+          Y053|Agressão sexual por meio de força física - área para a prática de esportes e\
+           atletismo|||
           Y054|Agressão sexual por meio de força física - rua e estrada|||
           Y055|Agressão sexual por meio de força física - áreas de comércio e de serviços|||
           Y056|Agressão sexual por meio de força física - áreas industriais e em construção|||
@@ -13761,10 +13855,10 @@ final class Cid10Cid10Data {
           Y079|Outras síndromes de maus tratos por pessoa não especificada|||
           Y080|Agressão por outros meios especificados - residência|||
           Y081|Agressão por outros meios especificados - habitação coletiva|||
-          Y082|Agressão por outros meios especificados - escolas, outras instituições e áreas de ad\
-          ministração pública|||
-          Y083|Agressão por outros meios especificados - área para a prática de esportes e atletism\
-          o|||
+          Y082|Agressão por outros meios especificados - escolas, outras instituições e áreas de\
+           administração pública|||
+          Y083|Agressão por outros meios especificados - área para a prática de esportes e\
+           atletismo|||
           Y084|Agressão por outros meios especificados - rua e estrada|||
           Y085|Agressão por outros meios especificados - áreas de comércio e de serviços|||
           Y086|Agressão por outros meios especificados - áreas industriais e em construção|||
@@ -13773,210 +13867,218 @@ final class Cid10Cid10Data {
           Y089|Agressão por outros meios especificados - local não especificado|||
           Y090|Agressão por meios não especificados - residência|||
           Y091|Agressão por meios não especificados - habitação coletiva|||
-          Y092|Agressão por meios não especificados - escolas, outras instituições e áreas de admin\
-          istração pública|||
-          Y093|Agressão por meios não especificados - área para a prática de esportes e atletismo|||
+          Y092|Agressão por meios não especificados - escolas, outras instituições e áreas de\
+           administração pública|||
+          Y093|Agressão por meios não especificados - área para a prática de esportes e\
+           atletismo|||
           Y094|Agressão por meios não especificados - rua e estrada|||
           Y095|Agressão por meios não especificados - áreas de comércio e de serviços|||
           Y096|Agressão por meios não especificados - áreas industriais e em construção|||
           Y097|Agressão por meios não especificados - fazenda|||
           Y098|Agressão por meios não especificados - outros locais especificados|||
           Y099|Agressão por meios não especificados - local não especificado|||
-          Y100|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e anti-reum\
-          áticos não-opiáceos, intenção não determinada - residência|||
-          Y101|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e anti-reum\
-          áticos não-opiáceos, intenção não determinada - habitação coletiva|||
-          Y102|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e anti-reum\
-          áticos não-opiáceos, intenção não determinada - escolas, outras instituições e áreas de a\
-          dministração pública|||
-          Y103|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e anti-reum\
-          áticos não-opiáceos, intenção não determinada - área para a prática de esportes e atletis\
-          mo|||
-          Y104|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e anti-reum\
-          áticos não-opiáceos, intenção não determinada - rua e estrada|||
-          Y105|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e anti-reum\
-          áticos não-opiáceos, intenção não determinada - áreas de comércio e de serviços|||
-          Y106|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e anti-reum\
-          áticos não-opiáceos, intenção não determinada - áreas industriais e em construção|||
-          Y107|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e anti-reum\
-          áticos não-opiáceos, intenção não determinada - fazenda|||
-          Y108|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e anti-reum\
-          áticos não-opiáceos, intenção não determinada - outros locais especificados|||
-          Y109|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e anti-reum\
-          áticos não-opiáceos, intenção não determinada - local não especificado|||
-          Y110|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos], \
-          sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra part\
-          e, intenção não determinada - residência|||
-          Y111|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos], \
-          sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra part\
-          e, intenção não determinada - habitação coletiva|||
-          Y112|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos], \
-          sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra part\
-          e, intenção não determinada - escolas, outras instituições e áreas de administração públi\
-          ca|||
-          Y113|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos], \
-          sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra part\
-          e, intenção não determinada - área para a prática de esportes e atletismo|||
-          Y114|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos], \
-          sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra part\
-          e, intenção não determinada - rua e estrada|||
-          Y115|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos], \
-          sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra part\
-          e, intenção não determinada - áreas de comércio e de serviços|||
-          Y116|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos], \
-          sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra part\
-          e, intenção não determinada - áreas industriais e em construção|||
-          Y117|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos], \
-          sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra part\
-          e, intenção não determinada - fazenda|||
-          Y118|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos], \
-          sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra part\
-          e, intenção não determinada - outros locais especificados|||
-          Y119|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos], \
-          sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra part\
-          e, intenção não determinada - local não especificado|||
-          Y120|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos [aluci\
-          nógenos] não classificados em outra parte, intenção não determinada - residência|||
-          Y121|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos [aluci\
-          nógenos] não classificados em outra parte, intenção não determinada - habitação coletiva|\
-          ||
-          Y122|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos [aluci\
-          nógenos] não classificados em outra parte, intenção não determinada - escolas, outras ins\
-          tituições e áreas de administração pública|||
-          Y123|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos [aluci\
-          nógenos] não classificados em outra parte, intenção não determinada - área para a prática\
-           de esportes e atletismo|||
-          Y124|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos [aluci\
-          nógenos] não classificados em outra parte, intenção não determinada - rua e estrada|||
-          Y125|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos [aluci\
-          nógenos] não classificados em outra parte, intenção não determinada - áreas de comércio e\
-           de serviços|||
-          Y126|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos [aluci\
-          nógenos] não classificados em outra parte, intenção não determinada - áreas industriais e\
-           em construção|||
-          Y127|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos [aluci\
-          nógenos] não classificados em outra parte, intenção não determinada - fazenda|||
-          Y128|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos [aluci\
-          nógenos] não classificados em outra parte, intenção não determinada - outros locais espec\
-          ificados|||
-          Y129|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos [aluci\
-          nógenos] não classificados em outra parte, intenção não determinada - local não especific\
-          ado|||
-          Y130|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de a\
-          ção sobre o sistema nervoso autônomo, intenção não determinada - residência|||
-          Y131|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de a\
-          ção sobre o sistema nervoso autônomo, intenção não determinada - habitação coletiva|||
-          Y132|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de a\
-          ção sobre o sistema nervoso autônomo, intenção não determinada - escolas, outras institui\
-          ções e áreas de administração pública|||
-          Y133|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de a\
-          ção sobre o sistema nervoso autônomo, intenção não determinada - área para a prática de e\
-          sportes e atletismo|||
-          Y134|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de a\
-          ção sobre o sistema nervoso autônomo, intenção não determinada - rua e estrada|||
-          Y135|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de a\
-          ção sobre o sistema nervoso autônomo, intenção não determinada - áreas de comércio e de s\
-          erviços|||
-          Y136|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de a\
-          ção sobre o sistema nervoso autônomo, intenção não determinada - áreas industriais e em c\
-          onstrução|||
-          Y137|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de a\
-          ção sobre o sistema nervoso autônomo, intenção não determinada - fazenda|||
-          Y138|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de a\
-          ção sobre o sistema nervoso autônomo, intenção não determinada - outros locais especifica\
-          dos|||
-          Y139|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de a\
-          ção sobre o sistema nervoso autônomo, intenção não determinada - local não especificado||\
-          |
-          Y140|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e substânc\
-          ias biológicas e as não especificadas, intenção não determinada - residência|||
-          Y141|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e substânc\
-          ias biológicas e as não especificadas, intenção não determinada - habitação coletiva|||
-          Y142|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e substânc\
-          ias biológicas e as não especificadas, intenção não determinada - escolas, outras institu\
-          ições e áreas de administração pública|||
-          Y143|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e substânc\
-          ias biológicas e as não especificadas, intenção não determinada - área para a prática de \
-          esportes e atletismo|||
-          Y144|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e substânc\
-          ias biológicas e as não especificadas, intenção não determinada - rua e estrada|||
-          Y145|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e substânc\
-          ias biológicas e as não especificadas, intenção não determinada - áreas de comércio e de \
-          serviços|||
-          Y146|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e substânc\
-          ias biológicas e as não especificadas, intenção não determinada - áreas industriais e em \
-          construção|||
-          Y147|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e substânc\
-          ias biológicas e as não especificadas, intenção não determinada - fazenda|||
-          Y148|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e substânc\
-          ias biológicas e as não especificadas, intenção não determinada - outros locais especific\
-          ados|||
-          Y149|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e substânc\
-          ias biológicas e as não especificadas, intenção não determinada - local não especificado|\
-          ||
-          Y150|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada - re\
-          sidência|||
-          Y151|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada - ha\
-          bitação coletiva|||
-          Y152|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada - es\
-          colas, outras instituições e áreas de administração pública|||
-          Y153|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada - ár\
-          ea para a prática de esportes e atletismo|||
-          Y154|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada - ru\
-          a e estrada|||
-          Y155|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada - ár\
-          eas de comércio e de serviços|||
-          Y156|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada - ár\
-          eas industriais e em construção|||
-          Y157|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada - fa\
-          zenda|||
-          Y158|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada - ou\
-          tros locais especificados|||
-          Y159|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada - lo\
-          cal não especificado|||
-          Y160|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos \
-          halogenados e seus vapores, intenção não determinada - residência|||
-          Y161|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos \
-          halogenados e seus vapores, intenção não determinada - habitação coletiva|||
-          Y162|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos \
-          halogenados e seus vapores, intenção não determinada - escolas, outras instituições e áre\
-          as de administração pública|||
-          Y163|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos \
-          halogenados e seus vapores, intenção não determinada - área para a prática de esportes e \
-          atletismo|||
-          Y164|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos \
-          halogenados e seus vapores, intenção não determinada - rua e estrada|||
-          Y165|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos \
-          halogenados e seus vapores, intenção não determinada - áreas de comércio e de serviços|||
-          Y166|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos \
-          halogenados e seus vapores, intenção não determinada - áreas industriais e em construção|\
-          ||
-          Y167|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos \
-          halogenados e seus vapores, intenção não determinada - fazenda|||
-          Y168|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos \
-          halogenados e seus vapores, intenção não determinada - outros locais especificados|||
-          Y169|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos \
-          halogenados e seus vapores, intenção não determinada - local não especificado|||
-          Y170|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não d\
-          eterminada - residência|||
-          Y171|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não d\
-          eterminada - habitação coletiva|||
-          Y172|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não d\
-          eterminada - escolas, outras instituições e áreas de administração pública|||
-          Y173|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não d\
-          eterminada - área para a prática de esportes e atletismo|||
-          Y174|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não d\
-          eterminada - rua e estrada|||
-          Y175|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não d\
-          eterminada - áreas de comércio e de serviços|||
-          Y176|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não d\
-          eterminada - áreas industriais e em construção|||
-          Y177|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não d\
-          eterminada - fazenda|||
-          Y178|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não d\
-          eterminada - outros locais especificados|||
-          Y179|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não d\
-          eterminada - local não especificado|||
+          Y100|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e\
+           anti-reumáticos não-opiáceos, intenção não determinada - residência|||
+          Y101|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e\
+           anti-reumáticos não-opiáceos, intenção não determinada - habitação coletiva|||
+          Y102|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e\
+           anti-reumáticos não-opiáceos, intenção não determinada - escolas, outras instituições e\
+           áreas de administração pública|||
+          Y103|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e\
+           anti-reumáticos não-opiáceos, intenção não determinada - área para a prática de esportes\
+           e atletismo|||
+          Y104|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e\
+           anti-reumáticos não-opiáceos, intenção não determinada - rua e estrada|||
+          Y105|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e\
+           anti-reumáticos não-opiáceos, intenção não determinada - áreas de comércio e de\
+           serviços|||
+          Y106|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e\
+           anti-reumáticos não-opiáceos, intenção não determinada - áreas industriais e em\
+           construção|||
+          Y107|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e\
+           anti-reumáticos não-opiáceos, intenção não determinada - fazenda|||
+          Y108|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e\
+           anti-reumáticos não-opiáceos, intenção não determinada - outros locais especificados|||
+          Y109|Envenenamento [intoxicação] por e exposição a analgésicos, antipiréticos e\
+           anti-reumáticos não-opiáceos, intenção não determinada - local não especificado|||
+          Y110|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos],\
+           sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra\
+           parte, intenção não determinada - residência|||
+          Y111|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos],\
+           sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra\
+           parte, intenção não determinada - habitação coletiva|||
+          Y112|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos],\
+           sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra\
+           parte, intenção não determinada - escolas, outras instituições e áreas de administração\
+           pública|||
+          Y113|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos],\
+           sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra\
+           parte, intenção não determinada - área para a prática de esportes e atletismo|||
+          Y114|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos],\
+           sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra\
+           parte, intenção não determinada - rua e estrada|||
+          Y115|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos],\
+           sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra\
+           parte, intenção não determinada - áreas de comércio e de serviços|||
+          Y116|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos],\
+           sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra\
+           parte, intenção não determinada - áreas industriais e em construção|||
+          Y117|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos],\
+           sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra\
+           parte, intenção não determinada - fazenda|||
+          Y118|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos],\
+           sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra\
+           parte, intenção não determinada - outros locais especificados|||
+          Y119|Envenenamento [intoxicação] por e exposição a anticonvulsivantes [antiepilépticos],\
+           sedativos, hipnóticos, antiparkinsonianos e psicotrópicos não classificados em outra\
+           parte, intenção não determinada - local não especificado|||
+          Y120|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos\
+           [alucinógenos] não classificados em outra parte, intenção não determinada -\
+           residência|||
+          Y121|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos\
+           [alucinógenos] não classificados em outra parte, intenção não determinada - habitação\
+           coletiva|||
+          Y122|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos\
+           [alucinógenos] não classificados em outra parte, intenção não determinada - escolas,\
+           outras instituições e áreas de administração pública|||
+          Y123|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos\
+           [alucinógenos] não classificados em outra parte, intenção não determinada - área para a\
+           prática de esportes e atletismo|||
+          Y124|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos\
+           [alucinógenos] não classificados em outra parte, intenção não determinada - rua e\
+           estrada|||
+          Y125|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos\
+           [alucinógenos] não classificados em outra parte, intenção não determinada - áreas de\
+           comércio e de serviços|||
+          Y126|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos\
+           [alucinógenos] não classificados em outra parte, intenção não determinada - áreas\
+           industriais e em construção|||
+          Y127|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos\
+           [alucinógenos] não classificados em outra parte, intenção não determinada - fazenda|||
+          Y128|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos\
+           [alucinógenos] não classificados em outra parte, intenção não determinada - outros\
+           locais especificados|||
+          Y129|Envenenamento [intoxicação] por e exposição a narcóticos e a psicodislépticos\
+           [alucinógenos] não classificados em outra parte, intenção não determinada - local não\
+           especificado|||
+          Y130|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de\
+           ação sobre o sistema nervoso autônomo, intenção não determinada - residência|||
+          Y131|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de\
+           ação sobre o sistema nervoso autônomo, intenção não determinada - habitação coletiva|||
+          Y132|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de\
+           ação sobre o sistema nervoso autônomo, intenção não determinada - escolas, outras\
+           instituições e áreas de administração pública|||
+          Y133|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de\
+           ação sobre o sistema nervoso autônomo, intenção não determinada - área para a prática de\
+           esportes e atletismo|||
+          Y134|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de\
+           ação sobre o sistema nervoso autônomo, intenção não determinada - rua e estrada|||
+          Y135|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de\
+           ação sobre o sistema nervoso autônomo, intenção não determinada - áreas de comércio e de\
+           serviços|||
+          Y136|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de\
+           ação sobre o sistema nervoso autônomo, intenção não determinada - áreas industriais e em\
+           construção|||
+          Y137|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de\
+           ação sobre o sistema nervoso autônomo, intenção não determinada - fazenda|||
+          Y138|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de\
+           ação sobre o sistema nervoso autônomo, intenção não determinada - outros locais\
+           especificados|||
+          Y139|Envenenamento [intoxicação] por e exposição a outras substâncias farmacológicas de\
+           ação sobre o sistema nervoso autônomo, intenção não determinada - local não\
+           especificado|||
+          Y140|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e\
+           substâncias biológicas e as não especificadas, intenção não determinada - residência|||
+          Y141|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e\
+           substâncias biológicas e as não especificadas, intenção não determinada - habitação\
+           coletiva|||
+          Y142|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e\
+           substâncias biológicas e as não especificadas, intenção não determinada - escolas,\
+           outras instituições e áreas de administração pública|||
+          Y143|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e\
+           substâncias biológicas e as não especificadas, intenção não determinada - área para a\
+           prática de esportes e atletismo|||
+          Y144|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e\
+           substâncias biológicas e as não especificadas, intenção não determinada - rua e\
+           estrada|||
+          Y145|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e\
+           substâncias biológicas e as não especificadas, intenção não determinada - áreas de\
+           comércio e de serviços|||
+          Y146|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e\
+           substâncias biológicas e as não especificadas, intenção não determinada - áreas\
+           industriais e em construção|||
+          Y147|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e\
+           substâncias biológicas e as não especificadas, intenção não determinada - fazenda|||
+          Y148|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e\
+           substâncias biológicas e as não especificadas, intenção não determinada - outros locais\
+           especificados|||
+          Y149|Envenenamento [intoxicação] por e exposição a outras drogas, medicamentos e\
+           substâncias biológicas e as não especificadas, intenção não determinada - local não\
+           especificado|||
+          Y150|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada -\
+           residência|||
+          Y151|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada -\
+           habitação coletiva|||
+          Y152|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada -\
+           escolas, outras instituições e áreas de administração pública|||
+          Y153|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada -\
+           área para a prática de esportes e atletismo|||
+          Y154|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada -\
+           rua e estrada|||
+          Y155|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada -\
+           áreas de comércio e de serviços|||
+          Y156|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada -\
+           áreas industriais e em construção|||
+          Y157|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada -\
+           fazenda|||
+          Y158|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada -\
+           outros locais especificados|||
+          Y159|Envenenamento [intoxicação] por e exposição ao álcool, intenção não determinada -\
+           local não especificado|||
+          Y160|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos\
+           halogenados e seus vapores, intenção não determinada - residência|||
+          Y161|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos\
+           halogenados e seus vapores, intenção não determinada - habitação coletiva|||
+          Y162|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos\
+           halogenados e seus vapores, intenção não determinada - escolas, outras instituições e\
+           áreas de administração pública|||
+          Y163|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos\
+           halogenados e seus vapores, intenção não determinada - área para a prática de esportes e\
+           atletismo|||
+          Y164|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos\
+           halogenados e seus vapores, intenção não determinada - rua e estrada|||
+          Y165|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos\
+           halogenados e seus vapores, intenção não determinada - áreas de comércio e de\
+           serviços|||
+          Y166|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos\
+           halogenados e seus vapores, intenção não determinada - áreas industriais e em\
+           construção|||
+          Y167|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos\
+           halogenados e seus vapores, intenção não determinada - fazenda|||
+          Y168|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos\
+           halogenados e seus vapores, intenção não determinada - outros locais especificados|||
+          Y169|Envenenamento [intoxicação] por e exposição a solventes orgânicos e hidrocarbonetos\
+           halogenados e seus vapores, intenção não determinada - local não especificado|||
+          Y170|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não\
+           determinada - residência|||
+          Y171|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não\
+           determinada - habitação coletiva|||
+          Y172|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não\
+           determinada - escolas, outras instituições e áreas de administração pública|||
+          Y173|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não\
+           determinada - área para a prática de esportes e atletismo|||
+          Y174|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não\
+           determinada - rua e estrada|||
+          Y175|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não\
+           determinada - áreas de comércio e de serviços|||
+          Y176|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não\
+           determinada - áreas industriais e em construção|||
+          Y177|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não\
+           determinada - fazenda|||
+          Y178|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não\
+           determinada - outros locais especificados|||
+          Y179|Envenenamento [intoxicação] por e exposição a outros gases e vapores, intenção não\
+           determinada - local não especificado|||
           Y180|Envenenamento [intoxicação] por e exposição a pesticidas, intenção não determinada -\
            residência|||
           Y181|Envenenamento [intoxicação] por e exposição a pesticidas, intenção não determinada -\
@@ -14005,60 +14107,61 @@ final class Cid10Cid10Data {
            nocivas e aos não especificados, intenção não determinada - escolas, outras instituições\
            e áreas de administração pública|||
           Y193|Envenenamento [intoxicação] por e exposição a outros produtos químicos e substâncias\
-           nocivas e aos não especificados, intenção não determinada - área para a prática de espor\
-          tes e atletismo|||
+           nocivas e aos não especificados, intenção não determinada - área para a prática de\
+           esportes e atletismo|||
           Y194|Envenenamento [intoxicação] por e exposição a outros produtos químicos e substâncias\
            nocivas e aos não especificados, intenção não determinada - rua e estrada|||
           Y195|Envenenamento [intoxicação] por e exposição a outros produtos químicos e substâncias\
-           nocivas e aos não especificados, intenção não determinada - áreas de comércio e de servi\
-          ços|||
+           nocivas e aos não especificados, intenção não determinada - áreas de comércio e de\
+           serviços|||
           Y196|Envenenamento [intoxicação] por e exposição a outros produtos químicos e substâncias\
-           nocivas e aos não especificados, intenção não determinada - áreas industriais e em const\
-          rução|||
+           nocivas e aos não especificados, intenção não determinada - áreas industriais e em\
+           construção|||
           Y197|Envenenamento [intoxicação] por e exposição a outros produtos químicos e substâncias\
            nocivas e aos não especificados, intenção não determinada - fazenda|||
           Y198|Envenenamento [intoxicação] por e exposição a outros produtos químicos e substâncias\
-           nocivas e aos não especificados, intenção não determinada - outros locais especificados|\
-          ||
+           nocivas e aos não especificados, intenção não determinada - outros locais\
+           especificados|||
           Y199|Envenenamento [intoxicação] por e exposição a outros produtos químicos e substâncias\
            nocivas e aos não especificados, intenção não determinada - local não especificado|||
           Y200|Enforcamento, estrangulamento e sufocação, intenção não determinada - residência|||
-          Y201|Enforcamento, estrangulamento e sufocação, intenção não determinada - habitação cole\
-          tiva|||
-          Y202|Enforcamento, estrangulamento e sufocação, intenção não determinada - escolas, outra\
-          s instituições e áreas de administração pública|||
-          Y203|Enforcamento, estrangulamento e sufocação, intenção não determinada - área para a pr\
-          ática de esportes e atletismo|||
-          Y204|Enforcamento, estrangulamento e sufocação, intenção não determinada - rua e estrada|\
-          ||
-          Y205|Enforcamento, estrangulamento e sufocação, intenção não determinada - áreas de comér\
-          cio e de serviços|||
-          Y206|Enforcamento, estrangulamento e sufocação, intenção não determinada - áreas industri\
-          ais e em construção|||
+          Y201|Enforcamento, estrangulamento e sufocação, intenção não determinada - habitação\
+           coletiva|||
+          Y202|Enforcamento, estrangulamento e sufocação, intenção não determinada - escolas,\
+           outras instituições e áreas de administração pública|||
+          Y203|Enforcamento, estrangulamento e sufocação, intenção não determinada - área para a\
+           prática de esportes e atletismo|||
+          Y204|Enforcamento, estrangulamento e sufocação, intenção não determinada - rua e\
+           estrada|||
+          Y205|Enforcamento, estrangulamento e sufocação, intenção não determinada - áreas de\
+           comércio e de serviços|||
+          Y206|Enforcamento, estrangulamento e sufocação, intenção não determinada - áreas\
+           industriais e em construção|||
           Y207|Enforcamento, estrangulamento e sufocação, intenção não determinada - fazenda|||
-          Y208|Enforcamento, estrangulamento e sufocação, intenção não determinada - outros locais \
-          especificados|||
-          Y209|Enforcamento, estrangulamento e sufocação, intenção não determinada - local não espe\
-          cificado|||
+          Y208|Enforcamento, estrangulamento e sufocação, intenção não determinada - outros locais\
+           especificados|||
+          Y209|Enforcamento, estrangulamento e sufocação, intenção não determinada - local não\
+           especificado|||
           Y210|Afogamento e submersão, intenção não determinada - residência|||
           Y211|Afogamento e submersão, intenção não determinada - habitação coletiva|||
-          Y212|Afogamento e submersão, intenção não determinada - escolas, outras instituições e ár\
-          eas de administração pública|||
+          Y212|Afogamento e submersão, intenção não determinada - escolas, outras instituições e\
+           áreas de administração pública|||
           Y213|Afogamento e submersão, intenção não determinada - área para a prática de esportes e\
            atletismo|||
           Y214|Afogamento e submersão, intenção não determinada - rua e estrada|||
-          Y215|Afogamento e submersão, intenção não determinada - áreas de comércio e de serviços|||
-          Y216|Afogamento e submersão, intenção não determinada - áreas industriais e em construção\
-          |||
+          Y215|Afogamento e submersão, intenção não determinada - áreas de comércio e de\
+           serviços|||
+          Y216|Afogamento e submersão, intenção não determinada - áreas industriais e em\
+           construção|||
           Y217|Afogamento e submersão, intenção não determinada - fazenda|||
           Y218|Afogamento e submersão, intenção não determinada - outros locais especificados|||
           Y219|Afogamento e submersão, intenção não determinada - local não especificado|||
           Y220|Disparo de pistola, intenção não determinada - residência|||
           Y221|Disparo de pistola, intenção não determinada - habitação coletiva|||
-          Y222|Disparo de pistola, intenção não determinada - escolas, outras instituições e áreas \
-          de administração pública|||
-          Y223|Disparo de pistola, intenção não determinada - área para a prática de esportes e atl\
-          etismo|||
+          Y222|Disparo de pistola, intenção não determinada - escolas, outras instituições e áreas\
+           de administração pública|||
+          Y223|Disparo de pistola, intenção não determinada - área para a prática de esportes e\
+           atletismo|||
           Y224|Disparo de pistola, intenção não determinada - rua e estrada|||
           Y225|Disparo de pistola, intenção não determinada - áreas de comércio e de serviços|||
           Y226|Disparo de pistola, intenção não determinada - áreas industriais e em construção|||
@@ -14085,45 +14188,45 @@ final class Cid10Cid10Data {
            - outros locais especificados|||
           Y239|Disparo de fuzil, carabina e arma de fogo de maior calibre, intenção não determinada\
            - local não especificado|||
-          Y240|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não deter\
-          minada - residência|||
-          Y241|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não deter\
-          minada - habitação coletiva|||
-          Y242|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não deter\
-          minada - escolas, outras instituições e áreas de administração pública|||
-          Y243|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não deter\
-          minada - área para a prática de esportes e atletismo|||
-          Y244|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não deter\
-          minada - rua e estrada|||
-          Y245|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não deter\
-          minada - áreas de comércio e de serviços|||
-          Y246|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não deter\
-          minada - áreas industriais e em construção|||
-          Y247|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não deter\
-          minada - fazenda|||
-          Y248|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não deter\
-          minada - outros locais especificados|||
-          Y249|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não deter\
-          minada - local não especificado|||
+          Y240|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não\
+           determinada - residência|||
+          Y241|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não\
+           determinada - habitação coletiva|||
+          Y242|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não\
+           determinada - escolas, outras instituições e áreas de administração pública|||
+          Y243|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não\
+           determinada - área para a prática de esportes e atletismo|||
+          Y244|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não\
+           determinada - rua e estrada|||
+          Y245|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não\
+           determinada - áreas de comércio e de serviços|||
+          Y246|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não\
+           determinada - áreas industriais e em construção|||
+          Y247|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não\
+           determinada - fazenda|||
+          Y248|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não\
+           determinada - outros locais especificados|||
+          Y249|Disparo de outra arma de fogo e de arma de fogo não especificada, intenção não\
+           determinada - local não especificado|||
           Y250|Contato com material explosivo, intenção não determinada - residência|||
           Y251|Contato com material explosivo, intenção não determinada - habitação coletiva|||
-          Y252|Contato com material explosivo, intenção não determinada - escolas, outras instituiç\
-          ões e áreas de administração pública|||
-          Y253|Contato com material explosivo, intenção não determinada - área para a prática de es\
-          portes e atletismo|||
+          Y252|Contato com material explosivo, intenção não determinada - escolas, outras\
+           instituições e áreas de administração pública|||
+          Y253|Contato com material explosivo, intenção não determinada - área para a prática de\
+           esportes e atletismo|||
           Y254|Contato com material explosivo, intenção não determinada - rua e estrada|||
-          Y255|Contato com material explosivo, intenção não determinada - áreas de comércio e de se\
-          rviços|||
-          Y256|Contato com material explosivo, intenção não determinada - áreas industriais e em co\
-          nstrução|||
+          Y255|Contato com material explosivo, intenção não determinada - áreas de comércio e de\
+           serviços|||
+          Y256|Contato com material explosivo, intenção não determinada - áreas industriais e em\
+           construção|||
           Y257|Contato com material explosivo, intenção não determinada - fazenda|||
-          Y258|Contato com material explosivo, intenção não determinada - outros locais especificad\
-          os|||
+          Y258|Contato com material explosivo, intenção não determinada - outros locais\
+           especificados|||
           Y259|Contato com material explosivo, intenção não determinada - local não especificado|||
           Y260|Exposição a fumaça, fogo e chamas, intenção não determinada - residência|||
           Y261|Exposição a fumaça, fogo e chamas, intenção não determinada - habitação coletiva|||
-          Y262|Exposição a fumaça, fogo e chamas, intenção não determinada - escolas, outras instit\
-          uições e áreas de administração pública|||
+          Y262|Exposição a fumaça, fogo e chamas, intenção não determinada - escolas, outras\
+           instituições e áreas de administração pública|||
           Y263|Exposição a fumaça, fogo e chamas, intenção não determinada - área para a prática de\
            esportes e atletismo|||
           Y264|Exposição a fumaça, fogo e chamas, intenção não determinada - rua e estrada|||
@@ -14132,150 +14235,151 @@ final class Cid10Cid10Data {
           Y266|Exposição a fumaça, fogo e chamas, intenção não determinada - áreas industriais e em\
            construção|||
           Y267|Exposição a fumaça, fogo e chamas, intenção não determinada - fazenda|||
-          Y268|Exposição a fumaça, fogo e chamas, intenção não determinada - outros locais especifi\
-          cados|||
-          Y269|Exposição a fumaça, fogo e chamas, intenção não determinada - local não especificado\
-          |||
-          Y270|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada - resi\
-          dência|||
-          Y271|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada - habi\
-          tação coletiva|||
-          Y272|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada - esco\
-          las, outras instituições e áreas de administração pública|||
+          Y268|Exposição a fumaça, fogo e chamas, intenção não determinada - outros locais\
+           especificados|||
+          Y269|Exposição a fumaça, fogo e chamas, intenção não determinada - local não\
+           especificado|||
+          Y270|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada -\
+           residência|||
+          Y271|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada -\
+           habitação coletiva|||
+          Y272|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada -\
+           escolas, outras instituições e áreas de administração pública|||
           Y273|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada - área\
            para a prática de esportes e atletismo|||
-          Y274|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada - rua \
-          e estrada|||
-          Y275|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada - área\
-          s de comércio e de serviços|||
-          Y276|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada - área\
-          s industriais e em construção|||
-          Y277|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada - faze\
-          nda|||
-          Y278|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada - outr\
-          os locais especificados|||
-          Y279|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada - loca\
-          l não especificado|||
+          Y274|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada - rua\
+           e estrada|||
+          Y275|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada -\
+           áreas de comércio e de serviços|||
+          Y276|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada -\
+           áreas industriais e em construção|||
+          Y277|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada -\
+           fazenda|||
+          Y278|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada -\
+           outros locais especificados|||
+          Y279|Exposição a vapor de água, gases ou objetos quentes, intenção não determinada -\
+           local não especificado|||
           Y280|Contato com objeto cortante ou penetrante, intenção não determinada - residência|||
-          Y281|Contato com objeto cortante ou penetrante, intenção não determinada - habitação cole\
-          tiva|||
-          Y282|Contato com objeto cortante ou penetrante, intenção não determinada - escolas, outra\
-          s instituições e áreas de administração pública|||
-          Y283|Contato com objeto cortante ou penetrante, intenção não determinada - área para a pr\
-          ática de esportes e atletismo|||
-          Y284|Contato com objeto cortante ou penetrante, intenção não determinada - rua e estrada|\
-          ||
-          Y285|Contato com objeto cortante ou penetrante, intenção não determinada - áreas de comér\
-          cio e de serviços|||
-          Y286|Contato com objeto cortante ou penetrante, intenção não determinada - áreas industri\
-          ais e em construção|||
+          Y281|Contato com objeto cortante ou penetrante, intenção não determinada - habitação\
+           coletiva|||
+          Y282|Contato com objeto cortante ou penetrante, intenção não determinada - escolas,\
+           outras instituições e áreas de administração pública|||
+          Y283|Contato com objeto cortante ou penetrante, intenção não determinada - área para a\
+           prática de esportes e atletismo|||
+          Y284|Contato com objeto cortante ou penetrante, intenção não determinada - rua e\
+           estrada|||
+          Y285|Contato com objeto cortante ou penetrante, intenção não determinada - áreas de\
+           comércio e de serviços|||
+          Y286|Contato com objeto cortante ou penetrante, intenção não determinada - áreas\
+           industriais e em construção|||
           Y287|Contato com objeto cortante ou penetrante, intenção não determinada - fazenda|||
-          Y288|Contato com objeto cortante ou penetrante, intenção não determinada - outros locais \
-          especificados|||
-          Y289|Contato com objeto cortante ou penetrante, intenção não determinada - local não espe\
-          cificado|||
+          Y288|Contato com objeto cortante ou penetrante, intenção não determinada - outros locais\
+           especificados|||
+          Y289|Contato com objeto cortante ou penetrante, intenção não determinada - local não\
+           especificado|||
           Y290|Contato com objeto contundente, intenção não determinada - residência|||
           Y291|Contato com objeto contundente, intenção não determinada - habitação coletiva|||
-          Y292|Contato com objeto contundente, intenção não determinada - escolas, outras instituiç\
-          ões e áreas de administração pública|||
-          Y293|Contato com objeto contundente, intenção não determinada - área para a prática de es\
-          portes e atletismo|||
+          Y292|Contato com objeto contundente, intenção não determinada - escolas, outras\
+           instituições e áreas de administração pública|||
+          Y293|Contato com objeto contundente, intenção não determinada - área para a prática de\
+           esportes e atletismo|||
           Y294|Contato com objeto contundente, intenção não determinada - rua e estrada|||
-          Y295|Contato com objeto contundente, intenção não determinada - áreas de comércio e de se\
-          rviços|||
-          Y296|Contato com objeto contundente, intenção não determinada - áreas industriais e em co\
-          nstrução|||
+          Y295|Contato com objeto contundente, intenção não determinada - áreas de comércio e de\
+           serviços|||
+          Y296|Contato com objeto contundente, intenção não determinada - áreas industriais e em\
+           construção|||
           Y297|Contato com objeto contundente, intenção não determinada - fazenda|||
-          Y298|Contato com objeto contundente, intenção não determinada - outros locais especificad\
-          os|||
+          Y298|Contato com objeto contundente, intenção não determinada - outros locais\
+           especificados|||
           Y299|Contato com objeto contundente, intenção não determinada - local não especificado|||
-          Y300|Queda, salto ou empurrado de um lugar elevado, intenção não determinada - residência\
-          |||
-          Y301|Queda, salto ou empurrado de um lugar elevado, intenção não determinada - habitação \
-          coletiva|||
-          Y302|Queda, salto ou empurrado de um lugar elevado, intenção não determinada - escolas, o\
-          utras instituições e áreas de administração pública|||
-          Y303|Queda, salto ou empurrado de um lugar elevado, intenção não determinada - área para \
-          a prática de esportes e atletismo|||
-          Y304|Queda, salto ou empurrado de um lugar elevado, intenção não determinada - rua e estr\
-          ada|||
-          Y305|Queda, salto ou empurrado de um lugar elevado, intenção não determinada - áreas de c\
-          omércio e de serviços|||
-          Y306|Queda, salto ou empurrado de um lugar elevado, intenção não determinada - áreas indu\
-          striais e em construção|||
+          Y300|Queda, salto ou empurrado de um lugar elevado, intenção não determinada -\
+           residência|||
+          Y301|Queda, salto ou empurrado de um lugar elevado, intenção não determinada - habitação\
+           coletiva|||
+          Y302|Queda, salto ou empurrado de um lugar elevado, intenção não determinada - escolas,\
+           outras instituições e áreas de administração pública|||
+          Y303|Queda, salto ou empurrado de um lugar elevado, intenção não determinada - área para\
+           a prática de esportes e atletismo|||
+          Y304|Queda, salto ou empurrado de um lugar elevado, intenção não determinada - rua e\
+           estrada|||
+          Y305|Queda, salto ou empurrado de um lugar elevado, intenção não determinada - áreas de\
+           comércio e de serviços|||
+          Y306|Queda, salto ou empurrado de um lugar elevado, intenção não determinada - áreas\
+           industriais e em construção|||
           Y307|Queda, salto ou empurrado de um lugar elevado, intenção não determinada - fazenda|||
-          Y308|Queda, salto ou empurrado de um lugar elevado, intenção não determinada - outros loc\
-          ais especificados|||
-          Y309|Queda, salto ou empurrado de um lugar elevado, intenção não determinada - local não \
-          especificado|||
-          Y310|Queda, permanência ou corrida diante de um objeto em movimento, intenção não determi\
-          nada - residência|||
-          Y311|Queda, permanência ou corrida diante de um objeto em movimento, intenção não determi\
-          nada - habitação coletiva|||
-          Y312|Queda, permanência ou corrida diante de um objeto em movimento, intenção não determi\
-          nada - escolas, outras instituições e áreas de administração pública|||
-          Y313|Queda, permanência ou corrida diante de um objeto em movimento, intenção não determi\
-          nada - área para a prática de esportes e atletismo|||
-          Y314|Queda, permanência ou corrida diante de um objeto em movimento, intenção não determi\
-          nada - rua e estrada|||
-          Y315|Queda, permanência ou corrida diante de um objeto em movimento, intenção não determi\
-          nada - áreas de comércio e de serviços|||
-          Y316|Queda, permanência ou corrida diante de um objeto em movimento, intenção não determi\
-          nada - áreas industriais e em construção|||
-          Y317|Queda, permanência ou corrida diante de um objeto em movimento, intenção não determi\
-          nada - fazenda|||
-          Y318|Queda, permanência ou corrida diante de um objeto em movimento, intenção não determi\
-          nada - outros locais especificados|||
-          Y319|Queda, permanência ou corrida diante de um objeto em movimento, intenção não determi\
-          nada - local não especificado|||
+          Y308|Queda, salto ou empurrado de um lugar elevado, intenção não determinada - outros\
+           locais especificados|||
+          Y309|Queda, salto ou empurrado de um lugar elevado, intenção não determinada - local não\
+           especificado|||
+          Y310|Queda, permanência ou corrida diante de um objeto em movimento, intenção não\
+           determinada - residência|||
+          Y311|Queda, permanência ou corrida diante de um objeto em movimento, intenção não\
+           determinada - habitação coletiva|||
+          Y312|Queda, permanência ou corrida diante de um objeto em movimento, intenção não\
+           determinada - escolas, outras instituições e áreas de administração pública|||
+          Y313|Queda, permanência ou corrida diante de um objeto em movimento, intenção não\
+           determinada - área para a prática de esportes e atletismo|||
+          Y314|Queda, permanência ou corrida diante de um objeto em movimento, intenção não\
+           determinada - rua e estrada|||
+          Y315|Queda, permanência ou corrida diante de um objeto em movimento, intenção não\
+           determinada - áreas de comércio e de serviços|||
+          Y316|Queda, permanência ou corrida diante de um objeto em movimento, intenção não\
+           determinada - áreas industriais e em construção|||
+          Y317|Queda, permanência ou corrida diante de um objeto em movimento, intenção não\
+           determinada - fazenda|||
+          Y318|Queda, permanência ou corrida diante de um objeto em movimento, intenção não\
+           determinada - outros locais especificados|||
+          Y319|Queda, permanência ou corrida diante de um objeto em movimento, intenção não\
+           determinada - local não especificado|||
           Y320|Impacto de um veículo a motor, intenção não determinada - residência|||
           Y321|Impacto de um veículo a motor, intenção não determinada - habitação coletiva|||
-          Y322|Impacto de um veículo a motor, intenção não determinada - escolas, outras instituiçõ\
-          es e áreas de administração pública|||
-          Y323|Impacto de um veículo a motor, intenção não determinada - área para a prática de esp\
-          ortes e atletismo|||
+          Y322|Impacto de um veículo a motor, intenção não determinada - escolas, outras\
+           instituições e áreas de administração pública|||
+          Y323|Impacto de um veículo a motor, intenção não determinada - área para a prática de\
+           esportes e atletismo|||
           Y324|Impacto de um veículo a motor, intenção não determinada - rua e estrada|||
-          Y325|Impacto de um veículo a motor, intenção não determinada - áreas de comércio e de ser\
-          viços|||
-          Y326|Impacto de um veículo a motor, intenção não determinada - áreas industriais e em con\
-          strução|||
+          Y325|Impacto de um veículo a motor, intenção não determinada - áreas de comércio e de\
+           serviços|||
+          Y326|Impacto de um veículo a motor, intenção não determinada - áreas industriais e em\
+           construção|||
           Y327|Impacto de um veículo a motor, intenção não determinada - fazenda|||
-          Y328|Impacto de um veículo a motor, intenção não determinada - outros locais especificado\
-          s|||
+          Y328|Impacto de um veículo a motor, intenção não determinada - outros locais\
+           especificados|||
           Y329|Impacto de um veículo a motor, intenção não determinada - local não especificado|||
           Y330|Outros fatos ou eventos especificados, intenção não determinada - residência|||
-          Y331|Outros fatos ou eventos especificados, intenção não determinada - habitação coletiva\
-          |||
-          Y332|Outros fatos ou eventos especificados, intenção não determinada - escolas, outras in\
-          stituições e áreas de administração pública|||
-          Y333|Outros fatos ou eventos especificados, intenção não determinada - área para a prátic\
-          a de esportes e atletismo|||
+          Y331|Outros fatos ou eventos especificados, intenção não determinada - habitação\
+           coletiva|||
+          Y332|Outros fatos ou eventos especificados, intenção não determinada - escolas, outras\
+           instituições e áreas de administração pública|||
+          Y333|Outros fatos ou eventos especificados, intenção não determinada - área para a\
+           prática de esportes e atletismo|||
           Y334|Outros fatos ou eventos especificados, intenção não determinada - rua e estrada|||
-          Y335|Outros fatos ou eventos especificados, intenção não determinada - áreas de comércio \
-          e de serviços|||
-          Y336|Outros fatos ou eventos especificados, intenção não determinada - áreas industriais \
-          e em construção|||
+          Y335|Outros fatos ou eventos especificados, intenção não determinada - áreas de comércio\
+           e de serviços|||
+          Y336|Outros fatos ou eventos especificados, intenção não determinada - áreas industriais\
+           e em construção|||
           Y337|Outros fatos ou eventos especificados, intenção não determinada - fazenda|||
-          Y338|Outros fatos ou eventos especificados, intenção não determinada - outros locais espe\
-          cificados|||
-          Y339|Outros fatos ou eventos especificados, intenção não determinada - local não especifi\
-          cado|||
+          Y338|Outros fatos ou eventos especificados, intenção não determinada - outros locais\
+           especificados|||
+          Y339|Outros fatos ou eventos especificados, intenção não determinada - local não\
+           especificado|||
           Y340|Fatos ou eventos não especificados e intenção não determinada - residência|||
-          Y341|Fatos ou eventos não especificados e intenção não determinada - habitação coletiva|||
-          Y342|Fatos ou eventos não especificados e intenção não determinada - escolas, outras inst\
-          ituições e áreas de administração pública|||
-          Y343|Fatos ou eventos não especificados e intenção não determinada - área para a prática \
-          de esportes e atletismo|||
+          Y341|Fatos ou eventos não especificados e intenção não determinada - habitação\
+           coletiva|||
+          Y342|Fatos ou eventos não especificados e intenção não determinada - escolas, outras\
+           instituições e áreas de administração pública|||
+          Y343|Fatos ou eventos não especificados e intenção não determinada - área para a prática\
+           de esportes e atletismo|||
           Y344|Fatos ou eventos não especificados e intenção não determinada - rua e estrada|||
-          Y345|Fatos ou eventos não especificados e intenção não determinada - áreas de comércio e \
-          de serviços|||
-          Y346|Fatos ou eventos não especificados e intenção não determinada - áreas industriais e \
-          em construção|||
+          Y345|Fatos ou eventos não especificados e intenção não determinada - áreas de comércio e\
+           de serviços|||
+          Y346|Fatos ou eventos não especificados e intenção não determinada - áreas industriais e\
+           em construção|||
           Y347|Fatos ou eventos não especificados e intenção não determinada - fazenda|||
-          Y348|Fatos ou eventos não especificados e intenção não determinada - outros locais especi\
-          ficados|||
-          Y349|Fatos ou eventos não especificados e intenção não determinada - local não especifica\
-          do|||
+          Y348|Fatos ou eventos não especificados e intenção não determinada - outros locais\
+           especificados|||
+          Y349|Fatos ou eventos não especificados e intenção não determinada - local não\
+           especificado|||
           Y350|Intervenção legal envolvendo o uso de armas de fogo|||
           Y351|Intervenção legal envolvendo o uso de explosivos|||
           Y352|Intervenção legal envolvendo o uso de gás|||
@@ -14288,12 +14392,12 @@ final class Cid10Cid10Data {
           Y361|Operações de guerra envolvendo destruição de aeronave|||
           Y362|Operações de guerra envolvendo outras explosões ou fragmentos|||
           Y363|Operações de guerra envolvendo incêndio, fogo e substâncias quentes|||
-          Y364|Operações de guerra envolvendo disparo de armas de fogo e de outras formas convencio\
-          nais de combate|||
+          Y364|Operações de guerra envolvendo disparo de armas de fogo e de outras formas\
+           convencionais de combate|||
           Y365|Operações de guerra envolvendo armamento nuclear|||
           Y366|Operações de guerra envolvendo armas biológicas|||
-          Y367|Operações de guerra envolvendo armas químicas e outros meios de combate não-convenci\
-          onais|||
+          Y367|Operações de guerra envolvendo armas químicas e outros meios de combate\
+           não-convencionais|||
           Y368|Operações de guerra ocorridas após a cessação das hostilidades|||
           Y369|Operações de guerra não especificadas|||
           Y400|Efeitos adversos de penicilinas|||
@@ -14308,25 +14412,25 @@ final class Cid10Cid10Data {
           Y409|Efeitos adversos de antibiótico sistêmico, não especificado|||
           Y410|Efeitos adversos de sulfonamidas|||
           Y411|Efeitos adversos de drogas antimicobacterianas|||
-          Y412|Efeitos adversos de antimaláricos e drogas que atuam sobre outros protozoários paras\
-          itas do sangue|||
+          Y412|Efeitos adversos de antimaláricos e drogas que atuam sobre outros protozoários\
+           parasitas do sangue|||
           Y413|Efeitos adversos de outras drogas antiprotozoárias|||
           Y414|Efeitos adversos de anti-helmínticos|||
           Y415|Efeitos adversos de drogas antivirais|||
           Y418|Efeitos adversos de outros antiinfecciosos e antiparasitários especificados|||
-          Y419|Efeitos adversos de antiinfecciosos e antiparasitários sistêmicos não especificados|\
-          ||
+          Y419|Efeitos adversos de antiinfecciosos e antiparasitários sistêmicos não\
+           especificados|||
           Y420|Efeitos adversos de glicocorticóides e análogos sintéticos|||
           Y421|Efeitos adversos de hormônios e substitutos da tireóide|||
           Y422|Efeitos adversos de drogas antitireoidianas|||
           Y423|Efeitos adversos de insulina e hipoglicêmicos orais (antidiabéticos)|||
           Y424|Efeitos adversos de anticoncepcionais [contraceptivos] orais|||
           Y425|Efeitos adversos de outros estrógenos e progestágenos|||
-          Y426|Efeitos adversos de antigonadotrofinas, antiestrógenos e antiandrógenos, não classif\
-          icados em outra parte|||
+          Y426|Efeitos adversos de antigonadotrofinas, antiestrógenos e antiandrógenos, não\
+           classificados em outra parte|||
           Y427|Efeitos adversos de andrógenos e anabolizantes congêneres|||
-          Y428|Efeitos adversos de outros hormônios e os não especificados e seus substitutos sinté\
-          ticos|||
+          Y428|Efeitos adversos de outros hormônios e os não especificados e seus substitutos\
+           sintéticos|||
           Y429|Efeitos adversos de outros antagonistas hormonais e os não especificados|||
           Y430|Efeitos adversos de drogas antialérgicas e antieméticas|||
           Y431|Efeitos adversos de antimetabólicos antineoplásicos|||
@@ -14335,22 +14439,22 @@ final class Cid10Cid10Data {
           Y434|Efeitos adversos de agentes imunossupressores|||
           Y435|Efeitos adversos de acidificantes e alcalinizantes|||
           Y436|Efeitos adversos de enzimas, não classificadas em outra parte|||
-          Y438|Efeitos adversos de outras substâncias farmacológicas de ação primariamente sistêmic\
-          a, não classificadas em outra parte|||
+          Y438|Efeitos adversos de outras substâncias farmacológicas de ação primariamente\
+           sistêmica, não classificadas em outra parte|||
           Y439|Efeitos adversos de substância farmacológica de ação sistêmica, não especificada|||
-          Y440|Efeitos adversos de preparações a base de ferro e outros preparações prescritas na a\
-          nemia hipocrômica|||
-          Y441|Efeitos adversos da vitamina B12, ácido fólico e outros preparações prescritas nas a\
-          nemias megaloblásticas|||
+          Y440|Efeitos adversos de preparações a base de ferro e outros preparações prescritas na\
+           anemia hipocrômica|||
+          Y441|Efeitos adversos da vitamina B12, ácido fólico e outros preparações prescritas nas\
+           anemias megaloblásticas|||
           Y442|Efeitos adversos de anticoagulantes|||
-          Y443|Efeitos adversos de antagonistas de anticoagulantes, vitamina K e outros coagulantes\
-          |||
+          Y443|Efeitos adversos de antagonistas de anticoagulantes, vitamina K e outros\
+           coagulantes|||
           Y444|Efeitos adversos de drogas antitrombóticas [inibidores da agregação de plaquetas]|||
           Y445|Efeitos adversos de trombolíticos|||
           Y446|Efeitos adversos do sangue natural e produtos do sangue|||
           Y447|Efeitos adversos de substitutos do plasma|||
-          Y449|Efeitos adversos de outras substâncias farmacológicas que atuam sobre os constituint\
-          es do sangue e as não especificadas|||
+          Y449|Efeitos adversos de outras substâncias farmacológicas que atuam sobre os\
+           constituintes do sangue e as não especificadas|||
           Y450|Efeitos adversos de opiáceos e analgésicos correlatos|||
           Y451|Efeitos adversos de salicilatos|||
           Y452|Efeitos adversos de derivados do ácido propiônico|||
@@ -14365,8 +14469,8 @@ final class Cid10Cid10Data {
           Y463|Efeitos adversos de desoxibarbitúricos|||
           Y464|Efeitos adversos de iminostilbenos|||
           Y465|Efeitos adversos do ácido valpróico|||
-          Y466|Efeitos adversos de outros anticonvulsivantes (antiepilépticos) e os não especificad\
-          os|||
+          Y466|Efeitos adversos de outros anticonvulsivantes (antiepilépticos) e os não\
+           especificados|||
           Y467|Efeitos adversos de drogas antiparkinsonianas|||
           Y468|Efeitos adversos de substâncias miorrelaxantes (anti-espásticas)|||
           Y470|Efeitos adversos de barbitúricos, não classificados em outra parte|||
@@ -14377,8 +14481,8 @@ final class Cid10Cid10Data {
           Y475|Efeitos adversos de sedativos e hipnóticos em associações não classificados em outra\
            parte|||
           Y478|Efeitos adversos de outros sedativos, hipnóticos e tranquilizantes [ansiolíticos]|||
-          Y479|Efeitos adversos de sedativos, hipnóticos e tranquilizantes [ansiolíticos], não espe\
-          cificados|||
+          Y479|Efeitos adversos de sedativos, hipnóticos e tranquilizantes [ansiolíticos], não\
+           especificados|||
           Y480|Efeitos adversos de anestésicos por inalação|||
           Y481|Efeitos adversos de anestésicos por via parenteral|||
           Y482|Efeitos adversos de outros anestésicos gerais e os não especificados|||
@@ -14393,8 +14497,8 @@ final class Cid10Cid10Data {
           Y495|Efeitos adversos de outros antipsicóticos e neurolépticos|||
           Y496|Efeitos adversos de psicodislépticos [alucinógenos]|||
           Y497|Efeitos adversos de psicoestimulantes que podem provocar dependência|||
-          Y498|Efeitos adversos de outras substâncias psicotrópicas, não classificados em outra par\
-          te|||
+          Y498|Efeitos adversos de outras substâncias psicotrópicas, não classificados em outra\
+           parte|||
           Y499|Efeitos adversos de substância psicotrópica, não especificada|||
           Y500|Efeitos adversos de analépticos|||
           Y501|Efeitos adversos de antagonistas de receptores dos opiáceos|||
@@ -14404,34 +14508,35 @@ final class Cid10Cid10Data {
           Y510|Efeitos adversos de agentes anticolinesterásicos|||
           Y511|Efeitos adversos de outros parasimpaticomiméticos [colinérgicos]|||
           Y512|Efeitos adversos de ganglioplégicos, não classificados em outra parte|||
-          Y513|Efeitos adversos de outros parassimpaticolíticos [anticolinérgicos e antimuscarínico\
-          s] e espasmolíticos, não classificados em outra parte|||
-          Y514|Efeitos adversos de agonistas predominantemente alfa-adrenorreceptores, não classifi\
-          cados em outra parte|||
-          Y515|Efeitos adversos de agonistas predominantemente beta-adrenorreceptores, não classifi\
-          cados em outra parte|||
-          Y516|Efeitos adversos de antagonistas alfa-adrenorreceptores, não classificados em outra \
-          parte|||
-          Y517|Efeitos adversos de antagonistas beta-adrenorreceptores, não classificados em outra \
-          parte|||
-          Y518|Efeitos adversos de bloqueadores nervosos de ação central e adrenérgicos, não classi\
-          ficados em outra parte|||
-          Y519|Efeitos adversos de outras drogas que atuam primariamente sobre o sistema nervoso au\
-          tônomo e as não especificadas|||
-          Y520|Efeitos adversos de glicosídeos estimulantes do coração e substâncias de ação semelh\
-          ante|||
+          Y513|Efeitos adversos de outros parassimpaticolíticos [anticolinérgicos e\
+           antimuscarínicos] e espasmolíticos, não classificados em outra parte|||
+          Y514|Efeitos adversos de agonistas predominantemente alfa-adrenorreceptores, não\
+           classificados em outra parte|||
+          Y515|Efeitos adversos de agonistas predominantemente beta-adrenorreceptores, não\
+           classificados em outra parte|||
+          Y516|Efeitos adversos de antagonistas alfa-adrenorreceptores, não classificados em outra\
+           parte|||
+          Y517|Efeitos adversos de antagonistas beta-adrenorreceptores, não classificados em outra\
+           parte|||
+          Y518|Efeitos adversos de bloqueadores nervosos de ação central e adrenérgicos, não\
+           classificados em outra parte|||
+          Y519|Efeitos adversos de outras drogas que atuam primariamente sobre o sistema nervoso\
+           autônomo e as não especificadas|||
+          Y520|Efeitos adversos de glicosídeos estimulantes do coração e substâncias de ação\
+           semelhante|||
           Y521|Efeitos adversos de antagonistas do cálcio [inibidores do cálcio]|||
-          Y522|Efeitos adversos de outras drogas antidisrrítmicas, não classificadas em outra parte\
-          |||
-          Y523|Efeitos adversos de vasodilatadores coronarianos, não classificados em outra parte|||
+          Y522|Efeitos adversos de outras drogas antidisrrítmicas, não classificadas em outra\
+           parte|||
+          Y523|Efeitos adversos de vasodilatadores coronarianos, não classificados em outra\
+           parte|||
           Y524|Efeitos adversos de inibidores da enzima de conversão da angiotensina|||
-          Y525|Efeitos adversos de outras drogas anti-hipertensivas, não classificadas em outra par\
-          te|||
+          Y525|Efeitos adversos de outras drogas anti-hipertensivas, não classificadas em outra\
+           parte|||
           Y526|Efeitos adversos de drogas anti-hiperlipidêmicas e antiarterioscleróticas|||
           Y527|Efeitos adversos de vasodilatadores periféricos|||
           Y528|Efeitos adversos de drogas antivaricosas, incluindo os agentes esclerosantes|||
-          Y529|Efeitos adversos de outras drogas que atuam primariamente sobre o aparelho cardiovas\
-          cular e as não especificadas|||
+          Y529|Efeitos adversos de outras drogas que atuam primariamente sobre o aparelho\
+           cardiovascular e as não especificadas|||
           Y530|Efeitos adversos de antagonistas dos receptores H2 da histamina|||
           Y531|Efeitos adversos de outros medicamentos antiácidos e anti-secreção gástrica|||
           Y532|Efeitos adversos de laxativos estimulantes|||
@@ -14440,40 +14545,40 @@ final class Cid10Cid10Data {
           Y535|Efeitos adversos de medicamentos que facilitam a digestão|||
           Y536|Efeitos adversos de antidiarréicos|||
           Y537|Efeitos adversos de eméticos|||
-          Y538|Efeitos adversos de outras substâncias que atuam primariamente sobre o aparelho gast\
-          rointestinal|||
-          Y539|Efeitos adversos de substâncias que atuam primariamente sobre o aparelho gastrointes\
-          tinal, não especificadas|||
+          Y538|Efeitos adversos de outras substâncias que atuam primariamente sobre o aparelho\
+           gastrointestinal|||
+          Y539|Efeitos adversos de substâncias que atuam primariamente sobre o aparelho\
+           gastrointestinal, não especificadas|||
           Y540|Efeitos adversos de mineralocorticóides|||
-          Y541|Efeitos adversos de antagonistas dos mineralocorticóides [antagonistas da aldosteron\
-          a]|||
+          Y541|Efeitos adversos de antagonistas dos mineralocorticóides [antagonistas da\
+           aldosterona]|||
           Y542|Efeitos adversos de inibidores da anidrase carbônica|||
           Y543|Efeitos adversos de derivados da benzotiadiazína|||
           Y544|Efeitos adversos de diuréticos de alça|||
           Y545|Efeitos adversos de outros diuréticos|||
-          Y546|Efeitos adversos de agentes que atuam sobre o equilíbrio eletrolítico, calórico e hí\
-          drico|||
+          Y546|Efeitos adversos de agentes que atuam sobre o equilíbrio eletrolítico, calórico e\
+           hídrico|||
           Y547|Efeitos adversos de medicamentos que atuam sobre o metabolismo de cálcio|||
           Y548|Efeitos adversos de drogas que atuam sobre o metabolismo de ácido úrico|||
           Y549|Efeitos adversos de sais minerais não classificados em outra parte|||
           Y550|Efeitos adversos de ocitócicos|||
-          Y551|Efeitos adversos de relaxantes da musculatura esquelética [bloqueadores neuromuscula\
-          res] [curarizantes]|||
-          Y552|Efeitos adversos de outras substâncias que atuam primariamente sobre os músculos e a\
-          s não especificadas|||
+          Y551|Efeitos adversos de relaxantes da musculatura esquelética [bloqueadores\
+           neuromusculares] [curarizantes]|||
+          Y552|Efeitos adversos de outras substâncias que atuam primariamente sobre os músculos e\
+           as não especificadas|||
           Y553|Efeitos adversos de antitússicos|||
           Y554|Efeitos adversos de expectorantes|||
           Y555|Efeitos adversos de drogas anti-resfriado comum|||
           Y556|Efeitos adversos de antiasmáticos, não classificados em outra parte|||
-          Y559|Efeitos adversos de outras drogas que atuam sobre o aparelho respiratório e as não e\
-          specificadas|||
-          Y560|Efeitos adversos de drogas antifúngicas, antiinfecciosas e antiinflamatórias de uso \
-          local, não classificadas em outra parte|||
+          Y559|Efeitos adversos de outras drogas que atuam sobre o aparelho respiratório e as não\
+           especificadas|||
+          Y560|Efeitos adversos de drogas antifúngicas, antiinfecciosas e antiinflamatórias de uso\
+           local, não classificadas em outra parte|||
           Y561|Efeitos adversos de antipruriginosos|||
           Y562|Efeitos adversos de adstringentes e detergentes locais|||
           Y563|Efeitos adversos de emolientes, suavizantes e protetores da pele|||
-          Y564|Efeitos adversos de ceratolíticos, ceratoplásticos e outros medicamentos e preparaçõ\
-          es capilares|||
+          Y564|Efeitos adversos de ceratolíticos, ceratoplásticos e outros medicamentos e\
+           preparações capilares|||
           Y565|Efeitos adversos de medicamentos e preparações de uso oftalmológico|||
           Y566|Efeitos adversos de medicamentos e preparações usados em otorrinolaringologia|||
           Y567|Efeitos adversos de drogas de uso dentário aplicadas topicamente|||
@@ -14481,8 +14586,8 @@ final class Cid10Cid10Data {
           Y569|Efeitos adversos de substância não especificada de uso tópico|||
           Y570|Efeitos adversos de depressores do apetite [anoréxicos]|||
           Y571|Efeitos adversos de lipotrópicos|||
-          Y572|Efeitos adversos de antídotos e agentes quelantes, não classificados em outra parte|\
-          ||
+          Y572|Efeitos adversos de antídotos e agentes quelantes, não classificados em outra\
+           parte|||
           Y573|Efeitos adversos de substâncias para restringir a ingestão de álcool|||
           Y574|Efeitos adversos de excipientes farmacêuticos|||
           Y575|Efeitos adversos de substâncias utilizadas como contraste em radiologia|||
@@ -14496,10 +14601,10 @@ final class Cid10Cid10Data {
           Y583|Efeitos adversos da vacina antipeste|||
           Y584|Efeitos adversos da vacina antitetânica|||
           Y585|Efeitos adversos da vacina antidiftérica|||
-          Y586|Efeitos adversos da vacina antipertussis, incluindo as combinações em que um dos com\
-          ponentes é a antipertussis|||
-          Y588|Efeitos adversos de vacinas bacterianas mistas, exceto as combinações em que um dos \
-          componentes é a antipertussis|||
+          Y586|Efeitos adversos da vacina antipertussis, incluindo as combinações em que um dos\
+           componentes é a antipertussis|||
+          Y588|Efeitos adversos de vacinas bacterianas mistas, exceto as combinações em que um dos\
+           componentes é a antipertussis|||
           Y589|Efeitos adversos de outras vacinas bacterianas e as não especificadas|||
           Y590|Efeitos adversos de vacinas antivirais|||
           Y591|Efeitos adversos de vacinas anti-rickettsias|||
@@ -14509,36 +14614,36 @@ final class Cid10Cid10Data {
           Y599|Efeitos adversos de vacina ou substância biológica, não especificada|||
           Y600|Corte, punção, perfuração ou hemorragia acidentais durante intervenção cirúrgica|||
           Y601|Corte, punção, perfuração ou hemorragia acidentais durante infusão ou transfusão|||
-          Y602|Corte, punção, perfuração ou hemorragia acidentais durante hemodiálise ou outras per\
-          fusões|||
-          Y603|Corte, punção, perfuração ou hemorragia acidentais durante injeção ou vacinação (imu\
-          nização)|||
+          Y602|Corte, punção, perfuração ou hemorragia acidentais durante hemodiálise ou outras\
+           perfusões|||
+          Y603|Corte, punção, perfuração ou hemorragia acidentais durante injeção ou vacinação\
+           (imunização)|||
           Y604|Corte, punção, perfuração ou hemorragia acidentais durante exame endoscópico|||
           Y605|Corte, punção, perfuração ou hemorragia acidentais durante cateterismo cardíaco|||
-          Y606|Corte, punção, perfuração ou hemorragia acidentais durante aspiração, punção ou outr\
-          o tipo de cateterização|||
-          Y607|Corte, punção, perfuração ou hemorragia acidentais durante a administração de enema|\
-          ||
-          Y608|Corte, punção, perfuração ou hemorragia acidentais durante a prestação de outros cui\
-          dados cirúrgicos e médicos|||
-          Y609|Corte, punção, perfuração ou hemorragia acidentais durante a prestação de cuidado ci\
-          rúrgico e médico, não especificados|||
+          Y606|Corte, punção, perfuração ou hemorragia acidentais durante aspiração, punção ou\
+           outro tipo de cateterização|||
+          Y607|Corte, punção, perfuração ou hemorragia acidentais durante a administração de\
+           enema|||
+          Y608|Corte, punção, perfuração ou hemorragia acidentais durante a prestação de outros\
+           cuidados cirúrgicos e médicos|||
+          Y609|Corte, punção, perfuração ou hemorragia acidentais durante a prestação de cuidado\
+           cirúrgico e médico, não especificados|||
           Y610|Objeto estranho deixado acidentalmente no corpo durante intervenção cirúrgica|||
           Y611|Objeto estranho deixado acidentalmente no corpo durante infusão ou transfusão|||
-          Y612|Objeto estranho deixado acidentalmente no corpo durante hemodiálise ou outras perfus\
-          ões|||
-          Y613|Objeto estranho deixado acidentalmente no corpo durante injeção ou vacinação (imuniz\
-          ação)|||
+          Y612|Objeto estranho deixado acidentalmente no corpo durante hemodiálise ou outras\
+           perfusões|||
+          Y613|Objeto estranho deixado acidentalmente no corpo durante injeção ou vacinação\
+           (imunização)|||
           Y614|Objeto estranho deixado acidentalmente no corpo durante exame endoscópico|||
           Y615|Objeto estranho deixado acidentalmente no corpo durante cateterismo cardíaco|||
-          Y616|Objeto estranho deixado acidentalmente no corpo durante aspiração, punção ou outro t\
-          ipo de cateterização|||
-          Y617|Objeto estranho deixado acidentalmente no corpo durante a extração de um cateter ou \
-          de compressas|||
+          Y616|Objeto estranho deixado acidentalmente no corpo durante aspiração, punção ou outro\
+           tipo de cateterização|||
+          Y617|Objeto estranho deixado acidentalmente no corpo durante a extração de um cateter ou\
+           de compressas|||
           Y618|Objeto estranho deixado acidentalmente no corpo durante a prestação de outro cuidado\
            cirúrgico e médico|||
-          Y619|Objeto estranho deixado acidentalmente no corpo durante a prestação de cuidado cirúr\
-          gico e médico não especificados|||
+          Y619|Objeto estranho deixado acidentalmente no corpo durante a prestação de cuidado\
+           cirúrgico e médico não especificados|||
           Y620|Assepsia insuficiente durante intervenção cirúrgica|||
           Y621|Assepsia insuficiente durante infusão ou transfusão|||
           Y622|Assepsia insuficiente durante hemodiálise ou outras perfusões|||
@@ -14547,27 +14652,28 @@ final class Cid10Cid10Data {
           Y625|Assepsia insuficiente durante cateterismo cardíaco|||
           Y626|Assepsia insuficiente durante aspiração, punção ou outro tipo de cateterização|||
           Y628|Assepsia insuficiente durante a prestação de outro cuidado cirúrgico e médico|||
-          Y629|Assepsia insuficiente durante a prestação de cuidado cirúrgico e médico não especifi\
-          cados|||
-          Y630|Administração de quantidade excessiva de sangue ou de um outro líquido durante trans\
-          fusão ou infusão|||
+          Y629|Assepsia insuficiente durante a prestação de cuidado cirúrgico e médico não\
+           especificados|||
+          Y630|Administração de quantidade excessiva de sangue ou de um outro líquido durante\
+           transfusão ou infusão|||
           Y631|Diluição incorreta de líquido usado durante a infusão|||
           Y632|Superdosagem de radiação administrada durante a terapia|||
-          Y633|Exposição inadvertida de paciente a radiação durante a prestação de cuidado médico|||
+          Y633|Exposição inadvertida de paciente a radiação durante a prestação de cuidado\
+           médico|||
           Y634|Erro de dosagem na terapia por eletrochoque ou choque insulínico|||
           Y635|Temperatura inadequada durante aplicação local ou curativo|||
           Y636|Não administração de droga, medicamento ou substância biológica necessária|||
           Y638|Erros de dosagem durante a prestação de outro cuidado médico e cirúrgico|||
-          Y639|Erros de dosagem durante a prestação de cuidados médico e cirúrgico, não especificad\
-          os|||
+          Y639|Erros de dosagem durante a prestação de cuidados médico e cirúrgico, não\
+           especificados|||
           """,
           """
           Y640|Transfusão ou infusão de medicamento ou substância biológica contaminados|||
           Y641|Injeção ou vacinação com medicamento ou substância biológica contaminados|||
-          Y648|Administração por outros meios de medicamento ou substância biológicas contaminados|\
-          ||
-          Y649|Medicamento e substância biológica contaminados, administrada por meios não especifi\
-          cados|||
+          Y648|Administração por outros meios de medicamento ou substância biológicas\
+           contaminados|||
+          Y649|Medicamento e substância biológica contaminados, administrada por meios não\
+           especificados|||
           Y650|Uso de sangue incompatível em transfusão|||
           Y651|Uso de líquido errado em infusão|||
           Y652|Falha de sutura ou de ligadura durante intervenção cirúrgica|||
@@ -14577,33 +14683,35 @@ final class Cid10Cid10Data {
           Y658|Outros acidentes especificados durante a prestação de cuidado médico e cirúrgico|||
           Y66|Não administração de cuidado médico e cirúrgico|||
           Y69|Acidente não especificado durante a prestação de cuidado médico e cirúrgico|||
-          Y700|Dispositivos (aparelhos) de anestesiologia, associados a incidentes adversos - dispo\
-          sitivos (aparelhos) para fins diagnósticos ou de monitorização|||
-          Y701|Dispositivos (aparelhos) de anestesiologia, associados a incidentes adversos - dispo\
-          sitivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e aparelhagem de reabilitação\
-          |||
-          Y702|Dispositivos (aparelhos) de anestesiologia, associados a incidentes adversos - próte\
-          ses e outros implantes, incluindo materiais e acessórios|||
-          Y703|Dispositivos (aparelhos) de anestesiologia, associados a incidentes adversos - instr\
-          umentos, materiais e aparelhos cirúrgicos (incluindo suturas)|||
-          Y708|Dispositivos (aparelhos) de anestesiologia, associados a incidentes adversos - dispo\
-          sitivos (aparelhos) diversos, inclusive combinações, não classificada em outra parte|||
-          Y710|Dispositivos (aparelhos) cardiovasculares, associados a incidentes adversos - dispos\
-          itivos (aparelhos) para fins diagnósticos ou de monitorização|||
-          Y711|Dispositivos (aparelhos) cardiovasculares, associados a incidentes adversos - dispos\
-          itivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e aparelhagem de reabilitação|\
-          ||
-          Y712|Dispositivos (aparelhos) cardiovasculares, associados a incidentes adversos - prótes\
-          es e outros implantes, incluindo materiais e acessórios|||
-          Y713|Dispositivos (aparelhos) cardiovasculares, associados a incidentes adversos - instru\
-          mentos, materiais e aparelhos cirúrgicos (incluindo suturas)|||
-          Y718|Dispositivos (aparelhos) cardiovasculares, associados a incidentes adversos - dispos\
-          itivos (aparelhos) diversos, inclusive combinações, não classificada em outra parte|||
+          Y700|Dispositivos (aparelhos) de anestesiologia, associados a incidentes adversos -\
+           dispositivos (aparelhos) para fins diagnósticos ou de monitorização|||
+          Y701|Dispositivos (aparelhos) de anestesiologia, associados a incidentes adversos -\
+           dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e aparelhagem de\
+           reabilitação|||
+          Y702|Dispositivos (aparelhos) de anestesiologia, associados a incidentes adversos -\
+           próteses e outros implantes, incluindo materiais e acessórios|||
+          Y703|Dispositivos (aparelhos) de anestesiologia, associados a incidentes adversos -\
+           instrumentos, materiais e aparelhos cirúrgicos (incluindo suturas)|||
+          Y708|Dispositivos (aparelhos) de anestesiologia, associados a incidentes adversos -\
+           dispositivos (aparelhos) diversos, inclusive combinações, não classificada em outra\
+           parte|||
+          Y710|Dispositivos (aparelhos) cardiovasculares, associados a incidentes adversos -\
+           dispositivos (aparelhos) para fins diagnósticos ou de monitorização|||
+          Y711|Dispositivos (aparelhos) cardiovasculares, associados a incidentes adversos -\
+           dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e aparelhagem de\
+           reabilitação|||
+          Y712|Dispositivos (aparelhos) cardiovasculares, associados a incidentes adversos -\
+           próteses e outros implantes, incluindo materiais e acessórios|||
+          Y713|Dispositivos (aparelhos) cardiovasculares, associados a incidentes adversos -\
+           instrumentos, materiais e aparelhos cirúrgicos (incluindo suturas)|||
+          Y718|Dispositivos (aparelhos) cardiovasculares, associados a incidentes adversos -\
+           dispositivos (aparelhos) diversos, inclusive combinações, não classificada em outra\
+           parte|||
           Y720|Dispositivos (aparelhos) utilizados em otorrinolaringologia, associados a incidentes\
            adversos - dispositivos (aparelhos) para fins diagnósticos ou de monitorização|||
           Y721|Dispositivos (aparelhos) utilizados em otorrinolaringologia, associados a incidentes\
-           adversos - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e aparelhage\
-          m de reabilitação|||
+           adversos - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e\
+           aparelhagem de reabilitação|||
           Y722|Dispositivos (aparelhos) utilizados em otorrinolaringologia, associados a incidentes\
            adversos - próteses e outros implantes, incluindo materiais e acessórios|||
           Y723|Dispositivos (aparelhos) utilizados em otorrinolaringologia, associados a incidentes\
@@ -14611,181 +14719,187 @@ final class Cid10Cid10Data {
           Y728|Dispositivos (aparelhos) utilizados em otorrinolaringologia, associados a incidentes\
            adversos - dispositivos (aparelhos) diversos, inclusive combinações, não classificada em\
            outra parte|||
-          Y730|Dispositivos (aparelhos) usados em gastroenterologia e em urologia, associados a inc\
-          identes adversos - dispositivos (aparelhos) para fins diagnósticos ou de monitorização|||
-          Y731|Dispositivos (aparelhos) usados em gastroenterologia e em urologia, associados a inc\
-          identes adversos - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e apa\
-          relhagem de reabilitação|||
-          Y732|Dispositivos (aparelhos) usados em gastroenterologia e em urologia, associados a inc\
-          identes adversos - próteses e outros implantes, incluindo materiais e acessórios|||
-          Y733|Dispositivos (aparelhos) usados em gastroenterologia e em urologia, associados a inc\
-          identes adversos - instrumentos, materiais e aparelhos cirúrgicos (incluindo suturas)|||
-          Y738|Dispositivos (aparelhos) usados em gastroenterologia e em urologia, associados a inc\
-          identes adversos - dispositivos (aparelhos) diversos, inclusive combinações, não classifi\
-          cada em outra parte|||
-          Y740|Dispositivos (aparelhos) gerais de uso hospitalar ou pessoal, associados a incidente\
-          s adversos - dispositivos (aparelhos) para fins diagnósticos ou de monitorização|||
-          Y741|Dispositivos (aparelhos) gerais de uso hospitalar ou pessoal, associados a incidente\
-          s adversos - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e aparelhag\
-          em de reabilitação|||
-          Y742|Dispositivos (aparelhos) gerais de uso hospitalar ou pessoal, associados a incidente\
-          s adversos - próteses e outros implantes, incluindo materiais e acessórios|||
-          Y743|Dispositivos (aparelhos) gerais de uso hospitalar ou pessoal, associados a incidente\
-          s adversos - instrumentos, materiais e aparelhos cirúrgicos (incluindo suturas)|||
-          Y748|Dispositivos (aparelhos) gerais de uso hospitalar ou pessoal, associados a incidente\
-          s adversos - dispositivos (aparelhos) diversos, inclusive combinações, não classificada e\
-          m outra parte|||
-          Y750|Dispositivos (aparelhos) utilizados em neurologia, associados a incidentes adversos \
-          - dispositivos (aparelhos) para fins diagnósticos ou de monitorização|||
-          Y751|Dispositivos (aparelhos) utilizados em neurologia, associados a incidentes adversos \
-          - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e aparelhagem de reabi\
-          litação|||
-          Y752|Dispositivos (aparelhos) utilizados em neurologia, associados a incidentes adversos \
-          - próteses e outros implantes, incluindo materiais e acessórios|||
-          Y753|Dispositivos (aparelhos) utilizados em neurologia, associados a incidentes adversos \
-          - instrumentos, materiais e aparelhos cirúrgicos (incluindo suturas)|||
-          Y758|Dispositivos (aparelhos) utilizados em neurologia, associados a incidentes adversos \
-          - dispositivos (aparelhos) diversos, inclusive combinações, não classificada em outra par\
-          te|||
-          Y760|Dispositivos (aparelhos) utilizados em obstetrícia e em ginecologia, associados a in\
-          cidentes adversos - dispositivos (aparelhos) para fins diagnósticos ou de monitorização||\
-          F|
-          Y761|Dispositivos (aparelhos) utilizados em obstetrícia e em ginecologia, associados a in\
-          cidentes adversos - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e ap\
-          arelhagem de reabilitação||F|
-          Y762|Dispositivos (aparelhos) utilizados em obstetrícia e em ginecologia, associados a in\
-          cidentes adversos - próteses e outros implantes, incluindo materiais e acessórios||F|
-          Y763|Dispositivos (aparelhos) utilizados em obstetrícia e em ginecologia, associados a in\
-          cidentes adversos - instrumentos, materiais e aparelhos cirúrgicos (incluindo suturas)||F\
-          |
-          Y768|Dispositivos (aparelhos) utilizados em obstetrícia e em ginecologia, associados a in\
-          cidentes adversos - dispositivos (aparelhos) diversos, inclusive combinações, não classif\
-          icada em outra parte||F|
-          Y770|Dispositivos (aparelhos) utilizados em oftalmologia, associados a incidentes adverso\
-          s - dispositivos (aparelhos) para fins diagnósticos ou de monitorização|||
-          Y771|Dispositivos (aparelhos) utilizados em oftalmologia, associados a incidentes adverso\
-          s - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e aparelhagem de rea\
-          bilitação|||
-          Y772|Dispositivos (aparelhos) utilizados em oftalmologia, associados a incidentes adverso\
-          s - próteses e outros implantes, incluindo materiais e acessórios|||
-          Y773|Dispositivos (aparelhos) utilizados em oftalmologia, associados a incidentes adverso\
-          s - instrumentos, materiais e aparelhos cirúrgicos (incluindo suturas)|||
-          Y778|Dispositivos (aparelhos) utilizados em oftalmologia, associados a incidentes adverso\
-          s - dispositivos (aparelhos) diversos, inclusive combinações, não classificada em outra p\
-          arte|||
-          Y780|Dispositivos (aparelhos) utilizados em radiologia, associados a incidentes adversos \
-          - dispositivos (aparelhos) para fins diagnósticos ou de monitorização|||
-          Y781|Dispositivos (aparelhos) utilizados em radiologia, associados a incidentes adversos \
-          - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e aparelhagem de reabi\
-          litação|||
-          Y782|Dispositivos (aparelhos) utilizados em radiologia, associados a incidentes adversos \
-          - próteses e outros implantes, incluindo materiais e acessórios|||
-          Y783|Dispositivos (aparelhos) utilizados em radiologia, associados a incidentes adversos \
-          - instrumentos, materiais e aparelhos cirúrgicos (incluindo suturas)|||
-          Y788|Dispositivos (aparelhos) utilizados em radiologia, associados a incidentes adversos \
-          - dispositivos (aparelhos) diversos, inclusive combinações, não classificada em outra par\
-          te|||
+          Y730|Dispositivos (aparelhos) usados em gastroenterologia e em urologia, associados a\
+           incidentes adversos - dispositivos (aparelhos) para fins diagnósticos ou de\
+           monitorização|||
+          Y731|Dispositivos (aparelhos) usados em gastroenterologia e em urologia, associados a\
+           incidentes adversos - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e\
+           aparelhagem de reabilitação|||
+          Y732|Dispositivos (aparelhos) usados em gastroenterologia e em urologia, associados a\
+           incidentes adversos - próteses e outros implantes, incluindo materiais e acessórios|||
+          Y733|Dispositivos (aparelhos) usados em gastroenterologia e em urologia, associados a\
+           incidentes adversos - instrumentos, materiais e aparelhos cirúrgicos (incluindo\
+           suturas)|||
+          Y738|Dispositivos (aparelhos) usados em gastroenterologia e em urologia, associados a\
+           incidentes adversos - dispositivos (aparelhos) diversos, inclusive combinações, não\
+           classificada em outra parte|||
+          Y740|Dispositivos (aparelhos) gerais de uso hospitalar ou pessoal, associados a\
+           incidentes adversos - dispositivos (aparelhos) para fins diagnósticos ou de\
+           monitorização|||
+          Y741|Dispositivos (aparelhos) gerais de uso hospitalar ou pessoal, associados a\
+           incidentes adversos - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e\
+           aparelhagem de reabilitação|||
+          Y742|Dispositivos (aparelhos) gerais de uso hospitalar ou pessoal, associados a\
+           incidentes adversos - próteses e outros implantes, incluindo materiais e acessórios|||
+          Y743|Dispositivos (aparelhos) gerais de uso hospitalar ou pessoal, associados a\
+           incidentes adversos - instrumentos, materiais e aparelhos cirúrgicos (incluindo\
+           suturas)|||
+          Y748|Dispositivos (aparelhos) gerais de uso hospitalar ou pessoal, associados a\
+           incidentes adversos - dispositivos (aparelhos) diversos, inclusive combinações, não\
+           classificada em outra parte|||
+          Y750|Dispositivos (aparelhos) utilizados em neurologia, associados a incidentes adversos\
+           - dispositivos (aparelhos) para fins diagnósticos ou de monitorização|||
+          Y751|Dispositivos (aparelhos) utilizados em neurologia, associados a incidentes adversos\
+           - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e aparelhagem de\
+           reabilitação|||
+          Y752|Dispositivos (aparelhos) utilizados em neurologia, associados a incidentes adversos\
+           - próteses e outros implantes, incluindo materiais e acessórios|||
+          Y753|Dispositivos (aparelhos) utilizados em neurologia, associados a incidentes adversos\
+           - instrumentos, materiais e aparelhos cirúrgicos (incluindo suturas)|||
+          Y758|Dispositivos (aparelhos) utilizados em neurologia, associados a incidentes adversos\
+           - dispositivos (aparelhos) diversos, inclusive combinações, não classificada em outra\
+           parte|||
+          Y760|Dispositivos (aparelhos) utilizados em obstetrícia e em ginecologia, associados a\
+           incidentes adversos - dispositivos (aparelhos) para fins diagnósticos ou de\
+           monitorização||F|
+          Y761|Dispositivos (aparelhos) utilizados em obstetrícia e em ginecologia, associados a\
+           incidentes adversos - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e\
+           aparelhagem de reabilitação||F|
+          Y762|Dispositivos (aparelhos) utilizados em obstetrícia e em ginecologia, associados a\
+           incidentes adversos - próteses e outros implantes, incluindo materiais e acessórios||F|
+          Y763|Dispositivos (aparelhos) utilizados em obstetrícia e em ginecologia, associados a\
+           incidentes adversos - instrumentos, materiais e aparelhos cirúrgicos (incluindo\
+           suturas)||F|
+          Y768|Dispositivos (aparelhos) utilizados em obstetrícia e em ginecologia, associados a\
+           incidentes adversos - dispositivos (aparelhos) diversos, inclusive combinações, não\
+           classificada em outra parte||F|
+          Y770|Dispositivos (aparelhos) utilizados em oftalmologia, associados a incidentes\
+           adversos - dispositivos (aparelhos) para fins diagnósticos ou de monitorização|||
+          Y771|Dispositivos (aparelhos) utilizados em oftalmologia, associados a incidentes\
+           adversos - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e\
+           aparelhagem de reabilitação|||
+          Y772|Dispositivos (aparelhos) utilizados em oftalmologia, associados a incidentes\
+           adversos - próteses e outros implantes, incluindo materiais e acessórios|||
+          Y773|Dispositivos (aparelhos) utilizados em oftalmologia, associados a incidentes\
+           adversos - instrumentos, materiais e aparelhos cirúrgicos (incluindo suturas)|||
+          Y778|Dispositivos (aparelhos) utilizados em oftalmologia, associados a incidentes\
+           adversos - dispositivos (aparelhos) diversos, inclusive combinações, não classificada em\
+           outra parte|||
+          Y780|Dispositivos (aparelhos) utilizados em radiologia, associados a incidentes adversos\
+           - dispositivos (aparelhos) para fins diagnósticos ou de monitorização|||
+          Y781|Dispositivos (aparelhos) utilizados em radiologia, associados a incidentes adversos\
+           - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e aparelhagem de\
+           reabilitação|||
+          Y782|Dispositivos (aparelhos) utilizados em radiologia, associados a incidentes adversos\
+           - próteses e outros implantes, incluindo materiais e acessórios|||
+          Y783|Dispositivos (aparelhos) utilizados em radiologia, associados a incidentes adversos\
+           - instrumentos, materiais e aparelhos cirúrgicos (incluindo suturas)|||
+          Y788|Dispositivos (aparelhos) utilizados em radiologia, associados a incidentes adversos\
+           - dispositivos (aparelhos) diversos, inclusive combinações, não classificada em outra\
+           parte|||
           Y790|Dispositivos (aparelhos) ortopédicos, associado a incidentes adversos - dispositivos\
            (aparelhos) para fins diagnósticos ou de monitorização|||
           Y791|Dispositivos (aparelhos) ortopédicos, associado a incidentes adversos - dispositivos\
            (aparelhos) para fins terapêuticos (não-cirúrgicos) e aparelhagem de reabilitação|||
-          Y792|Dispositivos (aparelhos) ortopédicos, associado a incidentes adversos - próteses e o\
-          utros implantes, incluindo materiais e acessórios|||
-          Y793|Dispositivos (aparelhos) ortopédicos, associado a incidentes adversos - instrumentos\
-          , materiais e aparelhos cirúrgicos (incluindo suturas)|||
+          Y792|Dispositivos (aparelhos) ortopédicos, associado a incidentes adversos - próteses e\
+           outros implantes, incluindo materiais e acessórios|||
+          Y793|Dispositivos (aparelhos) ortopédicos, associado a incidentes adversos -\
+           instrumentos, materiais e aparelhos cirúrgicos (incluindo suturas)|||
           Y798|Dispositivos (aparelhos) ortopédicos, associado a incidentes adversos - dispositivos\
            (aparelhos) diversos, inclusive combinações, não classificada em outra parte|||
-          Y800|Dispositivos (aparelhos) utilizados em medicina física (fisiatria), associado a inci\
-          dentes adversos - dispositivos (aparelhos) para fins diagnósticos ou de monitorização|||
-          Y801|Dispositivos (aparelhos) utilizados em medicina física (fisiatria), associado a inci\
-          dentes adversos - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e apar\
-          elhagem de reabilitação|||
-          Y802|Dispositivos (aparelhos) utilizados em medicina física (fisiatria), associado a inci\
-          dentes adversos - próteses e outros implantes, incluindo materiais e acessórios|||
-          Y803|Dispositivos (aparelhos) utilizados em medicina física (fisiatria), associado a inci\
-          dentes adversos - instrumentos, materiais e aparelhos cirúrgicos (incluindo suturas)|||
-          Y808|Dispositivos (aparelhos) utilizados em medicina física (fisiatria), associado a inci\
-          dentes adversos - dispositivos (aparelhos) diversos, inclusive combinações, não classific\
-          ada em outra parte|||
-          Y810|Dispositivos (aparelhos) utilizados em cirurgia geral ou cirurgia plástica, associad\
-          os a incidente adversos - dispositivos (aparelhos) para fins diagnósticos ou de monitoriz\
-          ação|||
-          Y811|Dispositivos (aparelhos) utilizados em cirurgia geral ou cirurgia plástica, associad\
-          os a incidente adversos - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos\
-          ) e aparelhagem de reabilitação|||
-          Y812|Dispositivos (aparelhos) utilizados em cirurgia geral ou cirurgia plástica, associad\
-          os a incidente adversos - próteses e outros implantes, incluindo materiais e acessórios||\
-          |
-          Y813|Dispositivos (aparelhos) utilizados em cirurgia geral ou cirurgia plástica, associad\
-          os a incidente adversos - instrumentos, materiais e aparelhos cirúrgicos (incluindo sutur\
-          as)|||
-          Y818|Dispositivos (aparelhos) utilizados em cirurgia geral ou cirurgia plástica, associad\
-          os a incidente adversos - dispositivos (aparelhos) diversos, inclusive combinações, não c\
-          lassificada em outra parte|||
-          Y820|Outros dispositivos (aparelhos) associados a incidentes adversos e os não especifica\
-          dos - dispositivos (aparelhos) para fins diagnósticos ou de monitorização|||
-          Y821|Outros dispositivos (aparelhos) associados a incidentes adversos e os não especifica\
-          dos - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e aparelhagem de r\
-          eabilitação|||
-          Y822|Outros dispositivos (aparelhos) associados a incidentes adversos e os não especifica\
-          dos - próteses e outros implantes, incluindo materiais e acessórios|||
-          Y823|Outros dispositivos (aparelhos) associados a incidentes adversos e os não especifica\
-          dos - instrumentos, materiais e aparelhos cirúrgicos (incluindo suturas)|||
-          Y828|Outros dispositivos (aparelhos) associados a incidentes adversos e os não especifica\
-          dos - dispositivos (aparelhos) diversos, inclusive combinações, não classificada em outra\
-           parte|||
+          Y800|Dispositivos (aparelhos) utilizados em medicina física (fisiatria), associado a\
+           incidentes adversos - dispositivos (aparelhos) para fins diagnósticos ou de\
+           monitorização|||
+          Y801|Dispositivos (aparelhos) utilizados em medicina física (fisiatria), associado a\
+           incidentes adversos - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e\
+           aparelhagem de reabilitação|||
+          Y802|Dispositivos (aparelhos) utilizados em medicina física (fisiatria), associado a\
+           incidentes adversos - próteses e outros implantes, incluindo materiais e acessórios|||
+          Y803|Dispositivos (aparelhos) utilizados em medicina física (fisiatria), associado a\
+           incidentes adversos - instrumentos, materiais e aparelhos cirúrgicos (incluindo\
+           suturas)|||
+          Y808|Dispositivos (aparelhos) utilizados em medicina física (fisiatria), associado a\
+           incidentes adversos - dispositivos (aparelhos) diversos, inclusive combinações, não\
+           classificada em outra parte|||
+          Y810|Dispositivos (aparelhos) utilizados em cirurgia geral ou cirurgia plástica,\
+           associados a incidente adversos - dispositivos (aparelhos) para fins diagnósticos ou de\
+           monitorização|||
+          Y811|Dispositivos (aparelhos) utilizados em cirurgia geral ou cirurgia plástica,\
+           associados a incidente adversos - dispositivos (aparelhos) para fins terapêuticos\
+           (não-cirúrgicos) e aparelhagem de reabilitação|||
+          Y812|Dispositivos (aparelhos) utilizados em cirurgia geral ou cirurgia plástica,\
+           associados a incidente adversos - próteses e outros implantes, incluindo materiais e\
+           acessórios|||
+          Y813|Dispositivos (aparelhos) utilizados em cirurgia geral ou cirurgia plástica,\
+           associados a incidente adversos - instrumentos, materiais e aparelhos cirúrgicos\
+           (incluindo suturas)|||
+          Y818|Dispositivos (aparelhos) utilizados em cirurgia geral ou cirurgia plástica,\
+           associados a incidente adversos - dispositivos (aparelhos) diversos, inclusive\
+           combinações, não classificada em outra parte|||
+          Y820|Outros dispositivos (aparelhos) associados a incidentes adversos e os não\
+           especificados - dispositivos (aparelhos) para fins diagnósticos ou de monitorização|||
+          Y821|Outros dispositivos (aparelhos) associados a incidentes adversos e os não\
+           especificados - dispositivos (aparelhos) para fins terapêuticos (não-cirúrgicos) e\
+           aparelhagem de reabilitação|||
+          Y822|Outros dispositivos (aparelhos) associados a incidentes adversos e os não\
+           especificados - próteses e outros implantes, incluindo materiais e acessórios|||
+          Y823|Outros dispositivos (aparelhos) associados a incidentes adversos e os não\
+           especificados - instrumentos, materiais e aparelhos cirúrgicos (incluindo suturas)|||
+          Y828|Outros dispositivos (aparelhos) associados a incidentes adversos e os não\
+           especificados - dispositivos (aparelhos) diversos, inclusive combinações, não\
+           classificada em outra parte|||
           Y830|Reação anormal em paciente ou complicação tardia, causadas por intervenção cirúrgica\
            com transplante de todo o órgão, sem menção de acidente durante a intervenção|||
           Y831|Reação anormal em paciente ou complicação tardia, causadas por intervenção cirúrgica\
            com implante de uma prótese interna, sem menção de acidente durante a intervenção|||
           Y832|Reação anormal em paciente ou complicação tardia, causadas por intervenção cirúrgica\
-           com anastomose, derivação ("bypass") ou enxerto, sem menção de acidente durante a interv\
-          enção|||
+           com anastomose, derivação ("bypass") ou enxerto, sem menção de acidente durante a\
+           intervenção|||
           Y833|Reação anormal em paciente ou complicação tardia, causadas por intervenção cirúrgica\
            com formação de estoma externo, sem menção de acidente durante a intervenção|||
-          Y834|Reação anormal em paciente ou complicação tardia, causadas por outras cirurgias repa\
-          radoras, sem menção de acidente durante a intervenção|||
-          Y835|Reação anormal em paciente ou complicação tardia, causadas por amputação de membro(s\
-          ), sem menção de acidente durante a intervenção|||
-          Y836|Reação anormal em paciente ou complicação tardia, causadas por remoção de um outro ó\
-          rgão (parcial) (total), sem menção de acidente durante a intervenção|||
-          Y838|Reação anormal em paciente ou complicação tardia, causadas por outras intervenções o\
-          u procedimentos cirúrgicos, sem menção de acidente durante a intervenção|||
-          Y839|Reação anormal em paciente ou complicação tardia, causadas por intervenção cirúrgica\
-          , não especificada, sem menção de acidente durante a intervenção|||
+          Y834|Reação anormal em paciente ou complicação tardia, causadas por outras cirurgias\
+           reparadoras, sem menção de acidente durante a intervenção|||
+          Y835|Reação anormal em paciente ou complicação tardia, causadas por amputação de\
+           membro(s), sem menção de acidente durante a intervenção|||
+          Y836|Reação anormal em paciente ou complicação tardia, causadas por remoção de um outro\
+           órgão (parcial) (total), sem menção de acidente durante a intervenção|||
+          Y838|Reação anormal em paciente ou complicação tardia, causadas por outras intervenções\
+           ou procedimentos cirúrgicos, sem menção de acidente durante a intervenção|||
+          Y839|Reação anormal em paciente ou complicação tardia, causadas por intervenção\
+           cirúrgica, não especificada, sem menção de acidente durante a intervenção|||
           Y840|Reação anormal em paciente ou complicação tardia, causadas por cateterismo cardíaco,\
            sem menção de acidente durante o procedimento|||
-          Y841|Reação anormal em paciente ou complicação tardia, causadas por hemodiálise, sem menç\
-          ão de acidente durante o procedimento|||
-          Y842|Reação anormal em paciente ou complicação tardia, causadas por procedimento radiológ\
-          ico e radioterapia, sem menção de acidente durante o procedimento|||
-          Y843|Reação anormal em paciente ou complicação tardia, causadas por terapia por choque, s\
-          em menção de acidente durante o procedimento|||
+          Y841|Reação anormal em paciente ou complicação tardia, causadas por hemodiálise, sem\
+           menção de acidente durante o procedimento|||
+          Y842|Reação anormal em paciente ou complicação tardia, causadas por procedimento\
+           radiológico e radioterapia, sem menção de acidente durante o procedimento|||
+          Y843|Reação anormal em paciente ou complicação tardia, causadas por terapia por choque,\
+           sem menção de acidente durante o procedimento|||
           Y844|Reação anormal em paciente ou complicação tardia, causadas por aspiração de líquido,\
            sem menção de acidente durante o procedimento|||
-          Y845|Reação anormal em paciente ou complicação tardia, causadas por colocação de sonda gá\
-          strica ou duodenal, sem menção de acidente durante o procedimento|||
+          Y845|Reação anormal em paciente ou complicação tardia, causadas por colocação de sonda\
+           gástrica ou duodenal, sem menção de acidente durante o procedimento|||
           Y846|Reação anormal em paciente ou complicação tardia, causadas por cateterismo urinário,\
            sem menção de acidente durante o procedimento|||
-          Y847|Reação anormal em paciente ou complicação tardia, causadas por amostra de sangue, se\
-          m menção de acidente durante o procedimento|||
-          Y848|Reação anormal em paciente ou complicação tardia, causadas por outros procedimentos \
-          médicos, sem menção de acidente durante o procedimento|||
-          Y849|Reação anormal em paciente ou complicação tardia, causadas por procedimento médico, \
-          não especificado, sem menção de acidente durante o procedimento|||
+          Y847|Reação anormal em paciente ou complicação tardia, causadas por amostra de sangue,\
+           sem menção de acidente durante o procedimento|||
+          Y848|Reação anormal em paciente ou complicação tardia, causadas por outros procedimentos\
+           médicos, sem menção de acidente durante o procedimento|||
+          Y849|Reação anormal em paciente ou complicação tardia, causadas por procedimento médico,\
+           não especificado, sem menção de acidente durante o procedimento|||
           Y850|Seqüelas de um acidente de veículo a motor|||
           Y859|Seqüelas de outros acidentes de transporte e dos não especificados|||
           Y86|Seqüelas de outros acidentes|||
           Y870|Seqüelas de lesões autoprovocadas intencionalmente|||
           Y871|Seqüelas de uma agressão|||
           Y872|Seqüelas de um fato cuja intenção é indeterminada|||
-          Y880|Seqüelas de efeitos adversos causados por drogas, medicamentos ou substâncias biológ\
-          icas usados com finalidade terapêutica|||
+          Y880|Seqüelas de efeitos adversos causados por drogas, medicamentos ou substâncias\
+           biológicas usados com finalidade terapêutica|||
           Y881|Seqüelas de acidentes durante a prestação de cuidado médico e cirúrgico|||
-          Y882|Seqüelas de incidentes adversos associados com o uso de dispositivos (aparelhos) méd\
-          icos durante atos diagnósticos ou terapêuticos|||
-          Y883|Seqüelas de reação anormal em paciente ou complicação tardia causada por procediment\
-          o médico e cirúrgico sem menção de acidente durante o procedimento|||
+          Y882|Seqüelas de incidentes adversos associados com o uso de dispositivos (aparelhos)\
+           médicos durante atos diagnósticos ou terapêuticos|||
+          Y883|Seqüelas de reação anormal em paciente ou complicação tardia causada por\
+           procedimento médico e cirúrgico sem menção de acidente durante o procedimento|||
           Y890|Seqüelas de intervenção legal|||
           Y891|Seqüelas de operações de guerra|||
           Y899|Seqüelas de causa externa não especificada|||
@@ -14814,8 +14928,8 @@ final class Cid10Cid10Data {
           Z003|Exame do adolescente durante o crescimento na puberdade|||
           Z004|Exame psiquiátrico geral não classificado em outra parte|||
           Z005|Exame de doador potencial de órgão e tecido|||
-          Z006|Exame para comparação ou de controle de normalidade num programa de investigação clí\
-          nica|||
+          Z006|Exame para comparação ou de controle de normalidade num programa de investigação\
+           clínica|||
           Z008|Outros exames gerais|||
           Z010|Exame dos olhos e da visão|||
           Z011|Exame dos ouvidos e da audição|||
@@ -14877,14 +14991,14 @@ final class Cid10Cid10Data {
           Z110|Exame especial de rastreamento de doenças infecciosas intestinais|||
           Z111|Exame especial de rastreamento de tuberculose pulmonar|||
           Z112|Exame especial de rastreamento de outras doenças bacterianas|||
-          Z113|Exame especial de rastreamento de infecções de transmissão predominantemente sexual|\
-          ||
+          Z113|Exame especial de rastreamento de infecções de transmissão predominantemente\
+           sexual|||
           Z114|Exame especial de rastreamento de vírus da imunodeficiência humana [HIV]|||
           Z115|Exame especial de rastreamento de outras doenças virais|||
           Z116|Exame especial de rastreamento de outras doenças por protozoários e por helmintos|||
           Z118|Exame especial de rastreamento de outras doenças infecciosas e parasitárias|||
-          Z119|Exame especial de rastreamento para doença infecciosa e parasitária não especificada\
-          |||
+          Z119|Exame especial de rastreamento para doença infecciosa e parasitária não\
+           especificada|||
           Z120|Exame especial de rastreamento de neoplasia do estômago|||
           Z121|Exame especial de rastreamento de neoplasia do trato intestinal|||
           Z122|Exame especial de rastreamento de neoplasia de órgãos respiratórios|||
@@ -14894,17 +15008,17 @@ final class Cid10Cid10Data {
           Z126|Exame especial de rastreamento de neoplasia da bexiga|||
           Z128|Exame especial de rastreamento de neoplasias de outras localizações|||
           Z129|Exame especial de rastreamento de neoplasia não especificada|||
-          Z130|Exame especial de rastreamento de doenças do sangue e dos órgãos hematopoéticos de a\
-          lguns transtornos imunitários|||
+          Z130|Exame especial de rastreamento de doenças do sangue e dos órgãos hematopoéticos de\
+           alguns transtornos imunitários|||
           Z131|Exame especial de rastreamento de diabetes mellitus|||
           Z132|Exame especial de rastreamento de transtornos nutricionais|||
           Z133|Exame especial de rastreamento de transtornos mentais e do comportamento|||
-          Z134|Exame especial de rastreamento de alguns transtornos do desenvolvimento na infância|\
-          ||
+          Z134|Exame especial de rastreamento de alguns transtornos do desenvolvimento na\
+           infância|||
           Z135|Exame especial de rastreamento de doenças dos ouvidos e dos olhos|||
           Z136|Exame especial de rastreamento de doenças cardiovasculares|||
-          Z137|Exame especial de rastreamento de malformações congênitas, deformidades e anomalias \
-          cromossômicas|||
+          Z137|Exame especial de rastreamento de malformações congênitas, deformidades e anomalias\
+           cromossômicas|||
           Z138|Exame especial de rastreamento de outras doenças e transtornos especificados|||
           Z139|Exame especial de rastreamento não especificado|||
           Z200|Contato com e exposição a doenças infecciosas intestinais|||
@@ -14951,21 +15065,21 @@ final class Cid10Cid10Data {
           Z269|Necessidade de imunização contra doença infecciosa não especificada|||
           Z270|Necessidade de imunização contra a cólera e as febres tifóide e paratifóides [Cólera\
            + TAB]|||
-          Z271|Necessidade de imunização associada contra a difteria-pertussis-tétano, combinada [D\
-          PT]|||
-          Z272|Necessidade de imunização contra a difteria-pertussis-tétano com febres tifóide e pa\
-          ratifóides [DPT + TAB]|||
+          Z271|Necessidade de imunização associada contra a difteria-pertussis-tétano, combinada\
+           [DPT]|||
+          Z272|Necessidade de imunização contra a difteria-pertussis-tétano com febres tifóide e\
+           paratifóides [DPT + TAB]|||
           Z273|Necessidade de imunização contra a difteria-pertussis-tétano com poliomielite [DPT +\
            pólio]|||
           Z274|Necessidade de imunização contra o sarampo-caxumba-rubéola|||
           Z278|Necessidade de imunização contra outras combinações de doenças infecciosas|||
-          Z279|Necessidade de imunização contra combinações não especificadas de doenças infecciosa\
-          s|||
+          Z279|Necessidade de imunização contra combinações não especificadas de doenças\
+           infecciosas|||
           Z280|Imunização não realizada por contra-indicação|||
-          Z281|Imunização não realizada por decisão do paciente devida à crença ou a grupo de press\
-          ão|||
-          Z282|Imunização não realizada por decisão do paciente devida a razões outras e às não esp\
-          ecificadas|||
+          Z281|Imunização não realizada por decisão do paciente devida à crença ou a grupo de\
+           pressão|||
+          Z282|Imunização não realizada por decisão do paciente devida a razões outras e às não\
+           especificadas|||
           Z288|Imunização não realizada por outras razões|||
           Z289|Imunização não realizada por razões não especificadas|||
           Z290|Isolamento|||
@@ -15010,16 +15124,16 @@ final class Cid10Cid10Data {
           Z361|Rastreamento pré-natal de taxa elevada de alfa-fetoproteínas||F|
           Z362|Outros rastreamentos pré-natais por amniocentese||F|
           Z363|Rastreamento pré-natal de malformações por ultrassom e outros meios físicos||F|
-          Z364|Rastreamento pré-natal do retardo de crescimento do feto por ultrassom e outros méto\
-          dos físicos||F|
+          Z364|Rastreamento pré-natal do retardo de crescimento do feto por ultrassom e outros\
+           métodos físicos||F|
           Z365|Rastreamento pré-natal de isoimunização||F|
           Z368|Outros rastreamentos pré-natais||F|
           Z369|Rastreamento pré-natal não especificado||F|
           Z370|Nascimento único, nativivo [nado-vivo]|||
           Z371|Nascimento único, natimorto [feto-morto]|||
           Z372|Nascimento gemelar, gêmeos (ambos) nativivos [nado-vivos]|||
-          Z373|Nascimento gemelar, um dos gêmeos, nativivo [nado-vivo], o outro, natimorto [feto-mo\
-          rto]|||
+          Z373|Nascimento gemelar, um dos gêmeos, nativivo [nado-vivo], o outro, natimorto\
+           [feto-morto]|||
           Z374|Nascimento gemelar, gêmeos natimortos [feto-mortos]|||
           Z375|Outros nascimentos múltiplos, todos nativivos [nado-vivos]|||
           Z376|Outros nascimentos múltiplos, alguns nativivos [nado-vivos]|||
@@ -15077,8 +15191,8 @@ final class Cid10Cid10Data {
           Z459|Ajustamento e manuseio de dispositivo implantado não especificado|||
           Z460|Colocação e ajustamento de óculos e lentes de contato|||
           Z461|Colocação e ajustamento de aparelho auditivo|||
-          Z462|Colocação e ajustamento de outros aparelhos relacionados com o sistema nervoso e órg\
-          ãos dos sentidos|||
+          Z462|Colocação e ajustamento de outros aparelhos relacionados com o sistema nervoso e\
+           órgãos dos sentidos|||
           Z463|Colocação e ajustamento de dispositivo de prótese dentária|||
           Z464|Colocação e ajustamento de aparelho ortodôntico|||
           Z465|Colocação e ajustamento de ileostomia e de outros dispositivos intestinais|||
@@ -15086,8 +15200,8 @@ final class Cid10Cid10Data {
           Z467|Colocação e ajustamento de aparelho ortopédico|||
           Z468|Colocação e ajustamento de outros aparelhos especificados|||
           Z469|Colocação e ajustamento de aparelho não especificado|||
-          Z470|Seguimento envolvendo remoção de placa de fratura e outros dispositivos de fixação i\
-          nterna|||
+          Z470|Seguimento envolvendo remoção de placa de fratura e outros dispositivos de fixação\
+           interna|||
           Z478|Outros seguimentos ortopédicos especificados|||
           Z479|Seguimento ortopédico não especificado|||
           Z480|Cuidados a curativos e suturas cirúrgicas|||
@@ -15126,10 +15240,10 @@ final class Cid10Cid10Data {
           Z528|Doador de outros órgãos ou tecidos|||
           Z529|Doador de órgão ou tecido não especificado|||
           Z530|Procedimento não realizado devido à contra-indicação|||
-          Z531|Procedimento não realizado devido à decisão do paciente por razões de crença ou grup\
-          o de pressão|||
-          Z532|Procedimento não realizado devido à decisão do paciente por outras razões e as não e\
-          specificadas|||
+          Z531|Procedimento não realizado devido à decisão do paciente por razões de crença ou\
+           grupo de pressão|||
+          Z532|Procedimento não realizado devido à decisão do paciente por outras razões e as não\
+           especificadas|||
           Z538|Procedimento não realizado por outras razões|||
           Z539|Procedimento não realizado por razão não especificada|||
           Z540|Convalescença após cirurgia|||
@@ -15197,8 +15311,8 @@ final class Cid10Cid10Data {
           Z611|Remoção do lar na infância|||
           Z612|Padrão alterado de relações familiares na infância|||
           Z613|Eventos que originam a perda de auto-estima na infância|||
-          Z614|Problemas relacionados com abuso sexual alegado de uma criança por uma pessoa de den\
-          tro de seu grupo|||
+          Z614|Problemas relacionados com abuso sexual alegado de uma criança por uma pessoa de\
+           dentro de seu grupo|||
           Z615|Problemas relacionados com abuso sexual alegado de uma criança por pessoa de fora de\
            seu grupo|||
           Z616|Problemas relacionados com abuso físico alegado da criança|||
@@ -15226,10 +15340,10 @@ final class Cid10Cid10Data {
           Z639|Problema não especificado relacionado com o grupo primário de suporte|||
           Z640|Problemas relacionados com uma gravidez não desejada|||
           Z641|Problemas relacionados com multiparidade|||
-          Z642|Procura e aceitação de intervenções físicas, nutricionais, ou químicas conhecidas co\
-          mo perigosas ou nocivas|||
-          Z643|Procura e aceitação de intervenções comportamentais ou psicológicas conhecidas como \
-          perigosas ou nocivas|||
+          Z642|Procura e aceitação de intervenções físicas, nutricionais, ou químicas conhecidas\
+           como perigosas ou nocivas|||
+          Z643|Procura e aceitação de intervenções comportamentais ou psicológicas conhecidas como\
+           perigosas ou nocivas|||
           Z644|Desacordo com conselheiros|||
           Z650|Condenação, sem prisão, por tribunal civil ou criminal|||
           Z651|Prisão ou encarceramento|||
@@ -15242,8 +15356,8 @@ final class Cid10Cid10Data {
           Z700|Acompanhamento relativo às atitudes em matéria de sexualidade|||
           Z701|Aconselhamento relativo ao comportamento e à orientação sexual do sujeito|||
           Z702|Aconselhamento relativo ao comportamento e à orientação sexual de um terceiro|||
-          Z703|Aconselhamento relativo a preocupações associadas relacionadas com as atitudes, o co\
-          mportamento e orientação em matéria de sexualidade|||
+          Z703|Aconselhamento relativo a preocupações associadas relacionadas com as atitudes, o\
+           comportamento e orientação em matéria de sexualidade|||
           Z708|Outros aconselhamentos em matéria de sexualidade|||
           Z709|Aconselhamento não especificado em matéria de sexualidade|||
           Z710|Pessoa que consulta no interesse de um terceiro|||
@@ -15276,23 +15390,23 @@ final class Cid10Cid10Data {
           Z739|Problema relacionado com a organização de seu modo de vida não especificado|||
           Z740|Mobilidade reduzida|||
           Z741|Necessidade de assistência com cuidados pessoais|||
-          Z742|Necessidade de assistência a domicílio, sendo que nenhuma pessoa do lar é capaz de a\
-          ssegurar os cuidados|||
+          Z742|Necessidade de assistência a domicílio, sendo que nenhuma pessoa do lar é capaz de\
+           assegurar os cuidados|||
           Z743|Necessidade de supervisão contínua|||
-          Z748|Outros problemas relacionados com a dependência de pessoa que oferece cuidados de sa\
-          úde|||
-          Z749|Problema não especificado relacionado com a dependência de pessoa que oferece cuidad\
-          os de saúde|||
+          Z748|Outros problemas relacionados com a dependência de pessoa que oferece cuidados de\
+           saúde|||
+          Z749|Problema não especificado relacionado com a dependência de pessoa que oferece\
+           cuidados de saúde|||
           Z750|Falta de disponibilidade de serviços médicos no domicílio|||
           Z751|Pessoa esperando ser admitida em estabelecimento médico adequado em outra parte|||
           Z752|Outro período de espera para investigação e tratamento|||
           Z753|Facilidades de saúde não disponíveis ou não acessíveis|||
           Z754|Outras organizações de cuidados não disponíveis ou não acessíveis|||
           Z755|Cuidados dispensados para ajudar às famílias durante as férias|||
-          Z758|Outras dificuldades especificadas relacionadas com facilidades médicas e com outros \
-          cuidados de saúde|||
-          Z759|Problema não especificado relacionado com facilidades médicas e com outros cuidados \
-          de saúde|||
+          Z758|Outras dificuldades especificadas relacionadas com facilidades médicas e com outros\
+           cuidados de saúde|||
+          Z759|Problema não especificado relacionado com facilidades médicas e com outros cuidados\
+           de saúde|||
           Z760|Emissão de prescrição de repetição|||
           Z761|Supervisão e cuidado de saúde de crianças assistidas|||
           Z762|Supervisão de cuidado de saúde de outras crianças ou recém-nascidos sadios|||
@@ -15303,8 +15417,8 @@ final class Cid10Cid10Data {
           Z769|Pessoa em contato com serviços de saúde em circunstâncias não especificadas|||
           Z800|História familiar de neoplasia maligna de órgãos digestivos|||
           Z801|História familiar de neoplasia maligna de traquéia, brônquio e pulmão|||
-          Z802|História familiar de neoplasia maligna de outros órgãos respiratórios e intratorácic\
-          os|||
+          Z802|História familiar de neoplasia maligna de outros órgãos respiratórios e\
+           intratorácicos|||
           Z803|História familiar de neoplasia de mama|||
           Z804|História familiar de neoplasia maligna de órgãos genitais|||
           Z805|História familiar de neoplasia maligna do trato urinário|||
@@ -15323,19 +15437,19 @@ final class Cid10Cid10Data {
           Z821|História familiar de cegueira e perda de visão|||
           Z822|História familiar de surdez e perda de audição|||
           Z823|História familiar de acidente vascular cerebral|||
-          Z824|História familiar de doença isquêmica do coração e outras doenças do aparelho circul\
-          atório|||
+          Z824|História familiar de doença isquêmica do coração e outras doenças do aparelho\
+           circulatório|||
           Z825|História familiar de asma e outras doenças respiratórias inferiores crônicas|||
-          Z826|História familiar de artrite e outras doenças do sistema osteomuscular e tecido conj\
-          untivo|||
-          Z827|História familiar de malformações e deformações congênitas e anomalias cromossômicas\
-          |||
-          Z828|História familiar de outras incapacidades e doenças crônicas que conduzem a incapaci\
-          tação, não classificadas em outra parte|||
+          Z826|História familiar de artrite e outras doenças do sistema osteomuscular e tecido\
+           conjuntivo|||
+          Z827|História familiar de malformações e deformações congênitas e anomalias\
+           cromossômicas|||
+          Z828|História familiar de outras incapacidades e doenças crônicas que conduzem a\
+           incapacitação, não classificadas em outra parte|||
           Z830|História familiar de doença pelo vírus da imunodeficiência humana [HIV]|||
           Z831|História familiar de outras doenças infecciosas e parasitárias|||
-          Z832|História familiar de doenças do sangue e dos órgãos hematopoéticos e alguns transtor\
-          nos imunitários|||
+          Z832|História familiar de doenças do sangue e dos órgãos hematopoéticos e alguns\
+           transtornos imunitários|||
           Z833|História familiar de diabetes mellitus|||
           Z834|História familiar de outras doenças endócrinas, nutricionais e metabólicas|||
           Z835|História familiar de outros transtornos dos olhos e dos ouvidos|||
@@ -15348,20 +15462,20 @@ final class Cid10Cid10Data {
           Z848|História familiar de outras afecções especificadas|||
           Z850|História pessoal de neoplasia maligna de órgãos digestivos|||
           Z851|História pessoal de neoplasia maligna de traquéia, brônquio e pulmão|||
-          Z852|História pessoal de neoplasia maligna de outros órgãos respiratórios e intratorácico\
-          s|||
+          Z852|História pessoal de neoplasia maligna de outros órgãos respiratórios e\
+           intratorácicos|||
           Z853|História pessoal de neoplasia maligna de mama|||
           Z854|História pessoal de neoplasia maligna de órgãos genitais|||
           Z855|História pessoal de neoplasia maligna de trato urinário|||
           Z856|História pessoal de leucemia|||
-          Z857|História pessoal de outras neoplasias malignas do tecido linfático, hematopoético e \
-          tecidos correlatos|||
+          Z857|História pessoal de outras neoplasias malignas do tecido linfático, hematopoético e\
+           tecidos correlatos|||
           Z858|História pessoal de neoplasias malignas de outros órgãos ou aparelhos|||
           Z859|História pessoal de neoplasia maligna não especificada|||
           Z860|História pessoal de outras neoplasias|||
           Z861|História pessoal de doenças infecciosas e parasitárias|||
-          Z862|História pessoal de doenças do sangue e dos órgãos hematopoéticos e alguns transtorn\
-          os imunitários|||
+          Z862|História pessoal de doenças do sangue e dos órgãos hematopoéticos e alguns\
+           transtornos imunitários|||
           Z863|História pessoal de doenças endócrinas, nutricionais e metabólicas|||
           Z864|História pessoal de abuso de substâncias psicoativas|||
           Z865|História pessoal de outros transtornos mentais e comportamentais|||
@@ -15374,8 +15488,8 @@ final class Cid10Cid10Data {
           Z874|História pessoal de doenças do aparelho geniturinário|||
           Z875|História pessoal de complicações da gravidez, parto e puerpério||F|
           Z876|História pessoal de algumas afecções originadas no período perinatal|||
-          Z877|História pessoal de malformações e deformidades congênitas e anomalias cromossômicas\
-          |||
+          Z877|História pessoal de malformações e deformidades congênitas e anomalias\
+           cromossômicas|||
           Z878|História pessoal de outras afecções especificadas|||
           Z880|História pessoal de alergia à penicilina|||
           Z881|História pessoal de alergia a outro agente antibiótico|||
@@ -15385,9 +15499,10 @@ final class Cid10Cid10Data {
           Z885|História pessoal de alergia a agente narcótico|||
           Z886|História pessoal de alergia a agente analgésico|||
           Z887|História pessoal de alergia a soro e à vacina|||
-          Z888|História pessoal de alergia a outros drogas, medicamentos e substâncias biológicas|||
-          Z889|História pessoal de alergia a drogas, medicamentos e substâncias biológicas não espe\
-          cificadas|||
+          Z888|História pessoal de alergia a outros drogas, medicamentos e substâncias\
+           biológicas|||
+          Z889|História pessoal de alergia a drogas, medicamentos e substâncias biológicas não\
+           especificadas|||
           Z890|Ausência adquirida de dedo(s) da mão [inclusive polegar] unilateral|||
           Z891|Ausência adquirida de mão e punho|||
           Z892|Ausência adquirida de braço acima do punho|||
@@ -15395,8 +15510,8 @@ final class Cid10Cid10Data {
           Z894|Ausência adquirida de pé e tornozelo|||
           Z895|Ausência adquirida da perna ao nível ou abaixo do joelho|||
           Z896|Ausência adquirida da perna acima do joelho|||
-          Z897|Ausência adquirida de ambos membros inferiores [qualquer nível, exceto somente artel\
-          hos]|||
+          Z897|Ausência adquirida de ambos membros inferiores [qualquer nível, exceto somente\
+           artelhos]|||
           Z898|Ausência adquirida dos membros superiores e inferiores [qualquer nível]|||
           Z899|Ausência adquirida de membro não especificado|||
           Z900|Ausência adquirida de parte da cabeça e do pescoço|||

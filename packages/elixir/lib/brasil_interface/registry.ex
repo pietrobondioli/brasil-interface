@@ -14,12 +14,16 @@ defmodule BrasilInterface.Registry do
     "caepf" => "Caepf",
     "cei" => "Cei",
     "cep" => "Cep",
+    "cest" => "Cest",
+    "cfop" => "Cfop",
     "cid10" => "Cid10",
     "cnh" => "Cnh",
     "cno" => "Cno",
     "cnpj" => "Cnpj",
     "cns" => "Cns",
     "cpf" => "Cpf",
+    "csosn" => "Csosn",
+    "cst" => "Cst",
     "currency" => "Currency",
     "date" => "BrDate",
     "email" => "Email",
@@ -28,6 +32,8 @@ defmodule BrasilInterface.Registry do
     "legalProcess" => "LegalProcess",
     "licensePlate" => "LicensePlate",
     "municipality" => "Municipality",
+    "nfeKey" => "NfeKey",
+    "nfseKey" => "NfseKey",
     "phone" => "Phone",
     "pis" => "Pis",
     "pixCode" => "PixCode",
@@ -163,6 +169,54 @@ defmodule BrasilInterface.Registry.Cep do
   def fetch("cep.generate") do
     call = fn [], o -> Cep.generate(o) end
     {:ok, {call, [formatted: :boolean]}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Cest do
+  @moduledoc false
+
+  alias BrasilInterface.Cest
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("cest.format") do
+    call = fn [value], _o -> Cest.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cest.parse") do
+    call = fn [value], _o -> Cest.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Cfop do
+  @moduledoc false
+
+  alias BrasilInterface.Cfop
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("cfop.isValid") do
+    call = fn [value], _o -> Cfop.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cfop.format") do
+    call = fn [value], _o -> Cfop.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cfop.parse") do
+    call = fn [value], _o -> Cfop.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cfop.get") do
+    call = fn [value], _o -> Cfop.get(value) end
+    {:ok, {call, []}}
   end
 
   def fetch(_id), do: :error
@@ -326,6 +380,34 @@ defmodule BrasilInterface.Registry.Cpf do
 
   def fetch("cpf.getInfo") do
     call = fn [value], _o -> Cpf.get_info(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Csosn do
+  @moduledoc false
+
+  alias BrasilInterface.Csosn
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("csosn.isValid") do
+    call = fn [value], _o -> Csosn.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Cst do
+  @moduledoc false
+
+  alias BrasilInterface.Cst
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("cst.isValid") do
+    call = fn [value], _o -> Cst.valid?(value) end
     {:ok, {call, []}}
   end
 
@@ -508,6 +590,59 @@ defmodule BrasilInterface.Registry.Municipality do
 
   def fetch("municipality.getCodeByName") do
     call = fn [name, uf], _o -> Municipality.get_code_by_name(name, uf) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.NfeKey do
+  @moduledoc false
+
+  alias BrasilInterface.NfeKey
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("nfeKey.isValid") do
+    call = fn [value], _o -> NfeKey.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("nfeKey.format") do
+    call = fn [value], _o -> NfeKey.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("nfeKey.parse") do
+    call = fn [value], _o -> NfeKey.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("nfeKey.getInfo") do
+    call = fn [value], _o -> NfeKey.get_info(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.NfseKey do
+  @moduledoc false
+
+  alias BrasilInterface.NfseKey
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("nfseKey.isValid") do
+    call = fn [value], _o -> NfseKey.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("nfseKey.parse") do
+    call = fn [value], _o -> NfseKey.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("nfseKey.getInfo") do
+    call = fn [value], _o -> NfseKey.get_info(value) end
     {:ok, {call, []}}
   end
 

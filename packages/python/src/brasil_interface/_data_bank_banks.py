@@ -89,8 +89,10 @@ BANK_BANKS: Final[tuple[BankBanksRow, ...]] = (
         "407",
         "Não",
         "Internet",
-        "SEFER INVESTIMENTOS DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA - EM LIQUIDAÇÃO E"
-        "XTRAJUDICIAL",
+        (
+            "SEFER INVESTIMENTOS DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA - EM "
+            "LIQUIDAÇÃO EXTRAJUDICIAL"
+        ),
         "2021-02-22",
     ),
     BankBanksRow(
@@ -454,8 +456,10 @@ BANK_BANKS: Final[tuple[BankBanksRow, ...]] = (
         "385",
         "Não",
         "Internet",
-        "COOPERATIVA DE ECONOMIA E CREDITO MUTUO DOS TRABALHADORES PORTUARIOS DA GRANDE VITORIA - "
-        "CREDESTIVA.",
+        (
+            "COOPERATIVA DE ECONOMIA E CREDITO MUTUO DOS TRABALHADORES PORTUARIOS DA GRANDE "
+            "VITORIA - CREDESTIVA."
+        ),
         "2022-03-08",
     ),
     BankBanksRow(
@@ -473,8 +477,10 @@ BANK_BANKS: Final[tuple[BankBanksRow, ...]] = (
         "190",
         "Não",
         "RSFN",
-        "SERVICOOP - COOPERATIVA DE CRÉDITO DOS SERVIDORES PÚBLICOS ESTADUAIS E MUNICIPAIS DO RIO "
-        "GRANDE DO SUL",
+        (
+            "SERVICOOP - COOPERATIVA DE CRÉDITO DOS SERVIDORES PÚBLICOS ESTADUAIS E MUNICIPAIS "
+            "DO RIO GRANDE DO SUL"
+        ),
         "2017-10-16",
     ),
     BankBanksRow(
@@ -510,8 +516,10 @@ BANK_BANKS: Final[tuple[BankBanksRow, ...]] = (
         "764",
         "Não",
         "Internet",
-        "INDEPENDÊNCIA COOPERATIVA DE CRÉDITO E INVESTIMENTO - INDEPENDÊNCIA COOPERATIVA DE CRÉDIT"
-        "O",
+        (
+            "INDEPENDÊNCIA COOPERATIVA DE CRÉDITO E INVESTIMENTO - INDEPENDÊNCIA COOPERATIVA DE "
+            "CRÉDITO"
+        ),
         "2025-06-23",
     ),
     BankBanksRow(
@@ -548,8 +556,10 @@ BANK_BANKS: Final[tuple[BankBanksRow, ...]] = (
         "016",
         "Não",
         "RSFN",
-        "COOPERATIVA DE CRÉDITO MÚTUO DOS DESPACHANTES DE TRÂNSITO DE SANTA CATARINA E RIO GRANDE "
-        "DO SUL - SICOOB CREDITRAN",
+        (
+            "COOPERATIVA DE CRÉDITO MÚTUO DOS DESPACHANTES DE TRÂNSITO DE SANTA CATARINA E RIO "
+            "GRANDE DO SUL - SICOOB CREDITRAN"
+        ),
         "2012-05-08",
     ),
     BankBanksRow(
@@ -811,8 +821,10 @@ BANK_BANKS: Final[tuple[BankBanksRow, ...]] = (
         "673",
         "Não",
         "Internet",
-        "COOPERATIVA DE CRÉDITO RURAL DO AGRESTE ALAGOANO - COOPERAGRE - EM LIQUIDAÇÃO EXTRAJUDICI"
-        "AL",
+        (
+            "COOPERATIVA DE CRÉDITO RURAL DO AGRESTE ALAGOANO - COOPERAGRE - EM LIQUIDAÇÃO "
+            "EXTRAJUDICIAL"
+        ),
         "2025-03-10",
     ),
     BankBanksRow(
@@ -947,8 +959,10 @@ BANK_BANKS: Final[tuple[BankBanksRow, ...]] = (
         "133",
         "Sim",
         "RSFN",
-        "CONFEDERAÇÃO NACIONAL DAS COOPERATIVAS CENTRAIS DE CRÉDITO E ECONOMIA FAMILIAR E SOLIDÁRI"
-        "A - CRESOL CONFEDERAÇÃO",
+        (
+            "CONFEDERAÇÃO NACIONAL DAS COOPERATIVAS CENTRAIS DE CRÉDITO E ECONOMIA FAMILIAR E "
+            "SOLIDÁRIA - CRESOL CONFEDERAÇÃO"
+        ),
         "2016-05-02",
     ),
     BankBanksRow(
@@ -1029,8 +1043,10 @@ BANK_BANKS: Final[tuple[BankBanksRow, ...]] = (
         "384",
         "Não",
         "RSFN",
-        "GLOBAL FINANÇAS SOCIEDADE DE CRÉDITO AO MICROEMPREENDEDOR E À EMPRESA DE PEQUENO PORTE LT"
-        "DA.",
+        (
+            "GLOBAL FINANÇAS SOCIEDADE DE CRÉDITO AO MICROEMPREENDEDOR E À EMPRESA DE PEQUENO "
+            "PORTE LTDA."
+        ),
         "2020-10-13",
     ),
     BankBanksRow(
@@ -1075,8 +1091,10 @@ BANK_BANKS: Final[tuple[BankBanksRow, ...]] = (
         "274",
         "Não",
         "RSFN",
-        "BMP SOCIEDADE DE CRÉDITO AO MICROEMPREENDEDOR E A EMPRESA DE PEQUENO PORTE LTDA. - EM LIQ"
-        "UIDAÇÃO EXTRAJUDICIAL",
+        (
+            "BMP SOCIEDADE DE CRÉDITO AO MICROEMPREENDEDOR E A EMPRESA DE PEQUENO PORTE LTDA. - "
+            "EM LIQUIDAÇÃO EXTRAJUDICIAL"
+        ),
         "2019-09-10",
     ),
     BankBanksRow(
@@ -2171,8 +2189,10 @@ BANK_BANKS: Final[tuple[BankBanksRow, ...]] = (
         "467",
         "Não",
         "RSFN",
-        "MASTER S/A CORRETORA DE CÂMBIO, TÍTULOS E VALORES MOBILIÁRIOS - EM LIQUIDAÇÃO EXTRAJUDICI"
-        "AL",
+        (
+            "MASTER S/A CORRETORA DE CÂMBIO, TÍTULOS E VALORES MOBILIÁRIOS - EM LIQUIDAÇÃO "
+            "EXTRAJUDICIAL"
+        ),
         "2021-12-16",
     ),
     BankBanksRow(
@@ -3009,8 +3029,10 @@ BANK_BANKS: Final[tuple[BankBanksRow, ...]] = (
         "537",
         "Não",
         "RSFN",
-        "SELECT CREDIT SOCIEDADE DE CRÉDITO AO MICROEMPREENDEDOR E À EMPRESA DE PEQUENO PORTE LTDA"
-        ".",
+        (
+            "SELECT CREDIT SOCIEDADE DE CRÉDITO AO MICROEMPREENDEDOR E À EMPRESA DE PEQUENO "
+            "PORTE LTDA."
+        ),
         "2023-03-06",
     ),
     BankBanksRow(
@@ -3933,8 +3955,10 @@ BANK_BANKS: Final[tuple[BankBanksRow, ...]] = (
         "438",
         "Não",
         "Internet",
-        "TRUSTEE DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA. - EM LIQUIDAÇÃO EXTRAJUDICIA"
-        "L",
+        (
+            "TRUSTEE DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA. - EM LIQUIDAÇÃO "
+            "EXTRAJUDICIAL"
+        ),
         "2021-05-04",
     ),
     BankBanksRow(
@@ -4107,8 +4131,10 @@ BANK_BANKS: Final[tuple[BankBanksRow, ...]] = (
         "543",
         "Não",
         "Internet",
-        "COOPERATIVA DE ECONOMIA E CRÉDITO MÚTUO DOS ELETRICITÁRIOS E DOS TRABALHADORES DAS EMPRES"
-        "AS DO SETOR DE ENERGIA - COOPCRECE",
+        (
+            "COOPERATIVA DE ECONOMIA E CRÉDITO MÚTUO DOS ELETRICITÁRIOS E DOS TRABALHADORES DAS "
+            "EMPRESAS DO SETOR DE ENERGIA - COOPCRECE"
+        ),
         "2023-06-23",
     ),
     BankBanksRow(

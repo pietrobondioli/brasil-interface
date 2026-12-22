@@ -27,6 +27,12 @@ internal delegate bool PinCepIsValid(string? value);
 internal delegate string PinCepFormat(string? value);
 internal delegate string PinCepGenerate();
 internal delegate string PinCepGenerateWithOptions(Cep.GenerateOptions? options);
+internal delegate string PinCestFormat(string? value);
+internal delegate string PinCestParse(string? value);
+internal delegate bool PinCfopIsValid(string? value);
+internal delegate string PinCfopFormat(string? value);
+internal delegate string PinCfopParse(string? value);
+internal delegate CfopInfo? PinCfopGet(string? value);
 internal delegate bool PinCid10IsValid(string? value);
 internal delegate string PinCid10Format(string? value);
 internal delegate string PinCid10Parse(string? value);
@@ -52,6 +58,8 @@ internal delegate string PinCpfParse(string? value);
 internal delegate string PinCpfGenerate();
 internal delegate string PinCpfGenerateWithOptions(Cpf.GenerateOptions? options);
 internal delegate CpfInfo PinCpfGetInfo(string? value);
+internal delegate bool PinCsosnIsValid(string? value);
+internal delegate bool PinCstIsValid(string? value);
 internal delegate string PinCurrencyFormat(string? value);
 internal delegate string PinCurrencyConvertToWords(string? value);
 internal delegate string PinCurrencyConvertToWordsWithOptions(string? value, Currency.ConvertToWordsOptions? options);
@@ -80,6 +88,13 @@ internal delegate LicensePlateFormat PinLicensePlateGetFormat(string? value);
 internal delegate string PinLicensePlateConvertToMercosul(string? value);
 internal delegate MunicipalityInfo? PinMunicipalityGetByCode(string? code);
 internal delegate string? PinMunicipalityGetCodeByName(string? name, string? uf);
+internal delegate bool PinNfeKeyIsValid(string? value);
+internal delegate string PinNfeKeyFormat(string? value);
+internal delegate string PinNfeKeyParse(string? value);
+internal delegate NfeKeyInfo PinNfeKeyGetInfo(string? value);
+internal delegate bool PinNfseKeyIsValid(string? value);
+internal delegate string PinNfseKeyParse(string? value);
+internal delegate NfseKeyInfo PinNfseKeyGetInfo(string? value);
 internal delegate bool PinPhoneIsValid(string? value);
 internal delegate string PinPhoneFormat(string? value);
 internal delegate string PinPhoneGenerate();
@@ -126,6 +141,12 @@ internal static class Pins
     internal static readonly PinCepFormat CepFormat = Cep.Format;
     internal static readonly PinCepGenerate CepGenerate = Cep.Generate;
     internal static readonly PinCepGenerateWithOptions CepGenerateWithOptions = Cep.Generate;
+    internal static readonly PinCestFormat CestFormat = Cest.Format;
+    internal static readonly PinCestParse CestParse = Cest.Parse;
+    internal static readonly PinCfopIsValid CfopIsValid = Cfop.IsValid;
+    internal static readonly PinCfopFormat CfopFormat = Cfop.Format;
+    internal static readonly PinCfopParse CfopParse = Cfop.Parse;
+    internal static readonly PinCfopGet CfopGet = Cfop.Get;
     internal static readonly PinCid10IsValid Cid10IsValid = Cid10.IsValid;
     internal static readonly PinCid10Format Cid10Format = Cid10.Format;
     internal static readonly PinCid10Parse Cid10Parse = Cid10.Parse;
@@ -151,6 +172,8 @@ internal static class Pins
     internal static readonly PinCpfGenerate CpfGenerate = Cpf.Generate;
     internal static readonly PinCpfGenerateWithOptions CpfGenerateWithOptions = Cpf.Generate;
     internal static readonly PinCpfGetInfo CpfGetInfo = Cpf.GetInfo;
+    internal static readonly PinCsosnIsValid CsosnIsValid = Csosn.IsValid;
+    internal static readonly PinCstIsValid CstIsValid = Cst.IsValid;
     internal static readonly PinCurrencyFormat CurrencyFormat = Currency.Format;
     internal static readonly PinCurrencyConvertToWords CurrencyConvertToWords = Currency.ConvertToWords;
     internal static readonly PinCurrencyConvertToWordsWithOptions CurrencyConvertToWordsWithOptions = Currency.ConvertToWords;
@@ -179,6 +202,13 @@ internal static class Pins
     internal static readonly PinLicensePlateConvertToMercosul LicensePlateConvertToMercosul = LicensePlate.ConvertToMercosul;
     internal static readonly PinMunicipalityGetByCode MunicipalityGetByCode = Municipality.GetByCode;
     internal static readonly PinMunicipalityGetCodeByName MunicipalityGetCodeByName = Municipality.GetCodeByName;
+    internal static readonly PinNfeKeyIsValid NfeKeyIsValid = NfeKey.IsValid;
+    internal static readonly PinNfeKeyFormat NfeKeyFormat = NfeKey.Format;
+    internal static readonly PinNfeKeyParse NfeKeyParse = NfeKey.Parse;
+    internal static readonly PinNfeKeyGetInfo NfeKeyGetInfo = NfeKey.GetInfo;
+    internal static readonly PinNfseKeyIsValid NfseKeyIsValid = NfseKey.IsValid;
+    internal static readonly PinNfseKeyParse NfseKeyParse = NfseKey.Parse;
+    internal static readonly PinNfseKeyGetInfo NfseKeyGetInfo = NfseKey.GetInfo;
     internal static readonly PinPhoneIsValid PhoneIsValid = Phone.IsValid;
     internal static readonly PinPhoneFormat PhoneFormat = Phone.Format;
     internal static readonly PinPhoneGenerate PhoneGenerate = Phone.Generate;
@@ -229,6 +259,12 @@ internal static class Registry
             ["cep.format"] = [],
             ["cep.generate"] = ["formatted"],
             ["cep.isValid"] = [],
+            ["cest.format"] = [],
+            ["cest.parse"] = [],
+            ["cfop.format"] = [],
+            ["cfop.get"] = [],
+            ["cfop.isValid"] = [],
+            ["cfop.parse"] = [],
             ["cid10.format"] = [],
             ["cid10.get"] = [],
             ["cid10.isValid"] = [],
@@ -251,6 +287,8 @@ internal static class Registry
             ["cpf.getInfo"] = [],
             ["cpf.isValid"] = [],
             ["cpf.parse"] = [],
+            ["csosn.isValid"] = [],
+            ["cst.isValid"] = [],
             ["currency.convertToWords"] = ["fourteen"],
             ["currency.format"] = [],
             ["date.getHolidays"] = ["uf"],
@@ -273,6 +311,13 @@ internal static class Registry
             ["licensePlate.isValid"] = [],
             ["municipality.getByCode"] = [],
             ["municipality.getCodeByName"] = [],
+            ["nfeKey.format"] = [],
+            ["nfeKey.getInfo"] = [],
+            ["nfeKey.isValid"] = [],
+            ["nfeKey.parse"] = [],
+            ["nfseKey.getInfo"] = [],
+            ["nfseKey.isValid"] = [],
+            ["nfseKey.parse"] = [],
             ["phone.format"] = [],
             ["phone.generate"] = ["formatted"],
             ["phone.isValid"] = [],
@@ -314,6 +359,12 @@ internal static class Registry
             ["cep.isValid"] = r => Cep.IsValid(Args.Str(r, 0)),
             ["cep.format"] = r => Cep.Format(Args.Str(r, 0)),
             ["cep.generate"] = r => Cep.Generate(new Cep.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
+            ["cest.format"] = r => Cest.Format(Args.Str(r, 0)),
+            ["cest.parse"] = r => Cest.Parse(Args.Str(r, 0)),
+            ["cfop.isValid"] = r => Cfop.IsValid(Args.Str(r, 0)),
+            ["cfop.format"] = r => Cfop.Format(Args.Str(r, 0)),
+            ["cfop.parse"] = r => Cfop.Parse(Args.Str(r, 0)),
+            ["cfop.get"] = r => Cfop.Get(Args.Str(r, 0)),
             ["cid10.isValid"] = r => Cid10.IsValid(Args.Str(r, 0)),
             ["cid10.format"] = r => Cid10.Format(Args.Str(r, 0)),
             ["cid10.parse"] = r => Cid10.Parse(Args.Str(r, 0)),
@@ -336,6 +387,8 @@ internal static class Registry
             ["cpf.parse"] = r => Cpf.Parse(Args.Str(r, 0)),
             ["cpf.generate"] = r => Cpf.Generate(new Cpf.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
             ["cpf.getInfo"] = r => Cpf.GetInfo(Args.Str(r, 0)),
+            ["csosn.isValid"] = r => Csosn.IsValid(Args.Str(r, 0)),
+            ["cst.isValid"] = r => Cst.IsValid(Args.Str(r, 0)),
             ["currency.format"] = r => Currency.Format(Args.Str(r, 0)),
             ["currency.convertToWords"] = r => Currency.ConvertToWords(Args.Str(r, 0), new Currency.ConvertToWordsOptions { Fourteen = Args.Choice<Fourteen>(r, "fourteen", "quatorze") }),
             ["date.isHoliday"] = r => BrDate.IsHoliday(Args.Str(r, 0), new BrDate.IsHolidayOptions { Uf = Args.Text(r, "uf") }),
@@ -358,6 +411,13 @@ internal static class Registry
             ["licensePlate.convertToMercosul"] = r => LicensePlate.ConvertToMercosul(Args.Str(r, 0)),
             ["municipality.getByCode"] = r => Municipality.GetByCode(Args.Str(r, 0)),
             ["municipality.getCodeByName"] = r => Municipality.GetCodeByName(Args.Str(r, 0), Args.Str(r, 1)),
+            ["nfeKey.isValid"] = r => NfeKey.IsValid(Args.Str(r, 0)),
+            ["nfeKey.format"] = r => NfeKey.Format(Args.Str(r, 0)),
+            ["nfeKey.parse"] = r => NfeKey.Parse(Args.Str(r, 0)),
+            ["nfeKey.getInfo"] = r => NfeKey.GetInfo(Args.Str(r, 0)),
+            ["nfseKey.isValid"] = r => NfseKey.IsValid(Args.Str(r, 0)),
+            ["nfseKey.parse"] = r => NfseKey.Parse(Args.Str(r, 0)),
+            ["nfseKey.getInfo"] = r => NfseKey.GetInfo(Args.Str(r, 0)),
             ["phone.isValid"] = r => Phone.IsValid(Args.Str(r, 0)),
             ["phone.format"] = r => Phone.Format(Args.Str(r, 0)),
             ["phone.generate"] = r => Phone.Generate(new Phone.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),

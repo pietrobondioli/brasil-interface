@@ -1,0 +1,8 @@
+module BrasilInterface
+  module Cfop
+    private def self.broken_rule: (value value) -> String
+    private def broken_rule: (value value) -> String
+    SHAPE: Normalise::Shape
+    MASK: String
+  end
+end

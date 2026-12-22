@@ -1,6 +1,6 @@
 # CEST (`cest`)
 
-> Catalog (generated, do not edit): family `tax-and-classification-tables` · `cest.format` (official, read, no contract yet), `cest.get` (official, read, no contract yet), `cest.isValid` (official, read, no contract yet), `cest.parse` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `tax-and-classification-tables` · `cest.format` (official, read), `cest.get` (official, read, no contract yet), `cest.isValid` (official, read, no contract yet), `cest.parse` (official, read)
 
 > The PT-BR text is normative (C-DOC-1). This text must carry the same rule ids as `rules.pt-br.md`.
 

@@ -14,6 +14,8 @@ from tools.codegen.model import HEADER, Domain, Function, KeyTable, RowTable, in
 OUT = "packages/rust/conformance/src/generated.rs"
 CORE = "packages/rust/core/src"
 WIDTH = 100
+# rustfmt lays out the values of a tuple on one line up to 60 columns (fn_call_width), measured with rustfmt 1.9.
+FN_CALL_WIDTH = 60
 # rustfmt keeps a use list on one line up to 98 columns, and an item line of a wrapped list up to 99 (its
 # trailing comma counts against the 100 limit). Measured with rustfmt 1.9, not from its docs.
 USE_ONE_LINE = 98

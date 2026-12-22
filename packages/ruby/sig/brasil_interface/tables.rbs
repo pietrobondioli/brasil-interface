@@ -7,5 +7,6 @@ module BrasilInterface
     MUNICIPALITY_MUNICIPALITIES: Array[[String, String, String]]
     BANK_BANKS: Array[[String, String, String?, String, String, String, String]]
     CID10_CID10: Array[[String, String, String?, String?, String?]]
+    CFOP_CFOP: Array[[String, String, String, String]]
   end
 end

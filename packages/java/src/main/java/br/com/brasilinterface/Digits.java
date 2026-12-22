@@ -33,6 +33,20 @@ final class Digits {
     return r < 2 ? 0 : 11 - r;
   }
 
+  /** Weights 2 to 9 cycling from the right, the last character weighing 2 (NF-e R5, NFS-e R8). */
+  static int[] weightsFromRight(int n) {
+    int[] weights = new int[n];
+    for (int i = 0; i < n; i++) {
+      weights[i] = (n - 1 - i) % 8 + 2;
+    }
+    return weights;
+  }
+
+  /** The check digit of a key body (NF-e R5, NFS-e R8): mod 11 of the weighted sum. */
+  static int keyCheckDigit(String body) {
+    return mod11(weightedSum(body, 0, weightsFromRight(body.length())));
+  }
+
   static boolean allSame(String s) {
     return s.chars().distinct().count() == 1;
   }

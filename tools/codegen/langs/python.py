@@ -189,22 +189,29 @@ def key_table(name: str, table: model.KeyTable) -> list[str]:
     return [f"# {table.rule}", f"{name} = {{", *rows, "}", ""]
 
 
-def cell_lines(cell: object, indent: str) -> list[str]:
-    """Return one cell as source lines at `indent`. A text too long for one line becomes adjacent literals."""
-    one = literal(cell)
-    if len(indent) + len(one) + 1 <= LINE_LENGTH or not isinstance(cell, str):
-        return [f"{indent}{one},"]
-    width = LINE_LENGTH - len(indent) - 3  # two quotes and the comma
-    pieces = [cell[i : i + width] for i in range(0, len(cell), width)]
-    return [*(f"{indent}{literal(p)}" for p in pieces[:-1]), f"{indent}{literal(pieces[-1])},"]
+def split_cell(text: str) -> list[str]:
+    """Return a long text as literals that each fit a line, cut after a space. The value does not change."""
+    pieces: list[str] = []
+    rest = text
+    while len(literal(rest)) > LINE_LENGTH - 14 and (cut := rest.rfind(" ", 0, LINE_LENGTH - 16) + 1) > 0:
+        pieces.append(literal(rest[:cut]))
+        rest = rest[cut:]
+    return [*pieces, literal(rest)]
 
 
-def row_lines(row: str, cells: tuple[object, ...]) -> list[str]:
-    """Return one row of a table: on one line when it fits, else one cell per line."""
-    one = f"    {row}({', '.join(literal(c) for c in cells)}),"
+def row_lines(row: str, cells: list[str | None]) -> list[str]:
+    """Return one row: on one line if it fits, else one cell per line (long cells split by split_cell)."""
+    items = [literal(c) for c in cells]
+    one = f"    {row}({', '.join(items)}),"
     if len(one) <= LINE_LENGTH:
         return [one]
-    return [f"    {row}(", *(line for c in cells for line in cell_lines(c, "        ")), "    ),"]
+    lines = [f"    {row}("]
+    for item, cell in zip(items, cells, strict=True):
+        if len(item) + 9 <= LINE_LENGTH:
+            lines.append(f"        {item},")
+        else:
+            lines += ["        (", *(f"            {piece}" for piece in split_cell(str(cell))), "        ),"]
+    return [*lines, "    ),"]
 
 
 def row_table(name: str, row: str, table: model.RowTable) -> list[str]:
@@ -223,7 +230,7 @@ def row_table(name: str, row: str, table: model.RowTable) -> list[str]:
         "",
         f"# {table.rule}",
         f"{name}: Final[tuple[{row}, ...]] = (",
-        *(line for r in table.rows for line in row_lines(row, tuple(r))),
+        *(line for r in table.rows for line in row_lines(row, r)),
         ")",
         "",
     ]

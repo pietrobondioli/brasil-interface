@@ -288,7 +288,7 @@ def cell_lines(cell: str | None) -> list[str]:
     room = WIDTH - 6  # four spaces of indent, a comma, and a closing bracket's margin
     if cell is None or len(text) <= room:
         return [text]
-    size = WIDTH - 13  # a continuation line: 8 spaces of indent, the quotes and the comma
+    size = WIDTH - 11  # a continuation line: 8 spaces of indent, the quotes and the comma
     chunks: list[str] = []
     rest = cell
     while len(rest) > size:  # cut after a space, so adjacent literals keep a space between them (lint)

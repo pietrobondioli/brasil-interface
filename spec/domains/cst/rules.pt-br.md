@@ -1,6 +1,6 @@
 # CST do ICMS (`cst`)
 
-> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `cst.isValid` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `cst.isValid` (official, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

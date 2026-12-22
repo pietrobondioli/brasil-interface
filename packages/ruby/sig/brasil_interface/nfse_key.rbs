@@ -1,0 +1,21 @@
+module BrasilInterface
+  module NfseKey
+    class NfseKeyInfo < Data
+      attr_reader municipality_code: String
+      attr_reader environment: String
+      attr_reader federal_id_kind: String
+      attr_reader federal_id: String
+      attr_reader number: String
+      attr_reader year_month: String
+      attr_reader series: String
+      attr_reader random_code: String
+      attr_reader check_digit: String
+
+      def self.new: (municipality_code: String, environment: String, federal_id_kind: String, federal_id: String, number: String, year_month: String, series: String, random_code: String, check_digit: String) -> instance
+    end
+
+    def self?.valid?: (value) -> bool
+    def self?.parse: (value) -> String
+    def self?.get_info: (value) -> NfseKeyInfo
+  end
+end

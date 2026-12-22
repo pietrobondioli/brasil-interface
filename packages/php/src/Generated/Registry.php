@@ -11,12 +11,16 @@ use BrasilInterface\Boleto;
 use BrasilInterface\Caepf;
 use BrasilInterface\Cei;
 use BrasilInterface\Cep;
+use BrasilInterface\Cest;
+use BrasilInterface\Cfop;
 use BrasilInterface\Cid10;
 use BrasilInterface\Cnh;
 use BrasilInterface\Cno;
 use BrasilInterface\Cnpj;
 use BrasilInterface\Cns;
 use BrasilInterface\Cpf;
+use BrasilInterface\Csosn;
+use BrasilInterface\Cst;
 use BrasilInterface\Currency;
 use BrasilInterface\Date;
 use BrasilInterface\Email;
@@ -25,6 +29,8 @@ use BrasilInterface\Ie;
 use BrasilInterface\LegalProcess;
 use BrasilInterface\LicensePlate;
 use BrasilInterface\Municipality;
+use BrasilInterface\NfeKey;
+use BrasilInterface\NfseKey;
 use BrasilInterface\Phone;
 use BrasilInterface\Pis;
 use BrasilInterface\PixCode;
@@ -56,6 +62,12 @@ final class Registry
             'cep.isValid' => Cep::isValid(self::argText('cep.isValid', 'value', $args[0])),
             'cep.format' => Cep::format(self::argText('cep.format', 'value', $args[0])),
             'cep.generate' => Cep::generate(formatted: self::flag('cep.generate', $options, 'formatted', false)),
+            'cest.format' => Cest::format(self::argText('cest.format', 'value', $args[0])),
+            'cest.parse' => Cest::parse(self::argText('cest.parse', 'value', $args[0])),
+            'cfop.isValid' => Cfop::isValid(self::argText('cfop.isValid', 'value', $args[0])),
+            'cfop.format' => Cfop::format(self::argText('cfop.format', 'value', $args[0])),
+            'cfop.parse' => Cfop::parse(self::argText('cfop.parse', 'value', $args[0])),
+            'cfop.get' => Cfop::get(self::argText('cfop.get', 'value', $args[0])),
             'cid10.isValid' => Cid10::isValid(self::argText('cid10.isValid', 'value', $args[0])),
             'cid10.format' => Cid10::format(self::argText('cid10.format', 'value', $args[0])),
             'cid10.parse' => Cid10::parse(self::argText('cid10.parse', 'value', $args[0])),
@@ -78,6 +90,8 @@ final class Registry
             'cpf.parse' => Cpf::parse(self::argText('cpf.parse', 'value', $args[0])),
             'cpf.generate' => Cpf::generate(formatted: self::flag('cpf.generate', $options, 'formatted', false)),
             'cpf.getInfo' => Cpf::getInfo(self::argText('cpf.getInfo', 'value', $args[0])),
+            'csosn.isValid' => Csosn::isValid(self::argText('csosn.isValid', 'value', $args[0])),
+            'cst.isValid' => Cst::isValid(self::argText('cst.isValid', 'value', $args[0])),
             'currency.format' => Currency::format(self::argText('currency.format', 'value', $args[0])),
             'currency.convertToWords' => Currency::convertToWords(self::argText('currency.convertToWords', 'value', $args[0]), fourteen: \BrasilInterface\Fourteen::tryFrom(self::text('currency.convertToWords', $options, 'fourteen', 'quatorze')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('currency.convertToWords', 'fourteen', 'C-OPT-2', 'fourteen is not a known value')),
             'date.isHoliday' => Date::isHoliday(self::argText('date.isHoliday', 'date', $args[0]), uf: self::optionalText('date.isHoliday', $options, 'uf', null)),
@@ -100,6 +114,13 @@ final class Registry
             'licensePlate.convertToMercosul' => LicensePlate::convertToMercosul(self::argText('licensePlate.convertToMercosul', 'value', $args[0])),
             'municipality.getByCode' => Municipality::getByCode(self::argText('municipality.getByCode', 'code', $args[0])),
             'municipality.getCodeByName' => Municipality::getCodeByName(self::argText('municipality.getCodeByName', 'name', $args[0]), self::argText('municipality.getCodeByName', 'uf', $args[1])),
+            'nfeKey.isValid' => NfeKey::isValid(self::argText('nfeKey.isValid', 'value', $args[0])),
+            'nfeKey.format' => NfeKey::format(self::argText('nfeKey.format', 'value', $args[0])),
+            'nfeKey.parse' => NfeKey::parse(self::argText('nfeKey.parse', 'value', $args[0])),
+            'nfeKey.getInfo' => NfeKey::getInfo(self::argText('nfeKey.getInfo', 'value', $args[0])),
+            'nfseKey.isValid' => NfseKey::isValid(self::argText('nfseKey.isValid', 'value', $args[0])),
+            'nfseKey.parse' => NfseKey::parse(self::argText('nfseKey.parse', 'value', $args[0])),
+            'nfseKey.getInfo' => NfseKey::getInfo(self::argText('nfseKey.getInfo', 'value', $args[0])),
             'phone.isValid' => Phone::isValid(self::argText('phone.isValid', 'value', $args[0])),
             'phone.format' => Phone::format(self::argText('phone.format', 'value', $args[0])),
             'phone.generate' => Phone::generate(formatted: self::flag('phone.generate', $options, 'formatted', false)),
@@ -142,6 +163,12 @@ final class Registry
         'cep.format' => [],
         'cep.generate' => ['formatted'],
         'cep.isValid' => [],
+        'cest.format' => [],
+        'cest.parse' => [],
+        'cfop.format' => [],
+        'cfop.get' => [],
+        'cfop.isValid' => [],
+        'cfop.parse' => [],
         'cid10.format' => [],
         'cid10.get' => [],
         'cid10.isValid' => [],
@@ -164,6 +191,8 @@ final class Registry
         'cpf.getInfo' => [],
         'cpf.isValid' => [],
         'cpf.parse' => [],
+        'csosn.isValid' => [],
+        'cst.isValid' => [],
         'currency.convertToWords' => ['fourteen'],
         'currency.format' => [],
         'date.getHolidays' => ['uf'],
@@ -186,6 +215,13 @@ final class Registry
         'licensePlate.isValid' => [],
         'municipality.getByCode' => [],
         'municipality.getCodeByName' => [],
+        'nfeKey.format' => [],
+        'nfeKey.getInfo' => [],
+        'nfeKey.isValid' => [],
+        'nfeKey.parse' => [],
+        'nfseKey.getInfo' => [],
+        'nfseKey.isValid' => [],
+        'nfseKey.parse' => [],
         'phone.format' => [],
         'phone.generate' => ['formatted'],
         'phone.isValid' => [],

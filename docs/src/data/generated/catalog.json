@@ -6717,6 +6717,1786 @@
       ]
     },
     {
+      "id": "cest",
+      "package": "core",
+      "title": {
+        "pt-BR": "CEST",
+        "en": "CEST"
+      },
+      "summary": {
+        "pt-BR": "CEST: 7 dígitos, exibido como SS.III.SS. Formata e normaliza a forma; a validade do item depende da tabela de itens em vigor, que ainda não foi construída.",
+        "en": "CEST: 7 digits, shown as SS.III.SS. Formats and normalises the shape; whether an item is valid depends on the table of items in force, which is not built yet."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cest/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/cest.json",
+      "functions": [
+        {
+          "id": "cest.format",
+          "domain": "cest",
+          "op": "format",
+          "slug": "cest/format",
+          "kind": "format",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "format",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Formata como SS.III.SS.",
+            "en": "Formats as SS.III.SS."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "conv-icms-142-2018",
+              "title": "Convênio ICMS 142/2018 (CEST)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cest.R1",
+              "anchor": "cest-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 7 dígitos ASCII",
+                "en": "After normalisation the value has 7 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "conv-icms-142-2018",
+                  "locator": "cláusula sexta, IV: \"composto por 7 (sete) dígitos\"",
+                  "status": "read",
+                  "title": "Convênio ICMS 142/2018 (CEST)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cest.R2",
+              "anchor": "cest-r2",
+              "text": {
+                "pt-BR": "Posições 1 e 2: segmento do bem. Posições 3 a 5: item dentro do segmento. Posições 6 e 7: especificação do item",
+                "en": "Positions 1 and 2: segment of the good. Positions 3 to 5: item within the segment. Positions 6 and 7: specification of the item"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "conv-icms-142-2018",
+                  "locator": "cláusula sexta, IV, alíneas a a c",
+                  "status": "read",
+                  "title": "Convênio ICMS 142/2018 (CEST)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cest.R3",
+              "anchor": "cest-r3",
+              "text": {
+                "pt-BR": "Os separadores são o ponto e o espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are the dot and the ASCII space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cest.R7",
+              "anchor": "cest-r7",
+              "text": {
+                "pt-BR": "`format` devolve `SS.III.SS` a partir de um valor que satisfaz R1 e R3. Não confere a lista de segmentos nem os itens em vigor (C-SIG-2)",
+                "en": "`format` returns `SS.III.SS` from a value that satisfies R1 and R3. It does not check the list of segments or the items in force (C-SIG-2)"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "conv-icms-142-2018",
+                  "locator": "forma `01.001.00` nos anexos",
+                  "status": "read",
+                  "title": "Convênio ICMS 142/2018 (CEST)",
+                  "tier": 1
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cest.format(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cest.format(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cest.format(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cest::format($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cest.Format(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cest.Format(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cest::format(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cest.format(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cest.format(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cest.format(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cest format <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cest } from \"@brasil-interface/core\";\n\ncest.format(\"0100100\"); // \"01.001.00\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cest\n\ncest.format(\"0100100\")  # \"01.001.00\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cest;\n\nCest.format(\"0100100\"); // \"01.001.00\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cest;\n\nCest::format(\"0100100\"); // \"01.001.00\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCest.Format(\"0100100\"); // \"01.001.00\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cest\"\n\ncest.Format(\"0100100\")  // \"01.001.00\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cest;\n\ncest::format(\"0100100\")  // \"01.001.00\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cest.format(\"0100100\")  # => \"01.001.00\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cest.dart' as cest;\n\ncest.format(\"0100100\"); // \"01.001.00\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cest\n\nCest.format(\"0100100\")  # \"01.001.00\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cest format 0100100 --json\n# \"01.001.00\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"0100100\""
+              ],
+              "options": null,
+              "result": "\"01.001.00\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\" 01 001 00 \""
+              ],
+              "options": null,
+              "result": "\"01.001.00\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"99.999.99\""
+              ],
+              "options": null,
+              "result": "\"99.999.99\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"01.001.0\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"01.001.0A\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"０１.００１.００\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "cest.parse",
+          "domain": "cest",
+          "op": "parse",
+          "slug": "cest/parse",
+          "kind": "parse",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "parse",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Devolve a forma canônica de 7 dígitos.",
+            "en": "Returns the 7-digit canonical form."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "conv-icms-142-2018",
+              "title": "Convênio ICMS 142/2018 (CEST)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cest.R1",
+              "anchor": "cest-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 7 dígitos ASCII",
+                "en": "After normalisation the value has 7 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "conv-icms-142-2018",
+                  "locator": "cláusula sexta, IV: \"composto por 7 (sete) dígitos\"",
+                  "status": "read",
+                  "title": "Convênio ICMS 142/2018 (CEST)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cest.R2",
+              "anchor": "cest-r2",
+              "text": {
+                "pt-BR": "Posições 1 e 2: segmento do bem. Posições 3 a 5: item dentro do segmento. Posições 6 e 7: especificação do item",
+                "en": "Positions 1 and 2: segment of the good. Positions 3 to 5: item within the segment. Positions 6 and 7: specification of the item"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "conv-icms-142-2018",
+                  "locator": "cláusula sexta, IV, alíneas a a c",
+                  "status": "read",
+                  "title": "Convênio ICMS 142/2018 (CEST)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cest.R3",
+              "anchor": "cest-r3",
+              "text": {
+                "pt-BR": "Os separadores são o ponto e o espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are the dot and the ASCII space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cest.R8",
+              "anchor": "cest-r8",
+              "text": {
+                "pt-BR": "`parse` devolve a forma canônica (7 dígitos) de um valor que satisfaz R1 e R3. Não confere a lista de segmentos nem os itens em vigor (C-SIG-2)",
+                "en": "`parse` returns the canonical form (7 digits) of a value that satisfies R1 and R3. It does not check the list of segments or the items in force (C-SIG-2)"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cest.parse(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cest.parse(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cest.parse(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cest::parse($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cest.Parse(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cest.Parse(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cest::parse(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cest.parse(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cest.parse(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cest.parse(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cest parse <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cest } from \"@brasil-interface/core\";\n\ncest.parse(\"0100100\"); // \"0100100\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cest\n\ncest.parse(\"0100100\")  # \"0100100\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cest;\n\nCest.parse(\"0100100\"); // \"0100100\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cest;\n\nCest::parse(\"0100100\"); // \"0100100\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCest.Parse(\"0100100\"); // \"0100100\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cest\"\n\ncest.Parse(\"0100100\")  // \"0100100\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cest;\n\ncest::parse(\"0100100\")  // \"0100100\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cest.parse(\"0100100\")  # => \"0100100\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cest.dart' as cest;\n\ncest.parse(\"0100100\"); // \"0100100\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cest\n\nCest.parse(\"0100100\")  # \"0100100\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cest parse 0100100 --json\n# \"0100100\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"01.001.00\""
+              ],
+              "options": null,
+              "result": "\"0100100\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"0100100\""
+              ],
+              "options": null,
+              "result": "\"0100100\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\" 01 001 00 \""
+              ],
+              "options": null,
+              "result": "\"0100100\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"27.000.00\""
+              ],
+              "options": null,
+              "result": "\"2700000\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"01.001.0\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cfop",
+      "package": "core",
+      "title": {
+        "pt-BR": "CFOP",
+        "en": "CFOP"
+      },
+      "summary": {
+        "pt-BR": "CFOP: código fiscal de operações e prestações, 4 dígitos, exibido como X.XXX. Os 619 códigos do Anexo II do Convênio s/nº de 15/12/1970 (CONFAZ).",
+        "en": "CFOP: fiscal code for operations and services, 4 digits, shown as X.XXX. The 619 codes of Annex II of the Convênio s/nº of 15/12/1970 (CONFAZ)."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cfop/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/cfop.json",
+      "functions": [
+        {
+          "id": "cfop.isValid",
+          "domain": "cfop",
+          "op": "isValid",
+          "slug": "cfop/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor é um dos 619 códigos do CFOP.",
+            "en": "Tells whether the value is one of the 619 CFOP codes."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "confaz-cfop-1-6-24",
+              "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cfop.R1",
+              "anchor": "cfop-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 4 dígitos ASCII",
+                "en": "After normalisation the value has 4 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cfop-1-6-24",
+                  "locator": "Anexo II (códigos `X.XXX`)",
+                  "status": "read",
+                  "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cfop.R2",
+              "anchor": "cfop-r2",
+              "text": {
+                "pt-BR": "Os separadores são o ponto e o espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are the dot and the ASCII space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cfop.R3",
+              "anchor": "cfop-r3",
+              "text": {
+                "pt-BR": "Um valor é válido quando, depois de R1 e R2, é um dos 619 códigos da tabela, isto é, uma linha com nota de código (\"Classificam-se neste código\"). As 76 linhas de grupo (por exemplo `1.100` e `5.900`, com nota \"Classificam-se neste grupo\") não são códigos (DEC-112)",
+                "en": "A value is valid when, after R1 and R2, it is one of the 619 codes of the table, that is a row with a code note (\"Classificam-se neste código\"). The 76 group rows (for example `1.100` and `5.900`, with the note \"Classificam-se neste grupo\") are not codes (DEC-112)"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cfop-1-6-24",
+                  "locator": "Anexo II, nota sob cada linha",
+                  "status": "read",
+                  "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+                  "tier": 1
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cfop.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cfop.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cfop.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cfop::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cfop.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cfop.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cfop::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cfop.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cfop.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cfop.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cfop is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cfop } from \"@brasil-interface/core\";\n\ncfop.isValid(\"5102\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cfop\n\ncfop.is_valid(\"5102\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cfop;\n\nCfop.isValid(\"5102\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cfop;\n\nCfop::isValid(\"5102\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCfop.IsValid(\"5102\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cfop\"\n\ncfop.IsValid(\"5102\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cfop;\n\ncfop::is_valid(\"5102\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cfop.valid?(\"5102\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cfop.dart' as cfop;\n\ncfop.isValid(\"5102\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cfop\n\nCfop.valid?(\"5102\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cfop is-valid 5102 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"5.102\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1.101\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"5.949\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1.255\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1.100\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"5.900\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"4.102\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"9.102\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"5.99\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"5.9999\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"5102\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\" 5 102 \""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"5,102\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"５.１０２\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        },
+        {
+          "id": "cfop.format",
+          "domain": "cfop",
+          "op": "format",
+          "slug": "cfop/format",
+          "kind": "format",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "format",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Formata como X.XXX.",
+            "en": "Formats as X.XXX."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "confaz-cfop-1-6-24",
+              "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cfop.R1",
+              "anchor": "cfop-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 4 dígitos ASCII",
+                "en": "After normalisation the value has 4 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cfop-1-6-24",
+                  "locator": "Anexo II (códigos `X.XXX`)",
+                  "status": "read",
+                  "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cfop.R2",
+              "anchor": "cfop-r2",
+              "text": {
+                "pt-BR": "Os separadores são o ponto e o espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are the dot and the ASCII space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cfop.R6",
+              "anchor": "cfop-r6",
+              "text": {
+                "pt-BR": "`format` devolve `X.XXX` a partir de um valor que satisfaz R1 e R2. Não confere R3 (C-SIG-2)",
+                "en": "`format` returns `X.XXX` from a value that satisfies R1 and R2. It does not check R3 (C-SIG-2)"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cfop-1-6-24",
+                  "locator": "forma de exibição `X.XXX`",
+                  "status": "read",
+                  "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+                  "tier": 1
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cfop.format(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cfop.format(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cfop.format(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cfop::format($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cfop.Format(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cfop.Format(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cfop::format(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cfop.format(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cfop.format(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cfop.format(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cfop format <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cfop } from \"@brasil-interface/core\";\n\ncfop.format(\"5102\"); // \"5.102\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cfop\n\ncfop.format(\"5102\")  # \"5.102\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cfop;\n\nCfop.format(\"5102\"); // \"5.102\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cfop;\n\nCfop::format(\"5102\"); // \"5.102\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCfop.Format(\"5102\"); // \"5.102\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cfop\"\n\ncfop.Format(\"5102\")  // \"5.102\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cfop;\n\ncfop::format(\"5102\")  // \"5.102\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cfop.format(\"5102\")  # => \"5.102\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cfop.dart' as cfop;\n\ncfop.format(\"5102\"); // \"5.102\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cfop\n\nCfop.format(\"5102\")  # \"5.102\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cfop format 5102 --json\n# \"5.102\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"5102\""
+              ],
+              "options": null,
+              "result": "\"5.102\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\" 5 102 \""
+              ],
+              "options": null,
+              "result": "\"5.102\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"9102\""
+              ],
+              "options": null,
+              "result": "\"9.102\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"510\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"5x02\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "cfop.parse",
+          "domain": "cfop",
+          "op": "parse",
+          "slug": "cfop/parse",
+          "kind": "parse",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "parse",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Devolve a forma canônica de 4 dígitos.",
+            "en": "Returns the 4-digit canonical form."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "confaz-cfop-1-6-24",
+              "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cfop.R1",
+              "anchor": "cfop-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 4 dígitos ASCII",
+                "en": "After normalisation the value has 4 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cfop-1-6-24",
+                  "locator": "Anexo II (códigos `X.XXX`)",
+                  "status": "read",
+                  "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cfop.R2",
+              "anchor": "cfop-r2",
+              "text": {
+                "pt-BR": "Os separadores são o ponto e o espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are the dot and the ASCII space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cfop.R7",
+              "anchor": "cfop-r7",
+              "text": {
+                "pt-BR": "`parse` devolve a forma canônica (4 dígitos) de um valor que satisfaz R1 e R2. Não confere R3 (C-SIG-2)",
+                "en": "`parse` returns the canonical form (4 digits) of a value that satisfies R1 and R2. It does not check R3 (C-SIG-2)"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cfop.parse(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cfop.parse(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cfop.parse(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cfop::parse($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cfop.Parse(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cfop.Parse(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cfop::parse(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cfop.parse(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cfop.parse(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cfop.parse(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cfop parse <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cfop } from \"@brasil-interface/core\";\n\ncfop.parse(\"5.102\"); // \"5102\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cfop\n\ncfop.parse(\"5.102\")  # \"5102\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cfop;\n\nCfop.parse(\"5.102\"); // \"5102\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cfop;\n\nCfop::parse(\"5.102\"); // \"5102\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCfop.Parse(\"5.102\"); // \"5102\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cfop\"\n\ncfop.Parse(\"5.102\")  // \"5102\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cfop;\n\ncfop::parse(\"5.102\")  // \"5102\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cfop.parse(\"5.102\")  # => \"5102\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cfop.dart' as cfop;\n\ncfop.parse(\"5.102\"); // \"5102\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cfop\n\nCfop.parse(\"5.102\")  # \"5102\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cfop parse 5.102 --json\n# \"5102\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"5.102\""
+              ],
+              "options": null,
+              "result": "\"5102\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"9.102\""
+              ],
+              "options": null,
+              "result": "\"9102\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"5.9999\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "cfop.get",
+          "domain": "cfop",
+          "op": "get",
+          "slug": "cfop/get",
+          "kind": "lookup",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "lookup",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Registro do código CFOP: forma X.XXX, descrição em vigor, sentido (entrada ou saída) e destino. none se a chave não é um dos 619 códigos.",
+            "en": "CFOP code record: X.XXX form, wording in force, direction (in or out) and destination. none if the key is not one of the 619 codes."
+          },
+          "returns": "optional<record<CfopInfo>>",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "confaz-cfop-1-6-24",
+              "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cfop.R1",
+              "anchor": "cfop-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 4 dígitos ASCII",
+                "en": "After normalisation the value has 4 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cfop-1-6-24",
+                  "locator": "Anexo II (códigos `X.XXX`)",
+                  "status": "read",
+                  "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cfop.R2",
+              "anchor": "cfop-r2",
+              "text": {
+                "pt-BR": "Os separadores são o ponto e o espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are the dot and the ASCII space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cfop.R3",
+              "anchor": "cfop-r3",
+              "text": {
+                "pt-BR": "Um valor é válido quando, depois de R1 e R2, é um dos 619 códigos da tabela, isto é, uma linha com nota de código (\"Classificam-se neste código\"). As 76 linhas de grupo (por exemplo `1.100` e `5.900`, com nota \"Classificam-se neste grupo\") não são códigos (DEC-112)",
+                "en": "A value is valid when, after R1 and R2, it is one of the 619 codes of the table, that is a row with a code note (\"Classificam-se neste código\"). The 76 group rows (for example `1.100` and `5.900`, with the note \"Classificam-se neste grupo\") are not codes (DEC-112)"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cfop-1-6-24",
+                  "locator": "Anexo II, nota sob cada linha",
+                  "status": "read",
+                  "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cfop.R4",
+              "anchor": "cfop-r4",
+              "text": {
+                "pt-BR": "`get` devolve o registro do código: `code` na forma `X.XXX`, `description` (a redação em vigor), `direction` (`inbound` ou `outbound`, pelo primeiro dígito: 1, 2 e 3 entram; 5, 6 e 7 saem) e `destination` (`state`, `otherStates` ou `abroad`, pelo primeiro dígito: 1 e 5 para o Estado; 2 e 6 para outros Estados; 3 e 7 para o exterior). Devolve `none` quando R3 não vale (C-NULL-1)",
+                "en": "`get` returns the code's record: `code` in the `X.XXX` form, `description` (the wording in force), `direction` (`inbound` or `outbound`, from the first digit: 1, 2 and 3 come in; 5, 6 and 7 go out) and `destination` (`state`, `otherStates` or `abroad`, from the first digit: 1 and 5 within the State; 2 and 6 other States; 3 and 7 abroad). It returns `none` when R3 does not hold (C-NULL-1)"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cfop-1-6-24",
+                  "locator": "títulos de grupo `1.000`, `2.000`, `3.000`, `5.000`, `6.000`, `7.000`",
+                  "status": "read",
+                  "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cfop.R5",
+              "anchor": "cfop-r5",
+              "text": {
+                "pt-BR": "Quando um código tem duas redações, vale a em vigor. Hoje isso ocorre com o `7.667`: a redação do Ajuste SINIEF 39/25, a partir de 01.02.26, é \"Saída de combustíveis ou lubrificantes a consumidor ou usuário final\"",
+                "en": "When a code has two wordings, the one in force counts. Today this applies to `7.667`: the wording of Ajuste SINIEF 39/25, effective 01.02.26, is \"Saída de combustíveis ou lubrificantes a consumidor ou usuário final\""
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cfop-1-6-24",
+                  "locator": "nota de alteração do `7.667` (Ajuste SINIEF 39/25)",
+                  "status": "read",
+                  "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+                  "tier": 1
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cfop.get(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cfop.get(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cfop.get(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cfop::get($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cfop.Get(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cfop.Get(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cfop::get(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cfop.get(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cfop.get(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cfop.get(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cfop get <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cfop } from \"@brasil-interface/core\";\n\ncfop.get(\"\"); // null"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cfop\n\ncfop.get(\"\")  # null"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cfop;\n\nCfop.get(\"\"); // null"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cfop;\n\nCfop::get(\"\"); // null"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCfop.Get(\"\"); // null"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cfop\"\n\ncfop.Get(\"\")  // null"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cfop;\n\ncfop::get(\"\")  // null"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cfop.get(\"\")  # => null"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cfop.dart' as cfop;\n\ncfop.get(\"\"); // null"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cfop\n\nCfop.get(\"\")  # null"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cfop get \"\" --json\n# null"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"1.101\""
+              ],
+              "options": null,
+              "result": "{\"code\": \"1.101\", \"description\": \"Compra para industrialização ou produção rural.\", \"direction\": \"inbound\", \"destination\": \"state\"}",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"5102\""
+              ],
+              "options": null,
+              "result": "{\"code\": \"5.102\", \"description\": \"Venda de mercadoria adquirida ou recebida de terceiros, ou qualquer venda de mercadoria efetuada pelo MEI com exceção das saídas classificadas nos códigos 5.501, 5.502, 5.504 e 5.505.\", \"direction\": \"outbound\", \"destination\": \"state\"}",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"7.667\""
+              ],
+              "options": null,
+              "result": "{\"code\": \"7.667\", \"description\": \"Saída de combustíveis ou lubrificantes a consumidor ou usuário final.\", \"direction\": \"outbound\", \"destination\": \"abroad\"}",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1.100\""
+              ],
+              "options": null,
+              "result": "null",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"4102\""
+              ],
+              "options": null,
+              "result": "null",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "null",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "cid10",
       "package": "core",
       "title": {
@@ -14064,6 +15844,794 @@
               ],
               "options": null,
               "result": "{\"fiscalRegion\": \"8\", \"states\": []}",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "csosn",
+      "package": "core",
+      "title": {
+        "pt-BR": "CSOSN",
+        "en": "Simples Nacional CSOSN"
+      },
+      "summary": {
+        "pt-BR": "CSOSN: código de situação da operação no Simples Nacional, 3 dígitos. Confere se o código é um dos 10 do Anexo III-A.",
+        "en": "CSOSN: operation code for Simples Nacional, 3 digits. Checks whether the code is one of the 10 of Annex III-A."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/csosn/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/csosn.json",
+      "functions": [
+        {
+          "id": "csosn.isValid",
+          "domain": "csosn",
+          "op": "isValid",
+          "slug": "csosn/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor é um dos 10 códigos CSOSN do Anexo III-A.",
+            "en": "Tells whether the value is one of the 10 CSOSN codes of Annex III-A."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "confaz-cvsn-1970",
+              "title": "Convênio s/nº de 15/12/1970 (consolidated)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "csosn.R1",
+              "anchor": "csosn-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 3 dígitos ASCII",
+                "en": "After normalisation the value has 3 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cvsn-1970",
+                  "locator": "Anexo III-A, código de 3 dígitos",
+                  "status": "read",
+                  "title": "Convênio s/nº de 15/12/1970 (consolidated)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "csosn.R2",
+              "anchor": "csosn-r2",
+              "text": {
+                "pt-BR": "Só o espaço ASCII nas pontas é aparado (C-NORM-2). Qualquer outro caractere, inclusive espaço no meio, torna o valor inválido",
+                "en": "Only the ASCII space at the ends is trimmed (C-NORM-2). Any other character, including a space inside the value, makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "csosn.R3",
+              "anchor": "csosn-r3",
+              "text": {
+                "pt-BR": "O valor é um dos 10 códigos do Anexo III-A: 101, 102, 103, 201, 202, 203, 300, 400, 500, 900",
+                "en": "The value is one of the 10 codes of Annex III-A: 101, 102, 103, 201, 202, 203, 300, 400, 500, 900"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cvsn-1970",
+                  "locator": "Anexo III-A, tabela de códigos",
+                  "status": "read",
+                  "title": "Convênio s/nº de 15/12/1970 (consolidated)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "csosn.R5",
+              "anchor": "csosn-r5",
+              "text": {
+                "pt-BR": "`isValid` é verdadeiro quando R1 a R3 valem. R4 é regra de uso, fora de `isValid`",
+                "en": "`isValid` is true when R1 to R3 hold. R4 is a use rule, outside `isValid`"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "csosn.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "csosn.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Csosn.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Csosn::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Csosn.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "csosn.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "csosn::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Csosn.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "csosn.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Csosn.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili csosn is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { csosn } from \"@brasil-interface/core\";\n\ncsosn.isValid(\"101\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import csosn\n\ncsosn.is_valid(\"101\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Csosn;\n\nCsosn.isValid(\"101\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Csosn;\n\nCsosn::isValid(\"101\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCsosn.IsValid(\"101\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/csosn\"\n\ncsosn.IsValid(\"101\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::csosn;\n\ncsosn::is_valid(\"101\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Csosn.valid?(\"101\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/csosn.dart' as csosn;\n\ncsosn.isValid(\"101\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Csosn\n\nCsosn.valid?(\"101\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili csosn is-valid 101 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"101\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"900\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"500\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"102\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"104\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"000\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"012\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1001\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"10\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"A01\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1 01\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\" 101 \""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cst",
+      "package": "core",
+      "title": {
+        "pt-BR": "CST do ICMS",
+        "en": "ICMS CST"
+      },
+      "summary": {
+        "pt-BR": "CST do ICMS: 3 dígitos na forma ABB (origem, da Tabela A, e tributação, da Tabela B). Confere a forma e as duas tabelas em vigor.",
+        "en": "ICMS CST: 3 digits in the form ABB (origin, from Table A, and taxation, from Table B). Checks the shape and the two tables in force."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cst/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/cst.json",
+      "functions": [
+        {
+          "id": "cst.isValid",
+          "domain": "cst",
+          "op": "isValid",
+          "slug": "cst/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor é um CST do ICMS válido: origem da Tabela A e tributação da Tabela B em vigor.",
+            "en": "Tells whether the value is a valid ICMS CST: an origin from Table A and a taxation from Table B in force."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "confaz-cvsn-1970",
+              "title": "Convênio s/nº de 15/12/1970 (consolidated)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cst.R1",
+              "anchor": "cst-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 3 dígitos ASCII",
+                "en": "After normalisation the value has 3 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cvsn-1970",
+                  "locator": "Anexo I, Nota Explicativa 1: \"três dígitos na forma ABB\"",
+                  "status": "read",
+                  "title": "Convênio s/nº de 15/12/1970 (consolidated)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cst.R2",
+              "anchor": "cst-r2",
+              "text": {
+                "pt-BR": "Só o espaço ASCII nas pontas é aparado (C-NORM-2). Qualquer outro caractere, inclusive espaço no meio, torna o valor inválido",
+                "en": "Only the ASCII space at the ends is trimmed (C-NORM-2). Any other character, including a space inside the value, makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cst.R3",
+              "anchor": "cst-r3",
+              "text": {
+                "pt-BR": "O primeiro dígito (A) é de 0 a 8, pela Tabela A em vigor: 0 nacional, exceto os códigos 3, 4, 5 e 8; 1 estrangeira, importação direta, exceto a do código 6; 2 estrangeira, adquirida no mercado interno, exceto a do código 7; 3 nacional, conteúdo de importação acima de 40% e até 70%; 4 nacional, produzida por processos produtivos básicos; 5 nacional, conteúdo de importação até 40%; 6 estrangeira, importação direta, sem similar nacional, constante em lista da CAMEX; 7 estrangeira, adquirida no mercado interno, sem similar nacional, constante em lista da CAMEX; 8 nacional, conteúdo de importação acima de 70%",
+                "en": "The first digit (A) is from 0 to 8, by Table A in force: 0 national, except those in codes 3, 4, 5 and 8; 1 foreign, direct import, except the one in code 6; 2 foreign, bought in the domestic market, except the one in code 7; 3 national, import content above 40% and up to 70%; 4 national, made under the basic production processes; 5 national, import content up to 40%; 6 foreign, direct import, without domestic similar, on the CAMEX list; 7 foreign, bought in the domestic market, without domestic similar, on the CAMEX list; 8 national, import content above 70%"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cvsn-1970",
+                  "locator": "Anexo I, Tabela A (redação dada pelo Ajuste SINIEF 15/13 e posteriores)",
+                  "status": "read",
+                  "title": "Convênio s/nº de 15/12/1970 (consolidated)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cst.R4",
+              "anchor": "cst-r4",
+              "text": {
+                "pt-BR": "Os dois últimos dígitos (BB) são um dos 15 códigos da Tabela B em vigor: 00, 02, 10, 15, 20, 30, 40, 41, 50, 51, 53, 60, 61, 70, 90. Os códigos 12, 13, 52, 72 e 74 foram revogados pelo Ajuste SINIEF 20/24, a partir de 09.07.24. As cópias \"sem efeitos\" e o bloco do Ajuste SINIEF 11/19 \"sem efeitos\" não entram",
+                "en": "The last two digits (BB) are one of the 15 codes of Table B in force: 00, 02, 10, 15, 20, 30, 40, 41, 50, 51, 53, 60, 61, 70, 90. Codes 12, 13, 52, 72 and 74 were revoked by Ajuste SINIEF 20/24, from 09.07.24. The \"sem efeitos\" copies and the Ajuste SINIEF 11/19 block marked \"sem efeitos\" do not count"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "confaz-cvsn-1970",
+                  "locator": "Anexo I, Tabela B (redação dada pelo Ajuste SINIEF 39/23, efeitos a partir de 01.12.23, e notas de revogação)",
+                  "status": "read",
+                  "title": "Convênio s/nº de 15/12/1970 (consolidated)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cst.R5",
+              "anchor": "cst-r5",
+              "text": {
+                "pt-BR": "`isValid` é verdadeiro quando R1 a R4 valem. Não há outra regra de validade para o CST",
+                "en": "`isValid` is true when R1 to R4 hold. There is no other validity rule for the CST"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cst.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cst.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cst.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cst::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cst.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cst.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cst::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cst.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cst.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cst.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cst is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cst } from \"@brasil-interface/core\";\n\ncst.isValid(\"000\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cst\n\ncst.is_valid(\"000\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cst;\n\nCst.isValid(\"000\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cst;\n\nCst::isValid(\"000\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCst.IsValid(\"000\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cst\"\n\ncst.IsValid(\"000\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cst;\n\ncst::is_valid(\"000\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cst.valid?(\"000\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cst.dart' as cst;\n\ncst.isValid(\"000\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cst\n\nCst.valid?(\"000\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cst is-valid 000 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"000\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"102\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"590\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"500\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"051\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"012\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"052\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"074\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"101\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"900\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"930\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"00\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"0000\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"A00\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"0 00\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\" 590 \""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
               "isError": false,
               "sourceKind": "convention",
               "curated": false
@@ -27181,6 +29749,2429 @@
               "isError": false,
               "sourceKind": "convention",
               "curated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nfeKey",
+      "package": "core",
+      "title": {
+        "pt-BR": "Chave de acesso da NF-e",
+        "en": "NF-e access key"
+      },
+      "summary": {
+        "pt-BR": "Chave de 44 caracteres de NF-e, NFC-e e demais documentos do ENCAT: 43 posições e um dígito verificador. Desde julho de 2026, os 12 primeiros caracteres da raiz do CNPJ do emitente podem ser letras.",
+        "en": "44-character access key of NF-e, NFC-e and the other ENCAT documents: 43 positions and one check digit. From July 2026 the first 12 characters of the issuer CNPJ root may be letters."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/nfeKey/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/nfeKey.json",
+      "functions": [
+        {
+          "id": "nfeKey.isValid",
+          "domain": "nfeKey",
+          "op": "isValid",
+          "slug": "nfekey/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor é uma chave de acesso de NF-e válida.",
+            "en": "Tells whether the value is a valid NF-e access key."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "nfe-ntcj-2025-001",
+              "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "nfeKey.R1",
+              "anchor": "nfekey-r1",
+              "text": {
+                "pt-BR": "Depois da normalização o valor tem exatamente 44 caracteres",
+                "en": "After normalisation the value is exactly 44 characters"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "nfe-ntcj-2025-001",
+                  "locator": "§5 (44 posições); C-NORM-7",
+                  "status": "read",
+                  "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "nfeKey.R2",
+              "anchor": "nfekey-r2",
+              "text": {
+                "pt-BR": "O único separador é o espaço ASCII. Qualquer outro caractere torna o valor inválido",
+                "en": "The only separator is the ASCII space. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "nfeKey.R3",
+              "anchor": "nfekey-r3",
+              "text": {
+                "pt-BR": "Letras ASCII viram maiúsculas antes de qualquer outra verificação",
+                "en": "ASCII letters fold to upper case before any other check"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "nfeKey.R4",
+              "anchor": "nfekey-r4",
+              "text": {
+                "pt-BR": "As posições 1-6 e 19-44 são dígitos ASCII. As posições 7-18 (os 12 primeiros caracteres da raiz do CNPJ do emitente) são `A`-`Z` ou `0`-`9` ASCII. Regex do leiaute `[0-9]{6}[A-Z0-9]{12}[0-9]{26}`",
+                "en": "Positions 1-6 and 19-44 are ASCII digits. Positions 7-18 (the first 12 characters of the issuer CNPJ root) are ASCII `A`-`Z` or `0`-`9`. Layout regex `[0-9]{6}[A-Z0-9]{12}[0-9]{26}`"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "nfe-ntcj-2025-001",
+                  "locator": "§4 (regex do CNPJ `[A-Z0-9]{12}[0-9]{2}`) e §5 (regex da chave)",
+                  "status": "read",
+                  "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "nfeKey.R5",
+              "anchor": "nfekey-r5",
+              "text": {
+                "pt-BR": "Dígito verificador: tome as posições 1-43; troque cada caractere pelo código ASCII menos 48 (`0`-`9` dão 0-9, `A` dá 17, `B` dá 18, e assim por diante); multiplique a partir da posição mais à direita pelos pesos 2, 3, … 9, e recomece em 2; s = Σ; r = s mod 11; dv = 0 se r < 2, senão 11 − r. A posição 44 tem de ser igual a dv",
+                "en": "Check digit: take positions 1-43; map each character to its ASCII code minus 48 (`0`-`9` give 0-9, `A` gives 17, `B` 18, and so on); multiply from the rightmost position by weights 2, 3, … 9, then 2 again; s = Σ; r = s mod 11; dv = 0 if r < 2, else 11 − r. Position 44 must equal dv"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "nfe-ntcj-2025-001",
+                  "locator": "§5 \"Cálculo do DV da Chave de Acesso\"; Anexo II",
+                  "status": "read",
+                  "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+                  "tier": 1
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "nfeKey.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "nfe_key.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "NfeKey.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "NfeKey::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "NfeKey.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "nfekey.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "nfe_key::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "NfeKey.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "nfe_key.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "NfeKey.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili nfe-key is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { nfeKey } from \"@brasil-interface/core\";\n\nnfeKey.isValid(\"35260711222333000181550010000000011000000013\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import nfe_key\n\nnfe_key.is_valid(\"35260711222333000181550010000000011000000013\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.NfeKey;\n\nNfeKey.isValid(\"35260711222333000181550010000000011000000013\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\NfeKey;\n\nNfeKey::isValid(\"35260711222333000181550010000000011000000013\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nNfeKey.IsValid(\"35260711222333000181550010000000011000000013\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/nfekey\"\n\nnfekey.IsValid(\"35260711222333000181550010000000011000000013\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::nfe_key;\n\nnfe_key::is_valid(\"35260711222333000181550010000000011000000013\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::NfeKey.valid?(\"35260711222333000181550010000000011000000013\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/nfe_key.dart' as nfe_key;\n\nnfe_key.isValid(\"35260711222333000181550010000000011000000013\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.NfeKey\n\nNfeKey.valid?(\"35260711222333000181550010000000011000000013\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili nfe-key is-valid 35260711222333000181550010000000011000000013 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"35260711222333000181550010000000011000000013\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"35260711222333000181550010000000011000000014\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"35260712ABC34501DE35550010000000011100000008\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"35260712abc34501de35550010000000011100000008\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"35260700052998224725550010000000011100000009\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"3526071122233300018155001000000001100000001\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"A5260711222333000181550010000000011000000013\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"3526-0711222333000181550010000000011000000013\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"３5260711222333000181550010000000011000000013\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"11111111111111111111111111111111111111111111111111111111111… (259 chars)"
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"35260712ABI34501DE35550010000000011100000007\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            }
+          ]
+        },
+        {
+          "id": "nfeKey.format",
+          "domain": "nfeKey",
+          "op": "format",
+          "slug": "nfekey/format",
+          "kind": "format",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "format",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Agrupa os 44 caracteres de quatro em quatro.",
+            "en": "Groups the 44 characters in fours."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "nfe-ntcj-2025-001",
+              "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "nfeKey.R1",
+              "anchor": "nfekey-r1",
+              "text": {
+                "pt-BR": "Depois da normalização o valor tem exatamente 44 caracteres",
+                "en": "After normalisation the value is exactly 44 characters"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "nfe-ntcj-2025-001",
+                  "locator": "§5 (44 posições); C-NORM-7",
+                  "status": "read",
+                  "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "nfeKey.R2",
+              "anchor": "nfekey-r2",
+              "text": {
+                "pt-BR": "O único separador é o espaço ASCII. Qualquer outro caractere torna o valor inválido",
+                "en": "The only separator is the ASCII space. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "nfeKey.R3",
+              "anchor": "nfekey-r3",
+              "text": {
+                "pt-BR": "Letras ASCII viram maiúsculas antes de qualquer outra verificação",
+                "en": "ASCII letters fold to upper case before any other check"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "nfeKey.R4",
+              "anchor": "nfekey-r4",
+              "text": {
+                "pt-BR": "As posições 1-6 e 19-44 são dígitos ASCII. As posições 7-18 (os 12 primeiros caracteres da raiz do CNPJ do emitente) são `A`-`Z` ou `0`-`9` ASCII. Regex do leiaute `[0-9]{6}[A-Z0-9]{12}[0-9]{26}`",
+                "en": "Positions 1-6 and 19-44 are ASCII digits. Positions 7-18 (the first 12 characters of the issuer CNPJ root) are ASCII `A`-`Z` or `0`-`9`. Layout regex `[0-9]{6}[A-Z0-9]{12}[0-9]{26}`"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "nfe-ntcj-2025-001",
+                  "locator": "§4 (regex do CNPJ `[A-Z0-9]{12}[0-9]{2}`) e §5 (regex da chave)",
+                  "status": "read",
+                  "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "nfeKey.R8",
+              "anchor": "nfekey-r8",
+              "text": {
+                "pt-BR": "`format` agrupa os 44 caracteres de quatro em quatro, separados por um espaço",
+                "en": "`format` groups the 44 characters in fours, separated by one space"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "nfeKey.format(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "nfe_key.format(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "NfeKey.format(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "NfeKey::format($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "NfeKey.Format(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "nfekey.Format(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "nfe_key::format(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "NfeKey.format(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "nfe_key.format(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "NfeKey.format(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili nfe-key format <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { nfeKey } from \"@brasil-interface/core\";\n\nnfeKey.format(\"35260711222333000181550010000000011000000013\"); // \"3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import nfe_key\n\nnfe_key.format(\"35260711222333000181550010000000011000000013\")  # \"3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.NfeKey;\n\nNfeKey.format(\"35260711222333000181550010000000011000000013\"); // \"3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\NfeKey;\n\nNfeKey::format(\"35260711222333000181550010000000011000000013\"); // \"3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nNfeKey.Format(\"35260711222333000181550010000000011000000013\"); // \"3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/nfekey\"\n\nnfekey.Format(\"35260711222333000181550010000000011000000013\")  // \"3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::nfe_key;\n\nnfe_key::format(\"35260711222333000181550010000000011000000013\")  // \"3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::NfeKey.format(\"35260711222333000181550010000000011000000013\")  # => \"3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/nfe_key.dart' as nfe_key;\n\nnfe_key.format(\"35260711222333000181550010000000011000000013\"); // \"3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.NfeKey\n\nNfeKey.format(\"35260711222333000181550010000000011000000013\")  # \"3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili nfe-key format 35260711222333000181550010000000011000000013 --json\n# \"3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"35260711222333000181550010000000011000000013\""
+              ],
+              "options": null,
+              "result": "\"3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"35260712ABC34501DE35550010000000011100000008\""
+              ],
+              "options": null,
+              "result": "\"3526 0712 ABC3 4501 DE35 5500 1000 0000 0111 0000 0008\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013\""
+              ],
+              "options": null,
+              "result": "\"3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"3526071122233300018155001000000001100000001\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "nfeKey.parse",
+          "domain": "nfeKey",
+          "op": "parse",
+          "slug": "nfekey/parse",
+          "kind": "parse",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "parse",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Devolve a forma canônica (44 caracteres).",
+            "en": "Returns the canonical form (44 characters)."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "nfe-ntcj-2025-001",
+              "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "nfeKey.R1",
+              "anchor": "nfekey-r1",
+              "text": {
+                "pt-BR": "Depois da normalização o valor tem exatamente 44 caracteres",
+                "en": "After normalisation the value is exactly 44 characters"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "nfe-ntcj-2025-001",
+                  "locator": "§5 (44 posições); C-NORM-7",
+                  "status": "read",
+                  "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "nfeKey.R2",
+              "anchor": "nfekey-r2",
+              "text": {
+                "pt-BR": "O único separador é o espaço ASCII. Qualquer outro caractere torna o valor inválido",
+                "en": "The only separator is the ASCII space. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "nfeKey.R3",
+              "anchor": "nfekey-r3",
+              "text": {
+                "pt-BR": "Letras ASCII viram maiúsculas antes de qualquer outra verificação",
+                "en": "ASCII letters fold to upper case before any other check"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "nfeKey.R4",
+              "anchor": "nfekey-r4",
+              "text": {
+                "pt-BR": "As posições 1-6 e 19-44 são dígitos ASCII. As posições 7-18 (os 12 primeiros caracteres da raiz do CNPJ do emitente) são `A`-`Z` ou `0`-`9` ASCII. Regex do leiaute `[0-9]{6}[A-Z0-9]{12}[0-9]{26}`",
+                "en": "Positions 1-6 and 19-44 are ASCII digits. Positions 7-18 (the first 12 characters of the issuer CNPJ root) are ASCII `A`-`Z` or `0`-`9`. Layout regex `[0-9]{6}[A-Z0-9]{12}[0-9]{26}`"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "nfe-ntcj-2025-001",
+                  "locator": "§4 (regex do CNPJ `[A-Z0-9]{12}[0-9]{2}`) e §5 (regex da chave)",
+                  "status": "read",
+                  "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "nfeKey.R9",
+              "anchor": "nfekey-r9",
+              "text": {
+                "pt-BR": "`parse` devolve a forma canônica de um valor que satisfaz R1 a R4",
+                "en": "`parse` returns the canonical form of a value that satisfies R1 to R4"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "nfeKey.parse(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "nfe_key.parse(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "NfeKey.parse(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "NfeKey::parse($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "NfeKey.Parse(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "nfekey.Parse(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "nfe_key::parse(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "NfeKey.parse(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "nfe_key.parse(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "NfeKey.parse(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili nfe-key parse <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { nfeKey } from \"@brasil-interface/core\";\n\nnfeKey.parse(\"35260712abc34501de35550010000000011100000008\"); // \"35260712ABC34501DE35550010000000011100000008\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import nfe_key\n\nnfe_key.parse(\"35260712abc34501de35550010000000011100000008\")  # \"35260712ABC34501DE35550010000000011100000008\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.NfeKey;\n\nNfeKey.parse(\"35260712abc34501de35550010000000011100000008\"); // \"35260712ABC34501DE35550010000000011100000008\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\NfeKey;\n\nNfeKey::parse(\"35260712abc34501de35550010000000011100000008\"); // \"35260712ABC34501DE35550010000000011100000008\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nNfeKey.Parse(\"35260712abc34501de35550010000000011100000008\"); // \"35260712ABC34501DE35550010000000011100000008\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/nfekey\"\n\nnfekey.Parse(\"35260712abc34501de35550010000000011100000008\")  // \"35260712ABC34501DE35550010000000011100000008\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::nfe_key;\n\nnfe_key::parse(\"35260712abc34501de35550010000000011100000008\")  // \"35260712ABC34501DE35550010000000011100000008\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::NfeKey.parse(\"35260712abc34501de35550010000000011100000008\")  # => \"35260712ABC34501DE35550010000000011100000008\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/nfe_key.dart' as nfe_key;\n\nnfe_key.parse(\"35260712abc34501de35550010000000011100000008\"); // \"35260712ABC34501DE35550010000000011100000008\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.NfeKey\n\nNfeKey.parse(\"35260712abc34501de35550010000000011100000008\")  # \"35260712ABC34501DE35550010000000011100000008\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili nfe-key parse 35260712abc34501de35550010000000011100000008 --json\n# \"35260712ABC34501DE35550010000000011100000008\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013\""
+              ],
+              "options": null,
+              "result": "\"35260711222333000181550010000000011000000013\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"35260712abc34501de35550010000000011100000008\""
+              ],
+              "options": null,
+              "result": "\"35260712ABC34501DE35550010000000011100000008\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"35260711222333000181550010000000011000000014\""
+              ],
+              "options": null,
+              "result": "\"35260711222333000181550010000000011000000014\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"3526071122233300018155001000000001100000001\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"A5260711222333000181550010000000011000000013\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "nfeKey.getInfo",
+          "domain": "nfeKey",
+          "op": "getInfo",
+          "slug": "nfekey/getinfo",
+          "kind": "inspect",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "inspect",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Lê os campos de uma chave válida.",
+            "en": "Reads the fields of a valid key."
+          },
+          "returns": "record<NfeKeyInfo>",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            },
+            {
+              "kind": "invalid_check_digit",
+              "description": {
+                "pt-BR": "o formato está certo, mas o dígito verificador está errado.",
+                "en": "the shape is right, but the check digit is wrong.",
+                "es": "el formato es correcto, pero el dígito verificador no coincide."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "nfe-ntcj-2025-001",
+              "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "nfeKey.R1",
+              "anchor": "nfekey-r1",
+              "text": {
+                "pt-BR": "Depois da normalização o valor tem exatamente 44 caracteres",
+                "en": "After normalisation the value is exactly 44 characters"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "nfe-ntcj-2025-001",
+                  "locator": "§5 (44 posições); C-NORM-7",
+                  "status": "read",
+                  "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "nfeKey.R2",
+              "anchor": "nfekey-r2",
+              "text": {
+                "pt-BR": "O único separador é o espaço ASCII. Qualquer outro caractere torna o valor inválido",
+                "en": "The only separator is the ASCII space. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "nfeKey.R3",
+              "anchor": "nfekey-r3",
+              "text": {
+                "pt-BR": "Letras ASCII viram maiúsculas antes de qualquer outra verificação",
+                "en": "ASCII letters fold to upper case before any other check"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "nfeKey.R4",
+              "anchor": "nfekey-r4",
+              "text": {
+                "pt-BR": "As posições 1-6 e 19-44 são dígitos ASCII. As posições 7-18 (os 12 primeiros caracteres da raiz do CNPJ do emitente) são `A`-`Z` ou `0`-`9` ASCII. Regex do leiaute `[0-9]{6}[A-Z0-9]{12}[0-9]{26}`",
+                "en": "Positions 1-6 and 19-44 are ASCII digits. Positions 7-18 (the first 12 characters of the issuer CNPJ root) are ASCII `A`-`Z` or `0`-`9`. Layout regex `[0-9]{6}[A-Z0-9]{12}[0-9]{26}`"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "nfe-ntcj-2025-001",
+                  "locator": "§4 (regex do CNPJ `[A-Z0-9]{12}[0-9]{2}`) e §5 (regex da chave)",
+                  "status": "read",
+                  "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "nfeKey.R5",
+              "anchor": "nfekey-r5",
+              "text": {
+                "pt-BR": "Dígito verificador: tome as posições 1-43; troque cada caractere pelo código ASCII menos 48 (`0`-`9` dão 0-9, `A` dá 17, `B` dá 18, e assim por diante); multiplique a partir da posição mais à direita pelos pesos 2, 3, … 9, e recomece em 2; s = Σ; r = s mod 11; dv = 0 se r < 2, senão 11 − r. A posição 44 tem de ser igual a dv",
+                "en": "Check digit: take positions 1-43; map each character to its ASCII code minus 48 (`0`-`9` give 0-9, `A` gives 17, `B` 18, and so on); multiply from the rightmost position by weights 2, 3, … 9, then 2 again; s = Σ; r = s mod 11; dv = 0 if r < 2, else 11 − r. Position 44 must equal dv"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "nfe-ntcj-2025-001",
+                  "locator": "§5 \"Cálculo do DV da Chave de Acesso\"; Anexo II",
+                  "status": "read",
+                  "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "nfeKey.R6",
+              "anchor": "nfekey-r6",
+              "text": {
+                "pt-BR": "Campos por posição: uf 1-2 (cUF); yearMonth 3-6 (AAMM); issuer 7-20 (CNPJ, ou CPF em alguns documentos); model 21-22; series 23-25; number 26-34; emissionType 35; numericCode 36-43; checkDigit 44",
+                "en": "Fields by position: uf 1-2 (cUF); yearMonth 3-6 (AAMM); issuer 7-20 (CNPJ, or a CPF in some documents); model 21-22; series 23-25; number 26-34; emissionType 35; numericCode 36-43; checkDigit 44"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "nfe-ntcj-2025-001",
+                  "locator": "§5 (tabela dos 44 campos)",
+                  "status": "read",
+                  "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "nfeKey.R7",
+              "anchor": "nfekey-r7",
+              "text": {
+                "pt-BR": "`yearMonth` lê AAMM como ano `20AA` e mês `MM`, então `2607` dá `2026-07`",
+                "en": "`yearMonth` reads AAMM as year `20AA` and month `MM`, so `2607` gives `2026-07`"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "nfeKey.getInfo(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "nfe_key.get_info(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "NfeKey.getInfo(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "NfeKey::getInfo($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "NfeKey.GetInfo(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "nfekey.GetInfo(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "nfe_key::get_info(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "NfeKey.get_info(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "nfe_key.getInfo(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "NfeKey.get_info(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili nfe-key get-info <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { nfeKey } from \"@brasil-interface/core\";\n\nnfeKey.getInfo(\"35260711222333000181550010000000011000000013\"); // {\"uf\": \"35\", \"yearMonth\": \"2026-07\", \"issuer\": \"11222..."
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import nfe_key\n\nnfe_key.get_info(\"35260711222333000181550010000000011000000013\")  # {\"uf\": \"35\", \"yearMonth\": \"2026-07\", \"issuer\": \"11222..."
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.NfeKey;\n\nNfeKey.getInfo(\"35260711222333000181550010000000011000000013\"); // {\"uf\": \"35\", \"yearMonth\": \"2026-07\", \"issuer\": \"11222..."
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\NfeKey;\n\nNfeKey::getInfo(\"35260711222333000181550010000000011000000013\"); // {\"uf\": \"35\", \"yearMonth\": \"2026-07\", \"issuer\": \"11222..."
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nNfeKey.GetInfo(\"35260711222333000181550010000000011000000013\"); // {\"uf\": \"35\", \"yearMonth\": \"2026-07\", \"issuer\": \"11222..."
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/nfekey\"\n\nnfekey.GetInfo(\"35260711222333000181550010000000011000000013\")  // {\"uf\": \"35\", \"yearMonth\": \"2026-07\", \"issuer\": \"11222..."
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::nfe_key;\n\nnfe_key::get_info(\"35260711222333000181550010000000011000000013\")  // {\"uf\": \"35\", \"yearMonth\": \"2026-07\", \"issuer\": \"11222..."
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::NfeKey.get_info(\"35260711222333000181550010000000011000000013\")  # => {\"uf\": \"35\", \"yearMonth\": \"2026-07\", \"issuer\": \"11222..."
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/nfe_key.dart' as nfe_key;\n\nnfe_key.getInfo(\"35260711222333000181550010000000011000000013\"); // {\"uf\": \"35\", \"yearMonth\": \"2026-07\", \"issuer\": \"11222..."
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.NfeKey\n\nNfeKey.get_info(\"35260711222333000181550010000000011000000013\")  # {\"uf\": \"35\", \"yearMonth\": \"2026-07\", \"issuer\": \"11222..."
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili nfe-key get-info 35260711222333000181550010000000011000000013 --json\n# {\"uf\": \"35\", \"yearMonth\": \"2026-07\", \"issuer\": \"11222..."
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"35260711222333000181550010000000011000000013\""
+              ],
+              "options": null,
+              "result": "{\"uf\": \"35\", \"yearMonth\": \"2026-07\", \"issuer\": \"11222333000181\", \"model\": \"55\", \"series\": \"001\", \"number\": \"000000001\", \"emissionType\": \"1\", \"numericCode\": \"00000001\", \"checkDigit\": \"3\"}",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"35260712ABC34501DE35550010000000011100000008\""
+              ],
+              "options": null,
+              "result": "{\"uf\": \"35\", \"yearMonth\": \"2026-07\", \"issuer\": \"12ABC34501DE35\", \"model\": \"55\", \"series\": \"001\", \"number\": \"000000001\", \"emissionType\": \"1\", \"numericCode\": \"10000000\", \"checkDigit\": \"8\"}",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"35260711222333000181550010000000011000000014\""
+              ],
+              "options": null,
+              "result": "invalid_check_digit",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nfseKey",
+      "package": "core",
+      "title": {
+        "pt-BR": "Chave de acesso da NFS-e",
+        "en": "NFS-e access key"
+      },
+      "summary": {
+        "pt-BR": "Chave de 50 caracteres da NFS-e do Padrão Nacional: município, ambiente, identificador federal, número, competência, série da DPS, código aleatório e dígito verificador.",
+        "en": "50-character access key of the National Standard NFS-e: municipality, environment, federal identifier, number, month, DPS series, random code and check digit."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/nfseKey/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/nfseKey.json",
+      "functions": [
+        {
+          "id": "nfseKey.isValid",
+          "domain": "nfseKey",
+          "op": "isValid",
+          "slug": "nfsekey/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor é uma chave de acesso de NFS-e válida.",
+            "en": "Tells whether the value is a valid NFS-e access key."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "nfse-nt-009-2026",
+              "title": "NFS-e Nacional NT 009/2026 v1.02",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "nfse-nt-008-2026",
+              "title": "NFS-e Nacional NT 008/2026 v1.02",
+              "tier": 1,
+              "status": "cited"
+            },
+            {
+              "id": "nfe-ntcj-2025-001",
+              "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "dr-a16",
+              "title": "Secondary research compilation (Dec 2026), A16 NF-e/NFS-e keys",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "nfseKey.R1",
+              "anchor": "nfsekey-r1",
+              "text": {
+                "pt-BR": "Depois da normalização o valor tem exatamente 50 caracteres: o `id` da NFS-e de 53 posições sem o prefixo `NFS`",
+                "en": "After normalisation the value is exactly 50 characters: the NFS-e `id` of 53 positions without the `NFS` prefix"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "nfse-nt-009-2026",
+                  "locator": "§2.17 (53 posições com `NFS`)",
+                  "status": "read",
+                  "title": "NFS-e Nacional NT 009/2026 v1.02",
+                  "tier": 1
+                },
+                {
+                  "id": "nfse-nt-008-2026",
+                  "locator": "§2.1.1 (Chave de Acesso, 50 dígitos)",
+                  "status": "cited",
+                  "title": "NFS-e Nacional NT 008/2026 v1.02",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "nfseKey.R2",
+              "anchor": "nfsekey-r2",
+              "text": {
+                "pt-BR": "O único separador é o espaço ASCII. Qualquer outro caractere torna o valor inválido",
+                "en": "The only separator is the ASCII space. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "nfseKey.R3",
+              "anchor": "nfsekey-r3",
+              "text": {
+                "pt-BR": "Letras ASCII viram maiúsculas antes de qualquer outra verificação",
+                "en": "ASCII letters fold to upper case before any other check"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "nfseKey.R4",
+              "anchor": "nfsekey-r4",
+              "text": {
+                "pt-BR": "As posições 1-9, 24-40 e 50 são dígitos ASCII. Os tipos desses campos não estão no texto lido (ponto em aberto 2)",
+                "en": "Positions 1-9, 24-40 and 50 are ASCII digits. The types of these fields are not in the text read (open point 2)"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "nfseKey.R5",
+              "anchor": "nfsekey-r5",
+              "text": {
+                "pt-BR": "Identificador federal: a posição 9 é `1` (CPF) ou `2` (CNPJ), e qualquer outro valor é inválido. Se `1`, as posições 10-12 são `000` e as posições 13-23 são dígitos. Se `2`, as posições 10-21 são `A`-`Z` ou `0`-`9` e as posições 22-23 são dígitos",
+                "en": "Federal identifier: position 9 is `1` (CPF) or `2` (CNPJ), and any other value is invalid. If `1`, positions 10-12 are `000` and positions 13-23 are digits. If `2`, positions 10-21 are `A`-`Z` or `0`-`9` and positions 22-23 are digits"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "nfse-nt-009-2026",
+                  "locator": "§2.1 (CNPJ como tipo C) e §2.17 (CPF completado com `000`)",
+                  "status": "read",
+                  "title": "NFS-e Nacional NT 009/2026 v1.02",
+                  "tier": 1
+                },
+                {
+                  "id": "nfe-ntcj-2025-001",
+                  "locator": "§4 (dois últimos dígitos do CNPJ numéricos)",
+                  "status": "read",
+                  "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+                  "tier": 1
+                },
+                {
+                  "id": "dr-a16",
+                  "locator": "A16, NFS-e (valores de tpInsc)",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A16 NF-e/NFS-e keys",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "nfseKey.R7",
+              "anchor": "nfsekey-r7",
+              "text": {
+                "pt-BR": "As posições 41-45 (série da DPS) são `A`-`Z` ou `0`-`9` ASCII. Aceitam-se letras porque o tipo não está no texto lido (ponto em aberto 2). Por isso uma chave de antes da NT 009 v1.02 (código aleatório de 9 dígitos em 41-49) é aceita",
+                "en": "Positions 41-45 (DPS series) are ASCII `A`-`Z` or `0`-`9`. Letters are accepted because the type is not in the text read (open point 2). A key from before NT 009 v1.02 (a 9-digit random code in 41-49) is therefore accepted"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "nfseKey.R8",
+              "anchor": "nfsekey-r8",
+              "text": {
+                "pt-BR": "Dígito verificador: tome as posições 1-49; troque cada caractere pelo código ASCII menos 48; multiplique a partir da posição mais à direita pelos pesos 2, 3, … 9, e recomece em 2; s = Σ; r = s mod 11; dv = 0 se r < 2, senão 11 − r. A posição 50 tem de ser igual a dv",
+                "en": "Check digit: take positions 1-49; map each character to its ASCII code minus 48; multiply from the rightmost position by weights 2, 3, … 9, then 2 again; s = Σ; r = s mod 11; dv = 0 if r < 2, else 11 − r. Position 50 must equal dv"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a16",
+                  "locator": "A16, parágrafo da NFS-e (citada)",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A16 NF-e/NFS-e keys",
+                  "tier": 2
+                },
+                {
+                  "id": "nfe-ntcj-2025-001",
+                  "locator": "Anexo II (mesmo método das chaves de NF-e)",
+                  "status": "read",
+                  "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+                  "tier": 1
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "nfseKey.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "nfse_key.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "NfseKey.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "NfseKey::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "NfseKey.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "nfsekey.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "nfse_key::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "NfseKey.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "nfse_key.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "NfseKey.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili nfse-key is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { nfseKey } from \"@brasil-interface/core\";\n\nnfseKey.isValid(\"35503082299999999000191000000000012326100000045674\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import nfse_key\n\nnfse_key.is_valid(\"35503082299999999000191000000000012326100000045674\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.NfseKey;\n\nNfseKey.isValid(\"35503082299999999000191000000000012326100000045674\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\NfseKey;\n\nNfseKey::isValid(\"35503082299999999000191000000000012326100000045674\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nNfseKey.IsValid(\"35503082299999999000191000000000012326100000045674\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/nfsekey\"\n\nnfsekey.IsValid(\"35503082299999999000191000000000012326100000045674\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::nfse_key;\n\nnfse_key::is_valid(\"35503082299999999000191000000000012326100000045674\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::NfseKey.valid?(\"35503082299999999000191000000000012326100000045674\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/nfse_key.dart' as nfse_key;\n\nnfse_key.isValid(\"35503082299999999000191000000000012326100000045674\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.NfseKey\n\nNfseKey.valid?(\"35503082299999999000191000000000012326100000045674\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili nfse-key is-valid 35503082299999999000191000000000012326100000045674 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"35503082299999999000191000000000012326100000045674\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"35503082212ABC34501DE350000000000001260700001A1B23\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"355030821000529982247250000000000001260700001A1B22\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"31062001251235800000112230000000173023019580208160\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"NFS35503082299999999000191000000000012326100000045674\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"3550308229999999900019100000000001232610000004567\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"35503082399999999000191000000000012326100000045674\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"A5503082299999999000191000000000012326100000045674\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"35503082212ABC34501DE350000000000001260700001a1b23\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"3550308 2299999999000 191000000000012326100000045674\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"3550308229999999900019100000000001232610A000145678\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"11111111111111111111111111111111111111111111111111111111111… (259 chars)"
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        },
+        {
+          "id": "nfseKey.parse",
+          "domain": "nfseKey",
+          "op": "parse",
+          "slug": "nfsekey/parse",
+          "kind": "parse",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "parse",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Devolve a forma canônica (50 caracteres).",
+            "en": "Returns the canonical form (50 characters)."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "nfse-nt-009-2026",
+              "title": "NFS-e Nacional NT 009/2026 v1.02",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "nfse-nt-008-2026",
+              "title": "NFS-e Nacional NT 008/2026 v1.02",
+              "tier": 1,
+              "status": "cited"
+            },
+            {
+              "id": "nfe-ntcj-2025-001",
+              "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "dr-a16",
+              "title": "Secondary research compilation (Dec 2026), A16 NF-e/NFS-e keys",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "nfseKey.R1",
+              "anchor": "nfsekey-r1",
+              "text": {
+                "pt-BR": "Depois da normalização o valor tem exatamente 50 caracteres: o `id` da NFS-e de 53 posições sem o prefixo `NFS`",
+                "en": "After normalisation the value is exactly 50 characters: the NFS-e `id` of 53 positions without the `NFS` prefix"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "nfse-nt-009-2026",
+                  "locator": "§2.17 (53 posições com `NFS`)",
+                  "status": "read",
+                  "title": "NFS-e Nacional NT 009/2026 v1.02",
+                  "tier": 1
+                },
+                {
+                  "id": "nfse-nt-008-2026",
+                  "locator": "§2.1.1 (Chave de Acesso, 50 dígitos)",
+                  "status": "cited",
+                  "title": "NFS-e Nacional NT 008/2026 v1.02",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "nfseKey.R2",
+              "anchor": "nfsekey-r2",
+              "text": {
+                "pt-BR": "O único separador é o espaço ASCII. Qualquer outro caractere torna o valor inválido",
+                "en": "The only separator is the ASCII space. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "nfseKey.R3",
+              "anchor": "nfsekey-r3",
+              "text": {
+                "pt-BR": "Letras ASCII viram maiúsculas antes de qualquer outra verificação",
+                "en": "ASCII letters fold to upper case before any other check"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "nfseKey.R4",
+              "anchor": "nfsekey-r4",
+              "text": {
+                "pt-BR": "As posições 1-9, 24-40 e 50 são dígitos ASCII. Os tipos desses campos não estão no texto lido (ponto em aberto 2)",
+                "en": "Positions 1-9, 24-40 and 50 are ASCII digits. The types of these fields are not in the text read (open point 2)"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "nfseKey.R5",
+              "anchor": "nfsekey-r5",
+              "text": {
+                "pt-BR": "Identificador federal: a posição 9 é `1` (CPF) ou `2` (CNPJ), e qualquer outro valor é inválido. Se `1`, as posições 10-12 são `000` e as posições 13-23 são dígitos. Se `2`, as posições 10-21 são `A`-`Z` ou `0`-`9` e as posições 22-23 são dígitos",
+                "en": "Federal identifier: position 9 is `1` (CPF) or `2` (CNPJ), and any other value is invalid. If `1`, positions 10-12 are `000` and positions 13-23 are digits. If `2`, positions 10-21 are `A`-`Z` or `0`-`9` and positions 22-23 are digits"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "nfse-nt-009-2026",
+                  "locator": "§2.1 (CNPJ como tipo C) e §2.17 (CPF completado com `000`)",
+                  "status": "read",
+                  "title": "NFS-e Nacional NT 009/2026 v1.02",
+                  "tier": 1
+                },
+                {
+                  "id": "nfe-ntcj-2025-001",
+                  "locator": "§4 (dois últimos dígitos do CNPJ numéricos)",
+                  "status": "read",
+                  "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+                  "tier": 1
+                },
+                {
+                  "id": "dr-a16",
+                  "locator": "A16, NFS-e (valores de tpInsc)",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A16 NF-e/NFS-e keys",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "nfseKey.R11",
+              "anchor": "nfsekey-r11",
+              "text": {
+                "pt-BR": "`parse` devolve a forma canônica de um valor que satisfaz R1 a R7",
+                "en": "`parse` returns the canonical form of a value that satisfies R1 to R7"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "nfseKey.parse(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "nfse_key.parse(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "NfseKey.parse(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "NfseKey::parse($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "NfseKey.Parse(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "nfsekey.Parse(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "nfse_key::parse(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "NfseKey.parse(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "nfse_key.parse(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "NfseKey.parse(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili nfse-key parse <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { nfseKey } from \"@brasil-interface/core\";\n\nnfseKey.parse(\"35503082299999999000191000000000012326100000045674\"); // \"35503082299999999000191000000000012326100000045674\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import nfse_key\n\nnfse_key.parse(\"35503082299999999000191000000000012326100000045674\")  # \"35503082299999999000191000000000012326100000045674\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.NfseKey;\n\nNfseKey.parse(\"35503082299999999000191000000000012326100000045674\"); // \"35503082299999999000191000000000012326100000045674\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\NfseKey;\n\nNfseKey::parse(\"35503082299999999000191000000000012326100000045674\"); // \"35503082299999999000191000000000012326100000045674\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nNfseKey.Parse(\"35503082299999999000191000000000012326100000045674\"); // \"35503082299999999000191000000000012326100000045674\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/nfsekey\"\n\nnfsekey.Parse(\"35503082299999999000191000000000012326100000045674\")  // \"35503082299999999000191000000000012326100000045674\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::nfse_key;\n\nnfse_key::parse(\"35503082299999999000191000000000012326100000045674\")  // \"35503082299999999000191000000000012326100000045674\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::NfseKey.parse(\"35503082299999999000191000000000012326100000045674\")  # => \"35503082299999999000191000000000012326100000045674\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/nfse_key.dart' as nfse_key;\n\nnfse_key.parse(\"35503082299999999000191000000000012326100000045674\"); // \"35503082299999999000191000000000012326100000045674\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.NfseKey\n\nNfseKey.parse(\"35503082299999999000191000000000012326100000045674\")  # \"35503082299999999000191000000000012326100000045674\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili nfse-key parse 35503082299999999000191000000000012326100000045674 --json\n# \"35503082299999999000191000000000012326100000045674\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"35503082299999999000191000000000012326100000045674\""
+              ],
+              "options": null,
+              "result": "\"35503082299999999000191000000000012326100000045674\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"3550308 2299999999000 191000000000012326100000045674\""
+              ],
+              "options": null,
+              "result": "\"35503082299999999000191000000000012326100000045674\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"31062001251235800000112230000000173023019580208160\""
+              ],
+              "options": null,
+              "result": "\"31062001251235800000112230000000173023019580208160\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"355030822999999990001910000000000123261000000456740\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"NFS35503082299999999000191000000000012326100000045674\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "nfseKey.getInfo",
+          "domain": "nfseKey",
+          "op": "getInfo",
+          "slug": "nfsekey/getinfo",
+          "kind": "inspect",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "inspect",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Lê os campos de uma chave válida.",
+            "en": "Reads the fields of a valid key."
+          },
+          "returns": "record<NfseKeyInfo>",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            },
+            {
+              "kind": "invalid_check_digit",
+              "description": {
+                "pt-BR": "o formato está certo, mas o dígito verificador está errado.",
+                "en": "the shape is right, but the check digit is wrong.",
+                "es": "el formato es correcto, pero el dígito verificador no coincide."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "nfse-nt-009-2026",
+              "title": "NFS-e Nacional NT 009/2026 v1.02",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "nfse-nt-008-2026",
+              "title": "NFS-e Nacional NT 008/2026 v1.02",
+              "tier": 1,
+              "status": "cited"
+            },
+            {
+              "id": "nfe-ntcj-2025-001",
+              "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "dr-a16",
+              "title": "Secondary research compilation (Dec 2026), A16 NF-e/NFS-e keys",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "nfseKey.R1",
+              "anchor": "nfsekey-r1",
+              "text": {
+                "pt-BR": "Depois da normalização o valor tem exatamente 50 caracteres: o `id` da NFS-e de 53 posições sem o prefixo `NFS`",
+                "en": "After normalisation the value is exactly 50 characters: the NFS-e `id` of 53 positions without the `NFS` prefix"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "nfse-nt-009-2026",
+                  "locator": "§2.17 (53 posições com `NFS`)",
+                  "status": "read",
+                  "title": "NFS-e Nacional NT 009/2026 v1.02",
+                  "tier": 1
+                },
+                {
+                  "id": "nfse-nt-008-2026",
+                  "locator": "§2.1.1 (Chave de Acesso, 50 dígitos)",
+                  "status": "cited",
+                  "title": "NFS-e Nacional NT 008/2026 v1.02",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "nfseKey.R5",
+              "anchor": "nfsekey-r5",
+              "text": {
+                "pt-BR": "Identificador federal: a posição 9 é `1` (CPF) ou `2` (CNPJ), e qualquer outro valor é inválido. Se `1`, as posições 10-12 são `000` e as posições 13-23 são dígitos. Se `2`, as posições 10-21 são `A`-`Z` ou `0`-`9` e as posições 22-23 são dígitos",
+                "en": "Federal identifier: position 9 is `1` (CPF) or `2` (CNPJ), and any other value is invalid. If `1`, positions 10-12 are `000` and positions 13-23 are digits. If `2`, positions 10-21 are `A`-`Z` or `0`-`9` and positions 22-23 are digits"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "nfse-nt-009-2026",
+                  "locator": "§2.1 (CNPJ como tipo C) e §2.17 (CPF completado com `000`)",
+                  "status": "read",
+                  "title": "NFS-e Nacional NT 009/2026 v1.02",
+                  "tier": 1
+                },
+                {
+                  "id": "nfe-ntcj-2025-001",
+                  "locator": "§4 (dois últimos dígitos do CNPJ numéricos)",
+                  "status": "read",
+                  "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+                  "tier": 1
+                },
+                {
+                  "id": "dr-a16",
+                  "locator": "A16, NFS-e (valores de tpInsc)",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A16 NF-e/NFS-e keys",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "nfseKey.R6",
+              "anchor": "nfsekey-r6",
+              "text": {
+                "pt-BR": "As posições 46-49 (código aleatório) são `A`-`Z` ou `0`-`9` ASCII",
+                "en": "Positions 46-49 (random code) are ASCII `A`-`Z` or `0`-`9`"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "nfse-nt-009-2026",
+                  "locator": "§2.17 (código aleatório, \"permitida a utilização de caracteres alfanuméricos\")",
+                  "status": "read",
+                  "title": "NFS-e Nacional NT 009/2026 v1.02",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "nfseKey.R8",
+              "anchor": "nfsekey-r8",
+              "text": {
+                "pt-BR": "Dígito verificador: tome as posições 1-49; troque cada caractere pelo código ASCII menos 48; multiplique a partir da posição mais à direita pelos pesos 2, 3, … 9, e recomece em 2; s = Σ; r = s mod 11; dv = 0 se r < 2, senão 11 − r. A posição 50 tem de ser igual a dv",
+                "en": "Check digit: take positions 1-49; map each character to its ASCII code minus 48; multiply from the rightmost position by weights 2, 3, … 9, then 2 again; s = Σ; r = s mod 11; dv = 0 if r < 2, else 11 − r. Position 50 must equal dv"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a16",
+                  "locator": "A16, parágrafo da NFS-e (citada)",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A16 NF-e/NFS-e keys",
+                  "tier": 2
+                },
+                {
+                  "id": "nfe-ntcj-2025-001",
+                  "locator": "Anexo II (mesmo método das chaves de NF-e)",
+                  "status": "read",
+                  "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "nfseKey.R9",
+              "anchor": "nfsekey-r9",
+              "text": {
+                "pt-BR": "`getInfo` devolve os campos da tabela de leiaute, com `yearMonth` como `YYYY-MM`",
+                "en": "`getInfo` returns the fields of the layout table, with `yearMonth` as `YYYY-MM`"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "nfse-nt-009-2026",
+                  "locator": "§2.17",
+                  "status": "read",
+                  "title": "NFS-e Nacional NT 009/2026 v1.02",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "nfseKey.R10",
+              "anchor": "nfsekey-r10",
+              "text": {
+                "pt-BR": "`yearMonth` lê AAMM como ano `20AA` e mês `MM`",
+                "en": "`yearMonth` reads AAMM as year `20AA` and month `MM`"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "nfseKey.getInfo(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "nfse_key.get_info(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "NfseKey.getInfo(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "NfseKey::getInfo($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "NfseKey.GetInfo(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "nfsekey.GetInfo(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "nfse_key::get_info(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "NfseKey.get_info(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "nfse_key.getInfo(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "NfseKey.get_info(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili nfse-key get-info <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { nfseKey } from \"@brasil-interface/core\";\n\nnfseKey.getInfo(\"35503082299999999000191000000000012326100000045674\"); // {\"municipalityCode\": \"3550308\", \"environment\": \"2\", \"..."
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import nfse_key\n\nnfse_key.get_info(\"35503082299999999000191000000000012326100000045674\")  # {\"municipalityCode\": \"3550308\", \"environment\": \"2\", \"..."
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.NfseKey;\n\nNfseKey.getInfo(\"35503082299999999000191000000000012326100000045674\"); // {\"municipalityCode\": \"3550308\", \"environment\": \"2\", \"..."
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\NfseKey;\n\nNfseKey::getInfo(\"35503082299999999000191000000000012326100000045674\"); // {\"municipalityCode\": \"3550308\", \"environment\": \"2\", \"..."
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nNfseKey.GetInfo(\"35503082299999999000191000000000012326100000045674\"); // {\"municipalityCode\": \"3550308\", \"environment\": \"2\", \"..."
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/nfsekey\"\n\nnfsekey.GetInfo(\"35503082299999999000191000000000012326100000045674\")  // {\"municipalityCode\": \"3550308\", \"environment\": \"2\", \"..."
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::nfse_key;\n\nnfse_key::get_info(\"35503082299999999000191000000000012326100000045674\")  // {\"municipalityCode\": \"3550308\", \"environment\": \"2\", \"..."
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::NfseKey.get_info(\"35503082299999999000191000000000012326100000045674\")  # => {\"municipalityCode\": \"3550308\", \"environment\": \"2\", \"..."
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/nfse_key.dart' as nfse_key;\n\nnfse_key.getInfo(\"35503082299999999000191000000000012326100000045674\"); // {\"municipalityCode\": \"3550308\", \"environment\": \"2\", \"..."
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.NfseKey\n\nNfseKey.get_info(\"35503082299999999000191000000000012326100000045674\")  # {\"municipalityCode\": \"3550308\", \"environment\": \"2\", \"..."
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili nfse-key get-info 35503082299999999000191000000000012326100000045674 --json\n# {\"municipalityCode\": \"3550308\", \"environment\": \"2\", \"..."
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"35503082299999999000191000000000012326100000045674\""
+              ],
+              "options": null,
+              "result": "{\"municipalityCode\": \"3550308\", \"environment\": \"2\", \"federalIdKind\": \"2\", \"federalId\": \"99999999000191\", \"number\": \"0000000000123\", \"yearMonth\": \"2026-10\", \"series\": \"00000\", \"randomCode\": \"4567\", \"checkDigit\": \"4\"}",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"35503082212ABC34501DE350000000000001260700001A1B23\""
+              ],
+              "options": null,
+              "result": "{\"municipalityCode\": \"3550308\", \"environment\": \"2\", \"federalIdKind\": \"2\", \"federalId\": \"12ABC34501DE35\", \"number\": \"0000000000001\", \"yearMonth\": \"2026-07\", \"series\": \"00001\", \"randomCode\": \"A1B2\", \"checkDigit\": \"3\"}",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"31062001251235800000112230000000173023019580208160\""
+              ],
+              "options": null,
+              "result": "invalid_check_digit",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
             }
           ]
         }

@@ -12,12 +12,16 @@ from brasil_interface import (
     caepf,
     cei,
     cep,
+    cest,
+    cfop,
     cid10,
     cnh,
     cno,
     cnpj,
     cns,
     cpf,
+    csosn,
+    cst,
     currency,
     date,
     email,
@@ -26,6 +30,8 @@ from brasil_interface import (
     legal_process,
     license_plate,
     municipality,
+    nfe_key,
+    nfse_key,
     phone,
     pis,
     pix_code,
@@ -104,6 +110,30 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     "cep.generate": Entry(
         lambda _a, o: cep.generate(**o),
         ("formatted",),
+    ),
+    "cest.format": Entry(
+        lambda a, _o: cest.format(a[0]),
+        (),
+    ),
+    "cest.parse": Entry(
+        lambda a, _o: cest.parse(a[0]),
+        (),
+    ),
+    "cfop.isValid": Entry(
+        lambda a, _o: cfop.is_valid(a[0]),
+        (),
+    ),
+    "cfop.format": Entry(
+        lambda a, _o: cfop.format(a[0]),
+        (),
+    ),
+    "cfop.parse": Entry(
+        lambda a, _o: cfop.parse(a[0]),
+        (),
+    ),
+    "cfop.get": Entry(
+        lambda a, _o: cfop.get(a[0]),
+        (),
     ),
     "cid10.isValid": Entry(
         lambda a, _o: cid10.is_valid(a[0]),
@@ -193,6 +223,14 @@ REGISTRY: Final[Mapping[str, Entry]] = {
         lambda a, _o: cpf.get_info(a[0]),
         (),
     ),
+    "csosn.isValid": Entry(
+        lambda a, _o: csosn.is_valid(a[0]),
+        (),
+    ),
+    "cst.isValid": Entry(
+        lambda a, _o: cst.is_valid(a[0]),
+        (),
+    ),
     "currency.format": Entry(
         lambda a, _o: currency.format(a[0]),
         (),
@@ -279,6 +317,34 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     ),
     "municipality.getCodeByName": Entry(
         lambda a, _o: municipality.get_code_by_name(a[0], a[1]),
+        (),
+    ),
+    "nfeKey.isValid": Entry(
+        lambda a, _o: nfe_key.is_valid(a[0]),
+        (),
+    ),
+    "nfeKey.format": Entry(
+        lambda a, _o: nfe_key.format(a[0]),
+        (),
+    ),
+    "nfeKey.parse": Entry(
+        lambda a, _o: nfe_key.parse(a[0]),
+        (),
+    ),
+    "nfeKey.getInfo": Entry(
+        lambda a, _o: nfe_key.get_info(a[0]),
+        (),
+    ),
+    "nfseKey.isValid": Entry(
+        lambda a, _o: nfse_key.is_valid(a[0]),
+        (),
+    ),
+    "nfseKey.parse": Entry(
+        lambda a, _o: nfse_key.parse(a[0]),
+        (),
+    ),
+    "nfseKey.getInfo": Entry(
+        lambda a, _o: nfse_key.get_info(a[0]),
         (),
     ),
     "phone.isValid": Entry(

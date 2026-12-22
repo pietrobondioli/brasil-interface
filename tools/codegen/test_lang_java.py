@@ -330,6 +330,19 @@ def test_chunks_start_a_new_group_when_a_row_would_pass_the_limit(
     assert java.chunks(["a"]) == [["a"]]
 
 
+def test_wrap_breaks_a_long_row_after_a_space_with_a_backslash_and_keeps_its_text() -> None:
+    assert java.wrap("1.101|short") == ["1.101|short"]
+    assert java.wrap("x" * 89) == ["x" * 89]
+    assert java.wrap("x" * 95) == ["x" * 89 + "\\", "x" * 6]
+    row = "1.101|" + "palavra " * 20 + "fim"
+    lines = java.wrap(row)
+    assert len(lines) > 1
+    assert all(line.endswith("\\") for line in lines[:-1])
+    assert not lines[-1].endswith("\\")
+    assert all(len(java.IND * 5) + len(line) <= java.WIDTH for line in lines)
+    assert "".join(line.removesuffix("\\") for line in lines) == row
+
+
 def test_row_table_writes_rows_as_text_blocks_with_absent_cells_empty() -> None:
     table = model.RowTable("demo.R1", ["code", "name"], [["1", "a"], ["2", None]], large=False)
     assert java.row_table("ROWS", table) == [

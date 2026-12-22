@@ -10,12 +10,16 @@ from brasil_interface import (
     caepf,
     cei,
     cep,
+    cest,
+    cfop,
     cid10,
     cnh,
     cno,
     cnpj,
     cns,
     cpf,
+    csosn,
+    cst,
     currency,
     date,
     email,
@@ -24,6 +28,8 @@ from brasil_interface import (
     legal_process,
     license_plate,
     municipality,
+    nfe_key,
+    nfse_key,
     phone,
     pis,
     pix_code,
@@ -196,6 +202,72 @@ class PinCepGenerate(Protocol):
 
 
 pin_cep_generate: PinCepGenerate = cep.generate
+
+
+class PinCestFormat(Protocol):
+    """Signature of cest.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cest_format: PinCestFormat = cest.format
+
+
+class PinCestParse(Protocol):
+    """Signature of cest.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cest_parse: PinCestParse = cest.parse
+
+
+class PinCfopIsValid(Protocol):
+    """Signature of cfop.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_cfop_is_valid: PinCfopIsValid = cfop.is_valid
+
+
+class PinCfopFormat(Protocol):
+    """Signature of cfop.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cfop_format: PinCfopFormat = cfop.format
+
+
+class PinCfopParse(Protocol):
+    """Signature of cfop.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cfop_parse: PinCfopParse = cfop.parse
+
+
+class PinCfopGet(Protocol):
+    """Signature of cfop.get. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> cfop.CfopInfo | None:
+        """Call the function."""
+        ...
+
+
+pin_cfop_get: PinCfopGet = cfop.get
 
 
 class PinCid10IsValid(Protocol):
@@ -438,6 +510,28 @@ class PinCpfGetInfo(Protocol):
 
 
 pin_cpf_get_info: PinCpfGetInfo = cpf.get_info
+
+
+class PinCsosnIsValid(Protocol):
+    """Signature of csosn.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_csosn_is_valid: PinCsosnIsValid = csosn.is_valid
+
+
+class PinCstIsValid(Protocol):
+    """Signature of cst.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_cst_is_valid: PinCstIsValid = cst.is_valid
 
 
 class PinCurrencyFormat(Protocol):
@@ -700,6 +794,83 @@ class PinMunicipalityGetCodeByName(Protocol):
 
 
 pin_municipality_get_code_by_name: PinMunicipalityGetCodeByName = municipality.get_code_by_name
+
+
+class PinNfeKeyIsValid(Protocol):
+    """Signature of nfeKey.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_nfe_key_is_valid: PinNfeKeyIsValid = nfe_key.is_valid
+
+
+class PinNfeKeyFormat(Protocol):
+    """Signature of nfeKey.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_nfe_key_format: PinNfeKeyFormat = nfe_key.format
+
+
+class PinNfeKeyParse(Protocol):
+    """Signature of nfeKey.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_nfe_key_parse: PinNfeKeyParse = nfe_key.parse
+
+
+class PinNfeKeyGetInfo(Protocol):
+    """Signature of nfeKey.getInfo. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> nfe_key.NfeKeyInfo:
+        """Call the function."""
+        ...
+
+
+pin_nfe_key_get_info: PinNfeKeyGetInfo = nfe_key.get_info
+
+
+class PinNfseKeyIsValid(Protocol):
+    """Signature of nfseKey.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_nfse_key_is_valid: PinNfseKeyIsValid = nfse_key.is_valid
+
+
+class PinNfseKeyParse(Protocol):
+    """Signature of nfseKey.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_nfse_key_parse: PinNfseKeyParse = nfse_key.parse
+
+
+class PinNfseKeyGetInfo(Protocol):
+    """Signature of nfseKey.getInfo. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> nfse_key.NfseKeyInfo:
+        """Call the function."""
+        ...
+
+
+pin_nfse_key_get_info: PinNfseKeyGetInfo = nfse_key.get_info
 
 
 class PinPhoneIsValid(Protocol):

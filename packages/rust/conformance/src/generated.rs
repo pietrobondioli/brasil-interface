@@ -2,9 +2,9 @@
 // Signature pins: the public API must match the spec signatures.
 
 use brasil_interface::{
-    Error, bank, boleto, caepf, cei, cep, cid10, cnh, cno, cnpj, cns, cpf, currency, date, email,
-    iban, ie, legal_process, license_plate, municipality, phone, pis, pix_code, renavam, rg,
-    voter_id,
+    Error, bank, boleto, caepf, cei, cep, cest, cfop, cid10, cnh, cno, cnpj, cns, cpf, csosn, cst,
+    currency, date, email, iban, ie, legal_process, license_plate, municipality, nfe_key, nfse_key,
+    phone, pis, pix_code, renavam, rg, voter_id,
 };
 use brasil_interface_apis::{ApiError, ClientOptions, bcb_sgs, ibge};
 
@@ -31,6 +31,12 @@ const _: fn(&str) -> bool = cep::is_valid;
 const _: fn(&str) -> Result<String, Error> = cep::format;
 const _: fn() -> String = cep::generate;
 const _: fn(cep::GenerateOptions) -> String = cep::generate_with;
+const _: fn(&str) -> Result<String, Error> = cest::format;
+const _: fn(&str) -> Result<String, Error> = cest::parse;
+const _: fn(&str) -> bool = cfop::is_valid;
+const _: fn(&str) -> Result<String, Error> = cfop::format;
+const _: fn(&str) -> Result<String, Error> = cfop::parse;
+const _: fn(&str) -> Option<cfop::CfopInfo> = cfop::get;
 const _: fn(&str) -> bool = cid10::is_valid;
 const _: fn(&str) -> Result<String, Error> = cid10::format;
 const _: fn(&str) -> Result<String, Error> = cid10::parse;
@@ -56,6 +62,8 @@ const _: fn(&str) -> Result<String, Error> = cpf::parse;
 const _: fn() -> String = cpf::generate;
 const _: fn(cpf::GenerateOptions) -> String = cpf::generate_with;
 const _: fn(&str) -> Result<cpf::CpfInfo, Error> = cpf::get_info;
+const _: fn(&str) -> bool = csosn::is_valid;
+const _: fn(&str) -> bool = cst::is_valid;
 const _: fn(&str) -> Result<String, Error> = currency::format;
 const _: fn(&str) -> Result<String, Error> = currency::convert_to_words;
 const _: fn(&str, currency::ConvertToWordsOptions) -> Result<String, Error> =
@@ -98,6 +106,13 @@ const _: fn(&str) -> Result<license_plate::LicensePlateFormat, Error> = license_
 const _: fn(&str) -> Result<String, Error> = license_plate::convert_to_mercosul;
 const _: fn(&str) -> Option<municipality::MunicipalityInfo> = municipality::get_by_code;
 const _: fn(&str, &str) -> Result<Option<String>, Error> = municipality::get_code_by_name;
+const _: fn(&str) -> bool = nfe_key::is_valid;
+const _: fn(&str) -> Result<String, Error> = nfe_key::format;
+const _: fn(&str) -> Result<String, Error> = nfe_key::parse;
+const _: fn(&str) -> Result<nfe_key::NfeKeyInfo, Error> = nfe_key::get_info;
+const _: fn(&str) -> bool = nfse_key::is_valid;
+const _: fn(&str) -> Result<String, Error> = nfse_key::parse;
+const _: fn(&str) -> Result<nfse_key::NfseKeyInfo, Error> = nfse_key::get_info;
 const _: fn(&str) -> bool = phone::is_valid;
 const _: fn(&str) -> Result<String, Error> = phone::format;
 const _: fn() -> String = phone::generate;

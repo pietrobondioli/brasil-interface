@@ -411,6 +411,144 @@
       ]
     },
     {
+      "id": "cest.format",
+      "domain": "cest",
+      "op": "format",
+      "slug": "cest/format",
+      "cliDomain": "cest",
+      "cliOp": "format",
+      "usage": "brasili cest format <value>",
+      "summary": {
+        "pt-BR": "Formata como SS.III.SS.",
+        "en": "Formats as SS.III.SS."
+      },
+      "package": "core",
+      "kind": "format",
+      "mcpTool": "format",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cest.parse",
+      "domain": "cest",
+      "op": "parse",
+      "slug": "cest/parse",
+      "cliDomain": "cest",
+      "cliOp": "parse",
+      "usage": "brasili cest parse <value>",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de 7 dígitos.",
+        "en": "Returns the 7-digit canonical form."
+      },
+      "package": "core",
+      "kind": "parse",
+      "mcpTool": "parse",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cfop.isValid",
+      "domain": "cfop",
+      "op": "isValid",
+      "slug": "cfop/isvalid",
+      "cliDomain": "cfop",
+      "cliOp": "is-valid",
+      "usage": "brasili cfop is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é um dos 619 códigos do CFOP.",
+        "en": "Tells whether the value is one of the 619 CFOP codes."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cfop.format",
+      "domain": "cfop",
+      "op": "format",
+      "slug": "cfop/format",
+      "cliDomain": "cfop",
+      "cliOp": "format",
+      "usage": "brasili cfop format <value>",
+      "summary": {
+        "pt-BR": "Formata como X.XXX.",
+        "en": "Formats as X.XXX."
+      },
+      "package": "core",
+      "kind": "format",
+      "mcpTool": "format",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cfop.parse",
+      "domain": "cfop",
+      "op": "parse",
+      "slug": "cfop/parse",
+      "cliDomain": "cfop",
+      "cliOp": "parse",
+      "usage": "brasili cfop parse <value>",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de 4 dígitos.",
+        "en": "Returns the 4-digit canonical form."
+      },
+      "package": "core",
+      "kind": "parse",
+      "mcpTool": "parse",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cfop.get",
+      "domain": "cfop",
+      "op": "get",
+      "slug": "cfop/get",
+      "cliDomain": "cfop",
+      "cliOp": "get",
+      "usage": "brasili cfop get <value>",
+      "summary": {
+        "pt-BR": "Registro do código CFOP: forma X.XXX, descrição em vigor, sentido (entrada ou saída) e destino. none se a chave não é um dos 619 códigos.",
+        "en": "CFOP code record: X.XXX form, wording in force, direction (in or out) and destination. none if the key is not one of the 619 codes."
+      },
+      "package": "core",
+      "kind": "lookup",
+      "mcpTool": "lookup",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
       "id": "cid10.isValid",
       "domain": "cid10",
       "op": "isValid",
@@ -920,6 +1058,52 @@
       "package": "core",
       "kind": "inspect",
       "mcpTool": "inspect",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "csosn.isValid",
+      "domain": "csosn",
+      "op": "isValid",
+      "slug": "csosn/isvalid",
+      "cliDomain": "csosn",
+      "cliOp": "is-valid",
+      "usage": "brasili csosn is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é um dos 10 códigos CSOSN do Anexo III-A.",
+        "en": "Tells whether the value is one of the 10 CSOSN codes of Annex III-A."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cst.isValid",
+      "domain": "cst",
+      "op": "isValid",
+      "slug": "cst/isvalid",
+      "cliDomain": "cst",
+      "cliOp": "is-valid",
+      "usage": "brasili cst is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é um CST do ICMS válido: origem da Tabela A e tributação da Tabela B em vigor.",
+        "en": "Tells whether the value is a valid ICMS CST: an origin from Table A and a taxation from Table B in force."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
       "params": [
         {
           "name": "value",
@@ -1742,6 +1926,167 @@
       "options": []
     },
     {
+      "id": "nfeKey.isValid",
+      "domain": "nfeKey",
+      "op": "isValid",
+      "slug": "nfekey/isvalid",
+      "cliDomain": "nfe-key",
+      "cliOp": "is-valid",
+      "usage": "brasili nfe-key is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é uma chave de acesso de NF-e válida.",
+        "en": "Tells whether the value is a valid NF-e access key."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "nfeKey.format",
+      "domain": "nfeKey",
+      "op": "format",
+      "slug": "nfekey/format",
+      "cliDomain": "nfe-key",
+      "cliOp": "format",
+      "usage": "brasili nfe-key format <value>",
+      "summary": {
+        "pt-BR": "Agrupa os 44 caracteres de quatro em quatro.",
+        "en": "Groups the 44 characters in fours."
+      },
+      "package": "core",
+      "kind": "format",
+      "mcpTool": "format",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "nfeKey.parse",
+      "domain": "nfeKey",
+      "op": "parse",
+      "slug": "nfekey/parse",
+      "cliDomain": "nfe-key",
+      "cliOp": "parse",
+      "usage": "brasili nfe-key parse <value>",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica (44 caracteres).",
+        "en": "Returns the canonical form (44 characters)."
+      },
+      "package": "core",
+      "kind": "parse",
+      "mcpTool": "parse",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "nfeKey.getInfo",
+      "domain": "nfeKey",
+      "op": "getInfo",
+      "slug": "nfekey/getinfo",
+      "cliDomain": "nfe-key",
+      "cliOp": "get-info",
+      "usage": "brasili nfe-key get-info <value>",
+      "summary": {
+        "pt-BR": "Lê os campos de uma chave válida.",
+        "en": "Reads the fields of a valid key."
+      },
+      "package": "core",
+      "kind": "inspect",
+      "mcpTool": "inspect",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "nfseKey.isValid",
+      "domain": "nfseKey",
+      "op": "isValid",
+      "slug": "nfsekey/isvalid",
+      "cliDomain": "nfse-key",
+      "cliOp": "is-valid",
+      "usage": "brasili nfse-key is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é uma chave de acesso de NFS-e válida.",
+        "en": "Tells whether the value is a valid NFS-e access key."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "nfseKey.parse",
+      "domain": "nfseKey",
+      "op": "parse",
+      "slug": "nfsekey/parse",
+      "cliDomain": "nfse-key",
+      "cliOp": "parse",
+      "usage": "brasili nfse-key parse <value>",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica (50 caracteres).",
+        "en": "Returns the canonical form (50 characters)."
+      },
+      "package": "core",
+      "kind": "parse",
+      "mcpTool": "parse",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "nfseKey.getInfo",
+      "domain": "nfseKey",
+      "op": "getInfo",
+      "slug": "nfsekey/getinfo",
+      "cliDomain": "nfse-key",
+      "cliOp": "get-info",
+      "usage": "brasili nfse-key get-info <value>",
+      "summary": {
+        "pt-BR": "Lê os campos de uma chave válida.",
+        "en": "Reads the fields of a valid key."
+      },
+      "package": "core",
+      "kind": "inspect",
+      "mcpTool": "inspect",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
       "id": "phone.isValid",
       "domain": "phone",
       "op": "isValid",
@@ -2302,6 +2647,12 @@
           "slug": "cep/isvalid"
         },
         {
+          "id": "cfop.isValid",
+          "domain": "cfop",
+          "op": "isValid",
+          "slug": "cfop/isvalid"
+        },
+        {
           "id": "cid10.isValid",
           "domain": "cid10",
           "op": "isValid",
@@ -2338,6 +2689,18 @@
           "slug": "cpf/isvalid"
         },
         {
+          "id": "csosn.isValid",
+          "domain": "csosn",
+          "op": "isValid",
+          "slug": "csosn/isvalid"
+        },
+        {
+          "id": "cst.isValid",
+          "domain": "cst",
+          "op": "isValid",
+          "slug": "cst/isvalid"
+        },
+        {
           "id": "date.isHoliday",
           "domain": "date",
           "op": "isHoliday",
@@ -2372,6 +2735,18 @@
           "domain": "licensePlate",
           "op": "isValid",
           "slug": "licenseplate/isvalid"
+        },
+        {
+          "id": "nfeKey.isValid",
+          "domain": "nfeKey",
+          "op": "isValid",
+          "slug": "nfekey/isvalid"
+        },
+        {
+          "id": "nfseKey.isValid",
+          "domain": "nfseKey",
+          "op": "isValid",
+          "slug": "nfsekey/isvalid"
         },
         {
           "id": "phone.isValid",
@@ -2438,6 +2813,18 @@
           "slug": "cep/format"
         },
         {
+          "id": "cest.format",
+          "domain": "cest",
+          "op": "format",
+          "slug": "cest/format"
+        },
+        {
+          "id": "cfop.format",
+          "domain": "cfop",
+          "op": "format",
+          "slug": "cfop/format"
+        },
+        {
           "id": "cid10.format",
           "domain": "cid10",
           "op": "format",
@@ -2498,6 +2885,12 @@
           "slug": "licenseplate/format"
         },
         {
+          "id": "nfeKey.format",
+          "domain": "nfeKey",
+          "op": "format",
+          "slug": "nfekey/format"
+        },
+        {
           "id": "phone.format",
           "domain": "phone",
           "op": "format",
@@ -2542,6 +2935,18 @@
           "domain": "cei",
           "op": "parse",
           "slug": "cei/parse"
+        },
+        {
+          "id": "cest.parse",
+          "domain": "cest",
+          "op": "parse",
+          "slug": "cest/parse"
+        },
+        {
+          "id": "cfop.parse",
+          "domain": "cfop",
+          "op": "parse",
+          "slug": "cfop/parse"
         },
         {
           "id": "cid10.parse",
@@ -2590,6 +2995,18 @@
           "domain": "ie",
           "op": "parse",
           "slug": "ie/parse"
+        },
+        {
+          "id": "nfeKey.parse",
+          "domain": "nfeKey",
+          "op": "parse",
+          "slug": "nfekey/parse"
+        },
+        {
+          "id": "nfseKey.parse",
+          "domain": "nfseKey",
+          "op": "parse",
+          "slug": "nfsekey/parse"
         },
         {
           "id": "pis.parse",
@@ -2720,6 +3137,18 @@
           "slug": "licenseplate/getformat"
         },
         {
+          "id": "nfeKey.getInfo",
+          "domain": "nfeKey",
+          "op": "getInfo",
+          "slug": "nfekey/getinfo"
+        },
+        {
+          "id": "nfseKey.getInfo",
+          "domain": "nfseKey",
+          "op": "getInfo",
+          "slug": "nfsekey/getinfo"
+        },
+        {
           "id": "pixCode.getInfo",
           "domain": "pixCode",
           "op": "getInfo",
@@ -2758,6 +3187,12 @@
           "domain": "bank",
           "op": "list",
           "slug": "bank/list"
+        },
+        {
+          "id": "cfop.get",
+          "domain": "cfop",
+          "op": "get",
+          "slug": "cfop/get"
         },
         {
           "id": "cid10.get",

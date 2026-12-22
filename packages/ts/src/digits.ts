@@ -53,3 +53,13 @@ export function mask(pattern: string, chars: string): string {
   }
   return out;
 }
+
+/** Weights 2 to 9 cycling from the right, as NF-e and NFS-e keys use (R5, R8): the last character gets 2. */
+export function weightsFromRight(n: number): number[] {
+  return Array.from({ length: n }, (_, i) => ((n - 1 - i) % 8) + 2);
+}
+
+/** The check digit of a key body (NF-e R5, NFS-e R8): mod 11 of the weighted sum, with the body's last character weighing 2. */
+export function keyCheckDigit(body: string): string {
+  return String(mod11(weightedSum(body, weightsFromRight(body.length))));
+}

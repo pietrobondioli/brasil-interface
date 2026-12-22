@@ -7,6 +7,8 @@ module BrasilInterface
     def self?.char_value: (String char) -> Integer
     def self?.weighted_sum: (String chars, Array[Integer] weights) -> Integer
     def self?.mod11: (Integer total) -> Integer
+    def self?.key_weights: (Integer count) -> Array[Integer]
+    def self?.key_check_digit: (String body) -> String
     def self?.all_same?: (String text) -> bool
     def self?.random_chars: (Integer count, String alphabet) -> String
     def self?.mask: (String pattern, String chars) -> String

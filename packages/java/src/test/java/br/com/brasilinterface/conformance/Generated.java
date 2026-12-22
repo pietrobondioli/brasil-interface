@@ -9,12 +9,16 @@ import br.com.brasilinterface.BrDate;
 import br.com.brasilinterface.Caepf;
 import br.com.brasilinterface.Cei;
 import br.com.brasilinterface.Cep;
+import br.com.brasilinterface.Cest;
+import br.com.brasilinterface.Cfop;
 import br.com.brasilinterface.Cid10;
 import br.com.brasilinterface.Cnh;
 import br.com.brasilinterface.Cno;
 import br.com.brasilinterface.Cnpj;
 import br.com.brasilinterface.Cns;
 import br.com.brasilinterface.Cpf;
+import br.com.brasilinterface.Csosn;
+import br.com.brasilinterface.Cst;
 import br.com.brasilinterface.Email;
 import br.com.brasilinterface.Fourteen;
 import br.com.brasilinterface.Iban;
@@ -23,6 +27,8 @@ import br.com.brasilinterface.LegalProcess;
 import br.com.brasilinterface.LicensePlate;
 import br.com.brasilinterface.Mode;
 import br.com.brasilinterface.Municipality;
+import br.com.brasilinterface.NfeKey;
+import br.com.brasilinterface.NfseKey;
 import br.com.brasilinterface.Phone;
 import br.com.brasilinterface.Pis;
 import br.com.brasilinterface.PixCode;
@@ -58,6 +64,12 @@ final class Generated {
           Map.entry("cep.format", Set.of()),
           Map.entry("cep.generate", Set.of("formatted")),
           Map.entry("cep.isValid", Set.of()),
+          Map.entry("cest.format", Set.of()),
+          Map.entry("cest.parse", Set.of()),
+          Map.entry("cfop.format", Set.of()),
+          Map.entry("cfop.get", Set.of()),
+          Map.entry("cfop.isValid", Set.of()),
+          Map.entry("cfop.parse", Set.of()),
           Map.entry("cid10.format", Set.of()),
           Map.entry("cid10.get", Set.of()),
           Map.entry("cid10.isValid", Set.of()),
@@ -80,6 +92,8 @@ final class Generated {
           Map.entry("cpf.getInfo", Set.of()),
           Map.entry("cpf.isValid", Set.of()),
           Map.entry("cpf.parse", Set.of()),
+          Map.entry("csosn.isValid", Set.of()),
+          Map.entry("cst.isValid", Set.of()),
           Map.entry("currency.convertToWords", Set.of("fourteen")),
           Map.entry("currency.format", Set.of()),
           Map.entry("date.getHolidays", Set.of("uf")),
@@ -102,6 +116,13 @@ final class Generated {
           Map.entry("licensePlate.isValid", Set.of()),
           Map.entry("municipality.getByCode", Set.of()),
           Map.entry("municipality.getCodeByName", Set.of()),
+          Map.entry("nfeKey.format", Set.of()),
+          Map.entry("nfeKey.getInfo", Set.of()),
+          Map.entry("nfeKey.isValid", Set.of()),
+          Map.entry("nfeKey.parse", Set.of()),
+          Map.entry("nfseKey.getInfo", Set.of()),
+          Map.entry("nfseKey.isValid", Set.of()),
+          Map.entry("nfseKey.parse", Set.of()),
           Map.entry("phone.format", Set.of()),
           Map.entry("phone.generate", Set.of("formatted")),
           Map.entry("phone.isValid", Set.of()),
@@ -141,6 +162,12 @@ final class Generated {
       case "cep.isValid" -> cepIsValid(args);
       case "cep.format" -> cepFormat(args);
       case "cep.generate" -> cepGenerate(o);
+      case "cest.format" -> cestFormat(args);
+      case "cest.parse" -> cestParse(args);
+      case "cfop.isValid" -> cfopIsValid(args);
+      case "cfop.format" -> cfopFormat(args);
+      case "cfop.parse" -> cfopParse(args);
+      case "cfop.get" -> cfopGet(args);
       case "cid10.isValid" -> cid10IsValid(args);
       case "cid10.format" -> cid10Format(args);
       case "cid10.parse" -> cid10Parse(args);
@@ -163,6 +190,8 @@ final class Generated {
       case "cpf.parse" -> cpfParse(args);
       case "cpf.generate" -> cpfGenerate(o);
       case "cpf.getInfo" -> cpfGetInfo(args);
+      case "csosn.isValid" -> csosnIsValid(args);
+      case "cst.isValid" -> cstIsValid(args);
       case "currency.format" -> currencyFormat(args);
       case "currency.convertToWords" -> currencyConvertToWords(args, o);
       case "date.isHoliday" -> dateIsHoliday(args, o);
@@ -185,6 +214,13 @@ final class Generated {
       case "licensePlate.convertToMercosul" -> licensePlateConvertToMercosul(args);
       case "municipality.getByCode" -> municipalityGetByCode(args);
       case "municipality.getCodeByName" -> municipalityGetCodeByName(args);
+      case "nfeKey.isValid" -> nfeKeyIsValid(args);
+      case "nfeKey.format" -> nfeKeyFormat(args);
+      case "nfeKey.parse" -> nfeKeyParse(args);
+      case "nfeKey.getInfo" -> nfeKeyGetInfo(args);
+      case "nfseKey.isValid" -> nfseKeyIsValid(args);
+      case "nfseKey.parse" -> nfseKeyParse(args);
+      case "nfseKey.getInfo" -> nfseKeyGetInfo(args);
       case "phone.isValid" -> phoneIsValid(args);
       case "phone.format" -> phoneFormat(args);
       case "phone.generate" -> phoneGenerate(o);
@@ -291,6 +327,37 @@ final class Generated {
     Adapter.flag("cep.generate", o, "formatted").ifPresent(b::formatted);
     var options = b.build();
     return Cep.generate(options);
+  }
+
+  private static @Nullable Object cestFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cest.format(value);
+  }
+
+  private static @Nullable Object cestParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cest.parse(value);
+  }
+
+  private static @Nullable Object cfopIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cfop.isValid(value);
+  }
+
+  private static @Nullable Object cfopFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cfop.format(value);
+  }
+
+  private static @Nullable Object cfopParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cfop.parse(value);
+  }
+
+  private static @Nullable Object cfopGet(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = Cfop.get(value);
+    return Adapter.orNull(result.map(Generated::cfopInfoJson));
   }
 
   private static @Nullable Object cid10IsValid(List<?> args) {
@@ -409,6 +476,16 @@ final class Generated {
     var value = Adapter.text(args, 0);
     var result = Cpf.getInfo(value);
     return cpfInfoJson(result);
+  }
+
+  private static @Nullable Object csosnIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Csosn.isValid(value);
+  }
+
+  private static @Nullable Object cstIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cst.isValid(value);
   }
 
   private static @Nullable Object currencyFormat(List<?> args) {
@@ -546,6 +623,43 @@ final class Generated {
     var uf = Adapter.text(args, 1);
     var result = Municipality.getCodeByName(name, uf);
     return Adapter.orNull(result);
+  }
+
+  private static @Nullable Object nfeKeyIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return NfeKey.isValid(value);
+  }
+
+  private static @Nullable Object nfeKeyFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return NfeKey.format(value);
+  }
+
+  private static @Nullable Object nfeKeyParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return NfeKey.parse(value);
+  }
+
+  private static @Nullable Object nfeKeyGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = NfeKey.getInfo(value);
+    return nfeKeyInfoJson(result);
+  }
+
+  private static @Nullable Object nfseKeyIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return NfseKey.isValid(value);
+  }
+
+  private static @Nullable Object nfseKeyParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return NfseKey.parse(value);
+  }
+
+  private static @Nullable Object nfseKeyGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = NfseKey.getInfo(value);
+    return nfseKeyInfoJson(result);
   }
 
   private static @Nullable Object phoneIsValid(List<?> args) {
@@ -696,6 +810,15 @@ final class Generated {
     return json;
   }
 
+  private static Object cfopInfoJson(Cfop.CfopInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("code", i.code());
+    json.put("description", i.description());
+    json.put("direction", i.direction());
+    json.put("destination", i.destination());
+    return json;
+  }
+
   private static Object cid10InfoJson(Cid10.Cid10Info i) {
     Map<String, @Nullable Object> json = new LinkedHashMap<>();
     json.put("code", i.code());
@@ -742,6 +865,34 @@ final class Generated {
     json.put("code", i.code());
     json.put("name", i.name());
     json.put("uf", i.uf());
+    return json;
+  }
+
+  private static Object nfeKeyInfoJson(NfeKey.NfeKeyInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("uf", i.uf());
+    json.put("yearMonth", i.yearMonth());
+    json.put("issuer", i.issuer());
+    json.put("model", i.model());
+    json.put("series", i.series());
+    json.put("number", i.number());
+    json.put("emissionType", i.emissionType());
+    json.put("numericCode", i.numericCode());
+    json.put("checkDigit", i.checkDigit());
+    return json;
+  }
+
+  private static Object nfseKeyInfoJson(NfseKey.NfseKeyInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("municipalityCode", i.municipalityCode());
+    json.put("environment", i.environment());
+    json.put("federalIdKind", i.federalIdKind());
+    json.put("federalId", i.federalId());
+    json.put("number", i.number());
+    json.put("yearMonth", i.yearMonth());
+    json.put("series", i.series());
+    json.put("randomCode", i.randomCode());
+    json.put("checkDigit", i.checkDigit());
     return json;
   }
 

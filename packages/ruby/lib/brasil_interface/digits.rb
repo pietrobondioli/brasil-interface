@@ -27,6 +27,16 @@ module BrasilInterface
       (r <= 1) ? 0 : MODULUS - r
     end
 
+    # Weights 2 to 9 cycling from the right, as NF-e and NFS-e keys use (nfeKey.R5, nfseKey.R8): the last one is 2.
+    def key_weights(count)
+      Array.new(count) { |i| (count - 1 - i) % 8 + 2 }
+    end
+
+    # Check digit of a key body: mod 11 of its weighted sum, as one character (nfeKey.R5, nfseKey.R8).
+    def key_check_digit(body)
+      mod11(weighted_sum(body, key_weights(body.length))).to_s
+    end
+
     def all_same?(text)
       text.chars.uniq.length == 1
     end

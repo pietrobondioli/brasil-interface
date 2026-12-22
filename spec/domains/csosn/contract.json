@@ -1,0 +1,343 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "csosn",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "$comment": "Ten fixed codes (Annex III-A, in force from 01.10.24) are written in the rule text. No data table. The CSOSN is used only when the CRT is 1 or 4 (R4, a use rule): isValid does not take the CRT. Open point 1 (effect between 01.12.23 and 30.09.24) is not settled by this contract.",
+  "title": {
+    "pt-BR": "CSOSN",
+    "en": "Simples Nacional CSOSN"
+  },
+  "summary": {
+    "pt-BR": "CSOSN: código de situação da operação no Simples Nacional, 3 dígitos. Confere se o código é um dos 10 do Anexo III-A.",
+    "en": "CSOSN: operation code for Simples Nacional, 3 digits. Checks whether the code is one of the 10 of Annex III-A."
+  },
+  "normalisation": {
+    "separators": [],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      3
+    ],
+    "padding": null,
+    "mask": null
+  },
+  "rules": [
+    {
+      "id": "csosn.R1",
+      "text": {
+        "pt-BR": "Depois da normalização, o valor tem 3 dígitos ASCII",
+        "en": "After normalisation the value has 3 ASCII digits"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "confaz-cvsn-1970",
+          "locator": "Anexo III-A, código de 3 dígitos",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "csosn.R2",
+      "text": {
+        "pt-BR": "Só o espaço ASCII nas pontas é aparado (C-NORM-2). Qualquer outro caractere, inclusive espaço no meio, torna o valor inválido",
+        "en": "Only the ASCII space at the ends is trimmed (C-NORM-2). Any other character, including a space inside the value, makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "csosn.R3",
+      "text": {
+        "pt-BR": "O valor é um dos 10 códigos do Anexo III-A: 101, 102, 103, 201, 202, 203, 300, 400, 500, 900",
+        "en": "The value is one of the 10 codes of Annex III-A: 101, 102, 103, 201, 202, 203, 300, 400, 500, 900"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "confaz-cvsn-1970",
+          "locator": "Anexo III-A, tabela de códigos",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "csosn.R4",
+      "text": {
+        "pt-BR": "O CSOSN só vale no documento quando o CRT é 1 ou 4. `isValid` não recebe o CRT e não faz essa checagem",
+        "en": "The CSOSN is only used on the document when the CRT is 1 or 4. `isValid` does not take the CRT and does not check this"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "confaz-cvsn-1970",
+          "locator": "Anexo III-A, nota explicativa: \"exclusivamente quando o CRT for igual a '1' ou '4'\"",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "csosn.R5",
+      "text": {
+        "pt-BR": "`isValid` é verdadeiro quando R1 a R3 valem. R4 é regra de uso, fora de `isValid`",
+        "en": "`isValid` is true when R1 to R3 hold. R4 is a use rule, outside `isValid`"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor é um dos 10 códigos CSOSN do Anexo III-A.",
+        "en": "Tells whether the value is one of the 10 CSOSN codes of Annex III-A."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "csosn.R1",
+        "csosn.R2",
+        "csosn.R3",
+        "csosn.R5"
+      ],
+      "errors": []
+    }
+  },
+  "cases": [
+    {
+      "id": "csosn.isValid.0001",
+      "fn": "csosn.isValid",
+      "args": [
+        "101"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "csosn.R1",
+        "csosn.R3",
+        "csosn.R4",
+        "csosn.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "csosn.R3"
+      }
+    },
+    {
+      "id": "csosn.isValid.0002",
+      "fn": "csosn.isValid",
+      "args": [
+        "900"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "csosn.R1",
+        "csosn.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "csosn.R3"
+      }
+    },
+    {
+      "id": "csosn.isValid.0003",
+      "fn": "csosn.isValid",
+      "args": [
+        "500"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "csosn.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "csosn.R3"
+      }
+    },
+    {
+      "id": "csosn.isValid.0004",
+      "fn": "csosn.isValid",
+      "args": [
+        "102"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "csosn.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "csosn.R3"
+      }
+    },
+    {
+      "id": "csosn.isValid.0005",
+      "fn": "csosn.isValid",
+      "args": [
+        "104"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "csosn.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "csosn.R3"
+      }
+    },
+    {
+      "id": "csosn.isValid.0006",
+      "fn": "csosn.isValid",
+      "args": [
+        "000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "csosn.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "csosn.R3"
+      }
+    },
+    {
+      "id": "csosn.isValid.0007",
+      "fn": "csosn.isValid",
+      "args": [
+        "012"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "csosn.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "csosn.R3"
+      }
+    },
+    {
+      "id": "csosn.isValid.0008",
+      "fn": "csosn.isValid",
+      "args": [
+        "1001"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "csosn.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "csosn.R1"
+      }
+    },
+    {
+      "id": "csosn.isValid.0009",
+      "fn": "csosn.isValid",
+      "args": [
+        "10"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "csosn.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "csosn.R1"
+      }
+    },
+    {
+      "id": "csosn.isValid.0010",
+      "fn": "csosn.isValid",
+      "args": [
+        "A01"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "csosn.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "csosn.isValid.0011",
+      "fn": "csosn.isValid",
+      "args": [
+        "1 01"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "csosn.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "csosn.isValid.0012",
+      "fn": "csosn.isValid",
+      "args": [
+        " 101 "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "csosn.R2",
+        "csosn.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "csosn.isValid.0013",
+      "fn": "csosn.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "csosn.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    }
+  ]
+}

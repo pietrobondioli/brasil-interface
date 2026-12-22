@@ -34,10 +34,10 @@ def fn_name(f: model.Function) -> str:
     return names.snake(f.op)
 
 
-def fit(head: str, items: list[str], tail: str) -> list[str]:
-    """Return `head items tail` on one line, or one item per line when it is wider than mix format allows."""
+def fit(head: str, items: list[str], tail: str, room: int = WIDTH) -> list[str]:
+    """Return `head items tail` on one line when it fits in `room` columns, else one item per line."""
     one = f"{head}{', '.join(items)}{tail}"
-    if len(one) <= WIDTH:
+    if len(one) <= room:
         return [one]
     indent = " " * (len(head) - len(head.lstrip()))
     commas = [","] * (len(items) - 1) + [""]
@@ -142,19 +142,24 @@ def table_function(name: str, table: model.KeyTable | model.RowTable) -> list[st
         lists = any(isinstance(v, list) for v in table.values.values())
         spec = f"%{{String.t() => {'[String.t()]' if lists else 'String.t()'}}}"
         opening, closing = "%{", "}"
-        rows = [[f"      {literal(k)} => {literal(v)},"] for k, v in table.values.items()]
+        rows = [[f"      {literal(k)} => {literal(v)}"] for k, v in table.values.items()]
     else:
         spec = "[[String.t() | nil]]" if any(None in r for r in table.rows) else "[[String.t()]]"
         opening, closing = "[", "]"
-        rows = [fit("      [", [literal(c) for c in r], "],") for r in table.rows]  # the comma counts toward the width
-    body = [line for row in rows for line in row]
-    body[-1] = body[-1].removesuffix(",")
+        last = len(table.rows) - 1
+        # A row before the last one is followed by a comma, and mix format counts that column too.
+        rows = [
+            fit("      [", [literal(c) for c in r], "]", WIDTH - (1 if i < last else 0))
+            for i, r in enumerate(table.rows)
+        ]
+    body = [line for row in rows[:-1] for line in [*row[:-1], f"{row[-1]},"]]
     return [
         "  @doc false",
         f"  @spec {name}() :: {spec}",
         f"  def {name} do",
         f"    {opening}",
         *body,
+        *rows[-1],
         f"    {closing}",
         "  end",
         "",

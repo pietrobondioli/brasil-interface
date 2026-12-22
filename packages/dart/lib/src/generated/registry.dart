@@ -4,12 +4,16 @@ import 'package:brasil_interface/boleto.dart' as boleto;
 import 'package:brasil_interface/caepf.dart' as caepf;
 import 'package:brasil_interface/cei.dart' as cei;
 import 'package:brasil_interface/cep.dart' as cep;
+import 'package:brasil_interface/cest.dart' as cest;
+import 'package:brasil_interface/cfop.dart' as cfop;
 import 'package:brasil_interface/cid10.dart' as cid10;
 import 'package:brasil_interface/cnh.dart' as cnh;
 import 'package:brasil_interface/cno.dart' as cno;
 import 'package:brasil_interface/cnpj.dart' as cnpj;
 import 'package:brasil_interface/cns.dart' as cns;
 import 'package:brasil_interface/cpf.dart' as cpf;
+import 'package:brasil_interface/csosn.dart' as csosn;
+import 'package:brasil_interface/cst.dart' as cst;
 import 'package:brasil_interface/currency.dart' as currency;
 import 'package:brasil_interface/date.dart' as date;
 import 'package:brasil_interface/email.dart' as email;
@@ -18,6 +22,8 @@ import 'package:brasil_interface/ie.dart' as ie;
 import 'package:brasil_interface/legal_process.dart' as legal_process;
 import 'package:brasil_interface/license_plate.dart' as license_plate;
 import 'package:brasil_interface/municipality.dart' as municipality;
+import 'package:brasil_interface/nfe_key.dart' as nfe_key;
+import 'package:brasil_interface/nfse_key.dart' as nfse_key;
 import 'package:brasil_interface/phone.dart' as phone;
 import 'package:brasil_interface/pis.dart' as pis;
 import 'package:brasil_interface/pix_code.dart' as pix_code;
@@ -67,6 +73,12 @@ const Map<String, List<String>> declared = {
   'cep.format': [],
   'cep.generate': ['formatted'],
   'cep.isValid': [],
+  'cest.format': [],
+  'cest.parse': [],
+  'cfop.format': [],
+  'cfop.get': [],
+  'cfop.isValid': [],
+  'cfop.parse': [],
   'cid10.format': [],
   'cid10.get': [],
   'cid10.isValid': [],
@@ -89,6 +101,8 @@ const Map<String, List<String>> declared = {
   'cpf.getInfo': [],
   'cpf.isValid': [],
   'cpf.parse': [],
+  'csosn.isValid': [],
+  'cst.isValid': [],
   'currency.convertToWords': ['fourteen'],
   'currency.format': [],
   'date.getHolidays': ['uf'],
@@ -111,6 +125,13 @@ const Map<String, List<String>> declared = {
   'licensePlate.isValid': [],
   'municipality.getByCode': [],
   'municipality.getCodeByName': [],
+  'nfeKey.format': [],
+  'nfeKey.getInfo': [],
+  'nfeKey.isValid': [],
+  'nfeKey.parse': [],
+  'nfseKey.getInfo': [],
+  'nfseKey.isValid': [],
+  'nfseKey.parse': [],
   'phone.format': [],
   'phone.generate': ['formatted'],
   'phone.isValid': [],
@@ -157,6 +178,13 @@ Map<String, Object?> _jsonBoletoInfo(boleto.BoletoInfo r) => {
   'companyId': r.companyId,
 };
 
+Map<String, Object?> _jsonCfopInfo(cfop.CfopInfo r) => {
+  'code': r.code,
+  'description': r.description,
+  'direction': r.direction,
+  'destination': r.destination,
+};
+
 Map<String, Object?> _jsonCid10Info(cid10.Cid10Info r) => {
   'code': r.code,
   'description': r.description,
@@ -192,6 +220,30 @@ Map<String, Object?> _jsonMunicipalityInfo(municipality.MunicipalityInfo r) => {
   'code': r.code,
   'name': r.name,
   'uf': r.uf,
+};
+
+Map<String, Object?> _jsonNfeKeyInfo(nfe_key.NfeKeyInfo r) => {
+  'uf': r.uf,
+  'yearMonth': r.yearMonth,
+  'issuer': r.issuer,
+  'model': r.model,
+  'series': r.series,
+  'number': r.number,
+  'emissionType': r.emissionType,
+  'numericCode': r.numericCode,
+  'checkDigit': r.checkDigit,
+};
+
+Map<String, Object?> _jsonNfseKeyInfo(nfse_key.NfseKeyInfo r) => {
+  'municipalityCode': r.municipalityCode,
+  'environment': r.environment,
+  'federalIdKind': r.federalIdKind,
+  'federalId': r.federalId,
+  'number': r.number,
+  'yearMonth': r.yearMonth,
+  'series': r.series,
+  'randomCode': r.randomCode,
+  'checkDigit': r.checkDigit,
 };
 
 Map<String, Object?> _jsonPixCodeInfo(pix_code.PixCodeInfo r) => {
@@ -296,6 +348,31 @@ final Map<String, Entry> registry = {
     final formatted = o.read('formatted', false);
     return cep.generate(formatted: formatted);
   },
+  'cest.format': (a, o) {
+    final arg0 = a[0]! as String;
+    return cest.format(arg0);
+  },
+  'cest.parse': (a, o) {
+    final arg0 = a[0]! as String;
+    return cest.parse(arg0);
+  },
+  'cfop.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    return cfop.isValid(arg0);
+  },
+  'cfop.format': (a, o) {
+    final arg0 = a[0]! as String;
+    return cfop.format(arg0);
+  },
+  'cfop.parse': (a, o) {
+    final arg0 = a[0]! as String;
+    return cfop.parse(arg0);
+  },
+  'cfop.get': (a, o) {
+    final arg0 = a[0]! as String;
+    final result = cfop.get(arg0);
+    return result == null ? null : _jsonCfopInfo(result);
+  },
   'cid10.isValid': (a, o) {
     final arg0 = a[0]! as String;
     return cid10.isValid(arg0);
@@ -383,6 +460,14 @@ final Map<String, Entry> registry = {
     final arg0 = a[0]! as String;
     final result = cpf.getInfo(arg0);
     return _jsonCpfInfo(result);
+  },
+  'csosn.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    return csosn.isValid(arg0);
+  },
+  'cst.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    return cst.isValid(arg0);
   },
   'currency.format': (a, o) {
     final arg0 = a[0]! as String;
@@ -492,6 +577,36 @@ final Map<String, Entry> registry = {
     final arg0 = a[0]! as String;
     final arg1 = a[1]! as String;
     return municipality.getCodeByName(arg0, arg1);
+  },
+  'nfeKey.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    return nfe_key.isValid(arg0);
+  },
+  'nfeKey.format': (a, o) {
+    final arg0 = a[0]! as String;
+    return nfe_key.format(arg0);
+  },
+  'nfeKey.parse': (a, o) {
+    final arg0 = a[0]! as String;
+    return nfe_key.parse(arg0);
+  },
+  'nfeKey.getInfo': (a, o) {
+    final arg0 = a[0]! as String;
+    final result = nfe_key.getInfo(arg0);
+    return _jsonNfeKeyInfo(result);
+  },
+  'nfseKey.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    return nfse_key.isValid(arg0);
+  },
+  'nfseKey.parse': (a, o) {
+    final arg0 = a[0]! as String;
+    return nfse_key.parse(arg0);
+  },
+  'nfseKey.getInfo': (a, o) {
+    final arg0 = a[0]! as String;
+    final result = nfse_key.getInfo(arg0);
+    return _jsonNfseKeyInfo(result);
   },
   'phone.isValid': (a, o) {
     final arg0 = a[0]! as String;
