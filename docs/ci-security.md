@@ -10,7 +10,7 @@ The repo is public and will use self-hosted runners. The rule: **code from a pul
 | `pull_request` from a branch in this repo | GitHub-hosted only | read-only | none |
 | `push` to `main` | self-hosted when `vars.TRUSTED_RUNNER_LABEL` is set, else GitHub-hosted | `contents: read` | none |
 | `schedule`, `workflow_dispatch` on `main` (mutation) | self-hosted when the label is set | `contents: read`; the issue job adds `issues: write` | none |
-| release (future) | self-hosted or GitHub-hosted | widened per job | only in the `release` environment, after a required review |
+| release (`release.yml`, tags `<id>-v<version>`) | GitHub-hosted only | widened per job | only in the `release` or `release-apis` environment, after a required review |
 
 Same-repo pull requests stay on GitHub-hosted runners on purpose. The runner group can only allow or deny by workflow ref, and a fork pull request and a same-repo pull request share the same ref shape (`refs/pull/N/merge`). Allowing one would allow the other. Members lose nothing: the same checks run on GitHub-hosted runners.
 
@@ -20,15 +20,15 @@ No workflow uses `pull_request_target` or `workflow_run`. zizmor fails CI if one
 
 A fork can edit any workflow file in its pull request, so no single line in a workflow is a guarantee. The layers below are independent; each one alone stops a fork from reaching a self-hosted runner.
 
-1. **Runner group restriction (the real wall, set on the runner side).** The self-hosted runners live in a runner group that allows only this repo and only named workflows on `refs/heads/main`: `pietrobondioli/brasil-interface/.github/workflows/ci.yml@refs/heads/main` and `.../mutation.yml@refs/heads/main` (add `release.yml@refs/tags/*` when a release workflow exists). A pull request runs its workflow from `refs/pull/N/merge`, which the group rejects, whatever `runs-on` says.
+1. **Runner group restriction (the real wall, set on the runner side).** The self-hosted runners live in a runner group that allows only this repo and only named workflows on `refs/heads/main`: `brasil-interface/brasil-interface/.github/workflows/ci.yml@refs/heads/main` and `.../mutation.yml@refs/heads/main`. The release jobs never run there. A pull request runs its workflow from `refs/pull/N/merge`, which the group rejects, whatever `runs-on` says.
 2. **Approval for outside contributors (repo setting).** Actions runs from every outside contributor wait for a maintainer to approve them (`fork-pr-contributor-approval: all_external_contributors`). Read the workflow diff before approving.
 3. **Job-level runner choice.** Every job picks `vars.TRUSTED_RUNNER_LABEL` only for `push` to `main` (or scheduled and manual runs on `main`), and `ubuntu-latest` otherwise. Until the variable is set, everything runs on GitHub-hosted runners.
 4. **Guard step.** The first step of every job that may run self-hosted fails when `runner.environment == 'self-hosted'` and the event is not trusted. It catches a misconfigured runner group.
 5. **Least privilege.** Every workflow starts with `permissions: contents: read`; a job widens only what it needs (`security-events: write` for CodeQL upload, `issues: write` for the mutation issue). Checkout uses `persist-credentials: false`.
 6. **No secrets in pull request workflows.** None of `ci.yml`, `codeql.yml`, `spec.yml` reads a secret. Fork pull requests get no secrets from GitHub anyway; the rule keeps same-repo pull requests the same.
-7. **Release secrets behind a reviewer.** Publishing credentials (npm, crates.io, PyPI, Maven Central, NuGet, Packagist, RubyGems, pub.dev, Hex) will live only in the `release` environment, which requires Pietro's review and deploys only from tags. Prefer OIDC trusted publishing where the registry supports it (npm, PyPI, crates.io, RubyGems, NuGet), so there is no long-lived secret at all.
+7. **Release credentials behind a reviewer.** Only the publish jobs of `release.yml` hold a publishing credential, and only in the `release` or `release-apis` environment, after Pietro approves. Every registry but Maven Central and the PHP mirror uses OIDC trusted publishing, so there is no long-lived secret for it at all. Section 6 has the details.
 
-Until that job exists, every package manifest refuses to publish: `private` (npm), `publish = false` (Cargo), `Private :: Do Not Upload` (PyPI), `maven.deploy.skip`, `IsPackable` false (NuGet), an `allowed_push_host` that is not a URL (RubyGems), `publish_to: none` (pub.dev), and no description or licence (Hex). `composer.json` has no such field, because Packagist reads the public repository: **do not register the PHP packages on Packagist before a release decision.** Go has no manifest field either: a version tag is the release.
+Every package manifest refuses to publish until its release: `private` (npm), `publish = false` (Cargo), `Private :: Do Not Upload` (PyPI), `maven.deploy.skip` (Maven), `IsPackable` false (NuGet), an `allowed_push_host` that is not a URL (RubyGems), `publish_to: none` (pub.dev). Hex and `composer.json` have no such field, so `release/allowed.json` is their only gate, and Packagist reads the public repository: **do not register the PHP packages on Packagist before a release decision.** Go has no manifest field either: a version tag is the release.
 
 ## 3. Supply chain
 
@@ -53,7 +53,7 @@ Goal: every job gets a fresh machine that exists for that one job and is destroy
 ### Option B: one VM per job
 
 1. Use a hypervisor that boots a VM from a clean image in seconds (Incus, Firecracker, Proxmox linked clones).
-2. A small supervisor loop asks GitHub for a just-in-time runner config (`POST /repos/pietrobondioli/brasil-interface/actions/runners/generate-jitconfig` with the runner group id and the label), boots a fresh VM, starts `./run.sh --jitconfig <config>` inside it, and destroys the VM when the runner exits. A JIT runner takes exactly one job.
+2. A small supervisor loop asks GitHub for a just-in-time runner config (`POST /repos/brasil-interface/brasil-interface/actions/runners/generate-jitconfig` with the runner group id and the label), boots a fresh VM, starts `./run.sh --jitconfig <config>` inside it, and destroys the VM when the runner exits. A JIT runner takes exactly one job.
 3. Give the VMs no route to the host's LAN, and an egress proxy that logs (audit) and later allows only the listed endpoints.
 
 ### Either way
@@ -72,6 +72,61 @@ The exact changes and their date are recorded in the PR that introduced this fil
 - Actions: approval required for runs from all outside contributors; default workflow token read-only; Actions cannot approve pull requests.
 - Code scanning: default setup off (replaced by `codeql.yml`).
 - Secret scanning push protection on; Dependabot alerts on (Renovate reads them; no Dependabot PRs).
-- Environment `release` with Pietro as required reviewer, deployments from tags only.
+- Environment `release` with Pietro as required reviewer, deployments from tags only. Section 6 lists what the release needs on top.
 
 Still to do by Pietro (needs his account): install the Renovate GitHub App on this repo, set up the runner host above, set `TRUSTED_RUNNER_LABEL`.
+
+## 6. Releases
+
+### How a release runs
+
+1. Pietro opens a PR that bumps the version, removes the package's manifest guard (section 2) and adds its id to `release/allowed.json`. For Rust, the PR also bumps the `brasil_interface` and `brasil_interface_apis` version pins in `packages/rust/cli/Cargo.toml`. For Maven, deleting `<maven.deploy.skip>true</maven.deploy.skip>` from `packages/java/parent/pom.xml` lifts the guard for both `java` and `java-apis`; the allowlist still gates each one.
+2. After it merges, he tags the merge commit and pushes the tag: `git tag <id>-v<version> <sha> && git push origin <id>-v<version>`. The ids are the keys of `PACKAGES` in `scripts/release_guard.py`.
+3. `release.yml` runs the jobs below. The publish job waits until he approves the deployment.
+
+| Job | Runs | Token | Credential | Package code it runs |
+|---|---|---|---|---|
+| guard | `scripts/release_guard.py` on the tag | `contents: read` | none | none |
+| build | the package build, with the toolchain from `flake.lock` (`nix develop .#<unit>`) | `contents: read` | none, no environment, no OIDC | yes: dependencies, build scripts |
+| attest | a build provenance attestation for the build's files (not for pub.dev or the PHP mirror) | `contents: read`, `id-token`, `attestations: write` | Sigstore only | none |
+| publish-&lt;registry&gt; | waits for attest where there is one, then uploads | `contents: read`, plus `id-token` where the registry uses OIDC | that one registry's, in `release` (PyPI apis: `release-apis`) | none |
+
+The build job hands the files over as an artifact. `actions/download-artifact` (v8.0.2) checks each download against the digest recorded at upload and fails the job on a mismatch (`digest-mismatch` defaults to `error`). A publish job never runs a package's build script. Its tools are pinned: by `flake.lock` (`nix develop .#<unit>`), by commit SHA (actions), or by exact version where neither applies: Dart 3.14.3 through `setup-dart` for pub.dev, Hex 2.8.0 through `mix local.hex`. pub.dev and the PHP mirror have no build artifact and no attestation: pub.dev packs the tagged source itself, and the PHP job pushes a git tree. Three registry tools pack from source and cannot upload a prebuilt file, so those publish jobs pack the tagged checkout again: `cargo publish --no-verify` (no compile, no build script) and `mix hex.publish package` with `MIX_ENV=prod` and no dependencies fetched (it evaluates our `mix.exs` and compiles nothing). Both first compare their pack with the build's file. `dart pub publish` packs and resolves the tagged source; pub runs no package code on resolve or publish. The PHP job runs only git.
+
+Order matters in two places. Rust: `rust-core`, then `rust-apis`, then `rust-cli`, each after the previous is on crates.io. Maven: `java` ships the parent pom and `core` in one Central deployment, so `java-apis` needs `java` released first at the same parent version.
+
+The first release is manual for npm, crates.io, pub.dev and Hex: trusted publishing there needs the package to exist. Publish that one version by hand from the same commit and do not push its tag, or the tag run fails at upload because the version exists. Push the tag only from the second version on. PyPI and RubyGems have pending publishers, so their first release can come from the tag. NuGet trusted publishing works from the first version.
+
+### Who can start one
+
+Only Pietro. A tag matching `*-v*` starts `release.yml`, and the ruleset below lets only the repository admin role create, move or delete such a tag. No other collaborator has access to the repository. The workflow, guard script and allowlist that run are the ones in the tagged commit, so **the guard file is a safety catch against mistakes, not protection from someone with write access**: anyone who can push a tag can also change `release/allowed.json` or `release.yml` in the commit they tag. What stops a release is outside the repo files: the tag ruleset, the environment's required reviewer and tag rule, and trusted publishers bound to the environment. When he approves, Pietro checks that the run is for a tag he pushed.
+
+### Settings the release needs
+
+In place (checked through the API on 2026-12-22):
+
+- **Tag ruleset "Release tags: owner only"**, active, target tags, include `refs/tags/*-v*`, `refs/tags/v*` and `refs/tags/packages/go/**` (Go releases). Rules: creation, update, deletion, non-fast-forward. Bypass: the repository admin role only.
+- **Environment `release-apis`**: required reviewer Pietro, admin bypass off, the single tag rule `python-apis-v*`, no branch rule, no secrets.
+- **Environment `release`**: required reviewer Pietro.
+- **Collaborators**: only Pietro (admin).
+- **Trusted publishers on PyPI, RubyGems and NuGet**: re-registered by Pietro under owner `brasil-interface`, as he reported (the registries have no API to check this from here).
+
+To change when this PR merges, before the first tag:
+
+- **Environment `release`**: replace the tag rule `v*` with `*-v*` (no branch rule); `v*` matches none of the release tags, so every publish job would be refused. Turn "Allow administrators to bypass configured protection rules" off. Secrets: `GPG_PRIVATE_KEY`, `MAVEN_GPG_PASSPHRASE`, `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD` (Central Portal user token), `PHP_MIRROR_TOKEN` (Pietro's personal fine-grained token with `brasil-interface` as resource owner, limited to `brasil-interface/php` and `brasil-interface/php-apis` with contents read and write; an organization cannot own one, and the token stops working if Pietro leaves the organization).
+- **Repository variables**: `NUGET_USER` (the nuget.org account of the trusted publishing policy) and `RUBYGEMS_OWNER_ID` (the RubyGems account ID from the pending publishers page; needed only for a gem's first push, delete it after).
+- **Trusted publishers on npm, crates.io, pub.dev and Hex**, after each first manual release. Every trusted publisher names repository owner `brasil-interface`, repository `brasil-interface`, workflow `release.yml` and an environment. Without the environment, any workflow named `release.yml` on any branch gets a token the registry accepts. A publisher registered before the move to the organization names `pietrobondioli` and no longer matches: GitHub's OIDC token carries the new owner and its IDs.
+- **Organization `brasil-interface`**: allow fine-grained personal access tokens to reach organization repositories (Settings > Personal access tokens), and approve the `PHP_MIRROR_TOKEN` request if approval is required. If the organization restricts actions (Settings > Actions > General), allow the actions `release.yml` pins: `actions/*`, `step-security/harden-runner`, `cachix/install-nix-action`, `pypa/gh-action-pypi-publish`, `rust-lang/crates-io-auth-action`, `rubygems/configure-rubygems-credentials`, `NuGet/login`, `dart-lang/setup-dart`. Keep the organization's default workflow token read-only, so `permissions:` in each job stays the only widening.
+
+| Registry | Package | Environment | Also |
+|---|---|---|---|
+| npm | `@brasil-interface/core`, `@brasil-interface/apis` | `release` | |
+| PyPI | `brasil-interface` | `release` | pending publisher |
+| PyPI | `brasil-interface-apis` | `release-apis` | pending publisher |
+| crates.io | `brasil_interface`, `brasil_interface_apis`, `brasili` | `release` | |
+| RubyGems | `brasil_interface`, `brasil_interface-apis` | `release` | pending publisher |
+| NuGet | `BrasilInterface`, `BrasilInterface.Apis` | `release` | policy owner is `NUGET_USER` |
+| pub.dev | `brasil_interface`, `brasil_interface_apis` | `release` | tag patterns `dart-v{{version}}` and `dart-apis-v{{version}}` |
+| Hex | `brasil_interface`, `brasil_interface_apis` | `release` | workload identity, after the first manual release; no `HEX_API_KEY` |
+
+Maven Central has no trusted publishing: it uses the user token and GPG key in `release`, and only the Maven publish job reads them. Packagist reads the mirrors `brasil-interface/php` and `brasil-interface/php-apis`, which exist, public and empty. Packages are not registered on Packagist yet.
