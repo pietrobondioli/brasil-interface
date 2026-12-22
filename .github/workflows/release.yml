@@ -76,7 +76,7 @@ jobs:
           npm pack "./$DIR" --pack-destination "$DIST"
       - if: needs.guard.outputs.registry == 'pypi'
         shell: nix develop .#python -c bash -euo pipefail {0}
-        run: uv build "$DIR" --out-dir "$DIST"
+        run: uv build "$DIR" --out-dir "$DIST" --no-create-gitignore
       - if: needs.guard.outputs.registry == 'crates'
         shell: nix develop .#rust -c bash -euo pipefail {0}
         run: |
@@ -496,5 +496,5 @@ jobs:
           if [ -n "$parent" ]; then git fetch -q --depth=1 "$mirror" "$parent"; fi
           commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "$ID $VERSION from $GITHUB_SHA")
           auth=$(printf 'x-access-token:%s' "$MIRROR_TOKEN" | base64 -w0)
-          git -c "http.extraheader=AUTHORIZATION: basic $auth" push "$mirror" \
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" push --atomic "$mirror" \
             "$commit:refs/heads/main" "$commit:refs/tags/v$VERSION"
