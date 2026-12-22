@@ -12,13 +12,13 @@ CBO 2002 (Classificação Brasileira de Ocupações) gives each occupation a six
 
 | Id | Source | Tier | Locator | Status | Notes |
 |---|---|---|---|---|---|
-| `mte-cbo-lista` | MTE, CBO 2002 title report (PDF, 428 pages, dated 22/06/2023) | 1 | the `CBO 2002` column | read | Read 2026-12-22. Prints the codes as `NNNN-NN`. Has the same 2,694 codes as the CSV |
+| `mte-cbo-lista` | MTE, CBO 2002 title report (PDF, 428 pages, dated 22/06/2023) | 1 | the `CBO 2002` column | read | Read 2026-12-22. Prints the codes as `NNNN-NN` and the date "Data: 22/06/2023" (dataVersion). Has the same 2,694 codes as the CSV |
 | `mte-cbo-ocupacao` | MTE, CBO 2002 occupations (CSV: CODIGO, TITULO) | 1 | CSV rows (2,694), column CODIGO | read | Fetched 2026-12-22 from the MTE downloads page. Latin-1 encoding. The file gives no date or version. Its code set equals that of `mte-cbo-lista` |
 | `mte-cbo` | MTE, CBO downloads page | 1 | page footer | read | Footer: "Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada" (CC BY-ND 3.0). The page's "last updated" dates are empty |
 | `cc-by-nd-3.0` | Creative Commons Attribution-NoDerivs 3.0 Unported, legal code | 1 | sections 1, 3, 4 | read | Read 2026-12-22. Analysis below |
 | `lei-9610-1998` | Lei 9.610/1998, art. 8 | 1 | items IV and V | read | Read 2026-12-22 on the Planalto page. Analysis below |
 
-Data: the full table, unchanged and with credit, in `spec/data/cbo.json` (DEC-121). Licence: CC BY-ND 3.0 per the site footer (analysis below). Credit and notice in `spec/data/cbo.NOTICE.md` and NOTICE. Version: CBO 2002, the table's own name. dataVersion: CBO 2002, with the fetch date 2026-12-22, because no publication date is stated (DEC-132).
+Data: the full table, unchanged and with credit, in `spec/data/cbo.json` (DEC-121). Licence: CC BY-ND 3.0 per the site footer (analysis below). Credit and notice in `spec/data/cbo.NOTICE.md` and NOTICE. Version: CBO 2002, the table's own name. dataVersion: 2023-06-22, the date printed as "Data: 22/06/2023" on the first page of `mte-cbo-lista`, because the CSV has no date (DEC-132).
 
 What the sources do not settle: the act that approves CBO 2002, not read; whether the licence reaches beyond our reading (DEC-121); and MTE books 2 and 3, which these rules do not use.
 
@@ -48,7 +48,7 @@ A record is `{code, title}`: the six-digit code and the title as printed.
 ## Normalisation
 
 - C-NORM-1, C-NORM-2, C-NORM-4 and C-NORM-7 apply.
-- Separators (C-NORM-3): the hyphen only in the printed form `NNNN-NN` (DEC-122). Spaces at the start and end are removed. An inner dot or space is invalid.
+- Separators (C-NORM-3): the hyphen only in the printed form `NNNN-NN` (DEC-122). A space is a separator at any position (DEC-11). A dot is invalid.
 - Canonical form: six ASCII digits, for example `010105`.
 - Display mask (`format`): `NNNN-NN`, as the MTE prints it, for example `0101-05`.
 
@@ -57,7 +57,7 @@ A record is `{code, title}`: the six-digit code and the title as printed.
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
 | `cbo.R1` | A CBO 2002 code has six digits. All 2,694 rows of the table have six digits, and none repeats | parse, format | `mte-cbo-ocupacao`, column CODIGO; `mte-cbo-lista` | official | read |
-| `cbo.R2` | `parse` accepts the six digits or the printed form `NNNN-NN`, and returns the six digits. Any other form with a hyphen, a dot or an inner space is invalid (DEC-122) | parse | `mte-cbo-lista`, column `CBO 2002` | official | read |
+| `cbo.R2` | `parse` accepts the six digits or the printed form `NNNN-NN`, and returns the six digits. A hyphen outside the printed place, or a dot, is invalid (DEC-122). Spaces are separators at any position (C-NORM-3) | parse | `mte-cbo-lista`, column `CBO 2002` | official | read |
 | `cbo.R3` | A code is valid when it is one of the 2,694 codes of the table (membership). `get` returns the record of that code; otherwise `none` | get, isValid | `mte-cbo-ocupacao`, column CODIGO | official | read |
 | `cbo.R4` | `format` returns `NNNN-NN` for six digits. It does not check the table (C-SIG-2) | format | `mte-cbo-lista`, column `CBO 2002` (example `6125-10`) | official | read |
 | `cbo.R5` | `get` and `isValid` read the value as `parse` does (R2). A value that `parse` refuses gives `none` from `get` and `false` from `isValid`, with no error (C-NULL-1, C-SIG-1) | get, isValid | C-NULL-1, C-SIG-1 | convention | n/a |
@@ -68,7 +68,7 @@ A record is `{code, title}`: the six-digit code and the title as printed.
 - `"  010105 "`: valid once the spaces are removed (C-NORM-3). `parse` returns `010105`.
 - `"0101-05"`: `parse` returns `010105` (R2).
 - `"01010"` (five digits) and `"0101050"` (seven): `parse` and `format` raise `invalid_input` (R1).
-- `"010 105"`: `parse` raises `invalid_input` (R2).
+- `"010 105"`: `parse` returns `010105` (C-NORM-3).
 - Letters or full-width digits: `parse` raises `invalid_input`.
 - `"010106"`: not a row of the table (R3). `isValid` gives `false`, and `get` gives `none`.
 
@@ -80,12 +80,14 @@ A record is `{code, title}`: the six-digit code and the title as printed.
 | `010105` | format | `0101-05` | R4 | official | `mte-cbo-lista`, printed form |
 | `0101-05` | parse | `010105` | R2 | official | `mte-cbo-lista`, printed form |
 | `01010` | parse | `invalid_input` | R1 | derived | five digits |
-| `010 105` | parse | `invalid_input` | R2 | derived | inner space refused |
+| `010 105` | parse | `010105` | R2, C-NORM-3 | derived | space is a separator |
 | `251205` | get | `{code: 251205, title: Economista}` | R3 | official | `mte-cbo-ocupacao`, row 251205 |
 | `010106` | isValid | `false` | R3 | derived | not a row of the table |
+
+Distribution: every package that bundles `spec/data/cbo.json` must ship `spec/data/cbo.NOTICE.md` and the NOTICE credit line with it (CC BY-ND 3.0, section 4(a) and 4(b)). No package bundles the table yet, and no check enforces this yet.
 
 ## Open points
 
 1. **Licence.** Decided by Pietro on 2026-12-22: the full table ships unchanged, with credit (DEC-121). The reading is ours, not settled law. Whether Lei 9.610, art. 8, IV or V applies depends on the act that approves CBO 2002, which is not read.
-2. **Date.** The CSV has no date, and the MTE page's update dates are empty. dataVersion is the fetch date until the MTE states one (DEC-132).
+2. **Date.** The CSV has no date. dataVersion is 2023-06-22, the date printed on the report of the list (`mte-cbo-lista`, first page). The MTE page's update dates are empty (DEC-132).
 3. **Not read.** MTE books 2 and 3 in PDF, and the act that approves CBO 2002.

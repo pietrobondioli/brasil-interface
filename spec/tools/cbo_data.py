@@ -21,16 +21,21 @@ OUT = ROOT / "spec/data/cbo.json"
 
 HEAD = {
     "id": "data.cbo",
-    "dataVersion": "2026-12-22",
+    "dataVersion": "2023-06-22",
     "sources": [
         {
             "id": "mte-cbo-ocupacao",
             "locator": "mte-cbo-ocupacao.csv, 2,694 data rows (CODIGO, TITULO), "
             "latin-1 with CRLF, file order kept; bundled as UTF-8 with LF",
-        }
+        },
+        {
+            "id": "mte-cbo-lista",
+            "locator": 'dataVersion: the date printed as "Data: 22/06/2023" on the first page',
+        },
     ],
     "licence": "CC BY-ND 3.0 (MTE site footer); bundled unchanged under the owner decision "
-    "in DEC-121; credit and licence notice in NOTICE and spec/data/cbo.NOTICE.md",
+    "in DEC-121; credit and licence notice in NOTICE and spec/data/cbo.NOTICE.md. "
+    "Every package that bundles this file must ship spec/data/cbo.NOTICE.md with it; no check enforces this yet",
     "rule": "cbo.R3",
     "columns": ["CODIGO", "TITULO"],
 }
@@ -64,10 +69,10 @@ def main() -> None:
     check_archive()
     text = build()
     if "--write" in sys.argv:
-        OUT.write_text(text, encoding="utf-8")
+        OUT.write_bytes(text.encode("utf-8"))
         sys.stdout.write(f"wrote {OUT.relative_to(ROOT)}\n")
         return
-    if OUT.read_text(encoding="utf-8") != text:
+    if OUT.read_bytes() != text.encode("utf-8"):
         sys.exit(
             "cbo_data: spec/data/cbo.json does not equal the archived CSV; run with --write after a deliberate change"
         )
