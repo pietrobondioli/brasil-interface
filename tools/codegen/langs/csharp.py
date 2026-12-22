@@ -153,6 +153,7 @@ def render_file(p: Package, domains: list[model.Domain]) -> str:
     lines = [
         f"// {model.HEADER}",
         "#nullable enable",
+        "",
         "using System;",
         "using System.Collections.Generic;",
         "using System.Text.Json;",

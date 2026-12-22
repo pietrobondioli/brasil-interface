@@ -7,8 +7,15 @@ keywords = ["brazil", "cpf", "cnpj", "validation", "boleto"]
 categories = ["value-formatting", "parser-implementations"]
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
+homepage.workspace = true
 repository.workspace = true
+documentation = "https://docs.rs/brasil_interface"
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--generate-link-to-definition"]
 
 [lints]
 workspace = true

@@ -58,3 +58,6 @@ linters:
 formatters:
   enable:
     - gofumpt
+  exclusions:
+    # Check gofumpt on generated files too; linters keep default lax exclusions for generated code.
+    generated: disable
