@@ -20,7 +20,7 @@ No workflow uses `pull_request_target` or `workflow_run`. zizmor fails CI if one
 
 A fork can edit any workflow file in its pull request, so no single line in a workflow is a guarantee. The layers below are independent; each one alone stops a fork from reaching a self-hosted runner.
 
-1. **Runner group restriction (the real wall, set on the runner side).** The self-hosted runners live in a runner group that allows only this repo and only named workflows on `refs/heads/main`: `pietrobondioli/brasil-interface/.github/workflows/ci.yml@refs/heads/main` and `.../mutation.yml@refs/heads/main`. The release jobs never run there. A pull request runs its workflow from `refs/pull/N/merge`, which the group rejects, whatever `runs-on` says.
+1. **Runner group restriction (the real wall, set on the runner side).** The self-hosted runners live in a runner group that allows only this repo and only named workflows on `refs/heads/main`: `brasil-interface/brasil-interface/.github/workflows/ci.yml@refs/heads/main` and `.../mutation.yml@refs/heads/main`. The release jobs never run there. A pull request runs its workflow from `refs/pull/N/merge`, which the group rejects, whatever `runs-on` says.
 2. **Approval for outside contributors (repo setting).** Actions runs from every outside contributor wait for a maintainer to approve them (`fork-pr-contributor-approval: all_external_contributors`). Read the workflow diff before approving.
 3. **Job-level runner choice.** Every job picks `vars.TRUSTED_RUNNER_LABEL` only for `push` to `main` (or scheduled and manual runs on `main`), and `ubuntu-latest` otherwise. Until the variable is set, everything runs on GitHub-hosted runners.
 4. **Guard step.** The first step of every job that may run self-hosted fails when `runner.environment == 'self-hosted'` and the event is not trusted. It catches a misconfigured runner group.
@@ -53,7 +53,7 @@ Goal: every job gets a fresh machine that exists for that one job and is destroy
 ### Option B: one VM per job
 
 1. Use a hypervisor that boots a VM from a clean image in seconds (Incus, Firecracker, Proxmox linked clones).
-2. A small supervisor loop asks GitHub for a just-in-time runner config (`POST /repos/pietrobondioli/brasil-interface/actions/runners/generate-jitconfig` with the runner group id and the label), boots a fresh VM, starts `./run.sh --jitconfig <config>` inside it, and destroys the VM when the runner exits. A JIT runner takes exactly one job.
+2. A small supervisor loop asks GitHub for a just-in-time runner config (`POST /repos/brasil-interface/brasil-interface/actions/runners/generate-jitconfig` with the runner group id and the label), boots a fresh VM, starts `./run.sh --jitconfig <config>` inside it, and destroys the VM when the runner exits. A JIT runner takes exactly one job.
 3. Give the VMs no route to the host's LAN, and an egress proxy that logs (audit) and later allows only the listed endpoints.
 
 ### Either way
@@ -114,7 +114,8 @@ To change when this PR merges, before the first tag:
 
 - **Environment `release`**: replace the tag rule `v*` with `*-v*` (no branch rule); `v*` matches none of the release tags, so every publish job would be refused. Turn "Allow administrators to bypass configured protection rules" off. Secrets: `GPG_PRIVATE_KEY`, `MAVEN_GPG_PASSPHRASE`, `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD` (Central Portal user token), `PHP_MIRROR_TOKEN` (fine-grained token owned by the `brasil-interface` organization, contents read and write on `brasil-interface/php` and `brasil-interface/php-apis` only).
 - **Repository variables**: `NUGET_USER` (the nuget.org account of the trusted publishing policy) and `RUBYGEMS_OWNER_ID` (the RubyGems account ID from the pending publishers page; needed only for a gem's first push, delete it after).
-- **Trusted publishers**: every one names repository `pietrobondioli/brasil-interface`, workflow `release.yml` and an environment. Without the environment, any workflow named `release.yml` on any branch gets a token the registry accepts.
+- **Trusted publishers**: every one names repository owner `brasil-interface`, repository `brasil-interface`, workflow `release.yml` and an environment. Without the environment, any workflow named `release.yml` on any branch gets a token the registry accepts. A publisher registered before the move to the organization names `pietrobondioli` and no longer matches: GitHub's OIDC token carries the new owner and its IDs.
+- **Organization `brasil-interface`**: allow fine-grained personal access tokens to reach organization repositories (Settings > Personal access tokens), and approve the `PHP_MIRROR_TOKEN` request if approval is required. If the organization restricts actions (Settings > Actions > General), allow the actions `release.yml` pins: `actions/*`, `step-security/harden-runner`, `cachix/install-nix-action`, `pypa/gh-action-pypi-publish`, `rust-lang/crates-io-auth-action`, `rubygems/configure-rubygems-credentials`, `NuGet/login`, `dart-lang/setup-dart`. Keep the organization's default workflow token read-only, so `permissions:` in each job stays the only widening.
 
 | Registry | Package | Environment | Also |
 |---|---|---|---|
