@@ -28,6 +28,7 @@ Issues = "https://github.com/pietrobondioli/brasil-interface/issues"
 [dependency-groups]
 dev = [
     "coverage==7.18.0",
+    "mutmut==3.10.0",
     "pytest==9.2.0",
 ]
 
@@ -77,3 +78,8 @@ show_missing = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 filterwarnings = ["error"]
+
+[tool.mutmut]
+source_paths = ["src/brasil_interface_apis"]
+pytest_add_cli_args_test_selection = ["tests"]
+also_copy = ["conformance.json"] # tests/test_conformance.py reads its n/a tags

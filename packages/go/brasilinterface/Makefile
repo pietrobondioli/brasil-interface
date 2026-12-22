@@ -27,10 +27,12 @@ test: ## Native unit tests with the race detector; fails below 100% statement co
 	END { for (b in size) { all += size[b]; if (b in hit) seen += size[b] }; \
 	printf "statement coverage %d/%d\n", seen, all; exit (all == 0 || seen != all) }' coverage/go.out
 
-mutation: ## gremlins mutation score, run once, over the coverage of every package's tests: writes mutation.json as {killed, total}; exits 0 when mutants survive
+mutation: ## gremlins mutation score, run once, over the coverage of every package's tests, core and apis: writes mutation.json as {killed, total} summed over both; exits 0 when mutants survive
 	mkdir -p coverage
 	go tool -modfile=gremlins.mod gremlins unleash --silent --cross-package --coverpkg ./... -o coverage/gremlins.json
-	jq '{killed: (.mutants_killed + .mutants_timed_out + .mutants_run_timed_out), total: (.mutants_total - .mutants_not_viable)}' coverage/gremlins.json > mutation.json
+	jq '{killed: (.mutants_killed + .mutants_timed_out + .mutants_run_timed_out), total: (.mutants_total - .mutants_not_viable)}' coverage/gremlins.json > coverage/core.json
+	$(MAKE) -C ../brasilinterface-apis mutation
+	jq -s '{killed: map(.killed) | add, total: map(.total) | add}' coverage/core.json ../brasilinterface-apis/mutation.json > mutation.json
 	@cat mutation.json
 
 conformance: ## Shared runner (every case), then fresh-oracle fuzz

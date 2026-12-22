@@ -27,9 +27,9 @@ test: ## PHPUnit with coverage; gates lines and branches at 100% (needs Xdebug)
 	XDEBUG_MODE=coverage $(BIN)/phpunit
 	php bin/check-coverage.php lines,conditionals
 
-mutation: install ## Infection, writes mutation.json as {killed, total}, exit 0 on survivors (needs Xdebug)
+mutation: install ## Infection over src/ and apis/src (infection.json5), writes mutation.json as {killed, total}, exit 0 on survivors (needs Xdebug)
 	mkdir -p build
-	XDEBUG_MODE=coverage $(BIN)/infection --threads=max --no-progress --logger-summary-json=build/infection-summary.json src
+	XDEBUG_MODE=coverage $(BIN)/infection --threads=max --no-progress --logger-summary-json=build/infection-summary.json
 	php -r '$$s = json_decode(file_get_contents("build/infection-summary.json"), true)["stats"]; file_put_contents("mutation.json", json_encode(["killed" => $$s["killedCount"] + $$s["timeOutCount"], "total" => $$s["totalMutantsCount"] - $$s["skippedCount"] - $$s["ignoredCount"] - $$s["syntaxErrorCount"]]) . "\n");'
 
 conformance: ## Shared runner (every case of core, then of apis), then fresh-oracle fuzz of core

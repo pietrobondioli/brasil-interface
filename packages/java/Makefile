@@ -29,9 +29,10 @@ conformance: ## Shared runner (every case) for core and apis, then fresh-oracle 
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run packages/java/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz packages/java --n 10000
 
-mutation: ## PIT over src/main with the JUnit 5 tests; writes mutation.json {"killed", "total"} for the ratchet
+mutation: ## PIT over src/main of core and apis with the JUnit 5 tests; writes mutation.json {"killed", "total"} summed over both for the ratchet
 	$(MVN) test-compile org.pitest:pitest-maven:mutationCoverage
-	grep -o "status='[A-Z_]*'" target/pit-reports/mutations.xml | sed "s/status='\(.*\)'/\1/" | \
+	cd apis && $(MVN) test-compile org.pitest:pitest-maven:mutationCoverage
+	grep -ho "status='[A-Z_]*'" target/pit-reports/mutations.xml apis/target/pit-reports/mutations.xml | sed "s/status='\(.*\)'/\1/" | \
 	jq -Rs 'split("\n") | map(select(. != "")) | map(select(. != "NON_VIABLE" and . != "RUN_ERROR")) | {killed: map(select(. == "KILLED" or . == "TIMED_OUT")) | length, total: length}' > mutation.json
 
 ci: fmt lint test conformance ## Everything CI runs for this unit
