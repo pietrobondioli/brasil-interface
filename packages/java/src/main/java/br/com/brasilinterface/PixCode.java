@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.SequencedMap;
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 
 /** Pix static payloads: the check, the fields, and the build of a new one (pixCode.R1 to R35). */
 public final class PixCode {
@@ -76,12 +77,12 @@ public final class PixCode {
    * Whether the text is a Pix static payload whose CRC matches (pixCode.R30). Never throws for a
    * bad value.
    */
-  public static boolean isValid(String value) {
+  public static boolean isValid(@Nullable String value) {
     return read(value).filter(Reading::crcOk).isPresent();
   }
 
   /** The fields of a valid payload (pixCode.R31). Throws when the CRC does not match. */
-  public static PixCodeInfo getInfo(String value) {
+  public static PixCodeInfo getInfo(@Nullable String value) {
     String fn = "pixCode.getInfo";
     Reading reading =
         read(value)
@@ -123,7 +124,7 @@ public final class PixCode {
   }
 
   /** Reads a payload, or empty when a shape rule fails (R1 to R29, R35). */
-  private static Optional<Reading> read(String value) {
+  private static Optional<Reading> read(@Nullable String value) {
     String text = value == null ? "" : Normalise.trim(value);
     if (text.length() > MAX_CHARS || !PRINTABLE.matcher(text).matches()) {
       return Optional.empty();
@@ -233,7 +234,7 @@ public final class PixCode {
     optional("description", fields.description(), DESCRIPTION);
   }
 
-  private static void require(String field, String value, Pattern rule) {
+  private static void require(String field, @Nullable String value, Pattern rule) {
     if (value == null || !rule.matcher(value).matches()) {
       throw badField(field);
     }

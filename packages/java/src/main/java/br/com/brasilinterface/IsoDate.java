@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.OptionalLong;
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 
 /**
  * ISO dates as calendar days: whole numbers counted from 1970-01-01, with no time zone (C-SIG-10).
@@ -16,7 +17,7 @@ final class IsoDate {
   private IsoDate() {}
 
   /** The day of an ISO date of a real day in years 0001 to 9999, or empty (C-SIG-10). */
-  static OptionalLong parseDay(String value) {
+  static OptionalLong parseDay(@Nullable String value) {
     if (value == null || !ISO.matcher(value).matches()) {
       return OptionalLong.empty();
     }

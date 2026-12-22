@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import org.jspecify.annotations.Nullable;
 
 /** Brazilian national and state holidays by ISO date (date.R1 to R14). */
 public final class BrDate {
@@ -37,7 +38,7 @@ public final class BrDate {
       private Builder() {}
 
       /** The UF whose holidays count too, for example {@code SP}. */
-      public Builder uf(String value) {
+      public Builder uf(@Nullable String value) {
         this.uf = Optional.ofNullable(value);
         return this;
       }
@@ -72,7 +73,7 @@ public final class BrDate {
       private Builder() {}
 
       /** The UF whose holidays count too, for example {@code SP}. */
-      public Builder uf(String value) {
+      public Builder uf(@Nullable String value) {
         this.uf = Optional.ofNullable(value);
         return this;
       }
@@ -95,15 +96,15 @@ public final class BrDate {
       String uf, String rule, String validFrom, String validUntil, String answer, String name) {}
 
   /** Whether the date is a holiday for the UF given, or national only (date.R1 to R5). */
-  public static boolean isHoliday(String date) {
+  public static boolean isHoliday(@Nullable String date) {
     return isHoliday(date, IsHolidayOptions.builder().build());
   }
 
   /** Whether the date is a holiday for the UF given, or national only (date.R1 to R5). */
-  public static boolean isHoliday(String date, IsHolidayOptions options) {
+  public static boolean isHoliday(@Nullable String date, IsHolidayOptions options) {
     List<HolidayRow> rows =
         rowsFor("date.isHoliday", options == null ? Optional.empty() : options.uf);
-    if (IsoDate.parseDay(date).isEmpty()) {
+    if (date == null || IsoDate.parseDay(date).isEmpty()) {
       return false;
     }
     int year = Integer.parseInt(date.substring(0, 4));

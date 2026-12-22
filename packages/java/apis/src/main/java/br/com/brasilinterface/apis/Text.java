@@ -3,6 +3,7 @@ package br.com.brasilinterface.apis;
 import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 
 /** Argument checks of the clients: the trim of C-NORM-2, the UF (C-NORM-9) and the 7-digit code. */
 final class Text {
@@ -24,12 +25,12 @@ final class Text {
   private Text() {}
 
   /** The value without the C-NORM-2 spaces at its ends, or empty when it is null. */
-  static String trimmed(String value) {
+  static String trimmed(@Nullable String value) {
     return value == null ? "" : TRIM.matcher(value).replaceAll("");
   }
 
   /** The canonical UF, or {@code invalid_argument} naming {@code fn} (C-NORM-9). */
-  static String ufOf(String fn, String value) {
+  static String ufOf(String fn, @Nullable String value) {
     String code = trimmed(value);
     String uf = code.toUpperCase(Locale.ROOT);
     if (!TWO_LETTERS.matcher(code).matches() || !UFS.contains(uf)) {
@@ -39,7 +40,7 @@ final class Text {
   }
 
   /** A code of seven ASCII digits, or {@code invalid_argument} naming {@code fn} (ibge.R2). */
-  static String codeOf(String fn, String value) {
+  static String codeOf(String fn, @Nullable String value) {
     String code = trimmed(value);
     if (!SEVEN_DIGITS.matcher(code).matches()) {
       throw Http.invalidArgument(fn, "code", fn + ": code is not 7 digits");

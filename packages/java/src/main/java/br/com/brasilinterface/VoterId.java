@@ -4,6 +4,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.regex.Pattern;
 import java.util.stream.IntStream;
+import org.jspecify.annotations.Nullable;
 
 /** Voter registration number, the titulo de eleitor (voterId.R1 to voterId.R14). Test data only. */
 public final class VoterId {
@@ -52,12 +53,12 @@ public final class VoterId {
   /**
    * Whether the value is a valid voter ID (voterId.R1 to voterId.R9). Never throws for a bad value.
    */
-  public static boolean isValid(String value) {
+  public static boolean isValid(@Nullable String value) {
     return isValid(value, IsValidOptions.builder().build());
   }
 
   /** Whether the value is a valid voter ID in {@code options.mode} (voterId.R8). */
-  public static boolean isValid(String value, IsValidOptions options) {
+  public static boolean isValid(@Nullable String value, IsValidOptions options) {
     Mode mode = options == null ? Mode.PERMISSIVE : options.mode;
     return Normalise.canonical(value, SHAPE)
         .filter(s -> ufOk(s) && checkDigitsOk(s, mode))
@@ -67,7 +68,7 @@ public final class VoterId {
   /**
    * The UF of issue of a valid voter ID (voterId.R10). Checks the value in permissive mode (R11).
    */
-  public static VoterIdInfo getInfo(String value) {
+  public static VoterIdInfo getInfo(@Nullable String value) {
     String s = Normalise.require("voterId.getInfo", value, SHAPE);
     if (!ufOk(s)) {
       throw new BrasilInterfaceException(
@@ -84,7 +85,7 @@ public final class VoterId {
   }
 
   /** The canonical 12-digit form (voterId.R12). Checks the shape only. */
-  public static String parse(String value) {
+  public static String parse(@Nullable String value) {
     return Normalise.require("voterId.parse", value, SHAPE);
   }
 

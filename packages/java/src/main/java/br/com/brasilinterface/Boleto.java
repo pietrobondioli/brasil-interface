@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.ToIntFunction;
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Brazilian payment slips: a 44-digit barcode or a typed line, and what it says (boleto.R1 to R22).
@@ -51,7 +52,7 @@ public final class Boleto {
       private Builder() {}
 
       /** The ISO date the 9000-day window of a due date is centred on. */
-      public Builder asOf(String value) {
+      public Builder asOf(@Nullable String value) {
         this.asOf = Optional.ofNullable(value);
         return this;
       }
@@ -85,22 +86,22 @@ public final class Boleto {
    * Whether the text is a payment slip whose check digits match (boleto.R2 to R12). Never throws
    * for a bad value.
    */
-  public static boolean isValid(String value) {
+  public static boolean isValid(@Nullable String value) {
     return read(value).filter(Reading::digitsOk).isPresent();
   }
 
   /** The barcode only, 44 digits; no check digit is checked (boleto.R15). */
-  public static String parse(String value) {
+  public static String parse(@Nullable String value) {
     return Normalise.require("boleto.parse", value, BARCODE);
   }
 
   /** The fields of a payment slip (boleto.R13 to R22). */
-  public static BoletoInfo getInfo(String value) {
+  public static BoletoInfo getInfo(@Nullable String value) {
     return getInfo(value, GetInfoOptions.builder().build());
   }
 
   /** The fields of a payment slip (boleto.R13 to R22). */
-  public static BoletoInfo getInfo(String value, GetInfoOptions options) {
+  public static BoletoInfo getInfo(@Nullable String value, GetInfoOptions options) {
     Optional<String> asOf = options == null ? Optional.empty() : options.asOf;
     checkAsOf(asOf);
     Reading reading =
@@ -132,7 +133,7 @@ public final class Boleto {
   }
 
   /** Reads a value of the right shape, or empty. Never throws. */
-  private static Optional<Reading> read(String value) {
+  private static Optional<Reading> read(@Nullable String value) {
     String s = Normalise.canonical(value, SHAPE).orElse(null);
     if (s == null) {
       return Optional.empty();

@@ -14,5 +14,22 @@
   <artifactId>apis</artifactId>
   <packaging>jar</packaging>
   <name>brasil-interface APIs (Java)</name>
-  <description>Network clients for the BCB SGS and IBGE APIs. Standard library only.</description>
+  <description>Clients for public Brazilian APIs: Banco Central time series (SGS) and IBGE localities and CNAE. Standard library only.</description>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.2</version>
+        <configuration>
+          <archive>
+            <manifestEntries>
+              <Automatic-Module-Name>br.com.brasilinterface.apis</Automatic-Module-Name>
+            </manifestEntries>
+          </archive>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>

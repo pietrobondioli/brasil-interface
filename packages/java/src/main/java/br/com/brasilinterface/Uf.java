@@ -3,6 +3,7 @@ package br.com.brasilinterface;
 import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 
 /** The 27 UF codes (C-NORM-9). */
 final class Uf {
@@ -16,7 +17,7 @@ final class Uf {
   private Uf() {}
 
   /** The canonical UF of a value, or {@code INVALID_ARGUMENT} naming {@code fn} (C-NORM-9). */
-  static String of(String fn, String value) {
+  static String of(String fn, @Nullable String value) {
     String code = value == null ? "" : Normalise.trim(value);
     String uf = code.toUpperCase(Locale.ROOT);
     if (!TWO_LETTERS.matcher(code).matches() || !CODES.contains(uf)) {

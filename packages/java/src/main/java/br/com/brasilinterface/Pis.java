@@ -1,6 +1,7 @@
 package br.com.brasilinterface;
 
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 
 /** PIS and PASEP, the worker number (pis.R1 to pis.R9). Test data only. */
 public final class Pis {
@@ -44,17 +45,17 @@ public final class Pis {
   }
 
   /** Whether the value is a valid PIS (pis.R1 to pis.R6). Never throws for a bad value. */
-  public static boolean isValid(String value) {
+  public static boolean isValid(@Nullable String value) {
     return Normalise.canonical(value, SHAPE).filter(Pis::valid).isPresent();
   }
 
   /** Formats as {@code XXX.XXXXX.XX-X} (pis.R7). Checks the shape only. */
-  public static String format(String value) {
+  public static String format(@Nullable String value) {
     return Digits.mask(MASK, Normalise.require("pis.format", value, SHAPE));
   }
 
   /** The canonical 11-digit form (pis.R8). Checks the shape only. */
-  public static String parse(String value) {
+  public static String parse(@Nullable String value) {
     return Normalise.require("pis.parse", value, SHAPE);
   }
 

@@ -2,6 +2,7 @@ package br.com.brasilinterface;
 
 import java.util.Optional;
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 
 /** Input normalisation (C-NORM-2 to C-NORM-8), shared by every domain. */
 final class Normalise {
@@ -20,7 +21,7 @@ final class Normalise {
    * The value trimmed (C-NORM-2), or empty when it is null or over 256 code points (C-NORM-1,
    * C-NORM-8).
    */
-  static Optional<String> bounded(String value) {
+  static Optional<String> bounded(@Nullable String value) {
     if (value == null || value.codePointCount(0, value.length()) > MAX_CODE_POINTS) {
       return Optional.empty();
     }
@@ -28,7 +29,7 @@ final class Normalise {
   }
 
   /** The canonical form of {@code value}, or empty when it has the wrong shape. Never throws. */
-  static Optional<String> canonical(String value, Shape shape) {
+  static Optional<String> canonical(@Nullable String value, Shape shape) {
     Optional<String> trimmed = bounded(value);
     if (trimmed.isEmpty()) {
       return Optional.empty();
@@ -39,7 +40,7 @@ final class Normalise {
   }
 
   /** The canonical form, or {@code INVALID_INPUT} naming {@code fn}. */
-  static String require(String fn, String value, Shape shape) {
+  static String require(String fn, @Nullable String value, Shape shape) {
     return canonical(value, shape)
         .orElseThrow(
             () ->

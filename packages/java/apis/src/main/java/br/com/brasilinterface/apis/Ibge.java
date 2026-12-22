@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
+import org.jspecify.annotations.Nullable;
 
 /** The IBGE territory lists and the CNAE subclasses (spec domain {@code ibge}). */
 public final class Ibge {
@@ -50,12 +51,12 @@ public final class Ibge {
   }
 
   /** The municipalities of a UF, by IBGE code. */
-  public static List<Municipality> listMunicipalities(String uf) {
+  public static List<Municipality> listMunicipalities(@Nullable String uf) {
     return listMunicipalities(uf, ClientOptions.builder().build());
   }
 
   /** As {@link #listMunicipalities(String)}, with the client options. */
-  public static List<Municipality> listMunicipalities(String uf, ClientOptions options) {
+  public static List<Municipality> listMunicipalities(@Nullable String uf, ClientOptions options) {
     String fn = "ibge.listMunicipalities";
     Http.Client client = Http.clientOf(fn, BASE, options);
     Object body =
@@ -64,12 +65,13 @@ public final class Ibge {
   }
 
   /** The municipality with a 7-digit IBGE code, or empty when IBGE has none with that code. */
-  public static Optional<Municipality> getMunicipality(String code) {
+  public static Optional<Municipality> getMunicipality(@Nullable String code) {
     return getMunicipality(code, ClientOptions.builder().build());
   }
 
   /** As {@link #getMunicipality(String)}, with the client options. */
-  public static Optional<Municipality> getMunicipality(String code, ClientOptions options) {
+  public static Optional<Municipality> getMunicipality(
+      @Nullable String code, ClientOptions options) {
     String fn = "ibge.getMunicipality";
     Http.Client client = Http.clientOf(fn, BASE, options);
     Object body = Http.getJson(client, "/api/v1/localidades/municipios/" + Text.codeOf(fn, code));
@@ -77,12 +79,12 @@ public final class Ibge {
   }
 
   /** The CNAE subclass with a 7-digit code, or empty when there is none with that code. */
-  public static Optional<CnaeSubclass> getCnae(String code) {
+  public static Optional<CnaeSubclass> getCnae(@Nullable String code) {
     return getCnae(code, ClientOptions.builder().build());
   }
 
   /** As {@link #getCnae(String)}, with the client options. */
-  public static Optional<CnaeSubclass> getCnae(String code, ClientOptions options) {
+  public static Optional<CnaeSubclass> getCnae(@Nullable String code, ClientOptions options) {
     String fn = "ibge.getCnae";
     Http.Client client = Http.clientOf(fn, BASE, options);
     Object body = Http.getJson(client, "/api/v2/cnae/subclasses/" + Text.codeOf(fn, code));

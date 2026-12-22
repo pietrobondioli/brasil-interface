@@ -2,6 +2,7 @@ package br.com.brasilinterface;
 
 import java.util.Optional;
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 
 /** RENAVAM, the vehicle registry number (renavam.R1 to renavam.R8). Test data only. */
 public final class Renavam {
@@ -15,7 +16,7 @@ public final class Renavam {
   /**
    * Whether the value is a valid RENAVAM (renavam.R1 to renavam.R7). Never throws for a bad value.
    */
-  public static boolean isValid(String value) {
+  public static boolean isValid(@Nullable String value) {
     return canonical(value).filter(Renavam::checkDigitOk).isPresent();
   }
 
@@ -25,7 +26,7 @@ public final class Renavam {
     return base + checkDigit(base);
   }
 
-  private static Optional<String> canonical(String value) {
+  private static Optional<String> canonical(@Nullable String value) {
     return Normalise.canonical(value, SHAPE).map(s -> s.length() == 9 ? "00" + s : s);
   }
 
