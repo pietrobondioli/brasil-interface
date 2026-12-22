@@ -19,6 +19,10 @@ export * as caepf from "./domains/caepf.js";
 export * as cei from "./domains/cei.js";
 export * as cno from "./domains/cno.js";
 export * as rg from "./domains/rg.js";
+export * as cns from "./domains/cns.js";
+export * as cid10 from "./domains/cid10.js";
+export * as iban from "./domains/iban.js";
+export * as bank from "./domains/bank.js";
 export { BrasilInterfaceError, type ErrorKind } from "./errors.js";
 export type { Mode } from "./options.js";
 

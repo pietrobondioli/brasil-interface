@@ -1,0 +1,18 @@
+module BrasilInterface
+  module Iban
+    class IbanInfo < Data
+      attr_reader ispb: String
+      attr_reader branch: String
+      attr_reader account: String
+      attr_reader account_type: String
+      attr_reader holder: String
+
+      def self.new: (ispb: String, branch: String, account: String, account_type: String, holder: String) -> instance
+    end
+
+    def self?.valid?: (value value) -> bool
+    def self?.format: (value value) -> String
+    def self?.parse: (value value) -> String
+    def self?.get_info: (value value) -> IbanInfo
+  end
+end

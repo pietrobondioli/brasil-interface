@@ -1,6 +1,6 @@
 # STR participants (`bank`)
 
-> Catalog (generated, do not edit): family `payments` · `bank.getByCode` (official, read, no contract yet), `bank.getByIspb` (official, read, no contract yet), `bank.list` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `payments` · `bank.getByCode` (official, read), `bank.getByIspb` (official, read), `bank.list` (official, read)
 
 > The PT-BR text is normative (C-DOC-1). This text must carry the same rule ids as `rules.pt-br.md`.
 

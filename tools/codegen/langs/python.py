@@ -175,14 +175,36 @@ def pins(domains: list[model.Domain]) -> str:
 
 
 def literal(v: object) -> str:
-    """Return a table cell as Python source: a string, or None."""
-    return "None" if v is None else json.dumps(v, ensure_ascii=False)
+    """Return a table cell as Python source: a string, or None, quoted as ruff format quotes it."""
+    if v is None:
+        return "None"
+    if isinstance(v, str) and '"' in v and "'" not in v:
+        return "'" + v.replace("\\", "\\\\") + "'"
+    return json.dumps(v, ensure_ascii=False)
 
 
 def key_table(name: str, table: model.KeyTable) -> list[str]:
     """Return a table read by key as a dict: VOTER_ID_UF_CODES = {"01": "SP", ...}."""
     rows = [f"    {literal(k)}: {literal(v)}," for k, v in table.values.items()]
     return [f"# {table.rule}", f"{name} = {{", *rows, "}", ""]
+
+
+def cell_lines(cell: object, indent: str) -> list[str]:
+    """Return one cell as source lines at `indent`. A text too long for one line becomes adjacent literals."""
+    one = literal(cell)
+    if len(indent) + len(one) + 1 <= LINE_LENGTH or not isinstance(cell, str):
+        return [f"{indent}{one},"]
+    width = LINE_LENGTH - len(indent) - 3  # two quotes and the comma
+    pieces = [cell[i : i + width] for i in range(0, len(cell), width)]
+    return [*(f"{indent}{literal(p)}" for p in pieces[:-1]), f"{indent}{literal(pieces[-1])},"]
+
+
+def row_lines(row: str, cells: tuple[object, ...]) -> list[str]:
+    """Return one row of a table: on one line when it fits, else one cell per line."""
+    one = f"    {row}({', '.join(literal(c) for c in cells)}),"
+    if len(one) <= LINE_LENGTH:
+        return [one]
+    return [f"    {row}(", *(line for c in cells for line in cell_lines(c, "        ")), "    ),"]
 
 
 def row_table(name: str, row: str, table: model.RowTable) -> list[str]:
@@ -201,7 +223,7 @@ def row_table(name: str, row: str, table: model.RowTable) -> list[str]:
         "",
         f"# {table.rule}",
         f"{name}: Final[tuple[{row}, ...]] = (",
-        *(line for r in table.rows for line in fit(f"    {row}(", [literal(c) for c in r], "),")),
+        *(line for r in table.rows for line in row_lines(row, tuple(r))),
         ")",
         "",
     ]

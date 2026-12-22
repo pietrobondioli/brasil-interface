@@ -163,13 +163,16 @@ export const stats = statsRaw as StatsData;
 export const cliMcp = cliMcpRaw as { commands: CliCommandData[]; mcpTools: McpToolData[] };
 
 const DOMAIN_TITLE_ES: Record<string, string> = {
+  bank: 'Bancos (código y ISPB)',
   bcbSgs: 'BCB SGS (series temporales del Banco Central)',
   boleto: 'Boleto',
   caepf: 'CAEPF',
   cei: 'CEI',
   cep: 'CEP',
+  cid10: 'CID-10',
   cno: 'CNO',
   cnh: 'CNH (licencia de conducir)',
+  cns: 'CNS (Cartão Nacional de Saúde)',
   cnpj: 'CNPJ',
   cpf: 'CPF',
   currency: 'Moneda',
@@ -177,6 +180,7 @@ const DOMAIN_TITLE_ES: Record<string, string> = {
   email: 'Correo electrónico',
   ibge: 'IBGE (localidades y CNAE)',
   ie: 'Inscripción estatal (SP)',
+  iban: 'IBAN',
   rg: 'RG (registro general)',
   licensePlate: 'Placa de vehículo',
   municipality: 'Municipio',
@@ -262,17 +266,17 @@ export const CATEGORY_GROUPS: {
   {
     id: 'documents',
     label: { 'pt-BR': 'Documentos', en: 'Documents', es: 'Documentos' },
-    domains: ['cpf', 'cnpj', 'pis', 'cnh', 'voterId', 'renavam', 'ie', 'licensePlate', 'caepf', 'cei', 'cno', 'rg'],
+    domains: ['cpf', 'cnpj', 'pis', 'cnh', 'voterId', 'renavam', 'ie', 'licensePlate', 'caepf', 'cei', 'cno', 'rg', 'cns'],
   },
   {
     id: 'payments',
     label: { 'pt-BR': 'Pagamentos', en: 'Payments', es: 'Pagos' },
-    domains: ['pixCode', 'boleto'],
+    domains: ['pixCode', 'boleto', 'iban', 'bank'],
   },
   {
     id: 'data',
     label: { 'pt-BR': 'Dados e Formatação', en: 'Data & Formatting', es: 'Datos y Formato' },
-    domains: ['currency', 'date', 'municipality', 'cep', 'email'],
+    domains: ['currency', 'date', 'municipality', 'cep', 'email', 'cid10'],
   },
   {
     id: 'apis',

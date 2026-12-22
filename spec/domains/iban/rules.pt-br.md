@@ -1,6 +1,6 @@
 # IBAN brasileiro (`iban`)
 
-> Catálogo (gerado, não editar): família `payments` · `iban.format` (official, read, ainda sem contrato), `iban.getInfo` (consensus, cited, ainda sem contrato), `iban.isValid` (consensus, cited, ainda sem contrato), `iban.parse` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `payments` · `iban.format` (official, read), `iban.getInfo` (consensus, cited), `iban.isValid` (consensus, cited), `iban.parse` (official, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

@@ -5,17 +5,21 @@
 from typing import Literal, Protocol
 
 from brasil_interface import (
+    bank,
     boleto,
     caepf,
     cei,
     cep,
+    cid10,
     cnh,
     cno,
     cnpj,
+    cns,
     cpf,
     currency,
     date,
     email,
+    iban,
     ie,
     legal_process,
     license_plate,
@@ -27,6 +31,39 @@ from brasil_interface import (
     rg,
     voter_id,
 )
+
+
+class PinBankGetByCode(Protocol):
+    """Signature of bank.getByCode. pyright checks the library against it."""
+
+    def __call__(self, code: str, /) -> bank.BankInfo | None:
+        """Call the function."""
+        ...
+
+
+pin_bank_get_by_code: PinBankGetByCode = bank.get_by_code
+
+
+class PinBankGetByIspb(Protocol):
+    """Signature of bank.getByIspb. pyright checks the library against it."""
+
+    def __call__(self, ispb: str, /) -> bank.BankInfo | None:
+        """Call the function."""
+        ...
+
+
+pin_bank_get_by_ispb: PinBankGetByIspb = bank.get_by_ispb
+
+
+class PinBankList(Protocol):
+    """Signature of bank.list. pyright checks the library against it."""
+
+    def __call__(self) -> list[bank.BankInfo]:
+        """Call the function."""
+        ...
+
+
+pin_bank_list: PinBankList = bank.list
 
 
 class PinBoletoIsValid(Protocol):
@@ -161,6 +198,50 @@ class PinCepGenerate(Protocol):
 pin_cep_generate: PinCepGenerate = cep.generate
 
 
+class PinCid10IsValid(Protocol):
+    """Signature of cid10.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_cid10_is_valid: PinCid10IsValid = cid10.is_valid
+
+
+class PinCid10Format(Protocol):
+    """Signature of cid10.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cid10_format: PinCid10Format = cid10.format
+
+
+class PinCid10Parse(Protocol):
+    """Signature of cid10.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cid10_parse: PinCid10Parse = cid10.parse
+
+
+class PinCid10Get(Protocol):
+    """Signature of cid10.get. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> cid10.Cid10Info | None:
+        """Call the function."""
+        ...
+
+
+pin_cid10_get: PinCid10Get = cid10.get
+
+
 class PinCnhIsValid(Protocol):
     """Signature of cnh.isValid. pyright checks the library against it."""
 
@@ -269,6 +350,39 @@ class PinCnpjGenerate(Protocol):
 
 
 pin_cnpj_generate: PinCnpjGenerate = cnpj.generate
+
+
+class PinCnsIsValid(Protocol):
+    """Signature of cns.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_cns_is_valid: PinCnsIsValid = cns.is_valid
+
+
+class PinCnsFormat(Protocol):
+    """Signature of cns.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cns_format: PinCnsFormat = cns.format
+
+
+class PinCnsParse(Protocol):
+    """Signature of cns.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cns_parse: PinCnsParse = cns.parse
 
 
 class PinCpfIsValid(Protocol):
@@ -385,6 +499,50 @@ class PinEmailIsValid(Protocol):
 
 
 pin_email_is_valid: PinEmailIsValid = email.is_valid
+
+
+class PinIbanIsValid(Protocol):
+    """Signature of iban.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_iban_is_valid: PinIbanIsValid = iban.is_valid
+
+
+class PinIbanFormat(Protocol):
+    """Signature of iban.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_iban_format: PinIbanFormat = iban.format
+
+
+class PinIbanParse(Protocol):
+    """Signature of iban.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_iban_parse: PinIbanParse = iban.parse
+
+
+class PinIbanGetInfo(Protocol):
+    """Signature of iban.getInfo. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> iban.IbanInfo:
+        """Call the function."""
+        ...
+
+
+pin_iban_get_info: PinIbanGetInfo = iban.get_info
 
 
 class PinIeIsValid(Protocol):

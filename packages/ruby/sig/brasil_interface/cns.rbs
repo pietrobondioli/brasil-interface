@@ -1,0 +1,7 @@
+module BrasilInterface
+  module Cns
+    def self?.valid?: (value value) -> bool
+    def self?.format: (value value) -> String
+    def self?.parse: (value value) -> String
+  end
+end

@@ -337,6 +337,16 @@ def chunks(rows: list[str]) -> list[list[str]]:
     return out
 
 
+def text_lines(row: str) -> list[str]:
+    """Return one row as text-block lines. A row over WIDTH columns goes on with a backslash (Java 15)."""
+    pad = IND * 5
+    if len(pad) + len(row) <= WIDTH:
+        return [f"{pad}{row}"]
+    room = WIDTH - len(pad) - 1
+    pieces = [row[i : i + room] for i in range(0, len(row), room)]
+    return [*(f"{pad}{p}\\" for p in pieces[:-1]), f"{pad}{pieces[-1]}"]
+
+
 def row_table(name: str, table: model.RowTable) -> list[str]:
     """Return a table of rows as text: one row per line, `|` between cells, nothing for an absent cell."""
     lines = [
@@ -345,7 +355,7 @@ def row_table(name: str, table: model.RowTable) -> list[str]:
         f"{IND * 3}List.of(",
     ]
     for chunk in chunks(["|".join(c or "" for c in r) for r in table.rows]):
-        lines += [f'{IND * 5}"""', *(f"{IND * 5}{row}" for row in chunk), f'{IND * 5}""",']
+        lines += [f'{IND * 5}"""', *(line for row in chunk for line in text_lines(row)), f'{IND * 5}""",']
     lines[-1] = lines[-1][:-1] + ");"
     return [*lines, ""]
 

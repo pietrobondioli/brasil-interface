@@ -7,17 +7,21 @@ from dataclasses import dataclass
 from typing import Any, Final
 
 from brasil_interface import (
+    bank,
     boleto,
     caepf,
     cei,
     cep,
+    cid10,
     cnh,
     cno,
     cnpj,
+    cns,
     cpf,
     currency,
     date,
     email,
+    iban,
     ie,
     legal_process,
     license_plate,
@@ -41,6 +45,18 @@ class Entry:
 
 
 REGISTRY: Final[Mapping[str, Entry]] = {
+    "bank.getByCode": Entry(
+        lambda a, _o: bank.get_by_code(a[0]),
+        (),
+    ),
+    "bank.getByIspb": Entry(
+        lambda a, _o: bank.get_by_ispb(a[0]),
+        (),
+    ),
+    "bank.list": Entry(
+        lambda _a, _o: bank.list(),
+        (),
+    ),
     "boleto.isValid": Entry(
         lambda a, _o: boleto.is_valid(a[0]),
         (),
@@ -89,6 +105,22 @@ REGISTRY: Final[Mapping[str, Entry]] = {
         lambda _a, o: cep.generate(**o),
         ("formatted",),
     ),
+    "cid10.isValid": Entry(
+        lambda a, _o: cid10.is_valid(a[0]),
+        (),
+    ),
+    "cid10.format": Entry(
+        lambda a, _o: cid10.format(a[0]),
+        (),
+    ),
+    "cid10.parse": Entry(
+        lambda a, _o: cid10.parse(a[0]),
+        (),
+    ),
+    "cid10.get": Entry(
+        lambda a, _o: cid10.get(a[0]),
+        (),
+    ),
     "cnh.isValid": Entry(
         lambda a, _o: cnh.is_valid(a[0]),
         (),
@@ -129,6 +161,18 @@ REGISTRY: Final[Mapping[str, Entry]] = {
         lambda _a, o: cnpj.generate(**o),
         ("formatted",),
     ),
+    "cns.isValid": Entry(
+        lambda a, _o: cns.is_valid(a[0]),
+        (),
+    ),
+    "cns.format": Entry(
+        lambda a, _o: cns.format(a[0]),
+        (),
+    ),
+    "cns.parse": Entry(
+        lambda a, _o: cns.parse(a[0]),
+        (),
+    ),
     "cpf.isValid": Entry(
         lambda a, _o: cpf.is_valid(a[0]),
         (),
@@ -167,6 +211,22 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     ),
     "email.isValid": Entry(
         lambda a, _o: email.is_valid(a[0]),
+        (),
+    ),
+    "iban.isValid": Entry(
+        lambda a, _o: iban.is_valid(a[0]),
+        (),
+    ),
+    "iban.format": Entry(
+        lambda a, _o: iban.format(a[0]),
+        (),
+    ),
+    "iban.parse": Entry(
+        lambda a, _o: iban.parse(a[0]),
+        (),
+    ),
+    "iban.getInfo": Entry(
+        lambda a, _o: iban.get_info(a[0]),
         (),
     ),
     "ie.isValid": Entry(

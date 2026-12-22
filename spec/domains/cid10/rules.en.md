@@ -1,6 +1,6 @@
 # ICD-10 (`cid10`)
 
-> Catalog (generated, do not edit): family `tax-and-classification-tables` · `cid10.format` (official, read, no contract yet), `cid10.get` (official, read, no contract yet), `cid10.isValid` (official, read, no contract yet), `cid10.parse` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `tax-and-classification-tables` · `cid10.format` (official, read), `cid10.get` (official, read), `cid10.isValid` (official, read), `cid10.parse` (official, read)
 
 > The PT-BR text is normative (C-DOC-1). This text must carry the same rule ids as `rules.pt-br.md`.
 

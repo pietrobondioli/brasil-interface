@@ -6,17 +6,21 @@ declare(strict_types=1);
 
 namespace BrasilInterface\Generated;
 
+use BrasilInterface\Bank;
 use BrasilInterface\Boleto;
 use BrasilInterface\Caepf;
 use BrasilInterface\Cei;
 use BrasilInterface\Cep;
+use BrasilInterface\Cid10;
 use BrasilInterface\Cnh;
 use BrasilInterface\Cno;
 use BrasilInterface\Cnpj;
+use BrasilInterface\Cns;
 use BrasilInterface\Cpf;
 use BrasilInterface\Currency;
 use BrasilInterface\Date;
 use BrasilInterface\Email;
+use BrasilInterface\Iban;
 use BrasilInterface\Ie;
 use BrasilInterface\LegalProcess;
 use BrasilInterface\LicensePlate;
@@ -37,6 +41,9 @@ final class Registry
     public static function call(string $fn, array $args, array $options): mixed
     {
         return match ($fn) {
+            'bank.getByCode' => Bank::getByCode(self::argText('bank.getByCode', 'code', $args[0])),
+            'bank.getByIspb' => Bank::getByIspb(self::argText('bank.getByIspb', 'ispb', $args[0])),
+            'bank.list' => Bank::list(),
             'boleto.isValid' => Boleto::isValid(self::argText('boleto.isValid', 'value', $args[0])),
             'boleto.parse' => Boleto::parse(self::argText('boleto.parse', 'value', $args[0])),
             'boleto.getInfo' => Boleto::getInfo(self::argText('boleto.getInfo', 'value', $args[0]), asOf: self::optionalText('boleto.getInfo', $options, 'asOf', null)),
@@ -49,6 +56,10 @@ final class Registry
             'cep.isValid' => Cep::isValid(self::argText('cep.isValid', 'value', $args[0])),
             'cep.format' => Cep::format(self::argText('cep.format', 'value', $args[0])),
             'cep.generate' => Cep::generate(formatted: self::flag('cep.generate', $options, 'formatted', false)),
+            'cid10.isValid' => Cid10::isValid(self::argText('cid10.isValid', 'value', $args[0])),
+            'cid10.format' => Cid10::format(self::argText('cid10.format', 'value', $args[0])),
+            'cid10.parse' => Cid10::parse(self::argText('cid10.parse', 'value', $args[0])),
+            'cid10.get' => Cid10::get(self::argText('cid10.get', 'value', $args[0])),
             'cnh.isValid' => Cnh::isValid(self::argText('cnh.isValid', 'value', $args[0])),
             'cnh.parse' => Cnh::parse(self::argText('cnh.parse', 'value', $args[0])),
             'cnh.generate' => Cnh::generate(),
@@ -59,6 +70,9 @@ final class Registry
             'cnpj.format' => Cnpj::format(self::argText('cnpj.format', 'value', $args[0])),
             'cnpj.parse' => Cnpj::parse(self::argText('cnpj.parse', 'value', $args[0])),
             'cnpj.generate' => Cnpj::generate(formatted: self::flag('cnpj.generate', $options, 'formatted', false)),
+            'cns.isValid' => Cns::isValid(self::argText('cns.isValid', 'value', $args[0])),
+            'cns.format' => Cns::format(self::argText('cns.format', 'value', $args[0])),
+            'cns.parse' => Cns::parse(self::argText('cns.parse', 'value', $args[0])),
             'cpf.isValid' => Cpf::isValid(self::argText('cpf.isValid', 'value', $args[0])),
             'cpf.format' => Cpf::format(self::argText('cpf.format', 'value', $args[0]), obfuscate: self::flag('cpf.format', $options, 'obfuscate', false)),
             'cpf.parse' => Cpf::parse(self::argText('cpf.parse', 'value', $args[0])),
@@ -69,6 +83,10 @@ final class Registry
             'date.isHoliday' => Date::isHoliday(self::argText('date.isHoliday', 'date', $args[0]), uf: self::optionalText('date.isHoliday', $options, 'uf', null)),
             'date.getHolidays' => Date::getHolidays($args[0], uf: self::optionalText('date.getHolidays', $options, 'uf', null)),
             'email.isValid' => Email::isValid(self::argText('email.isValid', 'value', $args[0])),
+            'iban.isValid' => Iban::isValid(self::argText('iban.isValid', 'value', $args[0])),
+            'iban.format' => Iban::format(self::argText('iban.format', 'value', $args[0])),
+            'iban.parse' => Iban::parse(self::argText('iban.parse', 'value', $args[0])),
+            'iban.getInfo' => Iban::getInfo(self::argText('iban.getInfo', 'value', $args[0])),
             'ie.isValid' => Ie::isValid(self::argText('ie.isValid', 'value', $args[0]), self::argText('ie.isValid', 'uf', $args[1]), mode: \BrasilInterface\Mode::tryFrom(self::text('ie.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('ie.isValid', 'mode', 'C-OPT-2', 'mode is not a known value')),
             'ie.format' => Ie::format(self::argText('ie.format', 'value', $args[0]), self::argText('ie.format', 'uf', $args[1])),
             'ie.parse' => Ie::parse(self::argText('ie.parse', 'value', $args[0]), self::argText('ie.parse', 'uf', $args[1])),
@@ -109,6 +127,9 @@ final class Registry
 
     /** The option names each function declares. The JSON boundary refuses any other key (C-OPT-1). */
     public const OPTIONS = [
+        'bank.getByCode' => [],
+        'bank.getByIspb' => [],
+        'bank.list' => [],
         'boleto.getInfo' => ['asOf'],
         'boleto.isValid' => [],
         'boleto.parse' => [],
@@ -121,6 +142,10 @@ final class Registry
         'cep.format' => [],
         'cep.generate' => ['formatted'],
         'cep.isValid' => [],
+        'cid10.format' => [],
+        'cid10.get' => [],
+        'cid10.isValid' => [],
+        'cid10.parse' => [],
         'cnh.generate' => [],
         'cnh.isValid' => [],
         'cnh.parse' => [],
@@ -131,6 +156,9 @@ final class Registry
         'cnpj.generate' => ['formatted'],
         'cnpj.isValid' => [],
         'cnpj.parse' => [],
+        'cns.format' => [],
+        'cns.isValid' => [],
+        'cns.parse' => [],
         'cpf.format' => ['obfuscate'],
         'cpf.generate' => ['formatted'],
         'cpf.getInfo' => [],
@@ -141,6 +169,10 @@ final class Registry
         'date.getHolidays' => ['uf'],
         'date.isHoliday' => ['uf'],
         'email.isValid' => [],
+        'iban.format' => [],
+        'iban.getInfo' => [],
+        'iban.isValid' => [],
+        'iban.parse' => [],
         'ie.format' => [],
         'ie.isValid' => ['mode'],
         'ie.parse' => [],

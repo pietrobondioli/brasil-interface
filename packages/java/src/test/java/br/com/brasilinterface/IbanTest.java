@@ -1,0 +1,51 @@
+package br.com.brasilinterface;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Test;
+
+class IbanTest {
+  private static final String VALID = "BR1800360305000010009795493C1";
+
+  @Test
+  void checksThePairAndAcceptsAnyTypeAndHolder() {
+    assertTrue(Iban.isValid(VALID));
+    assertTrue(Iban.isValid("br18 0036 0305 0000 1000 9795 493c 1"));
+    assertTrue(Iban.isValid("BR4500360305000010009795493C0"));
+    assertFalse(Iban.isValid("BR9800360305000010009795493C1"));
+    assertFalse(Iban.isValid("PT1800360305000010009795493C1"));
+    assertFalse(Iban.isValid(null));
+  }
+
+  @Test
+  void formatsAndParses() {
+    assertEquals("BR18 0036 0305 0000 1000 9795 493C 1", Iban.format(VALID));
+    assertEquals(VALID, Iban.parse("BR18 0036 0305 0000 1000 9795 493C 1"));
+  }
+
+  @Test
+  void getInfoReturnsThePartsAndNamesTheCheck() {
+    Iban.IbanInfo info = Iban.getInfo("BR9200000000000010000000001C1");
+    assertEquals("00000000", info.ispb());
+    assertEquals("00001", info.branch());
+    assertEquals("0000000001", info.account());
+    assertEquals("C", info.accountType());
+    assertEquals("1", info.holder());
+    BrasilInterfaceException outOfRange =
+        assertThrows(
+            BrasilInterfaceException.class, () -> Iban.getInfo("BR0000360305000010009795493C1"));
+    assertEquals(ErrorKind.INVALID_CHECK_DIGIT, outOfRange.getKind());
+    assertEquals("iban.R3", outOfRange.getRule());
+    BrasilInterfaceException above98 =
+        assertThrows(
+            BrasilInterfaceException.class, () -> Iban.getInfo("BR9900360305000010009795493C1"));
+    assertEquals("iban.R3", above98.getRule());
+    BrasilInterfaceException wrongPair =
+        assertThrows(
+            BrasilInterfaceException.class, () -> Iban.getInfo("BR9800360305000010009795493C1"));
+    assertEquals("iban.R4", wrongPair.getRule());
+  }
+}

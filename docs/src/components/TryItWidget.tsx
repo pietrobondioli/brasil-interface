@@ -22,6 +22,7 @@ export default function TryItWidget({ locale, domain, op, kind, embedded = true 
   const isGenerate = kind === 'generate';
   const isPixBuild = domain === 'pixCode' && op === 'build';
   const isGetHolidays = domain === 'date' && op === 'getHolidays';
+  const takesNoInput = domain === 'bank' && op === 'list';
   const needsUfRequired =
     domain === 'ie' || (domain === 'municipality' && op === 'getCodeByName') || (domain === 'rg' && !isGenerate);
   const acceptsUfOptional = domain === 'date' || (domain === 'rg' && isGenerate);
@@ -91,7 +92,7 @@ export default function TryItWidget({ locale, domain, op, kind, embedded = true 
           void run(input);
         }}
       >
-        {!isGenerate && !isPixBuild && !isGetHolidays && (
+        {!isGenerate && !isPixBuild && !isGetHolidays && !takesNoInput && (
           <label class="bi-try-field">
             <span>{domain === 'date' ? t.dateLabel : domain === 'municipality' && op === 'getCodeByName' ? t.nameLabel : t.valueLabel}</span>
             <input

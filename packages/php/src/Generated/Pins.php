@@ -6,17 +6,21 @@ declare(strict_types=1);
 
 namespace BrasilInterface\Generated;
 
+use BrasilInterface\Bank;
 use BrasilInterface\Boleto;
 use BrasilInterface\Caepf;
 use BrasilInterface\Cei;
 use BrasilInterface\Cep;
+use BrasilInterface\Cid10;
 use BrasilInterface\Cnh;
 use BrasilInterface\Cno;
 use BrasilInterface\Cnpj;
+use BrasilInterface\Cns;
 use BrasilInterface\Cpf;
 use BrasilInterface\Currency;
 use BrasilInterface\Date;
 use BrasilInterface\Email;
+use BrasilInterface\Iban;
 use BrasilInterface\Ie;
 use BrasilInterface\LegalProcess;
 use BrasilInterface\LicensePlate;
@@ -34,6 +38,12 @@ final class Pins
     /** @return list<\Closure> */
     public static function check(): array
     {
+        /** @var \Closure(string): (\BrasilInterface\BankInfo|null) $bankGetByCode */
+        $bankGetByCode = Bank::getByCode(...);
+        /** @var \Closure(string): (\BrasilInterface\BankInfo|null) $bankGetByIspb */
+        $bankGetByIspb = Bank::getByIspb(...);
+        /** @var \Closure(): (list<\BrasilInterface\BankInfo>) $bankList */
+        $bankList = Bank::list(...);
         /** @var \Closure(string): (bool) $boletoIsValid */
         $boletoIsValid = Boleto::isValid(...);
         /** @var \Closure(string): (string) $boletoParse */
@@ -58,6 +68,14 @@ final class Pins
         $cepFormat = Cep::format(...);
         /** @var \Closure(bool=): (string) $cepGenerate */
         $cepGenerate = Cep::generate(...);
+        /** @var \Closure(string): (bool) $cid10IsValid */
+        $cid10IsValid = Cid10::isValid(...);
+        /** @var \Closure(string): (string) $cid10Format */
+        $cid10Format = Cid10::format(...);
+        /** @var \Closure(string): (string) $cid10Parse */
+        $cid10Parse = Cid10::parse(...);
+        /** @var \Closure(string): (\BrasilInterface\Cid10Info|null) $cid10Get */
+        $cid10Get = Cid10::get(...);
         /** @var \Closure(string): (bool) $cnhIsValid */
         $cnhIsValid = Cnh::isValid(...);
         /** @var \Closure(string): (string) $cnhParse */
@@ -78,6 +96,12 @@ final class Pins
         $cnpjParse = Cnpj::parse(...);
         /** @var \Closure(bool=): (string) $cnpjGenerate */
         $cnpjGenerate = Cnpj::generate(...);
+        /** @var \Closure(string): (bool) $cnsIsValid */
+        $cnsIsValid = Cns::isValid(...);
+        /** @var \Closure(string): (string) $cnsFormat */
+        $cnsFormat = Cns::format(...);
+        /** @var \Closure(string): (string) $cnsParse */
+        $cnsParse = Cns::parse(...);
         /** @var \Closure(string): (bool) $cpfIsValid */
         $cpfIsValid = Cpf::isValid(...);
         /** @var \Closure(string, bool=): (string) $cpfFormat */
@@ -98,6 +122,14 @@ final class Pins
         $dateGetHolidays = Date::getHolidays(...);
         /** @var \Closure(string): (bool) $emailIsValid */
         $emailIsValid = Email::isValid(...);
+        /** @var \Closure(string): (bool) $ibanIsValid */
+        $ibanIsValid = Iban::isValid(...);
+        /** @var \Closure(string): (string) $ibanFormat */
+        $ibanFormat = Iban::format(...);
+        /** @var \Closure(string): (string) $ibanParse */
+        $ibanParse = Iban::parse(...);
+        /** @var \Closure(string): (\BrasilInterface\IbanInfo) $ibanGetInfo */
+        $ibanGetInfo = Iban::getInfo(...);
         /** @var \Closure(string, string, \BrasilInterface\Mode=): (bool) $ieIsValid */
         $ieIsValid = Ie::isValid(...);
         /** @var \Closure(string, string): (string) $ieFormat */
@@ -167,6 +199,9 @@ final class Pins
         /** @var \Closure(string): (\BrasilInterface\VoterIdInfo) $voterIdGetInfo */
         $voterIdGetInfo = VoterId::getInfo(...);
         return [
+            $bankGetByCode,
+            $bankGetByIspb,
+            $bankList,
             $boletoIsValid,
             $boletoParse,
             $boletoGetInfo,
@@ -179,6 +214,10 @@ final class Pins
             $cepIsValid,
             $cepFormat,
             $cepGenerate,
+            $cid10IsValid,
+            $cid10Format,
+            $cid10Parse,
+            $cid10Get,
             $cnhIsValid,
             $cnhParse,
             $cnhGenerate,
@@ -189,6 +228,9 @@ final class Pins
             $cnpjFormat,
             $cnpjParse,
             $cnpjGenerate,
+            $cnsIsValid,
+            $cnsFormat,
+            $cnsParse,
             $cpfIsValid,
             $cpfFormat,
             $cpfParse,
@@ -199,6 +241,10 @@ final class Pins
             $dateIsHoliday,
             $dateGetHolidays,
             $emailIsValid,
+            $ibanIsValid,
+            $ibanFormat,
+            $ibanParse,
+            $ibanGetInfo,
             $ieIsValid,
             $ieFormat,
             $ieParse,

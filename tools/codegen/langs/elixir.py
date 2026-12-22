@@ -142,19 +142,19 @@ def table_function(name: str, table: model.KeyTable | model.RowTable) -> list[st
         lists = any(isinstance(v, list) for v in table.values.values())
         spec = f"%{{String.t() => {'[String.t()]' if lists else 'String.t()'}}}"
         opening, closing = "%{", "}"
-        rows = [[f"      {literal(k)} => {literal(v)}"] for k, v in table.values.items()]
+        rows = [[f"      {literal(k)} => {literal(v)},"] for k, v in table.values.items()]
     else:
         spec = "[[String.t() | nil]]" if any(None in r for r in table.rows) else "[[String.t()]]"
         opening, closing = "[", "]"
-        rows = [fit("      [", [literal(c) for c in r], "]") for r in table.rows]
-    body = [line for row in rows[:-1] for line in [*row[:-1], f"{row[-1]},"]]
+        rows = [fit("      [", [literal(c) for c in r], "],") for r in table.rows]  # the comma counts toward the width
+    body = [line for row in rows for line in row]
+    body[-1] = body[-1].removesuffix(",")
     return [
         "  @doc false",
         f"  @spec {name}() :: {spec}",
         f"  def {name} do",
         f"    {opening}",
         *body,
-        *rows[-1],
         f"    {closing}",
         "  end",
         "",

@@ -1,0 +1,8 @@
+module BrasilInterface
+  module Bank
+    private def self.info: ([String, String, String?, String, String, String, String] row) -> BankInfo
+    private def info: ([String, String, String?, String, String, String, String] row) -> BankInfo
+    CODE: Normalise::Shape
+    ISPB: Normalise::Shape
+  end
+end

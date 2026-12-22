@@ -6,6 +6,7 @@ lib/src/generated/<domain>_data.dart for each contract with data tables. Hand-wr
 libraries, src/, bin/eval.dart) is not generated. The output is already in dart format's layout.
 """
 
+import textwrap
 from dataclasses import dataclass
 
 from tools.codegen import model, names
@@ -281,6 +282,38 @@ def literal(v: str | list[str] | None) -> str:
     return f'"{v}"' if "'" in str(v) else f"'{v}'"
 
 
+def cell_lines(cell: str | None) -> list[str]:
+    """Return one cell as Dart literals. A value too long for a line splits into adjacent literals."""
+    text = literal(cell)
+    room = WIDTH - 6  # four spaces of indent, a comma, and a closing bracket's margin
+    if cell is None or len(text) <= room:
+        return [text]
+    size = WIDTH - 13  # a continuation line: 8 spaces of indent, the quotes and the comma
+    chunks: list[str] = []
+    rest = cell
+    while len(rest) > size:  # cut after a space, so adjacent literals keep a space between them (lint)
+        cut = rest.rfind(" ", 0, size) + 1
+        if cut == 0:
+            msg = f"dart table cell has no space to split at: {cell!r}"
+            raise ValueError(msg)
+        chunks.append(rest[:cut])
+        rest = rest[cut:]
+    return [literal(c) for c in [*chunks, rest]]
+
+
+def row_lines(row: list[str | None]) -> list[str]:
+    """Return one row of a record table; a row that does not fit a line gets one cell per line."""
+    flat = fit("  (", [literal(c) for c in row], "),")
+    if all(len(line) <= WIDTH for line in flat):
+        return flat
+    lines = ["  ("]
+    for c in row:
+        parts = cell_lines(c)
+        lines += [f"    {p}" if i == 0 else f"        {p}" for i, p in enumerate(parts)]  # dart format's indent
+        lines[-1] += ","
+    return [*lines, "  ),"]
+
+
 def table_lines(d: model.Domain, name: str, table: model.KeyTable | model.RowTable) -> list[str]:
     """Return one table: a const map by key, or a const list of Dart records. An absent cell is null."""
     var = names.camel(d.id) + names.pascal(name)
@@ -291,11 +324,15 @@ def table_lines(d: model.Domain, name: str, table: model.KeyTable | model.RowTab
         rows = [f"  {literal(k)}: {literal(v)}," for k, v in table.values.items()]
         return [doc, head, *rows, "};", ""]
     cells = ["String?" if any(r[i] is None for r in table.rows) else "String" for i in range(len(table.columns))]
-    rows = [line for r in table.rows for line in fit("  (", [literal(c) for c in r], "),")]
+    rows = [line for r in table.rows for line in row_lines(r)]
+    head = f"const List<({', '.join(cells)})> {var} = ["
+    if len(head) > WIDTH:  # dart format keeps the name on its own line
+        head = f"const List<({', '.join(cells)})>\n{var} = ["
+    columns = textwrap.wrap(f"/// Columns: {', '.join(table.columns)}.", WIDTH, subsequent_indent="/// ")
     return [
         doc,
-        f"/// Columns: {', '.join(table.columns)}.",
-        f"const List<({', '.join(cells)})> {var} = [",
+        *columns,
+        *head.split("\n"),
         *rows,
         "];",
         "",

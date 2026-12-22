@@ -12,17 +12,21 @@
 //! assert_eq!(err.kind.as_str(), "invalid_input");
 //! ```
 
+pub mod bank;
 pub mod boleto;
 pub mod caepf;
 pub mod cei;
 pub mod cep;
+pub mod cid10;
 pub mod cnh;
 pub mod cno;
 pub mod cnpj;
+pub mod cns;
 pub mod cpf;
 pub mod currency;
 pub mod date;
 pub mod email;
+pub mod iban;
 pub mod ie;
 pub mod legal_process;
 pub mod license_plate;
@@ -37,6 +41,8 @@ pub mod voter_id;
 mod calendar;
 mod check;
 mod error;
+mod generated_bank_banks;
+mod generated_cid10_cid10;
 mod generated_data;
 mod generated_municipality_municipalities;
 mod norm;

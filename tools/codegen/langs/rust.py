@@ -144,16 +144,47 @@ def row_table(name: str, stem: str, table: RowTable) -> list[str]:
     return [*out, "];", ""]
 
 
+TUPLE_ARGS_WIDTH = 60  # rustfmt's fn_call_width for a tuple of table cells
+ALIAS_WIDTH = 100  # rustfmt's max_width for a row type alias
+
+
+def tuple_lines(cells: list[str], head: str, tail: str) -> list[str]:
+    """Return a tuple as rustfmt lays it out: one line when its items fit TUPLE_ARGS_WIDTH, else one per line."""
+    args = ", ".join(cells)
+    if len(args) <= TUPLE_ARGS_WIDTH:
+        return [f"{head}({args}){tail}"]
+    return [f"{head}(", *(f"        {c}," for c in cells), f"    ){tail}"]
+
+
 def large_table(name: str, table: RowTable) -> str:
-    """Return the module of a large table: a static slice of tuples, used only by the domain that reads it."""
-    types = ", ".join("&str" for _ in table.columns)
+    """Return the module of a large table: a row type and a static slice of its tuples, read by one domain."""
+    nullable = [any(row[i] is None for row in table.rows) for i in range(len(table.columns))]
+    types = ["Option<&'static str>" if none else "&'static str" for none in nullable]
+    row = f"{names.pascal(name.lower())}Row"
+
+    def cell(value: str | None, *, none: bool) -> str:
+        if value is None:
+            return "None"
+        text = json.dumps(value, ensure_ascii=False)
+        return f"Some({text})" if none else text
+
+    body = [
+        line
+        for r in table.rows
+        for line in tuple_lines([cell(v, none=n) for v, n in zip(r, nullable, strict=True)], "    ", ",")
+    ]
+    one = f"pub type {row} = ({', '.join(types)});"
+    alias = [one] if len(one) <= ALIAS_WIDTH else [f"pub type {row} = (", *(f"    {t}," for t in types), ");"]
     return "\n".join(
         [
             f"// {HEADER}",
             "",
-            f"/// Each row is ({', '.join(table.columns)}) ({table.rule}).",
-            f"pub static {name}: &[({types})] = &[",
-            *(f"    ({', '.join(json.dumps(v, ensure_ascii=False) for v in row)})," for row in table.rows),
+            f"/// One row of [`{name}`]: ({', '.join(table.columns)}) ({table.rule}).",
+            *alias,
+            "",
+            f"/// {table.rule}.",
+            f"pub static {name}: &[{row}] = &[",
+            *body,
             "];",
             "",
         ]
