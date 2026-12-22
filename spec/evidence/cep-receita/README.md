@@ -12,8 +12,12 @@ These files are the basis of `spec/data/cep-ranges.json`. They hold totals only:
 
 ## Counts
 
+These raw counts were made with awk from the raw downloads on 2026-12-22 (UTC). The Receita zip was downloaded at 16:34 to 16:39 and hashed at 16:39. The CNES zip was downloaded in eight FTP byte ranges between 16:37 and 17:03, then assembled and hashed at 17:03. The raw zips are not in the repo, so these counts are not reproducible from the repo.
+
 - Receita: 4,753,435 rows. 4,539,206 have an 8-digit CEP and a two-letter UF. Three have UF `EX` (outside Brazil) and are left out of the totals. 214,229 have no valid CEP and are left out. All 27 states are present.
 - CNES: 647,408 rows. 647,252 have an 8-digit CEP and a state UF. 156 have a UF code that is not a state and are left out.
+
+The committed totals do reproduce from the CSVs: Receita 4,539,203 rows over 24,995 block-state pairs, CNES 647,252 rows over 20,490 pairs.
 
 ## Method
 
