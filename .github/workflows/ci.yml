@@ -87,6 +87,15 @@ jobs:
       - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
         with:
           primary-key: nix-${{ matrix.unit }}-${{ hashFiles('flake.lock') }}
+      # A cold runner downloads every Maven plugin from Central in the first goal. One failed download there
+      # fails the job, and Maven reports it as "No plugin found for prefix". Restore the local repository.
+      - name: Maven repository cache
+        if: matrix.unit == 'java'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository
+          key: maven-java-${{ runner.os }}-${{ hashFiles('packages/java/**/pom.xml') }}
+          restore-keys: maven-java-${{ runner.os }}-
       - name: make ci
         env:
           UNIT: ${{ matrix.unit }}
