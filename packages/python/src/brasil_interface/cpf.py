@@ -37,16 +37,23 @@ class CpfInfo:
     states: tuple[str, ...]
 
 
-_SHAPE: Final = Shape(separators=" .-", pattern=re.compile(r"[0-9]{11}"))
+_SHAPE: Final = Shape(separators=" .-", pattern=re.compile(r"[0-9]{11}"), rule="cpf.R1")
 _MASK: Final = "ddd.ddd.ddd-dd"
 _W1: Final = (10, 9, 8, 7, 6, 5, 4, 3, 2)
 _W2: Final = (11, 10, 9, 8, 7, 6, 5, 4, 3, 2)
 
 
+def _wrong_digit_rule(s: str) -> str | None:
+    """Return cpf.R3 or cpf.R4 for the wrong check digit, or None when both match."""
+    if mod11(weighted_sum(s[:9], _W1)) != char_value(s[9]):
+        return "cpf.R3"
+    if mod11(weighted_sum(s[:10], _W2)) != char_value(s[10]):
+        return "cpf.R4"
+    return None
+
+
 def _check_digits_ok(s: str) -> bool:
-    dv1 = mod11(weighted_sum(s[:9], _W1))
-    dv2 = mod11(weighted_sum(s[:10], _W2))
-    return dv1 == char_value(s[9]) and dv2 == char_value(s[10])
+    return _wrong_digit_rule(s) is None
 
 
 def _valid(s: str) -> bool:
@@ -95,12 +102,15 @@ def get_info(value: str) -> CpfInfo:
             ErrorKind.INVALID_INPUT,
             "cpf.getInfo",
             "cpf.getInfo: all digits the same",
+            rule="cpf.R5",
         )
-    if not _check_digits_ok(s):
+    wrong = _wrong_digit_rule(s)
+    if wrong is not None:
         raise BrasilInterfaceError(
             ErrorKind.INVALID_CHECK_DIGIT,
             "cpf.getInfo",
             "cpf.getInfo: check digits do not match",
+            rule=wrong,
         )
     region = s[8]
     return CpfInfo(fiscal_region=region, states=tuple(CPF_REGIONS[region]))

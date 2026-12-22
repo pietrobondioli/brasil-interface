@@ -49,15 +49,21 @@ defmodule BrasilInterface.Eval do
 
   defp object(id, request) do
     case Map.get(request, "options", %{}) do
-      given when is_map(given) -> {:ok, given}
-      _other -> {:error, Error.bad_argument(id, "options", "#{id}: options must be an object")}
+      given when is_map(given) ->
+        {:ok, given}
+
+      _other ->
+        {:error, Error.bad_argument(id, "options", "C-OPT-1", "#{id}: options must be an object")}
     end
   end
 
   defp known(id, opts) do
     case Enum.find(opts, fn {key, _value} -> not is_atom(key) end) do
-      nil -> :ok
-      {key, _value} -> {:error, Error.bad_argument(id, key, "#{id}: unknown option #{key}")}
+      nil ->
+        :ok
+
+      {key, _value} ->
+        {:error, Error.bad_argument(id, key, "C-OPT-1", "#{id}: unknown option #{key}")}
     end
   end
 

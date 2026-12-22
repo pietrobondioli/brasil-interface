@@ -8,7 +8,8 @@ module BrasilInterface
       attr_reader txid: value
       attr_reader description: value
 
-      def self.new: (pix_key: value, merchant_name: value, merchant_city: value, amount: value, txid: value, description: value) -> instance
+      def self.new: (pix_key: value, merchant_name: value, merchant_city: value, ?amount: value, ?txid: value, ?description: value) -> instance
+      def initialize: (pix_key: value, merchant_name: value, merchant_city: value, ?amount: value, ?txid: value, ?description: value) -> void
     end
 
     class PixCodeInfo < Data

@@ -48,6 +48,7 @@ pub fn all_digits(s: &str) -> bool {
 
 /// Trim, drop the domain's separators, fold ASCII `a`-`z` to upper case, then
 /// check the alphabet (`0-9`, plus `A-Z` when `alnum`) and the allowed lengths.
+/// `rule` is the shape's rule id, named in the error.
 ///
 /// Folding runs for every domain. In digit-only domains a letter is rejected
 /// either way, so the result is the same as folding only where the spec says.
@@ -57,9 +58,10 @@ pub fn canonical(
     separators: &[char],
     alnum: bool,
     lengths: &[usize],
+    rule: &'static str,
 ) -> Result<String, Error> {
     let s: String = bounded(value)
-        .ok_or_else(|| invalid_input(function))?
+        .ok_or_else(|| invalid_input(function, rule))?
         .chars()
         .filter(|c| !separators.contains(c))
         .map(|c| c.to_ascii_uppercase())
@@ -70,7 +72,7 @@ pub fn canonical(
     if alphabet_ok && lengths.contains(&s.len()) {
         Ok(s)
     } else {
-        Err(invalid_input(function))
+        Err(invalid_input(function, rule))
     }
 }
 

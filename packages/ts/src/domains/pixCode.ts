@@ -1,6 +1,6 @@
 import { BrasilInterfaceError, badArgument } from "../errors.js";
 import { trim } from "../normalise.js";
-import { isRecord, rejectExtra } from "../options.js";
+import { isRecord } from "../options.js";
 
 /** The fields {@link build} puts into a static Pix BR Code. */
 export interface PixCodeInput {
@@ -169,32 +169,32 @@ function read(value: unknown): Reading | undefined {
 
 /** `field` of `build` is wrong (R34). */
 function badField(field: string): BrasilInterfaceError {
-  return badArgument("pixCode.build", field, `bad ${field}`);
+  return badArgument("pixCode.build", field, "pixCode.R34", `bad ${field}`);
 }
 
 /**
  * Says whether the payload is a valid Pix BR Code: layout, mandatory fields, Pix GUI and CRC.
  * Never throws because of the value.
  */
-export function isValid(value: string): boolean;
-export function isValid(value: string, extra?: unknown): boolean {
-  rejectExtra("pixCode.isValid", extra);
+export function isValid(value: string): boolean {
   return read(value)?.crcOk === true;
 }
 
 /**
  * Reads a valid Pix BR Code and returns its key or URL, amount, txid, name and city. Throws for an invalid value.
  */
-export function getInfo(value: string): PixCodeInfo;
-export function getInfo(value: string, extra?: unknown): PixCodeInfo {
-  rejectExtra("pixCode.getInfo", extra);
+export function getInfo(value: string): PixCodeInfo {
   const fn = "pixCode.getInfo";
   const reading = read(value);
   if (reading === undefined) {
-    throw new BrasilInterfaceError("invalid_input", fn, `${fn}: value is not a Pix code`);
+    throw new BrasilInterfaceError("invalid_input", fn, `${fn}: value is not a Pix code`, {
+      rule: "pixCode.R3",
+    });
   }
   if (!reading.crcOk) {
-    throw new BrasilInterfaceError("invalid_check_digit", fn, `${fn}: the CRC does not match`);
+    throw new BrasilInterfaceError("invalid_check_digit", fn, `${fn}: the CRC does not match`, {
+      rule: "pixCode.R30",
+    });
   }
   return reading.info;
 }
@@ -222,9 +222,7 @@ function checkFields(fields: unknown): void {
  * Builds a static Pix BR Code from the key, the name and the city, and from the amount, txid and description when given.
  * Throws {@link BrasilInterfaceError} (`invalid_argument`) for a field the record does not have.
  */
-export function build(fields: PixCodeInput): string;
-export function build(fields: PixCodeInput, extra?: unknown): string {
-  rejectExtra("pixCode.build", extra);
+export function build(fields: PixCodeInput): string {
   checkFields(fields);
   const { pixKey, merchantName, merchantCity } = fields;
   const amount = fields.amount ?? null;

@@ -24,7 +24,7 @@ final class Cnpj
     /**
      * Whether the value is a CNPJ with both check digits right.
      */
-    public static function isValid(mixed $value): bool
+    public static function isValid(string $value): bool
     {
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN, upper: true);
 
@@ -36,9 +36,9 @@ final class Cnpj
      *
      * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
      */
-    public static function format(mixed $value): string
+    public static function format(string $value): string
     {
-        return Digits::mask(self::MASK, Normalise::canonicalOrThrow('cnpj.format', $value, self::SEPARATORS, self::PATTERN, upper: true));
+        return Digits::mask(self::MASK, Normalise::canonicalOrThrow('cnpj.format', $value, self::SEPARATORS, self::PATTERN, 'cnpj.R1', upper: true));
     }
 
     /**
@@ -46,9 +46,9 @@ final class Cnpj
      *
      * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
      */
-    public static function parse(mixed $value): string
+    public static function parse(string $value): string
     {
-        return Normalise::canonicalOrThrow('cnpj.parse', $value, self::SEPARATORS, self::PATTERN, upper: true);
+        return Normalise::canonicalOrThrow('cnpj.parse', $value, self::SEPARATORS, self::PATTERN, 'cnpj.R1', upper: true);
     }
 
     /**

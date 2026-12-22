@@ -25,7 +25,7 @@ defmodule BrasilInterface.Apis.Http do
   def client(function, default_url, opts) do
     if Keyword.keyword?(opts),
       do: build_client(function, default_url, opts),
-      else: bad(function, "options", "options must be a keyword list")
+      else: bad(function, "options", "C-OPT-1", "options must be a keyword list")
   end
 
   defp build_client(function, default_url, opts) do
@@ -43,15 +43,15 @@ defmodule BrasilInterface.Apis.Http do
            user_agent: user_agent
          }}
 
-      {field, message} ->
-        bad(function, field, message)
+      {field, rule, message} ->
+        bad(function, field, rule, message)
     end
   end
 
   # The field that is wrong in the client options and why, or nil when none is (C-NET-2, C-NET-5).
   defp problem(opts, base_url, user_agent, timeout) do
     case Enum.find(opts, fn {key, _value} -> key not in @declared end) do
-      {key, _value} -> {to_string(key), "unknown option"}
+      {key, _value} -> {to_string(key), "C-OPT-1", "unknown option"}
       nil -> value_problem(base_url, user_agent, timeout)
     end
   end
@@ -59,14 +59,14 @@ defmodule BrasilInterface.Apis.Http do
   defp value_problem(base_url, user_agent, timeout) do
     cond do
       not (is_binary(base_url) and absolute_url?(base_url)) ->
-        {"baseUrl", "baseUrl must be an absolute http or https URL"}
+        {"baseUrl", "C-NET-2", "baseUrl must be an absolute http or https URL"}
 
       # Printable ASCII and not only spaces: a line break could start another header.
       not (is_binary(user_agent) and Regex.match?(~r/\A *[!-~][ -~]*\z/, user_agent)) ->
-        {"userAgent", "userAgent must be printable ASCII"}
+        {"userAgent", "C-NET-2", "userAgent must be printable ASCII"}
 
       not (is_integer(timeout) and timeout > 0) ->
-        {"timeout", "timeout must be a whole number of milliseconds above 0"}
+        {"timeout", "C-NET-2", "timeout must be a whole number of milliseconds above 0"}
 
       true ->
         nil
@@ -127,7 +127,9 @@ defmodule BrasilInterface.Apis.Http do
   def get_json(client, path) do
     with {:ok, reply} <- get(client, path) do
       if reply.status == 404,
-        do: {:error, Error.new(:not_found, client.function, "#{client.function}: HTTP 404")},
+        do:
+          {:error,
+           Error.new(:not_found, client.function, "#{client.function}: HTTP 404", "C-ERR-2")},
         else: {:ok, json(reply.text)}
     end
   end
@@ -171,14 +173,17 @@ defmodule BrasilInterface.Apis.Http do
       Task.async(fn -> :httpc.request(:get, {url, headers}, options, body_format: :binary) end)
 
     case Task.yield(task, client.timeout) || Task.shutdown(task, :brutal_kill) do
-      nil -> {:error, Error.new(:timeout, client.function, "#{client.function}: timeout")}
-      {:ok, result} -> reply(result, client)
+      nil ->
+        {:error, Error.new(:timeout, client.function, "#{client.function}: timeout", "C-ERR-2")}
+
+      {:ok, result} ->
+        reply(result, client)
     end
   end
 
   defp reply({:ok, {{_version, 429, _reason}, reply_headers, _body}}, client) do
     {:error,
-     Error.new(:rate_limited, client.function, "#{client.function}: HTTP 429",
+     Error.new(:rate_limited, client.function, "#{client.function}: HTTP 429", "C-ERR-2",
        retry_after: retry_after_header(reply_headers)
      )}
   end
@@ -187,7 +192,7 @@ defmodule BrasilInterface.Apis.Http do
     do: {:ok, %{status: status, text: body}}
 
   defp reply({:error, _reason}, client),
-    do: {:error, Error.new(:network, client.function, "#{client.function}: network")}
+    do: {:error, Error.new(:network, client.function, "#{client.function}: network", "C-ERR-2")}
 
   defp retry_after_header(headers) do
     case Enum.find(headers, fn {name, _value} -> name == ~c"retry-after" end) do
@@ -212,8 +217,8 @@ defmodule BrasilInterface.Apis.Http do
   end
 
   defp upstream(client, status),
-    do: Error.new(:upstream, client.function, "#{client.function}: HTTP #{status}")
+    do: Error.new(:upstream, client.function, "#{client.function}: HTTP #{status}", "C-ERR-2")
 
-  defp bad(function, field, message),
-    do: {:error, Error.bad_argument(function, field, "#{function}: #{message}")}
+  defp bad(function, field, rule, message),
+    do: {:error, Error.bad_argument(function, field, rule, "#{function}: #{message}")}
 end

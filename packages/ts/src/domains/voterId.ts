@@ -2,7 +2,7 @@ import { DIGITS, randomChars, randomIndex, valueAt, weightedSum } from "../digit
 import { BrasilInterfaceError } from "../errors.js";
 import { voterIdUfCodes } from "../generated/data.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { type Mode, modeOf, rejectExtra, rejectUndeclared } from "../options.js";
+import { type Mode, modeOf, rejectUndeclared } from "../options.js";
 
 /** Options for {@link isValid}. */
 export interface IsValidOptions {
@@ -16,7 +16,7 @@ export interface VoterIdInfo {
   uf: string;
 }
 
-const SHAPE: Shape = { separators: " ", upper: false, pattern: /^[0-9]{12}$/u };
+const SHAPE: Shape = { separators: " ", upper: false, pattern: /^[0-9]{12}$/u, rule: "voterId.R1" };
 const W1 = [2, 3, 4, 5, 6, 7, 8, 9];
 const W2 = [7, 8, 9];
 
@@ -90,9 +90,7 @@ export function isValid(value: string, options?: IsValidOptions): boolean {
  * Returns the canonical form: 12 digits. Checks the shape only, not the check digits.
  * Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape.
  */
-export function parse(value: string): string;
-export function parse(value: string, extra?: unknown): string {
-  rejectExtra("voterId.parse", extra);
+export function parse(value: string): string {
   return canonicalOrThrow("voterId.parse", value, SHAPE);
 }
 
@@ -110,9 +108,7 @@ export function generate(): string {
 /**
  * The UF of issue of a valid voter ID. Throws for an invalid value; never returns partial info.
  */
-export function getInfo(value: string): VoterIdInfo;
-export function getInfo(value: string, extra?: unknown): VoterIdInfo {
-  rejectExtra("voterId.getInfo", extra);
+export function getInfo(value: string): VoterIdInfo {
   const s = canonicalOrThrow("voterId.getInfo", value, SHAPE);
   const codes: Readonly<Record<string, string>> = voterIdUfCodes;
   const uf = codes[s.slice(8, 10)];
@@ -121,6 +117,7 @@ export function getInfo(value: string, extra?: unknown): VoterIdInfo {
       "invalid_input",
       "voterId.getInfo",
       "voterId.getInfo: UF code is not 01-28",
+      { rule: "voterId.R4" },
     );
   }
   if (!checkDigitsOk(s, "permissive")) {
@@ -128,6 +125,7 @@ export function getInfo(value: string, extra?: unknown): VoterIdInfo {
       "invalid_check_digit",
       "voterId.getInfo",
       "voterId.getInfo: check digits do not match",
+      { rule: "voterId.R8" },
     );
   }
   return { uf };

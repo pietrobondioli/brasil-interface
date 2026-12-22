@@ -3,7 +3,7 @@
 require "test_helper"
 
 class NormaliseTest < Minitest::Test
-  SHAPE = BrasilInterface::Normalise::Shape.new(separators: " .-", pattern: /\A[0-9]{11}\z/, upper: false)
+  SHAPE = BrasilInterface::Normalise::Shape.new(separators: " .-", pattern: /\A[0-9]{11}\z/, upper: false, rule: "test.R1")
 
   def test_trims_unicode_white_space_but_not_bom
     assert_equal "52998224725", BrasilInterface::Normalise.canonical("　 529.982.247-25 ", SHAPE)

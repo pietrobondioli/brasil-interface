@@ -20,7 +20,7 @@ defmodule BrasilInterface.Pis do
   @type generate_option :: {:formatted, boolean()}
 
   @doc "Whether `value` is a valid PIS (pis.R1 to pis.R6). A bad value gives `false`."
-  @spec valid?(term()) :: boolean()
+  @spec valid?(String.t()) :: boolean()
   def valid?(value) do
     case canonical("pis.isValid", value) do
       {:ok, s} -> check_digit?(s) and not Digits.all_same?(s)
@@ -29,13 +29,13 @@ defmodule BrasilInterface.Pis do
   end
 
   @doc "Return the mask `ddd.ddddd.dd-d`."
-  @spec format(term()) :: {:ok, String.t()} | {:error, Error.t()}
+  @spec format(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
   def format(value) do
     with {:ok, s} <- canonical("pis.format", value), do: {:ok, Digits.mask(@mask, s)}
   end
 
   @doc "Like `format/1`, raising on error."
-  @spec format!(term()) :: String.t()
+  @spec format!(String.t()) :: String.t()
   def format!(value) do
     value
     |> format()
@@ -43,11 +43,11 @@ defmodule BrasilInterface.Pis do
   end
 
   @doc "Return the 11-digit canonical form."
-  @spec parse(term()) :: {:ok, String.t()} | {:error, Error.t()}
+  @spec parse(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
   def parse(value), do: canonical("pis.parse", value)
 
   @doc "Like `parse/1`, raising on error."
-  @spec parse!(term()) :: String.t()
+  @spec parse!(String.t()) :: String.t()
   def parse!(value) do
     value
     |> parse()
@@ -67,7 +67,7 @@ defmodule BrasilInterface.Pis do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, ~r/\A[0-9]{11}\z/)
+    do: Normalise.canonical(function, value, @separators, ~r/\A[0-9]{11}\z/, "pis.R1")
 
   defp check_digit?(s) do
     <<base::binary-size(10), dv::binary-size(1)>> = s

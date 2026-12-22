@@ -11,7 +11,7 @@ defmodule BrasilInterface.Apis.Shape do
   @doc "The error of a reply body outside the shape the rules give (ibge.R12, bcbSgs.R5)."
   @spec mismatch(String.t()) :: Error.t()
   def mismatch(function),
-    do: Error.new(:upstream, function, "#{function}: the reply has an unknown shape")
+    do: Error.new(:upstream, function, "#{function}: the reply has an unknown shape", "C-ERR-2")
 
   @doc "Each item of a list, read by `read` (a 1-arity function over one object). Pipes into it."
   @spec list(term(), String.t(), (map() -> term())) :: [term()]

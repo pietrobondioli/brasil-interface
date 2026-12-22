@@ -17,6 +17,13 @@ class Pair:
     merchant_name: str = ""
 
 
+@dataclass(frozen=True, slots=True)
+class Required:
+    """A record with a field that has no default."""
+
+    pix_key: str
+
+
 def test_record_reads_camel_case_keys_as_snake_case() -> None:
     """A JSON object becomes the record with its keys in snake_case."""
     assert record("demo.build", Pair, {"pixKey": "a", "merchantName": "b"}) == Pair("a", "b")
@@ -44,3 +51,15 @@ def test_record_passes_a_value_that_is_not_an_object_through() -> None:
 def test_to_json_writes_lower_camel_fields() -> None:
     """Records leave as objects with lowerCamel keys."""
     assert to_json(Pair("a", "b")) == {"pixKey": "a", "merchantName": "b"}
+
+
+def test_record_names_a_required_field_that_is_missing() -> None:
+    """A field with no default must be given: pixCode.R34 names it."""
+    with pytest.raises(BrasilInterfaceError) as caught:
+        record("demo.build", Required, {})
+    error = caught.value
+    assert (error.kind, error.field, error.rule) == (
+        ErrorKind.INVALID_ARGUMENT,
+        "pixKey",
+        "pixCode.R34",
+    )

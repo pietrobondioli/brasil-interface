@@ -12,7 +12,7 @@ import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
-var shape = norm.Shape{Separators: " ", Alphabet: check.Decimal, Lengths: []int{12}}
+var shape = &norm.Shape{Rule: "voterId.R1", Separators: " ", Alphabet: check.Decimal, Lengths: []int{12}}
 
 var (
 	w1 = []int{2, 3, 4, 5, 6, 7, 8, 9}
@@ -60,11 +60,13 @@ func GetInfo(v string) (Info, error) {
 		return Info{}, err
 	}
 	if !ufOK(ufCode(s)) {
-		return Info{}, norm.Fail(brasilinterface.KindInvalidInput, "voterId.getInfo", "", "UF code outside 01-28")
+		return Info{}, norm.Fail(
+			brasilinterface.KindInvalidInput, "voterId.getInfo", "", "voterId.R4", "UF code outside 01-28",
+		)
 	}
 	if !checkDigits(s, ModePermissive) {
 		return Info{}, norm.Fail(
-			brasilinterface.KindInvalidCheckDigit, "voterId.getInfo", "", "check digits do not match",
+			brasilinterface.KindInvalidCheckDigit, "voterId.getInfo", "", "voterId.R8", "check digits do not match",
 		)
 	}
 	return Info{Uf: ufCodes[s[8:10]]}, nil

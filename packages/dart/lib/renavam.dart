@@ -12,6 +12,7 @@ export 'package:brasil_interface/src/errors.dart'
     show BrasilInterfaceException, ErrorKind;
 
 final Shape _shape = Shape(
+  rule: 'renavam.R1',
   separators: ' ',
   upper: false,
   pattern: RegExp(r'^[0-9]{9}([0-9]{2})?$'),

@@ -91,6 +91,7 @@ List<(String, String, String?, String?, String?)> _rowsFor(
       ErrorKind.unsupported,
       fn,
       '$fn: the holidays of $scope are on hold',
+      rule: 'date.R7',
     );
   }
   return rows;
@@ -114,7 +115,7 @@ List<Holiday> getHolidays(int year, {String? uf}) {
   const fn = 'date.getHolidays';
   final rows = _rowsFor(fn, uf);
   if (year < 1 || year > 9999) {
-    throw badArgument(fn, 'year', 'year must be 1 to 9999');
+    throw badArgument(fn, 'year', 'date.R16', 'year must be 1 to 9999');
   }
   final found = <Holiday>[];
   for (final (rule, scope, from, until, name) in rows) {

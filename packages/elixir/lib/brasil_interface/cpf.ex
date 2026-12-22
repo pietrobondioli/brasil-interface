@@ -33,7 +33,7 @@ defmodule BrasilInterface.Cpf do
   @type generate_option :: {:formatted, boolean()}
 
   @doc "Whether `value` is a valid CPF (cpf.R1 to cpf.R5). A bad value gives `false`."
-  @spec valid?(term()) :: boolean()
+  @spec valid?(String.t()) :: boolean()
   def valid?(value) do
     case canonical("cpf.isValid", value) do
       {:ok, s} -> check_digits?(s) and not Digits.all_same?(s)
@@ -44,7 +44,7 @@ defmodule BrasilInterface.Cpf do
   @doc """
   Return the mask `ddd.ddd.ddd-dd`, or `***.ddd.ddd-**` with `obfuscate: true` (cpf.R8).
   """
-  @spec format(term(), [format_option()]) :: {:ok, String.t()} | {:error, Error.t()}
+  @spec format(String.t(), [format_option()]) :: {:ok, String.t()} | {:error, Error.t()}
   def format(value, opts \\ []) do
     with {:ok, %{obfuscate: obfuscate}} <-
            Options.take("cpf.format", opts, obfuscate: {:boolean, false}),
@@ -55,7 +55,7 @@ defmodule BrasilInterface.Cpf do
   end
 
   @doc "Like `format/2`, raising on error."
-  @spec format!(term(), [format_option()]) :: String.t()
+  @spec format!(String.t(), [format_option()]) :: String.t()
   def format!(value, opts \\ []) do
     value
     |> format(opts)
@@ -63,11 +63,11 @@ defmodule BrasilInterface.Cpf do
   end
 
   @doc "Return the 11-digit canonical form."
-  @spec parse(term()) :: {:ok, String.t()} | {:error, Error.t()}
+  @spec parse(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
   def parse(value), do: canonical("cpf.parse", value)
 
   @doc "Like `parse/1`, raising on error."
-  @spec parse!(term()) :: String.t()
+  @spec parse!(String.t()) :: String.t()
   def parse!(value) do
     value
     |> parse()
@@ -87,7 +87,7 @@ defmodule BrasilInterface.Cpf do
   end
 
   @doc "Return the fiscal region and its UFs of a valid CPF (cpf.R6)."
-  @spec get_info(term()) :: {:ok, Info.t()} | {:error, Error.t()}
+  @spec get_info(String.t()) :: {:ok, Info.t()} | {:error, Error.t()}
   def get_info(value) do
     with {:ok, s} <- canonical("cpf.getInfo", value),
          :ok <- not_all_same("cpf.getInfo", s),
@@ -98,7 +98,7 @@ defmodule BrasilInterface.Cpf do
   end
 
   @doc "Like `get_info/1`, raising on error."
-  @spec get_info!(term()) :: Info.t()
+  @spec get_info!(String.t()) :: Info.t()
   def get_info!(value) do
     value
     |> get_info()
@@ -106,28 +106,38 @@ defmodule BrasilInterface.Cpf do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, ~r/\A[0-9]{11}\z/)
+    do: Normalise.canonical(function, value, @separators, ~r/\A[0-9]{11}\z/, "cpf.R1")
 
   defp not_all_same(function, s) do
     if Digits.all_same?(s),
       do:
-        {:error, Error.new(:invalid_input, function, "#{function}: all 11 digits are the same")},
+        {:error,
+         Error.new(:invalid_input, function, "#{function}: all 11 digits are the same", "cpf.R5")},
       else: :ok
   end
 
   defp check_digits(function, s) do
-    if check_digits?(s),
-      do: :ok,
-      else:
+    case wrong_digit_rule(s) do
+      nil ->
+        :ok
+
+      rule ->
         {:error,
-         Error.new(:invalid_check_digit, function, "#{function}: check digits do not match")}
+         Error.new(:invalid_check_digit, function, "#{function}: check digits do not match", rule)}
+    end
   end
 
-  defp check_digits?(s) do
+  defp check_digits?(s), do: wrong_digit_rule(s) == nil
+
+  # The rule of the first check digit that is wrong (R3, R4), or nil when both match.
+  defp wrong_digit_rule(s) do
     <<base::binary-size(9), dv1::binary-size(1), dv2::binary-size(1)>> = s
 
-    Digits.check_digit(base, @w1) == Digits.digit_value(dv1) and
-      Digits.check_digit(base <> dv1, @w2) == Digits.digit_value(dv2)
+    cond do
+      Digits.check_digit(base, @w1) != Digits.digit_value(dv1) -> "cpf.R3"
+      Digits.check_digit(base <> dv1, @w2) != Digits.digit_value(dv2) -> "cpf.R4"
+      true -> nil
+    end
   end
 
   defp random_valid(pick) do

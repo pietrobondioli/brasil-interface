@@ -109,7 +109,7 @@ public final class BrCurrency {
     Amount a = amountOf(fn, value);
     if (a.whole().length() > MAX_DIGITS) {
       throw new BrasilInterfaceException(
-          ErrorKind.OUT_OF_RANGE, fn, fn + ": value is one trillion or more");
+          ErrorKind.OUT_OF_RANGE, fn, "currency.R16", fn + ": value is one trillion or more");
     }
     List<String> parts = new ArrayList<>();
     if (!"0".equals(a.whole())) {
@@ -128,7 +128,7 @@ public final class BrCurrency {
     Matcher m = AMOUNT.matcher(Normalise.bounded(value).orElse(""));
     if (!m.matches()) {
       throw new BrasilInterfaceException(
-          ErrorKind.INVALID_INPUT, fn, fn + ": value is not an amount like 1234.5");
+          ErrorKind.INVALID_INPUT, fn, "currency.R1", fn + ": value is not an amount like 1234.5");
     }
     String cents = Optional.ofNullable(m.group(2)).orElse("");
     return new Amount(m.group(1), (cents + "00").substring(0, 2));

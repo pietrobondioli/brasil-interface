@@ -22,7 +22,7 @@ final class Pis
     /**
      * Whether the value is a PIS with its check digit right.
      */
-    public static function isValid(mixed $value): bool
+    public static function isValid(string $value): bool
     {
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN);
 
@@ -34,9 +34,9 @@ final class Pis
      *
      * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
      */
-    public static function format(mixed $value): string
+    public static function format(string $value): string
     {
-        return Digits::mask(self::MASK, Normalise::canonicalOrThrow('pis.format', $value, self::SEPARATORS, self::PATTERN));
+        return Digits::mask(self::MASK, Normalise::canonicalOrThrow('pis.format', $value, self::SEPARATORS, self::PATTERN, 'pis.R1'));
     }
 
     /**
@@ -44,9 +44,9 @@ final class Pis
      *
      * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
      */
-    public static function parse(mixed $value): string
+    public static function parse(string $value): string
     {
-        return Normalise::canonicalOrThrow('pis.parse', $value, self::SEPARATORS, self::PATTERN);
+        return Normalise::canonicalOrThrow('pis.parse', $value, self::SEPARATORS, self::PATTERN, 'pis.R1');
     }
 
     /**

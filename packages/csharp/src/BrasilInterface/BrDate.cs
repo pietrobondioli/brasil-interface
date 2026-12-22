@@ -32,6 +32,7 @@ public static class BrDate
             throw new BrasilInterfaceException(
                 ErrorKind.Unsupported,
                 function,
+                "date.R7",
                 $"{function}: the holidays of {scope} are on hold");
         }
 
@@ -109,7 +110,7 @@ public static class BrDate
         List<DateHolidaysRow> rows = RowsFor(fn, options.Uf);
         if (year < 1 || year > 9999)
         {
-            throw BrasilInterfaceException.BadArgument(fn, "year", "year must be 1 to 9999");
+            throw BrasilInterfaceException.BadArgument(fn, "year", "date.R16", "year must be 1 to 9999");
         }
 
         var found = new List<Holiday>();

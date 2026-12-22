@@ -198,9 +198,8 @@ class DomainEdgesTest {
     Ie.IsValidOptions strict = Ie.IsValidOptions.builder().mode(Mode.STRICT).build();
     assertNotNull(strict);
     assertTrue(Ie.isValid("110.042.490.114", "SP", strict));
-    assertEquals(14, Pis.generate(Pis.GenerateOptions.builder().formatted(true).build()).length());
-    assertEquals(
-        18, Cnpj.generate(Cnpj.GenerateOptions.builder().formatted(true).build()).length());
+    assertEquals(14, Pis.generate(Pis.GenerateOptions.formatted()).length());
+    assertEquals(18, Cnpj.generate(Cnpj.GenerateOptions.formatted()).length());
     // 9 July is a holiday in SP only.
     assertFalse(BrDate.isHoliday("2026-07-09"));
     assertTrue(BrDate.isHoliday("2026-07-09", BrDate.IsHolidayOptions.builder().uf("SP").build()));

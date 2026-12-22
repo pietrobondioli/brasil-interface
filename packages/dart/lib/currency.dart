@@ -57,6 +57,7 @@ final RegExp _amount = RegExp(
       ErrorKind.invalidInput,
       fn,
       '$fn: value is not an amount like 1234.5',
+      rule: 'currency.R1',
     );
   }
   return (
@@ -130,6 +131,7 @@ String convertToWords(String value, {Fourteen fourteen = Fourteen.quatorze}) {
       ErrorKind.outOfRange,
       fn,
       '$fn: value is one trillion or more',
+      rule: 'currency.R16',
     );
   }
   final parts = <String>[];

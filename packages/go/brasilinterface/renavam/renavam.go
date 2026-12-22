@@ -11,7 +11,7 @@ import (
 )
 
 // A 9-digit historical code is padded with 00 on the left (renavam.R3).
-var shape = norm.Shape{Separators: " ", Alphabet: check.Decimal, Lengths: []int{9, 11}}
+var shape = &norm.Shape{Rule: "renavam.R1", Separators: " ", Alphabet: check.Decimal, Lengths: []int{9, 11}}
 
 var weights = []int{3, 2, 9, 8, 7, 6, 5, 4, 3, 2}
 

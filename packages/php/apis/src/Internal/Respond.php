@@ -55,12 +55,12 @@ final class Respond
         }
         $options = $req->options;
         if (!$options instanceof \stdClass) {
-            throw BrasilInterfaceApiException::badArgument($fn, 'options', 'options must be an object');
+            throw BrasilInterfaceApiException::badArgument($fn, 'options', 'C-OPT-1', 'options must be an object');
         }
         $given = \get_object_vars($options);
         foreach (\array_keys($given) as $key) {
             if (!\in_array($key, Registry::options($fn), true)) {
-                throw BrasilInterfaceApiException::badArgument($fn, (string) $key, "unknown option {$key}");
+                throw BrasilInterfaceApiException::badArgument($fn, (string) $key, 'C-OPT-1', "unknown option {$key}");
             }
         }
 

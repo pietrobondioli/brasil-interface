@@ -8,7 +8,7 @@ module BrasilInterface
     # UF of issue of a valid voter ID (voterId.R10).
     VoterIdInfo = Data.define(:uf)
 
-    SHAPE = Normalise::Shape.new(separators: " ", pattern: /\A[0-9]{12}\z/, upper: false)
+    SHAPE = Normalise::Shape.new(rule: "voterId.R1", separators: " ", pattern: /\A[0-9]{12}\z/, upper: false)
     UF_CODES = Tables::VOTER_ID_UF_CODES
     SP_MG = %w[01 02].freeze
     W1 = [2, 3, 4, 5, 6, 7, 8, 9].freeze
@@ -40,10 +40,10 @@ module BrasilInterface
     # Return the UF of issue of a valid voter ID. Checked in permissive mode (voterId.R11).
     def get_info(value)
       s = Normalise.canonical!("voterId.getInfo", value, SHAPE)
-      raise Error.new(:invalid_input, "voterId.getInfo", "voterId.getInfo: UF code is outside 01-28") unless UF_CODES.key?(s[8, 2].to_s)
+      raise Error.new(:invalid_input, "voterId.getInfo", "voterId.R4", "voterId.getInfo: UF code is outside 01-28") unless UF_CODES.key?(s[8, 2].to_s)
 
       unless checks_ok?(s, :permissive)
-        raise Error.new(:invalid_check_digit, "voterId.getInfo", "voterId.getInfo: check digits do not match")
+        raise Error.new(:invalid_check_digit, "voterId.getInfo", "voterId.R8", "voterId.getInfo: check digits do not match")
       end
 
       VoterIdInfo.new(uf: UF_CODES.fetch(s[8, 2].to_s))

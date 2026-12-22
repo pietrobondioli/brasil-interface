@@ -1,7 +1,6 @@
 import { municipalityMunicipalities as rows } from "../generated/municipalityMunicipalities.js";
 import { bounded, canonical, collapse, type Shape } from "../normalise.js";
 import { ufOf } from "../uf.js";
-import { rejectExtra } from "../options.js";
 
 /** A municipality, as {@link getByCode} returns it. */
 export interface MunicipalityInfo {
@@ -11,7 +10,12 @@ export interface MunicipalityInfo {
   readonly uf: string;
 }
 
-const CODE: Shape = { separators: "", upper: false, pattern: /^[0-9]{7}$/u };
+const CODE: Shape = {
+  separators: "",
+  upper: false,
+  pattern: /^[0-9]{7}$/u,
+  rule: "municipality.R1",
+};
 
 /** The accented letters that fold, by base letter (C-NORM-10). */
 const ACCENTS = { a: "áàâãäÁÀÂÃÄ", c: "çÇ", e: "éêÉÊ", i: "íÍ", o: "óôõÓÔÕ", u: "úüÚÜ" };
@@ -29,9 +33,7 @@ function fold(name: string): string {
 /**
  * The municipality with this 7-digit IBGE code, or `null` if the code is absent or malformed.
  */
-export function getByCode(code: string): MunicipalityInfo | null;
-export function getByCode(code: string, extra?: unknown): MunicipalityInfo | null {
-  rejectExtra("municipality.getByCode", extra);
+export function getByCode(code: string): MunicipalityInfo | null {
   const s = canonical(code, CODE);
   const row = rows.find(([known]) => known === s);
   return row === undefined ? null : { code: row[0], name: row[1], uf: row[2] };
@@ -41,9 +43,7 @@ export function getByCode(code: string, extra?: unknown): MunicipalityInfo | nul
  * The 7-digit IBGE code of a municipality, looked up by name inside a UF. Accents and case are folded (C-NORM-10).
  * Returns `null` if nothing matches. Throws {@link BrasilInterfaceError} (`invalid_argument`) for an unknown UF.
  */
-export function getCodeByName(name: string, uf: string): string | null;
-export function getCodeByName(name: string, uf: string, extra?: unknown): string | null {
-  rejectExtra("municipality.getCodeByName", extra);
+export function getCodeByName(name: string, uf: string): string | null {
   const state = ufOf("municipality.getCodeByName", uf);
   const wanted = bounded(name);
   if (wanted === undefined || wanted === "") {

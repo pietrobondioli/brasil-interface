@@ -10,6 +10,7 @@ export 'package:brasil_interface/src/errors.dart'
     show BrasilInterfaceException, ErrorKind;
 
 final Shape _shape = Shape(
+  rule: 'cnh.R1',
   separators: ' ',
   upper: false,
   pattern: RegExp(r'^[0-9]{11}$'),

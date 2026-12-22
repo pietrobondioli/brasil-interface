@@ -65,6 +65,7 @@ impl Client {
                 ApiErrorKind::InvalidArgument,
                 function,
                 "timeout",
+                "C-NET-2",
                 "timeout must be above 0",
             ));
         }
@@ -74,6 +75,7 @@ impl Client {
                 ApiErrorKind::InvalidArgument,
                 function,
                 "baseUrl",
+                "C-NET-2",
                 "baseUrl must be an absolute http or https URL",
             ));
         }
@@ -87,6 +89,7 @@ impl Client {
                 ApiErrorKind::InvalidArgument,
                 function,
                 "userAgent",
+                "C-NET-2",
                 "userAgent must be printable ASCII",
             ));
         }
@@ -106,7 +109,7 @@ impl Client {
 
     /// An error of this call.
     pub fn error(&self, kind: ApiErrorKind, message: impl fmt::Display) -> ApiError {
-        ApiError::new(kind, self.function, message.to_string())
+        ApiError::new(kind, self.function, "C-ERR-2", message.to_string())
     }
 
     /// GET with the C-NET-3 retries.

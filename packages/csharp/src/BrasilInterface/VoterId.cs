@@ -8,7 +8,7 @@ public sealed record VoterIdInfo(string Uf);
 /// <summary>Voter registration number (12 digits: sequence, UF code, two check digits).</summary>
 public static class VoterId
 {
-    private static readonly Shape ShapeOf = new(" ", false, Digits.Decimal, [12]);
+    private static readonly Shape ShapeOf = new(" ", false, Digits.Decimal, [12], "voterId.R1");
     private static readonly int[] W1 = [2, 3, 4, 5, 6, 7, 8, 9];
     private static readonly int[] W2 = [7, 8, 9];
     /// <summary>Options of <see cref="IsValid(string?, IsValidOptions?)"/>.</summary>
@@ -66,7 +66,7 @@ public static class VoterId
         Options.Require(options, "voterId.isValid");
         if (!Enum.IsDefined(options.Mode))
         {
-            throw BrasilInterfaceException.BadArgument("voterId.isValid", "mode", "mode must be Permissive or Strict");
+            throw BrasilInterfaceException.BadArgument("voterId.isValid", "mode", "C-OPT-2", "mode must be Permissive or Strict");
         }
 
         return Normalise.Canonical(value, ShapeOf) is { } s && UfOk(s) && CheckDigitsOk(s, options.Mode);
@@ -75,12 +75,13 @@ public static class VoterId
     /// <summary>The UF of issue of a valid voter ID (voterId.R10). Checks the value in permissive mode (R11).</summary>
     public static VoterIdInfo GetInfo(string? value)
     {
-        string s = Normalise.Require("voterId.getInfo", Normalise.Canonical(value, ShapeOf));
+        string s = Normalise.Require("voterId.getInfo", Normalise.Canonical(value, ShapeOf), ShapeOf);
         if (!UfOk(s))
         {
             throw new BrasilInterfaceException(
                 ErrorKind.InvalidInput,
                 "voterId.getInfo",
+                "voterId.R4",
                 "voterId.getInfo: UF code outside 01-28");
         }
 
@@ -89,6 +90,7 @@ public static class VoterId
             throw new BrasilInterfaceException(
                 ErrorKind.InvalidCheckDigit,
                 "voterId.getInfo",
+                "voterId.R8",
                 "voterId.getInfo: check digits do not match");
         }
 
@@ -97,7 +99,7 @@ public static class VoterId
 
     /// <summary>The voter registration digits without the punctuation; raises invalid_argument for a value that is not one.</summary>
     public static string Parse(string? value) =>
-        Normalise.Require("voterId.parse", Normalise.Canonical(value, ShapeOf));
+        Normalise.Require("voterId.parse", Normalise.Canonical(value, ShapeOf), ShapeOf);
 
     /// <summary>Strict-valid, so valid in every mode. Test data only.</summary>
     public static string Generate()

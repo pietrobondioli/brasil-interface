@@ -24,9 +24,7 @@ class CpfTest {
   @Test
   void formatsWithMaskAndObfuscates() {
     assertEquals("529.982.247-25", Cpf.format("52998224725"));
-    assertEquals(
-        "***.982.247-**",
-        Cpf.format("52998224725", Cpf.FormatOptions.builder().obfuscate(true).build()));
+    assertEquals("***.982.247-**", Cpf.format("52998224725", Cpf.FormatOptions.obfuscate()));
   }
 
   @Test
@@ -43,7 +41,7 @@ class CpfTest {
     for (int i = 0; i < 200; i++) {
       String plain = Cpf.generate();
       assertTrue(Cpf.isValid(plain));
-      String masked = Cpf.generate(Cpf.GenerateOptions.builder().formatted(true).build());
+      String masked = Cpf.generate(Cpf.GenerateOptions.formatted());
       assertTrue(mask.matcher(masked).matches());
       assertTrue(Cpf.isValid(masked));
     }
@@ -62,6 +60,14 @@ class CpfTest {
         assertThrows(BrasilInterfaceException.class, () -> Cpf.getInfo("52998224726"));
     assertEquals(ErrorKind.INVALID_CHECK_DIGIT, e.getKind());
     assertEquals("cpf.getInfo", e.getFunction());
+    assertEquals("cpf.R4", e.getRule());
+  }
+
+  @Test
+  void getInfoNamesTheFirstCheckDigitThatIsWrong() {
+    BrasilInterfaceException e =
+        assertThrows(BrasilInterfaceException.class, () -> Cpf.getInfo("52998224735"));
+    assertEquals("cpf.R3", e.getRule());
   }
 
   @Test

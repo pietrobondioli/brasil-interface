@@ -2,7 +2,7 @@ import { mod11, valueAt, weightedSum } from "../digits.js";
 import { BrasilInterfaceError, badArgument, type ErrorKind } from "../errors.js";
 import { dayOf, inRange, isoDate, parseDay } from "../isoDate.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { rejectExtra, rejectUndeclared } from "../options.js";
+import { rejectUndeclared } from "../options.js";
 
 /** Options for {@link getInfo}. */
 export interface GetInfoOptions {
@@ -35,8 +35,14 @@ const SHAPE: Shape = {
   separators: ".- ",
   upper: false,
   pattern: /^(?:8[0-9][6-9][0-9]{41}(?:[0-9]{4})?|[0-79][0-9]{43}(?:[0-9]{3})?)$/u,
+  rule: "boleto.R1",
 };
-const BARCODE: Shape = { separators: ".- ", upper: false, pattern: /^[0-9]{44}$/u };
+const BARCODE: Shape = {
+  separators: ".- ",
+  upper: false,
+  pattern: /^[0-9]{44}$/u,
+  rule: "boleto.R15",
+};
 const BANK_LINE = 47;
 const SLIP_LINE = 48;
 /** The three fields of a bancario line that end in a check digit, as [start, end] (R6). */
@@ -115,8 +121,8 @@ function amountOf(cents: string): string {
   return `${cents.slice(0, -2).replace(LEADING_ZEROS, "")}.${cents.slice(-2)}`;
 }
 
-function fail(kind: ErrorKind, message: string): BrasilInterfaceError {
-  return new BrasilInterfaceError(kind, FN, `${FN}: ${message}`);
+function fail(kind: ErrorKind, rule: string, message: string): BrasilInterfaceError {
+  return new BrasilInterfaceError(kind, FN, `${FN}: ${message}`, { rule });
 }
 
 /** The due date of a factor (R13, R18 to R20): the one in the 9000 days that start at `from`. */
@@ -125,12 +131,17 @@ function dueDate(factor: number, from: number): string | null {
     return null;
   }
   if (factor < 1000) {
-    throw fail("invalid_input", "the due-date factor is not 0000 or 1000 to 9999");
+    throw fail("invalid_input", "boleto.R20", "the due-date factor is not 0000 or 1000 to 9999");
   }
   const first = from - BASE;
   const day = from + ((((factor - first) % CYCLE) + CYCLE) % CYCLE);
   if (!inRange(day)) {
-    throw badArgument(FN, "asOf", "asOf puts the due date outside years 0001 to 9999");
+    throw badArgument(
+      FN,
+      "asOf",
+      "boleto.R19",
+      "asOf puts the due date outside years 0001 to 9999",
+    );
   }
   return isoDate(day);
 }
@@ -142,7 +153,7 @@ function windowStart(asOf: unknown): number {
   }
   const day = parseDay(asOf);
   if (day === undefined) {
-    throw badArgument(FN, "asOf", "asOf is not an ISO date");
+    throw badArgument(FN, "asOf", "boleto.R23", "asOf is not an ISO date");
   }
   return day - CYCLE / 2 + 1;
 }
@@ -172,9 +183,7 @@ function slipInfo(barcode: string): BoletoInfo {
  * Tells whether the value is a valid boleto: the form and the check digits of a bancário slip (44 or 47 digits)
  * or an arrecadação slip (44 or 48 digits). Never throws because of the value.
  */
-export function isValid(value: string): boolean;
-export function isValid(value: string, extra?: unknown): boolean {
-  rejectExtra("boleto.isValid", extra);
+export function isValid(value: string): boolean {
   return read(value)?.digitsOk === true;
 }
 
@@ -183,9 +192,7 @@ export function isValid(value: string, extra?: unknown): boolean {
  * Returns the 44-digit barcode. Checks the shape only, not the check digits.
  * Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape.
  */
-export function parse(value: string): string;
-export function parse(value: string, extra?: unknown): string {
-  rejectExtra("boleto.parse", extra);
+export function parse(value: string): string {
   return canonicalOrThrow("boleto.parse", value, BARCODE);
 }
 
@@ -197,10 +204,10 @@ export function getInfo(value: string, options?: GetInfoOptions): BoletoInfo {
   const from = windowStart(options?.asOf);
   const reading = read(value);
   if (reading === undefined) {
-    throw fail("invalid_input", "value is not a barcode or a payment line");
+    throw fail("invalid_input", "boleto.R14", "value is not a barcode or a payment line");
   }
   if (!reading.digitsOk) {
-    throw fail("invalid_check_digit", "check digits do not match");
+    throw fail("invalid_check_digit", "boleto.R14", "check digits do not match");
   }
   const { barcode } = reading;
   if (barcode.startsWith("8")) {
@@ -208,7 +215,7 @@ export function getInfo(value: string, options?: GetInfoOptions): BoletoInfo {
   }
   const bankCode = barcode.slice(0, 3);
   if (bankCode === "988") {
-    throw fail("unsupported", "the fields of bank 988 are on hold");
+    throw fail("unsupported", "boleto.R17", "the fields of bank 988 are on hold");
   }
   return {
     type: "bancario",

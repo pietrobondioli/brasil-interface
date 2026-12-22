@@ -11,7 +11,7 @@ import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
-var shape = norm.Shape{Separators: " ", Alphabet: check.Decimal, Lengths: []int{11}}
+var shape = &norm.Shape{Rule: "cnh.R1", Separators: " ", Alphabet: check.Decimal, Lengths: []int{11}}
 
 var (
 	w1 = []int{9, 8, 7, 6, 5, 4, 3, 2, 1}

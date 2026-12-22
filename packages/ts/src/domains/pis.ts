@@ -1,6 +1,6 @@
 import { DIGITS, mask, mod11, randomChars, valueAt, weightedSum } from "../digits.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { flagOf, rejectExtra, rejectUndeclared } from "../options.js";
+import { flagOf, rejectUndeclared } from "../options.js";
 
 /** Options for {@link generate}. */
 export interface GenerateOptions {
@@ -8,7 +8,7 @@ export interface GenerateOptions {
   formatted?: boolean;
 }
 
-const SHAPE: Shape = { separators: " .-", upper: false, pattern: /^[0-9]{11}$/u };
+const SHAPE: Shape = { separators: " .-", upper: false, pattern: /^[0-9]{11}$/u, rule: "pis.R1" };
 const MASK = "ddd.ddddd.dd-d";
 const W = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 
@@ -21,9 +21,7 @@ function valid(s: string): boolean {
  * Tells whether the value is a valid PIS/PASEP: 11 digits, not all zeros, and the check digit right.
  * Never throws because of the value; a non-string value gives `false`.
  */
-export function isValid(value: string): boolean;
-export function isValid(value: string, extra?: unknown): boolean {
-  rejectExtra("pis.isValid", extra);
+export function isValid(value: string): boolean {
   const s = canonical(value, SHAPE);
   return s !== undefined && valid(s);
 }
@@ -32,9 +30,7 @@ export function isValid(value: string, extra?: unknown): boolean {
  * Formats as `000.00000.00-0`. Checks the shape only, not the check digit.
  * Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape.
  */
-export function format(value: string): string;
-export function format(value: string, extra?: unknown): string {
-  rejectExtra("pis.format", extra);
+export function format(value: string): string {
   return mask(MASK, canonicalOrThrow("pis.format", value, SHAPE));
 }
 
@@ -42,9 +38,7 @@ export function format(value: string, extra?: unknown): string {
  * Returns the canonical form: 11 digits. Checks the shape only, not the check digit.
  * Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape.
  */
-export function parse(value: string): string;
-export function parse(value: string, extra?: unknown): string {
-  rejectExtra("pis.parse", extra);
+export function parse(value: string): string {
   return canonicalOrThrow("pis.parse", value, SHAPE);
 }
 

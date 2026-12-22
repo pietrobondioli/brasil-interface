@@ -10,7 +10,7 @@ Cpf::format('12345678909');      // '123.456.789-09'
 Cpf::format('12345678909', obfuscate: true); // '***.456.789-**'
 ```
 
-Every function takes the value as `mixed` and never throws a `\TypeError` for a wrong type. A value that is not valid is `false`, or an exception with kind `invalid_input` when the function must return a value. Failures are `BrasilInterface\BrasilInterfaceException` with a `kind` from `ErrorKind`, the spec `function` id (for example `cpf.format`), and a `field` on `invalid_argument`.
+Every function takes the value as `string`, so another type raises `\TypeError` before the function runs (C-NORM-1). A value that is not valid is `false`, or an exception with kind `invalid_input` when the function must return a value. Failures are `BrasilInterface\BrasilInterfaceException` with a `kind` from `ErrorKind`, the spec `function` id (for example `cpf.format`), the `rule` id that failed (for example `cpf.R3`), and a `field` on `invalid_argument`.
 
 `generate()` returns random values that pass the check digits. They are test data only, never a real person's number.
 

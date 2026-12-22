@@ -34,7 +34,7 @@ defmodule BrasilInterface.EvalTest do
                "kind" => "invalid_argument",
                "function" => "cpf.isValid",
                "message" => "cpf.isValid: unknown option mode",
-               "rule" => nil,
+               "rule" => "C-OPT-1",
                "field" => "mode"
              }
            }
@@ -42,7 +42,7 @@ defmodule BrasilInterface.EvalTest do
 
   test "an error reply has the five fields, and an invalid argument names the key that is wrong" do
     assert %{"error" => error} = respond(%{fn: "cpf.format", args: ["1"]})
-    assert %{"kind" => "invalid_input", "rule" => nil, "field" => nil} = error
+    assert %{"kind" => "invalid_input", "rule" => "cpf.R1", "field" => nil} = error
     assert error["message"] =~ "cpf.format"
 
     assert %{"error" => %{"field" => "obfuscate"}} =

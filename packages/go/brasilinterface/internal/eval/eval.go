@@ -24,9 +24,16 @@ type request struct {
 	Options json.RawMessage `json:"options"`
 }
 
+// The rule ids of the JSON boundary's refusals: an undeclared key (C-OPT-1) and a wrong option value (C-OPT-2).
+const (
+	ruleUnknownOption = "C-OPT-1"
+	ruleOptionValue   = "C-OPT-2"
+)
+
 // invalidArgError is a value the JSON boundary refuses: invalid_argument, naming field (C-OPT-1).
 type invalidArgError struct {
 	field   string
+	rule    string
 	message string
 }
 
@@ -42,11 +49,11 @@ func checkOptions(fn string, raw json.RawMessage) (map[string]any, error) {
 	}
 	var o map[string]any
 	if err := json.Unmarshal(raw, &o); err != nil || o == nil {
-		return nil, invalidArgError{field: "options", message: "options is not a JSON object"}
+		return nil, invalidArgError{field: "options", rule: ruleUnknownOption, message: "options is not a JSON object"}
 	}
 	for _, key := range slices.Sorted(maps.Keys(o)) {
 		if !slices.Contains(optionKeys[fn], key) {
-			return nil, invalidArgError{field: key, message: "unknown option"}
+			return nil, invalidArgError{field: key, rule: ruleUnknownOption, message: "unknown option"}
 		}
 	}
 	return o, nil
@@ -95,7 +102,8 @@ func respond(line []byte, reg map[string]entry) (resp map[string]any) {
 	var refused invalidArgError
 	if errors.As(err, &refused) {
 		err = &brasilinterface.Error{
-			Kind: brasilinterface.KindInvalidArgument, Function: req.Fn, Message: refused.Error(), Field: refused.field,
+			Kind: brasilinterface.KindInvalidArgument, Function: req.Fn, Message: refused.Error(), Rule: refused.rule,
+			Field: refused.field,
 		}
 	}
 	var lib *brasilinterface.Error

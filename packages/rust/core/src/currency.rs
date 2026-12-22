@@ -91,7 +91,7 @@ fn amount(function: &'static str, value: &str) -> Result<(String, String), Error
     let (whole, cents) = text.split_once('.').unwrap_or((text, "0"));
     let shape_ok = !whole.is_empty() && matches!(cents.len(), 1 | 2);
     if !(shape_ok && all_digits(whole) && all_digits(cents)) {
-        return Err(invalid_input(function));
+        return Err(invalid_input(function, "currency.R1"));
     }
     let whole = whole.trim_start_matches('0');
     let whole = if whole.is_empty() { "0" } else { whole };
@@ -190,7 +190,11 @@ pub fn convert_to_words_with(value: &str, options: ConvertToWordsOptions) -> Res
     const FUNCTION: &str = "currency.convertToWords";
     let (whole, cents) = amount(FUNCTION, value)?;
     if whole.len() > MAX_DIGITS {
-        return Err(out_of_range(FUNCTION, "value is one trillion or more"));
+        return Err(out_of_range(
+            FUNCTION,
+            "currency.R16",
+            "value is one trillion or more",
+        ));
     }
     let reais = match whole.as_str() {
         "0" => String::new(),

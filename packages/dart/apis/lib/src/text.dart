@@ -41,7 +41,7 @@ String ufOf(String fn, String value) {
   final code = trim(value);
   final uf = code.toUpperCase();
   if (!_twoLetters.hasMatch(code) || !_ufs.contains(uf)) {
-    throw badArgument(fn, 'uf', 'uf is not one of the 27 codes');
+    throw badArgument(fn, 'uf', 'C-NORM-9', 'uf is not one of the 27 codes');
   }
   return uf;
 }
@@ -50,7 +50,7 @@ String ufOf(String fn, String value) {
 String codeOf(String fn, String value) {
   final code = trim(value);
   if (!_sevenDigits.hasMatch(code)) {
-    throw badArgument(fn, 'code', 'code is not 7 digits');
+    throw badArgument(fn, 'code', 'ibge.R2', 'code is not 7 digits');
   }
   return code;
 }

@@ -37,7 +37,7 @@ final class Currency
      *
      * @throws BrasilInterfaceException invalid_input when the value is not an amount like 1234.5
      */
-    public static function format(mixed $value): string
+    public static function format(string $value): string
     {
         [$whole, $cents] = self::amountOf('currency.format', $value);
 
@@ -50,13 +50,13 @@ final class Currency
      * @throws BrasilInterfaceException invalid_input when the value is not an amount like 1234.5
      * @throws BrasilInterfaceException out_of_range when the value is one trillion or more
      */
-    public static function convertToWords(mixed $value, Fourteen $fourteen = Fourteen::Quatorze): string
+    public static function convertToWords(string $value, Fourteen $fourteen = Fourteen::Quatorze): string
     {
         $fn = 'currency.convertToWords';
         $word = $fourteen->value;
         [$whole, $cents] = self::amountOf($fn, $value);
         if (\strlen($whole) > self::MAX_DIGITS) {
-            throw new BrasilInterfaceException(ErrorKind::OutOfRange, $fn, "{$fn}: value is one trillion or more");
+            throw new BrasilInterfaceException(ErrorKind::OutOfRange, $fn, "{$fn}: value is one trillion or more", rule: 'currency.R16');
         }
         $parts = [];
         if ($whole !== '0') {
@@ -76,11 +76,11 @@ final class Currency
      *
      * @return array{string, string}
      */
-    private static function amountOf(string $fn, mixed $value): array
+    private static function amountOf(string $fn, string $value): array
     {
         $s = Normalise::bounded($value);
         if ($s === null || \preg_match(self::AMOUNT, $s, $m) !== 1) {
-            throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, "{$fn}: value is not an amount like 1234.5");
+            throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, "{$fn}: value is not an amount like 1234.5", rule: 'currency.R1');
         }
 
         return [$m['whole'], \str_pad($m['cents'] ?? '', 2, '0')];

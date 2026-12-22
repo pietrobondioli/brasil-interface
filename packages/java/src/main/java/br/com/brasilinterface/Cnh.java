@@ -6,7 +6,7 @@ import org.jspecify.annotations.Nullable;
 /** CNH, the driver's licence number (cnh.R1 to cnh.R7, cnh.R10, cnh.R11). Test data only. */
 public final class Cnh {
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape(" ", false, Pattern.compile("[0-9]{11}"));
+      new Normalise.Shape(" ", false, Pattern.compile("[0-9]{11}"), "cnh.R1");
   private static final int[] W1 = {9, 8, 7, 6, 5, 4, 3, 2, 1};
   private static final int[] W2 = {1, 2, 3, 4, 5, 6, 7, 8, 9};
 

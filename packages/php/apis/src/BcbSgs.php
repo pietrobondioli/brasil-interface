@@ -24,8 +24,8 @@ final class BcbSgs
      */
     public static function getSeries(
         mixed $code,
-        mixed $startDate,
-        mixed $endDate,
+        string $startDate,
+        string $endDate,
         ?string $baseUrl = null,
         int|float $timeout = 10,
         ?string $userAgent = null,
@@ -33,12 +33,12 @@ final class BcbSgs
         $fn = 'bcbSgs.getSeries';
         $client = Http::client($fn, self::BASE_URL, $baseUrl, $timeout, $userAgent);
         if (!\is_int($code) || $code < 1 || $code > self::MAX_CODE) {
-            throw BrasilInterfaceApiException::badArgument($fn, 'code', 'code must be 1 to 2^53 - 1');
+            throw BrasilInterfaceApiException::badArgument($fn, 'code', 'bcbSgs.R1', 'code must be 1 to 2^53 - 1');
         }
         $start = self::dayOf($fn, $startDate);
         $end = self::dayOf($fn, $endDate);
         if ($start > $end) {
-            throw BrasilInterfaceApiException::badArgument($fn, 'startDate', 'startDate is after endDate');
+            throw BrasilInterfaceApiException::badArgument($fn, 'startDate', 'bcbSgs.R2', 'startDate is after endDate');
         }
         $points = [];
         foreach (self::windows($start, $end) as [$from, $to]) {
@@ -55,7 +55,7 @@ final class BcbSgs
     private static function dayOf(string $fn, mixed $value): int
     {
         return Isodate::parseDay($value)
-            ?? throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: not an ISO date");
+            ?? throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: not an ISO date", rule: 'bcbSgs.R2');
     }
 
     /**
@@ -94,7 +94,7 @@ final class BcbSgs
                 return [];
             }
 
-            throw new BrasilInterfaceApiException(ApiErrorKind::NotFound, $client->fn, "{$client->fn}: HTTP 404");
+            throw new BrasilInterfaceApiException(ApiErrorKind::NotFound, $client->fn, "{$client->fn}: HTTP 404", rule: 'bcbSgs.R7');
         }
         if (!\is_array($body)) {
             throw Http::upstream($client->fn, 'the reply has an unknown shape');

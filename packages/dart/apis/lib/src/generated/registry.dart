@@ -22,7 +22,7 @@ final class Options {
   T read<T>(String key, T fallback) {
     final value = values.containsKey(key) ? values[key] : fallback;
     if (value is T) return value;
-    throw badArgument(fn, key, 'option $key has the wrong type');
+    throw badArgument(fn, key, 'C-OPT-2', 'option $key has the wrong type');
   }
 }
 

@@ -14,7 +14,7 @@ String ufOf(String fn, String value) {
   final code = trim(value);
   final uf = code.toUpperCase();
   if (!_twoLetters.hasMatch(code) || !_ufs.contains(uf)) {
-    throw badArgument(fn, 'uf', 'uf is not one of the 27 codes');
+    throw badArgument(fn, 'uf', 'C-NORM-9', 'uf is not one of the 27 codes');
   }
   return uf;
 }

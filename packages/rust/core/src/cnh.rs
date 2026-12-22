@@ -15,7 +15,7 @@ const SEPARATORS: [char; 1] = [' '];
 const LENGTHS: [usize; 1] = [11];
 
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    normalise(function, value, &SEPARATORS, false, &LENGTHS)
+    normalise(function, value, &SEPARATORS, false, &LENGTHS, "cnh.R1")
 }
 
 /// DV1 and DV2 from the nine base digits (`cnh.R4`, `cnh.R5`).
@@ -85,7 +85,10 @@ mod tests {
     #[test]
     fn parse_is_canonical() {
         assert_eq!(parse("624 729 276 37").unwrap(), "62472927637");
-        assert_eq!(parse("6247292763"), Err(invalid_input("cnh.parse")));
+        assert_eq!(
+            parse("6247292763"),
+            Err(invalid_input("cnh.parse", "cnh.R1"))
+        );
     }
 
     #[test]

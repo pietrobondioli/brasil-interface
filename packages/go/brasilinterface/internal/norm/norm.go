@@ -19,10 +19,11 @@ type Shape struct {
 	Alphabet   string // every canonical byte is one of these ASCII characters
 	DigitTail  int    // the last DigitTail bytes must be ASCII digits (CNPJ positions 13-14)
 	Lengths    []int  // accepted canonical lengths in bytes (the canonical form is ASCII)
+	Rule       string // the rule a value of the wrong shape breaks, e.g. cpf.R1
 }
 
 // Canonical returns the canonical form of v, or false when v does not have the shape.
-func Canonical(v string, s Shape) (string, bool) {
+func Canonical(v string, s *Shape) (string, bool) {
 	if utf8.RuneCountInString(v) > maxRunes {
 		return "", false
 	}
@@ -34,7 +35,7 @@ func Canonical(v string, s Shape) (string, bool) {
 }
 
 // fold trims white space, drops the separators and folds ASCII lower case to upper case.
-func fold(v string, s Shape) string {
+func fold(v string, s *Shape) string {
 	var b []byte
 	for _, r := range strings.TrimFunc(v, isWhiteSpace) {
 		if strings.ContainsRune(s.Separators, r) {
@@ -67,18 +68,18 @@ func digitsAtEnd(c string, n int) bool {
 }
 
 // Require is Canonical for a public function: a value of the wrong shape is invalid_input for fn.
-func Require(fn, v string, s Shape) (string, error) {
+func Require(fn, v string, s *Shape) (string, error) {
 	c, ok := Canonical(v, s)
 	if !ok {
-		return "", Fail(brasilinterface.KindInvalidInput, fn, "", "value has the wrong shape")
+		return "", Fail(brasilinterface.KindInvalidInput, fn, "", s.Rule, "value has the wrong shape")
 	}
 	return c, nil
 }
 
 // Fail returns the library error of the given kind for function fn. field names the argument, option or record
-// field that is wrong, and is "" for every kind but invalid_argument.
-func Fail(kind brasilinterface.Kind, fn, field, msg string) error {
-	return &brasilinterface.Error{Kind: kind, Function: fn, Message: fn + ": " + msg, Field: field}
+// field that is wrong, and is "" for every kind but invalid_argument. rule is the rule that failed.
+func Fail(kind brasilinterface.Kind, fn, field, rule, msg string) error {
+	return &brasilinterface.Error{Kind: kind, Function: fn, Message: fn + ": " + msg, Rule: rule, Field: field}
 }
 
 // isWhiteSpace is Unicode White_Space, written out so no platform trim is involved (C-NORM-2).
@@ -122,7 +123,7 @@ func UF(fn, v string) (string, error) {
 		}
 	}
 	if !slices.Contains(ufs, string(upper)) {
-		return "", Fail(brasilinterface.KindInvalidArgument, fn, "uf", "uf is not one of the 27 codes")
+		return "", Fail(brasilinterface.KindInvalidArgument, fn, "uf", "C-NORM-9", "uf is not one of the 27 codes")
 	}
 	return string(upper), nil
 }

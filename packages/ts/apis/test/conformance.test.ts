@@ -24,6 +24,7 @@ const cases = FILES.flatMap(
 const SLOWEST = 20_000;
 
 const NOT_EMPTY = /./u;
+const RULE = /^(?:[A-Za-z]+\.R\d+|C-[A-Z]+-\d+)$/u;
 
 /** The response run.py accepts. A Retry-After date is read a moment after the server wrote it. */
 function wanted(c: Case): unknown {
@@ -36,7 +37,14 @@ function wanted(c: Case): unknown {
   const field: unknown = kind.startsWith("invalid_") ? expect.stringMatching(NOT_EMPTY) : null;
   const message: unknown = expect.stringMatching(new RegExp(`^${c.fn}: .`, "u"));
   return {
-    error: { kind, function: c.fn, message, rule: null, field, retryAfter: wait as unknown },
+    error: {
+      kind,
+      function: c.fn,
+      message,
+      rule: expect.stringMatching(RULE),
+      field,
+      retryAfter: wait as unknown,
+    },
   };
 }
 
@@ -92,7 +100,7 @@ describe("respond", () => {
         kind: "invalid_argument",
         function: "bcbSgs.getSeries",
         message: "bcbSgs.getSeries: code must be 1 or more",
-        rule: null,
+        rule: "bcbSgs.R1",
         field: "code",
       },
     });

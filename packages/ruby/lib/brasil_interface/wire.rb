@@ -13,7 +13,7 @@ module BrasilInterface
       return json unless json.is_a?(Hash)
 
       unknown = json.keys - fields.keys
-      raise Error.bad_argument(fn, unknown.first, "unknown field #{unknown.first}") unless unknown.empty?
+      raise Error.bad_argument(fn, unknown.first, "C-OPT-1", "unknown field #{unknown.first}") unless unknown.empty?
 
       values = fields.to_h { |name, member| [member, json[name]] } #: Hash[Symbol, untyped]
       klass.new(**values)

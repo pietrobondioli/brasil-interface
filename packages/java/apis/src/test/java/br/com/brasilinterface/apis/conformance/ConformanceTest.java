@@ -2,7 +2,7 @@ package br.com.brasilinterface.apis.conformance;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.BufferedReader;
@@ -125,11 +125,10 @@ class ConformanceTest {
       Map<?, ?> seen = asMap(got.get("error"));
       assertEquals(error.get("kind"), seen.get("kind"));
       assertEquals(fn, seen.get("function"));
-      // The C-ERR-3 fields (run.py misshapen): a message, a rule (null for now), a field for
-      // invalid_argument.
+      // The C-ERR-3 fields (run.py misshapen): a message, a rule, a field for invalid_argument.
       assertTrue(seen.keySet().containsAll(Set.of("message", "rule", "field")));
       assertTrue(String.valueOf(seen.get("message")).length() > 0);
-      assertNull(seen.get("rule"));
+      assertNotNull(seen.get("rule"));
       assertEquals("invalid_argument".equals(seen.get("kind")), seen.get("field") != null);
       // Whole seconds, within one second as run.py allows (RETRY_AFTER_SLACK).
       if (error.get("retryAfter") instanceof Number wantAfter

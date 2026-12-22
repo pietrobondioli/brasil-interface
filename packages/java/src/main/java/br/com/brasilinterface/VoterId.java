@@ -9,7 +9,7 @@ import org.jspecify.annotations.Nullable;
 /** Voter registration number, the titulo de eleitor (voterId.R1 to voterId.R14). Test data only. */
 public final class VoterId {
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape(" ", false, Pattern.compile("[0-9]{12}"));
+      new Normalise.Shape(" ", false, Pattern.compile("[0-9]{12}"), "voterId.R1");
   private static final int[] W1 = {2, 3, 4, 5, 6, 7, 8, 9};
   private static final int[] W2 = {7, 8, 9};
 
@@ -72,12 +72,16 @@ public final class VoterId {
     String s = Normalise.require("voterId.getInfo", value, SHAPE);
     if (!ufOk(s)) {
       throw new BrasilInterfaceException(
-          ErrorKind.INVALID_INPUT, "voterId.getInfo", "voterId.getInfo: UF code outside 01-28");
+          ErrorKind.INVALID_INPUT,
+          "voterId.getInfo",
+          "voterId.R4",
+          "voterId.getInfo: UF code outside 01-28");
     }
     if (!checkDigitsOk(s, Mode.PERMISSIVE)) {
       throw new BrasilInterfaceException(
           ErrorKind.INVALID_CHECK_DIGIT,
           "voterId.getInfo",
+          "voterId.R8",
           "voterId.getInfo: check digits do not match");
     }
     // ufOk made the code a key of the table.

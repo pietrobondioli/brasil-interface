@@ -42,12 +42,12 @@ public final class BcbSgs {
       long code, @Nullable String startDate, @Nullable String endDate, ClientOptions options) {
     Http.Client client = Http.clientOf(FN, BASE, options);
     if (code < 1 || code > MAX_CODE) {
-      throw Http.invalidArgument(FN, "code", FN + ": code must be 1 to 2^53 - 1");
+      throw Http.invalidArgument(FN, "code", "bcbSgs.R1", FN + ": code must be 1 to 2^53 - 1");
     }
     LocalDate start = isoDay(startDate);
     LocalDate end = isoDay(endDate);
     if (start.isAfter(end)) {
-      throw Http.invalidArgument(FN, "startDate", FN + ": startDate is after endDate");
+      throw Http.invalidArgument(FN, "startDate", "bcbSgs.R2", FN + ": startDate is after endDate");
     }
     List<SeriesPoint> points = new ArrayList<>();
     LocalDate from = start;
@@ -65,7 +65,7 @@ public final class BcbSgs {
    */
   private static LocalDate isoDay(@Nullable String value) {
     return dayOf(value)
-        .orElseThrow(() -> Http.invalidInput(FN, FN + ": not an ISO date: " + value));
+        .orElseThrow(() -> Http.invalidInput(FN, "bcbSgs.R2", FN + ": not an ISO date: " + value));
   }
 
   /** The day of an ISO date in years 0001 to 9999, or empty when it is not a real day. */
@@ -110,7 +110,7 @@ public final class BcbSgs {
       if (body instanceof Map<?, ?> map && map.get("erro") instanceof Map<?, ?>) {
         return List.of();
       }
-      throw Http.notFound(FN);
+      throw Http.notFound(FN, "bcbSgs.R7");
     }
     if (!(body instanceof List<?> items)) {
       throw Http.mismatch(FN);

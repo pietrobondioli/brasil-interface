@@ -50,21 +50,26 @@ defmodule BrasilInterface.PixCode do
   @required ["00", "52", "53", "58", "59", "60", "62"]
 
   @doc "Whether `value` is a Pix code whose CRC matches (pixCode.R1 to R30). A bad value gives false."
-  @spec valid?(term()) :: boolean()
+  @spec valid?(String.t()) :: boolean()
   def valid?(value), do: match?({_info, true}, read(value))
 
   @doc "The fields of a Pix code: it must read, and its CRC must match (pixCode.R30)."
-  @spec get_info(term()) :: {:ok, Info.t()} | {:error, Error.t()}
+  @spec get_info(String.t()) :: {:ok, Info.t()} | {:error, Error.t()}
   def get_info(value) do
     case read(value) do
-      nil -> fail(:invalid_input, "pixCode.getInfo", "value is not a Pix code")
-      {_info, false} -> fail(:invalid_check_digit, "pixCode.getInfo", "the CRC does not match")
-      {info, true} -> {:ok, info}
+      nil ->
+        fail(:invalid_input, "pixCode.getInfo", "pixCode.R3", "value is not a Pix code")
+
+      {_info, false} ->
+        fail(:invalid_check_digit, "pixCode.getInfo", "pixCode.R30", "the CRC does not match")
+
+      {info, true} ->
+        {:ok, info}
     end
   end
 
   @doc "Like `get_info/1`, raising on error."
-  @spec get_info!(term()) :: Info.t()
+  @spec get_info!(String.t()) :: Info.t()
   def get_info!(value) do
     value
     |> get_info()
@@ -90,6 +95,7 @@ defmodule BrasilInterface.PixCode do
      Error.bad_argument(
        "pixCode.build",
        "fields",
+       "C-OPT-1",
        "pixCode.build: fields must be a PixCode.Input"
      )}
   end
@@ -102,8 +108,8 @@ defmodule BrasilInterface.PixCode do
     |> Error.unwrap!()
   end
 
-  defp fail(kind, function, message) do
-    {:error, Error.new(kind, function, "#{function}: #{message}")}
+  defp fail(kind, function, rule, message) do
+    {:error, Error.new(kind, function, "#{function}: #{message}", rule)}
   end
 
   defp body(fields, pix) do
@@ -275,7 +281,7 @@ defmodule BrasilInterface.PixCode do
   end
 
   defp bad_field(field) do
-    Error.bad_argument("pixCode.build", field, "pixCode.build: bad #{field}")
+    Error.bad_argument("pixCode.build", field, "pixCode.R34", "pixCode.build: bad #{field}")
   end
 
   defp optional_tlv(_id, nil), do: ""

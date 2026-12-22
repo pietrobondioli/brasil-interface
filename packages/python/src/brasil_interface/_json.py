@@ -31,10 +31,14 @@ def record[T](fn: str, cls: type[T], value: object) -> T:
     if not isinstance(value, dict):
         return cast("T", value)
     given = cast("dict[str, Any]", value)
-    declared = {camel(name) for name in inspect.signature(cls).parameters}
+    params = inspect.signature(cls).parameters
+    declared = {camel(name) for name in params}
     for key in given:
         if key not in declared:
-            raise bad_argument(fn, key, f"unknown field {key}")
+            raise bad_argument(fn, key, "C-OPT-1", f"unknown field {key}")
+    for name, param in params.items():
+        if param.default is inspect.Parameter.empty and camel(name) not in given:
+            raise bad_argument(fn, camel(name), "pixCode.R34", f"{camel(name)} is required")
     return cls(**{snake(k): v for k, v in given.items()})
 
 

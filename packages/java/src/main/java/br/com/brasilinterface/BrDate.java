@@ -121,7 +121,8 @@ public final class BrDate {
     String fn = "date.getHolidays";
     List<HolidayRow> rows = rowsFor(fn, options == null ? Optional.empty() : options.uf);
     if (year < 1 || year > 9999) {
-      throw BrasilInterfaceException.badArgument(fn, "year", fn + ": year must be 1 to 9999");
+      throw BrasilInterfaceException.badArgument(
+          fn, "year", "date.R16", fn + ": year must be 1 to 9999");
     }
     return rows.stream()
         .flatMap(r -> dateOf(r, (int) year).stream().map(d -> new Holiday(d, r.name(), r.uf())))
@@ -141,7 +142,7 @@ public final class BrDate {
         ROWS.stream().filter(r -> "BR".equals(r.uf()) || r.uf().equals(scope)).toList();
     if (rows.stream().anyMatch(r -> "unsupported".equals(r.answer()))) {
       throw new BrasilInterfaceException(
-          ErrorKind.UNSUPPORTED, fn, fn + ": the holidays of " + scope + " are on hold");
+          ErrorKind.UNSUPPORTED, fn, "date.R7", fn + ": the holidays of " + scope + " are on hold");
     }
     return rows.stream().filter(r -> "holiday".equals(r.answer())).toList();
   }

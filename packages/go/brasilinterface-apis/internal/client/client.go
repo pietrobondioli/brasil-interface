@@ -50,7 +50,7 @@ type Reply struct {
 // invalid_argument; a timeout longer than a year is cut to a year.
 func New(ctx context.Context, function, defaultBaseURL string, opts []apis.Option) (*Client, error) {
 	if ctx == nil {
-		return nil, Refuse(function, apis.KindInvalidArgument, "ctx", "ctx is nil")
+		return nil, Refuse(function, apis.KindInvalidArgument, "ctx", "C-OPT-2", "ctx is nil")
 	}
 	var cfg apis.Config
 	for _, opt := range opts {
@@ -65,16 +65,18 @@ func New(ctx context.Context, function, defaultBaseURL string, opts []apis.Optio
 func newClient(cfg apis.Config, function, defaultBaseURL string) (*Client, error) {
 	timeout := valueOr(cfg.Timeout, defaultTimeout)
 	if timeout <= 0 {
-		return nil, Refuse(function, apis.KindInvalidArgument, "timeout", "timeout must be above 0")
+		return nil, Refuse(function, apis.KindInvalidArgument, "timeout", "C-NET-2", "timeout must be above 0")
 	}
 	base := valueOr(cfg.BaseURL, defaultBaseURL)
 	if !absoluteHTTP(base) {
-		return nil, Refuse(function, apis.KindInvalidArgument, "baseUrl",
+		return nil, Refuse(function, apis.KindInvalidArgument, "baseUrl", "C-NET-2",
 			"baseUrl must be an absolute http or https URL")
 	}
 	agent := valueOr(cfg.UserAgent, userAgent)
 	if strings.Trim(agent, " ") == "" || !asciiFrom(' ', agent) {
-		return nil, Refuse(function, apis.KindInvalidArgument, "userAgent", "userAgent must be printable ASCII")
+		return nil, Refuse(
+			function, apis.KindInvalidArgument, "userAgent", "C-NET-2", "userAgent must be printable ASCII",
+		)
 	}
 	return &Client{
 		function:  function,
@@ -121,18 +123,18 @@ func asciiFrom(first byte, v string) bool {
 }
 
 // Refuse is the error of a bad argument or option, found before any request.
-func Refuse(function string, kind apis.Kind, field, message string) *apis.Error {
-	return &apis.Error{Kind: kind, Function: function, Message: message, Field: field}
+func Refuse(function string, kind apis.Kind, field, rule, message string) *apis.Error {
+	return &apis.Error{Kind: kind, Function: function, Message: message, Rule: rule, Field: field}
 }
 
 // Error is an error of this call.
-func (c *Client) Error(kind apis.Kind, message string) *apis.Error {
-	return &apis.Error{Kind: kind, Function: c.function, Message: message}
+func (c *Client) Error(kind apis.Kind, rule, message string) *apis.Error {
+	return &apis.Error{Kind: kind, Function: c.function, Message: message, Rule: rule}
 }
 
 // Shape is the upstream error of a reply that does not have the expected shape.
 func (c *Client) Shape() *apis.Error {
-	return c.Error(apis.KindUpstream, "the reply has an unknown shape")
+	return c.Error(apis.KindUpstream, "C-ERR-2", "the reply has an unknown shape")
 }
 
 // Get sends GET path, retrying as C-NET-3 says. A cancelled context is not retried.
@@ -179,7 +181,7 @@ func (c *Client) reply(resp *http.Response) (Reply, bool, error) {
 	status := resp.StatusCode
 	switch {
 	case status == http.StatusTooManyRequests:
-		e := c.Error(apis.KindRateLimited, "HTTP 429")
+		e := c.Error(apis.KindRateLimited, "C-ERR-2", "HTTP 429")
 		e.RetryAfter = retryAfter(resp.Header.Get("Retry-After"))
 		return Reply{}, false, e
 	case status == http.StatusNotFound || (status >= 200 && status < 300):
@@ -191,7 +193,7 @@ func (c *Client) reply(resp *http.Response) (Reply, bool, error) {
 	default:
 		retry := status == http.StatusBadGateway || status == http.StatusServiceUnavailable ||
 			status == http.StatusGatewayTimeout
-		return Reply{}, retry, c.Error(apis.KindUpstream, fmt.Sprintf("HTTP %d", status))
+		return Reply{}, retry, c.Error(apis.KindUpstream, "C-ERR-2", fmt.Sprintf("HTTP %d", status))
 	}
 }
 
@@ -199,9 +201,9 @@ func (c *Client) reply(resp *http.Response) (Reply, bool, error) {
 func (c *Client) noReply(err error) *apis.Error {
 	var netErr net.Error
 	if errors.As(err, &netErr) && netErr.Timeout() {
-		return c.Error(apis.KindTimeout, err.Error())
+		return c.Error(apis.KindTimeout, "C-ERR-2", err.Error())
 	}
-	return c.Error(apis.KindNetwork, err.Error())
+	return c.Error(apis.KindNetwork, "C-ERR-2", err.Error())
 }
 
 // Body is the body of a 2xx reply. A 404 is not_found.
@@ -211,7 +213,7 @@ func (c *Client) Body(ctx context.Context, path string) ([]byte, error) {
 		return nil, err
 	}
 	if reply.NotFound {
-		return nil, c.Error(apis.KindNotFound, "HTTP 404")
+		return nil, c.Error(apis.KindNotFound, "C-ERR-2", "HTTP 404")
 	}
 	return reply.Body, nil
 }

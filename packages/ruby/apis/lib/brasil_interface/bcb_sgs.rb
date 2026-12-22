@@ -17,11 +17,11 @@ module BrasilInterface
     def get_series(code, start_date, end_date, base_url: BASE_URL, timeout: Apis::Http::DEFAULT_TIMEOUT, user_agent: Apis::Http::USER_AGENT)
       fn = "bcbSgs.getSeries"
       client = Apis::Http.client(fn, BASE_URL, base_url:, timeout:, user_agent:)
-      raise ApiError.bad_argument(fn, "code", "code must be 1 or more") unless code.is_a?(Integer) && code.between?(1, MAX_SAFE)
+      raise ApiError.bad_argument(fn, "code", "bcbSgs.R1", "code must be 1 or more") unless code.is_a?(Integer) && code.between?(1, MAX_SAFE)
 
       start = day_of(fn, start_date)
       finish = day_of(fn, end_date)
-      raise ApiError.bad_argument(fn, "startDate", "startDate is after endDate") if start > finish
+      raise ApiError.bad_argument(fn, "startDate", "bcbSgs.R2", "startDate is after endDate") if start > finish
 
       points = windows(start, finish).flat_map do |from, to|
         window_points(client, "/dados/serie/bcdata.sgs.#{code}/dados?formato=json&dataInicial=#{brazilian(from)}&dataFinal=#{brazilian(to)}")
@@ -31,7 +31,7 @@ module BrasilInterface
 
     # The day of a date argument, or invalid_input (R2).
     def day_of(fn, value)
-      Apis::IsoDate.parse_day(value) || raise(ApiError.new(:invalid_input, fn, "#{fn}: not an ISO date"))
+      Apis::IsoDate.parse_day(value) || raise(ApiError.new(:invalid_input, fn, "bcbSgs.R2", "#{fn}: not an ISO date"))
     end
 
     # Consecutive windows of at most ten years, in date order (R3).
@@ -54,7 +54,7 @@ module BrasilInterface
       if reply.status == 404
         return [] if body.is_a?(Hash) && body["erro"].is_a?(Hash)
 
-        raise ApiError.new(:not_found, client.fn, "#{client.fn}: HTTP 404")
+        raise ApiError.new(:not_found, client.fn, "bcbSgs.R7", "#{client.fn}: HTTP 404")
       end
       raise Apis::Http.mismatch(client.fn) unless body.is_a?(Array)
 

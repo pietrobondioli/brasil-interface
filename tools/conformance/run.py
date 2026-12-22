@@ -93,7 +93,9 @@ def misshapen(error: dict[str, JSON], allowed: set[str]) -> str | None:
         return "the error has no message"
     if not {"rule", "field"} <= error.keys():
         return "the error has no rule or no field"
-    if not (error["rule"] is None or re.fullmatch(r"[A-Za-z]+\.R\d+|C-[A-Z]+-\d+", str(error["rule"]))):
+    if error["rule"] is None:
+        return "the error has no rule"
+    if not re.fullmatch(r"[A-Za-z]+\.R\d+|C-[A-Z]+-\d+", str(error["rule"])):
         return f"{error['rule']!r} is not a rule id"
     if error["field"] is None:
         return "an invalid_argument names its field" if error.get("kind") == "invalid_argument" else None

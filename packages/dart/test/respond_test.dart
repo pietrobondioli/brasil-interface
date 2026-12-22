@@ -27,7 +27,7 @@ void main() {
         'kind': 'invalid_argument',
         'function': 'date.getHolidays',
         'message': isNotEmpty,
-        'rule': null,
+        'rule': isNotEmpty,
         'field': 'year',
       },
     });
@@ -36,7 +36,7 @@ void main() {
         'kind': 'invalid_input',
         'function': 'cpf.format',
         'message': isNotEmpty,
-        'rule': null,
+        'rule': isNotEmpty,
         'field': null,
       },
     });
@@ -51,7 +51,7 @@ void main() {
         'kind': 'invalid_argument',
         'function': 'cpf.parse',
         'message': isNotEmpty,
-        'rule': null,
+        'rule': isNotEmpty,
         'field': 'mode',
       },
     });
@@ -61,7 +61,7 @@ void main() {
         'kind': 'invalid_argument',
         'function': 'pixCode.build',
         'message': isNotEmpty,
-        'rule': null,
+        'rule': isNotEmpty,
         'field': 'ammount',
       },
     });
@@ -78,7 +78,7 @@ void main() {
             'kind': 'invalid_argument',
             'function': 'cpf.format',
             'message': isNotEmpty,
-            'rule': null,
+            'rule': isNotEmpty,
             'field': 'options',
           },
         },
@@ -100,7 +100,7 @@ void main() {
             'kind': 'invalid_argument',
             'function': fn,
             'message': isNotEmpty,
-            'rule': null,
+            'rule': isNotEmpty,
             'field': key,
           },
         },

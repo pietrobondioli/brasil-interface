@@ -13,6 +13,7 @@ export 'package:brasil_interface/src/errors.dart'
     show BrasilInterfaceException, ErrorKind;
 
 final Shape _code = Shape(
+  rule: 'municipality.R1',
   separators: '',
   upper: false,
   pattern: RegExp(r'^[0-9]{7}$'),

@@ -28,7 +28,7 @@ defmodule BrasilInterface.BrDate do
   Whether `date` is a holiday in the national scope, or in `uf` when given (date.R1 to R5).
   A bad option or UF, or a UF on hold, raises. A value that is not a date is false.
   """
-  @spec holiday?(term(), [option()]) :: boolean()
+  @spec holiday?(String.t(), [option()]) :: boolean()
   def holiday?(date, opts \\ []) do
     rows =
       "date.isHoliday"
@@ -67,7 +67,7 @@ defmodule BrasilInterface.BrDate do
 
   defp check_year(_year) do
     message = "date.getHolidays: year must be 1 to 9999"
-    {:error, Error.bad_argument("date.getHolidays", "year", message)}
+    {:error, Error.bad_argument("date.getHolidays", "year", "date.R16", message)}
   end
 
   # National rows, plus the UF's. A UF with a row on hold is `unsupported` for every date (R7).
@@ -84,7 +84,12 @@ defmodule BrasilInterface.BrDate do
   end
 
   defp on_hold_error(function, scope) do
-    Error.new(:unsupported, function, "#{function}: the holidays of #{scope} are on hold")
+    Error.new(
+      :unsupported,
+      function,
+      "#{function}: the holidays of #{scope} are on hold",
+      "date.R7"
+    )
   end
 
   defp scope(_function, nil), do: {:ok, "BR"}

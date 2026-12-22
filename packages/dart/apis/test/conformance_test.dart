@@ -60,7 +60,7 @@ void _expectSame(Map<String, Object?> got, Map<String, Object?> c) {
     expect(err['kind'], want['kind']);
     expect(err['function'], fn);
     expect(err['message'], isNotEmpty);
-    expect(err, containsPair('rule', isNull));
+    expect(err, containsPair('rule', isNotEmpty));
     // invalid_input may name its argument (C-ERR-3).
     expect(
       err,

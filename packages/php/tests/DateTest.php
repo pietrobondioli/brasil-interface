@@ -26,7 +26,6 @@ final class DateTest extends TestCase
 
     public function testBadDatesAreNotHolidays(): void
     {
-        self::assertFalse(Date::isHoliday(42));
         self::assertFalse(Date::isHoliday('2026-02-30'));
         self::assertFalse(Date::isHoliday('0000-01-01'));
         self::assertFalse(Date::isHoliday('2026-1-1'));

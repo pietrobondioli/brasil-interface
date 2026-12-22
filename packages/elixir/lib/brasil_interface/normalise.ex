@@ -43,11 +43,12 @@ defmodule BrasilInterface.Normalise do
   @doc """
   Return `{:ok, canonical}` or `{:error, %Error{kind: :invalid_input}}` for `value`.
 
-  `separators` is a string of ASCII characters to drop, `pattern` must match the whole result.
+  `separators` is a string of ASCII characters to drop, `pattern` must match the whole result,
+  and `rule` is the domain's shape rule (`"cpf.R1"`), given on a wrong shape.
   """
-  @spec canonical(String.t(), term(), String.t(), Regex.t()) ::
+  @spec canonical(String.t(), term(), String.t(), Regex.t(), String.t()) ::
           {:ok, String.t()} | {:error, Error.t()}
-  def canonical(function, value, separators, pattern) do
+  def canonical(function, value, separators, pattern, rule) do
     dropped = String.to_charlist(separators)
 
     with text when is_binary(text) <- bounded(value),
@@ -61,7 +62,8 @@ defmodule BrasilInterface.Normalise do
       {:ok, shape}
     else
       _other ->
-        {:error, Error.new(:invalid_input, function, "#{function}: value has the wrong shape")}
+        {:error,
+         Error.new(:invalid_input, function, "#{function}: value has the wrong shape", rule)}
     end
   end
 

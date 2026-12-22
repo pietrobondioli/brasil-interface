@@ -73,7 +73,7 @@ def _rows_for(fn: str, uf: str | None) -> list[DateHolidaysRow]:
     rows = [row for row in DATE_HOLIDAYS if row.uf in ("BR", scope)]
     if any(row.answer == "unsupported" for row in rows):
         msg = f"{fn}: the holidays of {scope} are on hold"
-        raise BrasilInterfaceError(ErrorKind.UNSUPPORTED, fn, msg)
+        raise BrasilInterfaceError(ErrorKind.UNSUPPORTED, fn, msg, rule="date.R7")
     return [row for row in rows if row.answer == "holiday"]
 
 
@@ -96,7 +96,7 @@ def get_holidays(year: int, *, uf: str | None = None) -> list[Holiday]:
     fn = "date.getHolidays"
     rows = _rows_for(fn, uf)
     if type(year) is not int or not 1 <= year <= _LAST_YEAR:
-        raise bad_argument(fn, "year", "year must be 1 to 9999")
+        raise bad_argument(fn, "year", "date.R16", "year must be 1 to 9999")
     found = (_holiday(row, year) for row in rows)
     return sorted(
         (h for h in found if h is not None),

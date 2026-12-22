@@ -174,7 +174,7 @@ public class EdgeTests
         Assert.Equal("invalid_argument", error["kind"]!.GetValue<string>());
         Assert.Equal("ibge.listStates", error["function"]!.GetValue<string>());
         Assert.Equal("baseUrl", error["field"]!.GetValue<string>());
-        Assert.Null(error["rule"]);
+        Assert.Equal("C-NET-2", error["rule"]!.GetValue<string>());
         Assert.False(string.IsNullOrEmpty(error["message"]!.GetValue<string>()));
     }
 

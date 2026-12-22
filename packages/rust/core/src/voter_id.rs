@@ -45,7 +45,7 @@ pub struct VoterIdInfo {
 }
 
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    normalise(function, value, &SEPARATORS, false, &LENGTHS)
+    normalise(function, value, &SEPARATORS, false, &LENGTHS, "voterId.R1")
 }
 
 /// The digit a remainder gives in strict mode (`voterId.R7`).
@@ -114,10 +114,10 @@ pub fn get_info(value: &str) -> Result<VoterIdInfo, Error> {
         .iter()
         .find_map(|(code, uf)| (*code == &s[8..10]).then_some(*uf))
     else {
-        return Err(invalid_input("voterId.getInfo"));
+        return Err(invalid_input("voterId.getInfo", "voterId.R4"));
     };
     if !holds(&digits(&s), Mode::Permissive) {
-        return Err(bad_check_digit("voterId.getInfo"));
+        return Err(bad_check_digit("voterId.getInfo", "voterId.R8"));
     }
     Ok(VoterIdInfo { uf })
 }
@@ -195,11 +195,11 @@ mod tests {
         assert_eq!(get_info("102345672887").unwrap().uf, "Exterior");
         assert_eq!(
             get_info("102345670389"),
-            Err(bad_check_digit("voterId.getInfo"))
+            Err(bad_check_digit("voterId.getInfo", "voterId.R8"))
         );
         assert_eq!(
             get_info("100000290000"),
-            Err(invalid_input("voterId.getInfo"))
+            Err(invalid_input("voterId.getInfo", "voterId.R4"))
         );
     }
 }

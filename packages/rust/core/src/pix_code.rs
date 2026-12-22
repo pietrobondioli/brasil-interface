@@ -3,11 +3,8 @@
 //! ```
 //! use brasil_interface::pix_code::{self, PixCodeInput};
 //! let code = pix_code::build(&PixCodeInput {
-//!     pix_key: "a@b.com".to_owned(),
-//!     merchant_name: "Fulano de Tal".to_owned(),
-//!     merchant_city: "BRASILIA".to_owned(),
 //!     amount: Some("10.00".to_owned()),
-//!     ..PixCodeInput::default()
+//!     ..PixCodeInput::new("a@b.com", "Fulano de Tal", "BRASILIA")
 //! })
 //! .unwrap();
 //! assert_eq!(pix_code::get_info(&code).unwrap().txid, "***");
@@ -26,7 +23,7 @@ const NO_TXID: &str = "***";
 const MAX_TEMPLATE: usize = 99;
 
 /// The fields of a static code, for [`build`].
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PixCodeInput {
     /// The key of the receiver, 1 to 77 characters.
     pub pix_key: String,
@@ -40,6 +37,25 @@ pub struct PixCodeInput {
     pub txid: Option<String>,
     /// A text for the payer, 1 to 72 characters.
     pub description: Option<String>,
+}
+
+impl PixCodeInput {
+    /// The three required fields; the optional ones are `None`.
+    #[must_use]
+    pub fn new(
+        pix_key: impl Into<String>,
+        merchant_name: impl Into<String>,
+        merchant_city: impl Into<String>,
+    ) -> Self {
+        Self {
+            pix_key: pix_key.into(),
+            merchant_name: merchant_name.into(),
+            merchant_city: merchant_city.into(),
+            amount: None,
+            txid: None,
+            description: None,
+        }
+    }
 }
 
 /// What [`get_info`] reads from a code.
@@ -213,11 +229,11 @@ pub fn is_valid(value: &str) -> bool {
 /// the CRC is wrong.
 pub fn get_info(value: &str) -> Result<PixCodeInfo, Error> {
     const FUNCTION: &str = "pixCode.getInfo";
-    let (info, crc_ok) = read(value).ok_or_else(|| invalid_input(FUNCTION))?;
+    let (info, crc_ok) = read(value).ok_or_else(|| invalid_input(FUNCTION, "pixCode.R3"))?;
     if crc_ok {
         Ok(info)
     } else {
-        Err(bad_check_digit(FUNCTION))
+        Err(bad_check_digit(FUNCTION, "pixCode.R30"))
     }
 }
 
@@ -263,7 +279,7 @@ pub fn build(fields: &PixCodeInput) -> Result<String, Error> {
         ),
     ];
     if let Some((_, field, message)) = checks.into_iter().find(|(ok, ..)| !ok) {
-        return Err(invalid_argument(FUNCTION, field, message));
+        return Err(invalid_argument(FUNCTION, field, "pixCode.R34", message));
     }
     let amount = fields.amount.as_deref().map(|a| tlv("54", a));
     let body = [
@@ -295,12 +311,10 @@ mod tests {
     #[test]
     fn what_build_writes_get_info_reads() {
         let input = PixCodeInput {
-            pix_key: "+5561912345678".to_owned(),
-            merchant_name: "Fulano de Tal".to_owned(),
-            merchant_city: "BRASILIA".to_owned(),
             amount: Some("0.5".to_owned()),
             txid: Some("A1".to_owned()),
             description: Some("Conta 12".to_owned()),
+            ..PixCodeInput::new("+5561912345678", "Fulano de Tal", "BRASILIA")
         };
         let code = build(&input).unwrap();
         assert!(is_valid(&code));
@@ -311,7 +325,7 @@ mod tests {
         let wrong_crc = format!("{}0000", code.get(..code.len() - 4).unwrap());
         assert_eq!(
             get_info(&wrong_crc),
-            Err(bad_check_digit("pixCode.getInfo"))
+            Err(bad_check_digit("pixCode.getInfo", "pixCode.R30"))
         );
     }
 

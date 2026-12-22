@@ -86,8 +86,9 @@ pub struct ApiError {
     pub function: &'static str,
     /// English message for humans.
     pub message: String,
-    /// Id of the spec rule that failed, when the error says it.
-    pub rule: Option<&'static str>,
+    /// Id of the spec rule that failed, e.g. `bcbSgs.R7`, or the convention id of an option or
+    /// network error, e.g. `C-ERR-2`. Always set (C-ERR-3).
+    pub rule: &'static str,
     /// The argument name, for `InvalidArgument` and `InvalidInput`.
     pub field: Option<&'static str>,
     /// How long the API asked to wait, on `RateLimited`, when it said so.
@@ -95,12 +96,17 @@ pub struct ApiError {
 }
 
 impl ApiError {
-    fn new(kind: ApiErrorKind, function: &'static str, message: impl Into<String>) -> Self {
+    fn new(
+        kind: ApiErrorKind,
+        function: &'static str,
+        rule: &'static str,
+        message: impl Into<String>,
+    ) -> Self {
         Self {
             kind,
             function,
             message: message.into(),
-            rule: None,
+            rule,
             field: None,
             retry_after: None,
         }
@@ -111,11 +117,12 @@ impl ApiError {
         kind: ApiErrorKind,
         function: &'static str,
         field: &'static str,
+        rule: &'static str,
         message: &str,
     ) -> Self {
         Self {
             field: Some(field),
-            ..Self::new(kind, function, message)
+            ..Self::new(kind, function, rule, message)
         }
     }
 }

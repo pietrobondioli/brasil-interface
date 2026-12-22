@@ -1,8 +1,7 @@
 import { allSame, DIGITS, randomChars, valueAt, weightedSum } from "../digits.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { rejectExtra } from "../options.js";
 
-const SHAPE: Shape = { separators: " ", upper: false, pattern: /^[0-9]{11}$/u };
+const SHAPE: Shape = { separators: " ", upper: false, pattern: /^[0-9]{11}$/u, rule: "cnh.R1" };
 const W_DV1 = [9, 8, 7, 6, 5, 4, 3, 2, 1];
 const W_DV2 = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
@@ -28,9 +27,7 @@ function valid(s: string): boolean {
  * Tells whether the value is a valid CNH number: 11 digits, not all the same, and both check digits right.
  * Never throws because of the value; a non-string value gives `false`.
  */
-export function isValid(value: string): boolean;
-export function isValid(value: string, extra?: unknown): boolean {
-  rejectExtra("cnh.isValid", extra);
+export function isValid(value: string): boolean {
   const s = canonical(value, SHAPE);
   return s !== undefined && valid(s);
 }
@@ -39,9 +36,7 @@ export function isValid(value: string, extra?: unknown): boolean {
  * Returns the canonical form: 11 digits. Checks the shape only, not the check digits.
  * Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape.
  */
-export function parse(value: string): string;
-export function parse(value: string, extra?: unknown): string {
-  rejectExtra("cnh.parse", extra);
+export function parse(value: string): string {
   return canonicalOrThrow("cnh.parse", value, SHAPE);
 }
 

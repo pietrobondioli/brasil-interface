@@ -46,7 +46,12 @@ export class BrasilInterfaceApiError extends Error {
   }
 }
 
-/** The error for a bad argument or option, found before any request (C-ERR-4). */
-export function badArgument(fn: string, field: string, message: string): BrasilInterfaceApiError {
-  return new BrasilInterfaceApiError("invalid_argument", fn, `${fn}: ${message}`, { field });
+/** The error for a bad argument or option, found before any request (C-ERR-4). `rule` is the rule it breaks. */
+export function badArgument(
+  fn: string,
+  field: string,
+  rule: string,
+  message: string,
+): BrasilInterfaceApiError {
+  return new BrasilInterfaceApiError("invalid_argument", fn, `${fn}: ${message}`, { rule, field });
 }

@@ -87,7 +87,11 @@ fn rows(
     let in_scope = move |row: &&DateHolidaysRow| row.uf == "BR" || row.uf == scope;
     let mut held = DATE_HOLIDAYS.iter().filter(in_scope);
     if held.any(|row| row.answer == "unsupported") {
-        return Err(unsupported(function, "the holidays of this UF are on hold"));
+        return Err(unsupported(
+            function,
+            "date.R7",
+            "the holidays of this UF are on hold",
+        ));
     }
     let is_holiday = |row: &&DateHolidaysRow| row.answer == "holiday";
     Ok(DATE_HOLIDAYS.iter().filter(in_scope).filter(is_holiday))
@@ -136,7 +140,12 @@ pub fn get_holidays_with(year: i64, options: GetHolidaysOptions) -> Result<Vec<H
     let GetHolidaysOptions { uf } = options;
     let rows = rows(FUNCTION, uf.as_deref())?;
     if !(1..=9999).contains(&year) {
-        return Err(invalid_argument(FUNCTION, "year", "year must be 1 to 9999"));
+        return Err(invalid_argument(
+            FUNCTION,
+            "year",
+            "date.R16",
+            "year must be 1 to 9999",
+        ));
     }
     let mut holidays: Vec<Holiday> = rows
         .filter_map(|row| {

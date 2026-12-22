@@ -27,7 +27,7 @@ defmodule BrasilInterface.Ie do
   Whether `value` is a valid SP registration (ie.R3 to ie.R5). `mode` is checked but changes
   nothing: both SP forms are current (ie.R8). A bad option or a UF without rules raises.
   """
-  @spec valid?(term(), term(), [option()]) :: boolean()
+  @spec valid?(String.t(), String.t(), [option()]) :: boolean()
   def valid?(value, uf, opts \\ []) do
     %{mode: _mode} =
       Options.take!("ie.isValid", opts, mode: {[:permissive, :strict], :permissive})
@@ -37,24 +37,24 @@ defmodule BrasilInterface.Ie do
       |> supported(uf)
       |> Error.unwrap!()
 
-    case Normalise.canonical("ie.isValid", value, @separators, @shape) do
+    case Normalise.canonical("ie.isValid", value, @separators, @shape, "ie.R2") do
       {:ok, s} -> check_digits?(s)
       {:error, _error} -> false
     end
   end
 
   @doc "Return the display mask of the commercial or rural form."
-  @spec format(term(), term()) :: {:ok, String.t()} | {:error, Error.t()}
+  @spec format(String.t(), String.t()) :: {:ok, String.t()} | {:error, Error.t()}
   def format(value, uf) do
     with {:ok, _uf} <- supported("ie.format", uf),
-         {:ok, s} <- Normalise.canonical("ie.format", value, @separators, @shape) do
+         {:ok, s} <- Normalise.canonical("ie.format", value, @separators, @shape, "ie.R2") do
       mask = if byte_size(s) == 12, do: @commercial_mask, else: @rural_mask
       {:ok, Digits.mask(mask, s)}
     end
   end
 
   @doc "Like `format/2`, raising on error."
-  @spec format!(term(), term()) :: String.t()
+  @spec format!(String.t(), String.t()) :: String.t()
   def format!(value, uf) do
     value
     |> format(uf)
@@ -62,15 +62,15 @@ defmodule BrasilInterface.Ie do
   end
 
   @doc "Return the canonical form (12 digits, or P and 12 digits)."
-  @spec parse(term(), term()) :: {:ok, String.t()} | {:error, Error.t()}
+  @spec parse(String.t(), String.t()) :: {:ok, String.t()} | {:error, Error.t()}
   def parse(value, uf) do
     with {:ok, _uf} <- supported("ie.parse", uf) do
-      Normalise.canonical("ie.parse", value, @separators, @shape)
+      Normalise.canonical("ie.parse", value, @separators, @shape, "ie.R2")
     end
   end
 
   @doc "Like `parse/2`, raising on error."
-  @spec parse!(term(), term()) :: String.t()
+  @spec parse!(String.t(), String.t()) :: String.t()
   def parse!(value, uf) do
     value
     |> parse(uf)
@@ -84,7 +84,7 @@ defmodule BrasilInterface.Ie do
         {:ok, "SP"}
 
       {:ok, _other} ->
-        {:error, Error.new(:unsupported, function, "#{function}: only SP has rules")}
+        {:error, Error.new(:unsupported, function, "#{function}: only SP has rules", "ie.R1")}
 
       {:error, error} ->
         {:error, error}

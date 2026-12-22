@@ -21,7 +21,7 @@ final class Date
      * @throws BrasilInterfaceException invalid_argument when `uf` is not one of the 27 codes
      * @throws BrasilInterfaceException unsupported when `uf` has a holiday row on hold
      */
-    public static function isHoliday(mixed $date, ?string $uf = null): bool
+    public static function isHoliday(string $date, ?string $uf = null): bool
     {
         $rows = self::rowsFor('date.isHoliday', $uf);
         $day = Isodate::parseDay($date);
@@ -51,7 +51,7 @@ final class Date
         $fn = 'date.getHolidays';
         $rows = self::rowsFor($fn, $uf);
         if (!\is_int($year) || $year < 1 || $year > 9999) {
-            throw BrasilInterfaceException::badArgument($fn, 'year', 'year must be 1 to 9999');
+            throw BrasilInterfaceException::badArgument($fn, 'year', 'date.R16', 'year must be 1 to 9999');
         }
         $found = [];
         foreach ($rows as $row) {
@@ -80,7 +80,7 @@ final class Date
             }
         }
         if (\in_array('unsupported', \array_column($rows, 4), true)) {
-            throw new BrasilInterfaceException(ErrorKind::Unsupported, $fn, "{$fn}: the holidays of {$scope} are on hold");
+            throw new BrasilInterfaceException(ErrorKind::Unsupported, $fn, "{$fn}: the holidays of {$scope} are on hold", rule: 'date.R7');
         }
 
         return \array_values(\array_filter($rows, static fn(array $row): bool => $row[4] === 'holiday'));

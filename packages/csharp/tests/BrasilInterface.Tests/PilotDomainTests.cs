@@ -100,7 +100,8 @@ public class PilotDomainTests
     public void PixCodeBuildRejectsNullAndBadFields()
     {
         Assert.Equal(ErrorKind.InvalidArgument, Thrown(() => PixCode.Build(null)).Kind);
-        Assert.Equal(ErrorKind.InvalidArgument, Thrown(() => PixCode.Build(new PixCodeInput { MerchantName = "A", MerchantCity = "B" })).Kind);
+        Assert.Equal(ErrorKind.InvalidArgument, Thrown(() => PixCode.Build(Fields() with { PixKey = "" })).Kind);
+        Assert.Equal(ErrorKind.InvalidArgument, Thrown(() => PixCode.Build(Fields() with { PixKey = null! })).Kind);
         Assert.Equal(ErrorKind.InvalidArgument, Thrown(() => PixCode.Build(Fields() with { Description = "" })).Kind);
     }
 

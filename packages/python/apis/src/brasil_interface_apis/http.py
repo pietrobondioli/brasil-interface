@@ -67,7 +67,7 @@ def _option(fn: str, name: str, value: object, default: str) -> str:
     if value is None:
         return default
     if not isinstance(value, str):
-        raise bad_argument(fn, name, f"{name} must be a string")
+        raise bad_argument(fn, name, "C-OPT-2", f"{name} must be a string")
     return value
 
 
@@ -97,11 +97,16 @@ def client_of(
     url = _option(fn, "baseUrl", base_url, default_url)
     agent = _option(fn, "userAgent", user_agent, f"brasil-interface/{VERSION}")
     if type(timeout) not in (int, float) or not 0 < timeout < math.inf:
-        raise bad_argument(fn, "timeout", "timeout must be a number of seconds above 0")
+        raise bad_argument(fn, "timeout", "C-NET-2", "timeout must be a number of seconds above 0")
     if not _absolute_http(url):
-        raise bad_argument(fn, "baseUrl", "baseUrl must be an absolute http or https URL")
+        raise bad_argument(
+            fn,
+            "baseUrl",
+            "C-NET-2",
+            "baseUrl must be an absolute http or https URL",
+        )
     if USER_AGENT.fullmatch(agent) is None:
-        raise bad_argument(fn, "userAgent", "userAgent must be printable ASCII")
+        raise bad_argument(fn, "userAgent", "C-NET-2", "userAgent must be printable ASCII")
     return Client(fn, url.removesuffix("/"), min(float(timeout), MAX_TIMEOUT), agent)
 
 
@@ -181,7 +186,12 @@ def _send(client: Client, path: str) -> Reply:
         return Reply(response.status, body.decode("utf-8", errors="replace"), seconds)
     except (OSError, http.client.HTTPException, ValueError) as error:
         kind = ApiErrorKind.TIMEOUT if time.monotonic() >= deadline else ApiErrorKind.NETWORK
-        raise BrasilInterfaceApiError(kind, client.fn, f"{client.fn}: {kind}") from error
+        raise BrasilInterfaceApiError(
+            kind,
+            client.fn,
+            f"{client.fn}: {kind}",
+            rule="C-ERR-2",
+        ) from error
     finally:
         if timer is not None:
             timer.cancel()
@@ -204,12 +214,14 @@ def get(client: Client, path: str, attempt: int = 0) -> Reply:
                 ApiErrorKind.RATE_LIMITED,
                 client.fn,
                 msg,
+                rule="C-ERR-2",
                 retry_after=reply.retry_after,
             )
         failure = BrasilInterfaceApiError(
             ApiErrorKind.UPSTREAM,
             client.fn,
             f"{client.fn}: HTTP {reply.status}",
+            rule="C-ERR-2",
         )
         if reply.status not in RETRY_STATUS:
             raise failure
@@ -232,14 +244,14 @@ def get_json(client: Client, path: str) -> object:
     reply = get(client, path)
     if reply.status == NOT_FOUND_STATUS:
         msg = f"{client.fn}: HTTP 404"
-        raise BrasilInterfaceApiError(ApiErrorKind.NOT_FOUND, client.fn, msg)
+        raise BrasilInterfaceApiError(ApiErrorKind.NOT_FOUND, client.fn, msg, rule="C-ERR-2")
     return json_of(reply.text)
 
 
 def mismatch(fn: str) -> BrasilInterfaceApiError:
     """Return the error for a reply body outside the shape the rules give."""
     msg = f"{fn}: the reply has an unknown shape"
-    return BrasilInterfaceApiError(ApiErrorKind.UPSTREAM, fn, msg)
+    return BrasilInterfaceApiError(ApiErrorKind.UPSTREAM, fn, msg, rule="C-ERR-2")
 
 
 def object_of(fn: str, value: object) -> dict[str, object]:

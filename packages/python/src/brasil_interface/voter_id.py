@@ -28,7 +28,7 @@ class VoterIdInfo:
     uf: str
 
 
-_SHAPE: Final = Shape(separators=" ", pattern=re.compile(r"[0-9]{12}"))
+_SHAPE: Final = Shape(separators=" ", pattern=re.compile(r"[0-9]{12}"), rule="voterId.R1")
 _W1: Final = (2, 3, 4, 5, 6, 7, 8, 9)
 _W2: Final = (7, 8, 9)
 
@@ -94,11 +94,13 @@ def get_info(value: str) -> VoterIdInfo:
             ErrorKind.INVALID_INPUT,
             "voterId.getInfo",
             "voterId.getInfo: UF code outside 01-28",
+            rule="voterId.R4",
         )
     if not _checks_ok(s, "permissive"):
         raise BrasilInterfaceError(
             ErrorKind.INVALID_CHECK_DIGIT,
             "voterId.getInfo",
             "voterId.getInfo: check digits do not match",
+            rule="voterId.R8",
         )
     return VoterIdInfo(uf=VOTER_ID_UF_CODES[s[8:10]])

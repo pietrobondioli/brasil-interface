@@ -81,6 +81,7 @@ function rowsFor(fn: string, options: { uf?: string } | undefined): HolidayRow[]
       "unsupported",
       fn,
       `${fn}: the holidays of ${scope} are on hold`,
+      { rule: "date.R7" },
     );
   }
   return rows.filter((row): row is HolidayRow => row.answer === "holiday");
@@ -111,7 +112,7 @@ export function getHolidays(year: number, options?: GetHolidaysOptions): readonl
   const fn = "date.getHolidays";
   const rows = rowsFor(fn, options);
   if (!Number.isInteger(year) || year < 1 || year > 9999) {
-    throw badArgument(fn, "year", "year must be 1 to 9999");
+    throw badArgument(fn, "year", "date.R16", "year must be 1 to 9999");
   }
   return rows
     .flatMap((row) => {

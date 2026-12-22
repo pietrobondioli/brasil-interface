@@ -13,7 +13,7 @@ defmodule BrasilInterface.Renavam do
   @w [3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
 
   @doc "Whether `value` is a valid RENAVAM (renavam.R1 to renavam.R6). A bad value gives `false`."
-  @spec valid?(term()) :: boolean()
+  @spec valid?(String.t()) :: boolean()
   def valid?(value) do
     case canonical("renavam.isValid", value) do
       {:ok, s} -> check_digit?(s)
@@ -31,7 +31,13 @@ defmodule BrasilInterface.Renavam do
 
   defp canonical(function, value) do
     with {:ok, s} <-
-           Normalise.canonical(function, value, @separators, ~r/\A(?:[0-9]{9}|[0-9]{11})\z/),
+           Normalise.canonical(
+             function,
+             value,
+             @separators,
+             ~r/\A(?:[0-9]{9}|[0-9]{11})\z/,
+             "renavam.R1"
+           ),
          do: {:ok, String.pad_leading(s, 11, "0")}
   end
 

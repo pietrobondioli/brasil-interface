@@ -43,7 +43,7 @@ internal static class Args
     };
 
     private static BrasilInterfaceApiException WrongType(JsonElement request, string name) =>
-        BrasilInterfaceApiException.BadArgument(request.GetProperty("fn").GetString() ?? "", name, $"option {name} has the wrong type");
+        BrasilInterfaceApiException.BadArgument(request.GetProperty("fn").GetString() ?? "", name, "C-OPT-2", $"option {name} has the wrong type");
 
     /// <summary>
     /// The one check of a request's options, before its call (C-OPT-1). Missing means none. Anything but an object is
@@ -58,7 +58,7 @@ internal static class Args
 
         if (options.ValueKind != JsonValueKind.Object)
         {
-            throw new BrasilInterfaceApiException(ApiErrorKind.InvalidArgument, fn, $"{fn}: options must be an object", field: "options");
+            throw new BrasilInterfaceApiException(ApiErrorKind.InvalidArgument, fn, "C-OPT-1", $"{fn}: options must be an object", field: "options");
         }
 
         IReadOnlyList<string> declared = Registry.DeclaredOptions[fn];
@@ -66,7 +66,7 @@ internal static class Args
         {
             if (!declared.Contains(property.Name))
             {
-                throw new BrasilInterfaceApiException(ApiErrorKind.InvalidArgument, fn, $"{fn}: unknown option {property.Name}", field: property.Name);
+                throw new BrasilInterfaceApiException(ApiErrorKind.InvalidArgument, fn, "C-OPT-1", $"{fn}: unknown option {property.Name}", field: property.Name);
             }
         }
     }

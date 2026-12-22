@@ -3,7 +3,7 @@
 module BrasilInterface
   # RENAVAM: national vehicle registry number (renavam.R1 to renavam.R8).
   module Renavam
-    SHAPE = Normalise::Shape.new(separators: " ", pattern: /\A[0-9]{9}(?:[0-9]{2})?\z/, upper: false)
+    SHAPE = Normalise::Shape.new(rule: "renavam.R1", separators: " ", pattern: /\A[0-9]{9}(?:[0-9]{2})?\z/, upper: false)
     W = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2].freeze
     FULL_LENGTH = 11
 

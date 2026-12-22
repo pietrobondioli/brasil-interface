@@ -26,12 +26,12 @@ class ErrorTest {
     assertEquals(
         Optional.of("year"),
         assertThrows(BrasilInterfaceException.class, () -> BrDate.getHolidays(0)).getField());
-    assertEquals(Optional.empty(), bad.getRule());
+    assertEquals("C-NORM-9", bad.getRule());
 
     BrasilInterfaceException input =
         assertThrows(BrasilInterfaceException.class, () -> Cpf.parse(""));
     assertEquals(Optional.empty(), input.getField());
-    assertEquals(Optional.empty(), input.getRule());
+    assertEquals("cpf.R1", input.getRule());
     assertTrue(String.valueOf(input.getMessage()).startsWith("cpf.parse: "));
   }
 }

@@ -11,9 +11,10 @@ final class Normalise {
 
   /**
    * What normalisation keeps of one identifier: the separators to drop (C-NORM-3), whether to fold
-   * ASCII a-z to upper case (C-NORM-5), and the canonical form the result must match.
+   * ASCII a-z to upper case (C-NORM-5), the canonical form the result must match, and the rule id
+   * an input of the wrong shape fails (C-ERR-3).
    */
-  record Shape(String separators, boolean upper, Pattern pattern) {}
+  record Shape(String separators, boolean upper, Pattern pattern, String rule) {}
 
   private Normalise() {}
 
@@ -45,7 +46,7 @@ final class Normalise {
         .orElseThrow(
             () ->
                 new BrasilInterfaceException(
-                    ErrorKind.INVALID_INPUT, fn, fn + ": value has the wrong shape"));
+                    ErrorKind.INVALID_INPUT, fn, shape.rule(), fn + ": value has the wrong shape"));
   }
 
   /** Unicode White_Space (C-NORM-2), listed on purpose: String.strip() misses U+00A0 and more. */

@@ -49,11 +49,11 @@ const HTTP_DATES = [
 /** The client for a call, or `invalid_argument` for an option it does not have or a bad value (C-OPT-1). */
 export function clientOf(fn: string, defaultUrl: string, options: ClientOptions = {}): Client {
   if (Object.prototype.toString.call(options) !== "[object Object]") {
-    throw badArgument(fn, "options", "options must be an object");
+    throw badArgument(fn, "options", "C-OPT-1", "options must be an object");
   }
   const bad = Object.keys(options).find((key) => !DECLARED.includes(key));
   if (bad !== undefined) {
-    throw badArgument(fn, bad, `unknown option ${bad}`);
+    throw badArgument(fn, bad, "C-OPT-1", `unknown option ${bad}`);
   }
   const {
     baseUrl = defaultUrl,
@@ -61,17 +61,22 @@ export function clientOf(fn: string, defaultUrl: string, options: ClientOptions 
     userAgent = `brasil-interface/${VERSION}`,
   } = options;
   if (typeof userAgent !== "string" || !USER_AGENT.test(userAgent)) {
-    throw badArgument(fn, "userAgent", "userAgent must be printable ASCII");
+    throw badArgument(fn, "userAgent", "C-NET-2", "userAgent must be printable ASCII");
   }
   if (
     typeof baseUrl !== "string" ||
     !(WEB_ROOT.test(baseUrl) && URL.canParse(baseUrl)) ||
     new URL(baseUrl).port === "0"
   ) {
-    throw badArgument(fn, "baseUrl", "baseUrl must be an absolute http or https URL");
+    throw badArgument(fn, "baseUrl", "C-NET-2", "baseUrl must be an absolute http or https URL");
   }
   if (!Number.isSafeInteger(timeout) || timeout <= 0) {
-    throw badArgument(fn, "timeout", "timeout must be a whole number of milliseconds above 0");
+    throw badArgument(
+      fn,
+      "timeout",
+      "C-NET-2",
+      "timeout must be a whole number of milliseconds above 0",
+    );
   }
   return { fn, baseUrl: baseUrl.replace(FINAL_SLASH, ""), timeout, userAgent };
 }
@@ -112,7 +117,10 @@ async function request(client: Client, path: string): Promise<Reply> {
     });
     if (response.status === 429) {
       const retryAfter = retryAfterOf(response.headers.get("retry-after") ?? "");
-      throw new BrasilInterfaceApiError("rate_limited", fn, `${fn}: HTTP 429`, { retryAfter });
+      throw new BrasilInterfaceApiError("rate_limited", fn, `${fn}: HTTP 429`, {
+        rule: "C-ERR-2",
+        retryAfter,
+      });
     }
     return { status: response.status, text: await response.text() };
   } catch (error) {
@@ -120,7 +128,10 @@ async function request(client: Client, path: string): Promise<Reply> {
       throw error;
     }
     const kind = signal.aborted ? "timeout" : "network";
-    throw new BrasilInterfaceApiError(kind, fn, `${fn}: ${kind}`, { cause: error });
+    throw new BrasilInterfaceApiError(kind, fn, `${fn}: ${kind}`, {
+      rule: "C-ERR-2",
+      cause: error,
+    });
   }
 }
 
@@ -134,7 +145,7 @@ export async function get(client: Client, path: string, attempt = 0): Promise<Re
       return reply;
     }
     const message = `${client.fn}: HTTP ${reply.status}`;
-    failure = new BrasilInterfaceApiError("upstream", client.fn, message);
+    failure = new BrasilInterfaceApiError("upstream", client.fn, message, { rule: "C-ERR-2" });
     if (!RETRY_STATUS.includes(reply.status)) {
       throw failure;
     }
@@ -166,12 +177,16 @@ export function jsonOf(text: string): unknown {
 export async function getJson(client: Client, path: string): Promise<unknown> {
   const reply = await get(client, path);
   if (reply.status === 404) {
-    throw new BrasilInterfaceApiError("not_found", client.fn, `${client.fn}: HTTP 404`);
+    throw new BrasilInterfaceApiError("not_found", client.fn, `${client.fn}: HTTP 404`, {
+      rule: "C-ERR-2",
+    });
   }
   return jsonOf(reply.text);
 }
 
 /** A reply body outside the shape the rules give. */
 export function mismatch(fn: string): BrasilInterfaceApiError {
-  return new BrasilInterfaceApiError("upstream", fn, `${fn}: the reply has an unknown shape`);
+  return new BrasilInterfaceApiError("upstream", fn, `${fn}: the reply has an unknown shape`, {
+    rule: "C-ERR-2",
+  });
 }

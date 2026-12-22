@@ -23,13 +23,13 @@ def check_options(fn: str, given: Mapping[str, object], declared: Sequence[str])
     """Refuse an option the function does not declare: invalid_argument (C-OPT-1)."""
     for key in given:
         if key not in declared:
-            raise bad_argument(fn, key, f"unknown option {key}")
+            raise bad_argument(fn, key, "C-OPT-1", f"unknown option {key}")
 
 
 def options_of(fn: str, value: object) -> dict[str, Any]:
     """Return a request's options object, or raise invalid_argument when it is not an object."""
     if not isinstance(value, dict):
-        raise bad_argument(fn, "options", "options must be an object")
+        raise bad_argument(fn, "options", "C-OPT-1", "options must be an object")
     return cast("dict[str, Any]", value)
 
 

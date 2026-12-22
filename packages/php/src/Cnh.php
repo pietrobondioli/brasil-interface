@@ -22,7 +22,7 @@ final class Cnh
     /**
      * Whether the value is a CNH with both check digits right.
      */
-    public static function isValid(mixed $value): bool
+    public static function isValid(string $value): bool
     {
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN);
 
@@ -34,9 +34,9 @@ final class Cnh
      *
      * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
      */
-    public static function parse(mixed $value): string
+    public static function parse(string $value): string
     {
-        return Normalise::canonicalOrThrow('cnh.parse', $value, self::SEPARATORS, self::PATTERN);
+        return Normalise::canonicalOrThrow('cnh.parse', $value, self::SEPARATORS, self::PATTERN, 'cnh.R1');
     }
 
     /**

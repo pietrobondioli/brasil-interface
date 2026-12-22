@@ -64,9 +64,9 @@ _OPTIONAL: Final = ("amount", "txid", "description")
 class PixCodeInput:
     """The fields `build` takes. A required field left empty is invalid_argument."""
 
-    pix_key: str = ""
-    merchant_name: str = ""
-    merchant_city: str = ""
+    pix_key: str
+    merchant_name: str
+    merchant_city: str
     amount: str | None = None
     txid: str | None = None
     description: str | None = None
@@ -182,7 +182,7 @@ def _read(value: object) -> _Reading | None:
 def _reject(field: str) -> NoReturn:
     """Raise invalid_argument for a field of `build` that is wrong (R34), by its spec name."""
     fn = "pixCode.build"
-    raise bad_argument(fn, field, f"bad {field}")
+    raise bad_argument(fn, field, "pixCode.R34", f"bad {field}")
 
 
 def _check_fields(fields: object) -> None:
@@ -209,10 +209,10 @@ def get_info(value: str) -> PixCodeInfo:
     reading = _read(value)
     if reading is None:
         msg = f"{fn}: value is not a Pix code"
-        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg)
+        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule="pixCode.R3")
     if not reading.crc_ok:
         msg = f"{fn}: the CRC does not match"
-        raise BrasilInterfaceError(ErrorKind.INVALID_CHECK_DIGIT, fn, msg)
+        raise BrasilInterfaceError(ErrorKind.INVALID_CHECK_DIGIT, fn, msg, rule="pixCode.R30")
     return reading.info
 
 

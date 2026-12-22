@@ -21,7 +21,8 @@ final class Uf {
     String code = value == null ? "" : Normalise.trim(value);
     String uf = code.toUpperCase(Locale.ROOT);
     if (!TWO_LETTERS.matcher(code).matches() || !CODES.contains(uf)) {
-      throw BrasilInterfaceException.badArgument(fn, "uf", fn + ": uf is not one of the 27 codes");
+      throw BrasilInterfaceException.badArgument(
+          fn, "uf", "C-NORM-9", fn + ": uf is not one of the 27 codes");
     }
     return uf;
   }

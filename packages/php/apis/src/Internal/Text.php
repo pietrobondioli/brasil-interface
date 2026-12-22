@@ -24,7 +24,7 @@ final class Text
         $code = self::trimmed($value);
         $uf = \strtoupper($code);
         if (\preg_match('/\A[A-Za-z]{2}\z/', $code) !== 1 || !\in_array($uf, self::UFS, true)) {
-            throw BrasilInterfaceApiException::badArgument($fn, 'uf', 'uf is not one of the 27 codes');
+            throw BrasilInterfaceApiException::badArgument($fn, 'uf', 'C-NORM-9', 'uf is not one of the 27 codes');
         }
 
         return $uf;
@@ -35,7 +35,7 @@ final class Text
     {
         $code = self::trimmed($value);
         if (\preg_match('/\A[0-9]{7}\z/', $code) !== 1) {
-            throw BrasilInterfaceApiException::badArgument($fn, 'code', 'code is not 7 digits');
+            throw BrasilInterfaceApiException::badArgument($fn, 'code', 'ibge.R2', 'code is not 7 digits');
         }
 
         return $code;

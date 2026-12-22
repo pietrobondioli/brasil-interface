@@ -18,12 +18,12 @@ final class Registry
     public static function call(string $fn, array $args, array $options): mixed
     {
         return match ($fn) {
-            'bcbSgs.getSeries' => BcbSgs::getSeries($args[0], $args[1], $args[2], baseUrl: self::optionalText('bcbSgs.getSeries', $options, 'baseUrl', null), timeout: self::seconds('bcbSgs.getSeries', $options, 'timeout', 10), userAgent: self::optionalText('bcbSgs.getSeries', $options, 'userAgent', null)),
+            'bcbSgs.getSeries' => BcbSgs::getSeries($args[0], self::argText('bcbSgs.getSeries', 'startDate', $args[1]), self::argText('bcbSgs.getSeries', 'endDate', $args[2]), baseUrl: self::optionalText('bcbSgs.getSeries', $options, 'baseUrl', null), timeout: self::seconds('bcbSgs.getSeries', $options, 'timeout', 10), userAgent: self::optionalText('bcbSgs.getSeries', $options, 'userAgent', null)),
             'ibge.listStates' => Ibge::listStates(baseUrl: self::optionalText('ibge.listStates', $options, 'baseUrl', null), timeout: self::seconds('ibge.listStates', $options, 'timeout', 10), userAgent: self::optionalText('ibge.listStates', $options, 'userAgent', null)),
             'ibge.listRegions' => Ibge::listRegions(baseUrl: self::optionalText('ibge.listRegions', $options, 'baseUrl', null), timeout: self::seconds('ibge.listRegions', $options, 'timeout', 10), userAgent: self::optionalText('ibge.listRegions', $options, 'userAgent', null)),
-            'ibge.listMunicipalities' => Ibge::listMunicipalities($args[0], baseUrl: self::optionalText('ibge.listMunicipalities', $options, 'baseUrl', null), timeout: self::seconds('ibge.listMunicipalities', $options, 'timeout', 10), userAgent: self::optionalText('ibge.listMunicipalities', $options, 'userAgent', null)),
-            'ibge.getMunicipality' => Ibge::getMunicipality($args[0], baseUrl: self::optionalText('ibge.getMunicipality', $options, 'baseUrl', null), timeout: self::seconds('ibge.getMunicipality', $options, 'timeout', 10), userAgent: self::optionalText('ibge.getMunicipality', $options, 'userAgent', null)),
-            'ibge.getCnae' => Ibge::getCnae($args[0], baseUrl: self::optionalText('ibge.getCnae', $options, 'baseUrl', null), timeout: self::seconds('ibge.getCnae', $options, 'timeout', 10), userAgent: self::optionalText('ibge.getCnae', $options, 'userAgent', null)),
+            'ibge.listMunicipalities' => Ibge::listMunicipalities(self::argText('ibge.listMunicipalities', 'uf', $args[0]), baseUrl: self::optionalText('ibge.listMunicipalities', $options, 'baseUrl', null), timeout: self::seconds('ibge.listMunicipalities', $options, 'timeout', 10), userAgent: self::optionalText('ibge.listMunicipalities', $options, 'userAgent', null)),
+            'ibge.getMunicipality' => Ibge::getMunicipality(self::argText('ibge.getMunicipality', 'code', $args[0]), baseUrl: self::optionalText('ibge.getMunicipality', $options, 'baseUrl', null), timeout: self::seconds('ibge.getMunicipality', $options, 'timeout', 10), userAgent: self::optionalText('ibge.getMunicipality', $options, 'userAgent', null)),
+            'ibge.getCnae' => Ibge::getCnae(self::argText('ibge.getCnae', 'code', $args[0]), baseUrl: self::optionalText('ibge.getCnae', $options, 'baseUrl', null), timeout: self::seconds('ibge.getCnae', $options, 'timeout', 10), userAgent: self::optionalText('ibge.getCnae', $options, 'userAgent', null)),
             default => throw new \LogicException("unknown function: {$fn}"),
         };
     }
@@ -44,6 +44,16 @@ final class Registry
         return self::OPTIONS[$fn] ?? throw new \LogicException("unknown function: {$fn}");
     }
 
+    /** A text argument, which the function takes as a string (C-NORM-1). Another type is a TypeError. */
+    private static function argText(string $fn, string $name, mixed $value): string
+    {
+        if (\is_string($value)) {
+            return $value;
+        }
+
+        throw new \TypeError("{$fn}: {$name} must be a string");
+    }
+
     /** @param array<mixed> $given */
     private static function optionalText(string $fn, array $given, string $name, ?string $default): ?string
     {
@@ -53,7 +63,7 @@ final class Registry
             return $value;
         }
 
-        throw \BrasilInterface\Apis\BrasilInterfaceApiException::badArgument($fn, $name, "{$name} must be a string");
+        throw \BrasilInterface\Apis\BrasilInterfaceApiException::badArgument($fn, $name, "C-OPT-2", "{$name} must be a string");
     }
 
     /** @param array<mixed> $given */
@@ -65,6 +75,6 @@ final class Registry
             return $value;
         }
 
-        throw \BrasilInterface\Apis\BrasilInterfaceApiException::badArgument($fn, $name, "{$name} must be a number of seconds");
+        throw \BrasilInterface\Apis\BrasilInterfaceApiException::badArgument($fn, $name, "C-OPT-2", "{$name} must be a number of seconds");
     }
 }

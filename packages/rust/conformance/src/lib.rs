@@ -31,9 +31,9 @@ fn no_options() -> Value {
 pub type Dispatch = fn(&Call) -> Result<Value, Failure>;
 
 /// The reply to a key or a value that the library has no parameter for (C-OPT-1).
-fn refused(function: &str, field: &str, message: &str) -> Value {
+fn refused(function: &str, field: &str, rule: &str, message: &str) -> Value {
     json!({ "error": {
-        "kind": "invalid_argument", "function": function, "message": message, "rule": null, "field": field,
+        "kind": "invalid_argument", "function": function, "message": message, "rule": rule, "field": field,
     } })
 }
 
@@ -46,7 +46,12 @@ pub fn respond_with(line: &str, dispatch: Dispatch) -> Value {
         return json!({ "crash": format!("bad request: {line}") });
     };
     let Value::Object(options) = &request.options else {
-        return refused(&request.fn_id, "options", "options is not an object");
+        return refused(
+            &request.fn_id,
+            "options",
+            "C-OPT-1",
+            "options is not an object",
+        );
     };
     let call = Call {
         id: &request.fn_id,
@@ -59,7 +64,8 @@ pub fn respond_with(line: &str, dispatch: Dispatch) -> Value {
             function,
             message,
             field: Some(field),
-        })) => refused(&function, &field, &message),
+            rule,
+        })) => refused(&function, &field, rule, &message),
         Ok(Err(Failure::Request { message, .. })) => json!({ "crash": message }),
         Ok(Err(Failure::Library {
             kind,

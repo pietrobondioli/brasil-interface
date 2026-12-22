@@ -9,7 +9,7 @@ module BrasilInterface
 
     # Return `value` when it is one of `allowed`, or raise invalid_argument for any other value.
     def check_choice(fn, field, value, allowed)
-      allowed.find { |a| a == value } || raise(Error.bad_argument(fn, field, "#{field} must be one of #{allowed.join(", ")}"))
+      allowed.find { |a| a == value } || raise(Error.bad_argument(fn, field, "C-OPT-2", "#{field} must be one of #{allowed.join(", ")}"))
     end
 
     # Return the mode, or raise invalid_argument for any other value.
@@ -21,7 +21,7 @@ module BrasilInterface
     def check_bool(fn, field, flag)
       return flag == true if [true, false].include?(flag)
 
-      raise Error.bad_argument(fn, field, "#{field} must be true or false")
+      raise Error.bad_argument(fn, field, "C-OPT-2", "#{field} must be true or false")
     end
   end
 end

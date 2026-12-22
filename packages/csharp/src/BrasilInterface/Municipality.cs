@@ -8,7 +8,7 @@ public sealed record MunicipalityInfo(string Code, string Name, string Uf);
 /// <summary>IBGE municipality table: lookup by the seven-digit code, and by name within a UF (municipality.R1 to R8).</summary>
 public static class Municipality
 {
-    private static readonly Shape CodeShape = new("", false, Digits.Decimal, [7]);
+    private static readonly Shape CodeShape = new("", false, Digits.Decimal, [7], "municipality.R1");
 
     /// <summary>One row of the table; the cells are split from the raw text on first use.</summary>
     private sealed record Row(string Code, string Name, string Uf);

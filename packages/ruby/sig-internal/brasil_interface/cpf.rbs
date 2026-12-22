@@ -4,6 +4,8 @@ module BrasilInterface
     private def valid_digits?: (String s) -> bool
     private def self.check_digits_ok?: (String s) -> bool
     private def check_digits_ok?: (String s) -> bool
+    private def self.wrong_digit_rule: (String s) -> String
+    private def wrong_digit_rule: (String s) -> String
     private def self.build: () -> String
     private def build: () -> String
     SHAPE: Normalise::Shape

@@ -35,6 +35,16 @@ class CpfTest < Minitest::Test
     assert_equal "cpf.getInfo", error.function
   end
 
+  def test_get_info_names_the_second_check_digit_when_only_it_is_wrong
+    error = assert_raises(BrasilInterface::Error) { BrasilInterface::Cpf.get_info("52998224726") }
+    assert_equal "cpf.R4", error.rule
+  end
+
+  def test_get_info_names_the_first_check_digit_that_is_wrong
+    error = assert_raises(BrasilInterface::Error) { BrasilInterface::Cpf.get_info("52998224735") }
+    assert_equal "cpf.R3", error.rule
+  end
+
   def test_generate_is_valid
     3.times { assert BrasilInterface::Cpf.valid?(BrasilInterface::Cpf.generate) }
     assert_match(/\A\d{3}\.\d{3}\.\d{3}-\d{2}\z/, BrasilInterface::Cpf.generate(formatted: true))

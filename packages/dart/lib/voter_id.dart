@@ -21,6 +21,7 @@ export 'package:brasil_interface/src/errors.dart'
 export 'package:brasil_interface/src/mode.dart';
 
 final Shape _shape = Shape(
+  rule: 'voterId.R1',
   separators: ' ',
   upper: false,
   pattern: RegExp(r'^[0-9]{12}$'),
@@ -107,6 +108,7 @@ VoterIdInfo getInfo(String value) {
       ErrorKind.invalidInput,
       'voterId.getInfo',
       'voterId.getInfo: UF code is outside 01-28',
+      rule: 'voterId.R4',
     );
   }
   if (!_checkDigitsOk(s, Mode.permissive)) {
@@ -114,6 +116,7 @@ VoterIdInfo getInfo(String value) {
       ErrorKind.invalidCheckDigit,
       'voterId.getInfo',
       'voterId.getInfo: check digits do not match',
+      rule: 'voterId.R8',
     );
   }
   return VoterIdInfo(uf: uf);

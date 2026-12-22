@@ -81,7 +81,7 @@ def _amount(fn: str, value: object) -> tuple[str, str]:
     match = _AMOUNT.fullmatch(bounded(value) or "")
     if match is None:
         msg = f"{fn}: value is not an amount like 1234.5"
-        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg)
+        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule="currency.R1")
     return match["whole"], (match["cents"] or "").ljust(2, "0")
 
 
@@ -126,11 +126,11 @@ def convert_to_words(value: str, *, fourteen: Fourteen = "quatorze") -> str:
     """Return the amount in Portuguese words (currency.R9 to R19)."""
     fn = "currency.convertToWords"
     if fourteen not in _FOURTEEN_CHOICES:
-        raise bad_argument(fn, "fourteen", 'fourteen must be "quatorze" or "catorze"')
+        raise bad_argument(fn, "fourteen", "C-OPT-2", 'fourteen must be "quatorze" or "catorze"')
     whole, cents = _amount(fn, value)
     if len(whole) > _MAX_DIGITS:
         msg = f"{fn}: value is one trillion or more"
-        raise BrasilInterfaceError(ErrorKind.OUT_OF_RANGE, fn, msg)
+        raise BrasilInterfaceError(ErrorKind.OUT_OF_RANGE, fn, msg, rule="currency.R16")
     parts: list[str] = []
     if whole != "0":
         parts.append(f"{_whole(whole, fourteen)} {'real' if whole == '1' else 'reais'}")

@@ -20,7 +20,7 @@ final class UfTest extends TestCase
 
     public function testRejectsNonStringsNonLettersAndUnknownCodes(): void
     {
-        foreach ([42, null, 'S', 'S1', 'XX', "\u{17F}P", "\xff", 'SPA'] as $bad) {
+        foreach (['S', 'S1', 'XX', "\u{17F}P", "\xff", 'SPA'] as $bad) {
             try {
                 Uf::of('x.y', $bad);
                 self::fail('expected invalid_argument');

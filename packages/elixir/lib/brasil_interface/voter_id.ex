@@ -32,7 +32,7 @@ defmodule BrasilInterface.VoterId do
   Whether `value` is a valid voter ID. `mode` is `:permissive` (default) or `:strict`.
   Raises `BrasilInterface.Error` for a bad mode.
   """
-  @spec valid?(term(), [option()]) :: boolean()
+  @spec valid?(String.t(), [option()]) :: boolean()
   def valid?(value, opts \\ []) do
     %{mode: mode} =
       Options.take!("voterId.isValid", opts, mode: {[:permissive, :strict], :permissive})
@@ -44,11 +44,11 @@ defmodule BrasilInterface.VoterId do
   end
 
   @doc "Return the 12-digit canonical form."
-  @spec parse(term()) :: {:ok, String.t()} | {:error, Error.t()}
+  @spec parse(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
   def parse(value), do: canonical("voterId.parse", value)
 
   @doc "Like `parse/1`, raising on error."
-  @spec parse!(term()) :: String.t()
+  @spec parse!(String.t()) :: String.t()
   def parse!(value) do
     value
     |> parse()
@@ -72,7 +72,7 @@ defmodule BrasilInterface.VoterId do
   end
 
   @doc "Return the UF of issue of a valid voter ID, in permissive mode (voterId.R10, R11)."
-  @spec get_info(term()) :: {:ok, Info.t()} | {:error, Error.t()}
+  @spec get_info(String.t()) :: {:ok, Info.t()} | {:error, Error.t()}
   def get_info(value) do
     with {:ok, s} <- canonical("voterId.getInfo", value),
          :ok <- known_uf("voterId.getInfo", s),
@@ -82,7 +82,7 @@ defmodule BrasilInterface.VoterId do
   end
 
   @doc "Like `get_info/1`, raising on error."
-  @spec get_info!(term()) :: Info.t()
+  @spec get_info!(String.t()) :: Info.t()
   def get_info!(value) do
     value
     |> get_info()
@@ -90,7 +90,7 @@ defmodule BrasilInterface.VoterId do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, ~r/\A[0-9]{12}\z/)
+    do: Normalise.canonical(function, value, @separators, ~r/\A[0-9]{12}\z/, "voterId.R1")
 
   defp uf_code(<<_base::binary-size(8), uf::binary-size(2), _rest::binary>>), do: uf
 
@@ -99,7 +99,9 @@ defmodule BrasilInterface.VoterId do
   defp known_uf(function, s) do
     if uf_known?(s),
       do: :ok,
-      else: {:error, Error.new(:invalid_input, function, "#{function}: UF code outside 01-28")}
+      else:
+        {:error,
+         Error.new(:invalid_input, function, "#{function}: UF code outside 01-28", "voterId.R4")}
   end
 
   defp check_valid(function, s) do
@@ -107,7 +109,12 @@ defmodule BrasilInterface.VoterId do
       do: :ok,
       else:
         {:error,
-         Error.new(:invalid_check_digit, function, "#{function}: check digits do not match")}
+         Error.new(
+           :invalid_check_digit,
+           function,
+           "#{function}: check digits do not match",
+           "voterId.R8"
+         )}
   end
 
   defp checks_ok?(s, mode) do

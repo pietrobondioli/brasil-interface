@@ -84,6 +84,7 @@ fn read(function: &'static str, value: &str) -> Result<(String, bool), Error> {
         &SEPARATORS,
         false,
         &[BARCODE, BANK_LINE, SLIP_LINE],
+        "boleto.R1",
     )?;
     let is_slip = s.starts_with('8');
     let shape_ok = match s.len() {
@@ -94,7 +95,7 @@ fn read(function: &'static str, value: &str) -> Result<(String, bool), Error> {
     let by_ten = matches!(s.get(2..3), Some("6" | "7"));
     let by_eleven = matches!(s.get(2..3), Some("8" | "9"));
     if !shape_ok || (is_slip && !by_ten && !by_eleven) {
-        return Err(invalid_input(function));
+        return Err(invalid_input(function, "boleto.R1"));
     }
     let check = match (is_slip, by_ten) {
         (false, _) => bank_digit,
@@ -140,7 +141,14 @@ pub fn is_valid(value: &str) -> bool {
 ///
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not 44 digits.
 pub fn parse(value: &str) -> Result<String, Error> {
-    canonical("boleto.parse", value, &SEPARATORS, false, &[BARCODE])
+    canonical(
+        "boleto.parse",
+        value,
+        &SEPARATORS,
+        false,
+        &[BARCODE],
+        "boleto.R15",
+    )
 }
 
 /// The fields of a valid boleto. The due date is the one from 2025-02-22 on (`boleto.R19`).
@@ -165,21 +173,26 @@ pub fn get_info_with(value: &str, options: GetInfoOptions) -> Result<BoletoInfo,
     let first_day = match as_of {
         None => RESTART,
         Some(date) => {
-            let day = parse_day(&date)
-                .ok_or_else(|| invalid_argument(FUNCTION, "asOf", "asOf is not an ISO date"))?;
+            let day = parse_day(&date).ok_or_else(|| {
+                invalid_argument(FUNCTION, "asOf", "boleto.R23", "asOf is not an ISO date")
+            })?;
             day - CYCLE / 2 + 1
         }
     };
     let (barcode, digits_ok) = read(FUNCTION, value)?;
     if !digits_ok {
-        return Err(bad_check_digit(FUNCTION));
+        return Err(bad_check_digit(FUNCTION, "boleto.R14"));
     }
     if barcode.starts_with('8') {
         return Ok(slip_info(&barcode));
     }
     let field = |from: usize, to: usize| barcode[from..to].to_owned();
     if field(0, 3) == "988" {
-        return Err(unsupported(FUNCTION, "the fields of bank 988 are on hold"));
+        return Err(unsupported(
+            FUNCTION,
+            "boleto.R17",
+            "the fields of bank 988 are on hold",
+        ));
     }
     Ok(BoletoInfo {
         r#type: "bancario".to_owned(),
@@ -198,7 +211,7 @@ fn due_date(function: &'static str, factor: &str, first_day: i64) -> Result<Opti
     let factor: i64 = factor.parse().unwrap_or_default();
     match factor {
         0 => Ok(None),
-        1..=999 => Err(invalid_input(function)),
+        1..=999 => Err(invalid_input(function, "boleto.R20")),
         _ => {
             let day = first_day + (factor - (first_day - BASE)).rem_euclid(CYCLE);
             let date = iso_date(day);
@@ -206,6 +219,7 @@ fn due_date(function: &'static str, factor: &str, first_day: i64) -> Result<Opti
                 return Err(invalid_argument(
                     function,
                     "asOf",
+                    "boleto.R19",
                     "asOf puts the due date outside years 0001 to 9999",
                 ));
             }

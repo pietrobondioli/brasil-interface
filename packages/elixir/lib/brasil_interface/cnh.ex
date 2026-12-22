@@ -15,7 +15,7 @@ defmodule BrasilInterface.Cnh do
   @w_dv2 [1, 2, 3, 4, 5, 6, 7, 8, 9]
 
   @doc "Whether `value` is a valid CNH (cnh.R1 to cnh.R6). A bad value gives `false`."
-  @spec valid?(term()) :: boolean()
+  @spec valid?(String.t()) :: boolean()
   def valid?(value) do
     case canonical("cnh.isValid", value) do
       {:ok, s} -> check_digits?(s) and not Digits.all_same?(s)
@@ -24,11 +24,11 @@ defmodule BrasilInterface.Cnh do
   end
 
   @doc "Return the 11-digit canonical form."
-  @spec parse(term()) :: {:ok, String.t()} | {:error, Error.t()}
+  @spec parse(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
   def parse(value), do: canonical("cnh.parse", value)
 
   @doc "Like `parse/1`, raising on error."
-  @spec parse!(term()) :: String.t()
+  @spec parse!(String.t()) :: String.t()
   def parse!(value) do
     value
     |> parse()
@@ -47,7 +47,7 @@ defmodule BrasilInterface.Cnh do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, ~r/\A[0-9]{11}\z/)
+    do: Normalise.canonical(function, value, @separators, ~r/\A[0-9]{11}\z/, "cnh.R1")
 
   defp check_digits?(s) do
     <<base::binary-size(9), c1::binary-size(1), c2::binary-size(1)>> = s

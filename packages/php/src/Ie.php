@@ -28,7 +28,7 @@ final class Ie
      * @throws BrasilInterfaceException invalid_argument when `uf` is not one of the 27 codes
      * @throws BrasilInterfaceException unsupported when `uf` is not SP
      */
-    public static function isValid(mixed $value, mixed $uf, Mode $mode = Mode::Permissive): bool
+    public static function isValid(string $value, string $uf, Mode $mode = Mode::Permissive): bool
     {
         self::requireSupported('ie.isValid', $uf);
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN, upper: true);
@@ -43,10 +43,10 @@ final class Ie
      * @throws BrasilInterfaceException unsupported when `uf` is not SP
      * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
      */
-    public static function format(mixed $value, mixed $uf): string
+    public static function format(string $value, string $uf): string
     {
         self::requireSupported('ie.format', $uf);
-        $s = Normalise::canonicalOrThrow('ie.format', $value, self::SEPARATORS, self::PATTERN, upper: true);
+        $s = Normalise::canonicalOrThrow('ie.format', $value, self::SEPARATORS, self::PATTERN, 'ie.R2', upper: true);
 
         return Digits::mask(\strlen($s) === 12 ? self::COMMERCIAL_MASK : self::RURAL_MASK, $s);
     }
@@ -58,18 +58,18 @@ final class Ie
      * @throws BrasilInterfaceException unsupported when `uf` is not SP
      * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
      */
-    public static function parse(mixed $value, mixed $uf): string
+    public static function parse(string $value, string $uf): string
     {
         self::requireSupported('ie.parse', $uf);
 
-        return Normalise::canonicalOrThrow('ie.parse', $value, self::SEPARATORS, self::PATTERN, upper: true);
+        return Normalise::canonicalOrThrow('ie.parse', $value, self::SEPARATORS, self::PATTERN, 'ie.R2', upper: true);
     }
 
     /** Only SP has rules (ie.R1). The UF is checked before the value is read (C-SIG-1, C-SIG-12). */
-    private static function requireSupported(string $fn, mixed $uf): void
+    private static function requireSupported(string $fn, string $uf): void
     {
         if (Uf::of($fn, $uf) !== 'SP') {
-            throw new BrasilInterfaceException(ErrorKind::Unsupported, $fn, "{$fn}: only SP has rules");
+            throw new BrasilInterfaceException(ErrorKind::Unsupported, $fn, "{$fn}: only SP has rules", rule: 'ie.R1');
         }
     }
 

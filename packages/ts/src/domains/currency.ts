@@ -1,6 +1,6 @@
 import { BrasilInterfaceError } from "../errors.js";
 import { bounded } from "../normalise.js";
-import { choiceOf, rejectExtra, rejectUndeclared } from "../options.js";
+import { choiceOf, rejectUndeclared } from "../options.js";
 
 /** Options for {@link convertToWords}. */
 export interface ConvertToWordsOptions {
@@ -42,6 +42,7 @@ function amountOf(fn: string, value: unknown): Amount {
       "invalid_input",
       fn,
       `${fn}: value is not an amount like 1234.5`,
+      { rule: "currency.R1" },
     );
   }
   const { whole = "", cents = "" } = match.groups as Partial<Amount>;
@@ -85,9 +86,7 @@ function wholeWords(whole: string, fourteen: string): string {
 /**
  * Display form of the amount: `R$ 1.234,56`. Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape.
  */
-export function format(value: string): string;
-export function format(value: string, extra?: unknown): string {
-  rejectExtra("currency.format", extra);
+export function format(value: string): string {
   const { whole, cents } = amountOf("currency.format", value);
   return `R$ ${whole.replace(THOUSANDS, ".")},${cents}`;
 }
@@ -101,7 +100,9 @@ export function convertToWords(value: string, options?: ConvertToWordsOptions): 
   const fourteen = choiceOf(fn, "fourteen", options?.fourteen, ["quatorze", "catorze"]);
   const { whole, cents } = amountOf(fn, value);
   if (whole.length > MAX_DIGITS) {
-    throw new BrasilInterfaceError("out_of_range", fn, `${fn}: value is one trillion or more`);
+    throw new BrasilInterfaceError("out_of_range", fn, `${fn}: value is one trillion or more`, {
+      rule: "currency.R16",
+    });
   }
   const parts: string[] = [];
   if (whole !== "0") {

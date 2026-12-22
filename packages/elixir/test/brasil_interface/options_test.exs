@@ -30,8 +30,10 @@ defmodule BrasilInterface.OptionsTest do
     assert {:error, %Error{field: "nope"}} = Options.take("f", [nope: 1], schema)
     assert {:error, %Error{field: "obfuscate"}} = Options.take("f", [obfuscate: 1], schema)
 
-    assert {:error, %Error{rule: nil, message: "f: " <> _rest}} =
+    assert {:error, %Error{rule: "C-OPT-1", message: "f: " <> _rest}} =
              Options.take("f", [nope: 1], schema)
+
+    assert {:error, %Error{rule: "C-OPT-2"}} = Options.take("f", [obfuscate: 1], schema)
   end
 
   test "anything that is not a keyword list is invalid_argument naming options, and does not crash" do

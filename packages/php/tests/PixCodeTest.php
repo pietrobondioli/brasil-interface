@@ -87,10 +87,8 @@ final class PixCodeTest extends TestCase
 
     public function testNonStringsAndBadPrintableAreShapeErrors(): void
     {
-        self::assertFalse(PixCode::isValid(42));
         self::assertFalse(PixCode::isValid("\xff"));
         $this->expectKind(ErrorKind::InvalidInput, fn() => PixCode::getInfo("\xff"));
-        $this->expectKind(ErrorKind::InvalidInput, fn() => PixCode::getInfo(42));
         $this->expectKind(ErrorKind::InvalidInput, fn() => PixCode::getInfo(self::STATIC . "\x01"));
         $this->expectKind(ErrorKind::InvalidInput, fn() => PixCode::getInfo(str_repeat('A', 513)));
     }

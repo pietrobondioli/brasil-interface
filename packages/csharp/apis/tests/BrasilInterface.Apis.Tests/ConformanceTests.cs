@@ -125,10 +125,10 @@ public class ConformanceTests
         return JsonNode.DeepEquals(want2, got) ? null : $"want {want2}, got {got}";
     }
 
-    /// <summary>The C-ERR-3 fields: a message, a rule and a field that are null or present, and a field on every invalid_argument.</summary>
+    /// <summary>The C-ERR-3 fields: a message, a rule and a field, and a field on every invalid_argument.</summary>
     private static bool FiveFields(JsonNode? seen) =>
         seen is JsonObject e
-        && e.ContainsKey("rule") && e["rule"] is null
+        && e.ContainsKey("rule") && e["rule"] is not null
         && e.ContainsKey("field")
         && !string.IsNullOrEmpty(e["message"]?.GetValue<string>())
         && (e["kind"]?.GetValue<string>() != "invalid_argument" || e["field"] is not null);

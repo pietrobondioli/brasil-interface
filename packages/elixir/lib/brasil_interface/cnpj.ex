@@ -20,7 +20,7 @@ defmodule BrasilInterface.Cnpj do
   @type generate_option :: {:formatted, boolean()}
 
   @doc "Whether `value` is a valid CNPJ (cnpj.R1 to cnpj.R7). A bad value gives `false`."
-  @spec valid?(term()) :: boolean()
+  @spec valid?(String.t()) :: boolean()
   def valid?(value) do
     case canonical("cnpj.isValid", value) do
       {:ok, s} -> check_digits?(s)
@@ -29,13 +29,13 @@ defmodule BrasilInterface.Cnpj do
   end
 
   @doc "Return the mask `dd.ddd.ddd/dddd-dd`."
-  @spec format(term()) :: {:ok, String.t()} | {:error, Error.t()}
+  @spec format(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
   def format(value) do
     with {:ok, s} <- canonical("cnpj.format", value), do: {:ok, Digits.mask(@mask, s)}
   end
 
   @doc "Like `format/1`, raising on error."
-  @spec format!(term()) :: String.t()
+  @spec format!(String.t()) :: String.t()
   def format!(value) do
     value
     |> format()
@@ -43,11 +43,11 @@ defmodule BrasilInterface.Cnpj do
   end
 
   @doc "Return the 14-character canonical form."
-  @spec parse(term()) :: {:ok, String.t()} | {:error, Error.t()}
+  @spec parse(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
   def parse(value), do: canonical("cnpj.parse", value)
 
   @doc "Like `parse/1`, raising on error."
-  @spec parse!(term()) :: String.t()
+  @spec parse!(String.t()) :: String.t()
   def parse!(value) do
     value
     |> parse()
@@ -63,7 +63,7 @@ defmodule BrasilInterface.Cnpj do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, ~r/\A[0-9A-Z]{12}[0-9]{2}\z/)
+    do: Normalise.canonical(function, value, @separators, ~r/\A[0-9A-Z]{12}[0-9]{2}\z/, "cnpj.R1")
 
   defp check_digits?(s) do
     <<base::binary-size(12), dv1::binary-size(1), dv2::binary-size(1)>> = s

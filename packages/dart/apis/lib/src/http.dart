@@ -89,7 +89,7 @@ Client clientOf(
   String? userAgent,
 }) {
   if (timeout <= Duration.zero) {
-    throw badArgument(fn, 'timeout', 'timeout must be above 0');
+    throw badArgument(fn, 'timeout', 'C-NET-2', 'timeout must be above 0');
   }
   final url = baseUrl ?? defaultUrl;
   final root = Uri.tryParse(url);
@@ -102,12 +102,18 @@ Client clientOf(
     throw badArgument(
       fn,
       'baseUrl',
+      'C-NET-2',
       'baseUrl must be an absolute http or https URL',
     );
   }
   final agent = userAgent ?? 'brasil-interface/$version';
   if (!_agentText.hasMatch(agent)) {
-    throw badArgument(fn, 'userAgent', 'userAgent must be printable ASCII');
+    throw badArgument(
+      fn,
+      'userAgent',
+      'C-NET-2',
+      'userAgent must be printable ASCII',
+    );
   }
   return Client(
     fn: fn,
@@ -158,13 +164,23 @@ DateTime? _instantOf(RegExpMatch match, int thisYear) {
   return at.month == month && at.day == day ? at : null;
 }
 
-BrasilInterfaceApiException _error(ErrorKind kind, String fn, String message) {
-  return BrasilInterfaceApiException(kind, fn, '$fn: $message');
+BrasilInterfaceApiException _error(
+  ErrorKind kind,
+  String fn,
+  String rule,
+  String message,
+) {
+  return BrasilInterfaceApiException(kind, fn, '$fn: $message', rule: rule);
 }
 
 /// A reply body outside the shape the rules give (R12).
 BrasilInterfaceApiException mismatch(String fn) {
-  return _error(ErrorKind.upstream, fn, 'the reply has an unknown shape');
+  return _error(
+    ErrorKind.upstream,
+    fn,
+    'C-ERR-2',
+    'the reply has an unknown shape',
+  );
 }
 
 /// One request, with no retry. A 429 raises here; any other status comes back.
@@ -175,9 +191,9 @@ Future<Reply> _request(Client c, String path) async {
   } on BrasilInterfaceApiException {
     rethrow;
   } on TimeoutException {
-    throw _error(ErrorKind.timeout, c.fn, 'timeout');
+    throw _error(ErrorKind.timeout, c.fn, 'C-ERR-2', 'timeout');
   } on Object {
-    throw _error(ErrorKind.network, c.fn, 'network');
+    throw _error(ErrorKind.network, c.fn, 'C-ERR-2', 'network');
   } finally {
     http.close(force: true);
   }
@@ -197,6 +213,7 @@ Future<Reply> _exchange(HttpClient http, Client c, String path) async {
       ErrorKind.rateLimited,
       c.fn,
       '${c.fn}: HTTP 429',
+      rule: 'C-ERR-2',
       retryAfter: retryAfterOf(header),
     );
   }
@@ -217,7 +234,12 @@ Future<Reply> get(Client c, String path) async {
       if ((reply.status >= 200 && reply.status < 300) || reply.status == 404) {
         return reply;
       }
-      failure = _error(ErrorKind.upstream, c.fn, 'HTTP ${reply.status}');
+      failure = _error(
+        ErrorKind.upstream,
+        c.fn,
+        'C-ERR-2',
+        'HTTP ${reply.status}',
+      );
       if (!_retryStatus.contains(reply.status)) throw failure;
     } on BrasilInterfaceApiException catch (e) {
       if (e.kind != ErrorKind.network && e.kind != ErrorKind.timeout) rethrow;
@@ -242,7 +264,7 @@ Object? jsonOf(String text) {
 Future<Object?> getJson(Client c, String path) async {
   final reply = await get(c, path);
   if (reply.status == 404) {
-    throw _error(ErrorKind.notFound, c.fn, 'HTTP 404');
+    throw _error(ErrorKind.notFound, c.fn, 'C-ERR-2', 'HTTP 404');
   }
   return jsonOf(reply.text);
 }

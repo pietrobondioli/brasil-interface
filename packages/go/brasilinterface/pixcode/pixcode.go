@@ -53,10 +53,10 @@ func GetInfo(value string) (Info, error) {
 	const fn = "pixCode.getInfo"
 	info, crcOK, ok := read(value)
 	if !ok {
-		return Info{}, norm.Fail(brasilinterface.KindInvalidInput, fn, "", "value is not a Pix code")
+		return Info{}, norm.Fail(brasilinterface.KindInvalidInput, fn, "", "pixCode.R3", "value is not a Pix code")
 	}
 	if !crcOK {
-		return Info{}, norm.Fail(brasilinterface.KindInvalidCheckDigit, fn, "", "CRC does not match")
+		return Info{}, norm.Fail(brasilinterface.KindInvalidCheckDigit, fn, "", "pixCode.R30", "CRC does not match")
 	}
 	return info, nil
 }
@@ -74,7 +74,7 @@ func Build(input Input) (string, error) {
 		pix += tlv("02", *input.Description)
 	}
 	if field, msg := buildFault(input, txid, pix); msg != "" {
-		return "", norm.Fail(brasilinterface.KindInvalidArgument, fn, field, msg)
+		return "", norm.Fail(brasilinterface.KindInvalidArgument, fn, field, "pixCode.R34", msg)
 	}
 	body := tlv("00", "01") + tlv("26", pix) + tlv("52", "0000") + tlv("53", "986")
 	if input.Amount != nil {

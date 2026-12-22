@@ -44,6 +44,7 @@ public static class Currency
             throw new BrasilInterfaceException(
                 ErrorKind.InvalidInput,
                 function,
+                "currency.R1",
                 $"{function}: value is not an amount like 1234.5");
         }
 
@@ -144,7 +145,7 @@ public static class Currency
         Parts amount = AmountOf(fn, value);
         if (amount.Whole.Length > MaxDigits)
         {
-            throw new BrasilInterfaceException(ErrorKind.OutOfRange, fn, $"{fn}: value is one trillion or more");
+            throw new BrasilInterfaceException(ErrorKind.OutOfRange, fn, "currency.R16", $"{fn}: value is one trillion or more");
         }
 
         var parts = new List<string>();

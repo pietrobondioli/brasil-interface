@@ -19,7 +19,7 @@ class EvalTest < Minitest::Test
     response = run_line('{"fn":"voterId.isValid","args":["102345670388"],"options":{"mode":"loose"}}')
 
     assert_equal({"error" => {"kind" => "invalid_argument", "function" => "voterId.isValid",
-                              "message" => "voterId.isValid: mode must be one of permissive, strict", "rule" => nil,
+                              "message" => "voterId.isValid: mode must be one of permissive, strict", "rule" => "C-OPT-2",
                               "field" => "mode"}}, response)
   end
 

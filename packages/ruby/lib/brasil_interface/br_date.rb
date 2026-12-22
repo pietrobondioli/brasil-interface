@@ -22,7 +22,7 @@ module BrasilInterface
     def get_holidays(year, uf: nil)
       fn = "date.getHolidays"
       rows = rows_for(fn, uf)
-      raise Error.bad_argument(fn, "year", "year must be 1 to 9999") unless year.is_a?(Integer) && year.between?(1, 9999)
+      raise Error.bad_argument(fn, "year", "date.R16", "year must be 1 to 9999") unless year.is_a?(Integer) && year.between?(1, 9999)
 
       holidays = rows.filter_map do |row|
         date = date_of(row, year)
@@ -35,7 +35,7 @@ module BrasilInterface
     def rows_for(fn, uf)
       scope = uf.nil? ? "BR" : Normalise.uf(fn, uf)
       rows = Tables::DATE_HOLIDAYS.select { |row| row[0] == "BR" || row[0] == scope }
-      raise Error.new(:unsupported, fn, "#{fn}: the holidays of #{scope} are on hold") if rows.any? { |row| row[4] == "unsupported" }
+      raise Error.new(:unsupported, fn, "date.R7", "#{fn}: the holidays of #{scope} are on hold") if rows.any? { |row| row[4] == "unsupported" }
 
       rows.select { |row| row[4] == "holiday" }
     end

@@ -44,20 +44,20 @@ internal static class Http
         ClientOptions given = options ?? new ClientOptions();
         if (given.Timeout <= TimeSpan.Zero)
         {
-            throw BrasilInterfaceApiException.BadArgument(fn, "timeout", "timeout must be above 0");
+            throw BrasilInterfaceApiException.BadArgument(fn, "timeout", "C-NET-2", "timeout must be above 0");
         }
 
         // OriginalString, not Query: a bare ? or # leaves no query or fragment to read, and the path would be swallowed.
         Uri? baseUrl = given.BaseUrl;
         if (baseUrl is not null && (!baseUrl.IsAbsoluteUri || baseUrl.Scheme is not ("http" or "https") || baseUrl.Host.Length == 0 || baseUrl.Port == 0 || !UrlForm.IsMatch(baseUrl.OriginalString) || baseUrl.OriginalString.IndexOfAny(['?', '#']) >= 0))
         {
-            throw BrasilInterfaceApiException.BadArgument(fn, "baseUrl", "baseUrl must be an absolute http or https URL with a host and no ? or #");
+            throw BrasilInterfaceApiException.BadArgument(fn, "baseUrl", "C-NET-2", "baseUrl must be an absolute http or https URL with a host and no ? or #");
         }
 
         string agent = given.UserAgent ?? $"brasil-interface/{Version}";
         if (!AgentForm.IsMatch(agent))
         {
-            throw BrasilInterfaceApiException.BadArgument(fn, "userAgent", "userAgent must be printable ASCII");
+            throw BrasilInterfaceApiException.BadArgument(fn, "userAgent", "C-NET-2", "userAgent must be printable ASCII");
         }
 
         string root = baseUrl?.AbsoluteUri ?? defaultRoot;
@@ -141,7 +141,7 @@ internal static class Http
             {
                 // NonValidated gives the header as the server sent it; the typed RetryAfter would reformat some forms.
                 string header = response.Headers.NonValidated.TryGetValues("Retry-After", out var values) ? values.First() : "";
-                throw new BrasilInterfaceApiException(ApiErrorKind.RateLimited, client.Fn, $"{client.Fn}: HTTP 429", RetryAfterOf(header));
+                throw new BrasilInterfaceApiException(ApiErrorKind.RateLimited, client.Fn, "C-ERR-2", $"{client.Fn}: HTTP 429", RetryAfterOf(header));
             }
 
             string text = await response.Content.ReadAsStringAsync(cancel.Token).ConfigureAwait(false);
@@ -152,7 +152,7 @@ internal static class Http
             // The caller's own cancellation is not a timeout: it surfaces as OperationCanceledException.
             cancellationToken.ThrowIfCancellationRequested();
             ApiErrorKind kind = cancel.IsCancellationRequested ? ApiErrorKind.Timeout : ApiErrorKind.Network;
-            throw new BrasilInterfaceApiException(kind, client.Fn, $"{client.Fn}: {kind}", inner: e);
+            throw new BrasilInterfaceApiException(kind, client.Fn, "C-ERR-2", $"{client.Fn}: {kind}", inner: e);
         }
     }
 
@@ -170,7 +170,7 @@ internal static class Http
                     return reply;
                 }
 
-                failure = new BrasilInterfaceApiException(ApiErrorKind.Upstream, client.Fn, $"{client.Fn}: HTTP {reply.Status}");
+                failure = new BrasilInterfaceApiException(ApiErrorKind.Upstream, client.Fn, "C-ERR-2", $"{client.Fn}: HTTP {reply.Status}");
                 if (!RetryStatus.Contains(reply.Status))
                 {
                     throw failure;
@@ -210,7 +210,7 @@ internal static class Http
         Reply reply = await GetAsync(http, client, path, cancellationToken).ConfigureAwait(false);
         if (reply.Status == 404)
         {
-            throw new BrasilInterfaceApiException(ApiErrorKind.NotFound, client.Fn, $"{client.Fn}: HTTP 404");
+            throw new BrasilInterfaceApiException(ApiErrorKind.NotFound, client.Fn, "C-ERR-2", $"{client.Fn}: HTTP 404");
         }
 
         return JsonOf(reply.Text);

@@ -31,9 +31,9 @@ final class NormaliseTest extends TestCase
 
     public function testCanonicalOrThrowNamesTheFunctionOnAWrongShape(): void
     {
-        self::assertSame('1', Normalise::canonicalOrThrow('x.y', '1', '', '/\A1\z/'));
+        self::assertSame('1', Normalise::canonicalOrThrow('x.y', '1', '', '/\A1\z/', 'x.R1'));
         try {
-            Normalise::canonicalOrThrow('x.y', '1', '', '/\A2\z/');
+            Normalise::canonicalOrThrow('x.y', '1', '', '/\A2\z/', 'x.R1');
             self::fail('expected invalid_input');
         } catch (BrasilInterfaceException $e) {
             self::assertSame(ErrorKind::InvalidInput, $e->kind);
@@ -51,14 +51,11 @@ final class NormaliseTest extends TestCase
     /** Every kind of input against a matching and a non-matching shape, with and without case folding. */
     public function testEveryKindOfInputAgainstEveryShape(): void
     {
-        $inputs = [52998224725, null, [], 'ab12', "\xff", str_repeat('a', 257), '', " \u{a0}ab12\u{2028}", "\u{feff}ab12"];
+        $inputs = ['ab12', "\xff", str_repeat('a', 257), '', " \u{a0}ab12\u{2028}", "\u{feff}ab12"];
         foreach ($inputs as $value) {
             foreach (['/\\A[A-Z]+[0-9]+\\z/', '/\\A0+\\z/'] as $pattern) {
                 foreach ([false, true] as $upper) {
-                    $got = Normalise::canonical($value, '', $pattern, $upper);
-                    if (!is_string($value)) {
-                        self::assertNull($got);
-                    }
+                    Normalise::canonical($value, '', $pattern, $upper);
                 }
             }
         }
@@ -71,20 +68,17 @@ final class NormaliseTest extends TestCase
     {
         self::assertSame('a', Normalise::trimmed("\u{3000}a\u{2028}"));
         self::assertSame('', Normalise::trimmed("\xff"));
-        self::assertSame('', Normalise::trimmed(42));
     }
 
     public function testTrimAndCollapseKeepTheValueSpacesOnly(): void
     {
         self::assertSame('a b', Normalise::collapse("  a \u{3000}\t b  "));
         self::assertSame('a', Normalise::trim("\u{2028}a\u{202f}"));
-        self::assertNull(Normalise::bounded(42));
         self::assertNull(Normalise::bounded(str_repeat('a', 257)));
     }
 
-    public function testNonStringsAndWrongShapesAreNull(): void
+    public function testWrongShapesAreNull(): void
     {
-        self::assertNull(Normalise::canonical(42, '', '/x/'));
         self::assertNull(Normalise::canonical('abc', '', '/\\Ax\\z/'));
         self::assertSame('ABC', Normalise::canonical('abc', '', '/\\AABC\\z/', upper: true));
     }

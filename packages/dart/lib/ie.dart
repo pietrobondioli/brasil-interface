@@ -17,6 +17,7 @@ export 'package:brasil_interface/src/mode.dart';
 
 // SP only (ie.R2): 12 digits (commercial), or P and 12 digits (rural).
 final Shape _shape = Shape(
+  rule: 'ie.R2',
   separators: '.-/ ',
   upper: true,
   pattern: RegExp(r'^P?[0-9]{12}$'),
@@ -34,6 +35,7 @@ void _requireSupported(String fn, String uf) {
       ErrorKind.unsupported,
       fn,
       '$fn: only SP has rules',
+      rule: 'ie.R1',
     );
   }
 }

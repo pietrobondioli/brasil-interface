@@ -363,7 +363,7 @@ func TestOneRefusesBadShapes(t *testing.T) {
 
 func TestErrorValues(t *testing.T) {
 	t.Parallel()
-	err := client.Refuse("f", apis.KindInvalidArgument, "uf", "bad uf")
+	err := client.Refuse("f", apis.KindInvalidArgument, "uf", "C-NORM-9", "bad uf")
 	if err.Error() != "bad uf" || err.Function != "f" || err.Field != "uf" {
 		t.Errorf("Refuse = %+v", err)
 	}

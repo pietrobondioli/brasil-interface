@@ -31,11 +31,11 @@ fn value(c: char) -> u32 {
 }
 
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    let s = normalise(function, value, &SEPARATORS, true, &LENGTHS)?;
+    let s = normalise(function, value, &SEPARATORS, true, &LENGTHS, "cnpj.R1")?;
     if s.chars().skip(12).all(|c| c.is_ascii_digit()) {
         Ok(s)
     } else {
-        Err(invalid_input(function))
+        Err(invalid_input(function, "cnpj.R1"))
     }
 }
 

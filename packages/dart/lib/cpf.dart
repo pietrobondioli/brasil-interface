@@ -13,6 +13,7 @@ export 'package:brasil_interface/src/errors.dart'
     show BrasilInterfaceException, ErrorKind;
 
 final Shape _shape = Shape(
+  rule: 'cpf.R1',
   separators: ' .-',
   upper: false,
   pattern: RegExp(r'^[0-9]{11}$'),
@@ -41,6 +42,12 @@ bool _checkDigitsOk(String s) {
   final dv2 = mod11(weightedSum(s.substring(0, 10), _w2));
   return dv1 == valueAt(s, 9) && dv2 == valueAt(s, 10);
 }
+
+/// The rule of a wrong check digit: cpf.R4 when only DV2 is wrong, else cpf.R3.
+String _wrongDigitRule(String s) =>
+    mod11(weightedSum(s.substring(0, 9), _w1)) == valueAt(s, 9)
+    ? 'cpf.R4'
+    : 'cpf.R3';
 
 bool _valid(String s) => !allSame(s) && _checkDigitsOk(s);
 
@@ -87,13 +94,15 @@ CpfInfo getInfo(String value) {
       ErrorKind.invalidInput,
       'cpf.getInfo',
       'cpf.getInfo: all 11 digits are the same',
+      rule: 'cpf.R5',
     );
   }
   if (!_checkDigitsOk(s)) {
-    throw const BrasilInterfaceException(
+    throw BrasilInterfaceException(
       ErrorKind.invalidCheckDigit,
       'cpf.getInfo',
       'cpf.getInfo: check digits do not match',
+      rule: _wrongDigitRule(s),
     );
   }
   final region = s[8];

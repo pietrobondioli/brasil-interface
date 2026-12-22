@@ -6,7 +6,7 @@ import org.jspecify.annotations.Nullable;
 /** PIS and PASEP, the worker number (pis.R1 to pis.R9). Test data only. */
 public final class Pis {
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape(" .-", false, Pattern.compile("[0-9]{11}"));
+      new Normalise.Shape(" .-", false, Pattern.compile("[0-9]{11}"), "pis.R1");
   private static final String MASK = "ddd.ddddd.dd-d";
   private static final int[] W = {3, 2, 9, 8, 7, 6, 5, 4, 3, 2};
 
@@ -18,6 +18,11 @@ public final class Pis {
 
     private GenerateOptions(boolean formatted) {
       this.formatted = formatted;
+    }
+
+    /** Options with only {@code formatted} set to true. */
+    public static GenerateOptions formatted() {
+      return builder().formatted(true).build();
     }
 
     /** A builder with every option at its default. */

@@ -77,3 +77,20 @@ func TestGenerateRedrawsAnAllSameNumber(t *testing.T) {
 		t.Fatalf("GenerateFrom = %q, want 52998224725", got)
 	}
 }
+
+func TestGetInfoNamesTheFirstWrongCheckDigit(t *testing.T) {
+	t.Parallel()
+	_, err := cpf.GetInfo("52998224735")
+	if !errors.Is(err, brasilinterface.ErrInvalidCheckDigit) || rule(err) != "cpf.R3" {
+		t.Fatalf("GetInfo(wrong DV1) error = %v, want invalid_check_digit with cpf.R3", err)
+	}
+}
+
+// rule is the rule id of a library error, or "" for another error.
+func rule(err error) string {
+	var e *brasilinterface.Error
+	if errors.As(err, &e) {
+		return e.Rule
+	}
+	return ""
+}

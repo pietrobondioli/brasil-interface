@@ -8,7 +8,7 @@ import org.jspecify.annotations.Nullable;
 /** CPF, the Receita Federal number of a natural person (cpf.R1 to cpf.R11). Test data only. */
 public final class Cpf {
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape(" .-", false, Pattern.compile("[0-9]{11}"));
+      new Normalise.Shape(" .-", false, Pattern.compile("[0-9]{11}"), "cpf.R1");
   private static final String MASK = "ddd.ddd.ddd-dd";
   private static final int[] W1 = {10, 9, 8, 7, 6, 5, 4, 3, 2};
   private static final int[] W2 = {11, 10, 9, 8, 7, 6, 5, 4, 3, 2};
@@ -21,6 +21,11 @@ public final class Cpf {
 
     private FormatOptions(boolean obfuscate) {
       this.obfuscate = obfuscate;
+    }
+
+    /** Options with only {@code obfuscate} set to true (cpf.R8). */
+    public static FormatOptions obfuscate() {
+      return builder().obfuscate(true).build();
     }
 
     /** A builder with every option at its default. */
@@ -53,6 +58,11 @@ public final class Cpf {
 
     private GenerateOptions(boolean formatted) {
       this.formatted = formatted;
+    }
+
+    /** Options with only {@code formatted} set to true (cpf.R10). */
+    public static GenerateOptions formatted() {
+      return builder().formatted(true).build();
     }
 
     /** A builder with every option at its default. */
@@ -130,11 +140,14 @@ public final class Cpf {
     String s = Normalise.require("cpf.getInfo", value, SHAPE);
     if (Digits.allSame(s)) {
       throw new BrasilInterfaceException(
-          ErrorKind.INVALID_INPUT, "cpf.getInfo", "cpf.getInfo: all digits are the same");
+          ErrorKind.INVALID_INPUT, "cpf.getInfo", "cpf.R5", "cpf.getInfo: all digits are the same");
     }
     if (!checkDigitsOk(s)) {
       throw new BrasilInterfaceException(
-          ErrorKind.INVALID_CHECK_DIGIT, "cpf.getInfo", "cpf.getInfo: check digits do not match");
+          ErrorKind.INVALID_CHECK_DIGIT,
+          "cpf.getInfo",
+          wrongDigitRule(s),
+          "cpf.getInfo: check digits do not match");
     }
     String region = String.valueOf(s.charAt(8));
     return new CpfInfo(region, Objects.requireNonNull(Data.CPF_REGIONS.get(region)));
@@ -143,6 +156,12 @@ public final class Cpf {
   /** Check digits match (R3, R4) and the digits are not all the same (R5). */
   private static boolean valid(String s) {
     return !Digits.allSame(s) && checkDigitsOk(s);
+  }
+
+  /** The rule a wrong check digit breaks: cpf.R3 for the first, cpf.R4 for the second. */
+  private static String wrongDigitRule(String s) {
+    int dv1 = Digits.mod11(Digits.weightedSum(s, 0, W1));
+    return dv1 == Digits.value(s.charAt(9)) ? "cpf.R4" : "cpf.R3";
   }
 
   private static boolean checkDigitsOk(String s) {

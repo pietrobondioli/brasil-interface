@@ -62,3 +62,13 @@ def test_get_info_rejects_bad_check_digit() -> None:
     with pytest.raises(BrasilInterfaceError) as ctx:
         cpf.get_info("52998224726")
     assert ctx.value.kind == ErrorKind.INVALID_CHECK_DIGIT
+
+
+def test_get_info_names_the_check_digit_that_is_wrong() -> None:
+    """DV1 wrong is cpf.R3; DV2 wrong is cpf.R4 (both come from the same check)."""
+    with pytest.raises(BrasilInterfaceError) as first:
+        cpf.get_info("52998224735")
+    assert first.value.rule == "cpf.R3"
+    with pytest.raises(BrasilInterfaceError) as second:
+        cpf.get_info("52998224726")
+    assert second.value.rule == "cpf.R4"

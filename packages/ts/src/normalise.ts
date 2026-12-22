@@ -8,6 +8,8 @@ export interface Shape {
   readonly upper: boolean;
   /** The canonical form, checked after folding. Use `[0-9]` for digits (C-NORM-4). */
   readonly pattern: RegExp;
+  /** The domain's shape rule, e.g. `cpf.R1`, given on `invalid_input`. */
+  readonly rule: string;
 }
 
 const MAX_CODE_POINTS = 256; // C-NORM-8
@@ -57,7 +59,9 @@ export function canonical(value: unknown, shape: Shape): string | undefined {
 export function canonicalOrThrow(fn: string, value: unknown, shape: Shape): string {
   const s = canonical(value, shape);
   if (s === undefined) {
-    throw new BrasilInterfaceError("invalid_input", fn, `${fn}: value has the wrong shape`);
+    throw new BrasilInterfaceError("invalid_input", fn, `${fn}: value has the wrong shape`, {
+      rule: shape.rule,
+    });
   }
   return s;
 }

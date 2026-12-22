@@ -225,7 +225,7 @@ Map<String, String>? _pixTemplate(Map<String, String> root) {
 
 /// `field` of [build] is wrong (R34).
 BrasilInterfaceException _badField(String field) =>
-    badArgument('pixCode.build', field, 'bad $field');
+    badArgument('pixCode.build', field, 'pixCode.R34', 'bad $field');
 
 /// Whether [value] is a Pix code whose CRC matches. Never throws for a bad
 /// value.
@@ -241,6 +241,7 @@ PixCodeInfo getInfo(String value) {
       ErrorKind.invalidInput,
       fn,
       '$fn: value is not a Pix code',
+      rule: 'pixCode.R3',
     );
   }
   if (!reading.crcOk) {
@@ -248,6 +249,7 @@ PixCodeInfo getInfo(String value) {
       ErrorKind.invalidCheckDigit,
       fn,
       '$fn: the CRC does not match',
+      rule: 'pixCode.R30',
     );
   }
   return reading.info;

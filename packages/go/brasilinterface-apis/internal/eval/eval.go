@@ -29,6 +29,7 @@ type request struct {
 // invalidArgError is a value the JSON boundary refuses: invalid_argument, naming field (C-OPT-1).
 type invalidArgError struct {
 	field   string
+	rule    string
 	message string
 }
 
@@ -44,11 +45,11 @@ func checkOptions(fn string, raw json.RawMessage) (map[string]any, error) {
 	}
 	var o map[string]any
 	if err := json.Unmarshal(raw, &o); err != nil || o == nil {
-		return nil, invalidArgError{field: "options", message: "options is not a JSON object"}
+		return nil, invalidArgError{field: "options", rule: "C-OPT-1", message: "options is not a JSON object"}
 	}
 	for _, key := range slices.Sorted(maps.Keys(o)) {
 		if !slices.Contains(optionKeys[fn], key) {
-			return nil, invalidArgError{field: key, message: "unknown option"}
+			return nil, invalidArgError{field: key, rule: "C-OPT-1", message: "unknown option"}
 		}
 	}
 	return o, nil
@@ -96,7 +97,7 @@ func respond(line []byte, reg map[string]entry) (resp map[string]any) {
 	}
 	var refused invalidArgError
 	if errors.As(err, &refused) {
-		err = client.Refuse(req.Fn, apis.KindInvalidArgument, refused.field, refused.Error())
+		err = client.Refuse(req.Fn, apis.KindInvalidArgument, refused.field, refused.rule, refused.Error())
 	}
 	var lib *apis.Error
 	switch {

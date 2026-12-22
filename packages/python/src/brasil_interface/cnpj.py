@@ -25,6 +25,7 @@ __all__ = [
 _SHAPE: Final = Shape(
     separators=" ./-",
     pattern=re.compile(r"[0-9A-Z]{12}[0-9]{2}"),
+    rule="cnpj.R1",
     upper=True,
 )
 _MASK: Final = "dd.ddd.ddd/dddd-dd"

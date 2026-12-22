@@ -36,6 +36,7 @@ const cases: Case[] = readdirSync(DIR)
   .filter((c) => c.expect.property === undefined);
 
 const NOT_EMPTY = /./u;
+const RULE = /^(?:[A-Za-z]+\.R\d+|C-[A-Z]+-\d+)$/u;
 
 /** The response run.py accepts for a case. */
 function wanted(c: Case): unknown {
@@ -43,7 +44,7 @@ function wanted(c: Case): unknown {
     const { kind } = c.expect.error;
     const field: unknown = kind === "invalid_argument" ? expect.stringMatching(NOT_EMPTY) : null;
     const message: unknown = expect.stringMatching(new RegExp(`^${c.fn}: .`, "u"));
-    return { error: { kind, function: c.fn, message, rule: null, field } };
+    return { error: { kind, function: c.fn, message, rule: expect.stringMatching(RULE), field } };
   }
   if (c.expect.matches !== undefined) {
     return { returns: expect.stringMatching(new RegExp(`^(?:${c.expect.matches})$`, "u")) };

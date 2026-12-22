@@ -8,7 +8,7 @@ import org.jspecify.annotations.Nullable;
  */
 public final class Cnpj {
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape(" ./-", true, Pattern.compile("[0-9A-Z]{12}[0-9]{2}"));
+      new Normalise.Shape(" ./-", true, Pattern.compile("[0-9A-Z]{12}[0-9]{2}"), "cnpj.R1");
   private static final String MASK = "dd.ddd.ddd/dddd-dd";
   private static final int[] W1 = {5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2};
   private static final int[] W2 = {6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2};
@@ -21,6 +21,11 @@ public final class Cnpj {
 
     private GenerateOptions(boolean formatted) {
       this.formatted = formatted;
+    }
+
+    /** Options with only {@code formatted} set to true. */
+    public static GenerateOptions formatted() {
+      return builder().formatted(true).build();
     }
 
     /** A builder with every option at its default. */

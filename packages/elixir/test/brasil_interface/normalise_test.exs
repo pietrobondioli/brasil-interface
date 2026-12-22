@@ -5,7 +5,7 @@ defmodule BrasilInterface.NormaliseTest do
 
   @digits ~r/\A[0-9]{11}\z/
 
-  defp canonical(value), do: Normalise.canonical("test.fn", value, " .-", @digits)
+  defp canonical(value), do: Normalise.canonical("test.fn", value, " .-", @digits, "test.R1")
 
   test "trims the White_Space set but not U+FEFF" do
     assert canonical("　  52998224725\u0085") == {:ok, "52998224725"}

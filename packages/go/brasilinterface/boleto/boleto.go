@@ -22,9 +22,19 @@ const (
 
 var (
 	// shape is a barcode or a payment line; separators are removed first (boleto.R2).
-	shape = norm.Shape{Separators: " .-", Alphabet: check.Decimal, Lengths: []int{barcodeLen, bankLineLen, slipLineLen}}
+	shape = &norm.Shape{
+		Separators: " .-",
+		Alphabet:   check.Decimal,
+		Lengths:    []int{barcodeLen, bankLineLen, slipLineLen},
+		Rule:       "boleto.R1",
+	}
 	// barcodeShape is a barcode only (boleto.R15).
-	barcodeShape = norm.Shape{Separators: " .-", Alphabet: check.Decimal, Lengths: []int{barcodeLen}}
+	barcodeShape = &norm.Shape{
+		Separators: " .-",
+		Alphabet:   check.Decimal,
+		Lengths:    []int{barcodeLen},
+		Rule:       "boleto.R15",
+	}
 	// base is factor 0 (boleto.R13), and restart the day the factor went back to 1000 (boleto.R19).
 	base    = calendar.Day(1997, 10, 7)
 	restart = calendar.Day(2025, 2, 22)
@@ -84,7 +94,9 @@ func GetInfo(value string, opts ...GetInfoOption) (Info, error) {
 		return Info{}, err
 	}
 	if !dvOK {
-		return Info{}, norm.Fail(brasilinterface.KindInvalidCheckDigit, fn, "", "check digits do not match")
+		return Info{}, norm.Fail(
+			brasilinterface.KindInvalidCheckDigit, fn, "", "boleto.R14", "check digits do not match",
+		)
 	}
 	if barcode[0] == '8' {
 		return slipInfo(barcode), nil
@@ -99,7 +111,9 @@ func firstDayOf(asOf *string) (int64, error) {
 	}
 	day, ok := calendar.Parse(*asOf)
 	if !ok {
-		return 0, norm.Fail(brasilinterface.KindInvalidArgument, "boleto.getInfo", "asOf", "asOf is not an ISO date")
+		return 0, norm.Fail(
+			brasilinterface.KindInvalidArgument, "boleto.getInfo", "asOf", "boleto.R23", "asOf is not an ISO date",
+		)
 	}
 	return day - cycle/2 + 1, nil
 }
@@ -107,7 +121,9 @@ func firstDayOf(asOf *string) (int64, error) {
 // bankInfo is the fields of a bancário barcode (boleto.R16 to R18).
 func bankInfo(fn, barcode string, firstDay int64) (Info, error) {
 	if barcode[:3] == "988" {
-		return Info{}, norm.Fail(brasilinterface.KindUnsupported, fn, "", "the fields of bank 988 are on hold")
+		return Info{}, norm.Fail(
+			brasilinterface.KindUnsupported, fn, "", "boleto.R17", "the fields of bank 988 are on hold",
+		)
 	}
 	due, err := dueDate(fn, barcode[5:9], firstDay)
 	if err != nil {
@@ -133,7 +149,7 @@ func read(fn, value string) (barcode string, dvOK bool, err error) {
 	}
 	isSlip := s[0] == '8'
 	if !wellFormed(len(s), isSlip) || (isSlip && (s[2] < '6' || s[2] > '9')) {
-		return "", false, norm.Fail(brasilinterface.KindInvalidInput, fn, "", "value has the wrong shape")
+		return "", false, norm.Fail(brasilinterface.KindInvalidInput, fn, "", "boleto.R1", "value has the wrong shape")
 	}
 	digitRule := digitRuleFor(isSlip, s[2])
 	barcode, lineOK := barcodeOf(s, digitRule)
@@ -200,13 +216,18 @@ func dueDate(fn, factorText string, firstDay int64) (*string, error) {
 		var none *string // a barcode with no due date has none (boleto.R18)
 		return none, nil
 	case factor < 1000:
-		return nil, norm.Fail(brasilinterface.KindInvalidInput, fn, "", "due-date factor is 0001 to 0999")
+		return nil, norm.Fail(brasilinterface.KindInvalidInput, fn, "", "boleto.R20", "due-date factor is 0001 to 0999")
 	}
 	day := firstDay + euclid(int64(factor)-(firstDay-base), cycle)
 	iso, ok := calendar.ISO(day)
 	if !ok {
-		return nil, norm.Fail(brasilinterface.KindInvalidArgument, fn, "asOf",
-			"asOf puts the due date outside years 0001 to 9999")
+		return nil, norm.Fail(
+			brasilinterface.KindInvalidArgument,
+			fn,
+			"asOf",
+			"boleto.R19",
+			"asOf puts the due date outside years 0001 to 9999",
+		)
 	}
 	return &iso, nil
 }

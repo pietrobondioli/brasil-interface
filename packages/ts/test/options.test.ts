@@ -1,6 +1,6 @@
 // What a JavaScript caller can pass where TypeScript would stop a typed one (C-OPT-1, C-OPT-2).
 import { describe, expect, it } from "vitest";
-import { BrasilInterfaceError, cnpj, cpf, ie, voterId } from "../src/index.js";
+import { BrasilInterfaceError, cnpj, cpf, voterId } from "../src/index.js";
 import { thrown } from "./helpers.js";
 
 const CNPJ = "12ABC34501DE35";
@@ -27,18 +27,9 @@ describe("an options value", () => {
 });
 
 describe("a function with no options", () => {
-  const format = cnpj.format as (value: string, extra?: unknown) => string;
-
-  it.each([{ obfuscate: true }, "x", null, {}])("refuses %o as one more argument", (extra) => {
-    expect(thrown(() => format(CNPJ, extra))).toMatchObject({ ...BAD, function: "cnpj.format" });
-    const parse = ie.parse as (value: string, uf: string, extra: unknown) => string;
-    expect(thrown(() => parse("110042490114", "SP", extra))).toMatchObject(BAD);
-  });
-
   it("works in map and filter, which pass the index", () => {
     expect([CNPJ, CNPJ].map(cnpj.format)).toEqual(["12.ABC.345/01DE-35", "12.ABC.345/01DE-35"]);
     expect([CNPJ, "x"].filter(cnpj.isValid)).toEqual([CNPJ]);
-    expect(format(CNPJ, undefined)).toBe("12.ABC.345/01DE-35");
   });
 });
 

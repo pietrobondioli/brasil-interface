@@ -60,15 +60,16 @@ defmodule BrasilInterface.Boleto do
   @type option :: {:as_of, String.t() | nil}
 
   @doc "Whether `value` is a boleto or payment line whose check digits match (boleto.R4 to R12)."
-  @spec valid?(term()) :: boolean()
+  @spec valid?(String.t()) :: boolean()
   def valid?(value), do: match?({:ok, %{digits_ok: true}}, read(value))
 
   @doc "The 44-digit barcode of a value (boleto.R15). No check digit is checked."
-  @spec parse(term()) :: {:ok, String.t()} | {:error, Error.t()}
-  def parse(value), do: Normalise.canonical("boleto.parse", value, @separators, @barcode)
+  @spec parse(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
+  def parse(value),
+    do: Normalise.canonical("boleto.parse", value, @separators, @barcode, "boleto.R15")
 
   @doc "Like `parse/1`, raising on error."
-  @spec parse!(term()) :: String.t()
+  @spec parse!(String.t()) :: String.t()
   def parse!(value) do
     value
     |> parse()
@@ -76,7 +77,7 @@ defmodule BrasilInterface.Boleto do
   end
 
   @doc "The fields of a valid boleto. `as_of` is an ISO date that centres the due-date window."
-  @spec get_info(term(), [option()]) :: {:ok, Info.t()} | {:error, Error.t()}
+  @spec get_info(String.t(), [option()]) :: {:ok, Info.t()} | {:error, Error.t()}
   def get_info(value, opts \\ []) do
     with {:ok, %{as_of: as_of}} <- Options.take("boleto.getInfo", opts, as_of: {:any, nil}),
          {:ok, from} <- window_start(as_of),
@@ -87,7 +88,7 @@ defmodule BrasilInterface.Boleto do
   end
 
   @doc "Like `get_info/2`, raising on error."
-  @spec get_info!(term(), [option()]) :: Info.t()
+  @spec get_info!(String.t(), [option()]) :: Info.t()
   def get_info!(value, opts \\ []) do
     value
     |> get_info(opts)
@@ -96,7 +97,7 @@ defmodule BrasilInterface.Boleto do
 
   # The barcode of a value and whether its check digits match (boleto.R4 to R10).
   defp read(value) do
-    case Normalise.canonical("boleto.isValid", value, @separators, @shape) do
+    case Normalise.canonical("boleto.isValid", value, @separators, @shape, "boleto.R1") do
       {:ok, s} -> {:ok, reading(s)}
       {:error, _error} -> {:error, :shape}
     end
@@ -104,13 +105,18 @@ defmodule BrasilInterface.Boleto do
 
   defp readable(value) do
     case read(value) do
-      {:ok, reading} -> {:ok, reading}
-      {:error, :shape} -> fail(:invalid_input, "value is not a barcode or a payment line")
+      {:ok, reading} ->
+        {:ok, reading}
+
+      {:error, :shape} ->
+        fail(:invalid_input, "boleto.R14", "value is not a barcode or a payment line")
     end
   end
 
   defp check_digits(%{digits_ok: true}), do: :ok
-  defp check_digits(_reading), do: fail(:invalid_check_digit, "check digits do not match")
+
+  defp check_digits(_reading),
+    do: fail(:invalid_check_digit, "boleto.R14", "check digits do not match")
 
   defp reading(s) do
     barcode = barcode_of(s)
@@ -226,7 +232,7 @@ defmodule BrasilInterface.Boleto do
 
   defp bank_info(barcode, from) do
     if String.slice(barcode, 0, 3) == "988",
-      do: fail(:unsupported, "the fields of bank 988 are on hold"),
+      do: fail(:unsupported, "boleto.R17", "the fields of bank 988 are on hold"),
       else: bank_fields(barcode, from)
   end
 
@@ -259,14 +265,14 @@ defmodule BrasilInterface.Boleto do
   defp due_date(0, _from), do: {:ok, nil}
 
   defp due_date(factor, _from) when factor < 1000,
-    do: fail(:invalid_input, "the due-date factor is not 0000 or 1000 to 9999")
+    do: fail(:invalid_input, "boleto.R20", "the due-date factor is not 0000 or 1000 to 9999")
 
   defp due_date(factor, from) do
     day = from + Integer.mod(factor - (from - @base), @cycle)
 
     if IsoDate.in_range?(day),
       do: {:ok, IsoDate.iso(day)},
-      else: bad_as_of("asOf puts the due date outside years 0001 to 9999")
+      else: bad_as_of("boleto.R19", "asOf puts the due date outside years 0001 to 9999")
   end
 
   # The first day of the window a due date is in: around `as_of`, or the last known cycle (R19).
@@ -274,16 +280,16 @@ defmodule BrasilInterface.Boleto do
 
   defp window_start(as_of) do
     case IsoDate.parse_day(as_of) do
-      nil -> bad_as_of("asOf is not an ISO date")
+      nil -> bad_as_of("boleto.R23", "asOf is not an ISO date")
       day -> {:ok, day - div(@cycle, 2) + 1}
     end
   end
 
-  defp fail(kind, message) do
-    {:error, Error.new(kind, "boleto.getInfo", "boleto.getInfo: " <> message)}
+  defp fail(kind, rule, message) do
+    {:error, Error.new(kind, "boleto.getInfo", "boleto.getInfo: " <> message, rule)}
   end
 
-  defp bad_as_of(message) do
-    {:error, Error.bad_argument("boleto.getInfo", "asOf", "boleto.getInfo: " <> message)}
+  defp bad_as_of(rule, message) do
+    {:error, Error.bad_argument("boleto.getInfo", "asOf", rule, "boleto.getInfo: " <> message)}
   end
 end

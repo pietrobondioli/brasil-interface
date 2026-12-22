@@ -22,7 +22,13 @@ enum ErrorKind {
 /// The one error type of this package (C-ERR-4).
 class BrasilInterfaceException implements Exception {
   /// Creates an error of [kind] raised by [function].
-  const new(this.kind, this.function, this.message, {this.rule, this.field});
+  const new(
+    this.kind,
+    this.function,
+    this.message, {
+    required this.rule,
+    this.field,
+  });
 
   /// The kind, from the closed set (C-ERR-1).
   final ErrorKind kind;
@@ -33,8 +39,8 @@ class BrasilInterfaceException implements Exception {
   /// English text for developers. Not tested.
   final String message;
 
-  /// The id of the spec rule that failed, or null when the error does not say.
-  final String? rule;
+  /// The id of the spec rule that failed (C-ERR-3).
+  final String rule;
 
   /// On `invalidArgument`, the spec name of the argument, option or record
   /// field that is wrong (C-ERR-3).
@@ -47,10 +53,15 @@ class BrasilInterfaceException implements Exception {
 
 /// The error for a bad argument, option or record field (C-ERR-4). [field] is
 /// the spec name of it.
-BrasilInterfaceException badArgument(String fn, String field, String message) =>
-    BrasilInterfaceException(
-      ErrorKind.invalidArgument,
-      fn,
-      '$fn: $message',
-      field: field,
-    );
+BrasilInterfaceException badArgument(
+  String fn,
+  String field,
+  String rule,
+  String message,
+) => BrasilInterfaceException(
+  ErrorKind.invalidArgument,
+  fn,
+  '$fn: $message',
+  rule: rule,
+  field: field,
+);

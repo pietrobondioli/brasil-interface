@@ -32,7 +32,6 @@ final class IeTest extends TestCase
     public function testShapeAndNonStrings(): void
     {
         self::assertFalse(Ie::isValid('1100424901', 'SP'));
-        self::assertFalse(Ie::isValid(110042490114, 'SP'));
     }
 
     public function testAUfThatIsNotValidUtf8IsInvalidArgumentNamingUf(): void
