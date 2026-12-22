@@ -1,6 +1,6 @@
 # RG (`rg`)
 
-> Catalog (generated, do not edit): family `check-digit-documents` · `rg.format` (consensus, cited, no contract yet), `rg.generate` (consensus, cited, no contract yet), `rg.isValid` (consensus, cited, no contract yet), `rg.parse` (consensus, cited, no contract yet)
+> Catalog (generated, do not edit): family `check-digit-documents` · `rg.format` (consensus, cited), `rg.generate` (consensus, cited), `rg.isValid` (consensus, cited), `rg.parse` (consensus, cited)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 

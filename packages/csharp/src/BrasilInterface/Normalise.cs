@@ -12,7 +12,8 @@ internal static class Normalise
 
     /// <summary>
     /// The canonical form of <paramref name="value"/>, or null when it is null, longer than 256 code
-    /// points (counted before trim), or does not match the shape. Never throws.
+    /// points (counted before trim), or does not match the shape. An empty <c>Lengths</c> allows any length.
+    /// Never throws.
     /// </summary>
     internal static string? Canonical(string? value, Shape shape)
     {
@@ -31,7 +32,7 @@ internal static class Normalise
         }
 
         string s = sb.ToString();
-        if (Array.IndexOf(shape.Lengths, s.Length) < 0)
+        if (shape.Lengths.Length > 0 && Array.IndexOf(shape.Lengths, s.Length) < 0)
         {
             return null;
         }

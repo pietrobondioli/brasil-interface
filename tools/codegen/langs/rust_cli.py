@@ -53,15 +53,17 @@ def kind_of(t: str) -> str:
     return KINDS.get(t, "Text")
 
 
-def option_lines(o: Option) -> list[str]:
-    """Return the OptionSpec literal of one option, one field per line."""
+def option_lines(o: Option, *, negated: bool = False) -> list[str]:
+    """Return the OptionSpec literal of one option, one field per line. A negated bool is `--no-<name>`."""
     default = "" if o.default is None else str(o.default).lower() if o.type == "bool" else str(o.default)
     choices = ", ".join(rs(c) for c in o.enum_values)
+    cli = ("no-" if negated else "") + names.kebab(o.name)
+    kind = "Unset" if negated else kind_of(o.type)
     return [
         "OptionSpec {",
-        f"    cli: {rs(names.kebab(o.name))},",
+        f"    cli: {rs(cli)},",
         f"    json: {rs(names.camel(o.name))},",
-        f"    kind: Kind::{kind_of(o.type)},",
+        f"    kind: Kind::{kind},",
         f"    choices: &[{choices}],",
         f"    default: {rs(default)},",
         "},",
@@ -72,6 +74,11 @@ def param_lines(f: Function) -> list[str]:
     """Return the `params` field of a CommandSpec."""
     items = [f'("{p["name"]}", Kind::{kind_of(p["type"])})' for p in f.params]
     return rust.fit("params: &[", items, "],", ARRAY_WIDTH)
+
+
+def option_specs(f: Function) -> list[tuple[Option, bool]]:
+    """Return each OptionSpec of a function: a bool also gets its `--no-` form, negated True."""
+    return [(o, negated) for o in f.options for negated in ((False, True) if o.type == "bool" else (False,))]
 
 
 def command_lines(f: Function, cli_domain: str, cli_op: str, prov: str) -> list[str]:
@@ -93,15 +100,16 @@ def command_lines(f: Function, cli_domain: str, cli_op: str, prov: str) -> list[
         f"    help: {rs(help_text)},",
         f"    mcp_tool: {rs(f.mcp_tool)},",
     ]
-    if len(f.options) == 1:
+    specs = option_specs(f)
+    if len(specs) == 1:
         # rustfmt writes a single element on the `&[` line.
-        body = option_lines(f.options[0])
+        body = option_lines(specs[0][0], negated=specs[0][1])
         lines.append("    options: &[" + body[0])
         lines += ["    " + line for line in body[1:-1]]
         lines.append("    }],")
-    elif f.options:
+    elif specs:
         lines.append("    options: &[")
-        lines += ["        " + line for o in f.options for line in option_lines(o)]
+        lines += ["        " + line for o, negated in specs for line in option_lines(o, negated=negated)]
         lines.append("    ],")
     else:
         lines.append("    options: &[],")
@@ -121,6 +129,8 @@ def option_value(m: str, f: Function, o: Option) -> list[str]:
             "};",
         ]
     if o.type == "bool":
+        if o.default is True:
+            return [f'let {var} = request.flag_or("{o.name}", true)?;']
         return [f'let {var} = request.flag("{o.name}")?;']
     if o.name == "timeout":
         return [f'let {var} = request.seconds("{o.name}")?;']
@@ -279,6 +289,7 @@ def header_lines(domains: list[Domain]) -> list[str]:
         "    Int,",
         "    Record,",
         "    Flag,",
+        "    Unset,",
         "}",
         "",
         "/// One option of a command. `json` is the spec name (C-NAME-5). `choices` is empty when any value goes.",

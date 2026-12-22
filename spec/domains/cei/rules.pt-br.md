@@ -1,6 +1,6 @@
 # CEI (`cei`)
 
-> Catálogo (gerado, não editar): família `check-digit-documents` · `cei.format` (consensus, cited, ainda sem contrato), `cei.isValid` (consensus, cited, ainda sem contrato), `cei.parse` (consensus, cited, ainda sem contrato)
+> Catálogo (gerado, não editar): família `check-digit-documents` · `cei.format` (consensus, cited), `cei.isValid` (consensus, cited), `cei.parse` (consensus, cited)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

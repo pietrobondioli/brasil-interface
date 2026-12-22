@@ -7,8 +7,11 @@ declare(strict_types=1);
 namespace BrasilInterface\Generated;
 
 use BrasilInterface\Boleto;
+use BrasilInterface\Caepf;
+use BrasilInterface\Cei;
 use BrasilInterface\Cep;
 use BrasilInterface\Cnh;
+use BrasilInterface\Cno;
 use BrasilInterface\Cnpj;
 use BrasilInterface\Cpf;
 use BrasilInterface\Currency;
@@ -22,6 +25,7 @@ use BrasilInterface\Phone;
 use BrasilInterface\Pis;
 use BrasilInterface\PixCode;
 use BrasilInterface\Renavam;
+use BrasilInterface\Rg;
 use BrasilInterface\VoterId;
 
 final class Registry
@@ -36,12 +40,21 @@ final class Registry
             'boleto.isValid' => Boleto::isValid(self::argText('boleto.isValid', 'value', $args[0])),
             'boleto.parse' => Boleto::parse(self::argText('boleto.parse', 'value', $args[0])),
             'boleto.getInfo' => Boleto::getInfo(self::argText('boleto.getInfo', 'value', $args[0]), asOf: self::optionalText('boleto.getInfo', $options, 'asOf', null)),
+            'caepf.isValid' => Caepf::isValid(self::argText('caepf.isValid', 'value', $args[0])),
+            'caepf.format' => Caepf::format(self::argText('caepf.format', 'value', $args[0])),
+            'caepf.parse' => Caepf::parse(self::argText('caepf.parse', 'value', $args[0])),
+            'cei.isValid' => Cei::isValid(self::argText('cei.isValid', 'value', $args[0])),
+            'cei.format' => Cei::format(self::argText('cei.format', 'value', $args[0])),
+            'cei.parse' => Cei::parse(self::argText('cei.parse', 'value', $args[0])),
             'cep.isValid' => Cep::isValid(self::argText('cep.isValid', 'value', $args[0])),
             'cep.format' => Cep::format(self::argText('cep.format', 'value', $args[0])),
             'cep.generate' => Cep::generate(formatted: self::flag('cep.generate', $options, 'formatted', false)),
             'cnh.isValid' => Cnh::isValid(self::argText('cnh.isValid', 'value', $args[0])),
             'cnh.parse' => Cnh::parse(self::argText('cnh.parse', 'value', $args[0])),
             'cnh.generate' => Cnh::generate(),
+            'cno.isValid' => Cno::isValid(self::argText('cno.isValid', 'value', $args[0])),
+            'cno.format' => Cno::format(self::argText('cno.format', 'value', $args[0])),
+            'cno.parse' => Cno::parse(self::argText('cno.parse', 'value', $args[0])),
             'cnpj.isValid' => Cnpj::isValid(self::argText('cnpj.isValid', 'value', $args[0])),
             'cnpj.format' => Cnpj::format(self::argText('cnpj.format', 'value', $args[0])),
             'cnpj.parse' => Cnpj::parse(self::argText('cnpj.parse', 'value', $args[0])),
@@ -82,6 +95,10 @@ final class Registry
             'pixCode.build' => PixCode::build(self::pixCodeInput('pixCode.build', 'fields', $args[0])),
             'renavam.isValid' => Renavam::isValid(self::argText('renavam.isValid', 'value', $args[0])),
             'renavam.generate' => Renavam::generate(),
+            'rg.isValid' => Rg::isValid(self::argText('rg.isValid', 'value', $args[0]), self::argText('rg.isValid', 'uf', $args[1]), checkDigit: self::flag('rg.isValid', $options, 'checkDigit', true)),
+            'rg.format' => Rg::format(self::argText('rg.format', 'value', $args[0]), self::argText('rg.format', 'uf', $args[1])),
+            'rg.parse' => Rg::parse(self::argText('rg.parse', 'value', $args[0]), self::argText('rg.parse', 'uf', $args[1])),
+            'rg.generate' => Rg::generate(uf: self::optionalText('rg.generate', $options, 'uf', null), formatted: self::flag('rg.generate', $options, 'formatted', false)),
             'voterId.isValid' => VoterId::isValid(self::argText('voterId.isValid', 'value', $args[0]), mode: \BrasilInterface\Mode::tryFrom(self::text('voterId.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('voterId.isValid', 'mode', 'C-OPT-2', 'mode is not a known value')),
             'voterId.parse' => VoterId::parse(self::argText('voterId.parse', 'value', $args[0])),
             'voterId.generate' => VoterId::generate(),
@@ -95,12 +112,21 @@ final class Registry
         'boleto.getInfo' => ['asOf'],
         'boleto.isValid' => [],
         'boleto.parse' => [],
+        'caepf.format' => [],
+        'caepf.isValid' => [],
+        'caepf.parse' => [],
+        'cei.format' => [],
+        'cei.isValid' => [],
+        'cei.parse' => [],
         'cep.format' => [],
         'cep.generate' => ['formatted'],
         'cep.isValid' => [],
         'cnh.generate' => [],
         'cnh.isValid' => [],
         'cnh.parse' => [],
+        'cno.format' => [],
+        'cno.isValid' => [],
+        'cno.parse' => [],
         'cnpj.format' => [],
         'cnpj.generate' => ['formatted'],
         'cnpj.isValid' => [],
@@ -141,6 +167,10 @@ final class Registry
         'pixCode.isValid' => [],
         'renavam.generate' => [],
         'renavam.isValid' => [],
+        'rg.format' => [],
+        'rg.generate' => ['formatted', 'uf'],
+        'rg.isValid' => ['checkDigit'],
+        'rg.parse' => [],
         'voterId.generate' => [],
         'voterId.getInfo' => [],
         'voterId.isValid' => ['mode'],

@@ -1,0 +1,491 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "cei",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "CEI",
+    "en": "CEI"
+  },
+  "summary": {
+    "pt-BR": "CEI: 12 dígitos, exibido como XX.XXX.XXXXX/XX. Forma e dígito verificador são checados offline.",
+    "en": "CEI: 12 digits, shown as XX.XXX.XXXXX/XX. Shape and check digit are checked offline."
+  },
+  "normalisation": {
+    "separators": [
+      ".",
+      "/",
+      "-",
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      12
+    ],
+    "padding": null,
+    "mask": "dd.ddd.ddddd/dd"
+  },
+  "rules": [
+    {
+      "id": "cei.R1",
+      "text": {
+        "pt-BR": "Depois da normalização, o valor tem exatamente 12 dígitos ASCII",
+        "en": "After normalisation the value is exactly 12 ASCII digits"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a8",
+          "locator": "Seção A8, 12 dígitos",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "cei.R2",
+      "text": {
+        "pt-BR": "Os separadores são `.`, `/`, `-` e espaço, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+        "en": "The separators are `.`, `/`, `-` and space, at any position. Any other character makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cei.R3",
+      "text": {
+        "pt-BR": "Dígito verificador: pesos 7,4,1,8,5,2,1,6,3,7,4 nas posições 1-11; s = Σ; t = (dígito das dezenas de s) + (dígito das unidades de s); dv = (10 − (t mod 10)) mod 10. A posição 12 tem de ser igual a dv",
+        "en": "Check digit: weights 7,4,1,8,5,2,1,6,3,7,4 on positions 1-11; s = Σ; t = (tens digit of s) + (units digit of s); dv = (10 − (t mod 10)) mod 10. Position 12 must equal dv"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a8",
+          "locator": "Seção A8, parte CEI / CNO migrado",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "cei.R4",
+      "text": {
+        "pt-BR": "`format` devolve `XX.XXX.XXXXX/XX` a partir de um valor que satisfaz R1 e R2. Não confere R3 (C-SIG-2)",
+        "en": "`format` returns `XX.XXX.XXXXX/XX` from a value that satisfies R1 and R2. It does not check R3 (C-SIG-2)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a8",
+          "locator": "Seção A8, máscara",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "cei.R5",
+      "text": {
+        "pt-BR": "`parse` devolve a forma canônica de um valor que satisfaz R1 e R2. Não confere R3",
+        "en": "`parse` returns the canonical form of a value that satisfies R1 and R2. It does not check R3"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor tem a forma e o dígito verificador de um CEI: 12 dígitos depois da normalização.",
+        "en": "Tells whether the value has the shape and check digit of a CEI: 12 digits after normalisation."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "cei.R1",
+        "cei.R2",
+        "cei.R3"
+      ],
+      "errors": []
+    },
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Formata como XX.XXX.XXXXX/XX.",
+        "en": "Formats as XX.XXX.XXXXX/XX."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "cei.R1",
+        "cei.R2",
+        "cei.R4"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "parse": {
+      "kind": "parse",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de 12 dígitos.",
+        "en": "Returns the 12-digit canonical form."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "cei.R1",
+        "cei.R2",
+        "cei.R5"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "cei.isValid.0001",
+      "fn": "cei.isValid",
+      "args": [
+        "212345678916"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cei.R1",
+        "cei.R2",
+        "cei.R3"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a8",
+        "locator": "Seção A8, CEI / CNO migrado, exemplo s = 213, dv = 6"
+      }
+    },
+    {
+      "id": "cei.isValid.0002",
+      "fn": "cei.isValid",
+      "args": [
+        "21.234.56789/16"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cei.R2",
+        "cei.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cei.isValid.0003",
+      "fn": "cei.isValid",
+      "args": [
+        " 21 234 567 891 6 "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cei.R2",
+        "cei.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cei.isValid.0004",
+      "fn": "cei.isValid",
+      "args": [
+        "110000000014"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cei.R3"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a8",
+        "locator": "Seção A8, CEI / CNO migrado, exemplo s = 15, dv = 4"
+      }
+    },
+    {
+      "id": "cei.isValid.0005",
+      "fn": "cei.isValid",
+      "args": [
+        "512345678907"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cei.R3"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a8",
+        "locator": "Seção A8, CEI / CNO migrado, exemplo s = 230, dv = 7"
+      }
+    },
+    {
+      "id": "cei.isValid.0006",
+      "fn": "cei.isValid",
+      "args": [
+        "100000000030"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cei.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cei.R3"
+      }
+    },
+    {
+      "id": "cei.isValid.0007",
+      "fn": "cei.isValid",
+      "args": [
+        "212345678917"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cei.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cei.R3"
+      }
+    },
+    {
+      "id": "cei.isValid.0008",
+      "fn": "cei.isValid",
+      "args": [
+        "21234567891"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cei.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cei.isValid.0009",
+      "fn": "cei.isValid",
+      "args": [
+        "2123456789160"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cei.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cei.R1"
+      }
+    },
+    {
+      "id": "cei.isValid.0010",
+      "fn": "cei.isValid",
+      "args": [
+        "2123456789A6"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cei.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cei.isValid.0011",
+      "fn": "cei.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cei.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cei.format.0001",
+      "fn": "cei.format",
+      "args": [
+        "212345678916"
+      ],
+      "expect": {
+        "returns": "21.234.56789/16"
+      },
+      "rules": [
+        "cei.R1",
+        "cei.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cei.R4"
+      }
+    },
+    {
+      "id": "cei.format.0002",
+      "fn": "cei.format",
+      "args": [
+        "21 234 567 891 6"
+      ],
+      "expect": {
+        "returns": "21.234.56789/16"
+      },
+      "rules": [
+        "cei.R2",
+        "cei.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cei.format.0003",
+      "fn": "cei.format",
+      "args": [
+        "21234567891"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cei.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cei.format.0004",
+      "fn": "cei.format",
+      "args": [
+        "2123456789A6"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cei.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "cei.parse.0001",
+      "fn": "cei.parse",
+      "args": [
+        "21.234.56789/16"
+      ],
+      "expect": {
+        "returns": "212345678916"
+      },
+      "rules": [
+        "cei.R2",
+        "cei.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      }
+    },
+    {
+      "id": "cei.parse.0002",
+      "fn": "cei.parse",
+      "args": [
+        "212345678917"
+      ],
+      "expect": {
+        "returns": "212345678917"
+      },
+      "rules": [
+        "cei.R1",
+        "cei.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "cei.parse.0003",
+      "fn": "cei.parse",
+      "args": [
+        "2123456789160"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cei.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    }
+  ]
+}

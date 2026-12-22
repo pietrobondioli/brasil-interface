@@ -82,8 +82,16 @@ fn operation(command: &CommandSpec) -> Command {
         });
     }
     for option in command.options {
-        let arg = Arg::new(option.cli).long(option.cli);
-        cmd = cmd.arg(if option.kind == Kind::Flag {
+        // A bool option and its --no- twin share a json name; each conflicts with the other.
+        let twin = command
+            .options
+            .iter()
+            .find(|o| o.json == option.json && o.cli != option.cli);
+        let mut arg = Arg::new(option.cli).long(option.cli);
+        if let Some(twin) = twin {
+            arg = arg.conflicts_with(twin.cli);
+        }
+        cmd = cmd.arg(if matches!(option.kind, Kind::Flag | Kind::Unset) {
             arg.action(ArgAction::SetTrue)
         } else if option.choices.is_empty() {
             arg.allow_hyphen_values(true)
@@ -115,6 +123,8 @@ fn run_operation(command: &CommandSpec, matches: &ArgMatches, json: bool) -> Exi
     for option in command.options {
         let value = if option.kind == Kind::Flag {
             matches.get_flag(option.cli).then_some(Value::Bool(true))
+        } else if option.kind == Kind::Unset {
+            matches.get_flag(option.cli).then_some(Value::Bool(false))
         } else {
             let text = matches.get_one::<String>(option.cli);
             text.map(|text| value_of(option.kind, text))

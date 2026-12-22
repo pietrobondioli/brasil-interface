@@ -165,7 +165,10 @@ export const cliMcp = cliMcpRaw as { commands: CliCommandData[]; mcpTools: McpTo
 const DOMAIN_TITLE_ES: Record<string, string> = {
   bcbSgs: 'BCB SGS (series temporales del Banco Central)',
   boleto: 'Boleto',
+  caepf: 'CAEPF',
+  cei: 'CEI',
   cep: 'CEP',
+  cno: 'CNO',
   cnh: 'CNH (licencia de conducir)',
   cnpj: 'CNPJ',
   cpf: 'CPF',
@@ -174,6 +177,7 @@ const DOMAIN_TITLE_ES: Record<string, string> = {
   email: 'Correo electrónico',
   ibge: 'IBGE (localidades y CNAE)',
   ie: 'Inscripción estatal (SP)',
+  rg: 'RG (registro general)',
   licensePlate: 'Placa de vehículo',
   municipality: 'Municipio',
   pis: 'PIS/PASEP',
@@ -259,7 +263,7 @@ export const CATEGORY_GROUPS: {
   {
     id: 'documents',
     label: { 'pt-BR': 'Documentos', en: 'Documents', es: 'Documentos' },
-    domains: ['cpf', 'cnpj', 'pis', 'cnh', 'voterId', 'renavam', 'ie', 'licensePlate'],
+    domains: ['cpf', 'cnpj', 'pis', 'cnh', 'voterId', 'renavam', 'ie', 'licensePlate', 'caepf', 'cei', 'cno', 'rg'],
   },
   {
     id: 'payments',

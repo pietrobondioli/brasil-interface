@@ -42,10 +42,10 @@ UFS: Final = frozenset(
 TWO_LETTERS: Final = re.compile(r"[A-Za-z]{2}")
 
 
-def uf_of(fn: str, value: object) -> str:
-    """Return the canonical UF, or raise invalid_argument."""
+def uf_of(fn: str, value: object, rule: str = "C-NORM-9") -> str:
+    """Return the canonical UF, or raise invalid_argument naming `rule`."""
     code = bounded(value) or ""
     uf = code.upper()
     if TWO_LETTERS.fullmatch(code) is None or uf not in UFS:
-        raise bad_argument(fn, "uf", "C-NORM-9", "uf is not one of the 27 codes")
+        raise bad_argument(fn, "uf", rule, "uf is not one of the 27 codes")
     return uf

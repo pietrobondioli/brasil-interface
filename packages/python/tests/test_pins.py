@@ -5,8 +5,11 @@ from brasil_interface import (
     _pins,
     _registry,
     boleto,
+    caepf,
+    cei,
     cep,
     cnh,
+    cno,
     cnpj,
     cpf,
     currency,
@@ -20,13 +23,17 @@ from brasil_interface import (
     pis,
     pix_code,
     renavam,
+    rg,
     voter_id,
 )
 
 MODULES = (
     boleto,
+    caepf,
+    cei,
     cep,
     cnh,
+    cno,
     cnpj,
     cpf,
     currency,
@@ -40,6 +47,7 @@ MODULES = (
     pis,
     pix_code,
     renavam,
+    rg,
     voter_id,
 )
 

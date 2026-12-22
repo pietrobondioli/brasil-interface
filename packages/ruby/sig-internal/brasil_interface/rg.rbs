@@ -1,0 +1,29 @@
+module BrasilInterface
+  module Rg
+    private def self.canonical: (value value, String code) -> String?
+    private def canonical: (value value, String code) -> String?
+    private def self.canonical!: (String fn, value value, String code) -> String
+    private def canonical!: (String fn, value value, String code) -> String
+    private def self.check_char: (String code, String base) -> String
+    private def check_char: (String code, String base) -> String
+    private def self.check_ok?: (String code, String s) -> bool
+    private def check_ok?: (String code, String s) -> bool
+    private def self.rj_check: (String base) -> String
+    private def rj_check: (String base) -> String
+    private def self.flag: [T] (String fn, String field, String rule, T value) -> T
+    private def flag: [T] (String fn, String field, String rule, T value) -> T
+    private def self.uf_code: (String fn, value value) -> String
+    private def uf_code: (String fn, value value) -> String
+    private def self.generated_uf: (value uf) -> String
+    private def generated_uf: (value uf) -> String
+    private def self.random_value: (String code) -> String
+    private def random_value: (String code) -> String
+    CHECKED: Array[String]
+    SHAPES: Hash[String, Normalise::Shape]
+    OTHER: Normalise::Shape
+    MASKS: Hash[String, String]
+    SP_WEIGHTS: Array[Integer]
+    RJ_WEIGHTS: Array[Integer]
+    SP_CHECKS: String
+  end
+end

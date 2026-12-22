@@ -644,6 +644,144 @@
       ]
     },
     {
+      "id": "caepf.isValid",
+      "domain": "caepf",
+      "op": "isValid",
+      "slug": "caepf/isvalid",
+      "cliDomain": "caepf",
+      "cliOp": "is-valid",
+      "usage": "brasili caepf is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor tem a forma e os dígitos verificadores de um CAEPF.",
+        "en": "Tells whether the value has the shape and check digits of a CAEPF."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "caepf.format",
+      "domain": "caepf",
+      "op": "format",
+      "slug": "caepf/format",
+      "cliDomain": "caepf",
+      "cliOp": "format",
+      "usage": "brasili caepf format <value>",
+      "summary": {
+        "pt-BR": "Formata como XXX.XXX.XXX/XXX-XX.",
+        "en": "Formats as XXX.XXX.XXX/XXX-XX."
+      },
+      "package": "core",
+      "kind": "format",
+      "mcpTool": "format",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "caepf.parse",
+      "domain": "caepf",
+      "op": "parse",
+      "slug": "caepf/parse",
+      "cliDomain": "caepf",
+      "cliOp": "parse",
+      "usage": "brasili caepf parse <value>",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de 14 dígitos.",
+        "en": "Returns the 14-digit canonical form."
+      },
+      "package": "core",
+      "kind": "parse",
+      "mcpTool": "parse",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cei.isValid",
+      "domain": "cei",
+      "op": "isValid",
+      "slug": "cei/isvalid",
+      "cliDomain": "cei",
+      "cliOp": "is-valid",
+      "usage": "brasili cei is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor tem a forma e o dígito verificador de um CEI: 12 dígitos depois da normalização.",
+        "en": "Tells whether the value has the shape and check digit of a CEI: 12 digits after normalisation."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cei.format",
+      "domain": "cei",
+      "op": "format",
+      "slug": "cei/format",
+      "cliDomain": "cei",
+      "cliOp": "format",
+      "usage": "brasili cei format <value>",
+      "summary": {
+        "pt-BR": "Formata como XX.XXX.XXXXX/XX.",
+        "en": "Formats as XX.XXX.XXXXX/XX."
+      },
+      "package": "core",
+      "kind": "format",
+      "mcpTool": "format",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cei.parse",
+      "domain": "cei",
+      "op": "parse",
+      "slug": "cei/parse",
+      "cliDomain": "cei",
+      "cliOp": "parse",
+      "usage": "brasili cei parse <value>",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de 12 dígitos.",
+        "en": "Returns the 12-digit canonical form."
+      },
+      "package": "core",
+      "kind": "parse",
+      "mcpTool": "parse",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
       "id": "cep.getAddressInfo",
       "domain": "cep",
       "op": "getAddressInfo",
@@ -893,6 +1031,75 @@
       "kind": "generate",
       "mcpTool": "generate",
       "params": [],
+      "options": []
+    },
+    {
+      "id": "cno.isValid",
+      "domain": "cno",
+      "op": "isValid",
+      "slug": "cno/isvalid",
+      "cliDomain": "cno",
+      "cliOp": "is-valid",
+      "usage": "brasili cno is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor tem a forma e o dígito verificador de um CNO: 12 dígitos depois da normalização.",
+        "en": "Tells whether the value has the shape and check digit of a CNO: 12 digits after normalisation."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cno.format",
+      "domain": "cno",
+      "op": "format",
+      "slug": "cno/format",
+      "cliDomain": "cno",
+      "cliOp": "format",
+      "usage": "brasili cno format <value>",
+      "summary": {
+        "pt-BR": "Formata como XX.XXX.XXXXX/XX.",
+        "en": "Formats as XX.XXX.XXXXX/XX."
+      },
+      "package": "core",
+      "kind": "format",
+      "mcpTool": "format",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cno.parse",
+      "domain": "cno",
+      "op": "parse",
+      "slug": "cno/parse",
+      "cliDomain": "cno",
+      "cliOp": "parse",
+      "usage": "brasili cno parse <value>",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de 12 dígitos.",
+        "en": "Returns the 12-digit canonical form."
+      },
+      "package": "core",
+      "kind": "parse",
+      "mcpTool": "parse",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
       "options": []
     },
     {
@@ -2143,6 +2350,131 @@
       "options": []
     },
     {
+      "id": "rg.isValid",
+      "domain": "rg",
+      "op": "isValid",
+      "slug": "rg/isvalid",
+      "cliDomain": "rg",
+      "cliOp": "is-valid",
+      "usage": "brasili rg is-valid <value> <uf> [--check-digit]",
+      "summary": {
+        "pt-BR": "Diz se o valor tem a forma e, para SP, RJ e MG, o dígito verificador de um RG. Outras UFs: só a forma, a não ser que `checkDigit` seja false.",
+        "en": "Tells whether the value has the shape of an RG and, for SP, RJ and MG, its check digit. Other UFs: shape only, unless `checkDigit` is false."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "uf",
+          "type": "uf"
+        }
+      ],
+      "options": [
+        {
+          "name": "checkDigit",
+          "flag": "--check-digit",
+          "type": "bool",
+          "default": true,
+          "choices": [],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
+      "id": "rg.format",
+      "domain": "rg",
+      "op": "format",
+      "slug": "rg/format",
+      "cliDomain": "rg",
+      "cliOp": "format",
+      "usage": "brasili rg format <value> <uf>",
+      "summary": {
+        "pt-BR": "Formata o RG da UF: SP `dd.ddd.ddd-d`, RJ `d.ddd.ddd-d`, MG sem máscara.",
+        "en": "Formats the RG of the UF: SP `dd.ddd.ddd-d`, RJ `d.ddd.ddd-d`, MG unmasked."
+      },
+      "package": "core",
+      "kind": "format",
+      "mcpTool": "format",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "uf",
+          "type": "uf"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "rg.parse",
+      "domain": "rg",
+      "op": "parse",
+      "slug": "rg/parse",
+      "cliDomain": "rg",
+      "cliOp": "parse",
+      "usage": "brasili rg parse <value> <uf>",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica do RG da UF.",
+        "en": "Returns the canonical form of the RG of the UF."
+      },
+      "package": "core",
+      "kind": "parse",
+      "mcpTool": "parse",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "uf",
+          "type": "uf"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "rg.generate",
+      "domain": "rg",
+      "op": "generate",
+      "slug": "rg/generate",
+      "cliDomain": "rg",
+      "cliOp": "generate",
+      "usage": "brasili rg generate [--uf <uf>] [--formatted]",
+      "summary": {
+        "pt-BR": "Gera um RG de SP, RJ ou MG. Só para dados de teste.",
+        "en": "Generates an RG of SP, RJ or MG. Test data only."
+      },
+      "package": "core",
+      "kind": "generate",
+      "mcpTool": "generate",
+      "params": [],
+      "options": [
+        {
+          "name": "uf",
+          "flag": "--uf",
+          "type": "uf",
+          "default": null,
+          "choices": [],
+          "mcpAllowed": true
+        },
+        {
+          "name": "formatted",
+          "flag": "--formatted",
+          "type": "bool",
+          "default": false,
+          "choices": [],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
       "id": "voterId.isValid",
       "domain": "voterId",
       "op": "isValid",
@@ -2258,6 +2590,18 @@
           "slug": "boleto/isvalid"
         },
         {
+          "id": "caepf.isValid",
+          "domain": "caepf",
+          "op": "isValid",
+          "slug": "caepf/isvalid"
+        },
+        {
+          "id": "cei.isValid",
+          "domain": "cei",
+          "op": "isValid",
+          "slug": "cei/isvalid"
+        },
+        {
           "id": "cep.isValid",
           "domain": "cep",
           "op": "isValid",
@@ -2268,6 +2612,12 @@
           "domain": "cnh",
           "op": "isValid",
           "slug": "cnh/isvalid"
+        },
+        {
+          "id": "cno.isValid",
+          "domain": "cno",
+          "op": "isValid",
+          "slug": "cno/isvalid"
         },
         {
           "id": "cnpj.isValid",
@@ -2336,6 +2686,12 @@
           "slug": "renavam/isvalid"
         },
         {
+          "id": "rg.isValid",
+          "domain": "rg",
+          "op": "isValid",
+          "slug": "rg/isvalid"
+        },
+        {
           "id": "voterId.isValid",
           "domain": "voterId",
           "op": "isValid",
@@ -2352,10 +2708,28 @@
       "strippedOptions": [],
       "functions": [
         {
+          "id": "caepf.format",
+          "domain": "caepf",
+          "op": "format",
+          "slug": "caepf/format"
+        },
+        {
+          "id": "cei.format",
+          "domain": "cei",
+          "op": "format",
+          "slug": "cei/format"
+        },
+        {
           "id": "cep.format",
           "domain": "cep",
           "op": "format",
           "slug": "cep/format"
+        },
+        {
+          "id": "cno.format",
+          "domain": "cno",
+          "op": "format",
+          "slug": "cno/format"
         },
         {
           "id": "cnpj.format",
@@ -2404,6 +2778,12 @@
           "domain": "pis",
           "op": "format",
           "slug": "pis/format"
+        },
+        {
+          "id": "rg.format",
+          "domain": "rg",
+          "op": "format",
+          "slug": "rg/format"
         }
       ]
     },
@@ -2422,10 +2802,28 @@
           "slug": "boleto/parse"
         },
         {
+          "id": "caepf.parse",
+          "domain": "caepf",
+          "op": "parse",
+          "slug": "caepf/parse"
+        },
+        {
+          "id": "cei.parse",
+          "domain": "cei",
+          "op": "parse",
+          "slug": "cei/parse"
+        },
+        {
           "id": "cnh.parse",
           "domain": "cnh",
           "op": "parse",
           "slug": "cnh/parse"
+        },
+        {
+          "id": "cno.parse",
+          "domain": "cno",
+          "op": "parse",
+          "slug": "cno/parse"
         },
         {
           "id": "cnpj.parse",
@@ -2450,6 +2848,12 @@
           "domain": "pis",
           "op": "parse",
           "slug": "pis/parse"
+        },
+        {
+          "id": "rg.parse",
+          "domain": "rg",
+          "op": "parse",
+          "slug": "rg/parse"
         },
         {
           "id": "voterId.parse",
@@ -2520,6 +2924,12 @@
           "domain": "renavam",
           "op": "generate",
           "slug": "renavam/generate"
+        },
+        {
+          "id": "rg.generate",
+          "domain": "rg",
+          "op": "generate",
+          "slug": "rg/generate"
         },
         {
           "id": "voterId.generate",

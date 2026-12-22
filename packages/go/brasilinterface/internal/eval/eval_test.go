@@ -402,3 +402,15 @@ func TestUndeclaredKeysAreRefused(t *testing.T) {
 		}
 	}
 }
+
+// TestRgGenerateRefusesANonBoolFormatted covers the adapter's formatted check on its own: the case that
+// reaches it is bad-option-value, which Go marks n/a, so the conformance run never gets here.
+func TestRgGenerateRefusesANonBoolFormatted(t *testing.T) {
+	t.Parallel()
+	req := map[string]any{"fn": "rg.generate", argsKey: []any{}, optionsKey: map[string]any{"formatted": "yes"}}
+	got := serve(t, req)
+	e, ok := got["error"].(map[string]any)
+	if !ok || e["kind"] != invalidArgument || e["field"] != "formatted" {
+		t.Fatalf("formatted \"yes\" gave %v, want invalid_argument naming formatted", got)
+	}
+}

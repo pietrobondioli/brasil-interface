@@ -6229,6 +6229,1801 @@
       ]
     },
     {
+      "id": "caepf",
+      "package": "core",
+      "title": {
+        "pt-BR": "CAEPF",
+        "en": "CAEPF"
+      },
+      "summary": {
+        "pt-BR": "CAEPF: 14 dígitos, exibido como XXX.XXX.XXX/XXX-XX. Forma e dígitos verificadores são checados offline; a base do CPF não é conferida.",
+        "en": "CAEPF: 14 digits, shown as XXX.XXX.XXX/XXX-XX. Shape and check digits are checked offline; the CPF base is not checked."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/caepf/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/caepf.json",
+      "functions": [
+        {
+          "id": "caepf.isValid",
+          "domain": "caepf",
+          "op": "isValid",
+          "slug": "caepf/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor tem a forma e os dígitos verificadores de um CAEPF.",
+            "en": "Tells whether the value has the shape and check digits of a CAEPF."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "dr-a8",
+              "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+              "tier": 2,
+              "status": "read"
+            },
+            {
+              "id": "in-rfb-1828-2018",
+              "title": "IN RFB 1.828/2018 (CAEPF)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "caepf.R1",
+              "anchor": "caepf-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem exatamente 14 dígitos ASCII",
+                "en": "After normalisation the value is exactly 14 ASCII digits"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a8",
+                  "locator": "Seção A8, parte CAEPF (14 dígitos)",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "caepf.R2",
+              "anchor": "caepf-r2",
+              "text": {
+                "pt-BR": "Os separadores são `.`, `/`, `-` e espaço, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are `.`, `/`, `-` and space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "caepf.R3",
+              "anchor": "caepf-r3",
+              "text": {
+                "pt-BR": "As posições 1-9 são os nove dígitos-base de um CPF. Os dígitos verificadores do CPF não fazem parte do CAEPF e não são conferidos. As posições 10-12 são uma sequência e não são conferidas",
+                "en": "Positions 1-9 are the nine base digits of a CPF. The CPF check digits are not part of the CAEPF and are not checked. Positions 10-12 are a sequence and are not checked"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "in-rfb-1828-2018",
+                  "locator": "art. 10",
+                  "status": "read",
+                  "title": "IN RFB 1.828/2018 (CAEPF)",
+                  "tier": 1
+                },
+                {
+                  "id": "dr-a8",
+                  "locator": "Seção A8",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "caepf.R4",
+              "anchor": "caepf-r4",
+              "text": {
+                "pt-BR": "DV1: pesos 6,7,8,9,2,3,4,5,6,7,8,9 nas posições 1-12; s1 = Σ; r1 = s1 mod 11; dv1 = 0 se r1 = 10, senão r1",
+                "en": "DV1: weights 6,7,8,9,2,3,4,5,6,7,8,9 on positions 1-12; s1 = Σ; r1 = s1 mod 11; dv1 = 0 if r1 = 10, else r1"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a8",
+                  "locator": "Seção A8, primeiro passo",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "caepf.R5",
+              "anchor": "caepf-r5",
+              "text": {
+                "pt-BR": "DV2: pesos 5,6,7,8,9,2,3,4,5,6,7,8,9 nas posições 1-12 seguidas de dv1; s2 = Σ; r2 = s2 mod 11; dv2 = 0 se r2 = 10, senão r2",
+                "en": "DV2: weights 5,6,7,8,9,2,3,4,5,6,7,8,9 on positions 1-12 followed by dv1; s2 = Σ; r2 = s2 mod 11; dv2 = 0 if r2 = 10, else r2"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a8",
+                  "locator": "Seção A8, segundo passo",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "caepf.R6",
+              "anchor": "caepf-r6",
+              "text": {
+                "pt-BR": "As posições 13-14 são os dois dígitos de (dv1 × 10 + dv2 + 12) mod 100. O deslocamento `+ 12` consta só em `dr-a8`",
+                "en": "Positions 13-14 are the two digits of (dv1 × 10 + dv2 + 12) mod 100. The `+ 12` offset is stated only by `dr-a8`"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a8",
+                  "locator": "Seção A8, passo final",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+                  "tier": 2
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "caepf.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "caepf.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Caepf.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Caepf::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Caepf.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "caepf.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "caepf::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Caepf.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "caepf.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Caepf.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili caepf is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { caepf } from \"@brasil-interface/core\";\n\ncaepf.isValid(\"12345678900100\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import caepf\n\ncaepf.is_valid(\"12345678900100\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Caepf;\n\nCaepf.isValid(\"12345678900100\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Caepf;\n\nCaepf::isValid(\"12345678900100\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCaepf.IsValid(\"12345678900100\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/caepf\"\n\ncaepf.IsValid(\"12345678900100\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::caepf;\n\ncaepf::is_valid(\"12345678900100\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Caepf.valid?(\"12345678900100\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/caepf.dart' as caepf;\n\ncaepf.isValid(\"12345678900100\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Caepf\n\nCaepf.valid?(\"12345678900100\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili caepf is-valid 12345678900100 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"123.456.789/001-00\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"111.444.777/001-54\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"280.012.389/002-36\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"000.000.000/006-16\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"000.000.000/018-42\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"123.456.789/001-01\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"123.456.789/999-78\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\" 123 456 789 001 00 \""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"12345678900100\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"1234567890010\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"123456789001000\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"123456789001\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"123_456_789_001_00\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"１２３４５６７８９００１００\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        },
+        {
+          "id": "caepf.format",
+          "domain": "caepf",
+          "op": "format",
+          "slug": "caepf/format",
+          "kind": "format",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "format",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Formata como XXX.XXX.XXX/XXX-XX.",
+            "en": "Formats as XXX.XXX.XXX/XXX-XX."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "dr-a8",
+              "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "caepf.R1",
+              "anchor": "caepf-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem exatamente 14 dígitos ASCII",
+                "en": "After normalisation the value is exactly 14 ASCII digits"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a8",
+                  "locator": "Seção A8, parte CAEPF (14 dígitos)",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "caepf.R2",
+              "anchor": "caepf-r2",
+              "text": {
+                "pt-BR": "Os separadores são `.`, `/`, `-` e espaço, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are `.`, `/`, `-` and space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "caepf.R7",
+              "anchor": "caepf-r7",
+              "text": {
+                "pt-BR": "`format` devolve `XXX.XXX.XXX/XXX-XX` a partir de um valor que satisfaz R1 e R2. Não confere R4 a R6 (C-SIG-2)",
+                "en": "`format` returns `XXX.XXX.XXX/XXX-XX` from a value that satisfies R1 and R2. It does not check R4 to R6 (C-SIG-2)"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a8",
+                  "locator": "Seção A8, máscara",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+                  "tier": 2
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "caepf.format(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "caepf.format(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Caepf.format(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Caepf::format($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Caepf.Format(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "caepf.Format(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "caepf::format(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Caepf.format(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "caepf.format(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Caepf.format(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili caepf format <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { caepf } from \"@brasil-interface/core\";\n\ncaepf.format(\"12345678900100\"); // \"123.456.789/001-00\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import caepf\n\ncaepf.format(\"12345678900100\")  # \"123.456.789/001-00\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Caepf;\n\nCaepf.format(\"12345678900100\"); // \"123.456.789/001-00\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Caepf;\n\nCaepf::format(\"12345678900100\"); // \"123.456.789/001-00\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCaepf.Format(\"12345678900100\"); // \"123.456.789/001-00\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/caepf\"\n\ncaepf.Format(\"12345678900100\")  // \"123.456.789/001-00\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::caepf;\n\ncaepf::format(\"12345678900100\")  // \"123.456.789/001-00\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Caepf.format(\"12345678900100\")  # => \"123.456.789/001-00\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/caepf.dart' as caepf;\n\ncaepf.format(\"12345678900100\"); // \"123.456.789/001-00\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Caepf\n\nCaepf.format(\"12345678900100\")  # \"123.456.789/001-00\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili caepf format 12345678900100 --json\n# \"123.456.789/001-00\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"12345678900100\""
+              ],
+              "options": null,
+              "result": "\"123.456.789/001-00\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\" 123.456.789/001-00 \""
+              ],
+              "options": null,
+              "result": "\"123.456.789/001-00\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"12345678900101\""
+              ],
+              "options": null,
+              "result": "\"123.456.789/001-01\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"123456789001\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1234567890010A\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "caepf.parse",
+          "domain": "caepf",
+          "op": "parse",
+          "slug": "caepf/parse",
+          "kind": "parse",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "parse",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Devolve a forma canônica de 14 dígitos.",
+            "en": "Returns the 14-digit canonical form."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "dr-a8",
+              "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "caepf.R1",
+              "anchor": "caepf-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem exatamente 14 dígitos ASCII",
+                "en": "After normalisation the value is exactly 14 ASCII digits"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a8",
+                  "locator": "Seção A8, parte CAEPF (14 dígitos)",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "caepf.R2",
+              "anchor": "caepf-r2",
+              "text": {
+                "pt-BR": "Os separadores são `.`, `/`, `-` e espaço, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are `.`, `/`, `-` and space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "caepf.R8",
+              "anchor": "caepf-r8",
+              "text": {
+                "pt-BR": "`parse` devolve a forma canônica de um valor que satisfaz R1 e R2. Não confere R4 a R6",
+                "en": "`parse` returns the canonical form of a value that satisfies R1 and R2. It does not check R4 to R6"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "caepf.parse(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "caepf.parse(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Caepf.parse(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Caepf::parse($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Caepf.Parse(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "caepf.Parse(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "caepf::parse(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Caepf.parse(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "caepf.parse(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Caepf.parse(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili caepf parse <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { caepf } from \"@brasil-interface/core\";\n\ncaepf.parse(\"12345678900101\"); // \"12345678900101\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import caepf\n\ncaepf.parse(\"12345678900101\")  # \"12345678900101\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Caepf;\n\nCaepf.parse(\"12345678900101\"); // \"12345678900101\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Caepf;\n\nCaepf::parse(\"12345678900101\"); // \"12345678900101\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCaepf.Parse(\"12345678900101\"); // \"12345678900101\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/caepf\"\n\ncaepf.Parse(\"12345678900101\")  // \"12345678900101\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::caepf;\n\ncaepf::parse(\"12345678900101\")  // \"12345678900101\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Caepf.parse(\"12345678900101\")  # => \"12345678900101\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/caepf.dart' as caepf;\n\ncaepf.parse(\"12345678900101\"); // \"12345678900101\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Caepf\n\nCaepf.parse(\"12345678900101\")  # \"12345678900101\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili caepf parse 12345678900101 --json\n# \"12345678900101\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"123.456.789/001-00\""
+              ],
+              "options": null,
+              "result": "\"12345678900100\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"12345678900101\""
+              ],
+              "options": null,
+              "result": "\"12345678900101\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1234567890010\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"123_456_789_001_00\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cei",
+      "package": "core",
+      "title": {
+        "pt-BR": "CEI",
+        "en": "CEI"
+      },
+      "summary": {
+        "pt-BR": "CEI: 12 dígitos, exibido como XX.XXX.XXXXX/XX. Forma e dígito verificador são checados offline.",
+        "en": "CEI: 12 digits, shown as XX.XXX.XXXXX/XX. Shape and check digit are checked offline."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cei/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/cei.json",
+      "functions": [
+        {
+          "id": "cei.isValid",
+          "domain": "cei",
+          "op": "isValid",
+          "slug": "cei/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor tem a forma e o dígito verificador de um CEI: 12 dígitos depois da normalização.",
+            "en": "Tells whether the value has the shape and check digit of a CEI: 12 digits after normalisation."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "dr-a8",
+              "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cei.R1",
+              "anchor": "cei-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem exatamente 12 dígitos ASCII",
+                "en": "After normalisation the value is exactly 12 ASCII digits"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a8",
+                  "locator": "Seção A8, 12 dígitos",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "cei.R2",
+              "anchor": "cei-r2",
+              "text": {
+                "pt-BR": "Os separadores são `.`, `/`, `-` e espaço, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are `.`, `/`, `-` and space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cei.R3",
+              "anchor": "cei-r3",
+              "text": {
+                "pt-BR": "Dígito verificador: pesos 7,4,1,8,5,2,1,6,3,7,4 nas posições 1-11; s = Σ; t = (dígito das dezenas de s) + (dígito das unidades de s); dv = (10 − (t mod 10)) mod 10. A posição 12 tem de ser igual a dv",
+                "en": "Check digit: weights 7,4,1,8,5,2,1,6,3,7,4 on positions 1-11; s = Σ; t = (tens digit of s) + (units digit of s); dv = (10 − (t mod 10)) mod 10. Position 12 must equal dv"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a8",
+                  "locator": "Seção A8, parte CEI / CNO migrado",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+                  "tier": 2
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cei.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cei.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cei.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cei::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cei.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cei.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cei::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cei.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cei.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cei.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cei is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cei } from \"@brasil-interface/core\";\n\ncei.isValid(\"212345678916\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cei\n\ncei.is_valid(\"212345678916\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cei;\n\nCei.isValid(\"212345678916\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cei;\n\nCei::isValid(\"212345678916\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCei.IsValid(\"212345678916\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cei\"\n\ncei.IsValid(\"212345678916\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cei;\n\ncei::is_valid(\"212345678916\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cei.valid?(\"212345678916\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cei.dart' as cei;\n\ncei.isValid(\"212345678916\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cei\n\nCei.valid?(\"212345678916\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cei is-valid 212345678916 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"212345678916\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"21.234.56789/16\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\" 21 234 567 891 6 \""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"110000000014\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"512345678907\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"100000000030\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"212345678917\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"21234567891\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"2123456789160\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"2123456789A6\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        },
+        {
+          "id": "cei.format",
+          "domain": "cei",
+          "op": "format",
+          "slug": "cei/format",
+          "kind": "format",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "format",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Formata como XX.XXX.XXXXX/XX.",
+            "en": "Formats as XX.XXX.XXXXX/XX."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "dr-a8",
+              "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cei.R1",
+              "anchor": "cei-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem exatamente 12 dígitos ASCII",
+                "en": "After normalisation the value is exactly 12 ASCII digits"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a8",
+                  "locator": "Seção A8, 12 dígitos",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "cei.R2",
+              "anchor": "cei-r2",
+              "text": {
+                "pt-BR": "Os separadores são `.`, `/`, `-` e espaço, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are `.`, `/`, `-` and space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cei.R4",
+              "anchor": "cei-r4",
+              "text": {
+                "pt-BR": "`format` devolve `XX.XXX.XXXXX/XX` a partir de um valor que satisfaz R1 e R2. Não confere R3 (C-SIG-2)",
+                "en": "`format` returns `XX.XXX.XXXXX/XX` from a value that satisfies R1 and R2. It does not check R3 (C-SIG-2)"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a8",
+                  "locator": "Seção A8, máscara",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+                  "tier": 2
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cei.format(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cei.format(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cei.format(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cei::format($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cei.Format(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cei.Format(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cei::format(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cei.format(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cei.format(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cei.format(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cei format <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cei } from \"@brasil-interface/core\";\n\ncei.format(\"212345678916\"); // \"21.234.56789/16\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cei\n\ncei.format(\"212345678916\")  # \"21.234.56789/16\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cei;\n\nCei.format(\"212345678916\"); // \"21.234.56789/16\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cei;\n\nCei::format(\"212345678916\"); // \"21.234.56789/16\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCei.Format(\"212345678916\"); // \"21.234.56789/16\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cei\"\n\ncei.Format(\"212345678916\")  // \"21.234.56789/16\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cei;\n\ncei::format(\"212345678916\")  // \"21.234.56789/16\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cei.format(\"212345678916\")  # => \"21.234.56789/16\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cei.dart' as cei;\n\ncei.format(\"212345678916\"); // \"21.234.56789/16\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cei\n\nCei.format(\"212345678916\")  # \"21.234.56789/16\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cei format 212345678916 --json\n# \"21.234.56789/16\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"212345678916\""
+              ],
+              "options": null,
+              "result": "\"21.234.56789/16\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"21 234 567 891 6\""
+              ],
+              "options": null,
+              "result": "\"21.234.56789/16\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"21234567891\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"2123456789A6\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "cei.parse",
+          "domain": "cei",
+          "op": "parse",
+          "slug": "cei/parse",
+          "kind": "parse",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "parse",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Devolve a forma canônica de 12 dígitos.",
+            "en": "Returns the 12-digit canonical form."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "dr-a8",
+              "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cei.R1",
+              "anchor": "cei-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem exatamente 12 dígitos ASCII",
+                "en": "After normalisation the value is exactly 12 ASCII digits"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a8",
+                  "locator": "Seção A8, 12 dígitos",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "cei.R2",
+              "anchor": "cei-r2",
+              "text": {
+                "pt-BR": "Os separadores são `.`, `/`, `-` e espaço, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are `.`, `/`, `-` and space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cei.R5",
+              "anchor": "cei-r5",
+              "text": {
+                "pt-BR": "`parse` devolve a forma canônica de um valor que satisfaz R1 e R2. Não confere R3",
+                "en": "`parse` returns the canonical form of a value that satisfies R1 and R2. It does not check R3"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cei.parse(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cei.parse(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cei.parse(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cei::parse($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cei.Parse(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cei.Parse(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cei::parse(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cei.parse(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cei.parse(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cei.parse(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cei parse <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cei } from \"@brasil-interface/core\";\n\ncei.parse(\"212345678917\"); // \"212345678917\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cei\n\ncei.parse(\"212345678917\")  # \"212345678917\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cei;\n\nCei.parse(\"212345678917\"); // \"212345678917\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cei;\n\nCei::parse(\"212345678917\"); // \"212345678917\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCei.Parse(\"212345678917\"); // \"212345678917\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cei\"\n\ncei.Parse(\"212345678917\")  // \"212345678917\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cei;\n\ncei::parse(\"212345678917\")  // \"212345678917\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cei.parse(\"212345678917\")  # => \"212345678917\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cei.dart' as cei;\n\ncei.parse(\"212345678917\"); // \"212345678917\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cei\n\nCei.parse(\"212345678917\")  # \"212345678917\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cei parse 212345678917 --json\n# \"212345678917\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"21.234.56789/16\""
+              ],
+              "options": null,
+              "result": "\"212345678916\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"212345678917\""
+              ],
+              "options": null,
+              "result": "\"212345678917\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"2123456789160\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "cep",
       "package": "apis",
       "title": {
@@ -9176,6 +10971,857 @@
             }
           ],
           "examples": []
+        }
+      ]
+    },
+    {
+      "id": "cno",
+      "package": "core",
+      "title": {
+        "pt-BR": "CNO",
+        "en": "CNO"
+      },
+      "summary": {
+        "pt-BR": "CNO: 12 dígitos, exibido como XX.XXX.XXXXX/XX. Forma e dígito verificador são checados offline.",
+        "en": "CNO: 12 digits, shown as XX.XXX.XXXXX/XX. Shape and check digit are checked offline."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/cno/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/cno.json",
+      "functions": [
+        {
+          "id": "cno.isValid",
+          "domain": "cno",
+          "op": "isValid",
+          "slug": "cno/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor tem a forma e o dígito verificador de um CNO: 12 dígitos depois da normalização.",
+            "en": "Tells whether the value has the shape and check digit of a CNO: 12 digits after normalisation."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "serpro-cno",
+              "title": "Serpro CNO documentation",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "dr-a8",
+              "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cno.R1",
+              "anchor": "cno-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem exatamente 12 dígitos ASCII",
+                "en": "After normalisation the value is exactly 12 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "serpro-cno",
+                  "locator": "campo `cno` (tamanho 12)",
+                  "status": "read",
+                  "title": "Serpro CNO documentation",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cno.R2",
+              "anchor": "cno-r2",
+              "text": {
+                "pt-BR": "Os separadores são `.`, `/`, `-` e espaço, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are `.`, `/`, `-` and space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cno.R3",
+              "anchor": "cno-r3",
+              "text": {
+                "pt-BR": "Dígito verificador: pesos 7,4,1,8,5,2,1,6,3,7,4 nas posições 1-11; s = Σ; t = (dígito das dezenas de s) + (dígito das unidades de s); dv = (10 − (t mod 10)) mod 10. A posição 12 tem de ser igual a dv",
+                "en": "Check digit: weights 7,4,1,8,5,2,1,6,3,7,4 on positions 1-11; s = Σ; t = (tens digit of s) + (units digit of s); dv = (10 − (t mod 10)) mod 10. Position 12 must equal dv"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a8",
+                  "locator": "Seção A8, parte CEI / CNO migrado",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+                  "tier": 2
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cno.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cno.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cno.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cno::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cno.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cno.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cno::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cno.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cno.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cno.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cno is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cno } from \"@brasil-interface/core\";\n\ncno.isValid(\"212345678916\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cno\n\ncno.is_valid(\"212345678916\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cno;\n\nCno.isValid(\"212345678916\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cno;\n\nCno::isValid(\"212345678916\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCno.IsValid(\"212345678916\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cno\"\n\ncno.IsValid(\"212345678916\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cno;\n\ncno::is_valid(\"212345678916\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cno.valid?(\"212345678916\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cno.dart' as cno;\n\ncno.isValid(\"212345678916\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cno\n\nCno.valid?(\"212345678916\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cno is-valid 212345678916 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"212345678916\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"21.234.56789/16\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\" 21 234 567 891 6 \""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"110000000014\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"512345678907\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"100000000030\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"212345678917\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"21234567891\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"2123456789160\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"2123456789A6\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"21234567891\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "cno.format",
+          "domain": "cno",
+          "op": "format",
+          "slug": "cno/format",
+          "kind": "format",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "format",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Formata como XX.XXX.XXXXX/XX.",
+            "en": "Formats as XX.XXX.XXXXX/XX."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "serpro-cno",
+              "title": "Serpro CNO documentation",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "dr-a8",
+              "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cno.R1",
+              "anchor": "cno-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem exatamente 12 dígitos ASCII",
+                "en": "After normalisation the value is exactly 12 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "serpro-cno",
+                  "locator": "campo `cno` (tamanho 12)",
+                  "status": "read",
+                  "title": "Serpro CNO documentation",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cno.R2",
+              "anchor": "cno-r2",
+              "text": {
+                "pt-BR": "Os separadores são `.`, `/`, `-` e espaço, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are `.`, `/`, `-` and space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cno.R4",
+              "anchor": "cno-r4",
+              "text": {
+                "pt-BR": "`format` devolve `XX.XXX.XXXXX/XX` a partir de um valor que satisfaz R1 e R2. Não confere R3 (C-SIG-2)",
+                "en": "`format` returns `XX.XXX.XXXXX/XX` from a value that satisfies R1 and R2. It does not check R3 (C-SIG-2)"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a8",
+                  "locator": "Seção A8, máscara",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO",
+                  "tier": 2
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cno.format(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cno.format(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cno.format(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cno::format($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cno.Format(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cno.Format(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cno::format(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cno.format(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cno.format(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cno.format(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cno format <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cno } from \"@brasil-interface/core\";\n\ncno.format(\"212345678916\"); // \"21.234.56789/16\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cno\n\ncno.format(\"212345678916\")  # \"21.234.56789/16\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cno;\n\nCno.format(\"212345678916\"); // \"21.234.56789/16\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cno;\n\nCno::format(\"212345678916\"); // \"21.234.56789/16\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCno.Format(\"212345678916\"); // \"21.234.56789/16\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cno\"\n\ncno.Format(\"212345678916\")  // \"21.234.56789/16\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cno;\n\ncno::format(\"212345678916\")  // \"21.234.56789/16\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cno.format(\"212345678916\")  # => \"21.234.56789/16\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cno.dart' as cno;\n\ncno.format(\"212345678916\"); // \"21.234.56789/16\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cno\n\nCno.format(\"212345678916\")  # \"21.234.56789/16\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cno format 212345678916 --json\n# \"21.234.56789/16\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"212345678916\""
+              ],
+              "options": null,
+              "result": "\"21.234.56789/16\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"21 234 567 891 6\""
+              ],
+              "options": null,
+              "result": "\"21.234.56789/16\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"21234567891\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"2123456789A6\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "cno.parse",
+          "domain": "cno",
+          "op": "parse",
+          "slug": "cno/parse",
+          "kind": "parse",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "parse",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Devolve a forma canônica de 12 dígitos.",
+            "en": "Returns the 12-digit canonical form."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "serpro-cno",
+              "title": "Serpro CNO documentation",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "cno.R1",
+              "anchor": "cno-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem exatamente 12 dígitos ASCII",
+                "en": "After normalisation the value is exactly 12 ASCII digits"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "serpro-cno",
+                  "locator": "campo `cno` (tamanho 12)",
+                  "status": "read",
+                  "title": "Serpro CNO documentation",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "cno.R2",
+              "anchor": "cno-r2",
+              "text": {
+                "pt-BR": "Os separadores são `.`, `/`, `-` e espaço, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+                "en": "The separators are `.`, `/`, `-` and space, at any position. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "cno.R5",
+              "anchor": "cno-r5",
+              "text": {
+                "pt-BR": "`parse` devolve a forma canônica de um valor que satisfaz R1 e R2. Não confere R3",
+                "en": "`parse` returns the canonical form of a value that satisfies R1 and R2. It does not check R3"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "cno.parse(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "cno.parse(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Cno.parse(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Cno::parse($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Cno.Parse(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "cno.Parse(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "cno::parse(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Cno.parse(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "cno.parse(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Cno.parse(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili cno parse <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { cno } from \"@brasil-interface/core\";\n\ncno.parse(\"212345678917\"); // \"212345678917\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import cno\n\ncno.parse(\"212345678917\")  # \"212345678917\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Cno;\n\nCno.parse(\"212345678917\"); // \"212345678917\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Cno;\n\nCno::parse(\"212345678917\"); // \"212345678917\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCno.Parse(\"212345678917\"); // \"212345678917\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cno\"\n\ncno.Parse(\"212345678917\")  // \"212345678917\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::cno;\n\ncno::parse(\"212345678917\")  // \"212345678917\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Cno.parse(\"212345678917\")  # => \"212345678917\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/cno.dart' as cno;\n\ncno.parse(\"212345678917\"); // \"212345678917\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Cno\n\nCno.parse(\"212345678917\")  # \"212345678917\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili cno parse 212345678917 --json\n# \"212345678917\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"21.234.56789/16\""
+              ],
+              "options": null,
+              "result": "\"212345678916\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"212345678917\""
+              ],
+              "options": null,
+              "result": "\"212345678917\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"2123456789160\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
         }
       ]
     },
@@ -29913,6 +32559,1672 @@
             }
           ],
           "examples": []
+        }
+      ]
+    },
+    {
+      "id": "rg",
+      "package": "core",
+      "title": {
+        "pt-BR": "RG",
+        "en": "RG"
+      },
+      "summary": {
+        "pt-BR": "RG estadual: formato e dígito verificador de SP, RJ e MG. Outras UFs: só a forma, a não ser que checkDigit seja false.",
+        "en": "State RG: format and check digit for SP, RJ and MG. Other UFs: shape only, unless checkDigit is false."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/rg/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/rg.json",
+      "functions": [
+        {
+          "id": "rg.isValid",
+          "domain": "rg",
+          "op": "isValid",
+          "slug": "rg/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "validate",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Diz se o valor tem a forma e, para SP, RJ e MG, o dígito verificador de um RG. Outras UFs: só a forma, a não ser que `checkDigit` seja false.",
+            "en": "Tells whether the value has the shape of an RG and, for SP, RJ and MG, its check digit. Other UFs: shape only, unless `checkDigit` is false."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            },
+            {
+              "name": "uf",
+              "type": "uf"
+            }
+          ],
+          "options": [
+            {
+              "name": "checkDigit",
+              "type": "bool",
+              "default": true,
+              "rule": "rg.R9"
+            }
+          ],
+          "errors": [
+            {
+              "kind": "invalid_argument",
+              "description": {
+                "pt-BR": "um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.",
+                "en": "a parameter other than the value (option, UF, date) is wrong. It is a programming error.",
+                "es": "un parámetro distinto del valor (opción, UF, fecha) es incorrecto. Es un error de programación."
+              }
+            },
+            {
+              "kind": "unsupported",
+              "description": {
+                "pt-BR": "o valor é bem formado, mas a biblioteca não tem regra ou dado para ele de propósito.",
+                "en": "the value is well formed, but the library intentionally has no rule or data for it.",
+                "es": "el valor está bien formado, pero la biblioteca no tiene regla ni datos para él de forma deliberada."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "dr-a5",
+              "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "rg.R1",
+              "anchor": "rg-r1",
+              "text": {
+                "pt-BR": "Normalização como acima. A UF tem trim e caixa normalizada; o valor tem separadores e caixa normalizados",
+                "en": "Normalisation as above. The UF is trimmed and folded; the value folds separators and case"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "rg.R2",
+              "anchor": "rg-r2",
+              "text": {
+                "pt-BR": "Forma de SP: oito dígitos e um caractere verificador, dígito 0-9 ou `X`. Nove caracteres. Só o último caractere pode ser `X`. Máscara `dd.ddd.ddd-d`",
+                "en": "SP shape: eight digits and one check character, a digit 0-9 or `X`. Nine characters. Only the last character may be `X`. Mask `dd.ddd.ddd-d`"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a5",
+                  "locator": "Seção A5, SP",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "rg.R3",
+              "anchor": "rg-r3",
+              "text": {
+                "pt-BR": "Verificação de SP: pesos 2,3,4,5,6,7,8,9 nos oito dígitos; s = Σ; r = s mod 11; verificador = 11 − r, com 11 dando `0` e 10 dando `X` (tabela de restos abaixo). O caractere verificador tem de ser igual a esse valor",
+                "en": "SP check: weights 2,3,4,5,6,7,8,9 on the eight digits; s = Σ; r = s mod 11; check = 11 − r, with 11 giving `0` and 10 giving `X` (remainder map below). The check character must equal it"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a5",
+                  "locator": "Seção A5, SP",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "rg.R4",
+              "anchor": "rg-r4",
+              "text": {
+                "pt-BR": "Forma de RJ: sete dígitos e um dígito verificador 0-9. Oito dígitos. Máscara `d.ddd.ddd-d`",
+                "en": "RJ shape: seven digits and one check digit 0-9. Eight digits. Mask `d.ddd.ddd-d`"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a5",
+                  "locator": "Seção A5, RJ",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "rg.R5",
+              "anchor": "rg-r5",
+              "text": {
+                "pt-BR": "Verificação de RJ: pesos 2,1,2,1,2,1,2 pela direita nos sete dígitos. Cada produto p é p se p < 10, senão a soma dos seus dois dígitos; s = Σ; dv = (10 − (s mod 10)) mod 10",
+                "en": "RJ check: weights 2,1,2,1,2,1,2 from the right on the seven digits. Each product p is p if p < 10, else the sum of its two digits; s = Σ; dv = (10 − (s mod 10)) mod 10"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a5",
+                  "locator": "Seção A5, RJ",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "rg.R6",
+              "anchor": "rg-r6",
+              "text": {
+                "pt-BR": "Forma de MG: um `M` opcional, depois oito dígitos (sete dígitos e um dígito verificador). Forma canônica `M` e oito dígitos, sem separadores",
+                "en": "MG shape: an optional `M`, then eight digits (seven digits and one check digit). Canonical form `M` and eight digits, with no separators"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a5",
+                  "locator": "Seção A5, MG",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "rg.R7",
+              "anchor": "rg-r7",
+              "text": {
+                "pt-BR": "Verificação de MG: igual a R5, nos sete dígitos que seguem o `M` opcional",
+                "en": "MG check: the same as R5, on the seven digits that follow the optional `M`"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a5",
+                  "locator": "Seção A5, MG",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "rg.R8",
+              "anchor": "rg-r8",
+              "text": {
+                "pt-BR": "Outras UFs, só forma (DEC-56): depois de R1 o valor não é vazio e tem só letras e dígitos ASCII. Sem máscara e sem regra de tamanho (ponto em aberto 3). `format` e `parse` devolvem o valor normalizado",
+                "en": "Other UFs, format only (DEC-56): after R1 the value is non-empty and holds only ASCII letters and digits. No mask and no length rule (open point 3). `format` and `parse` return the normalised value"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "rg.R9",
+              "anchor": "rg-r9",
+              "text": {
+                "pt-BR": "Dígito verificador de outras UFs: `isValid` com `checkDigit` true gera `unsupported` para essa UF, qualquer que seja o valor. Com `checkDigit` false, vale R8",
+                "en": "Check digit for other UFs: `isValid` with `checkDigit` true raises `unsupported` for that UF, whatever the value. With `checkDigit` false, R8 applies"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "rg.isValid(value, uf, { checkDigit: … })"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "rg.is_valid(value, uf, check_digit=…)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Rg.isValid(value, uf, Rg.IsValidOptions.builder().checkDigit(…).build())"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Rg::isValid($value, $uf, checkDigit: …)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Rg.IsValid(value, uf, new Rg.IsValidOptions { CheckDigit = … })"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "rg.IsValid(value, uf, rg.WithCheckDigit(…))"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "rg::is_valid_with(value, uf, rg::IsValidOptions { check_digit: …, ..Default::default() })"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Rg.valid?(value, uf, check_digit: …)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "rg.isValid(value, uf, checkDigit: …)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Rg.valid?(value, uf, check_digit: …)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili rg is-valid <value> <uf> [--check-digit]"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { rg } from \"@brasil-interface/core\";\n\nrg.isValid(\"27998111\", \"MG\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import rg\n\nrg.is_valid(\"27998111\", \"MG\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Rg;\n\nRg.isValid(\"27998111\", \"MG\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Rg;\n\nRg::isValid(\"27998111\", \"MG\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nRg.IsValid(\"27998111\", \"MG\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/rg\"\n\nrg.IsValid(\"27998111\", \"MG\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::rg;\n\nrg::is_valid(\"27998111\", \"MG\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Rg.valid?(\"27998111\", \"MG\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/rg.dart' as rg;\n\nrg.isValid(\"27998111\", \"MG\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Rg\n\nRg.valid?(\"27998111\", \"MG\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili rg is-valid 27998111 MG --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"12.030.001-1\"",
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"24.598.973-0\"",
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"24.598.981-X\"",
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"12.345.678-2\"",
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"24.598.981-1\"",
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"11.111.111-0\"",
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"2.799.811-1\"",
+                "\"RJ\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"1.234.567-4\"",
+                "\"RJ\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"2.799.811-2\"",
+                "\"RJ\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"M27998111\"",
+                "\"MG\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"M2799811\"",
+                "\"MG\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"27998111\"",
+                "\"MG\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"m27998111\"",
+                "\"MG\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"24.598.98X-1\"",
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"24.598.981-x\"",
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\" 12.030.001-1 \"",
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"12.030.001-1\"",
+                "\" sp \""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"1234567890\"",
+                "\"RS\""
+              ],
+              "options": null,
+              "result": "unsupported",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1234567890\"",
+                "\"RS\""
+              ],
+              "options": "{\"checkDigit\": false}",
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\"",
+                "\"RS\""
+              ],
+              "options": "{\"checkDigit\": false}",
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"12.030.001-1\"",
+                "\"SP\""
+              ],
+              "options": "{\"checkDigit\": false}",
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"12.030.001-2\"",
+                "\"SP\""
+              ],
+              "options": "{\"checkDigit\": false}",
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"12.030.001-1\"",
+                "\"XX\""
+              ],
+              "options": null,
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"12.030.001-1\"",
+                "\"SP\""
+              ],
+              "options": "{\"checkDigit\": \"yes\"}",
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"12.030.001-1\"",
+                "\"SP\""
+              ],
+              "options": "{\"mode\": \"strict\"}",
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\"",
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        },
+        {
+          "id": "rg.format",
+          "domain": "rg",
+          "op": "format",
+          "slug": "rg/format",
+          "kind": "format",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "format",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Formata o RG da UF: SP `dd.ddd.ddd-d`, RJ `d.ddd.ddd-d`, MG sem máscara.",
+            "en": "Formats the RG of the UF: SP `dd.ddd.ddd-d`, RJ `d.ddd.ddd-d`, MG unmasked."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            },
+            {
+              "name": "uf",
+              "type": "uf"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            },
+            {
+              "kind": "invalid_argument",
+              "description": {
+                "pt-BR": "um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.",
+                "en": "a parameter other than the value (option, UF, date) is wrong. It is a programming error.",
+                "es": "un parámetro distinto del valor (opción, UF, fecha) es incorrecto. Es un error de programación."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "dr-a5",
+              "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "rg.R1",
+              "anchor": "rg-r1",
+              "text": {
+                "pt-BR": "Normalização como acima. A UF tem trim e caixa normalizada; o valor tem separadores e caixa normalizados",
+                "en": "Normalisation as above. The UF is trimmed and folded; the value folds separators and case"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "rg.R2",
+              "anchor": "rg-r2",
+              "text": {
+                "pt-BR": "Forma de SP: oito dígitos e um caractere verificador, dígito 0-9 ou `X`. Nove caracteres. Só o último caractere pode ser `X`. Máscara `dd.ddd.ddd-d`",
+                "en": "SP shape: eight digits and one check character, a digit 0-9 or `X`. Nine characters. Only the last character may be `X`. Mask `dd.ddd.ddd-d`"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a5",
+                  "locator": "Seção A5, SP",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "rg.R4",
+              "anchor": "rg-r4",
+              "text": {
+                "pt-BR": "Forma de RJ: sete dígitos e um dígito verificador 0-9. Oito dígitos. Máscara `d.ddd.ddd-d`",
+                "en": "RJ shape: seven digits and one check digit 0-9. Eight digits. Mask `d.ddd.ddd-d`"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a5",
+                  "locator": "Seção A5, RJ",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "rg.R6",
+              "anchor": "rg-r6",
+              "text": {
+                "pt-BR": "Forma de MG: um `M` opcional, depois oito dígitos (sete dígitos e um dígito verificador). Forma canônica `M` e oito dígitos, sem separadores",
+                "en": "MG shape: an optional `M`, then eight digits (seven digits and one check digit). Canonical form `M` and eight digits, with no separators"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a5",
+                  "locator": "Seção A5, MG",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "rg.R8",
+              "anchor": "rg-r8",
+              "text": {
+                "pt-BR": "Outras UFs, só forma (DEC-56): depois de R1 o valor não é vazio e tem só letras e dígitos ASCII. Sem máscara e sem regra de tamanho (ponto em aberto 3). `format` e `parse` devolvem o valor normalizado",
+                "en": "Other UFs, format only (DEC-56): after R1 the value is non-empty and holds only ASCII letters and digits. No mask and no length rule (open point 3). `format` and `parse` return the normalised value"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "rg.format(value, uf)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "rg.format(value, uf)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Rg.format(value, uf)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Rg::format($value, $uf)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Rg.Format(value, uf)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "rg.Format(value, uf)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "rg::format(value, uf)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Rg.format(value, uf)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "rg.format(value, uf)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Rg.format(value, uf)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili rg format <value> <uf>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { rg } from \"@brasil-interface/core\";\n\nrg.format(\"27998111\", \"MG\"); // \"M27998111\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import rg\n\nrg.format(\"27998111\", \"MG\")  # \"M27998111\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Rg;\n\nRg.format(\"27998111\", \"MG\"); // \"M27998111\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Rg;\n\nRg::format(\"27998111\", \"MG\"); // \"M27998111\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nRg.Format(\"27998111\", \"MG\"); // \"M27998111\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/rg\"\n\nrg.Format(\"27998111\", \"MG\")  // \"M27998111\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::rg;\n\nrg::format(\"27998111\", \"MG\")  // \"M27998111\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Rg.format(\"27998111\", \"MG\")  # => \"M27998111\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/rg.dart' as rg;\n\nrg.format(\"27998111\", \"MG\"); // \"M27998111\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Rg\n\nRg.format(\"27998111\", \"MG\")  # \"M27998111\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili rg format 27998111 MG --json\n# \"M27998111\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"120300011\"",
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "\"12.030.001-1\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"24.598.981-x\"",
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "\"24.598.981-X\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"24.598.98X-1\"",
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"2799811-1\"",
+                "\"RJ\""
+              ],
+              "options": null,
+              "result": "\"2.799.811-1\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"27998111\"",
+                "\"MG\""
+              ],
+              "options": null,
+              "result": "\"M27998111\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"M2799811\"",
+                "\"MG\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1234567890\"",
+                "\"RS\""
+              ],
+              "options": null,
+              "result": "\"1234567890\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\"",
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"12030001\"",
+                "\"XX\""
+              ],
+              "options": null,
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"12.030.001-1\"",
+                "\" sp \""
+              ],
+              "options": null,
+              "result": "\"12.030.001-1\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        },
+        {
+          "id": "rg.parse",
+          "domain": "rg",
+          "op": "parse",
+          "slug": "rg/parse",
+          "kind": "parse",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "parse",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Devolve a forma canônica do RG da UF.",
+            "en": "Returns the canonical form of the RG of the UF."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            },
+            {
+              "name": "uf",
+              "type": "uf"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            },
+            {
+              "kind": "invalid_argument",
+              "description": {
+                "pt-BR": "um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.",
+                "en": "a parameter other than the value (option, UF, date) is wrong. It is a programming error.",
+                "es": "un parámetro distinto del valor (opción, UF, fecha) es incorrecto. Es un error de programación."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "dr-a5",
+              "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "rg.R1",
+              "anchor": "rg-r1",
+              "text": {
+                "pt-BR": "Normalização como acima. A UF tem trim e caixa normalizada; o valor tem separadores e caixa normalizados",
+                "en": "Normalisation as above. The UF is trimmed and folded; the value folds separators and case"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "rg.R2",
+              "anchor": "rg-r2",
+              "text": {
+                "pt-BR": "Forma de SP: oito dígitos e um caractere verificador, dígito 0-9 ou `X`. Nove caracteres. Só o último caractere pode ser `X`. Máscara `dd.ddd.ddd-d`",
+                "en": "SP shape: eight digits and one check character, a digit 0-9 or `X`. Nine characters. Only the last character may be `X`. Mask `dd.ddd.ddd-d`"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a5",
+                  "locator": "Seção A5, SP",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "rg.R4",
+              "anchor": "rg-r4",
+              "text": {
+                "pt-BR": "Forma de RJ: sete dígitos e um dígito verificador 0-9. Oito dígitos. Máscara `d.ddd.ddd-d`",
+                "en": "RJ shape: seven digits and one check digit 0-9. Eight digits. Mask `d.ddd.ddd-d`"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a5",
+                  "locator": "Seção A5, RJ",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "rg.R6",
+              "anchor": "rg-r6",
+              "text": {
+                "pt-BR": "Forma de MG: um `M` opcional, depois oito dígitos (sete dígitos e um dígito verificador). Forma canônica `M` e oito dígitos, sem separadores",
+                "en": "MG shape: an optional `M`, then eight digits (seven digits and one check digit). Canonical form `M` and eight digits, with no separators"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a5",
+                  "locator": "Seção A5, MG",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "rg.R8",
+              "anchor": "rg-r8",
+              "text": {
+                "pt-BR": "Outras UFs, só forma (DEC-56): depois de R1 o valor não é vazio e tem só letras e dígitos ASCII. Sem máscara e sem regra de tamanho (ponto em aberto 3). `format` e `parse` devolvem o valor normalizado",
+                "en": "Other UFs, format only (DEC-56): after R1 the value is non-empty and holds only ASCII letters and digits. No mask and no length rule (open point 3). `format` and `parse` return the normalised value"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "rg.parse(value, uf)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "rg.parse(value, uf)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Rg.parse(value, uf)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Rg::parse($value, $uf)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Rg.Parse(value, uf)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "rg.Parse(value, uf)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "rg::parse(value, uf)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Rg.parse(value, uf)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "rg.parse(value, uf)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Rg.parse(value, uf)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili rg parse <value> <uf>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { rg } from \"@brasil-interface/core\";\n\nrg.parse(\"27998111\", \"MG\"); // \"M27998111\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import rg\n\nrg.parse(\"27998111\", \"MG\")  # \"M27998111\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Rg;\n\nRg.parse(\"27998111\", \"MG\"); // \"M27998111\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Rg;\n\nRg::parse(\"27998111\", \"MG\"); // \"M27998111\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nRg.Parse(\"27998111\", \"MG\"); // \"M27998111\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/rg\"\n\nrg.Parse(\"27998111\", \"MG\")  // \"M27998111\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::rg;\n\nrg::parse(\"27998111\", \"MG\")  // \"M27998111\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Rg.parse(\"27998111\", \"MG\")  # => \"M27998111\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/rg.dart' as rg;\n\nrg.parse(\"27998111\", \"MG\"); // \"M27998111\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Rg\n\nRg.parse(\"27998111\", \"MG\")  # \"M27998111\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili rg parse 27998111 MG --json\n# \"M27998111\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"12.030.001-1\"",
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "\"120300011\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"27998111\"",
+                "\"MG\""
+              ],
+              "options": null,
+              "result": "\"M27998111\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1234567890\"",
+                "\"RS\""
+              ],
+              "options": null,
+              "result": "\"1234567890\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"24.598.98X-1\"",
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"2.799.811\"",
+                "\"RJ\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\"",
+                "\"MG\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"12.030.001-1\"",
+                "\"XX\""
+              ],
+              "options": null,
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "rg.generate",
+          "domain": "rg",
+          "op": "generate",
+          "slug": "rg/generate",
+          "kind": "generate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "generate",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Gera um RG de SP, RJ ou MG. Só para dados de teste.",
+            "en": "Generates an RG of SP, RJ or MG. Test data only."
+          },
+          "returns": "string",
+          "params": [],
+          "options": [
+            {
+              "name": "uf",
+              "type": "uf",
+              "default": null,
+              "rule": "rg.R10"
+            },
+            {
+              "name": "formatted",
+              "type": "bool",
+              "default": false,
+              "rule": "rg.R10"
+            }
+          ],
+          "errors": [
+            {
+              "kind": "invalid_argument",
+              "description": {
+                "pt-BR": "um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.",
+                "en": "a parameter other than the value (option, UF, date) is wrong. It is a programming error.",
+                "es": "un parámetro distinto del valor (opción, UF, fecha) es incorrecto. Es un error de programación."
+              }
+            },
+            {
+              "kind": "unsupported",
+              "description": {
+                "pt-BR": "o valor é bem formado, mas a biblioteca não tem regra ou dado para ele de propósito.",
+                "en": "the value is well formed, but the library intentionally has no rule or data for it.",
+                "es": "el valor está bien formado, pero la biblioteca no tiene regla ni datos para él de forma deliberada."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "dr-a5",
+              "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "rg.R2",
+              "anchor": "rg-r2",
+              "text": {
+                "pt-BR": "Forma de SP: oito dígitos e um caractere verificador, dígito 0-9 ou `X`. Nove caracteres. Só o último caractere pode ser `X`. Máscara `dd.ddd.ddd-d`",
+                "en": "SP shape: eight digits and one check character, a digit 0-9 or `X`. Nine characters. Only the last character may be `X`. Mask `dd.ddd.ddd-d`"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a5",
+                  "locator": "Seção A5, SP",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "rg.R3",
+              "anchor": "rg-r3",
+              "text": {
+                "pt-BR": "Verificação de SP: pesos 2,3,4,5,6,7,8,9 nos oito dígitos; s = Σ; r = s mod 11; verificador = 11 − r, com 11 dando `0` e 10 dando `X` (tabela de restos abaixo). O caractere verificador tem de ser igual a esse valor",
+                "en": "SP check: weights 2,3,4,5,6,7,8,9 on the eight digits; s = Σ; r = s mod 11; check = 11 − r, with 11 giving `0` and 10 giving `X` (remainder map below). The check character must equal it"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a5",
+                  "locator": "Seção A5, SP",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "rg.R4",
+              "anchor": "rg-r4",
+              "text": {
+                "pt-BR": "Forma de RJ: sete dígitos e um dígito verificador 0-9. Oito dígitos. Máscara `d.ddd.ddd-d`",
+                "en": "RJ shape: seven digits and one check digit 0-9. Eight digits. Mask `d.ddd.ddd-d`"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a5",
+                  "locator": "Seção A5, RJ",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "rg.R5",
+              "anchor": "rg-r5",
+              "text": {
+                "pt-BR": "Verificação de RJ: pesos 2,1,2,1,2,1,2 pela direita nos sete dígitos. Cada produto p é p se p < 10, senão a soma dos seus dois dígitos; s = Σ; dv = (10 − (s mod 10)) mod 10",
+                "en": "RJ check: weights 2,1,2,1,2,1,2 from the right on the seven digits. Each product p is p if p < 10, else the sum of its two digits; s = Σ; dv = (10 − (s mod 10)) mod 10"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a5",
+                  "locator": "Seção A5, RJ",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "rg.R6",
+              "anchor": "rg-r6",
+              "text": {
+                "pt-BR": "Forma de MG: um `M` opcional, depois oito dígitos (sete dígitos e um dígito verificador). Forma canônica `M` e oito dígitos, sem separadores",
+                "en": "MG shape: an optional `M`, then eight digits (seven digits and one check digit). Canonical form `M` and eight digits, with no separators"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a5",
+                  "locator": "Seção A5, MG",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "rg.R7",
+              "anchor": "rg-r7",
+              "text": {
+                "pt-BR": "Verificação de MG: igual a R5, nos sete dígitos que seguem o `M` opcional",
+                "en": "MG check: the same as R5, on the seven digits that follow the optional `M`"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a5",
+                  "locator": "Seção A5, MG",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A5 RG/CIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "rg.R10",
+              "anchor": "rg-r10",
+              "text": {
+                "pt-BR": "`generate` sem `uf` escolhe SP, RJ ou MG ao acaso. O resultado satisfaz R2-R3, R4-R5 ou R6-R7, e é canônico a não ser que `formatted` seja true. `uf` de outra UF gera `unsupported`. Só dados de teste: um valor gerado pode pertencer a uma pessoa real",
+                "en": "`generate` without `uf` picks SP, RJ or MG at random. The result satisfies R2-R3, R4-R5 or R6-R7, and is canonical unless `formatted` is true. `uf` of another UF raises `unsupported`. Test data only: a generated value can belong to a real person"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "rg.generate({ uf: …, formatted: … })"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "rg.generate(uf=…, formatted=…)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Rg.generate(Rg.GenerateOptions.builder().uf(…).formatted(…).build())"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Rg::generate(uf: …, formatted: …)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Rg.Generate(new Rg.GenerateOptions { Uf = …, Formatted = … })"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "rg.Generate(rg.WithUf(…), rg.WithFormatted(…))"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "rg::generate_with(rg::GenerateOptions { uf: …, formatted: …, ..Default::default() })"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Rg.generate(uf: …, formatted: …)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "rg.generate(uf: …, formatted: …)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Rg.generate(uf: …, formatted: …)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili rg generate [--uf <uf>] [--formatted]"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { rg } from \"@brasil-interface/core\";\n\nrg.generate(); // test data only"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import rg\n\nrg.generate()  # test data only"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Rg;\n\nRg.generate(); // test data only"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Rg;\n\nRg::generate(); // test data only"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nRg.Generate(); // test data only"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/rg\"\n\nrg.Generate()  // test data only"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::rg;\n\nrg::generate()  // test data only"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Rg.generate()  # => test data only"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/rg.dart' as rg;\n\nrg.generate(); // test data only"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Rg\n\nRg.generate()  # test data only"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili rg generate --json\n# test data only"
+            }
+          ],
+          "examples": [
+            {
+              "args": [],
+              "options": "{\"uf\": \"RS\"}",
+              "result": "unsupported",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [],
+              "options": "{\"uf\": \"XX\"}",
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [],
+              "options": "{\"formatted\": \"yes\"}",
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [],
+              "options": "{\"obfusc\": true}",
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
         }
       ]
     },

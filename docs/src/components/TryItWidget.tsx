@@ -22,12 +22,13 @@ export default function TryItWidget({ locale, domain, op, kind, embedded = true 
   const isGenerate = kind === 'generate';
   const isPixBuild = domain === 'pixCode' && op === 'build';
   const isGetHolidays = domain === 'date' && op === 'getHolidays';
-  const needsUfRequired = domain === 'ie' || (domain === 'municipality' && op === 'getCodeByName');
-  const acceptsUfOptional = domain === 'date';
+  const needsUfRequired =
+    domain === 'ie' || (domain === 'municipality' && op === 'getCodeByName') || (domain === 'rg' && !isGenerate);
+  const acceptsUfOptional = domain === 'date' || (domain === 'rg' && isGenerate);
   const acceptsAsOf = domain === 'boleto' && op === 'getInfo';
   const acceptsObfuscate = domain === 'cpf' && op === 'format';
   const acceptsFormatted =
-    isGenerate && (domain === 'cpf' || domain === 'cnpj' || domain === 'pis' || domain === 'cep' || domain === 'licensePlate');
+    isGenerate && (domain === 'cpf' || domain === 'cnpj' || domain === 'pis' || domain === 'cep' || domain === 'licensePlate' || domain === 'rg');
   const acceptsMode = (domain === 'voterId' || domain === 'ie') && op === 'isValid';
   const acceptsFourteen = domain === 'currency' && op === 'convertToWords';
 

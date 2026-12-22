@@ -89,7 +89,8 @@ def test_rust_cli_command_lines_lists_every_option_when_there_are_several() -> N
     fn = make_fn(options=[model.Option("strictMode", "bool", default=False), model.Option("format", "enum<a,b>", "a")])
     lines = rust_cli.command_lines(fn, "demo", "check", "prov")
     assert "        options: &[" in lines
-    assert sum("OptionSpec {" in line for line in lines) == 2
+    assert sum("OptionSpec {" in line for line in lines) == 3
+    assert any(line.strip() == 'cli: "no-strict-mode",' for line in lines)
 
 
 def test_rust_cli_refuses_a_default_the_options_struct_does_not_carry() -> None:
@@ -143,3 +144,8 @@ def test_docs_snippet_helpers_cover_fallback_branches() -> None:
     assert _docs_snippets.pick_sample_case(cpf_fn, [fallback_case]) == fallback_case
     assert _docs_snippets.fmt_scalar(None, "python") == "None"
     assert _docs_snippets.fmt_scalar("x" * 60, "ts").endswith('..."')
+
+
+def test_rust_cli_bool_option_defaulting_true_reads_flag_or() -> None:
+    lines = rust_cli.option_value("demo", make_fn(), model.Option("checkDigit", "bool", default=True))
+    assert lines == ['let check_digit = request.flag_or("checkDigit", true)?;']

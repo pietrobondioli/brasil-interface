@@ -1,0 +1,681 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "caepf",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "CAEPF",
+    "en": "CAEPF"
+  },
+  "summary": {
+    "pt-BR": "CAEPF: 14 dígitos, exibido como XXX.XXX.XXX/XXX-XX. Forma e dígitos verificadores são checados offline; a base do CPF não é conferida.",
+    "en": "CAEPF: 14 digits, shown as XXX.XXX.XXX/XXX-XX. Shape and check digits are checked offline; the CPF base is not checked."
+  },
+  "normalisation": {
+    "separators": [
+      ".",
+      "/",
+      "-",
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      14
+    ],
+    "padding": null,
+    "mask": "ddd.ddd.ddd/ddd-dd"
+  },
+  "rules": [
+    {
+      "id": "caepf.R1",
+      "text": {
+        "pt-BR": "Depois da normalização, o valor tem exatamente 14 dígitos ASCII",
+        "en": "After normalisation the value is exactly 14 ASCII digits"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a8",
+          "locator": "Seção A8, parte CAEPF (14 dígitos)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "caepf.R2",
+      "text": {
+        "pt-BR": "Os separadores são `.`, `/`, `-` e espaço, em qualquer posição. Qualquer outro caractere torna o valor inválido",
+        "en": "The separators are `.`, `/`, `-` and space, at any position. Any other character makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "caepf.R3",
+      "text": {
+        "pt-BR": "As posições 1-9 são os nove dígitos-base de um CPF. Os dígitos verificadores do CPF não fazem parte do CAEPF e não são conferidos. As posições 10-12 são uma sequência e não são conferidas",
+        "en": "Positions 1-9 are the nine base digits of a CPF. The CPF check digits are not part of the CAEPF and are not checked. Positions 10-12 are a sequence and are not checked"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "in-rfb-1828-2018",
+          "locator": "art. 10",
+          "status": "read"
+        },
+        {
+          "id": "dr-a8",
+          "locator": "Seção A8",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "caepf.R4",
+      "text": {
+        "pt-BR": "DV1: pesos 6,7,8,9,2,3,4,5,6,7,8,9 nas posições 1-12; s1 = Σ; r1 = s1 mod 11; dv1 = 0 se r1 = 10, senão r1",
+        "en": "DV1: weights 6,7,8,9,2,3,4,5,6,7,8,9 on positions 1-12; s1 = Σ; r1 = s1 mod 11; dv1 = 0 if r1 = 10, else r1"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a8",
+          "locator": "Seção A8, primeiro passo",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "caepf.R5",
+      "text": {
+        "pt-BR": "DV2: pesos 5,6,7,8,9,2,3,4,5,6,7,8,9 nas posições 1-12 seguidas de dv1; s2 = Σ; r2 = s2 mod 11; dv2 = 0 se r2 = 10, senão r2",
+        "en": "DV2: weights 5,6,7,8,9,2,3,4,5,6,7,8,9 on positions 1-12 followed by dv1; s2 = Σ; r2 = s2 mod 11; dv2 = 0 if r2 = 10, else r2"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a8",
+          "locator": "Seção A8, segundo passo",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "caepf.R6",
+      "text": {
+        "pt-BR": "As posições 13-14 são os dois dígitos de (dv1 × 10 + dv2 + 12) mod 100. O deslocamento `+ 12` consta só em `dr-a8`",
+        "en": "Positions 13-14 are the two digits of (dv1 × 10 + dv2 + 12) mod 100. The `+ 12` offset is stated only by `dr-a8`"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a8",
+          "locator": "Seção A8, passo final",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "caepf.R7",
+      "text": {
+        "pt-BR": "`format` devolve `XXX.XXX.XXX/XXX-XX` a partir de um valor que satisfaz R1 e R2. Não confere R4 a R6 (C-SIG-2)",
+        "en": "`format` returns `XXX.XXX.XXX/XXX-XX` from a value that satisfies R1 and R2. It does not check R4 to R6 (C-SIG-2)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a8",
+          "locator": "Seção A8, máscara",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "caepf.R8",
+      "text": {
+        "pt-BR": "`parse` devolve a forma canônica de um valor que satisfaz R1 e R2. Não confere R4 a R6",
+        "en": "`parse` returns the canonical form of a value that satisfies R1 and R2. It does not check R4 to R6"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor tem a forma e os dígitos verificadores de um CAEPF.",
+        "en": "Tells whether the value has the shape and check digits of a CAEPF."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "caepf.R1",
+        "caepf.R2",
+        "caepf.R3",
+        "caepf.R4",
+        "caepf.R5",
+        "caepf.R6"
+      ],
+      "errors": []
+    },
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Formata como XXX.XXX.XXX/XXX-XX.",
+        "en": "Formats as XXX.XXX.XXX/XXX-XX."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "caepf.R1",
+        "caepf.R2",
+        "caepf.R7"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "parse": {
+      "kind": "parse",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de 14 dígitos.",
+        "en": "Returns the 14-digit canonical form."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "caepf.R1",
+        "caepf.R2",
+        "caepf.R8"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "caepf.isValid.0001",
+      "fn": "caepf.isValid",
+      "args": [
+        "123.456.789/001-00"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "caepf.R1",
+        "caepf.R2",
+        "caepf.R4",
+        "caepf.R5",
+        "caepf.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a8",
+        "locator": "Seção A8, CAEPF, exemplo 12345678900100"
+      }
+    },
+    {
+      "id": "caepf.isValid.0002",
+      "fn": "caepf.isValid",
+      "args": [
+        "111.444.777/001-54"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "caepf.R4",
+        "caepf.R5",
+        "caepf.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a8",
+        "locator": "Seção A8, CAEPF, exemplo 11144477700154"
+      }
+    },
+    {
+      "id": "caepf.isValid.0003",
+      "fn": "caepf.isValid",
+      "args": [
+        "280.012.389/002-36"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "caepf.R4",
+        "caepf.R5",
+        "caepf.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a8",
+        "locator": "Seção A8, CAEPF, exemplo 28001238900236"
+      }
+    },
+    {
+      "id": "caepf.isValid.0004",
+      "fn": "caepf.isValid",
+      "args": [
+        "000.000.000/006-16"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "caepf.R4",
+        "caepf.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "caepf.R4"
+      }
+    },
+    {
+      "id": "caepf.isValid.0005",
+      "fn": "caepf.isValid",
+      "args": [
+        "000.000.000/018-42"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "caepf.R5",
+        "caepf.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "caepf.R5"
+      }
+    },
+    {
+      "id": "caepf.isValid.0006",
+      "fn": "caepf.isValid",
+      "args": [
+        "123.456.789/001-01"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "caepf.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "caepf.R6"
+      }
+    },
+    {
+      "id": "caepf.isValid.0007",
+      "fn": "caepf.isValid",
+      "args": [
+        "123.456.789/999-78"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "caepf.R3",
+        "caepf.R4",
+        "caepf.R5",
+        "caepf.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "caepf.R3"
+      }
+    },
+    {
+      "id": "caepf.isValid.0008",
+      "fn": "caepf.isValid",
+      "args": [
+        " 123 456 789 001 00 "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "caepf.R2",
+        "caepf.R4",
+        "caepf.R5",
+        "caepf.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "caepf.isValid.0009",
+      "fn": "caepf.isValid",
+      "args": [
+        "12345678900100"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "caepf.R1",
+        "caepf.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "caepf.R1"
+      }
+    },
+    {
+      "id": "caepf.isValid.0010",
+      "fn": "caepf.isValid",
+      "args": [
+        "1234567890010"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "caepf.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "caepf.R1"
+      }
+    },
+    {
+      "id": "caepf.isValid.0011",
+      "fn": "caepf.isValid",
+      "args": [
+        "123456789001000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "caepf.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "caepf.R1"
+      }
+    },
+    {
+      "id": "caepf.isValid.0012",
+      "fn": "caepf.isValid",
+      "args": [
+        "123456789001"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "caepf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "caepf.isValid.0013",
+      "fn": "caepf.isValid",
+      "args": [
+        "123_456_789_001_00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "caepf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "caepf.isValid.0014",
+      "fn": "caepf.isValid",
+      "args": [
+        "１２３４５６７８９００１００"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "caepf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "caepf.isValid.0015",
+      "fn": "caepf.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "caepf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "caepf.format.0001",
+      "fn": "caepf.format",
+      "args": [
+        "12345678900100"
+      ],
+      "expect": {
+        "returns": "123.456.789/001-00"
+      },
+      "rules": [
+        "caepf.R1",
+        "caepf.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "caepf.R7"
+      }
+    },
+    {
+      "id": "caepf.format.0002",
+      "fn": "caepf.format",
+      "args": [
+        " 123.456.789/001-00 "
+      ],
+      "expect": {
+        "returns": "123.456.789/001-00"
+      },
+      "rules": [
+        "caepf.R2",
+        "caepf.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "caepf.format.0003",
+      "fn": "caepf.format",
+      "args": [
+        "12345678900101"
+      ],
+      "expect": {
+        "returns": "123.456.789/001-01"
+      },
+      "rules": [
+        "caepf.R1",
+        "caepf.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "caepf.R7"
+      }
+    },
+    {
+      "id": "caepf.format.0004",
+      "fn": "caepf.format",
+      "args": [
+        "123456789001"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "caepf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "caepf.format.0005",
+      "fn": "caepf.format",
+      "args": [
+        "1234567890010A"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "caepf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "caepf.format.0006",
+      "fn": "caepf.format",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "caepf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "caepf.parse.0001",
+      "fn": "caepf.parse",
+      "args": [
+        "123.456.789/001-00"
+      ],
+      "expect": {
+        "returns": "12345678900100"
+      },
+      "rules": [
+        "caepf.R2",
+        "caepf.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      }
+    },
+    {
+      "id": "caepf.parse.0002",
+      "fn": "caepf.parse",
+      "args": [
+        "12345678900101"
+      ],
+      "expect": {
+        "returns": "12345678900101"
+      },
+      "rules": [
+        "caepf.R1",
+        "caepf.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "caepf.parse.0003",
+      "fn": "caepf.parse",
+      "args": [
+        "1234567890010"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "caepf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "caepf.parse.0004",
+      "fn": "caepf.parse",
+      "args": [
+        "123_456_789_001_00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "caepf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    }
+  ]
+}

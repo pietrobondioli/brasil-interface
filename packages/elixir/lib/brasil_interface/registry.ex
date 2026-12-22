@@ -10,8 +10,11 @@ defmodule BrasilInterface.Registry do
   # Domain id to the module below that holds its calls.
   @names %{
     "boleto" => "Boleto",
+    "caepf" => "Caepf",
+    "cei" => "Cei",
     "cep" => "Cep",
     "cnh" => "Cnh",
+    "cno" => "Cno",
     "cnpj" => "Cnpj",
     "cpf" => "Cpf",
     "currency" => "Currency",
@@ -25,6 +28,7 @@ defmodule BrasilInterface.Registry do
     "pis" => "Pis",
     "pixCode" => "PixCode",
     "renavam" => "Renavam",
+    "rg" => "Rg",
     "voterId" => "VoterId"
   }
   @domains Map.new(@names, fn {id, name} -> {id, Module.concat(__MODULE__, name)} end)
@@ -59,6 +63,54 @@ defmodule BrasilInterface.Registry.Boleto do
   def fetch("boleto.getInfo") do
     call = fn [value], o -> Boleto.get_info(value, o) end
     {:ok, {call, [as_of: :string]}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Caepf do
+  @moduledoc false
+
+  alias BrasilInterface.Caepf
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("caepf.isValid") do
+    call = fn [value], _o -> Caepf.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("caepf.format") do
+    call = fn [value], _o -> Caepf.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("caepf.parse") do
+    call = fn [value], _o -> Caepf.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Cei do
+  @moduledoc false
+
+  alias BrasilInterface.Cei
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("cei.isValid") do
+    call = fn [value], _o -> Cei.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cei.format") do
+    call = fn [value], _o -> Cei.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cei.parse") do
+    call = fn [value], _o -> Cei.parse(value) end
+    {:ok, {call, []}}
   end
 
   def fetch(_id), do: :error
@@ -106,6 +158,30 @@ defmodule BrasilInterface.Registry.Cnh do
 
   def fetch("cnh.generate") do
     call = fn [], _o -> Cnh.generate() end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Cno do
+  @moduledoc false
+
+  alias BrasilInterface.Cno
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("cno.isValid") do
+    call = fn [value], _o -> Cno.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cno.format") do
+    call = fn [value], _o -> Cno.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cno.parse") do
+    call = fn [value], _o -> Cno.parse(value) end
     {:ok, {call, []}}
   end
 
@@ -429,6 +505,35 @@ defmodule BrasilInterface.Registry.Renavam do
   def fetch("renavam.generate") do
     call = fn [], _o -> Renavam.generate() end
     {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Rg do
+  @moduledoc false
+
+  alias BrasilInterface.Rg
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("rg.isValid") do
+    call = fn [value, uf], o -> Rg.valid?(value, uf, o) end
+    {:ok, {call, [check_digit: :boolean]}}
+  end
+
+  def fetch("rg.format") do
+    call = fn [value, uf], _o -> Rg.format(value, uf) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("rg.parse") do
+    call = fn [value, uf], _o -> Rg.parse(value, uf) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("rg.generate") do
+    call = fn [], o -> Rg.generate(o) end
+    {:ok, {call, [uf: :string, formatted: :boolean]}}
   end
 
   def fetch(_id), do: :error

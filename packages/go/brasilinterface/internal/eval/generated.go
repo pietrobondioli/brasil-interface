@@ -5,8 +5,11 @@ package eval
 
 import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/boleto"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/caepf"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cei"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cep"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cnh"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cno"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cnpj"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cpf"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/currency"
@@ -20,6 +23,7 @@ import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/pis"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/pixcode"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/renavam"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/rg"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/voterid"
 )
 
@@ -48,6 +52,48 @@ var registry = map[string]entry{
 			return nil, err
 		}
 		return boleto.GetInfo(v0, opts...)
+	},
+	"caepf.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return caepf.IsValid(v0), nil
+	},
+	"caepf.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return caepf.Format(v0)
+	},
+	"caepf.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return caepf.Parse(v0)
+	},
+	"cei.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cei.IsValid(v0), nil
+	},
+	"cei.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cei.Format(v0)
+	},
+	"cei.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cei.Parse(v0)
 	},
 	"cep.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
@@ -86,6 +132,27 @@ var registry = map[string]entry{
 	},
 	"cnh.generate": func(_ []any, _ map[string]any) (any, error) {
 		return cnh.Generate(), nil
+	},
+	"cno.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cno.IsValid(v0), nil
+	},
+	"cno.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cno.Format(v0)
+	},
+	"cno.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cno.Parse(v0)
 	},
 	"cnpj.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
@@ -417,6 +484,55 @@ var registry = map[string]entry{
 	"renavam.generate": func(_ []any, _ map[string]any) (any, error) {
 		return renavam.Generate(), nil
 	},
+	"rg.isValid": func(a []any, o map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		v1, err := argString(a, 1)
+		if err != nil {
+			return nil, err
+		}
+		opts, err := boolOpts(o, "checkDigit", rg.WithCheckDigit)
+		if err != nil {
+			return nil, err
+		}
+		return rg.IsValid(v0, v1, opts...)
+	},
+	"rg.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		v1, err := argString(a, 1)
+		if err != nil {
+			return nil, err
+		}
+		return rg.Format(v0, v1)
+	},
+	"rg.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		v1, err := argString(a, 1)
+		if err != nil {
+			return nil, err
+		}
+		return rg.Parse(v0, v1)
+	},
+	"rg.generate": func(_ []any, o map[string]any) (any, error) {
+		opts, err := stringOpts(o, "uf", rg.WithUf)
+		if err != nil {
+			return nil, err
+		}
+		opts1, err := boolOpts(o, "formatted", rg.WithFormatted)
+		if err != nil {
+			return nil, err
+		}
+		opts = append(opts, opts1...)
+		return rg.Generate(opts...)
+	},
 	"voterId.isValid": func(a []any, o map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
@@ -455,12 +571,21 @@ var optionKeys = map[string][]string{
 	"boleto.getInfo":                       {"asOf"},
 	"boleto.isValid":                       {},
 	"boleto.parse":                         {},
+	"caepf.format":                         {},
+	"caepf.isValid":                        {},
+	"caepf.parse":                          {},
+	"cei.format":                           {},
+	"cei.isValid":                          {},
+	"cei.parse":                            {},
 	"cep.format":                           {},
 	"cep.generate":                         {"formatted"},
 	"cep.isValid":                          {},
 	"cnh.generate":                         {},
 	"cnh.isValid":                          {},
 	"cnh.parse":                            {},
+	"cno.format":                           {},
+	"cno.isValid":                          {},
+	"cno.parse":                            {},
 	"cnpj.format":                          {},
 	"cnpj.generate":                        {"formatted"},
 	"cnpj.isValid":                         {},
@@ -501,6 +626,10 @@ var optionKeys = map[string][]string{
 	"pixCode.isValid":                      {},
 	"renavam.generate":                     {},
 	"renavam.isValid":                      {},
+	"rg.format":                            {},
+	"rg.generate":                          {"formatted", "uf"},
+	"rg.isValid":                           {"checkDigit"},
+	"rg.parse":                             {},
 	"voterId.generate":                     {},
 	"voterId.getInfo":                      {},
 	"voterId.isValid":                      {"mode"},
@@ -512,12 +641,21 @@ var (
 	_ func(string) bool                                              = boleto.IsValid
 	_ func(string) (string, error)                                   = boleto.Parse
 	_ func(string, ...boleto.GetInfoOption) (boleto.Info, error)     = boleto.GetInfo
+	_ func(string) bool                                              = caepf.IsValid
+	_ func(string) (string, error)                                   = caepf.Format
+	_ func(string) (string, error)                                   = caepf.Parse
+	_ func(string) bool                                              = cei.IsValid
+	_ func(string) (string, error)                                   = cei.Format
+	_ func(string) (string, error)                                   = cei.Parse
 	_ func(string) bool                                              = cep.IsValid
 	_ func(string) (string, error)                                   = cep.Format
 	_ func(...cep.GenerateOption) string                             = cep.Generate
 	_ func(string) bool                                              = cnh.IsValid
 	_ func(string) (string, error)                                   = cnh.Parse
 	_ func() string                                                  = cnh.Generate
+	_ func(string) bool                                              = cno.IsValid
+	_ func(string) (string, error)                                   = cno.Format
+	_ func(string) (string, error)                                   = cno.Parse
 	_ func(string) bool                                              = cnpj.IsValid
 	_ func(string) (string, error)                                   = cnpj.Format
 	_ func(string) (string, error)                                   = cnpj.Parse
@@ -558,6 +696,10 @@ var (
 	_ func(pixcode.Input) (string, error)                            = pixcode.Build
 	_ func(string) bool                                              = renavam.IsValid
 	_ func() string                                                  = renavam.Generate
+	_ func(string, string, ...rg.IsValidOption) (bool, error)        = rg.IsValid
+	_ func(string, string) (string, error)                           = rg.Format
+	_ func(string, string) (string, error)                           = rg.Parse
+	_ func(...rg.GenerateOption) (string, error)                     = rg.Generate
 	_ func(string, ...voterid.IsValidOption) bool                    = voterid.IsValid
 	_ func(string) (string, error)                                   = voterid.Parse
 	_ func() string                                                  = voterid.Generate
