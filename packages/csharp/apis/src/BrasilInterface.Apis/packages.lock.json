@@ -2,6 +2,26 @@
   "version": 1,
   "dependencies": {
     "net10.0": {
+      "Microsoft.NET.ILLink.Tasks": {
+        "type": "Direct",
+        "requested": "[10.0.15, )",
+        "resolved": "10.0.15",
+        "contentHash": "qLtfqeCYn72Knf3jBIMfJFkEaBDET2FgULPA6tZ7ctQfbP1SidN8kFYs4nfSFYvvo1qHI0FddOoVPnRc5UJYpA=="
+      },
+      "Roslynator.Analyzers": {
+        "type": "Direct",
+        "requested": "[5.1.0, 5.1.0]",
+        "resolved": "5.1.0",
+        "contentHash": "hNU0wdJkQpr3VUAYwOboaIReWSLKmKH6kybXggES3dLZ9J9vtfVsZvCRyl7QMaKgsOMgjPwVc9BiUCth+tmefQ=="
+      }
+    },
+    "net8.0": {
+      "Microsoft.NET.ILLink.Tasks": {
+        "type": "Direct",
+        "requested": "[8.0.34, )",
+        "resolved": "8.0.34",
+        "contentHash": "AoMGwI/388svzARQ2NYC25vFOQGcf13FgQWv61TwPAdPUMOejXpQxBQHrQpXfqM7vqxxj1E3SAkX/OkE2cuChw=="
+      },
       "Roslynator.Analyzers": {
         "type": "Direct",
         "requested": "[5.1.0, 5.1.0]",

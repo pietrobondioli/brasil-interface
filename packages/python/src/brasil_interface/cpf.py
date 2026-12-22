@@ -19,6 +19,15 @@ from brasil_interface._normalise import Shape, canonical, canonical_or_raise
 from brasil_interface._options import check_bool
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
+__all__ = [
+    "CpfInfo",
+    "format",
+    "generate",
+    "get_info",
+    "is_valid",
+    "parse",
+]
+
 
 @dataclass(frozen=True, slots=True)
 class CpfInfo:
@@ -28,15 +37,15 @@ class CpfInfo:
     states: tuple[str, ...]
 
 
-SHAPE: Final = Shape(separators=" .-", pattern=re.compile(r"[0-9]{11}"))
-MASK: Final = "ddd.ddd.ddd-dd"
-W1: Final = (10, 9, 8, 7, 6, 5, 4, 3, 2)
-W2: Final = (11, 10, 9, 8, 7, 6, 5, 4, 3, 2)
+_SHAPE: Final = Shape(separators=" .-", pattern=re.compile(r"[0-9]{11}"))
+_MASK: Final = "ddd.ddd.ddd-dd"
+_W1: Final = (10, 9, 8, 7, 6, 5, 4, 3, 2)
+_W2: Final = (11, 10, 9, 8, 7, 6, 5, 4, 3, 2)
 
 
 def _check_digits_ok(s: str) -> bool:
-    dv1 = mod11(weighted_sum(s[:9], W1))
-    dv2 = mod11(weighted_sum(s[:10], W2))
+    dv1 = mod11(weighted_sum(s[:9], _W1))
+    dv2 = mod11(weighted_sum(s[:10], _W2))
     return dv1 == char_value(s[9]) and dv2 == char_value(s[10])
 
 
@@ -47,26 +56,26 @@ def _valid(s: str) -> bool:
 
 def _build() -> str:
     base = random_chars(9, DIGITS)
-    dv1 = mod11(weighted_sum(base, W1))
-    return f"{base}{dv1}{mod11(weighted_sum(base + str(dv1), W2))}"
+    dv1 = mod11(weighted_sum(base, _W1))
+    return f"{base}{dv1}{mod11(weighted_sum(base + str(dv1), _W2))}"
 
 
 def is_valid(value: str) -> bool:
     """Return whether `value` is a valid CPF."""
-    s = canonical(value, SHAPE)
+    s = canonical(value, _SHAPE)
     return s is not None and _valid(s)
 
 
 def format(value: str, *, obfuscate: bool = False) -> str:
     """Return the mask `ddd.ddd.ddd-dd`, or `***.ddd.ddd-**` when `obfuscate` is true (cpf.R8)."""
     obfuscate = check_bool("cpf.format", "obfuscate", obfuscate)
-    s = canonical_or_raise("cpf.format", value, SHAPE)
-    return mask(MASK, f"***{s[3:9]}**" if obfuscate else s)
+    s = canonical_or_raise("cpf.format", value, _SHAPE)
+    return mask(_MASK, f"***{s[3:9]}**" if obfuscate else s)
 
 
 def parse(value: str) -> str:
     """Return the 11-digit canonical form."""
-    return canonical_or_raise("cpf.parse", value, SHAPE)
+    return canonical_or_raise("cpf.parse", value, _SHAPE)
 
 
 def generate(*, formatted: bool = False) -> str:
@@ -75,12 +84,12 @@ def generate(*, formatted: bool = False) -> str:
     s = _build()
     while not _valid(s):
         s = _build()
-    return mask(MASK, s) if formatted else s
+    return mask(_MASK, s) if formatted else s
 
 
 def get_info(value: str) -> CpfInfo:
     """Return the fiscal region of a valid CPF (cpf.R6)."""
-    s = canonical_or_raise("cpf.getInfo", value, SHAPE)
+    s = canonical_or_raise("cpf.getInfo", value, _SHAPE)
     if all_same(s):
         raise BrasilInterfaceError(
             ErrorKind.INVALID_INPUT,

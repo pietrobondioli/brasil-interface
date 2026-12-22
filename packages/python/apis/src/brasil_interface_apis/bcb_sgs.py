@@ -19,10 +19,15 @@ from brasil_interface_apis.http import (
     object_of,
 )
 
-BASE_URL: Final = "https://api.bcb.gov.br"
-REPLY_DATE: Final = re.compile(r"(?P<day>[0-9]{2})/(?P<month>[0-9]{2})/(?P<year>[0-9]{4})")
-DECIMAL: Final = re.compile(r"-?[0-9]+(?:\.[0-9]+)?")
-MAX_SAFE_INTEGER: Final = 2**53 - 1
+__all__ = [
+    "SeriesPoint",
+    "get_series",
+]
+
+_BASE_URL: Final = "https://api.bcb.gov.br"
+_REPLY_DATE: Final = re.compile(r"(?P<day>[0-9]{2})/(?P<month>[0-9]{2})/(?P<year>[0-9]{4})")
+_DECIMAL: Final = re.compile(r"-?[0-9]+(?:\.[0-9]+)?")
+_MAX_SAFE_INTEGER: Final = 2**53 - 1
 
 
 @dataclass(frozen=True, slots=True)
@@ -66,8 +71,8 @@ def _point_of(fn: str, item: object) -> SeriesPoint:
     record = object_of(fn, item)
     data = record.get("data")
     valor = record.get("valor")
-    match = REPLY_DATE.fullmatch(data) if isinstance(data, str) else None
-    if match is None or not isinstance(valor, str) or DECIMAL.fullmatch(valor) is None:
+    match = _REPLY_DATE.fullmatch(data) if isinstance(data, str) else None
+    if match is None or not isinstance(valor, str) or _DECIMAL.fullmatch(valor) is None:
         raise mismatch(fn)
     date = f"{match['year']}-{match['month']}-{match['day']}"
     if parse_day(date) is None:
@@ -100,8 +105,8 @@ def get_series(
 ) -> list[SeriesPoint]:
     """Return the points from `start_date` to `end_date`, both included, in date order."""
     fn = "bcbSgs.getSeries"
-    client = client_of(fn, BASE_URL, base_url, timeout, user_agent)
-    if type(code) is not int or not 1 <= code <= MAX_SAFE_INTEGER:
+    client = client_of(fn, _BASE_URL, base_url, timeout, user_agent)
+    if type(code) is not int or not 1 <= code <= _MAX_SAFE_INTEGER:
         raise bad_argument(fn, "code", "code must be 1 or more")
     start = _day_of(fn, start_date)
     end = _day_of(fn, end_date)

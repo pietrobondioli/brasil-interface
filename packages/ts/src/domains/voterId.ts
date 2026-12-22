@@ -4,11 +4,15 @@ import { voterIdUfCodes } from "../generated/data.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
 import { type Mode, modeOf, rejectExtra, rejectUndeclared } from "../options.js";
 
+/** Options for {@link isValid}. */
 export interface IsValidOptions {
+  /** `"permissive"` (default) or `"strict"`. Strict accepts a subset of what permissive accepts (voterId.R8). */
   mode?: Mode;
 }
 
+/** What {@link getInfo} returns for a valid voter ID. */
 export interface VoterIdInfo {
+  /** The UF of issue. */
   uf: string;
 }
 
@@ -71,6 +75,10 @@ function build(): string {
   return `${head}${dv1}${dv2}`;
 }
 
+/**
+ * Tells whether the value is a valid voter ID (título de eleitor): 12 digits with both check digits right for the chosen mode.
+ * Never throws because of the value.
+ */
 export function isValid(value: string, options?: IsValidOptions): boolean {
   rejectUndeclared("voterId.isValid", ["mode"], options);
   const mode = modeOf("voterId.isValid", options?.mode);
@@ -78,12 +86,19 @@ export function isValid(value: string, options?: IsValidOptions): boolean {
   return s !== undefined && ufOk(s) && checkDigitsOk(s, mode);
 }
 
+/**
+ * Returns the canonical form: 12 digits. Checks the shape only, not the check digits.
+ * Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape.
+ */
 export function parse(value: string): string;
 export function parse(value: string, extra?: unknown): string {
   rejectExtra("voterId.parse", extra);
   return canonicalOrThrow("voterId.parse", value, SHAPE);
 }
 
+/**
+ * Generates a voter ID valid in strict mode. **Test data only**: a generated voter ID can belong to a real person.
+ */
 export function generate(): string {
   return build();
 }
@@ -91,6 +106,9 @@ export function generate(): string {
 /**
  * UF of issue (R10). The value must be valid in permissive mode (R11): a bad shape or an unknown
  * UF code is invalid_input, wrong check digits are invalid_check_digit.
+ */
+/**
+ * The UF of issue of a valid voter ID. Throws for an invalid value; never returns partial info.
  */
 export function getInfo(value: string): VoterIdInfo;
 export function getInfo(value: string, extra?: unknown): VoterIdInfo {

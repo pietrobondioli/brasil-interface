@@ -6,6 +6,7 @@ import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import org.jspecify.annotations.Nullable;
 
 /** Brazilian real amounts: the formatted value and the words (currency.R1 to R19). */
 public final class BrCurrency {
@@ -90,18 +91,18 @@ public final class BrCurrency {
   private record Amount(String whole, String cents) {}
 
   /** The value as {@code R$ 1.234,50} (currency.R1, R2, R14). */
-  public static String format(String value) {
+  public static String format(@Nullable String value) {
     Amount a = amountOf("currency.format", value);
     return "R$ " + thousands(a.whole()) + "," + a.cents();
   }
 
   /** The amount in Portuguese words, with the default spelling of 14 (currency.R9 to R19). */
-  public static String convertToWords(String value) {
+  public static String convertToWords(@Nullable String value) {
     return convertToWords(value, ConvertToWordsOptions.builder().build());
   }
 
   /** The amount in Portuguese words (currency.R9 to R19). */
-  public static String convertToWords(String value, ConvertToWordsOptions options) {
+  public static String convertToWords(@Nullable String value, ConvertToWordsOptions options) {
     String fn = "currency.convertToWords";
     String fourteen =
         options == null || options.fourteen == Fourteen.QUATORZE ? "quatorze" : "catorze";
@@ -123,7 +124,7 @@ public final class BrCurrency {
   }
 
   /** The amount of a decimal string (R1, R2, R14, R19), or {@code INVALID_INPUT}. */
-  private static Amount amountOf(String fn, String value) {
+  private static Amount amountOf(String fn, @Nullable String value) {
     Matcher m = AMOUNT.matcher(Normalise.bounded(value).orElse(""));
     if (!m.matches()) {
       throw new BrasilInterfaceException(

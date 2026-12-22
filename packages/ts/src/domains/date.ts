@@ -4,14 +4,19 @@ import { dayOf, isoDate, parseDay, weekday } from "../isoDate.js";
 import { rejectUndeclared } from "../options.js";
 import { ufOf } from "../uf.js";
 
+/** Options for {@link isHoliday}. */
 export interface IsHolidayOptions {
+  /** A UF code, e.g. `"SP"`. Adds that UF's holidays to the national ones. Omit for national holidays only. */
   uf?: string;
 }
 
+/** Options for {@link getHolidays}. */
 export interface GetHolidaysOptions {
+  /** A UF code, e.g. `"SP"`. Adds that UF's holidays to the national ones. Omit for national holidays only. */
   uf?: string;
 }
 
+/** One holiday, as {@link getHolidays} returns it. */
 export interface Holiday {
   readonly date: string;
   readonly name: string;
@@ -86,6 +91,10 @@ function orderKey({ date, scope, name }: Holiday): string {
   return `${date} ${scope} ${name}`;
 }
 
+/**
+ * Tells whether the day (`YYYY-MM-DD`) is a national holiday. With `uf`, also a holiday of that UF (date.R6).
+ * Throws {@link BrasilInterfaceError} (`invalid_argument`) for an unknown UF, and (`unsupported`) for a UF whose rules are on hold.
+ */
 export function isHoliday(date: string, options?: IsHolidayOptions): boolean {
   const rows = rowsFor("date.isHoliday", options);
   const day = parseDay(date);
@@ -94,6 +103,10 @@ export function isHoliday(date: string, options?: IsHolidayOptions): boolean {
   );
 }
 
+/**
+ * Lists the holidays of a year: the national ones and, with `uf`, that UF's.
+ * Throws {@link BrasilInterfaceError} (`invalid_argument`) for an unknown UF, and (`unsupported`) for a UF whose rules are on hold.
+ */
 export function getHolidays(year: number, options?: GetHolidaysOptions): readonly Holiday[] {
   const fn = "date.getHolidays";
   const rows = rowsFor(fn, options);

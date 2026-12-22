@@ -8,7 +8,19 @@ from typing import Final
 from brasil_interface_apis._text import code_of, uf_of
 from brasil_interface_apis.http import client_of, get_json, items_of, mismatch, object_of
 
-BASE_URL: Final = "https://servicodados.ibge.gov.br"
+__all__ = [
+    "CnaeSubclass",
+    "Municipality",
+    "Region",
+    "State",
+    "get_cnae",
+    "get_municipality",
+    "list_municipalities",
+    "list_regions",
+    "list_states",
+]
+
+_BASE_URL: Final = "https://servicodados.ibge.gov.br"
 
 
 @dataclass(frozen=True, slots=True)
@@ -115,7 +127,7 @@ def list_states(
 ) -> list[State]:
     """Return the 27 states and their regions, by UF."""
     fn = "ibge.listStates"
-    client = client_of(fn, BASE_URL, base_url, timeout, user_agent)
+    client = client_of(fn, _BASE_URL, base_url, timeout, user_agent)
     body = get_json(client, "/api/v1/localidades/estados")
     return sorted(_list_of(fn, body, _state_of), key=lambda s: s.uf)
 
@@ -128,7 +140,7 @@ def list_regions(
 ) -> list[Region]:
     """Return the five regions, by code."""
     fn = "ibge.listRegions"
-    client = client_of(fn, BASE_URL, base_url, timeout, user_agent)
+    client = client_of(fn, _BASE_URL, base_url, timeout, user_agent)
     body = get_json(client, "/api/v1/localidades/regioes")
     return sorted(_list_of(fn, body, _region_of), key=lambda r: r.code)
 
@@ -143,7 +155,7 @@ def list_municipalities(
 ) -> list[Municipality]:
     """Return the municipalities of a UF, by IBGE code."""
     fn = "ibge.listMunicipalities"
-    client = client_of(fn, BASE_URL, base_url, timeout, user_agent)
+    client = client_of(fn, _BASE_URL, base_url, timeout, user_agent)
     body = get_json(client, f"/api/v1/localidades/estados/{uf_of(fn, uf)}/municipios")
     return sorted(_list_of(fn, body, _municipality_of), key=lambda m: m.ibge_code)
 
@@ -158,7 +170,7 @@ def get_municipality(
 ) -> Municipality | None:
     """Return the municipality with this 7-digit IBGE code, or None when IBGE has none."""
     fn = "ibge.getMunicipality"
-    client = client_of(fn, BASE_URL, base_url, timeout, user_agent)
+    client = client_of(fn, _BASE_URL, base_url, timeout, user_agent)
     body = get_json(client, f"/api/v1/localidades/municipios/{code_of(fn, code)}")
     return _one_of(fn, body, _municipality_of)
 
@@ -173,6 +185,6 @@ def get_cnae(
 ) -> CnaeSubclass | None:
     """Return the CNAE subclass with this 7-digit code, or None when IBGE has none."""
     fn = "ibge.getCnae"
-    client = client_of(fn, BASE_URL, base_url, timeout, user_agent)
+    client = client_of(fn, _BASE_URL, base_url, timeout, user_agent)
     body = get_json(client, f"/api/v2/cnae/subclasses/{code_of(fn, code)}")
     return _one_of(fn, body, _cnae_of)

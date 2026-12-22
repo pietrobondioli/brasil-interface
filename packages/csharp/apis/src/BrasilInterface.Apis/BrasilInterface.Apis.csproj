@@ -4,12 +4,30 @@
     <RootNamespace>BrasilInterface.Apis</RootNamespace>
     <PackageId>BrasilInterface.Apis</PackageId>
     <IsPackable>false</IsPackable>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Version>0.1.0</Version>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Authors>Pietro Bondioli</Authors>
     <Description>Network clients for Brazilian public data: the BCB SGS series and the IBGE localities and CNAE. Separate from the BrasilInterface validators.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>brazil;brazilian;bcb;sgs;selic;ibge;cnae;api</PackageTags>
+    <PackageProjectUrl>https://github.com/pietrobondioli/brasil-interface/tree/main/packages/csharp/apis</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/pietrobondioli/brasil-interface</RepositoryUrl>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(CI)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
 
   <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="\" />
     <InternalsVisibleTo Include="BrasilInterface.Apis.Eval" />
     <InternalsVisibleTo Include="BrasilInterface.Apis.Tests" />
   </ItemGroup>

@@ -1,6 +1,7 @@
 package br.com.brasilinterface;
 
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 
 /** Inscricao Estadual, the state tax number. Only SP has rules (ie.R1 to ie.R8). */
 public final class Ie {
@@ -46,25 +47,26 @@ public final class Ie {
    * Whether the value is a valid SP state tax number (ie.R3 to ie.R5). Never throws for a bad
    * value.
    */
-  public static boolean isValid(String value, String uf) {
+  public static boolean isValid(@Nullable String value, @Nullable String uf) {
     return isValid(value, uf, IsValidOptions.builder().build());
   }
 
   /** Whether the value is a valid SP state tax number. {@code mode} changes nothing (ie.R8). */
-  public static boolean isValid(String value, String uf, IsValidOptions options) {
+  public static boolean isValid(
+      @Nullable String value, @Nullable String uf, IsValidOptions options) {
     requireSupported("ie.isValid", uf);
     return Normalise.canonical(value, SHAPE).filter(Ie::checkDigitsOk).isPresent();
   }
 
   /** Formats the SP number with its mask (ie.R6, R7). Checks the shape only. */
-  public static String format(String value, String uf) {
+  public static String format(@Nullable String value, @Nullable String uf) {
     requireSupported("ie.format", uf);
     String s = Normalise.require("ie.format", value, SHAPE);
     return Digits.mask(s.length() == COMMERCIAL_LENGTH ? COMMERCIAL_MASK : RURAL_MASK, s);
   }
 
   /** The canonical SP number, digits only (ie.R6). Checks the shape only. */
-  public static String parse(String value, String uf) {
+  public static String parse(@Nullable String value, @Nullable String uf) {
     requireSupported("ie.parse", uf);
     return Normalise.require("ie.parse", value, SHAPE);
   }
@@ -72,7 +74,7 @@ public final class Ie {
   /**
    * The UF is one whose rules are written: SP (ie.R1). Runs before the value is read (C-SIG-12).
    */
-  private static void requireSupported(String fn, String uf) {
+  private static void requireSupported(String fn, @Nullable String uf) {
     if (!"SP".equals(Uf.of(fn, uf))) {
       throw new BrasilInterfaceException(ErrorKind.UNSUPPORTED, fn, fn + ": only SP has rules");
     }

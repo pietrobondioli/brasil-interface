@@ -2,6 +2,7 @@ package br.com.brasilinterface.apis;
 
 import java.time.Duration;
 import java.util.Optional;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Options of every client (C-NET-2). An option left out, or set to null, takes its default from the
@@ -47,19 +48,19 @@ public final class ClientOptions {
     private Builder() {}
 
     /** The root of the API, to use a proxy or a test server. Default: the public host. */
-    public Builder baseUrl(String value) {
+    public Builder baseUrl(@Nullable String value) {
       this.baseUrl = Optional.ofNullable(value);
       return this;
     }
 
     /** The time each request may take, body included. Default 10 seconds. */
-    public Builder timeout(Duration value) {
+    public Builder timeout(@Nullable Duration value) {
       this.timeout = value == null ? DEFAULT_TIMEOUT : value;
       return this;
     }
 
     /** The {@code User-Agent} header. */
-    public Builder userAgent(String value) {
+    public Builder userAgent(@Nullable String value) {
       this.userAgent = value == null ? DEFAULT_USER_AGENT : value;
       return this;
     }

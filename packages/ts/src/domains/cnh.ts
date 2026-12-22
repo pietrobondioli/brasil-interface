@@ -24,6 +24,10 @@ function valid(s: string): boolean {
   return !allSame(s) && checkDigitsOk(s);
 }
 
+/**
+ * Tells whether the value is a valid CNH number: 11 digits, not all the same, and both check digits right.
+ * Never throws because of the value; a non-string value gives `false`.
+ */
 export function isValid(value: string): boolean;
 export function isValid(value: string, extra?: unknown): boolean {
   rejectExtra("cnh.isValid", extra);
@@ -31,12 +35,19 @@ export function isValid(value: string, extra?: unknown): boolean {
   return s !== undefined && valid(s);
 }
 
+/**
+ * Returns the canonical form: 11 digits. Checks the shape only, not the check digits.
+ * Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape.
+ */
 export function parse(value: string): string;
 export function parse(value: string, extra?: unknown): string {
   rejectExtra("cnh.parse", extra);
   return canonicalOrThrow("cnh.parse", value, SHAPE);
 }
 
+/**
+ * Generates a valid CNH. **Test data only**: a generated CNH can belong to a real person.
+ */
 export function generate(): string {
   while (true) {
     const base = randomChars(9, DIGITS);

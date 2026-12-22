@@ -16,7 +16,8 @@ internal sealed class OneTryHandler : DelegatingHandler
         using var transport = new SocketsHttpHandler { AllowAutoRedirect = false, ConnectCallback = (context, token) => once.ConnectAsync(context.DnsEndPoint, token) };
         using var invoker = new HttpMessageInvoker(transport);
         HttpResponseMessage response = await invoker.SendAsync(request, cancellation).ConfigureAwait(false);
-        await response.Content.LoadIntoBufferAsync(cancellation).ConfigureAwait(false);
+        byte[] body = await response.Content.ReadAsByteArrayAsync(cancellation).ConfigureAwait(false);
+        response.Content = new ByteArrayContent(body);
         return response;
     }
 }

@@ -14,9 +14,9 @@ fmt: ## Spotless check with google-java-format (writes nothing)
 	$(MVN) spotless:check
 	cd apis && $(MVN) spotless:check
 
-lint: ## Compile with -Werror, Error Prone and NullAway; Checkstyle and PMD fail the build; enforcer runs in validate
-	$(MVN) test-compile checkstyle:check pmd:check
-	cd apis && $(MVN) test-compile checkstyle:check pmd:check
+lint: ## Compile with -Werror, Error Prone and NullAway; Checkstyle, PMD and javadoc doclint fail the build; enforcer runs in validate
+	$(MVN) test-compile checkstyle:check pmd:check javadoc:javadoc
+	cd apis && $(MVN) test-compile checkstyle:check pmd:check javadoc:javadoc
 
 test: ## JUnit 5 tests (every spec case too), then 100% line and branch coverage on src/main (JaCoCo)
 	$(MVN) test jacoco:report jacoco:check

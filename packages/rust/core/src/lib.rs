@@ -35,3 +35,6 @@ mod random;
 mod uf;
 
 pub use error::{Error, ErrorKind};
+
+/// The spec version this crate implements (C-VER-1).
+pub const SPEC_VERSION: &str = "0.1.0";

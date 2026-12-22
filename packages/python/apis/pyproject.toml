@@ -5,11 +5,25 @@ build-backend = "hatchling.build"
 [project]
 name = "brasil-interface-apis"
 version = "0.1.0"
-description = "Clients for public Brazilian APIs: Banco Central series and IBGE localities"
+description = "Clients for public Brazilian APIs: Banco Central time series (SGS) and IBGE localities and CNAE"
+readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Pietro Bondioli" }]
+keywords = ["brazil", "brazilian", "bcb", "sgs", "ibge", "cnae", "api"]
+classifiers = [
+    "Private :: Do Not Upload",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
 requires-python = ">=3.12"
 dependencies = []
-classifiers = ["Private :: Do Not Upload"]
+
+[project.urls]
+Homepage = "https://github.com/pietrobondioli/brasil-interface/tree/main/packages/python/apis#readme"
+Repository = "https://github.com/pietrobondioli/brasil-interface"
+Issues = "https://github.com/pietrobondioli/brasil-interface/issues"
 
 [dependency-groups]
 dev = [
@@ -22,7 +36,9 @@ dev = [
 exclude = ["_eval.py", "_registry.py"]
 
 [tool.hatch.build.targets.sdist]
-only-include = ["src"]
+only-include = ["src", "README.md"]
+# The license lives at the repo root; both sdist and wheel carry it.
+force-include = { "../../../LICENSE" = "LICENSE" }
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/brasil_interface_apis"]
@@ -60,3 +76,4 @@ show_missing = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+filterwarnings = ["error"]

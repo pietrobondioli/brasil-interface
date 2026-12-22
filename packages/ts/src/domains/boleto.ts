@@ -4,10 +4,13 @@ import { dayOf, inRange, isoDate, parseDay } from "../isoDate.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
 import { rejectExtra, rejectUndeclared } from "../options.js";
 
+/** Options for {@link getInfo}. */
 export interface GetInfoOptions {
+  /** Reference date, `YYYY-MM-DD`. A date that does not exist raises `invalid_argument` (boleto.R23). */
   asOf?: string;
 }
 
+/** What {@link getInfo} returns for a valid slip. Fields the slip type does not carry are `null`. */
 export interface BoletoInfo {
   readonly type: string;
   readonly bankCode: string | null;
@@ -165,6 +168,10 @@ function slipInfo(barcode: string): BoletoInfo {
   };
 }
 
+/**
+ * Tells whether the value is a valid boleto: the form and the check digits of a bancário slip (44 or 47 digits)
+ * or an arrecadação slip (44 or 48 digits). Never throws because of the value.
+ */
 export function isValid(value: string): boolean;
 export function isValid(value: string, extra?: unknown): boolean {
   rejectExtra("boleto.isValid", extra);
@@ -172,12 +179,19 @@ export function isValid(value: string, extra?: unknown): boolean {
 }
 
 /** The barcode only, 44 digits; no check digit is checked (R15). */
+/**
+ * Returns the 44-digit barcode. Checks the shape only, not the check digits.
+ * Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape.
+ */
 export function parse(value: string): string;
 export function parse(value: string, extra?: unknown): string {
   rejectExtra("boleto.parse", extra);
   return canonicalOrThrow("boleto.parse", value, BARCODE);
 }
 
+/**
+ * Type, bank, currency, due date, amount and free field of a valid slip. Throws for an invalid value.
+ */
 export function getInfo(value: string, options?: GetInfoOptions): BoletoInfo {
   rejectUndeclared(FN, ["asOf"], options);
   const from = windowStart(options?.asOf);

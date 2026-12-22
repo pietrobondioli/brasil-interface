@@ -26,10 +26,18 @@ public static class Ibge
     /// <summary>The 27 states and their regions, by UF.</summary>
     public static Task<IReadOnlyList<State>> ListStatesAsync(ClientOptions? options) => ListStatesAsync(options, Http.Shared);
 
-    internal static async Task<IReadOnlyList<State>> ListStatesAsync(ClientOptions? options, HttpClient http)
+    /// <summary>The 27 states and their regions, by UF, with the default options, until the token is cancelled.</summary>
+    public static Task<IReadOnlyList<State>> ListStatesAsync(CancellationToken cancellationToken = default) =>
+        ListStatesAsync(null, cancellationToken);
+
+    /// <summary>The 27 states and their regions, by UF, until the token is cancelled.</summary>
+    public static Task<IReadOnlyList<State>> ListStatesAsync(ClientOptions? options, CancellationToken cancellationToken = default) =>
+        ListStatesAsync(options, Http.Shared, cancellationToken);
+
+    internal static async Task<IReadOnlyList<State>> ListStatesAsync(ClientOptions? options, HttpClient http, CancellationToken cancellationToken = default)
     {
         const string fn = "ibge.listStates";
-        JsonElement? body = await Http.GetJsonAsync(http, Http.ClientOf(fn, DefaultRoot, options), "/api/v1/localidades/estados").ConfigureAwait(false);
+        JsonElement? body = await Http.GetJsonAsync(http, Http.ClientOf(fn, DefaultRoot, options), "/api/v1/localidades/estados", cancellationToken).ConfigureAwait(false);
         return ListOf(fn, body, StateOf).OrderBy(s => s.Uf, StringComparer.Ordinal).ToList();
     }
 
@@ -39,10 +47,18 @@ public static class Ibge
     /// <summary>The five regions, by code.</summary>
     public static Task<IReadOnlyList<Region>> ListRegionsAsync(ClientOptions? options) => ListRegionsAsync(options, Http.Shared);
 
-    internal static async Task<IReadOnlyList<Region>> ListRegionsAsync(ClientOptions? options, HttpClient http)
+    /// <summary>The five regions, by code, with the default options, until the token is cancelled.</summary>
+    public static Task<IReadOnlyList<Region>> ListRegionsAsync(CancellationToken cancellationToken = default) =>
+        ListRegionsAsync(null, cancellationToken);
+
+    /// <summary>The five regions, by code, until the token is cancelled.</summary>
+    public static Task<IReadOnlyList<Region>> ListRegionsAsync(ClientOptions? options, CancellationToken cancellationToken = default) =>
+        ListRegionsAsync(options, Http.Shared, cancellationToken);
+
+    internal static async Task<IReadOnlyList<Region>> ListRegionsAsync(ClientOptions? options, HttpClient http, CancellationToken cancellationToken = default)
     {
         const string fn = "ibge.listRegions";
-        JsonElement? body = await Http.GetJsonAsync(http, Http.ClientOf(fn, DefaultRoot, options), "/api/v1/localidades/regioes").ConfigureAwait(false);
+        JsonElement? body = await Http.GetJsonAsync(http, Http.ClientOf(fn, DefaultRoot, options), "/api/v1/localidades/regioes", cancellationToken).ConfigureAwait(false);
         return ListOf(fn, body, RegionOf).OrderBy(r => r.Code, StringComparer.Ordinal).ToList();
     }
 
@@ -53,11 +69,19 @@ public static class Ibge
     public static Task<IReadOnlyList<Municipality>> ListMunicipalitiesAsync(string? uf, ClientOptions? options) =>
         ListMunicipalitiesAsync(uf, options, Http.Shared);
 
-    internal static async Task<IReadOnlyList<Municipality>> ListMunicipalitiesAsync(string? uf, ClientOptions? options, HttpClient http)
+    /// <summary>The municipalities of a UF, by IBGE code, with the default options, until the token is cancelled.</summary>
+    public static Task<IReadOnlyList<Municipality>> ListMunicipalitiesAsync(string? uf, CancellationToken cancellationToken = default) =>
+        ListMunicipalitiesAsync(uf, null, cancellationToken);
+
+    /// <summary>The municipalities of a UF, by IBGE code, until the token is cancelled.</summary>
+    public static Task<IReadOnlyList<Municipality>> ListMunicipalitiesAsync(string? uf, ClientOptions? options, CancellationToken cancellationToken = default) =>
+        ListMunicipalitiesAsync(uf, options, Http.Shared, cancellationToken);
+
+    internal static async Task<IReadOnlyList<Municipality>> ListMunicipalitiesAsync(string? uf, ClientOptions? options, HttpClient http, CancellationToken cancellationToken = default)
     {
         const string fn = "ibge.listMunicipalities";
         Client client = Http.ClientOf(fn, DefaultRoot, options);
-        JsonElement? body = await Http.GetJsonAsync(http, client, $"/api/v1/localidades/estados/{Text.UfOf(fn, uf)}/municipios").ConfigureAwait(false);
+        JsonElement? body = await Http.GetJsonAsync(http, client, $"/api/v1/localidades/estados/{Text.UfOf(fn, uf)}/municipios", cancellationToken).ConfigureAwait(false);
         return ListOf(fn, body, MunicipalityOf).OrderBy(m => m.IbgeCode, StringComparer.Ordinal).ToList();
     }
 
@@ -68,11 +92,19 @@ public static class Ibge
     public static Task<Municipality?> GetMunicipalityAsync(string? code, ClientOptions? options) =>
         GetMunicipalityAsync(code, options, Http.Shared);
 
-    internal static async Task<Municipality?> GetMunicipalityAsync(string? code, ClientOptions? options, HttpClient http)
+    /// <summary>A municipality by its seven-digit IBGE code, with the default options, until the token is cancelled.</summary>
+    public static Task<Municipality?> GetMunicipalityAsync(string? code, CancellationToken cancellationToken = default) =>
+        GetMunicipalityAsync(code, null, cancellationToken);
+
+    /// <summary>A municipality by its seven-digit IBGE code, or null when IBGE has none, until the token is cancelled.</summary>
+    public static Task<Municipality?> GetMunicipalityAsync(string? code, ClientOptions? options, CancellationToken cancellationToken = default) =>
+        GetMunicipalityAsync(code, options, Http.Shared, cancellationToken);
+
+    internal static async Task<Municipality?> GetMunicipalityAsync(string? code, ClientOptions? options, HttpClient http, CancellationToken cancellationToken = default)
     {
         const string fn = "ibge.getMunicipality";
         Client client = Http.ClientOf(fn, DefaultRoot, options);
-        JsonElement? body = await Http.GetJsonAsync(http, client, $"/api/v1/localidades/municipios/{Text.CodeOf(fn, code)}").ConfigureAwait(false);
+        JsonElement? body = await Http.GetJsonAsync(http, client, $"/api/v1/localidades/municipios/{Text.CodeOf(fn, code)}", cancellationToken).ConfigureAwait(false);
         return OneOf(fn, body, MunicipalityOf);
     }
 
@@ -82,11 +114,19 @@ public static class Ibge
     /// <summary>A CNAE subclass by its seven-digit code, or null when IBGE has none with that code.</summary>
     public static Task<CnaeSubclass?> GetCnaeAsync(string? code, ClientOptions? options) => GetCnaeAsync(code, options, Http.Shared);
 
-    internal static async Task<CnaeSubclass?> GetCnaeAsync(string? code, ClientOptions? options, HttpClient http)
+    /// <summary>A CNAE subclass by its seven-digit code, with the default options, until the token is cancelled.</summary>
+    public static Task<CnaeSubclass?> GetCnaeAsync(string? code, CancellationToken cancellationToken = default) =>
+        GetCnaeAsync(code, null, cancellationToken);
+
+    /// <summary>A CNAE subclass by its seven-digit code, or null when IBGE has none, until the token is cancelled.</summary>
+    public static Task<CnaeSubclass?> GetCnaeAsync(string? code, ClientOptions? options, CancellationToken cancellationToken = default) =>
+        GetCnaeAsync(code, options, Http.Shared, cancellationToken);
+
+    internal static async Task<CnaeSubclass?> GetCnaeAsync(string? code, ClientOptions? options, HttpClient http, CancellationToken cancellationToken = default)
     {
         const string fn = "ibge.getCnae";
         Client client = Http.ClientOf(fn, DefaultRoot, options);
-        JsonElement? body = await Http.GetJsonAsync(http, client, $"/api/v2/cnae/subclasses/{Text.CodeOf(fn, code)}").ConfigureAwait(false);
+        JsonElement? body = await Http.GetJsonAsync(http, client, $"/api/v2/cnae/subclasses/{Text.CodeOf(fn, code)}", cancellationToken).ConfigureAwait(false);
         return OneOf(fn, body, CnaeOf);
     }
 

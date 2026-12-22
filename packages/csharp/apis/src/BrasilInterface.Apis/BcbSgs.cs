@@ -24,12 +24,23 @@ public static class BcbSgs
     public static Task<IReadOnlyList<SeriesPoint>> GetSeriesAsync(long code, string? startDate, string? endDate, ClientOptions? options) =>
         GetSeriesAsync(code, startDate, endDate, options, Http.Shared);
 
+    /// <summary>The points of a series from startDate to endDate, with the default options, until the token is cancelled.</summary>
+    public static Task<IReadOnlyList<SeriesPoint>> GetSeriesAsync(
+        long code, string? startDate, string? endDate, CancellationToken cancellationToken = default) =>
+        GetSeriesAsync(code, startDate, endDate, null, cancellationToken);
+
+    /// <summary>The points of a series from startDate to endDate, until the token is cancelled.</summary>
+    public static Task<IReadOnlyList<SeriesPoint>> GetSeriesAsync(
+        long code, string? startDate, string? endDate, ClientOptions? options, CancellationToken cancellationToken = default) =>
+        GetSeriesAsync(code, startDate, endDate, options, Http.Shared, cancellationToken);
+
     internal static async Task<IReadOnlyList<SeriesPoint>> GetSeriesAsync(
         long code,
         string? startDate,
         string? endDate,
         ClientOptions? options,
-        HttpClient http)
+        HttpClient http,
+        CancellationToken cancellationToken = default)
     {
         const string fn = "bcbSgs.getSeries";
         Client client = Http.ClientOf(fn, DefaultRoot, options);
@@ -50,7 +61,7 @@ public static class BcbSgs
         {
             string range = $"dataInicial={IsoDate.Brazilian(from)}&dataFinal={IsoDate.Brazilian(to)}";
             string series = code.ToString(CultureInfo.InvariantCulture);
-            points.AddRange(await WindowPointsAsync(http, client, $"/dados/serie/bcdata.sgs.{series}/dados?formato=json&{range}").ConfigureAwait(false));
+            points.AddRange(await WindowPointsAsync(http, client, $"/dados/serie/bcdata.sgs.{series}/dados?formato=json&{range}", cancellationToken).ConfigureAwait(false));
         }
 
         return points.OrderBy(p => p.Date, StringComparer.Ordinal).ToList();
@@ -77,9 +88,9 @@ public static class BcbSgs
     }
 
     /// <summary>The points of one window. A 404 with an erro object or array means there are none (R6, R7).</summary>
-    private static async Task<IReadOnlyList<SeriesPoint>> WindowPointsAsync(HttpClient http, Client client, string path)
+    private static async Task<IReadOnlyList<SeriesPoint>> WindowPointsAsync(HttpClient http, Client client, string path, CancellationToken cancellationToken)
     {
-        Reply reply = await Http.GetAsync(http, client, path).ConfigureAwait(false);
+        Reply reply = await Http.GetAsync(http, client, path, cancellationToken).ConfigureAwait(false);
         JsonElement? body = Http.JsonOf(reply.Text);
         if (reply.Status == 404)
         {

@@ -10,6 +10,12 @@ from brasil_interface._data_municipality_municipalities import MUNICIPALITY_MUNI
 from brasil_interface._normalise import Shape, bounded, canonical, collapse
 from brasil_interface._uf import uf_of
 
+__all__ = [
+    "MunicipalityInfo",
+    "get_by_code",
+    "get_code_by_name",
+]
+
 
 @dataclass(frozen=True, slots=True)
 class MunicipalityInfo:
@@ -20,9 +26,9 @@ class MunicipalityInfo:
     uf: str
 
 
-CODE: Final = Shape(separators="", pattern=re.compile(r"[0-9]{7}"))
+_CODE: Final = Shape(separators="", pattern=re.compile(r"[0-9]{7}"))
 # Accented letters that fold to their base letter (C-NORM-10), upper case included.
-ACCENTS: Final = {
+_ACCENTS: Final = {
     "a": "áàâãäÁÀÂÃÄ",
     "c": "çÇ",
     "e": "éêÉÊ",
@@ -30,18 +36,18 @@ ACCENTS: Final = {
     "o": "óôõÓÔÕ",
     "u": "úüÚÜ",
 }
-BASE: Final = {c: base for base, letters in ACCENTS.items() for c in letters}
-ASCII_LOWER: Final = str.maketrans(string.ascii_uppercase, string.ascii_lowercase)
+_BASE: Final = {c: base for base, letters in _ACCENTS.items() for c in letters}
+_ASCII_LOWER: Final = str.maketrans(string.ascii_uppercase, string.ascii_lowercase)
 
 
 def _fold(name: str) -> str:
     """Return the form names are compared in: single spaces, no accents (municipality.R3)."""
-    return "".join(BASE.get(c, c) for c in collapse(name).translate(ASCII_LOWER))
+    return "".join(_BASE.get(c, c) for c in collapse(name).translate(_ASCII_LOWER))
 
 
 def get_by_code(code: str) -> MunicipalityInfo | None:
     """Return the municipality with this IBGE code, or None. Never raises for the key."""
-    s = canonical(code, CODE)
+    s = canonical(code, _CODE)
     for row in MUNICIPALITY_MUNICIPALITIES:
         if row.code == s:
             return MunicipalityInfo(row.code, row.name, row.uf)

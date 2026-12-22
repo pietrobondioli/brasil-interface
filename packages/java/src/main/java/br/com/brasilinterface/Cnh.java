@@ -1,6 +1,7 @@
 package br.com.brasilinterface;
 
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 
 /** CNH, the driver's licence number (cnh.R1 to cnh.R7, cnh.R10, cnh.R11). Test data only. */
 public final class Cnh {
@@ -12,12 +13,12 @@ public final class Cnh {
   private Cnh() {}
 
   /** Whether the value is a valid CNH (cnh.R1 to cnh.R7). Never throws for a bad value. */
-  public static boolean isValid(String value) {
+  public static boolean isValid(@Nullable String value) {
     return Normalise.canonical(value, SHAPE).filter(Cnh::valid).isPresent();
   }
 
   /** The canonical 11-digit form (cnh.R10). Checks the shape only. */
-  public static String parse(String value) {
+  public static String parse(@Nullable String value) {
     return Normalise.require("cnh.parse", value, SHAPE);
   }
 

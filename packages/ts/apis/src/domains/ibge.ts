@@ -1,25 +1,39 @@
 import { type ClientOptions, clientOf, getJson, mismatch } from "../http.js";
 import { codeOf, ufOf } from "../text.js";
 
+/** One of the five macro-regions of Brazil, as IBGE publishes it. */
 export interface Region {
+  /** The IBGE region code. */
   readonly ibgeCode: string;
+  /** The short code, e.g. `"SE"`. */
   readonly code: string;
+  /** The region name. */
   readonly name: string;
 }
 
+/** One of the 27 federative units, with its region. */
 export interface State {
+  /** The IBGE state code. */
   readonly ibgeCode: string;
+  /** The UF, e.g. `"SP"`. */
   readonly uf: string;
+  /** The state name. */
   readonly name: string;
+  /** The macro-region the state belongs to. */
   readonly region: Region;
 }
 
+/** A municipality, as IBGE publishes it. */
 export interface Municipality {
+  /** The 7-digit IBGE code. */
   readonly ibgeCode: string;
+  /** The municipality name. */
   readonly name: string;
+  /** The UF, e.g. `"SP"`. */
   readonly uf: string;
 }
 
+/** A CNAE subclass (economic activity classification), as IBGE publishes it. */
 export interface CnaeSubclass {
   readonly code: string;
   readonly description: string;

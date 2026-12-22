@@ -3,6 +3,7 @@ package br.com.brasilinterface;
 import java.util.List;
 import java.util.Optional;
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 
 /** Brazilian municipalities by IBGE code, name and UF (municipality.R1 to R8). */
 public final class Municipality {
@@ -22,13 +23,13 @@ public final class Municipality {
    * The municipality with this 7-digit code, or empty. Never throws for a bad code
    * (municipality.R1, R2).
    */
-  public static Optional<MunicipalityInfo> getByCode(String code) {
+  public static Optional<MunicipalityInfo> getByCode(@Nullable String code) {
     return Normalise.canonical(code, CODE)
         .flatMap(s -> ROWS.stream().filter(r -> r.code().equals(s)).findFirst());
   }
 
   /** The IBGE code of the municipality with this name in this UF, or empty (municipality.R3). */
-  public static Optional<String> getCodeByName(String name, String uf) {
+  public static Optional<String> getCodeByName(@Nullable String name, @Nullable String uf) {
     String state = Uf.of("municipality.getCodeByName", uf);
     Optional<String> wanted = Normalise.bounded(name).filter(s -> !s.isEmpty());
     if (wanted.isEmpty()) {

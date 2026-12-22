@@ -4,12 +4,30 @@
     <RootNamespace>BrasilInterface</RootNamespace>
     <PackageId>BrasilInterface</PackageId>
     <IsPackable>false</IsPackable>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Version>0.1.0</Version>
+    <Authors>Pietro Bondioli</Authors>
+    <Description>Brazilian documents, municipalities, holidays, amounts in words, Pix codes and boletos, from one cited spec. Test data only for generate().</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <Description>Brazilian document validators: CPF, CNPJ, PIS, CNH, voter ID, RENAVAM. Test data only for generate().</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>brazil;brazilian;cpf;cnpj;validation;pix;boleto</PackageTags>
+    <PackageProjectUrl>https://github.com/pietrobondioli/brasil-interface/tree/main/packages/csharp</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/pietrobondioli/brasil-interface</RepositoryUrl>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(CI)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
 
   <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="\" />
     <InternalsVisibleTo Include="BrasilInterface.Tests" />
   </ItemGroup>
 

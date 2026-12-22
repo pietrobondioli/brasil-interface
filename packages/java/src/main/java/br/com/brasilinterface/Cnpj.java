@@ -1,6 +1,7 @@
 package br.com.brasilinterface;
 
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 
 /**
  * CNPJ, the company number, including the alphanumeric form (cnpj.R1 to cnpj.R13). Test data only.
@@ -47,17 +48,17 @@ public final class Cnpj {
   }
 
   /** Whether the value is a valid CNPJ (cnpj.R1 to cnpj.R7). Never throws for a bad value. */
-  public static boolean isValid(String value) {
+  public static boolean isValid(@Nullable String value) {
     return Normalise.canonical(value, SHAPE).filter(Cnpj::checkDigitsOk).isPresent();
   }
 
   /** Formats as {@code AA.AAA.AAA/AAAA-DD} (cnpj.R9). Checks the shape only. */
-  public static String format(String value) {
+  public static String format(@Nullable String value) {
     return Digits.mask(MASK, Normalise.require("cnpj.format", value, SHAPE));
   }
 
   /** The canonical 14-character form (cnpj.R10). Checks the shape only. */
-  public static String parse(String value) {
+  public static String parse(@Nullable String value) {
     return Normalise.require("cnpj.parse", value, SHAPE);
   }
 

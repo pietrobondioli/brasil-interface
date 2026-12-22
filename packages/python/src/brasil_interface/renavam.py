@@ -7,21 +7,26 @@ from typing import Final
 from brasil_interface._digits import DIGITS, MODULUS, char_value, random_chars, weighted_sum
 from brasil_interface._normalise import Shape, canonical
 
-SHAPE: Final = Shape(separators=" ", pattern=re.compile(r"[0-9]{9}(?:[0-9]{2})?"))
-W: Final = (3, 2, 9, 8, 7, 6, 5, 4, 3, 2)
-FULL_LENGTH: Final = 11
+__all__ = [
+    "generate",
+    "is_valid",
+]
+
+_SHAPE: Final = Shape(separators=" ", pattern=re.compile(r"[0-9]{9}(?:[0-9]{2})?"))
+_W: Final = (3, 2, 9, 8, 7, 6, 5, 4, 3, 2)
+_FULL_LENGTH: Final = 11
 
 
 def _check_digit(base: str) -> int:
     """Return (sum times 10) mod 11, with remainder 10 giving 0 (R6)."""
-    r = (weighted_sum(base, W) * 10) % MODULUS
+    r = (weighted_sum(base, _W) * 10) % MODULUS
     return 0 if r == MODULUS - 1 else r
 
 
 def _padded(value: object) -> str | None:
     """Return the canonical 11 digits. A 9-digit historical code gets `00` on the left (R3)."""
-    s = canonical(value, SHAPE)
-    if s is None or len(s) == FULL_LENGTH:
+    s = canonical(value, _SHAPE)
+    if s is None or len(s) == _FULL_LENGTH:
         return s
     return f"00{s}"
 

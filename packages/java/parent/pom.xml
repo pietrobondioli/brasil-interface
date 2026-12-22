@@ -10,12 +10,23 @@
   <version>0.1.0</version>
   <packaging>pom</packaging>
   <name>brasil-interface (Java) build rules</name>
+  <url>https://github.com/pietrobondioli/brasil-interface</url>
   <licenses>
     <license>
       <name>MIT</name>
       <url>https://opensource.org/license/mit</url>
     </license>
   </licenses>
+  <developers>
+    <developer>
+      <name>Pietro Bondioli</name>
+    </developer>
+  </developers>
+  <scm>
+    <url>https://github.com/pietrobondioli/brasil-interface</url>
+    <connection>scm:git:https://github.com/pietrobondioli/brasil-interface.git</connection>
+    <developerConnection>scm:git:git@github.com:pietrobondioli/brasil-interface.git</developerConnection>
+  </scm>
 
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
@@ -30,12 +41,12 @@
   </properties>
 
   <dependencies>
-    <!-- The library has no runtime dependencies. Test scope only: nullness annotations for the eval. -->
+    <!-- The library has no runtime dependencies. Provided: the JSpecify nullness annotations are compile-time only. -->
     <dependency>
       <groupId>org.jspecify</groupId>
       <artifactId>jspecify</artifactId>
       <version>${jspecify.version}</version>
-      <scope>test</scope>
+      <scope>provided</scope>
     </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
@@ -100,6 +111,37 @@
               <version>${nullaway.version}</version>
             </path>
           </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-source-plugin</artifactId>
+        <version>3.3.1</version>
+        <executions>
+          <execution>
+            <id>attach-sources</id>
+            <goals>
+              <goal>jar-no-fork</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <version>3.11.2</version>
+        <executions>
+          <execution>
+            <id>attach-javadocs</id>
+            <goals>
+              <goal>jar</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <!-- Doclint runs on every javadoc build (make lint), and a doclint error fails it. -->
+          <doclint>all</doclint>
+          <failOnError>true</failOnError>
         </configuration>
       </plugin>
       <plugin>

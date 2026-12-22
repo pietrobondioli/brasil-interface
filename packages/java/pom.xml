@@ -14,5 +14,22 @@
   <artifactId>core</artifactId>
   <packaging>jar</packaging>
   <name>brasil-interface (Java)</name>
-  <description>Brazilian document validators: CPF, CNPJ, PIS, CNH, voter ID, RENAVAM. Test data only for generate().</description>
+  <description>Brazilian documents, municipalities, holidays, amounts in words, Pix codes and boletos, from one cited spec. Test data only for generate().</description>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.2</version>
+        <configuration>
+          <archive>
+            <manifestEntries>
+              <Automatic-Module-Name>br.com.brasilinterface</Automatic-Module-Name>
+            </manifestEntries>
+          </archive>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>

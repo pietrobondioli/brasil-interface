@@ -3,7 +3,37 @@
   "version": "0.1.0",
   "private": true,
   "description": "Brazilian documents, municipalities, holidays, amounts in words, Pix codes and boletos. Test data only for generate().",
+  "keywords": [
+    "brazil",
+    "brazilian",
+    "cpf",
+    "cnpj",
+    "pis",
+    "cnh",
+    "renavam",
+    "voter-id",
+    "ie",
+    "pix",
+    "boleto",
+    "validation"
+  ],
+  "homepage": "https://github.com/pietrobondioli/brasil-interface/tree/main/packages/ts#readme",
+  "bugs": {
+    "url": "https://github.com/pietrobondioli/brasil-interface/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pietrobondioli/brasil-interface.git",
+    "directory": "packages/ts"
+  },
   "license": "MIT",
+  "author": "Pietro Bondioli",
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.js",
@@ -60,7 +90,8 @@
     "./boleto": {
       "types": "./dist/domains/boleto.d.ts",
       "default": "./dist/domains/boleto.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",

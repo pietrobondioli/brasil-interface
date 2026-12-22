@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 
 /** The Banco Central SGS series, read through its REST API (spec domain {@code bcbSgs}). */
 public final class BcbSgs {
@@ -31,13 +32,14 @@ public final class BcbSgs {
   /**
    * The points of a series from {@code startDate} to {@code endDate}, both included, in date order.
    */
-  public static List<SeriesPoint> getSeries(long code, String startDate, String endDate) {
+  public static List<SeriesPoint> getSeries(
+      long code, @Nullable String startDate, @Nullable String endDate) {
     return getSeries(code, startDate, endDate, ClientOptions.builder().build());
   }
 
   /** As {@link #getSeries(long, String, String)}, with the client options. */
   public static List<SeriesPoint> getSeries(
-      long code, String startDate, String endDate, ClientOptions options) {
+      long code, @Nullable String startDate, @Nullable String endDate, ClientOptions options) {
     Http.Client client = Http.clientOf(FN, BASE, options);
     if (code < 1 || code > MAX_CODE) {
       throw Http.invalidArgument(FN, "code", FN + ": code must be 1 to 2^53 - 1");
@@ -61,13 +63,13 @@ public final class BcbSgs {
    * The day of an ISO date, or {@code invalid_input} when it is not the date of a real day
    * (C-SIG-10).
    */
-  private static LocalDate isoDay(String value) {
+  private static LocalDate isoDay(@Nullable String value) {
     return dayOf(value)
         .orElseThrow(() -> Http.invalidInput(FN, FN + ": not an ISO date: " + value));
   }
 
   /** The day of an ISO date in years 0001 to 9999, or empty when it is not a real day. */
-  private static Optional<LocalDate> dayOf(String value) {
+  private static Optional<LocalDate> dayOf(@Nullable String value) {
     if (value == null || !ISO.matcher(value).matches()) {
       return Optional.empty();
     }

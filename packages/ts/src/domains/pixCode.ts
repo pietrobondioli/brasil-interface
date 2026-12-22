@@ -2,15 +2,23 @@ import { BrasilInterfaceError, badArgument } from "../errors.js";
 import { trim } from "../normalise.js";
 import { isRecord, rejectExtra } from "../options.js";
 
+/** The fields {@link build} puts into a static Pix BR Code. */
 export interface PixCodeInput {
+  /** The Pix key. */
   readonly pixKey: string;
+  /** The merchant name. */
   readonly merchantName: string;
+  /** The merchant city. */
   readonly merchantCity: string;
+  /** Optional amount. Leave the field out to omit it. */
   readonly amount?: string | null;
+  /** Optional transaction ID. Leave the field out to omit it. */
   readonly txid?: string | null;
+  /** Optional description. Leave the field out to omit it. */
   readonly description?: string | null;
 }
 
+/** What {@link getInfo} returns for a valid Pix BR Code. */
 export interface PixCodeInfo {
   readonly pixKey: string | null;
   readonly url: string | null;
@@ -164,12 +172,19 @@ function badField(field: string): BrasilInterfaceError {
   return badArgument("pixCode.build", field, `bad ${field}`);
 }
 
+/**
+ * Says whether the payload is a valid Pix BR Code: layout, mandatory fields, Pix GUI and CRC.
+ * Never throws because of the value.
+ */
 export function isValid(value: string): boolean;
 export function isValid(value: string, extra?: unknown): boolean {
   rejectExtra("pixCode.isValid", extra);
   return read(value)?.crcOk === true;
 }
 
+/**
+ * Reads a valid Pix BR Code and returns its key or URL, amount, txid, name and city. Throws for an invalid value.
+ */
 export function getInfo(value: string): PixCodeInfo;
 export function getInfo(value: string, extra?: unknown): PixCodeInfo {
   rejectExtra("pixCode.getInfo", extra);
@@ -203,6 +218,10 @@ function checkFields(fields: unknown): void {
 }
 
 /** A static code (R31, R32). Nothing is trimmed, cut or changed (R34). */
+/**
+ * Builds a static Pix BR Code from the key, the name and the city, and from the amount, txid and description when given.
+ * Throws {@link BrasilInterfaceError} (`invalid_argument`) for a field the record does not have.
+ */
 export function build(fields: PixCodeInput): string;
 export function build(fields: PixCodeInput, extra?: unknown): string {
   rejectExtra("pixCode.build", extra);

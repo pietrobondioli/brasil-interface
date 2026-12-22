@@ -1,6 +1,7 @@
 import { badArgument } from "./errors.js";
 
 /** Strict or permissive check (conventions C-MODE-1). */
+/** Which rule set a predicate applies: `"permissive"` (default) or `"strict"`. Strict accepts a subset of permissive (C-MODE-2). */
 export type Mode = "permissive" | "strict";
 
 /** The `mode` option. Absent means permissive. */

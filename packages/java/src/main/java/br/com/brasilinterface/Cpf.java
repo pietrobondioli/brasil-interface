@@ -3,6 +3,7 @@ package br.com.brasilinterface;
 import java.util.List;
 import java.util.Objects;
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 
 /** CPF, the Receita Federal number of a natural person (cpf.R1 to cpf.R11). Test data only. */
 public final class Cpf {
@@ -88,24 +89,24 @@ public final class Cpf {
   }
 
   /** Whether the value is a valid CPF (cpf.R1 to cpf.R5). Never throws for a bad value. */
-  public static boolean isValid(String value) {
+  public static boolean isValid(@Nullable String value) {
     return Normalise.canonical(value, SHAPE).filter(Cpf::valid).isPresent();
   }
 
   /** Formats as {@code 000.000.000-00} (cpf.R7). Checks the shape only. */
-  public static String format(String value) {
+  public static String format(@Nullable String value) {
     return format(value, FormatOptions.builder().build());
   }
 
   /** Formats as {@code 000.000.000-00}, optionally obfuscated (cpf.R8). Checks the shape only. */
-  public static String format(String value, FormatOptions options) {
+  public static String format(@Nullable String value, FormatOptions options) {
     String s = Normalise.require("cpf.format", value, SHAPE);
     boolean obfuscate = options != null && options.obfuscate;
     return Digits.mask(MASK, obfuscate ? "***" + s.substring(3, 9) + "**" : s);
   }
 
   /** The canonical 11-digit form (cpf.R9). Checks the shape only. */
-  public static String parse(String value) {
+  public static String parse(@Nullable String value) {
     return Normalise.require("cpf.parse", value, SHAPE);
   }
 
@@ -125,7 +126,7 @@ public final class Cpf {
   }
 
   /** The fiscal region of a valid CPF (cpf.R6). */
-  public static CpfInfo getInfo(String value) {
+  public static CpfInfo getInfo(@Nullable String value) {
     String s = Normalise.require("cpf.getInfo", value, SHAPE);
     if (Digits.allSame(s)) {
       throw new BrasilInterfaceException(
