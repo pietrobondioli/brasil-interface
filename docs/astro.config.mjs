@@ -53,7 +53,7 @@ export default defineConfig({
           codeFontFamily: "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
         },
       },
-      routeMiddleware: ['./src/middleware/sidebar.ts'],
+      routeMiddleware: ['./src/middleware/sidebar.ts', './src/middleware/social.ts'],
       components: {
         PageTitle: './src/components/PageTitle.astro',
       },

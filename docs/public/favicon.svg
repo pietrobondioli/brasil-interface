@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <style>
-    path { stroke: #14532D; }
-    .dot { fill: #14532D; stroke: none; }
-    @media (prefers-color-scheme: dark) {
-      path { stroke: #4ADE80; }
-      .dot { fill: #4ADE80; }
-    }
-  </style>
-  <path d="M12.5 5H6.5V27H12.5" stroke-width="3" stroke-linecap="square"/>
-  <path d="M19.5 5H25.5V27H19.5" stroke-width="3" stroke-linecap="square"/>
-  <rect class="dot" x="13" y="13" width="6" height="6"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>.b{fill:#14532D}.d{fill:#E8691B}@media (prefers-color-scheme:dark){.b{fill:#4ADE80}.d{fill:#FB923C}}</style><path class="b" fill-rule="evenodd" d="M4 4h56v56H4zM32 9L9 32l23 23 23-23z"/><circle class="d" cx="32" cy="32" r="9"/></svg>
