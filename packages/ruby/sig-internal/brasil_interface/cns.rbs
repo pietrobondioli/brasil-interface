@@ -1,0 +1,12 @@
+module BrasilInterface
+  module Cns
+    private def self.broken_rule: (value value) -> String
+    private def broken_rule: (value value) -> String
+    private def self.checks_ok?: (String s) -> bool
+    private def checks_ok?: (String s) -> bool
+    private def self.definitive_ok?: (String s) -> bool
+    private def definitive_ok?: (String s) -> bool
+    SHAPE: Normalise::Shape
+    WEIGHTS: Array[Integer]
+  end
+end

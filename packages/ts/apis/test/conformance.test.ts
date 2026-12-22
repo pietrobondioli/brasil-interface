@@ -24,7 +24,7 @@ const cases = FILES.flatMap(
 const SLOWEST = 20_000;
 
 const NOT_EMPTY = /./u;
-const RULE = /^(?:[A-Za-z]+\.R\d+|C-[A-Z]+-\d+)$/u;
+const RULE = /^(?:[a-z][A-Za-z0-9]*\.R\d+|C-[A-Z]+-\d+)$/u;
 
 /** The response run.py accepts. A Retry-After date is read a moment after the server wrote it. */
 function wanted(c: Case): unknown {

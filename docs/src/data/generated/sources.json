@@ -175,7 +175,111 @@
       "status": "read",
       "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/Documents/sistema_pagamentos_brasileiro/IBAN-Guidelines_%20port.pdf",
       "note": "Circular BCB 3.625 (14/02/2013), read from the archived text. Check digits: mod 97 per ISO 7064, range 02 to 98. The ISO 13616 letter values and the rearrangement step are not in the archive.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "iban",
+          "ruleId": "iban.R1",
+          "fnIds": [
+            "iban.isValid",
+            "iban.format",
+            "iban.parse",
+            "iban.getInfo"
+          ]
+        },
+        {
+          "domain": "iban",
+          "ruleId": "iban.R2",
+          "fnIds": [
+            "iban.isValid",
+            "iban.format",
+            "iban.parse",
+            "iban.getInfo"
+          ]
+        },
+        {
+          "domain": "iban",
+          "ruleId": "iban.R3",
+          "fnIds": [
+            "iban.isValid",
+            "iban.getInfo"
+          ]
+        },
+        {
+          "domain": "iban",
+          "ruleId": "iban.R4",
+          "fnIds": [
+            "iban.isValid",
+            "iban.getInfo"
+          ]
+        },
+        {
+          "domain": "iban",
+          "ruleId": "iban.R5",
+          "fnIds": [
+            "iban.isValid",
+            "iban.format",
+            "iban.parse",
+            "iban.getInfo"
+          ]
+        },
+        {
+          "domain": "iban",
+          "ruleId": "iban.R6",
+          "fnIds": [
+            "iban.isValid",
+            "iban.format",
+            "iban.parse",
+            "iban.getInfo"
+          ]
+        },
+        {
+          "domain": "iban",
+          "ruleId": "iban.R7",
+          "fnIds": [
+            "iban.isValid",
+            "iban.format",
+            "iban.parse",
+            "iban.getInfo"
+          ]
+        },
+        {
+          "domain": "iban",
+          "ruleId": "iban.R8",
+          "fnIds": [
+            "iban.isValid",
+            "iban.format",
+            "iban.parse",
+            "iban.getInfo"
+          ]
+        },
+        {
+          "domain": "iban",
+          "ruleId": "iban.R9",
+          "fnIds": [
+            "iban.isValid",
+            "iban.format",
+            "iban.parse",
+            "iban.getInfo"
+          ]
+        },
+        {
+          "domain": "iban",
+          "ruleId": "iban.R10",
+          "fnIds": [
+            "iban.isValid",
+            "iban.format",
+            "iban.parse",
+            "iban.getInfo"
+          ]
+        },
+        {
+          "domain": "iban",
+          "ruleId": "iban.R11",
+          "fnIds": [
+            "iban.format"
+          ]
+        }
+      ]
     },
     {
       "id": "bcb-manual-brcode",
@@ -462,7 +566,43 @@
       "status": "read",
       "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/str1/ParticipantesSTR.csv",
       "note": "475 rows, ODbL.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "bank",
+          "ruleId": "bank.R1",
+          "fnIds": [
+            "bank.getByIspb"
+          ]
+        },
+        {
+          "domain": "bank",
+          "ruleId": "bank.R3",
+          "fnIds": [
+            "bank.getByIspb"
+          ]
+        },
+        {
+          "domain": "bank",
+          "ruleId": "bank.R4",
+          "fnIds": [
+            "bank.getByCode"
+          ]
+        },
+        {
+          "domain": "bank",
+          "ruleId": "bank.R5",
+          "fnIds": [
+            "bank.getByCode"
+          ]
+        },
+        {
+          "domain": "bank",
+          "ruleId": "bank.R6",
+          "fnIds": [
+            "bank.list"
+          ]
+        }
+      ]
     },
     {
       "id": "bcb-sgs-rest",
@@ -761,7 +901,39 @@
       "status": "read",
       "url": "http://www2.datasus.gov.br/cid10/V2008/cid10.htm",
       "note": "CID-10 (DATASUS, edition V2008). CID-10-SUBCATEGORIAS.CSV from CID10CSV.zip is the code list. The archived index page is only a site map.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "cid10",
+          "ruleId": "cid10.R1",
+          "fnIds": [
+            "cid10.isValid",
+            "cid10.format",
+            "cid10.parse",
+            "cid10.get"
+          ]
+        },
+        {
+          "domain": "cid10",
+          "ruleId": "cid10.R3",
+          "fnIds": [
+            "cid10.isValid"
+          ]
+        },
+        {
+          "domain": "cid10",
+          "ruleId": "cid10.R4",
+          "fnIds": [
+            "cid10.format"
+          ]
+        },
+        {
+          "domain": "cid10",
+          "ruleId": "cid10.R6",
+          "fnIds": [
+            "cid10.get"
+          ]
+        }
+      ]
     },
     {
       "id": "decreto-10977-2022",
@@ -1358,7 +1530,52 @@
       "status": "read",
       "url": null,
       "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "cns",
+          "ruleId": "cns.R1",
+          "fnIds": [
+            "cns.isValid",
+            "cns.format",
+            "cns.parse"
+          ]
+        },
+        {
+          "domain": "cns",
+          "ruleId": "cns.R3",
+          "fnIds": [
+            "cns.isValid"
+          ]
+        },
+        {
+          "domain": "cns",
+          "ruleId": "cns.R4",
+          "fnIds": [
+            "cns.isValid"
+          ]
+        },
+        {
+          "domain": "cns",
+          "ruleId": "cns.R5",
+          "fnIds": [
+            "cns.isValid"
+          ]
+        },
+        {
+          "domain": "cns",
+          "ruleId": "cns.R6",
+          "fnIds": [
+            "cns.isValid"
+          ]
+        },
+        {
+          "domain": "cns",
+          "ruleId": "cns.R7",
+          "fnIds": [
+            "cns.isValid"
+          ]
+        }
+      ]
     },
     {
       "id": "dr-a8",

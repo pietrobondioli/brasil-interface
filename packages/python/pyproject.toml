@@ -55,8 +55,8 @@ select = ["ALL"]
 [tool.ruff.lint.per-file-ignores]
 # Tests check values with plain asserts (S101), the pytest way.
 "tests/**" = ["S101"]
-# `format` is the spec name of these functions (spec/interface/naming.json), so it hides the builtin (A001).
-"src/brasil_interface/{caepf,cei,cep,cest,cfop,cno,cnpj,cpf,currency,ie,legal_process,license_plate,nfe_key,nfse_key,phone,pis,rg}.py" = ["A001"]
+# `format` and `list` are spec names of these functions (spec/interface/naming.json), so they hide a builtin (A001).
+"src/brasil_interface/{bank,caepf,cei,cep,cest,cfop,cid10,cno,cnpj,cns,cpf,currency,iban,ie,legal_process,license_plate,nfe_key,nfse_key,phone,pis,rg}.py" = ["A001"]
 
 [tool.pyright]
 typeCheckingMode = "strict"

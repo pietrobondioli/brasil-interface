@@ -4,21 +4,25 @@
 package eval
 
 import (
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/bank"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/boleto"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/caepf"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cei"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cep"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cest"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cfop"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cid10"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cnh"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cno"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cnpj"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cns"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cpf"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/csosn"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cst"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/currency"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/date"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/email"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/iban"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/ie"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/legalprocess"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/licenseplate"
@@ -34,6 +38,31 @@ import (
 )
 
 var registry = map[string]entry{
+	"bank.getByCode": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		v, ok := bank.GetByCode(v0)
+		if !ok {
+			return nil, nil
+		}
+		return v, nil
+	},
+	"bank.getByIspb": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		v, ok := bank.GetByIspb(v0)
+		if !ok {
+			return nil, nil
+		}
+		return v, nil
+	},
+	"bank.list": func(_ []any, _ map[string]any) (any, error) {
+		return bank.List(), nil
+	},
 	"boleto.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
@@ -168,6 +197,38 @@ var registry = map[string]entry{
 		}
 		return v, nil
 	},
+	"cid10.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cid10.IsValid(v0), nil
+	},
+	"cid10.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cid10.Format(v0)
+	},
+	"cid10.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cid10.Parse(v0)
+	},
+	"cid10.get": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		v, ok := cid10.Get(v0)
+		if !ok {
+			return nil, nil
+		}
+		return v, nil
+	},
 	"cnh.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
@@ -233,6 +294,27 @@ var registry = map[string]entry{
 			return nil, err
 		}
 		return cnpj.Generate(opts...), nil
+	},
+	"cns.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cns.IsValid(v0), nil
+	},
+	"cns.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cns.Format(v0)
+	},
+	"cns.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return cns.Parse(v0)
 	},
 	"cpf.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
@@ -336,6 +418,34 @@ var registry = map[string]entry{
 			return nil, err
 		}
 		return email.IsValid(v0), nil
+	},
+	"iban.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return iban.IsValid(v0), nil
+	},
+	"iban.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return iban.Format(v0)
+	},
+	"iban.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return iban.Parse(v0)
+	},
+	"iban.getInfo": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return iban.GetInfo(v0)
 	},
 	"ie.isValid": func(a []any, o map[string]any) (any, error) {
 		v0, err := argString(a, 0)
@@ -683,6 +793,9 @@ var registry = map[string]entry{
 
 // optionKeys are the option keys each function declares (C-OPT-1).
 var optionKeys = map[string][]string{
+	"bank.getByCode":                       {},
+	"bank.getByIspb":                       {},
+	"bank.list":                            {},
 	"boleto.getInfo":                       {"asOf"},
 	"boleto.isValid":                       {},
 	"boleto.parse":                         {},
@@ -701,6 +814,10 @@ var optionKeys = map[string][]string{
 	"cfop.get":                             {},
 	"cfop.isValid":                         {},
 	"cfop.parse":                           {},
+	"cid10.format":                         {},
+	"cid10.get":                            {},
+	"cid10.isValid":                        {},
+	"cid10.parse":                          {},
 	"cnh.generate":                         {},
 	"cnh.isValid":                          {},
 	"cnh.parse":                            {},
@@ -711,6 +828,9 @@ var optionKeys = map[string][]string{
 	"cnpj.generate":                        {"formatted"},
 	"cnpj.isValid":                         {},
 	"cnpj.parse":                           {},
+	"cns.format":                           {},
+	"cns.isValid":                          {},
+	"cns.parse":                            {},
 	"cpf.format":                           {"obfuscate"},
 	"cpf.generate":                         {"formatted"},
 	"cpf.getInfo":                          {},
@@ -723,6 +843,10 @@ var optionKeys = map[string][]string{
 	"date.getHolidays":                     {"uf"},
 	"date.isHoliday":                       {"uf"},
 	"email.isValid":                        {},
+	"iban.format":                          {},
+	"iban.getInfo":                         {},
+	"iban.isValid":                         {},
+	"iban.parse":                           {},
 	"ie.format":                            {},
 	"ie.isValid":                           {"mode"},
 	"ie.parse":                             {},
@@ -768,6 +892,9 @@ var optionKeys = map[string][]string{
 
 // Signature pins: each fails to build when a public function drifts from the spec.
 var (
+	_ func(string) (bank.Info, bool)                                 = bank.GetByCode
+	_ func(string) (bank.Info, bool)                                 = bank.GetByIspb
+	_ func() []bank.Info                                             = bank.List
 	_ func(string) bool                                              = boleto.IsValid
 	_ func(string) (string, error)                                   = boleto.Parse
 	_ func(string, ...boleto.GetInfoOption) (boleto.Info, error)     = boleto.GetInfo
@@ -786,6 +913,10 @@ var (
 	_ func(string) (string, error)                                   = cfop.Format
 	_ func(string) (string, error)                                   = cfop.Parse
 	_ func(string) (cfop.Info, bool)                                 = cfop.Get
+	_ func(string) bool                                              = cid10.IsValid
+	_ func(string) (string, error)                                   = cid10.Format
+	_ func(string) (string, error)                                   = cid10.Parse
+	_ func(string) (cid10.Info, bool)                                = cid10.Get
 	_ func(string) bool                                              = cnh.IsValid
 	_ func(string) (string, error)                                   = cnh.Parse
 	_ func() string                                                  = cnh.Generate
@@ -796,6 +927,9 @@ var (
 	_ func(string) (string, error)                                   = cnpj.Format
 	_ func(string) (string, error)                                   = cnpj.Parse
 	_ func(...cnpj.GenerateOption) string                            = cnpj.Generate
+	_ func(string) bool                                              = cns.IsValid
+	_ func(string) (string, error)                                   = cns.Format
+	_ func(string) (string, error)                                   = cns.Parse
 	_ func(string) bool                                              = cpf.IsValid
 	_ func(string, ...cpf.FormatOption) (string, error)              = cpf.Format
 	_ func(string) (string, error)                                   = cpf.Parse
@@ -808,6 +942,10 @@ var (
 	_ func(string, ...date.IsHolidayOption) (bool, error)            = date.IsHoliday
 	_ func(int64, ...date.GetHolidaysOption) ([]date.Holiday, error) = date.GetHolidays
 	_ func(string) bool                                              = email.IsValid
+	_ func(string) bool                                              = iban.IsValid
+	_ func(string) (string, error)                                   = iban.Format
+	_ func(string) (string, error)                                   = iban.Parse
+	_ func(string) (iban.Info, error)                                = iban.GetInfo
 	_ func(string, string, ...ie.IsValidOption) (bool, error)        = ie.IsValid
 	_ func(string, string) (string, error)                           = ie.Format
 	_ func(string, string) (string, error)                           = ie.Parse

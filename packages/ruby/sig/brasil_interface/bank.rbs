@@ -1,0 +1,19 @@
+module BrasilInterface
+  module Bank
+    class BankInfo < Data
+      attr_reader ispb: String
+      attr_reader short_name: String
+      attr_reader code: String?
+      attr_reader participates_in_compe: bool
+      attr_reader main_access: String
+      attr_reader full_name: String
+      attr_reader start_date: String
+
+      def self.new: (ispb: String, short_name: String, code: String?, participates_in_compe: bool, main_access: String, full_name: String, start_date: String) -> instance
+    end
+
+    def self?.get_by_code: (value code) -> BankInfo?
+    def self?.get_by_ispb: (value ispb) -> BankInfo?
+    def self?.list: () -> Array[BankInfo]
+  end
+end

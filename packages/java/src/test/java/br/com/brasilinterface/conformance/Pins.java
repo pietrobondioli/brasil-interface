@@ -2,6 +2,7 @@
 
 package br.com.brasilinterface.conformance;
 
+import br.com.brasilinterface.Bank;
 import br.com.brasilinterface.Boleto;
 import br.com.brasilinterface.BrCurrency;
 import br.com.brasilinterface.BrDate;
@@ -10,13 +11,16 @@ import br.com.brasilinterface.Cei;
 import br.com.brasilinterface.Cep;
 import br.com.brasilinterface.Cest;
 import br.com.brasilinterface.Cfop;
+import br.com.brasilinterface.Cid10;
 import br.com.brasilinterface.Cnh;
 import br.com.brasilinterface.Cno;
 import br.com.brasilinterface.Cnpj;
+import br.com.brasilinterface.Cns;
 import br.com.brasilinterface.Cpf;
 import br.com.brasilinterface.Csosn;
 import br.com.brasilinterface.Cst;
 import br.com.brasilinterface.Email;
+import br.com.brasilinterface.Iban;
 import br.com.brasilinterface.Ie;
 import br.com.brasilinterface.LegalProcess;
 import br.com.brasilinterface.LicensePlate;
@@ -43,6 +47,9 @@ final class Pins {
     R apply(A a, B b, C c);
   }
 
+  static final Function<String, Optional<Bank.BankInfo>> BANK_GET_BY_CODE = Bank::getByCode;
+  static final Function<String, Optional<Bank.BankInfo>> BANK_GET_BY_ISPB = Bank::getByIspb;
+  static final Supplier<List<Bank.BankInfo>> BANK_LIST = Bank::list;
   static final Function<String, Boolean> BOLETO_IS_VALID = Boleto::isValid;
   static final Function<String, String> BOLETO_PARSE = Boleto::parse;
   static final Function<String, Boleto.BoletoInfo> BOLETO_GET_INFO = Boleto::getInfo;
@@ -64,6 +71,10 @@ final class Pins {
   static final Function<String, String> CFOP_FORMAT = Cfop::format;
   static final Function<String, String> CFOP_PARSE = Cfop::parse;
   static final Function<String, Optional<Cfop.CfopInfo>> CFOP_GET = Cfop::get;
+  static final Function<String, Boolean> CID10_IS_VALID = Cid10::isValid;
+  static final Function<String, String> CID10_FORMAT = Cid10::format;
+  static final Function<String, String> CID10_PARSE = Cid10::parse;
+  static final Function<String, Optional<Cid10.Cid10Info>> CID10_GET = Cid10::get;
   static final Function<String, Boolean> CNH_IS_VALID = Cnh::isValid;
   static final Function<String, String> CNH_PARSE = Cnh::parse;
   static final Supplier<String> CNH_GENERATE = Cnh::generate;
@@ -75,6 +86,9 @@ final class Pins {
   static final Function<String, String> CNPJ_PARSE = Cnpj::parse;
   static final Supplier<String> CNPJ_GENERATE = Cnpj::generate;
   static final Function<Cnpj.GenerateOptions, String> CNPJ_GENERATE_WITH_OPTIONS = Cnpj::generate;
+  static final Function<String, Boolean> CNS_IS_VALID = Cns::isValid;
+  static final Function<String, String> CNS_FORMAT = Cns::format;
+  static final Function<String, String> CNS_PARSE = Cns::parse;
   static final Function<String, Boolean> CPF_IS_VALID = Cpf::isValid;
   static final Function<String, String> CPF_FORMAT = Cpf::format;
   static final BiFunction<String, Cpf.FormatOptions, String> CPF_FORMAT_WITH_OPTIONS = Cpf::format;
@@ -95,6 +109,10 @@ final class Pins {
   static final BiFunction<Long, BrDate.GetHolidaysOptions, List<BrDate.Holiday>>
       DATE_GET_HOLIDAYS_WITH_OPTIONS = BrDate::getHolidays;
   static final Function<String, Boolean> EMAIL_IS_VALID = Email::isValid;
+  static final Function<String, Boolean> IBAN_IS_VALID = Iban::isValid;
+  static final Function<String, String> IBAN_FORMAT = Iban::format;
+  static final Function<String, String> IBAN_PARSE = Iban::parse;
+  static final Function<String, Iban.IbanInfo> IBAN_GET_INFO = Iban::getInfo;
   static final BiFunction<String, String, Boolean> IE_IS_VALID = Ie::isValid;
   static final Function3<String, String, Ie.IsValidOptions, Boolean> IE_IS_VALID_WITH_OPTIONS =
       Ie::isValid;

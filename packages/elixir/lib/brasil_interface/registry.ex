@@ -9,21 +9,25 @@ defmodule BrasilInterface.Registry do
 
   # Domain id to the module below that holds its calls.
   @names %{
+    "bank" => "Bank",
     "boleto" => "Boleto",
     "caepf" => "Caepf",
     "cei" => "Cei",
     "cep" => "Cep",
     "cest" => "Cest",
     "cfop" => "Cfop",
+    "cid10" => "Cid10",
     "cnh" => "Cnh",
     "cno" => "Cno",
     "cnpj" => "Cnpj",
+    "cns" => "Cns",
     "cpf" => "Cpf",
     "csosn" => "Csosn",
     "cst" => "Cst",
     "currency" => "Currency",
     "date" => "BrDate",
     "email" => "Email",
+    "iban" => "Iban",
     "ie" => "Ie",
     "legalProcess" => "LegalProcess",
     "licensePlate" => "LicensePlate",
@@ -48,6 +52,30 @@ defmodule BrasilInterface.Registry do
       _other -> :error
     end
   end
+end
+
+defmodule BrasilInterface.Registry.Bank do
+  @moduledoc false
+
+  alias BrasilInterface.Bank
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("bank.getByCode") do
+    call = fn [code], _o -> Bank.get_by_code(code) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("bank.getByIspb") do
+    call = fn [ispb], _o -> Bank.get_by_ispb(ispb) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("bank.list") do
+    call = fn [], _o -> Bank.list() end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
 end
 
 defmodule BrasilInterface.Registry.Boleto do
@@ -194,6 +222,35 @@ defmodule BrasilInterface.Registry.Cfop do
   def fetch(_id), do: :error
 end
 
+defmodule BrasilInterface.Registry.Cid10 do
+  @moduledoc false
+
+  alias BrasilInterface.Cid10
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("cid10.isValid") do
+    call = fn [value], _o -> Cid10.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cid10.format") do
+    call = fn [value], _o -> Cid10.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cid10.parse") do
+    call = fn [value], _o -> Cid10.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cid10.get") do
+    call = fn [value], _o -> Cid10.get(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
 defmodule BrasilInterface.Registry.Cnh do
   @moduledoc false
 
@@ -266,6 +323,30 @@ defmodule BrasilInterface.Registry.Cnpj do
   def fetch("cnpj.generate") do
     call = fn [], o -> Cnpj.generate(o) end
     {:ok, {call, [formatted: :boolean]}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Cns do
+  @moduledoc false
+
+  alias BrasilInterface.Cns
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("cns.isValid") do
+    call = fn [value], _o -> Cns.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cns.format") do
+    call = fn [value], _o -> Cns.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cns.parse") do
+    call = fn [value], _o -> Cns.parse(value) end
+    {:ok, {call, []}}
   end
 
   def fetch(_id), do: :error
@@ -379,6 +460,35 @@ defmodule BrasilInterface.Registry.Email do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("email.isValid") do
     call = fn [value], _o -> Email.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Iban do
+  @moduledoc false
+
+  alias BrasilInterface.Iban
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("iban.isValid") do
+    call = fn [value], _o -> Iban.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("iban.format") do
+    call = fn [value], _o -> Iban.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("iban.parse") do
+    call = fn [value], _o -> Iban.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("iban.getInfo") do
+    call = fn [value], _o -> Iban.get_info(value) end
     {:ok, {call, []}}
   end
 

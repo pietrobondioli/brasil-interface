@@ -75,6 +75,10 @@
       "types": "./dist/domains/municipality.d.ts",
       "default": "./dist/domains/municipality.js"
     },
+    "./cid10": {
+      "types": "./dist/domains/cid10.d.ts",
+      "default": "./dist/domains/cid10.js"
+    },
     "./currency": {
       "types": "./dist/domains/currency.d.ts",
       "default": "./dist/domains/currency.js"

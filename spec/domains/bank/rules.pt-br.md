@@ -1,6 +1,6 @@
 # Participantes do STR (`bank`)
 
-> Catálogo (gerado, não editar): família `payments` · `bank.getByCode` (official, read, ainda sem contrato), `bank.getByIspb` (official, read, ainda sem contrato), `bank.list` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `payments` · `bank.getByCode` (official, read), `bank.getByIspb` (official, read), `bank.list` (official, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

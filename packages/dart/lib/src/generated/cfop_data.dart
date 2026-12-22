@@ -355,8 +355,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.356',
-    'Aquisição de serviço de transporte por estabelecimento de produtor '
-        'rural.',
+    'Aquisição de serviço de transporte por estabelecimento de produtor rural.',
     'inbound',
     'state',
   ),
@@ -568,8 +567,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.604',
-    'Lançamento do crédito relativo à compra de bem para o ativo '
-        'imobilizado.',
+    'Lançamento do crédito relativo à compra de bem para o ativo imobilizado.',
     'inbound',
     'state',
   ),
@@ -595,8 +593,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.653',
-    'Compra de combustíveis ou lubrificantes por consumidor ou usuário '
-        'final.',
+    'Compra de combustíveis ou lubrificantes por consumidor ou usuário final.',
     'inbound',
     'state',
   ),
@@ -713,8 +710,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ('1.911', 'Entrada de amostra grátis.', 'inbound', 'state'),
   (
     '1.912',
-    'Entrada de mercadoria ou bem recebido para demonstração ou '
-        'mostruário.',
+    'Entrada de mercadoria ou bem recebido para demonstração ou mostruário.',
     'inbound',
     'state',
   ),
@@ -745,15 +741,13 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.917',
-    'Entrada de mercadoria recebida em consignação mercantil ou '
-        'industrial.',
+    'Entrada de mercadoria recebida em consignação mercantil ou industrial.',
     'inbound',
     'state',
   ),
   (
     '1.918',
-    'Devolução de mercadoria remetida em consignação mercantil ou '
-        'industrial.',
+    'Devolução de mercadoria remetida em consignação mercantil ou industrial.',
     'inbound',
     'state',
   ),
@@ -788,8 +782,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '1.923',
-    'Entrada de mercadoria recebida do vendedor remetente, em venda à '
-        'ordem.',
+    'Entrada de mercadoria recebida do vendedor remetente, em venda à ordem.',
     'inbound',
     'state',
   ),
@@ -1202,8 +1195,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.356',
-    'Aquisição de serviço de transporte por estabelecimento de produtor '
-        'rural.',
+    'Aquisição de serviço de transporte por estabelecimento de produtor rural.',
     'inbound',
     'otherStates',
   ),
@@ -1422,8 +1414,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.653',
-    'Compra de combustíveis ou lubrificantes por consumidor ou usuário '
-        'final.',
+    'Compra de combustíveis ou lubrificantes por consumidor ou usuário final.',
     'inbound',
     'otherStates',
   ),
@@ -1550,8 +1541,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ('2.911', 'Entrada de amostra grátis.', 'inbound', 'otherStates'),
   (
     '2.912',
-    'Entrada de mercadoria ou bem recebido para demonstração ou '
-        'mostruário.',
+    'Entrada de mercadoria ou bem recebido para demonstração ou mostruário.',
     'inbound',
     'otherStates',
   ),
@@ -1582,15 +1572,13 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.917',
-    'Entrada de mercadoria recebida em consignação mercantil ou '
-        'industrial.',
+    'Entrada de mercadoria recebida em consignação mercantil ou industrial.',
     'inbound',
     'otherStates',
   ),
   (
     '2.918',
-    'Devolução de mercadoria remetida em consignação mercantil ou '
-        'industrial.',
+    'Devolução de mercadoria remetida em consignação mercantil ou industrial.',
     'inbound',
     'otherStates',
   ),
@@ -1625,8 +1613,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '2.923',
-    'Entrada de mercadoria recebida do vendedor remetente, em venda à '
-        'ordem.',
+    'Entrada de mercadoria recebida do vendedor remetente, em venda à ordem.',
     'inbound',
     'otherStates',
   ),
@@ -1804,8 +1791,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '3.356',
-    'Aquisição de serviço de transporte por estabelecimento de produtor '
-        'rural.',
+    'Aquisição de serviço de transporte por estabelecimento de produtor rural.',
     'inbound',
     'abroad',
   ),
@@ -1847,8 +1833,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '3.653',
-    'Compra de combustíveis ou lubrificantes por consumidor ou usuário '
-        'final.',
+    'Compra de combustíveis ou lubrificantes por consumidor ou usuário final.',
     'inbound',
     'abroad',
   ),
@@ -1884,8 +1869,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.103',
-    'Venda de produção do estabelecimento, efetuada fora do '
-        'estabelecimento.',
+    'Venda de produção do estabelecimento, efetuada fora do estabelecimento.',
     'outbound',
     'state',
   ),
@@ -2132,8 +2116,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.209',
-    'Devolução de mercadoria recebida em transferência para '
-        'comercialização.',
+    'Devolução de mercadoria recebida em transferência para comercialização.',
     'outbound',
     'state',
   ),
@@ -2260,8 +2243,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.306',
-    'Prestação de serviço de comunicação a estabelecimento de produtor '
-        'rural.',
+    'Prestação de serviço de comunicação a estabelecimento de produtor rural.',
     'outbound',
     'state',
   ),
@@ -2306,8 +2288,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.356',
-    'Prestação de serviço de transporte a estabelecimento de produtor '
-        'rural.',
+    'Prestação de serviço de transporte a estabelecimento de produtor rural.',
     'outbound',
     'state',
   ),
@@ -2464,8 +2445,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.501',
-    'Remessa de produção do estabelecimento, com fim específico de '
-        'exportação.',
+    'Remessa de produção do estabelecimento, com fim específico de exportação.',
     'outbound',
     'state',
   ),
@@ -2746,8 +2726,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.913',
-    'Retorno de mercadoria ou bem recebido para demonstração ou '
-        'mostruário.',
+    'Retorno de mercadoria ou bem recebido para demonstração ou mostruário.',
     'outbound',
     'state',
   ),
@@ -2777,8 +2756,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '5.918',
-    'Devolução de mercadoria recebida em consignação mercantil ou '
-        'industrial.',
+    'Devolução de mercadoria recebida em consignação mercantil ou industrial.',
     'outbound',
     'state',
   ),
@@ -2906,8 +2884,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.103',
-    'Venda de produção do estabelecimento, efetuada fora do '
-        'estabelecimento.',
+    'Venda de produção do estabelecimento, efetuada fora do estabelecimento.',
     'outbound',
     'otherStates',
   ),
@@ -3171,8 +3148,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.209',
-    'Devolução de mercadoria recebida em transferência para '
-        'comercialização.',
+    'Devolução de mercadoria recebida em transferência para comercialização.',
     'outbound',
     'otherStates',
   ),
@@ -3299,8 +3275,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.306',
-    'Prestação de serviço de comunicação a estabelecimento de produtor '
-        'rural.',
+    'Prestação de serviço de comunicação a estabelecimento de produtor rural.',
     'outbound',
     'otherStates',
   ),
@@ -3345,8 +3320,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.356',
-    'Prestação de serviço de transporte a estabelecimento de produtor '
-        'rural.',
+    'Prestação de serviço de transporte a estabelecimento de produtor rural.',
     'outbound',
     'otherStates',
   ),
@@ -3502,8 +3476,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.501',
-    'Remessa de produção do estabelecimento, com fim específico de '
-        'exportação.',
+    'Remessa de produção do estabelecimento, com fim específico de exportação.',
     'outbound',
     'otherStates',
   ),
@@ -3773,8 +3746,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.913',
-    'Retorno de mercadoria ou bem recebido para demonstração ou '
-        'mostruário.',
+    'Retorno de mercadoria ou bem recebido para demonstração ou mostruário.',
     'outbound',
     'otherStates',
   ),
@@ -3804,8 +3776,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '6.918',
-    'Devolução de mercadoria recebida em consignação mercantil ou '
-        'industrial.',
+    'Devolução de mercadoria recebida em consignação mercantil ou industrial.',
     'outbound',
     'otherStates',
   ),
@@ -3976,8 +3947,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '7.211',
-    'Devolução de compras para industrialização sob o regime de '
-        '“drawback”.',
+    'Devolução de compras para industrialização sob o regime de “drawback”.',
     'outbound',
     'abroad',
   ),
@@ -4035,8 +4005,7 @@ const List<(String, String, String, String)> cfopCfop = [
   ),
   (
     '7.651',
-    'Venda de combustíveis ou lubrificantes de produção do '
-        'estabelecimento.',
+    'Venda de combustíveis ou lubrificantes de produção do estabelecimento.',
     'outbound',
     'abroad',
   ),

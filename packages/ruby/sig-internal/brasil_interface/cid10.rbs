@@ -1,0 +1,12 @@
+module BrasilInterface
+  module Cid10
+    private def self.find_row: (value value) -> [String, String, String?, String?, String?]?
+    private def find_row: (value value) -> [String, String, String?, String?, String?]?
+    private def self.canonical!: (String fn, value value) -> String
+    private def canonical!: (String fn, value value) -> String
+    private def self.broken_rule: (value value) -> String
+    private def broken_rule: (value value) -> String
+    SHAPE: Normalise::Shape
+    FULL_LENGTH: Integer
+  end
+end

@@ -1,0 +1,1139 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "iban",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "$comment": "Check digits: mod 97 per ISO 7064 (consensus, cited). The ISO 13616 letter values are not archived, so the check is prose here; the languages run the cases. Account type and holder accept any ASCII letter or digit (DEC-107, DEC-108).",
+  "title": {
+    "pt-BR": "IBAN brasileiro",
+    "en": "Brazilian IBAN"
+  },
+  "summary": {
+    "pt-BR": "IBAN brasileiro: 29 caracteres, com BR, dois dígitos verificadores (mod 97) e a conta do banco.",
+    "en": "Brazilian IBAN: 29 characters, with BR, two check digits (mod 97) and the bank account."
+  },
+  "normalisation": {
+    "separators": [
+      " "
+    ],
+    "alphabet": "alnum-upper",
+    "positionAlphabet": {
+      "1": [
+        "B"
+      ],
+      "2": [
+        "R"
+      ],
+      "3-27": "digits"
+    },
+    "case": "upper",
+    "length": [
+      29
+    ],
+    "padding": null,
+    "mask": "dddd dddd dddd dddd dddd dddd dddd d"
+  },
+  "types": {
+    "IbanInfo": {
+      "ispb": "string",
+      "branch": "string",
+      "account": "string",
+      "accountType": "string",
+      "holder": "string"
+    }
+  },
+  "rules": [
+    {
+      "id": "iban.R1",
+      "text": {
+        "pt-BR": "Depois da normalização, o valor tem 29 caracteres",
+        "en": "After normalisation, the value has 29 characters"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "bcb-iban-guideline",
+          "locator": "bcb-iban-guideline (p. 2, \"Quantidade total de caracteres: 29\"; p. 3, fixed length)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "iban.R2",
+      "text": {
+        "pt-BR": "Posições 1 e 2 são `BR`, o código do país pela ISO 3166-1",
+        "en": "Positions 1 and 2 are `BR`, the country code under ISO 3166-1"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "bcb-iban-guideline",
+          "locator": "bcb-iban-guideline (p. 2)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "iban.R3",
+      "text": {
+        "pt-BR": "Posições 3 e 4 são dígitos verificadores. O valor deve estar entre 02 e 98. Os valores 00 e 01 são inválidos, qualquer que seja o resto",
+        "en": "Positions 3 and 4 are check digits. The value must be between 02 and 98. The values 00 and 01 are invalid, whatever the rest"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "bcb-iban-guideline",
+          "locator": "bcb-iban-guideline (p. 2, \"faixa de 02 a 98\")",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "iban.R4",
+      "text": {
+        "pt-BR": "O par de dígitos verificadores vale quando o número, com `BR` e os dois dígitos movidos para o fim e cada letra trocada pelo número de duas casas (A = 10 a Z = 35), dá resto 1 na divisão por 97. Para calcular o par: DV = 98 − (N mod 97), com N formado pelas posições 5 a 29 seguidas de `1127` (B = 11, R = 27) e `00`",
+        "en": "The check-digit pair holds when the number, with `BR` and the two digits moved to the end and each letter replaced by its two-digit value (A = 10 to Z = 35), leaves remainder 1 when divided by 97. To calculate the pair: DV = 98 − (N mod 97), where N is positions 5 to 29 followed by `1127` (B = 11, R = 27) and `00`"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "bcb-iban-guideline",
+          "locator": "bcb-iban-guideline (p. 2, \"mod 97 conforme norma ISO 7064\"). The steps and the letter values come from ISO 13616, not archived",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "iban.R5",
+      "text": {
+        "pt-BR": "Posições 5 a 12: ISPB, 8 dígitos ASCII. O valor não é conferido contra a lista de participantes do STR (DEC-109)",
+        "en": "Positions 5 to 12: ISPB, 8 ASCII digits. The value is not checked against the STR participant list (DEC-109)"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "bcb-iban-guideline",
+          "locator": "bcb-iban-guideline (p. 2, ISPB)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "iban.R6",
+      "text": {
+        "pt-BR": "Posições 13 a 17: agência, 5 dígitos ASCII, sem dígito verificador",
+        "en": "Positions 13 to 17: branch, 5 ASCII digits, no check digit"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "bcb-iban-guideline",
+          "locator": "bcb-iban-guideline (p. 2)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "iban.R7",
+      "text": {
+        "pt-BR": "Posições 18 a 27: número da conta, 10 dígitos ASCII, com o dígito verificador da própria conta. Esse dígito não tem regra nas fontes e não é conferido",
+        "en": "Positions 18 to 27: account number, 10 ASCII digits, including the account's own check digit. That digit has no rule in the sources and is not checked"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "bcb-iban-guideline",
+          "locator": "bcb-iban-guideline (p. 2)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "iban.R8",
+      "text": {
+        "pt-BR": "Posição 28: tipo da conta, um caractere alfanumérico ASCII (DEC-107)",
+        "en": "Position 28: account type, one ASCII alphanumeric character (DEC-107)"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "bcb-iban-guideline",
+          "locator": "bcb-iban-guideline (p. 2, \"1 caractere alfanumérico ... tipo conta\"; format a1)",
+          "status": "read"
+        },
+        {
+          "id": "a1",
+          "locator": "bcb-iban-guideline (p. 2, \"1 caractere alfanumérico ... tipo conta\"; format a1)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "iban.R9",
+      "text": {
+        "pt-BR": "Posição 29: titular, um caractere alfanumérico ASCII. A ordem dos titulares (1 o primeiro, 2 o segundo, A a Z a partir do décimo) não é conferida (DEC-108)",
+        "en": "Position 29: holder, one ASCII alphanumeric character. The holder order (1 for the first, 2 for the second, A to Z from the tenth) is not checked (DEC-108)"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "bcb-iban-guideline",
+          "locator": "bcb-iban-guideline (p. 2, note on the holders)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "iban.R10",
+      "text": {
+        "pt-BR": "Letras ASCII viram maiúsculas antes das demais regras. A caixa nunca é motivo de recusa",
+        "en": "ASCII letters become upper case before the other rules. Case is never a reason to refuse"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "bcb-iban-guideline",
+          "locator": "bcb-iban-guideline (p. 3, \"Caracteres maiúsculos\"); C-NORM-5",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "iban.R11",
+      "text": {
+        "pt-BR": "`format` devolve os 29 caracteres em grupos de quatro, separados por espaço, com o último grupo de um caractere. Não confere R3 e R4 (C-SIG-2)",
+        "en": "`format` returns the 29 characters in groups of four, separated by a space, the last group having one character. It does not check R3 and R4 (C-SIG-2)"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "bcb-iban-guideline",
+          "locator": "bcb-iban-guideline (p. 3, \"Formato impresso\"); C-SIG-2",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "iban.R12",
+      "text": {
+        "pt-BR": "`parse` devolve a forma canônica de um valor que satisfaz R1, R2 e R5 a R10. Não confere R3 e R4 (C-SIG-2)",
+        "en": "`parse` returns the canonical form of a value that satisfies R1, R2 and R5 to R10. It does not check R3 and R4 (C-SIG-2)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "iban.R13",
+      "text": {
+        "pt-BR": "`getInfo` devolve ISPB, agência, conta, tipo e titular do valor. Se R1, R2, R5 a R10 falham, `invalid_input`. Se R3 ou R4 falham, `invalid_check_digit` (C-ERR-1, C-SIG-6)",
+        "en": "`getInfo` returns the ISPB, branch, account, type and holder of the value. If R1, R2 or R5 to R10 fail, `invalid_input`. If R3 or R4 fail, `invalid_check_digit` (C-ERR-1, C-SIG-6)"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor tem 29 caracteres, o formato do IBAN brasileiro e o dígito verificador certo.",
+        "en": "Tells whether the value has 29 characters, the Brazilian IBAN shape and the right check digits."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "iban.R1",
+        "iban.R2",
+        "iban.R3",
+        "iban.R4",
+        "iban.R5",
+        "iban.R6",
+        "iban.R7",
+        "iban.R8",
+        "iban.R9",
+        "iban.R10"
+      ],
+      "errors": []
+    },
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Formata em grupos de quatro caracteres separados por espaço.",
+        "en": "Formats in groups of four characters separated by spaces."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "iban.R1",
+        "iban.R2",
+        "iban.R5",
+        "iban.R6",
+        "iban.R7",
+        "iban.R8",
+        "iban.R9",
+        "iban.R10",
+        "iban.R11"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "parse": {
+      "kind": "parse",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de 29 caracteres, sem espaço.",
+        "en": "Returns the 29-character canonical form, with no spaces."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "iban.R1",
+        "iban.R2",
+        "iban.R5",
+        "iban.R6",
+        "iban.R7",
+        "iban.R8",
+        "iban.R9",
+        "iban.R10",
+        "iban.R12"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "getInfo": {
+      "kind": "inspect",
+      "summary": {
+        "pt-BR": "ISPB, agência, conta, tipo e titular de um IBAN válido.",
+        "en": "ISPB, branch, account, account type and holder of a valid IBAN."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "record<IbanInfo>"
+      },
+      "rules": [
+        "iban.R1",
+        "iban.R2",
+        "iban.R3",
+        "iban.R4",
+        "iban.R5",
+        "iban.R6",
+        "iban.R7",
+        "iban.R8",
+        "iban.R9",
+        "iban.R10",
+        "iban.R13"
+      ],
+      "errors": [
+        "invalid_input",
+        "invalid_check_digit"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "iban.isValid.0001",
+      "fn": "iban.isValid",
+      "args": [
+        "BR1800360305000010009795493C1"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "iban.R1",
+        "iban.R2",
+        "iban.R3",
+        "iban.R4",
+        "iban.R5",
+        "iban.R6",
+        "iban.R7",
+        "iban.R8",
+        "iban.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R4"
+      }
+    },
+    {
+      "id": "iban.isValid.0002",
+      "fn": "iban.isValid",
+      "args": [
+        "BR9200000000000010000000001C1"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "iban.R3",
+        "iban.R4",
+        "iban.R5",
+        "iban.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R4"
+      }
+    },
+    {
+      "id": "iban.isValid.0003",
+      "fn": "iban.isValid",
+      "args": [
+        "BR18 0036 0305 0000 1000 9795 493C 1"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "iban.R1",
+        "iban.R10"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "iban.isValid.0004",
+      "fn": "iban.isValid",
+      "args": [
+        "br1800360305000010009795493c1"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "iban.R10"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "bcb-iban-guideline",
+        "locator": "p. 3, caracteres maiúsculos"
+      }
+    },
+    {
+      "id": "iban.isValid.0005",
+      "fn": "iban.isValid",
+      "args": [
+        "BR4500360305000010009795493C0"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "iban.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R9"
+      }
+    },
+    {
+      "id": "iban.isValid.0006",
+      "fn": "iban.isValid",
+      "args": [
+        "BR450036030500001000979549311"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "iban.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R8"
+      }
+    },
+    {
+      "id": "iban.isValid.0007",
+      "fn": "iban.isValid",
+      "args": [
+        "BR9800360305000010009795493C1"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "iban.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R4"
+      }
+    },
+    {
+      "id": "iban.isValid.0008",
+      "fn": "iban.isValid",
+      "args": [
+        "BR0000360305000010009795493C1"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "iban.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R3"
+      }
+    },
+    {
+      "id": "iban.isValid.0009",
+      "fn": "iban.isValid",
+      "args": [
+        "BR0100360305000010009795493C1"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "iban.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R3"
+      }
+    },
+    {
+      "id": "iban.isValid.0010",
+      "fn": "iban.isValid",
+      "args": [
+        "PT1800360305000010009795493C1"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "iban.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R2"
+      }
+    },
+    {
+      "id": "iban.isValid.0011",
+      "fn": "iban.isValid",
+      "args": [
+        "BR1800360305000010009795493"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "iban.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R1"
+      }
+    },
+    {
+      "id": "iban.isValid.0012",
+      "fn": "iban.isValid",
+      "args": [
+        "BR1800360305000010009795493C10"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "iban.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R1"
+      }
+    },
+    {
+      "id": "iban.isValid.0013",
+      "fn": "iban.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "iban.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R1"
+      }
+    },
+    {
+      "id": "iban.isValid.0014",
+      "fn": "iban.isValid",
+      "args": [
+        "BR18.0036.0305.0000.1000.9795.493C.1"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "iban.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "iban.isValid.0015",
+      "fn": "iban.isValid",
+      "args": [
+        "BR1800360305000020009795493C1"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "iban.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R4"
+      }
+    },
+    {
+      "id": "iban.isValid.0016",
+      "fn": "iban.isValid",
+      "args": [
+        "BR111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "iban.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "iban.isValid.0017",
+      "fn": "iban.isValid",
+      "args": [
+        29
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "iban.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "iban.format.0001",
+      "fn": "iban.format",
+      "args": [
+        "BR1800360305000010009795493C1"
+      ],
+      "expect": {
+        "returns": "BR18 0036 0305 0000 1000 9795 493C 1"
+      },
+      "rules": [
+        "iban.R11"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "bcb-iban-guideline",
+        "locator": "p. 3, formato impresso (grupos de quatro)"
+      }
+    },
+    {
+      "id": "iban.format.0002",
+      "fn": "iban.format",
+      "args": [
+        "br1800360305000010009795493c1"
+      ],
+      "expect": {
+        "returns": "BR18 0036 0305 0000 1000 9795 493C 1"
+      },
+      "rules": [
+        "iban.R10",
+        "iban.R11"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R10"
+      }
+    },
+    {
+      "id": "iban.format.0003",
+      "fn": "iban.format",
+      "args": [
+        "BR18 0036 0305 0000 1000 9795 493C 1"
+      ],
+      "expect": {
+        "returns": "BR18 0036 0305 0000 1000 9795 493C 1"
+      },
+      "rules": [
+        "iban.R11"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "iban.format.0004",
+      "fn": "iban.format",
+      "args": [
+        "BR9800360305000010009795493C1"
+      ],
+      "expect": {
+        "returns": "BR98 0036 0305 0000 1000 9795 493C 1"
+      },
+      "rules": [
+        "iban.R11"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "iban.format.0005",
+      "fn": "iban.format",
+      "args": [
+        "BR180036030500001000979549"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "iban.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R1"
+      }
+    },
+    {
+      "id": "iban.format.0006",
+      "fn": "iban.format",
+      "args": [
+        "PT1800360305000010009795493C1"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "iban.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R2"
+      }
+    },
+    {
+      "id": "iban.format.0007",
+      "fn": "iban.format",
+      "args": [
+        29
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "iban.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "iban.parse.0001",
+      "fn": "iban.parse",
+      "args": [
+        "BR18 0036 0305 0000 1000 9795 493C 1"
+      ],
+      "expect": {
+        "returns": "BR1800360305000010009795493C1"
+      },
+      "rules": [
+        "iban.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      }
+    },
+    {
+      "id": "iban.parse.0002",
+      "fn": "iban.parse",
+      "args": [
+        "br1800360305000010009795493c1"
+      ],
+      "expect": {
+        "returns": "BR1800360305000010009795493C1"
+      },
+      "rules": [
+        "iban.R10",
+        "iban.R12"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R10"
+      }
+    },
+    {
+      "id": "iban.parse.0003",
+      "fn": "iban.parse",
+      "args": [
+        "BR9800360305000010009795493C1"
+      ],
+      "expect": {
+        "returns": "BR9800360305000010009795493C1"
+      },
+      "rules": [
+        "iban.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "iban.parse.0004",
+      "fn": "iban.parse",
+      "args": [
+        "BR1800360305000010009795493"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "iban.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R1"
+      }
+    },
+    {
+      "id": "iban.parse.0005",
+      "fn": "iban.parse",
+      "args": [
+        "XR1800360305000010009795493C1"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "iban.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R2"
+      }
+    },
+    {
+      "id": "iban.parse.0006",
+      "fn": "iban.parse",
+      "args": [
+        29
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "iban.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "iban.getInfo.0001",
+      "fn": "iban.getInfo",
+      "args": [
+        "BR9200000000000010000000001C1"
+      ],
+      "expect": {
+        "returns": {
+          "ispb": "00000000",
+          "branch": "00001",
+          "account": "0000000001",
+          "accountType": "C",
+          "holder": "1"
+        }
+      },
+      "rules": [
+        "iban.R5",
+        "iban.R6",
+        "iban.R7",
+        "iban.R8",
+        "iban.R9",
+        "iban.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R13"
+      }
+    },
+    {
+      "id": "iban.getInfo.0002",
+      "fn": "iban.getInfo",
+      "args": [
+        "BR1800360305000010009795493C1"
+      ],
+      "expect": {
+        "returns": {
+          "ispb": "00360305",
+          "branch": "00001",
+          "account": "0009795493",
+          "accountType": "C",
+          "holder": "1"
+        }
+      },
+      "rules": [
+        "iban.R5",
+        "iban.R6",
+        "iban.R7",
+        "iban.R8",
+        "iban.R9",
+        "iban.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R13"
+      }
+    },
+    {
+      "id": "iban.getInfo.0003",
+      "fn": "iban.getInfo",
+      "args": [
+        "br1800360305000010009795493c1"
+      ],
+      "expect": {
+        "returns": {
+          "ispb": "00360305",
+          "branch": "00001",
+          "account": "0009795493",
+          "accountType": "C",
+          "holder": "1"
+        }
+      },
+      "rules": [
+        "iban.R10",
+        "iban.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R10"
+      }
+    },
+    {
+      "id": "iban.getInfo.0004",
+      "fn": "iban.getInfo",
+      "args": [
+        "BR4500360305000010009795493C0"
+      ],
+      "expect": {
+        "returns": {
+          "ispb": "00360305",
+          "branch": "00001",
+          "account": "0009795493",
+          "accountType": "C",
+          "holder": "0"
+        }
+      },
+      "rules": [
+        "iban.R9",
+        "iban.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R9"
+      }
+    },
+    {
+      "id": "iban.getInfo.0005",
+      "fn": "iban.getInfo",
+      "args": [
+        "BR450036030500001000979549311"
+      ],
+      "expect": {
+        "returns": {
+          "ispb": "00360305",
+          "branch": "00001",
+          "account": "0009795493",
+          "accountType": "1",
+          "holder": "1"
+        }
+      },
+      "rules": [
+        "iban.R8",
+        "iban.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R8"
+      }
+    },
+    {
+      "id": "iban.getInfo.0006",
+      "fn": "iban.getInfo",
+      "args": [
+        "BR9800360305000010009795493C1"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_check_digit"
+        }
+      },
+      "rules": [
+        "iban.R4",
+        "iban.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R4"
+      }
+    },
+    {
+      "id": "iban.getInfo.0007",
+      "fn": "iban.getInfo",
+      "args": [
+        "BR0000360305000010009795493C1"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_check_digit"
+        }
+      },
+      "rules": [
+        "iban.R3",
+        "iban.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R3"
+      }
+    },
+    {
+      "id": "iban.getInfo.0008",
+      "fn": "iban.getInfo",
+      "args": [
+        "PT1800360305000010009795493C1"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "iban.R2",
+        "iban.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R2"
+      }
+    },
+    {
+      "id": "iban.getInfo.0009",
+      "fn": "iban.getInfo",
+      "args": [
+        "BR1800360305000010009795493"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "iban.R1",
+        "iban.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "iban.R1"
+      }
+    },
+    {
+      "id": "iban.getInfo.0010",
+      "fn": "iban.getInfo",
+      "args": [
+        29
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "iban.R1",
+        "iban.R13"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    }
+  ]
+}

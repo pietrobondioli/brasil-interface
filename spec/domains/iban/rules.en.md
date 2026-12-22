@@ -1,6 +1,6 @@
 # Brazilian IBAN (`iban`)
 
-> Catalog (generated, do not edit): family `payments` · `iban.format` (official, read, no contract yet), `iban.getInfo` (consensus, cited, no contract yet), `iban.isValid` (consensus, cited, no contract yet), `iban.parse` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `payments` · `iban.format` (official, read), `iban.getInfo` (consensus, cited), `iban.isValid` (consensus, cited), `iban.parse` (official, read)
 
 > The PT-BR text is normative (C-DOC-1). This text must carry the same rule ids as `rules.pt-br.md`.
 

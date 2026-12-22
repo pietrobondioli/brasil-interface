@@ -1,6 +1,6 @@
 # CID-10 (`cid10`)
 
-> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `cid10.format` (official, read, ainda sem contrato), `cid10.get` (official, read, ainda sem contrato), `cid10.isValid` (official, read, ainda sem contrato), `cid10.parse` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `cid10.format` (official, read), `cid10.get` (official, read), `cid10.isValid` (official, read), `cid10.parse` (official, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
