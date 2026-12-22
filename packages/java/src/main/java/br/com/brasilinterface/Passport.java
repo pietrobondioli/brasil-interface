@@ -7,7 +7,7 @@ import org.jspecify.annotations.Nullable;
 public final class Passport {
   private static final Normalise.Shape SHAPE =
       new Normalise.Shape(" ", true, Pattern.compile("[A-Z]{2}[0-9]{6}"), "passport.R1");
-  private static final Pattern TWO_LETTERS = Pattern.compile("[A-Za-z]{2}");
+  private static final Pattern DIGITS_AFTER_TWO = Pattern.compile("(?s).{2}[0-9]{6}");
   private static final String LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
   private Passport() {}
@@ -40,11 +40,12 @@ public final class Passport {
                     ErrorKind.INVALID_INPUT, fn, failedRule(value), fn + ": wrong shape"));
   }
 
-  /** The rule a value fails: the first two characters must be letters (R2), else R1. */
+  /**
+   * The first rule a value fails, in number order. R1 is 8 characters with six digits after the
+   * first two; if that holds, only the letters (R2) can fail.
+   */
   private static String failedRule(@Nullable String value) {
     String bare = Normalise.bounded(value).orElse("").replace(" ", "");
-    return bare.length() < 2 || TWO_LETTERS.matcher(bare).lookingAt()
-        ? "passport.R1"
-        : "passport.R2";
+    return DIGITS_AFTER_TWO.matcher(bare).matches() ? "passport.R2" : "passport.R1";
   }
 }

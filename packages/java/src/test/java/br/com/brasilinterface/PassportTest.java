@@ -43,7 +43,7 @@ class PassportTest {
     assertEquals("passport.R2", letters.getRule());
     BrasilInterfaceException twoDigits =
         assertThrows(BrasilInterfaceException.class, () -> Passport.parse("1H"));
-    assertEquals("passport.R2", twoDigits.getRule());
+    assertEquals("passport.R1", twoDigits.getRule());
     BrasilInterfaceException empty =
         assertThrows(BrasilInterfaceException.class, () -> Passport.parse(""));
     assertEquals("passport.R1", empty.getRule());

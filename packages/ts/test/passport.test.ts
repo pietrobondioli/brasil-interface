@@ -39,6 +39,10 @@ describe("passport", () => {
       function: "passport.format",
       rule: "passport.R1",
     });
+    expect(thrown(() => passport.parse("FH12345A"))).toMatchObject({ rule: "passport.R1" });
+    expect(thrown(() => passport.parse(123_456_789 as unknown as string))).toMatchObject({
+      rule: "passport.R1",
+    });
     expect(thrown(() => passport.parse("1H123456"))).toMatchObject({
       kind: "invalid_input",
       function: "passport.parse",

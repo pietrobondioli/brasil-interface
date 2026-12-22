@@ -47,6 +47,8 @@ O que as fontes **não** resolvem: as letras de série válidas. A FAQ não list
 | `passport.R6` | `isValid` devolve `true` quando R1 e R2 valem, e `false` caso contrário | isValid | R1, R2; C-SIG-1 | convention | n/a |
 | `passport.R7` | `generate` sorteia duas letras de `A` a `Z` e seis dígitos. O valor gerado sempre passa em `isValid` | generate | R1, R2, R6 | convention | n/a |
 
+Ordem das regras: as regras são conferidas na ordem de número, e a primeira que falha é a reportada. Por isso `FH12345A` dá `passport.R1`, como no exemplo da fonte, e `F123456` dá `passport.R1` mesmo com R2 também falhando.
+
 ## Casos de borda
 
 - `""` e `"   "`: `isValid` false; `format` e `parse` levantam `invalid_input` (R1). Convenção.
@@ -72,6 +74,7 @@ O que as fontes **não** resolvem: as letras de série válidas. A FAQ não list
 | `F1234567` | isValid | false | R2 | derived | uma letra só |
 | `1H123456` | isValid | false | R2 | derived | dígito na primeira posição |
 | `FH12345A` | isValid | false | R1 | derived | letra no fim |
+| `F123456` | isValid | false | R1 | derived | R1 antes de R2 (R2 também falha) |
 | `FH123456` | generate | qualquer valor que passa em `isValid` | R7 | convention | propriedade: `isValid(generate())` é sempre `true` |
 
 Propriedade (C-SIG-3): para todo `x` em que `parse(x)` dá certo, `parse(format(x)) == parse(x)` e `isValid(format(x)) == isValid(x)`.

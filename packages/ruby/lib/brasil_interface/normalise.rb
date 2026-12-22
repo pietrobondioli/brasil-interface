@@ -70,12 +70,14 @@ module BrasilInterface
       canonical(value, shape) || raise(Error.new(:invalid_input, fn, rule, "#{fn}: value has the wrong shape"))
     end
 
-    # The canonical UF of a UF argument or option, or invalid_argument (C-NORM-9).
-    def uf(fn, value)
+    # The canonical UF of a UF argument or option, or invalid_argument naming `rule` (C-NORM-9 by default).
+    def uf(fn, value, rule = "C-NORM-9")
       code = trim(value) || ""
       return code.upcase if TWO_LETTERS.match?(code) && UFS.include?(code.upcase)
 
-      raise Error.bad_argument(fn, "uf", "C-NORM-9", "uf is not one of the 27 codes")
+      raise Error.bad_argument(fn, "uf", rule, "uf is not one of the 27 codes")
     end
+
+    private_constant :ACCENTS, :BASE
   end
 end

@@ -44,6 +44,7 @@ final class PassportTest extends TestCase
         yield 'a hyphen makes nine characters' => ['AB-123456', 'passport.R1'];
         yield 'a digit for the first letter' => ['1H123456', 'passport.R2'];
         yield 'one letter only' => ['F1234567', 'passport.R2'];
+        yield 'a letter in the digit places of eight characters' => ['1H12345A', 'passport.R1'];
         yield 'an accented letter' => ['ÉH123456', 'passport.R2'];
         yield 'bytes that are not UTF-8' => ["\xFF", 'passport.R1'];
         yield 'over the length cap' => [str_repeat('A', 257), 'passport.R1'];

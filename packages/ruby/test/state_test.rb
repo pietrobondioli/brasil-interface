@@ -46,7 +46,7 @@ class StateTest < Minitest::Test
 
   def test_get_timezone_raises_invalid_argument_for_a_uf_that_is_not_one_of_the_27
     ["XX", "", nil].each do |uf|
-      assert_error(:invalid_argument, "state.getTimezone", "C-NORM-9", field: "uf") { STATE.get_timezone(uf) }
+      assert_error(:invalid_argument, "state.getTimezone", "state.R5", field: "uf") { STATE.get_timezone(uf) }
     end
   end
 

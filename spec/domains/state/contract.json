@@ -126,8 +126,8 @@
     {
       "id": "state.R7",
       "text": {
-        "pt-BR": "Busca por nome: igualdade exata após trim, dobra de acentos e caixa, espaços repetidos reduzidos a um. Sem correspondência parcial",
-        "en": "Name search: exact equality after trim, accent and case folding, repeated spaces reduced to one. No partial match"
+        "pt-BR": "Busca por nome: igualdade exata após trim, dobra de acentos e caixa, sequências de espaço (C-NORM-2) reduzidas a um. Sem correspondência parcial",
+        "en": "Name search: exact equality after trim, accent and case folding, runs of C-NORM-2 spaces reduced to one. No partial match"
       },
       "provenance": "convention",
       "sources": []
@@ -1145,6 +1145,23 @@
       "tags": [
         "real-row"
       ]
+    },
+    {
+      "id": "state.getCodeByName.0007",
+      "fn": "state.getCodeByName",
+      "args": [
+        "São Paulo                                                                                                                                                                                                                                                          "
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "state.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
     }
   ]
 }

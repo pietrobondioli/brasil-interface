@@ -12,8 +12,8 @@ use crate::error::invalid_input;
 use crate::norm::bounded;
 use crate::{Error, random};
 
-/// Trim, drop the spaces, fold ASCII case, then check the two letters (`passport.R2`) and the six
-/// digits and the length (`passport.R1`).
+/// Trim, drop the spaces, fold ASCII case, then check the length and the six digits
+/// (`passport.R1`) before the two letters (`passport.R2`). The first failing rule is reported.
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
     let s: String = bounded(value)
         .ok_or_else(|| invalid_input(function, "passport.R1"))?
@@ -25,14 +25,13 @@ fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
     let Some((letters, digits)) = chars.split_at_checked(2) else {
         return Err(invalid_input(function, "passport.R1"));
     };
+    if digits.len() != 6 || !digits.iter().all(char::is_ascii_digit) {
+        return Err(invalid_input(function, "passport.R1"));
+    }
     if !letters.iter().all(char::is_ascii_uppercase) {
         return Err(invalid_input(function, "passport.R2"));
     }
-    if digits.len() == 6 && digits.iter().all(char::is_ascii_digit) {
-        Ok(s)
-    } else {
-        Err(invalid_input(function, "passport.R1"))
-    }
+    Ok(s)
 }
 
 /// Whether `value` is a passport number: two letters, then six digits (`passport.R1`, `passport.R2`,

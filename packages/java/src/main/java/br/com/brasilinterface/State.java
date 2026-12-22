@@ -89,7 +89,7 @@ public final class State {
    */
   public static List<StateInfo> listByRegion(@Nullable String region) {
     String key =
-        Normalise.canonical(region, REGION)
+        Normalise.canonicalText(region, REGION)
             .orElseThrow(
                 () ->
                     BrasilInterfaceException.badArgument(

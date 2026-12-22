@@ -60,7 +60,7 @@ export function getCodeByName(name: string): string | null {
  * (`invalid_argument`) for a UF that is not one of the 27, and `unsupported` for AM (state.R11).
  */
 export function getTimezone(uf: string): string {
-  const state = ufOf("state.getTimezone", uf);
+  const state = ufOf("state.getTimezone", uf, "state.R5");
   const timezone = rows.find((r) => r[1] === state)?.[4];
   if (timezone === undefined || timezone === null) {
     throw new BrasilInterfaceError(

@@ -61,12 +61,12 @@ final class Passport
             );
     }
 
-    /** passport.R2 when the value is eight characters and a letter place holds a non-letter, else passport.R1. */
+    /** passport.R1 unless the value is eight characters with six digits at the end, then passport.R2 (rules in number order). */
     private static function failedRule(string $value): string
     {
         $bare = \str_replace(self::SEPARATORS, '', Normalise::bounded($value) ?? '');
-        $wrongLetter = \mb_strlen($bare, 'UTF-8') === 8 && \preg_match('/\A[A-Za-z]{2}/', $bare) !== 1;
+        $rightShape = \preg_match('/\A.{2}[0-9]{6}\z/u', $bare) === 1;
 
-        return $wrongLetter ? 'passport.R2' : 'passport.R1';
+        return $rightShape ? 'passport.R2' : 'passport.R1';
     }
 }

@@ -257,6 +257,23 @@
    }
   },
   {
+   "id": "state.getCodeByName.0007",
+   "fn": "state.getCodeByName",
+   "args": [
+    "São Paulo                                                                                                                                                                                                                                                          "
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "state.R7"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
    "id": "state.getNameByCode.0001",
    "fn": "state.getNameByCode",
    "args": [

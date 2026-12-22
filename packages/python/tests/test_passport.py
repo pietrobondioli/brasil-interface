@@ -39,6 +39,11 @@ WRONG_SHAPE: list[tuple[Callable[[str], str], str, str]] = [
     (passport.parse, "FH12345", "passport.R1"),
     (passport.format, "FH-123456", "passport.R1"),
     (passport.parse, "ÉH123456", "passport.R2"),
+    (passport.parse, "1H123456", "passport.R2"),
+    (passport.parse, "F1234567", "passport.R2"),
+    (passport.parse, "FH12345A", "passport.R1"),
+    (passport.parse, "1H12345A", "passport.R1"),
+    (passport.parse, "FH1234É", "passport.R1"),
 ]
 
 

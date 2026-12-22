@@ -19,39 +19,42 @@ final Shape _shape = Shape(
   pattern: RegExp(r'^[A-Z]{2}[0-9]{6}$'),
 );
 
-/// Eight characters: the length R1 asks for.
-final Shape _eight = Shape(
+/// Any value after normalisation, so its length can be counted.
+final Shape _any = Shape(
   rule: 'passport.R1',
   separators: ' ',
   upper: true,
-  pattern: RegExp(r'^.{8}$'),
+  pattern: RegExp(r'^[\s\S]*$'),
 );
 
-/// The two letters at the start of a value.
-final Shape _letters = Shape(
-  rule: 'passport.R2',
-  separators: ' ',
-  upper: true,
-  pattern: RegExp('^[A-Z]{2}'),
-);
+/// The six digits after the first two characters.
+final RegExp _digits6 = RegExp(r'^[0-9]{6}$');
 
 /// Whether [value] is a passport number: two letters and six digits (R1, R2).
 /// Never throws for a bad value.
 bool isValid(String value) => canonical(value, _shape) != null;
 
+/// The rule a value that fails [_shape] breaks first. R1 is checked first: the
+/// length, 8 code points after normalisation, and six digits after the first
+/// two. R2 (two letters) is named only when R1 holds. Code points, so `\r`,
+/// `\n`, U+2028 and U+2029 count as characters.
+String _failedRule(String value) {
+  final s = canonical(value, _any);
+  if (s == null || s.runes.length != 8) return 'passport.R1';
+  final tail = String.fromCharCodes(s.runes.skip(2));
+  return _digits6.hasMatch(tail) ? 'passport.R2' : 'passport.R1';
+}
+
 /// The canonical 8-character form of [value], or `invalid_input` raised by
-/// [fn]. The rule is R2 when the value has 8 characters and does not start
-/// with two letters, and R1 otherwise.
+/// [fn], with the rule from [_failedRule].
 String _canonicalOrThrow(String fn, String value) {
   final s = canonical(value, _shape);
   if (s != null) return s;
-  final badLetters =
-      canonical(value, _eight) != null && canonical(value, _letters) == null;
   throw BrasilInterfaceException(
     ErrorKind.invalidInput,
     fn,
     '$fn: value has the wrong shape',
-    rule: badLetters ? 'passport.R2' : 'passport.R1',
+    rule: _failedRule(value),
   );
 }
 

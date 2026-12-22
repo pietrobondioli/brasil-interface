@@ -72,7 +72,7 @@ defmodule BrasilInterface.State do
   @doc "The UTC offset of the UF as `-HH:MM` (state.R5, R8 to R12)."
   @spec get_timezone(term()) :: {:ok, String.t()} | {:error, Error.t()}
   def get_timezone(uf) do
-    with {:ok, code} <- Uf.of("state.getTimezone", uf) do
+    with {:ok, code} <- state_uf("state.getTimezone", uf) do
       case Enum.find(rows(), &(Enum.at(&1, 1) == code)) do
         [_ibge, _uf, _name, _region, nil] ->
           {:error,
@@ -134,6 +134,14 @@ defmodule BrasilInterface.State do
   end
 
   defp rows, do: StateStates.rows()
+
+  # A bad UF is named by the state domain's own rule (state.R5), not the shared C-NORM-9.
+  defp state_uf(function, value) do
+    case Uf.of(function, value) do
+      {:ok, code} -> {:ok, code}
+      {:error, error} -> {:error, %{error | rule: "state.R5"}}
+    end
+  end
 
   # The canonical key of `value`, or nil when it is not a key of that shape (state.R4).
   defp key(function, value, pattern) do
