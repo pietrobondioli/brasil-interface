@@ -51,6 +51,7 @@ PACKAGES: dict[str, Package] = {
         "packages/csharp/apis/src/BrasilInterface.Apis/BrasilInterface.Apis.csproj",
         "<IsPackable>false</IsPackable>",
     ),
+    # The release job uploads a bundle and never runs mvn deploy, so the release PR deletes this line.
     "java": Package(
         "maven", "packages/java", "packages/java/parent/pom.xml", "<maven.deploy.skip>true</maven.deploy.skip>"
     ),
@@ -79,7 +80,23 @@ PACKAGES: dict[str, Package] = {
 
 
 class ReleaseError(Exception):
-    """The release is refused; the message says why."""
+    """The release is refused; the message says why. Each refusal has its own subclass."""
+
+
+class BadTag(ReleaseError):
+    """The tag is not <id>-v<version>."""
+
+
+class UnknownPackage(ReleaseError):
+    """The tag names an id that is not in PACKAGES."""
+
+
+class NotAllowed(ReleaseError):
+    """The id is not listed in release/allowed.json."""
+
+
+class GuardOn(ReleaseError):
+    """The manifest still holds its publish guard."""
 
 
 def check(tag: str, root: Path) -> dict[str, str]:
@@ -87,19 +104,19 @@ def check(tag: str, root: Path) -> dict[str, str]:
     match = TAG.fullmatch(tag)
     if match is None:
         msg = f"tag {tag!r} is not <id>-v<version>"
-        raise ReleaseError(msg)
+        raise BadTag(msg)
     pkg_id = match["id"]
     pkg = PACKAGES.get(pkg_id)
     if pkg is None:
         msg = f"unknown package id {pkg_id!r}"
-        raise ReleaseError(msg)
+        raise UnknownPackage(msg)
     allowed: list[str] = json.loads((root / ALLOWED).read_text(encoding="utf-8"))
     if pkg_id not in allowed:
         msg = f"{pkg_id} is not in {ALLOWED}"
-        raise ReleaseError(msg)
+        raise NotAllowed(msg)
     if pkg.guard_file is not None and pkg.guard_text in (root / pkg.guard_file).read_text(encoding="utf-8"):
         msg = f"{pkg.guard_file} still holds the publish guard {pkg.guard_text!r}"
-        raise ReleaseError(msg)
+        raise GuardOn(msg)
     return {"id": pkg_id, "registry": pkg.registry, "dir": pkg.dir, "version": match["version"]}
 
 
