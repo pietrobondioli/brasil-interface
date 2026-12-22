@@ -8,7 +8,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from tests.support import Answer, Recorder
+from brasil_interface_apis import http
+from brasil_interface_apis.http import Client, Reply
+from tests.support import Answer, Recorder, Request
 
 
 @pytest.fixture
@@ -23,10 +25,11 @@ def serve() -> Iterator[Callable[[list[Answer]], tuple[str, Recorder]]]:
         class Handler(BaseHTTPRequestHandler):
             def do_GET(self) -> None:
                 recorder.requests.append((self.path, self.headers.get("user-agent", "")))
+                recorder.accepts.append(self.headers.get("accept", ""))
                 answer = queue.pop(0) if len(queue) > 1 else queue[0]
                 if answer.delay:
                     threading.Event().wait(answer.delay)
-                payload = answer.body.encode()
+                payload = answer.body if isinstance(answer.body, bytes) else answer.body.encode()
                 # The client of a timeout test hangs up before a delayed reply.
                 with contextlib.suppress(ConnectionError):
                     self.send_response(answer.status)
@@ -46,3 +49,21 @@ def serve() -> Iterator[Callable[[list[Answer]], tuple[str, Recorder]]]:
     for server in servers:
         server.shutdown()
         server.server_close()
+
+
+@pytest.fixture
+def offline(
+    monkeypatch: pytest.MonkeyPatch,
+) -> Callable[[str], list[Request]]:
+    """Answer every request with a 200 and this body, and no connection. Return the requests."""
+    requests: list[Request] = []
+
+    def start(body: str) -> list[Request]:
+        def send(client: Client, path: str) -> Reply:
+            requests.append((client, path))
+            return Reply(200, body)
+
+        monkeypatch.setattr(http, "_send", send)
+        return requests
+
+    return start

@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 
 namespace BrasilInterface.Apis;
 
-/// <summary>A Brazilian address by CEP. Only the fields both providers give (cep.R17, DEC-103).</summary>
+/// <summary>A Brazilian address by CEP. Only the fields both providers give (cep.R17, DEC-116).</summary>
 public sealed record CepAddress(string Cep, string Uf, string City, string Neighborhood, string Street);
 
 /// <summary>The provider of cep.getAddressInfo (cep.R16).</summary>
@@ -13,7 +13,7 @@ public enum Provider
     /// <summary>ViaCEP, the default. Its answer for an unknown CEP is exact (cep.R19).</summary>
     ViaCep,
 
-    /// <summary>BrasilAPI. Its 404 also covers a service that does not answer, so it gives none with that limit (cep.R20, DEC-104).</summary>
+    /// <summary>BrasilAPI. Its 404 also covers a service that does not answer, so it gives none with that limit (cep.R20, DEC-117).</summary>
     BrasilApi,
 }
 

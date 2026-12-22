@@ -2,14 +2,14 @@
 """Every network case through respond(), judged as tools/conformance/run.py judges it.
 
 The cases run against tools/replay/server.py, a local script. No live service is reached.
-Retry waits are real, so the cases run side by side.
+Retry waits are real. Each test runs its own case, so mutation testing credits each case to the
+code it runs (a shared fixture would credit every case to the first test only).
 """
 
 import http.client
 import importlib.util
 import json
 from collections.abc import Iterator
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from types import ModuleType
 from typing import Any, Final, cast
@@ -86,24 +86,16 @@ def run(case: dict[str, Any], base: str) -> tuple[dict[str, object], str]:
     return respond(line.encode()), check(base, key)
 
 
-@pytest.fixture(scope="module")
-def results(replay: str) -> list[tuple[dict[str, object], str]]:
-    """Every case, run side by side, in the order of CASES."""
-    with ThreadPoolExecutor(max_workers=16) as pool:
-        futures = [pool.submit(run, case, replay) for case in CASES]
-        return [f.result() for f in futures]
-
-
 def test_finds_the_cases() -> None:
     """An empty case list would pass every case vacuously."""
     assert CASES
 
 
 @pytest.mark.parametrize("index", range(len(CASES)), ids=[c["id"] for c in CASES])
-def test_case(index: int, results: list[tuple[dict[str, object], str]]) -> None:
+def test_case(index: int, replay: str) -> None:
     """One case: the reply, the tolerance on retryAfter, and no recorded request left unmet."""
     expect = CASES[index]["expect"]
-    got, unmet = results[index]
+    got, unmet = run(CASES[index], replay)
     if "error" not in expect:
         assert got == {"returns": expect["returns"]}
     else:

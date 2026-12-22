@@ -33,7 +33,7 @@ _MIN_SEARCH: Final = 3
 
 @dataclass(frozen=True, slots=True)
 class CepAddress:
-    """A Brazilian address by CEP: the fields ViaCEP and BrasilAPI both give (DEC-103).
+    """A Brazilian address by CEP: the fields ViaCEP and BrasilAPI both give (DEC-116).
 
     `cep` is eight digits, no hyphen. An empty field from the provider is empty text.
     """

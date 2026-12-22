@@ -21,10 +21,13 @@ internal sealed class Script : HttpMessageHandler
 
     internal List<string> Agents { get; } = [];
 
+    internal List<string> Accepts { get; } = [];
+
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
         Uris.Add(request.RequestUri!.AbsoluteUri);
         Agents.Add(request.Headers.TryGetValues("User-Agent", out IEnumerable<string>? values) ? values.Single() : "");
+        Accepts.Add(request.Headers.TryGetValues("Accept", out IEnumerable<string>? accept) ? accept.Single() : "");
         return _steps.Dequeue()(request, cancellationToken);
     }
 

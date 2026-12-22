@@ -253,9 +253,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1828-2018",
     "dr-a8"
@@ -273,9 +273,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1828-2018",
     "dr-a8"
@@ -293,9 +293,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1828-2018",
     "dr-a8"
@@ -313,9 +313,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1828-2018",
     "dr-a8"
@@ -333,9 +333,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1828-2018",
     "dr-a8"
@@ -353,9 +353,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-1828-2018",
     "dr-a8"
@@ -460,9 +460,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-2061-2021",
     "serpro-cno",
@@ -481,9 +481,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "in-rfb-2061-2021",
     "serpro-cno",
@@ -502,9 +502,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "in-rfb-2061-2021",
     "serpro-cno",
@@ -628,9 +628,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "portaria-gm-ms-940-2011",
     "dr-a7"
@@ -648,9 +648,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "portaria-gm-ms-940-2011",
     "dr-a7"
@@ -668,9 +668,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "portaria-gm-ms-940-2011",
     "dr-a7"
@@ -918,9 +918,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "decreto-10977-2022",
     "dr-a5"
@@ -938,9 +938,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "decreto-10977-2022",
     "dr-a5"
@@ -964,9 +964,9 @@
      "behaviour": "format-only check; option checkDigit raises unsupported"
     }
    ],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "decreto-10977-2022",
     "dr-a5"
@@ -984,9 +984,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "decreto-10977-2022",
     "dr-a5"
@@ -1217,7 +1217,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -1239,7 +1239,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -1261,7 +1261,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -1371,7 +1371,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -1393,9 +1393,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "nfe-nt-2025-002",
     "nfe-ntcj-2025-001",
@@ -1414,9 +1414,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "nfe-nt-2025-002",
     "nfe-ntcj-2025-001",
@@ -1435,9 +1435,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "nfe-nt-2025-002",
     "nfe-ntcj-2025-001",
@@ -1456,9 +1456,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "nfe-nt-2025-002",
     "nfe-ntcj-2025-001",
@@ -1477,9 +1477,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "nfse-nt-009-2026",
     "nfse-nt-008-2026",
@@ -1498,9 +1498,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "nfse-nt-009-2026",
     "nfse-nt-008-2026",
@@ -1519,9 +1519,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "nfse-nt-009-2026",
     "nfse-nt-008-2026",
@@ -1873,7 +1873,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -1894,7 +1894,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -1936,7 +1936,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -2080,9 +2080,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "bcb-participantes-str"
    ],
@@ -2099,9 +2099,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "bcb-participantes-str"
    ],
@@ -2118,9 +2118,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "bcb-participantes-str"
    ],
@@ -2300,13 +2300,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "bcb-iban-guideline"
    ],
-   "note": "BCB guideline is official but unread (shard 4); IBAN check is ISO 13616 / ISO 7064 mod 97-10."
+   "note": "BCB Circular 3.625 read (archived PDF). Check digits: ISO 13616 / ISO 7064 mod 97-10; ISO 13616 text not read (SWIFT registry returned 403)."
   },
   {
    "id": "iban.getInfo",
@@ -2319,13 +2319,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "bcb-iban-guideline"
    ],
-   "note": "BCB guideline is official but unread (shard 4); IBAN check is ISO 13616 / ISO 7064 mod 97-10."
+   "note": "BCB Circular 3.625 read (archived PDF). Check digits: ISO 13616 / ISO 7064 mod 97-10; ISO 13616 text not read (SWIFT registry returned 403)."
   },
   {
    "id": "iban.isValid",
@@ -2338,13 +2338,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "bcb-iban-guideline"
    ],
-   "note": "BCB guideline is official but unread (shard 4); IBAN check is ISO 13616 / ISO 7064 mod 97-10."
+   "note": "BCB Circular 3.625 read (archived PDF). Check digits: ISO 13616 / ISO 7064 mod 97-10; ISO 13616 text not read (SWIFT registry returned 403)."
   },
   {
    "id": "iban.parse",
@@ -2357,13 +2357,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "bcb-iban-guideline"
    ],
-   "note": "BCB guideline is official but unread (shard 4); IBAN check is ISO 13616 / ISO 7064 mod 97-10."
+   "note": "BCB Circular 3.625 read (archived PDF). Check digits: ISO 13616 / ISO 7064 mod 97-10; ISO 13616 text not read (SWIFT registry returned 403)."
   },
   {
    "id": "pixKey.getInfo",
@@ -2676,9 +2676,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "conv-icms-142-2018"
    ],
@@ -2695,9 +2695,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "conv-icms-142-2018"
    ],
@@ -2714,9 +2714,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "conv-icms-142-2018"
    ],
@@ -2733,9 +2733,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "conv-icms-142-2018"
    ],
@@ -2752,13 +2752,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
+    "confaz-cfop-1-6-24",
     "confaz-cvsn-1970"
    ],
-   "note": "CONFAZ Convênio s/nº 1970 and Ajustes SINIEF."
+   "note": "Anexo II (CFOP) from the Convênio 1-6.24 page, with Ajuste SINIEF 39/25 (effective 01.02.26). Anexo II header in the consolidated text."
   },
   {
    "id": "cfop.get",
@@ -2771,13 +2772,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
+    "confaz-cfop-1-6-24",
     "confaz-cvsn-1970"
    ],
-   "note": "CONFAZ Convênio s/nº 1970 and Ajustes SINIEF."
+   "note": "Anexo II (CFOP) from the Convênio 1-6.24 page, with Ajuste SINIEF 39/25 (effective 01.02.26). Anexo II header in the consolidated text."
   },
   {
    "id": "cfop.isValid",
@@ -2790,13 +2792,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
+    "confaz-cfop-1-6-24",
     "confaz-cvsn-1970"
    ],
-   "note": "CONFAZ Convênio s/nº 1970 and Ajustes SINIEF."
+   "note": "Anexo II (CFOP) from the Convênio 1-6.24 page, with Ajuste SINIEF 39/25 (effective 01.02.26). Anexo II header in the consolidated text."
   },
   {
    "id": "cfop.parse",
@@ -2809,13 +2812,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
+    "confaz-cfop-1-6-24",
     "confaz-cvsn-1970"
    ],
-   "note": "CONFAZ Convênio s/nº 1970 and Ajustes SINIEF."
+   "note": "Anexo II (CFOP) from the Convênio 1-6.24 page, with Ajuste SINIEF 39/25 (effective 01.02.26). Anexo II header in the consolidated text."
   },
   {
    "id": "cid10.format",
@@ -2828,9 +2832,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "datasus-cid10"
    ],
@@ -2847,9 +2851,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "datasus-cid10"
    ],
@@ -2866,9 +2870,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "datasus-cid10"
    ],
@@ -2885,9 +2889,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "datasus-cid10"
    ],
@@ -3020,9 +3024,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "confaz-cvsn-1970"
    ],
@@ -3039,9 +3043,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "confaz-cvsn-1970"
    ],
@@ -3381,7 +3385,7 @@
     "viacep",
     "brasilapi"
    ],
-   "note": "Provider option viaCep (default) or brasilApi (DEC-102). Record CepAddress (DEC-103). Unknown CEP gives none (R19 ViaCEP, R20 BrasilAPI 404, DEC-104)."
+   "note": "Provider option viaCep (default) or brasilApi (DEC-115). Record CepAddress (DEC-116). Unknown CEP gives none (R19 ViaCEP, R20 BrasilAPI 404, DEC-117)."
   },
   {
    "id": "cep.getInfoByAddress",
@@ -4208,7 +4212,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-101, DEC-106. Returns the record; 404 is not_found (not confirmed)."
+   "note": "DEC-53, DEC-114, DEC-119. Returns the record; 404 is not_found (not confirmed)."
   },
   {
    "id": "brasilApi.banks",
@@ -4227,7 +4231,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-101. Sorted by ispb."
+   "note": "DEC-53, DEC-114. Sorted by ispb."
   },
   {
    "id": "brasilApi.ddd",
@@ -4246,7 +4250,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-101, DEC-106. 404 gives none."
+   "note": "DEC-53, DEC-114, DEC-119. 404 gives none."
   },
   {
    "id": "brasilApi.holidays",
@@ -4265,7 +4269,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-101. Years 1900 to 2199 (the service range)."
+   "note": "DEC-53, DEC-114. Years 1900 to 2199 (the service range)."
   },
   {
    "id": "brasilApi.fipe",
@@ -4284,7 +4288,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-101, DEC-105. Lists the FIPE brands; the price lookup is not specified."
+   "note": "DEC-53, DEC-114, DEC-118. Lists the FIPE brands; the price lookup is not specified."
   },
   {
    "id": "brasilApi.isbn",
@@ -4303,7 +4307,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-101, DEC-106. ISBN-10 or ISBN-13 with hyphens and spaces removed."
+   "note": "DEC-53, DEC-114, DEC-119. ISBN-10 or ISBN-13 with hyphens and spaces removed."
   },
   {
    "id": "brasilApi.ncm",
@@ -4322,7 +4326,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-101. 404 (NCM_CODE_NOT_FOUND) gives none."
+   "note": "DEC-53, DEC-114. 404 (NCM_CODE_NOT_FOUND) gives none."
   },
   {
    "id": "brasilApi.pixParticipants",
@@ -4341,7 +4345,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-101. Sorted by ispb."
+   "note": "DEC-53, DEC-114. Sorted by ispb."
   },
   {
    "id": "brasilApi.registroBrAvailability",
@@ -4360,7 +4364,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-66, DEC-101, DEC-107. Availability lookup, not RDAP."
+   "note": "DEC-53, DEC-66, DEC-114, DEC-120. Availability lookup, not RDAP."
   },
   {
    "id": "brasilApi.rates",
@@ -4379,7 +4383,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-101, DEC-109. Values are decimal."
+   "note": "DEC-53, DEC-114, DEC-122. Values are decimal."
   },
   {
    "id": "brasilApi.cptec",
@@ -4398,7 +4402,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-101, DEC-108. Forecast by city id (not a city search). 404 gives none."
+   "note": "DEC-53, DEC-114, DEC-121. Forecast by city id (not a city search). 404 gives none."
   },
   {
    "id": "transparencia.sanctions",
@@ -4676,8 +4680,8 @@
    "partialHolds": [],
    "status": "ship",
    "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
+   "doc": "written",
+   "provenance": "consensus"
   },
   {
    "id": "data.cepRanges",

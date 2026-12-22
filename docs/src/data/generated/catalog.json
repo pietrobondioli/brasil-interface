@@ -4329,8 +4329,8 @@
               "id": "brasilApi.R10",
               "anchor": "brasilapi-r10",
               "text": {
-                "pt-BR": "`fipe` faz GET em `{baseUrl}/api/fipe/marcas/v1`. A resposta é uma lista de marcas `{nome, valor}`. Cada item vira `FipeBrand`: `code` (`valor`, texto) e `name` (`nome`). A lista sai ordenada por `code`, em ordem de texto. A consulta de preço por código FIPE não está especificada: a fonte respondeu 500 em todas as tentativas de gravação (DEC-105).",
-                "en": "`fipe` makes a GET to `{baseUrl}/api/fipe/marcas/v1`. The reply is a list of brands `{nome, valor}`. Each item becomes `FipeBrand`: `code` (`valor`, text) and `name` (`nome`). The list is sorted by `code`, in text order. The price lookup by FIPE code is not specified: the source answered 500 on every recording try (DEC-105)."
+                "pt-BR": "`fipe` faz GET em `{baseUrl}/api/fipe/marcas/v1`. A resposta é uma lista de marcas `{nome, valor}`. Cada item vira `FipeBrand`: `code` (`valor`, texto) e `name` (`nome`). A lista sai ordenada por `code`, em ordem de texto. A consulta de preço por código FIPE não está especificada: a fonte respondeu 500 em todas as tentativas de gravação (DEC-118).",
+                "en": "`fipe` makes a GET to `{baseUrl}/api/fipe/marcas/v1`. The reply is a list of brands `{nome, valor}`. Each item becomes `FipeBrand`: `code` (`valor`, text) and `name` (`nome`). The list is sorted by `code`, in text order. The price lookup by FIPE code is not specified: the source answered 500 on every recording try (DEC-118)."
               },
               "provenance": "consensus",
               "sources": [
@@ -6462,8 +6462,8 @@
               "id": "cep.R17",
               "anchor": "cep-r17",
               "text": {
-                "pt-BR": "O registro `CepAddress` tem só os campos que os dois provedores dão: `cep` (8 dígitos, sem traço), `uf`, `city` (cidade), `neighborhood` (bairro) e `street` (logradouro). Campo vazio do provedor vira texto vazio. Complemento, código IBGE, DDD e coordenadas ficam de fora (DEC-103).",
-                "en": "The `CepAddress` record has only the fields both providers give: `cep` (8 digits, no hyphen), `uf`, `city`, `neighborhood` and `street`. An empty field from the provider becomes empty text. Complement, IBGE code, DDD and coordinates are left out (DEC-103)."
+                "pt-BR": "O registro `CepAddress` tem só os campos que os dois provedores dão: `cep` (8 dígitos, sem traço), `uf`, `city` (cidade), `neighborhood` (bairro) e `street` (logradouro). Campo vazio do provedor vira texto vazio. Complemento, código IBGE, DDD e coordenadas ficam de fora (DEC-116).",
+                "en": "The `CepAddress` record has only the fields both providers give: `cep` (8 digits, no hyphen), `uf`, `city`, `neighborhood` and `street`. An empty field from the provider becomes empty text. Complement, IBGE code, DDD and coordinates are left out (DEC-116)."
               },
               "provenance": "convention",
               "sources": []
@@ -6492,8 +6492,8 @@
               "id": "cep.R20",
               "anchor": "cep-r20",
               "text": {
-                "pt-BR": "Com `provider: brasilApi`, uma resposta 404 devolve `none`. O BrasilAPI usa o mesmo 404 quando nenhum serviço acha o CEP e quando um serviço não responde: o corpo lista os erros por serviço e não separa os dois casos. A biblioteca não separa, então este caso é limitação do provedor (DEC-104). Para uma resposta exata, use `viaCep`.",
-                "en": "With `provider: brasilApi`, a 404 reply gives `none`. BrasilAPI uses the same 404 when no service finds the CEP and when a service does not answer: the body lists the errors per service and does not tell the two cases apart. The library does not tell them apart either, so this case is a limit of the provider (DEC-104). For an exact answer, use `viaCep`."
+                "pt-BR": "Com `provider: brasilApi`, uma resposta 404 devolve `none`. O BrasilAPI usa o mesmo 404 quando nenhum serviço acha o CEP e quando um serviço não responde: o corpo lista os erros por serviço e não separa os dois casos. A biblioteca não separa, então este caso é limitação do provedor (DEC-117). Para uma resposta exata, use `viaCep`.",
+                "en": "With `provider: brasilApi`, a 404 reply gives `none`. BrasilAPI uses the same 404 when no service finds the CEP and when a service does not answer: the body lists the errors per service and does not tell the two cases apart. The library does not tell them apart either, so this case is a limit of the provider (DEC-117). For an exact answer, use `viaCep`."
               },
               "provenance": "convention",
               "sources": []
@@ -6901,8 +6901,8 @@
               "id": "cep.R17",
               "anchor": "cep-r17",
               "text": {
-                "pt-BR": "O registro `CepAddress` tem só os campos que os dois provedores dão: `cep` (8 dígitos, sem traço), `uf`, `city` (cidade), `neighborhood` (bairro) e `street` (logradouro). Campo vazio do provedor vira texto vazio. Complemento, código IBGE, DDD e coordenadas ficam de fora (DEC-103).",
-                "en": "The `CepAddress` record has only the fields both providers give: `cep` (8 digits, no hyphen), `uf`, `city`, `neighborhood` and `street`. An empty field from the provider becomes empty text. Complement, IBGE code, DDD and coordinates are left out (DEC-103)."
+                "pt-BR": "O registro `CepAddress` tem só os campos que os dois provedores dão: `cep` (8 dígitos, sem traço), `uf`, `city` (cidade), `neighborhood` (bairro) e `street` (logradouro). Campo vazio do provedor vira texto vazio. Complemento, código IBGE, DDD e coordenadas ficam de fora (DEC-116).",
+                "en": "The `CepAddress` record has only the fields both providers give: `cep` (8 digits, no hyphen), `uf`, `city`, `neighborhood` and `street`. An empty field from the provider becomes empty text. Complement, IBGE code, DDD and coordinates are left out (DEC-116)."
               },
               "provenance": "convention",
               "sources": []
@@ -17795,6 +17795,1037 @@
       ]
     },
     {
+      "id": "legalProcess",
+      "package": "core",
+      "title": {
+        "pt-BR": "Número de processo CNJ",
+        "en": "CNJ process number"
+      },
+      "summary": {
+        "pt-BR": "Número Único de Processos Judiciais (CNJ): 20 dígitos, com 2 dígitos verificadores (módulo 97).",
+        "en": "CNJ unified court case number: 20 digits, with 2 check digits (mod 97)."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/legalProcess/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/legalProcess.json",
+      "functions": [
+        {
+          "id": "legalProcess.isValid",
+          "domain": "legalProcess",
+          "op": "isValid",
+          "slug": "legalprocess/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor é um número de processo CNJ com dígitos verificadores corretos.",
+            "en": "Tells whether the value is a CNJ process number with correct check digits."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "res-cnj-65-2008",
+              "title": "Resolução CNJ 65/2008 art. 1 §2, Anexo VIII",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "dr-a19",
+              "title": "Secondary research compilation (Dec 2026), A19 CNJ process number",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "legalProcess.R1",
+              "anchor": "legalprocess-r1",
+              "text": {
+                "pt-BR": "Depois da normalização o valor tem exatamente 20 dígitos ASCII, na ordem NNNNNNN, DD, AAAA, J, TR, OOOO (7, 2, 4, 1, 2, 4 dígitos). Qualquer outro tamanho ou caractere torna o valor inválido",
+                "en": "After normalisation the value is exactly 20 ASCII digits, in the order NNNNNNN, DD, AAAA, J, TR, OOOO (7, 2, 4, 1, 2, 4 digits). Any other length or character makes it invalid"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "res-cnj-65-2008",
+                  "locator": "art. 1 §2 (layout as quoted in `dr-a19`); C-NORM-1, C-NORM-4, C-NORM-7",
+                  "status": "cited",
+                  "title": "Resolução CNJ 65/2008 art. 1 §2, Anexo VIII",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "legalProcess.R2",
+              "anchor": "legalprocess-r2",
+              "text": {
+                "pt-BR": "Os separadores são `-`, `.` e espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido. `/` não é separador",
+                "en": "Separators are `-`, `.` and ASCII space, at any position. Any other character makes the value invalid. `/` is not a separator"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "legalProcess.R3",
+              "anchor": "legalprocess-r3",
+              "text": {
+                "pt-BR": "DD para geração. Passos: (1) escreva NNNNNNN, AAAA, J, TR, OOOO como dígitos nessa ordem e acrescente `00`. Esse número de 20 dígitos é N. (2) r = N mod 97. (3) DD = 98 - r, escrito com dois dígitos",
+                "en": "DD for generation. Steps: (1) write NNNNNNN, AAAA, J, TR, OOOO as digits in that order and append `00`. This 20-digit number is N. (2) r = N mod 97. (3) DD = 98 - r, written with two digits"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a19",
+                  "locator": "section A19 (formula, quoting art. 1 §2)",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A19 CNJ process number",
+                  "tier": 2
+                },
+                {
+                  "id": "res-cnj-65-2008",
+                  "locator": "art. 1 §2 (module 97)",
+                  "status": "read",
+                  "title": "Resolução CNJ 65/2008 art. 1 §2, Anexo VIII",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "legalProcess.R4",
+              "anchor": "legalprocess-r4",
+              "text": {
+                "pt-BR": "Conferência. Passos: (1) normalize (R1, R2). (2) Escreva NNNNNNN, AAAA, J, TR, OOOO e DD nessa ordem (DD por último, 20 dígitos). (3) Calcule o inteiro mod 97. (4) O valor passa se o resto for 1 (ISO 7064 MOD 97-10)",
+                "en": "Check. Steps: (1) normalise (R1, R2). (2) Write NNNNNNN, AAAA, J, TR, OOOO and DD in that order (DD last, 20 digits). (3) Compute the integer mod 97. (4) The value passes if the remainder is 1 (ISO 7064 MOD 97-10)"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "res-cnj-65-2008",
+                  "locator": "art. 1 §2 (module, read); `dr-a19` (order)",
+                  "status": "read",
+                  "title": "Resolução CNJ 65/2008 art. 1 §2, Anexo VIII",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "legalProcess.R5",
+              "anchor": "legalprocess-r5",
+              "text": {
+                "pt-BR": "R4 é o mesmo teste que N x 100 + DD ≡ 1 (mod 97). A geração (R3) dá DD só de 02 a 98. Mas para três restos o R4 também passa outro DD: r = 0 passa 01 (e 98), r = 1 passa 00 (e 97), r = 96 passa 99 (e 02). `isValid` aceita esses casos: aplica o teste literal (DEC-40)",
+                "en": "R4 is the same test as N x 100 + DD ≡ 1 (mod 97). Generation (R3) gives DD from 02 to 98 only. But for three remainders R4 also passes a second DD: r = 0 passes 01 (and 98), r = 1 passes 00 (and 97), r = 96 passes 99 (and 02). `isValid` accepts them: it applies the literal test (DEC-40)"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a19",
+                  "locator": "section A19 (derived from R3 and R4)",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A19 CNJ process number",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "legalProcess.R6",
+              "anchor": "legalprocess-r6",
+              "text": {
+                "pt-BR": "`isValid` confere só os dígitos verificadores (R4). Não confere J, TR nem OOOO com a tabela de segmentos (R7)",
+                "en": "`isValid` checks the check digits only (R4). It does not check J, TR or OOOO against the segment table (R7)"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "legalProcess.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "legal_process.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "LegalProcess.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "LegalProcess::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "LegalProcess.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "legalprocess.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "legal_process::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "LegalProcess.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "legal_process.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "LegalProcess.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili legal-process is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { legalProcess } from \"@brasil-interface/core\";\n\nlegalProcess.isValid(\"01223866920251000000\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import legal_process\n\nlegal_process.is_valid(\"01223866920251000000\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.LegalProcess;\n\nLegalProcess.isValid(\"01223866920251000000\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\LegalProcess;\n\nLegalProcess::isValid(\"01223866920251000000\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nLegalProcess.IsValid(\"01223866920251000000\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/legalprocess\"\n\nlegalprocess.IsValid(\"01223866920251000000\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::legal_process;\n\nlegal_process::is_valid(\"01223866920251000000\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::LegalProcess.valid?(\"01223866920251000000\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/legal_process.dart' as legal_process;\n\nlegal_process.isValid(\"01223866920251000000\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.LegalProcess\n\nLegalProcess.valid?(\"01223866920251000000\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili legal-process is-valid 01223866920251000000 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"0122386-69.2025.1.00.0000\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"5001972-51.2026.4.03.6316\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"0000100-34.2008.9.21.0000\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"0000100-52.2008.4.03.0000\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"0000100-15.2008.4.03.0000\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"0122386-00.2025.1.00.0000\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1000046-98.2025.8.26.0000\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1000046-01.2025.8.26.0000\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"0000073-01.2025.8.26.0000\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"0000086-00.2025.8.26.0000\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"0000060-99.2025.8.26.0000\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"01223866920251000000\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"0122386-53.2025.0.00.0000\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\" 0122386-69.2025.1.00.0000 \""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"0122386/69.2025.1.00.0000\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"0122386-69.2025.1.00.000\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"0122386-69.2025.1.0A.0000\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"０１２２３８６-６９.2025.1.00.0000\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"00000000000000000000000000000000000000000000000000000000000… (259 chars)"
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        },
+        {
+          "id": "legalProcess.format",
+          "domain": "legalProcess",
+          "op": "format",
+          "slug": "legalprocess/format",
+          "kind": "format",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "format",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Devolve a máscara `NNNNNNN-DD.AAAA.J.TR.OOOO` de um número com forma válida.",
+            "en": "Returns the mask `NNNNNNN-DD.AAAA.J.TR.OOOO` of a number with a valid shape."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "res-cnj-65-2008",
+              "title": "Resolução CNJ 65/2008 art. 1 §2, Anexo VIII",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "dr-a19",
+              "title": "Secondary research compilation (Dec 2026), A19 CNJ process number",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "legalProcess.R1",
+              "anchor": "legalprocess-r1",
+              "text": {
+                "pt-BR": "Depois da normalização o valor tem exatamente 20 dígitos ASCII, na ordem NNNNNNN, DD, AAAA, J, TR, OOOO (7, 2, 4, 1, 2, 4 dígitos). Qualquer outro tamanho ou caractere torna o valor inválido",
+                "en": "After normalisation the value is exactly 20 ASCII digits, in the order NNNNNNN, DD, AAAA, J, TR, OOOO (7, 2, 4, 1, 2, 4 digits). Any other length or character makes it invalid"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "res-cnj-65-2008",
+                  "locator": "art. 1 §2 (layout as quoted in `dr-a19`); C-NORM-1, C-NORM-4, C-NORM-7",
+                  "status": "cited",
+                  "title": "Resolução CNJ 65/2008 art. 1 §2, Anexo VIII",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "legalProcess.R2",
+              "anchor": "legalprocess-r2",
+              "text": {
+                "pt-BR": "Os separadores são `-`, `.` e espaço ASCII, em qualquer posição. Qualquer outro caractere torna o valor inválido. `/` não é separador",
+                "en": "Separators are `-`, `.` and ASCII space, at any position. Any other character makes the value invalid. `/` is not a separator"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "legalProcess.R8",
+              "anchor": "legalprocess-r8",
+              "text": {
+                "pt-BR": "`format` devolve a máscara `NNNNNNN-DD.AAAA.J.TR.OOOO` para um valor que cumpre R1 e R2. Não roda R4 (C-SIG-2)",
+                "en": "`format` returns the mask `NNNNNNN-DD.AAAA.J.TR.OOOO` for a value that passes R1 and R2. It does not run R4 (C-SIG-2)"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a19",
+                  "locator": "section A19 (mask)",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A19 CNJ process number",
+                  "tier": 2
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "legalProcess.format(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "legal_process.format(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "LegalProcess.format(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "LegalProcess::format($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "LegalProcess.Format(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "legalprocess.Format(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "legal_process::format(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "LegalProcess.format(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "legal_process.format(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "LegalProcess.format(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili legal-process format <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { legalProcess } from \"@brasil-interface/core\";\n\nlegalProcess.format(\"01223866920251000000\"); // \"0122386-69.2025.1.00.0000\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import legal_process\n\nlegal_process.format(\"01223866920251000000\")  # \"0122386-69.2025.1.00.0000\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.LegalProcess;\n\nLegalProcess.format(\"01223866920251000000\"); // \"0122386-69.2025.1.00.0000\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\LegalProcess;\n\nLegalProcess::format(\"01223866920251000000\"); // \"0122386-69.2025.1.00.0000\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nLegalProcess.Format(\"01223866920251000000\"); // \"0122386-69.2025.1.00.0000\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/legalprocess\"\n\nlegalprocess.Format(\"01223866920251000000\")  // \"0122386-69.2025.1.00.0000\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::legal_process;\n\nlegal_process::format(\"01223866920251000000\")  // \"0122386-69.2025.1.00.0000\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::LegalProcess.format(\"01223866920251000000\")  # => \"0122386-69.2025.1.00.0000\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/legal_process.dart' as legal_process;\n\nlegal_process.format(\"01223866920251000000\"); // \"0122386-69.2025.1.00.0000\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.LegalProcess\n\nLegalProcess.format(\"01223866920251000000\")  # \"0122386-69.2025.1.00.0000\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili legal-process format 01223866920251000000 --json\n# \"0122386-69.2025.1.00.0000\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"01223866920251000000\""
+              ],
+              "options": null,
+              "result": "\"0122386-69.2025.1.00.0000\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"00001001520084030000\""
+              ],
+              "options": null,
+              "result": "\"0000100-15.2008.4.03.0000\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\" 0122386-69.2025.1.00.0000 \""
+              ],
+              "options": null,
+              "result": "\"0122386-69.2025.1.00.0000\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"0122386-69.2025.1.00.000\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"0122386/69.2025.1.00.0000\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "legalProcess.generate",
+          "domain": "legalProcess",
+          "op": "generate",
+          "slug": "legalprocess/generate",
+          "kind": "generate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "generate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Gera um número de processo CNJ com dígitos verificadores corretos. Só para dados de teste.",
+            "en": "Generates a CNJ process number with correct check digits. Test data only."
+          },
+          "returns": "string",
+          "params": [],
+          "options": [
+            {
+              "name": "formatted",
+              "type": "bool",
+              "default": false,
+              "rule": "legalProcess.R9"
+            }
+          ],
+          "errors": [
+            {
+              "kind": "invalid_argument",
+              "description": {
+                "pt-BR": "um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.",
+                "en": "a parameter other than the value (option, UF, date) is wrong. It is a programming error.",
+                "es": "un parámetro distinto del valor (opción, UF, fecha) es incorrecto. Es un error de programación."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "dr-a19",
+              "title": "Secondary research compilation (Dec 2026), A19 CNJ process number",
+              "tier": 2,
+              "status": "read"
+            },
+            {
+              "id": "res-cnj-65-2008",
+              "title": "Resolução CNJ 65/2008 art. 1 §2, Anexo VIII",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "legalProcess.R3",
+              "anchor": "legalprocess-r3",
+              "text": {
+                "pt-BR": "DD para geração. Passos: (1) escreva NNNNNNN, AAAA, J, TR, OOOO como dígitos nessa ordem e acrescente `00`. Esse número de 20 dígitos é N. (2) r = N mod 97. (3) DD = 98 - r, escrito com dois dígitos",
+                "en": "DD for generation. Steps: (1) write NNNNNNN, AAAA, J, TR, OOOO as digits in that order and append `00`. This 20-digit number is N. (2) r = N mod 97. (3) DD = 98 - r, written with two digits"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a19",
+                  "locator": "section A19 (formula, quoting art. 1 §2)",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A19 CNJ process number",
+                  "tier": 2
+                },
+                {
+                  "id": "res-cnj-65-2008",
+                  "locator": "art. 1 §2 (module 97)",
+                  "status": "read",
+                  "title": "Resolução CNJ 65/2008 art. 1 §2, Anexo VIII",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "legalProcess.R4",
+              "anchor": "legalprocess-r4",
+              "text": {
+                "pt-BR": "Conferência. Passos: (1) normalize (R1, R2). (2) Escreva NNNNNNN, AAAA, J, TR, OOOO e DD nessa ordem (DD por último, 20 dígitos). (3) Calcule o inteiro mod 97. (4) O valor passa se o resto for 1 (ISO 7064 MOD 97-10)",
+                "en": "Check. Steps: (1) normalise (R1, R2). (2) Write NNNNNNN, AAAA, J, TR, OOOO and DD in that order (DD last, 20 digits). (3) Compute the integer mod 97. (4) The value passes if the remainder is 1 (ISO 7064 MOD 97-10)"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "res-cnj-65-2008",
+                  "locator": "art. 1 §2 (module, read); `dr-a19` (order)",
+                  "status": "read",
+                  "title": "Resolução CNJ 65/2008 art. 1 §2, Anexo VIII",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "legalProcess.R8",
+              "anchor": "legalprocess-r8",
+              "text": {
+                "pt-BR": "`format` devolve a máscara `NNNNNNN-DD.AAAA.J.TR.OOOO` para um valor que cumpre R1 e R2. Não roda R4 (C-SIG-2)",
+                "en": "`format` returns the mask `NNNNNNN-DD.AAAA.J.TR.OOOO` for a value that passes R1 and R2. It does not run R4 (C-SIG-2)"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a19",
+                  "locator": "section A19 (mask)",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A19 CNJ process number",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "legalProcess.R9",
+              "anchor": "legalprocess-r9",
+              "text": {
+                "pt-BR": "`generate` devolve um valor de 20 dígitos que cumpre R1, R3 e R4. Vem na forma canônica salvo `formatted: true`, quando usa a máscara (R8). Os campos NNNNNNN, AAAA, J, TR, OOOO saem como dígitos aleatórios; a regra de escolha ainda não foi decidida (ponto em aberto 3). Só para teste: um número gerado pode coincidir com um processo real",
+                "en": "`generate` returns a 20-digit value that passes R1, R3 and R4. It is canonical unless `formatted: true`, then it uses the mask (R8). The fields NNNNNNN, AAAA, J, TR, OOOO are uniform random digits; the rule that chooses them is not yet decided (open point 3). Test data only: a generated number may match a real case"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "legalProcess.generate({ formatted: … })"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "legal_process.generate(formatted=…)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "LegalProcess.generate(LegalProcess.GenerateOptions.builder().formatted(…).build())"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "LegalProcess::generate(formatted: …)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "LegalProcess.Generate(new LegalProcess.GenerateOptions { Formatted = … })"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "legalprocess.Generate(legalprocess.WithFormatted(…))"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "legal_process::generate_with(legal_process::GenerateOptions { formatted: …, ..Default::default() })"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "LegalProcess.generate(formatted: …)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "legal_process.generate(formatted: …)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "LegalProcess.generate(formatted: …)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili legal-process generate [--formatted]"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { legalProcess } from \"@brasil-interface/core\";\n\nlegalProcess.generate(); // test data only"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import legal_process\n\nlegal_process.generate()  # test data only"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.LegalProcess;\n\nLegalProcess.generate(); // test data only"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\LegalProcess;\n\nLegalProcess::generate(); // test data only"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nLegalProcess.Generate(); // test data only"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/legalprocess\"\n\nlegalprocess.Generate()  // test data only"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::legal_process;\n\nlegal_process::generate()  // test data only"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::LegalProcess.generate()  # => test data only"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/legal_process.dart' as legal_process;\n\nlegal_process.generate(); // test data only"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.LegalProcess\n\nLegalProcess.generate()  # test data only"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili legal-process generate --json\n# test data only"
+            }
+          ],
+          "examples": [
+            {
+              "args": [],
+              "options": "{\"formatted\": \"yes\"}",
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [],
+              "options": "{\"mode\": \"strict\"}",
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "municipality",
       "package": "core",
       "title": {
@@ -18807,6 +19838,1380 @@
               "options": null,
               "result": "null",
               "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "package": "core",
+      "title": {
+        "pt-BR": "Telefone",
+        "en": "Phone"
+      },
+      "summary": {
+        "pt-BR": "Telefone brasileiro pelo plano de numeração da Anatel: DDD e assinante fixo (8 dígitos) ou móvel (9 dígitos).",
+        "en": "Brazilian phone number under the Anatel numbering plan: DDD and a fixed (8 digits) or mobile (9 digits) subscriber number."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/phone/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/phone.json",
+      "functions": [
+        {
+          "id": "phone.isValid",
+          "domain": "phone",
+          "op": "isValid",
+          "slug": "phone/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor é um telefone válido pelo plano de numeração da Anatel.",
+            "en": "Tells whether the value is a valid phone number under the Anatel numbering plan."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "dr-a11",
+              "title": "Secondary research compilation (Dec 2026), A11 phone/DDD",
+              "tier": 2,
+              "status": "read"
+            },
+            {
+              "id": "anatel-res-749-2022",
+              "title": "Resolução ANATEL 749/2022 (numbering)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "phone.R1",
+              "anchor": "phone-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 10 dígitos (fixo) ou 11 dígitos (móvel): um DDD de 2 dígitos e um número de assinante. Qualquer outro tamanho é inválido",
+                "en": "After normalisation, the value has 10 digits (fixed) or 11 digits (mobile): a 2-digit DDD and a subscriber number. Any other length is invalid"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a11",
+                  "locator": "section A11 (8 and 9 digits after the DDD); C-NORM-7",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A11 phone/DDD",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "phone.R2",
+              "anchor": "phone-r2",
+              "text": {
+                "pt-BR": "Separadores são `(`, `)`, `-` e espaço, em qualquer posição, quantas vezes for. O `+` não é separador: só é aceito como o `+55` inicial removido pela R9. Qualquer outro `+` torna o valor inválido para `isValid` e `format`",
+                "en": "Separators are `(`, `)`, `-` and space, at any position, any number of times. `+` is not a separator: it is accepted only as the leading `+55` removed by R9. Any other `+` makes the value invalid for `isValid` and `format`"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "phone.R3",
+              "anchor": "phone-r3",
+              "text": {
+                "pt-BR": "O DDD (os 2 primeiros dígitos da forma canônica) tem de ser um dos 67 códigos da tabela `areaCodes`, com a UF de cada código",
+                "en": "The DDD (the first 2 digits of the canonical form) must be one of the 67 codes in the table `areaCodes`, with the UF of each code"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a11",
+                  "locator": "section A11 (67 DDDs; Res. 749 has no DDD list)",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A11 phone/DDD",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "phone.R4",
+              "anchor": "phone-r4",
+              "text": {
+                "pt-BR": "Assinante móvel: 9 dígitos. Hoje (Res. 749/2022 art. 12 I a): primeiro dígito `7`, `8` ou `9` (SMP; `700` SMGS). A regra de 2027 (Res. 777/2025 art. 22) não está codificada: ver Ponto em aberto 9",
+                "en": "Mobile subscriber: 9 digits. Today (Res. 749/2022 art. 12 I a): first digit `7`, `8` or `9` (SMP; `700` SMGS). The 2027 rule (Res. 777/2025 art. 22) is not encoded: see Open point 9"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "anatel-res-749-2022",
+                  "locator": "art. 12 I a",
+                  "status": "read",
+                  "title": "Resolução ANATEL 749/2022 (numbering)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "phone.R5",
+              "anchor": "phone-r5",
+              "text": {
+                "pt-BR": "Assinante fixo: 8 dígitos. Hoje (Res. 749/2022 art. 11 I a): primeiro dígito `2` a `6` (STFC/SCM). A regra de 2027 (Res. 777/2025 art. 21) não está codificada: ver Ponto em aberto 9",
+                "en": "Fixed subscriber: 8 digits. Today (Res. 749/2022 art. 11 I a): first digit `2` to `6` (STFC/SCM). The 2027 rule (Res. 777/2025 art. 21) is not encoded: see Open point 9"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "anatel-res-749-2022",
+                  "locator": "art. 11 I a",
+                  "status": "read",
+                  "title": "Resolução ANATEL 749/2022 (numbering)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "phone.R6",
+              "anchor": "phone-r6",
+              "text": {
+                "pt-BR": "`isValid` é verdadeiro quando valem R1, R2 e R3 e o assinante cumpre R4 (9 dígitos) ou R5 (8 dígitos). Um valor de 10 dígitos com assinante no formato móvel, ou de 11 dígitos com assinante no formato fixo, é inválido. `isValid` não aceita números de serviço",
+                "en": "`isValid` is true when R1, R2 and R3 hold and the subscriber satisfies R4 (9 digits) or R5 (8 digits). A 10-digit value with a mobile-shaped subscriber, or an 11-digit value with a fixed-shaped subscriber, is invalid. `isValid` does not accept service numbers"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "phone.R8",
+              "anchor": "phone-r8",
+              "text": {
+                "pt-BR": "A checagem de DDD é sempre ligada (DEC-18). `phone.isValid` não recebe `mode`. O modo estrito/permissivo da DEC-65 vale só para chaves Pix (`pixKey`)",
+                "en": "The DDD check is always on (DEC-18). `phone.isValid` takes no `mode`. The strict/permissive mode of DEC-65 applies to Pix keys only (`pixKey`)"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "phone.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "phone.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Phone.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Phone::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Phone.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "phone.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "phone::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Phone.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "phone.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Phone.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili phone is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { phone } from \"@brasil-interface/core\";\n\nphone.isValid(\"1133333333\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import phone\n\nphone.is_valid(\"1133333333\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Phone;\n\nPhone.isValid(\"1133333333\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Phone;\n\nPhone::isValid(\"1133333333\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nPhone.IsValid(\"1133333333\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/phone\"\n\nphone.IsValid(\"1133333333\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::phone;\n\nphone::is_valid(\"1133333333\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Phone.valid?(\"1133333333\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/phone.dart' as phone;\n\nphone.isValid(\"1133333333\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Phone\n\nPhone.valid?(\"1133333333\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili phone is-valid 1133333333 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"11 3333-3333\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"11 99999-9999\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"(11) 99999-9999\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"12 99999-9999\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"55 3333-3333\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"11999999999\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"11 22222222\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"1133333333\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"11 6333-3333\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"11 1333-3333\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"11 7333-3333\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"11 9999-9999\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"11 66666-6666\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"1199999999\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"10 99999-9999\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"10998765432\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"+5510998765432\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"+55 11 99999-9999\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"+1 (2)99999-9999\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"11/3333-3333\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"011 99999-9999\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"119999999999\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"1133333\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"11 3333-333A\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"１１ ９９９９９-９９９９\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"11111111111111111111111111111111111111111111111111111111111… (259 chars)"
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        },
+        {
+          "id": "phone.format",
+          "domain": "phone",
+          "op": "format",
+          "slug": "phone/format",
+          "kind": "format",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "format",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Devolve a máscara de exibição de um telefone com forma válida.",
+            "en": "Returns the display mask of a phone number with a valid shape."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "dr-a11",
+              "title": "Secondary research compilation (Dec 2026), A11 phone/DDD",
+              "tier": 2,
+              "status": "read"
+            },
+            {
+              "id": "anatel-res-749-2022",
+              "title": "Resolução ANATEL 749/2022 (numbering)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "phone.R1",
+              "anchor": "phone-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 10 dígitos (fixo) ou 11 dígitos (móvel): um DDD de 2 dígitos e um número de assinante. Qualquer outro tamanho é inválido",
+                "en": "After normalisation, the value has 10 digits (fixed) or 11 digits (mobile): a 2-digit DDD and a subscriber number. Any other length is invalid"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a11",
+                  "locator": "section A11 (8 and 9 digits after the DDD); C-NORM-7",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A11 phone/DDD",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "phone.R2",
+              "anchor": "phone-r2",
+              "text": {
+                "pt-BR": "Separadores são `(`, `)`, `-` e espaço, em qualquer posição, quantas vezes for. O `+` não é separador: só é aceito como o `+55` inicial removido pela R9. Qualquer outro `+` torna o valor inválido para `isValid` e `format`",
+                "en": "Separators are `(`, `)`, `-` and space, at any position, any number of times. `+` is not a separator: it is accepted only as the leading `+55` removed by R9. Any other `+` makes the value invalid for `isValid` and `format`"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "phone.R4",
+              "anchor": "phone-r4",
+              "text": {
+                "pt-BR": "Assinante móvel: 9 dígitos. Hoje (Res. 749/2022 art. 12 I a): primeiro dígito `7`, `8` ou `9` (SMP; `700` SMGS). A regra de 2027 (Res. 777/2025 art. 22) não está codificada: ver Ponto em aberto 9",
+                "en": "Mobile subscriber: 9 digits. Today (Res. 749/2022 art. 12 I a): first digit `7`, `8` or `9` (SMP; `700` SMGS). The 2027 rule (Res. 777/2025 art. 22) is not encoded: see Open point 9"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "anatel-res-749-2022",
+                  "locator": "art. 12 I a",
+                  "status": "read",
+                  "title": "Resolução ANATEL 749/2022 (numbering)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "phone.R5",
+              "anchor": "phone-r5",
+              "text": {
+                "pt-BR": "Assinante fixo: 8 dígitos. Hoje (Res. 749/2022 art. 11 I a): primeiro dígito `2` a `6` (STFC/SCM). A regra de 2027 (Res. 777/2025 art. 21) não está codificada: ver Ponto em aberto 9",
+                "en": "Fixed subscriber: 8 digits. Today (Res. 749/2022 art. 11 I a): first digit `2` to `6` (STFC/SCM). The 2027 rule (Res. 777/2025 art. 21) is not encoded: see Open point 9"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "anatel-res-749-2022",
+                  "locator": "art. 11 I a",
+                  "status": "read",
+                  "title": "Resolução ANATEL 749/2022 (numbering)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "phone.R10",
+              "anchor": "phone-r10",
+              "text": {
+                "pt-BR": "`format` confere R1 e a regra do assinante (R4 ou R5). Não confere R3 (C-SIG-2: só forma). Devolve `DD NNNN-NNNN` (fixo) ou `DD NNNNN-NNNN` (móvel)",
+                "en": "`format` checks R1 and the subscriber rule (R4 or R5). It does not check R3 (C-SIG-2: shape only). It returns `DD NNNN-NNNN` (fixed) or `DD NNNNN-NNNN` (mobile)"
+              },
+              "provenance": "convention",
+              "sources": [
+                {
+                  "id": "dr-a11",
+                  "locator": "examples `11 3333-3333` and `11 99999-9999`",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A11 phone/DDD",
+                  "tier": 2
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "phone.format(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "phone.format(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Phone.format(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Phone::format($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Phone.Format(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "phone.Format(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "phone::format(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Phone.format(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "phone.format(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Phone.format(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili phone format <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { phone } from \"@brasil-interface/core\";\n\nphone.format(\"1133333333\"); // \"11 3333-3333\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import phone\n\nphone.format(\"1133333333\")  # \"11 3333-3333\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Phone;\n\nPhone.format(\"1133333333\"); // \"11 3333-3333\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Phone;\n\nPhone::format(\"1133333333\"); // \"11 3333-3333\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nPhone.Format(\"1133333333\"); // \"11 3333-3333\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/phone\"\n\nphone.Format(\"1133333333\")  // \"11 3333-3333\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::phone;\n\nphone::format(\"1133333333\")  // \"11 3333-3333\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Phone.format(\"1133333333\")  # => \"11 3333-3333\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/phone.dart' as phone;\n\nphone.format(\"1133333333\"); // \"11 3333-3333\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Phone\n\nPhone.format(\"1133333333\")  # \"11 3333-3333\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili phone format 1133333333 --json\n# \"11 3333-3333\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"1133333333\""
+              ],
+              "options": null,
+              "result": "\"11 3333-3333\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"11999999999\""
+              ],
+              "options": null,
+              "result": "\"11 99999-9999\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"(11) 99999-9999\""
+              ],
+              "options": null,
+              "result": "\"11 99999-9999\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1199999999\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"11 66666-6666\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1133333\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"+55 11 99999-9999\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"11/3333-3333\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        },
+        {
+          "id": "phone.generate",
+          "domain": "phone",
+          "op": "generate",
+          "slug": "phone/generate",
+          "kind": "generate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "generate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Gera um telefone móvel válido. Só para dados de teste.",
+            "en": "Generates a valid mobile phone number. Test data only."
+          },
+          "returns": "string",
+          "params": [],
+          "options": [
+            {
+              "name": "formatted",
+              "type": "bool",
+              "default": false,
+              "rule": "phone.R12"
+            }
+          ],
+          "errors": [
+            {
+              "kind": "invalid_argument",
+              "description": {
+                "pt-BR": "um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.",
+                "en": "a parameter other than the value (option, UF, date) is wrong. It is a programming error.",
+                "es": "un parámetro distinto del valor (opción, UF, fecha) es incorrecto. Es un error de programación."
+              }
+            }
+          ],
+          "provenanceSources": [],
+          "rules": [
+            {
+              "id": "phone.R12",
+              "anchor": "phone-r12",
+              "text": {
+                "pt-BR": "`generate` devolve um número móvel válido: DDD escolhido entre os 67 códigos, assinante com 9 dígitos começando por `9`. Sai na forma canônica, a menos que `formatted: true`. Só dados de teste: um número gerado pode pertencer a uma pessoa real",
+                "en": "`generate` returns a valid mobile number: a DDD chosen from the 67 codes, subscriber 9 digits starting with `9`. It is canonical unless `formatted: true`. Test data only: a generated number can belong to a real person"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "phone.generate({ formatted: … })"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "phone.generate(formatted=…)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Phone.generate(Phone.GenerateOptions.builder().formatted(…).build())"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Phone::generate(formatted: …)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Phone.Generate(new Phone.GenerateOptions { Formatted = … })"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "phone.Generate(phone.WithFormatted(…))"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "phone::generate_with(phone::GenerateOptions { formatted: …, ..Default::default() })"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Phone.generate(formatted: …)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "phone.generate(formatted: …)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Phone.generate(formatted: …)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili phone generate [--formatted]"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { phone } from \"@brasil-interface/core\";\n\nphone.generate(); // test data only"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import phone\n\nphone.generate()  # test data only"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Phone;\n\nPhone.generate(); // test data only"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Phone;\n\nPhone::generate(); // test data only"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nPhone.Generate(); // test data only"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/phone\"\n\nphone.Generate()  // test data only"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::phone;\n\nphone::generate()  // test data only"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Phone.generate()  # => test data only"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/phone.dart' as phone;\n\nphone.generate(); // test data only"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Phone\n\nPhone.generate()  # test data only"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili phone generate --json\n# test data only"
+            }
+          ],
+          "examples": [
+            {
+              "args": [],
+              "options": "{\"formatted\": \"yes\"}",
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [],
+              "options": "{\"mode\": \"strict\"}",
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "phone.removeInternationalDialingCode",
+          "domain": "phone",
+          "op": "removeInternationalDialingCode",
+          "slug": "phone/removeinternationaldialingcode",
+          "kind": "convert",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "convert",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Tira o prefixo internacional `+55` de um telefone.",
+            "en": "Removes the international prefix `+55` from a phone number."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "dr-a15",
+              "title": "Secondary research compilation (Dec 2026), A15 Pix",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "phone.R9",
+              "anchor": "phone-r9",
+              "text": {
+                "pt-BR": "`removeInternationalDialingCode`: depois do trim, um `+55` inicial é removido e o resto do valor volta sem mudança (separadores mantidos). Um `55` sem `+` não é removido. Valor sem prefixo `+55` volta sem mudança. Valor vazio, ou sem nada depois da remoção, lança `invalid_input` (C-ERR-1)",
+                "en": "`removeInternationalDialingCode`: after trimming, a leading `+55` is removed and the rest of the value is returned unchanged (separators kept). A bare `55` is not removed. A value with no `+55` prefix is returned unchanged. An empty value, or one with nothing left after the removal, raises `invalid_input` (C-ERR-1)"
+              },
+              "provenance": "convention",
+              "sources": [
+                {
+                  "id": "dr-a15",
+                  "locator": "E.164 form (`+55`)",
+                  "status": "cited",
+                  "title": "Secondary research compilation (Dec 2026), A15 Pix",
+                  "tier": 2
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "phone.removeInternationalDialingCode(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "phone.remove_international_dialing_code(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Phone.removeInternationalDialingCode(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Phone::removeInternationalDialingCode($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Phone.RemoveInternationalDialingCode(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "phone.RemoveInternationalDialingCode(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "phone::remove_international_dialing_code(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Phone.remove_international_dialing_code(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "phone.removeInternationalDialingCode(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Phone.remove_international_dialing_code(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili phone remove-international-dialing-code <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { phone } from \"@brasil-interface/core\";\n\nphone.removeInternationalDialingCode(\"55 3333-3333\"); // \"55 3333-3333\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import phone\n\nphone.remove_international_dialing_code(\"55 3333-3333\")  # \"55 3333-3333\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Phone;\n\nPhone.removeInternationalDialingCode(\"55 3333-3333\"); // \"55 3333-3333\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Phone;\n\nPhone::removeInternationalDialingCode(\"55 3333-3333\"); // \"55 3333-3333\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nPhone.RemoveInternationalDialingCode(\"55 3333-3333\"); // \"55 3333-3333\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/phone\"\n\nphone.RemoveInternationalDialingCode(\"55 3333-3333\")  // \"55 3333-3333\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::phone;\n\nphone::remove_international_dialing_code(\"55 3333-3333\")  // \"55 3333-3333\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Phone.remove_international_dialing_code(\"55 3333-3333\")  # => \"55 3333-3333\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/phone.dart' as phone;\n\nphone.removeInternationalDialingCode(\"55 3333-3333\"); // \"55 3333-3333\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Phone\n\nPhone.remove_international_dialing_code(\"55 3333-3333\")  # \"55 3333-3333\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili phone remove-international-dialing-code \"55 3333-3333\" --json\n# \"55 3333-3333\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"+55 11 99999-9999\""
+              ],
+              "options": null,
+              "result": "\"11 99999-9999\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"+5511999999999\""
+              ],
+              "options": null,
+              "result": "\"11999999999\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"+55 (11) 99999-9999\""
+              ],
+              "options": null,
+              "result": "\"(11) 99999-9999\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"55 3333-3333\""
+              ],
+              "options": null,
+              "result": "\"55 3333-3333\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"11 99999-9999\""
+              ],
+              "options": null,
+              "result": "\"11 99999-9999\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"  +55 11 99999-9999  \""
+              ],
+              "options": null,
+              "result": "\"11 99999-9999\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"+1 (2)99999-9999\""
+              ],
+              "options": null,
+              "result": "\"+1 (2)99999-9999\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"+55\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
               "sourceKind": "convention",
               "curated": false
             }

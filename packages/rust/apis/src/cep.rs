@@ -13,7 +13,7 @@ use crate::{ApiError, ApiErrorKind, ClientOptions};
 const VIA_CEP: &str = "https://viacep.com.br";
 const BRASIL_API: &str = "https://brasilapi.com.br";
 
-/// A Brazilian address, with only the fields both providers give (`cep.R17`, DEC-103).
+/// A Brazilian address, with only the fields both providers give (`cep.R17`, DEC-116).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CepAddress {
     /// The CEP, eight digits, no hyphen.
@@ -28,7 +28,7 @@ pub struct CepAddress {
     pub street: String,
 }
 
-/// The provider of `get_address_info` (DEC-102).
+/// The provider of `get_address_info` (DEC-115).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum Provider {
     /// `ViaCEP`, which answers an unknown CEP exactly (`cep.R19`). The default.

@@ -2,8 +2,8 @@
 // Signature pins: the public API must match the spec signatures.
 
 use brasil_interface::{
-    Error, boleto, cnh, cnpj, cpf, currency, date, ie, municipality, pis, pix_code, renavam,
-    voter_id,
+    Error, boleto, cnh, cnpj, cpf, currency, date, ie, legal_process, municipality, phone, pis,
+    pix_code, renavam, voter_id,
 };
 use brasil_interface_apis::{ApiError, ClientOptions, bcb_sgs, brasil_api, cep, ibge};
 
@@ -88,8 +88,17 @@ const _: fn(&str, &str) -> Result<bool, Error> = ie::is_valid;
 const _: fn(&str, &str, ie::IsValidOptions) -> Result<bool, Error> = ie::is_valid_with;
 const _: fn(&str, &str) -> Result<String, Error> = ie::format;
 const _: fn(&str, &str) -> Result<String, Error> = ie::parse;
+const _: fn(&str) -> bool = legal_process::is_valid;
+const _: fn(&str) -> Result<String, Error> = legal_process::format;
+const _: fn() -> String = legal_process::generate;
+const _: fn(legal_process::GenerateOptions) -> String = legal_process::generate_with;
 const _: fn(&str) -> Option<municipality::MunicipalityInfo> = municipality::get_by_code;
 const _: fn(&str, &str) -> Result<Option<String>, Error> = municipality::get_code_by_name;
+const _: fn(&str) -> bool = phone::is_valid;
+const _: fn(&str) -> Result<String, Error> = phone::format;
+const _: fn() -> String = phone::generate;
+const _: fn(phone::GenerateOptions) -> String = phone::generate_with;
+const _: fn(&str) -> Result<String, Error> = phone::remove_international_dialing_code;
 const _: fn(&str) -> bool = pis::is_valid;
 const _: fn(&str) -> Result<String, Error> = pis::format;
 const _: fn(&str) -> Result<String, Error> = pis::parse;

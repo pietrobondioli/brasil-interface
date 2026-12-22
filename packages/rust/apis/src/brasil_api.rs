@@ -233,7 +233,7 @@ pub fn holidays_with(year: i64, options: ClientOptions) -> Result<Vec<Holiday>, 
     Ok(holidays)
 }
 
-/// The car brands of the FIPE table (`brasilApi.R10`). The price lookup is not specified (DEC-105).
+/// The car brands of the FIPE table (`brasilApi.R10`). The price lookup is not specified (DEC-118).
 ///
 /// # Errors
 ///
@@ -393,7 +393,7 @@ pub fn rates_with(options: ClientOptions) -> Result<Vec<Rate>, ApiError> {
 }
 
 /// The forecast of a CPTEC city by its city code, or `None` when there is no such city
-/// (`brasilApi.R19`, `R20`). It takes a code, not a name (DEC-108).
+/// (`brasilApi.R19`, `R20`). It takes a code, not a name (DEC-121).
 ///
 /// # Errors
 ///

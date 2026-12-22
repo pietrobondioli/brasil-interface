@@ -384,13 +384,21 @@ def test_pin_moves_a_typedef_too_wide_for_one_line_after_the_equals_sign() -> No
 
 
 def test_pin_breaks_a_long_const_after_the_equals_sign() -> None:
-    fn = make_fn(op="checkSomethingVeryLongForTheConstLine")
+    fn = make_fn(op="checkSomethingLongerName")
     lines = dart.pin(CORE, make_domain([]), fn)
-    assert lines[-1] == (
-        "const PinDemoCheckSomethingVeryLongForTheConstLine "
-        "pinDemoCheckSomethingVeryLongForTheConstLine =\n"
-        "    demo.checkSomethingVeryLongForTheConstLine;"
-    )
+    assert lines[-2:] == [
+        "const PinDemoCheckSomethingLongerName pinDemoCheckSomethingLongerName =",
+        "    demo.checkSomethingLongerName;",
+    ]
+
+
+def test_pin_breaks_a_const_after_the_type_when_the_head_is_too_long() -> None:
+    fn = make_fn(op="checkSomethingVeryLongForLine")
+    lines = dart.pin(CORE, make_domain([]), fn)
+    assert lines[-2:] == [
+        "const PinDemoCheckSomethingVeryLongForLine",
+        "pinDemoCheckSomethingVeryLongForLine = demo.checkSomethingVeryLongForLine;",
+    ]
 
 
 def test_pins_writes_one_const_per_function_under_the_header() -> None:

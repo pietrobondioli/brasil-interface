@@ -1,0 +1,12 @@
+module BrasilInterface
+  module Phone
+    private def self.canonical!: (String fn, value value) -> String
+    private def canonical!: (String fn, value value) -> String
+    private def self.subscriber_ok?: (String s) -> bool
+    private def subscriber_ok?: (String s) -> bool
+    SHAPE: Normalise::Shape
+    DDDS: Array[String]
+    FIXED_MASK: String
+    MOBILE_MASK: String
+  end
+end

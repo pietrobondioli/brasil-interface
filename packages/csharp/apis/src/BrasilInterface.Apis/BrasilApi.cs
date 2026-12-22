@@ -138,10 +138,10 @@ public static class BrasilApi
         return ListOf(fn, body, HolidayOf).OrderBy(h => h.Date, StringComparer.Ordinal).ThenBy(h => h.Name, StringComparer.Ordinal).ToList();
     }
 
-    /// <summary>The car brands of the FIPE table, by code, with the default options. The price lookup is not specified (DEC-105).</summary>
+    /// <summary>The car brands of the FIPE table, by code, with the default options. The price lookup is not specified (DEC-118).</summary>
     public static Task<IReadOnlyList<FipeBrand>> FipeAsync() => FipeAsync(null);
 
-    /// <summary>The car brands of the FIPE table, by code. The price lookup is not specified (DEC-105).</summary>
+    /// <summary>The car brands of the FIPE table, by code. The price lookup is not specified (DEC-118).</summary>
     public static Task<IReadOnlyList<FipeBrand>> FipeAsync(ClientOptions? options) => FipeAsync(options, Http.Shared);
 
     /// <summary>The car brands of the FIPE table, with the default options, until the token is cancelled.</summary>

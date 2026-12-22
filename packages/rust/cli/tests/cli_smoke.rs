@@ -51,6 +51,11 @@ fn command(case: &Value) -> Option<(Vec<String>, i32, Value)> {
     let (domain, op) = get(case, "fn").as_str()?.split_once('.')?;
     let mut argv = vec![kebab(domain), kebab(op), "--json".to_owned()];
     for (name, value) in get(case, "options").as_object().into_iter().flatten() {
+        // A bool flag takes no value (C-NAME-6), so `--formatted yes` cannot be typed. The eval
+        // conformance run covers that case with the JSON options.
+        if name == "formatted" && !value.is_boolean() {
+            return None;
+        }
         if value != false {
             argv.push(format!("--{}", kebab(name)));
         }

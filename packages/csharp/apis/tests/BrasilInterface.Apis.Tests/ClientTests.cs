@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 using System.Net;
 using System.Net.Sockets;
@@ -53,6 +54,7 @@ public class ClientTests
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(
             () => Ibge.ListRegionsAsync(new ClientOptions { Timeout = TimeSpan.Zero }, script.Http));
         Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
+        Assert.Equal(("timeout", "C-NET-2"), (error.Field, error.Rule));
         Assert.Empty(script.Uris);
     }
 
@@ -82,6 +84,7 @@ public class ClientTests
             Script.Fail(new HttpRequestException("refused")));
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.ListRegionsAsync(null, script.Http));
         Assert.Equal(ApiErrorKind.Network, error.Kind);
+        Assert.Equal("C-ERR-2", error.Rule);
         Assert.Equal(3, script.Uris.Count);
     }
 
@@ -108,6 +111,7 @@ public class ClientTests
         using var script = new Script(Script.Reply(500, ""));
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.ListRegionsAsync(null, script.Http));
         Assert.Equal(ApiErrorKind.Upstream, error.Kind);
+        Assert.Equal("C-ERR-2", error.Rule);
         Assert.Single(script.Uris);
     }
 
@@ -117,6 +121,7 @@ public class ClientTests
         using var states = new Script(Script.Reply(404, ""));
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.ListStatesAsync(null, states.Http));
         Assert.Equal(ApiErrorKind.NotFound, error.Kind);
+        Assert.Equal("C-ERR-2", error.Rule);
 
         using var municipality = new Script(Script.Reply(200, "[]"));
         Assert.Null(await Ibge.GetMunicipalityAsync("3550308", null, municipality.Http));
@@ -137,6 +142,7 @@ public class ClientTests
             using var script = new Script(Script.Reply(429, "", ("Retry-After", header)));
             BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.ListRegionsAsync(null, script.Http));
             Assert.Equal(ApiErrorKind.RateLimited, error.Kind);
+            Assert.Equal("C-ERR-2", error.Rule);
             Assert.Single(script.Uris);
             Assert.Equal(wait, error.RetryAfter);
         }
@@ -217,6 +223,7 @@ public class ClientTests
             using var script = new Script(Script.Reply(200, body));
             BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.ListStatesAsync(null, script.Http));
             Assert.Equal(ApiErrorKind.Upstream, error.Kind);
+            Assert.Equal("C-ERR-2", error.Rule);
         }
     }
 
@@ -264,6 +271,7 @@ public class ClientTests
             using var script = new Script();
             BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.ListMunicipalitiesAsync(uf, null, script.Http));
             Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
+            Assert.Equal("C-NORM-9", error.Rule);
             Assert.Empty(script.Uris);
         }
 
@@ -272,6 +280,7 @@ public class ClientTests
             using var script = new Script();
             BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.GetCnaeAsync(code, null, script.Http));
             Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
+            Assert.Equal("ibge.R2", error.Rule);
         }
     }
 
@@ -337,6 +346,7 @@ public class ClientTests
         using var script = new Script(Script.Reply(404, "[]"));
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbSgs.GetSeriesAsync(433, "2024-01-01", "2024-01-01", null, script.Http));
         Assert.Equal(ApiErrorKind.NotFound, error.Kind);
+        Assert.Equal("bcbSgs.R7", error.Rule);
     }
 
     [Theory]
@@ -370,6 +380,9 @@ public class ClientTests
         Assert.Equal(ApiErrorKind.InvalidArgument, code.Kind);
         Assert.Equal(ApiErrorKind.InvalidInput, start.Kind);
         Assert.Equal(ApiErrorKind.InvalidArgument, order.Kind);
+        Assert.Equal(("code", "bcbSgs.R1"), (code.Field, code.Rule));
+        Assert.Equal("bcbSgs.R2", start.Rule);
+        Assert.Equal(("startDate", "bcbSgs.R2"), (order.Field, order.Rule));
         Assert.Empty(script.Uris);
     }
 
@@ -394,5 +407,77 @@ public class ClientTests
             Assert.Equal(ApiErrorKind.Upstream, error.Kind);
             Assert.Equal(1, await server.ConfigureAwait(true));
         }
+    }
+
+    [Fact]
+    public async Task TheRequestAsksForJson()
+    {
+        using var script = new Script(Script.Reply(200, "[]"));
+        await Ibge.ListRegionsAsync(null, script.Http);
+        Assert.Equal("application/json", script.Accepts.Single());
+    }
+
+    [Theory]
+    [InlineData(200)]
+    [InlineData(299)]
+    public async Task AnyTwoHundredIsASuccess(int status)
+    {
+        using var script = new Script(Script.Reply(status, "[]"));
+        Assert.Empty(await Ibge.ListRegionsAsync(null, script.Http));
+        Assert.Single(script.Uris);
+    }
+
+    [Fact]
+    public async Task A300IsAnUpstreamErrorAtOnce()
+    {
+        using var script = new Script(Script.Reply(300, "[]"));
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.ListRegionsAsync(null, script.Http));
+        Assert.Equal(ApiErrorKind.Upstream, error.Kind);
+        Assert.Single(script.Uris);
+    }
+
+    [Fact]
+    public async Task TheRetriesWaitOneSecondThenTwo()
+    {
+        using var script = new Script(Script.Reply(503, ""), Script.Reply(503, ""), Script.Reply(200, "[]"));
+        var clock = Stopwatch.StartNew();
+        Assert.Empty(await Ibge.ListRegionsAsync(null, script.Http));
+        Assert.True(clock.Elapsed >= TimeSpan.FromSeconds(2.9), $"waited {clock.Elapsed}");
+        Assert.Equal(3, script.Uris.Count);
+    }
+
+    [Fact]
+    public async Task TheCallersCancellationIsNotATimeout()
+    {
+        using var cancel = new CancellationTokenSource();
+        using var script = new Script(
+            Script.Fail(new HttpRequestException("refused")),
+            Script.Fail(new HttpRequestException("refused")),
+            async (_, token) =>
+            {
+                await cancel.CancelAsync().ConfigureAwait(true);
+                throw new OperationCanceledException(token);
+            });
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Ibge.ListRegionsAsync(null, script.Http, cancel.Token));
+        Assert.Equal(3, script.Uris.Count);
+    }
+
+    [Fact]
+    public void EveryMonthNameIsReadInAnHttpDate()
+    {
+        for (int month = 1; month <= 12; month++)
+        {
+            string text = new DateTime(1994, month, 6, 8, 49, 37).ToString("ddd, dd MMM yyyy HH:mm:ss 'GMT'", CultureInfo.InvariantCulture);
+            Assert.Equal(TimeSpan.Zero, Http.RetryAfterOf(text));
+        }
+    }
+
+    [Fact]
+    public void ATwoDigitYearFiftyYearsAheadIsStillAhead()
+    {
+        // Fifty years on is the last year the two-digit rule reads as ahead. One more reads as fifty years back (C-NET-3).
+        string fiftyYearsOn = DateTime.UtcNow.AddYears(50).ToString("dddd, dd-MMM-yy HH:mm:ss 'GMT'", CultureInfo.InvariantCulture);
+        TimeSpan? wait = Http.RetryAfterOf(fiftyYearsOn);
+        Assert.True(wait is { } span && span > TimeSpan.FromDays(49 * 365), $"wait was {wait}");
     }
 }

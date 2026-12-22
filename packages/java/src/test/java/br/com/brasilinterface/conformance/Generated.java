@@ -10,8 +10,10 @@ import br.com.brasilinterface.Cnpj;
 import br.com.brasilinterface.Cpf;
 import br.com.brasilinterface.Fourteen;
 import br.com.brasilinterface.Ie;
+import br.com.brasilinterface.LegalProcess;
 import br.com.brasilinterface.Mode;
 import br.com.brasilinterface.Municipality;
+import br.com.brasilinterface.Phone;
 import br.com.brasilinterface.Pis;
 import br.com.brasilinterface.PixCode;
 import br.com.brasilinterface.Renavam;
@@ -51,8 +53,15 @@ final class Generated {
           Map.entry("ie.format", Set.of()),
           Map.entry("ie.isValid", Set.of("mode")),
           Map.entry("ie.parse", Set.of()),
+          Map.entry("legalProcess.format", Set.of()),
+          Map.entry("legalProcess.generate", Set.of("formatted")),
+          Map.entry("legalProcess.isValid", Set.of()),
           Map.entry("municipality.getByCode", Set.of()),
           Map.entry("municipality.getCodeByName", Set.of()),
+          Map.entry("phone.format", Set.of()),
+          Map.entry("phone.generate", Set.of("formatted")),
+          Map.entry("phone.isValid", Set.of()),
+          Map.entry("phone.removeInternationalDialingCode", Set.of()),
           Map.entry("pis.format", Set.of()),
           Map.entry("pis.generate", Set.of("formatted")),
           Map.entry("pis.isValid", Set.of()),
@@ -91,8 +100,15 @@ final class Generated {
       case "ie.isValid" -> ieIsValid(args, o);
       case "ie.format" -> ieFormat(args);
       case "ie.parse" -> ieParse(args);
+      case "legalProcess.isValid" -> legalProcessIsValid(args);
+      case "legalProcess.format" -> legalProcessFormat(args);
+      case "legalProcess.generate" -> legalProcessGenerate(o);
       case "municipality.getByCode" -> municipalityGetByCode(args);
       case "municipality.getCodeByName" -> municipalityGetCodeByName(args);
+      case "phone.isValid" -> phoneIsValid(args);
+      case "phone.format" -> phoneFormat(args);
+      case "phone.generate" -> phoneGenerate(o);
+      case "phone.removeInternationalDialingCode" -> phoneRemoveInternationalDialingCode(args);
       case "pis.isValid" -> pisIsValid(args);
       case "pis.format" -> pisFormat(args);
       case "pis.parse" -> pisParse(args);
@@ -247,6 +263,23 @@ final class Generated {
     return Ie.parse(value, uf);
   }
 
+  private static @Nullable Object legalProcessIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return LegalProcess.isValid(value);
+  }
+
+  private static @Nullable Object legalProcessFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return LegalProcess.format(value);
+  }
+
+  private static @Nullable Object legalProcessGenerate(Map<?, ?> o) {
+    var b = LegalProcess.GenerateOptions.builder();
+    Adapter.flag("legalProcess.generate", o, "formatted").ifPresent(b::formatted);
+    var options = b.build();
+    return LegalProcess.generate(options);
+  }
+
   private static @Nullable Object municipalityGetByCode(List<?> args) {
     var code = Adapter.text(args, 0);
     var result = Municipality.getByCode(code);
@@ -258,6 +291,28 @@ final class Generated {
     var uf = Adapter.text(args, 1);
     var result = Municipality.getCodeByName(name, uf);
     return Adapter.orNull(result);
+  }
+
+  private static @Nullable Object phoneIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Phone.isValid(value);
+  }
+
+  private static @Nullable Object phoneFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Phone.format(value);
+  }
+
+  private static @Nullable Object phoneGenerate(Map<?, ?> o) {
+    var b = Phone.GenerateOptions.builder();
+    Adapter.flag("phone.generate", o, "formatted").ifPresent(b::formatted);
+    var options = b.build();
+    return Phone.generate(options);
+  }
+
+  private static @Nullable Object phoneRemoveInternationalDialingCode(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Phone.removeInternationalDialingCode(value);
   }
 
   private static @Nullable Object pisIsValid(List<?> args) {

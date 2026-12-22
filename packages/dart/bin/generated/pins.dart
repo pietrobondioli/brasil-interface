@@ -6,7 +6,9 @@ import 'package:brasil_interface/cpf.dart' as cpf;
 import 'package:brasil_interface/currency.dart' as currency;
 import 'package:brasil_interface/date.dart' as date;
 import 'package:brasil_interface/ie.dart' as ie;
+import 'package:brasil_interface/legal_process.dart' as legal_process;
 import 'package:brasil_interface/municipality.dart' as municipality;
+import 'package:brasil_interface/phone.dart' as phone;
 import 'package:brasil_interface/pis.dart' as pis;
 import 'package:brasil_interface/pix_code.dart' as pix_code;
 import 'package:brasil_interface/renavam.dart' as renavam;
@@ -66,6 +68,12 @@ typedef PinIeFormat = String Function(String value, String uf);
 const PinIeFormat pinIeFormat = ie.format;
 typedef PinIeParse = String Function(String value, String uf);
 const PinIeParse pinIeParse = ie.parse;
+typedef PinLegalProcessIsValid = bool Function(String value);
+const PinLegalProcessIsValid pinLegalProcessIsValid = legal_process.isValid;
+typedef PinLegalProcessFormat = String Function(String value);
+const PinLegalProcessFormat pinLegalProcessFormat = legal_process.format;
+typedef PinLegalProcessGenerate = String Function({bool formatted});
+const PinLegalProcessGenerate pinLegalProcessGenerate = legal_process.generate;
 typedef PinMunicipalityGetByCode = municipality.MunicipalityInfo? Function(
   String code,
 );
@@ -74,6 +82,15 @@ const PinMunicipalityGetByCode pinMunicipalityGetByCode =
 typedef PinMunicipalityGetCodeByName = String? Function(String name, String uf);
 const PinMunicipalityGetCodeByName pinMunicipalityGetCodeByName =
     municipality.getCodeByName;
+typedef PinPhoneIsValid = bool Function(String value);
+const PinPhoneIsValid pinPhoneIsValid = phone.isValid;
+typedef PinPhoneFormat = String Function(String value);
+const PinPhoneFormat pinPhoneFormat = phone.format;
+typedef PinPhoneGenerate = String Function({bool formatted});
+const PinPhoneGenerate pinPhoneGenerate = phone.generate;
+typedef PinPhoneRemoveInternationalDialingCode = String Function(String value);
+const PinPhoneRemoveInternationalDialingCode
+pinPhoneRemoveInternationalDialingCode = phone.removeInternationalDialingCode;
 typedef PinPisIsValid = bool Function(String value);
 const PinPisIsValid pinPisIsValid = pis.isValid;
 typedef PinPisFormat = String Function(String value);

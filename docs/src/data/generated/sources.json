@@ -19,7 +19,24 @@
       "status": "read",
       "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1641-resolucao-749",
       "note": "Text read 2026-12-21. Art. 11 I a) gives fixed numbers 2 to 6 (STFC/SCM) and art. 12 I a) mobile 7, 8 and 9 (SMP). Fixed 2 to 5 and mobile 8 to 9 take effect 1 March 2027 (Res. 777/2025). The text has no DDD list, which phone.R3 now cites only to dr-a11. Art. 11 II '57' was revoked by Res. 768/2024.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "phone",
+          "ruleId": "phone.R4",
+          "fnIds": [
+            "phone.isValid",
+            "phone.format"
+          ]
+        },
+        {
+          "domain": "phone",
+          "ruleId": "phone.R5",
+          "fnIds": [
+            "phone.isValid",
+            "phone.format"
+          ]
+        }
+      ]
     },
     {
       "id": "anatel-res-755-2022",
@@ -155,9 +172,9 @@
       "title": "BCB IBAN guideline",
       "issuer": "BCB",
       "tier": 1,
-      "status": "unconfirmed",
+      "status": "read",
       "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/Documents/sistema_pagamentos_brasileiro/IBAN-Guidelines_%20port.pdf",
-      "note": "Official, text not read.",
+      "note": "Circular BCB 3.625 (14/02/2013), read from the archived text. Check digits: mod 97 per ISO 7064, range 02 to 98. The ISO 13616 letter values and the rearrangement step are not in the archive.",
       "citedBy": []
     },
     {
@@ -576,6 +593,16 @@
       "citedBy": []
     },
     {
+      "id": "confaz-cfop-1-6-24",
+      "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+      "issuer": "CONFAZ",
+      "tier": 1,
+      "status": "read",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/ajustes/sinief/cfop_cvsn_1-6.24",
+      "note": "695 codes. Includes the amendment by Ajuste SINIEF 39/25 (effective 01.02.26). The page has no date of its own.",
+      "citedBy": []
+    },
+    {
       "id": "confaz-cvsn-1970",
       "title": "Convênio s/nº de 15/12/1970 (consolidated)",
       "issuer": "CONFAZ",
@@ -659,9 +686,9 @@
       "title": "DATASUS CID-10",
       "issuer": "DATASUS",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "http://www2.datasus.gov.br/cid10/V2008/cid10.htm",
-      "note": "",
+      "note": "CID-10 (DATASUS, edition V2008). CID-10-SUBCATEGORIAS.CSV from CID10CSV.zip is the code list. The archived index page is only a site map.",
       "citedBy": []
     },
     {
@@ -782,7 +809,30 @@
       "status": "read",
       "url": null,
       "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "phone",
+          "ruleId": "phone.R1",
+          "fnIds": [
+            "phone.isValid",
+            "phone.format"
+          ]
+        },
+        {
+          "domain": "phone",
+          "ruleId": "phone.R3",
+          "fnIds": [
+            "phone.isValid"
+          ]
+        },
+        {
+          "domain": "phone",
+          "ruleId": "phone.R10",
+          "fnIds": [
+            "phone.format"
+          ]
+        }
+      ]
     },
     {
       "id": "dr-a12",
@@ -861,6 +911,13 @@
       "url": null,
       "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority.",
       "citedBy": [
+        {
+          "domain": "phone",
+          "ruleId": "phone.R9",
+          "fnIds": [
+            "phone.removeInternationalDialingCode"
+          ]
+        },
         {
           "domain": "pixCode",
           "ruleId": "pixCode.R8",
@@ -954,7 +1011,31 @@
       "status": "read",
       "url": null,
       "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "legalProcess",
+          "ruleId": "legalProcess.R3",
+          "fnIds": [
+            "legalProcess.isValid",
+            "legalProcess.generate"
+          ]
+        },
+        {
+          "domain": "legalProcess",
+          "ruleId": "legalProcess.R5",
+          "fnIds": [
+            "legalProcess.isValid"
+          ]
+        },
+        {
+          "domain": "legalProcess",
+          "ruleId": "legalProcess.R8",
+          "fnIds": [
+            "legalProcess.format",
+            "legalProcess.generate"
+          ]
+        }
+      ]
     },
     {
       "id": "dr-a3",
@@ -2042,7 +2123,7 @@
       "tier": 1,
       "status": "cited",
       "url": "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=AKD/muSmiIY=",
-      "note": "",
+      "note": "The archived copy reads 'Versão 1.51, Julho de 2026' (checked 2026-12-22), not 1.61 as the title says. Which version governs needs confirming (nfeKey open point 4). BB05 key rules read by search only, not adopted (DEC-103).",
       "citedBy": []
     },
     {
@@ -2060,9 +2141,9 @@
       "title": "NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e)",
       "issuer": "ENCAT/Receita",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=5ZkvIZt10mQ%3D",
-      "note": "PDF fetched, body not parsed.",
+      "note": "Body read 2026-12-22 on the archived text: §4 CNPJ regex, §5 key layout and check digit, Anexo I and Anexo II. Letters I, O, U, Q, F exclusion not confirmed (DEC-102).",
       "citedBy": []
     },
     {
@@ -2142,9 +2223,9 @@
       "title": "Portaria GM/MS 940/2011 (Cartão SUS)",
       "issuer": "Ministério da Saúde",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2011/prt0940_28_04_2011.html",
-      "note": "Algorithm not verbatim in the text.",
+      "note": "Algorithm not verbatim in the text. Read: it does not state the 15-digit length or a check digit.",
       "citedBy": []
     },
     {
@@ -2205,7 +2286,32 @@
       "status": "read",
       "url": "https://atos.cnj.jus.br/files/resolucao_65_16122008_04032013165912.pdf",
       "note": "Annex examples fail mod 97.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "legalProcess",
+          "ruleId": "legalProcess.R1",
+          "fnIds": [
+            "legalProcess.isValid",
+            "legalProcess.format"
+          ]
+        },
+        {
+          "domain": "legalProcess",
+          "ruleId": "legalProcess.R3",
+          "fnIds": [
+            "legalProcess.isValid",
+            "legalProcess.generate"
+          ]
+        },
+        {
+          "domain": "legalProcess",
+          "ruleId": "legalProcess.R4",
+          "fnIds": [
+            "legalProcess.isValid",
+            "legalProcess.generate"
+          ]
+        }
+      ]
     },
     {
       "id": "res-contran-1020-2025",

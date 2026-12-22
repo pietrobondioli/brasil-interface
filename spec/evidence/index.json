@@ -283,6 +283,23 @@
    ]
   },
   {
+   "id": "confaz-cfop-1-6-24",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "note": "CFOP table (Anexo II of the Convenio s/no de 15/12/1970), consolidated page. 695 codes, with the amendments to Ajuste SINIEF 39/25 (effective 01.02.26). The page carries no date of its own. The .txt is a text extraction of the HTML.",
+   "parts": [
+    {
+     "url": "https://www.confaz.fazenda.gov.br/legislacao/ajustes/sinief/cfop_cvsn_1-6.24",
+     "sha256": "2d333c80791c0fe0f73e5471d11a235bc5d2d5b2abda9055f2d67a46168ea4c1",
+     "format": "html",
+     "files": [
+      "confaz-cfop-1-6-24.txt"
+     ],
+     "original": "confaz-cfop-1-6-24.html"
+    }
+   ]
+  },
+  {
    "id": "confaz-cvsn-1970",
    "status": "present",
    "fetched": "2026-12-20",
@@ -397,7 +414,7 @@
   {
    "id": "datasus-cid10",
    "status": "present",
-   "fetched": "2026-12-20",
+   "fetched": "2026-12-22",
    "parts": [
     {
      "url": "http://www2.datasus.gov.br/cid10/V2008/principal.htm",
@@ -407,9 +424,27 @@
       "datasus-cid10.txt"
      ],
      "original": "datasus-cid10.html"
+    },
+    {
+     "url": "http://www2.datasus.gov.br/cid10/V2008/downloads/CID10CSV.zip",
+     "sha256": "84f23809275575f751255048064bbb244b0de33fd5987ab98df0f98e5f5d2c95",
+     "format": "zip",
+     "files": [
+      "datasus-cid10-csv.zip"
+     ],
+     "original": "datasus-cid10-csv.zip"
+    },
+    {
+     "url": "http://www2.datasus.gov.br/cid10/V2008/downloads/CID10CSV.zip",
+     "sha256": "1a85bef8f2065ad3e95ab07b6441e6f03404c54ab35849ebd4edccc3ba234e60",
+     "format": "csv",
+     "files": [
+      "datasus-cid10-subcategorias.csv"
+     ],
+     "original": "datasus-cid10-subcategorias.csv"
     }
    ],
-   "note": "Index page of the CID-10 site (the root URL is a frameset)."
+   "note": "Part 1 is the index page of the CID-10 site (fetched 2026-12-20; the root URL is a frameset). Parts 2 and 3 come from CID10CSV.zip, which the CSV description page links (fetched 2026-12-22). CID-10-SUBCATEGORIAS.CSV is the code list: 12,451 codes, 263 of them three characters long."
   },
   {
    "id": "decreto-10977-2022",
@@ -1008,8 +1043,8 @@
    "id": "in-rfb-2061-2021",
    "status": "missing",
    "url": null,
-   "checked": "2026-12-21",
-   "reason": "Cited as revoking IN RFB 1.845/2018 on the saved IN RFB 1.845/2018 page; text not fetched yet."
+   "checked": "2026-12-22",
+   "reason": "BLOCKED. Text not fetched. Official URLs tried 2026-12-22: normasinternet2.receita.fazenda.gov.br (a client-side app; curl got a protocol reset and no text), normas.receita.fazenda.gov.br (a client-side app, no link to the act), www.gov.br/receitafederal CNO page (200, no link to the act), www.in.gov.br (DOU, reset). Secondary copies only (IRIB, Legisweb, Okai), not archived as official. Needs Pietro or Brave to save the DOU or normas text, then add parts with sha256."
   },
   {
    "id": "in-rfb-2229-2024",

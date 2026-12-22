@@ -271,10 +271,14 @@ def pin(p: Package, d: model.Domain, f: model.Function) -> list[str]:
             typedef = [first, *body, closing]
         else:  # dart format breaks after `=` and indents the signature by four
             typedef = [f"typedef Pin{stem} =", f"    {head}{opening}", *(f"    {x}" for x in body), f"    {closing}"]
-    const = f"const Pin{stem} pin{stem} = {alias(d)}.{names.camel(f.op)};"
-    if len(const) > WIDTH:
-        const = const.replace(" = ", " =\n    ")
-    return [*typedef, const]
+    target = f"{alias(d)}.{names.camel(f.op)}"
+    decl = f"const Pin{stem} pin{stem} ="
+    const = f"{decl} {target};"
+    if len(const) <= WIDTH:
+        return [*typedef, const]
+    if len(decl) <= WIDTH:  # dart format's own break: after "=", indented four
+        return [*typedef, decl, f"    {target};"]
+    return [*typedef, f"const Pin{stem}", f"pin{stem} = {target};"]
 
 
 def pins(p: Package, domains: list[model.Domain]) -> str:

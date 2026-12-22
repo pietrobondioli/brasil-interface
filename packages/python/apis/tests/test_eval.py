@@ -44,15 +44,34 @@ def test_unknown_option_is_invalid_argument() -> None:
     got = respond(b'{"fn": "ibge.listStates", "options": {"nope": 1}}')
     error = got["error"]
     assert isinstance(error, dict)
-    assert (error["kind"], error["field"]) == ("invalid_argument", "nope")
+    assert (error["kind"], error["field"], error["rule"]) == ("invalid_argument", "nope", "C-OPT-1")
 
 
 def test_options_that_are_not_an_object_are_invalid_argument() -> None:
-    """An options value that is not a JSON object names `options` (C-OPT-1)."""
+    """An options value that is not a JSON object names `options` and its function (C-OPT-1)."""
     got = respond(b'{"fn": "ibge.listStates", "options": "baseUrl"}')
     error = got["error"]
     assert isinstance(error, dict)
-    assert (error["kind"], error["field"]) == ("invalid_argument", "options")
+    assert (error["kind"], error["function"], error["field"], error["rule"]) == (
+        "invalid_argument",
+        "ibge.listStates",
+        "options",
+        "C-OPT-1",
+    )
+
+
+def test_a_request_without_args_is_an_empty_list() -> None:
+    """Missing args are the empty list: the call fails on its own bad option, before any request."""
+    got = respond(b'{"fn": "ibge.listStates", "options": {"baseUrl": "https:host"}}')
+    error = got["error"]
+    assert isinstance(error, dict)
+    assert (error["kind"], error["field"]) == ("invalid_argument", "baseUrl")
+
+
+def test_a_missing_args_list_reads_as_empty_not_as_none() -> None:
+    """With no args, a function that needs one reads an empty list: IndexError, not TypeError."""
+    got = respond(b'{"fn": "ibge.listMunicipalities", "options": {"baseUrl": "https:host"}}')
+    assert "IndexError" in str(got["crash"])
 
 
 def test_a_crash_inside_the_call_is_crash() -> None:
@@ -65,19 +84,30 @@ def test_line_that_is_not_json_is_crash() -> None:
     assert "crash" in respond(b"not json")
 
 
-def test_program_answers_each_line_and_skips_blank_ones(
+LINES = (
+    b'{"fn": "ibge.nope"}\n\n{"fn": "bcbSgs.getSeries", "args": [0, "2024-01-01", "2024-01-02"]}\n'
+)
+REPLIES = [
+    '{"crash": "unknown function: ibge.nope"}',
+    json.dumps(respond(b'{"fn": "bcbSgs.getSeries", "args": [0, "2024-01-01", "2024-01-02"]}')),
+]
+
+
+def test_main_answers_each_line_and_skips_blank_ones(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     """Each stdin line gets one reply on stdout; blank lines are skipped."""
-    lines = (
-        b'{"fn": "ibge.nope"}\n\n'
-        b'{"fn": "bcbSgs.getSeries", "args": [0, "2024-01-01", "2024-01-02"]}\n'
-    )
-    monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(lines)))
+    monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(LINES)))
+    _eval.main()
+    assert capsys.readouterr().out.splitlines() == REPLIES
+
+
+def test_running_the_module_starts_the_program(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Run as a module, the program reads stdin and answers it."""
+    monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(LINES)))
     runpy.run_path(_eval.__file__, run_name="__main__")
-    replies = capsys.readouterr().out.splitlines()
-    assert replies == [
-        '{"crash": "unknown function: ibge.nope"}',
-        json.dumps(respond(b'{"fn": "bcbSgs.getSeries", "args": [0, "2024-01-01", "2024-01-02"]}')),
-    ]
+    assert capsys.readouterr().out.splitlines() == REPLIES

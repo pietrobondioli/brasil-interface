@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace BrasilInterface\Apis;
 
-/** A Brazilian address by CEP, with the fields both providers give (cep.R17, DEC-103). */
+/** A Brazilian address by CEP, with the fields both providers give (cep.R17, DEC-116). */
 final readonly class CepAddress
 {
     public function __construct(

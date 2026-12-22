@@ -3,7 +3,7 @@ import { type Client, type ClientOptions, clientOf, getJson, recordOr404 } from 
 import { Item, listOf, mismatch } from "../reply.js";
 import { trimmed, ufOf } from "../text.js";
 
-/** A Brazilian address by CEP (ViaCEP or BrasilAPI). Only the fields both providers give (DEC-103). */
+/** A Brazilian address by CEP (ViaCEP or BrasilAPI). Only the fields both providers give (DEC-116). */
 export interface CepAddress {
   /** The CEP, eight digits, no hyphen. */
   readonly cep: string;
@@ -16,7 +16,7 @@ export interface CepAddress {
   readonly street: string;
 }
 
-/** Options of `getAddressInfo`: the provider, and the client options of that provider (DEC-102). */
+/** Options of `getAddressInfo`: the provider, and the client options of that provider (DEC-115). */
 export interface GetAddressInfoOptions extends ClientOptions {
   /** `viaCep` (default) or `brasilApi`. */
   provider?: "viaCep" | "brasilApi";

@@ -101,7 +101,7 @@ final class BrasilApi
     }
 
     /**
-     * The car brands of the FIPE table, by code (brasilApi.R10). The price lookup is not specified (DEC-105).
+     * The car brands of the FIPE table, by code (brasilApi.R10). The price lookup is not specified (DEC-118).
      *
      * @return list<FipeBrand>
      * @throws BrasilInterfaceApiException invalid_argument for a bad option, network, timeout, rate_limited or upstream
