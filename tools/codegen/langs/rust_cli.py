@@ -209,7 +209,10 @@ def op_fn_lines(d: Domain, f: Function) -> list[str]:
 
 
 def domain_lines(halves: list[Domain]) -> list[str]:
-    """Return the call fn of one domain id, one arm per function of each half, then one fn per function (clippy's too_many_lines)."""
+    """Return the call fn of one domain id: one arm per function of each half, then one fn per function.
+
+    The arms are split from the fns so clippy's too_many_lines stays quiet.
+    """
     out = [
         f"fn call_{rust.module_of(halves[0])}(op: &str, request: &Request) -> Result<Value, Failure> {{",
         "    match op {",
@@ -349,7 +352,9 @@ def call_lines(domains: list[Domain]) -> list[str]:
         "    let (domain, op) = request.id.split_once('.').unwrap_or((request.id, \"\"));",
         "    match domain {",
     ]
-    out.extend(f'        "{halves[0].id}" => call_{rust.module_of(halves[0])}(op, request),' for halves in by_id(domains))
+    out.extend(
+        f'        "{halves[0].id}" => call_{rust.module_of(halves[0])}(op, request),' for halves in by_id(domains)
+    )
     return [*out, "        _ => Err(request.unknown()),", "    }", "}", ""]
 
 

@@ -28,8 +28,10 @@ def module_of(d: Domain) -> str:
 
 
 def path_of(d: Domain) -> str:
-    """Return a domain's module path where both crates are in view. The apis half of a split domain (DEC-3) is written
-    in full, because its module has the core half's name."""
+    """Return a domain's module path where both crates are in view.
+
+    The apis half of a split domain (DEC-3) is written in full, because its module has the core half's name.
+    """
     return f"brasil_interface_apis::{module_of(d)}" if d.split == "apis" else module_of(d)
 
 
