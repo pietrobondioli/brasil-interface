@@ -1,0 +1,493 @@
+# Release: a tag `<id>-v<version>` publishes one package (docs/ci-security.md, "Releases").
+#
+# - guard: refuses the tag unless the id is in release/allowed.json and the manifest publish guard is gone.
+# - build: builds the package with the flake-locked toolchain. No secret, no environment, no OIDC token.
+#   It hands the files over as an artifact; download-artifact fails a job whose copy does not match its digest.
+# - attest: writes a build provenance attestation for the files.
+# - publish-<registry>: waits for attest, then runs in the `release` environment (PyPI apis: `release-apis`), so it
+#   waits for a required reviewer. It runs no package build script and holds only that registry's credential.
+#   crates.io, Hex and pub.dev pack from source and cannot upload a prebuilt file: those jobs pack the tagged
+#   checkout without running package code, and crates.io and Hex compare the result with the build's file first.
+# Every job runs on a GitHub-hosted runner, and every action is pinned to a full commit SHA.
+name: Release
+
+on:
+  push:
+    tags:
+      - "*-v*"
+
+permissions:
+  contents: read
+
+# One run per tag. Tags pushed together release in parallel; none cancels another.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    name: Guard
+    runs-on: ubuntu-latest
+    outputs:
+      id: ${{ steps.guard.outputs.id }}
+      registry: ${{ steps.guard.outputs.registry }}
+      dir: ${{ steps.guard.outputs.dir }}
+      version: ${{ steps.guard.outputs.version }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: guard
+        env:
+          TAG: ${{ github.ref_name }}
+        run: python3 -I scripts/release_guard.py "$TAG" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build
+    needs: guard
+    # PHP has nothing to build: its publish job pushes a git tree.
+    if: needs.guard.outputs.registry != 'packagist'
+    runs-on: ubuntu-latest
+    env:
+      ID: ${{ needs.guard.outputs.id }}
+      DIR: ${{ needs.guard.outputs.dir }}
+      VERSION: ${{ needs.guard.outputs.version }}
+      DIST: ${{ github.workspace }}/dist
+      CARGO_TARGET_DIR: ${{ github.workspace }}/../cargo-target
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - run: mkdir -p "$DIST"
+      - if: needs.guard.outputs.registry == 'npm'
+        shell: nix develop .#ts -c bash -euo pipefail {0}
+        run: |
+          npm ci --prefix packages/ts
+          npm run build --prefix packages/ts
+          npm pack "./$DIR" --pack-destination "$DIST"
+      - if: needs.guard.outputs.registry == 'pypi'
+        shell: nix develop .#python -c bash -euo pipefail {0}
+        run: uv build "$DIR" --out-dir "$DIST" --no-create-gitignore
+      - if: needs.guard.outputs.registry == 'crates'
+        shell: nix develop .#rust -c bash -euo pipefail {0}
+        run: |
+          cargo package --locked --manifest-path "$DIR/Cargo.toml"
+          cp "$CARGO_TARGET_DIR"/package/*.crate "$DIST"/
+      - if: needs.guard.outputs.registry == 'rubygems'
+        shell: nix develop .#ruby -c bash -euo pipefail {0}
+        run: cd "$DIR" && gem build ./*.gemspec && mv ./*.gem "$DIST"/
+      - if: needs.guard.outputs.registry == 'nuget'
+        shell: nix develop .#csharp -c bash -euo pipefail {0}
+        run: |
+          dotnet restore --locked-mode "$DIR"
+          dotnet pack "$DIR" --no-restore -c Release -o "$DIST"
+      # Maven Central takes a bundle in the repository layout. The parent pom ships with java, in the same bundle,
+      # so java-apis needs java released first at the same parent version.
+      - if: needs.guard.outputs.registry == 'maven'
+        shell: nix develop .#java -c bash -euo pipefail {0}
+        run: |
+          artifact=$([ "$ID" = java ] && echo core || echo apis)
+          group="$DIST/br/com/brasil-interface"
+          (cd "$DIR" && mvn -q -B -ntp -DskipTests package)
+          mkdir -p "$group/$artifact/$VERSION"
+          cp "$DIR/target/$artifact-$VERSION.jar" "$DIR/target/$artifact-$VERSION-sources.jar" \
+            "$DIR/target/$artifact-$VERSION-javadoc.jar" "$group/$artifact/$VERSION"/
+          cp "$DIR/pom.xml" "$group/$artifact/$VERSION/$artifact-$VERSION.pom"
+          if [ "$ID" = java ]; then
+            mkdir -p "$group/parent/$VERSION"
+            cp packages/java/parent/pom.xml "$group/parent/$VERSION/parent-$VERSION.pom"
+          fi
+      # Dry run only: publish-pub packs the tagged source again. A copy outside the checkout, because
+      # packages/dart/.pubignore hides apis/ from the core package, and apis/ would inherit it.
+      - if: needs.guard.outputs.registry == 'pub'
+        shell: nix develop .#dart -c bash -euo pipefail {0}
+        run: cp -R "$DIR" "$RUNNER_TEMP/pub" && cd "$RUNNER_TEMP/pub" && dart pub publish --dry-run
+      - if: needs.guard.outputs.registry == 'hex'
+        shell: nix develop .#elixir -c bash -euo pipefail {0}
+        run: |
+          cd "$DIR"
+          mix local.hex 2.8.0 --force
+          MIX_ENV=prod mix hex.build
+          mv ./*.tar "$DIST"/
+      - if: needs.guard.outputs.registry != 'pub'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
+
+  attest:
+    name: Attest
+    needs: [guard, build]
+    if: needs.guard.outputs.registry != 'pub'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Sigstore signing for the attestation
+      attestations: write # store the build provenance attestation
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3.0.0
+        with:
+          subject-path: dist/**
+
+  publish-npm:
+    name: Publish (npm)
+    needs: [guard, build, attest]
+    if: needs.guard.outputs.registry == 'npm'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing and provenance
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+      - shell: nix develop .#ts -c bash -euo pipefail {0}
+        run: npm publish ./dist/*.tgz --provenance --access public --ignore-scripts
+
+  publish-pypi:
+    name: Publish (PyPI)
+    needs: [guard, build, attest]
+    if: needs.guard.outputs.registry == 'pypi'
+    runs-on: ubuntu-latest
+    # PyPI allows one pending publisher per environment name, so the apis package has its own environment.
+    environment: ${{ needs.guard.outputs.id == 'python-apis' && 'release-apis' || 'release' }}
+    permissions:
+      contents: read
+      id-token: write # PyPI trusted publishing
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist
+
+  publish-crates:
+    name: Publish (crates.io)
+    needs: [guard, build, attest]
+    if: needs.guard.outputs.registry == 'crates'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write # crates.io trusted publishing
+    env:
+      DIR: ${{ needs.guard.outputs.dir }}
+      CARGO_TARGET_DIR: ${{ github.workspace }}/../cargo-target
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+      # cargo publish packs the source itself. --no-verify skips the compile, so no build script runs here.
+      - name: Pack again and compare with the build
+        shell: nix develop .#rust -c bash -euo pipefail {0}
+        run: |
+          cargo package --locked --no-verify --manifest-path "$DIR/Cargo.toml"
+          for crate in dist/*.crate; do cmp "$crate" "$CARGO_TARGET_DIR/package/$(basename "$crate")"; done
+      - uses: rust-lang/crates-io-auth-action@63a7064947ceca9989005e118db3a5fecdc9259f # v1.0.0
+        id: auth
+      - shell: nix develop .#rust -c bash -euo pipefail {0}
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: cargo publish --locked --no-verify --manifest-path "$DIR/Cargo.toml"
+
+  publish-rubygems:
+    name: Publish (RubyGems)
+    needs: [guard, build, attest]
+    if: needs.guard.outputs.registry == 'rubygems'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write # RubyGems trusted publishing
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+      # owner is needed only for the first push through a pending trusted publisher; empty means not set.
+      - uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
+        with:
+          owner: ${{ vars.RUBYGEMS_OWNER_ID }}
+      - shell: nix develop .#ruby -c bash -euo pipefail {0}
+        run: for gem in dist/*.gem; do gem push "$gem"; done
+
+  publish-nuget:
+    name: Publish (NuGet)
+    needs: [guard, build, attest]
+    if: needs.guard.outputs.registry == 'nuget'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write # NuGet trusted publishing
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+      - id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - shell: nix develop .#csharp -c bash -euo pipefail {0}
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push dist/*.nupkg --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json
+
+  publish-maven:
+    name: Publish (Maven Central)
+    needs: [guard, build, attest]
+    if: needs.guard.outputs.registry == 'maven'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+    env:
+      NAME: ${{ needs.guard.outputs.id }}-${{ needs.guard.outputs.version }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+      # A rerun after Central published these exact files ends here, green. repo1 answers per file: 404 means not
+      # published, 200 must hold our SHA-1, and anything else fails rather than guess.
+      - name: Stop if these files are already on Maven Central
+        id: central
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(cd dist && find . -type f | sed 's|^\./||' | sort)
+          if ! printf '%s\n' "${files[@]}" | grep -v '/parent-' | grep -q '\.pom$'; then
+            echo "::error::The bundle has no package pom."
+            exit 1
+          fi
+          found=() missing=()
+          for file in "${files[@]}"; do
+            code=$(curl -sS --max-time 30 -o "$RUNNER_TEMP/remote.sha1" -w '%{http_code}' \
+              "https://repo1.maven.org/maven2/$file.sha1") || code=000
+            case "$code" in
+              404) missing+=("$file") ;;
+              200)
+                if [ "$(cut -d' ' -f1 "$RUNNER_TEMP/remote.sha1")" != "$(sha1sum "dist/$file" | cut -d' ' -f1)" ]; then
+                  echo "::error::$file is on Maven Central with different content. This version was published from other files."
+                  exit 1
+                fi
+                found+=("$file") ;;
+              *)
+                echo "::error::repo1.maven.org answered $code for $file.sha1. Not guessing; rerun later."
+                exit 1 ;;
+            esac
+          done
+          if [ "${#missing[@]}" -eq 0 ]; then
+            echo "::notice::$NAME is already on Maven Central with the same files; nothing to upload."
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          elif [ "${#found[@]}" -gt 0 ]; then
+            echo "::error::Only part of $NAME is on repo1 (missing: ${missing[*]}). Central may still be syncing: rerun later; if it persists, check the Central Portal."
+            exit 1
+          fi
+      - name: Sign and checksum every file
+        if: steps.central.outputs.published != 'true'
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          export GNUPGHOME="$RUNNER_TEMP/gnupg"
+          mkdir -m 700 "$GNUPGHOME"
+          trap 'gpgconf --kill gpg-agent; rm -rf "$GNUPGHOME"' EXIT
+          printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --quiet --import
+          mapfile -d '' files < <(find dist -type f -print0)
+          for file in "${files[@]}"; do
+            printf '%s' "$MAVEN_GPG_PASSPHRASE" |
+              gpg --batch --pinentry-mode loopback --passphrase-fd 0 --armor --detach-sign "$file"
+            md5sum "$file" | cut -d' ' -f1 > "$file.md5"
+            sha1sum "$file" | cut -d' ' -f1 > "$file.sha1"
+          done
+          (cd dist && zip -qr "$RUNNER_TEMP/bundle.zip" .)
+      # The Central Portal publisher API (central.sonatype.org/publish/publish-portal-api). One bundle is one
+      # deployment, so the parent pom and core publish together or not at all. A failed status call is not a
+      # failed deployment: it counts as UNKNOWN and polling goes on, up to 15 minutes.
+      - name: Upload the bundle and wait for Central
+        if: steps.central.outputs.published != 'true'
+        env:
+          MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+        run: |
+          set -euo pipefail
+          auth="Authorization: Bearer $(printf '%s:%s' "$MAVEN_CENTRAL_USERNAME" "$MAVEN_CENTRAL_PASSWORD" | base64 -w0)"
+          api=https://central.sonatype.com/api/v1/publisher
+          id=$(curl -fsS --max-time 600 -H "$auth" -F "bundle=@$RUNNER_TEMP/bundle.zip" \
+            "$api/upload?publishingType=AUTOMATIC&name=$NAME")
+          echo "deployment $id"
+          state=UNKNOWN
+          for _ in $(seq 90); do
+            sleep 10
+            status=$(curl -fsS --max-time 30 -X POST -H "$auth" "$api/status?id=$id") || status='{}'
+            state=$(jq -r '.deploymentState // "UNKNOWN"' <<<"$status" 2>/dev/null) || state=UNKNOWN
+            echo "$state"
+            case "$state" in
+              PUBLISHING | PUBLISHED) exit 0 ;;
+              FAILED)
+                jq -c '.errors' <<<"$status"
+                echo "::error::Central refused deployment $id. If it says the version exists, it is already published."
+                exit 1 ;;
+            esac
+          done
+          echo "::error::Deployment $id was still $state after 15 minutes. Check it in the Central Portal before a rerun."
+          exit 1
+
+  publish-pub:
+    name: Publish (pub.dev)
+    needs: [guard, build]
+    if: needs.guard.outputs.registry == 'pub'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write # pub.dev automated publishing
+    env:
+      DIR: ${{ needs.guard.outputs.dir }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Exports the pub.dev OIDC token as PUB_TOKEN. The version matches the flake's Dart.
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
+        with:
+          sdk: 3.14.3
+          cache: false
+      # The build job ran the dry run on this source. pub packs it again here and runs no package code.
+      - run: cp -R "$DIR" "$RUNNER_TEMP/pub" && cd "$RUNNER_TEMP/pub" && dart pub publish --force
+
+  publish-hex:
+    name: Publish (Hex)
+    needs: [guard, build, attest]
+    if: needs.guard.outputs.registry == 'hex'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write # Hex workload identity
+    env:
+      DIR: ${{ needs.guard.outputs.dir }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+      # mix hex.publish packs the source itself. MIX_ENV=prod with no deps fetched: nothing compiles and no
+      # dependency code runs. With no HEX_API_KEY set, Hex exchanges the job's OIDC token (hex.pm/docs/workload-identity).
+      - shell: nix develop .#elixir -c bash -euo pipefail {0}
+        env:
+          MIX_ENV: prod
+        run: |
+          mix local.hex 2.8.0 --force
+          cd "$DIR"
+          mix hex.build -o "$RUNNER_TEMP/check.tar"
+          cmp "$RUNNER_TEMP/check.tar" "$GITHUB_WORKSPACE"/dist/*.tar
+          mix hex.publish package --yes
+
+  publish-packagist:
+    name: Publish (Packagist mirror)
+    needs: guard
+    if: needs.guard.outputs.registry == 'packagist'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+    env:
+      ID: ${{ needs.guard.outputs.id }}
+      DIR: ${{ needs.guard.outputs.dir }}
+      VERSION: ${{ needs.guard.outputs.version }}
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Packagist reads a repo whose root holds composer.json. Each release is one commit on the mirror's main,
+      # holding the package folder as its root. The core tree drops apis/, which is its own package.
+      - name: Push the package tree to the mirror
+        env:
+          MIRROR_TOKEN: ${{ secrets.PHP_MIRROR_TOKEN }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          set -euo pipefail
+          mirror="https://github.com/brasil-interface/$ID.git"
+          tree=$(git rev-parse "HEAD:$DIR")
+          if [ "$ID" = php ]; then tree=$(git ls-tree "$tree" | grep -v $'\tapis$' | git mktree); fi
+          git cat-file -e "$tree:composer.json"
+          parent=$(git ls-remote "$mirror" refs/heads/main | cut -f1)
+          if [ -n "$parent" ]; then git fetch -q --depth=1 "$mirror" "$parent"; fi
+          commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "$ID $VERSION from $GITHUB_SHA")
+          auth=$(printf 'x-access-token:%s' "$MIRROR_TOKEN" | base64 -w0)
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" push --atomic "$mirror" \
+            "$commit:refs/heads/main" "$commit:refs/tags/v$VERSION"
