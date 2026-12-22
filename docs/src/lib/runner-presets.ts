@@ -215,6 +215,23 @@ export function getPresets(domain: string, op: string, locale: Locale = 'pt-BR')
     ],
     'nfseKey.parse': [{ label: '35503082299999999000191000000000012326100000045674', patch: { value: '35503082299999999000191000000000012326100000045674' } }],
     'nfseKey.getInfo': [{ label: '35503082299999999000191000000000012326100000045674', patch: { value: '35503082299999999000191000000000012326100000045674' } }],
+    'cfop.isValid': [
+      { label: '5.102', patch: { value: '5.102' } },
+      { label: '5.900', patch: { value: '5.900' } },
+    ],
+    'cfop.format': [{ label: '5102', patch: { value: '5102' } }],
+    'cfop.parse': [{ label: '5.102', patch: { value: '5.102' } }],
+    'cfop.get': [{ label: '1.101', patch: { value: '1.101' } }],
+    'cest.format': [{ label: '0100100', patch: { value: '0100100' } }],
+    'cest.parse': [{ label: '01.001.00', patch: { value: '01.001.00' } }],
+    'cst.isValid': [
+      { label: '102', patch: { value: '102' } },
+      { label: '052', patch: { value: '052' } },
+    ],
+    'csosn.isValid': [
+      { label: '101', patch: { value: '101' } },
+      { label: '104', patch: { value: '104' } },
+    ],
     'cep.isValid': [
       { label: '01310-100', patch: { value: '01310-100' } },
       { label: '1310100', patch: { value: '1310100' } },

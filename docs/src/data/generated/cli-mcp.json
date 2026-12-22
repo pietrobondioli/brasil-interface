@@ -347,6 +347,144 @@
       ]
     },
     {
+      "id": "cest.format",
+      "domain": "cest",
+      "op": "format",
+      "slug": "cest/format",
+      "cliDomain": "cest",
+      "cliOp": "format",
+      "usage": "brasili cest format <value>",
+      "summary": {
+        "pt-BR": "Formata como SS.III.SS.",
+        "en": "Formats as SS.III.SS."
+      },
+      "package": "core",
+      "kind": "format",
+      "mcpTool": "format",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cest.parse",
+      "domain": "cest",
+      "op": "parse",
+      "slug": "cest/parse",
+      "cliDomain": "cest",
+      "cliOp": "parse",
+      "usage": "brasili cest parse <value>",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de 7 dígitos.",
+        "en": "Returns the 7-digit canonical form."
+      },
+      "package": "core",
+      "kind": "parse",
+      "mcpTool": "parse",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cfop.isValid",
+      "domain": "cfop",
+      "op": "isValid",
+      "slug": "cfop/isvalid",
+      "cliDomain": "cfop",
+      "cliOp": "is-valid",
+      "usage": "brasili cfop is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é um dos 619 códigos do CFOP.",
+        "en": "Tells whether the value is one of the 619 CFOP codes."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cfop.format",
+      "domain": "cfop",
+      "op": "format",
+      "slug": "cfop/format",
+      "cliDomain": "cfop",
+      "cliOp": "format",
+      "usage": "brasili cfop format <value>",
+      "summary": {
+        "pt-BR": "Formata como X.XXX.",
+        "en": "Formats as X.XXX."
+      },
+      "package": "core",
+      "kind": "format",
+      "mcpTool": "format",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cfop.parse",
+      "domain": "cfop",
+      "op": "parse",
+      "slug": "cfop/parse",
+      "cliDomain": "cfop",
+      "cliOp": "parse",
+      "usage": "brasili cfop parse <value>",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de 4 dígitos.",
+        "en": "Returns the 4-digit canonical form."
+      },
+      "package": "core",
+      "kind": "parse",
+      "mcpTool": "parse",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cfop.get",
+      "domain": "cfop",
+      "op": "get",
+      "slug": "cfop/get",
+      "cliDomain": "cfop",
+      "cliOp": "get",
+      "usage": "brasili cfop get <value>",
+      "summary": {
+        "pt-BR": "Registro do código CFOP: forma X.XXX, descrição em vigor, sentido (entrada ou saída) e destino. none se a chave não é um dos 619 códigos.",
+        "en": "CFOP code record: X.XXX form, wording in force, direction (in or out) and destination. none if the key is not one of the 619 codes."
+      },
+      "package": "core",
+      "kind": "lookup",
+      "mcpTool": "lookup",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
       "id": "cnh.isValid",
       "domain": "cnh",
       "op": "isValid",
@@ -695,6 +833,52 @@
       "package": "core",
       "kind": "inspect",
       "mcpTool": "inspect",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "csosn.isValid",
+      "domain": "csosn",
+      "op": "isValid",
+      "slug": "csosn/isvalid",
+      "cliDomain": "csosn",
+      "cliOp": "is-valid",
+      "usage": "brasili csosn is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é um dos 10 códigos CSOSN do Anexo III-A.",
+        "en": "Tells whether the value is one of the 10 CSOSN codes of Annex III-A."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "cst.isValid",
+      "domain": "cst",
+      "op": "isValid",
+      "slug": "cst/isvalid",
+      "cliDomain": "cst",
+      "cliOp": "is-valid",
+      "usage": "brasili cst is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é um CST do ICMS válido: origem da Tabela A e tributação da Tabela B em vigor.",
+        "en": "Tells whether the value is a valid ICMS CST: an origin from Table A and a taxation from Table B in force."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
       "params": [
         {
           "name": "value",
@@ -2146,6 +2330,12 @@
           "slug": "cep/isvalid"
         },
         {
+          "id": "cfop.isValid",
+          "domain": "cfop",
+          "op": "isValid",
+          "slug": "cfop/isvalid"
+        },
+        {
           "id": "cnh.isValid",
           "domain": "cnh",
           "op": "isValid",
@@ -2168,6 +2358,18 @@
           "domain": "cpf",
           "op": "isValid",
           "slug": "cpf/isvalid"
+        },
+        {
+          "id": "csosn.isValid",
+          "domain": "csosn",
+          "op": "isValid",
+          "slug": "csosn/isvalid"
+        },
+        {
+          "id": "cst.isValid",
+          "domain": "cst",
+          "op": "isValid",
+          "slug": "cst/isvalid"
         },
         {
           "id": "date.isHoliday",
@@ -2276,6 +2478,18 @@
           "slug": "cep/format"
         },
         {
+          "id": "cest.format",
+          "domain": "cest",
+          "op": "format",
+          "slug": "cest/format"
+        },
+        {
+          "id": "cfop.format",
+          "domain": "cfop",
+          "op": "format",
+          "slug": "cfop/format"
+        },
+        {
           "id": "cno.format",
           "domain": "cno",
           "op": "format",
@@ -2368,6 +2582,18 @@
           "domain": "cei",
           "op": "parse",
           "slug": "cei/parse"
+        },
+        {
+          "id": "cest.parse",
+          "domain": "cest",
+          "op": "parse",
+          "slug": "cest/parse"
+        },
+        {
+          "id": "cfop.parse",
+          "domain": "cfop",
+          "op": "parse",
+          "slug": "cfop/parse"
         },
         {
           "id": "cnh.parse",
@@ -2567,6 +2793,12 @@
       "requiresNetwork": false,
       "strippedOptions": [],
       "functions": [
+        {
+          "id": "cfop.get",
+          "domain": "cfop",
+          "op": "get",
+          "slug": "cfop/get"
+        },
         {
           "id": "date.getHolidays",
           "domain": "date",

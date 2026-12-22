@@ -1,0 +1,5 @@
+module BrasilInterface
+  module Csosn
+    def self?.valid?: (value) -> bool
+  end
+end

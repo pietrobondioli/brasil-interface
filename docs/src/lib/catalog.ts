@@ -168,10 +168,14 @@ const DOMAIN_TITLE_ES: Record<string, string> = {
   caepf: 'CAEPF',
   cei: 'CEI',
   cep: 'CEP',
+  cest: 'CEST (especificador de sustitución tributaria)',
+  cfop: 'CFOP (código fiscal de operaciones)',
   cno: 'CNO',
   cnh: 'CNH (licencia de conducir)',
   cnpj: 'CNPJ',
   cpf: 'CPF',
+  csosn: 'CSOSN (Simples Nacional)',
+  cst: 'CST del ICMS',
   currency: 'Moneda',
   date: 'Fechas y feriados',
   email: 'Correo electrónico',
@@ -264,7 +268,7 @@ export const CATEGORY_GROUPS: {
   {
     id: 'documents',
     label: { 'pt-BR': 'Documentos', en: 'Documents', es: 'Documentos' },
-    domains: ['cpf', 'cnpj', 'pis', 'cnh', 'voterId', 'renavam', 'ie', 'licensePlate', 'caepf', 'cei', 'cno', 'rg', 'nfeKey', 'nfseKey'],
+    domains: ['cpf', 'cnpj', 'pis', 'cnh', 'voterId', 'renavam', 'ie', 'licensePlate', 'caepf', 'cei', 'cno', 'rg', 'nfeKey', 'nfseKey', 'cfop', 'cest', 'cst', 'csosn'],
   },
   {
     id: 'payments',

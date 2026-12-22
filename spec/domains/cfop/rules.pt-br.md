@@ -1,6 +1,6 @@
 # CFOP (`cfop`)
 
-> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `cfop.format` (official, read, ainda sem contrato), `cfop.get` (official, read, ainda sem contrato), `cfop.isValid` (official, read, ainda sem contrato), `cfop.parse` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `cfop.format` (official, read), `cfop.get` (official, read), `cfop.isValid` (official, read), `cfop.parse` (official, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

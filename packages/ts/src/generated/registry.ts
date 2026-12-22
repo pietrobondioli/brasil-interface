@@ -3,10 +3,14 @@ import * as boleto from "../domains/boleto.js";
 import * as caepf from "../domains/caepf.js";
 import * as cei from "../domains/cei.js";
 import * as cep from "../domains/cep.js";
+import * as cest from "../domains/cest.js";
+import * as cfop from "../domains/cfop.js";
 import * as cnh from "../domains/cnh.js";
 import * as cno from "../domains/cno.js";
 import * as cnpj from "../domains/cnpj.js";
 import * as cpf from "../domains/cpf.js";
+import * as csosn from "../domains/csosn.js";
+import * as cst from "../domains/cst.js";
 import * as currency from "../domains/currency.js";
 import * as date from "../domains/date.js";
 import * as email from "../domains/email.js";
@@ -78,6 +82,30 @@ export const registry: Readonly<Record<string, Entry>> = {
     options: ["formatted"],
     call: (_a, o) => cep.generate(o as cep.GenerateOptions),
   },
+  "cest.format": {
+    options: [],
+    call: (a) => cest.format(a[0] as string),
+  },
+  "cest.parse": {
+    options: [],
+    call: (a) => cest.parse(a[0] as string),
+  },
+  "cfop.isValid": {
+    options: [],
+    call: (a) => cfop.isValid(a[0] as string),
+  },
+  "cfop.format": {
+    options: [],
+    call: (a) => cfop.format(a[0] as string),
+  },
+  "cfop.parse": {
+    options: [],
+    call: (a) => cfop.parse(a[0] as string),
+  },
+  "cfop.get": {
+    options: [],
+    call: (a) => cfop.get(a[0] as string),
+  },
   "cnh.isValid": {
     options: [],
     call: (a) => cnh.isValid(a[0] as string),
@@ -137,6 +165,14 @@ export const registry: Readonly<Record<string, Entry>> = {
   "cpf.getInfo": {
     options: [],
     call: (a) => cpf.getInfo(a[0] as string),
+  },
+  "csosn.isValid": {
+    options: [],
+    call: (a) => csosn.isValid(a[0] as string),
+  },
+  "cst.isValid": {
+    options: [],
+    call: (a) => cst.isValid(a[0] as string),
   },
   "currency.format": {
     options: [],

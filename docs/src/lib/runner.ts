@@ -11,7 +11,22 @@ import * as pis from '@brasil-interface/core/pis';
 import * as pixCode from '@brasil-interface/core/pix-code';
 import * as renavam from '@brasil-interface/core/renavam';
 import * as voterId from '@brasil-interface/core/voter-id';
-import { BrasilInterfaceError, caepf, cei, cep, cno, email, licensePlate, nfeKey, nfseKey, rg } from '@brasil-interface/core';
+import {
+  BrasilInterfaceError,
+  caepf,
+  cei,
+  cep,
+  cest,
+  cfop,
+  cno,
+  csosn,
+  cst,
+  email,
+  licensePlate,
+  nfeKey,
+  nfseKey,
+  rg,
+} from '@brasil-interface/core';
 
 export interface RunInput {
   value: string;
@@ -58,6 +73,10 @@ export const OFFLINE_DOMAINS = new Set([
   'rg',
   'nfeKey',
   'nfseKey',
+  'cfop',
+  'cest',
+  'cst',
+  'csosn',
 ]);
 
 async function runCore(domain: string, op: string, i: RunInput): Promise<unknown> {
@@ -206,6 +225,22 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       return nfseKey.parse(i.value);
     case 'nfseKey.getInfo':
       return nfseKey.getInfo(i.value);
+    case 'cfop.isValid':
+      return cfop.isValid(i.value);
+    case 'cfop.format':
+      return cfop.format(i.value);
+    case 'cfop.parse':
+      return cfop.parse(i.value);
+    case 'cfop.get':
+      return cfop.get(i.value);
+    case 'cest.format':
+      return cest.format(i.value);
+    case 'cest.parse':
+      return cest.parse(i.value);
+    case 'cst.isValid':
+      return cst.isValid(i.value);
+    case 'csosn.isValid':
+      return csosn.isValid(i.value);
     case 'cep.isValid':
       return cep.isValid(i.value);
     case 'cep.format':

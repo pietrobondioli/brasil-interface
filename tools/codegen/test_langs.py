@@ -3,7 +3,7 @@
 import pytest
 
 from tools.codegen import model
-from tools.codegen.langs import _docs_snippets, docs, rust, rust_cli, ts
+from tools.codegen.langs import _docs_snippets, dart, docs, rust, rust_cli, ts
 
 
 def make_fn(
@@ -149,3 +149,11 @@ def test_docs_snippet_helpers_cover_fallback_branches() -> None:
 def test_rust_cli_bool_option_defaulting_true_reads_flag_or() -> None:
     lines = rust_cli.option_value("demo", make_fn(), model.Option("checkDigit", "bool", default=True))
     assert lines == ['let check_digit = request.flag_or("checkDigit", true)?;']
+
+
+def test_table_lines_split_a_long_cell_into_adjacent_literals() -> None:
+    long = "Compra para industrialização de mercadoria recebida anteriormente em consignação industrial."
+    table = model.RowTable("demo.R1", ["code", "name"], [["1", long]], large=False)
+    lines = dart.table_lines(make_domain([]), "codes", table)
+    assert "    'Compra para industrialização de mercadoria recebida anteriormente em '" in lines
+    assert "        'consignação industrial.'," in lines

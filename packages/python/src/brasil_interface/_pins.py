@@ -9,10 +9,14 @@ from brasil_interface import (
     caepf,
     cei,
     cep,
+    cest,
+    cfop,
     cnh,
     cno,
     cnpj,
     cpf,
+    csosn,
+    cst,
     currency,
     date,
     email,
@@ -161,6 +165,72 @@ class PinCepGenerate(Protocol):
 
 
 pin_cep_generate: PinCepGenerate = cep.generate
+
+
+class PinCestFormat(Protocol):
+    """Signature of cest.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cest_format: PinCestFormat = cest.format
+
+
+class PinCestParse(Protocol):
+    """Signature of cest.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cest_parse: PinCestParse = cest.parse
+
+
+class PinCfopIsValid(Protocol):
+    """Signature of cfop.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_cfop_is_valid: PinCfopIsValid = cfop.is_valid
+
+
+class PinCfopFormat(Protocol):
+    """Signature of cfop.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cfop_format: PinCfopFormat = cfop.format
+
+
+class PinCfopParse(Protocol):
+    """Signature of cfop.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cfop_parse: PinCfopParse = cfop.parse
+
+
+class PinCfopGet(Protocol):
+    """Signature of cfop.get. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> cfop.CfopInfo | None:
+        """Call the function."""
+        ...
+
+
+pin_cfop_get: PinCfopGet = cfop.get
 
 
 class PinCnhIsValid(Protocol):
@@ -326,6 +396,28 @@ class PinCpfGetInfo(Protocol):
 
 
 pin_cpf_get_info: PinCpfGetInfo = cpf.get_info
+
+
+class PinCsosnIsValid(Protocol):
+    """Signature of csosn.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_csosn_is_valid: PinCsosnIsValid = csosn.is_valid
+
+
+class PinCstIsValid(Protocol):
+    """Signature of cst.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_cst_is_valid: PinCstIsValid = cst.is_valid
 
 
 class PinCurrencyFormat(Protocol):

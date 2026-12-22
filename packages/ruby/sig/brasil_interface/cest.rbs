@@ -1,0 +1,6 @@
+module BrasilInterface
+  module Cest
+    def self?.format: (value) -> String
+    def self?.parse: (value) -> String
+  end
+end
