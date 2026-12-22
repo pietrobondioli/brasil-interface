@@ -40,5 +40,8 @@ module BrasilInterface
       dv2 = Digits.mod11(Digits.weighted_sum(s[0, 13].to_s, W2))
       dv1 == Digits.char_value(s[12].to_s) && dv2 == Digits.char_value(s[13].to_s)
     end
+
+    private_class_method :check_digits_ok?
+    private_constant :SHAPE, :MASK
   end
 end

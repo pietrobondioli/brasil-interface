@@ -1,0 +1,14 @@
+module BrasilInterface
+  module BrDate
+    private def self.rows_for: (String fn, untyped uf) -> Array[Array[String?]]
+    private def rows_for: (String fn, untyped uf) -> Array[Array[String?]]
+    private def self.date_of: (Array[String?] row, Integer year) -> String?
+    private def date_of: (Array[String?] row, Integer year) -> String?
+    private def self.day_of_rule: (String rule, Integer year) -> Integer
+    private def day_of_rule: (String rule, Integer year) -> Integer
+    private def self.easter: (Integer year) -> Integer
+    private def easter: (Integer year) -> Integer
+    private def self.day_in: (Integer year, Integer month, Integer day) -> Integer
+    private def day_in: (Integer year, Integer month, Integer day) -> Integer
+  end
+end

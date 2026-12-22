@@ -1,0 +1,17 @@
+module BrasilInterface
+  module Currency
+    private def self.amount_of: (String fn, value value) -> [String, String]
+    private def amount_of: (String fn, value value) -> [String, String]
+    private def self.small_words: (Integer n, Symbol | String fourteen) -> String
+    private def small_words: (Integer n, Symbol | String fourteen) -> String
+    private def self.whole_words: (String whole, Symbol | String fourteen) -> String
+    private def whole_words: (String whole, Symbol | String fourteen) -> String
+    UNITS: Array[String]
+    TENS: Array[String]
+    HUNDREDS: Array[String]
+    CLASSES: Array[Array[String]]
+    MAX_DIGITS: Integer
+    AMOUNT: Regexp
+    THOUSANDS: Regexp
+  end
+end

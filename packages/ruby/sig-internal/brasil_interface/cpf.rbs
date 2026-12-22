@@ -1,0 +1,14 @@
+module BrasilInterface
+  module Cpf
+    private def self.valid_digits?: (String s) -> bool
+    private def valid_digits?: (String s) -> bool
+    private def self.check_digits_ok?: (String s) -> bool
+    private def check_digits_ok?: (String s) -> bool
+    private def self.build: () -> String
+    private def build: () -> String
+    SHAPE: Normalise::Shape
+    MASK: String
+    W1: Array[Integer]
+    W2: Array[Integer]
+  end
+end

@@ -4,7 +4,7 @@ module BrasilInterface
   # The one error type of the apis package (C-ERR-2, C-ERR-4). `function` is the spec id, e.g. "ibge.listStates".
   # `rule` is nil: nothing fills it yet. `field` names the argument, option or record field that is wrong on
   # invalid_argument, and is nil for the other kinds. `retry_after` is the seconds a rate_limited reply asked to wait.
-  class ApiError < ArgumentError
+  class ApiError < StandardError
     attr_reader :kind, :function, :rule, :field, :retry_after
 
     def initialize(kind, function, message, field: nil, retry_after: nil)

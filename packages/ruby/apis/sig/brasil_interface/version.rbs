@@ -1,0 +1,5 @@
+module BrasilInterface
+  module Apis
+    SPEC_VERSION: String
+  end
+end

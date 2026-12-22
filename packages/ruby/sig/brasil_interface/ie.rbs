@@ -1,17 +1,10 @@
 module BrasilInterface
   module Ie
-    SHAPE: Normalise::Shape
-    COMMERCIAL_LENGTH: Integer
-    COMMERCIAL_MASK: String
-    RURAL_MASK: String
     W1: Array[Integer]
     W2: Array[Integer]
 
     def self?.valid?: (value value, value uf, ?mode: value) -> bool
     def self?.format: (value value, value uf) -> String
     def self?.parse: (value value, value uf) -> String
-    def self?.require_supported: (String fn, value uf) -> void
-    def self?.check_digits_ok?: (String s) -> bool
-    def self?.digit: (String chars, Array[Integer] weights) -> Integer
   end
 end

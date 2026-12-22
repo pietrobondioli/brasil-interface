@@ -37,5 +37,8 @@ module BrasilInterface
     def fold(name)
       Normalise.collapse(name).to_s.tr("A-Z", "a-z").each_char.map { |c| BASE.fetch(c, c) }.join
     end
+
+    private_class_method :fold
+    private_constant :CODE, :ACCENTS, :BASE
   end
 end

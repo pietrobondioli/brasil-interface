@@ -1,0 +1,13 @@
+module BrasilInterface
+  module VoterId
+    private def self.accepted: (Integer total, String uf, Symbol mode) -> Array[Integer]
+    private def accepted: (Integer total, String uf, Symbol mode) -> Array[Integer]
+    private def self.checks_ok?: (String s, Symbol mode) -> bool
+    private def checks_ok?: (String s, Symbol mode) -> bool
+    SHAPE: Normalise::Shape
+    UF_CODES: Hash[String, String]
+    SP_MG: Array[String]
+    W1: Array[Integer]
+    W2: Array[Integer]
+  end
+end

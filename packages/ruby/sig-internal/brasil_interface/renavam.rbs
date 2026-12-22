@@ -1,0 +1,11 @@
+module BrasilInterface
+  module Renavam
+    private def self.padded: (value) -> String?
+    private def padded: (value) -> String?
+    private def self.check_digit: (String base) -> Integer
+    private def check_digit: (String base) -> Integer
+    SHAPE: Normalise::Shape
+    W: Array[Integer]
+    FULL_LENGTH: Integer
+  end
+end

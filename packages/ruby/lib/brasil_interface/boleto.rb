@@ -146,5 +146,8 @@ module BrasilInterface
         amount: is_amount ? amount_of(value) : nil, free_field: barcode[company_end..].to_s, segment:, value_type:,
         reference: is_amount ? nil : value, company_id: barcode[15, company_end - 15].to_s)
     end
+
+    private_class_method :read, :barcode_of, :mod10, :cyclic_sum, :parts_ok?, :amount_of, :failure, :due_date, :window_start, :slip_info
+    private_constant :SHAPE, :BARCODE, :BANK_LINE, :SLIP_LINE, :BANK_FIELDS, :LEADING_ZEROS, :SLIP_BLOCKS, :BASE, :RESTART, :CYCLE
   end
 end

@@ -49,5 +49,8 @@ module BrasilInterface
     def digit(chars, weights)
       (Digits.weighted_sum(chars[0, weights.length].to_s, weights) % 11) % 10
     end
+
+    private_class_method :require_supported, :check_digits_ok?, :digit
+    private_constant :SHAPE, :COMMERCIAL_LENGTH, :COMMERCIAL_MASK, :RURAL_MASK
   end
 end

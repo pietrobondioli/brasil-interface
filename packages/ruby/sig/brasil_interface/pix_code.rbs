@@ -23,30 +23,9 @@ module BrasilInterface
       def self.new: (pix_key: String?, url: String?, description: String?, amount: String?, txid: String, merchant_name: String, merchant_city: String) -> instance
     end
 
-    MAX_CHARS: Integer
-    GUI: String
-    NO_TXID: String
-    MAX_TEMPLATE: Integer
-    CRC_LENGTH: Integer
-    PRINTABLE: Regexp
-    FIELD: Regexp
-    AMOUNT: Regexp
-    ROOT: Hash[String, Regexp]
-    REQUIRED: Array[String]
-    PIX: Hash[String, Regexp]
-    INPUT: Hash[Symbol, Regexp]
-    OPTIONAL: Array[Symbol]
 
     def self?.valid?: (value value) -> bool
     def self?.get_info: (value value) -> PixCodeInfo
     def self?.build: (untyped fields) -> String
-    def self?.read: (value value) -> [PixCodeInfo, bool]?
-    def self?.fields_of: (String text) -> Hash[String, String]?
-    def self?.fields_match?: (Hash[String, String] fields, Hash[String, Regexp] rules) -> bool
-    def self?.pix_template: (Hash[String, String] root) -> Hash[String, String]?
-    def self?.check_fields: (untyped fields) -> void
-    def self?.bad_field: (String field) -> Error
-    def self?.tlv: (String id, String value) -> String
-    def self?.crc16: (String text) -> String
   end
 end

@@ -1,0 +1,34 @@
+module BrasilInterface
+  module Boleto
+    private def self.read: (value value) -> Reading?
+    private def read: (value value) -> Reading?
+    private def self.barcode_of: (String s) -> String
+    private def barcode_of: (String s) -> String
+    private def self.mod10: (String s) -> Integer
+    private def mod10: (String s) -> Integer
+    private def self.cyclic_sum: (String s) -> Integer
+    private def cyclic_sum: (String s) -> Integer
+    private def self.parts_ok?: (Array[String] parts, ^(String) -> Integer check) -> bool
+    private def parts_ok?: (Array[String] parts, ^(String) -> Integer check) -> bool
+    private def self.amount_of: (String cents) -> String
+    private def amount_of: (String cents) -> String
+    private def self.failure: (:invalid_input | :invalid_check_digit | :unsupported kind, String message) -> Error
+    private def failure: (:invalid_input | :invalid_check_digit | :unsupported kind, String message) -> Error
+    private def self.due_date: (Integer factor, Integer from) -> String?
+    private def due_date: (Integer factor, Integer from) -> String?
+    private def self.window_start: (value as_of) -> Integer
+    private def window_start: (value as_of) -> Integer
+    private def self.slip_info: (String barcode) -> BoletoInfo
+    private def slip_info: (String barcode) -> BoletoInfo
+    SHAPE: Normalise::Shape
+    BARCODE: Normalise::Shape
+    BANK_LINE: Integer
+    SLIP_LINE: Integer
+    BANK_FIELDS: Array[Range[Integer]]
+    LEADING_ZEROS: Regexp
+    SLIP_BLOCKS: Array[Integer]
+    BASE: Integer
+    RESTART: Integer
+    CYCLE: Integer
+  end
+end

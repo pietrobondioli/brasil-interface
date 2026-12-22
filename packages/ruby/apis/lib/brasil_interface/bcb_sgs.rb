@@ -14,9 +14,9 @@ module BrasilInterface
     module_function
 
     # Return the points of series `code` from `start_date` to `end_date`, both included, in date order (R1 to R7).
-    def get_series(code, start_date, end_date, **options)
+    def get_series(code, start_date, end_date, base_url: BASE_URL, timeout: Apis::Http::DEFAULT_TIMEOUT, user_agent: Apis::Http::USER_AGENT)
       fn = "bcbSgs.getSeries"
-      client = Apis::Http.client(fn, BASE_URL, **options)
+      client = Apis::Http.client(fn, BASE_URL, base_url:, timeout:, user_agent:)
       raise ApiError.bad_argument(fn, "code", "code must be 1 or more") unless code.is_a?(Integer) && code.between?(1, MAX_SAFE)
 
       start = day_of(fn, start_date)
@@ -70,5 +70,8 @@ module BrasilInterface
 
       SeriesPoint.new(date:, value: valor)
     end
+
+    private_class_method :day_of, :windows, :brazilian, :window_points, :point_of
+    private_constant :BASE_URL, :REPLY_DATE, :DECIMAL, :MAX_SAFE
   end
 end

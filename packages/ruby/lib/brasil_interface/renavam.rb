@@ -34,5 +34,8 @@ module BrasilInterface
       r = (Digits.weighted_sum(base, W) * 10) % Digits::MODULUS
       (r == Digits::MODULUS - 1) ? 0 : r
     end
+
+    private_class_method :padded, :check_digit
+    private_constant :SHAPE, :W, :FULL_LENGTH
   end
 end

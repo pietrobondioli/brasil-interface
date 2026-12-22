@@ -1,0 +1,11 @@
+module BrasilInterface
+  module Pis
+    private def self.valid_digits?: (String s) -> bool
+    private def valid_digits?: (String s) -> bool
+    private def self.build: () -> String
+    private def build: () -> String
+    SHAPE: Normalise::Shape
+    MASK: String
+    W: Array[Integer]
+  end
+end

@@ -1,11 +1,11 @@
 module BrasilInterface
   class Error < ArgumentError
-    attr_reader kind: Symbol
+    attr_reader kind: :invalid_input | :invalid_check_digit | :invalid_argument | :unsupported | :out_of_range
     attr_reader function: String
     attr_reader rule: String?
     attr_reader field: String?
 
-    def initialize: (Symbol kind, String function, String message, ?field: String?) -> void
+    def initialize: (:invalid_input | :invalid_check_digit | :invalid_argument | :unsupported | :out_of_range kind, String function, String message, ?field: String?) -> void
     def self.bad_argument: (String function, String field, String message) -> Error
   end
 end

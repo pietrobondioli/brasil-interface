@@ -47,5 +47,8 @@ module BrasilInterface
       dv1, dv2 = check_digits(base)
       "#{base}#{dv1}#{dv2}"
     end
+
+    private_class_method :valid_digits?, :check_digits, :build
+    private_constant :SHAPE
   end
 end

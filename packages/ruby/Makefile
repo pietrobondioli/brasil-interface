@@ -18,10 +18,11 @@ install: ## Install exact dependencies from Gemfile.lock into vendor/bundle
 fmt: ## Standard layout cops (format check, writes nothing)
 	bundle exec standardrb --only Layout
 
-lint: ## Standard with the performance cops, Minitest cops, and Steep on lib/ (strict, no suppressions)
+lint: ## Standard with the performance cops, Minitest cops, Steep on lib/ and apis/lib (strict, no suppressions), and RBS validation
 	bundle exec standardrb
 	bundle exec rubocop --only Minitest
 	bundle exec steep check
+	bundle exec rbs -I sig -I sig-internal -I apis/sig -I apis/sig-internal validate
 
 test: ## Minitest unit tests of both gems and the conformance cases, under 100% line and branch coverage (SimpleCov)
 	bundle exec rake test

@@ -1,12 +1,7 @@
 module BrasilInterface
   module Renavam
-    SHAPE: Normalise::Shape
-    W: Array[Integer]
-    FULL_LENGTH: Integer
 
     def self?.valid?: (value) -> bool
     def self?.generate: () -> String
-    def self?.padded: (value) -> String?
-    def self?.check_digit: (String base) -> Integer
   end
 end
