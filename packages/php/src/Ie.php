@@ -22,7 +22,12 @@ final class Ie
     private const W1 = [1, 3, 4, 5, 6, 7, 8, 10];
     private const W2 = [3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2];
 
-    /** `mode` changes nothing for SP (ie.R8). */
+    /**
+     * Whether the value is a state registration of SP with its check digit right. `mode` changes nothing for SP (ie.R8).
+     *
+     * @throws BrasilInterfaceException invalid_argument when `uf` is not one of the 27 codes
+     * @throws BrasilInterfaceException unsupported when `uf` is not SP
+     */
     public static function isValid(mixed $value, mixed $uf, Mode $mode = Mode::Permissive): bool
     {
         self::requireSupported('ie.isValid', $uf);
@@ -31,6 +36,13 @@ final class Ie
         return $s !== null && self::checkDigitsOk($s);
     }
 
+    /**
+     * The SP state registration with its mask.
+     *
+     * @throws BrasilInterfaceException invalid_argument when `uf` is not one of the 27 codes
+     * @throws BrasilInterfaceException unsupported when `uf` is not SP
+     * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
+     */
     public static function format(mixed $value, mixed $uf): string
     {
         self::requireSupported('ie.format', $uf);
@@ -39,6 +51,13 @@ final class Ie
         return Digits::mask(\strlen($s) === 12 ? self::COMMERCIAL_MASK : self::RURAL_MASK, $s);
     }
 
+    /**
+     * The SP state registration, without separators.
+     *
+     * @throws BrasilInterfaceException invalid_argument when `uf` is not one of the 27 codes
+     * @throws BrasilInterfaceException unsupported when `uf` is not SP
+     * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
+     */
     public static function parse(mixed $value, mixed $uf): string
     {
         self::requireSupported('ie.parse', $uf);

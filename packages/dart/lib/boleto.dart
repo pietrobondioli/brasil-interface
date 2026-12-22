@@ -60,6 +60,14 @@ final class BoletoInfo {
 
   /// The company id (`arrecadacao` only).
   final String? companyId;
+
+  @override
+  String toString() =>
+      'BoletoInfo(type: $type, bankCode: $bankCode, '
+      'currency: $currency, dueDate: $dueDate, amount: $amount, '
+      'freeField: $freeField, segment: $segment, '
+      'valueType: $valueType, reference: $reference, '
+      'companyId: $companyId)';
 }
 
 /// A value of the right shape: its 44-digit barcode, and whether its check

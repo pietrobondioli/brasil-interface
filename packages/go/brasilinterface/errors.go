@@ -1,6 +1,3 @@
-// Package brasilinterface holds the one error type of every domain package (conventions C-ERR-3, C-ERR-4).
-//
-// Use errors.As to read the kind and the function, or errors.Is with a sentinel to test the kind.
 package brasilinterface
 
 // Kind is the closed set of error kinds (C-ERR-1).
@@ -34,7 +31,7 @@ func (e *Error) Error() string {
 // Is reports whether target is an *Error of the same kind, so errors.Is(err, ErrInvalidInput) works.
 func (e *Error) Is(target error) bool {
 	t, ok := target.(*Error)
-	return ok && t.Kind == e.Kind
+	return ok && t != nil && e != nil && t.Kind == e.Kind
 }
 
 // Sentinels for errors.Is. They match every error of their kind.

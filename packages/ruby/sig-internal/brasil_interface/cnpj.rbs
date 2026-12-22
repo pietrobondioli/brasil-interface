@@ -1,0 +1,8 @@
+module BrasilInterface
+  module Cnpj
+    private def self.check_digits_ok?: (String s) -> bool
+    private def check_digits_ok?: (String s) -> bool
+    SHAPE: Normalise::Shape
+    MASK: String
+  end
+end

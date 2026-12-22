@@ -20,6 +20,7 @@ final class BcbSgs
      * The points of a series from `startDate` to `endDate`, both included, in date order. Dates are ISO text (C-SIG-10).
      *
      * @return list<SeriesPoint>
+     * @throws BrasilInterfaceApiException invalid_argument or invalid_input for a bad argument, network, timeout, not_found, rate_limited or upstream when the API fails
      */
     public static function getSeries(
         mixed $code,

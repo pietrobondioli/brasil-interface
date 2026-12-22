@@ -22,6 +22,9 @@ final class SeriesPoint {
 
   /// The value, a decimal string. No float, no rounding (bcbSgs.R5).
   final String value;
+
+  @override
+  String toString() => 'SeriesPoint(date: $date, value: $value)';
 }
 
 const String _baseUrl = 'https://api.bcb.gov.br';

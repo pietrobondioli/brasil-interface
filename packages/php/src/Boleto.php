@@ -26,12 +26,19 @@ final class Boleto
     private const SLIP_BLOCKS = [0, 12, 24, 36];
     private const CYCLE = 9000;
 
-    /** The 44-digit barcode, no check digit checked (R15). */
+    /**
+     * The 44-digit barcode of a boleto barcode or payment line.
+     *
+     * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
+     */
     public static function parse(mixed $value): string
     {
         return Normalise::canonicalOrThrow('boleto.parse', $value, self::SEPARATORS, self::BARCODE);
     }
 
+    /**
+     * Whether the value is a boleto barcode or payment line whose check digits match.
+     */
     public static function isValid(mixed $value): bool
     {
         $reading = self::read($value);
@@ -41,6 +48,12 @@ final class Boleto
 
     /**
      * The fields of a barcode or payment line. `asOf` (an ISO date) picks the due-date window (boleto.R19).
+     *
+     * @param string|null $asOf the day the due date is read from, ISO text; today when null
+     * @throws BrasilInterfaceException invalid_input when the value is not a barcode or payment line, or the due-date factor is out of range
+     * @throws BrasilInterfaceException invalid_check_digit when the check digits do not match
+     * @throws BrasilInterfaceException unsupported when the fields belong to bank 988, which is on hold
+     * @throws BrasilInterfaceException invalid_argument when `asOf` is not an ISO date or puts the due date outside years 0001 to 9999
      */
     public static function getInfo(mixed $value, ?string $asOf = null): BoletoInfo
     {

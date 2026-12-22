@@ -40,23 +40,23 @@ class ApisIbgeTest < Minitest::Test
   end
 
   def test_an_argument_is_trimmed_and_checked
-    assert_equal "RR", Ibge.uf_of("f", " rr ")
-    assert_equal "1400100", Ibge.code_of("f", " 1400100 ")
+    assert_equal "RR", Ibge.send(:uf_of, "f", " rr ")
+    assert_equal "1400100", Ibge.send(:code_of, "f", " 1400100 ")
   end
 
   def test_a_uf_that_is_not_one_of_the_27_is_invalid_argument
-    assert_equal :invalid_argument, invalid_argument { Ibge.uf_of("f", "\xFF\xFE".b) }
-    assert_equal :invalid_argument, invalid_argument { Ibge.uf_of("f", "XX") }
+    assert_equal :invalid_argument, invalid_argument { Ibge.send(:uf_of, "f", "\xFF\xFE".b) }
+    assert_equal :invalid_argument, invalid_argument { Ibge.send(:uf_of, "f", "XX") }
   end
 
   def test_a_code_that_is_not_seven_digits_is_invalid_argument
-    assert_equal :invalid_argument, invalid_argument { Ibge.code_of("f", "\xFF".b) }
-    assert_equal :invalid_argument, invalid_argument { Ibge.code_of("f", 1400100) }
+    assert_equal :invalid_argument, invalid_argument { Ibge.send(:code_of, "f", "\xFF".b) }
+    assert_equal :invalid_argument, invalid_argument { Ibge.send(:code_of, "f", 1400100) }
   end
 
   def test_a_reply_that_is_not_a_list_is_upstream
-    assert_equal :upstream, upstream { Ibge.list_of("f", {}) { raise "not reached" } }
-    assert_equal :upstream, upstream { Ibge.one_of("f", 5) { raise "not reached" } }
+    assert_equal :upstream, upstream { Ibge.send(:list_of, "f", {}) { raise "not reached" } }
+    assert_equal :upstream, upstream { Ibge.send(:one_of, "f", 5) { raise "not reached" } }
   end
 
   def invalid_argument(&block)

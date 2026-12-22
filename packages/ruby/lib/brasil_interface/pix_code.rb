@@ -165,5 +165,8 @@ module BrasilInterface
       end
       format("%04X", crc)
     end
+
+    private_class_method :read, :fields_of, :fields_match?, :pix_template, :check_fields, :bad_field, :tlv, :crc16
+    private_constant :MAX_CHARS, :GUI, :NO_TXID, :MAX_TEMPLATE, :CRC_LENGTH, :PRINTABLE, :FIELD, :AMOUNT, :ROOT, :REQUIRED, :PIX, :INPUT, :OPTIONAL
   end
 end

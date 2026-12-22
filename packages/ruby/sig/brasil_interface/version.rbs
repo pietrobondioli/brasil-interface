@@ -1,0 +1,3 @@
+module BrasilInterface
+  SPEC_VERSION: String
+end

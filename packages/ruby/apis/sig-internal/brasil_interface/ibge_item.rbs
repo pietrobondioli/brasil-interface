@@ -1,0 +1,8 @@
+module BrasilInterface
+  module Ibge
+    class Item
+      private def text_of: (untyped value) -> String
+      private def array_of: (untyped value) -> Array[untyped]
+    end
+  end
+end

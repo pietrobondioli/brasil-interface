@@ -19,6 +19,9 @@ final class Cnh
     private const W_DV1 = [9, 8, 7, 6, 5, 4, 3, 2, 1];
     private const W_DV2 = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
+    /**
+     * Whether the value is a CNH with both check digits right.
+     */
     public static function isValid(mixed $value): bool
     {
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN);
@@ -26,11 +29,19 @@ final class Cnh
         return $s !== null && self::valid($s);
     }
 
+    /**
+     * The eleven digits of a CNH, without separators.
+     *
+     * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
+     */
     public static function parse(mixed $value): string
     {
         return Normalise::canonicalOrThrow('cnh.parse', $value, self::SEPARATORS, self::PATTERN);
     }
 
+    /**
+     * A random valid CNH. Test data only.
+     */
     public static function generate(): string
     {
         do {

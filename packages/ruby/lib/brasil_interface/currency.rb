@@ -74,5 +74,8 @@ module BrasilInterface
       end
       padded.end_with?("000000") ? "#{words} de" : words
     end
+
+    private_class_method :amount_of, :small_words, :whole_words
+    private_constant :UNITS, :TENS, :HUNDREDS, :CLASSES, :MAX_DIGITS, :AMOUNT, :THOUSANDS
   end
 end

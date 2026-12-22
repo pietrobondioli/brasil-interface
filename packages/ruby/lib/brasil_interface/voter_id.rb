@@ -68,5 +68,8 @@ module BrasilInterface
       accepted(Digits.weighted_sum(s[0, 8].to_s, W1), uf, mode).include?(Digits.char_value(s[10].to_s)) &&
         accepted(Digits.weighted_sum(s[8, 3].to_s, W2), uf, mode).include?(Digits.char_value(s[11].to_s))
     end
+
+    private_class_method :accepted, :checks_ok?
+    private_constant :SHAPE, :UF_CODES, :SP_MG, :W1, :W2
   end
 end

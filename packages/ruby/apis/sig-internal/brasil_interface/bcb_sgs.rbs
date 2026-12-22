@@ -1,0 +1,18 @@
+module BrasilInterface
+  module BcbSgs
+    private def self.day_of: (String fn, untyped value) -> Integer
+    private def day_of: (String fn, untyped value) -> Integer
+    private def self.windows: (Integer start, Integer finish) -> Array[[Integer, Integer]]
+    private def windows: (Integer start, Integer finish) -> Array[[Integer, Integer]]
+    private def self.brazilian: (Integer day) -> String
+    private def brazilian: (Integer day) -> String
+    private def self.window_points: (Apis::Http::Client client, String path) -> Array[SeriesPoint]
+    private def window_points: (Apis::Http::Client client, String path) -> Array[SeriesPoint]
+    private def self.point_of: (String fn, untyped item) -> SeriesPoint
+    private def point_of: (String fn, untyped item) -> SeriesPoint
+    BASE_URL: String
+    REPLY_DATE: Regexp
+    DECIMAL: Regexp
+    MAX_SAFE: Numeric
+  end
+end

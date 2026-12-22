@@ -14,6 +14,7 @@ defmodule BrasilInterface.PixCode do
 
   defmodule Input do
     @moduledoc "The fields of a static Pix code (pixCode.build)."
+    @enforce_keys [:pix_key, :merchant_name, :merchant_city]
     defstruct [:pix_key, :merchant_name, :merchant_city, :amount, :txid, :description]
 
     @type t :: %__MODULE__{
@@ -28,6 +29,7 @@ defmodule BrasilInterface.PixCode do
 
   defmodule Info do
     @moduledoc "What a static Pix code says (pixCode.getInfo)."
+    @enforce_keys [:txid, :merchant_name, :merchant_city]
     defstruct [:pix_key, :url, :description, :amount, :txid, :merchant_name, :merchant_city]
 
     @type t :: %__MODULE__{

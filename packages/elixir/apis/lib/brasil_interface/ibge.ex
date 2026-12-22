@@ -13,6 +13,7 @@ defmodule BrasilInterface.Ibge do
 
   defmodule Region do
     @moduledoc "A region of Brazil (ibge.R3)."
+    @enforce_keys [:ibge_code, :code, :name]
     defstruct [:ibge_code, :code, :name]
 
     @type t :: %__MODULE__{ibge_code: String.t(), code: String.t(), name: String.t()}
@@ -20,6 +21,7 @@ defmodule BrasilInterface.Ibge do
 
   defmodule State do
     @moduledoc "A UF with its region (ibge.R2)."
+    @enforce_keys [:ibge_code, :uf, :name, :region]
     defstruct [:ibge_code, :uf, :name, :region]
 
     @type t :: %__MODULE__{
@@ -32,6 +34,7 @@ defmodule BrasilInterface.Ibge do
 
   defmodule Municipality do
     @moduledoc "A municipality by its IBGE code (ibge.R4, R5)."
+    @enforce_keys [:ibge_code, :name, :uf]
     defstruct [:ibge_code, :name, :uf]
 
     @type t :: %__MODULE__{ibge_code: String.t(), name: String.t(), uf: String.t()}
@@ -39,6 +42,7 @@ defmodule BrasilInterface.Ibge do
 
   defmodule CnaeSubclass do
     @moduledoc "A CNAE subclass (ibge.R6)."
+    @enforce_keys [:code, :description, :class_code, :observations]
     defstruct [:code, :description, :class_code, :observations]
 
     @type t :: %__MODULE__{
@@ -51,8 +55,11 @@ defmodule BrasilInterface.Ibge do
 
   @base_url "https://servicodados.ibge.gov.br"
 
+  @typedoc "A client option, shared by every network function (C-NET-5)."
+  @type option :: {:base_url, String.t()} | {:timeout, number()} | {:user_agent, String.t()}
+
   @doc "The 27 states and their regions, by UF."
-  @spec list_states(keyword()) :: {:ok, [State.t()]} | {:error, Error.t()}
+  @spec list_states([option()]) :: {:ok, [State.t()]} | {:error, Error.t()}
   def list_states(opts \\ []) do
     fun = "ibge.listStates"
 
@@ -67,7 +74,7 @@ defmodule BrasilInterface.Ibge do
   end
 
   @doc "The five regions, by code."
-  @spec list_regions(keyword()) :: {:ok, [Region.t()]} | {:error, Error.t()}
+  @spec list_regions([option()]) :: {:ok, [Region.t()]} | {:error, Error.t()}
   def list_regions(opts \\ []) do
     fun = "ibge.listRegions"
 
@@ -82,7 +89,7 @@ defmodule BrasilInterface.Ibge do
   end
 
   @doc "The municipalities of a UF, by IBGE code."
-  @spec list_municipalities(term(), keyword()) ::
+  @spec list_municipalities(term(), [option()]) ::
           {:ok, [Municipality.t()]} | {:error, Error.t()}
   def list_municipalities(uf, opts \\ []) do
     fun = "ibge.listMunicipalities"
@@ -99,7 +106,7 @@ defmodule BrasilInterface.Ibge do
   end
 
   @doc "A municipality by its 7-digit IBGE code, or nil when IBGE has none with that code (ibge.R4)."
-  @spec get_municipality(term(), keyword()) ::
+  @spec get_municipality(term(), [option()]) ::
           {:ok, Municipality.t() | nil} | {:error, Error.t()}
   def get_municipality(code, opts \\ []) do
     fun = "ibge.getMunicipality"
@@ -112,7 +119,7 @@ defmodule BrasilInterface.Ibge do
   end
 
   @doc "A CNAE subclass by its 7-digit code, or nil when IBGE has none with that code (ibge.R6)."
-  @spec get_cnae(term(), keyword()) ::
+  @spec get_cnae(term(), [option()]) ::
           {:ok, CnaeSubclass.t() | nil} | {:error, Error.t()}
   def get_cnae(code, opts \\ []) do
     fun = "ibge.getCnae"
@@ -125,7 +132,7 @@ defmodule BrasilInterface.Ibge do
   end
 
   @doc "Like `list_states/1`, raising on error."
-  @spec list_states!(keyword()) :: [State.t()]
+  @spec list_states!([option()]) :: [State.t()]
   def list_states!(opts \\ []) do
     opts
     |> list_states()
@@ -133,7 +140,7 @@ defmodule BrasilInterface.Ibge do
   end
 
   @doc "Like `list_regions/1`, raising on error."
-  @spec list_regions!(keyword()) :: [Region.t()]
+  @spec list_regions!([option()]) :: [Region.t()]
   def list_regions!(opts \\ []) do
     opts
     |> list_regions()
@@ -141,7 +148,7 @@ defmodule BrasilInterface.Ibge do
   end
 
   @doc "Like `list_municipalities/2`, raising on error."
-  @spec list_municipalities!(term(), keyword()) :: [Municipality.t()]
+  @spec list_municipalities!(term(), [option()]) :: [Municipality.t()]
   def list_municipalities!(uf, opts \\ []) do
     uf
     |> list_municipalities(opts)
@@ -149,7 +156,7 @@ defmodule BrasilInterface.Ibge do
   end
 
   @doc "Like `get_municipality/2`, raising on error."
-  @spec get_municipality!(term(), keyword()) :: Municipality.t() | nil
+  @spec get_municipality!(term(), [option()]) :: Municipality.t() | nil
   def get_municipality!(code, opts \\ []) do
     code
     |> get_municipality(opts)
@@ -157,7 +164,7 @@ defmodule BrasilInterface.Ibge do
   end
 
   @doc "Like `get_cnae/2`, raising on error."
-  @spec get_cnae!(term(), keyword()) :: CnaeSubclass.t() | nil
+  @spec get_cnae!(term(), [option()]) :: CnaeSubclass.t() | nil
   def get_cnae!(code, opts \\ []) do
     code
     |> get_cnae(opts)

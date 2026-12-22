@@ -31,62 +31,70 @@ module BrasilInterface
       end
 
       def text(name)
-        Ibge.text_of(@fn, @fields[name])
+        text_of(@fields[name])
       end
 
       def texts(name)
-        Ibge.array_of(@fn, @fields[name]).map { |t| Ibge.text_of(@fn, t) }
+        array_of(@fields[name]).map { |t| text_of(t) }
       end
 
       # The `id`, as text. The API writes it as a number or as text.
       def id
         value = @fields["id"]
-        Ibge.text_of(@fn, (value.is_a?(Integer) && value.abs <= MAX_SAFE) ? value.to_s : value)
+        text_of((value.is_a?(Integer) && value.abs <= MAX_SAFE) ? value.to_s : value)
+      end
+
+      private
+
+      def text_of(value)
+        raise Apis::Http.mismatch(@fn) unless value.is_a?(String)
+
+        value
+      end
+
+      def array_of(value)
+        raise Apis::Http.mismatch(@fn) unless value.is_a?(Array)
+
+        value
       end
     end
 
     module_function
 
     # The 27 states, by UF (R1).
-    def list_states(**options)
+    def list_states(base_url: BASE_URL, timeout: Apis::Http::DEFAULT_TIMEOUT, user_agent: Apis::Http::USER_AGENT)
       fn = "ibge.listStates"
-      body = Apis::Http.get_json(Apis::Http.client(fn, BASE_URL, **options), "/api/v1/localidades/estados")
+      body = Apis::Http.get_json(Apis::Http.client(fn, BASE_URL, base_url:, timeout:, user_agent:), "/api/v1/localidades/estados")
       list_of(fn, body) { |raw| state_of(raw) }.sort_by(&:uf)
     end
 
     # The five regions, by code (R2).
-    def list_regions(**options)
+    def list_regions(base_url: BASE_URL, timeout: Apis::Http::DEFAULT_TIMEOUT, user_agent: Apis::Http::USER_AGENT)
       fn = "ibge.listRegions"
-      body = Apis::Http.get_json(Apis::Http.client(fn, BASE_URL, **options), "/api/v1/localidades/regioes")
+      body = Apis::Http.get_json(Apis::Http.client(fn, BASE_URL, base_url:, timeout:, user_agent:), "/api/v1/localidades/regioes")
       list_of(fn, body) { |raw| region_of(raw) }.sort_by(&:code)
     end
 
     # The municipalities of a UF, by IBGE code (R3, R8).
-    def list_municipalities(uf, **options)
+    def list_municipalities(uf, base_url: BASE_URL, timeout: Apis::Http::DEFAULT_TIMEOUT, user_agent: Apis::Http::USER_AGENT)
       fn = "ibge.listMunicipalities"
-      client = Apis::Http.client(fn, BASE_URL, **options)
+      client = Apis::Http.client(fn, BASE_URL, base_url:, timeout:, user_agent:)
       body = Apis::Http.get_json(client, "/api/v1/localidades/estados/#{uf_of(fn, uf)}/municipios")
       list_of(fn, body) { |raw| municipality_of(raw) }.sort_by(&:ibge_code)
     end
 
     # The municipality with a 7-digit IBGE code, or nil (R4, R5).
-    def get_municipality(code, **options)
+    def get_municipality(code, base_url: BASE_URL, timeout: Apis::Http::DEFAULT_TIMEOUT, user_agent: Apis::Http::USER_AGENT)
       fn = "ibge.getMunicipality"
-      client = Apis::Http.client(fn, BASE_URL, **options)
+      client = Apis::Http.client(fn, BASE_URL, base_url:, timeout:, user_agent:)
       one_of(fn, Apis::Http.get_json(client, "/api/v1/localidades/municipios/#{code_of(fn, code)}")) { |raw| municipality_of(raw) }
     end
 
     # The CNAE subclass with a 7-digit code, or nil (R9, R11).
-    def get_cnae(code, **options)
+    def get_cnae(code, base_url: BASE_URL, timeout: Apis::Http::DEFAULT_TIMEOUT, user_agent: Apis::Http::USER_AGENT)
       fn = "ibge.getCnae"
-      client = Apis::Http.client(fn, BASE_URL, **options)
+      client = Apis::Http.client(fn, BASE_URL, base_url:, timeout:, user_agent:)
       one_of(fn, Apis::Http.get_json(client, "/api/v2/cnae/subclasses/#{code_of(fn, code)}")) { |raw| cnae_of(raw) }
-    end
-
-    def text_of(fn, value)
-      raise Apis::Http.mismatch(fn) unless value.is_a?(String)
-
-      value
     end
 
     def array_of(fn, value)
@@ -145,5 +153,8 @@ module BrasilInterface
       CnaeSubclass.new(code: raw.id, description: raw.text("descricao"), class_code: raw.item("classe").id,
         observations: raw.texts("observacoes"))
     end
+
+    private_class_method :list_of, :array_of, :one_of, :uf_of, :code_of, :trimmed, :state_of, :region_of, :municipality_of, :cnae_of
+    private_constant :BASE_URL, :MAX_SAFE, :INNER, :UFS, :TWO_LETTERS, :SEVEN_DIGITS
   end
 end

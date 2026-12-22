@@ -29,8 +29,11 @@ defmodule BrasilInterface.Apis.Error do
 
   defexception [:kind, :function, :message, rule: nil, field: nil, retry_after: nil]
 
+  @typedoc "An option of new: `retry_after` is the seconds a rate_limited reply asked to wait."
+  @type option :: {:retry_after, non_neg_integer() | nil}
+
   @doc false
-  @spec new(kind(), String.t(), String.t(), keyword()) :: t()
+  @spec new(kind(), String.t(), String.t(), [option()]) :: t()
   def new(kind, function, message, opts \\ []) when kind != :invalid_argument,
     do: %__MODULE__{
       kind: kind,

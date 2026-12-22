@@ -16,6 +16,7 @@ defmodule BrasilInterface.Boleto do
 
   defmodule Info do
     @moduledoc "The fields of a boleto (boleto.getInfo). Some fields only apply to one kind."
+    @enforce_keys [:type, :free_field]
     defstruct [
       :type,
       :bank_code,
@@ -55,6 +56,9 @@ defmodule BrasilInterface.Boleto do
   @restart IsoDate.day_in(2025, 2, 22)
   @cycle 9000
 
+  @typedoc "An option of get_info: `as_of` is the ISO date the due-date window is centred on."
+  @type option :: {:as_of, String.t() | nil}
+
   @doc "Whether `value` is a boleto or payment line whose check digits match (boleto.R4 to R12)."
   @spec valid?(term()) :: boolean()
   def valid?(value), do: match?({:ok, %{digits_ok: true}}, read(value))
@@ -72,7 +76,7 @@ defmodule BrasilInterface.Boleto do
   end
 
   @doc "The fields of a valid boleto. `as_of` is an ISO date that centres the due-date window."
-  @spec get_info(term(), keyword()) :: {:ok, Info.t()} | {:error, Error.t()}
+  @spec get_info(term(), [option()]) :: {:ok, Info.t()} | {:error, Error.t()}
   def get_info(value, opts \\ []) do
     with {:ok, %{as_of: as_of}} <- Options.take("boleto.getInfo", opts, as_of: {:any, nil}),
          {:ok, from} <- window_start(as_of),
@@ -83,7 +87,7 @@ defmodule BrasilInterface.Boleto do
   end
 
   @doc "Like `get_info/2`, raising on error."
-  @spec get_info!(term(), keyword()) :: Info.t()
+  @spec get_info!(term(), [option()]) :: Info.t()
   def get_info!(value, opts \\ []) do
     value
     |> get_info(opts)

@@ -6,17 +6,10 @@ module BrasilInterface
       def self.new: (uf: String) -> instance
     end
 
-    SHAPE: Normalise::Shape
-    UF_CODES: Hash[String, String]
-    SP_MG: Array[String]
-    W1: Array[Integer]
-    W2: Array[Integer]
 
     def self?.valid?: (value, ?mode: value) -> bool
     def self?.parse: (value) -> String
     def self?.generate: () -> String
     def self?.get_info: (value) -> VoterIdInfo
-    def self?.accepted: (Integer total, String uf, Symbol mode) -> Array[Integer]
-    def self?.checks_ok?: (String s, Symbol mode) -> bool
   end
 end

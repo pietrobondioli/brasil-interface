@@ -42,5 +42,8 @@ module BrasilInterface
       base = Digits.random_chars(10, Digits::DIGITS)
       "#{base}#{Digits.mod11(Digits.weighted_sum(base, W))}"
     end
+
+    private_class_method :valid_digits?, :build
+    private_constant :SHAPE, :MASK, :W
   end
 end

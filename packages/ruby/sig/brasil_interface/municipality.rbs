@@ -8,12 +8,8 @@ module BrasilInterface
       def self.new: (code: String, name: String, uf: String) -> instance
     end
 
-    CODE: Normalise::Shape
-    ACCENTS: Hash[String, String]
-    BASE: Hash[String, String]
 
     def self?.get_by_code: (value code) -> MunicipalityInfo?
     def self?.get_code_by_name: (value name, value uf) -> String?
-    def self?.fold: (String name) -> String
   end
 end

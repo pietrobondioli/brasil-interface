@@ -13,6 +13,10 @@ install: ## Install exact dependencies from composer.lock (core, then apis)
 	composer install --no-interaction --no-progress --prefer-dist
 	cd apis && composer install --no-interaction --no-progress --prefer-dist
 
+validate: ## composer validate --strict for core and apis
+	composer validate --strict
+	cd apis && composer validate --strict
+
 fmt: ## PHP-CS-Fixer (PER-CS) check, writes nothing
 	$(BIN)/php-cs-fixer check --using-cache=no --diff
 
@@ -33,6 +37,6 @@ conformance: ## Shared runner (every case of core, then of apis), then fresh-ora
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz $(CURDIR) --n 10000
 
-ci: install fmt lint test conformance ## Everything CI runs for this unit
+ci: install validate fmt lint test conformance ## Everything CI runs for this unit
 
-.PHONY: help install fmt lint test mutation conformance ci
+.PHONY: help install validate fmt lint test mutation conformance ci

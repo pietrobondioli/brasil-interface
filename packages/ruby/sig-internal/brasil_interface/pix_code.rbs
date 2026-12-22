@@ -1,0 +1,33 @@
+module BrasilInterface
+  module PixCode
+    private def self.read: (value value) -> [PixCodeInfo, bool]?
+    private def read: (value value) -> [PixCodeInfo, bool]?
+    private def self.fields_of: (String text) -> Hash[String, String]?
+    private def fields_of: (String text) -> Hash[String, String]?
+    private def self.fields_match?: (Hash[String, String] fields, Hash[String, Regexp] rules) -> bool
+    private def fields_match?: (Hash[String, String] fields, Hash[String, Regexp] rules) -> bool
+    private def self.pix_template: (Hash[String, String] root) -> Hash[String, String]?
+    private def pix_template: (Hash[String, String] root) -> Hash[String, String]?
+    private def self.check_fields: (untyped fields) -> void
+    private def check_fields: (untyped fields) -> void
+    private def self.bad_field: (String field) -> Error
+    private def bad_field: (String field) -> Error
+    private def self.tlv: (String id, String value) -> String
+    private def tlv: (String id, String value) -> String
+    private def self.crc16: (String text) -> String
+    private def crc16: (String text) -> String
+    MAX_CHARS: Integer
+    GUI: String
+    NO_TXID: String
+    MAX_TEMPLATE: Integer
+    CRC_LENGTH: Integer
+    PRINTABLE: Regexp
+    FIELD: Regexp
+    AMOUNT: Regexp
+    ROOT: Hash[String, Regexp]
+    REQUIRED: Array[String]
+    PIX: Hash[String, Regexp]
+    INPUT: Hash[Symbol, Regexp]
+    OPTIONAL: Array[Symbol]
+  end
+end

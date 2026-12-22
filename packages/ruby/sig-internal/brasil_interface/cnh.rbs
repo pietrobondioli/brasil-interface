@@ -1,0 +1,11 @@
+module BrasilInterface
+  module Cnh
+    private def self.valid_digits?: (String s) -> bool
+    private def valid_digits?: (String s) -> bool
+    private def self.check_digits: (String base) -> [Integer, Integer]
+    private def check_digits: (String base) -> [Integer, Integer]
+    private def self.build: () -> String
+    private def build: () -> String
+    SHAPE: Normalise::Shape
+  end
+end

@@ -16,6 +16,9 @@ defmodule BrasilInterface.Cnpj do
   @w1 [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
   @w2 [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
 
+  @typedoc "An option of generate: `formatted: true` returns the masked form."
+  @type generate_option :: {:formatted, boolean()}
+
   @doc "Whether `value` is a valid CNPJ (cnpj.R1 to cnpj.R7). A bad value gives `false`."
   @spec valid?(term()) :: boolean()
   def valid?(value) do
@@ -52,7 +55,7 @@ defmodule BrasilInterface.Cnpj do
   end
 
   @doc "Return a random valid CNPJ in canonical form, or masked with `formatted: true`. Test data only."
-  @spec generate(keyword()) :: String.t()
+  @spec generate([generate_option()]) :: String.t()
   def generate(opts \\ []) do
     %{formatted: formatted} = Options.take!("cnpj.generate", opts, formatted: {:boolean, false})
     s = build()

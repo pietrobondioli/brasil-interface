@@ -16,8 +16,12 @@ defmodule BrasilInterface.Apis.Http do
   @retry_status [502, 503, 504]
   @declared [:base_url, :timeout, :user_agent]
 
+  @typedoc "A client option, shared by every network function (C-NET-5)."
+  @type option :: {:base_url, String.t()} | {:timeout, number()} | {:user_agent, String.t()}
+
   @doc "The client of a call: its options checked, `base_url` without a final `/` (C-NET-2, C-NET-5)."
-  @spec client(String.t(), String.t(), keyword()) :: {:ok, map()} | {:error, Error.t()}
+  @spec client(String.t(), String.t(), [option()]) ::
+          {:ok, map()} | {:error, Error.t()}
   def client(function, default_url, opts) do
     if Keyword.keyword?(opts),
       do: build_client(function, default_url, opts),

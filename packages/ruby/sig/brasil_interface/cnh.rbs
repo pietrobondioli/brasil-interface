@@ -1,14 +1,10 @@
 module BrasilInterface
   module Cnh
-    SHAPE: Normalise::Shape
     W_DV1: Array[Integer]
     W_DV2: Array[Integer]
 
     def self?.valid?: (value) -> bool
     def self?.parse: (value) -> String
     def self?.generate: () -> String
-    def self?.valid_digits?: (String s) -> bool
-    def self?.check_digits: (String base) -> [Integer, Integer]
-    def self?.build: () -> String
   end
 end

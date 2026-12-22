@@ -96,7 +96,7 @@ func respond(line []byte, reg map[string]entry) (resp map[string]any) {
 	}
 	var refused invalidArgError
 	if errors.As(err, &refused) {
-		err = client.Refuse(req.Fn, client.KindInvalidArgument, refused.field, refused.Error())
+		err = client.Refuse(req.Fn, apis.KindInvalidArgument, refused.field, refused.Error())
 	}
 	var lib *apis.Error
 	switch {

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 # Brazilian document validators, CPF family. Rules: spec/domains/<domain>/rules.en.md.
+require_relative "brasil_interface/version"
 require_relative "brasil_interface/error"
 require_relative "brasil_interface/normalise"
 require_relative "brasil_interface/digits"

@@ -46,6 +46,9 @@ final class MunicipalityInfo {
 
   /// The two-letter UF (sigla).
   final String uf;
+
+  @override
+  String toString() => 'MunicipalityInfo(code: $code, name: $name, uf: $uf)';
 }
 
 /// The form two names are compared in: one space between words, no accents,

@@ -65,5 +65,8 @@ module BrasilInterface
       dv1 = Digits.mod11(Digits.weighted_sum(base, W1))
       "#{base}#{dv1}#{Digits.mod11(Digits.weighted_sum("#{base}#{dv1}", W2))}"
     end
+
+    private_class_method :valid_digits?, :check_digits_ok?, :build
+    private_constant :SHAPE, :MASK, :W1, :W2
   end
 end

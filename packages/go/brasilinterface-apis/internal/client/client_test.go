@@ -11,6 +11,7 @@ import (
 	"testing"
 	"time"
 
+	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/client"
 )
 
@@ -41,7 +42,7 @@ func status(code int, headers map[string]string, body string) http.HandlerFunc {
 	}
 }
 
-func newClient(t *testing.T, base string, opts ...client.Option) *client.Client {
+func newClient(t *testing.T, base string, opts ...apis.Option) *client.Client {
 	t.Helper()
 	c, err := client.New(t.Context(), fn, base, opts)
 	if err != nil {
@@ -50,8 +51,8 @@ func newClient(t *testing.T, base string, opts ...client.Option) *client.Client 
 	return c
 }
 
-func kindOf(err error) client.Kind {
-	var e *client.Error
+func kindOf(err error) apis.Kind {
+	var e *apis.Error
 	if errors.As(err, &e) {
 		return e.Kind
 	}
@@ -80,7 +81,7 @@ func TestNotFound(t *testing.T) {
 		t.Fatalf("404 Get = %+v, %v; want a not-found reply", reply, err)
 	}
 	_, err := c.Body(context.Background(), "/x")
-	if kindOf(err) != client.KindNotFound || !errors.Is(err, client.ErrNotFound) {
+	if kindOf(err) != apis.KindNotFound || !errors.Is(err, apis.ErrNotFound) {
 		t.Fatalf("404 Body = %v; want not_found", err)
 	}
 	if err.Error() != "HTTP 404" {
@@ -96,7 +97,7 @@ func TestUserAgentAndSlash(t *testing.T) {
 		w.WriteHeader(200)
 	})
 	ua := "tester/1"
-	c := newClient(t, s.URL+"/", func(cfg *client.Config) { cfg.UserAgent = &ua })
+	c := newClient(t, s.URL+"/", func(cfg *apis.Config) { cfg.UserAgent = &ua })
 	if _, err := c.Get(context.Background(), "/x"); err != nil {
 		t.Fatal(err)
 	}
@@ -119,16 +120,16 @@ func TestUserAgentAndSlash(t *testing.T) {
 func TestTimeoutOption(t *testing.T) {
 	t.Parallel()
 	for _, d := range []time.Duration{0, -time.Second} {
-		_, err := client.New(t.Context(), fn, "http://x", []client.Option{
-			func(cfg *client.Config) { cfg.Timeout = &d },
+		_, err := client.New(t.Context(), fn, "http://x", []apis.Option{
+			func(cfg *apis.Config) { cfg.Timeout = &d },
 		})
-		var e *client.Error
-		if !errors.As(err, &e) || e.Kind != client.KindInvalidArgument || e.Field != "timeout" {
+		var e *apis.Error
+		if !errors.As(err, &e) || e.Kind != apis.KindInvalidArgument || e.Field != "timeout" {
 			t.Errorf("timeout %v: %v", d, err)
 		}
 	}
 	long := 100 * 365 * 24 * time.Hour
-	c := newClient(t, "http://x", func(cfg *client.Config) { cfg.Timeout = &long })
+	c := newClient(t, "http://x", func(cfg *apis.Config) { cfg.Timeout = &long })
 	if client.TimeoutOf(c) != 365*24*time.Hour {
 		t.Errorf("long timeout = %v; want a year", client.TimeoutOf(c))
 	}
@@ -139,8 +140,8 @@ func TestTimeoutOption(t *testing.T) {
 
 // newWithBase is a client whose baseUrl option is base.
 func newWithBase(base string) (*client.Client, error) {
-	return client.New(context.Background(), fn, "http://x", []client.Option{
-		func(cfg *client.Config) { cfg.BaseURL = &base },
+	return client.New(context.Background(), fn, "http://x", []apis.Option{
+		func(cfg *apis.Config) { cfg.BaseURL = &base },
 	})
 }
 
@@ -152,8 +153,8 @@ func TestBaseURLMustBeAbsoluteHTTP(t *testing.T) {
 	}
 	for _, base := range bad {
 		_, err := newWithBase(base)
-		var e *client.Error
-		if !errors.As(err, &e) || e.Kind != client.KindInvalidArgument || e.Field != "baseUrl" {
+		var e *apis.Error
+		if !errors.As(err, &e) || e.Kind != apis.KindInvalidArgument || e.Field != "baseUrl" {
 			t.Errorf("baseUrl %q: %v; want invalid_argument on baseUrl", base, err)
 		}
 	}
@@ -173,7 +174,7 @@ func TestHugeRetryAfterIsRateLimited(t *testing.T) {
 	t.Parallel()
 	s, hits := server(t, status(429, map[string]string{"Retry-After": "99999999999999999999"}, ""))
 	_, err := newClient(t, s.URL).Get(context.Background(), "/")
-	if kindOf(err) != client.KindRateLimited || hits.Load() != 1 {
+	if kindOf(err) != apis.KindRateLimited || hits.Load() != 1 {
 		t.Errorf("huge Retry-After = %v after %d requests; want rate_limited", err, hits.Load())
 	}
 }
@@ -181,7 +182,7 @@ func TestHugeRetryAfterIsRateLimited(t *testing.T) {
 func TestBaseOption(t *testing.T) {
 	t.Parallel()
 	base := "http://base.example"
-	c := newClient(t, "http://default.example", func(cfg *client.Config) { cfg.BaseURL = &base })
+	c := newClient(t, "http://default.example", func(cfg *apis.Config) { cfg.BaseURL = &base })
 	if _, err := c.Get(context.Background(), "/x"); err == nil {
 		t.Fatal("expected a network error for an unreachable host")
 	}
@@ -191,17 +192,17 @@ func TestStatusesAndRetries(t *testing.T) {
 	t.Parallel()
 	s500, hits := server(t, status(500, nil, ""))
 	_, err := newClient(t, s500.URL).Get(context.Background(), "/")
-	if kindOf(err) != client.KindUpstream || hits.Load() != 1 {
+	if kindOf(err) != apis.KindUpstream || hits.Load() != 1 {
 		t.Errorf("500 = %v after %d requests; want upstream, no retry", err, hits.Load())
 	}
 	s302, hits := server(t, status(302, map[string]string{"Location": "/elsewhere"}, ""))
 	_, err = newClient(t, s302.URL).Get(context.Background(), "/")
-	if kindOf(err) != client.KindUpstream || hits.Load() != 1 {
+	if kindOf(err) != apis.KindUpstream || hits.Load() != 1 {
 		t.Errorf("302 = %v after %d requests; want upstream, redirect not followed", err, hits.Load())
 	}
 	s502, hits := server(t, status(502, nil, ""))
 	_, err = newClient(t, s502.URL).Get(context.Background(), "/")
-	if kindOf(err) != client.KindUpstream || hits.Load() != 3 {
+	if kindOf(err) != apis.KindUpstream || hits.Load() != 3 {
 		t.Errorf("502 = %v after %d requests; want upstream after 3", err, hits.Load())
 	}
 }
@@ -239,8 +240,8 @@ func retryAfterGot(t *testing.T, header string) string {
 	t.Helper()
 	s, hits := server(t, status(429, map[string]string{"Retry-After": header}, ""))
 	_, err := newClient(t, s.URL).Get(context.Background(), "/")
-	var e *client.Error
-	if !errors.As(err, &e) || e.Kind != client.KindRateLimited || hits.Load() != 1 {
+	var e *apis.Error
+	if !errors.As(err, &e) || e.Kind != apis.KindRateLimited || hits.Load() != 1 {
 		t.Fatalf("429 with %q = %v after %d requests", header, err, hits.Load())
 	}
 	if e.RetryAfter == nil {
@@ -258,15 +259,15 @@ func TestTimeoutAndNetworkAreRetried(t *testing.T) {
 		}
 	})
 	short := 50 * time.Millisecond
-	c := newClient(t, s.URL, func(cfg *client.Config) { cfg.Timeout = &short })
+	c := newClient(t, s.URL, func(cfg *apis.Config) { cfg.Timeout = &short })
 	_, err := c.Get(context.Background(), "/")
-	if kindOf(err) != client.KindTimeout || !errors.Is(err, client.ErrTimeout) || hits.Load() != 3 {
+	if kindOf(err) != apis.KindTimeout || !errors.Is(err, apis.ErrTimeout) || hits.Load() != 3 {
 		t.Errorf("slow reply = %v after %d requests; want timeout after 3", err, hits.Load())
 	}
 	closed, _ := server(t, status(200, nil, ""))
 	closed.Close()
 	_, err = newClient(t, closed.URL).Get(context.Background(), "/")
-	if kindOf(err) != client.KindNetwork {
+	if kindOf(err) != apis.KindNetwork {
 		t.Errorf("closed server = %v; want network", err)
 	}
 }
@@ -274,7 +275,7 @@ func TestTimeoutAndNetworkAreRetried(t *testing.T) {
 func TestBodyPassesFailuresOn(t *testing.T) {
 	t.Parallel()
 	s, _ := server(t, status(500, nil, ""))
-	if _, err := newClient(t, s.URL).Body(context.Background(), "/"); kindOf(err) != client.KindUpstream {
+	if _, err := newClient(t, s.URL).Body(context.Background(), "/"); kindOf(err) != apis.KindUpstream {
 		t.Errorf("Body on 500 = %v; want upstream", err)
 	}
 }
@@ -287,7 +288,7 @@ func TestBrokenBodyIsNetwork(t *testing.T) {
 		_, _ = io.WriteString(w, "abc")
 	})
 	_, err := newClient(t, s.URL).Get(context.Background(), "/")
-	if kindOf(err) != client.KindNetwork {
+	if kindOf(err) != apis.KindNetwork {
 		t.Errorf("short body = %v; want network", err)
 	}
 }
@@ -297,11 +298,11 @@ func TestCancelledContext(t *testing.T) {
 	s, hits := server(t, status(200, nil, ""))
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
-	if _, err := newClient(t, s.URL).Get(ctx, "/"); kindOf(err) != client.KindNetwork {
+	if _, err := newClient(t, s.URL).Get(ctx, "/"); kindOf(err) != apis.KindNetwork {
 		t.Errorf("cancelled = %v; want network, not retried", err)
 	}
 	start := time.Now()
-	if _, err := newClient(t, s.URL).Get(context.Background(), "/%zz"); kindOf(err) != client.KindNetwork ||
+	if _, err := newClient(t, s.URL).Get(context.Background(), "/%zz"); kindOf(err) != apis.KindNetwork ||
 		time.Since(start) > time.Second/2 {
 		t.Errorf("bad path = %v after %v; want network, not retried", err, time.Since(start))
 	}
@@ -316,7 +317,7 @@ func TestCancelDuringWait(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
 	defer cancel()
 	_, err := newClient(t, s.URL).Get(ctx, "/")
-	if kindOf(err) != client.KindUpstream || hits.Load() != 1 {
+	if kindOf(err) != apis.KindUpstream || hits.Load() != 1 {
 		t.Errorf("cancel during the wait = %v after %d requests; want upstream after 1", err, hits.Load())
 	}
 }
@@ -324,7 +325,7 @@ func TestCancelDuringWait(t *testing.T) {
 func TestDecodeRefusesBadJSON(t *testing.T) {
 	t.Parallel()
 	var v []int
-	if err := newClient(t, "http://x").Decode([]byte("[1"), &v); kindOf(err) != client.KindUpstream {
+	if err := newClient(t, "http://x").Decode([]byte("[1"), &v); kindOf(err) != apis.KindUpstream {
 		t.Errorf("bad JSON = %v", err)
 	}
 }
@@ -334,7 +335,7 @@ func TestListRefusesBadShapes(t *testing.T) {
 	c := newClient(t, "http://x")
 	ints := func(r int) (string, bool) { return strconv.Itoa(r), r > 0 }
 	for _, body := range []string{"null", "[1,-1]", "{}"} {
-		if _, err := client.List(c, []byte(body), ints); kindOf(err) != client.KindUpstream {
+		if _, err := client.List(c, []byte(body), ints); kindOf(err) != apis.KindUpstream {
 			t.Errorf("List(%s) = %v; want upstream", body, err)
 		}
 	}
@@ -351,7 +352,7 @@ func TestOneRefusesBadShapes(t *testing.T) {
 	c := newClient(t, "http://x")
 	ints := func(r int) (string, bool) { return strconv.Itoa(r), r > 0 }
 	for _, body := range []string{"null", "-1", `"x"`} {
-		if _, err := client.One(c, []byte(body), ints); kindOf(err) != client.KindUpstream {
+		if _, err := client.One(c, []byte(body), ints); kindOf(err) != apis.KindUpstream {
 			t.Errorf("One(%s) = %v; want upstream", body, err)
 		}
 	}
@@ -362,11 +363,11 @@ func TestOneRefusesBadShapes(t *testing.T) {
 
 func TestErrorValues(t *testing.T) {
 	t.Parallel()
-	err := client.Refuse("f", client.KindInvalidArgument, "uf", "bad uf")
+	err := client.Refuse("f", apis.KindInvalidArgument, "uf", "bad uf")
 	if err.Error() != "bad uf" || err.Function != "f" || err.Field != "uf" {
 		t.Errorf("Refuse = %+v", err)
 	}
-	if !err.Is(client.ErrInvalidArgument) || err.Is(client.ErrNotFound) || err.Is(errors.New("other")) {
+	if !err.Is(apis.ErrInvalidArgument) || err.Is(apis.ErrNotFound) || err.Is(errors.New("other")) {
 		t.Error("Is does not match on kind alone")
 	}
 }
@@ -448,7 +449,7 @@ func TestDroppedConnectionIsNotSentAgain(t *testing.T) {
 	if _, err := c.Get(context.Background(), "/"); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := c.Get(context.Background(), "/"); kindOf(err) != client.KindNetwork || hits.Load() != 1+3 {
+	if _, err := c.Get(context.Background(), "/"); kindOf(err) != apis.KindNetwork || hits.Load() != 1+3 {
 		t.Errorf("dropped connection = %v after %d requests; want network after 3 more", err, hits.Load()-1)
 	}
 }

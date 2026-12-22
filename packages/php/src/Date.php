@@ -15,7 +15,12 @@ use BrasilInterface\Internal\Uf;
  */
 final class Date
 {
-    /** Whether a date is a holiday, nationally or in `uf` (national scope when absent). */
+    /**
+     * Whether a date is a holiday, nationally or in `uf` (national scope when absent).
+     *
+     * @throws BrasilInterfaceException invalid_argument when `uf` is not one of the 27 codes
+     * @throws BrasilInterfaceException unsupported when `uf` has a holiday row on hold
+     */
     public static function isHoliday(mixed $date, ?string $uf = null): bool
     {
         $rows = self::rowsFor('date.isHoliday', $uf);
@@ -35,9 +40,11 @@ final class Date
     }
 
     /**
-     * The holidays of a year, nationally or in `uf`, by date then scope (C-NULL-2).
+     * The holidays of a year, nationally or in `uf` (national scope when absent).
      *
      * @return list<Holiday>
+     * @throws BrasilInterfaceException invalid_argument when `year` is not 1 to 9999 or `uf` is not one of the 27 codes
+     * @throws BrasilInterfaceException unsupported when `uf` has a holiday row on hold
      */
     public static function getHolidays(mixed $year, ?string $uf = null): array
     {

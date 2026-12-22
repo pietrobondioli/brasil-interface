@@ -1,24 +1,23 @@
 # frozen_string_literal: true
 
-library "date"
-library "json"
-library "net-http"
-library "securerandom"
-library "stringio"
-library "time"
-library "timeout"
-library "uri"
-
 D = Steep::Diagnostic
 
 target :lib do
-  signature "sig"
+  signature "sig", "sig-internal"
   check "lib"
+  library "date"
+  library "json"
+  library "securerandom"
   configure_code_diagnostics(D::Ruby.strict)
 end
 
 target :apis do
-  signature "apis/sig"
+  signature "apis/sig", "apis/sig-internal"
   check "apis/lib"
+  library "date"
+  library "json"
+  library "net-http"
+  library "timeout"
+  library "uri"
   configure_code_diagnostics(D::Ruby.strict)
 end

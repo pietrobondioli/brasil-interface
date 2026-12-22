@@ -22,29 +22,9 @@ module BrasilInterface
       def self.new: (barcode: String, digits_ok: bool) -> instance
     end
 
-    SHAPE: Normalise::Shape
-    BARCODE: Normalise::Shape
-    BANK_LINE: Integer
-    SLIP_LINE: Integer
-    BANK_FIELDS: Array[Range[Integer]]
-    LEADING_ZEROS: Regexp
-    SLIP_BLOCKS: Array[Integer]
-    BASE: Integer
-    RESTART: Integer
-    CYCLE: Integer
 
     def self?.valid?: (value value) -> bool
     def self?.parse: (value value) -> String
     def self?.get_info: (value value, ?as_of: value) -> BoletoInfo
-    def self?.read: (value value) -> Reading?
-    def self?.barcode_of: (String s) -> String
-    def self?.mod10: (String s) -> Integer
-    def self?.cyclic_sum: (String s) -> Integer
-    def self?.parts_ok?: (Array[String] parts, ^(String) -> Integer check) -> bool
-    def self?.amount_of: (String cents) -> String
-    def self?.failure: (Symbol kind, String message) -> Error
-    def self?.due_date: (Integer factor, Integer from) -> String?
-    def self?.window_start: (value as_of) -> Integer
-    def self?.slip_info: (String barcode) -> BoletoInfo
   end
 end

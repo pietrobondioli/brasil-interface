@@ -56,7 +56,9 @@ final class PixCode
         'description' => '/\A[ -~]{1,72}\z/',
     ];
 
-    /** Whether the payload is a Pix code whose CRC matches (pixCode.R30). */
+    /**
+     * Whether the payload is a Pix code whose CRC matches (pixCode.R30).
+     */
     public static function isValid(mixed $value): bool
     {
         $reading = self::read($value);
@@ -64,7 +66,12 @@ final class PixCode
         return $reading !== null && $reading[1];
     }
 
-    /** The fields of a Pix code whose shape and CRC are right; invalid_input for a bad shape, invalid_check_digit for a bad CRC. */
+    /**
+     * The fields of a Pix code whose shape and CRC are right (pixCode.R30).
+     *
+     * @throws BrasilInterfaceException invalid_input when the value is not a Pix code
+     * @throws BrasilInterfaceException invalid_check_digit when the CRC does not match
+     */
     public static function getInfo(mixed $value): PixCodeInfo
     {
         $fn = 'pixCode.getInfo';
@@ -79,7 +86,11 @@ final class PixCode
         return $reading[0];
     }
 
-    /** A static code (pixCode.R31, R32). Nothing is trimmed, cut or changed (R34). */
+    /**
+     * A static code (pixCode.R31, R32). Nothing is trimmed, cut or changed (R34).
+     *
+     * @throws BrasilInterfaceException invalid_argument when a field is bad or the code is too long
+     */
     public static function build(PixCodeInput $fields): string
     {
         self::checkFields($fields);

@@ -26,6 +26,12 @@ defmodule BrasilInterface.Cpf do
   @w1 [10, 9, 8, 7, 6, 5, 4, 3, 2]
   @w2 [11, 10, 9, 8, 7, 6, 5, 4, 3, 2]
 
+  @typedoc "An option of format: `obfuscate: true` hides the first digits (cpf.R8)."
+  @type format_option :: {:obfuscate, boolean()}
+
+  @typedoc "An option of generate: `formatted: true` returns the masked form."
+  @type generate_option :: {:formatted, boolean()}
+
   @doc "Whether `value` is a valid CPF (cpf.R1 to cpf.R5). A bad value gives `false`."
   @spec valid?(term()) :: boolean()
   def valid?(value) do
@@ -38,7 +44,7 @@ defmodule BrasilInterface.Cpf do
   @doc """
   Return the mask `ddd.ddd.ddd-dd`, or `***.ddd.ddd-**` with `obfuscate: true` (cpf.R8).
   """
-  @spec format(term(), keyword()) :: {:ok, String.t()} | {:error, Error.t()}
+  @spec format(term(), [format_option()]) :: {:ok, String.t()} | {:error, Error.t()}
   def format(value, opts \\ []) do
     with {:ok, %{obfuscate: obfuscate}} <-
            Options.take("cpf.format", opts, obfuscate: {:boolean, false}),
@@ -49,7 +55,7 @@ defmodule BrasilInterface.Cpf do
   end
 
   @doc "Like `format/2`, raising on error."
-  @spec format!(term(), keyword()) :: String.t()
+  @spec format!(term(), [format_option()]) :: String.t()
   def format!(value, opts \\ []) do
     value
     |> format(opts)
@@ -69,11 +75,11 @@ defmodule BrasilInterface.Cpf do
   end
 
   @doc "Return a random valid CPF in canonical form, or masked with `formatted: true`. Test data only."
-  @spec generate(keyword()) :: String.t()
+  @spec generate([generate_option()]) :: String.t()
   def generate(opts \\ []), do: generate(opts, &Enum.random/1)
 
   @doc false
-  @spec generate(keyword(), ([String.t()] -> String.t())) :: String.t()
+  @spec generate([generate_option()], ([String.t()] -> String.t())) :: String.t()
   def generate(opts, pick) do
     %{formatted: formatted} = Options.take!("cpf.generate", opts, formatted: {:boolean, false})
     s = random_valid(pick)

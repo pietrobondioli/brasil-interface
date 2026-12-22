@@ -1,0 +1,14 @@
+module BrasilInterface
+  module Ie
+    private def self.require_supported: (String fn, value uf) -> void
+    private def require_supported: (String fn, value uf) -> void
+    private def self.check_digits_ok?: (String s) -> bool
+    private def check_digits_ok?: (String s) -> bool
+    private def self.digit: (String chars, Array[Integer] weights) -> Integer
+    private def digit: (String chars, Array[Integer] weights) -> Integer
+    SHAPE: Normalise::Shape
+    COMMERCIAL_LENGTH: Integer
+    COMMERCIAL_MASK: String
+    RURAL_MASK: String
+  end
+end

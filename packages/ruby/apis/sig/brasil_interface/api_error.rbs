@@ -1,12 +1,12 @@
 module BrasilInterface
-  class ApiError < ArgumentError
-    attr_reader kind: Symbol
+  class ApiError < StandardError
+    attr_reader kind: :network | :timeout | :not_found | :rate_limited | :upstream | :invalid_argument | :invalid_input
     attr_reader function: String
     attr_reader rule: String?
     attr_reader field: String?
     attr_reader retry_after: Integer?
 
-    def initialize: (Symbol kind, String function, String message, ?field: String?, ?retry_after: Integer?) -> void
+    def initialize: (:network | :timeout | :not_found | :rate_limited | :upstream | :invalid_argument | :invalid_input kind, String function, String message, ?field: String?, ?retry_after: Integer?) -> void
     def self.bad_argument: (String function, String field, String message) -> ApiError
   end
 end

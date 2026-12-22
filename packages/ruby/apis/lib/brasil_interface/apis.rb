@@ -2,6 +2,7 @@
 
 # Network clients of the apis package: BCB SGS and IBGE (conventions C-NET). It does not use the core gem.
 require_relative "api_error"
+require_relative "apis/version"
 require_relative "apis/iso_date"
 require_relative "apis/http"
 require_relative "bcb_sgs"

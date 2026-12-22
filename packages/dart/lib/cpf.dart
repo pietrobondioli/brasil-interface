@@ -31,6 +31,9 @@ final class CpfInfo {
 
   /// The UFs of that region (cpf.R6). Empty when the table has none.
   final List<String> states;
+
+  @override
+  String toString() => 'CpfInfo(fiscalRegion: $fiscalRegion, states: $states)';
 }
 
 bool _checkDigitsOk(String s) {

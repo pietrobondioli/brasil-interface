@@ -65,19 +65,19 @@ func GetSeries(ctx context.Context, code int64, startDate, endDate string, opts 
 // span checks the arguments, in order, before any request: the code, then the two dates (C-SIG-12).
 func span(code int64, startDate, endDate string) (start, end int64, err error) {
 	if code < 1 || code > maxCode {
-		return 0, 0, client.Refuse(function, client.KindInvalidArgument, "code", "code must be 1 to 2^53 - 1")
+		return 0, 0, client.Refuse(function, apis.KindInvalidArgument, "code", "code must be 1 to 2^53 - 1")
 	}
 	var ok bool
 	start, ok = calendar.ParseISO(startDate)
 	if !ok {
-		return 0, 0, client.Refuse(function, client.KindInvalidInput, "startDate", "not an ISO date")
+		return 0, 0, client.Refuse(function, apis.KindInvalidInput, "startDate", "not an ISO date")
 	}
 	end, ok = calendar.ParseISO(endDate)
 	if !ok {
-		return 0, 0, client.Refuse(function, client.KindInvalidInput, "endDate", "not an ISO date")
+		return 0, 0, client.Refuse(function, apis.KindInvalidInput, "endDate", "not an ISO date")
 	}
 	if start > end {
-		return 0, 0, client.Refuse(function, client.KindInvalidArgument, "startDate", "startDate is after endDate")
+		return 0, 0, client.Refuse(function, apis.KindInvalidArgument, "startDate", "startDate is after endDate")
 	}
 	return start, end, nil
 }
@@ -107,7 +107,7 @@ func window(ctx context.Context, c *client.Client, path string) ([]SeriesPoint, 
 		if hasErro(reply.Body) {
 			return []SeriesPoint{}, nil
 		}
-		return nil, c.Error(client.KindNotFound, "HTTP 404")
+		return nil, c.Error(apis.KindNotFound, "HTTP 404")
 	}
 	return client.List(c, reply.Body, point)
 }

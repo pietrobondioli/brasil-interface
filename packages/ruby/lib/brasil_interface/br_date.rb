@@ -79,5 +79,7 @@ module BrasilInterface
     def day_in(year, month, day)
       Date.new(year, month, day, Date::GREGORIAN).jd
     end
+
+    private_class_method :rows_for, :date_of, :day_of_rule, :easter, :day_in
   end
 end

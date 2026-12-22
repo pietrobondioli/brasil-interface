@@ -7,18 +7,11 @@ module BrasilInterface
       def self.new: (fiscal_region: String, states: Array[String]) -> instance
     end
 
-    SHAPE: Normalise::Shape
-    MASK: String
-    W1: Array[Integer]
-    W2: Array[Integer]
 
     def self?.valid?: (value) -> bool
     def self?.format: (value, ?obfuscate: value) -> String
     def self?.parse: (value) -> String
     def self?.generate: (?formatted: value) -> String
     def self?.get_info: (value) -> CpfInfo
-    def self?.valid_digits?: (String s) -> bool
-    def self?.check_digits_ok?: (String s) -> bool
-    def self?.build: () -> String
   end
 end
