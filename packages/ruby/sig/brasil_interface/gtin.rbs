@@ -1,0 +1,14 @@
+module BrasilInterface
+  module Gtin
+    class GtinInfo < Data
+      attr_reader type: String
+      attr_reader value: String
+      attr_reader check_digit: String
+
+      def self.new: (type: String, value: String, check_digit: String) -> instance
+    end
+
+    def self?.valid?: (value value) -> bool
+    def self?.get_info: (value value) -> GtinInfo
+  end
+end

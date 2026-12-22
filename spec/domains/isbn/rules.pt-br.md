@@ -1,6 +1,6 @@
 # Número Padrão Internacional do Livro (`isbn`)
 
-> Catálogo (gerado, não editar): família `products` · `isbn.format` (consensus, read, ainda sem contrato), `isbn.getInfo` (consensus, read, ainda sem contrato), `isbn.isValid` (consensus, read, ainda sem contrato), `isbn.parse` (consensus, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `products` · `isbn.format` (consensus, read), `isbn.getInfo` (consensus, read), `isbn.isValid` (consensus, read), `isbn.parse` (consensus, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

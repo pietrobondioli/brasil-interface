@@ -1,0 +1,873 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "isbn",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "$comment": "Check digit: alternating 1 and 3 over the first 12 digits (consensus, cited, manual Appendix A1.1). The group, publisher and title come from the RangeMessage table, which is not archived, so they are not returned (DEC-116). ISBN-10 is out of scope (DEC-115).",
+  "title": {
+    "pt-BR": "ISBN",
+    "en": "ISBN"
+  },
+  "summary": {
+    "pt-BR": "ISBN-13: confere o prefixo 978 ou 979 e o dígito verificador, e devolve a forma sem separadores.",
+    "en": "ISBN-13: checks the 978 or 979 prefix and the check digit, and returns the form without separators."
+  },
+  "normalisation": {
+    "separators": [
+      "-",
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      13
+    ],
+    "padding": null,
+    "mask": null
+  },
+  "types": {
+    "IsbnInfo": {
+      "canonical": "string",
+      "prefix": "string",
+      "checkDigit": "string"
+    }
+  },
+  "rules": [
+    {
+      "id": "isbn.R1",
+      "text": {
+        "pt-BR": "Depois da normalização, o valor tem 13 dígitos ASCII. Um valor de 10 dígitos (ISBN-10) é inválido, por DEC-115",
+        "en": "After normalisation the value has 13 ASCII digits. A 10-digit value (ISBN-10) is invalid, by DEC-115"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "isbn-international",
+          "locator": "§5, intro: 13 dígitos desde 1º/01/2007 (13 digits since 1 January 2007)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "isbn.R2",
+      "text": {
+        "pt-BR": "Hífen e espaço ASCII são separadores, em qualquer posição. Não têm significado no número. Qualquer outro caractere torna o valor inválido",
+        "en": "The hyphen and the ASCII space are separators, at any position. They carry no meaning in the number. Any other character makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "isbn.R3",
+      "text": {
+        "pt-BR": "Os três primeiros dígitos são 978 ou 979, os prefixos GS1 disponíveis para o ISBN",
+        "en": "The first three digits are 978 or 979, the GS1 prefixes made available to the ISBN system"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "isbn-international",
+          "locator": "§5.1 (prefixos 978 e 979)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "isbn.R4",
+      "text": {
+        "pt-BR": "Dígito verificador. Os 12 primeiros dígitos são multiplicados alternadamente por 1 e 3, da esquerda para a direita. S = soma dos produtos. Dígito = (10 − S mod 10) mod 10. Se S mod 10 é 0, o dígito é 0",
+        "en": "Check digit. The first 12 digits are multiplied alternately by 1 and 3, from left to right. S = sum of the products. Check digit = (10 − S mod 10) mod 10. If S mod 10 is 0, the check digit is 0"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "isbn-international",
+          "locator": "§5.5; Apêndice A1.1, passos 1 a 3 e fórmula (Appendix A1.1, steps 1 to 3 and formula)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "isbn.R5",
+      "text": {
+        "pt-BR": "`isValid` devolve `true` quando R1 a R4 valem. Caso contrário devolve `false`",
+        "en": "`isValid` returns `true` when R1 to R4 hold. Otherwise it returns `false`"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "isbn.R6",
+      "text": {
+        "pt-BR": "`format` devolve os 13 dígitos sem separadores quando R1 e R2 valem. Não confere R3 nem R4 (C-SIG-2). Não há máscara com hífen (DEC-116)",
+        "en": "`format` returns the 13 digits without separators when R1 and R2 hold. It does not check R3 or R4 (C-SIG-2). There is no hyphenated display (DEC-116)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "isbn.R7",
+      "text": {
+        "pt-BR": "`parse` devolve a forma canônica quando R1 e R2 valem. Não confere R3 nem R4 (C-SIG-2)",
+        "en": "`parse` returns the canonical form when R1 and R2 hold. It does not check R3 or R4 (C-SIG-2)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "isbn.R8",
+      "text": {
+        "pt-BR": "`getInfo` devolve `{canonical, prefix, checkDigit}`: `prefix` é \"978\" ou \"979\", `checkDigit` é um dígito em texto. Se R1 ou R2 ou R3 falham, levanta `invalid_input`. Se R1 a R3 valem e R4 falha, levanta `invalid_check_digit`",
+        "en": "`getInfo` returns `{canonical, prefix, checkDigit}`: `prefix` is \"978\" or \"979\", `checkDigit` is one digit as text. If R1, R2 or R3 fails it raises `invalid_input`. If R1 to R3 hold and R4 fails it raises `invalid_check_digit`"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor é um ISBN-13 com prefixo 978 ou 979 e dígito verificador certo.",
+        "en": "Tells whether the value is an ISBN-13 with prefix 978 or 979 and the right check digit."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "isbn.R1",
+        "isbn.R2",
+        "isbn.R3",
+        "isbn.R4",
+        "isbn.R5"
+      ],
+      "errors": []
+    },
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Devolve os 13 dígitos sem separadores.",
+        "en": "Returns the 13 digits without separators."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "isbn.R1",
+        "isbn.R2",
+        "isbn.R6"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "parse": {
+      "kind": "parse",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de 13 dígitos.",
+        "en": "Returns the 13-digit canonical form."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "isbn.R1",
+        "isbn.R2",
+        "isbn.R7"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "getInfo": {
+      "kind": "inspect",
+      "summary": {
+        "pt-BR": "Forma canônica, prefixo e dígito verificador de um ISBN-13 com prefixo válido.",
+        "en": "Canonical form, prefix and check digit of an ISBN-13 with a valid prefix."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "record<IsbnInfo>"
+      },
+      "rules": [
+        "isbn.R1",
+        "isbn.R2",
+        "isbn.R3",
+        "isbn.R4",
+        "isbn.R8"
+      ],
+      "errors": [
+        "invalid_input",
+        "invalid_check_digit"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "isbn.isValid.0001",
+      "fn": "isbn.isValid",
+      "args": [
+        "978-92-95055-12-4"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "isbn.R1",
+        "isbn.R2",
+        "isbn.R3",
+        "isbn.R4",
+        "isbn.R5"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "isbn-international",
+        "locator": "§5 example 978-92-95055-12-4"
+      }
+    },
+    {
+      "id": "isbn.isValid.0002",
+      "fn": "isbn.isValid",
+      "args": [
+        "9780306406157"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "isbn.R1",
+        "isbn.R3",
+        "isbn.R4",
+        "isbn.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "isbn.R4"
+      }
+    },
+    {
+      "id": "isbn.isValid.0003",
+      "fn": "isbn.isValid",
+      "args": [
+        "9780306406158"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "isbn.R4",
+        "isbn.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "isbn.R4"
+      }
+    },
+    {
+      "id": "isbn.isValid.0004",
+      "fn": "isbn.isValid",
+      "args": [
+        "9791032305690"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "isbn.R3",
+        "isbn.R4",
+        "isbn.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "isbn.R3"
+      }
+    },
+    {
+      "id": "isbn.isValid.0005",
+      "fn": "isbn.isValid",
+      "args": [
+        "9770306406157"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "isbn.R3",
+        "isbn.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "isbn.R3"
+      }
+    },
+    {
+      "id": "isbn.isValid.0006",
+      "fn": "isbn.isValid",
+      "args": [
+        "0306406152"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "isbn.R1",
+        "isbn.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "isbn.R1"
+      }
+    },
+    {
+      "id": "isbn.isValid.0007",
+      "fn": "isbn.isValid",
+      "args": [
+        "030640615X"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "isbn.R1",
+        "isbn.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-115"
+      }
+    },
+    {
+      "id": "isbn.isValid.0008",
+      "fn": "isbn.isValid",
+      "args": [
+        "978-0-306-40615-7"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "isbn.R2",
+        "isbn.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "isbn.isValid.0009",
+      "fn": "isbn.isValid",
+      "args": [
+        "978 0306406157"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "isbn.R2",
+        "isbn.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "isbn.isValid.0010",
+      "fn": "isbn.isValid",
+      "args": [
+        "9780306406157 "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "isbn.R2",
+        "isbn.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "isbn.isValid.0011",
+      "fn": "isbn.isValid",
+      "args": [
+        "978030640615"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "isbn.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "isbn.R1"
+      }
+    },
+    {
+      "id": "isbn.isValid.0012",
+      "fn": "isbn.isValid",
+      "args": [
+        "97803064061577"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "isbn.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "isbn.R1"
+      }
+    },
+    {
+      "id": "isbn.isValid.0013",
+      "fn": "isbn.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "isbn.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "isbn.isValid.0014",
+      "fn": "isbn.isValid",
+      "args": [
+        "   "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "isbn.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "isbn.isValid.0015",
+      "fn": "isbn.isValid",
+      "args": [
+        "９７８０３０６４０６１５７"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "isbn.R1",
+        "isbn.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "isbn.isValid.0016",
+      "fn": "isbn.isValid",
+      "args": [
+        "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "isbn.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "isbn.format.0001",
+      "fn": "isbn.format",
+      "args": [
+        "978-92-95055-12-4"
+      ],
+      "expect": {
+        "returns": "9789295055124"
+      },
+      "rules": [
+        "isbn.R1",
+        "isbn.R2",
+        "isbn.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "isbn-international",
+        "locator": "§5 example 978-92-95055-12-4"
+      }
+    },
+    {
+      "id": "isbn.format.0002",
+      "fn": "isbn.format",
+      "args": [
+        "9780306406157"
+      ],
+      "expect": {
+        "returns": "9780306406157"
+      },
+      "rules": [
+        "isbn.R1",
+        "isbn.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "isbn.R6"
+      }
+    },
+    {
+      "id": "isbn.format.0003",
+      "fn": "isbn.format",
+      "args": [
+        "978-0-306-40615-7"
+      ],
+      "expect": {
+        "returns": "9780306406157"
+      },
+      "rules": [
+        "isbn.R2",
+        "isbn.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "isbn.format.0004",
+      "fn": "isbn.format",
+      "args": [
+        "9780306406158"
+      ],
+      "expect": {
+        "returns": "9780306406158"
+      },
+      "rules": [
+        "isbn.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "isbn.format.0005",
+      "fn": "isbn.format",
+      "args": [
+        "9770306406157"
+      ],
+      "expect": {
+        "returns": "9770306406157"
+      },
+      "rules": [
+        "isbn.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "isbn.format.0006",
+      "fn": "isbn.format",
+      "args": [
+        "0306406152"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "isbn.R1",
+        "isbn.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "isbn.R1"
+      }
+    },
+    {
+      "id": "isbn.format.0007",
+      "fn": "isbn.format",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "isbn.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "isbn.parse.0001",
+      "fn": "isbn.parse",
+      "args": [
+        "978 92 95055 12 4"
+      ],
+      "expect": {
+        "returns": "9789295055124"
+      },
+      "rules": [
+        "isbn.R2",
+        "isbn.R7"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "isbn-international",
+        "locator": "§5 example with spaces"
+      }
+    },
+    {
+      "id": "isbn.parse.0002",
+      "fn": "isbn.parse",
+      "args": [
+        "978-92-95055-12-4"
+      ],
+      "expect": {
+        "returns": "9789295055124"
+      },
+      "rules": [
+        "isbn.R2",
+        "isbn.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      }
+    },
+    {
+      "id": "isbn.parse.0003",
+      "fn": "isbn.parse",
+      "args": [
+        "9770306406157"
+      ],
+      "expect": {
+        "returns": "9770306406157"
+      },
+      "rules": [
+        "isbn.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "isbn.parse.0004",
+      "fn": "isbn.parse",
+      "args": [
+        "030640615X"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "isbn.R1",
+        "isbn.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-115"
+      }
+    },
+    {
+      "id": "isbn.parse.0005",
+      "fn": "isbn.parse",
+      "args": [
+        "97803064061577"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "isbn.R1",
+        "isbn.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "isbn.R1"
+      }
+    },
+    {
+      "id": "isbn.getInfo.0001",
+      "fn": "isbn.getInfo",
+      "args": [
+        "9780306406157"
+      ],
+      "expect": {
+        "returns": {
+          "canonical": "9780306406157",
+          "prefix": "978",
+          "checkDigit": "7"
+        }
+      },
+      "rules": [
+        "isbn.R1",
+        "isbn.R3",
+        "isbn.R4",
+        "isbn.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "isbn.R8"
+      }
+    },
+    {
+      "id": "isbn.getInfo.0002",
+      "fn": "isbn.getInfo",
+      "args": [
+        "9780306406158"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_check_digit"
+        }
+      },
+      "rules": [
+        "isbn.R4",
+        "isbn.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "isbn.R8"
+      }
+    },
+    {
+      "id": "isbn.getInfo.0003",
+      "fn": "isbn.getInfo",
+      "args": [
+        "9770306406157"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "isbn.R3",
+        "isbn.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "isbn.R8"
+      }
+    },
+    {
+      "id": "isbn.getInfo.0004",
+      "fn": "isbn.getInfo",
+      "args": [
+        "9791032305690"
+      ],
+      "expect": {
+        "returns": {
+          "canonical": "9791032305690",
+          "prefix": "979",
+          "checkDigit": "0"
+        }
+      },
+      "rules": [
+        "isbn.R3",
+        "isbn.R4",
+        "isbn.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "isbn.R8"
+      }
+    },
+    {
+      "id": "isbn.getInfo.0005",
+      "fn": "isbn.getInfo",
+      "args": [
+        "978-92-95055-12-4"
+      ],
+      "expect": {
+        "returns": {
+          "canonical": "9789295055124",
+          "prefix": "978",
+          "checkDigit": "4"
+        }
+      },
+      "rules": [
+        "isbn.R2",
+        "isbn.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "isbn-international",
+        "locator": "§5 example 978-92-95055-12-4"
+      }
+    },
+    {
+      "id": "isbn.getInfo.0006",
+      "fn": "isbn.getInfo",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "isbn.R1",
+        "isbn.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    }
+  ]
+}

@@ -29,6 +29,8 @@ export * as cfop from "./domains/cfop.js";
 export * as cest from "./domains/cest.js";
 export * as cst from "./domains/cst.js";
 export * as csosn from "./domains/csosn.js";
+export * as gtin from "./domains/gtin.js";
+export * as isbn from "./domains/isbn.js";
 export { BrasilInterfaceError, type ErrorKind } from "./errors.js";
 export type { Mode } from "./options.js";
 

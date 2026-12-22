@@ -20634,6 +20634,791 @@
       ]
     },
     {
+      "id": "gtin",
+      "package": "core",
+      "title": {
+        "pt-BR": "GTIN",
+        "en": "GTIN"
+      },
+      "summary": {
+        "pt-BR": "GTIN de 8, 12, 13 ou 14 dígitos: confere o tamanho e o dígito verificador.",
+        "en": "GTIN of 8, 12, 13 or 14 digits: checks the length and the check digit."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/gtin/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/gtin.json",
+      "functions": [
+        {
+          "id": "gtin.isValid",
+          "domain": "gtin",
+          "op": "isValid",
+          "slug": "gtin/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor tem 8, 12, 13 ou 14 dígitos e o dígito verificador certo.",
+            "en": "Tells whether the value has 8, 12, 13 or 14 digits and the right check digit."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "gs1-gtin",
+              "title": "GS1 General Specifications (GTIN check digit)",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "gtin.R1",
+              "anchor": "gtin-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 8, 12, 13 ou 14 dígitos ASCII. Outros tamanhos são inválidos, inclusive 9, 10 e 11",
+                "en": "After normalisation the value has 8, 12, 13 or 14 ASCII digits. Other lengths are invalid, including 9, 10 and 11"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "gs1-gtin",
+                  "locator": "tabela de formatos de ID Key (ID Key format table)",
+                  "status": "read",
+                  "title": "GS1 General Specifications (GTIN check digit)",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "gtin.R2",
+              "anchor": "gtin-r2",
+              "text": {
+                "pt-BR": "Os pesos contam da direita para a esquerda, sem contar o dígito verificador. O dígito mais próximo do verificador tem peso 3. O próximo tem peso 1, e assim por diante, alternando",
+                "en": "Weights run from the right, not counting the check digit. The digit next to the check digit has weight 3. The next one has weight 1, and so on, alternating"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "gs1-gtin",
+                  "locator": "passo 1, \"x3 x1\" (step 1, \"x3 x1\")",
+                  "status": "read",
+                  "title": "GS1 General Specifications (GTIN check digit)",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "gtin.R3",
+              "anchor": "gtin-r3",
+              "text": {
+                "pt-BR": "S = soma dos dígitos de dados vezes seus pesos (R2). Dígito verificador = (10 − S mod 10) mod 10. Se S mod 10 é 0, o dígito é 0, e não 10",
+                "en": "S = sum of the data digits times their weights (R2). Check digit = (10 − S mod 10) mod 10. If S mod 10 is 0, the check digit is 0, not 10"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "gs1-gtin",
+                  "locator": "passos 2 e 3 (steps 2 and 3)",
+                  "status": "read",
+                  "title": "GS1 General Specifications (GTIN check digit)",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "gtin.R4",
+              "anchor": "gtin-r4",
+              "text": {
+                "pt-BR": "`isValid` devolve `true` quando R1 vale e o último dígito é igual ao dígito de R3. Caso contrário devolve `false`",
+                "en": "`isValid` returns `true` when R1 holds and the last digit equals the digit from R3. Otherwise it returns `false`"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "gtin.R6",
+              "anchor": "gtin-r6",
+              "text": {
+                "pt-BR": "Só o tamanho e o dígito verificador são conferidos. O prefixo GS1 e a referência do item não são lidos",
+                "en": "Only the length and the check digit are checked. The GS1 prefix and the item reference are not read"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "gtin.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "gtin.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Gtin.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Gtin::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Gtin.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "gtin.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "gtin::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Gtin.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "gtin.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Gtin.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili gtin is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { gtin } from \"@brasil-interface/core\";\n\ngtin.isValid(\"73513537\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import gtin\n\ngtin.is_valid(\"73513537\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Gtin;\n\nGtin.isValid(\"73513537\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Gtin;\n\nGtin::isValid(\"73513537\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nGtin.IsValid(\"73513537\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/gtin\"\n\ngtin.IsValid(\"73513537\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::gtin;\n\ngtin::is_valid(\"73513537\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Gtin.valid?(\"73513537\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/gtin.dart' as gtin;\n\ngtin.isValid(\"73513537\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Gtin\n\nGtin.valid?(\"73513537\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili gtin is-valid 73513537 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"73513537\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"036000291452\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"6291041500213\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"4006381333931\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"10614141000415\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"04006381333931\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"50000050\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"00000000\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"6291041500214\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"73513538\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"1234567\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"36000291452\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"   \""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"4 006 381 333 931\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"4006-381-333931\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"４００６３８１３３３９３１\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"00000000000000000000000000000000000000000000000000000000000… (259 chars)"
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"99999995\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            }
+          ]
+        },
+        {
+          "id": "gtin.getInfo",
+          "domain": "gtin",
+          "op": "getInfo",
+          "slug": "gtin/getinfo",
+          "kind": "inspect",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "inspect",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Tipo, valor canônico e dígito verificador de um GTIN válido.",
+            "en": "Type, canonical value and check digit of a valid GTIN."
+          },
+          "returns": "record<GtinInfo>",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            },
+            {
+              "kind": "invalid_check_digit",
+              "description": {
+                "pt-BR": "o formato está certo, mas o dígito verificador está errado.",
+                "en": "the shape is right, but the check digit is wrong.",
+                "es": "el formato es correcto, pero el dígito verificador no coincide."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "gs1-gtin",
+              "title": "GS1 General Specifications (GTIN check digit)",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "gtin.R1",
+              "anchor": "gtin-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 8, 12, 13 ou 14 dígitos ASCII. Outros tamanhos são inválidos, inclusive 9, 10 e 11",
+                "en": "After normalisation the value has 8, 12, 13 or 14 ASCII digits. Other lengths are invalid, including 9, 10 and 11"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "gs1-gtin",
+                  "locator": "tabela de formatos de ID Key (ID Key format table)",
+                  "status": "read",
+                  "title": "GS1 General Specifications (GTIN check digit)",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "gtin.R2",
+              "anchor": "gtin-r2",
+              "text": {
+                "pt-BR": "Os pesos contam da direita para a esquerda, sem contar o dígito verificador. O dígito mais próximo do verificador tem peso 3. O próximo tem peso 1, e assim por diante, alternando",
+                "en": "Weights run from the right, not counting the check digit. The digit next to the check digit has weight 3. The next one has weight 1, and so on, alternating"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "gs1-gtin",
+                  "locator": "passo 1, \"x3 x1\" (step 1, \"x3 x1\")",
+                  "status": "read",
+                  "title": "GS1 General Specifications (GTIN check digit)",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "gtin.R3",
+              "anchor": "gtin-r3",
+              "text": {
+                "pt-BR": "S = soma dos dígitos de dados vezes seus pesos (R2). Dígito verificador = (10 − S mod 10) mod 10. Se S mod 10 é 0, o dígito é 0, e não 10",
+                "en": "S = sum of the data digits times their weights (R2). Check digit = (10 − S mod 10) mod 10. If S mod 10 is 0, the check digit is 0, not 10"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "gs1-gtin",
+                  "locator": "passos 2 e 3 (steps 2 and 3)",
+                  "status": "read",
+                  "title": "GS1 General Specifications (GTIN check digit)",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "gtin.R5",
+              "anchor": "gtin-r5",
+              "text": {
+                "pt-BR": "`getInfo` devolve um registro com `type` (\"GTIN-8\", \"GTIN-12\", \"GTIN-13\" ou \"GTIN-14\"), `value` (forma canônica) e `checkDigit`. Se o tamanho está errado (R1), levanta `invalid_input`. Se o tamanho está certo e o dígito não bate (R3), levanta `invalid_check_digit`",
+                "en": "`getInfo` returns a record with `type` (\"GTIN-8\", \"GTIN-12\", \"GTIN-13\" or \"GTIN-14\"), `value` (canonical form) and `checkDigit`. If the length is wrong (R1) it raises `invalid_input`. If the length is right and the digit does not match (R3) it raises `invalid_check_digit`"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "gtin.R6",
+              "anchor": "gtin-r6",
+              "text": {
+                "pt-BR": "Só o tamanho e o dígito verificador são conferidos. O prefixo GS1 e a referência do item não são lidos",
+                "en": "Only the length and the check digit are checked. The GS1 prefix and the item reference are not read"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "gtin.getInfo(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "gtin.get_info(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Gtin.getInfo(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Gtin::getInfo($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Gtin.GetInfo(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "gtin.GetInfo(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "gtin::get_info(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Gtin.get_info(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "gtin.getInfo(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Gtin.get_info(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili gtin get-info <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { gtin } from \"@brasil-interface/core\";\n\ngtin.getInfo(\"73513537\"); // {\"type\": \"GTIN-8\", \"value\": \"73513537\", \"checkDigit\":..."
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import gtin\n\ngtin.get_info(\"73513537\")  # {\"type\": \"GTIN-8\", \"value\": \"73513537\", \"checkDigit\":..."
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Gtin;\n\nGtin.getInfo(\"73513537\"); // {\"type\": \"GTIN-8\", \"value\": \"73513537\", \"checkDigit\":..."
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Gtin;\n\nGtin::getInfo(\"73513537\"); // {\"type\": \"GTIN-8\", \"value\": \"73513537\", \"checkDigit\":..."
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nGtin.GetInfo(\"73513537\"); // {\"type\": \"GTIN-8\", \"value\": \"73513537\", \"checkDigit\":..."
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/gtin\"\n\ngtin.GetInfo(\"73513537\")  // {\"type\": \"GTIN-8\", \"value\": \"73513537\", \"checkDigit\":..."
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::gtin;\n\ngtin::get_info(\"73513537\")  // {\"type\": \"GTIN-8\", \"value\": \"73513537\", \"checkDigit\":..."
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Gtin.get_info(\"73513537\")  # => {\"type\": \"GTIN-8\", \"value\": \"73513537\", \"checkDigit\":..."
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/gtin.dart' as gtin;\n\ngtin.getInfo(\"73513537\"); // {\"type\": \"GTIN-8\", \"value\": \"73513537\", \"checkDigit\":..."
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Gtin\n\nGtin.get_info(\"73513537\")  # {\"type\": \"GTIN-8\", \"value\": \"73513537\", \"checkDigit\":..."
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili gtin get-info 73513537 --json\n# {\"type\": \"GTIN-8\", \"value\": \"73513537\", \"checkDigit\":..."
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"6291041500213\""
+              ],
+              "options": null,
+              "result": "{\"type\": \"GTIN-13\", \"value\": \"6291041500213\", \"checkDigit\": \"3\"}",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"6291041500214\""
+              ],
+              "options": null,
+              "result": "invalid_check_digit",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"73513537\""
+              ],
+              "options": null,
+              "result": "{\"type\": \"GTIN-8\", \"value\": \"73513537\", \"checkDigit\": \"7\"}",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"036000291452\""
+              ],
+              "options": null,
+              "result": "{\"type\": \"GTIN-12\", \"value\": \"036000291452\", \"checkDigit\": \"2\"}",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"04006381333931\""
+              ],
+              "options": null,
+              "result": "{\"type\": \"GTIN-14\", \"value\": \"04006381333931\", \"checkDigit\": \"1\"}",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1234567\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"4 006 381 333 931\""
+              ],
+              "options": null,
+              "result": "{\"type\": \"GTIN-13\", \"value\": \"4006381333931\", \"checkDigit\": \"1\"}",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"00000000\""
+              ],
+              "options": null,
+              "result": "{\"type\": \"GTIN-8\", \"value\": \"00000000\", \"checkDigit\": \"0\"}",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "iban",
       "package": "core",
       "title": {
@@ -25803,6 +26588,1267 @@
               "isError": true,
               "sourceKind": "convention",
               "curated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isbn",
+      "package": "core",
+      "title": {
+        "pt-BR": "ISBN",
+        "en": "ISBN"
+      },
+      "summary": {
+        "pt-BR": "ISBN-13: confere o prefixo 978 ou 979 e o dígito verificador, e devolve a forma sem separadores.",
+        "en": "ISBN-13: checks the 978 or 979 prefix and the check digit, and returns the form without separators."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/isbn/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/isbn.json",
+      "functions": [
+        {
+          "id": "isbn.isValid",
+          "domain": "isbn",
+          "op": "isValid",
+          "slug": "isbn/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor é um ISBN-13 com prefixo 978 ou 979 e dígito verificador certo.",
+            "en": "Tells whether the value is an ISBN-13 with prefix 978 or 979 and the right check digit."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "isbn-international",
+              "title": "ISBN International users' manual and ranges",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "isbn.R1",
+              "anchor": "isbn-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 13 dígitos ASCII. Um valor de 10 dígitos (ISBN-10) é inválido, por DEC-115",
+                "en": "After normalisation the value has 13 ASCII digits. A 10-digit value (ISBN-10) is invalid, by DEC-115"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "isbn-international",
+                  "locator": "§5, intro: 13 dígitos desde 1º/01/2007 (13 digits since 1 January 2007)",
+                  "status": "read",
+                  "title": "ISBN International users' manual and ranges",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "isbn.R2",
+              "anchor": "isbn-r2",
+              "text": {
+                "pt-BR": "Hífen e espaço ASCII são separadores, em qualquer posição. Não têm significado no número. Qualquer outro caractere torna o valor inválido",
+                "en": "The hyphen and the ASCII space are separators, at any position. They carry no meaning in the number. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "isbn.R3",
+              "anchor": "isbn-r3",
+              "text": {
+                "pt-BR": "Os três primeiros dígitos são 978 ou 979, os prefixos GS1 disponíveis para o ISBN",
+                "en": "The first three digits are 978 or 979, the GS1 prefixes made available to the ISBN system"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "isbn-international",
+                  "locator": "§5.1 (prefixos 978 e 979)",
+                  "status": "read",
+                  "title": "ISBN International users' manual and ranges",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "isbn.R4",
+              "anchor": "isbn-r4",
+              "text": {
+                "pt-BR": "Dígito verificador. Os 12 primeiros dígitos são multiplicados alternadamente por 1 e 3, da esquerda para a direita. S = soma dos produtos. Dígito = (10 − S mod 10) mod 10. Se S mod 10 é 0, o dígito é 0",
+                "en": "Check digit. The first 12 digits are multiplied alternately by 1 and 3, from left to right. S = sum of the products. Check digit = (10 − S mod 10) mod 10. If S mod 10 is 0, the check digit is 0"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "isbn-international",
+                  "locator": "§5.5; Apêndice A1.1, passos 1 a 3 e fórmula (Appendix A1.1, steps 1 to 3 and formula)",
+                  "status": "read",
+                  "title": "ISBN International users' manual and ranges",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "isbn.R5",
+              "anchor": "isbn-r5",
+              "text": {
+                "pt-BR": "`isValid` devolve `true` quando R1 a R4 valem. Caso contrário devolve `false`",
+                "en": "`isValid` returns `true` when R1 to R4 hold. Otherwise it returns `false`"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "isbn.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "isbn.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Isbn.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Isbn::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Isbn.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "isbn.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "isbn::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Isbn.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "isbn.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Isbn.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili isbn is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { isbn } from \"@brasil-interface/core\";\n\nisbn.isValid(\"9780306406157\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import isbn\n\nisbn.is_valid(\"9780306406157\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Isbn;\n\nIsbn.isValid(\"9780306406157\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Isbn;\n\nIsbn::isValid(\"9780306406157\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nIsbn.IsValid(\"9780306406157\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/isbn\"\n\nisbn.IsValid(\"9780306406157\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::isbn;\n\nisbn::is_valid(\"9780306406157\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Isbn.valid?(\"9780306406157\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/isbn.dart' as isbn;\n\nisbn.isValid(\"9780306406157\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Isbn\n\nIsbn.valid?(\"9780306406157\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili isbn is-valid 9780306406157 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"978-92-95055-12-4\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"9780306406157\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"9780306406158\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"9791032305690\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"9770306406157\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"0306406152\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"030640615X\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"978-0-306-40615-7\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"978 0306406157\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"9780306406157 \""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"978030640615\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"97803064061577\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"   \""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"９７８０３０６４０６１５７\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"00000000000000000000000000000000000000000000000000000000000… (259 chars)"
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        },
+        {
+          "id": "isbn.format",
+          "domain": "isbn",
+          "op": "format",
+          "slug": "isbn/format",
+          "kind": "format",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "format",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Devolve os 13 dígitos sem separadores.",
+            "en": "Returns the 13 digits without separators."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "isbn-international",
+              "title": "ISBN International users' manual and ranges",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "isbn.R1",
+              "anchor": "isbn-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 13 dígitos ASCII. Um valor de 10 dígitos (ISBN-10) é inválido, por DEC-115",
+                "en": "After normalisation the value has 13 ASCII digits. A 10-digit value (ISBN-10) is invalid, by DEC-115"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "isbn-international",
+                  "locator": "§5, intro: 13 dígitos desde 1º/01/2007 (13 digits since 1 January 2007)",
+                  "status": "read",
+                  "title": "ISBN International users' manual and ranges",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "isbn.R2",
+              "anchor": "isbn-r2",
+              "text": {
+                "pt-BR": "Hífen e espaço ASCII são separadores, em qualquer posição. Não têm significado no número. Qualquer outro caractere torna o valor inválido",
+                "en": "The hyphen and the ASCII space are separators, at any position. They carry no meaning in the number. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "isbn.R6",
+              "anchor": "isbn-r6",
+              "text": {
+                "pt-BR": "`format` devolve os 13 dígitos sem separadores quando R1 e R2 valem. Não confere R3 nem R4 (C-SIG-2). Não há máscara com hífen (DEC-116)",
+                "en": "`format` returns the 13 digits without separators when R1 and R2 hold. It does not check R3 or R4 (C-SIG-2). There is no hyphenated display (DEC-116)"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "isbn.format(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "isbn.format(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Isbn.format(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Isbn::format($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Isbn.Format(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "isbn.Format(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "isbn::format(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Isbn.format(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "isbn.format(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Isbn.format(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili isbn format <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { isbn } from \"@brasil-interface/core\";\n\nisbn.format(\"9780306406157\"); // \"9780306406157\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import isbn\n\nisbn.format(\"9780306406157\")  # \"9780306406157\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Isbn;\n\nIsbn.format(\"9780306406157\"); // \"9780306406157\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Isbn;\n\nIsbn::format(\"9780306406157\"); // \"9780306406157\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nIsbn.Format(\"9780306406157\"); // \"9780306406157\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/isbn\"\n\nisbn.Format(\"9780306406157\")  // \"9780306406157\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::isbn;\n\nisbn::format(\"9780306406157\")  // \"9780306406157\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Isbn.format(\"9780306406157\")  # => \"9780306406157\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/isbn.dart' as isbn;\n\nisbn.format(\"9780306406157\"); // \"9780306406157\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Isbn\n\nIsbn.format(\"9780306406157\")  # \"9780306406157\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili isbn format 9780306406157 --json\n# \"9780306406157\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"978-92-95055-12-4\""
+              ],
+              "options": null,
+              "result": "\"9789295055124\"",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"9780306406157\""
+              ],
+              "options": null,
+              "result": "\"9780306406157\"",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"978-0-306-40615-7\""
+              ],
+              "options": null,
+              "result": "\"9780306406157\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"9780306406158\""
+              ],
+              "options": null,
+              "result": "\"9780306406158\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"9770306406157\""
+              ],
+              "options": null,
+              "result": "\"9770306406157\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"0306406152\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "isbn.parse",
+          "domain": "isbn",
+          "op": "parse",
+          "slug": "isbn/parse",
+          "kind": "parse",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "parse",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Devolve a forma canônica de 13 dígitos.",
+            "en": "Returns the 13-digit canonical form."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "isbn-international",
+              "title": "ISBN International users' manual and ranges",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "isbn.R1",
+              "anchor": "isbn-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 13 dígitos ASCII. Um valor de 10 dígitos (ISBN-10) é inválido, por DEC-115",
+                "en": "After normalisation the value has 13 ASCII digits. A 10-digit value (ISBN-10) is invalid, by DEC-115"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "isbn-international",
+                  "locator": "§5, intro: 13 dígitos desde 1º/01/2007 (13 digits since 1 January 2007)",
+                  "status": "read",
+                  "title": "ISBN International users' manual and ranges",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "isbn.R2",
+              "anchor": "isbn-r2",
+              "text": {
+                "pt-BR": "Hífen e espaço ASCII são separadores, em qualquer posição. Não têm significado no número. Qualquer outro caractere torna o valor inválido",
+                "en": "The hyphen and the ASCII space are separators, at any position. They carry no meaning in the number. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "isbn.R7",
+              "anchor": "isbn-r7",
+              "text": {
+                "pt-BR": "`parse` devolve a forma canônica quando R1 e R2 valem. Não confere R3 nem R4 (C-SIG-2)",
+                "en": "`parse` returns the canonical form when R1 and R2 hold. It does not check R3 or R4 (C-SIG-2)"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "isbn.parse(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "isbn.parse(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Isbn.parse(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Isbn::parse($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Isbn.Parse(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "isbn.Parse(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "isbn::parse(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Isbn.parse(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "isbn.parse(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Isbn.parse(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili isbn parse <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { isbn } from \"@brasil-interface/core\";\n\nisbn.parse(\"9770306406157\"); // \"9770306406157\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import isbn\n\nisbn.parse(\"9770306406157\")  # \"9770306406157\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Isbn;\n\nIsbn.parse(\"9770306406157\"); // \"9770306406157\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Isbn;\n\nIsbn::parse(\"9770306406157\"); // \"9770306406157\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nIsbn.Parse(\"9770306406157\"); // \"9770306406157\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/isbn\"\n\nisbn.Parse(\"9770306406157\")  // \"9770306406157\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::isbn;\n\nisbn::parse(\"9770306406157\")  // \"9770306406157\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Isbn.parse(\"9770306406157\")  # => \"9770306406157\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/isbn.dart' as isbn;\n\nisbn.parse(\"9770306406157\"); // \"9770306406157\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Isbn\n\nIsbn.parse(\"9770306406157\")  # \"9770306406157\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili isbn parse 9770306406157 --json\n# \"9770306406157\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"978 92 95055 12 4\""
+              ],
+              "options": null,
+              "result": "\"9789295055124\"",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"978-92-95055-12-4\""
+              ],
+              "options": null,
+              "result": "\"9789295055124\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"9770306406157\""
+              ],
+              "options": null,
+              "result": "\"9770306406157\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"030640615X\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"97803064061577\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "isbn.getInfo",
+          "domain": "isbn",
+          "op": "getInfo",
+          "slug": "isbn/getinfo",
+          "kind": "inspect",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "inspect",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Forma canônica, prefixo e dígito verificador de um ISBN-13 com prefixo válido.",
+            "en": "Canonical form, prefix and check digit of an ISBN-13 with a valid prefix."
+          },
+          "returns": "record<IsbnInfo>",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_input",
+              "description": {
+                "pt-BR": "o valor tem tipo, tamanho ou formato errado depois da normalização.",
+                "en": "the value has the wrong type, is empty, or has the wrong shape after normalisation.",
+                "es": "el valor tiene tipo, tamaño o formato incorrecto tras la normalización."
+              }
+            },
+            {
+              "kind": "invalid_check_digit",
+              "description": {
+                "pt-BR": "o formato está certo, mas o dígito verificador está errado.",
+                "en": "the shape is right, but the check digit is wrong.",
+                "es": "el formato es correcto, pero el dígito verificador no coincide."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "isbn-international",
+              "title": "ISBN International users' manual and ranges",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "isbn.R1",
+              "anchor": "isbn-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem 13 dígitos ASCII. Um valor de 10 dígitos (ISBN-10) é inválido, por DEC-115",
+                "en": "After normalisation the value has 13 ASCII digits. A 10-digit value (ISBN-10) is invalid, by DEC-115"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "isbn-international",
+                  "locator": "§5, intro: 13 dígitos desde 1º/01/2007 (13 digits since 1 January 2007)",
+                  "status": "read",
+                  "title": "ISBN International users' manual and ranges",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "isbn.R2",
+              "anchor": "isbn-r2",
+              "text": {
+                "pt-BR": "Hífen e espaço ASCII são separadores, em qualquer posição. Não têm significado no número. Qualquer outro caractere torna o valor inválido",
+                "en": "The hyphen and the ASCII space are separators, at any position. They carry no meaning in the number. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "isbn.R3",
+              "anchor": "isbn-r3",
+              "text": {
+                "pt-BR": "Os três primeiros dígitos são 978 ou 979, os prefixos GS1 disponíveis para o ISBN",
+                "en": "The first three digits are 978 or 979, the GS1 prefixes made available to the ISBN system"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "isbn-international",
+                  "locator": "§5.1 (prefixos 978 e 979)",
+                  "status": "read",
+                  "title": "ISBN International users' manual and ranges",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "isbn.R4",
+              "anchor": "isbn-r4",
+              "text": {
+                "pt-BR": "Dígito verificador. Os 12 primeiros dígitos são multiplicados alternadamente por 1 e 3, da esquerda para a direita. S = soma dos produtos. Dígito = (10 − S mod 10) mod 10. Se S mod 10 é 0, o dígito é 0",
+                "en": "Check digit. The first 12 digits are multiplied alternately by 1 and 3, from left to right. S = sum of the products. Check digit = (10 − S mod 10) mod 10. If S mod 10 is 0, the check digit is 0"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "isbn-international",
+                  "locator": "§5.5; Apêndice A1.1, passos 1 a 3 e fórmula (Appendix A1.1, steps 1 to 3 and formula)",
+                  "status": "read",
+                  "title": "ISBN International users' manual and ranges",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "isbn.R8",
+              "anchor": "isbn-r8",
+              "text": {
+                "pt-BR": "`getInfo` devolve `{canonical, prefix, checkDigit}`: `prefix` é \"978\" ou \"979\", `checkDigit` é um dígito em texto. Se R1 ou R2 ou R3 falham, levanta `invalid_input`. Se R1 a R3 valem e R4 falha, levanta `invalid_check_digit`",
+                "en": "`getInfo` returns `{canonical, prefix, checkDigit}`: `prefix` is \"978\" or \"979\", `checkDigit` is one digit as text. If R1, R2 or R3 fails it raises `invalid_input`. If R1 to R3 hold and R4 fails it raises `invalid_check_digit`"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "isbn.getInfo(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "isbn.get_info(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Isbn.getInfo(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Isbn::getInfo($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Isbn.GetInfo(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "isbn.GetInfo(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "isbn::get_info(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Isbn.get_info(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "isbn.getInfo(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Isbn.get_info(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili isbn get-info <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { isbn } from \"@brasil-interface/core\";\n\nisbn.getInfo(\"9780306406157\"); // {\"canonical\": \"9780306406157\", \"prefix\": \"978\", \"chec..."
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import isbn\n\nisbn.get_info(\"9780306406157\")  # {\"canonical\": \"9780306406157\", \"prefix\": \"978\", \"chec..."
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Isbn;\n\nIsbn.getInfo(\"9780306406157\"); // {\"canonical\": \"9780306406157\", \"prefix\": \"978\", \"chec..."
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Isbn;\n\nIsbn::getInfo(\"9780306406157\"); // {\"canonical\": \"9780306406157\", \"prefix\": \"978\", \"chec..."
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nIsbn.GetInfo(\"9780306406157\"); // {\"canonical\": \"9780306406157\", \"prefix\": \"978\", \"chec..."
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/isbn\"\n\nisbn.GetInfo(\"9780306406157\")  // {\"canonical\": \"9780306406157\", \"prefix\": \"978\", \"chec..."
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::isbn;\n\nisbn::get_info(\"9780306406157\")  // {\"canonical\": \"9780306406157\", \"prefix\": \"978\", \"chec..."
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Isbn.get_info(\"9780306406157\")  # => {\"canonical\": \"9780306406157\", \"prefix\": \"978\", \"chec..."
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/isbn.dart' as isbn;\n\nisbn.getInfo(\"9780306406157\"); // {\"canonical\": \"9780306406157\", \"prefix\": \"978\", \"chec..."
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Isbn\n\nIsbn.get_info(\"9780306406157\")  # {\"canonical\": \"9780306406157\", \"prefix\": \"978\", \"chec..."
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili isbn get-info 9780306406157 --json\n# {\"canonical\": \"9780306406157\", \"prefix\": \"978\", \"chec..."
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"9780306406157\""
+              ],
+              "options": null,
+              "result": "{\"canonical\": \"9780306406157\", \"prefix\": \"978\", \"checkDigit\": \"7\"}",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"9780306406158\""
+              ],
+              "options": null,
+              "result": "invalid_check_digit",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"9770306406157\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"9791032305690\""
+              ],
+              "options": null,
+              "result": "{\"canonical\": \"9791032305690\", \"prefix\": \"979\", \"checkDigit\": \"0\"}",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"978-92-95055-12-4\""
+              ],
+              "options": null,
+              "result": "{\"canonical\": \"9789295055124\", \"prefix\": \"978\", \"checkDigit\": \"4\"}",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "invalid_input",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
             }
           ]
         }

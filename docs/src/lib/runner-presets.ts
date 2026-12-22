@@ -187,6 +187,11 @@ export function getPresets(domain: string, op: string, locale: Locale = 'pt-BR')
     'cid10.format': [{ label: 'A000', patch: { value: 'A000' } }],
     'cid10.parse': [{ label: 'A00.0', patch: { value: 'A00.0' } }],
     'cid10.get': [{ label: 'A00.0', patch: { value: 'A00.0' } }],
+    'gtin.isValid': [
+      { label: '73513537', patch: { value: '73513537' } },
+      { label: '6291041500214', patch: { value: '6291041500214' } },
+    ],
+    'gtin.getInfo': [{ label: '6291041500213', patch: { value: '6291041500213' } }],
     'iban.isValid': [
       { label: 'BR18 0036 0305 0000 1000 9795 493C 1', patch: { value: 'BR18 0036 0305 0000 1000 9795 493C 1' } },
       { label: 'BR1800360305000010009795493C1', patch: { value: 'BR1800360305000010009795493C1' } },
@@ -194,6 +199,13 @@ export function getPresets(domain: string, op: string, locale: Locale = 'pt-BR')
     'iban.format': [{ label: 'BR1800360305000010009795493C1', patch: { value: 'BR1800360305000010009795493C1' } }],
     'iban.parse': [{ label: 'BR1800360305000010009795493C1', patch: { value: 'BR1800360305000010009795493C1' } }],
     'iban.getInfo': [{ label: 'BR1800360305000010009795493C1', patch: { value: 'BR1800360305000010009795493C1' } }],
+    'isbn.isValid': [
+      { label: '978-92-95055-12-4', patch: { value: '978-92-95055-12-4' } },
+      { label: '9780306406158', patch: { value: '9780306406158' } },
+    ],
+    'isbn.format': [{ label: '978-92-95055-12-4', patch: { value: '978-92-95055-12-4' } }],
+    'isbn.parse': [{ label: '978 92 95055 12 4', patch: { value: '978 92 95055 12 4' } }],
+    'isbn.getInfo': [{ label: '9780306406157', patch: { value: '9780306406157' } }],
     'bank.getByCode': [
       { label: '001', patch: { value: '001' } },
       { label: '341', patch: { value: '341' } },

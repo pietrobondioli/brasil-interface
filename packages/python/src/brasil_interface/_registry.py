@@ -25,8 +25,10 @@ from brasil_interface import (
     currency,
     date,
     email,
+    gtin,
     iban,
     ie,
+    isbn,
     legal_process,
     license_plate,
     municipality,
@@ -251,6 +253,14 @@ REGISTRY: Final[Mapping[str, Entry]] = {
         lambda a, _o: email.is_valid(a[0]),
         (),
     ),
+    "gtin.isValid": Entry(
+        lambda a, _o: gtin.is_valid(a[0]),
+        (),
+    ),
+    "gtin.getInfo": Entry(
+        lambda a, _o: gtin.get_info(a[0]),
+        (),
+    ),
     "iban.isValid": Entry(
         lambda a, _o: iban.is_valid(a[0]),
         (),
@@ -277,6 +287,22 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     ),
     "ie.parse": Entry(
         lambda a, _o: ie.parse(a[0], a[1]),
+        (),
+    ),
+    "isbn.isValid": Entry(
+        lambda a, _o: isbn.is_valid(a[0]),
+        (),
+    ),
+    "isbn.format": Entry(
+        lambda a, _o: isbn.format(a[0]),
+        (),
+    ),
+    "isbn.parse": Entry(
+        lambda a, _o: isbn.parse(a[0]),
+        (),
+    ),
+    "isbn.getInfo": Entry(
+        lambda a, _o: isbn.get_info(a[0]),
         (),
     ),
     "legalProcess.isValid": Entry(

@@ -23,8 +23,10 @@ from brasil_interface import (
     currency,
     date,
     email,
+    gtin,
     iban,
     ie,
+    isbn,
     legal_process,
     license_plate,
     municipality,
@@ -595,6 +597,28 @@ class PinEmailIsValid(Protocol):
 pin_email_is_valid: PinEmailIsValid = email.is_valid
 
 
+class PinGtinIsValid(Protocol):
+    """Signature of gtin.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_gtin_is_valid: PinGtinIsValid = gtin.is_valid
+
+
+class PinGtinGetInfo(Protocol):
+    """Signature of gtin.getInfo. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> gtin.GtinInfo:
+        """Call the function."""
+        ...
+
+
+pin_gtin_get_info: PinGtinGetInfo = gtin.get_info
+
+
 class PinIbanIsValid(Protocol):
     """Signature of iban.isValid. pyright checks the library against it."""
 
@@ -677,6 +701,50 @@ class PinIeParse(Protocol):
 
 
 pin_ie_parse: PinIeParse = ie.parse
+
+
+class PinIsbnIsValid(Protocol):
+    """Signature of isbn.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_isbn_is_valid: PinIsbnIsValid = isbn.is_valid
+
+
+class PinIsbnFormat(Protocol):
+    """Signature of isbn.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_isbn_format: PinIsbnFormat = isbn.format
+
+
+class PinIsbnParse(Protocol):
+    """Signature of isbn.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_isbn_parse: PinIsbnParse = isbn.parse
+
+
+class PinIsbnGetInfo(Protocol):
+    """Signature of isbn.getInfo. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> isbn.IsbnInfo:
+        """Call the function."""
+        ...
+
+
+pin_isbn_get_info: PinIsbnGetInfo = isbn.get_info
 
 
 class PinLegalProcessIsValid(Protocol):

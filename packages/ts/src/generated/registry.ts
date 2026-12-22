@@ -17,8 +17,10 @@ import * as cst from "../domains/cst.js";
 import * as currency from "../domains/currency.js";
 import * as date from "../domains/date.js";
 import * as email from "../domains/email.js";
+import * as gtin from "../domains/gtin.js";
 import * as iban from "../domains/iban.js";
 import * as ie from "../domains/ie.js";
+import * as isbn from "../domains/isbn.js";
 import * as legalProcess from "../domains/legalProcess.js";
 import * as licensePlate from "../domains/licensePlate.js";
 import * as municipality from "../domains/municipality.js";
@@ -238,6 +240,14 @@ export const registry: Readonly<Record<string, Entry>> = {
     options: [],
     call: (a) => email.isValid(a[0] as string),
   },
+  "gtin.isValid": {
+    options: [],
+    call: (a) => gtin.isValid(a[0] as string),
+  },
+  "gtin.getInfo": {
+    options: [],
+    call: (a) => gtin.getInfo(a[0] as string),
+  },
   "iban.isValid": {
     options: [],
     call: (a) => iban.isValid(a[0] as string),
@@ -265,6 +275,22 @@ export const registry: Readonly<Record<string, Entry>> = {
   "ie.parse": {
     options: [],
     call: (a) => ie.parse(a[0] as string, a[1] as string),
+  },
+  "isbn.isValid": {
+    options: [],
+    call: (a) => isbn.isValid(a[0] as string),
+  },
+  "isbn.format": {
+    options: [],
+    call: (a) => isbn.format(a[0] as string),
+  },
+  "isbn.parse": {
+    options: [],
+    call: (a) => isbn.parse(a[0] as string),
+  },
+  "isbn.getInfo": {
+    options: [],
+    call: (a) => isbn.getInfo(a[0] as string),
   },
   "legalProcess.isValid": {
     options: [],

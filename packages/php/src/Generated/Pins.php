@@ -24,8 +24,10 @@ use BrasilInterface\Cst;
 use BrasilInterface\Currency;
 use BrasilInterface\Date;
 use BrasilInterface\Email;
+use BrasilInterface\Gtin;
 use BrasilInterface\Iban;
 use BrasilInterface\Ie;
+use BrasilInterface\Isbn;
 use BrasilInterface\LegalProcess;
 use BrasilInterface\LicensePlate;
 use BrasilInterface\Municipality;
@@ -144,6 +146,10 @@ final class Pins
         $dateGetHolidays = Date::getHolidays(...);
         /** @var \Closure(string): (bool) $emailIsValid */
         $emailIsValid = Email::isValid(...);
+        /** @var \Closure(string): (bool) $gtinIsValid */
+        $gtinIsValid = Gtin::isValid(...);
+        /** @var \Closure(string): (\BrasilInterface\GtinInfo) $gtinGetInfo */
+        $gtinGetInfo = Gtin::getInfo(...);
         /** @var \Closure(string): (bool) $ibanIsValid */
         $ibanIsValid = Iban::isValid(...);
         /** @var \Closure(string): (string) $ibanFormat */
@@ -158,6 +164,14 @@ final class Pins
         $ieFormat = Ie::format(...);
         /** @var \Closure(string, string): (string) $ieParse */
         $ieParse = Ie::parse(...);
+        /** @var \Closure(string): (bool) $isbnIsValid */
+        $isbnIsValid = Isbn::isValid(...);
+        /** @var \Closure(string): (string) $isbnFormat */
+        $isbnFormat = Isbn::format(...);
+        /** @var \Closure(string): (string) $isbnParse */
+        $isbnParse = Isbn::parse(...);
+        /** @var \Closure(string): (\BrasilInterface\IsbnInfo) $isbnGetInfo */
+        $isbnGetInfo = Isbn::getInfo(...);
         /** @var \Closure(string): (bool) $legalProcessIsValid */
         $legalProcessIsValid = LegalProcess::isValid(...);
         /** @var \Closure(string): (string) $legalProcessFormat */
@@ -285,6 +299,8 @@ final class Pins
             $dateIsHoliday,
             $dateGetHolidays,
             $emailIsValid,
+            $gtinIsValid,
+            $gtinGetInfo,
             $ibanIsValid,
             $ibanFormat,
             $ibanParse,
@@ -292,6 +308,10 @@ final class Pins
             $ieIsValid,
             $ieFormat,
             $ieParse,
+            $isbnIsValid,
+            $isbnFormat,
+            $isbnParse,
+            $isbnGetInfo,
             $legalProcessIsValid,
             $legalProcessFormat,
             $legalProcessGenerate,

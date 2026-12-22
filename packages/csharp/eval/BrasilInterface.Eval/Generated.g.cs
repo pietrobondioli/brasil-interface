@@ -68,6 +68,8 @@ internal delegate bool PinBrDateIsHolidayWithOptions(string? date, BrDate.IsHoli
 internal delegate IReadOnlyList<Holiday> PinBrDateGetHolidays(long year);
 internal delegate IReadOnlyList<Holiday> PinBrDateGetHolidaysWithOptions(long year, BrDate.GetHolidaysOptions? options);
 internal delegate bool PinEmailIsValid(string? value);
+internal delegate bool PinGtinIsValid(string? value);
+internal delegate GtinInfo PinGtinGetInfo(string? value);
 internal delegate bool PinIbanIsValid(string? value);
 internal delegate string PinIbanFormat(string? value);
 internal delegate string PinIbanParse(string? value);
@@ -76,6 +78,10 @@ internal delegate bool PinIeIsValid(string? value, string? uf);
 internal delegate bool PinIeIsValidWithOptions(string? value, string? uf, Ie.IsValidOptions? options);
 internal delegate string PinIeFormat(string? value, string? uf);
 internal delegate string PinIeParse(string? value, string? uf);
+internal delegate bool PinIsbnIsValid(string? value);
+internal delegate string PinIsbnFormat(string? value);
+internal delegate string PinIsbnParse(string? value);
+internal delegate IsbnInfo PinIsbnGetInfo(string? value);
 internal delegate bool PinLegalProcessIsValid(string? value);
 internal delegate string PinLegalProcessFormat(string? value);
 internal delegate string PinLegalProcessGenerate();
@@ -182,6 +188,8 @@ internal static class Pins
     internal static readonly PinBrDateGetHolidays BrDateGetHolidays = BrDate.GetHolidays;
     internal static readonly PinBrDateGetHolidaysWithOptions BrDateGetHolidaysWithOptions = BrDate.GetHolidays;
     internal static readonly PinEmailIsValid EmailIsValid = Email.IsValid;
+    internal static readonly PinGtinIsValid GtinIsValid = Gtin.IsValid;
+    internal static readonly PinGtinGetInfo GtinGetInfo = Gtin.GetInfo;
     internal static readonly PinIbanIsValid IbanIsValid = Iban.IsValid;
     internal static readonly PinIbanFormat IbanFormat = Iban.Format;
     internal static readonly PinIbanParse IbanParse = Iban.Parse;
@@ -190,6 +198,10 @@ internal static class Pins
     internal static readonly PinIeIsValidWithOptions IeIsValidWithOptions = Ie.IsValid;
     internal static readonly PinIeFormat IeFormat = Ie.Format;
     internal static readonly PinIeParse IeParse = Ie.Parse;
+    internal static readonly PinIsbnIsValid IsbnIsValid = Isbn.IsValid;
+    internal static readonly PinIsbnFormat IsbnFormat = Isbn.Format;
+    internal static readonly PinIsbnParse IsbnParse = Isbn.Parse;
+    internal static readonly PinIsbnGetInfo IsbnGetInfo = Isbn.GetInfo;
     internal static readonly PinLegalProcessIsValid LegalProcessIsValid = LegalProcess.IsValid;
     internal static readonly PinLegalProcessFormat LegalProcessFormat = LegalProcess.Format;
     internal static readonly PinLegalProcessGenerate LegalProcessGenerate = LegalProcess.Generate;
@@ -294,6 +306,8 @@ internal static class Registry
             ["date.getHolidays"] = ["uf"],
             ["date.isHoliday"] = ["uf"],
             ["email.isValid"] = [],
+            ["gtin.getInfo"] = [],
+            ["gtin.isValid"] = [],
             ["iban.format"] = [],
             ["iban.getInfo"] = [],
             ["iban.isValid"] = [],
@@ -301,6 +315,10 @@ internal static class Registry
             ["ie.format"] = [],
             ["ie.isValid"] = ["mode"],
             ["ie.parse"] = [],
+            ["isbn.format"] = [],
+            ["isbn.getInfo"] = [],
+            ["isbn.isValid"] = [],
+            ["isbn.parse"] = [],
             ["legalProcess.format"] = [],
             ["legalProcess.generate"] = ["formatted"],
             ["legalProcess.isValid"] = [],
@@ -394,6 +412,8 @@ internal static class Registry
             ["date.isHoliday"] = r => BrDate.IsHoliday(Args.Str(r, 0), new BrDate.IsHolidayOptions { Uf = Args.Text(r, "uf") }),
             ["date.getHolidays"] = r => BrDate.GetHolidays(Args.Whole(r, 0), new BrDate.GetHolidaysOptions { Uf = Args.Text(r, "uf") }),
             ["email.isValid"] = r => Email.IsValid(Args.Str(r, 0)),
+            ["gtin.isValid"] = r => Gtin.IsValid(Args.Str(r, 0)),
+            ["gtin.getInfo"] = r => Gtin.GetInfo(Args.Str(r, 0)),
             ["iban.isValid"] = r => Iban.IsValid(Args.Str(r, 0)),
             ["iban.format"] = r => Iban.Format(Args.Str(r, 0)),
             ["iban.parse"] = r => Iban.Parse(Args.Str(r, 0)),
@@ -401,6 +421,10 @@ internal static class Registry
             ["ie.isValid"] = r => Ie.IsValid(Args.Str(r, 0), Args.Str(r, 1), new Ie.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
             ["ie.format"] = r => Ie.Format(Args.Str(r, 0), Args.Str(r, 1)),
             ["ie.parse"] = r => Ie.Parse(Args.Str(r, 0), Args.Str(r, 1)),
+            ["isbn.isValid"] = r => Isbn.IsValid(Args.Str(r, 0)),
+            ["isbn.format"] = r => Isbn.Format(Args.Str(r, 0)),
+            ["isbn.parse"] = r => Isbn.Parse(Args.Str(r, 0)),
+            ["isbn.getInfo"] = r => Isbn.GetInfo(Args.Str(r, 0)),
             ["legalProcess.isValid"] = r => LegalProcess.IsValid(Args.Str(r, 0)),
             ["legalProcess.format"] = r => LegalProcess.Format(Args.Str(r, 0)),
             ["legalProcess.generate"] = r => LegalProcess.Generate(new LegalProcess.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),

@@ -1,0 +1,12 @@
+module BrasilInterface
+  module Isbn
+    private def self.prefix_ok?: (String s) -> bool
+    private def prefix_ok?: (String s) -> bool
+    private def self.check_ok?: (String s) -> bool
+    private def check_ok?: (String s) -> bool
+    private def self.check_digit: (String s) -> Integer
+    private def check_digit: (String s) -> Integer
+    SHAPE: Normalise::Shape
+    WEIGHTS: Array[Integer]
+  end
+end

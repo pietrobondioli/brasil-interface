@@ -24,8 +24,10 @@ use BrasilInterface\Cst;
 use BrasilInterface\Currency;
 use BrasilInterface\Date;
 use BrasilInterface\Email;
+use BrasilInterface\Gtin;
 use BrasilInterface\Iban;
 use BrasilInterface\Ie;
+use BrasilInterface\Isbn;
 use BrasilInterface\LegalProcess;
 use BrasilInterface\LicensePlate;
 use BrasilInterface\Municipality;
@@ -97,6 +99,8 @@ final class Registry
             'date.isHoliday' => Date::isHoliday(self::argText('date.isHoliday', 'date', $args[0]), uf: self::optionalText('date.isHoliday', $options, 'uf', null)),
             'date.getHolidays' => Date::getHolidays($args[0], uf: self::optionalText('date.getHolidays', $options, 'uf', null)),
             'email.isValid' => Email::isValid(self::argText('email.isValid', 'value', $args[0])),
+            'gtin.isValid' => Gtin::isValid(self::argText('gtin.isValid', 'value', $args[0])),
+            'gtin.getInfo' => Gtin::getInfo(self::argText('gtin.getInfo', 'value', $args[0])),
             'iban.isValid' => Iban::isValid(self::argText('iban.isValid', 'value', $args[0])),
             'iban.format' => Iban::format(self::argText('iban.format', 'value', $args[0])),
             'iban.parse' => Iban::parse(self::argText('iban.parse', 'value', $args[0])),
@@ -104,6 +108,10 @@ final class Registry
             'ie.isValid' => Ie::isValid(self::argText('ie.isValid', 'value', $args[0]), self::argText('ie.isValid', 'uf', $args[1]), mode: \BrasilInterface\Mode::tryFrom(self::text('ie.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('ie.isValid', 'mode', 'C-OPT-2', 'mode is not a known value')),
             'ie.format' => Ie::format(self::argText('ie.format', 'value', $args[0]), self::argText('ie.format', 'uf', $args[1])),
             'ie.parse' => Ie::parse(self::argText('ie.parse', 'value', $args[0]), self::argText('ie.parse', 'uf', $args[1])),
+            'isbn.isValid' => Isbn::isValid(self::argText('isbn.isValid', 'value', $args[0])),
+            'isbn.format' => Isbn::format(self::argText('isbn.format', 'value', $args[0])),
+            'isbn.parse' => Isbn::parse(self::argText('isbn.parse', 'value', $args[0])),
+            'isbn.getInfo' => Isbn::getInfo(self::argText('isbn.getInfo', 'value', $args[0])),
             'legalProcess.isValid' => LegalProcess::isValid(self::argText('legalProcess.isValid', 'value', $args[0])),
             'legalProcess.format' => LegalProcess::format(self::argText('legalProcess.format', 'value', $args[0])),
             'legalProcess.generate' => LegalProcess::generate(formatted: self::flag('legalProcess.generate', $options, 'formatted', false)),
@@ -198,6 +206,8 @@ final class Registry
         'date.getHolidays' => ['uf'],
         'date.isHoliday' => ['uf'],
         'email.isValid' => [],
+        'gtin.getInfo' => [],
+        'gtin.isValid' => [],
         'iban.format' => [],
         'iban.getInfo' => [],
         'iban.isValid' => [],
@@ -205,6 +215,10 @@ final class Registry
         'ie.format' => [],
         'ie.isValid' => ['mode'],
         'ie.parse' => [],
+        'isbn.format' => [],
+        'isbn.getInfo' => [],
+        'isbn.isValid' => [],
+        'isbn.parse' => [],
         'legalProcess.format' => [],
         'legalProcess.generate' => ['formatted'],
         'legalProcess.isValid' => [],

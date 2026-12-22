@@ -21,8 +21,10 @@ import br.com.brasilinterface.Csosn;
 import br.com.brasilinterface.Cst;
 import br.com.brasilinterface.Email;
 import br.com.brasilinterface.Fourteen;
+import br.com.brasilinterface.Gtin;
 import br.com.brasilinterface.Iban;
 import br.com.brasilinterface.Ie;
+import br.com.brasilinterface.Isbn;
 import br.com.brasilinterface.LegalProcess;
 import br.com.brasilinterface.LicensePlate;
 import br.com.brasilinterface.Mode;
@@ -99,6 +101,8 @@ final class Generated {
           Map.entry("date.getHolidays", Set.of("uf")),
           Map.entry("date.isHoliday", Set.of("uf")),
           Map.entry("email.isValid", Set.of()),
+          Map.entry("gtin.getInfo", Set.of()),
+          Map.entry("gtin.isValid", Set.of()),
           Map.entry("iban.format", Set.of()),
           Map.entry("iban.getInfo", Set.of()),
           Map.entry("iban.isValid", Set.of()),
@@ -106,6 +110,10 @@ final class Generated {
           Map.entry("ie.format", Set.of()),
           Map.entry("ie.isValid", Set.of("mode")),
           Map.entry("ie.parse", Set.of()),
+          Map.entry("isbn.format", Set.of()),
+          Map.entry("isbn.getInfo", Set.of()),
+          Map.entry("isbn.isValid", Set.of()),
+          Map.entry("isbn.parse", Set.of()),
           Map.entry("legalProcess.format", Set.of()),
           Map.entry("legalProcess.generate", Set.of("formatted")),
           Map.entry("legalProcess.isValid", Set.of()),
@@ -197,6 +205,8 @@ final class Generated {
       case "date.isHoliday" -> dateIsHoliday(args, o);
       case "date.getHolidays" -> dateGetHolidays(args, o);
       case "email.isValid" -> emailIsValid(args);
+      case "gtin.isValid" -> gtinIsValid(args);
+      case "gtin.getInfo" -> gtinGetInfo(args);
       case "iban.isValid" -> ibanIsValid(args);
       case "iban.format" -> ibanFormat(args);
       case "iban.parse" -> ibanParse(args);
@@ -204,6 +214,10 @@ final class Generated {
       case "ie.isValid" -> ieIsValid(args, o);
       case "ie.format" -> ieFormat(args);
       case "ie.parse" -> ieParse(args);
+      case "isbn.isValid" -> isbnIsValid(args);
+      case "isbn.format" -> isbnFormat(args);
+      case "isbn.parse" -> isbnParse(args);
+      case "isbn.getInfo" -> isbnGetInfo(args);
       case "legalProcess.isValid" -> legalProcessIsValid(args);
       case "legalProcess.format" -> legalProcessFormat(args);
       case "legalProcess.generate" -> legalProcessGenerate(o);
@@ -523,6 +537,17 @@ final class Generated {
     return Email.isValid(value);
   }
 
+  private static @Nullable Object gtinIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Gtin.isValid(value);
+  }
+
+  private static @Nullable Object gtinGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = Gtin.getInfo(value);
+    return gtinInfoJson(result);
+  }
+
   private static @Nullable Object ibanIsValid(List<?> args) {
     var value = Adapter.text(args, 0);
     return Iban.isValid(value);
@@ -563,6 +588,27 @@ final class Generated {
     var value = Adapter.text(args, 0);
     var uf = Adapter.text(args, 1);
     return Ie.parse(value, uf);
+  }
+
+  private static @Nullable Object isbnIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Isbn.isValid(value);
+  }
+
+  private static @Nullable Object isbnFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Isbn.format(value);
+  }
+
+  private static @Nullable Object isbnParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Isbn.parse(value);
+  }
+
+  private static @Nullable Object isbnGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = Isbn.getInfo(value);
+    return isbnInfoJson(result);
   }
 
   private static @Nullable Object legalProcessIsValid(List<?> args) {
@@ -844,6 +890,14 @@ final class Generated {
     return json;
   }
 
+  private static Object gtinInfoJson(Gtin.GtinInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("type", i.type());
+    json.put("value", i.value());
+    json.put("checkDigit", i.checkDigit());
+    return json;
+  }
+
   private static Object ibanInfoJson(Iban.IbanInfo i) {
     Map<String, @Nullable Object> json = new LinkedHashMap<>();
     json.put("ispb", i.ispb());
@@ -851,6 +905,14 @@ final class Generated {
     json.put("account", i.account());
     json.put("accountType", i.accountType());
     json.put("holder", i.holder());
+    return json;
+  }
+
+  private static Object isbnInfoJson(Isbn.IsbnInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("canonical", i.canonical());
+    json.put("prefix", i.prefix());
+    json.put("checkDigit", i.checkDigit());
     return json;
   }
 

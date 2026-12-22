@@ -2057,7 +2057,32 @@
       "status": "read",
       "url": "https://www.gs1.org/services/how-calculate-check-digit-manually",
       "note": "",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "gtin",
+          "ruleId": "gtin.R1",
+          "fnIds": [
+            "gtin.isValid",
+            "gtin.getInfo"
+          ]
+        },
+        {
+          "domain": "gtin",
+          "ruleId": "gtin.R2",
+          "fnIds": [
+            "gtin.isValid",
+            "gtin.getInfo"
+          ]
+        },
+        {
+          "domain": "gtin",
+          "ruleId": "gtin.R3",
+          "fnIds": [
+            "gtin.isValid",
+            "gtin.getInfo"
+          ]
+        }
+      ]
     },
     {
       "id": "ibge-cnae-api",
@@ -2297,7 +2322,34 @@
       "status": "read",
       "url": "https://www.isbn-international.org/content/isbn-users-manual/29",
       "note": "Parte 1: página de entrada do manual. Parte 2: Users' Manual em inglês, 7ª edição (docx), usada para §5, §5.1, §5.5 e Apêndice A1.1.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "isbn",
+          "ruleId": "isbn.R1",
+          "fnIds": [
+            "isbn.isValid",
+            "isbn.format",
+            "isbn.parse",
+            "isbn.getInfo"
+          ]
+        },
+        {
+          "domain": "isbn",
+          "ruleId": "isbn.R3",
+          "fnIds": [
+            "isbn.isValid",
+            "isbn.getInfo"
+          ]
+        },
+        {
+          "domain": "isbn",
+          "ruleId": "isbn.R4",
+          "fnIds": [
+            "isbn.isValid",
+            "isbn.getInfo"
+          ]
+        }
+      ]
     },
     {
       "id": "iso-iec-7812-1",

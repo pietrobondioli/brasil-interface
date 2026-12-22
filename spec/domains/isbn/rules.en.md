@@ -1,6 +1,6 @@
 # International Standard Book Number (`isbn`)
 
-> Catalog (generated, do not edit): family `products` · `isbn.format` (consensus, read, no contract yet), `isbn.getInfo` (consensus, read, no contract yet), `isbn.isValid` (consensus, read, no contract yet), `isbn.parse` (consensus, read, no contract yet)
+> Catalog (generated, do not edit): family `products` · `isbn.format` (consensus, read), `isbn.getInfo` (consensus, read), `isbn.isValid` (consensus, read), `isbn.parse` (consensus, read)
 
 > This PT-BR text is the normative one (C-DOC-1). It must carry the same rule ids as `rules.pt-br.md`. This English text is a translation.
 

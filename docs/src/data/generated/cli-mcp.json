@@ -1258,6 +1258,52 @@
       "options": []
     },
     {
+      "id": "gtin.isValid",
+      "domain": "gtin",
+      "op": "isValid",
+      "slug": "gtin/isvalid",
+      "cliDomain": "gtin",
+      "cliOp": "is-valid",
+      "usage": "brasili gtin is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor tem 8, 12, 13 ou 14 dígitos e o dígito verificador certo.",
+        "en": "Tells whether the value has 8, 12, 13 or 14 digits and the right check digit."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "gtin.getInfo",
+      "domain": "gtin",
+      "op": "getInfo",
+      "slug": "gtin/getinfo",
+      "cliDomain": "gtin",
+      "cliOp": "get-info",
+      "usage": "brasili gtin get-info <value>",
+      "summary": {
+        "pt-BR": "Tipo, valor canônico e dígito verificador de um GTIN válido.",
+        "en": "Type, canonical value and check digit of a valid GTIN."
+      },
+      "package": "core",
+      "kind": "inspect",
+      "mcpTool": "inspect",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
       "id": "iban.isValid",
       "domain": "iban",
       "op": "isValid",
@@ -1668,6 +1714,98 @@
         {
           "name": "uf",
           "type": "uf"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "isbn.isValid",
+      "domain": "isbn",
+      "op": "isValid",
+      "slug": "isbn/isvalid",
+      "cliDomain": "isbn",
+      "cliOp": "is-valid",
+      "usage": "brasili isbn is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é um ISBN-13 com prefixo 978 ou 979 e dígito verificador certo.",
+        "en": "Tells whether the value is an ISBN-13 with prefix 978 or 979 and the right check digit."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "isbn.format",
+      "domain": "isbn",
+      "op": "format",
+      "slug": "isbn/format",
+      "cliDomain": "isbn",
+      "cliOp": "format",
+      "usage": "brasili isbn format <value>",
+      "summary": {
+        "pt-BR": "Devolve os 13 dígitos sem separadores.",
+        "en": "Returns the 13 digits without separators."
+      },
+      "package": "core",
+      "kind": "format",
+      "mcpTool": "format",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "isbn.parse",
+      "domain": "isbn",
+      "op": "parse",
+      "slug": "isbn/parse",
+      "cliDomain": "isbn",
+      "cliOp": "parse",
+      "usage": "brasili isbn parse <value>",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de 13 dígitos.",
+        "en": "Returns the 13-digit canonical form."
+      },
+      "package": "core",
+      "kind": "parse",
+      "mcpTool": "parse",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "isbn.getInfo",
+      "domain": "isbn",
+      "op": "getInfo",
+      "slug": "isbn/getinfo",
+      "cliDomain": "isbn",
+      "cliOp": "get-info",
+      "usage": "brasili isbn get-info <value>",
+      "summary": {
+        "pt-BR": "Forma canônica, prefixo e dígito verificador de um ISBN-13 com prefixo válido.",
+        "en": "Canonical form, prefix and check digit of an ISBN-13 with a valid prefix."
+      },
+      "package": "core",
+      "kind": "inspect",
+      "mcpTool": "inspect",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
         }
       ],
       "options": []
@@ -2713,6 +2851,12 @@
           "slug": "email/isvalid"
         },
         {
+          "id": "gtin.isValid",
+          "domain": "gtin",
+          "op": "isValid",
+          "slug": "gtin/isvalid"
+        },
+        {
           "id": "iban.isValid",
           "domain": "iban",
           "op": "isValid",
@@ -2723,6 +2867,12 @@
           "domain": "ie",
           "op": "isValid",
           "slug": "ie/isvalid"
+        },
+        {
+          "id": "isbn.isValid",
+          "domain": "isbn",
+          "op": "isValid",
+          "slug": "isbn/isvalid"
         },
         {
           "id": "legalProcess.isValid",
@@ -2873,6 +3023,12 @@
           "slug": "ie/format"
         },
         {
+          "id": "isbn.format",
+          "domain": "isbn",
+          "op": "format",
+          "slug": "isbn/format"
+        },
+        {
           "id": "legalProcess.format",
           "domain": "legalProcess",
           "op": "format",
@@ -2995,6 +3151,12 @@
           "domain": "ie",
           "op": "parse",
           "slug": "ie/parse"
+        },
+        {
+          "id": "isbn.parse",
+          "domain": "isbn",
+          "op": "parse",
+          "slug": "isbn/parse"
         },
         {
           "id": "nfeKey.parse",
@@ -3125,10 +3287,22 @@
           "slug": "cpf/getinfo"
         },
         {
+          "id": "gtin.getInfo",
+          "domain": "gtin",
+          "op": "getInfo",
+          "slug": "gtin/getinfo"
+        },
+        {
           "id": "iban.getInfo",
           "domain": "iban",
           "op": "getInfo",
           "slug": "iban/getinfo"
+        },
+        {
+          "id": "isbn.getInfo",
+          "domain": "isbn",
+          "op": "getInfo",
+          "slug": "isbn/getinfo"
         },
         {
           "id": "licensePlate.getFormat",
