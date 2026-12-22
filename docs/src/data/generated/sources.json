@@ -172,9 +172,9 @@
       "title": "BCB IBAN guideline",
       "issuer": "BCB",
       "tier": 1,
-      "status": "unconfirmed",
+      "status": "read",
       "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/Documents/sistema_pagamentos_brasileiro/IBAN-Guidelines_%20port.pdf",
-      "note": "Official, text not read.",
+      "note": "Circular BCB 3.625 (14/02/2013), read from the archived text. Check digits: mod 97 per ISO 7064, range 02 to 98. The ISO 13616 letter values and the rearrangement step are not in the archive.",
       "citedBy": []
     },
     {
@@ -521,6 +521,16 @@
       "citedBy": []
     },
     {
+      "id": "confaz-cfop-1-6-24",
+      "title": "CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24)",
+      "issuer": "CONFAZ",
+      "tier": 1,
+      "status": "read",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/ajustes/sinief/cfop_cvsn_1-6.24",
+      "note": "695 codes. Includes the amendment by Ajuste SINIEF 39/25 (effective 01.02.26). The page has no date of its own.",
+      "citedBy": []
+    },
+    {
       "id": "confaz-cvsn-1970",
       "title": "Convênio s/nº de 15/12/1970 (consolidated)",
       "issuer": "CONFAZ",
@@ -643,9 +653,9 @@
       "title": "DATASUS CID-10",
       "issuer": "DATASUS",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "http://www2.datasus.gov.br/cid10/V2008/cid10.htm",
-      "note": "",
+      "note": "CID-10 (DATASUS, edition V2008). CID-10-SUBCATEGORIAS.CSV from CID10CSV.zip is the code list. The archived index page is only a site map.",
       "citedBy": []
     },
     {
@@ -2197,9 +2207,9 @@
       "title": "Portaria GM/MS 940/2011 (Cartão SUS)",
       "issuer": "Ministério da Saúde",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2011/prt0940_28_04_2011.html",
-      "note": "Algorithm not verbatim in the text.",
+      "note": "Algorithm not verbatim in the text. Read: it does not state the 15-digit length or a check digit.",
       "citedBy": []
     },
     {
